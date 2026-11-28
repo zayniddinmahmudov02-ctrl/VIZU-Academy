@@ -39,7 +39,8 @@ settings with `.venv/bin/python -c 'from app.core.config import settings …'` i
    new UI string present in `.next-<slot>`, student endpoints checked read-only, other levels' data
    unchanged vs backup, error count 0, `nano_bot` / `telegram-cours2026` still active.
 10. **Report** with revision, backup path, SUCCESS only for steps that ran; update
-    `docs/ai-context/current-state.md`, `recent-changes.md`.
+    `docs/ai-context/current-state.md` (replace the latest-overlay / slot / backup rows; move the previous
+    overlay row to `deploy-history.md`), one row in `recent-changes.md`.
 
 ## Rollback
 Frontend: `cp frontend/.deploy/active.env.prev frontend/.deploy/active.env && systemctl restart vizu-frontend`.

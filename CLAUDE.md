@@ -1,105 +1,97 @@
 # VIZU-DEUTSCH (VIZU Academy)
 
-German-learning platform for Uzbek learners: A1–C1 course LMS, VIZU-Multilevel level test,
-Vorbereitung mock exams, VIZU Pay, groups/classroom, Global Chat. Site <https://vizu-deutsch.com>.
-Users and docs are mostly Uzbek; the admin UI is German.
+German-learning platform for Uzbek learners: A1–C1 course LMS, VIZU-Multilevel level test, Vorbereitung mock exams,
+VIZU Pay, groups/classroom, Global Chat. Site <https://vizu-deutsch.com>. Users and docs mostly Uzbek; admin UI German.
+Active production project: preserve existing behaviour, minimal diffs.
 
-## Stack
+## Stack (verified)
 
-- **Backend** `backend/`: FastAPI, SQLAlchemy 2, Alembic, PostgreSQL (psycopg 3), Pydantic v2.
-- **Frontend** `frontend/`: Next.js 16.2 (App Router, Turbopack), React 19.2, TanStack Query, zustand,
-  Tailwind 4, axios. Read `frontend/AGENTS.md` first: this Next.js has breaking changes.
-- **E2E** `e2e/`: Playwright (Chrome, desktop + Pixel 7), against a local stack only.
-- **Mobile** `mobile/`: Capacitor 8 Android shell (`com.vizuacademy.vizudeutsch`, release key in `mobile/keys/` — gitignored, local only,
-  second copy `D:\vz_keys`) loading the live site; iOS = PWA.
-- **Brand**: the official logo is the owner's file `frontend/public/branding/vizu-logo-original.jpg`; every logo / favicon / app icon is made
-  from it by `frontend/scripts/generate-brand-assets.py` (`fe/constants/brand.ts`, `LogoMark` in `components/common/logo.tsx`). Never draw a logo.
-  JDK/SDK on `D:\Android`.
-- **Production**: `217.76.62.208:/opt/vizu/VIZU-Academy`, systemd `vizu-backend` / `vizu-frontend`.
+- **Backend** `backend/`: FastAPI, SQLAlchemy 2, Alembic (linear, one head), PostgreSQL (psycopg 3), Pydantic v2. Auth: JWT
+  (`app/core/security/jwt.py`), roles `UserRole` (`roles.py`), dependencies in `app/api/dependencies/auth.py`. Every router is
+  mounted bare and under `/api/v1` (`app/main.py:_ALL_ROUTERS`); rules in `.claude/rules/architecture.md`.
+- **Frontend** `frontend/`: Next.js 16.2 (App Router, Turbopack), React 19.2, TanStack Query, zustand, Tailwind 4, axios.
+  Read `frontend/AGENTS.md` first: this Next.js has breaking changes.
+- **E2E** `e2e/`: Playwright (Chrome, desktop + Pixel 7), local stack only.
+- **Mobile** `mobile/`: Capacitor 8 Android shell (`com.vizuacademy.vizudeutsch`, release key in `mobile/keys/`, gitignored,
+  second copy `D:\vz_keys`) loading the live site; iOS = PWA. JDK/SDK on `D:\Android`.
+- **Brand**: the only logo is the owner's `frontend/public/branding/vizu-logo-original.jpg`; all logos / icons come from
+  `frontend/scripts/generate-brand-assets.py` (`fe/constants/brand.ts`, `LogoMark`). Never draw a logo.
+- **Production**: `217.76.62.208:/opt/vizu/VIZU-Academy`, systemd `vizu-backend` / `vizu-frontend`, frontend A/B slots.
 
-## Layout (where to look first)
+## Layout
 
 | Path | What |
 | --- | --- |
-| `backend/app/api/<module>/router.py` | HTTP endpoints. Every router is mounted bare and under `/api/v1` (`app/main.py`) |
-| `backend/app/services/<module>/` | business logic |
-| `backend/app/models/` | SQLAlchemy models (one file per table group) |
-| `backend/alembic/versions/` | migrations (linear, one head) |
-| `backend/app/scripts/` | one-off/data scripts: `python -m app.scripts.<name>`, dry-run by default |
-| `backend/tests/` | unittest/pytest tests |
+| `backend/app/api/<module>/` · `services/<module>/` · `models/` | thin routers · business logic · SQLAlchemy models |
+| `backend/alembic/versions/` · `app/scripts/` · `tests/` | migrations · data scripts (`plan` / `apply --confirm`) · tests |
 | `frontend/src/app/` | routes: `(auth)`, `(dashboard)` = student, `admin/`, `teacher/` |
-| `frontend/src/features/<module>/` | services (API calls), hooks, components per feature |
-| `frontend/src/components/` | shared UI, `lesson-player/`, `lms/`, `admin/` |
-| `docs/` | audits and runbooks (Uzbek); `docs/ai-context/` = maps for Claude |
+| `frontend/src/features/<module>/` · `components/` | per-feature services / hooks / components · shared UI |
+| `docs/ai-context/` | maps for Claude (below) |
 
-## How to load context (do this, not a repo scan)
+## Load context (never a repo scan)
 
-1. Read this file. 2. Find the module in `docs/ai-context/module-registry.md`.
-2. Read only that module entry plus the map you need (table below). 4. Open the source files it lists.
-3. Look at other modules only on a direct dependency. Source code wins over any doc: if a doc is stale,
-   fix the doc in the same task.
+1. This file, then the module entry in `docs/ai-context/module-registry.md` (grep the heading, read that range only).
+2. Only the map the task needs (table), then the source files it names. Other modules only on a direct dependency.
+3. Source code wins over docs; fix a stale doc in the same task.
 
 | Task | Read |
 | --- | --- |
-| Any feature / bug | `docs/ai-context/module-registry.md` (that module only) |
-| Endpoint, URL, permission | `docs/ai-context/api-registry.md` |
-| Table, migration, model | `docs/ai-context/database-map.md` + `.claude/rules/database.md` |
-| Where is a backend / frontend file | `docs/ai-context/backend-map.md` / `frontend-map.md` |
-| How the pieces fit | `docs/ai-context/architecture-map.md` |
-| Deploy, server, rollback | skill `vizu-deploy` + `docs/ai-context/deployment-map.md` |
-| What is open / broken | `docs/ai-context/known-issues.md`, `current-state.md` |
-| What changed lately | `docs/ai-context/recent-changes.md` |
-| Mobile app (Android APK, iOS PWA, `/download`, App Management) | `docs/ai-context/mobile-app-overview.md` |
+| Continue / what is open now | `docs/AI_WORK_STATE.md`, then `docs/ai-context/known-issues.md` |
+| Feature / bug | `module-registry.md` (that module) |
+| Endpoint, permission · table, migration | `api-registry.md` · `database-map.md` + `.claude/rules/database.md` |
+| Where is a file · how pieces fit | `backend-map.md` / `frontend-map.md` · `architecture-map.md` |
+| Deploy, server, rollback | skill `vizu-deploy`, `deployment-map.md`, `current-state.md` (history: `deploy-history.md`, only if needed) |
+| What changed lately · mobile app | `recent-changes.md` · `mobile-app-overview.md` |
 
-Skills (load only when the task matches): `vizu-lms` (courses, lessons, scoring, progress),
-`vizu-admin` (admin panel, CMS, permissions), `vizu-media` (audio/video, uploads, transcripts),
-`vizu-chat` (Global Chat), `vizu-deploy` (production).
+Skills (only when the task matches): `vizu-lms`, `vizu-admin`, `vizu-media`, `vizu-chat`, `vizu-deploy`.
 
-## Token rules
+## Token efficiency
 
-1. No full-repo scans. Start from the module entry; search inside named folders only.
-2. Never search `node_modules`, `.next*`, `.venv`, `venv`, `__pycache__`, `protected_storage`, `uploads`, logs, `mobile/keys`.
-3. Read large files in ranges (`offset`/`limit`) or grep first; don't re-read a file without a reason.
-4. Show only failures and the final summary of test runs and long commands.
-5. Small task, small context; split big tasks by module.
-6. Keep docs short: paths and decisions, no code copies, no fact in two places.
-7. Never skip security checks, migration review or the tests a change needs to save tokens.
+1. Targeted search (exact function / component / endpoint names) inside the named folders; read line ranges, not whole large files.
+2. Never read: `node_modules`, `.next*`, `.venv`, `venv`, `__pycache__`, build / `.gradle` outputs, `protected_storage`, `uploads`,
+   logs, `mobile/keys`, `.env` (most are blocked in `.claude/settings.json`).
+3. Do not re-read a file you already have unless it changed; do not reload the project after compaction.
+4. Reuse existing components, services and utilities; no duplicate implementations, no new abstractions, no unrelated refactoring.
+5. Show only failures and the final summary of tests and long commands; never print whole source files.
+6. No documentation, plans or summaries beyond what the task needs; no repeated explanations.
+7. Never trade away security checks, migration review or the tests a change needs.
+
+## Workflow and report
+
+Locate the exact files → inspect the existing implementation → find the root cause → smallest complete change →
+targeted tests → check related behaviour → review the diff. Do not stop after planning when implementation was asked.
+Tests in this order: targeted tests → related integration tests → `npx tsc --noEmit` / eslint on changed frontend files →
+full suite only at milestones → production build (`.next-e2e`) before a release. Never claim a test ran when it did not.
+Report: **ROOT CAUSE · CHANGES · FILES · TESTS · REMAINING ISSUES** — short.
+
+## Models and context
+
+- Sonnet (project default, `.claude/settings.local.json`) for normal coding and debugging; `/model haiku` for small mechanical
+  tasks; `/model opus` only for hard architecture or debugging. Effort `high` by default; raise it with `/effort` only when needed.
+- One task per session: `/clear` between unrelated tasks, `/compact` when continuing a long one, check `/context` / `/usage`.
+- Subagents only for large independent work (they cost usage too); never two agents on the same files; read-only reviewers for audits.
 
 ## Commands
 
-Test commands, the local test database and the env vars it needs are in `.claude/rules/testing.md`.
-Frontend: `npx tsc --noEmit`, `npx eslint <files>`, `npm run test:unit`. Never run `npm run build` into
-`.next-a`/`.next-b` locally: use `NEXT_DIST_DIR=.next-e2e` and restore `tsconfig.json` afterwards.
+Tests, the local test DB and its env vars: `.claude/rules/testing.md`. Frontend: `npx tsc --noEmit`, `npx eslint <files>`,
+`npm run test:unit`. Never build into `.next-a` / `.next-b` locally: `NEXT_DIST_DIR=.next-e2e`, restore `tsconfig.json` afterwards.
 
-## Production (summary — details in skill `vizu-deploy`)
+## Production (details: skill `vizu-deploy`)
 
-Routine deploys are done without asking at each step. Always: backup with a restore check first,
-review the migration SQL offline, backend restart + health check, frontend only through
-`frontend/scripts/deploy-frontend.sh` (slots `.next-a`/`.next-b`), smoke tests, logs.
-Never: automatic DB downgrade, deleting data or files without a verified backup, touching the Telegram
-bots (`nano_bot`, `telegram-cours2026`), their code, DBs or services.
+Deploy only when the task or the owner asks for it; then run the routine steps without asking at each one: verified backup
+with restore check, offline migration SQL review, restart + health, frontend only via `frontend/scripts/deploy-frontend.sh`,
+smoke tests, logs. Never: reset git history or delete uncommitted work, automatic DB downgrade, reset a database, delete
+student data or files without a verified backup, push to `main` without authorization, touch the Telegram bots
+(`nano_bot`, `telegram-cours2026`), their code, DBs or services. Security rules: `.claude/rules/security.md` (always loaded).
 
-## Security (always)
+## Git and local environment
 
-- Never print or store secrets: `.env` values, DB password, `SECRET_KEY`, bot tokens, API keys, SSH keys.
-  Docs name settings, never values. No personal data of users in docs or logs.
-- Every lesson-content endpoint goes through `require_lesson_access`; admin endpoints through
-  `require_admin_panel_access` (read) / `require_content_editor` (write) / `require_super_admin`.
-- Answer keys are never sent to students before grading; audio/video are private (no public URL).
-- No fake payments, no invented prices (price source: `backend/app/services/vizu_pay/offers.py`).
-- Do not create test users, tokens or audio on production.
+`git` is not available to Claude (GitHub Desktop's bundled `git.exe` is gone since 2026-11-05); the owner commits / pushes
+from GitHub Desktop. Temp / caches on D: (`CLAUDE_CODE_TMPDIR`, `TEMP`, `PIP_CACHE_DIR`, `PLAYWRIGHT_BROWSERS_PATH`, npm cache
+→ `D:\vz_tmp\…`); large outputs to `D:\vz_tmp\work\`. Repo files use CRLF, some have a UTF-8 BOM: keep each file's style.
 
-## Git
+## After a substantial task
 
-`git` is not on PATH; use GitHub Desktop's bundled one (`app-*\resources\app\git\cmd\git.exe`; the folder changes
-on updates); find it with a recursive search for `git.exe` under `C:\Users\user\AppData\Local\GitHubDesktop`.
-2026-11-05: `app-3.6.7` was removed and `app-3.6.10` has no `git.exe`, so no git is available to Claude; the owner
-commits/pushes from GitHub Desktop (or installs Git for Windows) until a bundled `git.exe` is back.
-Temp / caches live on D: (user env `CLAUDE_CODE_TMPDIR`, `TEMP`, `TMP`, `PIP_CACHE_DIR`, `PLAYWRIGHT_BROWSERS_PATH`,
-npm `cache` → `D:\vz_tmp\…`); write large outputs to `D:\vz_tmp\work\`.
-Repo files use CRLF; some files have a UTF-8 BOM: keep each file's style. The server checkout uses LF.
-
-## After every task
-
-Update only the knowledge that changed: the module entry, the API/DB map if endpoints/tables changed,
-`docs/ai-context/recent-changes.md` (newest first, keep about 15 entries) and `current-state.md`.
+Update only what changed: the module entry; API / DB map if endpoints / tables changed; one row in `recent-changes.md`
+(newest first, ~10 rows, older ones to the archive); after a deploy `current-state.md` (latest overlay / slot / backup;
+the previous overlay row goes to `deploy-history.md`); overwrite `docs/AI_WORK_STATE.md` (≤ 40 lines).
