@@ -14,6 +14,20 @@ export interface SectionSummary {
   no_key?: boolean;
 }
 
+/** Why a finished attempt has no certificate (backend multilevel_certificate.py) */
+export type CertificateReason = "NOT_GRADED" | "INCOMPLETE" | "OTHER_RULE" | "BELOW_B1";
+
+/** The automatic B1 / B2 / C1 Modelltest certificate — derived on the server from the attempt's result */
+export interface ModelltestCertificate {
+  available: boolean;
+  reason: CertificateReason | null;
+  level: "B1" | "B2" | "C1" | null;
+  /** "VIZU-MT-2026-…" */
+  number: string | null;
+  /** registry id "mt:<attempt id>" for /my-certificates/{id}/pdf and /admin/zertifikate/{id}/pdf */
+  item_id: string | null;
+}
+
 export interface AttemptSummary {
   attempt_id: string;
   status: "IN_PROGRESS" | "SUBMITTED" | "GRADED";
@@ -23,6 +37,12 @@ export interface AttemptSummary {
   max_score: number;
   result_level: ResultLevel | null;
   sections: Record<ExamSection, SectionSummary | null>;
+  /** Final Score = (Hören + Lesen + Schreiben + Sprechen) / 4, half up, 0–75 — computed by the server; null until all four have a score */
+  final_score: number | null;
+  final_max: number;
+  /** CEFR level of the final score (null without one); NICHT_BESTANDEN = below B1 */
+  cefr_level: ResultLevel | null;
+  certificate: ModelltestCertificate;
   title?: string;
   duration_seconds?: number;
 }

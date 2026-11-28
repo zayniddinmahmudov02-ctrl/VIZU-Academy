@@ -7,7 +7,7 @@ import { Award, Download, ExternalLink, Eye, Loader2, Printer, ShieldCheck } fro
 
 import Badge from "@/components/ui/badge";
 import PageHeader from "@/components/dashboard/page-header";
-import { fetchMyCertificatePdf, getMyCertificates, type MyCertificate } from "@/features/certificates/services/my-certificates-service";
+import { certificateScoreText, fetchMyCertificatePdf, getMyCertificates, type MyCertificate } from "@/features/certificates/services/my-certificates-service";
 import { openBlob, printBlob } from "@/lib/save-blob";
 import { useTranslation } from "@/lib/i18n/use-translation";
 
@@ -79,13 +79,13 @@ export default function CertificatesPage() {
                       <Badge variant="warning">{level(c)}</Badge>
                     </div>
                     <h3 className="mt-3 text-lg font-bold text-text-primary">
-                      {c.course?.title ?? c.type_label}
+                      {c.course?.title ?? c.exam_title ?? c.type_label}
                       {c.attempt_number ? <span className="ml-1 text-sm font-medium text-text-muted">· {t("certificates.attempt")} {c.attempt_number}</span> : null}
                     </h3>
                     <dl className="mt-3 space-y-1 text-sm">
                       <div className="flex justify-between gap-3"><dt className="text-text-muted">{t("certificates.issuedAt")}</dt>
                         <dd className="text-text-primary">{c.issued_at ? new Date(c.issued_at).toLocaleDateString("de-DE") : "—"}</dd></div>
-                      {c.score !== null && <div className="flex justify-between gap-3"><dt className="text-text-muted">{t("certificates.result")}</dt><dd className="text-text-primary">{c.score}%</dd></div>}
+                      {c.score !== null && <div className="flex justify-between gap-3"><dt className="text-text-muted">{t("certificates.result")}</dt><dd className="text-text-primary">{certificateScoreText(c)}</dd></div>}
                       <div className="flex justify-between gap-3"><dt className="text-text-muted">{t("certificates.number")}</dt>
                         <dd className="truncate text-right font-mono text-xs text-text-primary">{c.certificate_number ?? t("certificates.numberPending")}</dd></div>
                     </dl>

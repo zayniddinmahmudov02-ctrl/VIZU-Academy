@@ -1,16 +1,20 @@
 """One read view over every certificate a student holds (student panel +
 admin "Zertifikate").
 
-Two real sources, nothing copied, nothing invented:
+Three real sources, nothing copied, nothing invented:
   * `certificates` rows — course certificates and manually issued ones
     (source COURSE / VORBEREITUNG / VIZU_MULTILEVEL as stored per row);
   * VIZU-Multilevel attempts with a FINAL result (A1–C1 or "unter A1") —
     the certificate of the exam is derived from the attempt (number
     "VIZU-ML-…" issued on first view, PDF rendered on request; see
     services/vizu_multilevel/certificate_service). "Available" is read from
-    the stored columns (result_score + level) — no result is recomputed here.
-Item ids are prefixed ("c:" certificate row, "ml:" multilevel attempt) so the
-two id spaces never clash."""
+    the stored columns (result_score + level) — no result is recomputed here;
+  * Vorbereitung Multilevel Modelltest attempts with a B1 / B2 / C1 final
+    result (owner 2026-11-28 #3) — derived from the attempt too (number
+    "VIZU-MT-…", score = the final average out of 75; see
+    services/mock_exam/multilevel_certificate), source VORBEREITUNG.
+Item ids are prefixed ("c:" certificate row, "ml:" multilevel attempt, "mt:"
+Modelltest attempt) so the id spaces never clash."""
 
 from __future__ import annotations
 
@@ -26,9 +30,11 @@ from app.models.course import Course
 from app.models.user import User
 from app.models.vizu_multilevel_attempt import STATUS_COMPLETED, VizuMultilevelAttempt
 from app.models.vizu_multilevel_discarded import REASON_BELOW_A1
+from app.services.mock_exam import multilevel_certificate as modelltest_certificates
 from app.services.vizu_multilevel.service import LEVEL_BELOW_A1
 
 TYPE_LABELS = {SOURCE_COURSE: "Kursabschluss", SOURCE_VORBEREITUNG: "Vorbereitung", SOURCE_VIZU_MULTILEVEL: "VIZU-Multilevel Zertifikat"}
+MODELLTEST_LABEL = "Multilevel Modelltest"
 LEVEL_ORDER = ("BELOW_A1", "A1", "A2", "B1", "B2", "C1")
 PDF_DIR = Path("uploads/certificates")  # CertificatePDFService.OUTPUT_DIR
 
@@ -83,6 +89,17 @@ def _from_attempt(a: VizuMultilevelAttempt, user: User | None) -> dict:
     }
 
 
+def _from_modelltest(item: dict, user: User | None) -> dict:
+    a = item["attempt"]
+    return {
+        "id": f"mt:{a.id}", "source": SOURCE_VORBEREITUNG, "type_label": MODELLTEST_LABEL, "level": item["level"],
+        "level_label": item["level"], "certificate_number": item["number"], "issued_at": _aware(a.submitted_at),
+        # always issued (the number comes from the attempt); score = the final average out of 75, not a percentage
+        "status": ISSUED, "score": item["final_score"], "score_max": 75, "course": None, "exam_title": item["title"],
+        "user": _user_ref(user), "pdf_available": True, "attempt_id": str(a.id),
+    }
+
+
 def _final_attempts():
     return select(VizuMultilevelAttempt).where(
         VizuMultilevelAttempt.status == STATUS_COMPLETED,
@@ -97,12 +114,14 @@ def collect(db: Session, user_id: UUID | None = None) -> list[dict]:
     rows = list(db.scalars(select(Certificate).where(Certificate.user_id == user_id) if user_id else select(Certificate)))
     q = _final_attempts()
     attempts = list(db.scalars(q.where(VizuMultilevelAttempt.user_id == user_id) if user_id else q))
-    user_ids = {r.user_id for r in rows} | {a.user_id for a in attempts}
+    modelltests = modelltest_certificates.collect(db, user_id)
+    user_ids = {r.user_id for r in rows} | {a.user_id for a in attempts} | {m["attempt"].user_id for m in modelltests}
     users = {u.id: u for u in db.scalars(select(User).where(User.id.in_(user_ids)))} if user_ids else {}
     course_ids = {r.course_id for r in rows if r.course_id}
     courses = {c.id: c for c in db.scalars(select(Course).where(Course.id.in_(course_ids)))} if course_ids else {}
     items = [_from_row(r, courses.get(r.course_id), users.get(r.user_id)) for r in rows]
     items += [_from_attempt(a, users.get(a.user_id)) for a in attempts]
+    items += [_from_modelltest(m, users.get(m["attempt"].user_id)) for m in modelltests]
     epoch = datetime.min.replace(tzinfo=timezone.utc)
     items.sort(key=lambda i: i["issued_at"] or epoch, reverse=True)
     return items
@@ -167,4 +186,4 @@ def count_all(db: Session) -> int:
 
     rows = int(db.scalar(select(func.count()).select_from(Certificate)) or 0)
     attempts = int(db.scalar(select(func.count()).select_from(_final_attempts().subquery())) or 0)
-    return rows + attempts
+    return rows + attempts + len(modelltest_certificates.collect(db))

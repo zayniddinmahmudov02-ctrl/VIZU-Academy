@@ -91,7 +91,7 @@ test.describe.serial("multilevel exam", () => {
     await page.getByRole("link", { name: "Multilevel Modelltest" }).click();
     await expect(page.getByRole("heading", { name: /Multilevel B1–C1 · National Zertifikat/ })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Bewertungsregeln" })).toBeVisible();
-    await expect(page.getByTestId("setting-overall")).toHaveValue("UNCONFIRMED");
+    await expect(page.getByTestId("setting-overall")).toHaveValue("AVERAGE");  // the owner's rule is the default (2026-11-28 #3)
     await expect(page.getByTestId("setting-band-B1")).toHaveValue("38");  // the owner's bands (2026-11-28)
 
     const row = page.locator("tr", { hasText: "Modelltest 1" }).first();

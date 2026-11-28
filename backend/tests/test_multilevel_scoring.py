@@ -169,5 +169,48 @@ class TestSprechenAndBands(unittest.TestCase):
         self.assertIsNone(s.band_level(None, s.DEFAULT_BANDS))
 
 
+class TestFinalScore(unittest.TestCase):
+    """Owner 2026-11-28 #3: Final Score = (Listening + Reading + Writing + Speaking) / 4, half up (owner's choice), CEFR 65–75 C1, 51–64 B2,
+    38–50 B1, 0–37 below B1 (no certificate); a missing skill is never 0."""
+
+    def test_every_final_score_has_the_owners_level(self):
+        expected = {**{x: "NICHT_BESTANDEN" for x in range(0, 38)}, **{x: "B1" for x in range(38, 51)},
+                    **{x: "B2" for x in range(51, 65)}, **{x: "C1" for x in range(65, 76)}}
+        for score, level in expected.items():
+            with self.subTest(score=score):
+                self.assertEqual(s.final_score([score] * 4), score)
+                self.assertEqual(s.final_level(score), level)
+                self.assertEqual(level in s.CERTIFIED_LEVELS, score >= 38)
+
+    def test_formula_and_half_up(self):
+        cases = [([75, 75, 75, 75], 75), ([0, 0, 0, 0], 0), ([70, 60, 55, 40], 56),  # 56.25
+                 ([51, 50, 50, 51], 51),  # 50.5 → 51 = B2
+                 ([50, 50, 50, 51], 50),  # 50.25 → 50 = B1
+                 ([51, 51, 51, 50], 51),  # 50.75 → 51
+                 ([37, 37, 38, 38], 38),  # 37.5 → 38 = B1
+                 ([37, 37, 37, 38], 37),  # 37.25 → 37 = below B1
+                 ([64, 65, 65, 65], 65),  # 64.75 → 65 = C1
+                 ([64, 64, 65, 65], 65),  # 64.5 → 65
+                 ([64, 64, 64, 65], 64)]  # 64.25 → 64 = B2
+        for scores, final in cases:
+            with self.subTest(scores=scores):
+                self.assertEqual(s.final_score(scores), final)
+        self.assertEqual(s.final_level(s.final_score([51, 50, 50, 51])), "B2")
+        self.assertEqual(s.final_level(s.final_score([37, 37, 37, 38])), "NICHT_BESTANDEN")
+
+    def test_missing_skill_is_never_zero(self):
+        for scores in ([70, 60, 55, None], [None, None, None, None], [70, 60, 55], [70, 60, 55, 40, 30], [], None):
+            with self.subTest(scores=scores):
+                self.assertIsNone(s.final_score(scores))
+        self.assertIsNone(s.final_level(None))
+        self.assertEqual(s.final_score([0, 0, 0, 0]), 0)  # a real 0 (nothing answered) is a score
+
+    def test_invalid_scores(self):
+        for bad in ([76, 70, 70, 70], [-1, 70, 70, 70], [50.5, 50, 50, 50], [True, 50, 50, 50], ["50", 50, 50, 50]):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                s.final_score(bad)
+        self.assertEqual(s.average_score([70, 60, 55]), 62)  # 61.67 (a test without a Lesen / Hören key: the level over the counted ones)
+
+
 if __name__ == "__main__":
     unittest.main()

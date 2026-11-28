@@ -14,7 +14,10 @@
 * Raw scores are validated centrally (validate_raw_score): a number, 0 … max, steps of 0.5; any other step is normalized half up to 0.5 and
   the normalization is recorded (never silently). The AI never computes the converted score — speaking_raw_to_rating / writing_raw_to_rating do.
 * Every converted score carries get_scoring_scale_version(): the official tables = OFFICIAL_SCALE, an edited table = OFFICIAL_SCALE+custom-<hash>.
-* Level bands (same source as the Lesen table): below B1 0–37, B1 38–50, B2 51–64, C1 65–75 — admin-configurable lower bounds."""
+* Level bands (same source as the Lesen table): below B1 0–37, B1 38–50, B2 51–64, C1 65–75 — admin-configurable lower bounds.
+* Final result (owner 2026-11-28 #3): Final Score = (Listening + Reading + Writing + Speaking) / 4, rounded half up to a whole number
+  (owner's choice: 50.5 → 51), its CEFR level from the same bands (65–75 C1, 51–64 B2, 38–50 B1, 0–37 below B1 = no certificate). Only when all
+  four skills have a score — a skill that is not graded yet is never counted as 0 (final_score → None)."""
 
 import hashlib
 import json
@@ -262,3 +265,34 @@ def band_level(score: int | None, bands: dict) -> str | None:
     if score >= bands["B1"]:
         return "B1"
     return NICHT_BESTANDEN
+
+
+# ---------------------------------------------------------------- final result
+
+FINAL_SKILLS = 4
+CERTIFIED_LEVELS = ("B1", "B2", "C1")  # a certificate for these; below B1 never gets one
+
+
+def average_score(scores) -> int | None:
+    """Average of 0–75 section scores, rounded half up to a whole number (exact integer arithmetic: 50.5 → 51, 50.25 → 50). None when the
+    list is empty or a score is missing (never counted as 0)."""
+    if not scores or any(s is None for s in scores):
+        return None
+    values = []
+    for s in scores:
+        if isinstance(s, bool) or not isinstance(s, (int, float)) or float(s) != int(s) or not 0 <= int(s) <= SECTION_MAX:
+            raise ValueError("score must be a whole number 0–75")
+        values.append(int(s))
+    return (sum(values) * 2 + len(values)) // (2 * len(values))
+
+
+def final_score(scores) -> int | None:
+    """Final Score = (Listening + Reading + Writing + Speaking) / 4 → 0–75 (half up). None unless exactly the four skills all have a score."""
+    if scores is None or len(scores) != FINAL_SKILLS:
+        return None
+    return average_score(scores)
+
+
+def final_level(score: int | None, bands: dict | None = None) -> str | None:
+    """CEFR level of the final score: C1 / B2 / B1 / NICHT_BESTANDEN (below B1), None without a final score."""
+    return band_level(score, bands or DEFAULT_BANDS)

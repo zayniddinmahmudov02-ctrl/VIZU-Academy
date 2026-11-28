@@ -94,6 +94,8 @@ def _view(a: MockTestAttempt, test: ModelTest | None, secs: dict, settings: dict
             "started_at": a.started_at, "submitted_at": a.submitted_at, "duration_seconds": a.time_spent_seconds if finished else None,
             "total_score": a.total_score if finished else None, "max_score": (a.max_score or exam.TOTAL_MAX) if finished else None,
             "result_level": a.result_level if finished else None,
+            # Final Score = the four skills / 4 (half up, 0–75) — server-side, only when all four have a score (owner 2026-11-28 #3)
+            "final_score": exam.final_result(a, secs)["final_score"] if finished else None, "final_max": exam.SECTION_MAX,
             "estimated_level": exam.estimated_level(counted, settings) if finished else None, "sections": sections}
     if db is not None and finished:
         view |= _work(db, a)

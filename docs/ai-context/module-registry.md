@@ -454,7 +454,15 @@ unreadable 0–5.5 and 16.6–22.0 left open → NEEDS_ADMIN; **Sprechen officia
 × 0–7 in 0.5 steps = raw 0–21 → official Speaking table (43 values)**; central `validate_raw_score` / `speaking_raw_to_rating` / `writing_raw_to_rating` /
 `get_scoring_scale_version` (`UZ-MULTILEVEL-2026-11-28`, `+custom-<hash>` once a table is edited), conversion only in
 `multilevel_exam_service.convert_raw`; bands B1 38 / B2 51 / C1 65 — all admin-configurable in app_settings["multilevel_scoring"], saving recomputes stored
-results; the Super Admin can enter a RAW score (converted by the server) or a final score); AI grading `be/services/mock_exam/multilevel_ai.py` (Gemini JSON via
+results; the Super Admin can enter a RAW score (converted by the server) or a final score); **final result + certificate (2026-11-28 #3, owner)**:
+Final Score = (Listening + Reading + Writing + Speaking) / 4, half up (owner: 50.5 → 51; `multilevel_scoring.final_score` / `final_level`, AVERAGE = the default
+overall rule now), only when all four skills have a score (never 0 for a missing one), `multilevel_exam_service.final_result` adds `final_score` / `final_max` /
+`cefr_level` / `certificate` to every result summary (student result + history, admin, group view `final_score`); B1 / B2 / C1 → automatic certificate
+derived from the attempt (`be/services/mock_exam/multilevel_certificate.py`: no table / column, number `VIZU-MT-<year>-<10 hex of the attempt id>`, reasons
+NOT_GRADED / INCOMPLETE / OTHER_RULE / BELOW_B1; PDF `multilevel_certificate_pdf.py` reuses the VIZU-Multilevel B1–C1 themes, that module unchanged), listed by
+`services/certificate/registry.py` as `mt:<attempt id>` (source VORBEREITUNG, score = final / 75) → student "Sertifikatlar" + admin "Zertifikate"; below B1 =
+"B1 dan quyi", no certificate; result page `ml-certificate` block; tests `TestFinalScore` (all 76 final values), `test_multilevel_exam` flow, unit
+`multilevel-final.test.mjs`; AI grading `be/services/mock_exam/multilevel_ai.py` (Gemini JSON via
 `lesson_skills.ai_evaluation.call_gemini_json`, recordings transcribed by `speech.speech_to_text_service`, Aussprache / Flüssigkeit only when the model heard
 the audio; worker thread with its own advisory-lock connection, setting `MULTILEVEL_AI_ENABLED`, off in tests); section trail columns `auto_score`,
 `override_score`, `score_source`, `ai_status`, `ai_raw(_max)`, `ai_runs`; every AI run and every Super Admin override (old / new / reason / admin / time) is a row in

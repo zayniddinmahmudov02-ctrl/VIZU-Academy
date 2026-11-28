@@ -35,7 +35,7 @@ export type ZertifikatSource = "COURSE" | "VORBEREITUNG" | "VIZU_MULTILEVEL";
 export type ZertifikatStatus = "valid" | "revoked" | "issued" | "available";
 
 export interface ZertifikatItem {
-  id: string; // "c:<certificate id>" | "ml:<attempt id>"
+  id: string; // "c:<certificate id>" | "ml:<VIZU-Multilevel attempt id>" | "mt:<Multilevel Modelltest attempt id>"
   source: ZertifikatSource;
   type_label: string;
   level: string | null;
@@ -44,7 +44,11 @@ export interface ZertifikatItem {
   issued_at: string | null;
   status: ZertifikatStatus;
   score: number | null;
+  /** set when `score` is points out of this maximum (Modelltest: final average / 75); absent = a percentage */
+  score_max?: number | null;
   course: { id: string; title: string; level: string } | null;
+  /** Modelltest certificates: the exam's title */
+  exam_title?: string | null;
   user?: { id: string; name: string; email: string; username: string } | null;
   pdf_available: boolean;
   attempt_id: string | null;

@@ -53,6 +53,8 @@ class TestBands(unittest.TestCase):
         self.assertEqual(overall_level([70, 60, 55, 40], base | {"overall_rule": "LOWEST"}), "B1")
         self.assertEqual(overall_level([70, 60, 55, 30], base | {"overall_rule": "LOWEST"}), "NICHT_BESTANDEN")
         self.assertEqual(overall_level([50, 50, 50, 50], base | {"overall_rule": "AVERAGE"}), "B1")
+        self.assertEqual(overall_level([51, 50, 50, 51], base | {"overall_rule": "AVERAGE"}), "B2")  # 50.5 → 51 (owner: half up)
+        self.assertEqual(overall_level([70, 60, 55, 40], base), "B2")  # no rule stored → the owner's average rule (2026-11-28 #3)
 
 
 class TestRoutesAuth(unittest.TestCase):
@@ -236,6 +238,32 @@ class TestExamFlow(unittest.TestCase):
 
         return [db.get(User, i) for i in self.user_ids]
 
+    def _check_certificate(self, db, owner, other, attempt_id, number):
+        """The B1+ certificate: PDF for its owner and for staff, 404 for another student; listed in the owner's certificates (score / 75)."""
+        from app.models.mock_test_attempt import MockTestAttempt
+        from app.services.certificate import registry
+        from app.services.certificate.pdf_access import certificate_pdf
+        from app.services.mock_exam import multilevel_certificate, multilevel_certificate_pdf
+
+        for viewer in (owner, None):
+            response = certificate_pdf(db, f"mt:{attempt_id}", owner=viewer)
+            self.assertEqual(response.media_type, "application/pdf")
+            self.assertTrue(response.body.startswith(b"%PDF"))
+            self.assertIn(number, response.headers["content-disposition"])
+            self.assertEqual(response.headers["cache-control"], "private, no-store")
+        with self.assertRaises(HTTPException) as c:
+            certificate_pdf(db, f"mt:{attempt_id}", owner=other)  # someone else's certificate looks like a missing one
+        self.assertEqual(c.exception.status_code, 404)
+        data = multilevel_certificate.build(db, db.get(MockTestAttempt, attempt_id), owner)
+        self.assertEqual((data.student_name, data.level, data.final_score, data.certificate_number), (owner.username, "B2", 59, number))
+        self.assertEqual(data.skills, (("Hören", 51), ("Lesen", 58), ("Schreiben", 66), ("Sprechen", 60)))  # Listening, Reading, Writing, Speaking
+        self.assertTrue(multilevel_certificate_pdf.render_certificate_pdf(data).startswith(b"%PDF"))
+        item = next(i for i in registry.for_student(db, owner)["items"] if i["id"] == f"mt:{attempt_id}")
+        self.assertEqual((item["source"], item["level"], item["score"], item["score_max"], item["certificate_number"], item["status"]),
+                         ("VORBEREITUNG", "B2", 59, 75, number, "issued"))
+        self.assertEqual(registry.for_student(db, other)["items"], [])
+        self.assertIn(f"mt:{attempt_id}", [i["id"] for i in registry.admin_list(db, user_id=owner.id, source="VORBEREITUNG")["items"]])
+
     def test_full_flow(self):
         from starlette.datastructures import Headers, UploadFile
 
@@ -325,6 +353,9 @@ class TestExamFlow(unittest.TestCase):
             res = svc.results(db, a, att.id)
             self.assertEqual(res["status"], "SUBMITTED")
             self.assertEqual(res["result_level"], "PENDING")
+            # Schreiben / Sprechen not graded yet: no final score (never counted as 0), no certificate
+            self.assertEqual((res["final_score"], res["cefr_level"], res["certificate"]["available"], res["certificate"]["reason"]),
+                             (None, None, False, "NOT_GRADED"))
             by = {s["type"]: s for s in res["sections"]}
             self.assertTrue(by["SCHREIBEN"]["awaiting_grading"] and by["SPRECHEN"]["awaiting_grading"])
             self.assertEqual((by["SCHREIBEN"]["ai_status"], by["SPRECHEN"]["ai_status"]), ("PENDING", "PENDING"))  # queued for the AI
@@ -346,16 +377,47 @@ class TestExamFlow(unittest.TestCase):
             svc.override_section(db, sadmin, att.id, "SPRECHEN", 60, "Handbewertung")
             res = svc.results(db, a, att.id)
             self.assertEqual((res["status"], res["total_score"], res["max_score"]), ("GRADED", 58 + 51 + 66 + 60, 300))
-            self.assertEqual(res["result_level"], "UNGEKLAERT")  # no overall rule confirmed yet
+            # the owner's rule is the default now (2026-11-28 #3): Final Score = (58 + 51 + 66 + 60) / 4 = 58.75 → 59 → B2
+            self.assertEqual((res["result_level"], res["final_score"], res["final_max"], res["cefr_level"]), ("B2", 59, 75, "B2"))
+            cert = res["certificate"]
+            self.assertEqual((cert["available"], cert["level"], cert["item_id"]), (True, "B2", f"mt:{att.id}"))
+            self.assertRegex(cert["number"], r"^VIZU-MT-20\d\d-[0-9A-F]{10}$")
+            self.assertEqual(svc.history(db, a)[0]["certificate"]["number"], cert["number"])  # the same number everywhere
             hist = {s["type"]: s["history"] for s in svc.admin_attempt_detail(db, att.id)["sections"]}
             self.assertEqual((hist["SCHREIBEN"][0]["old_score"], hist["SCHREIBEN"][0]["new_score"], hist["SCHREIBEN"][0]["reason"]),
                              (None, 66, "Handbewertung"))
+            self._check_certificate(db, a, b, att.id, cert["number"])
 
+            # another rule (UNCONFIRMED) → no confirmed level, no certificate; back to the average → B2 again
+            self.assertEqual(svc.update_settings(db, sadmin, overall_rule="UNCONFIRMED")["results_changed"], 1)
+            res = svc.results(db, a, att.id)
+            self.assertEqual((res["result_level"], res["certificate"]["reason"]), ("UNGEKLAERT", "OTHER_RULE"))
             out = svc.update_settings(db, sadmin, overall_rule="AVERAGE")
             self.assertEqual(out["results_changed"], 1)
             res = svc.results(db, a, att.id)
             self.assertEqual(res["result_level"], "B2")  # avg 58.75 → 59
             self.assertEqual({s["type"]: s["level"] for s in res["sections"]}["LESEN"], "B2")
+            self.assertTrue(res["certificate"]["available"])
+
+            # below B1: (20 + 30 + 40 + 60) / 4 = 37.5 → 38 = B1 (half up); Sprechen 59 → 37.25 → 37 = below B1 → no certificate
+            for section, score in (("LESEN", 20), ("HOEREN", 30), ("SCHREIBEN", 40)):
+                svc.override_section(db, sadmin, att.id, section, score, "Grenzfall")
+            res = svc.results(db, a, att.id)
+            self.assertEqual((res["final_score"], res["cefr_level"], res["certificate"]["level"]), (38, "B1", "B1"))
+            svc.override_section(db, sadmin, att.id, "SPRECHEN", 59, "Grenzfall")
+            res = svc.results(db, a, att.id)
+            self.assertEqual((res["final_score"], res["cefr_level"], res["certificate"]["available"], res["certificate"]["reason"]),
+                             (37, "NICHT_BESTANDEN", False, "BELOW_B1"))
+            from app.services.certificate import registry
+            from app.services.certificate.pdf_access import certificate_pdf
+
+            self.assertNotIn(f"mt:{att.id}", [i["id"] for i in registry.for_student(db, a)["items"]])
+            with self.assertRaises(HTTPException) as c:
+                certificate_pdf(db, f"mt:{att.id}", owner=a)
+            self.assertEqual((c.exception.status_code, c.exception.detail), (404, "NO_CERTIFICATE_BELOW_B1"))
+            for section, score in (("LESEN", 58), ("HOEREN", 51), ("SCHREIBEN", 66), ("SPRECHEN", 60)):
+                svc.override_section(db, sadmin, att.id, section, score, "zurück")
+            self.assertEqual(svc.results(db, a, att.id)["final_score"], 59)
 
             again = svc.start_attempt(db, a, self.test_id)  # retake
             self.assertNotEqual(again.id, att.id)

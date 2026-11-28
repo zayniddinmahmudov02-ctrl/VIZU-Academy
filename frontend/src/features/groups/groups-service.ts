@@ -221,6 +221,9 @@ export interface MlAttempt {
   duration_seconds: number | null;
   total_score: number | null;
   max_score: number | null;
+  /** Final Score = the four skills / 4 (half up, 0–75) — from the server, null until all four have a score */
+  final_score?: number | null;
+  final_max?: number;
   result_level: string | null;
   estimated_level: string | null;
   sections: Record<MlSection, {

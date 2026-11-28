@@ -17,7 +17,11 @@ Scoring (owner, 2026-11-28 — tables in multilevel_scoring.py): every section 0
 * The Super Admin may override any of the four section scores (reason required; old / new / reason / admin / time kept in ai_evaluations,
   kind ML_SECTION). An override wins and survives an AI re-run; it can be cleared again.
 * Section level: admin-configurable bands (default below B1 0–37, B1 38–50, B2 51–64, C1 65–75). Overall level: admin setting `overall_rule` —
-  UNCONFIRMED (default, result UNGEKLAERT), AVERAGE or LOWEST; teachers also see the estimated level (average in the bands).
+  AVERAGE (default since 2026-11-28 #3 = the owner's official rule, production had it already), UNCONFIRMED (UNGEKLAERT) or LOWEST; teachers
+  also see the estimated level (average in the bands).
+* Final result (owner 2026-11-28 #3, final_result): Final Score = (Listening + Reading + Writing + Speaking) / 4 → 0–75, half up
+  (multilevel_scoring.final_score), CEFR level C1 65–75 / B2 51–64 / B1 38–50 / below B1 0–37, only when all four skills have a score (never
+  0 for a missing one); B1 / B2 / C1 → an automatic certificate (multilevel_certificate, derived from the attempt), below B1 → none.
 Settings live in app_settings["multilevel_scoring"]; changing them recomputes the stored results (audit log). `score_50` is no longer used
 (the bands decide 50)."""
 
@@ -60,6 +64,7 @@ from app.models.speaking_task import SpeakingTask
 from app.models.teil import Teil
 from app.models.user import User
 from app.models.writing_task import WritingTask
+from app.services.mock_exam import multilevel_certificate
 from app.services.mock_exam import multilevel_scoring as scoring
 from app.services.mock_exam.multilevel_service import LEVEL_TITLE
 from app.services.vizu_pay.access import can_access_model_test
@@ -80,7 +85,7 @@ NICHT_BESTANDEN, UNGEKLAERT, PENDING = "NICHT_BESTANDEN", "UNGEKLAERT", "PENDING
 SCORE_50_CHOICES = (UNGEKLAERT, "B1", "B2")
 OVERALL_RULES = ("UNCONFIRMED", "AVERAGE", "LOWEST")
 SETTINGS_KEY = "multilevel_scoring"
-DEFAULT_SETTINGS = {"score_50": UNGEKLAERT, "overall_rule": "UNCONFIRMED", "bands": dict(scoring.DEFAULT_BANDS),
+DEFAULT_SETTINGS = {"score_50": UNGEKLAERT, "overall_rule": "AVERAGE", "bands": dict(scoring.DEFAULT_BANDS),
                     "lesen_table": scoring.default_lesen_table(), "schreiben_table": [list(r) for r in scoring.DEFAULT_SCHREIBEN_TABLE],
                     "sprechen_table": list(scoring.DEFAULT_SPRECHEN_TABLE)}
 ML_SECTION_KIND = "ML_SECTION"  # ai_evaluations.kind of a Multilevel attempt section (AI runs + Super Admin overrides)
@@ -116,7 +121,7 @@ def get_settings(db: Session) -> dict:
     if value["score_50"] not in SCORE_50_CHOICES:
         value["score_50"] = UNGEKLAERT
     if value["overall_rule"] not in OVERALL_RULES:
-        value["overall_rule"] = "UNCONFIRMED"
+        value["overall_rule"] = DEFAULT_SETTINGS["overall_rule"]
     for key, check in (("bands", scoring.validate_bands), ("lesen_table", scoring.validate_lesen_table),
                        ("schreiben_table", scoring.validate_schreiben_table), ("sprechen_table", scoring.validate_sprechen_table)):
         try:
@@ -147,10 +152,9 @@ def overall_level(scores: list[int | None], settings: dict, expected: int = len(
     rule (UNCONFIRMED → UNGEKLAERT)."""
     if not scores or len(scores) != expected or any(s is None for s in scores):
         return PENDING
-    rule = settings.get("overall_rule", "UNCONFIRMED")
-    if rule == "AVERAGE":
-        total = sum(scores)
-        return section_level((total * 2 + len(scores)) // (2 * len(scores)), settings)
+    rule = settings.get("overall_rule", DEFAULT_SETTINGS["overall_rule"])
+    if rule == "AVERAGE":  # the owner's rule: the average (half up) in the bands — the same number as final_result's final score
+        return section_level(scoring.average_score(scores), settings)
     if rule == "LOWEST":
         return min((section_level(s, settings) for s in scores), key=lambda lv: RANK[lv])
     return UNGEKLAERT
@@ -161,7 +165,7 @@ def estimated_level(scores: list[int | None], settings: dict) -> str | None:
     rule), also while the official overall rule is UNCONFIRMED. None until every counted section has a score."""
     if not scores or any(s is None for s in scores):
         return None
-    return section_level((sum(scores) * 2 + len(scores)) // (2 * len(scores)), settings)
+    return section_level(scoring.average_score(scores), settings)
 
 
 # ============================================================
@@ -745,13 +749,25 @@ def submit_section(db: Session, user: User, attempt_id: UUID, section_type: str)
     return {"section_type": section_type, "status": s.status, "attempt_status": attempt.status}
 
 
+def final_result(attempt: MockTestAttempt, secs: dict[str, MockAttemptSection]) -> dict:
+    """Final Score = (Listening + Reading + Writing + Speaking) / 4 (owner 2026-11-28 #3; multilevel_scoring.final_score, half up), its CEFR
+    level and the certificate state — computed here only, the frontend shows it. Only a GRADED attempt whose four skills ALL have a score has a
+    final score: a skill without one (not graded yet, or a Lesen / Hören without any answer key) is never counted as 0. The CEFR level is the
+    stored overall level (the AVERAGE rule = the same average in the same bands)."""
+    scores = [secs[t].score if t in secs and not _unscorable(secs[t]) else None for t in SECTIONS]
+    final = scoring.final_score(scores) if attempt.status == STATUS_GRADED else None
+    level = attempt.result_level if final is not None else None
+    return {"final_score": final, "final_max": SECTION_MAX, "cefr_level": level,
+            "certificate": multilevel_certificate.view(attempt, final, level)}
+
+
 def _summary(db: Session, attempt: MockTestAttempt) -> dict:
     secs = _sections(db, attempt)
     return {"attempt_id": attempt.id, "status": attempt.status, "started_at": attempt.started_at, "submitted_at": attempt.submitted_at,
             # 300, or less when a section could not be scored (no answer key)
             "total_score": attempt.total_score, "max_score": attempt.max_score or TOTAL_MAX, "result_level": attempt.result_level,
             "sections": {t: ({"score": secs[t].score, "level": secs[t].level, "status": secs[t].status, "no_key": _unscorable(secs[t])}
-                             if t in secs else None) for t in SECTIONS}}
+                             if t in secs else None) for t in SECTIONS}} | final_result(attempt, secs)
 
 
 def results(db: Session, user: User, attempt_id: UUID) -> dict:

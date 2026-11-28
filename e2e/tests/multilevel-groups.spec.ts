@@ -36,6 +36,7 @@ test.describe("Multilevel groups", () => {
     const mine = page.getByTestId("ml-mine");
     await expect(mine.getByTestId("ml-attempt")).toHaveCount(2);
     await expect(mine.getByTestId("ml-attempt-total").first()).toHaveText("268 / 300");
+    await expect(mine.getByTestId("ml-attempt-final").first()).toHaveText("Ø 67 / 75"); // final score = 268 / 4, from the server
     await expect(mine.getByTestId("ml-go-tests")).toHaveAttribute("href", "/vorbereitung/multilevel");
     expect(await noHorizontalScroll(page)).toBeLessThanOrEqual(1);
     await page.screenshot({ path: `test-results/ml-group-student-${info.project.name}.png`, fullPage: true });
@@ -60,6 +61,7 @@ test.describe("Multilevel groups", () => {
     await expect(table.getByTestId("ml-student-row")).toHaveCount(2);
     const s1 = table.getByTestId("ml-student-row").filter({ hasText: "Aziz" });
     await expect(s1.getByTestId("ml-total")).toHaveText("268 / 300");
+    await expect(s1.getByTestId("ml-final")).toHaveText("67 / 75");
     await expect(s1.getByTestId("ml-tests-taken")).toHaveText(/^1 \/ \d+$/);
     await expect(s1.getByTestId("ml-attempts")).toHaveText("2");
     await expect(s1.getByTestId("ml-level")).toContainText("C1");
@@ -71,6 +73,7 @@ test.describe("Multilevel groups", () => {
     const detail = page.getByTestId("ml-student-detail");
     await expect(detail.getByTestId("ml-attempt")).toHaveCount(2);
     await expect(detail.getByTestId("ml-attempt-total")).toHaveText(["268 / 300", "180 / 300"]);
+    await expect(detail.getByTestId("ml-attempt-final").first()).toHaveText("Ø 67 / 75");
     await expect(detail.getByTestId("ml-sec-SCHREIBEN").first()).toContainText("65");
     await expect(detail.locator("input, textarea, select")).toHaveCount(0); // read only: nothing to edit
     expect(await noHorizontalScroll(page)).toBeLessThanOrEqual(1);

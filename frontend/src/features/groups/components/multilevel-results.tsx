@@ -75,7 +75,8 @@ function AttemptCard({ t, a, n, loadRecording }: { t: T; a: MlAttempt; n: number
           <span className="rounded-full bg-warning/15 px-2 py-0.5 text-xs font-bold text-warning">{t("groups.ml_inProgress")}</span>
         ) : (
           <span className="flex items-center gap-2 text-sm">
-            <span className="font-bold text-text-primary" data-testid="ml-attempt-total">{a.total_score ?? "—"} / {a.max_score ?? 300}</span>
+            <span className="font-bold text-text-primary" title={t("multilevelExam.finalScore")} data-testid="ml-attempt-final">Ø {a.final_score ?? "—"} / {a.final_max ?? 75}</span>
+            <span className="text-xs text-text-muted" data-testid="ml-attempt-total">{a.total_score ?? "—"} / {a.max_score ?? 300}</span>
             <LevelChip t={t} level={a.result_level} />
             {a.estimated_level && a.estimated_level !== a.result_level && <LevelChip t={t} level={a.estimated_level} estimated />}
           </span>
@@ -193,7 +194,7 @@ export function TeacherMultilevelTab({ groupId }: { groupId: string }) {
             <thead className="text-[11px] uppercase tracking-wide text-text-muted">
               <tr className="border-b border-surface-border">
                 {[t("groups.col_student"), t("groups.ml_col_tests"), t("groups.ml_col_attempts"), t("groups.ml_col_last"),
-                  ...ML_SECTIONS.map((k) => t(SECTION_LABEL_KEY[k])), t("groups.ml_col_total"), t("groups.ml_col_level"), ""].map((h, i) => <th key={i} className="px-3 py-2.5">{h}</th>)}
+                  ...ML_SECTIONS.map((k) => t(SECTION_LABEL_KEY[k])), t("multilevelExam.finalScore"), t("groups.ml_col_total"), t("groups.ml_col_level"), ""].map((h, i) => <th key={i} className="px-3 py-2.5">{h}</th>)}
               </tr>
             </thead>
             <tbody>
@@ -205,7 +206,8 @@ export function TeacherMultilevelTab({ groupId }: { groupId: string }) {
                   <td className="px-3 py-2.5 text-text-secondary" data-testid="ml-attempts">{r.attempts}{r.in_progress ? <span className="text-xs text-warning"> ({t("groups.ml_inProgress")})</span> : null}</td>
                   <td className="px-3 py-2.5 text-xs text-text-secondary">{r.last_attempt_at ? fmtDate(r.last_attempt_at, true) : t("groups.ml_noAttempts")}</td>
                   {ML_SECTIONS.map((k) => <td key={k} className="px-3 py-2.5"><SectionScore t={t} s={r.latest?.sections[k] ?? null} /></td>)}
-                  <td className="px-3 py-2.5 font-bold text-text-primary" data-testid="ml-total">{r.latest ? `${r.latest.total_score ?? "—"} / ${r.latest.max_score ?? d.total_max}` : "—"}</td>
+                  <td className="px-3 py-2.5 font-bold text-text-primary" data-testid="ml-final">{r.latest ? `${r.latest.final_score ?? "—"} / ${r.latest.final_max ?? 75}` : "—"}</td>
+                  <td className="px-3 py-2.5 text-text-secondary" data-testid="ml-total">{r.latest ? `${r.latest.total_score ?? "—"} / ${r.latest.max_score ?? d.total_max}` : "—"}</td>
                   <td className="px-3 py-2.5" data-testid="ml-level"><LevelChip t={t} level={r.latest?.estimated_level ?? r.latest?.result_level} estimated={!!r.latest?.estimated_level} /></td>
                   <td className="px-3 py-2.5 text-right"><button type="button" aria-label={t("groups.ml_details")} title={t("groups.ml_details")}
                     className="rounded-lg p-1.5 text-text-muted hover:text-accent-blue" data-testid="ml-open-student"><ChevronRight size={16} /></button></td>

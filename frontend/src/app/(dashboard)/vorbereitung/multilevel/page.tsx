@@ -143,7 +143,9 @@ export default function MultilevelPage() {
                   <span className={`rounded-full px-2 py-0.5 text-xs font-bold ${levelTone(exam.last_result.result_level)}`}>
                     {levelLabel(t, exam.last_result.result_level)}
                   </span>{" "}
-                  {exam.last_result.total_score !== null && `${exam.last_result.total_score} / ${exam.last_result.max_score ?? 300}`}
+                  {exam.last_result.final_score !== null && exam.last_result.final_score !== undefined
+                    ? `${exam.last_result.final_score} / ${exam.last_result.final_max ?? 75}`
+                    : exam.last_result.total_score !== null && `${exam.last_result.total_score} / ${exam.last_result.max_score ?? 300}`}
                 </p>
               )}
               {exam.is_locked ? (
@@ -181,6 +183,9 @@ export default function MultilevelPage() {
                   </p>
                 </div>
                 <div className="flex items-center gap-2">
+                  {h.status !== "IN_PROGRESS" && h.final_score !== null && h.final_score !== undefined && (
+                    <span className="text-sm font-bold text-text-primary">{h.final_score} / {h.final_max ?? 75}</span>
+                  )}
                   {h.status !== "IN_PROGRESS" && (
                     <span className={`rounded-full px-2 py-0.5 text-xs font-bold ${levelTone(h.result_level)}`}>{levelLabel(t, h.result_level)}</span>
                   )}

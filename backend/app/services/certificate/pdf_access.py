@@ -1,4 +1,4 @@
-"""PDF of one registry item ("c:<certificate id>" or "ml:<attempt id>").
+"""PDF of one registry item ("c:<certificate id>", "ml:<VIZU-Multilevel attempt id>" or "mt:<Multilevel Modelltest attempt id>").
 `owner` set = student access (only their own); None = admin access."""
 
 from uuid import UUID
@@ -45,4 +45,16 @@ def certificate_pdf(db: Session, item_id: str, owner: User | None) -> Response:
         except certificate_service.CertificateUnavailable as exc:
             raise HTTPException(status_code=404, detail=f"NO_CERTIFICATE_{exc.reason}") from None
         return ml_pdf.certificate_pdf_response(data)
+    if kind == "mt":
+        from app.models.mock_test_attempt import MockTestAttempt
+        from app.services.mock_exam import multilevel_certificate, multilevel_certificate_pdf
+
+        attempt = db.get(MockTestAttempt, uid)
+        if attempt is None or (owner is not None and str(attempt.user_id) != str(owner.id)):
+            raise HTTPException(status_code=404, detail="Certificate not found")
+        try:
+            data = multilevel_certificate.build(db, attempt, owner)  # B1 / B2 / C1 only, from the stored result
+        except multilevel_certificate.CertificateUnavailable as exc:
+            raise HTTPException(status_code=404, detail=f"NO_CERTIFICATE_{exc.reason}") from None
+        return multilevel_certificate_pdf.certificate_pdf_response(data)
     raise HTTPException(status_code=404, detail="Certificate not found")

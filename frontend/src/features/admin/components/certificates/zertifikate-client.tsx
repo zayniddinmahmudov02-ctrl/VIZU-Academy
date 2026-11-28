@@ -9,6 +9,7 @@ import { AlertTriangle, Award, ChevronLeft, ChevronRight, Download, Eye, Loader2
 import { AdminButton, AdminInput, AdminSelect } from "@/components/admin/admin-ui";
 import { apiErrorMessage } from "@/features/admin/services/lesson-skills-admin-service";
 import { fetchZertifikatPdf, listZertifikate, type ZertifikatFilters, type ZertifikatItem } from "@/features/admin/services/certificates-service";
+import { certificateScoreText } from "@/features/certificates/services/my-certificates-service";
 import { openBlob } from "@/lib/save-blob";
 
 const card = "rounded-2xl bg-[var(--admin-card)] p-4 ring-1 ring-[var(--admin-border)]";
@@ -137,10 +138,10 @@ export default function ZertifikateClient({ userId }: { userId?: string }) {
                   </td>
                   <td className="px-3 py-2.5 text-[var(--admin-text-secondary)]">{c.type_label}{c.attempt_number ? ` · Versuch ${c.attempt_number}` : ""}</td>
                   <td className="px-3 py-2.5 font-semibold text-[var(--admin-text-primary)]">{levelText(c.level)}</td>
-                  <td className="px-3 py-2.5 text-[var(--admin-text-secondary)]">{c.course?.title ?? "—"}</td>
+                  <td className="px-3 py-2.5 text-[var(--admin-text-secondary)]">{c.course?.title ?? c.exam_title ?? "—"}</td>
                   <td className="px-3 py-2.5 font-mono text-xs text-[var(--admin-text-secondary)]">{c.certificate_number ?? "—"}</td>
                   <td className="px-3 py-2.5 text-[var(--admin-text-secondary)]">{date(c.issued_at)}</td>
-                  <td className="px-3 py-2.5 text-[var(--admin-text-secondary)]">{c.score !== null ? `${c.score}%` : "—"}</td>
+                  <td className="px-3 py-2.5 text-[var(--admin-text-secondary)]">{certificateScoreText(c)}</td>
                   <td className="px-3 py-2.5"><span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${STATUS[c.status].cls}`}>{STATUS[c.status].label}</span></td>
                   <td className="px-3 py-2.5">
                     <span className="flex gap-1.5">
@@ -183,8 +184,8 @@ export default function ZertifikateClient({ userId }: { userId?: string }) {
             </div>
             <dl className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
               {[["Nummer", open.certificate_number ?? "wird beim ersten Öffnen vergeben"], ["Ausgestellt", date(open.issued_at)],
-                ["Ergebnis", open.score !== null ? `${open.score}%` : "—"], ["Status", STATUS[open.status].label],
-                ["Kurs", open.course?.title ?? "—"], ["Quelle", SOURCES[open.source] ?? open.source]].map(([k, v]) => (
+                ["Ergebnis", certificateScoreText(open)], ["Status", STATUS[open.status].label],
+                ["Kurs", open.course?.title ?? open.exam_title ?? "—"], ["Quelle", SOURCES[open.source] ?? open.source]].map(([k, v]) => (
                 <div key={k}><dt className="text-xs text-[var(--admin-text-muted)]">{k}</dt><dd className="text-[var(--admin-text-primary)]">{v}</dd></div>
               ))}
             </dl>

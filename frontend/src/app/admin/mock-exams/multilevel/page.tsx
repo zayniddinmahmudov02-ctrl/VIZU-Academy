@@ -9,6 +9,8 @@ import { AdminButton, AdminCard, AdminPageHeader, AdminSelect } from "@/componen
 import MultilevelAnswerKeys from "@/features/admin/components/mock-exam/multilevel-answer-keys";
 import { ScoringSettingsCard, SectionScoring } from "@/features/admin/components/mock-exam/multilevel-scoring-admin";
 import { useCrudList } from "@/features/admin/hooks/use-crud";
+import { fetchZertifikatPdf } from "@/features/admin/services/certificates-service";
+import { apiErrorMessage } from "@/features/admin/services/lesson-skills-admin-service";
 import { mockExamLevelsApi, mockExamModelTestsApi, mockExamProvidersApi } from "@/features/admin/services/mock-exam-service";
 import {
   getAdminAttempt,
@@ -16,10 +18,15 @@ import {
   getStaffRecording,
   getStatistics,
 } from "@/features/vorbereitung/services/multilevel-exam-service";
-import type { ExamSection } from "@/features/vorbereitung/types/multilevel-exam.types";
+import type { AdminAttemptDetail, ExamSection } from "@/features/vorbereitung/types/multilevel-exam.types";
+import { openBlob } from "@/lib/save-blob";
 
 const SECTION_DE: Record<ExamSection, string> = { LESEN: "Lesen", HOEREN: "Hören", SCHREIBEN: "Schreiben", SPRECHEN: "Sprechen" };
-const LEVEL_DE: Record<string, string> = { NICHT_BESTANDEN: "Nicht bestanden", UNGEKLAERT: "Ungeklärt", PENDING: "Bewertung ausstehend" };
+const LEVEL_DE: Record<string, string> = { NICHT_BESTANDEN: "Unter B1", UNGEKLAERT: "Ungeklärt", PENDING: "Bewertung ausstehend" };
+const CERT_REASON_DE: Record<string, string> = {
+  NOT_GRADED: "noch nicht alle vier bewertet", INCOMPLETE: "nicht alle vier Fertigkeiten bewertbar", OTHER_RULE: "Gesamtregel ist nicht der Durchschnitt",
+  BELOW_B1: "unter B1 — kein Zertifikat",
+};
 const level = (v: string | null | undefined) => (v ? LEVEL_DE[v] ?? v : "—");
 
 // Admin → Vorbereitung → National Zertifikat → Multilevel B1–C1: Modelltests, statistics, scoring settings (tables, bands, overall rule —
@@ -133,7 +140,7 @@ function AttemptsCard({ onSelect, selected }: { onSelect: (id: string) => void; 
         <div className="overflow-x-auto">
           <table className="w-full min-w-[720px] text-left text-sm text-[var(--admin-text-primary)]">
             <thead className="text-xs text-[var(--admin-text-muted)]">
-              <tr><th className="py-2">Schüler</th><th>Test</th><th>Datum</th>{Object.values(SECTION_DE).map((s) => <th key={s}>{s}</th>)}<th>Gesamt</th><th>Niveau</th></tr>
+              <tr><th className="py-2">Schüler</th><th>Test</th><th>Datum</th>{Object.values(SECTION_DE).map((s) => <th key={s}>{s}</th>)}<th>Ø / 75</th><th>Summe</th><th>Niveau</th></tr>
             </thead>
             <tbody>
               {rows.map((r) => (
@@ -143,8 +150,9 @@ function AttemptsCard({ onSelect, selected }: { onSelect: (id: string) => void; 
                   <td>{r.title}</td>
                   <td>{new Date(r.started_at).toLocaleDateString("de-DE")}</td>
                   {(Object.keys(SECTION_DE) as ExamSection[]).map((k) => <td key={k}>{r.sections[k]?.no_key ? "ohne Lösung" : r.sections[k]?.score ?? "—"}</td>)}
+                  <td className="font-semibold" data-testid="admin-final-score">{r.final_score ?? "—"}</td>
                   <td>{r.total_score ?? "—"} / {r.max_score ?? 300}</td>
-                  <td>{r.status === "IN_PROGRESS" ? "läuft" : level(r.result_level)}</td>
+                  <td>{r.status === "IN_PROGRESS" ? "läuft" : level(r.result_level)}{r.certificate?.available ? " · Zertifikat" : ""}</td>
                 </tr>
               ))}
             </tbody>
@@ -155,6 +163,39 @@ function AttemptsCard({ onSelect, selected }: { onSelect: (id: string) => void; 
   );
 }
 
+/** The attempt's automatic certificate (B1 / B2 / C1): number + PDF through the Zertifikate endpoint, or why there is none. */
+function CertificateLine({ attemptId, cert }: { attemptId: string; cert: AdminAttemptDetail["certificate"] | undefined }) {
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  if (!cert) return null;
+  async function open() {
+    if (!cert?.item_id) return;
+    setBusy(true);
+    setError(null);
+    try {
+      openBlob(await fetchZertifikatPdf(cert.item_id));
+    } catch (e) {
+      setError(apiErrorMessage(e, "Zertifikat konnte nicht geladen werden."));
+    } finally {
+      setBusy(false);
+    }
+  }
+  return (
+    <p className="mb-4 mt-1 flex flex-wrap items-center gap-2 text-xs text-[var(--admin-text-muted)]" data-testid={`admin-certificate-${attemptId}`}>
+      Zertifikat:{" "}
+      {cert.available ? (
+        <>
+          <span className="font-mono text-[var(--admin-text-primary)]">{cert.number}</span> · Niveau {cert.level}
+          <AdminButton size="sm" variant="secondary" onClick={open} disabled={busy} data-testid="admin-certificate-pdf">PDF</AdminButton>
+        </>
+      ) : (
+        <span>{CERT_REASON_DE[cert.reason ?? ""] ?? "—"}</span>
+      )}
+      {error && <span className="text-red-500">{error}</span>}
+    </p>
+  );
+}
+
 function AttemptDetailCard({ attemptId }: { attemptId: string }) {
   const queryClient = useQueryClient();
   const { data: d } = useQuery({ queryKey: ["multilevel-admin-attempt", attemptId], queryFn: () => getAdminAttempt(attemptId) });
@@ -162,9 +203,11 @@ function AttemptDetailCard({ attemptId }: { attemptId: string }) {
   return (
     <AdminCard>
       <h2 className="text-sm font-semibold text-[var(--admin-text-primary)]">{d.username ?? d.email} · {d.title}</h2>
-      <p className="mb-4 text-xs text-[var(--admin-text-muted)]">
-        {new Date(d.started_at).toLocaleString("de-DE")} · Status {d.status} · Gesamt {d.total_score ?? "—"} / {d.max_score ?? 300} · Niveau {level(d.result_level)}
+      <p className="text-xs text-[var(--admin-text-muted)]">
+        {new Date(d.started_at).toLocaleString("de-DE")} · Status {d.status} · Gesamtergebnis (Ø der vier) {d.final_score ?? "—"} / {d.final_max ?? 75}
+        {" "}· Summe {d.total_score ?? "—"} / {d.max_score ?? 300} · Niveau {level(d.result_level)}
       </p>
+      <CertificateLine attemptId={attemptId} cert={d.certificate} />
       <div className="grid gap-4 lg:grid-cols-2">
         {d.sections.map((s) => (
           <div key={s.type} className="rounded-lg p-3 ring-1 ring-[var(--admin-border)]">
