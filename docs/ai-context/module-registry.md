@@ -447,7 +447,19 @@ shared audio of Modelltest 1, publishes 1–6, audit `multilevel_open_publish`);
 exam mode + 0–75 scoring + B1/B2/C1 result: `be/services/mock_exam/multilevel_exam_service.py`, student
 `fe/app/(dashboard)/vorbereitung/multilevel/{pruefung,ergebnis}`, admin `fe/app/admin/mock-exams/multilevel`, tests
 `test_multilevel_exam*`, E2E `multilevel-exam.spec.ts`; the student result page reads the result and history APIs, displays per-Teil AI
-explanations / criteria / feedback and links finished attempts, polling while AI grading is pending; **Multilevel Audio** (admin `/admin/mock-exams/multilevel-audio`,
+explanations / criteria / feedback (shared component `fe/features/vorbereitung/components/multilevel/ai-evaluation-details.tsx`) and links finished
+attempts, polling while AI grading is pending; **Multilevel scoring (2026-11-28, owner; migration `c7f4a1e9d3b2`)**: tables in
+`be/services/mock_exam/multilevel_scoring.py` (Lesen / Hören band table 0–35 → 0–75, Hören 30 → × 35 / 30; official Schreiben 36 → 75 rows with the
+unreadable 0–5.5 and 16.6–22.0 left open → NEEDS_ADMIN; Sprechen six criteria × 0–5 per Teil, linear; bands B1 38 / B2 51 / C1 65 — all admin-configurable in
+app_settings["multilevel_scoring"], saving recomputes stored results); AI grading `be/services/mock_exam/multilevel_ai.py` (Gemini JSON via
+`lesson_skills.ai_evaluation.call_gemini_json`, recordings transcribed by `speech.speech_to_text_service`, Aussprache / Flüssigkeit only when the model heard
+the audio; worker thread with its own advisory-lock connection, setting `MULTILEVEL_AI_ENABLED`, off in tests); section trail columns `auto_score`,
+`override_score`, `score_source`, `ai_status`, `ai_raw(_max)`, `ai_runs`; every AI run and every Super Admin override (old / new / reason / admin / time) is a row in
+`ai_evaluations` kind `ML_SECTION`; override of any section + clear + AI re-run = `require_super_admin`, staff result reads = `require_content_editor`
+(teachers see only their groups); admin UI `fe/features/admin/components/mock-exam/multilevel-scoring-admin.tsx`; old rows → script
+`app/scripts/multilevel_rescore.py` (plan / apply; a section a teacher scored per task waits for the Super Admin, never the AI); tests
+`test_multilevel_scoring`, `test_multilevel_ai_scoring`, `test_multilevel_scoring_migration`, unit `multilevel-scoring.test.mjs`, E2E
+`multilevel-ai-results.spec.ts` (seeds `mlg_e2e_seed.py` + `mla_e2e_seed.py`); **Multilevel Audio** (admin `/admin/mock-exams/multilevel-audio`,
 one slot per Hören Teil of every Multilevel Modelltest; upload / trim / replace / delete play in that exam task at once;
 exam paper gets a signed `/multilevel-exam/audio/{id}?token=` URL; **Modelltest 1 plays ONE shared audio** for its whole Hören section — 2026-11-16, migration
 `e6d2b9a4c8f3` `kompetenzen.audio_file_id`, `multilevel_service.SHARED_AUDIO_NUMBERS = {1}`, admin `…/multilevel-audio/shared/{model_test_id}`, per-Teil slots of that test → 409

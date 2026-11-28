@@ -648,6 +648,20 @@ def _has_work(db: Session, attempt: MockTestAttempt, s: MockAttemptSection) -> b
                           .where(MockSpeakingSubmission.attempt_id == attempt.id, SpeakingTask.teil_id.in_(teil_ids))))
 
 
+def _has_teacher_score(db: Session, attempt: MockTestAttempt, s: MockAttemptSection) -> bool:
+    """A submission of this section carries a teacher_score from the old per-task review (attempt_router review endpoints)."""
+    teil_ids = select(Teil.id).where(Teil.kompetenz_id == s.kompetenz_id)
+    if s.section_type == "SCHREIBEN":
+        return bool(db.scalar(select(func.count()).select_from(MockWritingSubmission)
+                              .join(WritingTask, MockWritingSubmission.writing_task_id == WritingTask.id)
+                              .where(MockWritingSubmission.attempt_id == attempt.id, WritingTask.teil_id.in_(teil_ids),
+                                     MockWritingSubmission.teacher_score.is_not(None))))
+    return bool(db.scalar(select(func.count()).select_from(MockSpeakingSubmission)
+                          .join(SpeakingTask, MockSpeakingSubmission.speaking_task_id == SpeakingTask.id)
+                          .where(MockSpeakingSubmission.attempt_id == attempt.id, SpeakingTask.teil_id.in_(teil_ids),
+                                 MockSpeakingSubmission.teacher_score.is_not(None))))
+
+
 def finish_attempt(db: Session, user: User, attempt_id: UUID) -> dict:
     """"Prüfung beenden": closes the open section and marks every section never started as closed with nothing
     answered (0 points). Idempotent."""
@@ -825,12 +839,15 @@ def admin_attempt_detail(db: Session, attempt_id: UUID) -> dict:
         teil = db.get(Teil, task.teil_id) if task else None
         tasks.setdefault("writings", []).append({"teil": teil.title if teil else "", "task_text": task.task_text if task else "",
                                                  "word_limit": task.word_limit if task else None, "rubric": task.evaluation_rubric if task else None,
-                                                 "answer_text": w.answer_text, "word_count": w.word_count})
+                                                 "answer_text": w.answer_text, "word_count": w.word_count,
+                                                 # old per-task review by a teacher (its own scale) — shown so the Super Admin can carry it over
+                                                 "teacher_score": w.teacher_score, "teacher_feedback": w.teacher_feedback})
     for r in db.scalars(select(MockSpeakingSubmission).where(MockSpeakingSubmission.attempt_id == attempt.id)):
         task = db.get(SpeakingTask, r.speaking_task_id)
         teil = db.get(Teil, task.teil_id) if task else None
         tasks.setdefault("recordings", []).append({"submission_id": r.id, "teil": teil.title if teil else "",
-                                                   "task_text": task.task_text if task else "", "submitted_at": r.submitted_at})
+                                                   "task_text": task.task_text if task else "", "submitted_at": r.submitted_at,
+                                                   "teacher_score": r.teacher_score, "teacher_feedback": r.teacher_feedback})
     detail["writings"] = sorted(tasks.get("writings", []), key=lambda x: x["teil"])
     detail["recordings"] = sorted(tasks.get("recordings", []), key=lambda x: x["teil"])
     # the scoring trail per section for the Super Admin: rule / AI score, override, every AI run and every override (old → new, reason, who, when)
@@ -970,6 +987,8 @@ def rescore_attempt(db: Session, attempt: MockTestAttempt, settings: dict) -> bo
     """Recompute one finished attempt under the current tables (overrides stay). Older rows without a scoring trail: a Schreiben / Sprechen
     score given by a teacher / admin becomes a manual score, one that was never graded is queued for the AI. True when anything changed."""
     secs = _sections(db, attempt)
+    if not secs:
+        return False  # an attempt without any section row (never really started): nothing to score, its status stays
     before = (attempt.total_score, attempt.result_level, tuple((t, secs[t].score, secs[t].level) for t in sorted(secs)))
     for s in secs.values():
         if s.status == SECTION_OPEN:
@@ -984,7 +1003,9 @@ def rescore_attempt(db: Session, attempt: MockTestAttempt, settings: dict) -> bo
             elif s.score is not None and s.raw_points == 0 and s.raw_max is None:
                 s.auto_score, s.score_source = s.score, SOURCE_AUTO  # nothing written / recorded
             elif s.score is None and s.ai_status is None and _has_work(db, attempt, s):
-                s.ai_status = AI_PENDING
+                # a teacher already scored a submission (old per-task review, its own scale): never let the AI replace a person —
+                # the Super Admin sets the section score (the teacher's score is shown next to the text / recording)
+                s.ai_status = AI_NEEDS_ADMIN if _has_teacher_score(db, attempt, s) else AI_PENDING
         if s.section_type == "SCHREIBEN" and s.ai_raw is not None and s.ai_status in (AI_DONE, AI_NEEDS_ADMIN):
             apply_ai_result(db, s, s.ai_raw, s.ai_raw_max or scoring.SCHREIBEN_RAW_MAX, settings)  # the table may have changed
     _recompute(db, attempt, settings, secs)

@@ -358,18 +358,22 @@ class TestAiFlow(unittest.TestCase):
 
         with self.Session() as db:
             aid = self.exam_until_ai(db)
-            # make it look like an attempt from before the AI: Lesen by the old linear rule, Schreiben graded by a person, Sprechen never graded
+            # make it look like an attempt from before the AI: Lesen by the old linear rule, Sprechen graded by a person on the section,
+            # Schreiben never graded on the section but one submission scored by a teacher in the old per-task review
+            from app.models.mock_writing_submission import MockWritingSubmission
+
             for s in db.query(MockAttemptSection).filter_by(attempt_id=aid):
                 s.score_source, s.auto_score, s.ai_status = None, None, None
                 if s.section_type == "LESEN":
                     s.raw_points, s.raw_max, s.score, s.level = 26, 35, 56, "B2"
-                elif s.section_type == "SCHREIBEN":
+                elif s.section_type == "SPRECHEN":
                     s.score, s.graded_by = 40, self.user_ids["sa"]
+            db.query(MockWritingSubmission).filter_by(attempt_id=aid).first().teacher_score = 8
             db.commit()
             plan = multilevel_rescore.build_plan(db)
             self.assertIn(str(aid), plan["attempt_ids"])
             self.assertEqual(self.section(db, aid, "LESEN").score, 56)  # plan is read-only
-            for key in ("LESEN score changed", "SCHREIBEN kept as manual score", "SPRECHEN queued for the AI"):
+            for key in ("LESEN score changed", "SPRECHEN kept as manual score", "SCHREIBEN left for the Super Admin (a teacher scored a submission)"):
                 self.assertGreaterEqual(plan["counts"].get(key, 0), 1, key)
             with tempfile.TemporaryDirectory() as tmp:
                 done = multilevel_rescore.apply_plan(db, plan["plan_id"], Path(tmp))
@@ -377,8 +381,11 @@ class TestAiFlow(unittest.TestCase):
                 self.assertTrue(any(s["attempt_id"] == str(aid) and s["section_type"] == "LESEN" and s["score"] == 56 for s in snap["sections"]))
             les, sch, spr = (self.section(db, aid, k) for k in ("LESEN", "SCHREIBEN", "SPRECHEN"))
             self.assertEqual((les.score, les.score_source), (63, "AUTO"))  # 26 / 35 → 63 in the table
-            self.assertEqual((sch.score, sch.override_score, sch.score_source), (40, 40, "MANUAL"))
-            self.assertEqual(spr.ai_status, "PENDING")
+            self.assertEqual((spr.score, spr.override_score, spr.score_source), (40, 40, "MANUAL"))
+            self.assertEqual((sch.ai_status, sch.score), ("NEEDS_ADMIN", None))  # the AI never replaces the teacher's score
+            self.assertIsNone(ai.claim(db, sch.id))  # and the worker does not pick it up
+            detail = svc.admin_attempt_detail(db, aid)
+            self.assertEqual(sorted(w["teacher_score"] for w in detail["writings"] if w["teacher_score"] is not None), [8])
             self.assertEqual(db.get(MockTestAttempt, aid).result_level, "PENDING")
             self.assertEqual(multilevel_rescore.build_plan(db)["attempts"], 0)  # idempotent
             self.assertEqual(svc.get_settings(db)["bands"], svc.scoring.DEFAULT_BANDS)

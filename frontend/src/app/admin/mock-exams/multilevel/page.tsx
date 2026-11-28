@@ -175,6 +175,11 @@ function AttemptDetailCard({ attemptId }: { attemptId: string }) {
                 <p className="font-semibold text-[var(--admin-text-primary)]">{w.teil} · {w.word_count} Wörter{w.word_limit ? ` (Ziel ~${w.word_limit})` : ""}</p>
                 {w.rubric && <p className="mt-1 whitespace-pre-line text-[var(--admin-text-muted)]">Kriterien: {w.rubric}</p>}
                 <p className="mt-1 whitespace-pre-line text-[var(--admin-text-primary)]">{w.answer_text}</p>
+                {w.teacher_score != null && (
+                  <p className="mt-1 text-amber-500" data-testid="old-teacher-score">
+                    Alte Lehrer-Bewertung dieser Aufgabe: {w.teacher_score}{w.teacher_feedback ? ` — ${w.teacher_feedback}` : ""} (andere Skala, bitte von Hand übernehmen)
+                  </p>
+                )}
               </div>
             ))}
             {s.type === "SPRECHEN" && d.recordings.map((r) => <RecordingRow key={r.submission_id} id={r.submission_id} label={r.teil} />)}

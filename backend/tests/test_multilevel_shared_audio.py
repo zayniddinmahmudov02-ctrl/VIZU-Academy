@@ -396,7 +396,7 @@ class TestSharedAudioAgainstDatabase(unittest.TestCase):
             result = exam.attempt_view(db, student, attempt.id)["sections"][1]
             self.assertEqual(result["status"], "SUBMITTED")
             s = db.scalar(select(MockAttemptSection).where(MockAttemptSection.attempt_id == attempt.id, MockAttemptSection.section_type == "HOEREN"))
-            self.assertEqual((s.raw_points, s.raw_max, s.score), (34, 35, 73))
+            self.assertEqual((s.raw_points, s.raw_max, s.score), (34, 35, 74))  # the owner's Lesen table (2026-11-28)
             exam.finish_attempt(db, student, attempt.id)
 
 

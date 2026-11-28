@@ -274,8 +274,10 @@ export interface AdminAttemptDetail extends Omit<ExamResult, "sections"> {
   sections: AdminResultSection[];
   username: string | null;
   email: string | null;
-  writings: { teil: string; task_text: string; word_limit: number | null; rubric: string | null; answer_text: string; word_count: number }[];
-  recordings: { submission_id: string; teil: string; task_text: string; submitted_at: string }[];
+  /** teacher_score / teacher_feedback: an old per-task review by a teacher (its own scale) — the Super Admin carries it over by hand */
+  writings: { teil: string; task_text: string; word_limit: number | null; rubric: string | null; answer_text: string; word_count: number;
+    teacher_score?: number | null; teacher_feedback?: string | null }[];
+  recordings: { submission_id: string; teil: string; task_text: string; submitted_at: string; teacher_score?: number | null; teacher_feedback?: string | null }[];
 }
 
 export interface AdminAttemptRow extends AttemptSummary {

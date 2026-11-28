@@ -259,9 +259,10 @@ class TestOpenModelltests(unittest.TestCase):
             sections = {s["type"]: s for s in result["sections"]}
             self.assertTrue(sections["LESEN"]["no_key"])
             self.assertEqual((sections["LESEN"]["score"], sections["LESEN"]["raw_max"]), (None, 0))
-            self.assertEqual((sections["HOEREN"]["raw_points"], sections["HOEREN"]["raw_max"], sections["HOEREN"]["score"]), (1, 2, 38))
+            # 1 / 2 → 17.5 → 18 on the 35 scale → 51 in the owner's Lesen table (2026-11-28)
+            self.assertEqual((sections["HOEREN"]["raw_points"], sections["HOEREN"]["raw_max"], sections["HOEREN"]["score"]), (1, 2, 51))
             self.assertFalse(sections["HOEREN"]["no_key"])
-            self.assertEqual((result["total_score"], result["max_score"]), (38, 225))  # Lesen left out: 3 × 75
+            self.assertEqual((result["total_score"], result["max_score"]), (51, 225))  # Lesen left out: 3 × 75
             self.assertNotEqual(result["result_level"], "PENDING")
             self.assertTrue(all(item["has_key"] is False for item in sections["LESEN"]["review"]))
             self.assertTrue(all(item["has_key"] for item in sections["HOEREN"]["review"]))

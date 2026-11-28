@@ -6,6 +6,12 @@ description: VIZU production deploy to 217.76.62.208 — pre-checks, backup with
 
 Facts: `docs/ai-context/deployment-map.md`. Hard rules: `.claude/rules/deployment.md`.
 
+Since 2026-11-28 a push to GitHub `main` can deploy by itself (`.github/workflows/deploy-production.yml` →
+`scripts/deploy/server-deploy.sh`, runbook `docs/github-auto-deploy.md`). Before a manual overlay, run
+`bash scripts/deploy/server-deploy.sh --check <sha>` (read-only) to see what an automatic deploy would do; once the server
+checkout is clean (owner pushed the current tree), prefer the push path over overlays. Restore checks must be snapshot-aware
+(live Battle / exam writes): counts before the dump ≤ restored ≤ now.
+
 ## How to run commands on the server
 SSH as root with key `~/.ssh/claude_vizu_new` (BatchMode). From Windows PowerShell 5.1 send a script as
 base64 *argument* (stdin gets a BOM): write the bash script locally, then

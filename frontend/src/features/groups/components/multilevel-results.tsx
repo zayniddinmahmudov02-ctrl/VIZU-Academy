@@ -1,16 +1,18 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowLeft, ChevronRight, Eye, PlayCircle } from "lucide-react";
+import { ArrowLeft, ChevronRight, Eye, Play, PlayCircle } from "lucide-react";
 
+import AiEvaluationDetails from "@/features/vorbereitung/components/multilevel/ai-evaluation-details";
 import { formatDuration, levelLabel, levelTone, SECTION_LABEL_KEY } from "@/features/vorbereitung/lib/multilevel-labels";
 import type { ResultLevel } from "@/features/vorbereitung/types/multilevel-exam.types";
 import { useTranslation } from "@/lib/i18n/use-translation";
 import { cn } from "@/lib/utils";
 import {
-  getGroupMultilevel, getGroupMultilevelStudent, getMyGroupMultilevel, ML_SECTIONS, type MlAttempt, type MlStudentDetail,
+  getGroupMultilevel, getGroupMultilevelStudent, getGroupRecording, getMyGroupMultilevel, getOwnRecording, ML_SECTIONS, type MlAttempt,
+  type MlStudentDetail,
 } from "../groups-service";
 import { card, ErrorBox, fmtDate, Loading, secondaryBtn } from "./ui";
 
@@ -20,7 +22,9 @@ type T = (key: string, vars?: Record<string, string | number>) => string;
 function SectionScore({ t, s }: { t: T; s: MlAttempt["sections"][keyof MlAttempt["sections"]] }) {
   if (!s || s.score === undefined) return <span className="text-text-muted">—</span>;
   if (s.no_key) return <span className="text-xs text-text-muted">{t("groups.ml_noKey")}</span>;
-  if (s.awaiting_grading) return <span className="text-xs font-semibold text-amber-600 dark:text-amber-400">{t("groups.ml_awaiting")}</span>;
+  if (s.awaiting_grading) {
+    return <span className="text-xs font-semibold text-amber-600 dark:text-amber-400">{t(s.ai_status === "NEEDS_ADMIN" ? "groups.ml_needsAdmin" : "groups.ml_awaiting")}</span>;
+  }
   return <span className="font-semibold text-text-primary">{s.score ?? "—"}</span>;
 }
 
@@ -33,10 +37,33 @@ function LevelChip({ t, level, estimated }: { t: T; level: string | null | undef
   );
 }
 
-function AttemptCard({ t, a, n }: { t: T; a: MlAttempt; n: number }) {
+type LoadRecording = (submissionId: string) => Promise<Blob>;
+
+function RecordingButton({ t, id, label, load }: { t: T; id: string; label: string; load: LoadRecording }) {
+  const [url, setUrl] = useState<string | null>(null);
+  const [failed, setFailed] = useState(false);
+  useEffect(() => () => { if (url) URL.revokeObjectURL(url); }, [url]);
+  return (
+    <div className="text-xs" data-testid="ml-recording">
+      <p className="font-semibold text-text-secondary">{label}</p>
+      {url ? <audio controls src={url} className="mt-1 w-full" /> : (
+        <button type="button" className="mt-1 inline-flex items-center gap-1 font-semibold text-accent-blue" data-testid="ml-recording-load"
+                onClick={async () => { try { setUrl(URL.createObjectURL(await load(id))); } catch { setFailed(true); } }}>
+          <Play size={13} /> {t("groups.ml_listen")}
+        </button>
+      )}
+      {failed && <p className="text-danger">{t("groups.loadError")}</p>}
+    </div>
+  );
+}
+
+function AttemptCard({ t, a, n, loadRecording }: { t: T; a: MlAttempt; n: number; loadRecording?: LoadRecording }) {
   const [open, setOpen] = useState(false);
+  const [work, setWork] = useState(false);
   const running = a.status === "IN_PROGRESS";
   const feedback = ML_SECTIONS.map((k) => [k, a.sections[k]?.feedback] as const).filter(([, f]) => !!f);
+  const evaluations = (["SCHREIBEN", "SPRECHEN"] as const).map((k) => [k, a.sections[k]?.evaluation] as const).filter(([, e]) => !!e);
+  const hasWork = !!(a.writings?.length || a.recordings?.length);
   return (
     <li className="rounded-xl bg-surface-hover/50 p-3 ring-1 ring-surface-border" data-testid="ml-attempt" data-status={a.status}>
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -78,12 +105,36 @@ function AttemptCard({ t, a, n }: { t: T; a: MlAttempt; n: number }) {
           ))}
         </div>
       )}
+      {!running && evaluations.map(([k, ev]) => (
+        <div key={k} data-testid={`ml-ai-${k}`}>
+          <p className="mt-2 text-xs font-semibold text-text-secondary">{t(SECTION_LABEL_KEY[k])}</p>
+          <AiEvaluationDetails evaluation={ev!} open={false} />
+        </div>
+      ))}
+      {!running && hasWork && (
+        <div className="mt-2">
+          <button type="button" className="text-xs font-semibold text-accent-blue" onClick={() => setWork(!work)} aria-expanded={work} data-testid="ml-work-toggle">
+            {t("groups.ml_work")}
+          </button>
+          {work && (
+            <div className="mt-2 space-y-2">
+              {a.writings?.map((w, i) => (
+                <div key={i} className="rounded-lg bg-surface-card p-2 text-xs ring-1 ring-surface-border" data-testid="ml-writing">
+                  <p className="font-semibold text-text-secondary">{w.teil} · {t("groups.ml_words", { n: w.word_count })}</p>
+                  <p className="mt-1 whitespace-pre-wrap text-text-primary">{w.answer_text}</p>
+                </div>
+              ))}
+              {loadRecording && a.recordings?.map((r) => <RecordingButton key={r.submission_id} t={t} id={r.submission_id} label={r.teil} load={loadRecording} />)}
+            </div>
+          )}
+        </div>
+      )}
     </li>
   );
 }
 
 /** Every Modelltest of the level with the attempts (newest first). */
-export function TestsWithAttempts({ detail, emptyHint }: { detail: MlStudentDetail; emptyHint?: string }) {
+export function TestsWithAttempts({ detail, emptyHint, loadRecording }: { detail: MlStudentDetail; emptyHint?: string; loadRecording?: LoadRecording }) {
   const { t } = useTranslation();
   const shown = detail.tests.filter((x) => x.attempts.length > 0 || x.available);
   return (
@@ -98,7 +149,7 @@ export function TestsWithAttempts({ detail, emptyHint }: { detail: MlStudentDeta
             <p className="text-xs text-text-muted">{test.available ? t("groups.ml_notTaken") : t("groups.ml_preparing")}</p>
           ) : (
             <ul className="space-y-2">
-              {test.attempts.map((a, i) => <AttemptCard key={a.attempt_id} t={t} a={a} n={test.attempts.length - i} />)}
+              {test.attempts.map((a, i) => <AttemptCard key={a.attempt_id} t={t} a={a} n={test.attempts.length - i} loadRecording={loadRecording} />)}
             </ul>
           )}
         </li>
@@ -117,7 +168,7 @@ function StudentDrillDown({ groupId, studentId, onBack }: { groupId: string; stu
       {q.isLoading ? <Loading /> : q.isError || !q.data ? <ErrorBox error={q.error} onRetry={() => q.refetch()} /> : (
         <>
           <p className="text-base font-bold text-text-primary">{q.data.student?.name} <span className="text-xs font-normal text-text-muted">{q.data.student?.email}</span></p>
-          <TestsWithAttempts detail={q.data} />
+          <TestsWithAttempts detail={q.data} loadRecording={(id) => getGroupRecording(groupId, id)} />
         </>
       )}
     </div>
@@ -187,7 +238,7 @@ export function StudentMultilevelTab({ groupId }: { groupId: string }) {
           <PlayCircle size={16} /> {t("groups.ml_start")}
         </Link>
       </div>
-      <TestsWithAttempts detail={q.data} emptyHint={t("groups.ml_noAttempts")} />
+      <TestsWithAttempts detail={q.data} emptyHint={t("groups.ml_noAttempts")} loadRecording={getOwnRecording} />
     </div>
   );
 }

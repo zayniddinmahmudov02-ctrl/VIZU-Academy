@@ -5,9 +5,11 @@ PostgreSQL; connection from settings `DATABASE_HOST/PORT/NAME/USER/PASSWORD` (na
 
 ## Migrations
 
-- Local migration head = `c7f4a1e9d3b2`; production revision confirmed `b6e3d9a2c5f8` on 2026-11-28. The local head is not deployed; see `current-state.md`.
-- `c7f4a1e9d3b2` (2026-11-28, local only): Multilevel scoring trail — adds nullable `auto_score`, `override_score`, `score_source`, `ai_status`, `ai_raw`, `ai_raw_max`, `ai_claimed_at`, plus `ai_runs` and score checks to `mock_attempt_sections`. **Not present on production**; production also lacks the Modelltest rescore script and AI worker.
-- Linear migration history; production head remains `b6e3d9a2c5f8`.
+- Linear history, one head. **Head = `c7f4a1e9d3b2`** (production: see `current-state.md`)
+- `c7f4a1e9d3b2` (2026-11-28): Multilevel scoring trail — additive on `mock_attempt_sections`: nullable `auto_score`, `override_score` (CHECK 0–75
+  each), `score_source`, `ai_status` (index `ix_mock_attempt_sections_ai_status`), `ai_raw`, `ai_raw_max` (numeric 6,2), `ai_claimed_at`, `ai_runs`
+  (int NOT NULL DEFAULT 0). AI runs + Super Admin overrides are rows of the existing `ai_evaluations` (kind `ML_SECTION`, submission_id = section id).
+  Downgrade drops index, checks, columns (`test_multilevel_scoring_migration`). Old rows → `multilevel_rescore` plan / apply.
 - `b6e3d9a2c5f8` (2026-11-28): Multilevel groups — additive: `study_groups.mock_exam_level_id` (nullable uuid, FK `fk_study_groups_mock_exam_level_id`
   → `mock_exam_levels.id` ON DELETE SET NULL, index `ix_study_groups_mock_exam_level_id`). Downgrade drops index, FK, column
   (`test_group_multilevel_migration`).

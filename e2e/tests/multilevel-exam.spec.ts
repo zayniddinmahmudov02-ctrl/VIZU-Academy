@@ -4,7 +4,7 @@ import { ADMIN, PASSWORD, createStudent, grantMultilevelPremium, loginViaForm, u
 
 // Multilevel exam mode (local stack; needs a PUBLISHED, complete "Modelltest 1" in "Multilevel B1–C1" — local seed
 // D:\vz_tmp\work\ml_e2e_seed.py). Student: no level choice, timed section, answers saved and changeable, submit,
-// finish, result x / 75 + total / 300. Admin: results page, grading Schreiben, preview, settings.
+// finish, result x / 75 + total / 300. Admin: results page, Super Admin override of Schreiben (reason), preview, settings.
 
 async function noHorizontalScroll(page: Page) {
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
@@ -68,7 +68,7 @@ test.describe.serial("multilevel exam", () => {
     await expect(page).toHaveURL(/\/vorbereitung\/multilevel\/ergebnis\//);
     await expect(page.getByTestId("result-LESEN")).toContainText("/ 75");
     await expect(page.getByTestId("result-HOEREN")).toContainText("0");
-    await expect(page.getByTestId("result-SCHREIBEN")).toContainText("Wird von der Lehrkraft bewertet");
+    await expect(page.getByTestId("result-SCHREIBEN")).toContainText("Wird bewertet");  // queued for the AI (2026-11-28)
     await expect(page.getByTestId("overall-level")).toHaveText("Ausstehend");
     await noHorizontalScroll(page);
     await page.screenshot({ path: `test-results/multilevel-result-${info.project.name}.png`, fullPage: true });
@@ -92,15 +92,17 @@ test.describe.serial("multilevel exam", () => {
     await expect(page.getByRole("heading", { name: /Multilevel B1–C1 · National Zertifikat/ })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Bewertungsregeln" })).toBeVisible();
     await expect(page.getByTestId("setting-overall")).toHaveValue("UNCONFIRMED");
-    await expect(page.getByTestId("setting-score-50")).toHaveValue("UNGEKLAERT");
+    await expect(page.getByTestId("setting-band-B1")).toHaveValue("38");  // the owner's bands (2026-11-28)
 
     const row = page.locator("tr", { hasText: "Modelltest 1" }).first();
     await expect(row).toBeVisible();
     await row.click();
+    // Schreiben is graded by the AI; the Super Admin may set any section score with a reason (kept in the history)
     const grade = page.getByTestId("grade-SCHREIBEN");
-    await grade.getByRole("spinbutton").fill("60");
-    await grade.getByRole("button", { name: "Bewerten" }).click();
-    await expect(grade.getByText("Gespeichert.")).toBeVisible();
+    await grade.getByTestId("override-score-SCHREIBEN").fill("60");
+    await grade.getByTestId("override-reason-SCHREIBEN").fill("E2E Handbewertung");
+    await grade.getByTestId("override-save-SCHREIBEN").click();
+    await expect(page.getByTestId("ml-source-SCHREIBEN")).toContainText("Super Admin: 60");
     await page.screenshot({ path: "test-results/multilevel-admin.png", fullPage: true });
 
     await page.locator("a[title='Vorschau']").first().click();

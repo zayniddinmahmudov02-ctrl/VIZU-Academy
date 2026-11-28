@@ -415,8 +415,9 @@ class TestKeysAgainstDatabase(unittest.TestCase):
                 # every answer is stored with its own correctness
                 stored = db.execute(select(MockQuestionAnswer.is_correct, func.count()).where(MockQuestionAnswer.attempt_id == attempt.id).group_by(MockQuestionAnswer.is_correct)).all()
                 self.assertEqual(dict(stored), {True: expected_total - wrong, False: wrong})
-            self.assertEqual(results[1], (34, 35, 73, "SUBMITTED"))  # 34 / 35 × 75 = 72.86
-            self.assertEqual(results[2], (29, 30, 73, "SUBMITTED"))  # 29 / 30 × 75 = 72.5, half up
+            # the owner's Lesen table (2026-11-28): 34 / 35 → 74; 29 / 30 → 33.8 → 34 on the 35 scale → 74 — the same level for 30 and 35 questions
+            self.assertEqual(results[1], (34, 35, 74, "SUBMITTED"))
+            self.assertEqual(results[2], (29, 30, 74, "SUBMITTED"))
             exam.finish_attempt(db, student, exam.start_attempt(db, student, self.tid(1)).id)  # closes the first attempt: the timer test starts a fresh one
 
     def test_8_timer_server_side_survives_refresh_and_closes_at_the_deadline(self):

@@ -5,7 +5,9 @@
 
 What changes: Lesen / Hören scores come from the Lesen table (35 scale, Hören 30 → × 35 / 30) instead of correct / questions × 75; levels
 use the bands (B1 38–50, B2 51–64, C1 65–75); a Schreiben / Sprechen score a teacher / admin gave becomes a manual (override) score and stays;
-a Schreiben / Sprechen section that was never graded is queued for the AI (ai_status PENDING — the worker grades it). Raw points, answers,
+a Schreiben / Sprechen section that was never graded is queued for the AI (ai_status PENDING — the worker grades it), unless a teacher scored
+one of its submissions in the old per-task review — then it waits for the Super Admin (NEEDS_ADMIN; the AI never replaces a person). An
+attempt without any section row is left alone. Raw points, answers,
 texts, recordings and attempts are never deleted. `plan` is read-only (it computes inside a transaction it rolls back) and prints counts only
 (no student data). `apply` checks the plan id again, writes a JSON copy of every attempt / section row it touches to --backup-dir, applies,
 writes one audit log entry. Idempotent: a second plan says "0 to change"."""
@@ -74,6 +76,8 @@ def build_plan(db: Session) -> dict:
                 counts[f"{t} kept as manual score"] += 1
             if ai == "PENDING" and b[3] is None:
                 counts[f"{t} queued for the AI"] += 1
+            if ai == "NEEDS_ADMIN" and b[3] is None:
+                counts[f"{t} left for the Super Admin (a teacher scored a submission)"] += 1
         if r["after"]["total"] != r["before"]["total"]:
             counts["attempt total changed"] += 1
         if r["after"]["level"] != r["before"]["level"]:

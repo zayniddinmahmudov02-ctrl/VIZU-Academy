@@ -1,3 +1,4 @@
+import type { AiEvaluationView } from "@/features/vorbereitung/types/multilevel-exam.types";
 import { api } from "@/services/api";
 
 const BASE = "/api/v1/groups";
@@ -225,7 +226,13 @@ export interface MlAttempt {
   sections: Record<MlSection, {
     status: string; score?: number | null; max?: number; level?: string | null; raw_points?: number | null; raw_max?: number | null;
     no_key?: boolean; feedback?: string | null; awaiting_grading?: boolean;
+    /** 2026-11-28: AUTO table / AI / MANUAL Super Admin, the AI's state and (drill-down) its explanation */
+    score_source?: "AUTO" | "AI" | "MANUAL" | null; ai_status?: string | null; ai_raw?: number | null; ai_raw_max?: number | null;
+    evaluation?: AiEvaluationView | null;
   } | null>;
+  /** drill-down only: the student's texts and recordings */
+  writings?: { teil: string; answer_text: string; word_count: number }[];
+  recordings?: { submission_id: string; teil: string }[];
 }
 
 export interface MlTestRef { id: string; title: string; number: number; status: string; available: boolean }
@@ -351,6 +358,12 @@ export const getGroupMultilevel = async (id: string) => (await api.get<MlOvervie
 export const getGroupMultilevelStudent = async (id: string, studentId: string) =>
   (await api.get<MlStudentDetail>(`${BASE}/${id}/multilevel/students/${studentId}`)).data;
 export const getMyGroupMultilevel = async (id: string) => (await api.get<MlStudentDetail>(`${BASE}/${id}/multilevel/me`)).data;
+/** a member's Sprechen recording for the group's teacher (private, never cached) */
+export const getGroupRecording = async (id: string, submissionId: string) =>
+  (await api.get<Blob>(`${BASE}/${id}/multilevel/recordings/${submissionId}`, { responseType: "blob" })).data;
+/** the student's own recording */
+export const getOwnRecording = async (submissionId: string) =>
+  (await api.get<Blob>(`/api/v1/multilevel-exam/recordings/${submissionId}`, { responseType: "blob" })).data;
 export const getAuditLog = async (id: string, page = 1) =>
   (await api.get<Paged<{ id: string; action: string; actor: string | null; target_type: string | null; meta: Record<string, unknown> | null; created_at: string }>>(`${BASE}/${id}/audit`, { params: { page } })).data;
 

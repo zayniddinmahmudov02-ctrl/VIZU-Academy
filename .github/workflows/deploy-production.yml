@@ -1,0 +1,84 @@
+# Push to main → tests → production deploy (VIZU-DEUTSCH, 2026-11-28).
+#
+# Secrets (GitHub → Settings → Secrets and variables → Actions; values never in the repo):
+#   PROD_SSH_KEY          private key of the deploy key pair (the public half is in the server's authorized_keys with a forced command:
+#                         it can only run "check <sha>" / "deploy <sha>" — scripts/deploy/vizu-deploy-gate.sh)
+#   PROD_SSH_HOST         server address
+#   PROD_SSH_KNOWN_HOSTS  the server's host key line (pinned: the connection fails if the server key ever changes)
+# Environment "production" (GitHub → Settings → Environments) can require a manual approval before every deploy if wanted.
+#
+# What the server does: scripts/deploy/server-deploy.sh — stops before touching anything if a server file has an uncommitted change that the
+# commit does not have; backup with restore check; files; pip; migration preview (additive only, never a downgrade); backend restart + health;
+# frontend through the A/B slots (frontend/scripts/deploy-frontend.sh); smoke. The Telegram bots are never touched.
+name: Deploy production
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: production-deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+      - name: Backend tests (unit; DB tests skip without a test database)
+        working-directory: backend
+        env:
+          APP_ENV: test
+          SECRET_KEY: ci-only-not-a-secret-0123456789abcdef0123456789
+          DATABASE_HOST: 127.0.0.1
+          DATABASE_PORT: "5432"
+          DATABASE_NAME: ci
+          DATABASE_USER: ci
+          DATABASE_PASSWORD: ci
+        run: |
+          pip install -q -r requirements.txt
+          mkdir -p uploads
+          python -m unittest discover -s tests -q
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Frontend typecheck + unit tests
+        working-directory: frontend
+        run: |
+          npm ci --no-audit --no-fund
+          npx tsc --noEmit -p tsconfig.json
+          npm run test:unit
+
+  deploy:
+    needs: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    environment: production
+    steps:
+      - name: Deploy ${{ github.sha }}
+        env:
+          KEY: ${{ secrets.PROD_SSH_KEY }}
+          HOST: ${{ secrets.PROD_SSH_HOST }}
+          KNOWN_HOSTS: ${{ secrets.PROD_SSH_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$KEY" > ~/.ssh/deploy_key && chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts && chmod 600 ~/.ssh/known_hosts
+          ssh -i ~/.ssh/deploy_key -o BatchMode=yes -o StrictHostKeyChecking=yes -o ServerAliveInterval=30 "root@$HOST" "check ${GITHUB_SHA}"
+          ssh -i ~/.ssh/deploy_key -o BatchMode=yes -o StrictHostKeyChecking=yes -o ServerAliveInterval=30 "root@$HOST" "deploy ${GITHUB_SHA}"
+      - name: Remove the key
+        if: always()
+        run: rm -f ~/.ssh/deploy_key
