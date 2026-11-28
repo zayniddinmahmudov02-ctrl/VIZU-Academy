@@ -1,11 +1,13 @@
 # Database map
 
-Updated 2026-11-24 · source: `backend/app/models/*.py` (`__tablename__`), `backend/alembic/versions/` (113 files).
+Updated 2026-11-28 · source: `backend/app/models/*.py` (`__tablename__`), `backend/alembic/versions/`.
 PostgreSQL; connection from settings `DATABASE_HOST/PORT/NAME/USER/PASSWORD` (names only).
 
 ## Migrations
 
-- Linear history, one head. **Head = `b6e3d9a2c5f8`** (production: see `current-state.md`)
+- Local migration head = `c7f4a1e9d3b2`; production revision confirmed `b6e3d9a2c5f8` on 2026-11-28. The local head is not deployed; see `current-state.md`.
+- `c7f4a1e9d3b2` (2026-11-28, local only): Multilevel scoring trail — adds nullable `auto_score`, `override_score`, `score_source`, `ai_status`, `ai_raw`, `ai_raw_max`, `ai_claimed_at`, plus `ai_runs` and score checks to `mock_attempt_sections`. **Not present on production**; production also lacks the Modelltest rescore script and AI worker.
+- Linear migration history; production head remains `b6e3d9a2c5f8`.
 - `b6e3d9a2c5f8` (2026-11-28): Multilevel groups — additive: `study_groups.mock_exam_level_id` (nullable uuid, FK `fk_study_groups_mock_exam_level_id`
   → `mock_exam_levels.id` ON DELETE SET NULL, index `ix_study_groups_mock_exam_level_id`). Downgrade drops index, FK, column
   (`test_group_multilevel_migration`).
