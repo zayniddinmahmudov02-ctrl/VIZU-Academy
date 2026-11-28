@@ -3,6 +3,7 @@ export const part1: Record<string, Record<string, [string, string]>> = {
   sidebar: {
     dashboard: ["Dashboard", "Главная"],
     courses: ["A1–C1 Courses", "A1–C1 Курсы"],
+    onlineCourses: ["Online courses", "Онлайн-курсы"],
     vorbereitung: ["Preparation", "Подготовка"],
     certificates: ["Certificates", "Сертификаты"],
     dictionary: ["Dictionary", "Словарь"],

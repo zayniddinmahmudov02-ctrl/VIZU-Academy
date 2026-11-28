@@ -35,6 +35,7 @@ STUDENT_ROUTES: dict[str, dict] = {
         "path": "/kurse/{level}",
         "params": {"level": tuple(lv.lower() for lv in ALL_LEVELS)},
     },
+    "online_kurse": {"group": "Kurse", "label": "Online Kurslar", "path": "/online-kurse"},
     "woerterbuch": {"group": "Lernen", "label": "Wörterbuch", "path": "/woerterbuch"},
     "certificates": {"group": "Lernen", "label": "Zertifikate", "path": "/certificates"},
     "vorbereitung": {"group": "Prüfungsvorbereitung", "label": "Vorbereitung", "path": "/vorbereitung"},

@@ -44,7 +44,35 @@ export function CourseCard({ course, onOpen }: { course: CourseItem; onOpen: () 
   );
 }
 
-function PaymentForm({ course, onDone }: { course: CourseItem; onDone: () => void }) {
+/** The receiving card of VIZU Pay: `masked` (Online Kurslar) shows only the last four digits; the copy button copies the number, and
+ * only if copying is impossible it is shown, so a transfer stays possible. */
+function PayCard({ card, masked }: { card: { label: string; number: string }; masked: boolean }) {
+  const { t } = useTranslation();
+  const [state, setState] = useState<"" | "copied" | "failed">("");
+  const full = card.number.replace(/(\d{4})(?=\d)/g, "$1 ");
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(card.number);
+      setState("copied");
+    } catch {
+      setState("failed");
+    }
+  };
+  return (
+    <div className="mb-2 rounded-xl bg-surface-bg px-3 py-2 ring-1 ring-surface-border" data-testid="payment-card">
+      <div className="flex items-center justify-between gap-2">
+        <span className="font-mono text-sm text-text-primary">{card.label} · {masked ? `•••• ${card.number.slice(-4)}` : full}</span>
+        <button type="button" className="inline-flex min-h-9 items-center gap-1 text-xs font-semibold text-accent-blue" onClick={() => void copy()}
+                data-testid="payment-card-copy">
+          <Copy size={14} /> {state === "copied" ? t("market.copied") : masked ? t("online.copyCard") : t("market.copy")}
+        </button>
+      </div>
+      {masked && state === "failed" && <p className="mt-1 select-all text-xs text-text-secondary">{t("online.copyFailed")} <span className="font-mono">{full}</span></p>}
+    </div>
+  );
+}
+
+export function PaymentForm({ course, onDone, masked = false }: { course: CourseItem; onDone: () => void; masked?: boolean }) {
   const { t } = useTranslation();
   const errorText = useErrorText();
   const qc = useQueryClient();
@@ -54,7 +82,6 @@ function PaymentForm({ course, onDone }: { course: CourseItem; onDone: () => voi
   const [paidDate, setPaidDate] = useState("");
   const [paidTime, setPaidTime] = useState("");
   const [note, setNote] = useState("");
-  const [copied, setCopied] = useState("");
   const pay = useMutation({
     mutationFn: () => payCourse(course.id, { noReceipt, paidDate: paidDate || undefined, paidTime: paidTime || undefined, note: note || undefined,
                                             proof: noReceipt ? null : file }),
@@ -79,15 +106,7 @@ function PaymentForm({ course, onDone }: { course: CourseItem; onDone: () => voi
       </div>
       <div>
         <p className="mb-2 text-sm font-medium text-text-primary">{t("market.payStep1")}</p>
-        {data.cards.map((card) => (
-          <div key={card.number} className="mb-2 flex items-center justify-between gap-2 rounded-xl bg-surface-bg px-3 py-2 ring-1 ring-surface-border">
-            <span className="font-mono text-sm text-text-primary">{card.label} · {card.number.replace(/(\d{4})(?=\d)/g, "$1 ")}</span>
-            <button type="button" className="inline-flex items-center gap-1 text-xs font-semibold text-accent-blue"
-                    onClick={() => { void navigator.clipboard?.writeText(card.number); setCopied(card.number); }}>
-              <Copy size={14} /> {copied === card.number ? t("market.copied") : t("market.copy")}
-            </button>
-          </div>
-        ))}
+        {data.cards.map((card) => <PayCard key={card.number} card={card} masked={masked} />)}
       </div>
       <p className="text-sm font-medium text-text-primary">{t("market.payStep2")}</p>
       <label className="flex items-center gap-2 text-sm text-text-primary">

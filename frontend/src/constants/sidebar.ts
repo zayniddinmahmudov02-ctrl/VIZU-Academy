@@ -6,6 +6,7 @@ import {
   Info,
   LayoutDashboard,
   Library,
+  MonitorPlay,
   Settings,
   Tag,
   UserRoundSearch,
@@ -24,6 +25,11 @@ export const sidebarItems = [
     titleKey: "sidebar.courses",
     href: "/kurse",
     icon: BookOpen,
+  },
+  {
+    titleKey: "sidebar.onlineCourses",
+    href: "/online-kurse",
+    icon: MonitorPlay,
   },
   {
     titleKey: "sidebar.vorbereitung",

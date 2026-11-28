@@ -84,8 +84,24 @@ def internal_link(ad: Advertisement) -> tuple[str | None, bool]:
     return student_routes.resolve(ad.internal_route, ad.internal_params)
 
 
-def to_public(ad: Advertisement) -> dict:
+def course_path(db: Session, ad: Advertisement) -> str | None:
+    """A banner linked to an online course (Admin → Online Kurslar) opens that
+    course while it is on sale; otherwise None and the stored link applies."""
+    if ad.course_id is None:
+        return None
+    from app.models.teacher_market import TeacherCourse
+    from app.services.teacher_market import online
+
+    course = db.get(TeacherCourse, ad.course_id)
+    return f"/online-kurse/{course.id}" if course is not None and online.on_sale(db, course) else None
+
+
+def to_public(ad: Advertisement, db: Session | None = None) -> dict:
     path, _ = internal_link(ad)
+    link_type = ad.link_type or LINK_EXTERNAL
+    linked = course_path(db, ad) if db is not None else None
+    if linked:
+        path, link_type = linked, LINK_INTERNAL
     return {
         "id": ad.id,
         "title": ad.title,
@@ -93,7 +109,7 @@ def to_public(ad: Advertisement) -> dict:
         "image_url": ad.image_url,
         "cta_text": ad.cta_text,
         "click_path": f"/api/v1/advertisements/{ad.id}/click",
-        "link_type": ad.link_type or LINK_EXTERNAL,
+        "link_type": link_type,
         "internal_path": path,
     }
 
@@ -181,6 +197,7 @@ def _to_admin(ad: Advertisement, counts: tuple[int, int], current_id: UUID | Non
         "internal_params": ad.internal_params,
         "internal_path": path,
         "link_valid": valid,
+        "course_id": ad.course_id,
         "cta_text": ad.cta_text,
         "is_active": ad.is_active,
         "priority": ad.priority,

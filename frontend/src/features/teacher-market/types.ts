@@ -73,6 +73,7 @@ export interface CourseItem {
   end_date: string | null;
   duration_weeks: number | null;
   lessons_per_week: number | null;
+  lesson_count?: number | null;
   weekdays: string[];
   lesson_time: string | null;
   lesson_minutes: number | null;
@@ -133,13 +134,18 @@ export interface TeacherCourseItem extends CourseItem {
   interests: number;
   needs_review?: boolean;
   revenue?: number;
+  created_at?: string;
+  updated_at?: string;
+  /** Online Kurslar sale state (courses.sale_status) */
+  sale_status?: "DRAFT" | "PUBLISHED" | "CLOSED" | "ARCHIVED";
+  teacher_materials_allowed?: boolean;
 }
 
 export interface RosterItem {
   id: string;
   student: { id: string; name: string };
   status: EnrollmentStatus;
-  source: "free" | "payment";
+  source: "free" | "payment" | "admin";
   enrolled_at: string;
   activated_at: string | null;
   price: number;
@@ -155,7 +161,7 @@ export interface MyCourse {
   price: number;
   order: { id: string; status: string; rejection_reason: string | null } | null;
   course: { id: string; title: string; level: Level; start_date: string | null; status: CourseStatus; teacher: { id: string; name: string };
-    group_id: string | null };
+    image_url?: string | null; lesson_count?: number | null; group_id: string | null };
 }
 
 export interface PaymentCard {

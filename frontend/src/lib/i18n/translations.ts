@@ -1,5 +1,6 @@
 import { medienStatsTranslations, passwordGateTranslations, teacherPanelTranslations } from "./activity-translations";
 import { marketTranslations } from "./market-translations";
+import { onlineTranslations } from "./online-translations";
 import { battleTranslations } from "./battle-translations";
 import { mobileAppTranslations } from "./mobile-app-translations";
 import { videoRoomTranslations } from "./video-room-translations";
@@ -286,6 +287,8 @@ export const translations: Record<string, Namespace> = {
     quickNav: { de: "Schnellzugriff", uz: "Tezkor o'tish" },
     teacherTitle: { de: "Mein Lehrer/in", uz: "Mein Lehrer/in" },
     teacherDesc: { de: "Lehrkräfte, ihre Kurse und kostenlose Live-Stunden", uz: "O'qituvchilar, ularning kurslari va bepul jonli darslar" },
+    onlineTitle: { de: "Online-Kurse", uz: "Online Kurslar" },
+    onlineDesc: { de: "Kurse mit Lehrkraft zum Buchen", uz: "O'qituvchi bilan sotuvdagi online kurslar" },
     dictTitle: { de: "Wörterbuch", uz: "Lug'at" },
     dictDesc: { de: "Wörter suchen, speichern und wiederholen", uz: "So'zlarni qidiring, saqlang va takrorlang" },
     certTitle: { de: "Zertifikate", uz: "Sertifikatlar" },
@@ -321,6 +324,7 @@ export const translations: Record<string, Namespace> = {
     settings: { de: "Einstellungen", uz: "Sozlamalar" },
     support: { de: "Hilfe & Support", uz: "Yordam" },
     myTeacher: { de: "My Teacher", uz: "My Teacher" },
+    onlineCourses: { de: "Online-Kurse", uz: "Online Kurslar" },
     expand: { de: "Sidebar erweitern", uz: "Yon panelni kengaytirish" },
     collapse: { de: "Sidebar einklappen", uz: "Yon panelni yig'ish" },
     closeMenu: { de: "Menü schließen", uz: "Menyuni yopish" },
@@ -2882,4 +2886,5 @@ export const translations: Record<string, Namespace> = {
   tpanel: teacherPanelTranslations,
   pwgate: passwordGateTranslations,
   market: marketTranslations,
+  online: onlineTranslations,
 };

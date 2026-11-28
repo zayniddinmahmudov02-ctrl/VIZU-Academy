@@ -10,7 +10,11 @@ derived: ANMELDUNG with no free place. ANMELDUNG after the enrollment deadline s
 An UPCOMING course is BALD / VORBEREITUNG / ABGESAGT only and takes "Interesse", never an enrollment.
 
 On the first approval the course gets a study group (teacher = the course teacher): every ACTIVE enrollment is a member, so
-the group chat and group video lessons are the classroom; attendance = held group video lessons the student joined."""
+the group chat and group video lessons are the classroom; attendance = held group video lessons the student joined.
+
+Sale state ("Online Kurslar", `sale_status`): DRAFT (not approved) → PUBLISHED (approved and taking enrollments) → CLOSED
+(sales closed by a SUPER_ADMIN, or the teacher's status / deadline ends enrollment) → ARCHIVED. Closing or archiving never
+touches existing enrollments; the teacher's own edits cannot reopen what a SUPER_ADMIN closed or archived."""
 
 import re
 from datetime import date, timedelta
@@ -57,6 +61,8 @@ MAX_PRICE = 100_000_000
 MIN_PAID_PRICE = 1_000
 MAX_COURSES_PER_TEACHER = 100
 TIME_RE = re.compile(r"^([01]\d|2[0-3]):[0-5]\d$")
+SALE_DRAFT, SALE_PUBLISHED, SALE_CLOSED, SALE_ARCHIVED = "DRAFT", "PUBLISHED", "CLOSED", "ARCHIVED"
+SALE_STATUSES = (SALE_DRAFT, SALE_PUBLISHED, SALE_CLOSED, SALE_ARCHIVED)
 
 
 # ---------- validation ----------
@@ -109,7 +115,7 @@ def _apply(course: TeacherCourse, data: dict) -> list[str]:
         put("course_type", data["course_type"])
     if "price" in data:
         put("price", _int(data, "price", 0, MAX_PRICE) or 0)
-    for key, lo, hi in (("duration_weeks", 1, 104), ("lessons_per_week", 1, 14), ("lesson_minutes", 15, 300)):
+    for key, lo, hi in (("duration_weeks", 1, 104), ("lessons_per_week", 1, 14), ("lesson_minutes", 15, 300), ("lesson_count", 1, 500)):
         if key in data:
             put(key, _int(data, key, lo, hi))
     if "max_students" in data:
@@ -152,11 +158,23 @@ def effective_status(course: TeacherCourse, taken: int, today: date | None = Non
     today = today or c.now().astimezone(c.TASHKENT).date()
     if course.status != ST_ANMELDUNG or course.course_type == COURSE_UPCOMING:
         return course.status
-    if course.enrollment_deadline and course.enrollment_deadline < today:
+    deadline_over = course.enrollment_deadline and course.enrollment_deadline < today
+    if deadline_over or course.sales_closed_at or course.archived_at:
         return ST_LAUFEND if course.start_date and course.start_date <= today else ST_VORBEREITUNG
     if taken >= course.max_students:
         return ST_AUSGEBUCHT
     return ST_ANMELDUNG
+
+
+def sale_status(course: TeacherCourse) -> str:
+    """The four states of Online Kurslar; a full course stays PUBLISHED (it just has no free place)."""
+    if course.archived_at:
+        return SALE_ARCHIVED
+    if course.approval_status != APPROVAL_APPROVED:
+        return SALE_DRAFT
+    if course.course_type == COURSE_UPCOMING or effective_status(course, 0) != ST_ANMELDUNG:
+        return SALE_CLOSED
+    return SALE_PUBLISHED
 
 
 def enrollable(db: Session, course: TeacherCourse, taken: int | None = None) -> bool:
@@ -172,6 +190,7 @@ def _base_out(course: TeacherCourse, taken: int) -> dict:
         "id": course.id, "title": course.title, "description": course.description, "language": course.language, "level": course.level,
         "course_type": course.course_type, "price": course.price, "currency": "UZS", "start_date": course.start_date, "end_date": course.end_date,
         "duration_weeks": course.duration_weeks, "lessons_per_week": course.lessons_per_week, "weekdays": course.weekdays or [],
+        "lesson_count": course.lesson_count,
         "lesson_time": course.lesson_time, "lesson_minutes": course.lesson_minutes, "max_students": course.max_students, "enrolled": taken,
         "seats_left": max(0, course.max_students - taken), "enrollment_deadline": course.enrollment_deadline, "image_url": course.image_path,
         "status": effective_status(course, taken), "teacher": {"id": course.teacher_id, "name": c.display_name(course.teacher)},
@@ -203,7 +222,10 @@ def public_courses(db: Session, teacher_id, viewer: User | None) -> list[dict]:
     out = []
     for r in rows:
         taken = seats_taken(db, r.id)
-        out.append({**_base_out(r, taken), **_viewer_part(db, r, viewer, taken)})
+        mine = _viewer_part(db, r, viewer, taken)
+        if r.archived_at and (mine["my_enrollment"] or {}).get("status") not in EN_LIVE:
+            continue
+        out.append({**_base_out(r, taken), **mine})
     order = {ST_ANMELDUNG: 0, ST_AUSGEBUCHT: 1, ST_BALD: 2, ST_VORBEREITUNG: 3, ST_LAUFEND: 4, ST_ABGESCHLOSSEN: 5, ST_ABGESAGT: 6}
     return sorted(out, key=lambda x: order.get(x["status"], 9))
 
@@ -217,6 +239,9 @@ def public_course(db: Session, viewer: User, course_id) -> dict:
         raise c.err(404, "COURSE_NOT_FOUND")
     taken = seats_taken(db, course.id)
     body = {**_base_out(course, taken), **_viewer_part(db, course, viewer, taken)}
+    staff = viewer.id == course.teacher_id or viewer.role in ("SUPER_ADMIN", "ADMIN")
+    if course.archived_at and not staff and (body["my_enrollment"] or {}).get("status") not in EN_LIVE:
+        raise c.err(404, "COURSE_NOT_FOUND")
     body["teacher"]["photo_url"] = profile.photo_path if profile else None
     body["teacher"]["verified"] = bool(profile and profile.verified)
     return body
@@ -242,6 +267,7 @@ def _teacher_out(db: Session, course: TeacherCourse) -> dict:
     return {**_base_out(course, taken), "teacher_status": course.status, "approval_status": course.approval_status,
             "reject_reason": course.reject_reason, "submitted_at": course.submitted_at, "reviewed_at": course.reviewed_at,
             "group_id": course.group_id, "enrollment_counts": {k: int(v) for k, v in counts.items()}, "interests": int(interests),
+            "sale_status": sale_status(course), "teacher_materials_allowed": course.teacher_materials_allowed,
             "created_at": course.created_at, "updated_at": course.updated_at}
 
 
@@ -297,6 +323,8 @@ def update(db: Session, teacher: User, course_id, data: dict) -> dict:
 
 def submit(db: Session, teacher: User, course_id) -> dict:
     course = _own(db, teacher, course_id, lock=True)
+    if course.archived_at:
+        raise c.err(409, "COURSE_ARCHIVED")
     if course.approval_status not in (APPROVAL_DRAFT, APPROVAL_REJECTED, APPROVAL_UNPUBLISHED):
         raise c.err(409, "COURSE_NOT_SUBMITTABLE")
     profile = c.profile_of(db, teacher.id)
@@ -334,7 +362,7 @@ def _status_changed(db: Session, course: TeacherCourse, old: str) -> None:
                                                                   TeacherCourseEnrollment.status.in_((EN_ACTIVE, EN_PENDING_PAYMENT)))):
             c.notify(db, e.student_id, "Kurs bekor qilindi / Kurs abgesagt", f"«{course.title}» bekor qilindi. To'lov bo'yicha administrator bog'lanadi.",
                      f"/my-teacher/{course.teacher_id}", course=True)
-    elif course.status == ST_ANMELDUNG and old != ST_ANMELDUNG:
+    elif course.status == ST_ANMELDUNG and old != ST_ANMELDUNG and sale_status(course) == SALE_PUBLISHED:
         _announce_open(db, course)
 
 
@@ -442,7 +470,7 @@ def _approve(db: Session, course: TeacherCourse, admin: User | None) -> None:
     course.reviewed_by = admin.id if admin else None
     ensure_group(db, course, admin.id if admin else course.teacher_id)
     c.notify(db, course.teacher_id, "Kurs tasdiqlandi / Kurs freigegeben", f"«{course.title}» endi talabalarga ko'rinadi.", "/teacher/meine-kurse")
-    if course.status == ST_ANMELDUNG:
+    if course.status == ST_ANMELDUNG and sale_status(course) == SALE_PUBLISHED:
         _announce_open(db, course)
 
 

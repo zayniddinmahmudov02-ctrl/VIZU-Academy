@@ -79,9 +79,11 @@ def card(user: User, profile: TeacherProfile | None) -> dict:
 
 
 def _open_course_exists(teacher_col, statuses: tuple[str, ...] | None = None):
-    cond = [TeacherCourse.teacher_id == teacher_col, TeacherCourse.approval_status == APPROVAL_APPROVED]
+    cond = [TeacherCourse.teacher_id == teacher_col, TeacherCourse.approval_status == APPROVAL_APPROVED, TeacherCourse.archived_at.is_(None)]
     if statuses:
         cond.append(TeacherCourse.status.in_(statuses))
+    if statuses == (ST_ANMELDUNG,):
+        cond.append(TeacherCourse.sales_closed_at.is_(None))
     return exists(select(TeacherCourse.id).where(*cond))
 
 

@@ -9,6 +9,9 @@ interest lists, reviews with reports, free special lessons with sign-ups. The ru
   through VIZU Pay (subscription_orders.teacher_course_id, manual card transfer approved by a SUPER_ADMIN); the enrollment
   becomes ACTIVE only on that approval. `price_snapshot` keeps what was charged even if the course price changes later.
 * teacher_course_interests — "Interesse" for upcoming courses; never an enrollment.
+* "Online Kurslar" (2026-11-29, migration e1a7c4b9f2d6) are these courses: `sales_closed_at` / `archived_at` are the sale states
+  Closed / Archived, `lesson_count` the number of lessons; teacher_course_materials — files (protected storage), links and
+  texts of a course, only for its enrolled students, its teacher and a SUPER_ADMIN.
 * teacher_reviews — one review per student and course (unique), 1–5 stars; only a student with a real enrollment writes one;
   hiding is a moderation step (row and text stay). teacher_review_reports — reports of a review (one per reporter).
 * special_lessons — a teacher's one-off free live lesson (≤ 90 min), visible and joinable only after a SUPER_ADMIN approved
@@ -18,6 +21,7 @@ from datetime import date, datetime
 from uuid import UUID
 
 from sqlalchemy import (
+    Boolean,
     CheckConstraint,
     Date,
     DateTime,
@@ -53,6 +57,10 @@ EN_PENDING_PAYMENT, EN_ACTIVE, EN_COMPLETED = "PENDING_PAYMENT", "ACTIVE", "COMP
 EN_CANCELLED, EN_REJECTED, EN_REFUNDED = "CANCELLED", "REJECTED", "REFUNDED"
 ENROLLMENT_STATUSES = (EN_PENDING_PAYMENT, EN_ACTIVE, EN_COMPLETED, EN_CANCELLED, EN_REJECTED, EN_REFUNDED)
 EN_LIVE = (EN_PENDING_PAYMENT, EN_ACTIVE, EN_COMPLETED)  # hold the student's place (one per course)
+EN_ACCESS = (EN_ACTIVE, EN_COMPLETED)  # may open the course materials
+
+MATERIAL_FILE, MATERIAL_LINK, MATERIAL_TEXT = "file", "link", "text"
+MATERIAL_KINDS = (MATERIAL_FILE, MATERIAL_LINK, MATERIAL_TEXT)
 
 REVIEW_VISIBLE, REVIEW_HIDDEN = "visible", "hidden"
 REPORT_OPEN, REPORT_RESOLVED = "open", "resolved"
@@ -96,6 +104,7 @@ class TeacherCourse(BaseModel):
         CheckConstraint("price >= 0 AND (course_type <> 'FREE' OR price = 0)", name="ck_teacher_courses_price"),
         CheckConstraint("max_students BETWEEN 1 AND 500", name="ck_teacher_courses_max_students"),
         CheckConstraint("end_date IS NULL OR start_date IS NULL OR end_date >= start_date", name="ck_teacher_courses_dates"),
+        CheckConstraint("lesson_count IS NULL OR lesson_count BETWEEN 1 AND 500", name="ck_teacher_courses_lesson_count"),
         Index("ix_teacher_courses_teacher", "teacher_id", "approval_status"),
         Index("ix_teacher_courses_catalog", "approval_status", "status"),
     )
@@ -124,8 +133,32 @@ class TeacherCourse(BaseModel):
     reviewed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     reject_reason: Mapped[str | None] = mapped_column(String(500), nullable=True)
     group_id: Mapped[UUID | None] = mapped_column(PGUUID(as_uuid=True), ForeignKey("study_groups.id", ondelete="SET NULL"), nullable=True)
+    lesson_count: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    sales_closed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    archived_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    teacher_materials_allowed: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True, server_default="true")
 
     teacher = relationship("User", foreign_keys=[teacher_id], lazy="joined")
+
+
+class TeacherCourseMaterial(BaseModel):
+    __tablename__ = "teacher_course_materials"
+    __table_args__ = (
+        CheckConstraint(f"kind IN ({_ids(*MATERIAL_KINDS)})", name="ck_teacher_course_materials_kind"),
+        Index("ix_teacher_course_materials_course", "course_id", "position"),
+    )
+
+    course_id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), ForeignKey("teacher_courses.id", ondelete="CASCADE"), nullable=False)
+    kind: Mapped[str] = mapped_column(String(8), nullable=False)
+    title: Mapped[str] = mapped_column(String(200), nullable=False)
+    url: Mapped[str | None] = mapped_column(String(1000), nullable=True)  # kind link
+    body: Mapped[str | None] = mapped_column(Text, nullable=True)  # kind text / a note under a file or link
+    file_name: Mapped[str | None] = mapped_column(String(120), nullable=True)  # random name inside the protected folder
+    file_type: Mapped[str | None] = mapped_column(String(10), nullable=True)  # pdf | image | audio
+    file_size: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    position: Mapped[int] = mapped_column(Integer, nullable=False, default=0, server_default="0")
+    is_published: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True, server_default="true")
+    created_by: Mapped[UUID | None] = mapped_column(PGUUID(as_uuid=True), ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
 
 
 class TeacherCourseEnrollment(BaseModel):

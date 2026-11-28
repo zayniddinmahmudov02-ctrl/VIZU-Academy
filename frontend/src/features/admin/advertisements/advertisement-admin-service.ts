@@ -33,6 +33,8 @@ export interface AdminAdvertisement {
   internal_path: string | null;
   /** false: the chosen student page no longer exists — students get the fallback page */
   link_valid: boolean;
+  /** linked online course (Admin → Online Kurslar): while it is on sale the banner opens it */
+  course_id?: string | null;
   cta_text: string;
   is_active: boolean;
   priority: number;

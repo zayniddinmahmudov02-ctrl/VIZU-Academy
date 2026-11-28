@@ -12,6 +12,8 @@ export const part10: Record<string, Record<string, [string, string]>> = {
     quickNav: ["Quick access", "Быстрый доступ"],
     teacherTitle: ["My teacher", "Мой преподаватель"],
     teacherDesc: ["Teachers, their courses and free live lessons", "Преподаватели, их курсы и бесплатные онлайн-уроки"],
+    onlineTitle: ["Online courses", "Онлайн-курсы"],
+    onlineDesc: ["Courses with a teacher you can book", "Курсы с преподавателем, на которые можно записаться"],
     dictTitle: ["Dictionary", "Словарь"],
     dictDesc: ["Look up, save and review words", "Ищите, сохраняйте и повторяйте слова"],
     certTitle: ["Certificates", "Сертификаты"],

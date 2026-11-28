@@ -39,7 +39,7 @@ def get_active_advertisement(
     inside its date range, highest priority) — or null. No analytics and no
     destination URL: the banner links to the click-tracking redirect."""
     ad = service.get_current(db)
-    return service.to_public(ad) if ad else None
+    return service.to_public(ad, db) if ad else None
 
 
 @router.get("/active-list", response_model=list[AdvertisementPublic])
@@ -50,7 +50,7 @@ def list_active_advertisements(
     """All advertisements currently eligible for the dashboard carousel, in
     display order (priority first). Same public fields as /active — no
     analytics, no destination URL. /active is unchanged (= the first one)."""
-    return [service.to_public(ad) for ad in service.list_current(db)]
+    return [service.to_public(ad, db) for ad in service.list_current(db)]
 
 
 @router.post("/{advertisement_id}/impression", response_model=ImpressionResult)

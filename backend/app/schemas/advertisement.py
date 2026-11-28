@@ -131,6 +131,8 @@ class AdvertisementAdmin(BaseSchema):
     # valid — false: the page was removed, students are sent to the fallback
     internal_path: str | None
     link_valid: bool
+    # the online course this announcement is linked to (managed in Admin → Online Kurslar)
+    course_id: UUID | None = None
     cta_text: str
     is_active: bool
     priority: int

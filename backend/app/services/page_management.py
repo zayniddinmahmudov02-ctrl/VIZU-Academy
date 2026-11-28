@@ -66,6 +66,8 @@ _ROUTES = (
     ("/admin/users", "Users", "Users", "ADMIN_PAGE", "users", True, False),
     ("/admin/team", "Team", "Users", "ADMIN_PAGE", "users", True, False),
     ("/admin/lehrer-marktplatz", "Lehrer-Marktplatz", "Teachers", "ADMIN_PAGE", "teacher_market", True, False),
+    ("/admin/online-kurse", "Online Kurslar", "Teachers", "ADMIN_PAGE", "teacher_market", True, False),
+    ("/admin/online-kurse/[courseId]", "Online Kurs (Studenten, Materialien)", "Teachers", "ADMIN_PAGE", "teacher_market", True, False),
     ("/admin/teacher-assignments", "Lehrer-Zuweisungen", "Teachers", "ADMIN_PAGE", "users", True, False),
     ("/admin/premium-users", "Premium-Users", "Payments", "ADMIN_PAGE", "payments", True, False),
     ("/admin/certificates", "Zertifikate", "Certificates", "ADMIN_PAGE", "certificates", True, False),

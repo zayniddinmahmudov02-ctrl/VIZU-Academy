@@ -4,9 +4,10 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Flag, Plus, Send, Users, Video } from "lucide-react";
+import { Flag, FolderOpen, Plus, Send, Users, Video } from "lucide-react";
 
 import { EmptyState, ErrorState, Loading, Panel, TeacherPageTitle } from "@/components/teacher/teacher-ui";
+import MaterialsManager from "@/features/online-courses/components/materials-manager";
 import { useTranslation } from "@/lib/i18n/use-translation";
 
 import {
@@ -20,7 +21,8 @@ import { Modal, Pill, Stars, buttonPrimary, buttonSecondary, formatDate, formatD
 // ================= Meine Kurse =================
 
 const EMPTY: CourseInput = { title: "", description: "", language: "Deutsch", level: "A1", course_type: "PAID", price: 0, max_students: 12, status: "VORBEREITUNG",
-  weekdays: [], lesson_time: "", start_date: null, end_date: null, enrollment_deadline: null, duration_weeks: null, lessons_per_week: null, lesson_minutes: null };
+  weekdays: [], lesson_time: "", start_date: null, end_date: null, enrollment_deadline: null, duration_weeks: null, lessons_per_week: null, lesson_minutes: null,
+  lesson_count: null };
 
 function CourseForm({ course, onSaved }: { course: TeacherCourseItem | null; onSaved: (c: TeacherCourseItem) => void }) {
   const { t } = useTranslation();
@@ -29,7 +31,7 @@ function CourseForm({ course, onSaved }: { course: TeacherCourseItem | null; onS
     title: course.title, description: course.description ?? "", language: course.language, level: course.level, course_type: course.course_type,
     price: course.price, max_students: course.max_students, status: course.teacher_status, weekdays: course.weekdays, lesson_time: course.lesson_time ?? "",
     start_date: course.start_date, end_date: course.end_date, enrollment_deadline: course.enrollment_deadline, duration_weeks: course.duration_weeks,
-    lessons_per_week: course.lessons_per_week, lesson_minutes: course.lesson_minutes,
+    lessons_per_week: course.lessons_per_week, lesson_minutes: course.lesson_minutes, lesson_count: course.lesson_count ?? null,
   } : EMPTY);
   const save = useMutation({
     mutationFn: () => {
@@ -70,8 +72,9 @@ function CourseForm({ course, onSaved }: { course: TeacherCourseItem | null; onS
         <label className="text-xs text-text-secondary">{t("market.endDate")}<input type="date" className={inputClass} value={f.end_date ?? ""} onChange={str("end_date")} /></label>
         <label className="text-xs text-text-secondary">{t("market.enrollmentDeadline")}<input type="date" className={inputClass} value={f.enrollment_deadline ?? ""} onChange={str("enrollment_deadline")} /></label>
       </div>
-      <div className="grid gap-3 sm:grid-cols-4">
+      <div className="grid gap-3 sm:grid-cols-5">
         <label className="text-xs text-text-secondary">{t("market.durationWeeks")}<input type="number" min={1} max={104} className={inputClass} value={f.duration_weeks ?? ""} onChange={num("duration_weeks")} /></label>
+        <label className="text-xs text-text-secondary">{t("online.lessonCount")}<input type="number" min={1} max={500} className={inputClass} value={f.lesson_count ?? ""} onChange={num("lesson_count")} data-testid="cf-lesson-count" /></label>
         <label className="text-xs text-text-secondary">{t("market.lessonsPerWeek")}<input type="number" min={1} max={14} className={inputClass} value={f.lessons_per_week ?? ""} onChange={num("lessons_per_week")} /></label>
         <label className="text-xs text-text-secondary">{t("market.lessonTime")}<input type="time" className={inputClass} value={f.lesson_time ?? ""} onChange={str("lesson_time")} /></label>
         <label className="text-xs text-text-secondary">{t("market.lessonMinutes")}<input type="number" min={15} max={300} className={inputClass} value={f.lesson_minutes ?? ""} onChange={num("lesson_minutes")} /></label>
@@ -127,6 +130,7 @@ export function TeacherCoursesManager() {
   const q = useQuery({ queryKey: ["teacher-market-courses"], queryFn: getOwnCourses });
   const [editing, setEditing] = useState<TeacherCourseItem | "new" | null>(null);
   const [roster, setRoster] = useState<TeacherCourseItem | null>(null);
+  const [materialsOf, setMaterialsOf] = useState<TeacherCourseItem | null>(null);
   const [notice, setNotice] = useState("");
   const refresh = () => void qc.invalidateQueries({ queryKey: ["teacher-market-courses"] });
   const submit = useMutation({ mutationFn: (id: string) => submitCourse(id), onSuccess: refresh });
@@ -154,6 +158,7 @@ export function TeacherCoursesManager() {
                 <div className="flex flex-wrap items-center gap-2">
                   <Pill tone={c.approval_status} testId="own-course-approval">{t(`market.approval_${c.approval_status}`)}</Pill>
                   <Pill tone={c.status}>{t(`market.status_${c.status}`)}</Pill>
+                  {(c.sale_status === "CLOSED" || c.sale_status === "ARCHIVED") && <Pill tone="UNPUBLISHED" testId="own-course-sale">{t(`online.sale_${c.sale_status}`)}</Pill>}
                 </div>
               </div>
               <div className="mt-3 flex flex-wrap gap-2">
@@ -163,6 +168,7 @@ export function TeacherCoursesManager() {
                     <Send size={16} /> {t("market.submit")}</button>
                 )}
                 <button type="button" className={buttonSecondary} onClick={() => setRoster(c)} data-testid="own-course-roster"><Users size={16} /> {t("market.students")}</button>
+                <button type="button" className={buttonSecondary} onClick={() => setMaterialsOf(c)} data-testid="own-course-materials"><FolderOpen size={16} /> {t("online.materials")}</button>
                 {c.group_id && <Link href={`/teacher/groups/${c.group_id}`} className={buttonSecondary}>{t("market.toClassroom")}</Link>}
               </div>
             </li>
@@ -189,6 +195,9 @@ export function TeacherCoursesManager() {
       </Modal>
       <Modal open={!!roster} onClose={() => setRoster(null)} title={`${t("market.rosterTitle")}: ${roster?.title ?? ""}`} wide testId="roster-dialog">
         {roster && <Roster courseId={roster.id} />}
+      </Modal>
+      <Modal open={!!materialsOf} onClose={() => setMaterialsOf(null)} title={`${t("online.materials")}: ${materialsOf?.title ?? ""}`} wide testId="materials-dialog">
+        {materialsOf && <MaterialsManager courseId={materialsOf.id} scope="teacher" canEdit={materialsOf.teacher_materials_allowed !== false} />}
       </Modal>
     </div>
   );

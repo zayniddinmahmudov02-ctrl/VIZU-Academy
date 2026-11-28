@@ -25,7 +25,7 @@ from app.core.client_ip import client_ip
 from app.db.session import get_db
 from app.models.teacher_market import TeacherReview
 from app.models.user import User
-from app.services.teacher_market import certificates, common, courses, enrollments, profiles, reviews, special_lessons
+from app.services.teacher_market import certificates, common, courses, enrollments, materials, profiles, reviews, special_lessons
 
 router = APIRouter(prefix="/my-teacher", tags=["My Teacher"])
 special_router = APIRouter(prefix="/special-lessons", tags=["Special lessons"])
@@ -62,6 +62,7 @@ class CourseIn(_In):
     start_date: date | None = None
     end_date: date | None = None
     duration_weeks: int | None = None
+    lesson_count: int | None = None
     lessons_per_week: int | None = None
     weekdays: list[str] | None = None
     lesson_time: str | None = Field(None, max_length=5)
@@ -297,6 +298,43 @@ async def course_image(course_id: UUID, file: UploadFile = File(...), x: float |
 @teacher_router.get("/courses/{course_id}/students")
 def course_students(course_id: UUID, db: Session = Depends(get_db), teacher: User = Depends(require_teacher_panel_access)):
     return courses.students(db, teacher, course_id)
+
+
+class MaterialIn(_In):
+    title: str | None = Field(None, max_length=250)
+    body: str | None = Field(None, max_length=12000)
+    url: str | None = Field(None, max_length=1000)
+    position: int | None = None
+    is_published: bool | None = None
+
+
+# course materials: own course only (others 404); writing needs the SUPER_ADMIN's `teacher_materials_allowed`
+@teacher_router.get("/courses/{course_id}/materials")
+def course_materials(course_id: UUID, db: Session = Depends(get_db), teacher: User = Depends(require_teacher_panel_access)):
+    return materials.items(db, materials.teacher_course(db, teacher, course_id))
+
+
+@teacher_router.post("/courses/{course_id}/materials", status_code=201)
+async def add_material(course_id: UUID, kind: str = Form(..., max_length=10), title: str = Form(..., max_length=250),
+                       url: str | None = Form(None, max_length=1000), body: str | None = Form(None, max_length=12000),
+                       file: UploadFile | None = File(None), db: Session = Depends(get_db),
+                       teacher: User = Depends(require_teacher_panel_access)):
+    course = materials.teacher_course(db, teacher, course_id, write=True)
+    return await materials.create(db, course, teacher, kind=kind, title=title, url=url, body=body, file=file)
+
+
+@teacher_router.patch("/courses/{course_id}/materials/{material_id}")
+def update_material(course_id: UUID, material_id: UUID, data: MaterialIn, db: Session = Depends(get_db),
+                    teacher: User = Depends(require_teacher_panel_access)):
+    course = materials.teacher_course(db, teacher, course_id, write=True)
+    return materials.update(db, course, material_id, data.model_dump(exclude_unset=True))
+
+
+@teacher_router.delete("/courses/{course_id}/materials/{material_id}")
+def delete_material(course_id: UUID, material_id: UUID, db: Session = Depends(get_db),
+                    teacher: User = Depends(require_teacher_panel_access)):
+    course = materials.teacher_course(db, teacher, course_id, write=True)
+    return materials.delete(db, course, material_id)
 
 
 @teacher_router.get("/reviews")

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { AnimatePresence, motion } from "framer-motion";
 import { BarChart3, Eye, EyeOff, Loader2, Megaphone, Pencil, Plus, Trash2, X } from "lucide-react";
@@ -371,6 +372,11 @@ export default function WerbungBannerManager() {
                     <p className="truncate text-xs text-[var(--admin-text-secondary)]" title={ad.internal_path ?? ad.target_url ?? ""}>
                       {ad.link_type === "INTERNAL" ? `Seite: ${ad.internal_path ?? "—"}` : `Extern: ${ad.target_url ?? "—"}`}
                     </p>
+                    {ad.course_id && (
+                      <Link href={`/admin/online-kurse/${ad.course_id}`} className="text-xs font-semibold text-[var(--admin-primary)]" data-testid="ad-course">
+                        Online-Kurs verknüpft (öffnet den Kurs, solange er im Verkauf ist)
+                      </Link>
+                    )}
                     {!ad.link_valid && (
                       <p className="text-xs font-semibold text-[var(--admin-danger)]" data-testid="ad-link-invalid">
                         Seite nicht mehr verfügbar — Studenten landen auf dem Dashboard. Bitte neu wählen.

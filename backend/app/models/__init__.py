@@ -90,6 +90,7 @@ from .teacher_market import (
     TeacherCourse,
     TeacherCourseEnrollment,
     TeacherCourseInterest,
+    TeacherCourseMaterial,
     TeacherReview,
     TeacherReviewReport,
 )

@@ -253,6 +253,7 @@ def my_courses(db: Session, student: User) -> list[dict]:
         out.append({"id": e.id, "status": e.status, "created_at": e.created_at, "activated_at": e.activated_at, "price": e.price_snapshot,
                     "order": {"id": order.id, "status": order.status, "rejection_reason": order.rejection_reason} if order else None,
                     "course": {"id": course.id, "title": course.title, "level": course.level, "start_date": course.start_date,
+                               "image_url": course.image_path, "lesson_count": course.lesson_count,
                                "status": courses_svc.effective_status(course, courses_svc.seats_taken(db, course.id)),
                                "teacher": {"id": course.teacher_id, "name": c.display_name(course.teacher)},
                                "group_id": course.group_id if e.status == EN_ACTIVE else None}})

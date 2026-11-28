@@ -143,6 +143,8 @@ from app.api.teacher_market import admin_router as admin_teacher_market_router
 from app.api.teacher_market import router as my_teacher_router
 from app.api.teacher_market import special_router as special_lessons_router
 from app.api.teacher_market import teacher_router as teacher_market_router
+from app.api.online_courses import admin_router as admin_online_courses_router
+from app.api.online_courses import router as online_courses_router
 from app.api.global_chat import admin_router as admin_global_chat_router
 from app.api.global_chat import router as global_chat_router
 
@@ -402,6 +404,8 @@ _ALL_ROUTERS = [
     special_lessons_router,
     teacher_market_router,
     admin_teacher_market_router,
+    online_courses_router,
+    admin_online_courses_router,
     health_router,
 ]
 

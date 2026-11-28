@@ -39,6 +39,11 @@ class Advertisement(BaseModel):
     priority: Mapped[int] = mapped_column(Integer, nullable=False, default=0, server_default="0")
     starts_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     ends_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    # a course announcement linked to an online course (Admin → Online Kurslar): while that course is on sale the banner opens it;
+    # otherwise the link fields above apply unchanged
+    course_id: Mapped[UUID | None] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("teacher_courses.id", ondelete="SET NULL"), nullable=True, index=True
+    )
 
 
 class AdvertisementEvent(BaseModel):
