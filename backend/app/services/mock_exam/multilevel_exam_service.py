@@ -12,7 +12,8 @@ Scoring (owner, 2026-11-28 — tables in multilevel_scoring.py): every section 0
 * Lesen / Hören: correct answers on the 35-question scale (Hören 30 → × 35 / 30, rounded half up) → the Lesen table (bands C1 28–35 → 65–75,
   B2 18–27 → 51–64, B1 10–17 → 38–50, below 0–9 → 0–37; admin-configurable).
 * Schreiben / Sprechen: graded by the AI after the section is closed (multilevel_ai.py: Schreiben Teil 1.1 / 1.2 / 2 = 5 + 7 + 24 → the official
-  36 → 75 table; Sprechen six criteria per Teil, linear to 75). A raw score the Schreiben table does not cover waits for the Super Admin.
+  36 → 75 table; Sprechen three tasks × 0–7 = raw 0–21 → the official Speaking table). Conversion only in convert_raw (multilevel_scoring
+  speaking_raw_to_rating / writing_raw_to_rating); a raw score the Schreiben table does not cover waits for the Super Admin.
 * The Super Admin may override any of the four section scores (reason required; old / new / reason / admin / time kept in ai_evaluations,
   kind ML_SECTION). An override wins and survives an AI re-run; it can be cleared again.
 * Section level: admin-configurable bands (default below B1 0–37, B1 38–50, B2 51–64, C1 65–75). Overall level: admin setting `overall_rule` —
@@ -80,7 +81,8 @@ SCORE_50_CHOICES = (UNGEKLAERT, "B1", "B2")
 OVERALL_RULES = ("UNCONFIRMED", "AVERAGE", "LOWEST")
 SETTINGS_KEY = "multilevel_scoring"
 DEFAULT_SETTINGS = {"score_50": UNGEKLAERT, "overall_rule": "UNCONFIRMED", "bands": dict(scoring.DEFAULT_BANDS),
-                    "lesen_table": scoring.default_lesen_table(), "schreiben_table": [list(r) for r in scoring.DEFAULT_SCHREIBEN_TABLE]}
+                    "lesen_table": scoring.default_lesen_table(), "schreiben_table": [list(r) for r in scoring.DEFAULT_SCHREIBEN_TABLE],
+                    "sprechen_table": list(scoring.DEFAULT_SPRECHEN_TABLE)}
 ML_SECTION_KIND = "ML_SECTION"  # ai_evaluations.kind of a Multilevel attempt section (AI runs + Super Admin overrides)
 RANK = {NICHT_BESTANDEN: 0, "B1": 1, UNGEKLAERT: 1.5, "B2": 2, "C1": 3}
 
@@ -116,7 +118,7 @@ def get_settings(db: Session) -> dict:
     if value["overall_rule"] not in OVERALL_RULES:
         value["overall_rule"] = "UNCONFIRMED"
     for key, check in (("bands", scoring.validate_bands), ("lesen_table", scoring.validate_lesen_table),
-                       ("schreiben_table", scoring.validate_schreiben_table)):
+                       ("schreiben_table", scoring.validate_schreiben_table), ("sprechen_table", scoring.validate_sprechen_table)):
         try:
             value[key] = check(value[key])
         except ValueError:
@@ -885,8 +887,12 @@ def public_evaluation(latest: dict | None) -> dict | None:
     if not latest or not isinstance(latest.get("result"), dict):
         return None
     r = latest["result"]
-    keep = ("raw", "raw_max", "converted", "teile", "summary", "strengths", "mistakes", "recommendations", "limitations", "conversion_missing")
-    return {k: r.get(k) for k in keep} | {"evaluated_at": latest.get("created_at")}
+    keep = ("raw", "raw_max", "converted", "teile", "summary", "strengths", "mistakes", "recommendations", "limitations", "conversion_missing",
+            "scale_version", "max_converted", "needs_admin", "normalization")
+    out = {k: r.get(k) for k in keep} | {"evaluated_at": latest.get("created_at"), "score_source": "AI"}
+    # the field names of the scoring spec (2026-11-28 #2) next to the short ones the UI uses
+    return out | {"raw_score": out["raw"], "max_raw_score": out["raw_max"], "converted_score": out["converted"],
+                  "max_converted_score": out.get("max_converted") or SECTION_MAX, "scoring_scale_version": out.get("scale_version")}
 
 
 def _history(db: Session, section_id: UUID) -> list[dict]:
@@ -900,7 +906,8 @@ def _history(db: Session, section_id: UUID) -> list[dict]:
         r = ev.result if isinstance(ev.result, dict) else {}
         out.append({"id": ev.id, "source": ev.source, "status": ev.status, "score": ev.score, "created_at": ev.created_at, "actor": actor,
                     "model": ev.model, "error": ev.error, "old_score": r.get("old_score"), "new_score": r.get("new_score"),
-                    "reason": r.get("reason"), "raw": r.get("raw"), "raw_max": r.get("raw_max"), "cleared": bool(r.get("cleared"))})
+                    "reason": r.get("reason"), "raw": r.get("raw"), "raw_max": r.get("raw_max"), "cleared": bool(r.get("cleared")),
+                    "scale_version": r.get("scale_version"), "normalization": r.get("normalization")})
     return out
 
 
@@ -918,9 +925,11 @@ def _locked_section(db: Session, attempt_id: UUID, section_type: str) -> tuple[M
 
 
 def override_section(db: Session, admin: User, attempt_id: UUID, section_type: str, score: int | None, reason: str,
-                     feedback: str | None = None) -> dict:
-    """Super Admin sets (or with score None clears) the score of any of the four sections. Old / new score, reason, admin and time go to
-    ai_evaluations (MANUAL_OVERRIDE) + the audit log; the rule / AI score stays in auto_score and counts again once the override is cleared."""
+                     feedback: str | None = None, raw: float | None = None) -> dict:
+    """Super Admin sets (or with score None and no raw clears) the score of any of the four sections. Schreiben / Sprechen may be given as a
+    RAW score (Schreiben 0–36, Sprechen 0–21) — converted by the same official table as the AI's (convert_raw); a Schreiben raw score in a range
+    the table does not have needs the final score too. Old / new score, raw, scale version, reason, admin and time go to ai_evaluations
+    (MANUAL_OVERRIDE) + the audit log; the rule / AI score stays in auto_score and counts again once the override is cleared."""
     from app.models.lesson_skill import EVAL_SOURCE_OVERRIDE, EVAL_SUCCEEDED, AiEvaluation
 
     if section_type not in SECTIONS:
@@ -930,8 +939,22 @@ def override_section(db: Session, admin: User, attempt_id: UUID, section_type: s
     reason = (reason or "").strip()
     if len(reason) < 3:
         raise _err(422, "REASON_REQUIRED")
-    attempt, s = _locked_section(db, attempt_id, section_type)
     settings = get_settings(db)
+    note = None
+    if raw is not None:
+        if section_type not in GRADED_SECTIONS:
+            raise _err(422, "RAW_ONLY_FOR_SCHREIBEN_SPRECHEN")
+        try:
+            raw, note = scoring.validate_raw_score(section_type, raw)
+            converted = convert_raw(section_type, raw, settings)
+        except ValueError as exc:
+            raise _err(422, f"INVALID_RAW: {exc}") from None
+        if converted is None and score is None:
+            raise _err(422, "CONVERSION_MISSING: the Schreiben table has no row for this raw score — give the final score too")
+        if converted is not None and score is not None and converted != score:
+            raise _err(422, f"RAW_SCORE_MISMATCH: raw {raw:g} converts to {converted}")
+        score = converted if converted is not None else score
+    attempt, s = _locked_section(db, attempt_id, section_type)
     old = s.score
     s.override_score = score
     if score is not None:
@@ -943,11 +966,15 @@ def override_section(db: Session, admin: User, attempt_id: UUID, section_type: s
     db.add(AiEvaluation(kind=ML_SECTION_KIND, submission_id=s.id, user_id=attempt.user_id, source=EVAL_SOURCE_OVERRIDE, status=EVAL_SUCCEEDED,
                         score=score, actor_id=admin.id,
                         result={"old_score": old, "new_score": s.score, "reason": reason[:1000], "auto_score": s.auto_score, "cleared": score is None,
-                                "section_type": section_type, "attempt_id": str(attempt.id)}))
+                                "section_type": section_type, "attempt_id": str(attempt.id), "raw": raw,
+                                "raw_max": scoring.RAW_MAX.get(section_type) if raw is not None else None, "max_converted": SECTION_MAX,
+                                "scale_version": scoring.get_scoring_scale_version(settings) if raw is not None else None,
+                                "normalization": note, "score_source": "MANUAL"}))
     _recompute(db, attempt, settings)
     db.commit()
     write_audit(db, actor_id=str(admin.id), action="multilevel_section_override", target_user_id=str(attempt.user_id),
-                details=f"attempt={attempt.id}; section={section_type}; old={old}; new={s.score}; cleared={score is None}")
+                details=f"attempt={attempt.id}; section={section_type}; old={old}; new={s.score}; raw={raw}; cleared={score is None}"
+                        + (f"; {note}" if note else ""))
     return admin_attempt_detail(db, attempt.id)
 
 
@@ -971,13 +998,18 @@ def request_reevaluation(db: Session, admin: User, attempt_id: UUID, section_typ
     return admin_attempt_detail(db, attempt.id)
 
 
-def apply_ai_result(db: Session, s: MockAttemptSection, raw: float, raw_max: float, settings: dict) -> None:
-    """Store the AI's raw score on the section and settle the score (the caller holds the attempt lock and commits)."""
+def convert_raw(section_type: str, raw: float, settings: dict) -> int | None:
+    """The one place a Schreiben / Sprechen raw score becomes 0–75 (official tables in the settings). None: the Schreiben table has no row."""
+    if section_type == "SCHREIBEN":
+        return scoring.writing_raw_to_rating(raw, settings["schreiben_table"])
+    return scoring.speaking_raw_to_rating(raw, settings["sprechen_table"])
+
+
+def apply_ai_result(db: Session, s: MockAttemptSection, raw: float, raw_max: float, settings: dict, needs_admin: bool = False) -> None:
+    """Store the AI's raw score on the section and settle the score (the caller holds the attempt lock and commits). `needs_admin`: the AI
+    could not judge everything (e.g. a recording nobody could hear) — the raw score is kept, the section waits for the Super Admin."""
     s.ai_raw, s.ai_raw_max = raw, raw_max
-    if s.section_type == "SCHREIBEN":
-        s.auto_score = scoring.schreiben_score(raw, settings["schreiben_table"])
-    else:
-        s.auto_score = scoring.sprechen_score(raw, raw_max)
+    s.auto_score = None if needs_admin else convert_raw(s.section_type, raw, settings)
     s.ai_status = AI_DONE if s.auto_score is not None else AI_NEEDS_ADMIN
     _settle(s, SOURCE_AI)
     s.level = section_level(s.score, settings) if s.score is not None else None
@@ -1006,8 +1038,13 @@ def rescore_attempt(db: Session, attempt: MockTestAttempt, settings: dict) -> bo
                 # a teacher already scored a submission (old per-task review, its own scale): never let the AI replace a person —
                 # the Super Admin sets the section score (the teacher's score is shown next to the text / recording)
                 s.ai_status = AI_NEEDS_ADMIN if _has_teacher_score(db, attempt, s) else AI_PENDING
-        if s.section_type == "SCHREIBEN" and s.ai_raw is not None and s.ai_status in (AI_DONE, AI_NEEDS_ADMIN):
-            apply_ai_result(db, s, s.ai_raw, s.ai_raw_max or scoring.SCHREIBEN_RAW_MAX, settings)  # the table may have changed
+        # the table may have changed: re-convert a stored raw score of the CURRENT scale (Schreiben 0–36, Sprechen 0–21; an old Sprechen raw of
+        # the former 6-criteria scheme is never put through the new table — it needs a new AI run: scripts/multilevel_speaking_rescore)
+        on_scale = s.ai_raw is not None and (s.ai_raw_max or 0) == scoring.RAW_MAX[s.section_type]
+        if on_scale and s.ai_status == AI_DONE:
+            apply_ai_result(db, s, s.ai_raw, s.ai_raw_max, settings)
+        elif on_scale and s.ai_status == AI_NEEDS_ADMIN and s.section_type == "SCHREIBEN":
+            apply_ai_result(db, s, s.ai_raw, s.ai_raw_max, settings)  # a completed Schreiben table converts it now
     _recompute(db, attempt, settings, secs)
     after = (attempt.total_score, attempt.result_level, tuple((t, secs[t].score, secs[t].level) for t in sorted(secs)))
     return before != after
@@ -1043,7 +1080,7 @@ def statistics(db: Session) -> dict:
 
 
 def update_settings(db: Session, actor: User, score_50: str | None = None, overall_rule: str | None = None, *, bands: dict | None = None,
-                    lesen_table: list | None = None, schreiben_table: list | None = None) -> dict:
+                    lesen_table: list | None = None, schreiben_table: list | None = None, sprechen_table: list | None = None) -> dict:
     """Super Admin: overall rule, level bands, Lesen / Hören table, Schreiben table (each optional — what is not sent stays). Every finished
     attempt is recomputed under the new settings (overrides stay); audited with what changed."""
     current = get_settings(db)
@@ -1063,6 +1100,8 @@ def update_settings(db: Session, actor: User, score_50: str | None = None, overa
             value["lesen_table"] = scoring.validate_lesen_table(lesen_table)
         if schreiben_table is not None:
             value["schreiben_table"] = scoring.validate_schreiben_table(schreiben_table)
+        if sprechen_table is not None:
+            value["sprechen_table"] = scoring.validate_sprechen_table(sprechen_table)
     except ValueError as exc:
         raise _err(422, f"INVALID_SETTING: {exc}") from None
     row = db.scalar(select(AppSetting).where(AppSetting.key == SETTINGS_KEY).with_for_update())
@@ -1089,6 +1128,7 @@ def settings_view(settings: dict) -> dict:
     """Settings + what the admin needs to read them: the Schreiben raw ranges the table does not convert, the owner's defaults."""
     return settings | {"schreiben_missing": scoring.missing_schreiben_ranges(settings["schreiben_table"]),
                        "defaults": {"bands": scoring.DEFAULT_BANDS, "lesen_table": scoring.default_lesen_table(),
-                                    "schreiben_table": scoring.DEFAULT_SCHREIBEN_TABLE},
+                                    "schreiben_table": scoring.DEFAULT_SCHREIBEN_TABLE, "sprechen_table": scoring.DEFAULT_SPRECHEN_TABLE},
                        "schreiben_teil_max": scoring.SCHREIBEN_TEIL_MAX, "sprechen_criteria": [n for _, n in scoring.SPRECHEN_CRITERIA],
-                       "sprechen_criterion_max": scoring.SPRECHEN_CRITERION_MAX}
+                       "sprechen_task_max": scoring.SPRECHEN_TASK_MAX, "raw_max": scoring.RAW_MAX,
+                       "scale_version": scoring.get_scoring_scale_version(settings)}

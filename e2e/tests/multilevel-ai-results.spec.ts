@@ -35,7 +35,13 @@ test.describe("Multilevel AI results", () => {
     await expect(schreiben.getByTestId("ai-evaluation-scores")).toContainText("29 / 36");
     await expect(schreiben.getByTestId("ai-evaluation-scores")).toContainText("65 / 75");
     await expect(schreiben.getByTestId("ai-teil")).toHaveCount(3);
-    await expect(page.getByTestId("result-SPRECHEN").getByTestId("ai-evaluation")).toContainText("Sicher gesprochen");
+    const sprechen = page.getByTestId("result-SPRECHEN");
+    await expect(sprechen.getByTestId("ai-evaluation")).toContainText("Sicher gesprochen");
+    // official Speaking scale: raw 19 / 21 → 67 / 75, three tasks (Teil 1 = 1.1 + 1.2)
+    await expect(sprechen.getByTestId("ai-evaluation-scores")).toContainText("19 / 21");
+    await expect(sprechen.getByTestId("ai-evaluation-scores")).toContainText("67 / 75");
+    await expect(sprechen.getByTestId("ai-teil")).toHaveCount(3);
+    await expect(sprechen.getByTestId("ai-teil").first()).toContainText("Aussprache");
     expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1);
     await page.screenshot({ path: `test-results/ml-ai-student-${info.project.name}.png`, fullPage: true });
   });
@@ -74,7 +80,7 @@ test.describe("Multilevel AI results", () => {
     await grade.getByTestId("override-reason-SCHREIBEN").fill("Zweitkorrektur E2E");
     await grade.getByTestId("override-save-SCHREIBEN").click();
     await expect(page.getByTestId("ml-source-SCHREIBEN")).toContainText("Super Admin: 47");
-    await expect(page.getByText(/Gesamt 241 \/ 300/)).toBeVisible();  // 68 + 66 + 47 + 60
+    await expect(page.getByText(/Gesamt 242 \/ 300/)).toBeVisible();  // 68 + 66 + 47 + 61
     await page.getByTestId("history-toggle-SCHREIBEN").click();
     await expect(page.getByTestId("history-SCHREIBEN")).toContainText("— → 47");
     await expect(page.getByTestId("history-SCHREIBEN")).toContainText("Zweitkorrektur E2E");
@@ -83,6 +89,22 @@ test.describe("Multilevel AI results", () => {
     await page.getByTestId("override-clear-SCHREIBEN").click();
     await expect(page.getByTestId("ml-source-SCHREIBEN")).not.toContainText("Super Admin:");
     await expect(page.getByText(/Gesamt — \/ 300/)).toBeVisible();  // Schreiben waits for the Super Admin again
+
+    // Sprechen: facts table + a raw score converted by the server with the official Speaking table (18.5 → 65)
+    await expect(page.getByTestId("ml-fact-SPRECHEN-Rohpunkte")).toHaveText("17");
+    await expect(page.getByTestId("ml-fact-SPRECHEN-Max. Rohpunkte")).toHaveText("21");
+    await expect(page.getByTestId("ml-fact-SPRECHEN-Bewertung")).toHaveText("61");
+    await expect(page.getByTestId("ml-fact-SPRECHEN-Skalenversion")).toHaveText("UZ-MULTILEVEL-2026-11-28");
+    const sp = page.getByTestId("grade-SPRECHEN");
+    await sp.getByTestId("override-raw-SPRECHEN").fill("18,5");
+    await sp.getByTestId("override-score-SPRECHEN").fill("");
+    await sp.getByTestId("override-reason-SPRECHEN").fill("Zweitbewertung E2E");
+    await sp.getByTestId("override-save-SPRECHEN").click();
+    await expect(page.getByTestId("ml-fact-SPRECHEN-Bewertung")).toHaveText("65");
+    await expect(page.getByTestId("ml-fact-SPRECHEN-Rohpunkte")).toHaveText("18.5 (Super Admin)");
+    await expect(page.getByTestId("ml-source-SPRECHEN")).toContainText("Super Admin: 65");
+    await expect(page.getByTestId("setting-sprechen-table").locator("input")).toHaveCount(43);
+    await expect(page.getByTestId("setting-scale-version")).toContainText("UZ-MULTILEVEL-2026-11-28");
     await page.screenshot({ path: "test-results/ml-ai-admin.png", fullPage: true });
   });
 });

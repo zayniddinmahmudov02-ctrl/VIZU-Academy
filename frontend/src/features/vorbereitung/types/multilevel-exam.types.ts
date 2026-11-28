@@ -235,6 +235,17 @@ export interface AiEvaluationView {
   recommendations?: string[];
   limitations?: string[];
   evaluated_at?: string;
+  /** official scale (2026-11-28 #2): 75, the table version, normalization notes; needs_admin = an unheard recording (Super Admin decides) */
+  max_converted?: number | null;
+  scale_version?: string | null;
+  needs_admin?: boolean | null;
+  normalization?: string[] | string | null;
+  score_source?: string | null;
+  raw_score?: number | null;
+  max_raw_score?: number | null;
+  converted_score?: number | null;
+  max_converted_score?: number | null;
+  scoring_scale_version?: string | null;
 }
 
 export interface ScoreHistoryEntry {
@@ -252,6 +263,8 @@ export interface ScoreHistoryEntry {
   raw: number | null;
   raw_max: number | null;
   cleared: boolean;
+  scale_version?: string | null;
+  normalization?: string | null;
 }
 
 export interface AdminResultSection extends ResultSection {
@@ -307,17 +320,21 @@ export interface ScoringSettings {
   lesen_table: number[];
   /** official Schreiben 36 → 75 rows [from, to, score]; raw scores outside every row wait for the Super Admin */
   schreiben_table: [number, number, number][];
+  /** official Speaking table: 43 ratings for raw 0, 0.5, … 21 */
+  sprechen_table: number[];
   schreiben_missing?: [number, number][];
-  defaults?: { bands: ScoringBands; lesen_table: number[]; schreiben_table: [number, number, number][] };
+  defaults?: { bands: ScoringBands; lesen_table: number[]; schreiben_table: [number, number, number][]; sprechen_table: number[] };
   schreiben_teil_max?: Record<string, number>;
   sprechen_criteria?: string[];
-  sprechen_criterion_max?: number;
+  sprechen_task_max?: number;
+  raw_max?: Record<string, number>;
+  scale_version?: string;
   score_50_choices?: string[];
   overall_rules?: string[];
   results_changed?: number;
 }
 
-export type ScoringSettingsUpdate = Partial<Pick<ScoringSettings, "overall_rule" | "bands" | "lesen_table" | "schreiben_table">>;
+export type ScoringSettingsUpdate = Partial<Pick<ScoringSettings, "overall_rule" | "bands" | "lesen_table" | "schreiben_table" | "sprechen_table">>;
 
 export interface ExamPreview {
   model_test_id: string;

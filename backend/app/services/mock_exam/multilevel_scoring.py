@@ -8,10 +8,16 @@
 * Schreiben: the AI gives Teil 1.1 (0–5), Teil 1.2 (0–7) and Teil 2 (0–24) in steps of 0.5 → raw 0–36 → the official conversion table
   (rows "from–to → score"). The rows the owner could read are the default; 16.6–22.0 and 0–5.5 were not readable and are NOT invented: a
   raw score there has no converted score (the section waits for the Super Admin — score by hand or complete the table in the settings).
-* Sprechen: no official table was given. The AI scores six criteria per Teil (0–5 each); the raw sum is put on 0–75 linearly (rounded half up).
-  Aussprache / Flüssigkeit count only when a model listened to the audio — otherwise they are left out of raw and maximum.
+* Sprechen (official scale, owner 2026-11-28 #2): three tasks — Teil 1 (1.1 + 1.2 together), Teil 2, Teil 3 — each 0–7 in steps of 0.5
+  (owner's choice "3 topshiriq × 0–7"), raw 0–21 → the official Speaking table (43 values, 21 → 75, 0 → 0). Aussprache / Flüssigkeit are judged
+  only from what a model heard in the audio; a recording nobody could hear leaves the section for the Super Admin (never guessed).
+* Raw scores are validated centrally (validate_raw_score): a number, 0 … max, steps of 0.5; any other step is normalized half up to 0.5 and
+  the normalization is recorded (never silently). The AI never computes the converted score — speaking_raw_to_rating / writing_raw_to_rating do.
+* Every converted score carries get_scoring_scale_version(): the official tables = OFFICIAL_SCALE, an edited table = OFFICIAL_SCALE+custom-<hash>.
 * Level bands (same source as the Lesen table): below B1 0–37, B1 38–50, B2 51–64, C1 65–75 — admin-configurable lower bounds."""
 
+import hashlib
+import json
 import math
 import re
 
@@ -40,8 +46,15 @@ SPRECHEN_CRITERIA = (
     ("aufgabe", "Aufgabenbewältigung"), ("fluessigkeit", "Flüssigkeit"), ("wortschatz", "Wortschatz"), ("grammatik", "Grammatik"),
     ("aussprache", "Aussprache"), ("kohaerenz", "Kohärenz und Interaktion"),
 )
-SPRECHEN_CRITERION_MAX = 5
 AUDIO_ONLY = {"aussprache", "fluessigkeit"}  # never from the transcript alone
+SPRECHEN_RAW_MAX = 21.0
+SPRECHEN_TASK_MAX = 7.0
+SPRECHEN_TASKS = ("1", "2", "3")  # Teil 1 = Teil 1.1 + Teil 1.2
+# the official Speaking raw → rating table (owner 2026-11-28 #2): index = raw × 2 (0, 0.5, … 21)
+DEFAULT_SPRECHEN_TABLE = [0, 10, 11, 13, 15, 17, 19, 21, 23, 24, 26, 27, 29, 30, 32, 33, 35, 37, 38, 39, 40, 42, 43, 45, 46, 47, 49, 50, 51, 52, 54,
+                          56, 57, 59, 61, 63, 64, 65, 67, 69, 71, 73, 75]
+RAW_MAX = {"SCHREIBEN": SCHREIBEN_RAW_MAX, "SPRECHEN": SPRECHEN_RAW_MAX}
+OFFICIAL_SCALE = "UZ-MULTILEVEL-2026-11-28"
 
 EPS = 1e-6
 
@@ -149,13 +162,77 @@ def missing_schreiben_ranges(rows: list[list]) -> list[list[float]]:
     return gaps
 
 
-# ---------------------------------------------------------------- Sprechen
+# ---------------------------------------------------------------- Sprechen + central raw handling
 
 
-def sprechen_score(raw: float, raw_max: float) -> int | None:
-    if not raw_max or raw_max <= 0:
-        return None
-    return max(0, min(SECTION_MAX, round_half_up(max(0.0, min(raw, raw_max)) * SECTION_MAX / raw_max)))
+def sprechen_task_key(title: str | None) -> str | None:
+    """"Teil 1.1" / "Teil 1.2" → "1", "Teil 2" → "2", "Teil 3" → "3"."""
+    m = re.search(r"teil\s*(\d+)", title or "", re.IGNORECASE)
+    return m.group(1) if m and m.group(1) in SPRECHEN_TASKS else None
+
+
+def validate_sprechen_table(table) -> list[int]:
+    if not isinstance(table, list) or len(table) != int(SPRECHEN_RAW_MAX * 2) + 1:
+        raise ValueError("sprechen_table needs 43 values (raw 0, 0.5, … 21)")
+    out = []
+    for v in table:
+        if isinstance(v, bool) or not isinstance(v, (int, float)) or float(v) != int(v) or not 0 <= int(v) <= SECTION_MAX:
+            raise ValueError("sprechen_table values are whole numbers 0–75")
+        out.append(int(v))
+    if any(b < a for a, b in zip(out, out[1:])):
+        raise ValueError("sprechen_table must not go down")
+    if out[0] != 0 or out[-1] != SECTION_MAX:
+        raise ValueError("raw 0 must be 0 and raw 21 must be 75")
+    return out
+
+
+RAW_STEP = {"SCHREIBEN": 0.1, "SPRECHEN": 0.5}  # Schreiben: an average of raters (the table has 0.1 steps); Sprechen: 0.5 steps
+
+
+def validate_raw_score(section_type: str, raw) -> tuple[float, str | None]:
+    """(raw, note): a number 0 … the section's maximum (Schreiben 36 in steps of 0.1, Sprechen 21 in steps of 0.5); any other value is
+    normalized half up to the step and `note` says so (the caller logs it). Raises ValueError for null, NaN, negative, above the maximum
+    or an unknown section."""
+    if section_type not in RAW_MAX:
+        raise ValueError(f"no raw score for {section_type}")
+    if raw is None or isinstance(raw, bool) or not isinstance(raw, (int, float)) or math.isnan(float(raw)) or math.isinf(float(raw)):
+        raise ValueError("RAW_MISSING")
+    value = float(raw)
+    if value < 0:
+        raise ValueError("RAW_NEGATIVE")
+    if value > RAW_MAX[section_type] + EPS:
+        raise ValueError("RAW_ABOVE_MAX")
+    step = RAW_STEP[section_type]
+    units = value / step
+    if abs(units - round(units)) < 1e-6:
+        return round(round(units) * step, 1), None
+    normalized = round(round_half_up(units) * step, 1)
+    return normalized, f"normalized {value:g} → {normalized:g} (steps of {step:g}, half up)"
+
+
+def speaking_raw_to_rating(raw, table: list[int] | None = None) -> int:
+    """Official Speaking table: 0–21 (steps of 0.5) → 0–75. Raises ValueError for anything that is not an exact table value."""
+    value, note = validate_raw_score("SPRECHEN", raw)
+    if note:
+        raise ValueError("RAW_NOT_A_TABLE_STEP")  # normalize first (validate_raw_score) and log it — never here silently
+    return (table or DEFAULT_SPRECHEN_TABLE)[int(round(value * 2))]
+
+
+def writing_raw_to_rating(raw, rows: list[list] | None = None) -> int | None:
+    """Official Schreiben table: 0–36 → 0–75; None when the raw score lies in a range the table does not have (never estimated)."""
+    value, _ = validate_raw_score("SCHREIBEN", raw)
+    return schreiben_score(value, rows if rows is not None else DEFAULT_SCHREIBEN_TABLE)
+
+
+def get_scoring_scale_version(settings: dict | None = None) -> str:
+    """OFFICIAL_SCALE for the owner's tables; OFFICIAL_SCALE+custom-<hash> once the Super Admin edited the Schreiben or Speaking table."""
+    if not settings:
+        return OFFICIAL_SCALE
+    current = [settings.get("schreiben_table"), settings.get("sprechen_table")]
+    official = [validate_schreiben_table(DEFAULT_SCHREIBEN_TABLE), DEFAULT_SPRECHEN_TABLE]
+    if current == official or all(c is None for c in current):
+        return OFFICIAL_SCALE
+    return f"{OFFICIAL_SCALE}+custom-{hashlib.sha256(json.dumps(current).encode()).hexdigest()[:8]}"
 
 
 # ---------------------------------------------------------------- levels

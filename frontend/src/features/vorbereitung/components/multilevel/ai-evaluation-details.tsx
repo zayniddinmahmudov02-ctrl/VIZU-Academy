@@ -13,9 +13,10 @@ export default function AiEvaluationDetails({ evaluation, open = true }: { evalu
       <div className="mt-3 space-y-4 text-sm">
         <p className="text-xs text-text-secondary" data-testid="ai-evaluation-scores">
           {t("multilevelExam.rawScore")}: {evaluation.raw} / {evaluation.raw_max}
-          {" · "}{t("multilevelExam.convertedScore")}: {evaluation.converted ?? "—"} / 75
+          {" · "}{t("multilevelExam.convertedScore")}: {evaluation.converted ?? "—"} / {evaluation.max_converted_score ?? evaluation.max_converted ?? 75}
         </p>
         {evaluation.conversion_missing && <p className="rounded-lg bg-warning/10 p-2 text-xs text-text-secondary">{t("multilevelExam.conversionMissing")}</p>}
+        {evaluation.needs_admin && <p className="rounded-lg bg-warning/10 p-2 text-xs text-text-secondary" data-testid="ai-needs-admin">{t("multilevelExam.aiReviewNeeded")}</p>}
         {evaluation.summary && <p className="whitespace-pre-line text-text-secondary">{evaluation.summary}</p>}
         {evaluation.teile.map((teil) => <AiTeilDetails key={`${teil.teil}-${teil.title}`} teil={teil} />)}
         <EvaluationList label={t("multilevelExam.strengths")} items={evaluation.strengths} />
@@ -42,9 +43,8 @@ function AiTeilDetails({ teil }: { teil: AiTeil }) {
             <li key={`${criterion.key ?? criterion.name}-${index}`} className="rounded-lg bg-surface-card p-2">
               <p className="flex flex-wrap justify-between gap-2 font-medium text-text-primary">
                 <span>{criterion.name}</span>
-                {(criterion.score !== undefined || criterion.status) && (
-                  <span>{criterion.score == null ? t("multilevelExam.notAssessed") : `${criterion.score} / ${criterion.max ?? 5}`}</span>
-                )}
+                {criterion.status === "not_assessed" ? <span>{t("multilevelExam.notAssessed")}</span>
+                  : criterion.score != null ? <span>{criterion.score} / {criterion.max ?? 5}</span> : null}
               </p>
               {criterion.comment && <p className="mt-1 text-xs text-text-secondary">{criterion.comment}</p>}
             </li>

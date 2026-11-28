@@ -6,7 +6,9 @@ import { AlertTriangle, History, RotateCw } from "lucide-react";
 
 import { AdminButton, AdminCard, AdminInput, AdminLabel, AdminSelect, AdminTextarea } from "@/components/admin/admin-ui";
 import { apiErrorMessage } from "@/features/admin/services/lesson-skills-admin-service";
-import { formatGaps, formatSchreibenTable, lesenTableProblems, parseSchreibenTable } from "@/features/vorbereitung/lib/multilevel-scoring";
+import {
+  formatGaps, formatSchreibenTable, lesenTableProblems, parseSchreibenTable, sprechenRawAt, sprechenTableProblems,
+} from "@/features/vorbereitung/lib/multilevel-scoring";
 import { getScoringSettings, gradeSection, putScoringSettings, reevaluateSection } from "@/features/vorbereitung/services/multilevel-exam-service";
 import type { AdminResultSection, AiEvaluationView, ExamSection, ScoringBands, ScoringSettings } from "@/features/vorbereitung/types/multilevel-exam.types";
 
@@ -42,18 +44,20 @@ function SettingsForm({ data, onSaved }: { data: ScoringSettings; onSaved: () =>
   const [bands, setBands] = useState<ScoringBands>(data.bands);
   const [lesen, setLesen] = useState<number[]>(data.lesen_table);
   const [schreiben, setSchreiben] = useState(formatSchreibenTable(data.schreiben_table));
+  const [sprechen, setSprechen] = useState<number[]>(data.sprechen_table ?? data.defaults?.sprechen_table ?? []);
   const [message, setMessage] = useState<string | null>(null);
   const parsed = parseSchreibenTable(schreiben);
   const lesenProblem = lesenTableProblems(lesen);
+  const sprechenProblem = sprechenTableProblems(sprechen);
 
   async function save() {
     setMessage(null);
-    if (lesenProblem || parsed.errors.length) {
-      setMessage(lesenProblem ?? `Schreiben-Tabelle: Zeile ${parsed.errors.join(", ")} nicht lesbar.`);
+    if (lesenProblem || sprechenProblem || parsed.errors.length) {
+      setMessage(lesenProblem ?? sprechenProblem ?? `Schreiben-Tabelle: Zeile ${parsed.errors.join(", ")} nicht lesbar.`);
       return;
     }
     try {
-      const out = await putScoringSettings({ overall_rule: rule, bands, lesen_table: lesen, schreiben_table: parsed.rows });
+      const out = await putScoringSettings({ overall_rule: rule, bands, lesen_table: lesen, schreiben_table: parsed.rows, sprechen_table: sprechen });
       setMessage(`Gespeichert. ${out.results_changed ?? 0} gespeicherte Ergebnisse neu berechnet.`);
       await onSaved();
     } catch (err) {
@@ -66,8 +70,10 @@ function SettingsForm({ data, onSaved }: { data: ScoringSettings; onSaved: () =>
       <h2 className="mb-1 text-sm font-semibold text-[var(--admin-text-primary)]">Bewertungsregeln</h2>
       <p className={`mb-3 ${muted}`}>
         Je Teil 0–75 Punkte, gesamt 0–300. Lesen / Hören: richtige Antworten auf der 35er-Skala (Hören 30 → × 35 / 30) → Tabelle. Schreiben: KI
-        bewertet Teil 1.1 (0–5), 1.2 (0–7), 2 (0–24) → offizielle 36 → 75-Tabelle. Sprechen: KI, sechs Kriterien je Teil (0–5), linear auf 75.
+        bewertet Teil 1.1 (0–5), 1.2 (0–7), 2 (0–24) → Rohpunkte 0–36 → offizielle Tabelle. Sprechen: KI bewertet drei Aufgaben (Teil 1 = 1.1 + 1.2,
+        Teil 2, Teil 3) je 0–7 → Rohpunkte 0–21 → offizielle Speaking-Tabelle. Umgerechnet wird nur auf dem Server.
       </p>
+      <p className="mb-3 text-xs font-semibold text-[var(--admin-text-primary)]" data-testid="setting-scale-version">Skalenversion: {data.scale_version ?? "—"}</p>
       <div className="space-y-4" data-testid="ml-scoring-settings">
         <div>
           <AdminLabel>Gesamtniveau</AdminLabel>
@@ -113,6 +119,20 @@ function SettingsForm({ data, onSaved }: { data: ScoringSettings; onSaved: () =>
             </p>
           )}
         </div>
+        <div>
+          <div className="flex items-center justify-between gap-2">
+            <AdminLabel>Sprechen: offizielle Tabelle (Rohpunkte 0–21 → 0–75)</AdminLabel>
+            {data.defaults && <AdminButton size="sm" variant="secondary" onClick={() => setSprechen(data.defaults!.sprechen_table)}>Standard</AdminButton>}
+          </div>
+          <div className="grid grid-cols-6 gap-1 sm:grid-cols-9" data-testid="setting-sprechen-table">
+            {sprechen.map((v, i) => (
+              <label key={i} className="text-[10px] text-[var(--admin-text-muted)]">{sprechenRawAt(i)}
+                <AdminInput type="number" min={0} max={75} value={v} className="h-8 px-1 text-xs"
+                  onChange={(e) => setSprechen(sprechen.map((x, j) => (j === i ? Number(e.target.value) : x)))} /></label>
+            ))}
+          </div>
+          {sprechenProblem && <p className="mt-1 text-xs text-[var(--admin-danger)]">{sprechenProblem}</p>}
+        </div>
         <AdminButton onClick={() => void save()} size="sm" data-testid="setting-save">Speichern</AdminButton>
         {message && <p className={muted} data-testid="setting-message">{message}</p>}
       </div>
@@ -122,19 +142,51 @@ function SettingsForm({ data, onSaved }: { data: ScoringSettings; onSaved: () =>
 
 // ------------------------------------------------------------------ one section
 
+const STATUS_DE: Record<string, string> = { DONE: "Abgeschlossen", PENDING: "Wartet", RUNNING: "Läuft", FAILED: "Fehlgeschlagen", NEEDS_ADMIN: "Super Admin entscheidet" };
+
+/** Raw score, its maximum, the 75-point rating, source, state and scale version of one Schreiben / Sprechen section (all from the server). */
+function ScoreFacts({ s }: { s: AdminResultSection }) {
+  const ev = s.evaluation_full;
+  const manualRaw = s.history?.find((h) => h.source === "MANUAL_OVERRIDE" && !h.cleared && h.raw != null);
+  const rows: [string, string][] = [
+    ["Rohpunkte", manualRaw ? `${manualRaw.raw} (Super Admin)` : ev ? String(ev.raw) : s.ai_raw != null ? String(s.ai_raw) : "—"],
+    ["Max. Rohpunkte", String(manualRaw?.raw_max ?? ev?.raw_max ?? s.ai_raw_max ?? "—")],
+    ["Bewertung", s.score != null ? String(s.score) : "—"],
+    ["Max. Bewertung", "75"],
+    ["Quelle", s.score_source ? SOURCE_DE[s.score_source] ?? s.score_source : "—"],
+    ["Status", s.ai_status ? STATUS_DE[s.ai_status] ?? s.ai_status : s.score != null ? "Abgeschlossen" : "—"],
+    ["Skalenversion", manualRaw?.scale_version ?? ev?.scale_version ?? "— (vor der offiziellen Skala)"],
+    ["Bewertet am", ev?.evaluated_at ? new Date(ev.evaluated_at).toLocaleString("de-DE") : "—"],
+  ];
+  return (
+    <table className="mt-2 w-full text-xs" data-testid={`ml-facts-${s.type}`}>
+      <tbody>
+        {rows.map(([k, v]) => (
+          <tr key={k} className="border-t border-[var(--admin-border)]">
+            <td className="py-1 pr-2 text-[var(--admin-text-muted)]">{k}</td>
+            <td className="py-1 font-semibold text-[var(--admin-text-primary)]" data-testid={`ml-fact-${s.type}-${k}`}>{v}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
 function EvaluationView({ ev }: { ev: AiEvaluationView }) {
+  const notes = Array.isArray(ev.normalization) ? ev.normalization : ev.normalization ? [ev.normalization] : [];
   return (
     <div className="mt-2 space-y-2 rounded-md bg-white/[0.02] p-2 text-xs" data-testid="ml-ai-evaluation">
       <p className="font-semibold text-[var(--admin-text-primary)]">
-        KI: {ev.raw} / {ev.raw_max} Rohpunkte → {ev.converted ?? "keine Umrechnung"}{ev.converted != null ? " / 75" : ""}
+        KI: {ev.raw} / {ev.raw_max} Rohpunkte → {ev.converted ?? (ev.needs_admin ? "Super Admin entscheidet" : "keine Umrechnung")}{ev.converted != null ? " / 75" : ""}
       </p>
+      {notes.length > 0 && <p className="text-amber-500">Normalisiert: {notes.join("; ")}</p>}
       {ev.summary && <p className="text-[var(--admin-text-primary)]">{ev.summary}</p>}
       {ev.teile.map((t) => (
         <div key={t.teil} className="rounded p-2 ring-1 ring-[var(--admin-border)]">
           <p className="font-semibold text-[var(--admin-text-primary)]">{t.title}: {t.score} / {t.max}</p>
           {t.explanation && <p className="text-[var(--admin-text-muted)]">{t.explanation}</p>}
           {t.criteria?.map((c, i) => (
-            <p key={i} className="text-[var(--admin-text-muted)]">• {c.name}{c.score != null ? ` ${c.score}/${c.max}` : c.status === "not_assessed" ? " (nicht bewertet)" : ""}: {c.comment}</p>
+            <p key={i} className="text-[var(--admin-text-muted)]">• {c.name}{c.score != null ? ` ${c.score}/${c.max}` : c.status === "not_assessed" ? " (nicht bewertet)" : ""}{c.comment ? `: ${c.comment}` : ""}</p>
           ))}
           {(t.mistakes?.length ?? 0) > 0 && (
             <ul className="mt-1 text-[var(--admin-text-muted)]">
@@ -153,6 +205,7 @@ function EvaluationView({ ev }: { ev: AiEvaluationView }) {
 /** Score trail + Super Admin actions of one section: rule / AI score vs override, AI explanation, override (reason required), clear, re-run, history. */
 export function SectionScoring({ attemptId, s, onChanged }: { attemptId: string; s: AdminResultSection; onChanged: () => Promise<void> }) {
   const [score, setScore] = useState(s.override_score?.toString() ?? s.score?.toString() ?? "");
+  const [raw, setRaw] = useState("");
   const [reason, setReason] = useState("");
   const [msg, setMsg] = useState<string | null>(null);
   const [showHistory, setShowHistory] = useState(false);
@@ -172,9 +225,17 @@ export function SectionScoring({ attemptId, s, onChanged }: { attemptId: string;
   }
 
   function save() {
+    if (reason.trim().length < 3) return setMsg("Bitte einen Grund angeben.");
+    if (ai && raw.trim() !== "") {
+      // raw score: the SERVER converts it with the official table (a Schreiben raw score outside the table needs the final score too)
+      const rawValue = Number(raw.replace(",", "."));
+      if (!Number.isFinite(rawValue) || rawValue < 0) return setMsg("Rohpunkte: Zahl ≥ 0.");
+      const final = score.trim() === "" ? null : Number(score);
+      void run(() => gradeSection(attemptId, s.type as ExamSection, final, reason.trim(), null, rawValue), "Gespeichert (umgerechnet vom Server) — steht im Verlauf.");
+      return;
+    }
     const value = Number(score);
     if (!Number.isInteger(value) || value < 0 || value > 75) return setMsg("Punkte: ganze Zahl 0–75.");
-    if (reason.trim().length < 3) return setMsg("Bitte einen Grund angeben.");
     void run(() => gradeSection(attemptId, s.type as ExamSection, value, reason.trim()), "Gespeichert — die Änderung steht im Verlauf.");
   }
 
@@ -191,12 +252,19 @@ export function SectionScoring({ attemptId, s, onChanged }: { attemptId: string;
           {AI_DE[s.ai_status] ?? s.ai_status}{s.ai_runs ? ` · Läufe: ${s.ai_runs}` : ""}
         </p>
       )}
+      {ai && <ScoreFacts s={s} />}
       {s.evaluation_full && <EvaluationView ev={s.evaluation_full} />}
       {closed && (
         <>
           <div className="flex flex-wrap items-end gap-2">
+            {ai && (
+              <div className="w-32">
+                <AdminLabel>Rohpunkte (0–{s.type === "SPRECHEN" ? 21 : 36})</AdminLabel>
+                <AdminInput inputMode="decimal" value={raw} onChange={(e) => setRaw(e.target.value)} placeholder="z. B. 18,5" data-testid={`override-raw-${s.type}`} />
+              </div>
+            )}
             <div className="w-28">
-              <AdminLabel>Punkte (0–75)</AdminLabel>
+              <AdminLabel>{ai ? "oder Punkte (0–75)" : "Punkte (0–75)"}</AdminLabel>
               <AdminInput type="number" min={0} max={75} value={score} onChange={(e) => setScore(e.target.value)} data-testid={`override-score-${s.type}`} />
             </div>
             <div className="min-w-[12rem] flex-1">
@@ -233,7 +301,8 @@ export function SectionScoring({ attemptId, s, onChanged }: { attemptId: string;
                   {new Date(h.created_at).toLocaleString("de-DE")} ·{" "}
                   {h.source === "AI"
                     ? (h.status === "FAILED" ? `KI fehlgeschlagen (${h.error ?? "?"})` : `KI: ${h.raw ?? "?"} / ${h.raw_max ?? "?"} → ${h.score ?? "keine Umrechnung"}`)
-                    : `${h.actor ?? "Admin"}: ${h.old_score ?? "—"} → ${h.cleared ? `zurückgenommen (${h.new_score ?? "—"})` : h.new_score} · „${h.reason ?? ""}“`}
+                    : `${h.actor ?? "Admin"}: ${h.old_score ?? "—"} → ${h.cleared ? `zurückgenommen (${h.new_score ?? "—"})` : h.new_score}${h.raw != null ? ` (Rohpunkte ${h.raw}/${h.raw_max})` : ""} · „${h.reason ?? ""}“`}
+                  {h.scale_version ? ` · ${h.scale_version}` : ""}{h.normalization ? ` · ${h.normalization}` : ""}
                 </li>
               ))}
             </ul>

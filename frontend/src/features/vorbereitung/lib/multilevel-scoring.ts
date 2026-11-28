@@ -33,6 +33,19 @@ export function formatGaps(gaps: [number, number][] | undefined): string {
   return (gaps ?? []).map(([a, b]) => `${num(a)}–${num(b)}`).join(", ");
 }
 
+/** The official Speaking table: 43 ratings for raw 0, 0.5, … 21 — whole numbers 0–75, never going down, 0 → 0, 21 → 75 (same rules as
+ *  the server; input check only — the score itself is always converted on the server). */
+export function sprechenTableProblems(table: number[]): string | null {
+  if (table.length !== 43) return "43 Werte nötig (Rohpunkte 0–21 in 0,5-Schritten).";
+  if (table.some((v) => !Number.isInteger(v) || v < 0 || v > 75)) return "Nur ganze Zahlen 0–75.";
+  if (table.some((v, i) => i > 0 && v < table[i - 1])) return "Die Werte dürfen nicht sinken.";
+  if (table[0] !== 0 || table[42] !== 75) return "Rohpunkte 0 = 0 und 21 = 75.";
+  return null;
+}
+
+/** "18.5" for index 37 — the raw score of a Speaking table position. */
+export const sprechenRawAt = (index: number) => (index / 2).toString();
+
 /** The Lesen table: 36 whole numbers 0–75, never going down, 35 correct = 75 (same rules as the server). */
 export function lesenTableProblems(table: number[]): string | null {
   if (table.length !== 36) return "36 Werte nötig (0–35 richtig).";

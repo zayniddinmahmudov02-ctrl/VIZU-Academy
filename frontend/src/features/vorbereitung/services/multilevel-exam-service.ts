@@ -85,9 +85,12 @@ export async function getAdminAttempt(attemptId: string): Promise<AdminAttemptDe
   return (await api.get<AdminAttemptDetail>(`${ADMIN}/attempts/${attemptId}`)).data;
 }
 
-/** Super Admin override of a section score (any of the four); `score` null clears it. The reason is required and kept in the history. */
-export async function gradeSection(attemptId: string, section: ExamSection, score: number | null, reason: string, feedback: string | null = null) {
-  return (await api.put<AdminAttemptDetail>(`${ADMIN}/attempts/${attemptId}/sections/${section}/grade`, { score, reason, feedback })).data;
+/** Super Admin override of a section score (any of the four); `score` null (and no raw) clears it. Schreiben / Sprechen may be given as a raw
+ *  score (`rawScore`, Schreiben 0–36, Sprechen 0–21): the SERVER converts it with the official table. The reason is kept in the history. */
+export async function gradeSection(attemptId: string, section: ExamSection, score: number | null, reason: string, feedback: string | null = null,
+                                   rawScore: number | null = null) {
+  return (await api.put<AdminAttemptDetail>(`${ADMIN}/attempts/${attemptId}/sections/${section}/grade`,
+    { score, reason, feedback, ...(rawScore != null ? { raw_score: rawScore } : {}) })).data;
 }
 
 /** Super Admin: run the AI again (Schreiben / Sprechen); an override stays in force. */

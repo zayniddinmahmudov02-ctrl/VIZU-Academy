@@ -12,10 +12,13 @@ A Super Admin override is never replaced by an AI result (it only updates auto_s
   Argumentation, Struktur und Kohärenz, Grammatik, Wortschatz, Sprachliche Angemessenheit), strengths, mistakes (quoted literally from the
   student's text, else dropped) and recommendations. An empty Teil is 0 without asking the AI. Raw 0–36 → the official table; a raw score
   the table does not cover leaves the section NEEDS_ADMIN (the Super Admin scores it or completes the table).
-* Sprechen: every recording is transcribed by a model that LISTENS to the audio (speech.speech_to_text_service, Gemini) and reports what it
-  heard about pronunciation / fluency. Six criteria per Teil, 0–5 each; Aussprache and Flüssigkeit are scored only when the model reported
-  hearing them — otherwise they are "not assessed" and left out of raw and maximum (never guessed from the transcript). A Teil without a
-  recording is 0. Raw → 0–75 linearly (no official table was given).
+* Sprechen (official scale, owner 2026-11-28 #2): every recording is transcribed by a model that LISTENS to the audio
+  (speech.speech_to_text_service, Gemini) and reports what it heard about pronunciation / fluency. Three tasks — Teil 1 (1.1 + 1.2 together),
+  Teil 2, Teil 3 — each 0–7 in steps of 0.5 with comments on Aufgabenbewältigung, Flüssigkeit, Wortschatz, Grammatik, Aussprache, Kohärenz;
+  the server adds them up (raw 0–21) and converts with the official Speaking table (multilevel_scoring.speaking_raw_to_rating). A task without
+  a recording is 0. If a recording could not be heard (no audio observations), Aussprache / Flüssigkeit cannot be judged — the raw score is kept
+  but the section waits for the Super Admin (NEEDS_ADMIN), nothing is guessed from the transcript.
+* A score that is not a step of 0.5 is normalized half up; every normalization is listed in the result and written to the audit log.
 * Failures (no key, network, malformed answer) → FAILED, retried automatically up to MAX_AUTO_RUNS times (RETRY_AFTER apart); the text /
   audio stays; the Super Admin can re-run or score by hand."""
 
@@ -66,10 +69,14 @@ def _texts(values, limit: int = 300, count: int = 5) -> list[str]:
     return [str(s).strip()[:limit] for s in (values if isinstance(values, list) else []) if str(s).strip()][:count]
 
 
-def _half(value) -> float:
+def _half(value, notes: list | None = None, where: str = "") -> float:
+    """A score in steps of 0.5 (half up); a normalization is appended to `notes` (shown to the admin, written to the audit log)."""
     if isinstance(value, bool) or not isinstance(value, (int, float)):
         raise InvalidAIResult("score is not a number")
-    return scoring.round_half_up(float(value) * 2) / 2
+    out = scoring.round_half_up(float(value) * 2) / 2
+    if notes is not None and abs(out - float(value)) > 1e-9:
+        notes.append(f"{where}: {float(value):g} → {out:g} (steps of 0.5, half up)")
+    return out
 
 
 # ============================================================
@@ -134,7 +141,7 @@ def validate_schreiben(raw, parts: list[dict]) -> dict:
     for item in raw.get("teile") or []:
         if isinstance(item, dict) and item.get("teil") is not None:
             by_key[str(item["teil"]).replace("Teil", "").strip().replace(",", ".")] = item
-    teile, total, maximum = [], 0.0, 0.0
+    teile, total, maximum, notes = [], 0.0, 0.0, []
     for p in parts:
         maximum += p["max"]
         if not p["answer"]:
@@ -144,7 +151,7 @@ def validate_schreiben(raw, parts: list[dict]) -> dict:
         item = by_key.get(p["key"])
         if item is None:
             raise InvalidAIResult(f"Teil {p['key']} missing")
-        score = _half(item.get("score"))
+        score = _half(item.get("score"), notes, f"Teil {p['key']}")
         if not 0 <= score <= p["max"]:
             raise InvalidAIResult(f"Teil {p['key']} score {score} outside 0–{p['max']:g}")
         total += score
@@ -156,10 +163,12 @@ def validate_schreiben(raw, parts: list[dict]) -> dict:
                       "recommendations": _texts(item.get("recommendations")), "answered": True})
     if maximum <= 0:
         raise InvalidAIResult("no Teil")
-    raw36 = total if maximum == scoring.SCHREIBEN_RAW_MAX else _half(total * scoring.SCHREIBEN_RAW_MAX / maximum)
+    raw36 = total if maximum == scoring.SCHREIBEN_RAW_MAX else _half(total * scoring.SCHREIBEN_RAW_MAX / maximum, notes, "36 scale")
+    raw36, _ = scoring.validate_raw_score("SCHREIBEN", raw36)
     return {"kind": "SCHREIBEN", "raw": raw36, "raw_max": scoring.SCHREIBEN_RAW_MAX, "teile": teile,
             "summary": str(raw.get("summary", "")).strip()[:1500], "strengths": _texts(raw.get("strengths")),
-            "mistakes": _texts(raw.get("mistakes")), "recommendations": _texts(raw.get("recommendations")), "limitations": []}
+            "mistakes": _texts(raw.get("mistakes")), "recommendations": _texts(raw.get("recommendations")), "limitations": [],
+            "normalization": notes, "needs_admin": False}
 
 
 # ============================================================
@@ -193,85 +202,99 @@ def _transcribe(parts: list[dict]) -> None:
         p["transcript"], p["observations"] = (result.text or "").strip()[:6000], result.observations or None
 
 
-def sprechen_prompt(parts: list[dict]) -> str:
-    names = ", ".join(f'"{k}" ({n})' for k, n in scoring.SPRECHEN_CRITERIA)
-    blocks = []
+def _task_groups(parts: list[dict]) -> list[dict]:
+    """The three official tasks: Teil 1 (1.1 + 1.2), Teil 2, Teil 3 — each with its recorded parts."""
+    groups = {k: {"task": k, "title": "Teil 1 (1.1 + 1.2)" if k == "1" else f"Teil {k}", "parts": []} for k in scoring.SPRECHEN_TASKS}
     for p in parts:
-        if not p["submission"]:
+        key = scoring.sprechen_task_key(p["title"])
+        if key is None:
+            raise InvalidAIResult(f"unknown Sprechen Teil {p['title']!r}")
+        groups[key]["parts"].append(p)
+    return [groups[k] for k in scoring.SPRECHEN_TASKS]
+
+
+def sprechen_prompt(parts: list[dict]) -> str:
+    names = ", ".join(n for _, n in scoring.SPRECHEN_CRITERIA)
+    blocks = []
+    for g in _task_groups(parts):
+        recorded = [p for p in g["parts"] if p["submission"] and p.get("transcript")]
+        if not recorded:
             continue
-        heard = p["observations"] or {}
-        listened = (f"\nAUDIONI TINGLAGAN MODEL KUZATUVLARI: tushunarlilik: {heard.get('intelligibility', '')}; talaffuz: {heard.get('pronunciation', '')}; "
-                    f"ravonlik: {heard.get('fluency', '')}") if heard else "\nAudio kuzatuvi yo'q: Aussprache va Flüssigkeit BAHOLANMAYDI (ularni yozma)."
-        blocks.append(f"""=== {p['key']}
-TOPSHIRIQ:
-\"\"\"{p['task']}\"\"\"
-TRANSKRIPT (so'zma-so'z):
-\"\"\"{p['transcript']}\"\"\"{listened}""")
+        lines = []
+        for p in recorded:
+            heard = p["observations"] or {}
+            listened = (f"AUDIONI TINGLAGAN MODEL KUZATUVLARI: tushunarlilik: {heard.get('intelligibility', '')}; talaffuz: "
+                        f"{heard.get('pronunciation', '')}; ravonlik: {heard.get('fluency', '')}") if heard else \
+                "Audio kuzatuvi yo'q: Aussprache va Flüssigkeit haqida hukm chiqarma."
+            lines.append(f"--- {p['title']}\nTOPSHIRIQ:\n\"\"\"{p['task']}\"\"\"\nTRANSKRIPT (so'zma-so'z):\n\"\"\"{p['transcript']}\"\"\"\n{listened}")
+        blocks.append(f"=== TOPSHIRIQ {g['task']} — {g['title']} (0–7 ball)\n" + "\n".join(lines))
     return f"""Sen nemis tili og'zaki imtihoni (Multilevel / Zertifikat, B1–C1) bo'yicha tajribali baholovchisan. O'quvchining Sprechen javoblarini bahola.
 
-Har bir Teil uchun mezonlar (har biri 0–5 butun son): {names}.
+Uchta topshiriq bor: 1 (Teil 1.1 + 1.2 birga), 2 (Teil 2), 3 (Teil 3). Har bir topshiriqqa bitta "score" ber: 0 dan 7 gacha, 0.5 qadam bilan.
+Mezonlar (har topshiriqda izoh bilan): {names}.
 Qoidalar:
-- Aussprache va Flüssigkeitni faqat audio kuzatuvlari berilgan Teilda bahola; transkriptdan taxmin qilma.
-- Faqat transkriptda bor narsani bahola. Javob topshiriqqa mos kelmasa, Aufgabenbewältigung past bo'lsin.
+- Aussprache va Flüssigkeitni faqat audio kuzatuvlari berilgan qismda bahola; transkriptdan taxmin qilma.
+- Faqat transkriptda bor narsani bahola. Javob topshiriqqa mos kelmasa yoki juda qisqa bo'lsa, past ball ber.
+- "explanation": nima uchun aynan shu ball — 2–4 gap. "criteria": har mezonga {{"key": ..., "comment": ...}} (key: aufgabe, fluessigkeit, wortschatz, grammatik, aussprache, kohaerenz).
 - "mistakes": {{"original": transkriptdan AYNAN ko'chirilgan qism, "correction": to'g'ri nemischa, "explanation": qisqa izoh}}.
-- "strengths", "recommendations": qisqa ro'yxatlar. Har bir mezonga qisqa "comment".
-- Barcha izohlar o'zbek tilida (lotin yozuvida); nemischa misollar nemis tilida qolsin. Umumiy ballni hisoblama.
+- "strengths", "recommendations": qisqa ro'yxatlar.
+- Barcha izohlar o'zbek tilida (lotin yozuvida); nemischa misollar nemis tilida qolsin. Umumiy ballni ham, 75 ballik ballni ham hisoblama.
 
 {chr(10).join(blocks)}
 
 Faqat JSON qaytar:
-{{"teile": [{{"teil": "<Teil nomi>", "criteria": [{{"key": "aufgabe", "score": 0, "comment": "..."}}], "strengths": ["..."], "mistakes": [{{"original": "...", "correction": "...", "explanation": "..."}}], "recommendations": ["..."]}}], "summary": "...", "strengths": ["..."], "mistakes": ["..."], "recommendations": ["..."]}}"""
+{{"tasks": [{{"task": "1", "score": 0, "explanation": "...", "criteria": [{{"key": "aufgabe", "comment": "..."}}], "strengths": ["..."], "mistakes": [{{"original": "...", "correction": "...", "explanation": "..."}}], "recommendations": ["..."]}}], "summary": "...", "strengths": ["..."], "mistakes": ["..."], "recommendations": ["..."]}}"""
 
 
 def validate_sprechen(raw, parts: list[dict]) -> dict:
+    """Three tasks × 0–7 (steps of 0.5) → raw 0–21 (server sum). A task with no recording / no speech is 0 without asking the AI. A recording
+    without audio observations → Aussprache / Flüssigkeit "not assessed" and needs_admin (the section waits for the Super Admin)."""
     from app.services.lesson_skills.ai_evaluation import verify_errors
 
     if not isinstance(raw, dict):
         raise InvalidAIResult("not an object")
-    by_key = {str(i.get("teil", "")).strip().lower(): i for i in (raw.get("teile") or []) if isinstance(i, dict)}
+    by_task = {}
+    for item in raw.get("tasks") or []:
+        if isinstance(item, dict) and item.get("task") is not None:
+            by_task[str(item["task"]).lower().replace("teil", "").strip().split(".")[0].split(" ")[0]] = item
     names = dict(scoring.SPRECHEN_CRITERIA)
-    teile, total, maximum, limited = [], 0, 0, False
-    for p in parts:
-        # no recording at all: 0 of the full maximum; a recording nobody could hear (no observations): the audio-only criteria are left out
-        heard = not p["submission"] or bool(p.get("observations") and p["observations"].get("pronunciation"))
-        assessed = [k for k, _ in scoring.SPRECHEN_CRITERIA if heard or k not in scoring.AUDIO_ONLY]
-        limited |= len(assessed) < len(scoring.SPRECHEN_CRITERIA) and bool(p["submission"])
-        part_max = scoring.SPRECHEN_CRITERION_MAX * len(assessed)
-        maximum += part_max
-        if not p["submission"] or not p["transcript"]:
-            note = "Javob yozib olinmagan — 0 ball." if not p["submission"] else "Yozuvda nemischa nutq aniqlanmadi — 0 ball."
-            teile.append({"teil": p["key"], "title": p["title"], "score": 0, "max": part_max, "criteria": [], "transcript": p.get("transcript", ""),
-                          "explanation": note, "strengths": [], "mistakes": [], "recommendations": [], "answered": bool(p["submission"])})
+    tasks, total, notes, needs_admin = [], 0.0, [], False
+    for g in _task_groups(parts):
+        recorded = [p for p in g["parts"] if p["submission"]]
+        spoken = [p for p in recorded if p.get("transcript")]
+        transcript = "\n".join(f"{p['title']}: {p.get('transcript', '')}" for p in recorded)
+        if not spoken:
+            note = "Javob yozib olinmagan — 0 ball." if not recorded else "Yozuvda nemischa nutq aniqlanmadi — 0 ball."
+            tasks.append({"teil": g["task"], "title": g["title"], "score": 0.0, "max": scoring.SPRECHEN_TASK_MAX, "criteria": [],
+                          "transcript": transcript, "explanation": note, "strengths": [], "mistakes": [], "recommendations": [],
+                          "answered": bool(recorded)})
             continue
-        item = by_key.get(p["key"].strip().lower())
+        heard = all(p.get("observations") and p["observations"].get("pronunciation") for p in spoken)
+        needs_admin |= not heard
+        item = by_task.get(g["task"])
         if item is None:
-            raise InvalidAIResult(f"{p['key']} missing")
+            raise InvalidAIResult(f"task {g['task']} missing")
+        score = _half(item.get("score"), notes, f"Sprechen {g['title']}")
+        if not 0 <= score <= scoring.SPRECHEN_TASK_MAX:
+            raise InvalidAIResult(f"task {g['task']} score {score} outside 0–7")
+        total += score
         crit_in = {str(c.get("key", "")).strip().lower(): c for c in (item.get("criteria") or []) if isinstance(c, dict)}
-        criteria, part_total = [], 0
+        criteria = []
         for key, name in scoring.SPRECHEN_CRITERIA:
-            if key not in assessed:
-                criteria.append({"key": key, "name": name, "score": None, "max": scoring.SPRECHEN_CRITERION_MAX, "status": "not_assessed",
-                                 "comment": "Audio tahlili yo'q — transkriptdan baholanmaydi."})
-                continue
-            c = crit_in.get(key)
-            value = c.get("score") if c else None
-            if c is None or isinstance(value, bool) or not isinstance(value, (int, float)) or float(value) != int(value):
-                raise InvalidAIResult(f"{p['key']}: criterion {key} missing or not an integer")
-            score = max(0, min(scoring.SPRECHEN_CRITERION_MAX, int(value)))
-            part_total += score
-            criteria.append({"key": key, "name": name, "score": score, "max": scoring.SPRECHEN_CRITERION_MAX, "status": "assessed",
-                             "comment": str(c.get("comment", "")).strip()[:500]})
-        total += part_total
-        teile.append({"teil": p["key"], "title": p["title"], "score": part_total, "max": part_max, "criteria": criteria,
-                      "transcript": p["transcript"], "heard": p.get("observations"), "explanation": "",
-                      "strengths": _texts(item.get("strengths")), "mistakes": verify_errors(p["transcript"], item.get("mistakes")),
+            if key in scoring.AUDIO_ONLY and not heard:
+                criteria.append({"key": key, "name": name, "status": "not_assessed", "comment": "Audio tahlili yo'q — transkriptdan baholanmaydi."})
+            else:
+                criteria.append({"key": key, "name": name, "status": "assessed", "comment": str((crit_in.get(key) or {}).get("comment", "")).strip()[:500]})
+        tasks.append({"teil": g["task"], "title": g["title"], "score": score, "max": scoring.SPRECHEN_TASK_MAX, "criteria": criteria,
+                      "transcript": transcript, "heard": [p.get("observations") for p in spoken], "explanation": str(item.get("explanation", "")).strip()[:1200],
+                      "strengths": _texts(item.get("strengths")), "mistakes": verify_errors(" ".join(p["transcript"] for p in spoken), item.get("mistakes")),
                       "recommendations": _texts(item.get("recommendations")), "answered": True})
-    if maximum <= 0:
-        raise InvalidAIResult("no Teil")
-    return {"kind": "SPRECHEN", "raw": float(total), "raw_max": float(maximum), "teile": teile, "criteria_names": names,
+    raw21, _ = scoring.validate_raw_score("SPRECHEN", total)
+    return {"kind": "SPRECHEN", "raw": raw21, "raw_max": scoring.SPRECHEN_RAW_MAX, "teile": tasks, "criteria_names": names,
             "summary": str(raw.get("summary", "")).strip()[:1500], "strengths": _texts(raw.get("strengths")),
             "mistakes": _texts(raw.get("mistakes")), "recommendations": _texts(raw.get("recommendations")),
-            "limitations": ["Aussprache / Flüssigkeit: audio tahlili bo'lmagan qismlarda baholanmadi."] if limited else []}
+            "limitations": ["Bir yoki bir nechta yozuv eshitilmadi: Aussprache / Flüssigkeit baholanmadi, yakuniy ballni Super Admin qo'yadi."] if needs_admin else [],
+            "normalization": notes, "needs_admin": needs_admin}
 
 
 # ============================================================
@@ -296,7 +319,7 @@ def evaluate(db: Session, s: MockAttemptSection) -> tuple[dict, str | None]:
     parts = _speaking_parts(db, s)
     _transcribe(parts)
     if not any(p["transcript"] for p in parts):
-        return validate_sprechen({"teile": []}, parts), None
+        return validate_sprechen({"tasks": []}, parts), None
     raw, model = _call(sprechen_prompt(parts))
     return validate_sprechen(raw, parts), model
 
@@ -347,20 +370,40 @@ def run_claimed(db: Session, section_id: UUID) -> str:
         db.commit()
         log.warning("multilevel AI grading failed: section=%s reason=%s", s.id, error[:120])
         return AI_FAILED
+    store_result(db, attempt, s, result, model)
+    db.commit()
+    if result.get("normalization"):
+        from app.core.audit import write_audit
+
+        write_audit(db, actor_id=None, action="multilevel_ai_score_normalized", target_user_id=str(attempt.user_id),
+                    details=f"section={s.id}; " + "; ".join(result["normalization"])[:900])
+    log.info("multilevel AI grading done: section=%s raw=%s/%s score=%s", s.id, result["raw"], result["raw_max"], s.auto_score)
+    return s.ai_status
+
+
+def store_result(db: Session, attempt: MockTestAttempt, s: MockAttemptSection, result: dict, model: str | None, source_note: str | None = None) -> None:
+    """Write one validated AI result on the (locked) section: raw → official table (exam.apply_ai_result), the ai_evaluations row with
+    raw / max raw / converted / max 75 / scale version / criteria / feedback, recompute the attempt, notify when it became GRADED.
+    Shared by the worker and the approved historical rescoring (scripts/multilevel_speaking_rescore). Does not commit."""
+    from app.models.lesson_skill import EVAL_SOURCE_AI, EVAL_SUCCEEDED, AiEvaluation
+    from app.services.mock_exam import multilevel_exam_service as exam
+
     settings = exam.get_settings(db)
     was_graded = attempt.status == STATUS_GRADED
-    exam.apply_ai_result(db, s, result["raw"], result["raw_max"], settings)
+    exam.apply_ai_result(db, s, result["raw"], result["raw_max"], settings, needs_admin=bool(result.get("needs_admin")))
     s.ai_claimed_at = None
     result["converted"] = s.auto_score
-    result["conversion_missing"] = s.auto_score is None
+    result["conversion_missing"] = s.auto_score is None and not result.get("needs_admin")
+    result["max_converted"] = exam.SECTION_MAX
+    result["scale_version"] = scoring.get_scoring_scale_version(settings)
+    result["score_source"] = "AI"
+    if source_note:
+        result["source_note"] = source_note
     db.add(AiEvaluation(kind=exam.ML_SECTION_KIND, submission_id=s.id, user_id=attempt.user_id, source=EVAL_SOURCE_AI, status=EVAL_SUCCEEDED,
                         score=s.auto_score, result=result, model=model))
     exam._recompute(db, attempt, settings)
     if attempt.status == STATUS_GRADED and not was_graded:
         _notify_result(db, attempt)
-    db.commit()
-    log.info("multilevel AI grading done: section=%s raw=%s/%s score=%s", s.id, result["raw"], result["raw_max"], s.auto_score)
-    return s.ai_status
 
 
 def _notify_result(db: Session, attempt: MockTestAttempt) -> None:

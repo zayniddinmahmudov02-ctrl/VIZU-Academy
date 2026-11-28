@@ -46,7 +46,9 @@ class GradeIn(BaseModel):
     """Super Admin override of one section score; `score` null clears the override (the rule / AI score counts again)."""
 
     model_config = ConfigDict(extra="forbid")
-    score: int | None = Field(ge=0, le=svc.SECTION_MAX)
+    score: int | None = Field(default=None, ge=0, le=svc.SECTION_MAX)
+    # Schreiben 0–36 / Sprechen 0–21: converted by the official table on the server (convert_raw); the final score is then not needed
+    raw_score: float | None = Field(default=None, ge=0, le=36)
     reason: str = Field(min_length=3, max_length=1000)
     feedback: str | None = Field(default=None, max_length=5000)
 
@@ -60,6 +62,7 @@ class SettingsIn(BaseModel):
     bands: dict[str, int] | None = None
     lesen_table: list[int] | None = Field(default=None, min_length=36, max_length=36)
     schreiben_table: list[list[float]] | None = Field(default=None, min_length=1, max_length=200)
+    sprechen_table: list[int] | None = Field(default=None, min_length=43, max_length=43)
 
 
 class KeysIn(BaseModel):
@@ -172,7 +175,7 @@ def admin_attempt(attempt_id: UUID, db: Session = Depends(get_db), _: User = Dep
 def grade_section(attempt_id: UUID, data: GradeIn, section_type: str = SectionType, db: Session = Depends(get_db),
                   user: User = Depends(require_super_admin)):
     """Override (or clear) any section score — Lesen, Hören, Schreiben, Sprechen. History: ai_evaluations + audit log."""
-    return svc.override_section(db, user, attempt_id, section_type, data.score, data.reason, data.feedback)
+    return svc.override_section(db, user, attempt_id, section_type, data.score, data.reason, data.feedback, raw=data.raw_score)
 
 
 @admin_router.post("/attempts/{attempt_id}/sections/{section_type}/reevaluate")
@@ -233,4 +236,4 @@ def get_settings(db: Session = Depends(get_db), _: User = Depends(require_admin_
 @admin_router.put("/settings")
 def put_settings(data: SettingsIn, db: Session = Depends(get_db), user: User = Depends(require_super_admin)):
     return svc.update_settings(db, user, data.score_50, data.overall_rule, bands=data.bands, lesen_table=data.lesen_table,
-                               schreiben_table=data.schreiben_table)
+                               schreiben_table=data.schreiben_table, sprechen_table=data.sprechen_table)

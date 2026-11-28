@@ -450,14 +450,20 @@ exam mode + 0–75 scoring + B1/B2/C1 result: `be/services/mock_exam/multilevel_
 explanations / criteria / feedback (shared component `fe/features/vorbereitung/components/multilevel/ai-evaluation-details.tsx`) and links finished
 attempts, polling while AI grading is pending; **Multilevel scoring (2026-11-28, owner; migration `c7f4a1e9d3b2`)**: tables in
 `be/services/mock_exam/multilevel_scoring.py` (Lesen / Hören band table 0–35 → 0–75, Hören 30 → × 35 / 30; official Schreiben 36 → 75 rows with the
-unreadable 0–5.5 and 16.6–22.0 left open → NEEDS_ADMIN; Sprechen six criteria × 0–5 per Teil, linear; bands B1 38 / B2 51 / C1 65 — all admin-configurable in
-app_settings["multilevel_scoring"], saving recomputes stored results); AI grading `be/services/mock_exam/multilevel_ai.py` (Gemini JSON via
+unreadable 0–5.5 and 16.6–22.0 left open → NEEDS_ADMIN; **Sprechen official scale since 2026-11-28 #2: three tasks (Teil 1 = 1.1 + 1.2, Teil 2, Teil 3)
+× 0–7 in 0.5 steps = raw 0–21 → official Speaking table (43 values)**; central `validate_raw_score` / `speaking_raw_to_rating` / `writing_raw_to_rating` /
+`get_scoring_scale_version` (`UZ-MULTILEVEL-2026-11-28`, `+custom-<hash>` once a table is edited), conversion only in
+`multilevel_exam_service.convert_raw`; bands B1 38 / B2 51 / C1 65 — all admin-configurable in app_settings["multilevel_scoring"], saving recomputes stored
+results; the Super Admin can enter a RAW score (converted by the server) or a final score); AI grading `be/services/mock_exam/multilevel_ai.py` (Gemini JSON via
 `lesson_skills.ai_evaluation.call_gemini_json`, recordings transcribed by `speech.speech_to_text_service`, Aussprache / Flüssigkeit only when the model heard
 the audio; worker thread with its own advisory-lock connection, setting `MULTILEVEL_AI_ENABLED`, off in tests); section trail columns `auto_score`,
 `override_score`, `score_source`, `ai_status`, `ai_raw(_max)`, `ai_runs`; every AI run and every Super Admin override (old / new / reason / admin / time) is a row in
 `ai_evaluations` kind `ML_SECTION`; override of any section + clear + AI re-run = `require_super_admin`, staff result reads = `require_content_editor`
 (teachers see only their groups); admin UI `fe/features/admin/components/mock-exam/multilevel-scoring-admin.tsx`; old rows → script
-`app/scripts/multilevel_rescore.py` (plan / apply; a section a teacher scored per task waits for the Super Admin, never the AI); tests
+`app/scripts/multilevel_rescore.py` (plan / apply; a section a teacher scored per task waits for the Super Admin, never the AI); old Sprechen results of the
+former 6-criteria scheme → `app/scripts/multilevel_speaking_rescore.py` (plan = AI dry run into a report file, nothing written; apply only the approved report; Gemini
+429 → waits 60 / 120 / 240 s, `--pause` between sections, `--reuse <earlier report>` keeps results of unchanged sections);
+tests
 `test_multilevel_scoring`, `test_multilevel_ai_scoring`, `test_multilevel_scoring_migration`, unit `multilevel-scoring.test.mjs`, E2E
 `multilevel-ai-results.spec.ts` (seeds `mlg_e2e_seed.py` + `mla_e2e_seed.py`); **Multilevel Audio** (admin `/admin/mock-exams/multilevel-audio`,
 one slot per Hören Teil of every Multilevel Modelltest; upload / trim / replace / delete play in that exam task at once;

@@ -21,7 +21,9 @@ previous run before reporting.
   then remove the empty `uploads/`. Integration tests skip without the DB URL; HTTP tests skip without httpx.
 - `DATABASE_NAME` must name the same DB as `VIZU_WB_TEST_DB_URL` (`vizu_gcr_test`): tests create users through the URL while the app writes
   through `DATABASE_*` — a mismatch gives ~57 FK failures (audit_logs actor not in users). Migration tests need `VIZU_MIGRATION_TEST_DB_URL` (`vizu_gcr_mig`).
-- Last full run 2026-11-24: 1316 passed, 18 skipped, 1 known failure (known-issues #33).
+- `vizu_gcr_mig` fills up: every upgrade → downgrade → upgrade cycle adds columns and dropped columns still count, so after many runs migration tests
+  fail with `TooManyColumns: tables can have at most 1600 columns` → drop + create `vizu_gcr_mig` and `alembic upgrade head` (2026-11-28).
+- Last full run 2026-11-28: 1367 passed, 18 skipped, 1 known failure (known-issues #33).
 
 ## Frontend
 `npx tsc --noEmit -p tsconfig.json`, `npx eslint <changed files>`, `npm run test:unit`.
