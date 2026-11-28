@@ -1,4 +1,5 @@
 from fastapi import APIRouter, Depends, Query, Request
+from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy.orm import Session
 
 from app.api.dependencies.auth import require_super_admin
@@ -24,7 +25,7 @@ from app.schemas.vizu_pay import (
     RevenueOverview,
 )
 from app.services.vizu_pay import AdminVizuPayService
-from app.services.vizu_pay import multilevel_premium
+from app.services.vizu_pay import multilevel_premium, webhooks
 
 router = APIRouter(
     prefix="/admin/vizu-pay",
@@ -213,11 +214,15 @@ def list_orders(
     month: int | None = None,
     day: int | None = None,
     kind: str | None = Query(None, pattern="^(course|multilevel)$"),
+    level: str | None = Query(None, pattern="^(A1|A2|B1|B2|C1)$"),
+    access: str | None = Query(None, pattern="^(active|expired)$"),
     db: Session = Depends(get_db),
     current_user: User = Depends(require_super_admin),
 ):
     return AdminVizuPayService(db).list_orders(
         kind=kind,
+        level=level,
+        access=access,
         page=page,
         page_size=page_size,
         status=status,
@@ -228,6 +233,42 @@ def list_orders(
         month=month,
         day=day,
     )
+
+
+class GrantAccessRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    user_id: str | None = Field(default=None, max_length=36)
+    login: str | None = Field(default=None, max_length=254)  # e-mail, username or login phone
+    offer_code: str = Field(min_length=1, max_length=20)
+    days: int | None = Field(default=None, ge=1, le=730)
+    reason: str = Field(min_length=3, max_length=500)
+
+
+class RevokeAccessRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    reason: str = Field(min_length=3, max_length=500)
+
+
+@router.post("/enrollments", response_model=AdminOrderItem)
+def grant_course_access(data: GrantAccessRequest, request: Request, db: Session = Depends(get_db),
+                        current_user: User = Depends(require_super_admin)):
+    """Open a course / package for a student by hand (0 UZS, not a purchase, audited)."""
+    return AdminVizuPayService(db).grant_access(data.user_id, data.login, data.offer_code, data.days, data.reason.strip(), current_user,
+                                               _client_ip(request))
+
+
+@router.post("/enrollments/{order_id}/revoke", response_model=AdminOrderItem)
+def revoke_course_access(order_id: str, data: RevokeAccessRequest, request: Request, db: Session = Depends(get_db),
+                         current_user: User = Depends(require_super_admin)):
+    return AdminVizuPayService(db).revoke_grant(order_id, data.reason.strip(), current_user, _client_ip(request))
+
+
+@router.get("/orders/{order_id}/transactions")
+def order_transactions(order_id: str, db: Session = Depends(get_db), current_user: User = Depends(require_super_admin)):
+    """Verified provider callbacks recorded for one order."""
+    return webhooks.transactions_for_order(db, order_id)
 
 
 @router.get("/blocked-users", response_model=list[BlockedUserItem])

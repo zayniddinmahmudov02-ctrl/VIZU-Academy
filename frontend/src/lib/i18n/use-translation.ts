@@ -1,5 +1,8 @@
 "use client";
 
+import { usePathname } from "next/navigation";
+
+import { isAuthPage } from "@/lib/auth-redirect";
 import { useLanguageStore } from "@/store/language-store";
 import { extraTranslations } from "./translations-extra";
 import { translations } from "./translations";
@@ -26,8 +29,10 @@ export function translate(language: string, path: string, vars?: Record<string, 
   return str;
 }
 
+/** The student's chosen language; on the sign-in pages always Uzbek (owner 2026-11-29) — the stored choice is not changed. */
 export function useTranslation() {
-  const { language, setLanguage } = useLanguageStore();
+  const { language: chosen, setLanguage } = useLanguageStore();
+  const language: typeof chosen = isAuthPage(usePathname()) ? "uz" : chosen;
 
   function t(path: string, vars?: Record<string, string | number>): string {
     return translate(language, path, vars);

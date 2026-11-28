@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
-import { useForm } from "react-hook-form";
+import { useForm, type FieldErrors } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { AlertCircle, Eye, EyeOff, ShieldCheck } from "lucide-react";
 
@@ -20,6 +20,7 @@ import { useLogin } from "../hooks/use-login";
 import { verifyAdminPasswordService } from "../services/auth.service";
 import type { JwtPayload } from "../types/auth.types";
 import { getAuthErrorKey } from "../utils/get-error-message";
+import { RegisterLink } from "./auth-links";
 
 import {
   loginSchema,
@@ -49,6 +50,11 @@ export default function LoginForm() {
   } = useForm<LoginFormData>({
     resolver: zodResolver(loginSchema),
   });
+
+  /** A required field left empty: one summary line above the fields too. */
+  function onInvalid(fields: FieldErrors<LoginFormData>) {
+    setFormError(Object.values(fields).some((f) => f?.message === "auth.errRequired") ? "auth.errAllRequired" : null);
+  }
 
   async function onSubmit(data: LoginFormData) {
     setFormError(null);
@@ -168,9 +174,9 @@ export default function LoginForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-5">
+    <form onSubmit={handleSubmit(onSubmit, onInvalid)} noValidate className="space-y-5">
       {formError && (
-        <div className="flex items-start gap-2 rounded-xl bg-danger/10 px-4 py-3 text-sm text-danger">
+        <div role="alert" className="flex items-start gap-2 rounded-xl bg-danger/10 px-4 py-3 text-sm text-danger">
           <AlertCircle size={16} className="mt-0.5 shrink-0" />
           <span>{t(formError)}</span>
         </div>
@@ -240,9 +246,7 @@ export default function LoginForm() {
 
       <p className="text-center text-sm text-text-secondary">
         {t("auth.noAccount")}{" "}
-        <Link href="/register" className="font-medium text-accent-blue hover:text-accent-blue-hover">
-          {t("auth.toRegister")}
-        </Link>
+        <RegisterLink label={t("auth.toRegister")} />
       </p>
     </form>
   );

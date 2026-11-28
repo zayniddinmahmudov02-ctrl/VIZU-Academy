@@ -832,6 +832,27 @@ class VizuPayService:
 
         return self.serialize_order(order)
 
+    def cancel_order(self, user: User, order_id: str, ip: str | None) -> dict:
+        """The student withdraws their own PENDING request (row-locked: an approval at the same moment wins or loses cleanly). Another
+        student's order looks like a missing one."""
+        from . import lifecycle
+
+        try:
+            oid = UUID(order_id)
+        except ValueError:
+            raise HTTPException(status_code=404, detail="ORDER_NOT_FOUND") from None
+        order = self.db.query(SubscriptionOrder).filter(SubscriptionOrder.id == oid).with_for_update().first()
+        if order is None or order.user_id != user.id:
+            raise HTTPException(status_code=404, detail="ORDER_NOT_FOUND")
+        if order.status != plan_config.STATUS_PENDING:
+            raise HTTPException(status_code=409, detail="ORDER_NOT_CANCELLABLE")
+        lifecycle.close(self.db, order, plan_config.STATUS_CANCELLED, "Cancelled by the student", None)
+        self.db.commit()
+        write_audit(self.db, actor_id=user.id, action="order_cancelled", target_user_id=user.id, details=f"order={order.id}, plan={order.plan}",
+                    ip_address=ip)
+        self.db.refresh(order)
+        return self.serialize_order(order)
+
     def serialize_order(self, order: SubscriptionOrder) -> dict:
         course = None
         if order.teacher_course_id:

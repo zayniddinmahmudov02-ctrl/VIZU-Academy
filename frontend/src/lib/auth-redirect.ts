@@ -7,6 +7,11 @@
 const AUTH_PAGES = ["/login", "/register", "/forgot-password", "/reset-password"];
 const MAX_NEXT_LENGTH = 2000;
 
+/** The sign-in pages (and the forgot / reset ones). They are shown in Uzbek only (use-translation.ts), whatever language the student chose. */
+export function isAuthPage(pathname: string | null | undefined): boolean {
+  return Boolean(pathname) && AUTH_PAGES.some((p) => pathname === p || pathname!.startsWith(p + "/"));
+}
+
 export function safeNextPath(raw: string | null | undefined): string | null {
   if (!raw || raw.length > MAX_NEXT_LENGTH) return null;
   let path: string;
@@ -21,7 +26,7 @@ export function safeNextPath(raw: string | null | undefined): string | null {
   try {
     const url = new URL(path, "http://same.origin");
     if (url.origin !== "http://same.origin") return null;
-    if (AUTH_PAGES.some((p) => url.pathname === p || url.pathname.startsWith(p + "/"))) return null;
+    if (isAuthPage(url.pathname)) return null;
     return url.pathname + url.search + url.hash;
   } catch {
     return null;

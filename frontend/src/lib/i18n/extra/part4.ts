@@ -82,6 +82,12 @@ export const part4: Record<string, Record<string, [string, string]>> = {
     forgotTelegram: ["If you've forgotten your password, write to {telegram} on Telegram. You'll get help there.", "Если вы забыли пароль, напишите {telegram} в Telegram. Там вам помогут."],
     openTelegram: ["Write on Telegram", "Написать в Telegram"],
     errRegisterFailed: ["Registration failed. Please try again.", "Не удалось зарегистрироваться. Попробуйте ещё раз."],
+    firstName: ["First name", "Имя"],
+    lastName: ["Last name", "Фамилия"],
+    createAccount: ["Create account", "Создать аккаунт"],
+    passwordHint: ["At least 6 characters.", "Не менее 6 символов."],
+    errAllRequired: ["Please fill in all required fields.", "Заполните все обязательные поля."],
+    errNetwork: ["No connection. Please check your internet.", "Нет соединения. Проверьте интернет."],
   },
   woerterbuch: {
     title: ["Dictionary", "Словарь"],

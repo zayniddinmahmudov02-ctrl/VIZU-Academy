@@ -115,8 +115,9 @@ def active_entitlement(db: Session, user_id, lock: bool = False) -> UserEntitlem
     return ent
 
 
-def grant_for_order(db: Session, order: SubscriptionOrder, actor: User) -> UserEntitlement:
-    """Called inside AdminVizuPayService.approve_order (same transaction, order row locked). Refuses a second access."""
+def grant_for_order(db: Session, order: SubscriptionOrder, actor: User | None) -> UserEntitlement:
+    """Called inside vizu_pay.lifecycle.activate (same transaction, order row locked): by the admin approval or a verified provider webhook
+    (actor None). Refuses a second access."""
     if active_entitlement(db, order.user_id, lock=True) is not None:
         raise _err(409, "ALREADY_ENTITLED: Der Student hat den Multilevel Premium bereits — Anfrage ablehnen.")
     now = _now()
@@ -124,15 +125,15 @@ def grant_for_order(db: Session, order: SubscriptionOrder, actor: User) -> UserE
     order.access_start_date = now
     order.access_end_date = None  # unlimited
     ent = UserEntitlement(user_id=order.user_id, product=PRODUCT_MULTILEVEL_PREMIUM, source=SOURCE_PAYMENT, order_id=order.id,
-                          promo_code_id=order.promo_code_id, granted_by_id=actor.id, granted_at=now)
+                          promo_code_id=order.promo_code_id, granted_by_id=actor.id if actor else None, granted_at=now)
     db.add(ent)
     return ent
 
 
-def revoke_for_order(db: Session, order: SubscriptionOrder, actor: User, reason: str | None) -> None:
+def revoke_for_order(db: Session, order: SubscriptionOrder, actor: User | None, reason: str | None) -> None:
     for ent in db.scalars(select(UserEntitlement).where(UserEntitlement.order_id == order.id, UserEntitlement.revoked_at.is_(None))):
         ent.revoked_at = _now()
-        ent.revoked_by_id = actor.id
+        ent.revoked_by_id = actor.id if actor else None
         ent.revoke_reason = (reason or "refund").strip()[:500]
 
 

@@ -14,6 +14,7 @@ import ConfirmDialog from "@/components/admin/confirm-dialog";
 import DataTable, { DataTableColumn } from "@/components/admin/data-table";
 import FormDialog from "@/components/admin/form-dialog";
 import BuyerCard from "@/features/admin/components/payments/buyer-card";
+import EnrollmentsTab from "@/features/admin/components/payments/enrollments-tab";
 import HistoryDialog from "@/features/admin/components/payments/history-dialog";
 import { OrdersHistoryTab, PromoRequestsTab } from "@/features/admin/components/payments/payment-tabs";
 import { MlEntitlementsList, PaymentSettingsTab, PaymentsOverviewTab } from "@/features/admin/components/payments/payments-sections";
@@ -1135,6 +1136,7 @@ export default function PaymentsPage() {
               </div>
             ),
           },
+          { value: "enrollments", label: "Course Enrollments", content: <EnrollmentsTab /> },
           { value: "promos", label: "Promo Codes", content: <PromoCodesTab /> },
           { value: "promo-requests", label: "Promo Requests", content: <PromoRequestsTab /> },
           { value: "history", label: "Purchase History", content: <OrdersHistoryTab dateFilter={dateFilter} /> },

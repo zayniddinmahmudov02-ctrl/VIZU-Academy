@@ -76,8 +76,8 @@ async function makeBook(admin: string, title: string, opts: { paid?: boolean; pa
 async function adminLogin(page: Page) {
   await page.addInitScript(() => localStorage.setItem("vizu-language", JSON.stringify({ state: { language: "de" }, version: 0 })));
   await loginViaForm(page, ADMIN.email, ADMIN.password);
-  await page.getByPlaceholder("Admin-Passwort").fill(ADMIN.verify);
-  await page.getByRole("button", { name: "Bestätigen" }).click();
+  await page.getByPlaceholder("Admin paroli").fill(ADMIN.verify);
+  await page.getByRole("button", { name: "Tasdiqlash" }).click();
   await expect(page).toHaveURL(/\/admin/);
 }
 async function studentLogin(page: Page, email: string) {

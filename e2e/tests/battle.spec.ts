@@ -140,8 +140,8 @@ test.describe("Battle — admin", () => {
     test.setTimeout(90_000);
     await useLanguage(page, "de");
     await loginViaForm(page, ADMIN.email, ADMIN.password);
-    await page.getByPlaceholder("Admin-Passwort").fill(ADMIN.verify);
-    await page.getByRole("button", { name: "Bestätigen" }).click();
+    await page.getByPlaceholder("Admin paroli").fill(ADMIN.verify);
+    await page.getByRole("button", { name: "Tasdiqlash" }).click();
     await expect(page).toHaveURL(/\/admin/);
     await page.goto("/admin/battle");
     await expect(page.getByTestId("admin-battle-overview")).toContainText("A1");

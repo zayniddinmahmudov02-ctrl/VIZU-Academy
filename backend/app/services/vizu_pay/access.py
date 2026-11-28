@@ -242,6 +242,30 @@ def level_access_window(user: User | None, level: str | None) -> dict:
     return out
 
 
+def level_payment_state(user: User | None, level: str | None) -> dict | None:
+    """The student's latest course payment request that covers this level and did not (yet) open it — what the course card shows next to the
+    enroll button: PENDING (being checked), REJECTED / FAILED / EXPIRED (failed, try again), CANCELLED, REFUNDED. None: no request, or the
+    latest one was approved. Presentation only: access follows can_access_lesson."""
+    if user is None or not level:
+        return None
+    cache = _session_cache(user, "course_requests")
+    key = str(user.id)
+    if key not in cache:
+        session = object_session(user)
+        if session is None:
+            return None
+        rows = session.execute(
+            select(SubscriptionOrder.id, SubscriptionOrder.plan, SubscriptionOrder.included_levels, SubscriptionOrder.status)
+            .where(SubscriptionOrder.user_id == user.id, SubscriptionOrder.plan.in_(list(offer_codes())))
+            .order_by(SubscriptionOrder.created_at.desc())
+        ).all()
+        cache[key] = [(oid, set(included if included else offer_levels(plan)), status) for oid, plan, included, status in rows]
+    for oid, levels, status in cache[key]:
+        if level in levels:
+            return None if status == STATUS_APPROVED else {"status": status, "order_id": str(oid)}
+    return None
+
+
 def lesson_level(lesson) -> str | None:
     return _course_of(lesson)[1]
 

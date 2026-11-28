@@ -87,8 +87,8 @@ test.describe("Multilevel groups", () => {
   test("super admin: the Multilevel link in the group form", async ({ page, isMobile }) => {
     test.skip(isMobile, "admin check runs on desktop");
     await loginViaForm(page, ADMIN.email, ADMIN.password);
-    await page.getByPlaceholder("Admin-Passwort").fill(ADMIN.verify);
-    await page.getByRole("button", { name: "Bestätigen" }).click();
+    await page.getByPlaceholder("Admin paroli").fill(ADMIN.verify);
+    await page.getByRole("button", { name: "Tasdiqlash" }).click();
     await expect(page).toHaveURL(/\/admin/);
     await page.goto("/admin/groups");
     await page.getByText(GROUP).first().click();

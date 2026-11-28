@@ -4,6 +4,8 @@ Auth per endpoint:
 * every room / group endpoint: `get_current_user`; who may see, join or moderate is decided in
   services/video_rooms/permissions.py (group teacher / SUPER_ADMIN moderate, active members join, others 404);
 * `/admin/video-rooms*`: `require_super_admin` (the groups admin policy: only a SUPER_ADMIN sees every group);
+* invitation links (`/video-invitations*`, `/video-rooms/{id}/invitations`): host side `require_teacher_panel_access` + room host check,
+  guest side (preview / accept) `get_current_user` with the secret token in the body;
 * `POST /video-rooms/webhooks/livekit`: public by design, accepted only with a valid LiveKit signature.
 Bodies never carry the caller's id, role or a room name. The join response (LiveKit token) is no-store."""
 
@@ -16,11 +18,11 @@ from fastapi.concurrency import run_in_threadpool
 from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy.orm import Session
 
-from app.api.dependencies.auth import get_current_user, require_super_admin
+from app.api.dependencies.auth import get_current_user, require_super_admin, require_teacher_panel_access
 from app.core.client_ip import client_ip
 from app.db.session import get_db
 from app.models.user import User
-from app.services.video_rooms import moderation, service
+from app.services.video_rooms import invitations, moderation, service
 
 router = APIRouter(tags=["Video rooms"])
 
@@ -95,6 +97,57 @@ def admin_rooms(db: Session = Depends(get_db), _admin: User = Depends(require_su
 @router.post("/admin/video-rooms/{room_id}/end")
 def admin_end(room_id: UUID, db: Session = Depends(get_db), admin: User = Depends(require_super_admin)):
     return service.admin_end(db, admin, room_id)
+
+
+# ---------- invitation links (services/video_rooms/invitations.py) ----------
+# Host side: TEACHER / SUPER_ADMIN, and only for rooms they host (checked in the service). Guest side: any signed-in user with the link;
+# the token travels in the body, never in an API URL.
+
+class InvitationIn(_In):
+    expires_in_hours: int | None = Field(None, ge=1, le=invitations.MAX_HOURS)
+    max_participants: int | None = Field(None, ge=1, le=500)
+
+
+class TokenIn(_In):
+    token: str = Field(min_length=20, max_length=128)
+
+
+@router.get("/video-invitations/rooms")
+def invitable_rooms(db: Session = Depends(get_db), user: User = Depends(require_teacher_panel_access)):
+    return invitations.invitable_rooms(db, user)
+
+
+@router.get("/video-invitations")
+def my_invitations(room_id: UUID | None = None, db: Session = Depends(get_db), user: User = Depends(require_teacher_panel_access)):
+    return invitations.list_mine(db, user, room_id)
+
+
+@router.post("/video-rooms/{room_id}/invitations", status_code=201)
+def create_invitation(room_id: UUID, data: InvitationIn, request: Request, db: Session = Depends(get_db),
+                      user: User = Depends(require_teacher_panel_access)):
+    return invitations.create(db, user, room_id, data.expires_in_hours, data.max_participants, client_ip(request))
+
+
+@router.get("/video-invitations/{invitation_id}/participants")
+def invitation_participants(invitation_id: UUID, db: Session = Depends(get_db), user: User = Depends(require_teacher_panel_access)):
+    return invitations.invitees(db, user, invitation_id)
+
+
+@router.post("/video-invitations/{invitation_id}/revoke")
+def revoke_invitation(invitation_id: UUID, db: Session = Depends(get_db), user: User = Depends(require_teacher_panel_access)):
+    return invitations.revoke(db, user, invitation_id)
+
+
+@router.post("/video-invitations/preview")
+def preview_invitation(data: TokenIn, request: Request, response: Response, db: Session = Depends(get_db),
+                       user: User = Depends(get_current_user)):
+    response.headers["Cache-Control"] = "no-store"
+    return invitations.preview(db, user, data.token, client_ip(request))
+
+
+@router.post("/video-invitations/accept")
+def accept_invitation(data: TokenIn, request: Request, db: Session = Depends(get_db), user: User = Depends(get_current_user)):
+    return invitations.accept(db, user, data.token, client_ip(request))
 
 
 # ---------- rooms of a group ----------

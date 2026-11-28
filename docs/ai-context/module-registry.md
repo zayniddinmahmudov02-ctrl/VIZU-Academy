@@ -23,6 +23,10 @@ API prefixes are listed without `/api/v1` (every router is mounted bare and unde
   `test_telegram_login`, `test_telegram_init_data_validation`, `test_route_protection`, `test_security_hardening`, `test_profile_photo`.
 - **Rules:** admin panel login needs the second factor `SUPER_ADMIN_VERIFICATION_PASSWORD`
   (`docs/super-admin-verification-secret.md`); token storage plan `docs/auth-token-storage-plan.md`.
+- **Sign-in pages are Uzbek only (2026-11-29, owner):** `use-translation.ts` forces `uz` on `isAuthPage` paths (`lib/auth-redirect.ts`), no language
+  switcher there, stored choice untouched; register form has Ism + Familiya (sent as `full_name`, API unchanged); login / register keep `?next=`
+  (`auth-links.tsx`); server errors always map to a translation key (no "user not found" vs "wrong password" split: one safe message). E2E login
+  helper uses the Uzbek labels (also the admin step "Admin paroli" / "Tasdiqlash").
 - **Issues:** `SUPER_ADMIN_VERIFICATION_PASSWORD` not set on production (see known-issues).
 
 ## 2. LMS & Digital Courses
@@ -215,6 +219,14 @@ API prefixes are listed without `/api/v1` (every router is mounted bare and unde
   tugadi (date)" + "Uzaytirish" (`fe/features/lms/level-status.ts` status EXPIRED, `renewHref`). `vizu_pay/expiry_reminders.tick` (run by the
   `teacher_market/scheduler.py` round) sends ONE notification per order 3 days before the end (`subscription_orders.expiry_reminder_sent_at`),
   none when a newer approved order continues the levels. Scheduler lock is held on its own connection (fixed 2026-11-28).
+- **Enrollment and payment states (2026-11-29, owner; migration `d8f3a2b6c4e1`):** an APPROVED course order IS the enrollment (no second record;
+  the legacy `enrollments` table is not written). `lifecycle.py` = the one place an order changes (activate / close / refund, used by admin review,
+  student cancel and webhooks) and sends the student a message (`notices.py`). Student states Pending / Paid (APPROVED) / Failed (REJECTED /
+  FAILED / EXPIRED) / Cancelled / Refunded; `POST /vizu-pay/orders/{id}/cancel`; level card `sale.payment` + "Kursga yozilish" + `/kurse` tab
+  "Mening kurslarim". Super Admin manual grant / revoke (`/admin/vizu-pay/enrollments`, gateway `admin_grant`, 0 UZS, excluded from revenue),
+  `/admin/payments` tab "Course Enrollments", order filters `level` / `access`. **Provider architecture only, no provider configured:**
+  `gateways.PaymentGateway.parse_webhook` + `webhooks.py` (`POST /vizu-pay/webhooks/{provider}` → 404 until a gateway is registered; signature,
+  amount / currency / gateway check, idempotent, history `payment_transactions`). Tests `test_payment_enrollment`, E2E `enrollment-invites.spec.ts`.
 - **My Teacher courses (2026-11-24):** plan `TEACHER_COURSE` + `subscription_orders.teacher_course_id`, category `TEACHER_COURSES` (label `My Teacher Kurs: {title}`
   in Payment Requests; no "Zugang verlängern"); approve / reject / refund drive the enrollment (§ 13c). Counted in revenue.
 - **Tests:** `test_angebote`, `test_course_packages*`, `test_promo_*`, `test_admin_purchase_analytics`,
@@ -335,6 +347,12 @@ API prefixes are listed without `/api/v1` (every router is mounted bare and unde
     scheduler / `expire()`; camera is a separate permission (`can_video`, `POST /video-rooms/{id}/camera-permission`); UI shows a server-clock
     countdown with a 5-minute warning.
   - *Tables:* `video_rooms`, `video_room_participants`, `video_room_events` (migration `b7e4c2a9d6f1`).
+  - *Invitation links (2026-11-29, migration `d8f3a2b6c4e1`):* `services/video_rooms/invitations.py` (tables `video_room_invitations` /
+    `video_room_invitees`; token = HMAC(`SECRET_KEY`, nonce), only its hash stored); host (room's teacher / SUPER_ADMIN) creates / lists / revokes
+    (`/video-invitations*`, `/video-rooms/{id}/invitations`, `require_teacher_panel_access` + `moderate_room`); guest `preview` / `accept` with the
+    token in the body; an accepted valid invitation opens that room only (`permissions.invited_to_room`), revoke / expiry ends it (live guest
+    removed). Pages `/video-invite/[token]` (meeting group, login with `?next=`), `/teacher/video-invites`, dialog in the group video tab, admin
+    `/admin/video-rooms`. Tests `test_video_invitations`, `test_payment_invitations_migration`, unit `enrollment-invites.test.mjs`.
   - *Frontend:* `fe/features/video-rooms/` (service, `video-room-utils.ts`, components VideoRoomPage, MeetingView, VideoGrid, VideoTile, MeetingControls,
     ParticipantList, MeetingChat, RaiseHandPanel, TeacherControls, DeviceSettings, ConnectionStatus, MeetingGuard, VideoLessonsTab + LiveBanner),
     route `fe/app/(meeting)/video-room/[roomId]` (client only, own login guard), group tabs "Video dars" / "Video darsni boshqarish", admin `/admin/video-rooms`.

@@ -87,8 +87,8 @@ test.describe.serial("A2 1–13 after the audio processing", () => {
   test("admin: processing overview with progress, transcript, keys and the open problems", async ({ page }) => {
     await useLanguage(page, "de");
     await loginViaForm(page, ADMIN.email, ADMIN.password);
-    await page.getByPlaceholder("Admin-Passwort").fill(ADMIN.verify);
-    await page.getByRole("button", { name: "Bestätigen" }).click();
+    await page.getByPlaceholder("Admin paroli").fill(ADMIN.verify);
+    await page.getByRole("button", { name: "Tasdiqlash" }).click();
     await expect(page).toHaveURL(/\/admin/);
     await page.goto("/admin/media-management");
     await page.getByTestId("mm-level").selectOption("A2");

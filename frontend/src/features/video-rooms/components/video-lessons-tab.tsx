@@ -4,13 +4,14 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { CalendarClock, Radio, Video } from "lucide-react";
+import { CalendarClock, Radio, UserPlus, Video } from "lucide-react";
 
 import { useTranslation } from "@/lib/i18n/use-translation";
 import { cn } from "@/lib/utils";
 import { card, fmtDate, input, primaryBtn, secondaryBtn, textarea } from "@/features/groups/components/ui";
 import { activeRoom, cancelRoom, createRoom, endRoom, listRooms, startRoom, type VideoRoom } from "../video-rooms-service";
 import { errorKey, formatDuration, localInputToIso, toLocalInput } from "../video-room-utils";
+import InvitationDialog from "./invitation-dialog";
 
 const roomHref = (id: string) => `/video-room/${id}`;
 
@@ -110,6 +111,7 @@ function RoomRow({ room, manager, groupId }: { room: VideoRoom; manager: boolean
   const qc = useQueryClient();
   const router = useRouter();
   const [error, setError] = useState<string | null>(null);
+  const [inviting, setInviting] = useState(false);
   const act = useMutation({
     mutationFn: async (what: "start" | "cancel" | "end"): Promise<unknown> =>
       what === "start" ? startRoom(room.id) : what === "cancel" ? cancelRoom(room.id) : endRoom(room.id),
@@ -140,6 +142,12 @@ function RoomRow({ room, manager, groupId }: { room: VideoRoom; manager: boolean
           <button type="button" disabled={act.isPending} data-testid="video-room-end" className={cn(secondaryBtn, "text-danger")}
                   onClick={() => { if (window.confirm(t("videoRoom.endConfirm"))) act.mutate("end"); }}>{t("videoRoom.end")}</button>
         )}
+        {manager && (room.status === "live" || room.status === "scheduled") && (
+          <button type="button" data-testid="video-room-invite" className={secondaryBtn} onClick={() => setInviting(true)}>
+            <UserPlus size={16} /> {t("videoInvite.button")}
+          </button>
+        )}
+        {inviting && <InvitationDialog roomId={room.id} onClose={() => setInviting(false)} />}
         {manager && room.status === "scheduled" && (
           <>
             <button type="button" disabled={act.isPending} data-testid="video-room-start" className={primaryBtn} onClick={() => act.mutate("start")}>{t("videoRoom.start")}</button>

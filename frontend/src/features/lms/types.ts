@@ -53,6 +53,8 @@ export interface LmsLevelSale {
   access_until?: string | null;
   /** not owned, but a purchase of this level ran out on this date (ISO): "access ended" + renew instead of "buy" */
   expired_at?: string | null;
+  /** the latest payment request for this level that has not opened it (null: none) */
+  payment?: { status: "PENDING" | "REJECTED" | "FAILED" | "EXPIRED" | "CANCELLED" | "REFUNDED"; order_id: string } | null;
   free_lessons: number;
   offer: LmsSaleOffer | null;
   packages: LmsSaleOffer[];

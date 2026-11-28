@@ -123,8 +123,8 @@ test.describe.serial("lesson gating", () => {
     const admin = await page.context().browser()!.newContext();
     const adminPage = await admin.newPage();
     await loginViaForm(adminPage, ADMIN.email, ADMIN.password);
-    await adminPage.getByPlaceholder("Admin-Passwort").fill(ADMIN.verify);
-    await adminPage.getByRole("button", { name: "Bestätigen" }).click();
+    await adminPage.getByPlaceholder("Admin paroli").fill(ADMIN.verify);
+    await adminPage.getByRole("button", { name: "Tasdiqlash" }).click();
     await expect(adminPage).toHaveURL(/\/admin/);
     await adminPage.goto("/admin/payments");
     // Admin -> Payments opens on "Overview" since 2026-11-16; open requests are under "Payment Requests"

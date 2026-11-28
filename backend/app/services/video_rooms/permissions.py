@@ -1,9 +1,11 @@
 """Who may see, join and moderate a group video room — decided only here, on the server.
 
 * view / join: the group's managers (its teacher, a SUPER_ADMIN — the existing
-  study-group policy in study_groups.access) and its ACTIVE members. Anyone
-  else gets 404 VIDEO_ROOM_NOT_FOUND, never 403: a guessed room or group id
-  must not even confirm that it exists. A blocked group is hidden from members.
+  study-group policy in study_groups.access), its ACTIVE members, and — for that
+  one room only — users who accepted a valid invitation link (invitations.py).
+  Anyone else gets 404 VIDEO_ROOM_NOT_FOUND, never 403: a guessed room or group
+  id must not even confirm that it exists. A blocked group is hidden from
+  members and invitees.
 * moderate: managers only; a member student gets 403 VIDEO_MODERATOR_REQUIRED.
 * A room id only ever resolves inside its own group, so sending another
   group's id gains nothing.
@@ -18,12 +20,14 @@ state, never from the request. Camera, microphone and screen share are separate.
 from uuid import UUID
 
 from fastapi import HTTPException, status
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.models.study_group import GROUP_ACTIVE, StudyGroup
+from app.models.study_group import GROUP_ACTIVE, GROUP_BLOCKED, StudyGroup
 from app.models.user import User
+from app.models.video_invitation import VideoRoomInvitation, VideoRoomInvitee
 from app.models.video_room import ROLE_HOST, ROLE_STUDENT, VideoRoom, VideoRoomParticipant
-from app.services.study_groups.access import is_manager, is_super_admin, require_manage, require_view
+from app.services.study_groups.access import is_manager, is_super_admin, now, require_manage, require_view
 from app.services.video_rooms import livekit_service as lk
 
 
@@ -76,8 +80,26 @@ def view_room(db: Session, user: User, room_id: UUID) -> tuple[VideoRoom, StudyG
         raise room_not_found()
     if room.special_lesson_id is not None:
         return room, None, lesson_manager(db, user, room)
-    group, manager = _group_or_404(view_group, db, user, room.group_id)
+    try:
+        group, manager = _group_or_404(view_group, db, user, room.group_id)
+    except HTTPException:
+        if invited_to_room(db, user, room):
+            return room, None, False  # an invitation opens THIS room only — never the group
+        raise
     return room, group, manager
+
+
+def invited_to_room(db: Session, user: User, room: VideoRoom) -> bool:
+    """The user accepted a still valid (not revoked, not expired) invitation to exactly this room, the account is usable and the room's group
+    is not blocked. Special-lesson rooms need no invitation (any active user), so only group rooms ask this."""
+    if room.group_id is None or not user.is_active or user.is_banned:
+        return False
+    group = db.get(StudyGroup, room.group_id)
+    if group is None or group.status == GROUP_BLOCKED:
+        return False
+    return db.scalar(select(VideoRoomInvitee.id).join(VideoRoomInvitation, VideoRoomInvitation.id == VideoRoomInvitee.invitation_id).where(
+        VideoRoomInvitee.user_id == user.id, VideoRoomInvitation.room_id == room.id, VideoRoomInvitation.revoked_at.is_(None),
+        VideoRoomInvitation.expires_at > now()).limit(1)) is not None
 
 
 def moderate_room(db: Session, user: User, room_id: UUID) -> tuple[VideoRoom, StudyGroup | None]:

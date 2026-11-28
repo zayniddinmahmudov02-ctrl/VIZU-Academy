@@ -26,6 +26,8 @@ const STATUS_STYLE: Record<string, string> = {
   EXPIRED: "bg-white/5 text-[var(--admin-text-muted)]",
   DISABLED: "bg-white/5 text-[var(--admin-text-muted)]",
   REFUNDED: "bg-white/5 text-[var(--admin-text-muted)]",
+  CANCELLED: "bg-white/5 text-[var(--admin-text-muted)]",
+  FAILED: "bg-[var(--admin-danger)]/15 text-[var(--admin-danger)]",
 };
 const Badge = ({ status }: { status: string }) => (
   <span className={`whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-semibold ${STATUS_STYLE[status] ?? "bg-white/5 text-[var(--admin-text-muted)]"}`}>{status}</span>
@@ -51,10 +53,11 @@ export function OrdersHistoryTab({ courseOnly = false, dateFilter }: { courseOnl
   const [search, setSearch] = useState("");
   const [kind, setKind] = useState<"" | "course" | "multilevel">(courseOnly ? "course" : "");
   const [page, setPage] = useState(1);
+  const [level, setLevel] = useState("");
   const { data, isLoading } = useQuery({
-    queryKey: ["admin-orders-history", courseOnly, kind, status, plan, search, page, dateFilter],
+    queryKey: ["admin-orders-history", courseOnly, kind, status, plan, level, search, page, dateFilter],
     queryFn: () => listOrders({ page, page_size: 25, status: status || undefined, plan: plan || undefined, search: search || undefined,
-      kind: kind || undefined, ...dateFilter }),
+      kind: kind || undefined, level: level || undefined, ...dateFilter }),
   });
   const columns: DataTableColumn<AdminOrderItem>[] = [
     { key: "user", header: "Nutzer", render: (o) => <div><p className="font-medium">{[o.user_first_name, o.user_last_name].filter(Boolean).join(" ") || o.user_username}</p><p className="text-xs text-[var(--admin-text-muted)]">{o.user_email}</p></div> },
@@ -78,9 +81,13 @@ export function OrdersHistoryTab({ courseOnly = false, dateFilter }: { courseOnl
         )}
         <AdminSelect value={status} onChange={(e) => { setStatus(e.target.value); setPage(1); }} aria-label="Status">
           <option value="">Alle Status</option>
-          {["PENDING", "APPROVED", "REJECTED", "EXPIRED", "REFUNDED"].map((s) => <option key={s} value={s}>{s}</option>)}
+          {["PENDING", "APPROVED", "REJECTED", "FAILED", "CANCELLED", "EXPIRED", "REFUNDED"].map((s) => <option key={s} value={s}>{s}</option>)}
         </AdminSelect>
         <AdminInput placeholder="Paket-Code (z. B. A1_B1)" value={plan} onChange={(e) => { setPlan(e.target.value.toUpperCase()); setPage(1); }} />
+        <AdminSelect value={level} onChange={(e) => { setLevel(e.target.value); setPage(1); }} aria-label="Kursniveau" data-testid="history-level">
+          <option value="">Alle Kurse</option>
+          {["A1", "A2", "B1", "B2", "C1"].map((l) => <option key={l} value={l}>Kurs {l}</option>)}
+        </AdminSelect>
       </div>
       <DataTable columns={columns} data={data?.items} isLoading={isLoading} getRowId={(o) => o.id} emptyMessage="Keine Zahlungen gefunden." />
       {data && <Pager page={data.page} totalPages={data.total_pages} total={data.total} onPage={setPage} />}

@@ -1,4 +1,5 @@
-from fastapi import APIRouter, Depends, File, Form, Request, UploadFile
+from fastapi import APIRouter, Depends, File, Form, HTTPException, Request, UploadFile
+from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import FileResponse
 from sqlalchemy.orm import Session
 
@@ -20,16 +21,28 @@ from app.schemas.vizu_pay import (
     PromoValidateResponse,
 )
 from app.services.vizu_pay import VizuPayService
-from app.services.vizu_pay import multilevel_premium
+from app.services.vizu_pay import multilevel_premium, webhooks
 
 router = APIRouter(
     prefix="/vizu-pay",
     tags=["VIZU Pay"],
 )
 
+MAX_WEBHOOK_BYTES = 64 * 1024
+
 
 def _client_ip(request: Request) -> str | None:
     return request.client.host if request.client else None
+
+
+@router.post("/webhooks/{provider}")
+async def payment_webhook(provider: str, request: Request, db: Session = Depends(get_db)):
+    """Public by design: accepted only with the provider's valid signature (services/vizu_pay/webhooks.py). No provider is configured today
+    -> 404 PAYMENT_PROVIDER_NOT_CONFIGURED."""
+    body = await request.body()
+    if len(body) > MAX_WEBHOOK_BYTES:
+        raise HTTPException(status_code=413, detail="PAYLOAD_TOO_LARGE")
+    return await run_in_threadpool(webhooks.process, db, provider, dict(request.headers), body, _client_ip(request))
 
 
 @router.get("/plans", response_model=list[PlanOption])
@@ -186,6 +199,12 @@ def get_my_orders(
     current_user: User = Depends(get_current_user),
 ):
     return VizuPayService(db).get_my_orders(current_user, page=page, page_size=page_size)
+
+
+@router.post("/orders/{order_id}/cancel", response_model=OrderItem)
+def cancel_order(order_id: str, request: Request, db: Session = Depends(get_db), current_user: User = Depends(get_current_user)):
+    """Withdraw the caller's own pending request (anyone else's: 404)."""
+    return VizuPayService(db).cancel_order(current_user, order_id, _client_ip(request))
 
 
 @router.get("/orders/{order_id}/proof")

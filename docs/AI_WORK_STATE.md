@@ -6,29 +6,27 @@ Updated 2026-11-29. Overwrite at the end of each substantial task (≤ 40 lines)
 
 None in progress.
 
-## Last completed
+## Last completed (local only, NOT deployed or pushed — owner instruction)
 
-- Claude Code token setup: short `CLAUDE.md`, `.claude/settings.json` (Read deny rules, shell output 15 000 chars),
-  `.claude/settings.local.json` (Sonnet, effort high), `current-state.md` split (history → `docs/ai-context/deploy-history.md`),
-  `recent-changes.md` trimmed to 10 rows. No application code changed.
-- Overlay 33 on production: Multilevel Modelltest final score (average of the four, half up) + automatic B1–C1 certificate.
+- Course enrollment + payment states (student cancel, messages, admin enrollments, provider-neutral webhooks; no provider configured),
+  video lesson invitation links, Uzbek-only sign-in pages. Migration `d8f3a2b6c4e1` (head). Details: `module-registry.md` §1, §11, §14.
+- Earlier today: Claude Code token setup (`CLAUDE.md`, `.claude/settings.json`, history split).
 
 ## Waiting for the owner
 
-1. Sprechen historical rescore: approve `apply --confirm d10d13fd051b` (report `speaking-rescore-plan-2.json` in
-   `/var/backups/vizu/pre-ml-official-scale-20261128-162341`) — known-issues #39. Fresh backup before apply.
-2. Push the current local tree to GitHub `main` + add secrets `PROD_SSH_KEY`, `PROD_SSH_HOST`, `PROD_SSH_KNOWN_HOSTS`
-   (`docs/github-auto-deploy.md`). Never `git pull` on the server before that.
-3. 3 Schreiben sections wait for the Super Admin (2 raw scores in the unreadable 0–5.5 range, 1 old teacher score);
-   the full official Schreiben table (16.6–22.0, 0–5.5) if the owner has it.
+1. Decide on deploying the three features (backup + migration preview + the usual overlay steps) and which payment provider to connect
+   (merchant credentials; implement `gateways.PaymentGateway.parse_webhook`).
+2. Sprechen historical rescore: approve `apply --confirm d10d13fd051b` — known-issues #39. Fresh backup before apply.
+3. Push the local tree to GitHub `main` + add secrets `PROD_SSH_KEY`, `PROD_SSH_HOST`, `PROD_SSH_KNOWN_HOSTS` (`docs/github-auto-deploy.md`).
+4. 3 Schreiben sections wait for the Super Admin; the full official Schreiben table if the owner has it.
 
-## Local only (not on the server yet)
+## Notes
 
-Docs and Claude config changed after overlay 33: `CLAUDE.md`, `.claude/settings.json`, `.claude/skills/vizu-deploy/SKILL.md`,
-`docs/AI_WORK_STATE.md`, `docs/ai-context/{current-state,deploy-history,recent-changes,recent-changes-archive,deployment-map}.md`,
-`.gitignore`. They reach the server with the owner's push (or the next overlay).
+- Production is at overlay 33 (`c7f4a1e9d3b2`); everything since (docs, Claude config, the three features) is local only.
+- Empty `backend/uploads/` may remain from tests (gitignored).
 
-## Last test results
+## Last test results (2026-11-29)
 
-Backend full 1372 passed / 18 skipped / 1 known failure (#33, local test DB state); frontend unit 113 passed;
-E2E Multilevel + certificates 36 passed (2026-11-29).
+Backend 1386 passed / 18 skipped / 1 known failure (#33, local test DB state); frontend unit 120 passed, tsc clean (eslint: 2 old errors
+in untouched lines); production build OK (`.next-e2e`); E2E: new spec 4/4, regression 70 + 44 passed (auth, purchase, access expiry,
+video rooms, dashboard nav, multilevel, team, marketplace, stats, admin).

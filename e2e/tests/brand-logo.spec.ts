@@ -131,8 +131,8 @@ test("teacher panel and admin panel", async ({ page, browser, isMobile }) => {
   const adminPage = await (await browser.newContext()).newPage();
   await useLanguage(adminPage, "de");
   await loginViaForm(adminPage, ADMIN.email, ADMIN.password);
-  await adminPage.getByPlaceholder("Admin-Passwort").fill(ADMIN.verify);
-  await adminPage.getByRole("button", { name: "Bestätigen" }).click();
+  await adminPage.getByPlaceholder("Admin paroli").fill(ADMIN.verify);
+  await adminPage.getByRole("button", { name: "Tasdiqlash" }).click();
   await expect(adminPage).toHaveURL(/\/admin/, { timeout: 20_000 });
   for (const s of SIZES.slice(0, 3)) {
     await adminPage.setViewportSize({ width: s.width, height: s.height });

@@ -5,7 +5,9 @@ PostgreSQL; connection from settings `DATABASE_HOST/PORT/NAME/USER/PASSWORD` (na
 
 ## Migrations
 
-- Linear history, one head. **Head = `c7f4a1e9d3b2`** (production: see `current-state.md`)
+- Linear history, one head. **Head = `d8f3a2b6c4e1`** (local only; production still `c7f4a1e9d3b2`, see `current-state.md`)
+- `d8f3a2b6c4e1` (2026-11-29, not deployed): new tables `payment_transactions` (verified provider callbacks, unique provider / tx / event),
+  `video_room_invitations`, `video_room_invitees`; additive, downgrade drops them (`test_payment_invitations_migration`).
 - `c7f4a1e9d3b2` (2026-11-28): Multilevel scoring trail — additive on `mock_attempt_sections`: nullable `auto_score`, `override_score` (CHECK 0–75
   each), `score_source`, `ai_status` (index `ix_mock_attempt_sections_ai_status`), `ai_raw`, `ai_raw_max` (numeric 6,2), `ai_claimed_at`, `ai_runs`
   (int NOT NULL DEFAULT 0). AI runs + Super Admin overrides are rows of the existing `ai_evaluations` (kind `ML_SECTION`, submission_id = section id).

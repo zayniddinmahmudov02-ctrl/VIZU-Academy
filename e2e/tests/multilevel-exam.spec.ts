@@ -84,8 +84,8 @@ test.describe.serial("multilevel exam", () => {
   test("admin sees the attempt, grades Schreiben and previews the test", async ({ page, isMobile }) => {
     test.skip(isMobile, "admin checks run on desktop");
     await loginViaForm(page, ADMIN.email, ADMIN.password);
-    await page.getByPlaceholder("Admin-Passwort").fill(ADMIN.verify);
-    await page.getByRole("button", { name: "Bestätigen" }).click();
+    await page.getByPlaceholder("Admin paroli").fill(ADMIN.verify);
+    await page.getByRole("button", { name: "Tasdiqlash" }).click();
     await expect(page).toHaveURL(/\/admin/);
     await expect(page.getByRole("link", { name: "Stufe Bestimmung", exact: true })).toBeVisible();
     await page.getByRole("link", { name: "Multilevel Modelltest" }).click();

@@ -269,7 +269,7 @@ def on_order_status(db: Session, order) -> None:
     if order.status == "APPROVED":
         ua.reward_status = REWARD_STATUS_USED
         ua.reward_used_at = _now()
-    elif order.status in ("REJECTED", "EXPIRED", "REFUNDED"):
+    elif order.status in ("REJECTED", "EXPIRED", "REFUNDED", "CANCELLED", "FAILED"):
         ua.reward_status = REWARD_STATUS_AVAILABLE
         ua.reward_order_id = None
         ua.reward_used_at = None

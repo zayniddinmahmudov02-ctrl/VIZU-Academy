@@ -2,11 +2,14 @@ import { z } from "zod";
 
 import { isValidIdentifier } from "../utils/identifier";
 
-// Messages are translation keys (namespace "auth") — the form renders them
-// with t(), so validation errors follow the selected language (DE / UZ).
+// Messages are translation keys (namespace "auth") — the form renders them with t(). The two name fields are sent to the API as one
+// `full_name` ("Ism Familiya"), so the registration contract is unchanged.
+const namePart = z.string().trim().min(1, "auth.errRequired").min(2, "auth.errFullName").max(59, "auth.errFullName");
+
 export const registerSchema = z
   .object({
-    fullName: z.string().trim().min(1, "auth.errRequired").min(2, "auth.errFullName").max(120, "auth.errFullName"),
+    firstName: namePart,
+    lastName: namePart,
     identifier: z
       .string()
       .trim()

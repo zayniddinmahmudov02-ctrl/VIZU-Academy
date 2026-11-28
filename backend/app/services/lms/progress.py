@@ -534,7 +534,7 @@ def level_sale(user: User, level: str) -> dict:
     and the packages that contain the level — all from the Angebote
     configuration (Admin -> Angebote), never from the client."""
     from app.services.vizu_pay import offers as offer_config
-    from app.services.vizu_pay.access import has_premium_bypass, is_user_premium, level_access_window, owns_level
+    from app.services.vizu_pay.access import has_premium_bypass, is_user_premium, level_access_window, level_payment_state, owns_level
 
     available = offer_config.level_available(level)
     sales = offer_config.level_sales_enabled(level)  # legacy-Premium gate only
@@ -559,6 +559,8 @@ def level_sale(user: User, level: str) -> dict:
         # the student's own purchase: until when it runs, or when it ran out (then the card says so and offers to renew)
         "access_until": window["access_until"],
         "expired_at": window["expired_at"] if not owned else None,
+        # the latest request for this level that has not opened it (pending / failed / cancelled / refunded), None otherwise
+        "payment": None if owned else level_payment_state(user, level),
         "free_lessons": offer_config.free_lessons() if available else 0,
         "offer": brief(listed[level]) if level in listed else None,
         "packages": [brief(o) for o in listed.values() if o["kind"] == offer_config.KIND_PACKAGE and level in o["levels"] and o["purchasable"]],

@@ -4,7 +4,6 @@ import Link from "next/link";
 import { ArrowLeft, Send } from "lucide-react";
 
 import Logo from "@/components/common/logo";
-import LanguageSwitcher from "@/components/dashboard/languages/language-switcher";
 import { useTranslation } from "@/lib/i18n/use-translation";
 
 export const SUPPORT_TELEGRAM_USERNAME = "Mahmudow_Z";
@@ -23,9 +22,6 @@ export default function ForgotPasswordCard() {
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_var(--accent-blue)_0%,transparent_60%)] opacity-[0.05]" />
 
       <div className="relative">
-        <div className="mb-2 flex justify-end">
-          <LanguageSwitcher variant="segmented" />
-        </div>
         <div className="mb-7 flex flex-col items-center">
           <Logo size={48} showText={false} />
           <h1 className="mt-4 text-center text-2xl font-bold tracking-tight text-text-primary">{t("auth.forgotPassword")}</h1>

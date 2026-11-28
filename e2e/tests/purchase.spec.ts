@@ -17,8 +17,8 @@ async function setLang(page: Page, lang: "uz" | "de" | "en" | "ru") {
 
 async function adminLogin(page: Page) {
   await loginViaForm(page, ADMIN.email, ADMIN.password);
-  await page.getByPlaceholder("Admin-Passwort").fill(ADMIN.verify);
-  await page.getByRole("button", { name: "Bestätigen" }).click();
+  await page.getByPlaceholder("Admin paroli").fill(ADMIN.verify);
+  await page.getByRole("button", { name: "Tasdiqlash" }).click();
   await expect(page).toHaveURL(/\/admin/);
 }
 

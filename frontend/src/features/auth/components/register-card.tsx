@@ -1,11 +1,9 @@
 "use client";
 
-import Link from "next/link";
-
 import Logo from "@/components/common/logo";
-import LanguageSwitcher from "@/components/dashboard/languages/language-switcher";
 import { useTranslation } from "@/lib/i18n/use-translation";
 import HelpDialog from "./help-dialog";
+import { LoginLink } from "./auth-links";
 import RegisterForm from "./register-form";
 
 export default function RegisterCard() {
@@ -18,7 +16,6 @@ export default function RegisterCard() {
       <div className="relative">
         <div className="mb-2 flex items-center justify-between gap-2">
           <HelpDialog topic="register" />
-          <LanguageSwitcher variant="segmented" />
         </div>
         <div className="mb-8 flex flex-col items-center">
           <Logo size={48} showText={false} />
@@ -34,9 +31,7 @@ export default function RegisterCard() {
 
         <p className="mt-6 text-center text-sm text-text-secondary">
           {t("auth.haveAccount")}{" "}
-          <Link href="/login" className="font-medium text-accent-blue hover:text-accent-blue-hover">
-            {t("auth.toLogin")}
-          </Link>
+          <LoginLink label={t("auth.toLogin")} />
         </p>
       </div>
     </div>

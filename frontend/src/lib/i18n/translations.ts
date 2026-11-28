@@ -3,6 +3,7 @@ import { marketTranslations } from "./market-translations";
 import { battleTranslations } from "./battle-translations";
 import { mobileAppTranslations } from "./mobile-app-translations";
 import { videoRoomTranslations } from "./video-room-translations";
+import { videoInviteTranslations } from "./video-invite-translations";
 
 interface Entry {
   de: string;
@@ -2572,12 +2573,21 @@ export const translations: Record<string, Namespace> = {
 
     historyTitle: { de: "Zahlungsverlauf", uz: "To'lovlar tarixi" },
     historyEmpty: { de: "Noch keine Bestellungen.", uz: "Hozircha buyurtmalar yo'q." },
+    statePENDING: { de: "Offen", uz: "Kutilmoqda" },
+    statePAID: { de: "Bezahlt", uz: "To'langan" },
+    stateFAILED: { de: "Fehlgeschlagen", uz: "Amalga oshmadi" },
+    stateCANCELLED: { de: "Storniert", uz: "Bekor qilingan" },
+    stateREFUNDED: { de: "Erstattet", uz: "Qaytarilgan" },
+    cancelOrder: { de: "Stornieren", uz: "Bekor qilish" },
+    cancelConfirm: { de: "Diese Anfrage stornieren?", uz: "So'rovni bekor qilasizmi?" },
+    cancelError: { de: "Die Anfrage konnte nicht storniert werden.", uz: "So'rovni bekor qilib bo'lmadi." },
+    retry: { de: "Erneut versuchen", uz: "Qayta urinish" },
   },
 
   // Registration / Anmeldung only (login + register pages).
   auth: {
     languageSwitchAria: { de: "Sprache wählen", uz: "Tilni tanlash" },
-    loginTitle: { de: "Willkommen zurück", uz: "Xush kelibsiz" },
+    loginTitle: { de: "Willkommen zurück", uz: "Tizimga kirish" },
     loginSubtitle: {
       de: "Melde dich an, um mit deinem Deutschkurs fortzufahren.",
       uz: "Nemis tili kursingizni davom ettirish uchun tizimga kiring.",
@@ -2592,13 +2602,13 @@ export const translations: Record<string, Namespace> = {
     featureCourses: { de: "Zertifizierte Kurse", uz: "Sertifikatlangan kurslar" },
     featureLessons: { de: "Interaktive Lektionen", uz: "Interaktiv darslar" },
     featureLearners: { de: "Tausende Lernende", uz: "Minglab o'quvchilar" },
-    registerTitle: { de: "Konto erstellen", uz: "Hisob yaratish" },
+    registerTitle: { de: "Konto erstellen", uz: "Ro'yxatdan o'tish" },
     registerSubtitle: {
       de: "Starte deine Deutschlernreise mit VIZU Academy.",
       uz: "VIZU Academy bilan nemis tilini o'rganishni boshlang.",
     },
     password: { de: "Passwort", uz: "Parol" },
-    passwordConfirm: { de: "Passwort wiederholen", uz: "Parolni qayta kiriting" },
+    passwordConfirm: { de: "Passwort wiederholen", uz: "Parolni tasdiqlash" },
     passwordRepeatPlaceholder: { de: "Passwort wiederholen", uz: "Parolni qayta kiriting" },
     showPassword: { de: "Passwort anzeigen", uz: "Parolni ko'rsatish" },
     hidePassword: { de: "Passwort verbergen", uz: "Parolni yashirish" },
@@ -2610,8 +2620,8 @@ export const translations: Record<string, Namespace> = {
     registering: { de: "Wird erstellt...", uz: "Yaratilmoqda..." },
     noAccount: { de: "Noch kein Konto?", uz: "Hisobingiz yo'qmi?" },
     toRegister: { de: "Zur Registrierung", uz: "Ro'yxatdan o'tish" },
-    haveAccount: { de: "Bereits ein Konto?", uz: "Allaqachon hisobingiz bormi?" },
-    toLogin: { de: "Zum Login", uz: "Kirish" },
+    haveAccount: { de: "Bereits ein Konto?", uz: "Hisobingiz bormi?" },
+    toLogin: { de: "Zum Login", uz: "Tizimga kirish" },
     telegramChecking: { de: "Telegram-Authentifizierung läuft...", uz: "Telegram orqali tekshirilmoqda..." },
     telegramFailed: {
       de: "Telegram-Anmeldung nicht möglich. Bitte melde dich unten manuell an.",
@@ -2648,7 +2658,7 @@ export const translations: Record<string, Namespace> = {
     helpLoginStep1: { de: "Öffne die Login-Seite.", uz: "Kirish sahifasini oching." },
     helpLoginStep2: {
       de: "Gib deine registrierte E-Mail-Adresse oder deinen Benutzernamen ein.",
-      uz: "Ro'yxatdan o'tgan e-mail yoki username'ingizni kiriting.",
+      uz: "Ro'yxatdan o'tgan elektron pochta yoki telefon raqamingizni kiriting.",
     },
     helpLoginStep3: { de: "Gib dein Passwort ein.", uz: "Parolingizni kiriting." },
     helpLoginStep4: {
@@ -2678,7 +2688,7 @@ export const translations: Record<string, Namespace> = {
     // Server responses (mapped from the backend's fixed messages)
     errInvalidCredentials: {
       de: "E-Mail/Telefonnummer oder Passwort ist falsch.",
-      uz: "E-mail/telefon raqami yoki parol noto'g'ri.",
+      uz: "Telefon raqami / elektron pochta yoki parol noto'g'ri.",
     },
     errUsernameExists: { de: "Dieser Benutzername ist bereits vergeben.", uz: "Bu foydalanuvchi nomi allaqachon band." },
     errBanned: { de: "Dieses Konto wurde gesperrt.", uz: "Bu hisob bloklangan." },
@@ -2696,20 +2706,20 @@ export const translations: Record<string, Namespace> = {
       de: "Zu viele Versuche. Bitte versuchen Sie es in einigen Minuten erneut.",
       uz: "Juda ko'p urinish. Iltimos, bir necha daqiqadan so'ng qayta urinib ko'ring.",
     },
-    identifier: { de: "E-Mail oder Telefonnummer", uz: "E-mail yoki telefon raqami" },
-    identifierPlaceholder: { de: "E-Mail oder +998 90 123 45 67", uz: "E-mail yoki +998 90 123 45 67" },
+    identifier: { de: "E-Mail oder Telefonnummer", uz: "Telefon raqami yoki elektron pochta" },
+    identifierPlaceholder: { de: "E-Mail oder +998 90 123 45 67", uz: "Elektron pochta yoki +998 90 123 45 67" },
     identifierHint: {
       de: "Damit melden Sie sich später an.",
       uz: "Tizimga keyinchalik shu ma'lumot bilan kirasiz.",
     },
     errIdentifierInvalid: {
       de: "Bitte geben Sie eine gültige E-Mail-Adresse oder Telefonnummer ein.",
-      uz: "To'g'ri e-mail manzili yoki telefon raqamini kiriting.",
+      uz: "To'g'ri elektron pochta manzili yoki telefon raqamini kiriting.",
     },
     errRequired: { de: "Bitte füllen Sie dieses Feld aus.", uz: "Bu maydonni to'ldiring." },
     errAccountExists: {
       de: "Mit dieser E-Mail-Adresse oder Telefonnummer ist bereits ein Konto registriert.",
-      uz: "Bu e-mail yoki telefon raqami bilan foydalanuvchi allaqachon ro'yxatdan o'tgan.",
+      uz: "Ushbu elektron pochta yoki telefon raqami allaqachon ro'yxatdan o'tgan.",
     },
     // Parolni unutdim: no automatic reset — {telegram} becomes the @Mahmudow_Z link.
     forgotTelegram: {
@@ -2717,6 +2727,13 @@ export const translations: Record<string, Namespace> = {
       uz: "Parolingizni unutgan bo'lsangiz, {telegram} Telegramiga yozing. Aniqlab beradilar.",
     },
     openTelegram: { de: "In Telegram schreiben", uz: "Telegramda yozish" },
+    // sign-in pages (Uzbek only since 2026-11-29)
+    firstName: { de: "Vorname", uz: "Ism" },
+    lastName: { de: "Nachname", uz: "Familiya" },
+    createAccount: { de: "Konto erstellen", uz: "Hisob yaratish" },
+    passwordHint: { de: "Mindestens 6 Zeichen.", uz: "Parol kamida 6 ta belgidan iborat bo'lishi kerak." },
+    errAllRequired: { de: "Bitte füllen Sie alle Pflichtfelder aus.", uz: "Barcha majburiy maydonlarni to'ldiring." },
+    errNetwork: { de: "Keine Verbindung. Bitte prüfen Sie Ihr Internet.", uz: "Internet bilan bog'lanishda xatolik yuz berdi." },
     errRegisterFailed: {
       de: "Registrierung fehlgeschlagen. Bitte versuche es erneut.",
       uz: "Ro'yxatdan o'tib bo'lmadi. Iltimos, qayta urinib ko'ring.",
@@ -2792,6 +2809,15 @@ export const translations: Record<string, Namespace> = {
     accessExpiredTitle: { de: "Dein Zugang ist abgelaufen", uz: "Kirish muddati tugadi" },
     accessExpiredBody: { de: "Du hast diesen Kurs gekauft, der Zugangszeitraum ist aber am {date} zu Ende gegangen. Verlängere ihn, um weiterzulernen — dein Fortschritt bleibt erhalten.", uz: "Bu kursni sotib olgansiz, lekin kirish muddati {date} da tugagan. Davom ettirish uchun uzaytiring — natijalaringiz saqlanib qoladi." },
     renew: { de: "Verlängern", uz: "Uzaytirish" },
+    enroll: { de: "Einschreiben", uz: "Kursga yozilish" },
+    payPENDING: { de: "Zahlung wird geprüft", uz: "To'lov tekshirilmoqda" },
+    payPAID: { de: "Bezahlt", uz: "To'langan" },
+    payFAILED: { de: "Zahlung fehlgeschlagen — erneut versuchen", uz: "To'lov amalga oshmadi — qayta urinib ko'ring" },
+    payCANCELLED: { de: "Zahlung storniert", uz: "To'lov bekor qilingan" },
+    payREFUNDED: { de: "Zahlung erstattet", uz: "To'lov qaytarilgan" },
+    allCourses: { de: "Alle Kurse", uz: "Barcha kurslar" },
+    myCourses: { de: "Meine Kurse", uz: "Mening kurslarim" },
+    myCoursesEmpty: { de: "Du bist noch in keinem Kurs eingeschrieben.", uz: "Siz hali birorta kursga yozilmagansiz." },
     notAvailableHint: { de:"Für diese Kompetenz gibt es noch keine Inhalte. Sie zählt nicht für den Abschluss der Lektion.", uz: "Bu kompetenz uchun hali kontent yo'q. U darsni tugatishga hisoblanmaydi." },
     statusNotStarted: { de: "Nicht begonnen", uz: "Boshlanmagan" },
     statusInProgress: { de: "In Bearbeitung", uz: "Jarayonda" },
@@ -2851,6 +2877,7 @@ export const translations: Record<string, Namespace> = {
   battle: battleTranslations,
   mobileApp: mobileAppTranslations,
   videoRoom: videoRoomTranslations,
+  videoInvite: videoInviteTranslations,
   mstats: medienStatsTranslations,
   tpanel: teacherPanelTranslations,
   pwgate: passwordGateTranslations,

@@ -7,6 +7,7 @@ import { Loader2 } from "lucide-react";
 
 import { AdminButton, AdminCard, AdminPageHeader } from "@/components/admin/admin-ui";
 import { apiErrorMessage } from "@/features/admin/services/lesson-skills-admin-service";
+import InvitationManager from "@/features/video-rooms/components/invitation-manager";
 import { adminEndRoom, adminOverview, type AdminRoom } from "@/features/video-rooms/video-rooms-service";
 
 const LIVEKIT_LABEL = { available: "Erreichbar", unconfigured: "Nicht konfiguriert", unavailable: "Nicht erreichbar" } as const;
@@ -100,6 +101,7 @@ export default function AdminVideoRoomsPage() {
           <AdminCard><h2 className="mb-3 font-semibold text-[var(--admin-text-primary)]">Live</h2><RoomTable rooms={d.live} kind="live" onEnd={end} busy={busy} /></AdminCard>
           <AdminCard><h2 className="mb-3 font-semibold text-[var(--admin-text-primary)]">Geplant</h2><RoomTable rooms={d.scheduled} kind="scheduled" busy={busy} /></AdminCard>
           <AdminCard><h2 className="mb-3 font-semibold text-[var(--admin-text-primary)]">Zuletzt</h2><RoomTable rooms={d.recent} kind="recent" busy={busy} /></AdminCard>
+          <AdminCard><h2 className="mb-3 font-semibold text-[var(--admin-text-primary)]">Einladungen</h2><InvitationManager /></AdminCard>
         </>
       )}
     </div>

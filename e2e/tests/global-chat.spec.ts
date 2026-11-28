@@ -126,8 +126,8 @@ test.describe("Global Chat", () => {
     expect((await apiPost(studentToken, text)).status).toBe(201);
 
     await loginViaForm(page, ADMIN.email, ADMIN.password);
-    await page.getByPlaceholder("Admin-Passwort").fill(ADMIN.verify);
-    await page.getByRole("button", { name: "Bestätigen" }).click();
+    await page.getByPlaceholder("Admin paroli").fill(ADMIN.verify);
+    await page.getByRole("button", { name: "Tasdiqlash" }).click();
     await expect(page).toHaveURL(/\/admin/);
     await openChat(page);
     const msg = page.getByTestId("global-chat-message").filter({ hasText: text });
@@ -346,8 +346,8 @@ test.describe("Global Chat", () => {
     const ap = await admin.newPage();
     await useLanguage(ap, "de");
     await loginViaForm(ap, ADMIN.email, ADMIN.password);
-    await ap.getByPlaceholder("Admin-Passwort").fill(ADMIN.verify);
-    await ap.getByRole("button", { name: "Bestätigen" }).click();
+    await ap.getByPlaceholder("Admin paroli").fill(ADMIN.verify);
+    await ap.getByRole("button", { name: "Tasdiqlash" }).click();
     await expect(ap).toHaveURL(/\/admin/);
     await ap.goto("/admin");
     await expect(ap.getByTestId("global-chat-button")).toBeVisible();

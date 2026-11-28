@@ -6,7 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
 import {
   BookMarked, BookOpen, ClipboardCheck, ClipboardList, FileCheck2, GraduationCap, LayoutDashboard, LogOut, Menu, MessagesSquare, MonitorPlay,
-  Presentation, Radio, Settings, ShieldCheck, Star, UserRound, UsersRound, Users, X,
+  Presentation, Radio, Settings, ShieldCheck, Star, UserPlus, UserRound, UsersRound, Users, X,
 } from "lucide-react";
 
 import Logo from "@/components/common/logo";
@@ -37,6 +37,7 @@ export const TEACHER_NAV: NavItem[] = [
   { href: "/teacher/profil", labelKey: "market.navProfile", icon: UserRound },
   { href: "/teacher/meine-kurse", labelKey: "market.navMyCourses", icon: Presentation },
   { href: "/teacher/spezialstunden", labelKey: "market.navSpecial", icon: Radio },
+  { href: "/teacher/video-invites", labelKey: "videoInvite.button", icon: UserPlus },
   { href: "/teacher/bewertungen", labelKey: "market.navReviews", icon: Star },
   { href: "/teacher/students", labelKey: "tpanel.navStudents", icon: Users },
   { href: "/teacher/groups", labelKey: "tpanel.navGroups", icon: UsersRound },

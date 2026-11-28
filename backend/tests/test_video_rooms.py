@@ -98,7 +98,7 @@ class FakeGateway:
 
 class TestContract(unittest.TestCase):
     def test_every_route_needs_a_user_except_the_signed_webhook(self):
-        from app.api.dependencies.auth import get_current_user, require_super_admin
+        from app.api.dependencies.auth import get_current_user, require_super_admin, require_teacher_panel_access
         from app.api.video_rooms.router import router
 
         for route in router.routes:
@@ -108,6 +108,8 @@ class TestContract(unittest.TestCase):
                     self.assertNotIn(get_current_user, deps)
                 elif route.path.startswith("/admin/"):
                     self.assertIn(require_super_admin, deps)
+                elif require_teacher_panel_access in deps:  # invitation host routes (TEACHER / SUPER_ADMIN; depends on get_current_user)
+                    self.assertTrue(route.path.startswith(("/video-invitations", "/video-rooms/{room_id}/invitations")))
                 else:
                     self.assertIn(get_current_user, deps)
 

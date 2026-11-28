@@ -268,6 +268,12 @@ export async function createOrder(input: CreateOrderInput): Promise<OrderItem> {
   return mapOrder(response.data);
 }
 
+/** Withdraw an own pending payment request (the server refuses any other state). */
+export async function cancelOrder(orderId: string): Promise<OrderItem> {
+  const response = await api.post(`/api/v1/vizu-pay/orders/${encodeURIComponent(orderId)}/cancel`);
+  return mapOrder(response.data);
+}
+
 export async function getMyOrders(page = 1, pageSize = 20): Promise<OrderListResponse> {
   const response = await api.get("/api/v1/vizu-pay/orders", { params: { page, page_size: pageSize } });
   const data = response.data;

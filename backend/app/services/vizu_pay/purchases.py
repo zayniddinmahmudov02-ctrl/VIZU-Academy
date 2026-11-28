@@ -18,7 +18,7 @@ from calendar import monthrange
 from datetime import datetime, timedelta, timezone
 from uuid import UUID
 
-from sqlalchemy import exists, func, or_, select
+from sqlalchemy import and_, exists, func, or_, select
 from sqlalchemy.orm import Session
 
 from app.models.subscription_order import SubscriptionOrder
@@ -90,9 +90,14 @@ def _naive_utc(dt: datetime | None) -> datetime | None:
     return dt.astimezone(timezone.utc).replace(tzinfo=None)
 
 
+def _paid() -> object:
+    """An approved order that was really paid: a manual grant (admin_grant, 0 UZS) is not a purchase."""
+    return and_(SubscriptionOrder.status == plan_config.STATUS_APPROVED, SubscriptionOrder.gateway != plan_config.GATEWAY_ADMIN_GRANT)
+
+
 def revenue_conditions() -> tuple:
     return (
-        SubscriptionOrder.status == plan_config.STATUS_APPROVED,
+        _paid(),
         SubscriptionOrder.plan.in_(list(plan_config.PAID_PLANS | offer_config.offer_codes()
                                         | {offer_config.ML_PREMIUM_PLAN, offer_config.TEACHER_COURSE_PLAN})),
     )
@@ -100,7 +105,7 @@ def revenue_conditions() -> tuple:
 
 def course_purchase_conditions() -> tuple:
     return (
-        SubscriptionOrder.status == plan_config.STATUS_APPROVED,
+        _paid(),
         SubscriptionOrder.plan.in_(list(offer_config.offer_codes())),
     )
 

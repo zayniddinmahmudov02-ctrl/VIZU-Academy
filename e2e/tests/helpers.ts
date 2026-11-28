@@ -68,9 +68,10 @@ export async function useLanguage(page: Page, language: "de" | "uz") {
 
 export async function loginViaForm(page: Page, email: string, password: string, remember = true) {
   await page.goto("/login");
-  await page.getByPlaceholder("E-Mail oder +998 90 123 45 67").fill(email);
-  await page.getByPlaceholder("Passwort", { exact: true }).fill(password);
-  const box = page.getByRole("checkbox", { name: "Angemeldet bleiben" });
+  // the sign-in pages are Uzbek only (2026-11-29)
+  await page.getByPlaceholder("Elektron pochta yoki +998 90 123 45 67").fill(email);
+  await page.getByPlaceholder("Parol", { exact: true }).fill(password);
+  const box = page.getByRole("checkbox", { name: "Meni eslab qolish" });
   if ((await box.isChecked()) !== remember) await box.click();
-  await page.getByRole("button", { name: "Anmelden" }).click();
+  await page.getByRole("button", { name: "Kirish", exact: true }).click();
 }

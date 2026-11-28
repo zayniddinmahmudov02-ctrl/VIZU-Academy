@@ -65,6 +65,11 @@ STATUS_APPROVED = "APPROVED"
 STATUS_REJECTED = "REJECTED"
 STATUS_EXPIRED = "EXPIRED"
 STATUS_REFUNDED = "REFUNDED"
+STATUS_CANCELLED = "CANCELLED"  # the student cancelled a pending order, or the Super Admin revoked a manual grant
+STATUS_FAILED = "FAILED"  # an automated payment provider reported the payment as failed (never counted as a rejection)
+
+# gateway of an access a Super Admin granted by hand (final_amount 0, not a purchase: excluded from revenue / purchase counts)
+GATEWAY_ADMIN_GRANT = "admin_grant"
 
 ORDER_REVIEW_WINDOW_DAYS = 3
 

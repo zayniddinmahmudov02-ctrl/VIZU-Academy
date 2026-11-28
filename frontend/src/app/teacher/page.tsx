@@ -16,6 +16,10 @@ export default function TeacherDashboardPage() {
   return (
     <div data-testid="teacher-dashboard">
       <TeacherPageTitle title={t("tpanel.dashTitle")} subtitle={t("tpanel.dashSubtitle")} />
+      <Link href="/teacher/video-invites" data-testid="teacher-invite-button"
+            className="mb-5 inline-flex items-center gap-2 rounded-xl bg-accent-blue px-4 py-2.5 text-sm font-bold text-white hover:opacity-90">
+        <MonitorPlay size={16} /> {t("videoInvite.button")}
+      </Link>
       {isLoading && <Loading />}
       {isError && <ErrorState onRetry={() => refetch()} />}
       {data && (

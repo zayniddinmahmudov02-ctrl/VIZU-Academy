@@ -48,13 +48,13 @@ test.describe("welcome page", () => {
 });
 
 test.describe("help dialog", () => {
-  for (const [path, title] of [["/login", "So meldest du dich an"], ["/register", "So registrierst du dich"]] as const) {
+  for (const [path, title] of [["/login", "Qanday qilib akkauntga kirasiz?"], ["/register", "Qanday qilib ro'yxatdan o'tasiz?"]] as const) {
     test(`${path}: opens, closes with Escape, keeps the form`, async ({ page }) => {
       await page.goto(path);
-      const identifier = page.getByPlaceholder("E-Mail oder +998 90 123 45 67");
+      const identifier = page.getByPlaceholder("Elektron pochta yoki +998 90 123 45 67");
       await identifier.fill("keep@example.com");
 
-      const trigger = page.getByRole("button", { name: "Hilfe" });
+      const trigger = page.getByRole("button", { name: "Yordam" });
       await trigger.click();
       const dialog = page.getByRole("dialog", { name: title });
       await expect(dialog).toBeVisible();
@@ -79,13 +79,43 @@ test.describe("help dialog", () => {
   });
 });
 
+test.describe("sign-in pages are Uzbek only", () => {
+  for (const path of ["/login", "/register", "/forgot-password"]) {
+    test(`${path}: Uzbek for a German-speaking browser, no language switcher, stored choice kept`, async ({ page }) => {
+      await useLanguage(page, "de");
+      await page.goto(path);
+      await expect(page.locator("main")).toHaveAttribute("lang", "uz");
+      await expect(page.getByRole("group", { name: /Sprache|Tilni/ })).toHaveCount(0);
+      await expect(page.locator("main")).not.toContainText(/Passwort|Anmelden|Registrieren|Willkommen/);
+      expect(await page.evaluate(() => JSON.parse(localStorage.getItem("vizu-language")!).state.language)).toBe("de");
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1);
+    });
+  }
+
+  test("registration: required fields, mismatch, then straight into the page the visitor came for", async ({ page }) => {
+    await page.goto("/register?next=%2Fsettings");
+    await page.getByRole("button", { name: "Hisob yaratish" }).click();
+    await expect(page.getByRole("alert").first()).toContainText("Barcha majburiy maydonlarni to'ldiring.");
+    await page.getByPlaceholder("Ism", { exact: true }).fill("Ali");
+    await page.getByPlaceholder("Familiya", { exact: true }).fill("Valiyev");
+    await page.getByPlaceholder("Elektron pochta yoki +998 90 123 45 67").fill(`uz-reg-${Date.now()}@example.com`);
+    await page.getByPlaceholder("Parol", { exact: true }).fill(PASSWORD);
+    await page.getByPlaceholder("Parolni qayta kiriting").fill("boshqa-parol");
+    await page.getByRole("button", { name: "Hisob yaratish" }).click();
+    await expect(page.getByText("Parollar bir-biriga mos kelmaydi.")).toBeVisible();
+    await page.getByPlaceholder("Parolni qayta kiriting").fill(PASSWORD);
+    await page.getByRole("button", { name: "Hisob yaratish" }).click();
+    await expect(page).toHaveURL(/\/settings/);
+  });
+});
+
 test.describe("login", () => {
   test("wrong password is refused, identifier kept, password cleared of nothing secret", async ({ page }) => {
     const email = await createStudent();
     await loginViaForm(page, email, "falsch-123");
-    await expect(page.getByText("E-Mail/Telefonnummer oder Passwort ist falsch.")).toBeVisible();
+    await expect(page.getByText("Telefon raqami / elektron pochta yoki parol noto'g'ri.")).toBeVisible();
     await expect(page).toHaveURL(/\/login/);
-    await expect(page.getByPlaceholder("E-Mail oder +998 90 123 45 67")).toHaveValue(email);
+    await expect(page.getByPlaceholder("Elektron pochta yoki +998 90 123 45 67")).toHaveValue(email);
     await expect(page.locator("body")).not.toContainText("Traceback");
   });
 
@@ -154,7 +184,7 @@ test.describe("logout", () => {
     // Back reaches /dashboard in the history: it must not render, the guard sends to /login
     await page.goBack();
     await expect(page).toHaveURL(/\/login/);
-    await expect(page.getByRole("button", { name: "Anmelden" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Kirish", exact: true })).toBeVisible();
   });
 
   test("mobile menu has a logout button that ends the session", async ({ page, isMobile }) => {

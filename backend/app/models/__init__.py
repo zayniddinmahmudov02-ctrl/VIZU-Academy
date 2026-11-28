@@ -81,6 +81,7 @@ from .study_group import (
     StudyGroupTask,
 )
 from .video_room import VideoRoom, VideoRoomEvent, VideoRoomParticipant
+from .video_invitation import VideoRoomInvitation, VideoRoomInvitee
 from .teacher_profile import TeacherProfile
 from .teacher_market import (
     SpecialLesson,
@@ -141,6 +142,7 @@ from .audio_file import AudioFile
 from .medien import (BookPaymentRequest, Film, FilmRendition, FilmSubtitle, FilmSubtitleJob, MediaBook, MediaCategory, MediaPlayerPrefs, MediaPlayHistory,
                      MediaProgress, MediaPurchase, Playlist, PlaylistSong, Song, UserFavoriteSong)
 from .subscription_order import SubscriptionOrder
+from .payment_transaction import PaymentTransaction
 from .user_entitlement import UserEntitlement
 
 # Media Library
@@ -258,6 +260,8 @@ __all__ = [
     "BookPaymentRequest", "Film", "FilmRendition", "FilmSubtitle", "MediaBook", "MediaCategory", "MediaPlayerPrefs", "MediaPlayHistory", "MediaProgress",
     "MediaPurchase", "Playlist", "PlaylistSong", "Song", "UserFavoriteSong",
     "SubscriptionOrder",
+    "PaymentTransaction",
+    "VideoRoomInvitation", "VideoRoomInvitee",
     "UserEntitlement",
 
     # Media Library

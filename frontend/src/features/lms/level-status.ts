@@ -24,6 +24,34 @@ export const STATUS_TONE: Record<LevelStatus, string> = {
   EXPIRED: "bg-amber-500/15 text-amber-700 dark:text-amber-300",
 };
 
+/** The five payment states shown to the student (backend order statuses: APPROVED = PAID, REJECTED / FAILED / EXPIRED = FAILED). */
+export type PaymentState = "PENDING" | "PAID" | "FAILED" | "CANCELLED" | "REFUNDED";
+
+export function paymentState(orderStatus: string): PaymentState {
+  if (orderStatus === "APPROVED") return "PAID";
+  if (orderStatus === "REJECTED" || orderStatus === "FAILED" || orderStatus === "EXPIRED") return "FAILED";
+  if (orderStatus === "CANCELLED" || orderStatus === "REFUNDED") return orderStatus;
+  return "PENDING";
+}
+
+export const PAYMENT_TONE: Record<PaymentState, string> = {
+  PENDING: "bg-warning/15 text-warning",
+  PAID: "bg-success/15 text-success",
+  FAILED: "bg-danger/15 text-danger",
+  CANCELLED: "bg-surface-hover text-text-muted",
+  REFUNDED: "bg-accent-blue/10 text-accent-blue",
+};
+
+/** The student's own access to a level that counts for "My courses": bought / granted (an end date) or any other way it is open to them. */
+export function isMyCourse(level: Pick<LmsLevelSummary, "sale">): boolean {
+  return Boolean(level.sale?.owned && !level.sale.coming_soon);
+}
+
+/** Show "Kursga yozilish": on sale, not yet owned, no request being checked. */
+export function canEnroll(sale: LmsLevelSale | undefined): boolean {
+  return Boolean(sale && !sale.owned && !sale.coming_soon && sale.sales_enabled && sale.payment?.status !== "PENDING");
+}
+
 /** "28.11.2026" in Tashkent time (the school's calendar), for access dates. */
 export function accessDate(iso: string | null | undefined): string {
   if (!iso) return "";

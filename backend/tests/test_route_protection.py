@@ -61,6 +61,9 @@ PUBLIC_ALLOWLIST = {
     # LiveKit server -> backend webhook: no user, accepted only with a valid LiveKit signature (body sha256 in a JWT signed with
     # LIVEKIT_API_SECRET), otherwise 401 (tests/test_video_rooms.py)
     ("POST", "/video-rooms/webhooks/livekit"),
+    # payment provider -> backend callback: no user, accepted only with that provider's valid signature; no provider is configured today so
+    # it answers 404 (tests/test_payment_webhooks.py, 2026-11-29)
+    ("POST", "/vizu-pay/webhooks/{provider}"),
     # catalogue metadata (titles / levels / covers) — content itself is gated
     ("GET", "/courses/"),
     ("GET", "/courses/{course_id}"),

@@ -11,7 +11,7 @@ import LmsLessonCard from "@/components/lms/lms-lesson-card";
 import { LEVEL_GRADIENT } from "@/components/lms/lms-level-card";
 import ProgressBar from "@/components/ui/progress-bar";
 import { lessonHref } from "@/features/lms/competencies";
-import { accessDate } from "@/features/lms/level-status";
+import { accessDate, paymentState } from "@/features/lms/level-status";
 import { useLmsLevel } from "@/features/lms/hooks/use-lms";
 import { useTranslation } from "@/lib/i18n/use-translation";
 
@@ -55,10 +55,16 @@ export default function LmsLevelClient({ level }: { level: string }) {
                     <PlayCircle size={16} /> {t(data.last_lesson_id ? "lms.continue" : "lms.start")}
                   </Link>
                 )}
-                {canBuy && (
+                {sale?.payment && !sale.owned && (
+                  <Link href="/angebote" data-testid="lms-level-payment" data-payment={paymentState(sale.payment.status)}
+                        className="inline-flex items-center gap-2 rounded-xl bg-white/15 px-4 py-2.5 text-sm font-semibold text-white ring-1 ring-white/30">
+                    {t(`lms.pay${paymentState(sale.payment.status)}`)}
+                  </Link>
+                )}
+                {canBuy && sale?.payment?.status !== "PENDING" && (
                   <button onClick={() => setBuying(true)} data-testid="lms-level-buy"
                           className="inline-flex items-center gap-2 rounded-xl bg-white/15 px-5 py-2.5 text-sm font-semibold text-white ring-1 ring-white/40 backdrop-blur hover:bg-white/25">
-                    {expired ? <RotateCw size={16} /> : <CreditCard size={16} />} {t(expired ? "lms.renew" : "lms.gateBuy")}{sale?.offer?.purchasable && " · "}{sale?.offer?.purchasable && t("lms.som", { n: (sale.offer.sale_price ?? 0).toLocaleString("ru-RU").replace(/ /g, " ") })}
+                    {expired ? <RotateCw size={16} /> : <CreditCard size={16} />} {t(expired ? "lms.renew" : "lms.enroll")}{sale?.offer?.purchasable && " · "}{sale?.offer?.purchasable && t("lms.som", { n: (sale.offer.sale_price ?? 0).toLocaleString("ru-RU").replace(/ /g, " ") })}
                   </button>
                 )}
               </div>

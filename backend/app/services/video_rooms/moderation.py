@@ -35,7 +35,7 @@ from app.models.video_room import (
 )
 from app.services.study_groups.access import audit, now, require_view
 from app.services.video_rooms import livekit_service as lk
-from app.services.video_rooms.permissions import can_chat, lesson_manager, moderate_room, sources, view_room
+from app.services.video_rooms.permissions import can_chat, invited_to_room, lesson_manager, moderate_room, sources, view_room
 from app.services.video_rooms.service import error, event, finish, limit, participant, room_metadata
 
 PRESENT = (*ONLINE, CONN_JOINING)
@@ -277,7 +277,7 @@ def _may_stay(db: Session, room: VideoRoom, p: VideoRoomParticipant | None) -> b
         else:
             require_view(db, user, room.group_id)
     except HTTPException:
-        return False
+        return room.special_lesson_id is None and invited_to_room(db, user, room)
     return True
 
 

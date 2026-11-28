@@ -4,7 +4,6 @@ import { BookOpen, GraduationCap, Users } from "lucide-react";
 
 import BrandenburgGate from "@/components/auth/brandenburg-gate";
 import Logo from "@/components/common/logo";
-import LanguageSwitcher from "@/components/dashboard/languages/language-switcher";
 import { useTranslation } from "@/lib/i18n/use-translation";
 import HelpDialog from "./help-dialog";
 import LoginForm from "./login-form";
@@ -65,7 +64,6 @@ export default function LoginCard() {
         <div className="relative">
           <div className="mb-2 flex items-center justify-between gap-2">
             <HelpDialog topic="login" />
-            <LanguageSwitcher variant="segmented" />
           </div>
           <div className="mb-8 flex flex-col items-center lg:items-start">
             <Logo size={48} showText={false} />

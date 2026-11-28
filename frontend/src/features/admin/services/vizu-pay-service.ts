@@ -36,11 +36,41 @@ export async function listOrders(params: {
   day?: number;
   /** "course" = Angebote course orders only, "multilevel" = Multilevel Modelltest Premium */
   kind?: "course" | "multilevel";
+  /** course orders that open this CEFR level */
+  level?: string;
+  /** course enrollment records: approved course orders whose access runs / has ended */
+  access?: "active" | "expired";
 }): Promise<AdminOrderListResponse> {
   const response = await api.get<AdminOrderListResponse>(`${ADMIN_ENDPOINTS.adminVizuPay}/orders`, {
     params,
   });
   return { ...response.data, items: ensureArray<AdminOrderItem>(response.data?.items) };
+}
+
+/** Open a course / package for a student by hand (0 UZS, audited; Super Admin). */
+export async function grantCourseAccess(data: { login: string; offer_code: string; days?: number; reason: string }): Promise<AdminOrderItem> {
+  return (await api.post<AdminOrderItem>(`${ADMIN_ENDPOINTS.adminVizuPay}/enrollments`, data)).data;
+}
+
+export async function revokeCourseAccess(orderId: string, reason: string): Promise<AdminOrderItem> {
+  return (await api.post<AdminOrderItem>(`${ADMIN_ENDPOINTS.adminVizuPay}/enrollments/${orderId}/revoke`, { reason })).data;
+}
+
+export interface PaymentTransactionItem {
+  id: string;
+  provider: string;
+  transaction_id: string;
+  event_status: string;
+  amount: number;
+  currency: string;
+  result: string;
+  detail: string | null;
+  created_at: string;
+}
+
+/** Verified provider callbacks of one order (empty for manual card payments). */
+export async function listOrderTransactions(orderId: string): Promise<PaymentTransactionItem[]> {
+  return ensureArray<PaymentTransactionItem>((await api.get(`${ADMIN_ENDPOINTS.adminVizuPay}/orders/${orderId}/transactions`)).data);
 }
 
 export async function listBlockedUsers(): Promise<BlockedUserItem[]> {

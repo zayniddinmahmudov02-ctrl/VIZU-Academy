@@ -23,6 +23,7 @@ from app.models.teacher_market import (
     COURSE_PAID,
     COURSE_UPCOMING,
     EN_ACTIVE,
+    EN_CANCELLED,
     EN_LIVE,
     EN_PENDING_PAYMENT,
     EN_REFUNDED,
@@ -224,12 +225,13 @@ def activate_for_order(db: Session, order: SubscriptionOrder) -> None:
                  f"/teacher/meine-kurse?course={course.id}")
 
 
-def release_for_order(db: Session, order: SubscriptionOrder, reason: str | None) -> None:
+def release_for_order(db: Session, order: SubscriptionOrder, reason: str | None, cancelled: bool = False) -> None:
     course, e = _by_order(db, order)
     if e is not None and e.status == EN_PENDING_PAYMENT:
-        e.status, e.ended_at = EN_REJECTED, c.now()
-        c.notify(db, e.student_id, "To'lov rad etildi / Zahlung abgelehnt", f"«{course.title if course else 'Kurs'}»: {reason or '—'}",
-                 "/my-teacher/meine-kurse", course=True)
+        e.status, e.ended_at = (EN_CANCELLED if cancelled else EN_REJECTED), c.now()
+        if not cancelled:  # the student cancelled it: nothing to tell them
+            c.notify(db, e.student_id, "To'lov rad etildi / Zahlung abgelehnt", f"«{course.title if course else 'Kurs'}»: {reason or '—'}",
+                     "/my-teacher/meine-kurse", course=True)
 
 
 def revoke_for_order(db: Session, order: SubscriptionOrder) -> None:

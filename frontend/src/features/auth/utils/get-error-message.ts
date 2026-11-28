@@ -31,15 +31,15 @@ const AUTH_ERROR_KEYS: Record<string, string> = {
   RATE_LIMITED: "auth.errRateLimited",
 };
 
-/** A translation key for a known auth error (or the fallback key); an
- * unknown server message is returned as-is. Render the result with t() —
- * t() returns plain text unchanged — so the message re-translates when the
- * language is switched. */
+/** A translation key for a known auth error, "no connection" when no answer arrived, else the fallback key — a server text in another
+ * language is never shown on the sign-in pages. Render the result with t(). */
 export function getAuthErrorKey(error: unknown, fallbackKey: string): string {
+  const request = error as { response?: unknown; request?: unknown } | null;
+  if (request && !request.response && request.request) return "auth.errNetwork";
   const message = getErrorMessage(error, "").trim();
   if (!message) return fallbackKey;
   if (AUTH_ERROR_KEYS[message]) return AUTH_ERROR_KEYS[message];
   // validation messages look like "Value error, PASSWORD_MISMATCH"
   const code = Object.keys(AUTH_ERROR_KEYS).find((k) => /^[A-Z_]+$/.test(k) && message.includes(k));
-  return code ? AUTH_ERROR_KEYS[code] : message;
+  return code ? AUTH_ERROR_KEYS[code] : fallbackKey;
 }

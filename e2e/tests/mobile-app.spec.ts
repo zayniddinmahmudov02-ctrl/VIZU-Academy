@@ -28,8 +28,8 @@ async function noHorizontalScroll(page: Page) {
 async function adminLogin(page: Page) {
   await useLanguage(page, "de");
   await loginViaForm(page, ADMIN.email, ADMIN.password);
-  await page.getByPlaceholder("Admin-Passwort").fill(ADMIN.verify);
-  await page.getByRole("button", { name: "Bestätigen" }).click();
+  await page.getByPlaceholder("Admin paroli").fill(ADMIN.verify);
+  await page.getByRole("button", { name: "Tasdiqlash" }).click();
   await expect(page).toHaveURL(/\/admin/);
 }
 

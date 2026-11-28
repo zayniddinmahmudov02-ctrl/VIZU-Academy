@@ -50,5 +50,10 @@ export function useVizuPay() {
     await load();
   }
 
-  return { offers, paymentCards, status, orders, loading, error, refetch: load, redeemPromo, submitOrder };
+  async function cancelOrder(orderId: string) {
+    await vizuPayService.cancelOrder(orderId);
+    await load();
+  }
+
+  return { offers, paymentCards, status, orders, loading, error, refetch: load, redeemPromo, submitOrder, cancelOrder };
 }

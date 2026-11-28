@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { useRouter } from "next/navigation";
 import { Tag } from "lucide-react";
 
 import PageHeader from "@/components/dashboard/page-header";
@@ -23,7 +24,8 @@ import type { Offer, PlanOption } from "../types";
  * the checkout for that offer directly. */
 export default function VizuPayPage() {
   const { t } = useTranslation();
-  const { offers, paymentCards, status, orders, loading, error, redeemPromo, submitOrder } = useVizuPay();
+  const { offers, paymentCards, status, orders, loading, error, redeemPromo, submitOrder, cancelOrder } = useVizuPay();
+  const router = useRouter();
 
   const [picked, setPicked] = useState<Offer | null>(null);
   // a package with levels not released yet (A1–C1): the warning comes first, the checkout only after "Verstanden"
@@ -45,6 +47,13 @@ export default function VizuPayPage() {
   const requested = offers.find((o) => o.code === requestedCode);
   const requestedOk = requested && offerState(requested, status) === "available" && laterLevels(requested).length === 0;
   const selected = picked ?? (requestedOk ? requested : null);
+
+  /** "Try again" on a failed / cancelled request: the same course offer's checkout, or the page that sells the other products. */
+  function retry(plan: string) {
+    const offer = offers.find((o) => o.code === plan);
+    if (offer) buy(offer);
+    else router.push(plan === "ML_PREMIUM" ? "/vorbereitung/multilevel" : "/my-teacher/meine-kurse");
+  }
 
   function closeCheckout() {
     setPicked(null);
@@ -149,7 +158,7 @@ export default function VizuPayPage() {
 
           <section>
             <h2 className="mb-4 text-lg font-bold text-text-primary">{t("vizuPay.historyTitle")}</h2>
-            <OrderHistoryList orders={orders?.items ?? []} />
+            <OrderHistoryList orders={orders?.items ?? []} onCancel={cancelOrder} onRetry={retry} />
           </section>
         </div>
       )}

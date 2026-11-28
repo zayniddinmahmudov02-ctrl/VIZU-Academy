@@ -71,7 +71,11 @@ LIMITS = {
     "moderate": (120, timedelta(minutes=1)),
     "hand": (20, timedelta(minutes=1)),
     "connection": (40, timedelta(minutes=5)),
+    "invite_create": (40, timedelta(hours=1)),
+    "invite_preview": (60, timedelta(minutes=10)),
+    "invite_accept": (15, timedelta(minutes=10)),
 }
+PER_IP = ("join", "invite_preview", "invite_accept")  # also limited per IP
 JOIN_PER_IP = (150, timedelta(minutes=5))  # a school network shares one IP
 
 
@@ -81,7 +85,7 @@ def error(code: int, detail: str) -> HTTPException:
 
 def limit(db: Session, user: User, kind: str, ip: str | None = None) -> None:
     count, window = LIMITS[kind]
-    action, key, ipk = f"video_{kind}", user_key(user.id), ip_key(ip) if kind == "join" else None
+    action, key, ipk = f"video_{kind}", user_key(user.id), ip_key(ip) if kind in PER_IP else None
     try:
         _check(db, action, AuthRateLimitEvent.email_hash, key, count, window)
         if ipk:

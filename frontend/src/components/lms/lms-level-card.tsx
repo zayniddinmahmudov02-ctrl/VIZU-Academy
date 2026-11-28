@@ -1,11 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, BookOpen, Lock, PlayCircle, RotateCw } from "lucide-react";
+import { ArrowRight, BookOpen, GraduationCap, Lock, PlayCircle, RotateCw } from "lucide-react";
 
 import ProgressBar from "@/components/ui/progress-bar";
 import { lessonHref, levelHref } from "@/features/lms/competencies";
-import { accessDate, levelStatus, renewHref, STATUS_TONE } from "@/features/lms/level-status";
+import { accessDate, canEnroll, levelStatus, PAYMENT_TONE, paymentState, renewHref, STATUS_TONE } from "@/features/lms/level-status";
 import type { LmsLevelSummary } from "@/features/lms/types";
 import { useTranslation } from "@/lib/i18n/use-translation";
 
@@ -97,6 +97,18 @@ export default function LmsLevelCard({ level }: { level: LmsLevelSummary }) {
           ) : null}
         </div>
         {sale && !sale.owned && sale.free_lessons > 0 && <p className="-mt-2 text-xs text-text-muted">{t("lms.buyFree")}</p>}
+        {sale?.payment && !sale.owned && (
+          <p className={`-mt-1 inline-flex w-fit rounded-full px-2.5 py-1 text-xs font-bold ${PAYMENT_TONE[paymentState(sale.payment.status)]}`}
+             data-testid="lms-level-payment" data-payment={paymentState(sale.payment.status)}>
+            {t(`lms.pay${paymentState(sale.payment.status)}`)}
+          </p>
+        )}
+        {canEnroll(sale) && status !== "EXPIRED" && (
+          <Link href={renewHref(sale)} data-testid="lms-level-enroll"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-accent-blue px-4 py-2.5 text-sm font-bold text-white transition-opacity hover:opacity-90">
+            <GraduationCap size={16} /> {t("lms.enroll")}
+          </Link>
+        )}
 
         <dl className="grid grid-cols-3 gap-2 text-center">
           <div className="rounded-xl bg-surface-hover/60 px-2 py-2">

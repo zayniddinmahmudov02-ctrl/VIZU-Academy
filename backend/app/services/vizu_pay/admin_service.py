@@ -1,7 +1,7 @@
-from datetime import datetime, timedelta, timezone
-from uuid import UUID
+from datetime import datetime, timezone
+from uuid import UUID, uuid4
 
-from sqlalchemy import extract, func, literal_column, or_
+from sqlalchemy import and_, extract, func, literal_column, or_
 from sqlalchemy.orm import Session
 
 from app.core.audit import write_audit
@@ -15,9 +15,9 @@ from app.models.promo_code_request import (KIND_CODE_APPROVAL, KIND_COURSE_REQUE
                                            REQUEST_USED, PromoCodeRequest)
 from app.models.subscription_order import SubscriptionOrder
 from app.models.user import User
-from app.services import achievements
 from sqlalchemy.exc import IntegrityError
 
+from . import lifecycle, notices
 from . import offers as offer_config
 from . import plans as plan_config
 from . import purchases
@@ -28,6 +28,10 @@ PAYMENT_LOG_ACTIONS = [
     "order_approved",
     "order_rejected",
     "order_refunded",
+    "order_cancelled",
+    "order_provider_event",
+    "course_access_granted",
+    "course_access_revoked",
     "order_note_updated",
     "promo_redeemed",
     "promo_free_access_redeemed",
@@ -100,9 +104,22 @@ class AdminVizuPayService:
         month: int | None = None,
         day: int | None = None,
         kind: str | None = None,
+        level: str | None = None,
+        access: str | None = None,
     ) -> dict:
         query = self.db.query(SubscriptionOrder).join(User, SubscriptionOrder.user_id == User.id)
 
+        if level:
+            # course orders that open this level: the levels fixed at checkout, older orders by their package
+            codes = [c for c in offer_config.offer_codes() if level in offer_config.offer_levels(c)]
+            query = query.filter(or_(SubscriptionOrder.included_levels.contains([level]),
+                                     and_(SubscriptionOrder.included_levels.is_(None), SubscriptionOrder.plan.in_(codes))))
+        if access:
+            # course enrollment records: the access of an approved course order, running or over
+            now = datetime.now(timezone.utc)
+            query = query.filter(SubscriptionOrder.status == plan_config.STATUS_APPROVED, SubscriptionOrder.plan.in_(list(offer_config.offer_codes())))
+            query = query.filter(and_(SubscriptionOrder.access_start_date <= now, SubscriptionOrder.access_end_date > now) if access == "active"
+                                 else SubscriptionOrder.access_end_date <= now)
         if status:
             query = query.filter(SubscriptionOrder.status == status)
         if plan:
@@ -198,28 +215,7 @@ class AdminVizuPayService:
         if order.status != plan_config.STATUS_PENDING:
             raise VizuPayError(f"This request was already reviewed (current status: {order.status}).")
 
-        now = _now()
-        user = order.user
-
-        if order.plan == offer_config.ML_PREMIUM_PLAN:
-            from . import multilevel_premium
-
-            multilevel_premium.grant_for_order(self.db, order, actor)  # all 10 Multilevel Modelltests, unlimited
-        elif order.plan == offer_config.TEACHER_COURSE_PLAN:
-            from app.services.teacher_market import enrollments
-
-            enrollments.activate_for_order(self.db, order)  # the enrollment becomes ACTIVE, the student joins the course group
-        elif offer_config.is_offer(order.plan):
-            purchases.activate_course_access(order, now.replace(tzinfo=timezone.utc))
-        else:
-            base = user.premium_until if (user.premium_until and user.premium_until > now) else now
-            user.premium_until = base + timedelta(days=order.duration_days)
-
-        order.status = plan_config.STATUS_APPROVED
-        order.reviewed_by_id = actor.id
-        order.reviewed_at = now
-        achievements.on_order_status(self.db, order)  # a reserved medal reward is now used
-
+        lifecycle.activate(self.db, order, actor)
         self.db.commit()
 
         write_audit(
@@ -239,6 +235,57 @@ class AdminVizuPayService:
             ip_address=ip,
         )
 
+        self.db.refresh(order)
+        return self._serialize_admin_order(order)
+
+    def grant_access(self, user_id: str | None, login: str | None, offer_code: str, days: int | None, reason: str, actor: User,
+                     ip: str | None) -> dict:
+        """Super Admin opens a course / package for a student by hand: an APPROVED order with gateway admin_grant and 0 UZS (not a purchase).
+        Revoked with revoke_grant. Audited."""
+        user = None
+        if user_id:
+            user = self.db.get(User, UUID(user_id))
+        elif login:
+            needle = login.strip()
+            user = (self.db.query(User).filter(or_(func.lower(User.email) == needle.lower(), User.username == needle,
+                                                   User.login_phone == needle)).first())
+        if user is None:
+            raise NotFoundError("Student not found")
+        if not offer_config.is_offer(offer_code):
+            raise VizuPayError("Unknown course or package.")
+        duration = days or offer_config.duration_days(offer_code)
+        if not duration:
+            raise VizuPayError("This package has no access term: give the number of days.")
+        self.db.query(User.id).filter(User.id == user.id).with_for_update().first()
+        now = datetime.now(timezone.utc)
+        order = SubscriptionOrder(
+            id=uuid4(), user_id=user.id, plan=offer_code, duration_days=duration, included_levels=offer_config.offer_levels(offer_code),
+            base_amount=0, discount_amount=0, final_amount=0, currency="UZS", payment_method="ADMIN",
+            status=plan_config.STATUS_APPROVED, gateway=plan_config.GATEWAY_ADMIN_GRANT, admin_note=reason, reviewed_by_id=actor.id,
+            reviewed_at=_now(),
+        )
+        purchases.activate_course_access(order, now)
+        self.db.add(order)
+        self.db.flush()
+        notices.granted(self.db, order)
+        self.db.commit()
+        write_audit(self.db, actor_id=actor.id, action="course_access_granted", target_user_id=user.id,
+                    details=f"order={order.id}, plan={offer_code}, days={duration}, reason={reason}", ip_address=ip)
+        self.db.refresh(order)
+        return self._serialize_admin_order(order)
+
+    def revoke_grant(self, order_id: str, reason: str, actor: User, ip: str | None) -> dict:
+        order = self._get_order_for_review(order_id)
+        if order.gateway != plan_config.GATEWAY_ADMIN_GRANT or order.status != plan_config.STATUS_APPROVED:
+            raise VizuPayError("Only an active manual grant can be revoked (a paid order is refunded instead).")
+        order.status = plan_config.STATUS_CANCELLED
+        order.rejection_reason = reason
+        order.reviewed_by_id = actor.id
+        order.reviewed_at = _now()
+        notices.revoked(self.db, order, reason)
+        self.db.commit()
+        write_audit(self.db, actor_id=actor.id, action="course_access_revoked", target_user_id=order.user_id,
+                    details=f"order={order.id}, plan={order.plan}, reason={reason}", ip_address=ip)
         self.db.refresh(order)
         return self._serialize_admin_order(order)
 
@@ -272,19 +319,7 @@ class AdminVizuPayService:
         if order.status != plan_config.STATUS_PENDING:
             raise VizuPayError(f"This request was already reviewed (current status: {order.status}).")
 
-        order.status = plan_config.STATUS_REJECTED
-        order.rejection_reason = reason
-        order.reviewed_by_id = actor.id
-        order.reviewed_at = _now()
-        achievements.on_order_status(self.db, order)  # the medal reward becomes usable again
-        if order.plan == offer_config.TEACHER_COURSE_PLAN:
-            from app.services.teacher_market import enrollments
-
-            enrollments.release_for_order(self.db, order, reason)  # the reserved place is free again
-
-        if order.promo_code_id:
-            self.pay.release_promo_reservation(order)
-
+        lifecycle.close(self.db, order, plan_config.STATUS_REJECTED, reason, actor)
         self.db.commit()
 
         write_audit(
@@ -305,28 +340,9 @@ class AdminVizuPayService:
         if order.status != plan_config.STATUS_APPROVED:
             raise VizuPayError(f"Only approved orders can be refunded (current status: {order.status}).")
 
-        user = order.user
-        # Refunding an Angebote order revokes its levels automatically (the
-        # order is no longer APPROVED); the Multilevel Premium revokes its
-        # entitlement; only legacy plans touch premium_until.
-        if order.plan == offer_config.ML_PREMIUM_PLAN:
-            from . import multilevel_premium
-
-            multilevel_premium.revoke_for_order(self.db, order, actor, reason)
-        elif order.plan == offer_config.TEACHER_COURSE_PLAN:
-            from app.services.teacher_market import enrollments
-
-            enrollments.revoke_for_order(self.db, order)  # enrollment REFUNDED, the student leaves the course group
-        elif user.premium_until and not offer_config.is_offer(order.plan):
-            user.premium_until = max(_now(), user.premium_until - timedelta(days=order.duration_days))
-
-        order.status = plan_config.STATUS_REFUNDED
-        order.rejection_reason = reason
-        order.reviewed_by_id = actor.id
-        order.reviewed_at = _now()
-        achievements.on_order_status(self.db, order)  # refunded purchase: the reward can be used again
-        self.pay.release_promo_reservation(order)
-
+        if order.gateway == plan_config.GATEWAY_ADMIN_GRANT:
+            raise VizuPayError("A manual access grant is not a payment: use 'revoke access' instead of a refund.")
+        lifecycle.refund(self.db, order, actor, reason)
         self.db.commit()
 
         write_audit(
