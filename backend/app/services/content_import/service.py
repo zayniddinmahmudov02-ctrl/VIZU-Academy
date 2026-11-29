@@ -174,6 +174,13 @@ def question_payload(q: Question, allow_pending: bool = False) -> dict:
             return {"question": q.question, "question_type": "GAP_FILL", "points": q.points, "explanation": q.explanation, "options": [],
                     "config": {"text": config["text"], "gaps": gaps, "case_sensitive": q.case_sensitive, "pending": True}, "key_pending": True}
         return {"question": q.question, "question_type": "GAP_FILL", "points": q.points, "explanation": q.explanation, "options": [], "config": config}
+    if q.type == "multiple_select":
+        config = {"options": [{"id": LETTERS[i], "text": t} for i, t in enumerate((q.options or [])[: len(LETTERS)])],
+                  "correct": [str(c).strip().upper() for c in (q.correct_answers or [])]}
+        return {"question": q.question, "question_type": "MULTI_SELECT", "points": q.points, "explanation": q.explanation, "options": [], "config": config}
+    if q.type == "word_order":
+        config = {"accepted": q.accepted or [], **({"tokens": q.tokens} if q.tokens else {})}
+        return {"question": q.question, "question_type": "WORD_ORDER", "points": q.points, "explanation": q.explanation, "options": [], "config": config}
     config = {"accepted": q.accepted or [], "case_sensitive": q.case_sensitive, "max_length": q.max_length or 100}
     return {"question": q.question, "question_type": "SHORT_ANSWER", "points": q.points, "explanation": q.explanation, "options": [], "config": config}
 

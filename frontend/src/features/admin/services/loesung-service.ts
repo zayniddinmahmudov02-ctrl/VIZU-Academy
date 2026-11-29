@@ -61,7 +61,7 @@ export interface KeyQuestion {
   id: string;
   number: number;
   question: string;
-  question_type: "MULTIPLE_CHOICE" | "TRUE_FALSE" | "MATCHING" | "GAP_FILL" | "SHORT_ANSWER";
+  question_type: "MULTIPLE_CHOICE" | "TRUE_FALSE" | "MATCHING" | "GAP_FILL" | "SHORT_ANSWER" | "MULTI_SELECT" | "WORD_ORDER";
   points: number;
   explanation: string | null;
   config: Record<string, unknown> | null;

@@ -1,0 +1,2285 @@
+{
+ "schema_version": "1.2",
+ "language": "de",
+ "source": "vizu-deutsch-b1-book",
+ "items": [
+  {
+   "content_id": "vizu-b1-l14-kompetenz-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 14,
+   "skill": "kompetenz",
+   "title": "Einführung: B1 14. Unterricht",
+   "source": "vizu",
+   "metadata": {
+    "book_page": 248
+   },
+   "competency": "EINFUEHRUNG",
+   "html": "<h3>B1 14. Unterricht — Gesellschaft und Politik</h3><p><strong>Mavzu:</strong> Gesellschaft und Politik · <strong>Grammatik:</strong> Nominalisierung (fe'l va sifatdan ot yasash)</p><h4>Dars maqsadlari</h4><ul><li>fe'ldan ot yasash: -ung, -tion, -er, infinitiv, -nis;</li><li>sifatdan ot yasash: -heit, -keit, -igkeit, -tum, qo'shimchasiz;</li><li>jamiyat va siyosat so'zlari.</li></ul><h4>Dars oxirida siz quyidagilarni bajara olasiz</h4><ul><li>jamiyatdagi muhim o'zgarishlar haqida fikr bildirasiz;</li><li>xat, maqolalar, e'lonlar, forum va foydalanish qo'llanmasini o'qiysiz;</li><li>to'rt qismli Hören topshiriqlarini bajarasiz;</li><li>sayohat haqida xat, kasb haqida fikr va rasmiy uzr xatini yozasiz;</li><li>ish qidirishni birga rejalashtirasiz va taqdimot qilasiz.</li></ul><h4>Darsning tuzilishi</h4><p>Einführung → Wortschatz → Grammatik → Lesen → Hören → Sprechen → Schreiben → Übungen → Abschlusstest → Zusammenfassung</p>"
+  },
+  {
+   "content_id": "vizu-b1-l14-frage-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 14,
+   "skill": "frage",
+   "title": "Frage des Themas: Gesellschaftliche Veränderungen",
+   "source": "book",
+   "metadata": {
+    "book_page": 249
+   },
+   "prompt": "Welche gesellschaftlichen Veränderungen sind Ihrer Meinung nach am wichtigsten für die Zukunft? Nutzen Sie die Satzanfänge.",
+   "questions": [
+    "Ich finde, eine der wichtigsten Veränderungen ist der Umweltschutz, weil …",
+    "Ich denke, es ist wichtig, dass mehr in Bildung investiert wird, weil …",
+    "Meiner Meinung nach sollte die Gesellschaft offener und toleranter werden, denn …",
+    "In Zukunft sollte die Politik mehr für soziale Gerechtigkeit tun, denn …",
+    "Ich glaube, die Digitalisierung bringt viele Chancen, aber auch neue Herausforderungen, weil …",
+    "Für mich ist es auch wichtig, dass junge Menschen mehr mitentscheiden können, weil …"
+   ],
+   "min_duration": 45,
+   "max_duration": 180
+  },
+  {
+   "content_id": "vizu-b1-l14-grammatik-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 14,
+   "skill": "grammatik",
+   "title": "Grammatik: Nominalisierung",
+   "source": "book",
+   "metadata": {
+    "book_page": "250-253",
+    "note": "Lösungen von VIZU nach den Tabellen im Buch."
+   },
+   "rules": [
+    {
+     "title": "Vom Verb zum Nomen",
+     "html": "<h3>Nominalisierung — vom Verb zum Nomen</h3><p>Aus Verben (Tätigkeiten, Vorgängen, Handlungen) werden Nomen.</p><h4>Verb + -ung → die</h4><table><thead><tr><th>Verb</th><th>Nomen</th></tr></thead><tbody><tr><td>entscheiden</td><td>die Entscheidung</td></tr><tr><td>entwickeln</td><td>die Entwicklung</td></tr><tr><td>verändern</td><td>die Veränderung</td></tr><tr><td>verbessern</td><td>die Verbesserung</td></tr><tr><td>anmelden</td><td>die Anmeldung</td></tr><tr><td>untersuchen</td><td>die Untersuchung</td></tr></tbody></table><h4>-tion / -sion → die</h4><table><thead><tr><th>Verb</th><th>Nomen</th></tr></thead><tbody><tr><td>diskutieren</td><td>die Diskussion</td></tr><tr><td>informieren</td><td>die Information</td></tr><tr><td>organisieren</td><td>die Organisation</td></tr><tr><td>produzieren</td><td>die Produktion</td></tr><tr><td>präsentieren</td><td>die Präsentation</td></tr><tr><td>demonstrieren</td><td>die Demonstration</td></tr></tbody></table><h4>Verb + -er / -ler → der</h4><table><thead><tr><th>Verb</th><th>Nomen</th></tr></thead><tbody><tr><td>fahren</td><td>der Fahrer</td></tr><tr><td>lehren</td><td>der Lehrer</td></tr><tr><td>arbeiten</td><td>der Arbeiter</td></tr><tr><td>verkaufen</td><td>der Verkäufer</td></tr><tr><td>kaufen</td><td>der Käufer</td></tr><tr><td>forschen</td><td>der Forscher</td></tr></tbody></table><h4>Infinitiv → das</h4><table><thead><tr><th>Verb</th><th>Nomen</th></tr></thead><tbody><tr><td>lesen</td><td>das Lesen</td></tr><tr><td>schreiben</td><td>das Schreiben</td></tr><tr><td>lernen</td><td>das Lernen</td></tr><tr><td>sprechen</td><td>das Sprechen</td></tr><tr><td>reisen</td><td>das Reisen</td></tr><tr><td>schwimmen</td><td>das Schwimmen</td></tr></tbody></table><h4>Besondere Formen (ohne typisches Suffix)</h4><table><thead><tr><th>Verb</th><th>Nomen</th></tr></thead><tbody><tr><td>fahren</td><td>die Fahrt</td></tr><tr><td>fliegen</td><td>der Flug</td></tr><tr><td>laufen</td><td>der Lauf</td></tr><tr><td>springen</td><td>der Sprung</td></tr><tr><td>kaufen</td><td>der Kauf</td></tr><tr><td>suchen</td><td>die Suche</td></tr></tbody></table><h4>-nis → das / die</h4><table><thead><tr><th>Verb</th><th>Nomen</th></tr></thead><tbody><tr><td>erleben</td><td>das Erlebnis</td></tr><tr><td>erkennen</td><td>die Erkenntnis</td></tr><tr><td>erlauben</td><td>die Erlaubnis</td></tr><tr><td>verstehen</td><td>das Verständnis</td></tr><tr><td>sich erinnern</td><td>die Erinnerung</td></tr><tr><td>hindern</td><td>das Hindernis</td></tr></tbody></table>"
+    },
+    {
+     "title": "Vom Adjektiv zum Nomen",
+     "html": "<h3>Nominalisierung — vom Adjektiv zum Nomen</h3><p>Aus Adjektiven (Eigenschaften, Zuständen) werden Nomen.</p><h4>Adjektiv + -heit → die</h4><table><thead><tr><th>Adjektiv</th><th>Nomen</th></tr></thead><tbody><tr><td>frei</td><td>die Freiheit</td></tr><tr><td>schön</td><td>die Schönheit</td></tr><tr><td>krank</td><td>die Krankheit</td></tr><tr><td>wahr</td><td>die Wahrheit</td></tr><tr><td>sicher</td><td>die Sicherheit</td></tr><tr><td>dunkel</td><td>die Dunkelheit</td></tr></tbody></table><h4>Adjektiv + -keit → die</h4><table><thead><tr><th>Adjektiv</th><th>Nomen</th></tr></thead><tbody><tr><td>freundlich</td><td>die Freundlichkeit</td></tr><tr><td>ehrlich</td><td>die Ehrlichkeit</td></tr><tr><td>pünktlich</td><td>die Pünktlichkeit</td></tr><tr><td>sauber</td><td>die Sauberkeit</td></tr><tr><td>wirklich</td><td>die Wirklichkeit</td></tr><tr><td>natürlich</td><td>die Natürlichkeit</td></tr></tbody></table><h4>-ig + -keit → die</h4><table><thead><tr><th>Adjektiv</th><th>Nomen</th></tr></thead><tbody><tr><td>müde</td><td>die Müdigkeit</td></tr><tr><td>traurig</td><td>die Traurigkeit</td></tr><tr><td>wichtig</td><td>die Wichtigkeit</td></tr><tr><td>schwierig</td><td>die Schwierigkeit</td></tr><tr><td>richtig</td><td>die Richtigkeit</td></tr><tr><td>notwendig</td><td>die Notwendigkeit</td></tr></tbody></table><h4>Adjektiv + -tum → das / der</h4><table><thead><tr><th>Adjektiv</th><th>Nomen</th></tr></thead><tbody><tr><td>reich</td><td>der Reichtum</td></tr><tr><td>eigen</td><td>das Eigentum</td></tr><tr><td>alt</td><td>das Alter</td></tr><tr><td>wachsend</td><td>das Wachstum</td></tr><tr><td>heilig</td><td>das Heiligtum</td></tr><tr><td>irren</td><td>der Irrtum</td></tr></tbody></table><h4>Adjektiv ohne Suffix → das</h4><table><thead><tr><th>Adjektiv</th><th>Nomen</th></tr></thead><tbody><tr><td>gut</td><td>das Gute</td></tr><tr><td>schlecht</td><td>das Schlechte</td></tr><tr><td>neu</td><td>das Neue</td></tr><tr><td>wichtig</td><td>das Wichtige</td></tr><tr><td>richtig</td><td>das Richtige</td></tr><tr><td>interessant</td><td>das Interessante</td></tr></tbody></table><h4>Adjektiv als Personenbezeichnung</h4><table><thead><tr><th>Adjektiv</th><th>Nomen</th></tr></thead><tbody><tr><td>alt</td><td>der Alte / die Alte</td></tr><tr><td>krank</td><td>der Kranke / die Kranke</td></tr><tr><td>deutsch</td><td>der Deutsche / die Deutsche</td></tr><tr><td>bekannt</td><td>der Bekannte / die Bekannte</td></tr><tr><td>arbeitslos</td><td>der Arbeitslose / die Arbeitslose</td></tr><tr><td>fremd</td><td>der Fremde / die Fremde</td></tr></tbody></table>"
+    }
+   ],
+   "exercises": [
+    {
+     "title": "Aufgabe 1: Ein Arbeitstag im Kanzleramt",
+     "source": "book",
+     "questions": [
+      {
+       "type": "gap_fill",
+       "question": "1. Bilden Sie aus den Wörtern Nomen und ergänzen Sie: (2) besprechen · (3) mitarbeiten · (4) diskutieren · (5) fragen · (6) ablaufen",
+       "text": "Der Arbeitstag einer Bundeskanzlerin / eines Bundeskanzlers beginnt mit dem Lesen der Nachrichten. Um 8.30 Uhr findet die erste [[2]] statt. Daran nehmen nur die engsten [[3]] der Kanzlerin / des Kanzlers teil. Es folgt eine [[4]] über aktuelle [[5]] und den Tages[[6]].",
+       "gaps": {
+        "2": [
+         "Besprechung"
+        ],
+        "3": [
+         "Mitarbeiter",
+         "Mitarbeiterinnen",
+         "Mitarbeiterinnen und Mitarbeiter"
+        ],
+        "4": [
+         "Diskussion"
+        ],
+        "5": [
+         "Fragen"
+        ],
+        "6": [
+         "ablauf"
+        ]
+       },
+       "points": 5,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "2. Bilden Sie aus den Wörtern Nomen und ergänzen Sie: (7) sitzen · (8) aktiv · (9) treffen · (10) wählen · (11) teilnehmen",
+       "text": "Immer mittwochs um 9.30 Uhr gibt es eine [[7]] des Kabinetts. Hier sprechen die Minister ihre [[8]] ab. Am Vormittag hat die Bundeskanzlerin / der Bundeskanzler weitere Termine. Das kann zum Beispiel ein [[9]] mit [[10]] sein oder die [[11]] an einer Veranstaltung.",
+       "gaps": {
+        "7": [
+         "Sitzung"
+        ],
+        "8": [
+         "Aktivitäten"
+        ],
+        "9": [
+         "Treffen"
+        ],
+        "10": [
+         "Wählern",
+         "Wählerinnen und Wählern",
+         "Wählerinnen"
+        ],
+        "11": [
+         "Teilnahme"
+        ]
+       },
+       "points": 5,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "3. Bilden Sie aus den Wörtern Nomen und ergänzen Sie: (12) unterzeichnen · (13) empfangen · (14) planen · (15) lösen · (16) beantworten",
+       "text": "Neben den etwa 40 Terminen pro Woche gehören das Studium der Akten und die [[12]] von Dokumenten zu den Aufgaben. Auch der [[13]] von Staatsgästen steht oft auf dem [[14]]. Man muss mit dem Gast Gespräche über Politik führen und [[15]] für Probleme suchen. Die [[16]] von Journalistenfragen erfolgt auf der Pressekonferenz.",
+       "gaps": {
+        "12": [
+         "Unterzeichnung"
+        ],
+        "13": [
+         "Empfang"
+        ],
+        "14": [
+         "Plan"
+        ],
+        "15": [
+         "Lösungen",
+         "eine Lösung"
+        ],
+        "16": [
+         "Beantwortung"
+        ]
+       },
+       "points": 5,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "4. Bilden Sie aus den Wörtern Nomen und ergänzen Sie: (17) essen · (18) möglich · (19) enden · (20) arbeiten · (21) managen",
+       "text": "Das Kanzleramt hat einen eigenen Koch, der das [[17]] für Staatsgäste zubereitet. Es gibt kaum eine [[18]], Pause zu machen. Der Arbeitstag geht zwischen 22.00 Uhr und Mitternacht zu [[19]]. Für so viel [[20]] ist das Einkommen nicht hoch: 21 000 Euro Grundgehalt im Monat — weniger, als zum Beispiel [[21]] in hohen Positionen verdienen.",
+       "gaps": {
+        "17": [
+         "Essen"
+        ],
+        "18": [
+         "Möglichkeit"
+        ],
+        "19": [
+         "Ende"
+        ],
+        "20": [
+         "Arbeit"
+        ],
+        "21": [
+         "Manager",
+         "Managerinnen",
+         "Managerinnen und Manager"
+        ]
+       },
+       "points": 5,
+       "passage": 1,
+       "case_sensitive": false
+      }
+     ],
+     "instruction": "Bilden Sie aus den Wörtern Nomen und ergänzen Sie den Text (Buch S. 252)."
+    },
+    {
+     "title": "Aufgabe 2: Vom Adjektiv zum Nomen",
+     "source": "book",
+     "questions": [
+      {
+       "type": "short_answer",
+       "question": "1. zielstrebig → Nomen (Beispiel: zurückhaltend → die Zurückhaltung)",
+       "accepted": [
+        "die Zielstrebigkeit",
+        "Zielstrebigkeit"
+       ],
+       "points": 1,
+       "max_length": 60
+      },
+      {
+       "type": "short_answer",
+       "question": "2. zuverlässig → Nomen (Beispiel: zurückhaltend → die Zurückhaltung)",
+       "accepted": [
+        "die Zuverlässigkeit",
+        "Zuverlässigkeit"
+       ],
+       "points": 1,
+       "max_length": 60
+      },
+      {
+       "type": "short_answer",
+       "question": "3. entscheidungsfreudig → Nomen (Beispiel: zurückhaltend → die Zurückhaltung)",
+       "accepted": [
+        "die Entscheidungsfreude",
+        "die Entscheidungsfreudigkeit",
+        "Entscheidungsfreude",
+        "Entscheidungsfreudigkeit"
+       ],
+       "points": 1,
+       "max_length": 60
+      },
+      {
+       "type": "short_answer",
+       "question": "4. flexibel → Nomen (Beispiel: zurückhaltend → die Zurückhaltung)",
+       "accepted": [
+        "die Flexibilität",
+        "Flexibilität"
+       ],
+       "points": 1,
+       "max_length": 60
+      },
+      {
+       "type": "short_answer",
+       "question": "5. kreativ → Nomen (Beispiel: zurückhaltend → die Zurückhaltung)",
+       "accepted": [
+        "die Kreativität",
+        "Kreativität"
+       ],
+       "points": 1,
+       "max_length": 60
+      },
+      {
+       "type": "short_answer",
+       "question": "6. geduldig → Nomen (Beispiel: zurückhaltend → die Zurückhaltung)",
+       "accepted": [
+        "die Geduld",
+        "Geduld"
+       ],
+       "points": 1,
+       "max_length": 60
+      },
+      {
+       "type": "short_answer",
+       "question": "7. spontan → Nomen (Beispiel: zurückhaltend → die Zurückhaltung)",
+       "accepted": [
+        "die Spontaneität",
+        "die Spontanität",
+        "Spontaneität",
+        "Spontanität"
+       ],
+       "points": 1,
+       "max_length": 60
+      },
+      {
+       "type": "short_answer",
+       "question": "8. vernünftig → Nomen (Beispiel: zurückhaltend → die Zurückhaltung)",
+       "accepted": [
+        "die Vernunft",
+        "Vernunft"
+       ],
+       "points": 1,
+       "max_length": 60
+      },
+      {
+       "type": "short_answer",
+       "question": "9. ehrlich → Nomen (Beispiel: zurückhaltend → die Zurückhaltung)",
+       "accepted": [
+        "die Ehrlichkeit",
+        "Ehrlichkeit"
+       ],
+       "points": 1,
+       "max_length": 60
+      },
+      {
+       "type": "short_answer",
+       "question": "10. gutmütig → Nomen (Beispiel: zurückhaltend → die Zurückhaltung)",
+       "accepted": [
+        "die Gutmütigkeit",
+        "Gutmütigkeit"
+       ],
+       "points": 1,
+       "max_length": 60
+      },
+      {
+       "type": "short_answer",
+       "question": "11. höflich → Nomen (Beispiel: zurückhaltend → die Zurückhaltung)",
+       "accepted": [
+        "die Höflichkeit",
+        "Höflichkeit"
+       ],
+       "points": 1,
+       "max_length": 60
+      },
+      {
+       "type": "short_answer",
+       "question": "12. mutig → Nomen (Beispiel: zurückhaltend → die Zurückhaltung)",
+       "accepted": [
+        "der Mut",
+        "Mut"
+       ],
+       "points": 1,
+       "max_length": 60
+      },
+      {
+       "type": "short_answer",
+       "question": "13. ehrgeizig → Nomen (Beispiel: zurückhaltend → die Zurückhaltung)",
+       "accepted": [
+        "der Ehrgeiz",
+        "Ehrgeiz"
+       ],
+       "points": 1,
+       "max_length": 60
+      },
+      {
+       "type": "short_answer",
+       "question": "14. optimistisch → Nomen (Beispiel: zurückhaltend → die Zurückhaltung)",
+       "accepted": [
+        "der Optimismus",
+        "Optimismus"
+       ],
+       "points": 1,
+       "max_length": 60
+      },
+      {
+       "type": "short_answer",
+       "question": "15. perfektionistisch → Nomen (Beispiel: zurückhaltend → die Zurückhaltung)",
+       "accepted": [
+        "der Perfektionismus",
+        "Perfektionismus"
+       ],
+       "points": 1,
+       "max_length": 60
+      },
+      {
+       "type": "short_answer",
+       "question": "16. bescheiden → Nomen (Beispiel: zurückhaltend → die Zurückhaltung)",
+       "accepted": [
+        "die Bescheidenheit",
+        "Bescheidenheit"
+       ],
+       "points": 1,
+       "max_length": 60
+      },
+      {
+       "type": "short_answer",
+       "question": "17. egoistisch → Nomen (Beispiel: zurückhaltend → die Zurückhaltung)",
+       "accepted": [
+        "der Egoismus",
+        "Egoismus"
+       ],
+       "points": 1,
+       "max_length": 60
+      },
+      {
+       "type": "short_answer",
+       "question": "18. hilfsbereit → Nomen (Beispiel: zurückhaltend → die Zurückhaltung)",
+       "accepted": [
+        "die Hilfsbereitschaft",
+        "Hilfsbereitschaft"
+       ],
+       "points": 1,
+       "max_length": 60
+      }
+     ],
+     "instruction": "Schreiben Sie das Nomen (am besten mit Artikel). Endungen: -ung, -heit, -keit, -mus, -e, -(i)tät, -schaft oder ohne Suffix (Buch S. 253)."
+    }
+   ]
+  },
+  {
+   "content_id": "vizu-b1-l14-lesen-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 14,
+   "skill": "lesen",
+   "title": "Lesen Teil 1: Einkaufstipps in Berlin",
+   "source": "book",
+   "metadata": {
+    "book_page": 254,
+    "key_source": "vizu",
+    "publish_hold": "Lösung von VIZU aus dem Text abgeleitet (kein offizieller Schlüssel) — in Lösung prüfen und bestätigen",
+    "note": "Lösung von VIZU aus dem Text abgeleitet (Zitat in der Erklärung) — bitte prüfen."
+   },
+   "instruction": "Lesen Sie den Text. Sind die Aussagen richtig oder falsch?",
+   "passages": [
+    {
+     "title": "Einkaufstipps in Berlin",
+     "text": "Betreff: Einkaufstipps in Berlin\nHallo ihr Lieben!\nIhr fahrt tatsächlich nächsten Monat nach Berlin? Na, dann kann ich euch viele gute Tipps geben, denn ich war letzten Sommer für zwei Wochen mit meinem Mann in Berlin. Meine Freundin Tonia hatte uns eingeladen, ihr schönes Gästezimmer stand uns zur Verfügung.\nEs war zu dumm, dass Tonia leider jeden Tag außer Samstag und Sonntag bis 17:00 Uhr arbeiten musste. Sie hatte zwar ihren Chef um ein paar Tage Urlaub gebeten, aber da war nichts zu machen, denn in den Sommermonaten hat ein Reisebüro sehr viel Arbeit und kann auf keinen Mitarbeiter verzichten. So mussten wir die Stadt, die wir beide nicht kannten, allein erkunden. Das war aber kein Problem, denn Boris hatte sich sehr gut auf seine Rolle als Fremdenführer vorbereitet.\nTonias Wohnung ist in der Nähe vom Kurfürstendamm, da sind zahlreiche Geschäfte, wo es viel zu entdecken gibt. Und am Wittenbergplatz befindet sich das berühmte KaDeWe, das Kaufhaus des Westens, die Adresse für Kunden, die gute Qualität lieben. Nun, billig ist es nicht, aber Luxus hat eben seinen Preis.\nWir haben wirklich sehr viele Stunden in den Geschäften verbracht. Armer Boris! Nur an einem Tag, an dem er absolut keine Lust hatte, mich zu begleiten, hat er das bekannte Café Kranzler besucht, wo sich Berliner und Touristen zu Kaffee und Kuchen auf der großen Dachterrasse treffen, von wo aus man eine herrliche Aussicht über den Ku’damm hat. Ich denke, dieser Tipp wird auch Theo interessieren.\nFür deinen Mann, den Musikfreund, habe ich aber auch einen weiteren, viel interessanteren Tipp: In der Friedrichstraße befindet sich das KulturKaufhaus Dussmann. Klassik-Freunde erwartet hier die weltweit größte Abteilung für klassische Musik. Während sich Theo im Gespräch mit den besonders gut informierten Mitarbeitern von Dussmann verlieren wird, kannst du die Chance zum Einkaufen in den nahe gelegenen Boutiquen der Friedrichstraße nutzen.\nFür abends (und später) schicke ich dir in den nächsten Tagen eine lange Liste mit den interessantesten Adressen – zum Essen, Tanzen, sich amüsieren.\nMit lieben Grüßen\nIrina"
+    }
+   ],
+   "questions": [
+    {
+     "type": "true_false",
+     "question": "1. Irina und Boris haben bei Tonia gewohnt.",
+     "points": 1,
+     "passage": 1,
+     "correct_answer": "richtig",
+     "explanation": "„… ihr schönes Gästezimmer stand uns zur Verfügung.“"
+    },
+    {
+     "type": "true_false",
+     "question": "2. Tonia arbeitet als Angestellte in einem Reisebüro.",
+     "points": 1,
+     "passage": 1,
+     "correct_answer": "richtig",
+     "explanation": "„… in den Sommermonaten hat ein Reisebüro sehr viel Arbeit …“"
+    },
+    {
+     "type": "true_false",
+     "question": "3. Tonia musste während des Besuchs arbeiten.",
+     "points": 1,
+     "passage": 1,
+     "correct_answer": "richtig",
+     "explanation": "„… jeden Tag außer Samstag und Sonntag bis 17:00 Uhr arbeiten musste.“"
+    },
+    {
+     "type": "true_false",
+     "question": "4. Die Berliner gehen auch gern ins Café Kranzler – trotz der vielen Touristen.",
+     "points": 1,
+     "passage": 1,
+     "correct_answer": "richtig",
+     "explanation": "„… wo sich Berliner und Touristen … treffen.“"
+    },
+    {
+     "type": "true_false",
+     "question": "5. Theo interessiert sich nicht für Musik.",
+     "points": 1,
+     "passage": 1,
+     "correct_answer": "falsch",
+     "explanation": "„Für deinen Mann, den Musikfreund, …“"
+    },
+    {
+     "type": "true_false",
+     "question": "6. Über das Nachtleben in Berlin ist Irina nicht gut informiert.",
+     "points": 1,
+     "passage": 1,
+     "correct_answer": "falsch",
+     "explanation": "„… eine lange Liste mit den interessantesten Adressen …“"
+    }
+   ],
+   "max_score": 6
+  },
+  {
+   "content_id": "vizu-b1-l14-lesen-02",
+   "level": "B1",
+   "module": 1,
+   "lesson": 14,
+   "skill": "lesen",
+   "title": "Lesen Teil 2: Richtiges Lächeln und Fernsehen",
+   "source": "book",
+   "metadata": {
+    "book_page": "255-256",
+    "key_source": "vizu",
+    "publish_hold": "Lösung von VIZU aus dem Text abgeleitet (kein offizieller Schlüssel) — in Lösung prüfen und bestätigen",
+    "note": "Lösung von VIZU aus dem Text abgeleitet (Zitat in der Erklärung) — bitte prüfen."
+   },
+   "instruction": "Wählen Sie bei jeder Aufgabe die richtige Lösung a, b oder c.",
+   "passages": [
+    {
+     "title": "Richtiges Lächeln will gelernt sein",
+     "text": "„Niemand kann von Geburt an schreiben oder lesen. Auch das Lächeln muss man lernen“, sagt Yoshihiko Kadokawa, Direktor des „Instituts für Lächeln und Liebenswürdigkeit“. Kadokawa organisiert Seminare über die wahre Kunst des Lächelns. Immer wieder zeigt er seinem japanischen Publikum, wie man übers ganze Gesicht lächelt, und erklärt genau, wie das entsprechende Gefühl – Charme, Treue, Verständnis, Liebenswürdigkeit oder Mitgefühl – richtig zum Ausdruck kommt.\nKadokawa und seine fünf Angestellten trainieren die Angestellten von Fluglinien und Warenhäusern, selbst Beamte der Stadtverwaltung von Tokio üben das Lächeln. Wer glaubt, im Land des Lächelns kommt die Freundlichkeit von selbst, der irrt sich. Immer mehr Japaner besuchen Schulen für richtiges Verhalten, Charme- und Lächelkurse, um in der harten Arbeitswelt mit einem optimistischen Aussehen bessere Chancen auf eine Stelle zu haben. Kadokawa selbst begann einst bei einer Damenbekleidungskette, wo er die Angestellten zu höheren Verkäufen brachte. Dabei bemerkte er, dass fröhliche Geschäftsleiter viel mehr verkauften. Er konzentrierte sich auf die Freundlichkeit und eröffnete 1993 sein Institut.\nZwei bis drei Tage dauert ein Kurs und kostet umgerechnet knapp 1000 Euro. Ganz neu im Kurs-Angebot: „Freundlich telefonieren“! Der Tipp lautet: „Whisky“. Nicht trinken, sondern das Wort kurz vor Beginn des Gesprächs noch einmal aussprechen. „Das produziert automatisch ein Lächeln“, sagt Kadokawa – und lächelt.\n(aus dem Internet)"
+    },
+    {
+     "title": "Fernsehen weiterhin beliebt",
+     "text": "Auch in Zeiten von Multimedia gilt das Fernsehen bei Jugendlichen als zuverlässige Informationsquelle. Das Ergebnis einer vor kurzem durchgeführten Umfrage war, dass sich fast jeder Zweite zwischen 12 und 19 Jahren regelmäßig Nachrichten im Fernsehen ansieht. Am häufigsten informieren sich Jugendliche mit Hilfe der „Tagesschau“. Weitere bei Jugendlichen beliebte Nachrichtensendungen sind „RTL Aktuell“ und „ProSieben Newstime“. Fernsehnachrichten werden meist zusammen mit der Familie über das traditionelle Fernsehgerät – im Wohnzimmer oder in der Küche – gesehen. Das Online-Angebot der Nachrichtensender ergänzend zur Sendung nutzen zwei Fünftel der Nachrichtenzuschauerinnen und -zuschauer.\nJugendliche nutzen das Fernsehen natürlich auch zur Unterhaltung. Zwei Drittel der Mädchen und jeder vierte Junge kann eine Castingshow benennen, die sie bzw. er gerade besonders gerne anschaut. Das tun sie vor allem gerne gemeinsam mit Freundinnen und Freunden. Am häufigsten wurden zum Zeitpunkt der Befragung „Deutschland sucht den Superstar“ und „Germany’s Next Topmodel“ genannt.\nTrotz der großen Auswahl an Medienangeboten und der Vorliebe für elektronische Medien schätzen Jugendliche auch Printmedien, also klassische gedruckte Informationsquellen wie Zeitschriften, Zeitungen und Bücher: 44 Prozent der Jugendlichen lesen regelmäßig Bücher und 42 Prozent lesen Tageszeitungen. Auf die Frage, welchem Medium sie bei unklarer oder kontroverser Berichterstattung am ehesten glauben würden, schenken die Jugendlichen mit 40 Prozent der Tageszeitung das größte Vertrauen.\n(aus einer deutschen Zeitschrift)"
+    }
+   ],
+   "questions": [
+    {
+     "type": "multiple_choice",
+     "question": "7. In diesem Text geht es darum, …",
+     "options": [
+      "dass Freundlichkeit und Alkoholkonsum zusammenhängen.",
+      "dass man Freundlichkeit trainieren kann.",
+      "welche Fehler japanische Angestellte häufig machen."
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "8. Yoshihiko Kadokawa zeigt in seinen Seminaren, …",
+     "options": [
+      "wie man lernen kann, gewinnend zu lächeln.",
+      "bei welchen Gefühlen man nicht lächeln sollte.",
+      "wie man erfolgreich Kleider verkauft."
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "9. Die Seminare von Yoshihiko Kadokawa …",
+     "options": [
+      "werden auch telefonisch abgehalten.",
+      "sind sehr günstig.",
+      "dauern weniger als eine Woche."
+     ],
+     "correct_answer": "C",
+     "points": 1,
+     "passage": 1,
+     "explanation": "„Zwei bis drei Tage dauert ein Kurs …“"
+    },
+    {
+     "type": "multiple_choice",
+     "question": "10. In diesem Text geht es darum, …",
+     "options": [
+      "dass das Fernsehen für die meisten Jugendlichen keine Unterhaltungsmöglichkeit mehr darstellt.",
+      "dass sich viele Jugendliche immer noch über Fernsehen und Druckmedien informieren.",
+      "dass elektronische Medien unter Jugendlichen nicht so beliebt sind."
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 2
+    },
+    {
+     "type": "multiple_choice",
+     "question": "11. Die Fernsehnachrichten verfolgen die meisten Jugendlichen …",
+     "options": [
+      "über einen gewöhnlichen Fernsehapparat.",
+      "online.",
+      "zusammen mit Freunden."
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 2,
+     "explanation": "„… über das traditionelle Fernsehgerät …“"
+    },
+    {
+     "type": "multiple_choice",
+     "question": "12. Nach Ansicht vieler Jugendlicher …",
+     "options": [
+      "hat es keinen Sinn mehr, Bücher zu lesen.",
+      "sind Tageszeitungen das zuverlässigste Informationsmittel.",
+      "sind Informationen aus dem Internet am aktuellsten."
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 2
+    }
+   ],
+   "max_score": 6
+  },
+  {
+   "content_id": "vizu-b1-l14-lesen-03",
+   "level": "B1",
+   "module": 1,
+   "lesson": 14,
+   "skill": "lesen",
+   "title": "Lesen Teil 3: Sprachkurse",
+   "source": "book",
+   "metadata": {
+    "book_page": "257-258",
+    "key_source": "vizu",
+    "publish_hold": "Lösung von VIZU aus dem Text abgeleitet (kein offizieller Schlüssel) — in Lösung prüfen und bestätigen",
+    "note": "Lösung von VIZU aus dem Text abgeleitet (Zitat in der Erklärung) — bitte prüfen."
+   },
+   "instruction": "Welche Anzeige passt? Für eine Situation gibt es keine passende Anzeige (0).",
+   "passages": [
+    {
+     "title": "Anzeigen A–J",
+     "text": "A — English Coach Lernsoftware: ein Angebot für erwachsene Lerner, die keine Zeit für regelmäßigen Unterricht haben. Alle Niveaus in Unterrichtseinheiten von je 30 Minuten, die man beliebig wiederholen kann. Kostenloser Einstufungstest vor Beginn.\nB — Kompetenter, abwechslungsreicher und effektiver Sprachunterricht (Grammatik, Konversation, Prüfungsvorbereitung) in Tschechisch, Slowakisch und Italienisch im Raum Nürnberg. Preis: 20 Euro.\nC — Aussprache und Konversation für Anfänger und Fortgeschrittene, videounterstützter Unterricht, individuell angepasstes Aussprachetraining. Kleine Gruppen, günstige Preise!\nD — Ich bin Muttersprachlerin und qualifizierte Lehrerin für Russisch als Fremdsprache. Unterricht persönlich in München oder online. Wenn Sie Geschäftsmann sind und sprachliche Begleitung in Russland brauchen, helfe ich Ihnen gern.\nE — Bedarfsorientierte Spanisch-Sprachkurse in verschiedenen Niveaus: Einzel-, Paar- und Gruppenunterricht, Konversationskurse für den Urlaub, Firmenkurse und Business Spanisch. Das Sprechen steht im Vordergrund. Doppelstunde im Einzelunterricht 30 Euro.\nF — Lernen Sie die Sprache unserer Nachbarn im Westen dort, wo sie gesprochen wird: „Parlez-vous Français?“ ist eine Sprachschulkarte mit Schulen in ganz Frankreich.\nG — Lehrer hilft bei der Nachprüfung in Mathe, Physik, Bio und Chemie. Andere Nebenfächer (außer Fremdsprachen) bitte nachfragen. Ich besuche Sie zu Hause.\nH — (Beispiel) Kinder zwischen 6 und 10 lernen spielend Englisch, Spanisch oder Chinesisch. Kurse von 12 Wochen, nachmittags.\nI — Freiberufliche Englischlehrerin unterrichtet Kleinkinder (ab 5 Jahren), Schüler und Abiturienten, aber auch Erwachsene. Langjährige Berufserfahrung.\nJ — Sprachtrainerin erteilt maßgeschneiderten Unterricht in Deutsch für den Beruf, für alle Sprachniveaus und Branchen, in Ihrer Firma oder privat."
+    }
+   ],
+   "questions": [
+    {
+     "type": "matching",
+     "question": "Welche Anzeige passt zu welcher Situation? (Jede Anzeige nur einmal; H ist das Beispiel; „0“ = keine passt.)",
+     "items": [
+      "13. Samara will privat ihre Kenntnisse in Geschäftsdeutsch verbessern.",
+      "14. Felippe hat wenig Geld, möchte aber besser Deutsch sprechen lernen.",
+      "15. Christopher möchte einen Intensivkurs in Neugriechisch besuchen.",
+      "16. Steffen R. braucht jemand, der ihm bei geschäftlichen Kontakten in Russland hilft.",
+      "17. Viktoria möchte vor dem kommenden Urlaub ihre Italienischkenntnisse auffrischen.",
+      "18. Boris V. sucht für seinen Sohn einen Englischlehrer oder eine Englischlehrerin.",
+      "19. Rosalie möchte gern Spanisch lernen, mit viel Konversation und wenig Grammatik."
+     ],
+     "targets": [
+      "Anzeige A",
+      "Anzeige B",
+      "Anzeige C",
+      "Anzeige D",
+      "Anzeige E",
+      "Anzeige F",
+      "Anzeige G",
+      "Anzeige H",
+      "Anzeige I",
+      "Anzeige J",
+      "0 — keine passende Anzeige"
+     ],
+     "pairs": {
+      "1": "J",
+      "2": "C",
+      "3": "K",
+      "4": "D",
+      "5": "B",
+      "6": "I",
+      "7": "E"
+     },
+     "points": 7,
+     "passage": 1,
+     "explanation": "13 J · 14 C · 15 0 · 16 D · 17 B · 18 I · 19 E"
+    }
+   ],
+   "max_score": 7
+  },
+  {
+   "content_id": "vizu-b1-l14-lesen-04",
+   "level": "B1",
+   "module": 1,
+   "lesson": 14,
+   "skill": "lesen",
+   "title": "Lesen Teil 4: Schuluniform",
+   "source": "book",
+   "metadata": {
+    "book_page": 259,
+    "key_source": "vizu",
+    "publish_hold": "Lösung von VIZU aus dem Text abgeleitet (kein offizieller Schlüssel) — in Lösung prüfen und bestätigen",
+    "note": "Lösung von VIZU aus dem Text abgeleitet (Zitat in der Erklärung) — bitte prüfen."
+   },
+   "instruction": "Ist die Person für das Tragen einer Uniform? Ja oder Nein?",
+   "passages": [
+    {
+     "title": "Forum: Schuluniform",
+     "text": "In einem deutschsprachigen Forum lesen Sie Antworten auf die Frage, ob die Kinder in der Schule eine Uniform tragen sollten.\n20 — Laura, 16, Salzburg: Ich verstehe nicht, welchen Sinn so eine Diskussion hat. Schüler sind freie Menschen, und freien Menschen kann niemand etwas diktieren. Kein Lehrer kann mir vorschreiben, Sachen zu tragen, die ich nicht mag.\n21 — Emil, 43, Karlsruhe: Meine erste Reaktion als Vater wäre wahrscheinlich negativ. Wenn aber Schüler, Lehrer und Eltern das Ganze gemeinsam besprechen und sich auf eine Schul-Kollektion einigen, die allen gefällt und Freiheiten lässt, dann würde ich auch ja zur Schuluniform sagen.\n22 — Annika, 37, Kreuzlingen: Was hat man davon, dass jedes Schulkind „seine“ Kleidung trägt? Man sieht an der Kleidung, ob das Kind aus einer reichen oder armen Familie kommt. Das dürfte gerade in der Schule kein Thema sein. Gleiche Chancen für alle!\n23 — Hans, 26, Klagenfurt: Die Schule soll allen Kindern das Gefühl vermitteln, zu einer Gruppe zu gehören. Das Tragen einer gemeinsamen Uniform wäre ein Schritt in die richtige Richtung. Wer hier glaubt, tolerant handeln zu müssen, macht einen großen Fehler.\n24 — Denice, 40, Dresden: Man soll auch an die Eltern denken. Eine Schuluniform mag praktisch sein, aber sie kostet Geld. Bin zurzeit arbeitslos und freue mich über jeden Cent weniger, den ich ausgeben muss.\n25 — Dennis, 15, Lustenau: Schüler, die Schuluniformen tragen, lernen, dass Klamotten nichts darüber sagen, wie ein Mensch ist. Sie haben Freunde, die einen mögen, so wie man ist, und nicht nur, weil man die teuersten Schuhe hat.\n26 — Mariam, 16, Krefeld: Wenn ich an meiner Schule eine Uniform tragen müsste, würde ich die Schule wechseln. Uniformen sind langweilig und ich möchte zeigen dürfen, wer ich bin."
+    }
+   ],
+   "questions": [
+    {
+     "type": "multiple_choice",
+     "question": "20. Laura: Ist die Person für das Tragen einer Uniform?",
+     "options": [
+      "Ja",
+      "Nein"
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "21. Emil: Ist die Person für das Tragen einer Uniform?",
+     "options": [
+      "Ja",
+      "Nein"
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "22. Annika: Ist die Person für das Tragen einer Uniform?",
+     "options": [
+      "Ja",
+      "Nein"
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "23. Hans: Ist die Person für das Tragen einer Uniform?",
+     "options": [
+      "Ja",
+      "Nein"
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "24. Denice: Ist die Person für das Tragen einer Uniform?",
+     "options": [
+      "Ja",
+      "Nein"
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "25. Dennis: Ist die Person für das Tragen einer Uniform?",
+     "options": [
+      "Ja",
+      "Nein"
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "26. Mariam: Ist die Person für das Tragen einer Uniform?",
+     "options": [
+      "Ja",
+      "Nein"
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    }
+   ],
+   "max_score": 7
+  },
+  {
+   "content_id": "vizu-b1-l14-lesen-05",
+   "level": "B1",
+   "module": 1,
+   "lesson": 14,
+   "skill": "lesen",
+   "title": "Lesen Teil 5: Bedienungsanleitung Kaffeemaschine",
+   "source": "book",
+   "metadata": {
+    "book_page": 260,
+    "key_source": "vizu",
+    "publish_hold": "Lösung von VIZU aus dem Text abgeleitet (kein offizieller Schlüssel) — in Lösung prüfen und bestätigen",
+    "note": "Lösung von VIZU aus dem Text abgeleitet (Zitat in der Erklärung) — bitte prüfen."
+   },
+   "instruction": "Lesen Sie die Anleitung und wählen Sie die richtige Lösung.",
+   "passages": [
+    {
+     "title": "Bedienungsanleitung",
+     "text": "Bedienungsanleitung Kaffeemaschine\nFunktion: Durch das neue Design muss der Kaffee-Automat nicht mehr bewegt werden. Sie nehmen mit der einen Hand die obere 2-in-1-Kanne bequem ab und füllen sie gleichzeitig mit Wasser und Kaffee. Mithilfe der Kontroll-Lampe können Sie sehen, wie viele Tassen Sie in den Wasserbehälter gegossen haben. Der Kaffee fließt in maximal zehn Minuten in die untere Thermo-Kaffeekanne, die Maschine wird dann automatisch ausgeschaltet. Die Maschine ist 35 cm hoch und 25 cm breit. Der 2-in-1-Behälter und die Kaffeekanne können in der Spülmaschine gereinigt werden.\nGarantie und Reparatur: Wir garantieren für zwei Jahre ab Einkaufsdatum, dass Ihr Gerät keine Mängel aufweisen wird. Als Garantiebestätigung gilt der Original-Kaufbeleg. Sollte ein Mangel auftreten, reparieren wir das Gerät, ersetzen es durch ein neues oder zahlen den Einkaufspreis zurück. Während der Garantiezeit wird das Gerät kostenlos bei der von Ihnen gewünschten Adresse abgeholt und dorthin zurückgeschickt.\nVoraussetzung für optimalen Kaffee-Genuss: Verwenden Sie lieber statt eines Dauerfilters einen Papierfilter in der passenden Größe und filterfein gemahlenen Kaffee. Gießen Sie auf keinen Fall heißes Wasser in die obere Kanne! Erst in einer richtigen Kaffeetasse entwickelt Kaffee seinen vollen Geschmack!"
+    }
+   ],
+   "questions": [
+    {
+     "type": "multiple_choice",
+     "question": "27. Solange die Garantie gültig ist, …",
+     "options": [
+      "kann der Käufer für das kaputte Gerät Geld zurückbekommen.",
+      "wird das kaputte Gerät in der Wohnung des Käufers repariert.",
+      "werden die Geräte regelmäßig kostenlos kontrolliert."
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "28. Besonders praktisch ist, …",
+     "options": [
+      "dass das ganze Gerät in der Spülmaschine gereinigt wird.",
+      "dass Wasser und Kaffee in dieselbe Kanne gefüllt werden.",
+      "dass die Maschine alle 10 Minuten ausgeschaltet wird."
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "29. Für richtig guten Kaffee …",
+     "options": [
+      "wird die Verwendung eines Papierfilters empfohlen.",
+      "verwendet man Kaffeetassen aus Plastik.",
+      "nimmt man kein heißes Wasser."
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 1,
+     "explanation": "„Verwenden Sie lieber … einen Papierfilter …“"
+    },
+    {
+     "type": "multiple_choice",
+     "question": "30. Das Gerät zeigt automatisch an, …",
+     "options": [
+      "in wie viel Zeit der Kaffee fertig sein wird.",
+      "wie voll die obere Kanne ist.",
+      "ob noch Kaffee in der unteren Kanne ist."
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    }
+   ],
+   "max_score": 4
+  },
+  {
+   "content_id": "vizu-b1-l14-hoeren-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 14,
+   "skill": "hoeren",
+   "title": "Hören Teil 1: Fünf kurze Texte",
+   "source": "book",
+   "metadata": {
+    "book_page": 261,
+    "key_source": "pending",
+    "note": "Audio und Lösung fehlen im Quellmaterial — Audio hochladen und Lösung festlegen."
+   },
+   "key_pending": true,
+   "instruction": "Sie hören fünf kurze Texte zweimal. Zu jedem Text lösen Sie zwei Aufgaben.",
+   "questions": [
+    {
+     "type": "true_false",
+     "question": "Text 1 — 1. Gerd soll Maria eine CD mitbringen.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Text 1 — 2. Maria trifft Gerd …",
+     "options": [
+      "bei Alexandra.",
+      "im Klavierunterricht.",
+      "in der Schule."
+     ],
+     "points": 1
+    },
+    {
+     "type": "true_false",
+     "question": "Text 2 — 3. Frau Stark soll bei der Volkshochschule anrufen.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Text 2 — 4. Der Beginn des Seminars …",
+     "options": [
+      "war für den 10.05. geplant.",
+      "verschiebt sich um 15 Tage.",
+      "ist am kommenden Freitag."
+     ],
+     "points": 1
+    },
+    {
+     "type": "true_false",
+     "question": "Text 3 — 5. Das Programm des Filmfestivals bietet keine große Auswahl.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Text 3 — 6. Von den gezeigten Filmen …",
+     "options": [
+      "ist keiner aus Deutschland.",
+      "kommen viele aus Westeuropa.",
+      "behandeln viele soziale Themen."
+     ],
+     "points": 1
+    },
+    {
+     "type": "true_false",
+     "question": "Text 4 — 7. Die Polizei sucht die Person, die diese Brieftasche gefunden hat.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Text 4 — 8. Die gefundene Brieftasche enthält …",
+     "options": [
+      "viele Fotos.",
+      "viel Geld.",
+      "einen Reisepass."
+     ],
+     "points": 1
+    },
+    {
+     "type": "true_false",
+     "question": "Text 5 — 9. Susanne lässt über ihre Freundin eine Wohnung suchen.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Text 5 — 10. Das Zimmer in der Frauen-Wohngemeinschaft …",
+     "options": [
+      "befindet sich in der Altstadt Kleinbasel.",
+      "hat einen Balkon.",
+      "kostet 425 Franken plus Nebenkosten."
+     ],
+     "points": 1
+    }
+   ],
+   "max_score": 10
+  },
+  {
+   "content_id": "vizu-b1-l14-hoeren-02",
+   "level": "B1",
+   "module": 1,
+   "lesson": 14,
+   "skill": "hoeren",
+   "title": "Hören Teil 2: Vortrag über Bewegungsmangel",
+   "source": "book",
+   "metadata": {
+    "book_page": 262,
+    "key_source": "pending",
+    "note": "Audio und Lösung fehlen im Quellmaterial — Audio hochladen und Lösung festlegen."
+   },
+   "key_pending": true,
+   "instruction": "Sie hören einen Vortrag einmal.",
+   "questions": [
+    {
+     "type": "multiple_choice",
+     "question": "11. Der moderne Mensch hat zu wenig Bewegung, …",
+     "options": [
+      "weil er Angst vor Krankheiten hat.",
+      "während er sich auch falsch ernährt.",
+      "weil er zu faul geworden ist."
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "12. In früheren Jahren …",
+     "options": [
+      "waren die Menschen auch ohne Sport fit.",
+      "waren die Menschen viel schneller in ihren Bewegungen.",
+      "haben sich die Menschen nach der Arbeit nicht ausgeruht."
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "13. Wem Bewegung keinen Spaß macht, …",
+     "options": [
+      "der soll sich im Leben neue Ziele setzen.",
+      "der nimmt früher oder später zu.",
+      "der findet Spazierengehen auch langweilig."
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "14. Nach einem Spaziergang …",
+     "options": [
+      "kann man ein interessantes Gespräch führen.",
+      "schmeckt das Abendessen viel besser.",
+      "soll man sich zuerst ein bisschen hinlegen."
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "15. Für ältere Stadtmenschen …",
+     "options": [
+      "eignen sich Parks zum Spazierengehen.",
+      "ist der Verkehr beim Spazierengehen kein Problem.",
+      "sind natürliche Wanderwege die beste Lösung."
+     ],
+     "points": 1
+    }
+   ],
+   "max_score": 5
+  },
+  {
+   "content_id": "vizu-b1-l14-hoeren-03",
+   "level": "B1",
+   "module": 1,
+   "lesson": 14,
+   "skill": "hoeren",
+   "title": "Hören Teil 3: Gespräch über Erasmus",
+   "source": "book",
+   "metadata": {
+    "book_page": 263,
+    "key_source": "pending",
+    "note": "Audio und Lösung fehlen im Quellmaterial — Audio hochladen und Lösung festlegen."
+   },
+   "key_pending": true,
+   "instruction": "Gespräch zwischen Philine Lenz, Studentin in Wien, und ihrem Vater. Richtig oder falsch?",
+   "questions": [
+    {
+     "type": "true_false",
+     "question": "16. Erasmus-Studenten können bis zu einem Jahr im Ausland verbringen.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "true_false",
+     "question": "17. In jedem Land nimmt nur eine Universität Erasmus-Studenten auf.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "true_false",
+     "question": "18. Bevor man zwei Semester mit Erfolg abgeschlossen hat, kann man nicht ins Ausland.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "true_false",
+     "question": "19. Philine wird die finanzielle Hilfe ihres Vaters nicht brauchen.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "true_false",
+     "question": "20. Philine wird als Erasmus-Studentin keine Studiengebühren zahlen müssen.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "true_false",
+     "question": "21. Fehlende Sprachkenntnisse machen ein Studium in Italien unmöglich.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "true_false",
+     "question": "22. Die Gastuniversität garantiert Philine ein Zimmer in einem Heim.",
+     "points": 1,
+     "passage": 1
+    }
+   ],
+   "max_score": 7
+  },
+  {
+   "content_id": "vizu-b1-l14-hoeren-04",
+   "level": "B1",
+   "module": 1,
+   "lesson": 14,
+   "skill": "hoeren",
+   "title": "Hören Teil 4: Diskussion — Wohnen früher, heute und in der Zukunft",
+   "source": "book",
+   "metadata": {
+    "book_page": 264,
+    "key_source": "pending",
+    "note": "Audio und Lösung fehlen im Quellmaterial — Audio hochladen und Lösung festlegen."
+   },
+   "key_pending": true,
+   "instruction": "Sie hören die Diskussion zweimal. Wer sagt was?",
+   "questions": [
+    {
+     "type": "multiple_choice",
+     "question": "23. Wer sagt das? „Kleinere Familien erhöhten den Bedarf an Wohnungen.“",
+     "options": [
+      "Moderatorin",
+      "Egon Danner",
+      "Iris Bartsch"
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "24. Wer sagt das? „Hoher Verdienst erlaubt eine größere Wohnung.“",
+     "options": [
+      "Moderatorin",
+      "Egon Danner",
+      "Iris Bartsch"
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "25. Wer sagt das? „Der Freizeitwert moderner Wohnungen ist unbefriedigend.“",
+     "options": [
+      "Moderatorin",
+      "Egon Danner",
+      "Iris Bartsch"
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "26. Wer sagt das? „Moderne Wohnungen haben keinen guten Lärmschutz.“",
+     "options": [
+      "Moderatorin",
+      "Egon Danner",
+      "Iris Bartsch"
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "27. Wer sagt das? „Es fehlt oft ein Platz, wo man ungestört arbeiten kann.“",
+     "options": [
+      "Moderatorin",
+      "Egon Danner",
+      "Iris Bartsch"
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "28. Wer sagt das? „Die heutigen Wohnungen sind für Menschen mit Gehproblemen vielleicht ungeeignet.“",
+     "options": [
+      "Moderatorin",
+      "Egon Danner",
+      "Iris Bartsch"
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "29. Wer sagt das? „Ein Seniorenpaar wird nur einen Teil des Hauses nutzen können.“",
+     "options": [
+      "Moderatorin",
+      "Egon Danner",
+      "Iris Bartsch"
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "30. Wer sagt das? „Die Wohnsituation verschlechtert sich, wenn man nicht Auto fahren kann.“",
+     "options": [
+      "Moderatorin",
+      "Egon Danner",
+      "Iris Bartsch"
+     ],
+     "points": 1
+    }
+   ],
+   "max_score": 8
+  },
+  {
+   "content_id": "vizu-b1-l14-schreiben-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 14,
+   "skill": "schreiben",
+   "title": "Schreiben Teil 1: E-Mail — Eine unvergessliche Reise",
+   "source": "book",
+   "metadata": {
+    "book_page": 265
+   },
+   "task_type": "email",
+   "prompt": "Sie haben mit Freunden eine unvergessliche Auslandsreise gemacht. Ein guter Freund / Eine gute Freundin war krank und konnte nicht mitfahren. Schreiben Sie eine E-Mail (circa 80 Wörter):\n- Beschreiben Sie: Wie war die Reise?\n- Begründen Sie: Warum würden Sie gern wieder ins Ausland fahren?\n- Machen Sie einen Vorschlag für eine gemeinsame Auslandsreise im kommenden Sommer.\nAchten Sie auf Anrede, Einleitung, Reihenfolge und Schluss.",
+   "audience": "Freund / Freundin (informell)",
+   "min_words": 60,
+   "max_words": 130,
+   "time_limit": 20
+  },
+  {
+   "content_id": "vizu-b1-l14-schreiben-02",
+   "level": "B1",
+   "module": 1,
+   "lesson": 14,
+   "skill": "schreiben",
+   "title": "Schreiben Teil 2: Meinung — Erfolg im Beruf und Aussehen",
+   "source": "book",
+   "metadata": {
+    "book_page": 265
+   },
+   "task_type": "opinion",
+   "prompt": "Blog „Erfolg im Beruf – nur vom Aussehen abhängig?“. Agnes schrieb: „Es gibt sicher Berufe, wo ein gutes Aussehen Voraussetzung für den Erfolg ist, z. B. Fotomodel. In allen anderen Berufen spielt das Aussehen meiner Ansicht nach keine wichtige Rolle. Ein Automechaniker muss Erfahrung haben, genau arbeiten und zuverlässig sein.“\n\nSchreiben Sie nun Ihre Meinung (circa 80 Wörter).",
+   "audience": "Blog-Leser",
+   "min_words": 60,
+   "max_words": 150,
+   "time_limit": 25
+  },
+  {
+   "content_id": "vizu-b1-l14-schreiben-03",
+   "level": "B1",
+   "module": 1,
+   "lesson": 14,
+   "skill": "schreiben",
+   "title": "Schreiben Teil 3: Formelle E-Mail — Hochzeitseinladung absagen",
+   "source": "book",
+   "metadata": {
+    "book_page": 265
+   },
+   "task_type": "email",
+   "prompt": "Übermorgen sind Sie zur Hochzeit Ihrer Kollegin Frau Möller eingeladen. Etwas Unerwartetes ist passiert und Sie können nicht kommen. Entschuldigen Sie sich höflich und berichten Sie, warum (circa 40 Wörter). Vergessen Sie nicht die Anrede und die Grußformel.",
+   "audience": "Frau Möller (formell)",
+   "min_words": 30,
+   "max_words": 80,
+   "time_limit": 15
+  },
+  {
+   "content_id": "vizu-b1-l14-sprechen-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 14,
+   "skill": "sprechen",
+   "title": "Sprechen Teil 1: Gemeinsam planen — Job-Suche",
+   "source": "book",
+   "metadata": {
+    "book_page": 266
+   },
+   "topic": "Job-Suche",
+   "prompt": "Sie planen mit einem Freund / einer Freundin eine längere Reise durch Südamerika und suchen einen Job, um sie zu finanzieren. Planen Sie gemeinsam: Als was arbeiten? Arbeitszeit? Wie suchen? Wie viel verdienen?",
+   "questions": [
+    "Als was arbeiten?",
+    "Arbeitszeit",
+    "Wie suchen?",
+    "Wie viel verdienen?"
+   ],
+   "response_type": "dialog",
+   "min_duration": 90,
+   "max_duration": 180,
+   "speech_goal": "Vorschläge machen, reagieren, gemeinsam entscheiden."
+  },
+  {
+   "content_id": "vizu-b1-l14-sprechen-02",
+   "level": "B1",
+   "module": 1,
+   "lesson": 14,
+   "skill": "sprechen",
+   "title": "Sprechen Teil 2: Präsentation — Wo kauft man am liebsten ein?",
+   "source": "book",
+   "metadata": {
+    "book_page": 267
+   },
+   "topic": "„Im Supermarkt ist alles billiger“",
+   "prompt": "Sie sollen Ihren Zuhörern ein aktuelles Thema präsentieren: Wo kauft man am liebsten ein?\nFolie 1: Stellen Sie das Thema vor („Im Supermarkt ist alles billiger“) und erklären Sie Inhalt und Struktur.\nFolie 2: Berichten Sie von Ihrer Situation oder einem Erlebnis (Meine persönlichen Erfahrungen).\nFolie 3: Berichten Sie von der Situation in Ihrem Heimatland (wo die Leute am liebsten einkaufen) und geben Sie Beispiele.\nFolie 4: Nennen Sie Vor- und Nachteile und Ihre Meinung, mit Beispielen.\nFolie 5: Beenden Sie die Präsentation und bedanken Sie sich bei den Zuhörern.",
+   "questions": [
+    "Thema",
+    "Erfahrungen",
+    "Heimatland",
+    "Vor- und Nachteile",
+    "Abschluss"
+   ],
+   "response_type": "monolog",
+   "preparation_time": 300,
+   "min_duration": 120,
+   "max_duration": 180,
+   "speech_goal": "Präsentation mit fünf Folien."
+  },
+  {
+   "content_id": "vizu-b1-l14-sprechen-03",
+   "level": "B1",
+   "module": 1,
+   "lesson": 14,
+   "skill": "sprechen",
+   "title": "Sprechen Teil 2: Präsentation — Wetter und Alltag",
+   "source": "book",
+   "metadata": {
+    "book_page": 268
+   },
+   "topic": "„Keine Lust, es regnet doch!“",
+   "prompt": "Sie sollen Ihren Zuhörern ein aktuelles Thema präsentieren: Welchen Einfluss hat das Wetter auf unseren Alltag?\nFolie 1: Stellen Sie das Thema vor („Keine Lust, es regnet doch!“) und erklären Sie Inhalt und Struktur.\nFolie 2: Berichten Sie von Ihrer Situation oder einem Erlebnis (Meine persönlichen Erfahrungen).\nFolie 3: Berichten Sie von der Situation in Ihrem Heimatland (das Wetter) und geben Sie Beispiele.\nFolie 4: Nennen Sie Vor- und Nachteile und Ihre Meinung, mit Beispielen.\nFolie 5: Beenden Sie die Präsentation und bedanken Sie sich bei den Zuhörern.",
+   "questions": [
+    "Thema",
+    "Erfahrungen",
+    "Heimatland",
+    "Vor- und Nachteile",
+    "Abschluss"
+   ],
+   "response_type": "monolog",
+   "preparation_time": 300,
+   "min_duration": 120,
+   "max_duration": 180,
+   "speech_goal": "Präsentation mit fünf Folien."
+  },
+  {
+   "content_id": "vizu-b1-l14-wortschatz-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 14,
+   "skill": "wortschatz",
+   "title": "Wortschatz: Gesellschaft und Politik",
+   "source": "book",
+   "metadata": {
+    "book_page": 269,
+    "note": "Das Buch gibt Beispielsätze; die usbekischen Übersetzungen stammen von VIZU."
+   },
+   "words": [
+    {
+     "word": "Gesellschaft",
+     "article": "die",
+     "translation": "jamiyat",
+     "example": "Unsere Gesellschaft ist vielfältig.",
+     "group": "Gesellschaft und Politik"
+    },
+    {
+     "word": "Politik",
+     "article": "die",
+     "translation": "siyosat",
+     "example": "Politik betrifft uns alle.",
+     "group": "Gesellschaft und Politik"
+    },
+    {
+     "word": "Gesetz",
+     "article": "das",
+     "translation": "qonun",
+     "example": "Das Gesetz gilt für alle Bürgerinnen und Bürger.",
+     "group": "Gesellschaft und Politik"
+    },
+    {
+     "word": "Wahl",
+     "article": "die",
+     "translation": "saylov",
+     "example": "Bei der Wahl kann jeder seine Meinung zeigen.",
+     "group": "Gesellschaft und Politik"
+    },
+    {
+     "word": "Demokratie",
+     "article": "die",
+     "translation": "demokratiya",
+     "example": "Die Demokratie lebt vom Mitmachen.",
+     "group": "Gesellschaft und Politik"
+    },
+    {
+     "word": "Umwelt",
+     "article": "die",
+     "translation": "atrof-muhit",
+     "example": "Der Schutz der Umwelt ist eine wichtige Aufgabe.",
+     "group": "Gesellschaft und Politik"
+    },
+    {
+     "word": "Meinungsfreiheit",
+     "article": "die",
+     "translation": "so'z erkinligi",
+     "example": "In Deutschland gibt es Meinungsfreiheit.",
+     "group": "Gesellschaft und Politik"
+    },
+    {
+     "word": "Engagement",
+     "article": "das",
+     "translation": "faol ishtirok",
+     "example": "Viele Menschen zeigen ehrenamtliches Engagement.",
+     "group": "Gesellschaft und Politik"
+    },
+    {
+     "word": "Bevölkerung",
+     "article": "die",
+     "translation": "aholi",
+     "example": "Die Bevölkerung wächst ständig.",
+     "group": "Gesellschaft und Politik"
+    },
+    {
+     "word": "Wirtschaft",
+     "article": "die",
+     "translation": "iqtisodiyot",
+     "example": "Eine starke Wirtschaft schafft Arbeitsplätze.",
+     "group": "Gesellschaft und Politik"
+    },
+    {
+     "word": "der soziale Zusammenhalt",
+     "translation": "ijtimoiy birdamlik",
+     "example": "Der soziale Zusammenhalt macht unsere Gesellschaft stark.",
+     "group": "Gesellschaft und Politik"
+    },
+    {
+     "word": "Gerechtigkeit",
+     "article": "die",
+     "translation": "adolat",
+     "example": "Gerechtigkeit ist die Grundlage eines friedlichen Zusammenlebens.",
+     "group": "Gesellschaft und Politik"
+    },
+    {
+     "word": "Protestaktion",
+     "article": "die",
+     "translation": "norozilik aksiyasi",
+     "example": "Mit einer Protestaktion wollen die Menschen etwas verändern.",
+     "group": "Gesellschaft und Politik"
+    },
+    {
+     "word": "Integration",
+     "article": "die",
+     "translation": "jamiyatga qo'shilish",
+     "example": "Integration ermöglicht Chancengleichheit.",
+     "group": "Gesellschaft und Politik"
+    },
+    {
+     "word": "Frieden",
+     "article": "der",
+     "translation": "tinchlik",
+     "example": "Frieden ist die wichtigste Voraussetzung für eine gute Zukunft.",
+     "group": "Gesellschaft und Politik"
+    },
+    {
+     "word": "sich engagieren",
+     "translation": "faol qatnashmoq",
+     "example": "Ich engagiere mich in einem Verein.",
+     "group": "Gesellschaft und Politik"
+    },
+    {
+     "word": "mitbestimmen",
+     "translation": "qaror qabul qilishda qatnashmoq",
+     "example": "Bürger können bei Wahlen mitbestimmen.",
+     "group": "Gesellschaft und Politik"
+    },
+    {
+     "word": "sich einsetzen für",
+     "translation": "...uchun kurashmoq",
+     "example": "Wir setzen uns für mehr Klimaschutz ein.",
+     "group": "Gesellschaft und Politik"
+    },
+    {
+     "word": "diskutieren",
+     "translation": "muhokama qilmoq",
+     "example": "Wir diskutieren über aktuelle politische Themen.",
+     "group": "Gesellschaft und Politik"
+    },
+    {
+     "word": "eine Meinung vertreten",
+     "translation": "fikrni himoya qilmoq",
+     "example": "Ich vertrete die Meinung, dass Bildung wichtig ist.",
+     "group": "Gesellschaft und Politik"
+    },
+    {
+     "word": "sich informieren",
+     "translation": "ma'lumot olmoq",
+     "example": "Ich informiere mich über die Politik.",
+     "group": "Gesellschaft und Politik"
+    },
+    {
+     "word": "Verantwortung übernehmen",
+     "translation": "mas'uliyatni o'z zimmasiga olmoq",
+     "example": "Jeder muss Verantwortung übernehmen.",
+     "group": "Gesellschaft und Politik"
+    },
+    {
+     "word": "teilnehmen an",
+     "translation": "...da qatnashmoq",
+     "example": "Viele junge Menschen nehmen an Demonstrationen teil.",
+     "group": "Gesellschaft und Politik"
+    },
+    {
+     "word": "sich für etwas stark machen",
+     "translation": "biror narsani qattiq qo'llab-quvvatlamoq",
+     "example": "Wir machen uns für Gerechtigkeit stark.",
+     "group": "Gesellschaft und Politik"
+    },
+    {
+     "word": "Veränderungen bewirken",
+     "translation": "o'zgarishlarga erishmoq",
+     "example": "Gemeinsam können wir Veränderungen bewirken.",
+     "group": "Gesellschaft und Politik"
+    }
+   ],
+   "exercises": [
+    {
+     "title": "Zuordnung 1",
+     "source": "vizu",
+     "questions": [
+      {
+       "type": "matching",
+       "question": "Was passt zusammen? (Gesellschaft und Politik 1)",
+       "items": [
+        "die Gesellschaft",
+        "die Politik",
+        "das Gesetz",
+        "die Wahl",
+        "die Demokratie",
+        "die Umwelt"
+       ],
+       "targets": [
+        "jamiyat",
+        "siyosat",
+        "qonun",
+        "saylov",
+        "demokratiya",
+        "atrof-muhit",
+        "so'z erkinligi"
+       ],
+       "pairs": {
+        "1": "A",
+        "2": "B",
+        "3": "C",
+        "4": "D",
+        "5": "E",
+        "6": "F"
+       },
+       "points": 6,
+       "passage": 1
+      },
+      {
+       "type": "matching",
+       "question": "Was passt zusammen? (Gesellschaft und Politik 2)",
+       "items": [
+        "die Meinungsfreiheit",
+        "das Engagement",
+        "die Bevölkerung",
+        "die Wirtschaft",
+        "der soziale Zusammenhalt",
+        "die Gerechtigkeit"
+       ],
+       "targets": [
+        "so'z erkinligi",
+        "faol ishtirok",
+        "aholi",
+        "iqtisodiyot",
+        "ijtimoiy birdamlik",
+        "adolat",
+        "jamiyat"
+       ],
+       "pairs": {
+        "1": "A",
+        "2": "B",
+        "3": "C",
+        "4": "D",
+        "5": "E",
+        "6": "F"
+       },
+       "points": 6,
+       "passage": 1
+      },
+      {
+       "type": "matching",
+       "question": "Was passt zusammen? (Gesellschaft und Politik 3)",
+       "items": [
+        "die Protestaktion",
+        "die Integration",
+        "der Frieden",
+        "sich engagieren",
+        "mitbestimmen",
+        "sich einsetzen für"
+       ],
+       "targets": [
+        "norozilik aksiyasi",
+        "jamiyatga qo'shilish",
+        "tinchlik",
+        "faol qatnashmoq",
+        "qaror qabul qilishda qatnashmoq",
+        "...uchun kurashmoq",
+        "jamiyat"
+       ],
+       "pairs": {
+        "1": "A",
+        "2": "B",
+        "3": "C",
+        "4": "D",
+        "5": "E",
+        "6": "F"
+       },
+       "points": 6,
+       "passage": 1
+      }
+     ],
+     "instruction": "Nemischa so'zni tarjimasi bilan moslashtiring."
+    },
+    {
+     "title": "Zuordnung 2",
+     "source": "vizu",
+     "questions": [
+      {
+       "type": "matching",
+       "question": "Was passt zusammen? (Gesellschaft und Politik 4)",
+       "items": [
+        "diskutieren",
+        "eine Meinung vertreten",
+        "sich informieren",
+        "Verantwortung übernehmen",
+        "teilnehmen an",
+        "sich für etwas stark machen",
+        "Veränderungen bewirken"
+       ],
+       "targets": [
+        "muhokama qilmoq",
+        "fikrni himoya qilmoq",
+        "ma'lumot olmoq",
+        "mas'uliyatni o'z zimmasiga olmoq",
+        "...da qatnashmoq",
+        "biror narsani qattiq qo'llab-quvvatlamoq",
+        "o'zgarishlarga erishmoq",
+        "jamiyat"
+       ],
+       "pairs": {
+        "1": "A",
+        "2": "B",
+        "3": "C",
+        "4": "D",
+        "5": "E",
+        "6": "F",
+        "7": "G"
+       },
+       "points": 7,
+       "passage": 1
+      }
+     ],
+     "instruction": "Nemischa so'zni tarjimasi bilan moslashtiring."
+    },
+    {
+     "title": "O'zbekcha → nemischa",
+     "source": "vizu",
+     "questions": [
+      {
+       "type": "multiple_choice",
+       "question": "„siyosat“ — nemischa qanday?",
+       "options": [
+        "der Frieden",
+        "die Politik",
+        "die Wirtschaft"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„qonun“ — nemischa qanday?",
+       "options": [
+        "das Gesetz",
+        "die Integration",
+        "die Bevölkerung"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„saylov“ — nemischa qanday?",
+       "options": [
+        "die Meinungsfreiheit",
+        "die Politik",
+        "die Wahl"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„demokratiya“ — nemischa qanday?",
+       "options": [
+        "die Wahl",
+        "der Frieden",
+        "die Demokratie"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„atrof-muhit“ — nemischa qanday?",
+       "options": [
+        "die Demokratie",
+        "die Politik",
+        "die Umwelt"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„so'z erkinligi“ — nemischa qanday?",
+       "options": [
+        "das Gesetz",
+        "die Meinungsfreiheit",
+        "die Protestaktion"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„faol ishtirok“ — nemischa qanday?",
+       "options": [
+        "das Engagement",
+        "die Politik",
+        "die Gesellschaft"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„aholi“ — nemischa qanday?",
+       "options": [
+        "die Meinungsfreiheit",
+        "die Bevölkerung",
+        "die Umwelt"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„iqtisodiyot“ — nemischa qanday?",
+       "options": [
+        "die Wirtschaft",
+        "die Demokratie",
+        "die Politik"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„ijtimoiy birdamlik“ — nemischa qanday?",
+       "options": [
+        "der soziale Zusammenhalt",
+        "sich für etwas stark machen",
+        "sich engagieren"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„adolat“ — nemischa qanday?",
+       "options": [
+        "die Gerechtigkeit",
+        "die Politik",
+        "die Meinungsfreiheit"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„norozilik aksiyasi“ — nemischa qanday?",
+       "options": [
+        "die Protestaktion",
+        "der Frieden",
+        "die Gesellschaft"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„jamiyatga qo'shilish“ — nemischa qanday?",
+       "options": [
+        "die Umwelt",
+        "die Integration",
+        "die Politik"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„tinchlik“ — nemischa qanday?",
+       "options": [
+        "die Gesellschaft",
+        "der Frieden",
+        "die Umwelt"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„faol qatnashmoq“ — nemischa qanday?",
+       "options": [
+        "sich informieren",
+        "sich einsetzen für",
+        "sich engagieren"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      }
+     ],
+     "instruction": "O'zbekcha tarjimaga mos nemischa so'z yoki iborani tanlang."
+    },
+    {
+     "title": "Der, die oder das?",
+     "source": "vizu",
+     "questions": [
+      {
+       "type": "gap_fill",
+       "question": "Wählen Sie das richtige Wort.",
+       "text": "[[1]] Gesellschaft (jamiyat)",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "die"
+         ],
+         "options": [
+          "der",
+          "die",
+          "das"
+         ]
+        }
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Wählen Sie das richtige Wort.",
+       "text": "[[1]] Politik (siyosat)",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "die"
+         ],
+         "options": [
+          "der",
+          "die",
+          "das"
+         ]
+        }
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Wählen Sie das richtige Wort.",
+       "text": "[[1]] Gesetz (qonun)",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "das"
+         ],
+         "options": [
+          "der",
+          "die",
+          "das"
+         ]
+        }
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Wählen Sie das richtige Wort.",
+       "text": "[[1]] Wahl (saylov)",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "die"
+         ],
+         "options": [
+          "der",
+          "die",
+          "das"
+         ]
+        }
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Wählen Sie das richtige Wort.",
+       "text": "[[1]] Demokratie (demokratiya)",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "die"
+         ],
+         "options": [
+          "der",
+          "die",
+          "das"
+         ]
+        }
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Wählen Sie das richtige Wort.",
+       "text": "[[1]] Umwelt (atrof-muhit)",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "die"
+         ],
+         "options": [
+          "der",
+          "die",
+          "das"
+         ]
+        }
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Wählen Sie das richtige Wort.",
+       "text": "[[1]] Meinungsfreiheit (so'z erkinligi)",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "die"
+         ],
+         "options": [
+          "der",
+          "die",
+          "das"
+         ]
+        }
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Wählen Sie das richtige Wort.",
+       "text": "[[1]] Engagement (faol ishtirok)",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "das"
+         ],
+         "options": [
+          "der",
+          "die",
+          "das"
+         ]
+        }
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Wählen Sie das richtige Wort.",
+       "text": "[[1]] Bevölkerung (aholi)",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "die"
+         ],
+         "options": [
+          "der",
+          "die",
+          "das"
+         ]
+        }
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Wählen Sie das richtige Wort.",
+       "text": "[[1]] Wirtschaft (iqtisodiyot)",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "die"
+         ],
+         "options": [
+          "der",
+          "die",
+          "das"
+         ]
+        }
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Wählen Sie das richtige Wort.",
+       "text": "[[1]] Gerechtigkeit (adolat)",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "die"
+         ],
+         "options": [
+          "der",
+          "die",
+          "das"
+         ]
+        }
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Wählen Sie das richtige Wort.",
+       "text": "[[1]] Protestaktion (norozilik aksiyasi)",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "die"
+         ],
+         "options": [
+          "der",
+          "die",
+          "das"
+         ]
+        }
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Wählen Sie das richtige Wort.",
+       "text": "[[1]] Integration (jamiyatga qo'shilish)",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "die"
+         ],
+         "options": [
+          "der",
+          "die",
+          "das"
+         ]
+        }
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Wählen Sie das richtige Wort.",
+       "text": "[[1]] Frieden (tinchlik)",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "der"
+         ],
+         "options": [
+          "der",
+          "die",
+          "das"
+         ]
+        }
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      }
+     ],
+     "instruction": "Har bir so'zning artiklini tanlang."
+    }
+   ],
+   "auto_practice": false
+  },
+  {
+   "content_id": "vizu-b1-l14-schreiben-06",
+   "level": "B1",
+   "module": 1,
+   "lesson": 14,
+   "skill": "schreiben",
+   "title": "Wortschatz-Aufgabe: 5 Wörter — eigene Sätze",
+   "source": "book",
+   "metadata": {
+    "book_page": 269
+   },
+   "task_type": "other",
+   "prompt": "Wählen Sie 5 Wörter oder Redewendungen aus der Liste und schreiben Sie je einen eigenen Satz zum Thema „Gesellschaft und Politik“.\n\n1. die Gesellschaft\n2. die Politik\n3. das Gesetz\n4. die Wahl\n5. die Demokratie\n6. die Umwelt\n7. die Meinungsfreiheit\n8. das Engagement\n9. die Bevölkerung\n10. die Wirtschaft\n11. der soziale Zusammenhalt\n12. die Gerechtigkeit\n13. die Protestaktion\n14. die Integration\n15. der Frieden\n16. sich engagieren\n17. mitbestimmen\n18. sich einsetzen für\n19. diskutieren\n20. eine Meinung vertreten\n21. sich informieren\n22. Verantwortung übernehmen\n23. teilnehmen an\n24. sich für etwas stark machen\n25. Veränderungen bewirken",
+   "min_words": 30,
+   "max_words": 200,
+   "time_limit": 15,
+   "competency": "WORTSCHATZ"
+  },
+  {
+   "content_id": "vizu-b1-l14-uebungen-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 14,
+   "skill": "uebungen",
+   "title": "Übungen: B1 14. Unterricht",
+   "source": "vizu",
+   "exercises": [
+    {
+     "title": "Verb → Nomen",
+     "source": "vizu",
+     "questions": [
+      {
+       "type": "matching",
+       "question": "Ordnen Sie jedem Verb das passende Nomen zu.",
+       "items": [
+        "entscheiden",
+        "diskutieren",
+        "fliegen",
+        "erlauben",
+        "forschen",
+        "suchen"
+       ],
+       "targets": [
+        "die Entscheidung",
+        "die Diskussion",
+        "der Flug",
+        "die Erlaubnis",
+        "der Forscher",
+        "die Suche"
+       ],
+       "pairs": {
+        "1": "A",
+        "2": "B",
+        "3": "C",
+        "4": "D",
+        "5": "E",
+        "6": "F"
+       },
+       "points": 6,
+       "passage": 1
+      },
+      {
+       "type": "matching",
+       "question": "Ordnen Sie jedem Adjektiv das passende Nomen zu.",
+       "items": [
+        "frei",
+        "freundlich",
+        "wichtig",
+        "reich",
+        "sicher",
+        "traurig"
+       ],
+       "targets": [
+        "die Freiheit",
+        "die Freundlichkeit",
+        "die Wichtigkeit",
+        "der Reichtum",
+        "die Sicherheit",
+        "die Traurigkeit"
+       ],
+       "pairs": {
+        "1": "A",
+        "2": "B",
+        "3": "C",
+        "4": "D",
+        "5": "E",
+        "6": "F"
+       },
+       "points": 6,
+       "passage": 1
+      }
+     ],
+     "instruction": "Nach den Tabellen im Buch (S. 250-251)."
+    }
+   ]
+  },
+  {
+   "content_id": "vizu-b1-l14-yakuniy-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 14,
+   "skill": "yakuniy",
+   "title": "Abschlusstest: B1 14. Unterricht",
+   "source": "vizu",
+   "instruction": "Abschlusstest zur Nominalisierung, Lesen und Wortschatz.",
+   "questions": [
+    {
+     "type": "multiple_choice",
+     "question": "Welchen Artikel haben Nomen auf -ung, -heit und -keit?",
+     "options": [
+      "der",
+      "die",
+      "das"
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Welchen Artikel hat der Infinitiv als Nomen (… Lesen)?",
+     "options": [
+      "das",
+      "die",
+      "der"
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "verändern → …",
+     "options": [
+      "das Veränderheit",
+      "der Verändertum",
+      "die Veränderung"
+     ],
+     "correct_answer": "C",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "organisieren → …",
+     "options": [
+      "die Organisierheit",
+      "die Organisation",
+      "das Organisatum"
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "krank → …",
+     "options": [
+      "die Krankheit",
+      "die Krankkeit",
+      "der Krankung"
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "höflich → …",
+     "options": [
+      "die Höflichkeit",
+      "der Höflichmus",
+      "die Höflichheit"
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Bei wem haben Irina und ihr Mann gewohnt?",
+     "options": [
+      "im Hotel",
+      "bei Theo",
+      "bei Tonia"
+     ],
+     "correct_answer": "C",
+     "points": 1,
+     "passage": 1,
+     "explanation": "Lesen Teil 1."
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Wie lange gilt die Garantie der Kaffeemaschine?",
+     "options": [
+      "zwei Jahre",
+      "fünf Jahre",
+      "ein Jahr"
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 1,
+     "explanation": "Lesen Teil 5."
+    },
+    {
+     "type": "multiple_choice",
+     "question": "„die Wahl“ bedeutet auf Usbekisch …",
+     "options": [
+      "qonun",
+      "adolat",
+      "saylov"
+     ],
+     "correct_answer": "C",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "„mitbestimmen“ bedeutet …",
+     "options": [
+      "gegen etwas protestieren",
+      "an Entscheidungen teilnehmen",
+      "etwas verbieten"
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    }
+   ]
+  },
+  {
+   "content_id": "vizu-b1-l14-kompetenz-02",
+   "level": "B1",
+   "module": 1,
+   "lesson": 14,
+   "skill": "kompetenz",
+   "title": "Zusammenfassung: B1 14. Unterricht",
+   "source": "vizu",
+   "competency": "ZUSAMMENFASSUNG",
+   "html": "<h3>B1 14. Unterricht — qisqacha</h3><ul><li><strong>die</strong>: -ung, -tion / -sion, -heit, -keit, -igkeit (die Entscheidung, die Diskussion, die Freiheit).</li><li><strong>der</strong>: -er / -ler für Personen (der Lehrer); oft ohne Suffix (der Flug, der Kauf).</li><li><strong>das</strong>: der Infinitiv als Nomen (das Lesen) und Adjektive wie das Gute, das Neue.</li><li><strong>Gesellschaft und Politik:</strong> die Wahl, die Demokratie, das Gesetz, die Gerechtigkeit, sich engagieren, mitbestimmen.</li></ul><p>Natijalaringiz pastda — tugallanmagan bo'limlarni yakunlang, so'ng keyingi darsga o'ting.</p>"
+  }
+ ]
+}

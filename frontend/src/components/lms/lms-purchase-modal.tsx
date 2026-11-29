@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { createPortal } from "react-dom";
 import { ArrowLeft, BookOpen, Check, CreditCard, Lock, Package, RotateCw, X } from "lucide-react";
 
 import { useLmsLevel } from "@/features/lms/hooks/use-lms";
@@ -24,7 +25,7 @@ export default function LmsPurchaseModal({ level, open, onClose, onBack }: {
 }) {
   const { t } = useTranslation();
   const { data } = useLmsLevel(open ? level : "");
-  if (!open) return null;
+  if (!open || typeof document === "undefined") return null;
   const sale = data?.sale;
   const offer = sale?.offer;
   const free = sale?.free_lessons ?? 0;
@@ -34,7 +35,8 @@ export default function LmsPurchaseModal({ level, open, onClose, onBack }: {
   // bought before, but the access period is over: say so (owner 2026-11-25) — renewing is the same purchase
   const expired = !!data && !sale?.owned && !sale?.coming_soon && !!sale?.expired_at;
 
-  return (
+  // portal: inside the page section the sheet would lie under the sticky header
+  return createPortal(
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 p-0 sm:items-center sm:p-4" role="dialog" aria-modal="true" onClick={onClose}>
       <div className="max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-t-3xl bg-surface-card p-6 shadow-[var(--shadow-lg)] ring-1 ring-surface-border sm:rounded-3xl"
            onClick={(e) => e.stopPropagation()} data-testid="lms-purchase-modal">
@@ -124,6 +126,7 @@ export default function LmsPurchaseModal({ level, open, onClose, onBack }: {
           )}
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

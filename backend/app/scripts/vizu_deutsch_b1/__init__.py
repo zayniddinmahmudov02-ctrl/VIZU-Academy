@@ -140,6 +140,35 @@ def completion(lesson: int, n: int, title: str, page: int | str, instruction: st
                 metadata={"note": "Kitobdagi ochiq topshiriq (gapni mazmunan to'ldirish) — o'qituvchi tekshiradi."}, **extra)
 
 
+def order(sentence: str, question: str = "Bilden Sie den Satz.", also: list[str] | None = None, points: int = 1,
+          tokens: list[str] | None = None) -> dict:
+    """Satzbildung: the words of `sentence` are shown shuffled (`also` = further correct word orders)."""
+    q = {"type": "word_order", "question": question, "accepted": [sentence, *(also or [])], "points": points}
+    if tokens:
+        q["tokens"] = tokens
+    return q
+
+
+def multi(question: str, options: list[str], correct: str, explanation: str | None = None, points: int = 1, passage: int = 1) -> dict:
+    """Mehrfachauswahl: `correct` = the letters of all right options, e.g. "BC"."""
+    q = {"type": "multiple_select", "question": question, "options": options, "correct_answers": list(correct), "points": points,
+         "passage": passage}
+    if explanation:
+        q["explanation"] = explanation
+    return q
+
+
+def anzeigen(question: str, situations: list[str], letters: str, solution: list[str], first: int = 13) -> dict:
+    """Lesen Teil 3: one advertisement per situation, "0" = none fits. `letters` = the ads on offer, e.g. "ABCDEFGHIJ"."""
+    from app.scripts.vizu_deutsch_a1 import match
+
+    targets = [f"Anzeige {x}" for x in letters] + ["0 — keine passende Anzeige"]
+    ids = "ABCDEFGHIJKLMNO"
+    pairs_ = {str(i + 1): ids[len(letters)] if s == "0" else ids[letters.index(s)] for i, s in enumerate(solution)}
+    return match(question, [f"{first + i}. {s}" for i, s in enumerate(situations)], targets, pairs_, points=len(situations),
+                 explanation=" · ".join(f"{first + i} {s}" for i, s in enumerate(solution)))
+
+
 def numbered(lines: list[str]) -> str:
     return "\n".join(f"{i}. {s}" for i, s in enumerate(lines, start=1))
 

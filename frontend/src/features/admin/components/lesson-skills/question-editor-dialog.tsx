@@ -164,6 +164,8 @@ export default function QuestionEditorDialog({ open, onOpenChange, kind, ownerId
                   <option value="MATCHING">Zuordnung</option>
                   <option value="GAP_FILL">Lückentext</option>
                   <option value="SHORT_ANSWER">Kurzantwort</option>
+                  <option value="MULTI_SELECT">Mehrfachauswahl</option>
+                  <option value="WORD_ORDER">Satzbildung</option>
                 </AdminSelect>
               </div>
               <label className="flex items-center gap-1.5 text-xs text-[var(--admin-text-secondary)]">

@@ -4,22 +4,21 @@ Updated 2026-11-30. Overwrite at the end of each substantial task (≤ 40 lines)
 
 ## Current task
 
-None in progress.
+None open. **B1 course is on production** (2026-11-30, overlay 40; `docs/b1-course-status.md`): lessons 1–16 published, 17–20 drafts.
+The server has uncommitted overlay files until the owner pushes: then sync before the next deploy (`current-state.md`).
 
 **Standing authorization (owner, 2026-11-29 "deploy qil doim"):** release finished, tested changes without asking (usual backup and
 checks). Still ask for a GitHub push, destructive / data steps and anything that failed tests.
 
 ## Last completed
 
-- **Deploy 39 on production** (2026-11-30): dashboard recomposed for 100 % / 50 % zoom (`module-registry.md` §18). Server = `origin/main`
-  `673f87f9`, clean; slot `.next-b`; backup `/var/backups/vizu/pre-deploy-673f87f9-20261129-195649` (`current-state.md`). Tests before:
-  tsc, eslint, unit 125, build; E2E 110 + 22 passed (known `battle-dashboard` photo failure ×2).
-- Deploy 38 (redesign + header search) and overlays 34–37: `deploy-history.md`; Alembic `e1a7c4b9f2d6`.
+- Deploy 39 (dashboard zoom layout), deploy 38 (redesign + header search), overlays 34–37: `deploy-history.md`; Alembic `e1a7c4b9f2d6`.
 
 ## Waiting for the owner
 
+0. B1: push the code; check Lesen keys; Hören audio / keys; review lessons 17–20.
 1. The A1 course is open until its enrollment deadline 2026-12-05 (extend in Admin → Online Kurslar if wanted).
-2. Push the deploy notes (docs only) when convenient. No auto-deploy call reached the server after the pushes of 23:03 and 23:55: check
+2. No auto-deploy call reached the server after the pushes of 23:03 and 23:55: check
    the GitHub Actions run and the secrets `PROD_SSH_KEY`, `PROD_SSH_HOST`, `PROD_SSH_KNOWN_HOSTS` (`docs/github-auto-deploy.md`).
 3. Sprechen historical rescore: approve `apply --confirm d10d13fd051b` — known-issues #39 (changes student scores; fresh backup first).
 4. Payment stays the manual card transfer; an automated provider needs merchant credentials.
@@ -32,10 +31,8 @@ checks). Still ask for a GitHub push, destructive / data steps and anything that
 - `server-deploy.sh` lists changed paths with rename detection: a renamed file's old path stays on the server (a stale `.tsx` could break the
   build); fix with `--no-renames` in a later task.
 
-## Last test results (2026-11-29)
+## Last test results (2026-11-30)
 
-Backend 1397 passed / 18 skipped / 1 known failure (#33, not rerun: no backend change). Search: unit 125, `global-search` 8, dashboard /
-logo / Medien / vinyl 57. Redesign: tsc clean, production build ok;
-E2E dashboard + logo + auth 74, marketplace 6, online-courses 5, panels 42, video + invitations 8, Medien / film, chat 12 + 13 passed
-(`medien.spec` Musik player failed once, passed on rerun; `battle-dashboard` profile photo fails on stale local data). Marketplace needs a
-fresh `tm_e2e_seed.py` and runs before `online-courses`.
+Backend 1404 passed / 18 skipped / 1 known failure (#33). Unit 127, tsc, eslint (changed file), build. B1: 1 703 questions graded right /
+empty / wrong without a problem (local import of all 20 lessons); E2E `b1-course` + `lesson-gating` + a temporary all-lesson page check
+10 passed, 4 skipped. `frontend/.next-e2e/` (gitignored) could not be removed by Claude (access blocked).

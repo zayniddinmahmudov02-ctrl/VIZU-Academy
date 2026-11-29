@@ -56,11 +56,183 @@
    "rules": [
     {
      "title": "Infinitiv mit zu",
-     "html": "<h3>Infinitiv mit zu</h3><p>Der Infinitiv mit „zu“ drückt Absichten, Pläne, Wünsche, Hoffnungen oder Ziele aus.</p><h4>Regeln</h4><ul><li>Der Infinitiv mit „zu“ wird nach bestimmten Verben, Adjektiven und Nomen verwendet.</li><li>„zu“ steht immer direkt vor dem Infinitiv.</li><li>Zwischen „zu“ und Infinitiv stehen keine weiteren Wörter.</li></ul><h4>Struktur</h4><p><strong>Subjekt + Verb/Adjektiv/Nomen + zu + Infinitiv</strong></p><h4>Typische Verben</h4><p>hoffen · planen · versuchen · vergessen · beginnen · lernen · wünschen · entscheiden · versprechen · vorhaben</p><h4>Beispiele</h4><ul><li>Ich hoffe, Deutsch zu lernen.</li><li>Wir planen, im Sommer nach Deutschland zu reisen.</li><li>Er versucht, jeden Tag Sport zu machen.</li><li>Ich habe vergessen, dich anzurufen.</li><li>Sie beginnt, ein neues Buch zu lesen.</li></ul><p><strong>Merke:</strong> Der Infinitiv mit „zu“ steht nach bestimmten Verben, Adjektiven und Nomen und zeigt eine Absicht, einen Plan, Wunsch oder ein Ziel.</p>"
+     "html": "<p>Der Infinitiv mit „zu“ drückt Absichten, Pläne, Wünsche, Hoffnungen oder Ziele aus.</p><h4>Regeln</h4><ul><li>Der Infinitiv mit „zu“ wird nach bestimmten Verben, Adjektiven und Nomen verwendet.</li><li>„zu“ steht immer direkt vor dem Infinitiv.</li><li>Zwischen „zu“ und Infinitiv stehen keine weiteren Wörter.</li></ul><h4>Struktur</h4><p><strong>Subjekt + Verb/Adjektiv/Nomen + zu + Infinitiv</strong></p><h4>Typische Verben</h4><p>hoffen · planen · versuchen · vergessen · beginnen · lernen · wünschen · entscheiden · versprechen · vorhaben</p><h4>Beispiele</h4><ul><li>Ich hoffe, Deutsch zu lernen.</li><li>Wir planen, im Sommer nach Deutschland zu reisen.</li><li>Er versucht, jeden Tag Sport zu machen.</li><li>Ich habe vergessen, dich anzurufen.</li><li>Sie beginnt, ein neues Buch zu lesen.</li></ul><p><strong>Merke:</strong> Der Infinitiv mit „zu“ steht nach bestimmten Verben, Adjektiven und Nomen und zeigt eine Absicht, einen Plan, Wunsch oder ein Ziel.</p>"
     },
     {
      "title": "Infinitiv-Gruppen: ohne zu, statt zu, um zu",
      "html": "<h3>Infinitiv-Gruppen: ohne zu, statt zu, um zu …</h3><p>Der Infinitiv kann mit oder ohne „zu“ stehen. Manchmal wird „zu“ weggelassen oder durch andere Wörter ersetzt.</p><table><thead><tr><th>1. Infinitiv-Gruppen ohne „zu“</th><th>2. Infinitiv mit „statt zu“</th><th>3. Infinitiv mit „um zu …“</th></tr></thead><tbody><tr><td><strong>Regeln:</strong> Nach Modalverben und bestimmten Verben steht der Infinitiv ohne „zu“.</td><td><strong>Regeln:</strong> „Statt zu“ bedeutet „anstatt zu“. Es wird benutzt, um eine Alternative auszudrücken.</td><td><strong>Regeln:</strong> „Um zu“ drückt den Zweck oder das Ziel einer Handlung aus.</td></tr><tr><td><strong>Struktur:</strong> Subjekt + Modalverb/Verb + Infinitiv (ohne zu)</td><td><strong>Struktur:</strong> Subjekt + Verb + statt zu + Infinitiv</td><td><strong>Struktur:</strong> Subjekt + Verb + um zu + Infinitiv</td></tr><tr><td>Ich kann Deutsch lernen.<br>Wir wollen nach Berlin fahren.<br>Er muss früh aufstehen.<br>Sie lässt die Kinder spielen.<br><em>Wichtige Verben:</em> können, wollen, müssen, sollen, dürfen, lassen, sehen, hören, fühlen, helfen, machen …</td><td>Ich lerne Deutsch statt zu schlafen.<br>Wir gehen ins Kino statt zu Hause zu bleiben.<br>Er arbeitet hart statt zu faulenzen.<br><em>„Statt zu“ = anstatt zu. Es zeigt eine bessere Alternative.</em></td><td>Ich lerne Deutsch, um besser zu kommunizieren.<br>Wir sparen Geld, um eine Reise zu machen.<br>Sie geht zum Arzt, um gesund zu bleiben.<br><em>„Um zu“ = mit dem Ziel, um den Zweck etwas zu erreichen.</em></td></tr></tbody></table><p><strong>ohne … zu</strong> (Buch S. 49): Ich übersetze den Text, ohne Wörterbuch zu benutzen.</p>"
+    }
+   ],
+   "exercises": [
+    {
+     "title": "um, ohne oder statt … zu?",
+     "source": "vizu",
+     "questions": [
+      {
+       "type": "multiple_choice",
+       "question": "1. Er geht aus dem Haus, ___ zu frühstücken. (Er frühstückt nicht.)",
+       "options": [
+        "statt",
+        "ohne",
+        "um"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "2. ___ zu kochen, bestellt sie eine Pizza.",
+       "options": [
+        "Um",
+        "Statt",
+        "Ohne"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "3. Ich fahre zum Markt, ___ frisches Gemüse zu kaufen.",
+       "options": [
+        "um",
+        "ohne",
+        "statt"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "4. Sie isst Schokolade, ___ an die Kalorien zu denken.",
+       "options": [
+        "ohne",
+        "um",
+        "statt"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "5. ___ mit dem Auto zu fahren, nimmt er das Fahrrad.",
+       "options": [
+        "Um",
+        "Ohne",
+        "Statt"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "6. Man braucht Zeit, ___ gesund zu kochen.",
+       "options": [
+        "statt",
+        "um",
+        "ohne"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      }
+     ],
+     "instruction": "um … zu = Ziel · ohne … zu = etwas passiert nicht · statt … zu = eine Alternative."
+    },
+    {
+     "title": "Infinitiv mit zu",
+     "source": "vizu",
+     "questions": [
+      {
+       "type": "gap_fill",
+       "question": "1. Ergänzen Sie.",
+       "text": "Ich versuche, weniger Zucker [[1]] (essen).",
+       "gaps": {
+        "1": [
+         "zu essen"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "zu essen"
+      },
+      {
+       "type": "gap_fill",
+       "question": "2. Ergänzen Sie.",
+       "text": "Er hat vergessen, Brot [[1]] (einkaufen).",
+       "gaps": {
+        "1": [
+         "einzukaufen"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "einzukaufen"
+      },
+      {
+       "type": "gap_fill",
+       "question": "3. Ergänzen Sie.",
+       "text": "Wir haben beschlossen, öfter selbst [[1]] (kochen).",
+       "gaps": {
+        "1": [
+         "zu kochen"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "zu kochen"
+      },
+      {
+       "type": "gap_fill",
+       "question": "4. Ergänzen Sie.",
+       "text": "Es ist wichtig, früh [[1]] (aufstehen).",
+       "gaps": {
+        "1": [
+         "aufzustehen"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "aufzustehen"
+      },
+      {
+       "type": "gap_fill",
+       "question": "5. Ergänzen Sie.",
+       "text": "Sie hat keine Lust, heute [[1]] (abwaschen).",
+       "gaps": {
+        "1": [
+         "abzuwaschen"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "abzuwaschen"
+      },
+      {
+       "type": "gap_fill",
+       "question": "6. Ergänzen Sie.",
+       "text": "Hast du Zeit, mir [[1]] (helfen)?",
+       "gaps": {
+        "1": [
+         "zu helfen"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "zu helfen"
+      }
+     ],
+     "instruction": "Bei trennbaren Verben steht „zu“ in der Mitte: einzukaufen."
     }
    ]
   },
@@ -80,7 +252,8 @@
    "prompt": "Setze die Verben in der richtigen Form mit „zu“ in die Lücken ein. (Wörter im Buch: lernen | reisen | machen | lesen | helfen | anrufen | sparen | essen)\n\n1. Ich habe vor, nächstes Jahr nach Italien …\n2. Er versucht jeden Tag Sport …\n3. Wir planen, im Sommer nach Spanien …\n4. Es ist wichtig, Deutsch gut …\n5. Ich habe vergessen, dich gestern …\n6. Meine Schwester hat versprochen, mir bei den Hausaufgaben …\n7. Ich spare Geld, um ein neues Handy …\n8. Sie beginnt, ein interessantes Buch …",
    "min_words": 32,
    "max_words": 200,
-   "time_limit": 15
+   "time_limit": 15,
+   "competency": "GRAMMATIK"
   },
   {
    "content_id": "vizu-b1-l03-schreiben-04",
@@ -98,7 +271,8 @@
    "prompt": "„Um zu“ drückt den Zweck oder das Ziel einer Handlung aus. Setze die Verben in der richtigen Form mit „um zu“ in die Lücken ein. (besser verstehen | pünktlich sein | gesund bleiben | Geld sparen | Fehler vermeiden | erfolgreich sein | Deutsch verbessern | abnehmen)\n\n1. Ich lerne jeden Tag Vokabeln, …\n2. Ich gehe früh ins Bett, …\n3. Er macht Sport, …\n4. Wir fahren mit dem Bus, …\n5. Sie liest die Anweisungen sorgfältig, …\n6. Ich übe regelmäßig Grammatik, …\n7. Mein Bruder arbeitet nebenbei, …\n8. Ich esse weniger Süßigkeiten, …",
    "min_words": 32,
    "max_words": 200,
-   "time_limit": 15
+   "time_limit": 15,
+   "competency": "GRAMMATIK"
   },
   {
    "content_id": "vizu-b1-l03-schreiben-05",
@@ -116,7 +290,8 @@
    "prompt": "„Statt zu“ bedeutet „anstatt zu“. Setze die Verben in der richtigen Form mit „statt zu“ in die Lücken ein. Beispiel: Ich bleibe zu Hause, statt auszugehen. (fernsehen | ausgehen | Süßigkeiten essen | zu Hause bleiben | spät schlafen | Fleisch essen | Kaffee trinken | mit dem Auto fahren)\n\n1. Ich lerne heute Abend Deutsch, …\n2. Er geht ins Fitnessstudio, …\n3. Wir nehmen den Zug, …\n4. Sie isst Salat, …\n5. Kinder sollten Obst essen, …\n6. Ich stehe früh auf, …\n7. Er trinkt Tee, …\n8. Wir treffen uns im Café, …",
    "min_words": 32,
    "max_words": 200,
-   "time_limit": 15
+   "time_limit": 15,
+   "competency": "GRAMMATIK"
   },
   {
    "content_id": "vizu-b1-l03-schreiben-06",
@@ -134,7 +309,8 @@
    "prompt": "Setze die Verben in der richtigen Form in die Lücken ein. Beispiel: Ich übersetze den Text, ohne Wörterbuch zu benutzen. (übersetzen | verstehen | machen | schreiben | hören | entscheiden | verlassen | benutzen)\n\n1. Ich ___ den Text, ohne Wörterbuch zu benutzen. …\n2. Er versteht die Regeln gut, ohne den Lehrer …\n3. Wir machen Sport, ohne ins Fitnessstudio …\n4. Sie schreibt E-Mails, ohne lange …\n5. Ich höre Musik, ohne andere …\n6. Du entscheidest dich schnell, ohne lange …\n7. Wir verlassen das Haus, ohne etwas zu …\n8. Er benutzt das Handy, ohne auf die Uhr …",
    "min_words": 32,
    "max_words": 200,
-   "time_limit": 15
+   "time_limit": 15,
+   "competency": "GRAMMATIK"
   },
   {
    "content_id": "vizu-b1-l03-lesen-01",
@@ -741,11 +917,11 @@
        "type": "multiple_choice",
        "question": "„nach Überlegung eine Entscheidung treffen“ — welcher Ausdruck passt?",
        "options": [
+        "einen Einfluss haben auf",
         "Prioritäten setzen",
-        "zu dem Schluss kommen",
-        "einen Einfluss haben auf"
+        "zu dem Schluss kommen"
        ],
-       "correct_answer": "B",
+       "correct_answer": "C",
        "points": 1,
        "passage": 1
       },
@@ -753,8 +929,8 @@
        "type": "multiple_choice",
        "question": "„etwas bewirken oder verändern“ — welcher Ausdruck passt?",
        "options": [
-        "eine Lösung finden",
         "eine Herausforderung meistern",
+        "eine Lösung finden",
         "einen Einfluss haben auf"
        ],
        "correct_answer": "C",
@@ -765,11 +941,11 @@
        "type": "multiple_choice",
        "question": "„zusammenhängen, sich gegenseitig beeinflussen“ — welcher Ausdruck passt?",
        "options": [
-        "etwas voneinander abhängen",
         "eine Lösung finden",
-        "Prioritäten setzen"
+        "Prioritäten setzen",
+        "etwas voneinander abhängen"
        ],
-       "correct_answer": "A",
+       "correct_answer": "C",
        "points": 1,
        "passage": 1
       },
@@ -789,6 +965,184 @@
        "type": "multiple_choice",
        "question": "„wichtige Dinge zuerst behandeln“ — welcher Ausdruck passt?",
        "options": [
+        "etwas im Voraus planen",
+        "sich bemühen um",
+        "Prioritäten setzen"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„für etwas die Pflicht akzeptieren“ — welcher Ausdruck passt?",
+       "options": [
+        "etwas voneinander abhängen",
+        "Verantwortung übernehmen",
+        "Prioritäten setzen"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„vorher vorbereiten und organisieren“ — welcher Ausdruck passt?",
+       "options": [
+        "etwas im Voraus planen",
+        "zu dem Schluss kommen",
+        "einen Einfluss haben auf"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„sich anstrengen, um etwas zu erreichen“ — welcher Ausdruck passt?",
+       "options": [
+        "eine Herausforderung meistern",
+        "sich bemühen um",
+        "etwas voneinander abhängen"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      }
+     ],
+     "instruction": "Welcher Ausdruck passt zur Erklärung? (Erklärungen aus dem Buch)"
+    },
+    {
+     "title": "Nemischa → o'zbekcha (1)",
+     "source": "vizu",
+     "questions": [
+      {
+       "type": "matching",
+       "question": "Was passt zusammen? (Wichtige Redewendungen für Modul 3 1)",
+       "items": [
+        "etwas in Betracht ziehen",
+        "zu dem Schluss kommen",
+        "einen Einfluss haben auf",
+        "etwas voneinander abhängen",
+        "eine Lösung finden",
+        "Prioritäten setzen"
+       ],
+       "targets": [
+        "biror narsani ko'rib chiqmoq",
+        "xulosaga kelmoq",
+        "...ga ta'sir qilmoq",
+        "bir-biriga bog'liq bo'lmoq",
+        "yechim topmoq",
+        "ustuvorliklarni belgilamoq",
+        "mas'uliyatni o'z zimmasiga olmoq"
+       ],
+       "pairs": {
+        "1": "A",
+        "2": "B",
+        "3": "C",
+        "4": "D",
+        "5": "E",
+        "6": "F"
+       },
+       "points": 6,
+       "passage": 1
+      },
+      {
+       "type": "matching",
+       "question": "Was passt zusammen? (Wichtige Redewendungen für Modul 3 2)",
+       "items": [
+        "Verantwortung übernehmen",
+        "etwas im Voraus planen",
+        "sich bemühen um",
+        "eine Herausforderung meistern"
+       ],
+       "targets": [
+        "mas'uliyatni o'z zimmasiga olmoq",
+        "biror ishni oldindan rejalashtirmoq",
+        "...ga intilmoq",
+        "qiyin vazifani uddalamoq",
+        "biror narsani ko'rib chiqmoq"
+       ],
+       "pairs": {
+        "1": "A",
+        "2": "B",
+        "3": "C",
+        "4": "D"
+       },
+       "points": 4,
+       "passage": 1
+      }
+     ],
+     "instruction": "Har bir nemischa so'z yoki iboraga mos o'zbekcha tarjimani tanlang."
+    },
+    {
+     "title": "O'zbekcha → nemischa",
+     "source": "vizu",
+     "questions": [
+      {
+       "type": "multiple_choice",
+       "question": "„biror narsani ko'rib chiqmoq“ — nemischa qanday?",
+       "options": [
+        "etwas voneinander abhängen",
+        "Verantwortung übernehmen",
+        "etwas in Betracht ziehen"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„xulosaga kelmoq“ — nemischa qanday?",
+       "options": [
+        "Prioritäten setzen",
+        "zu dem Schluss kommen",
+        "einen Einfluss haben auf"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„...ga ta'sir qilmoq“ — nemischa qanday?",
+       "options": [
+        "eine Lösung finden",
+        "eine Herausforderung meistern",
+        "einen Einfluss haben auf"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„bir-biriga bog'liq bo'lmoq“ — nemischa qanday?",
+       "options": [
+        "etwas voneinander abhängen",
+        "eine Lösung finden",
+        "Prioritäten setzen"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„yechim topmoq“ — nemischa qanday?",
+       "options": [
+        "eine Lösung finden",
+        "Verantwortung übernehmen",
+        "etwas in Betracht ziehen"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„ustuvorliklarni belgilamoq“ — nemischa qanday?",
+       "options": [
         "Prioritäten setzen",
         "sich bemühen um",
         "etwas im Voraus planen"
@@ -799,7 +1153,7 @@
       },
       {
        "type": "multiple_choice",
-       "question": "„für etwas die Pflicht akzeptieren“ — welcher Ausdruck passt?",
+       "question": "„mas'uliyatni o'z zimmasiga olmoq“ — nemischa qanday?",
        "options": [
         "etwas voneinander abhängen",
         "Prioritäten setzen",
@@ -811,7 +1165,7 @@
       },
       {
        "type": "multiple_choice",
-       "question": "„vorher vorbereiten und organisieren“ — welcher Ausdruck passt?",
+       "question": "„biror ishni oldindan rejalashtirmoq“ — nemischa qanday?",
        "options": [
         "zu dem Schluss kommen",
         "einen Einfluss haben auf",
@@ -823,7 +1177,7 @@
       },
       {
        "type": "multiple_choice",
-       "question": "„sich anstrengen, um etwas zu erreichen“ — welcher Ausdruck passt?",
+       "question": "„...ga intilmoq“ — nemischa qanday?",
        "options": [
         "sich bemühen um",
         "eine Herausforderung meistern",
@@ -832,9 +1186,21 @@
        "correct_answer": "A",
        "points": 1,
        "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„qiyin vazifani uddalamoq“ — nemischa qanday?",
+       "options": [
+        "etwas im Voraus planen",
+        "eine Herausforderung meistern",
+        "etwas in Betracht ziehen"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
       }
      ],
-     "instruction": "Welcher Ausdruck passt zur Erklärung? (Erklärungen aus dem Buch)"
+     "instruction": "O'zbekcha tarjimaga mos nemischa so'z yoki iborani tanlang."
     }
    ],
    "auto_practice": false
@@ -857,10 +1223,10 @@
        "question": "Ich hoffe, Deutsch ___ lernen.",
        "options": [
         "zu",
-        "um",
-        "—"
+        "—",
+        "um"
        ],
-       "correct_answer": 1,
+       "correct_answer": "A",
        "points": 1,
        "passage": 1,
        "explanation": "hoffen + zu + Infinitiv."
@@ -870,10 +1236,10 @@
        "question": "Ich kann Deutsch ___.",
        "options": [
         "lernen",
-        "zu lernen",
-        "um zu lernen"
+        "um zu lernen",
+        "zu lernen"
        ],
-       "correct_answer": 1,
+       "correct_answer": "A",
        "points": 1,
        "passage": 1,
        "explanation": "Nach Modalverben: Infinitiv ohne zu."
@@ -882,11 +1248,11 @@
        "type": "multiple_choice",
        "question": "Wir wollen nach Berlin ___.",
        "options": [
+        "gefahren",
         "fahren",
-        "zu fahren",
-        "gefahren"
+        "zu fahren"
        ],
-       "correct_answer": 1,
+       "correct_answer": "B",
        "points": 1,
        "passage": 1,
        "explanation": "wollen + Infinitiv ohne zu."
@@ -896,10 +1262,10 @@
        "question": "Ich habe vergessen, dich ___.",
        "options": [
         "anzurufen",
-        "zu anrufen",
-        "anrufen"
+        "anrufen",
+        "zu anrufen"
        ],
-       "correct_answer": 1,
+       "correct_answer": "A",
        "points": 1,
        "passage": 1,
        "explanation": "Trennbares Verb: an-zu-rufen."
@@ -908,11 +1274,11 @@
        "type": "multiple_choice",
        "question": "Wir gehen ins Kino, ___ zu Hause zu bleiben.",
        "options": [
-        "statt",
         "um",
+        "statt",
         "ohne"
        ],
-       "correct_answer": 1,
+       "correct_answer": "B",
        "points": 1,
        "passage": 1,
        "explanation": "statt zu = Alternative."
@@ -921,11 +1287,11 @@
        "type": "multiple_choice",
        "question": "Sie geht zum Arzt, ___ gesund zu bleiben.",
        "options": [
-        "um",
+        "ohne",
         "statt",
-        "ohne"
+        "um"
        ],
-       "correct_answer": 1,
+       "correct_answer": "C",
        "points": 1,
        "passage": 1,
        "explanation": "um zu = Ziel."
@@ -934,11 +1300,11 @@
        "type": "multiple_choice",
        "question": "Ich übersetze den Text, ___ Wörterbuch zu benutzen.",
        "options": [
-        "ohne",
         "um",
+        "ohne",
         "statt"
        ],
-       "correct_answer": 1,
+       "correct_answer": "B",
        "points": 1,
        "passage": 1,
        "explanation": "ohne … zu."
@@ -951,7 +1317,7 @@
         "gemacht",
         "macht"
        ],
-       "correct_answer": 1,
+       "correct_answer": "A",
        "points": 1,
        "passage": 1
       }
@@ -974,11 +1340,11 @@
      "type": "multiple_choice",
      "question": "Wo steht „zu“ beim Infinitiv mit zu?",
      "options": [
-      "Immer direkt vor dem Infinitiv",
       "Am Satzanfang",
+      "Immer direkt vor dem Infinitiv",
       "Nach dem Infinitiv"
      ],
-     "correct_answer": "A",
+     "correct_answer": "B",
      "points": 1,
      "passage": 1,
      "explanation": "Buch S. 44."
@@ -1001,10 +1367,10 @@
      "question": "Wir planen, im Sommer nach Deutschland ___ reisen.",
      "options": [
       "zu",
-      "um",
-      "statt"
+      "statt",
+      "um"
      ],
-     "correct_answer": 1,
+     "correct_answer": "A",
      "points": 1,
      "passage": 1
     },
@@ -1016,7 +1382,7 @@
       "aufzustehen",
       "zu aufstehen"
      ],
-     "correct_answer": 1,
+     "correct_answer": "A",
      "points": 1,
      "passage": 1,
      "explanation": "müssen + Infinitiv ohne zu."
@@ -1025,11 +1391,11 @@
      "type": "multiple_choice",
      "question": "Ich lerne Deutsch, ___ besser zu kommunizieren.",
      "options": [
-      "um",
       "statt",
+      "um",
       "ohne"
      ],
-     "correct_answer": 1,
+     "correct_answer": "B",
      "points": 1,
      "passage": 1
     },
@@ -1037,11 +1403,11 @@
      "type": "multiple_choice",
      "question": "Er arbeitet hart statt zu ___.",
      "options": [
-      "faulenzen",
       "gefaulenzt",
+      "faulenzen",
       "faulenzt"
      ],
-     "correct_answer": 1,
+     "correct_answer": "B",
      "points": 1,
      "passage": 1
     },
@@ -1049,11 +1415,11 @@
      "type": "multiple_choice",
      "question": "Jeder sollte Verantwortung für seine Entscheidungen ___.",
      "options": [
-      "übernehmen",
+      "finden",
       "setzen",
-      "finden"
+      "übernehmen"
      ],
-     "correct_answer": 1,
+     "correct_answer": "C",
      "points": 1,
      "passage": 1
     },
@@ -1061,11 +1427,11 @@
      "type": "multiple_choice",
      "question": "Ich setze meine ___ auf Gesundheit und gute Bildung.",
      "options": [
+      "Einflüsse",
       "Prioritäten",
-      "Lösungen",
-      "Einflüsse"
+      "Lösungen"
      ],
-     "correct_answer": 1,
+     "correct_answer": "B",
      "points": 1,
      "passage": 1
     },
@@ -1073,11 +1439,11 @@
      "type": "multiple_choice",
      "question": "Ich bemühe mich ___ bessere Noten in der Universität.",
      "options": [
-      "um",
       "für",
-      "auf"
+      "auf",
+      "um"
      ],
-     "correct_answer": 1,
+     "correct_answer": "C",
      "points": 1,
      "passage": 1
     },
@@ -1086,8 +1452,8 @@
      "question": "Wann soll man laut Einladung zur Party kommen?",
      "options": [
       "Am Samstag um 20 Uhr",
-      "Am Sonntag um 18 Uhr",
-      "Am Freitag um 20 Uhr"
+      "Am Freitag um 20 Uhr",
+      "Am Sonntag um 18 Uhr"
      ],
      "correct_answer": "A",
      "points": 1,

@@ -3,17 +3,24 @@
 import { Fragment } from "react";
 
 import type { AnswerValue, PublicQuestion, QuestionResult } from "@/features/lessons/services/lesson-skills-service";
+import { usedTiles } from "@/features/lessons/utils/word-order";
 import { useTranslation } from "@/lib/i18n/use-translation";
 import { cn } from "@/lib/utils";
 
-export const CONFIG_TYPES = new Set(["MATCHING", "GAP_FILL", "SHORT_ANSWER"]);
+import { MultiSelectQuestion, WordOrderQuestion } from "./choice-order-questions";
+
+export const CONFIG_TYPES = new Set(["MATCHING", "GAP_FILL", "SHORT_ANSWER", "MULTI_SELECT", "WORD_ORDER"]);
 const GAP_PATTERN = /\[\[([A-Za-z0-9_-]{1,20})\]\]/g;
 
 /** Fully answered = every Zuordnung item / every Lücke filled; partial
  * answers are still submitted and earn partial credit. */
 export function isAnswered(q: PublicQuestion, value: AnswerValue | undefined): boolean {
   if (value === undefined || value === null) return false;
-  if (typeof value === "string") return value.trim().length > 0;
+  if (typeof value === "string") {
+    // a sentence counts when every word is placed
+    if (q.question_type === "WORD_ORDER") return usedTiles(value, q.config?.tokens ?? []).length === (q.config?.tokens ?? []).length;
+    return value.trim().length > 0;
+  }
   if (q.question_type === "MATCHING") return (q.config?.items ?? []).every((i) => (value[i.id] ?? "").trim());
   if (q.question_type === "GAP_FILL") return (q.config?.gaps ?? []).every((g) => (value[g.id] ?? "").trim());
   return Object.values(value).some((v) => v.trim());
@@ -35,9 +42,15 @@ function verdictRing(ok: boolean | undefined) {
   return ok ? "bg-success/10 ring-success/50 text-success font-semibold" : "bg-danger/10 ring-danger/40 text-danger";
 }
 
-/** Zuordnung, Lückentext and Kurzantwort. The key is never on the client
+/** Zuordnung, Lückentext, Kurzantwort (Mehrfachauswahl / Satzbildung: choice-order-questions.tsx). The key is never on the client
  * before submission; after it, `result` carries per item / gap verdicts. */
-export default function ConfigQuestion({ question, value, result, disabled, onChange }: Props) {
+export default function ConfigQuestion(props: Props) {
+  if (props.question.question_type === "MULTI_SELECT") return <MultiSelectQuestion {...props} />;
+  if (props.question.question_type === "WORD_ORDER") return <WordOrderQuestion {...props} />;
+  return <TextQuestion {...props} />;
+}
+
+function TextQuestion({ question, value, result, disabled, onChange }: Props) {
   const { t } = useTranslation();
   const config = question.config ?? {};
   const obj = value && typeof value === "object" ? value : {};

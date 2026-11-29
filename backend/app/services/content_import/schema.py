@@ -30,13 +30,13 @@ class _Strict(BaseModel):
 class Question(_Strict):
     """One auto-graded question (Lesen / Hören)."""
 
-    type: Literal["multiple_choice", "true_false", "matching", "gap_fill", "short_answer"]
+    type: Literal["multiple_choice", "true_false", "matching", "gap_fill", "short_answer", "multiple_select", "word_order"]
     question: str = Field(min_length=1, max_length=2000, description="Question / instruction text")
     passage: int = Field(default=1, ge=1, le=10, description="Lesen: 1-based number of the passage the question belongs to")
     points: int = Field(default=1, ge=1, le=100)
     explanation: str | None = Field(default=None, max_length=2000, description="Shown after submission")
     # multiple_choice / true_false
-    options: list[str] | None = Field(default=None, max_length=6, description="multiple_choice: 2-6 options; true_false: optional, default ['Richtig','Falsch']")
+    options: list[str] | None = Field(default=None, max_length=10, description="multiple_choice: 2-6 options; multiple_select: 3-10; true_false: optional, default ['Richtig','Falsch']")
     correct_answer: str | int | bool | None = Field(
         default=None, description="multiple_choice: letter 'A'-'F', 1-based number or the exact option text; true_false: 'richtig'/'falsch' (or true/false)"
     )
@@ -50,8 +50,12 @@ class Question(_Strict):
         default=None, description="gap_fill: {'1': ['heiße']} accepted answers, or {'1': {'accepted': [...], 'options': [...]}} for a choice gap"
     )
     case_sensitive: bool = False
+    # multiple_select
+    correct_answers: list[str] | None = Field(default=None, max_length=9, description="multiple_select: letters of ALL correct options, e.g. ['A','C']")
+    # word_order (Satzbildung)
+    tokens: list[str] | None = Field(default=None, max_length=20, description="word_order: optional word groups; default = the words of accepted[0]")
     # short_answer
-    accepted: list[str] | None = Field(default=None, max_length=20, description="short_answer: all accepted answers (only for answers a key can decide)")
+    accepted: list[str] | None = Field(default=None, max_length=20, description="short_answer / word_order: all accepted answers (only for answers a key can decide)")
     max_length: int | None = Field(default=None, ge=1, le=300)
 
 

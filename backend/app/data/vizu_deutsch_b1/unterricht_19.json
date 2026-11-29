@@ -1,0 +1,1408 @@
+{
+ "schema_version": "1.2",
+ "language": "de",
+ "source": "vizu-deutsch-b1-book",
+ "items": [
+  {
+   "content_id": "vizu-b1-l19-kompetenz-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 19,
+   "skill": "kompetenz",
+   "title": "Einführung: B1 19. Unterricht",
+   "source": "vizu",
+   "competency": "EINFUEHRUNG",
+   "html": "<h3>B1 19. Unterricht — Feste und Traditionen</h3><p><strong>Mavzu:</strong> Feste und Traditionen · <strong>Grammatik:</strong> Konjunktiv I (indirekte Rede)</p><h4>Dars maqsadlari</h4><ul><li>Konjunktiv I yasalishi: er komme, sie sei;</li><li>boshqaning gapini yetkazish va olmoshlarning o'zgarishi;</li><li>bayram va urf-odat so'zlari.</li></ul><h4>Dars oxirida siz quyidagilarni bajara olasiz</h4><ul><li>o'z bayramingiz haqida gapirasiz;</li><li>bayramlar haqidagi matnlarni tushunasiz;</li><li>radio xabarini tinglaysiz;</li><li>taklifnoma va fikr yozasiz, bayram rejalashtirasiz.</li></ul><h4>Darsning tuzilishi</h4><p>Einführung → Wortschatz → Grammatik → Lesen → Hören → Sprechen → Schreiben → Übungen → Abschlusstest → Zusammenfassung</p><p>Dars materiallari VIZU Academy tomonidan kurs mundarijasi asosida tayyorlangan.</p>"
+  },
+  {
+   "content_id": "vizu-b1-l19-frage-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 19,
+   "skill": "frage",
+   "title": "Frage des Themas: Welches Fest ist für Sie besonders wichtig?",
+   "source": "vizu",
+   "prompt": "Welches Fest ist für Sie besonders wichtig?",
+   "questions": [
+    "Für mich ist … besonders wichtig, weil …",
+    "An diesem Tag …",
+    "Meine Großeltern sagen, das Fest sei …",
+    "Zur Tradition gehört …"
+   ],
+   "min_duration": 45,
+   "max_duration": 180
+  },
+  {
+   "content_id": "vizu-b1-l19-grammatik-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 19,
+   "skill": "grammatik",
+   "title": "Grammatik: Konjunktiv I (indirekte Rede)",
+   "source": "vizu",
+   "metadata": {
+    "note": "Von VIZU nach dem Inhaltsverzeichnis erstellt (keine Buchseiten) — vor dem Veröffentlichen prüfen."
+   },
+   "rules": [
+    {
+     "title": "Konjunktiv I (indirekte Rede)",
+     "html": "<h3>Konjunktiv I — indirekte Rede</h3><p>Mit dem Konjunktiv I gibt man wieder, was eine andere Person gesagt hat, vor allem in Nachrichten, Zeitungen und Berichten.</p><p><strong>Bildung:</strong> Verbstamm + Endung (-e, -est, -e, -en, -et, -en). Am häufigsten ist die 3. Person Singular: er komm<strong>e</strong>.</p><table><thead><tr><th>Infinitiv</th><th>er / sie / es</th><th>sie (Plural)</th></tr></thead><tbody><tr><td>sein</td><td>sei</td><td>seien</td></tr><tr><td>haben</td><td>habe</td><td>(hätten)</td></tr><tr><td>werden</td><td>werde</td><td>(würden)</td></tr><tr><td>kommen</td><td>komme</td><td>(kämen / würden kommen)</td></tr><tr><td>können</td><td>könne</td><td>(könnten)</td></tr><tr><td>müssen</td><td>müsse</td><td>(müssten)</td></tr><tr><td>wissen</td><td>wisse</td><td>(wüssten)</td></tr></tbody></table><p>Ist der Konjunktiv I nicht vom Präsens zu unterscheiden (z. B. sie haben), nimmt man den Konjunktiv II (sie hätten).</p><h4>Beispiele</h4><ul><li>Er sagt: „Ich komme zum Fest.“ → Er sagt, er <strong>komme</strong> zum Fest.</li><li>Sie sagt: „Das Fest ist schön.“ → Sie sagt, das Fest <strong>sei</strong> schön.</li><li>Vergangenheit: Er sagte, er <strong>sei</strong> dort <strong>gewesen</strong> / er <strong>habe</strong> viel <strong>getanzt</strong>.</li></ul><p>In der indirekten Rede ändern sich auch die Pronomen: ich → er / sie, mein → sein / ihr.</p>"
+    }
+   ],
+   "exercises": [
+    {
+     "title": "Konjunktiv I bilden",
+     "source": "vizu",
+     "questions": [
+      {
+       "type": "gap_fill",
+       "question": "1. Setzen Sie „sein“ im Konjunktiv I ein.",
+       "text": "Der Bürgermeister sagt, das Fest [[1]] ein großer Erfolg.",
+       "gaps": {
+        "1": [
+         "sei"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "sei"
+      },
+      {
+       "type": "gap_fill",
+       "question": "2. Setzen Sie „feiern“ im Konjunktiv I ein.",
+       "text": "Anna erzählt, sie [[1]] jedes Jahr Nouruz.",
+       "gaps": {
+        "1": [
+         "feiere"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "feiere"
+      },
+      {
+       "type": "gap_fill",
+       "question": "3. Setzen Sie „haben“ im Konjunktiv I ein.",
+       "text": "Er behauptet, er [[1]] keine Zeit.",
+       "gaps": {
+        "1": [
+         "habe"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "habe"
+      },
+      {
+       "type": "gap_fill",
+       "question": "4. Setzen Sie „beginnen“ im Konjunktiv I ein.",
+       "text": "Die Zeitung schreibt, der Umzug [[1]] um zehn Uhr.",
+       "gaps": {
+        "1": [
+         "beginne"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "beginne"
+      },
+      {
+       "type": "gap_fill",
+       "question": "5. Setzen Sie „müssen“ im Konjunktiv I ein.",
+       "text": "Sie meint, man [[1]] früh kommen.",
+       "gaps": {
+        "1": [
+         "müsse"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "müsse"
+      },
+      {
+       "type": "gap_fill",
+       "question": "6. Setzen Sie „rühren“ im Konjunktiv I ein.",
+       "text": "Der Koch erklärt, er [[1]] den Sumalak die ganze Nacht.",
+       "gaps": {
+        "1": [
+         "rühre"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "rühre"
+      },
+      {
+       "type": "gap_fill",
+       "question": "7. Setzen Sie „können“ im Konjunktiv I ein.",
+       "text": "Der Veranstalter sagt, Kinder [[1]] kostenlos teilnehmen. (Plural)",
+       "gaps": {
+        "1": [
+         "könnten"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "könnten"
+      },
+      {
+       "type": "gap_fill",
+       "question": "8. Setzen Sie „sein“ im Konjunktiv I ein.",
+       "text": "Man berichtet, viele Gäste [[1]] zufrieden. (Plural)",
+       "gaps": {
+        "1": [
+         "seien"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "seien"
+      }
+     ],
+     "instruction": "3. Person Singular: Stamm + -e; sein → sei / seien."
+    },
+    {
+     "title": "Direkte → indirekte Rede",
+     "source": "vizu",
+     "questions": [
+      {
+       "type": "multiple_choice",
+       "question": "Er sagt: „Ich bringe Kuchen mit.“",
+       "options": [
+        "Er sagt, er brachte Kuchen mit.",
+        "Er sagt, er bringe Kuchen mit.",
+        "Er sagt, ich bringe Kuchen mit."
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Sie sagt: „Mein Bruder ist krank.“",
+       "options": [
+        "Sie sagt, ihr Bruder sei krank.",
+        "Sie sagt, mein Bruder ist krank.",
+        "Sie sagt, sein Bruder wäre krank."
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Der Lehrer sagte: „Ich habe das Fest besucht.“",
+       "options": [
+        "Der Lehrer sagte, er habe das Fest besucht.",
+        "Der Lehrer sagte, er werde das Fest besucht.",
+        "Der Lehrer sagte, er hatte das Fest besuchen."
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Die Kinder sagen: „Wir haben Hunger.“",
+       "options": [
+        "Die Kinder sagen, sie hätten Hunger.",
+        "Die Kinder sagen, sie habe Hunger.",
+        "Die Kinder sagen, wir hätten Hunger."
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1,
+       "explanation": "Plural: haben = Präsens → Konjunktiv II."
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Er sagte: „Ich war in München.“",
+       "options": [
+        "Er sagte, er sei in München gewesen.",
+        "Er sagte, er habe in München gewesen.",
+        "Er sagte, er sei in München."
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      }
+     ],
+     "instruction": "Wählen Sie die richtige indirekte Rede."
+    },
+    {
+     "title": "Sätze bauen",
+     "source": "vizu",
+     "questions": [
+      {
+       "type": "word_order",
+       "question": "Bilden Sie den Satz.",
+       "accepted": [
+        "Er sagt, das Fest sei sehr schön"
+       ],
+       "points": 1
+      },
+      {
+       "type": "word_order",
+       "question": "Bilden Sie den Satz.",
+       "accepted": [
+        "Sie erzählt, sie habe die ganze Nacht getanzt",
+        "Sie erzählt, die ganze Nacht habe sie getanzt"
+       ],
+       "points": 1
+      },
+      {
+       "type": "word_order",
+       "question": "Bilden Sie den Satz.",
+       "accepted": [
+        "Die Zeitung berichtet, der Markt öffne am Montag"
+       ],
+       "points": 1,
+       "tokens": [
+        "Die Zeitung",
+        "berichtet,",
+        "der Markt",
+        "öffne",
+        "am Montag"
+       ]
+      }
+     ],
+     "instruction": "Bringen Sie die Wörter in die richtige Reihenfolge."
+    }
+   ]
+  },
+  {
+   "content_id": "vizu-b1-l19-lesen-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 19,
+   "skill": "lesen",
+   "title": "Lesen Teil 1: Nouruz",
+   "source": "vizu",
+   "metadata": {
+    "key_source": "vizu",
+    "publish_hold": "Lösung von VIZU aus dem Text abgeleitet (kein offizieller Schlüssel) — in Lösung prüfen und bestätigen",
+    "note": "Von VIZU nach dem Inhaltsverzeichnis erstellt (keine Buchseiten) — vor dem Veröffentlichen prüfen."
+   },
+   "instruction": "Lesen Sie den Text. Richtig oder falsch?",
+   "passages": [
+    {
+     "title": "Nouruz — das Frühlingsfest",
+     "text": "Nouruz — das Frühlingsfest\nAm 21. März feiern Millionen Menschen Nouruz, den Beginn des neuen Jahres und des Frühlings. In Usbekistan putzt man vor dem Fest das Haus, besucht Verwandte und deckt den Tisch mit besonderen Speisen. Die bekannteste ist Sumalak, eine süße Paste aus Weizenkeimen. Frauen aus der Nachbarschaft kochen ihn gemeinsam in einem großen Kessel und rühren die ganze Nacht, wobei sie singen und Geschichten erzählen.\nAm Festtag finden auf den Plätzen Konzerte und Spiele statt. Ein Sprecher der Stadt erklärte, in diesem Jahr erwarte man besonders viele Besucher; der Eintritt sei frei. Auch Gäste aus dem Ausland seien herzlich willkommen."
+    }
+   ],
+   "questions": [
+    {
+     "type": "true_false",
+     "question": "1. Nouruz feiert man am Anfang des Frühlings.",
+     "points": 1,
+     "passage": 1,
+     "correct_answer": "richtig"
+    },
+    {
+     "type": "true_false",
+     "question": "2. Vor dem Fest wird das Haus geputzt.",
+     "points": 1,
+     "passage": 1,
+     "correct_answer": "richtig"
+    },
+    {
+     "type": "true_false",
+     "question": "3. Sumalak ist eine salzige Suppe.",
+     "points": 1,
+     "passage": 1,
+     "correct_answer": "falsch"
+    },
+    {
+     "type": "true_false",
+     "question": "4. Die Frauen kochen Sumalak allein zu Hause.",
+     "points": 1,
+     "passage": 1,
+     "correct_answer": "falsch"
+    },
+    {
+     "type": "true_false",
+     "question": "5. Laut dem Sprecher ist der Eintritt frei.",
+     "points": 1,
+     "passage": 1,
+     "correct_answer": "richtig"
+    },
+    {
+     "type": "true_false",
+     "question": "6. Gäste aus dem Ausland dürfen nicht teilnehmen.",
+     "points": 1,
+     "passage": 1,
+     "correct_answer": "falsch"
+    }
+   ],
+   "max_score": 6
+  },
+  {
+   "content_id": "vizu-b1-l19-lesen-02",
+   "level": "B1",
+   "module": 1,
+   "lesson": 19,
+   "skill": "lesen",
+   "title": "Lesen Teil 2: Feste in Deutschland",
+   "source": "vizu",
+   "metadata": {
+    "key_source": "vizu",
+    "publish_hold": "Lösung von VIZU aus dem Text abgeleitet (kein offizieller Schlüssel) — in Lösung prüfen und bestätigen",
+    "note": "Von VIZU nach dem Inhaltsverzeichnis erstellt (keine Buchseiten) — vor dem Veröffentlichen prüfen."
+   },
+   "instruction": "Welches Fest passt zu welcher Aussage?",
+   "passages": [
+    {
+     "title": "Feste A–E",
+     "text": "A — Karneval: Umzüge, bunte Kostüme und Süßigkeiten für die Kinder, vor allem im Februar.\nB — Oktoberfest: großes Volksfest in München mit Musik, Fahrgeschäften und traditioneller Kleidung.\nC — Weihnachtsmarkt: Lichter, Handwerk und warme Getränke in der Adventszeit.\nD — Ostern: Kinder suchen im Garten bunte Eier.\nE — Silvester: Feuerwerk um Mitternacht zum neuen Jahr."
+    }
+   ],
+   "questions": [
+    {
+     "type": "matching",
+     "question": "Ordnen Sie jeder Aussage das passende Fest zu.",
+     "items": [
+      "Wir möchten uns verkleiden.",
+      "Um Mitternacht schauen wir in den Himmel.",
+      "Die Kinder suchen etwas im Garten.",
+      "Wir wollen im Dezember Geschenke aus Holz kaufen."
+     ],
+     "targets": [
+      "Karneval",
+      "Oktoberfest",
+      "Weihnachtsmarkt",
+      "Ostern",
+      "Silvester"
+     ],
+     "pairs": {
+      "1": "A",
+      "2": "E",
+      "3": "D",
+      "4": "C"
+     },
+     "points": 4,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "In welcher Stadt findet das Oktoberfest statt?",
+     "options": [
+      "in Hamburg",
+      "in Köln",
+      "in München"
+     ],
+     "correct_answer": "C",
+     "points": 1,
+     "passage": 1
+    }
+   ],
+   "max_score": 5
+  },
+  {
+   "content_id": "vizu-b1-l19-hoeren-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 19,
+   "skill": "hoeren",
+   "title": "Hören: Nachricht über das Fest der Kulturen",
+   "source": "vizu",
+   "metadata": {
+    "key_source": "vizu",
+    "publish_hold": "Lösung von VIZU aus dem Text abgeleitet (kein offizieller Schlüssel) — in Lösung prüfen und bestätigen",
+    "note": "Audio nach dem Skript (Transkript) aufnehmen, im Admin-Bereich hochladen und Lösung prüfen."
+   },
+   "instruction": "Sie hören eine Radiomeldung. Richtig oder falsch?",
+   "transcript": "Sprecherin: Und nun eine Meldung aus unserer Region. Am Wochenende findet auf dem Marktplatz das Fest der Kulturen statt. Wie der Veranstalter mitteilte, beginne das Programm am Samstag um elf Uhr. Mehr als zwanzig Vereine seien dabei. Besucher könnten Speisen aus vielen Ländern probieren. Der Bürgermeister sagte, er freue sich besonders auf die Tanzgruppen. Der Eintritt sei frei. Bei Regen finde das Fest in der Stadthalle statt. Die Veranstalter bitten die Gäste, mit dem Bus zu kommen, denn es gebe nur wenige Parkplätze.",
+   "questions": [
+    {
+     "type": "true_false",
+     "question": "1. Das Fest beginnt am Samstag um elf Uhr.",
+     "points": 1,
+     "passage": 1,
+     "correct_answer": "richtig"
+    },
+    {
+     "type": "true_false",
+     "question": "2. Weniger als zehn Vereine nehmen teil.",
+     "points": 1,
+     "passage": 1,
+     "correct_answer": "falsch"
+    },
+    {
+     "type": "true_false",
+     "question": "3. Man kann Essen aus vielen Ländern probieren.",
+     "points": 1,
+     "passage": 1,
+     "correct_answer": "richtig"
+    },
+    {
+     "type": "true_false",
+     "question": "4. Der Eintritt kostet Geld.",
+     "points": 1,
+     "passage": 1,
+     "correct_answer": "falsch"
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Was passiert bei Regen?",
+     "options": [
+      "Das Fest fällt aus.",
+      "Das Fest wird verschoben.",
+      "Das Fest findet in der Stadthalle statt."
+     ],
+     "correct_answer": "C",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Wie sollen die Gäste kommen?",
+     "options": [
+      "mit dem Taxi",
+      "mit dem Auto",
+      "mit dem Bus"
+     ],
+     "correct_answer": "C",
+     "points": 1,
+     "passage": 1
+    }
+   ],
+   "max_score": 6
+  },
+  {
+   "content_id": "vizu-b1-l19-schreiben-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 19,
+   "skill": "schreiben",
+   "title": "Schreiben Teil 1: E-Mail — Einladung zu Nouruz",
+   "source": "vizu",
+   "task_type": "email",
+   "prompt": "Laden Sie eine deutsche Freundin / einen deutschen Freund zu Nouruz ein (circa 80 Wörter):\n- Beschreiben Sie das Fest.\n- Begründen Sie, warum es Ihnen wichtig ist.\n- Schlagen Sie vor, wann er / sie kommen soll.",
+   "audience": "Freund / Freundin (informell)",
+   "min_words": 60,
+   "max_words": 130,
+   "time_limit": 20
+  },
+  {
+   "content_id": "vizu-b1-l19-schreiben-02",
+   "level": "B1",
+   "module": 1,
+   "lesson": 19,
+   "skill": "schreiben",
+   "title": "Schreiben Teil 2: Forum — Alte Traditionen",
+   "source": "vizu",
+   "task_type": "opinion",
+   "prompt": "Im Forum schreibt Leon: „Alte Traditionen braucht heute niemand mehr.“ Schreiben Sie Ihre Meinung (circa 80 Wörter) und geben Sie ein Beispiel.",
+   "audience": "Forum",
+   "min_words": 60,
+   "max_words": 150,
+   "time_limit": 25
+  },
+  {
+   "content_id": "vizu-b1-l19-schreiben-03",
+   "level": "B1",
+   "module": 1,
+   "lesson": 19,
+   "skill": "schreiben",
+   "title": "Schreiben Teil 3: Formelle E-Mail — Teilnahme am Fest",
+   "source": "vizu",
+   "task_type": "email",
+   "prompt": "Sie möchten beim Fest der Kulturen mit einem Stand mitmachen. Schreiben Sie an Frau Hoffmann: Stellen Sie sich kurz vor und fragen Sie nach der Anmeldung (circa 40 Wörter).",
+   "audience": "Frau Hoffmann (formell)",
+   "min_words": 30,
+   "max_words": 80,
+   "time_limit": 15
+  },
+  {
+   "content_id": "vizu-b1-l19-sprechen-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 19,
+   "skill": "sprechen",
+   "title": "Sprechen Teil 1: Gemeinsam planen — Ein Fest im Kurs",
+   "source": "vizu",
+   "topic": "Fest im Deutschkurs",
+   "prompt": "Ihr Kurs möchte ein Fest mit Traditionen aus verschiedenen Ländern feiern. Planen Sie gemeinsam: Wann und wo? Essen? Musik und Spiele? Wer macht was?",
+   "questions": [
+    "Wann und wo?",
+    "Essen",
+    "Programm",
+    "Aufgaben"
+   ],
+   "response_type": "dialog",
+   "min_duration": 90,
+   "max_duration": 180,
+   "speech_goal": "Vorschläge machen, reagieren, gemeinsam entscheiden."
+  },
+  {
+   "content_id": "vizu-b1-l19-sprechen-02",
+   "level": "B1",
+   "module": 1,
+   "lesson": 19,
+   "skill": "sprechen",
+   "title": "Sprechen Teil 2: Präsentation — Feste heute",
+   "source": "vizu",
+   "topic": "Feste heute",
+   "prompt": "Sie sollen Ihren Zuhörern ein aktuelles Thema präsentieren: Werden Feste heute zu teuer?\nFolie 1: Stellen Sie das Thema vor und erklären Sie Inhalt und Struktur.\nFolie 2: Berichten Sie von Ihrer Situation oder einem Erlebnis.\nFolie 3: Berichten Sie von der Situation in Ihrem Heimatland (die wichtigsten Feste) und geben Sie Beispiele.\nFolie 4: Nennen Sie Vor- und Nachteile und Ihre Meinung, mit Beispielen.\nFolie 5: Beenden Sie die Präsentation und bedanken Sie sich bei den Zuhörern.",
+   "questions": [
+    "Thema",
+    "Erfahrungen",
+    "Heimatland",
+    "Vor- und Nachteile",
+    "Abschluss"
+   ],
+   "response_type": "monolog",
+   "preparation_time": 300,
+   "min_duration": 120,
+   "max_duration": 180,
+   "speech_goal": "Präsentation mit fünf Folien."
+  },
+  {
+   "content_id": "vizu-b1-l19-wortschatz-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 19,
+   "skill": "wortschatz",
+   "title": "Wortschatz: Feste und Traditionen",
+   "source": "vizu",
+   "metadata": {
+    "note": "Von VIZU nach dem Inhaltsverzeichnis erstellt (keine Buchseiten) — vor dem Veröffentlichen prüfen."
+   },
+   "words": [
+    {
+     "word": "Fest",
+     "article": "das",
+     "translation": "bayram",
+     "example": "Das Fest beginnt am Abend.",
+     "group": "Feste und Traditionen"
+    },
+    {
+     "word": "Tradition",
+     "article": "die",
+     "translation": "an'ana",
+     "example": "Diese Tradition ist sehr alt.",
+     "group": "Feste und Traditionen"
+    },
+    {
+     "word": "Brauch",
+     "article": "der",
+     "translation": "urf-odat",
+     "example": "In jedem Dorf gibt es eigene Bräuche.",
+     "group": "Feste und Traditionen"
+    },
+    {
+     "word": "Feier",
+     "article": "die",
+     "translation": "tantana",
+     "example": "Die Feier war wunderschön.",
+     "group": "Feste und Traditionen"
+    },
+    {
+     "word": "Neujahr",
+     "article": "das",
+     "translation": "yangi yil",
+     "example": "Zu Neujahr besuchen wir Verwandte.",
+     "group": "Feste und Traditionen"
+    },
+    {
+     "word": "Hochzeit",
+     "article": "die",
+     "translation": "to'y",
+     "example": "Zur Hochzeit kommen viele Gäste.",
+     "group": "Feste und Traditionen"
+    },
+    {
+     "word": "Gast",
+     "article": "der",
+     "translation": "mehmon",
+     "example": "Der Gast bringt Blumen mit.",
+     "group": "Feste und Traditionen"
+    },
+    {
+     "word": "Geschenk",
+     "article": "das",
+     "translation": "sovg'a",
+     "example": "Das Geschenk ist eine Überraschung.",
+     "group": "Feste und Traditionen"
+    },
+    {
+     "word": "Umzug",
+     "article": "der",
+     "translation": "bayram yurishi",
+     "example": "Der Umzug geht durch die Stadt.",
+     "group": "Feste und Traditionen"
+    },
+    {
+     "word": "Feuerwerk",
+     "article": "das",
+     "translation": "mushakbozlik",
+     "example": "Um Mitternacht gibt es Feuerwerk.",
+     "group": "Feste und Traditionen"
+    },
+    {
+     "word": "Speise",
+     "article": "die",
+     "translation": "taom",
+     "example": "Zum Fest gibt es besondere Speisen.",
+     "group": "Feste und Traditionen"
+    },
+    {
+     "word": "feiern",
+     "translation": "nishonlamoq",
+     "example": "Wir feiern gemeinsam.",
+     "group": "Feste und Traditionen"
+    },
+    {
+     "word": "sich verkleiden",
+     "translation": "boshqacha kiyinmoq",
+     "example": "Im Karneval verkleiden wir uns.",
+     "group": "Feste und Traditionen"
+    },
+    {
+     "word": "gratulieren",
+     "translation": "tabriklamoq",
+     "example": "Ich gratuliere dir zum Geburtstag.",
+     "group": "Feste und Traditionen"
+    },
+    {
+     "word": "eine Tradition pflegen",
+     "translation": "an'anani saqlab yurmoq",
+     "example": "Unsere Familie pflegt diese Tradition.",
+     "group": "Feste und Traditionen"
+    }
+   ],
+   "exercises": [
+    {
+     "title": "Zuordnung",
+     "source": "vizu",
+     "questions": [
+      {
+       "type": "matching",
+       "question": "Was passt zusammen? (Feste und Traditionen 1)",
+       "items": [
+        "das Fest",
+        "die Tradition",
+        "der Brauch",
+        "die Feier",
+        "das Neujahr",
+        "die Hochzeit"
+       ],
+       "targets": [
+        "bayram",
+        "an'ana",
+        "urf-odat",
+        "tantana",
+        "yangi yil",
+        "to'y",
+        "mehmon"
+       ],
+       "pairs": {
+        "1": "A",
+        "2": "B",
+        "3": "C",
+        "4": "D",
+        "5": "E",
+        "6": "F"
+       },
+       "points": 6,
+       "passage": 1
+      },
+      {
+       "type": "matching",
+       "question": "Was passt zusammen? (Feste und Traditionen 2)",
+       "items": [
+        "der Gast",
+        "das Geschenk",
+        "der Umzug",
+        "das Feuerwerk",
+        "die Speise",
+        "feiern"
+       ],
+       "targets": [
+        "mehmon",
+        "sovg'a",
+        "bayram yurishi",
+        "mushakbozlik",
+        "taom",
+        "nishonlamoq",
+        "bayram"
+       ],
+       "pairs": {
+        "1": "A",
+        "2": "B",
+        "3": "C",
+        "4": "D",
+        "5": "E",
+        "6": "F"
+       },
+       "points": 6,
+       "passage": 1
+      },
+      {
+       "type": "matching",
+       "question": "Was passt zusammen? (Feste und Traditionen 3)",
+       "items": [
+        "sich verkleiden",
+        "gratulieren",
+        "eine Tradition pflegen"
+       ],
+       "targets": [
+        "boshqacha kiyinmoq",
+        "tabriklamoq",
+        "an'anani saqlab yurmoq",
+        "bayram"
+       ],
+       "pairs": {
+        "1": "A",
+        "2": "B",
+        "3": "C"
+       },
+       "points": 3,
+       "passage": 1
+      }
+     ],
+     "instruction": "Nemischa so'zni tarjimasi bilan moslashtiring."
+    },
+    {
+     "title": "O'zbekcha → nemischa",
+     "source": "vizu",
+     "questions": [
+      {
+       "type": "multiple_choice",
+       "question": "„bayram“ — nemischa qanday?",
+       "options": [
+        "das Feuerwerk",
+        "das Fest",
+        "der Umzug"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„an'ana“ — nemischa qanday?",
+       "options": [
+        "der Brauch",
+        "die Hochzeit",
+        "die Tradition"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„urf-odat“ — nemischa qanday?",
+       "options": [
+        "der Brauch",
+        "der Gast",
+        "die Speise"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„tantana“ — nemischa qanday?",
+       "options": [
+        "die Speise",
+        "der Umzug",
+        "die Feier"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„yangi yil“ — nemischa qanday?",
+       "options": [
+        "die Hochzeit",
+        "das Neujahr",
+        "die Feier"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„to'y“ — nemischa qanday?",
+       "options": [
+        "das Neujahr",
+        "die Speise",
+        "die Hochzeit"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„mehmon“ — nemischa qanday?",
+       "options": [
+        "die Speise",
+        "der Gast",
+        "das Fest"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„sovg'a“ — nemischa qanday?",
+       "options": [
+        "der Umzug",
+        "das Feuerwerk",
+        "das Geschenk"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„bayram yurishi“ — nemischa qanday?",
+       "options": [
+        "der Umzug",
+        "das Geschenk",
+        "die Speise"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„mushakbozlik“ — nemischa qanday?",
+       "options": [
+        "die Feier",
+        "die Speise",
+        "das Feuerwerk"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„taom“ — nemischa qanday?",
+       "options": [
+        "der Brauch",
+        "die Speise",
+        "die Feier"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„nishonlamoq“ — nemischa qanday?",
+       "options": [
+        "sich verkleiden",
+        "feiern",
+        "gratulieren"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„boshqacha kiyinmoq“ — nemischa qanday?",
+       "options": [
+        "feiern",
+        "gratulieren",
+        "sich verkleiden"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„tabriklamoq“ — nemischa qanday?",
+       "options": [
+        "sich verkleiden",
+        "eine Tradition pflegen",
+        "gratulieren"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„an'anani saqlab yurmoq“ — nemischa qanday?",
+       "options": [
+        "gratulieren",
+        "eine Tradition pflegen",
+        "sich verkleiden"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      }
+     ],
+     "instruction": "O'zbekcha tarjimaga mos nemischa so'z yoki iborani tanlang."
+    },
+    {
+     "title": "Der, die oder das?",
+     "source": "vizu",
+     "questions": [
+      {
+       "type": "gap_fill",
+       "question": "Wählen Sie das richtige Wort.",
+       "text": "[[1]] Fest (bayram)",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "das"
+         ],
+         "options": [
+          "der",
+          "die",
+          "das"
+         ]
+        }
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Wählen Sie das richtige Wort.",
+       "text": "[[1]] Tradition (an'ana)",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "die"
+         ],
+         "options": [
+          "der",
+          "die",
+          "das"
+         ]
+        }
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Wählen Sie das richtige Wort.",
+       "text": "[[1]] Brauch (urf-odat)",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "der"
+         ],
+         "options": [
+          "der",
+          "die",
+          "das"
+         ]
+        }
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Wählen Sie das richtige Wort.",
+       "text": "[[1]] Feier (tantana)",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "die"
+         ],
+         "options": [
+          "der",
+          "die",
+          "das"
+         ]
+        }
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Wählen Sie das richtige Wort.",
+       "text": "[[1]] Neujahr (yangi yil)",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "das"
+         ],
+         "options": [
+          "der",
+          "die",
+          "das"
+         ]
+        }
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Wählen Sie das richtige Wort.",
+       "text": "[[1]] Hochzeit (to'y)",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "die"
+         ],
+         "options": [
+          "der",
+          "die",
+          "das"
+         ]
+        }
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Wählen Sie das richtige Wort.",
+       "text": "[[1]] Gast (mehmon)",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "der"
+         ],
+         "options": [
+          "der",
+          "die",
+          "das"
+         ]
+        }
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Wählen Sie das richtige Wort.",
+       "text": "[[1]] Geschenk (sovg'a)",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "das"
+         ],
+         "options": [
+          "der",
+          "die",
+          "das"
+         ]
+        }
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Wählen Sie das richtige Wort.",
+       "text": "[[1]] Umzug (bayram yurishi)",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "der"
+         ],
+         "options": [
+          "der",
+          "die",
+          "das"
+         ]
+        }
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Wählen Sie das richtige Wort.",
+       "text": "[[1]] Feuerwerk (mushakbozlik)",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "das"
+         ],
+         "options": [
+          "der",
+          "die",
+          "das"
+         ]
+        }
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Wählen Sie das richtige Wort.",
+       "text": "[[1]] Speise (taom)",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "die"
+         ],
+         "options": [
+          "der",
+          "die",
+          "das"
+         ]
+        }
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      }
+     ],
+     "instruction": "Har bir so'zning artiklini tanlang."
+    }
+   ],
+   "auto_practice": false
+  },
+  {
+   "content_id": "vizu-b1-l19-schreiben-06",
+   "level": "B1",
+   "module": 1,
+   "lesson": 19,
+   "skill": "schreiben",
+   "title": "Wortschatz-Aufgabe: 5 Wörter — eigene Sätze",
+   "source": "vizu",
+   "task_type": "other",
+   "prompt": "Wählen Sie 5 Wörter oder Ausdrücke aus der Liste und schreiben Sie je einen eigenen Satz zum Thema „Feste und Traditionen“.\n\n1. das Fest\n2. die Tradition\n3. der Brauch\n4. die Feier\n5. das Neujahr\n6. die Hochzeit\n7. der Gast\n8. das Geschenk\n9. der Umzug\n10. das Feuerwerk\n11. die Speise\n12. feiern\n13. sich verkleiden\n14. gratulieren\n15. eine Tradition pflegen",
+   "min_words": 30,
+   "max_words": 200,
+   "time_limit": 15,
+   "competency": "WORTSCHATZ"
+  },
+  {
+   "content_id": "vizu-b1-l19-uebungen-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 19,
+   "skill": "uebungen",
+   "title": "Übungen: B1 19. Unterricht",
+   "source": "vizu",
+   "exercises": [
+    {
+     "title": "Feste und Traditionen im Zusammenhang",
+     "source": "vizu",
+     "questions": [
+      {
+       "type": "multiple_choice",
+       "question": "Was gibt es an Silvester um Mitternacht?",
+       "options": [
+        "Ostereier",
+        "einen Karnevalsumzug",
+        "Feuerwerk"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_select",
+       "question": "Womit kann man jemandem eine Freude machen? (Mehrere Antworten.)",
+       "options": [
+        "mit einem Stau",
+        "mit Blumen",
+        "mit einem Geschenk"
+       ],
+       "correct_answers": [
+        "B",
+        "C"
+       ],
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "word_order",
+       "question": "Bilden Sie den Satz.",
+       "accepted": [
+        "Wir gratulieren dir herzlich zur Hochzeit",
+        "Zur Hochzeit gratulieren wir dir herzlich"
+       ],
+       "points": 1,
+       "tokens": [
+        "Wir",
+        "gratulieren",
+        "dir",
+        "herzlich",
+        "zur Hochzeit"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "content_id": "vizu-b1-l19-yakuniy-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 19,
+   "skill": "yakuniy",
+   "title": "Abschlusstest: B1 19. Unterricht",
+   "source": "vizu",
+   "instruction": "Abschlusstest: Konjunktiv I (indirekte Rede), Lesen und Wortschatz.",
+   "questions": [
+    {
+     "type": "multiple_choice",
+     "question": "Konjunktiv I von „sein“ (er)",
+     "options": [
+      "wäre",
+      "sei",
+      "ist"
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Konjunktiv I von „haben“ (er)",
+     "options": [
+      "hatte",
+      "hat",
+      "habe"
+     ],
+     "correct_answer": "C",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Sie sagt, sie ___ morgen. (kommen)",
+     "options": [
+      "kommen",
+      "komme",
+      "kam"
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Wo benutzt man den Konjunktiv I besonders oft?",
+     "options": [
+      "in Befehlen",
+      "in Nachrichten",
+      "in Einkaufslisten"
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Er sagte, er ___ dort gewesen.",
+     "options": [
+      "habe",
+      "sei",
+      "werde"
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "word_order",
+     "question": "Bilden Sie den Satz.",
+     "accepted": [
+      "Der Sprecher erklärte, der Eintritt sei frei"
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Was ist Sumalak?",
+     "options": [
+      "ein Kostüm",
+      "eine süße Paste aus Weizenkeimen",
+      "ein Tanz"
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1,
+     "explanation": "Lesen Teil 1."
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Bei welchem Fest sucht man bunte Eier?",
+     "options": [
+      "Ostern",
+      "Oktoberfest",
+      "Silvester"
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 1,
+     "explanation": "Lesen Teil 2."
+    },
+    {
+     "type": "multiple_choice",
+     "question": "„der Brauch“ bedeutet auf Usbekisch …",
+     "options": [
+      "mehmon",
+      "sovg'a",
+      "urf-odat"
+     ],
+     "correct_answer": "C",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "„gratulieren“ bedeutet …",
+     "options": [
+      "kutmoq",
+      "tabriklamoq",
+      "boshqacha kiyinmoq"
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    }
+   ]
+  },
+  {
+   "content_id": "vizu-b1-l19-kompetenz-02",
+   "level": "B1",
+   "module": 1,
+   "lesson": 19,
+   "skill": "kompetenz",
+   "title": "Zusammenfassung: B1 19. Unterricht",
+   "source": "vizu",
+   "competency": "ZUSAMMENFASSUNG",
+   "html": "<h3>B1 19. Unterricht — qisqacha</h3><ul><li><strong>Konjunktiv I:</strong> er komme, er habe, er sei — für die indirekte Rede.</li><li>Ist die Form wie im Präsens, nimmt man den Konjunktiv II: sie hätten.</li><li><strong>Feste:</strong> die Tradition, der Brauch, der Umzug, feiern, gratulieren.</li></ul><p>Natijalaringiz pastda — tugallanmagan bo'limlarni yakunlang, so'ng keyingi darsga o'ting.</p>"
+  }
+ ]
+}

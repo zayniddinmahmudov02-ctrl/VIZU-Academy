@@ -66,7 +66,13 @@ API prefixes are listed without `/api/v1` (every router is mounted bare and unde
 - **Keys/audit scripts:** `a1_hoeren_keys(_data).py`, `a2_keys(_data).py`, `a2_audio_processing(_data).py`.
 - **Tests:** `test_vizu_a1_*`, `test_a2_buch_edition`, `test_a2_keys`, `test_a1_hoeren_keys`.
 - **Rules:** content ids `vizu-a1-…`, `vizu-a2-…` (archived), `vizu-a2buch-…`, `vizu-b1-…`; re-import skips
-  existing ids. B2/C1: structure only (?). A2 state: `docs/a2-publishing-report.md`.
+  existing ids. B2/C1: structure only (?). A2 state: `docs/a2-publishing-report.md`; B1 state: `docs/b1-course-status.md`.
+- **Question types** (`services/lesson_skills/question_types.py`): option-based MULTIPLE_CHOICE / TRUE_FALSE; config-based MATCHING,
+  GAP_FILL, SHORT_ANSWER, MULTI_SELECT, WORD_ORDER (2026-11-30). The importer shows content only with `--publish-lessons`
+  (competency rows must be published).
+- **B1 documents** (`be/scripts/vizu_deutsch_b1/`): `build.finish` adds `grammar_extra.py` sets (lessons whose book grammar is written only),
+  Uzbek practice (`uz.py`) and mixes the options of VIZU-written choice questions; 17–20 = `vizu_lesson.py` (source `vizu`, import with
+  `--skip-kompetenz` and without `--publish` until the owner has checked them: competency texts have no draft state).
 
 ## 4. Grammatik
 

@@ -14,6 +14,13 @@ Config-based (answer key inside `question.config`, never sent to students):
 * SHORT_ANSWER — config {"accepted": ["Taschkent", "In Taschkent"],
   "case_sensitive": false, "max_length": 100}; answer: text. Only answers that a
   key can decide reliably — free answers are NOT auto-graded.
+* MULTI_SELECT — config {"options": [{"id","text"}], "correct": [ids]}; answer
+  {option_id: "1"}. Partial credit: (right ticks − wrong ticks) / number of
+  correct options, never below 0.
+* WORD_ORDER (Satzbildung) — config {"accepted": ["Ich bleibe zu Hause."],
+  "tokens": [...]?}; the student gets the tokens shuffled and sends the sentence.
+  Without "tokens" the words of the first accepted sentence are used; every
+  accepted sentence must consist of exactly these tokens.
 
 Text answers are compared after Unicode NFC normalisation, trimming, collapsing
 whitespace and dropping trailing . ! ? (and case unless case_sensitive)."""
@@ -25,9 +32,11 @@ import unicodedata
 from app.models.lesson_skill import (
     QUESTION_GAP_FILL,
     QUESTION_MATCHING,
+    QUESTION_MULTI_SELECT,
     QUESTION_SHORT_ANSWER,
     QUESTION_TRUE_FALSE,
     QUESTION_TYPES,
+    QUESTION_WORD_ORDER,
 )
 
 GAP_PATTERN = re.compile(r"\[\[([A-Za-z0-9_-]{1,20})\]\]")
@@ -146,6 +155,42 @@ def validate_config(qtype: str, config) -> dict | None:
             raise QuestionConfigError(f"Lückentext: answers for unknown gaps {sorted(extra)}")
         return {"text": text, "gaps": clean_gaps, "case_sensitive": bool(config.get("case_sensitive"))}
 
+    if qtype == QUESTION_MULTI_SELECT:
+        options = config.get("options")
+        if not isinstance(options, list) or not 3 <= len(options) <= 10:
+            raise QuestionConfigError("Mehrfachauswahl: 3-10 options are required")
+        clean_options, seen = [], set()
+        for i, entry in enumerate(options, start=1):
+            if not isinstance(entry, dict):
+                raise QuestionConfigError(f"Mehrfachauswahl: option {i} must be an object")
+            oid = str(entry.get("id") or i).strip()[:20]
+            if oid in seen:
+                raise QuestionConfigError(f"Mehrfachauswahl: duplicate option id '{oid}'")
+            seen.add(oid)
+            clean_options.append({"id": oid, "text": _clean_str(entry.get("text"), 500)})
+        correct = config.get("correct")
+        if not isinstance(correct, list) or not correct:
+            raise QuestionConfigError("Mehrfachauswahl: mark at least one correct option")
+        correct = [str(c).strip() for c in correct]
+        if len(set(correct)) != len(correct) or any(c not in seen for c in correct):
+            raise QuestionConfigError("Mehrfachauswahl: 'correct' must list different option ids")
+        if len(correct) >= len(clean_options):
+            raise QuestionConfigError("Mehrfachauswahl: at least one option must be wrong")
+        return {"options": clean_options, "correct": correct}
+
+    if qtype == QUESTION_WORD_ORDER:
+        accepted = [v.rstrip(".!?").strip() for v in _accepted(config.get("accepted"), "Satzbildung")]
+        raw = config.get("tokens")
+        tokens = [_clean_str(t, 60) for t in raw] if isinstance(raw, list) and raw else accepted[0].split()
+        if not 2 <= len(tokens) <= 20:
+            raise QuestionConfigError("Satzbildung: 2-20 words / word groups are required")
+        for sentence in accepted:
+            if not _built_from(sentence, tokens):
+                raise QuestionConfigError(f"Satzbildung: '{sentence}' does not use exactly the given words")
+        if len(" ".join(tokens)) > MAX_TEXT_ANSWER:
+            raise QuestionConfigError(f"Satzbildung: the sentence is longer than {MAX_TEXT_ANSWER} characters")
+        return {"accepted": accepted, "tokens": tokens}
+
     # SHORT_ANSWER
     max_length = config.get("max_length", 100)
     try:
@@ -159,6 +204,27 @@ def validate_config(qtype: str, config) -> dict | None:
         "case_sensitive": bool(config.get("case_sensitive")),
         "max_length": max_length,
     }
+
+
+def _built_from(sentence: str, tokens: list[str]) -> bool:
+    """True when the sentence is exactly these tokens (each once), in any order."""
+    target = normalise_text(sentence)
+    parts = sorted((normalise_text(t) for t in tokens), key=len, reverse=True)
+
+    def fits(rest: str, left: list[str]) -> bool:
+        if not left:
+            return not rest
+        tried = set()
+        for i, part in enumerate(left):
+            if part in tried:
+                continue
+            tried.add(part)
+            if rest == part or rest.startswith(part + " "):
+                if fits(rest[len(part):].lstrip(), left[:i] + left[i + 1:]):
+                    return True
+        return False
+
+    return len(" ".join(parts)) == len(target) and fits(target, parts)
 
 
 # ============================================================
@@ -190,7 +256,20 @@ def public_config(question) -> dict | None:
         }
     if qtype == QUESTION_SHORT_ANSWER:
         return {"max_length": config.get("max_length", 100)}
+    if qtype == QUESTION_MULTI_SELECT:
+        return {"options": [{"id": o["id"], "text": o["text"]} for o in config.get("options", [])]}
+    if qtype == QUESTION_WORD_ORDER:
+        tokens = config.get("tokens", [])
+        # ids are given AFTER shuffling, so they say nothing about the right order
+        mixed = [t["text"] for t in _shuffled([{"id": f"{i}:{t}", "text": t} for i, t in enumerate(tokens)], str(question.id))]
+        if len(mixed) > 1 and _is_accepted(" ".join(mixed), config):
+            mixed = mixed[1:] + mixed[:1]
+        return {"tokens": [{"id": str(i + 1), "text": t} for i, t in enumerate(mixed)]}
     return None
+
+
+def _is_accepted(sentence: str, config: dict) -> bool:
+    return normalise_text(sentence) in {normalise_text(a) for a in config.get("accepted", [])}
 
 
 # ============================================================
@@ -200,7 +279,7 @@ def public_config(question) -> dict | None:
 
 def clean_answer(qtype: str, value):
     """Shape check of a submitted answer — anything else counts as unanswered."""
-    if qtype in (QUESTION_MATCHING, QUESTION_GAP_FILL):
+    if qtype in (QUESTION_MATCHING, QUESTION_GAP_FILL, QUESTION_MULTI_SELECT):
         if not isinstance(value, dict):
             return None
         out = {str(k)[:20]: str(v)[:MAX_TEXT_ANSWER] for k, v in list(value.items())[:30] if v not in (None, "")}
@@ -236,6 +315,19 @@ def grade_config_question(question, answer) -> dict:
             "correct_answer": {gid: g.get("accepted", [""])[0] for gid, g in gaps.items()},
             "details": details,
         }
+    if qtype == QUESTION_MULTI_SELECT:
+        correct = set(config.get("correct", []))
+        known = {o["id"] for o in config.get("options", [])}
+        given = {k for k, v in answer.items() if v and k in known} if isinstance(answer, dict) else set()
+        details = {oid: (oid in given) == (oid in correct) for oid in known}
+        fraction = max(0, len(given & correct) - len(given - correct)) / len(correct) if correct else 0.0
+        return {"fraction": fraction, "selected": {k: "1" for k in sorted(given)} or None,
+                "correct_answer": {k: "1" for k in sorted(correct)}, "details": details}
+    if qtype == QUESTION_WORD_ORDER:
+        text = answer if isinstance(answer, str) else ""
+        ok = bool(text.strip()) and _is_accepted(text, config)
+        accepted = config.get("accepted", [])
+        return {"fraction": 1.0 if ok else 0.0, "selected": text or None, "correct_answer": accepted[0] if accepted else None, "details": None}
     # SHORT_ANSWER
     cs = bool(config.get("case_sensitive"))
     accepted = config.get("accepted", [])

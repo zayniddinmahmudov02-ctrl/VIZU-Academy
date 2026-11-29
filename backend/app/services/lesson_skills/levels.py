@@ -43,12 +43,14 @@ WRITING_RUBRICS: dict[str, list[dict]] = {
         {"key": "coherence", "name": "Kohärenz — matn izchilligi", "max": 15},
         {"key": "structure", "name": "Textstruktur — matn tuzilishi", "max": 10},
     ],
+    # B1 Schreiben analysis: the six criteria of the VIZU B1 course (owner, 2026-11-30)
     "B1": [
-        {"key": "task", "name": _W["task"], "max": 25},
-        {"key": "structure", "name": _W["structure"], "max": 20},
-        {"key": "grammar", "name": _W["grammar"], "max": 25},
-        {"key": "vocabulary", "name": _W["vocabulary"], "max": 20},
-        {"key": "spelling", "name": _W["spelling"], "max": 10},
+        {"key": "task", "name": "Aufgabenbewältigung — topshiriqni bajarish", "max": 20},
+        {"key": "content", "name": "Inhalt — mazmun va mavzuga moslik", "max": 15},
+        {"key": "grammar", "name": "Grammatik — grammatik to'g'rilik", "max": 20},
+        {"key": "vocabulary", "name": "Wortschatz — so'z boyligi va qo'llash", "max": 15},
+        {"key": "sentence", "name": "Satzbau — gap tuzilishi", "max": 15},
+        {"key": "coherence", "name": "Kohärenz — matn izchilligi va bog'lovchilar", "max": 15},
     ],
     "B2": [
         {"key": "task", "name": _W["task"], "max": 20},

@@ -1,0 +1,1891 @@
+{
+ "schema_version": "1.2",
+ "language": "de",
+ "source": "vizu-deutsch-b1-book",
+ "items": [
+  {
+   "content_id": "vizu-b1-l11-kompetenz-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 11,
+   "skill": "kompetenz",
+   "title": "Einführung: B1 11. Unterricht",
+   "source": "vizu",
+   "metadata": {
+    "book_page": 176
+   },
+   "competency": "EINFUEHRUNG",
+   "html": "<h3>B1 11. Unterricht — Umwelt und Klimaschutz</h3><p><strong>Mavzu:</strong> Umwelt und Klimaschutz · <strong>Grammatik:</strong> Konzessivsätze (trotzdem, obwohl, obgleich, auch wenn)</p><h4>Dars maqsadlari</h4><ul><li>to'siqsizlik ma'nosi: trotzdem, obwohl, obgleich, auch wenn;</li><li>trotzdem dan keyin fe'l darhol keladi, qolganlarida fe'l oxirida;</li><li>atrof-muhit va iqlimni asrashga oid iboralar.</li></ul><h4>Dars oxirida siz quyidagilarni bajara olasiz</h4><ul><li>atrof-muhitni qanday asrash mumkinligini aytasiz;</li><li>blog, gazeta maqolalari, e'lonlar, o'quvchi xatlari va yotoqxona qoidalarini o'qiysiz;</li><li>to'rt qismli Hören topshiriqlarini bajarasiz;</li><li>shaxsiy va rasmiy e-mail hamda forum uchun fikr yozasiz;</li><li>birga reja tuzasiz va taqdimot qilasiz.</li></ul><h4>Darsning tuzilishi</h4><p>Einführung → Wortschatz → Grammatik → Lesen → Hören → Sprechen → Schreiben → Übungen → Abschlusstest → Zusammenfassung</p>"
+  },
+  {
+   "content_id": "vizu-b1-l11-frage-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 11,
+   "skill": "frage",
+   "title": "Frage des Themas: Wie können wir die Umwelt schützen?",
+   "source": "book",
+   "metadata": {
+    "book_page": 177,
+    "book_samples": {
+     "Im Alltag": "Wir können die Umwelt schützen, indem wir Müll trennen, weniger Plastik benutzen und Energie sparen. Das ist wichtig, weil wir natürliche Ressourcen erhalten müssen.",
+     "Durch Mobilität": "Wir können die Umwelt schützen, indem wir öffentliche Verkehrsmittel nutzen, Fahrrad fahren oder zu Fuß gehen. So stoßen wir weniger CO2 aus und die Luft wird sauberer.",
+     "Durch bewussten Konsum": "Wir können regionale und saisonale Produkte kaufen, weniger Fleisch essen und bewusst konsumieren."
+    }
+   },
+   "prompt": "Wie können wir die Umwelt schützen und warum?",
+   "questions": [
+    "Im Alltag",
+    "Durch Mobilität",
+    "Durch bewussten Konsum"
+   ],
+   "min_duration": 30,
+   "max_duration": 150
+  },
+  {
+   "content_id": "vizu-b1-l11-grammatik-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 11,
+   "skill": "grammatik",
+   "title": "Grammatik: Konzessivsätze",
+   "source": "book",
+   "metadata": {
+    "book_page": 178
+   },
+   "rules": [
+    {
+     "title": "Konzessivsätze",
+     "html": "<h3>Konzessivsätze: trotzdem – obwohl – obgleich – auch wenn</h3><p>Ein räumlicher oder sachlicher Gegensatz wird ausgedrückt.</p><table><thead><tr><th>Konnektor</th><th>Bedeutung</th><th>Struktur</th><th>Beispiele</th></tr></thead><tbody><tr><td>trotzdem</td><td>im Gegensatz dazu, aber dennoch</td><td>Hauptsatz + trotzdem + Hauptsatz</td><td>Es regnet, trotzdem gehen wir spazieren.<br>Ich bin müde, trotzdem lerne ich weiter.<br>Die Situation ist schwierig, trotzdem bleiben wir positiv.</td></tr><tr><td>obwohl</td><td>obwohl etwas dagegen spricht, trotz des Grundes</td><td>Obwohl + Nebensatz, Hauptsatz</td><td>Obwohl es regnet, gehen wir spazieren.<br>Obwohl ich müde bin, lerne ich weiter.</td></tr><tr><td>obgleich</td><td>gehobene, formellere Variante von obwohl</td><td>Obgleich + Nebensatz, Hauptsatz</td><td>Obgleich es regnet, gehen wir spazieren.</td></tr><tr><td>auch wenn</td><td>unabhängig davon, selbst wenn etwas eintritt</td><td>Auch wenn + Nebensatz, Hauptsatz</td><td>Auch wenn es regnet, gehen wir spazieren.</td></tr></tbody></table><p><strong>Merke:</strong> Im Nebensatz steht das finite Verb am Ende.</p>"
+    }
+   ],
+   "exercises": [
+    {
+     "title": "obwohl, trotzdem oder trotz?",
+     "source": "vizu",
+     "questions": [
+      {
+       "type": "multiple_choice",
+       "question": "1. ___ es kalt ist, fährt er mit dem Fahrrad.",
+       "options": [
+        "Trotz",
+        "Trotzdem",
+        "Obwohl"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "2. Bio-Produkte sind teuer, ___ kaufen viele Leute sie.",
+       "options": [
+        "trotzdem",
+        "trotz",
+        "obwohl"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "3. ___ des Verbots werfen manche Müll in den Wald.",
+       "options": [
+        "Trotz",
+        "Trotzdem",
+        "Obwohl"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "4. Sie fährt Auto, ___ sie die Umwelt schützen möchte.",
+       "options": [
+        "trotzdem",
+        "trotz",
+        "obwohl"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "5. Der Bus kommt oft zu spät, ___ nehme ich ihn jeden Tag.",
+       "options": [
+        "obwohl",
+        "trotz",
+        "trotzdem"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "6. ___ der hohen Kosten baut die Stadt neue Radwege.",
+       "options": [
+        "Obwohl",
+        "Trotzdem",
+        "Trotz"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      }
+     ],
+     "instruction": "obwohl + Nebensatz · trotzdem + Hauptsatz (Verb direkt danach) · trotz + Genitiv."
+    },
+    {
+     "title": "Konzessivsätze bauen",
+     "source": "vizu",
+     "questions": [
+      {
+       "type": "word_order",
+       "question": "Bilden Sie den Satz.",
+       "accepted": [
+        "Obwohl er wenig Zeit hat, trennt er den Müll"
+       ],
+       "points": 1,
+       "tokens": [
+        "Obwohl",
+        "er",
+        "wenig Zeit",
+        "hat,",
+        "trennt",
+        "er",
+        "den Müll"
+       ]
+      },
+      {
+       "type": "word_order",
+       "question": "Bilden Sie den Satz.",
+       "accepted": [
+        "Es regnet, trotzdem gehen wir spazieren"
+       ],
+       "points": 1,
+       "tokens": [
+        "Es",
+        "regnet,",
+        "trotzdem",
+        "gehen",
+        "wir",
+        "spazieren"
+       ]
+      },
+      {
+       "type": "word_order",
+       "question": "Bilden Sie den Satz.",
+       "accepted": [
+        "Sie heizt wenig, obwohl es draußen friert"
+       ],
+       "points": 1,
+       "tokens": [
+        "Sie",
+        "heizt",
+        "wenig,",
+        "obwohl",
+        "es",
+        "draußen",
+        "friert"
+       ]
+      }
+     ],
+     "instruction": "Bringen Sie die Satzteile in die richtige Reihenfolge."
+    }
+   ]
+  },
+  {
+   "content_id": "vizu-b1-l11-schreiben-04",
+   "level": "B1",
+   "module": 1,
+   "lesson": 11,
+   "skill": "schreiben",
+   "title": "Grammatik Aufgabe 1: trotzdem / obwohl",
+   "source": "book",
+   "metadata": {
+    "book_page": 179,
+    "note": "Kitobdagi ochiq topshiriq (gapni mazmunan to'ldirish) — o'qituvchi tekshiradi."
+   },
+   "task_type": "other",
+   "prompt": "Ergänzen Sie die Sätze mit „trotzdem“ oder „obwohl“.\n\n1. Ich gehe spazieren, …\n2. Sie ist gut gelaunt, …\n3. Wir fahren in den Urlaub, …\n4. Er hat viel Arbeit, …\n5. Ich lerne weiter, …\n6. Das Wetter ist schlecht, …\n7. Sie kommt pünktlich, …\n8. Wir essen im Restaurant, …\n9. Er geht zur Schule, …\n10. Ich kaufe das Fahrrad, …\n11. Sie macht Sport, …\n12. Wir bleiben zu Hause, …\n13. Er hilft seinen Freunden, …\n14. Ich trinke keinen Kaffee, …\n15. Sie hat die Prüfung bestanden, …\n16. Wir schützen die Umwelt, …",
+   "min_words": 64,
+   "max_words": 400,
+   "time_limit": 15,
+   "competency": "GRAMMATIK"
+  },
+  {
+   "content_id": "vizu-b1-l11-schreiben-05",
+   "level": "B1",
+   "module": 1,
+   "lesson": 11,
+   "skill": "schreiben",
+   "title": "Grammatik Aufgabe 2: obgleich / auch wenn",
+   "source": "book",
+   "metadata": {
+    "book_page": 180,
+    "note": "Kitobdagi ochiq topshiriq (gapni mazmunan to'ldirish) — o'qituvchi tekshiradi."
+   },
+   "task_type": "other",
+   "prompt": "Ergänzen Sie die Sätze mit einem passenden Satzteil.\n\n1. Obgleich es regnet, …\n2. Auch wenn ich müde bin, …\n3. Obgleich sie wenig Zeit hat, …\n4. Auch wenn es kalt ist, …\n5. Obgleich der Preis hoch ist, …\n6. Auch wenn er krank ist, …\n7. Obgleich ich wenig Geld habe, …\n8. Auch wenn sie Anfängerin ist, …\n9. Obgleich die Aufgabe schwierig ist, …\n10. Auch wenn wir spät ankommen, …\n11. Obgleich viele dagegen sind, …\n12. Auch wenn ich keinen Hunger habe, …\n13. Obgleich das Wetter schön ist, …\n14. Auch wenn er viel arbeitet, …\n15. Obgleich sie nervös ist, …\n16. Auch wenn wir wenig Erfahrung haben, …",
+   "min_words": 64,
+   "max_words": 400,
+   "time_limit": 15,
+   "competency": "GRAMMATIK"
+  },
+  {
+   "content_id": "vizu-b1-l11-lesen-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 11,
+   "skill": "lesen",
+   "title": "Lesen Teil 1: Eddys Sport-Blog",
+   "source": "book",
+   "metadata": {
+    "book_page": "181-182",
+    "key_source": "vizu",
+    "publish_hold": "Lösung von VIZU aus dem Text abgeleitet (kein offizieller Schlüssel) — in Lösung prüfen und bestätigen",
+    "note": "Lösung von VIZU aus dem Text abgeleitet (Zitat in der Erklärung) — bitte prüfen."
+   },
+   "instruction": "Lesen Sie den Text. Sind die Aussagen richtig oder falsch?",
+   "passages": [
+    {
+     "title": "Eddys Sport-Blog",
+     "text": "Freitag, den 10. Mai\nEigentlich habe ich mit dem Laufen angefangen, weil ich täglich stundenlang am Schreibtisch arbeite. Mein Beruf als Programmierer zwingt mich nämlich, fast während meiner gesamten Arbeitszeit vor dem Bildschirm zu sitzen – eine sehr passive Tätigkeit, die für die Gesundheit nicht gut sein kann. Ich hoffte, dass ich mich mit Laufen fit halten, beim Laufen auf andere Gedanken kommen, die Routine meiner Arbeit vergessen würde. Und schließlich wollte ich eine sinnvolle Beschäftigung für meine Freizeit finden.\nZwar bin ich auch früher ab und zu gelaufen. Aber weder regelmäßig, noch mit einem Ziel. Und genau das wollte ich nun ändern. Ein Ziel festzulegen ist gut, um einen Weg dahin zu suchen. Je höher, desto besser. Also beschloss ich, ohne lange zu überlegen, die unglaubliche Entfernung von 42,195 Kilometern zu laufen. Einmal bei einem Marathonlauf am Start stehen und Stunden später über die Ziellinie laufen – das muss doch ein super Gefühl sein, oder? Ein Jahr legte ich als Zeitraum fest, um das zu schaffen.\nLaufen ist einfach. Schuhe an und los. Das kann fast jeder. Aber ich wusste nicht, ob ich „richtig“ laufen kann. Ich kann schwimmen, ich weiß, was man da tun muss. Aber bewege ich Arme, Beine und Körper, wie es sein muss, und atme ich dabei auch richtig? Keine Ahnung. Das hat mir nie jemand erklärt. Mit dem Laufen war es genauso. Aber im Unterschied zum Schwimmen wollte ich beim Laufen nun ein Ziel erreichen. Also brauchte ich eine, sagen wir mal, besondere Ausbildung. Und einen Plan, einen Trainingsplan. Davon hatte ich schon gelesen. Statt aber Bücher zu studieren, schloss ich mich einer Laufgruppe an und ließ mir von einem Profi erklären, was man beim Laufen mit den Armen macht und wie man den Oberkörper hält. Ich lernte, dass zum Laufen auch sportliche Übungen gehören, weil man einfach viel Kraft braucht. Der Trainer beobachtete mich und kontrollierte meine Fehler, um meinen Laufstil zu verbessern. Ich trainierte nach einem ganz persönlichen Plan, der an meine Leistungen und mein Ziel angepasst war.\nNeun Monate später lief ich bei meinem ersten Marathon über die Ziellinie."
+    }
+   ],
+   "questions": [
+    {
+     "type": "true_false",
+     "question": "1. Beim Sport wollte Eddy nicht an seinen Beruf denken.",
+     "points": 1,
+     "passage": 1,
+     "correct_answer": "richtig",
+     "explanation": "„… beim Laufen auf andere Gedanken kommen, die Routine meiner Arbeit vergessen …“"
+    },
+    {
+     "type": "true_false",
+     "question": "2. Als er jünger war, hat Eddy manchmal auch Sport gemacht.",
+     "points": 1,
+     "passage": 1,
+     "correct_answer": "richtig",
+     "explanation": "„Zwar bin ich auch früher ab und zu gelaufen.“"
+    },
+    {
+     "type": "true_false",
+     "question": "3. Eddy hat sich in kurzer Zeit für ein ungewöhnliches Ziel entschieden.",
+     "points": 1,
+     "passage": 1,
+     "correct_answer": "richtig",
+     "explanation": "„Also beschloss ich, ohne lange zu überlegen, …“"
+    },
+    {
+     "type": "true_false",
+     "question": "4. Beim Schwimmen wusste Eddy, wann er alles richtig machte.",
+     "points": 1,
+     "passage": 1,
+     "correct_answer": "falsch",
+     "explanation": "„Aber bewege ich Arme, Beine und Körper, wie es sein muss …? Keine Ahnung.“"
+    },
+    {
+     "type": "true_false",
+     "question": "5. Um seinen Laufstil zu verbessern, las Eddy ganz viele Bücher.",
+     "points": 1,
+     "passage": 1,
+     "correct_answer": "falsch",
+     "explanation": "„Statt aber Bücher zu studieren, schloss ich mich einer Laufgruppe an …“"
+    },
+    {
+     "type": "true_false",
+     "question": "6. Eddy hat sein Ziel in weniger als einem Jahr erreicht.",
+     "points": 1,
+     "passage": 1,
+     "correct_answer": "richtig",
+     "explanation": "„Neun Monate später lief ich … über die Ziellinie.“"
+    }
+   ],
+   "max_score": 6
+  },
+  {
+   "content_id": "vizu-b1-l11-lesen-02",
+   "level": "B1",
+   "module": 1,
+   "lesson": 11,
+   "skill": "lesen",
+   "title": "Lesen Teil 2: Schnellfahrer und das Projekt „easy“",
+   "source": "book",
+   "metadata": {
+    "book_page": "183-184",
+    "key_source": "vizu",
+    "publish_hold": "Lösung von VIZU aus dem Text abgeleitet (kein offizieller Schlüssel) — in Lösung prüfen und bestätigen",
+    "note": "Lösung von VIZU aus dem Text abgeleitet (Zitat in der Erklärung) — bitte prüfen."
+   },
+   "instruction": "Wählen Sie bei jeder Aufgabe die richtige Lösung a, b oder c.",
+   "passages": [
+    {
+     "title": "Gemeinsame Aktion gegen Schnellfahrer",
+     "text": "In Nordrhein-Westfalen und Niedersachsen hat vor wenigen Tagen in Zusammenarbeit mit den Medien eine ungewöhnliche Aktion der Verkehrspolizei stattgefunden: 24 Stunden lang haben 4000 Polizisten in den beiden Bundesländern zum ersten Mal gleichzeitig die Geschwindigkeit von Autofahrern gemessen. Die Medien hatten in den Tagen davor die Bevölkerung über die geplante Kontrollaktion informiert, die Autofahrer wussten also genau, was geschehen würde. Die Bilanz ist positiv: In Nordrhein-Westfalen zum Beispiel waren 24.000 Autofahrer zu schnell, das waren rund drei Prozent der kontrollierten Fahrzeuge – an anderen Tagen sind es im Durchschnitt acht Prozent.\nDas starke Interesse der Medien am Kontroll-Marathon hat offenbar zu einer positiven Reaktion der Bevölkerung geführt: Die meisten Autofahrer sind verantwortungsbewusster gefahren und haben sich an die Geschwindigkeitsregeln gehalten. Viele haben erkannt, dass schnelles Fahren sie nicht viel früher ans Ziel bringt.\nIn Nordrhein-Westfalen wurde der schlimmste Schnellfahrer auf einer Autobahn im Raum Düsseldorf fotografiert. Statt der erlaubten 60 fuhr er 176 Stundenkilometer. Nun erwarten ihn eine Geldstrafe von 680 Euro und drei Monate Fahrverbot. Mit einer hohen Strafe muss auch ein 19-jähriger Fahranfänger rechnen, der bei Braunschweig in einer geschlossenen Ortschaft 66 Stundenkilometer zu schnell war und außerdem Alkohol getrunken hatte.\n(aus einer deutschen Regionalzeitung)"
+    },
+    {
+     "title": "„easy“-Beschäftigungsprojekt startet in Salzburg",
+     "text": "Ziel des Projektes ist, Jugendlichen in Krisensituationen einen Start in ein geregeltes Leben zu ermöglichen. Für ihre Tätigkeit erhalten die 15- bis 18-Jährigen fünf Euro pro Stunde.\nKlingt gut. Einfach wird es trotzdem nicht, die Jugendlichen für das Projekt zu interessieren. Denn „easy“ ist für junge Erwachsene gedacht, die Probleme in ihrem Leben haben, z. B. die Schule nicht abgeschlossen, kein Dach über dem Kopf und keine Arbeit haben. „Wir wollen Jugendlichen in Krisensituationen eine Chance geben, sich selbst auszuprobieren“, sagt Projektleiterin Beatrix Selih.\nNiemand zwingt sie, die Teilnehmer können selbst entscheiden, wann und ob sie kommen. „Wir hoffen, dass die fünf Euro pro Arbeitsstunde und das Gefühl der Zufriedenheit sie dazu bewegen, immer wieder zu kommen.“ Das Gefühl, etwas geleistet zu haben und dafür entlohnt zu werden, sei ein wichtiger Grund, „easy“ nicht zu verlassen.\nAcht Jugendliche kann die Gruppe aus Ergotherapeuten und zwei Sozialpädagogen gleichzeitig betreuen. Langsam lernen die Teilnehmer dabei, wie es ist, einen sinnvoll organisierten Tag mit Aufstehen, Arbeiten und Freizeit zu haben. Damit ist das von dem Land Salzburg finanzierte Projekt ein erster Schritt in regelmäßige Tätigkeiten – und damit der Anfang eines geregelten Lebens.\n(aus einer österreichischen Zeitung)"
+    }
+   ],
+   "questions": [
+    {
+     "type": "multiple_choice",
+     "question": "7. In diesem Text geht es um …",
+     "options": [
+      "eine große Polizeiaktion gegen zu schnelles Fahren.",
+      "strengere Strafen für zu schnelle Autofahrer.",
+      "eine bekannte Methode der Verkehrspolizei."
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 1,
+     "explanation": "„… eine ungewöhnliche Aktion der Verkehrspolizei …“"
+    },
+    {
+     "type": "multiple_choice",
+     "question": "8. Die geplante Kontrollaktion …",
+     "options": [
+      "sollte ursprünglich geheim bleiben.",
+      "war für die Medien kein interessantes Thema.",
+      "wurde vorher durch die Medien bekannt gemacht."
+     ],
+     "correct_answer": "C",
+     "points": 1,
+     "passage": 1,
+     "explanation": "„Die Medien hatten … informiert …“"
+    },
+    {
+     "type": "multiple_choice",
+     "question": "9. Der Fahrer, der am schnellsten gefahren ist, …",
+     "options": [
+      "muss 176 € Strafe zahlen.",
+      "darf ein Vierteljahr lang kein Auto fahren.",
+      "war erst 19 Jahre alt."
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1,
+     "explanation": "„… drei Monate Fahrverbot.“"
+    },
+    {
+     "type": "multiple_choice",
+     "question": "10. In diesem Text geht es um ein Projekt, das …",
+     "options": [
+      "Jugendlichen ohne Arbeit oder Wohnung helfen soll.",
+      "Schulen für Jugendliche ohne Beschäftigung gründen will.",
+      "Freizeitangebote für Jugendliche ausprobiert."
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 2
+    },
+    {
+     "type": "multiple_choice",
+     "question": "11. Wer bei dem Projekt mitmacht, …",
+     "options": [
+      "muss jeden Tag dort arbeiten.",
+      "muss älter als 18 sein.",
+      "bekommt einen Stundenlohn von 5 Euro."
+     ],
+     "correct_answer": "C",
+     "points": 1,
+     "passage": 2,
+     "explanation": "„… erhalten … fünf Euro pro Stunde.“"
+    },
+    {
+     "type": "multiple_choice",
+     "question": "12. Mit der Zeit lernen die Jugendlichen, …",
+     "options": [
+      "dass sie nicht so viel Freizeit brauchen.",
+      "welche Vorteile ein geregeltes Leben hat.",
+      "dass auch uninteressante Tätigkeiten Geld bringen."
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 2
+    }
+   ],
+   "max_score": 6
+  },
+  {
+   "content_id": "vizu-b1-l11-lesen-03",
+   "level": "B1",
+   "module": 1,
+   "lesson": 11,
+   "skill": "lesen",
+   "title": "Lesen Teil 3: Sport-Anzeigen",
+   "source": "book",
+   "metadata": {
+    "book_page": "185-186",
+    "key_source": "vizu",
+    "publish_hold": "Lösung von VIZU aus dem Text abgeleitet (kein offizieller Schlüssel) — in Lösung prüfen und bestätigen",
+    "note": "Lösung von VIZU aus dem Text abgeleitet (Zitat in der Erklärung) — bitte prüfen."
+   },
+   "instruction": "Welche Anzeige passt? Für eine Situation gibt es keine passende Anzeige (0).",
+   "passages": [
+    {
+     "title": "Anzeigen A–J",
+     "text": "A — Heiße Latin-Rhythmen wie Cha-cha-cha, Salsa, Samba und Merengue kombiniert mit heißen Schritten und Figuren. Keine Vorkenntnisse erforderlich! Im Vordergrund steht die Lust, sich zu toller Musik zu bewegen. info@tanzfit.ch\nB — Trainieren Sie Arme und Beine mit einer Mischung aus Skilanglauf und schnellem Gehen. Nordic Walking schont die Gelenke und ist auch für Menschen ohne Erfahrung als Ski(lang)läufer geeignet. www.nordwalk.de\nC — Bike fit, das perfekte Training auf dem stationären Fahrrad für alle, die in Form bleiben und Spaß haben wollen. Die ideale Alternative zum Radfahren im Freien. Geschwindigkeit kann individuell geregelt werden. www.bike_fit.at\nD — Kombi-Training: spezielle Übungen zur Kräftigung der Rücken- und Bauchmuskulatur, zur Stabilisierung der Wirbelsäule und der Körperhaltung. Sagen Sie Ihren Rückenbeschwerden ade! Geschultes Personal. info@athleticus.at\nE — Baby da, aber keine Zeit für etwas Gymnastik, denn wo soll das Baby in der Zwischenzeit bleiben? Kein Problem! Ich komme zu Ihnen nach Hause und Sie können problemlos mit mir gemeinsam Ihr persönliches Trainingsprogramm erstellen und durchführen.\nF — Rad-Wandertouren auf Mallorca: Jede Woche 5 tolle Touren durch die schönsten Landschaften im Südwesten der Insel. Eigenes Rad erforderlich. Unterkunft in einer herrlich gelegenen Villa (mit Pool). Maximal 10 Personen!\nG — Mit Wing Tsun könnt ihr euch gegen Angreifer verteidigen. Keine sportlichen Voraussetzungen nötig, Körpergröße und Kraft spielen keine Rolle! Wing Tsun schult Körper und Geist. Neue Kurse wöchentlich in Berlin Mitte.\nH — Squash gegen Stress! Ärger im Büro, Probleme in der Familie? Vergessen Sie alles bei einer Partie Squash. Für zwei Spieler kostet der Raum 8 Euro die Stunde. www.creative-squash.at\nI — (Beispiel) Ich habe wieder Lust, regelmäßig laufen zu gehen und würde mich freuen, wenn jemand neben mir her läuft. Noch bin ich nicht ganz fit.\nJ — Ballettunterricht für Kinder: Wir lernen alle Grundschritte des Balletts an der Stange sowie in der Mitte und üben längere Sequenzen ein. Regelmäßige Aufführungen für Freunde und Verwandte. info@ballettino.de"
+    }
+   ],
+   "questions": [
+    {
+     "type": "matching",
+     "question": "Welche Anzeige passt zu welcher Situation? (Jede Anzeige nur einmal; I ist das Beispiel; „0“ = keine passt.)",
+     "items": [
+      "13. Franka hat früher sehr, sehr gern getanzt, dazu hätte sie auch jetzt Lust.",
+      "14. Sonja und ihre Freundinnen möchten in ihrem Urlaub aufs Fahrrad nicht verzichten.",
+      "15. Roberta ist vor einigen Wochen Mutter geworden und hat keine Zeit fürs Fitnesscenter.",
+      "16. Tim und Michelle möchten, dass ihre kleine Tochter einen Tanzkurs besucht.",
+      "17. Geraldine, 24, interessiert sich für Kampfsportarten aus Fernost.",
+      "18. Rolf ist neu in der Stadt und sucht Anschluss an eine Basketball-Gruppe.",
+      "19. Maurice will etwas für seinen Rücken tun."
+     ],
+     "targets": [
+      "Anzeige A",
+      "Anzeige B",
+      "Anzeige C",
+      "Anzeige D",
+      "Anzeige E",
+      "Anzeige F",
+      "Anzeige G",
+      "Anzeige H",
+      "Anzeige I",
+      "Anzeige J",
+      "0 — keine passende Anzeige"
+     ],
+     "pairs": {
+      "1": "A",
+      "2": "F",
+      "3": "E",
+      "4": "J",
+      "5": "G",
+      "6": "K",
+      "7": "D"
+     },
+     "points": 7,
+     "passage": 1,
+     "explanation": "13 A · 14 F · 15 E · 16 J · 17 G · 18 0 · 19 D"
+    }
+   ],
+   "max_score": 7
+  },
+  {
+   "content_id": "vizu-b1-l11-lesen-04",
+   "level": "B1",
+   "module": 1,
+   "lesson": 11,
+   "skill": "lesen",
+   "title": "Lesen Teil 4: Leserbriefe zum Musikunterricht",
+   "source": "book",
+   "metadata": {
+    "book_page": "187-188",
+    "key_source": "vizu",
+    "publish_hold": "Lösung von VIZU aus dem Text abgeleitet (kein offizieller Schlüssel) — in Lösung prüfen und bestätigen",
+    "note": "Lösung von VIZU aus dem Text abgeleitet (Zitat in der Erklärung) — bitte prüfen."
+   },
+   "instruction": "Ist die Person für weniger Musikunterricht an der Schule? Ja oder Nein?",
+   "passages": [
+    {
+     "title": "Leserbriefe",
+     "text": "In einer deutschen Tageszeitung lesen Sie Leserbriefe zum Thema, ob der Musikunterricht im Schulprogramm bleiben soll oder nicht.\nBeispiel — Nora, 34, Freiburg: Musiklehrer kosten den Staat nicht mehr und leisten sicher nicht weniger als Lehrer anderer Schulfächer. Ich bin fest der Ansicht, dass die Abschaffung des Musikunterrichts eine große Ungerechtigkeit ihnen gegenüber bedeuten würde.\n20 — Boris, 56, Würzburg: Ich finde die Reaktionen auf die Kürzungen beim Musikunterricht völlig unbegründet. Dass gespart werden muss, ist seit langem bekannt. Auch in den Schulen. Dann bieten sich Fächer wie Musik oder Kunst doch geradezu an. Diese Fächer gefallen, wenn ich mich an meine Schulzeit erinnere, sowieso nur den wenigsten Kindern.\n21 — Katharina, 49, Leverkusen: Die Schulen brauchen gutes Lehrpersonal und gute Lehrmaterialien. Es glaubt doch niemand, dass der Unterricht sofort besser wird, wenn man die Struktur der Schulen verändert, schon gar nicht, wenn diese Änderungen vorerst nur eine Verkürzung des Stundenplans bedeuten. Weniger Musikunterricht löst das Problem nicht.\n22 — Nils, 42, Schwerin: Das Wissen der Menschheit nimmt in einem unglaublich schnellen Tempo zu. Mit dem bisherigen Bildungssystem ist es unmöglich, diese Vielfalt zu vermitteln. Nichts gegen Musik, aber man muss auf etwas verzichten, damit am Ende alles für die Vorbereitung der Kinder auf das weitere Leben getan worden ist.\n23 — Natascha, 25, Augsburg: Aha! Es ist also nicht schlimm, wenn jetzt eine Stunde Musik gestrichen wird. Dann ist es auch nicht schlimm, wenn es in zwei Jahren eine Stunde Sport, dann eine Stunde Mathe weniger gibt. Was ist aber, wenn am Ende nichts mehr zu streichen ist? Wollen wir das wirklich?\n24 — Matteo, 37, Tübingen: Am Musikunterricht ist neben dem Wissen vor allem auch das gemeinsame Tun wichtig. Musik ist für die Persönlichkeitsentwicklung, Teamfähigkeit, Toleranz und Verantwortung von größter Wichtigkeit. Dafür sind zwei Stunden in der Woche nicht viel.\n25 — Helga, 38, Rostock: Man darf nicht so tun, als gäbe es die schlechten Ergebnisse der PISA-Studien nicht. Die Musikerziehung kann warten, der Zug der Zukunft nicht. Vielleicht klingt diese Ansicht hart, sie ist aber leider die bittere Wahrheit.\n26 — Oskar, 32, Kiel: Die Entscheidung hängt damit zusammen, dass Musikunterricht für das spätere Leben – im Gegensatz etwa zu Deutsch, Mathematik oder Naturwissenschaften – nicht erforderlich ist. Außerdem ist niemand ein schlechter Mensch, wenn er kein Instrument spielen kann."
+    }
+   ],
+   "questions": [
+    {
+     "type": "multiple_choice",
+     "question": "20. Boris: Ist die Person für weniger Musikunterricht an der Schule?",
+     "options": [
+      "Ja",
+      "Nein"
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "21. Katharina: Ist die Person für weniger Musikunterricht an der Schule?",
+     "options": [
+      "Ja",
+      "Nein"
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "22. Nils: Ist die Person für weniger Musikunterricht an der Schule?",
+     "options": [
+      "Ja",
+      "Nein"
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "23. Natascha: Ist die Person für weniger Musikunterricht an der Schule?",
+     "options": [
+      "Ja",
+      "Nein"
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "24. Matteo: Ist die Person für weniger Musikunterricht an der Schule?",
+     "options": [
+      "Ja",
+      "Nein"
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "25. Helga: Ist die Person für weniger Musikunterricht an der Schule?",
+     "options": [
+      "Ja",
+      "Nein"
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "26. Oskar: Ist die Person für weniger Musikunterricht an der Schule?",
+     "options": [
+      "Ja",
+      "Nein"
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 1
+    }
+   ],
+   "max_score": 7
+  },
+  {
+   "content_id": "vizu-b1-l11-lesen-05",
+   "level": "B1",
+   "module": 1,
+   "lesson": 11,
+   "skill": "lesen",
+   "title": "Lesen Teil 5: Hausordnung im Wohnheim",
+   "source": "book",
+   "metadata": {
+    "book_page": "189-190",
+    "key_source": "vizu",
+    "publish_hold": "Lösung von VIZU aus dem Text abgeleitet (kein offizieller Schlüssel) — in Lösung prüfen und bestätigen",
+    "note": "Lösung von VIZU aus dem Text abgeleitet (Zitat in der Erklärung) — bitte prüfen."
+   },
+   "instruction": "Lesen Sie die Hausordnung und wählen Sie die richtige Lösung.",
+   "passages": [
+    {
+     "title": "Regeln für alle Bewohner(innen) des Wohnheims",
+     "text": "Regeln für alle Bewohner(innen) des Wohnheims\nVon 13.00–15.00 und 22.00–07.00 Uhr sollte im Wohnheim Ruhe sein. Partys sind zu keiner Stunde erlaubt. Das Übernachten von Besuchern im Wohnheim ist verboten. Das Halten von Haustieren ist nicht erlaubt.\nAus Sicherheitsgründen immer Flur-, Haus- und Zimmertür abschließen. Die Heimleitung ist nicht verantwortlich für den Verlust oder die Beschädigung des Eigentums durch Diebstahl, Feuer, Wasserrohrbruch oder andere Vorkommnisse. Der Abschluss einer Versicherung wird daher dringend empfohlen.\nJede(r) Student/in ist für die Sauberhaltung des eigenen Raumes verantwortlich. Es finden regelmäßige Kontrollen statt, die Bewohner werden zwei Tage zuvor informiert. Das Anheften von Postern und Bildern ist nur in den Zimmern an den dafür vorgesehenen Pinnwänden erlaubt.\nKüche, Dusche und Toiletten müssen sauber gehalten werden. Abfall ist in die Mülleimer zu leeren.\nLicht nach Benutzung ausmachen und die Wasserhähne abdrehen; bei Missbrauch (z. B. von Heizung und heißem Wasser) werden die Kosten auf alle Wohnheimbewohner verteilt.\nIm Falle von Zerstörung gemeinsamen Eigentums (Waschmaschine, Trockner, Küche, Bad, Treppenhaus, Eingangshalle etc.) werden die Kosten auf die Bewohner(innen) des Wohnheims verteilt.\nRauchen ist im Wohnheim nicht erlaubt! Bistro und Innenhof sind als Raucherzone deklariert. Betrunkenheit wird nicht akzeptiert. Es herrscht absolutes Drogenverbot!\nIm Notfall, bei Reparaturen sowie aus hygienischen oder Sicherheitsgründen darf folgendes Personal einen Raum betreten: der Campusdirektor, der Wohnheimdirektor, der Wohnheimverwalter und der Hausmeister."
+    }
+   ],
+   "questions": [
+    {
+     "type": "multiple_select",
+     "question": "27. Was darf man im Wohnheim nicht? (Mehrere Antworten sind richtig.)",
+     "options": [
+      "Sich nachts etwas kochen.",
+      "Hunde, Katzen usw. in seinem Zimmer halten.",
+      "Plakate an Fenstern aufhängen."
+     ],
+     "correct_answers": [
+      "B",
+      "C"
+     ],
+     "points": 1,
+     "passage": 1,
+     "explanation": "Haustiere sind verboten; Poster nur an den Pinnwänden in den Zimmern."
+    },
+    {
+     "type": "multiple_choice",
+     "question": "28. Falls etwas im Haus zerstört wird, …",
+     "options": [
+      "wird der Schuldige nicht gesucht.",
+      "muss der Schuldige das Wohnheim verlassen.",
+      "müssen alle Wohnheimbewohner für den Schaden zahlen."
+     ],
+     "correct_answer": "C",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "29. Die Zimmer der Wohnheimbewohner …",
+     "options": [
+      "werden alle zwei Tage sauber gemacht.",
+      "werden von den Studenten selber geputzt.",
+      "dürfen nie von einer dritten Person betreten werden."
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "30. Aus Gründen der Sicherheit …",
+     "options": [
+      "darf keine Tür unverschlossen bleiben.",
+      "dürfen keine Besucher ins Heim kommen.",
+      "darf nirgendwo im Heim geraucht werden."
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 1
+    }
+   ],
+   "max_score": 4
+  },
+  {
+   "content_id": "vizu-b1-l11-hoeren-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 11,
+   "skill": "hoeren",
+   "title": "Hören Teil 1: Fünf kurze Texte",
+   "source": "book",
+   "metadata": {
+    "book_page": 191,
+    "key_source": "pending",
+    "note": "Audio und Lösung fehlen im Quellmaterial — Audio hochladen und Lösung festlegen."
+   },
+   "key_pending": true,
+   "instruction": "Sie hören fünf kurze Texte zweimal. Zu jedem Text lösen Sie zwei Aufgaben.",
+   "questions": [
+    {
+     "type": "true_false",
+     "question": "Text 1 — 1. Dies ist eine Information für die Kollegen von Dr. Steffens.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Text 1 — 2. Im Notfall kann man …",
+     "options": [
+      "eine Kollegin von Dr. Steffens anrufen.",
+      "in den Pulverhäuserweg 7 gehen.",
+      "am Montag in die Praxis kommen."
+     ],
+     "points": 1
+    },
+    {
+     "type": "true_false",
+     "question": "Text 2 — 3. In den nächsten Tagen ist keine Wetterbesserung zu erwarten.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Text 2 — 4. Besonders viel Schnee gab es …",
+     "options": [
+      "im Westen Deutschlands.",
+      "auf allen Autobahnen.",
+      "im Süden Deutschlands."
+     ],
+     "points": 1
+    },
+    {
+     "type": "true_false",
+     "question": "Text 3 — 5. Die Ansage ist für die Fahrgäste aller U-Bahn-Linien.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Text 3 — 6. Am kommenden Wochenende fährt die U4 …",
+     "options": [
+      "bis Schwedenplatz.",
+      "bis Heiligenstadt.",
+      "bis Stephansplatz."
+     ],
+     "points": 1
+    },
+    {
+     "type": "true_false",
+     "question": "Text 4 — 7. Kerstin war noch nicht in der neuen Disko.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Text 4 — 8. Wo befindet sich die Disko?",
+     "options": [
+      "Magdalenastraße 5.",
+      "Burgstraße 23.",
+      "Reuterplatz 18."
+     ],
+     "points": 1
+    },
+    {
+     "type": "true_false",
+     "question": "Text 5 — 9. Im Mittelpunkt der Aktion stehen Produkte für Jugendliche und junge Erwachsene.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Text 5 — 10. Die teuerste Jeans kostet …",
+     "options": [
+      "15 Franken.",
+      "25 Franken.",
+      "30 Franken."
+     ],
+     "points": 1
+    }
+   ],
+   "max_score": 10
+  },
+  {
+   "content_id": "vizu-b1-l11-hoeren-02",
+   "level": "B1",
+   "module": 1,
+   "lesson": 11,
+   "skill": "hoeren",
+   "title": "Hören Teil 2: Führung durch den Stephansdom",
+   "source": "book",
+   "metadata": {
+    "book_page": 192,
+    "key_source": "pending",
+    "note": "Audio und Lösung fehlen im Quellmaterial — Audio hochladen und Lösung festlegen."
+   },
+   "key_pending": true,
+   "instruction": "Sie hören einen Text einmal: eine Führung durch den Stephansdom in Wien.",
+   "questions": [
+    {
+     "type": "multiple_choice",
+     "question": "11. Wann findet keine Führung statt?",
+     "options": [
+      "An Festtagen.",
+      "An Wochentagen nachmittags.",
+      "Am Sonntagvormittag."
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "12. Den Audio-Guide braucht man besonders, …",
+     "options": [
+      "wenn sehr viele Leute in der Kirche sind.",
+      "wenn man sich im Dunkel befindet.",
+      "wenn man nur Deutsch spricht."
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "13. Der Nordturm …",
+     "options": [
+      "hat eine sehr große Glocke.",
+      "ist nur an bestimmten Tagen geöffnet.",
+      "ist nur von außen zu Fuß zu erreichen."
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "14. Der Südturm ist …",
+     "options": [
+      "173 m hoch.",
+      "343 m hoch.",
+      "137 m hoch."
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "15. Wann findet im Dom ein Konzert statt?",
+     "options": [
+      "Jeden Tag um 20:30 Uhr.",
+      "An Feiertagen.",
+      "Freitags und samstags."
+     ],
+     "points": 1
+    }
+   ],
+   "max_score": 5
+  },
+  {
+   "content_id": "vizu-b1-l11-hoeren-03",
+   "level": "B1",
+   "module": 1,
+   "lesson": 11,
+   "skill": "hoeren",
+   "title": "Hören Teil 3: Gespräch in der Mensa",
+   "source": "book",
+   "metadata": {
+    "book_page": 193,
+    "key_source": "pending",
+    "note": "Audio und Lösung fehlen im Quellmaterial — Audio hochladen und Lösung festlegen."
+   },
+   "key_pending": true,
+   "instruction": "Sie hören ein Gespräch einmal. Richtig oder falsch?",
+   "questions": [
+    {
+     "type": "true_false",
+     "question": "16. Axel findet das Essen in der Mensa nicht so gut.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "true_false",
+     "question": "17. Ulrike hat auch früher selten in der Mensa gegessen.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "true_false",
+     "question": "18. Ulrike kocht sich jeden Tag ihr Abendessen selbst.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "true_false",
+     "question": "19. Ulrike hat eine eigene Wohnung mit kompletter Küche.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "true_false",
+     "question": "20. Von ihrer Mutter und Großmutter hat Ulrike kochen gelernt.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "true_false",
+     "question": "21. Axel kann sehr gut Spaghetti kochen.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "true_false",
+     "question": "22. Ulrike gibt Axel den Tipp, leichte Rezepte aus dem Internet auszuprobieren.",
+     "points": 1,
+     "passage": 1
+    }
+   ],
+   "max_score": 7
+  },
+  {
+   "content_id": "vizu-b1-l11-hoeren-04",
+   "level": "B1",
+   "module": 1,
+   "lesson": 11,
+   "skill": "hoeren",
+   "title": "Hören Teil 4: Diskussion — Weihnachten steht vor der Tür",
+   "source": "book",
+   "metadata": {
+    "book_page": 194,
+    "key_source": "pending",
+    "note": "Audio und Lösung fehlen im Quellmaterial — Audio hochladen und Lösung festlegen."
+   },
+   "key_pending": true,
+   "instruction": "Sie hören die Diskussion zweimal: Moderatorin, Paul Gärtner und Nicole Siebert. Wer sagt was?",
+   "questions": [
+    {
+     "type": "multiple_choice",
+     "question": "23. Wer sagt das? „Am schönsten sind die Tage zwischen dem 24.12. und dem 01.01.“",
+     "options": [
+      "Moderatorin",
+      "Paul Gärtner",
+      "Nicole Siebert"
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "24. Wer sagt das? „Gutes Essen ist Teil des Festes.“",
+     "options": [
+      "Moderatorin",
+      "Paul Gärtner",
+      "Nicole Siebert"
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "25. Wer sagt das? „Heute nutzen viele Leute Weihnachten für eine Urlaubsreise.“",
+     "options": [
+      "Moderatorin",
+      "Paul Gärtner",
+      "Nicole Siebert"
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "26. Wer sagt das? „Kinder werden an Weihnachten zunehmend mit Computerspielen beschenkt.“",
+     "options": [
+      "Moderatorin",
+      "Paul Gärtner",
+      "Nicole Siebert"
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "27. Wer sagt das? „Nach Weihnachten tauschen immer mehr Menschen Geschenke um.“",
+     "options": [
+      "Moderatorin",
+      "Paul Gärtner",
+      "Nicole Siebert"
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "28. Wer sagt das? „Für die Auswahl eines passenden Geschenks braucht man Zeit zum Überlegen.“",
+     "options": [
+      "Moderatorin",
+      "Paul Gärtner",
+      "Nicole Siebert"
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "29. Wer sagt das? „Persönliche Geschenke sind nicht unbedingt teuer.“",
+     "options": [
+      "Moderatorin",
+      "Paul Gärtner",
+      "Nicole Siebert"
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "30. Wer sagt das? „Das Weihnachtsfest wird immer mehr zu einem Gewinn bringenden Geschäft.“",
+     "options": [
+      "Moderatorin",
+      "Paul Gärtner",
+      "Nicole Siebert"
+     ],
+     "points": 1
+    }
+   ],
+   "max_score": 8
+  },
+  {
+   "content_id": "vizu-b1-l11-schreiben-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 11,
+   "skill": "schreiben",
+   "title": "Schreiben Teil 1: E-Mail — Hilfe bei der Wohnungssuche",
+   "source": "book",
+   "metadata": {
+    "book_page": 195
+   },
+   "task_type": "email",
+   "prompt": "Sie fangen im kommenden Semester mit Ihrem Studium an und brauchen Hilfe bei der Wohnungssuche. Ein Bekannter / eine Bekannte studiert bereits an Ihrem Studienort. Schreiben Sie eine E-Mail (circa 80 Wörter):\n- Beschreiben Sie: Was und wo wollen Sie studieren?\n- Begründen Sie: Warum suchen Sie eine Wohnung in der Nähe der Uni?\n- Machen Sie einen Vorschlag: Wie kann Ihnen die Person bei der Wohnungssuche helfen?\nAchten Sie auf den Textaufbau (Anrede, Einleitung, Inhaltspunkte, Schluss).\n\nSprachliche Mittel: Lieber Georg – Liebe Paula · Ich hoffe, es geht dir gut. · Ich schreibe dir, weil … · Als Erstes möchte ich … · Außerdem will ich … · Der Grund dafür ist, dass … · Ich schlage vor, dass … · Schreib mir bitte so bald wie möglich. · Mit lieben Grüßen",
+   "audience": "Bekannte (informell)",
+   "min_words": 60,
+   "max_words": 130,
+   "time_limit": 20
+  },
+  {
+   "content_id": "vizu-b1-l11-schreiben-02",
+   "level": "B1",
+   "module": 1,
+   "lesson": 11,
+   "skill": "schreiben",
+   "title": "Schreiben Teil 2: Meinung — Kinder und Karriere",
+   "source": "book",
+   "metadata": {
+    "book_page": 196
+   },
+   "task_type": "opinion",
+   "prompt": "Beim Surfen finden Sie den Blog „Kinder und Karriere – leichter als man denkt?“. Stefan schrieb: „Kinder und Karriere, das ist meiner Ansicht nach leider nicht mehr möglich. Wer heute im Beruf erfolgreich sein will, kann nicht gleichzeitig Kinder großziehen. In unserer Gesellschaft zählt nur noch Leistung!“\n\nSchreiben Sie nun Ihre Meinung (circa 80 Wörter).\n\nSprachliche Mittel: … ist ein sehr interessantes Thema. · Meiner Meinung nach … · Ich bin der Ansicht, dass … · Auf der einen Seite …, auf der anderen Seite … · Außerdem muss man … · Abschließend möchte ich hinzufügen, dass … · Wie denken die anderen darüber?",
+   "audience": "Blog-Leser",
+   "min_words": 60,
+   "max_words": 150,
+   "time_limit": 25
+  },
+  {
+   "content_id": "vizu-b1-l11-schreiben-03",
+   "level": "B1",
+   "module": 1,
+   "lesson": 11,
+   "skill": "schreiben",
+   "title": "Schreiben Teil 3: Formelle E-Mail — Absage der Wahlparty",
+   "source": "book",
+   "metadata": {
+    "book_page": 197
+   },
+   "task_type": "email",
+   "prompt": "Am Sonntag finden Parlamentswahlen statt und Ihr Nachbar, Herr Engenbach, hat Sie zu einer Wahlparty in seinem Garten eingeladen. An dem Tag können Sie nicht kommen. Entschuldigen Sie sich höflich und berichten Sie, warum (circa 40 Wörter). Vergessen Sie nicht Anrede und Grußformel.\n\nSprachliche Mittel: Sehr geehrter Herr … · Es tut mir leid, aber … · Ich muss Ihnen leider mitteilen, dass … · Der Grund dafür ist folgender: … · Leider muss ich kurzfristig … · Mit freundlichen Grüßen",
+   "audience": "Herr Engenbach (formell)",
+   "min_words": 30,
+   "max_words": 80,
+   "time_limit": 15
+  },
+  {
+   "content_id": "vizu-b1-l11-sprechen-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 11,
+   "skill": "sprechen",
+   "title": "Sprechen Teil 1: Gemeinsam planen — Abschiedsparty",
+   "source": "book",
+   "metadata": {
+    "book_page": 198
+   },
+   "topic": "Abschiedsparty zur Überraschung",
+   "prompt": "Ein deutscher Student, mit dem Sie zwei Semester oft zusammen waren, fliegt in zwei Wochen zurück. Sie wollen ihn mit einer Abschiedsparty überraschen. Planen Sie gemeinsam: Wann? (Tag, Uhrzeit) Wo? Wen noch einladen? Abschiedsgeschenk besorgen …",
+   "questions": [
+    "Wann?",
+    "Wo?",
+    "Wen noch einladen?",
+    "Abschiedsgeschenk"
+   ],
+   "response_type": "dialog",
+   "min_duration": 90,
+   "max_duration": 180,
+   "speech_goal": "Vorschläge machen, auf Vorschläge reagieren, sich einigen."
+  },
+  {
+   "content_id": "vizu-b1-l11-sprechen-02",
+   "level": "B1",
+   "module": 1,
+   "lesson": 11,
+   "skill": "sprechen",
+   "title": "Sprechen Teil 2: Präsentation — Kino oder Theater?",
+   "source": "book",
+   "metadata": {
+    "book_page": 200
+   },
+   "topic": "„Ich will ins Kino!“",
+   "prompt": "Sie sollen Ihren Zuhörern ein aktuelles Thema präsentieren: Mögen Kinder Kino lieber als Theater?\nFolie 1: Stellen Sie das Thema vor („Ich will ins Kino!“) und erklären Sie Inhalt und Struktur.\nFolie 2: Berichten Sie von Ihrer Situation oder einem Erlebnis (Meine persönlichen Erfahrungen).\nFolie 3: Berichten Sie von der Situation in Ihrem Heimatland (die Beliebtheit des Kinos unter Kindern) und geben Sie Beispiele.\nFolie 4: Nennen Sie Vor- und Nachteile und Ihre Meinung, mit Beispielen.\nFolie 5: Beenden Sie die Präsentation und bedanken Sie sich bei den Zuhörern.",
+   "questions": [
+    "Thema",
+    "Erfahrungen",
+    "Heimatland",
+    "Vor- und Nachteile",
+    "Abschluss"
+   ],
+   "response_type": "monolog",
+   "preparation_time": 300,
+   "min_duration": 120,
+   "max_duration": 180,
+   "speech_goal": "Präsentation mit fünf Folien."
+  },
+  {
+   "content_id": "vizu-b1-l11-sprechen-03",
+   "level": "B1",
+   "module": 1,
+   "lesson": 11,
+   "skill": "sprechen",
+   "title": "Sprechen Teil 2: Präsentation — Ausgehen oder einladen?",
+   "source": "book",
+   "metadata": {
+    "book_page": 201
+   },
+   "topic": "„Wollen wir ausgehen?“",
+   "prompt": "Sie sollen Ihren Zuhörern ein aktuelles Thema präsentieren: Mit Freunden ausgehen oder Freunde einladen?\nFolie 1: Stellen Sie das Thema vor („Wollen wir ausgehen?“) und erklären Sie Inhalt und Struktur.\nFolie 2: Berichten Sie von Ihrer Situation oder einem Erlebnis (Meine persönlichen Erfahrungen).\nFolie 3: Berichten Sie von der Situation in Ihrem Heimatland (was die Leute lieber tun) und geben Sie Beispiele.\nFolie 4: Nennen Sie Vor- und Nachteile und Ihre Meinung, mit Beispielen.\nFolie 5: Beenden Sie die Präsentation und bedanken Sie sich bei den Zuhörern.",
+   "questions": [
+    "Thema",
+    "Erfahrungen",
+    "Heimatland",
+    "Vor- und Nachteile",
+    "Abschluss"
+   ],
+   "response_type": "monolog",
+   "preparation_time": 300,
+   "min_duration": 120,
+   "max_duration": 180,
+   "speech_goal": "Präsentation mit fünf Folien."
+  },
+  {
+   "content_id": "vizu-b1-l11-wortschatz-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 11,
+   "skill": "wortschatz",
+   "title": "Wortschatz: Umwelt und Klimaschutz — 15 Redewendungen",
+   "source": "book",
+   "metadata": {
+    "book_page": 202,
+    "note": "Das Buch erklärt die Redewendungen auf Deutsch („Bedeutung“)."
+   },
+   "words": [
+    {
+     "word": "die Umwelt schützen",
+     "translation": "die Natur und die Umwelt bewahren",
+     "group": "Umwelt und Klimaschutz"
+    },
+    {
+     "word": "Bäume pflanzen",
+     "translation": "neue Bäume setzen",
+     "group": "Umwelt und Klimaschutz"
+    },
+    {
+     "word": "Müll trennen",
+     "translation": "Abfälle richtig sortieren",
+     "group": "Umwelt und Klimaschutz"
+    },
+    {
+     "word": "Energie sparen",
+     "translation": "weniger Energie verbrauchen",
+     "group": "Umwelt und Klimaschutz"
+    },
+    {
+     "word": "mit dem Fahrrad fahren",
+     "translation": "das Fahrrad als Verkehrsmittel nutzen",
+     "group": "Umwelt und Klimaschutz"
+    },
+    {
+     "word": "Wasser sparen",
+     "translation": "weniger Wasser verbrauchen",
+     "group": "Umwelt und Klimaschutz"
+    },
+    {
+     "word": "erneuerbare Energien nutzen",
+     "translation": "z. B. Solarenergie oder Windkraft verwenden",
+     "group": "Umwelt und Klimaschutz"
+    },
+    {
+     "word": "Plastik vermeiden",
+     "translation": "auf Plastikprodukte verzichten",
+     "group": "Umwelt und Klimaschutz"
+    },
+    {
+     "word": "ein nachhaltiges Leben führen",
+     "translation": "umweltbewusst und langfristig handeln",
+     "group": "Umwelt und Klimaschutz"
+    },
+    {
+     "word": "öffentliche Verkehrsmittel nutzen",
+     "translation": "Bus und Bahn statt Auto fahren",
+     "group": "Umwelt und Klimaschutz"
+    },
+    {
+     "word": "CO2-Emissionen reduzieren",
+     "translation": "weniger klimaschädliche Gase ausstoßen",
+     "group": "Umwelt und Klimaschutz"
+    },
+    {
+     "word": "die Natur bewahren",
+     "translation": "Landschaften und Lebensräume schützen",
+     "group": "Umwelt und Klimaschutz"
+    },
+    {
+     "word": "etwas recyceln",
+     "translation": "gebrauchte Materialien wiederverwerten",
+     "group": "Umwelt und Klimaschutz"
+    },
+    {
+     "word": "gegen den Klimawandel kämpfen",
+     "translation": "sich für den Schutz des Klimas einsetzen",
+     "group": "Umwelt und Klimaschutz"
+    },
+    {
+     "word": "sich für den Umweltschutz engagieren",
+     "translation": "aktiv etwas für die Umwelt tun",
+     "group": "Umwelt und Klimaschutz"
+    }
+   ],
+   "exercises": [
+    {
+     "title": "Zuordnung",
+     "source": "vizu",
+     "questions": [
+      {
+       "type": "matching",
+       "question": "Was passt zusammen? (Umwelt und Klimaschutz 1)",
+       "items": [
+        "die Umwelt schützen",
+        "Bäume pflanzen",
+        "Müll trennen",
+        "Energie sparen",
+        "mit dem Fahrrad fahren",
+        "Wasser sparen"
+       ],
+       "targets": [
+        "die Natur und die Umwelt bewahren",
+        "neue Bäume setzen",
+        "Abfälle richtig sortieren",
+        "weniger Energie verbrauchen",
+        "das Fahrrad als Verkehrsmittel nutzen",
+        "weniger Wasser verbrauchen",
+        "z. B. Solarenergie oder Windkraft verwenden"
+       ],
+       "pairs": {
+        "1": "A",
+        "2": "B",
+        "3": "C",
+        "4": "D",
+        "5": "E",
+        "6": "F"
+       },
+       "points": 6,
+       "passage": 1
+      },
+      {
+       "type": "matching",
+       "question": "Was passt zusammen? (Umwelt und Klimaschutz 2)",
+       "items": [
+        "erneuerbare Energien nutzen",
+        "Plastik vermeiden",
+        "ein nachhaltiges Leben führen",
+        "öffentliche Verkehrsmittel nutzen",
+        "CO2-Emissionen reduzieren",
+        "die Natur bewahren"
+       ],
+       "targets": [
+        "z. B. Solarenergie oder Windkraft verwenden",
+        "auf Plastikprodukte verzichten",
+        "umweltbewusst und langfristig handeln",
+        "Bus und Bahn statt Auto fahren",
+        "weniger klimaschädliche Gase ausstoßen",
+        "Landschaften und Lebensräume schützen",
+        "die Natur und die Umwelt bewahren"
+       ],
+       "pairs": {
+        "1": "A",
+        "2": "B",
+        "3": "C",
+        "4": "D",
+        "5": "E",
+        "6": "F"
+       },
+       "points": 6,
+       "passage": 1
+      },
+      {
+       "type": "matching",
+       "question": "Was passt zusammen? (Umwelt und Klimaschutz 3)",
+       "items": [
+        "etwas recyceln",
+        "gegen den Klimawandel kämpfen",
+        "sich für den Umweltschutz engagieren"
+       ],
+       "targets": [
+        "gebrauchte Materialien wiederverwerten",
+        "sich für den Schutz des Klimas einsetzen",
+        "aktiv etwas für die Umwelt tun",
+        "die Natur und die Umwelt bewahren"
+       ],
+       "pairs": {
+        "1": "A",
+        "2": "B",
+        "3": "C"
+       },
+       "points": 3,
+       "passage": 1
+      }
+     ],
+     "instruction": "Ordnen Sie jedem Ausdruck die passende Erklärung aus dem Buch zu."
+    },
+    {
+     "title": "Welcher Ausdruck passt?",
+     "source": "vizu",
+     "questions": [
+      {
+       "type": "multiple_choice",
+       "question": "„neue Bäume setzen“ — welcher Ausdruck passt?",
+       "options": [
+        "ein nachhaltiges Leben führen",
+        "Bäume pflanzen",
+        "öffentliche Verkehrsmittel nutzen"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„Abfälle richtig sortieren“ — welcher Ausdruck passt?",
+       "options": [
+        "Bäume pflanzen",
+        "Müll trennen",
+        "gegen den Klimawandel kämpfen"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„weniger Energie verbrauchen“ — welcher Ausdruck passt?",
+       "options": [
+        "etwas recyceln",
+        "Energie sparen",
+        "öffentliche Verkehrsmittel nutzen"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„das Fahrrad als Verkehrsmittel nutzen“ — welcher Ausdruck passt?",
+       "options": [
+        "etwas recyceln",
+        "mit dem Fahrrad fahren",
+        "Bäume pflanzen"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„weniger Wasser verbrauchen“ — welcher Ausdruck passt?",
+       "options": [
+        "Wasser sparen",
+        "die Umwelt schützen",
+        "mit dem Fahrrad fahren"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„z. B. Solarenergie oder Windkraft verwenden“ — welcher Ausdruck passt?",
+       "options": [
+        "erneuerbare Energien nutzen",
+        "Wasser sparen",
+        "CO2-Emissionen reduzieren"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„auf Plastikprodukte verzichten“ — welcher Ausdruck passt?",
+       "options": [
+        "Plastik vermeiden",
+        "die Umwelt schützen",
+        "sich für den Umweltschutz engagieren"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„umweltbewusst und langfristig handeln“ — welcher Ausdruck passt?",
+       "options": [
+        "Energie sparen",
+        "ein nachhaltiges Leben führen",
+        "erneuerbare Energien nutzen"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      }
+     ],
+     "instruction": "Welcher Ausdruck passt zur Erklärung? (Erklärungen aus dem Buch)"
+    },
+    {
+     "title": "Nemischa → o'zbekcha (1)",
+     "source": "vizu",
+     "questions": [
+      {
+       "type": "matching",
+       "question": "Was passt zusammen? (Umwelt und Klimaschutz 1)",
+       "items": [
+        "die Umwelt schützen",
+        "Bäume pflanzen",
+        "Müll trennen",
+        "Energie sparen",
+        "mit dem Fahrrad fahren",
+        "Wasser sparen"
+       ],
+       "targets": [
+        "atrof-muhitni asramoq",
+        "daraxt ekmoq",
+        "chiqindini saralamoq",
+        "energiyani tejamoq",
+        "velosipedda yurmoq",
+        "suvni tejamoq",
+        "qayta tiklanadigan energiyadan foydalanmoq"
+       ],
+       "pairs": {
+        "1": "A",
+        "2": "B",
+        "3": "C",
+        "4": "D",
+        "5": "E",
+        "6": "F"
+       },
+       "points": 6,
+       "passage": 1
+      },
+      {
+       "type": "matching",
+       "question": "Was passt zusammen? (Umwelt und Klimaschutz 2)",
+       "items": [
+        "erneuerbare Energien nutzen",
+        "Plastik vermeiden",
+        "ein nachhaltiges Leben führen",
+        "öffentliche Verkehrsmittel nutzen",
+        "CO2-Emissionen reduzieren",
+        "die Natur bewahren"
+       ],
+       "targets": [
+        "qayta tiklanadigan energiyadan foydalanmoq",
+        "plastikdan voz kechmoq",
+        "ekologik mas'uliyatli hayot kechirmoq",
+        "jamoat transportidan foydalanmoq",
+        "karbonat angidrid chiqindisini kamaytirmoq",
+        "tabiatni saqlab qolmoq",
+        "atrof-muhitni asramoq"
+       ],
+       "pairs": {
+        "1": "A",
+        "2": "B",
+        "3": "C",
+        "4": "D",
+        "5": "E",
+        "6": "F"
+       },
+       "points": 6,
+       "passage": 1
+      },
+      {
+       "type": "matching",
+       "question": "Was passt zusammen? (Umwelt und Klimaschutz 3)",
+       "items": [
+        "etwas recyceln",
+        "gegen den Klimawandel kämpfen",
+        "sich für den Umweltschutz engagieren"
+       ],
+       "targets": [
+        "biror narsani qayta ishlamoq",
+        "iqlim o'zgarishiga qarshi kurashmoq",
+        "atrof-muhitni muhofaza qilishda faol qatnashmoq",
+        "atrof-muhitni asramoq"
+       ],
+       "pairs": {
+        "1": "A",
+        "2": "B",
+        "3": "C"
+       },
+       "points": 3,
+       "passage": 1
+      }
+     ],
+     "instruction": "Har bir nemischa so'z yoki iboraga mos o'zbekcha tarjimani tanlang."
+    },
+    {
+     "title": "O'zbekcha → nemischa",
+     "source": "vizu",
+     "questions": [
+      {
+       "type": "multiple_choice",
+       "question": "„daraxt ekmoq“ — nemischa qanday?",
+       "options": [
+        "ein nachhaltiges Leben führen",
+        "Bäume pflanzen",
+        "öffentliche Verkehrsmittel nutzen"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„chiqindini saralamoq“ — nemischa qanday?",
+       "options": [
+        "Müll trennen",
+        "Bäume pflanzen",
+        "gegen den Klimawandel kämpfen"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„energiyani tejamoq“ — nemischa qanday?",
+       "options": [
+        "etwas recyceln",
+        "Energie sparen",
+        "öffentliche Verkehrsmittel nutzen"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„velosipedda yurmoq“ — nemischa qanday?",
+       "options": [
+        "mit dem Fahrrad fahren",
+        "etwas recyceln",
+        "Bäume pflanzen"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„suvni tejamoq“ — nemischa qanday?",
+       "options": [
+        "die Umwelt schützen",
+        "Wasser sparen",
+        "mit dem Fahrrad fahren"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„qayta tiklanadigan energiyadan foydalanmoq“ — nemischa qanday?",
+       "options": [
+        "erneuerbare Energien nutzen",
+        "CO2-Emissionen reduzieren",
+        "Wasser sparen"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„plastikdan voz kechmoq“ — nemischa qanday?",
+       "options": [
+        "sich für den Umweltschutz engagieren",
+        "Plastik vermeiden",
+        "die Umwelt schützen"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„ekologik mas'uliyatli hayot kechirmoq“ — nemischa qanday?",
+       "options": [
+        "erneuerbare Energien nutzen",
+        "Energie sparen",
+        "ein nachhaltiges Leben führen"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„jamoat transportidan foydalanmoq“ — nemischa qanday?",
+       "options": [
+        "öffentliche Verkehrsmittel nutzen",
+        "erneuerbare Energien nutzen",
+        "Wasser sparen"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„karbonat angidrid chiqindisini kamaytirmoq“ — nemischa qanday?",
+       "options": [
+        "öffentliche Verkehrsmittel nutzen",
+        "CO2-Emissionen reduzieren",
+        "ein nachhaltiges Leben führen"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      }
+     ],
+     "instruction": "O'zbekcha tarjimaga mos nemischa so'z yoki iborani tanlang."
+    }
+   ],
+   "auto_practice": false
+  },
+  {
+   "content_id": "vizu-b1-l11-schreiben-06",
+   "level": "B1",
+   "module": 1,
+   "lesson": 11,
+   "skill": "schreiben",
+   "title": "Wortschatz-Aufgabe: 5 Redewendungen — eigene Sätze",
+   "source": "book",
+   "metadata": {
+    "book_page": 202
+   },
+   "task_type": "other",
+   "prompt": "Wählen Sie 5 Redewendungen aus der Liste und schreiben Sie je einen passenden Satz zum Thema „Umwelt und Klimaschutz“. Beispielstrukturen: Ich möchte … · Wir sollten … · Es ist wichtig, dass … · Meiner Meinung nach …\n\n1. die Umwelt schützen — die Natur und die Umwelt bewahren\n2. Bäume pflanzen — neue Bäume setzen\n3. Müll trennen — Abfälle richtig sortieren\n4. Energie sparen — weniger Energie verbrauchen\n5. mit dem Fahrrad fahren — das Fahrrad als Verkehrsmittel nutzen\n6. Wasser sparen — weniger Wasser verbrauchen\n7. erneuerbare Energien nutzen — z. B. Solarenergie oder Windkraft verwenden\n8. Plastik vermeiden — auf Plastikprodukte verzichten\n9. ein nachhaltiges Leben führen — umweltbewusst und langfristig handeln\n10. öffentliche Verkehrsmittel nutzen — Bus und Bahn statt Auto fahren\n11. CO2-Emissionen reduzieren — weniger klimaschädliche Gase ausstoßen\n12. die Natur bewahren — Landschaften und Lebensräume schützen\n13. etwas recyceln — gebrauchte Materialien wiederverwerten\n14. gegen den Klimawandel kämpfen — sich für den Schutz des Klimas einsetzen\n15. sich für den Umweltschutz engagieren — aktiv etwas für die Umwelt tun",
+   "min_words": 30,
+   "max_words": 200,
+   "time_limit": 15,
+   "competency": "WORTSCHATZ"
+  },
+  {
+   "content_id": "vizu-b1-l11-uebungen-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 11,
+   "skill": "uebungen",
+   "title": "Übungen: B1 11. Unterricht",
+   "source": "vizu",
+   "exercises": [
+    {
+     "title": "Konzessivsätze bilden",
+     "source": "vizu",
+     "questions": [
+      {
+       "type": "word_order",
+       "question": "Bilden Sie den Satz.",
+       "accepted": [
+        "Es regnet, trotzdem gehen wir spazieren"
+       ],
+       "points": 1
+      },
+      {
+       "type": "word_order",
+       "question": "Bilden Sie den Satz.",
+       "accepted": [
+        "Obwohl ich müde bin, lerne ich weiter"
+       ],
+       "points": 1
+      },
+      {
+       "type": "word_order",
+       "question": "Bilden Sie den Satz.",
+       "accepted": [
+        "Obgleich es regnet, gehen wir spazieren"
+       ],
+       "points": 1
+      },
+      {
+       "type": "word_order",
+       "question": "Bilden Sie den Satz.",
+       "accepted": [
+        "Auch wenn die Situation schwierig ist, bleiben wir positiv"
+       ],
+       "points": 1
+      },
+      {
+       "type": "word_order",
+       "question": "Bilden Sie den Satz.",
+       "accepted": [
+        "Ich bin müde, trotzdem lerne ich weiter"
+       ],
+       "points": 1
+      }
+     ],
+     "instruction": "Bringen Sie die Wörter in die richtige Reihenfolge (Beispiele aus dem Buch, S. 178)."
+    },
+    {
+     "title": "trotzdem oder obwohl?",
+     "source": "vizu",
+     "questions": [
+      {
+       "type": "multiple_choice",
+       "question": "Es regnet, ___ gehen wir spazieren.",
+       "options": [
+        "obwohl",
+        "trotzdem"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "___ es regnet, gehen wir spazieren.",
+       "options": [
+        "Obwohl",
+        "Trotzdem"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Die Situation ist schwierig, ___ bleiben wir positiv.",
+       "options": [
+        "obwohl",
+        "trotzdem"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "___ ich müde bin, lerne ich weiter.",
+       "options": [
+        "Obwohl",
+        "Trotzdem"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      }
+     ],
+     "instruction": "Wählen Sie den richtigen Konnektor."
+    }
+   ]
+  },
+  {
+   "content_id": "vizu-b1-l11-yakuniy-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 11,
+   "skill": "yakuniy",
+   "title": "Abschlusstest: B1 11. Unterricht",
+   "source": "vizu",
+   "instruction": "Abschlusstest zu Konzessivsätzen, Lesen und Wortschatz.",
+   "questions": [
+    {
+     "type": "multiple_choice",
+     "question": "Wo steht das Verb nach „trotzdem“?",
+     "options": [
+      "direkt nach „trotzdem“",
+      "vor „trotzdem“",
+      "am Satzende"
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Wo steht das finite Verb im obwohl-Satz?",
+     "options": [
+      "am Ende",
+      "an zweiter Stelle",
+      "am Anfang"
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "„obgleich“ ist …",
+     "options": [
+      "eine Zeitangabe",
+      "ein anderes Wort für weil",
+      "eine formellere Variante von obwohl"
+     ],
+     "correct_answer": "C",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "___ ich müde bin, lerne ich weiter.",
+     "options": [
+      "Deshalb",
+      "Auch wenn",
+      "Trotzdem"
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "word_order",
+     "question": "Bilden Sie den Satz.",
+     "accepted": [
+      "Obwohl die Situation schwierig ist, bleiben wir positiv"
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Wie lange hat Eddy bis zu seinem ersten Marathon trainiert?",
+     "options": [
+      "drei Wochen",
+      "zwei Jahre",
+      "neun Monate"
+     ],
+     "correct_answer": "C",
+     "points": 1,
+     "passage": 1,
+     "explanation": "Lesen Teil 1."
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Wie viel verdienen die Jugendlichen im Projekt „easy“ pro Stunde?",
+     "options": [
+      "2 Euro",
+      "5 Euro",
+      "8 Euro"
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1,
+     "explanation": "Lesen Teil 2."
+    },
+    {
+     "type": "multiple_choice",
+     "question": "„Müll trennen“ bedeutet …",
+     "options": [
+      "weniger Wasser verbrauchen",
+      "neue Bäume setzen",
+      "Abfälle richtig sortieren"
+     ],
+     "correct_answer": "C",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "„Plastik vermeiden“ bedeutet …",
+     "options": [
+      "Plastik sammeln",
+      "auf Plastikprodukte verzichten",
+      "Plastik kaufen"
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "„CO2-Emissionen reduzieren“ bedeutet …",
+     "options": [
+      "mehr Auto fahren",
+      "weniger klimaschädliche Gase ausstoßen",
+      "Energie verschwenden"
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    }
+   ]
+  },
+  {
+   "content_id": "vizu-b1-l11-kompetenz-02",
+   "level": "B1",
+   "module": 1,
+   "lesson": 11,
+   "skill": "kompetenz",
+   "title": "Zusammenfassung: B1 11. Unterricht",
+   "source": "vizu",
+   "competency": "ZUSAMMENFASSUNG",
+   "html": "<h3>B1 11. Unterricht — qisqacha</h3><ul><li><strong>trotzdem</strong>: Hauptsatz, trotzdem + Verb … (Es regnet, trotzdem gehen wir spazieren.)</li><li><strong>obwohl / obgleich</strong> + Nebensatz, Verb am Ende (obgleich ist formeller).</li><li><strong>auch wenn</strong> = selbst wenn etwas eintritt: Auch wenn ich müde bin, lerne ich weiter.</li><li><strong>Umwelt:</strong> Müll trennen, Energie sparen, Plastik vermeiden, CO2-Emissionen reduzieren, sich für den Umweltschutz engagieren.</li></ul><p>Natijalaringiz pastda — tugallanmagan bo'limlarni yakunlang, so'ng keyingi darsga o'ting.</p>"
+  }
+ ]
+}

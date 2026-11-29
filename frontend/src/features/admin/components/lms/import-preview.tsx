@@ -52,7 +52,18 @@ function QuestionKey({ q }: { q: AdminQuestion }) {
       </div>
     );
   }
-  if (q.question_type === "SHORT_ANSWER") {
+  if (q.question_type === "MULTI_SELECT") {
+    return (
+      <ul className="mt-1 space-y-0.5">
+        {(c.options ?? []).map((o) => (
+          <li key={o.id} className={(c.correct ?? []).includes(o.id) ? "font-semibold text-[var(--admin-accent)]" : ""}>
+            {o.id}) {o.text} {(c.correct ?? []).includes(o.id) && "✓"}
+          </li>
+        ))}
+      </ul>
+    );
+  }
+  if (q.question_type === "SHORT_ANSWER" || q.question_type === "WORD_ORDER") {
     return (
       <p className="mt-1">
         Akzeptiert: <b className="text-[var(--admin-accent)]">{(c.accepted ?? []).join(" | ")}</b>

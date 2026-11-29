@@ -5,7 +5,7 @@ import { Plus, Trash2 } from "lucide-react";
 import { AdminButton, AdminCheckbox, AdminInput, AdminSelect, AdminTextarea } from "@/components/admin/admin-ui";
 import type { AdminQuestion, AdminQuestionConfig, AdminQuestionType } from "@/features/admin/services/lesson-skills-admin-service";
 
-export const CONFIG_QUESTION_TYPES: AdminQuestionType[] = ["MATCHING", "GAP_FILL", "SHORT_ANSWER"];
+export const CONFIG_QUESTION_TYPES: AdminQuestionType[] = ["MATCHING", "GAP_FILL", "SHORT_ANSWER", "MULTI_SELECT", "WORD_ORDER"];
 const GAP_PATTERN = /\[\[([A-Za-z0-9_-]{1,20})\]\]/g;
 const LETTERS = "ABCDEFGHIJKLMNO";
 
@@ -23,6 +23,9 @@ export function blankConfig(type: AdminQuestionType): AdminQuestionConfig | null
   }
   if (type === "GAP_FILL") return { text: "Ich [[1]] Anna.", gaps: { "1": { accepted: [""] } }, case_sensitive: false };
   if (type === "SHORT_ANSWER") return { accepted: [""], case_sensitive: false, max_length: 100 };
+  // nothing pre-ticked: the key is only what the editor really chose
+  if (type === "MULTI_SELECT") return { options: [{ id: "A", text: "" }, { id: "B", text: "" }, { id: "C", text: "" }], correct: [] };
+  if (type === "WORD_ORDER") return { accepted: [""] };
   return null;
 }
 
@@ -43,6 +46,11 @@ export function cleanConfig(q: AdminQuestion): AdminQuestionConfig | null {
     return { text: c.text ?? "", gaps, case_sensitive: !!c.case_sensitive };
   }
   if (q.question_type === "SHORT_ANSWER") return { accepted: clean(c.accepted), case_sensitive: !!c.case_sensitive, max_length: c.max_length ?? 100 };
+  if (q.question_type === "MULTI_SELECT") return { options: (c.options ?? []).map((o) => ({ ...o, text: o.text.trim() })), correct: c.correct ?? [] };
+  if (q.question_type === "WORD_ORDER") {
+    const tokens = clean(c.tokens);
+    return tokens.length ? { accepted: clean(c.accepted), tokens } : { accepted: clean(c.accepted) };
+  }
   return {
     items: (c.items ?? []).map((i) => ({ ...i, text: i.text.trim() })),
     targets: (c.targets ?? []).map((x) => ({ ...x, text: x.text.trim() })),
@@ -76,6 +84,20 @@ export function configProblem(q: AdminQuestion): string | null {
         return `Lückentext: die Antwort von [[${id}]] steht nicht in den Optionen.`;
       }
     }
+    return null;
+  }
+  if (q.question_type === "MULTI_SELECT") {
+    const options = c.options ?? [];
+    if (options.length < 3 || options.length > 10) return "Mehrfachauswahl: 3–10 Optionen.";
+    if (options.some((o) => !o.text)) return "Mehrfachauswahl: leere Option.";
+    if (!c.correct?.length) return "Mehrfachauswahl: mindestens eine Option als richtig markieren.";
+    if (c.correct.length >= options.length) return "Mehrfachauswahl: mindestens eine Option muss falsch sein.";
+    return null;
+  }
+  if (q.question_type === "WORD_ORDER") {
+    if (!c.accepted?.length) return "Satzbildung: den richtigen Satz eingeben.";
+    const words = c.tokens?.length ?? c.accepted[0].split(/\s+/).length;
+    if (words < 2 || words > 20) return "Satzbildung: 2–20 Wörter bzw. Wortgruppen.";
     return null;
   }
   if (!c.accepted?.length) return "Kurzantwort: mindestens eine akzeptierte Antwort.";
@@ -247,6 +269,53 @@ export default function ConfigQuestionEditor({ question, onChange }: Props) {
           <AdminCheckbox checked={!!c.case_sensitive} onCheckedChange={(v) => set({ case_sensitive: v })} aria-label="Groß-/Kleinschreibung beachten" />
           Groß-/Kleinschreibung beachten
         </label>
+      </div>
+    );
+  }
+
+  if (question.question_type === "MULTI_SELECT") {
+    const options = c.options ?? [];
+    const correct = c.correct ?? [];
+    return (
+      <div className="space-y-2" data-testid="multi-editor">
+        <p className="text-xs text-[var(--admin-text-muted)]">Alle richtigen Optionen ankreuzen (Teilpunkte; falsche Kreuze ziehen ab).</p>
+        {options.map((o, i) => (
+          <div key={i} className="flex items-center gap-2">
+            <AdminCheckbox checked={correct.includes(o.id)} aria-label={`Option ${o.id} ist richtig`}
+              onCheckedChange={(v) => set({ correct: v ? [...correct, o.id] : correct.filter((x) => x !== o.id) })} />
+            <span className="w-5 text-xs font-bold text-[var(--admin-text-muted)]">{o.id}</span>
+            <AdminInput value={o.text} placeholder={`Option ${o.id}`} aria-label={`Text Option ${o.id}`}
+              onChange={(e) => set({ options: options.map((x, j) => (j === i ? { ...x, text: e.target.value } : x)) })} />
+            {options.length > 3 && (
+              <AdminButton variant="ghost" size="sm" aria-label={`Option ${o.id} entfernen`}
+                onClick={() => {
+                  const kept = options.filter((_, j) => j !== i);
+                  const ids = new Map(kept.map((x, j) => [x.id, LETTERS[j]]));
+                  set({ options: kept.map((x, j) => ({ ...x, id: LETTERS[j] })), correct: correct.flatMap((x) => ids.get(x) ?? []) });
+                }}>
+                <Trash2 size={13} />
+              </AdminButton>
+            )}
+          </div>
+        ))}
+        {options.length < 10 && (
+          <button type="button" className="text-xs font-semibold text-[var(--admin-primary)] hover:underline"
+            onClick={() => set({ options: [...options, { id: LETTERS[options.length], text: "" }] })}>
+            + Option
+          </button>
+        )}
+      </div>
+    );
+  }
+
+  if (question.question_type === "WORD_ORDER") {
+    return (
+      <div className="space-y-2" data-testid="word-order-editor">
+        <AdminTextarea rows={3} value={(c.accepted ?? []).join("\n")} onChange={(e) => set({ accepted: e.target.value.split("\n") })}
+          placeholder={"Richtiger Satz (weitere gültige Reihenfolgen: je eine Zeile)\nIch bleibe zu Hause, weil ich krank bin"} aria-label="Richtige Sätze" />
+        <AdminInput value={(c.tokens ?? []).join("|")} onChange={(e) => set({ tokens: e.target.value ? e.target.value.split("|") : undefined })}
+          placeholder="Optional: Wortgruppen mit | trennen (sonst jedes Wort einzeln)" aria-label="Wortgruppen" />
+        <p className="text-xs text-[var(--admin-text-muted)]">Lernende sehen die Wörter gemischt und bauen daraus den Satz. Punkt am Ende ist nicht nötig.</p>
       </div>
     );
   }

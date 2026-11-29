@@ -6,7 +6,7 @@ import type { Speaking, Writing } from "../types/content.types";
 
 const BASE = "/api/v1/admin/lesson-skills";
 
-export type AdminQuestionType = "MULTIPLE_CHOICE" | "TRUE_FALSE" | "MATCHING" | "GAP_FILL" | "SHORT_ANSWER";
+export type AdminQuestionType = "MULTIPLE_CHOICE" | "TRUE_FALSE" | "MATCHING" | "GAP_FILL" | "SHORT_ANSWER" | "MULTI_SELECT" | "WORD_ORDER";
 
 /** Zuordnung / Lückentext / Kurzantwort definition incl. answer key
  * (backend: app/services/lesson_skills/question_types.py). */
@@ -19,6 +19,11 @@ export interface AdminQuestionConfig {
   accepted?: string[];
   case_sensitive?: boolean;
   max_length?: number;
+  /** Mehrfachauswahl */
+  options?: { id: string; text: string }[];
+  correct?: string[];
+  /** Satzbildung: word groups (default: the words of the first sentence) */
+  tokens?: string[];
 }
 
 export interface AdminOption {

@@ -1,19 +1,19 @@
 ﻿# Current state
 
-Updated 2026-11-29. Only what is true NOW; older overlay rows, verifications and backups are in `deploy-history.md`
+Updated 2026-11-30. Only what is true NOW; older overlay rows, verifications and backups are in `deploy-history.md`
 (read it only when you need that history). After a deploy: replace the latest-overlay row, move the old one there.
 
 ## Revisions
 
 | Where | Revision | Note |
 | --- | --- | --- |
-| `origin/main` | `673f87f9` (owner push 2026-11-29 23:55 +05:00, = the local tree with the dashboard layout redesign) | Deploy documentation written after this push is local only until the next push |
-| Server checkout | `673f87f9` = `origin/main`, no tracked changes (2026-11-30). 2 old stray untracked root files left alone | Next deploy: the push path (`server-deploy.sh --check` first); never edit files on the server |
+| `origin/main` | `b6c13aab` (owner push 2026-11-30 00:05 +05:00, deploy documentation only) | The B1 course (overlay 40) is NOT in it: the owner pushes from GitHub Desktop |
+| Server checkout | `b6c13aab` + LF overlay 40 "B1 course" (58 files in `backend/`, `frontend/`, `e2e/`; `oc40_overlay.tar` + originals in the backup dir). 2 old stray untracked root files | After the next owner push: dirty files identical to `origin/main` → `git checkout` / `rm` → `git merge --ff-only` (`server-deploy.sh --check` first) |
 | DB (production + local test) | Alembic `e1a7c4b9f2d6`, one head | Migration history with SQL previews: `deploy-history.md` |
-| Frontend production slot | `.next-b`, deployment `673f87f9-20261129195831` | `.next-a` = previous (deploy 38; rollback: `docs/deploy-frontend.md`) |
+| Frontend production slot | `.next-a`, deployment `b6c13aab-20261129222556` | `.next-b` = previous (deploy 39; rollback: `docs/deploy-frontend.md`) |
 | Auto-deploy setup 2026-11-28 | Dirty-entry audit (read-only): 525 entries, 522 byte-identical to the local tree, 2 old stray root files (empty `package-lock.json` 2026-10-02, terminal capture `hlarni xavfsiz saqlash` 2026-10-13) left untouched, `current-state.md` newer locally. Installed `/usr/local/bin/vizu-deploy-gate` (root 0755) and one restricted key line in `/root/.ssh/authorized_keys` (5 → 6 lines; copy `pre-deploy-gate-20261128-152156/authorized_keys.before`); verified: arbitrary command / no command / unknown sha / commit without the script → refused. `server-deploy.sh --check` against GitHub `main` `b079aac2`: 501 paths already equal, 50 to update (`mobile/` project etc.), **20 server files newer than GitHub → STOP (exit 3), nothing touched**. Waiting for the owner: push the current tree, add secrets `PROD_SSH_KEY` / `PROD_SSH_HOST` / `PROD_SSH_KNOWN_HOSTS` (`docs/github-auto-deploy.md`). Overlay 31b = docs + deploy scripts, no restart. 2026-11-29: the owner pushed; no gate call was logged, so deploy 38 was run by hand |
-| Last backup | `/var/backups/vizu/pre-deploy-673f87f9-20261129-195649` (deploy 39: DB dump + restore check 184 tables 0 differing, SHA256SUMS, Hören / mock-exam source tars, replaced files, `previous-head.txt`, `deploy.log`, frontend deploy log) | Older backups: `deploy-history.md` |
-| Deploy 39 | 2026-11-30 (owner: "deploy qil doim" = release finished, tested work without asking): student dashboard recomposed for 100 % / 50 % zoom. Official `server-deploy.sh --check` (23 paths, 0 conflicts) then `--deploy`: `4c83564e` → `673f87f9`, frontend only, no migration, backend not restarted. Slot `.next-b`. Smoke: 14 pages + health 200 public, protected APIs 401, new layout rules in the public CSS, 7 services active, no errors. Not checked on production: anything behind a login (no test users) |
+| Last backup | `/var/backups/vizu/pre-b1-course-20261129-222052` (overlay 40: DB dump + restore check 184 tables 0 differing, SHA256SUMS, lesson-listening / mock-exam / certificate / payment-proof tars, B1 lesson + competency rows before, overlay originals, import plan + apply logs `b1-*.txt`, frontend deploy log) | Older backups: `deploy-history.md` |
+| Overlay 40 | 2026-11-30 (owner: "to`liq 20-darsgacha yukla tayyorla"): B1 course — question types Mehrfachauswahl / Satzbildung, B1 Schreiben rubric, importer `--publish-lessons` / `--skip-kompetenz`, paywall sheet above the header; no migration. Ff to `b6c13aab` (docs) first. Server unittest 41 OK, health 200. Import: lessons 1–16 published, 17–20 drafts, 17 audio files uploaded, 0 errors. Smoke: 8 pages 200, 5 B1 APIs anonymous 401, no key in any student view, nothing created / updated outside B1, 7 services active. Not checked on production: anything behind a login |
 
 ## Packages (production, 2026-11-14)
 
@@ -30,6 +30,7 @@ bundle strike-through prices) are no longer read. 33 orders, 2 promo codes, 0 ap
 
 - Battle (2026-11-05): 89 published A1 picture words + 89 published pictures, 6 published themes; all stages playable (A2+ use A1 words).
 - A2: lessons 1–13 published (14 "Wiederholung" draft); Hören 22/27 published (L6 + L13 open, see known-issues).
+- B1 (2026-11-30): lessons 1–16 published with the book titles; Lesen 1 of 65 and Hören 0 of 41 published (keys wait for the owner); 17–20 imported as drafts (VIZU-written). `docs/b1-course-status.md`.
 - A2 written tasks: Schreiben 25 · Grammatik 5 · Wortschatz 9 · Lesen 1 (`writings.competency`).
 - A2 Wortschatz: 216 words, 32 published test sets. A2 readiness `NEEDS_CONTENT`; sales enabled.
 

@@ -1,0 +1,1459 @@
+{
+ "schema_version": "1.2",
+ "language": "de",
+ "source": "vizu-deutsch-b1-book",
+ "items": [
+  {
+   "content_id": "vizu-b1-l10-kompetenz-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 10,
+   "skill": "kompetenz",
+   "title": "Einführung: B1 10. Unterricht",
+   "source": "vizu",
+   "metadata": {
+    "book_page": 160
+   },
+   "competency": "EINFUEHRUNG",
+   "html": "<h3>B1 10. Unterricht — Reisen und Urlaub</h3><p><strong>Mavzu:</strong> Reisen und Urlaub · <strong>Grammatik:</strong> temporale Nebensätze (bevor / ehe, nachdem, als)</p><h4>Dars maqsadlari</h4><ul><li>vaqt ergash gaplari: bevor / ehe (oldin), nachdem (keyin), als (o'tmishda bir martalik vaqt);</li><li>ergash gapda fe'l oxirida turadi;</li><li>sayohat turlari va „Reise und Urlaub“ iboralari.</li></ul><h4>Dars oxirida siz quyidagilarni bajara olasiz</h4><ul><li>ta'tilga qanday tayyorlanganingizni aytasiz;</li><li>sayohatlar tarixi haqidagi matnni to'ldirasiz;</li><li>ta'til haqidagi suhbat va yo'l harakati e'lonlarini tinglaysiz;</li><li>sayohatdan voz kechish haqida xat va forum uchun fikr yozasiz;</li><li>„Mamlakat ichida yoki chet elda“ mavzusida taqdimot qilasiz.</li></ul><h4>Darsning tuzilishi</h4><p>Einführung → Wortschatz → Grammatik → Lesen → Hören → Sprechen → Schreiben → Übungen → Abschlusstest → Zusammenfassung</p>"
+  },
+  {
+   "content_id": "vizu-b1-l10-frage-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 10,
+   "skill": "frage",
+   "title": "Frage des Themas: Was hatten Sie vor dem Urlaub vorbereitet?",
+   "source": "book",
+   "metadata": {
+    "book_page": 161,
+    "book_samples": {
+     "Einfach": "Ich habe eine kleine Packliste gemacht. Ich habe meine Kleidung und wichtige Sachen gepackt. Ich habe den Reisepass und die Tickets überprüft. Dann war ich bereit für die Reise.",
+     "Normal": "Ich habe den Flug und die Unterkunft frühzeitig gebucht. Ich habe eine Liste mit Dingen gemacht, die ich mitnehmen muss. Ich habe Informationen über das Reiseziel gesammelt. Ich habe auch etwas Geld gewechselt. So konnte ich entspannt in den Urlaub fahren.",
+     "Luxuriös": "Ich habe eine detaillierte Reiseplanung gemacht. Ich habe Business-Class-Flüge und ein 5-Sterne-Hotel gebucht. Ich habe Transfers und Ausflüge organisiert. Ich habe auch Restaurant-Reservierungen und besondere Aktivitäten geplant. Ich wollte, dass alles perfekt ist."
+    }
+   },
+   "prompt": "Was hatten Sie vorbereitet, bevor Sie in den Urlaub gefahren sind?",
+   "questions": [
+    "Einfach",
+    "Normal",
+    "Luxuriös"
+   ],
+   "min_duration": 30,
+   "max_duration": 150
+  },
+  {
+   "content_id": "vizu-b1-l10-grammatik-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 10,
+   "skill": "grammatik",
+   "title": "Grammatik: Temporale Nebensätze — bevor / ehe, nachdem, als",
+   "source": "book",
+   "metadata": {
+    "book_page": 162
+   },
+   "rules": [
+    {
+     "title": "Temporale Nebensätze",
+     "html": "<h3>Temporale Nebensätze: bevor / ehe – nachdem – als</h3><table><thead><tr><th>Konnektor</th><th>Bedeutung</th><th>Struktur</th><th>Beispiele</th></tr></thead><tbody><tr><td>bevor / ehe</td><td>etwas geschieht vor einer anderen Handlung</td><td>Hauptsatz, bevor / ehe + Nebensatz (Verb am Ende)</td><td>Ich packe meinen Koffer, bevor ich in den Urlaub fahre.<br>Ehe ich das Haus verlasse, frühstücke ich.<br>Bevor wir losfahren, tanken wir noch.</td></tr><tr><td>nachdem</td><td>etwas geschieht nach einer anderen Handlung</td><td>Hauptsatz, nachdem + Nebensatz (Verb am Ende)</td><td>Nachdem ich angekommen bin, rufe ich meine Familie an.<br>Wir gehen schwimmen, nachdem wir zu Mittag gegessen haben.<br>Nachdem ich geduscht habe, entspanne ich mich.</td></tr><tr><td>als</td><td>zwei Handlungen passieren gleichzeitig oder eine Handlung unterbricht eine andere</td><td>Hauptsatz, als + Nebensatz (Verb am Ende)</td><td>Als ich im Urlaub war, habe ich viele Fotos gemacht.<br>Als wir am Strand ankamen, schien die Sonne.<br>Er hat Musik gehört, als er Hausaufgaben machte.</td></tr></tbody></table><p>Tipp: „ehe“ ist etwas formeller als „bevor“. „als“ benutzt man auch für eine bestimmte Zeit in der Vergangenheit. <strong>Merke: In Temporalsätzen steht das Verb immer am Ende.</strong></p>"
+    }
+   ],
+   "exercises": [
+    {
+     "title": "als, wenn, bevor oder nachdem?",
+     "source": "vizu",
+     "questions": [
+      {
+       "type": "multiple_choice",
+       "question": "1. ___ ich zum ersten Mal in Berlin war, war ich zehn Jahre alt.",
+       "options": [
+        "Nachdem",
+        "Als",
+        "Wenn"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "2. Immer ___ wir ans Meer fahren, nehmen wir das Zelt mit.",
+       "options": [
+        "als",
+        "wenn",
+        "bevor"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "3. ___ wir losfahren, kontrollieren wir die Reifen.",
+       "options": [
+        "Bevor",
+        "Nachdem",
+        "Als"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "4. ___ sie die Tickets gebucht hatte, packte sie den Koffer.",
+       "options": [
+        "Nachdem",
+        "Wenn",
+        "Bevor"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "5. Ruf mich an, ___ du ins Flugzeug steigst.",
+       "options": [
+        "als",
+        "nachdem",
+        "ehe"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "6. ___ er angekommen war, suchte er sein Hotel.",
+       "options": [
+        "Wenn",
+        "Nachdem",
+        "Ehe"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      }
+     ],
+     "instruction": "als = einmal in der Vergangenheit · wenn = Gegenwart oder wiederholt · bevor / ehe = vorher · nachdem = danach."
+    },
+    {
+     "title": "Temporale Nebensätze bauen",
+     "source": "vizu",
+     "questions": [
+      {
+       "type": "word_order",
+       "question": "Bilden Sie den Satz.",
+       "accepted": [
+        "Bevor ich verreise, mache ich eine Liste"
+       ],
+       "points": 1,
+       "tokens": [
+        "Bevor",
+        "ich",
+        "verreise,",
+        "mache",
+        "ich",
+        "eine Liste"
+       ]
+      },
+      {
+       "type": "word_order",
+       "question": "Bilden Sie den Satz.",
+       "accepted": [
+        "Als wir ankamen, schien die Sonne"
+       ],
+       "points": 1,
+       "tokens": [
+        "Als",
+        "wir",
+        "ankamen,",
+        "schien",
+        "die Sonne"
+       ]
+      },
+      {
+       "type": "word_order",
+       "question": "Bilden Sie den Satz.",
+       "accepted": [
+        "Nachdem er gelandet war, nahm er ein Taxi"
+       ],
+       "points": 1,
+       "tokens": [
+        "Nachdem",
+        "er",
+        "gelandet",
+        "war,",
+        "nahm",
+        "er",
+        "ein Taxi"
+       ]
+      }
+     ],
+     "instruction": "Bringen Sie die Satzteile in die richtige Reihenfolge."
+    }
+   ]
+  },
+  {
+   "content_id": "vizu-b1-l10-schreiben-03",
+   "level": "B1",
+   "module": 1,
+   "lesson": 10,
+   "skill": "schreiben",
+   "title": "Grammatik Aufgabe 1: bevor / ehe",
+   "source": "book",
+   "metadata": {
+    "book_page": 163,
+    "note": "Kitobdagi ochiq topshiriq (gapni mazmunan to'ldirish) — o'qituvchi tekshiradi."
+   },
+   "task_type": "other",
+   "prompt": "Ergänzen Sie jeden Satz sinnvoll mit „bevor“ oder „ehe“ und bilden Sie den zweiten Teil des Satzes frei.\n\n1. Ich packe meine Kleidung ein, bevor / ehe …\n2. Wir gehen zum Arzt, bevor / ehe …\n3. Sie schaltet den Computer aus, bevor / ehe …\n4. Ich frühstücke, bevor / ehe …\n5. Er macht Sport, bevor / ehe …\n6. Wir verlassen das Haus, bevor / ehe …\n7. Sie ruft ihre Mutter an, bevor / ehe …\n8. Ich lerne Vokabeln, bevor / ehe …\n9. Er duscht, bevor / ehe …\n10. Wir kaufen Lebensmittel ein, bevor / ehe …\n11. Sie liest die Anleitung, bevor / ehe …\n12. Ich bezahle die Rechnung, bevor / ehe …\n13. Er checkt seine E-Mails, bevor / ehe …\n14. Wir sehen einen Film, bevor / ehe …\n15. Sie gießt die Blumen, bevor / ehe …\n16. Ich gehe schlafen, bevor / ehe …",
+   "min_words": 64,
+   "max_words": 400,
+   "time_limit": 15,
+   "competency": "GRAMMATIK"
+  },
+  {
+   "content_id": "vizu-b1-l10-schreiben-04",
+   "level": "B1",
+   "module": 1,
+   "lesson": 10,
+   "skill": "schreiben",
+   "title": "Grammatik Aufgabe 2: nachdem",
+   "source": "book",
+   "metadata": {
+    "book_page": 164,
+    "note": "Kitobdagi ochiq topshiriq (gapni mazmunan to'ldirish) — o'qituvchi tekshiradi."
+   },
+   "task_type": "other",
+   "prompt": "Ergänzen Sie jeden Satz sinnvoll mit „nachdem“.\n\n1. Ich checke Nachrichten im Facebook, nachdem …\n2. Wir frühstücken, nachdem …\n3. Er macht Hausaufgaben, nachdem …\n4. Sie geht joggen, nachdem …\n5. Ich räume mein Zimmer auf, nachdem …\n6. Wir kommen nach Hause, nachdem …\n7. Er duscht, nachdem …\n8. Ich koche das Abendessen, nachdem …\n9. Sie liest ein Buch, nachdem …\n10. Wir treffen unsere Freunde, nachdem …\n11. Er arbeitet im Garten, nachdem …\n12. Ich bezahle meine Rechnungen, nachdem …\n13. Wir schauen einen Film, nachdem …\n14. Sie lernt Deutsch, nachdem …\n15. Ich gehe einkaufen, nachdem …\n16. Er schläft ein, nachdem …",
+   "min_words": 64,
+   "max_words": 400,
+   "time_limit": 15,
+   "competency": "GRAMMATIK"
+  },
+  {
+   "content_id": "vizu-b1-l10-schreiben-05",
+   "level": "B1",
+   "module": 1,
+   "lesson": 10,
+   "skill": "schreiben",
+   "title": "Grammatik Aufgabe 3: als",
+   "source": "book",
+   "metadata": {
+    "book_page": 165,
+    "note": "Kitobdagi ochiq topshiriq (gapni mazmunan to'ldirish) — o'qituvchi tekshiradi."
+   },
+   "task_type": "other",
+   "prompt": "Ergänzen Sie jeden Satz sinnvoll mit „als“.\n\n1. Ich war noch zu Hause, als …\n2. Wir haben gegessen, als …\n3. Er telefonierte, als …\n4. Ich ging spazieren, als …\n5. Sie spielte Klavier, als …\n6. Wir sahen fern, als …\n7. Er kam nach Hause, als …\n8. Ich hörte Musik, als …\n9. Wir warteten auf den Bus, als …\n10. Sie schrieb eine E-Mail, als …\n11. Ich machte meine Hausaufgaben, als …\n12. Sie lächelte, als …",
+   "min_words": 48,
+   "max_words": 300,
+   "time_limit": 15,
+   "competency": "GRAMMATIK"
+  },
+  {
+   "content_id": "vizu-b1-l10-lesen-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 10,
+   "skill": "lesen",
+   "title": "Lesen Aufgabe 1: Reisearten",
+   "source": "book",
+   "metadata": {
+    "book_page": 166,
+    "key_source": "vizu",
+    "publish_hold": "Lösung von VIZU aus dem Text abgeleitet (kein offizieller Schlüssel) — in Lösung prüfen und bestätigen",
+    "note": "Lösung von VIZU aus dem Text abgeleitet (Zitat in der Erklärung) — bitte prüfen."
+   },
+   "instruction": "Was passt zusammen? Ordnen Sie zu.",
+   "passages": [
+    {
+     "title": "Reisearten",
+     "text": "Hochzeitsreise · Städtereise · Forschungsreise · Pauschalreise · Geschäftsreise · Erholungsreise · Abenteuerreise · Schiffsreise · Bildungsreise"
+    }
+   ],
+   "questions": [
+    {
+     "type": "matching",
+     "question": "Was passt zusammen? Ordnen Sie zu.",
+     "items": [
+      "Man verbringt die meiste Zeit der Reise auf dem Wasser.",
+      "Man hat den Auftrag, etwas wissenschaftlich zu untersuchen.",
+      "Man möchte etwas Neues / Unbekanntes / Aufregendes erleben.",
+      "Ein Reiseveranstalter hat für die Reise alles organisiert (An- und Abreise, Unterkunft, Verpflegung etc.).",
+      "Man möchte die Tage / Wochen nach dem „schönsten Tag des Lebens“ an einem wundervollen Ort verbringen.",
+      "Die Reise dauert nicht so lange und man besichtigt viele Sehenswürdigkeiten.",
+      "Die Reise ist Teil der Arbeit.",
+      "Man möchte etwas lernen und seine Kenntnisse erweitern."
+     ],
+     "targets": [
+      "Hochzeitsreise",
+      "Städtereise",
+      "Forschungsreise",
+      "Pauschalreise",
+      "Geschäftsreise",
+      "Erholungsreise",
+      "Abenteuerreise",
+      "Schiffsreise",
+      "Bildungsreise"
+     ],
+     "pairs": {
+      "1": "H",
+      "2": "C",
+      "3": "G",
+      "4": "D",
+      "5": "A",
+      "6": "B",
+      "7": "E",
+      "8": "I"
+     },
+     "points": 8,
+     "passage": 1,
+     "explanation": "1 Schiffsreise · 2 Forschungsreise · 3 Abenteuerreise · 4 Pauschalreise · 5 Hochzeitsreise · 6 Städtereise · 7 Geschäftsreise · 8 Bildungsreise"
+    }
+   ],
+   "max_score": 8
+  },
+  {
+   "content_id": "vizu-b1-l10-lesen-02",
+   "level": "B1",
+   "module": 1,
+   "lesson": 10,
+   "skill": "lesen",
+   "title": "Lesen Aufgabe 2: Reisen früher und heute",
+   "source": "book",
+   "metadata": {
+    "book_page": 167,
+    "key_source": "vizu",
+    "publish_hold": "Lösung von VIZU aus dem Text abgeleitet (kein offizieller Schlüssel) — in Lösung prüfen und bestätigen",
+    "note": "Lösung von VIZU aus dem Text abgeleitet (Zitat in der Erklärung) — bitte prüfen."
+   },
+   "instruction": "Ergänzen Sie in der Textzusammenfassung die Nomen.",
+   "passages": [
+    {
+     "title": "Reisen früher und heute",
+     "text": "Seit Menschen schreiben können, berichten sie über ihre Reiseerlebnisse. In alten Reiseberichten erfahren wir, dass das Reisen früher keine … (1) war. Auf den Wegen lauerten viele … (2).\nEs gab zum Beispiel Räuber, die … (3) überfielen und ausraubten. Für die Reisenden war das … (4) über Wege und … (5) im Mittelalter überlebenswichtig.\nIm 18. Jahrhundert reisten Adlige und wohlhabende … (6) hauptsächlich, um sich zu bilden und die … (7) anderer Länder kennenzulernen. Das übliche … (8) bestand damals aus Wäsche zum Wechseln und einer kleinen … (9).\nIm 19. Jahrhundert suchten die Reisenden Spaß und … (10). Ihre Reisen wurden immer exotischer, z. B. fuhren sie mit einem Dampfschiff auf dem Nil. Daneben gab es viele Forscher, die sich auf den Weg in unbekannte … (11) der Welt machten.\nEnde der 1950er-Jahre war die Geburtsstunde des … (12). Das sogenannte Wirtschaftswunder sorgte in der Bundesrepublik für allgemeinen … (13) und schon 1958 reisten 3,5 Millionen Deutsche nach Italien. Heute unternehmen die Menschen mehrere kurze Reisen. Die … (14) erfolgt in der Regel nach dem Vergleich verschiedener … (15) im Internet."
+    }
+   ],
+   "questions": [
+    {
+     "type": "matching",
+     "question": "Ergänzen Sie in der Textzusammenfassung die Nomen: Lücken 1–8.",
+     "items": [
+      "Lücke (1)",
+      "Lücke (2)",
+      "Lücke (3)",
+      "Lücke (4)",
+      "Lücke (5)",
+      "Lücke (6)",
+      "Lücke (7)",
+      "Lücke (8)"
+     ],
+     "targets": [
+      "Handelsreisende",
+      "Wissen",
+      "Reisegepäck",
+      "Übernachtungsmöglichkeiten",
+      "Angebote",
+      "Erholung",
+      "Gefahren",
+      "Buchung",
+      "Bürger",
+      "Kunst und Kultur",
+      "Reiseapotheke",
+      "Massentourismus",
+      "Wohlstand",
+      "Gebiete",
+      "Abenteuer"
+     ],
+     "pairs": {
+      "1": "F",
+      "2": "G",
+      "3": "A",
+      "4": "B",
+      "5": "D",
+      "6": "I",
+      "7": "J",
+      "8": "C"
+     },
+     "points": 8,
+     "passage": 1,
+     "explanation": "1 Erholung · 2 Gefahren · 3 Handelsreisende · 4 Wissen · 5 Übernachtungsmöglichkeiten · 6 Bürger · 7 Kunst und Kultur · 8 Reisegepäck"
+    },
+    {
+     "type": "matching",
+     "question": "Ergänzen Sie in der Textzusammenfassung die Nomen: Lücken 9–15.",
+     "items": [
+      "Lücke (9)",
+      "Lücke (10)",
+      "Lücke (11)",
+      "Lücke (12)",
+      "Lücke (13)",
+      "Lücke (14)",
+      "Lücke (15)"
+     ],
+     "targets": [
+      "Handelsreisende",
+      "Wissen",
+      "Reisegepäck",
+      "Übernachtungsmöglichkeiten",
+      "Angebote",
+      "Erholung",
+      "Gefahren",
+      "Buchung",
+      "Bürger",
+      "Kunst und Kultur",
+      "Reiseapotheke",
+      "Massentourismus",
+      "Wohlstand",
+      "Gebiete",
+      "Abenteuer"
+     ],
+     "pairs": {
+      "1": "K",
+      "2": "O",
+      "3": "N",
+      "4": "L",
+      "5": "M",
+      "6": "H",
+      "7": "E"
+     },
+     "points": 7,
+     "passage": 1,
+     "explanation": "9 Reiseapotheke · 10 Abenteuer · 11 Gebiete · 12 Massentourismus · 13 Wohlstand · 14 Buchung · 15 Angebote"
+    }
+   ],
+   "max_score": 15
+  },
+  {
+   "content_id": "vizu-b1-l10-lesen-03",
+   "level": "B1",
+   "module": 1,
+   "lesson": 10,
+   "skill": "lesen",
+   "title": "Lesen Aufgabe 3: Rätsel Reisen",
+   "source": "book",
+   "metadata": {
+    "book_page": 168,
+    "key_source": "vizu",
+    "publish_hold": "Lösung von VIZU aus dem Text abgeleitet (kein offizieller Schlüssel) — in Lösung prüfen und bestätigen",
+    "note": "Das Kreuzworträtsel im Buch ist nicht stimmig — jedes Verb wird einzeln gefragt. Bitte prüfen."
+   },
+   "instruction": "Welches Verb passt? Schreiben Sie das ganze Verb.",
+   "passages": [
+    {
+     "title": "Rätsel: Reisen",
+     "text": "Ergänzen Sie die Verben rund ums Reisen."
+    }
+   ],
+   "questions": [
+    {
+     "type": "gap_fill",
+     "question": "1. Welches Verb passt?",
+     "text": "sich auf den Weg M A C H [[1]] → ___",
+     "gaps": {
+      "1": [
+       "machen"
+      ]
+     },
+     "points": 1,
+     "passage": 1,
+     "case_sensitive": false
+    },
+    {
+     "type": "gap_fill",
+     "question": "2. Welches Verb passt?",
+     "text": "von Räubern [[1]] FALLEN werden (ganzes Verb) → ___",
+     "gaps": {
+      "1": [
+       "überfallen"
+      ]
+     },
+     "points": 1,
+     "passage": 1,
+     "case_sensitive": false
+    },
+    {
+     "type": "gap_fill",
+     "question": "3. Welches Verb passt?",
+     "text": "einen Fluss Ü [[1]] QU ___ (ganzes Verb) → ___",
+     "gaps": {
+      "1": [
+       "überqueren"
+      ]
+     },
+     "points": 1,
+     "passage": 1,
+     "case_sensitive": false
+    },
+    {
+     "type": "gap_fill",
+     "question": "4. Welches Verb passt?",
+     "text": "andere Länder K E N N [[1]] (ganzes Verb) → ___",
+     "gaps": {
+      "1": [
+       "kennenlernen",
+       "kennen lernen"
+      ]
+     },
+     "points": 1,
+     "passage": 1,
+     "case_sensitive": false
+    },
+    {
+     "type": "gap_fill",
+     "question": "5. Welches Verb passt?",
+     "text": "von exotischen Ausflugszielen nur [[1]] können → ___",
+     "gaps": {
+      "1": [
+       "träumen"
+      ]
+     },
+     "points": 1,
+     "passage": 1,
+     "case_sensitive": false
+    },
+    {
+     "type": "gap_fill",
+     "question": "6. Welches Verb passt?",
+     "text": "den Urlaub an der Küste V [[1]] (ganzes Verb) → ___",
+     "gaps": {
+      "1": [
+       "verbringen"
+      ]
+     },
+     "points": 1,
+     "passage": 1,
+     "case_sensitive": false
+    },
+    {
+     "type": "gap_fill",
+     "question": "7. Welches Verb passt?",
+     "text": "auf einer Forschungsreise alles D O K [[1]] (ganzes Verb) → ___",
+     "gaps": {
+      "1": [
+       "dokumentieren"
+      ]
+     },
+     "points": 1,
+     "passage": 1,
+     "case_sensitive": false
+    },
+    {
+     "type": "gap_fill",
+     "question": "8. Welches Verb passt?",
+     "text": "auf Berge K L [[1]] (ganzes Verb) → ___",
+     "gaps": {
+      "1": [
+       "klettern"
+      ]
+     },
+     "points": 1,
+     "passage": 1,
+     "case_sensitive": false
+    },
+    {
+     "type": "gap_fill",
+     "question": "9. Welches Verb passt?",
+     "text": "sich im Urlaub E [[1]] (ganzes Verb) → ___",
+     "gaps": {
+      "1": [
+       "erholen",
+       "entspannen"
+      ]
+     },
+     "points": 1,
+     "passage": 1,
+     "case_sensitive": false
+    }
+   ],
+   "max_score": 9
+  },
+  {
+   "content_id": "vizu-b1-l10-hoeren-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 10,
+   "skill": "hoeren",
+   "title": "Hören Aufgabe 1: Abenteuer Urlaub",
+   "source": "book",
+   "metadata": {
+    "book_page": 169,
+    "key_source": "pending",
+    "note": "Keine Lösung im Buch — nach dem Anhören in Lösung festlegen."
+   },
+   "audio_file": "10.Unterricht Aufgabe 1.mp3",
+   "key_pending": true,
+   "instruction": "Sie hören ein Gespräch zwischen Rainer und Hanna. Stimmen die Aussagen mit dem Gespräch überein? Richtig oder falsch?",
+   "questions": [
+    {
+     "type": "true_false",
+     "question": "1. Hanna wollte im Urlaub nach Italien fahren.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "true_false",
+     "question": "2. Ihr Auto ist in Österreich kaputtgegangen.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "true_false",
+     "question": "3. Die Ferienwohnung lag direkt am Gardasee.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "true_false",
+     "question": "4. Der Anbieter der Ferienwohnung hat einen Fehler gemacht.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "true_false",
+     "question": "5. Hanna ist vorzeitig abgefahren.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "true_false",
+     "question": "6. Sie möchte einen Teil des Geldes zurück.",
+     "points": 1,
+     "passage": 1
+    }
+   ],
+   "max_score": 6
+  },
+  {
+   "content_id": "vizu-b1-l10-hoeren-02",
+   "level": "B1",
+   "module": 1,
+   "lesson": 10,
+   "skill": "hoeren",
+   "title": "Hören Aufgabe 2: Verkehrsdurchsagen",
+   "source": "book",
+   "metadata": {
+    "book_page": 170,
+    "key_source": "pending",
+    "note": "Keine Lösung im Buch — nach dem Anhören in Lösung festlegen."
+   },
+   "audio_file": "10.Unterricht Aufgabe 2.mp3",
+   "key_pending": true,
+   "instruction": "Sie hören drei kurze Verkehrsdurchsagen. Zu jeder Durchsage gibt es zwei Aufgaben.",
+   "questions": [
+    {
+     "type": "true_false",
+     "question": "Durchsage 1: Man kann heute nicht mit dem Zug fahren.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Durchsage 1: Auf dem Bahnhof gibt es …",
+     "options": [
+      "ein Computerproblem.",
+      "Probleme mit den Zügen.",
+      "Probleme mit dem Personal."
+     ],
+     "points": 1
+    },
+    {
+     "type": "true_false",
+     "question": "Durchsage 2: Auf der A2 gibt es an der Ausfahrt Lehrte-Ost Staus in beiden Richtungen.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Durchsage 2: Die Autofahrer sollen …",
+     "options": [
+      "langsam fahren.",
+      "eine Umleitung fahren.",
+      "überhaupt nicht auf die A2 fahren."
+     ],
+     "points": 1
+    },
+    {
+     "type": "true_false",
+     "question": "Durchsage 3: Der Flug nach Madrid startet nicht pünktlich.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Durchsage 3: Es muss noch …",
+     "options": [
+      "ein Passagier kommen.",
+      "eine Sicherheitskontrolle durchgeführt werden.",
+      "ein Koffer im Gepäckraum des Flugzeuges gesucht und ausgeladen werden."
+     ],
+     "points": 1
+    }
+   ],
+   "max_score": 6
+  },
+  {
+   "content_id": "vizu-b1-l10-schreiben-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 10,
+   "skill": "schreiben",
+   "title": "Schreiben Aufgabe 1: E-Mail — Ich kann nicht mitfahren",
+   "source": "book",
+   "metadata": {
+    "book_page": 171
+   },
+   "task_type": "email",
+   "prompt": "Sie haben mit Ihrer Freundin / Ihrem Freund eine Reise geplant. Leider können Sie nicht mitfahren. Schreiben Sie eine E-Mail (ca. 80 Wörter).\n\n1. Warum können Sie nicht mitfahren?\n2. Entschuldigen Sie sich.\n3. Schlagen Sie einen neuen Termin für eine gemeinsame Reise vor.\n4. Fragen Sie nach den Reiseplänen Ihres Freundes / Ihrer Freundin.\n\nBeginnen Sie so: Liebe / Lieber …, leider kann ich bei unserer geplanten Reise nicht …",
+   "audience": "Ein Freund / eine Freundin (informell)",
+   "min_words": 60,
+   "max_words": 130,
+   "time_limit": 20
+  },
+  {
+   "content_id": "vizu-b1-l10-schreiben-02",
+   "level": "B1",
+   "module": 1,
+   "lesson": 10,
+   "skill": "schreiben",
+   "title": "Schreiben Aufgabe 2: Forum — Reise im Inland oder Urlaub im Ausland?",
+   "source": "book",
+   "metadata": {
+    "book_page": 172
+   },
+   "task_type": "opinion",
+   "prompt": "Sie schreiben einen kurzen Beitrag für ein Online-Forum zum Thema: „Reise im Inland oder Urlaub im Ausland?“ (ca. 80–100 Wörter)\n\n1. Wohin reisen Sie am liebsten?\n2. Welche Erfahrungen haben Sie mit Reisen gemacht?\n3. Welche Vorteile und Nachteile hat eine Reise im Inland?\n4. Welche Vorteile und Nachteile hat eine Reise ins Ausland?\n5. Was ist Ihre persönliche Meinung? Warum?\n\nBegründen Sie Ihre Meinung und geben Sie mindestens ein Beispiel aus Ihrem eigenen Leben.",
+   "audience": "Online-Forum",
+   "min_words": 70,
+   "max_words": 150,
+   "time_limit": 25
+  },
+  {
+   "content_id": "vizu-b1-l10-sprechen-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 10,
+   "skill": "sprechen",
+   "title": "Sprechen Aufgabe 1: Interview — Urlaubsreisen",
+   "source": "book",
+   "metadata": {
+    "book_page": 173
+   },
+   "topic": "Urlaubsreisen",
+   "prompt": "Interviewen Sie zwei Kursteilnehmer und berichten Sie anschließend. Beantworten Sie selbst die Fragen:\n- Wie oft fahren Sie im Jahr in den Urlaub?\n- Wohin reisen Sie im Urlaub am liebsten? Welche Reiseziele stehen auf Ihrer Wunschliste?\n- Was machen Sie im Urlaub gern?\n- Was stört Sie im Urlaub?",
+   "questions": [
+    "Wie oft?",
+    "Wohin?",
+    "Was machen Sie gern?",
+    "Was stört Sie?"
+   ],
+   "response_type": "dialog",
+   "min_duration": 60,
+   "max_duration": 180,
+   "speech_goal": "Fragen stellen und beantworten, über Urlaub berichten."
+  },
+  {
+   "content_id": "vizu-b1-l10-sprechen-02",
+   "level": "B1",
+   "module": 1,
+   "lesson": 10,
+   "skill": "sprechen",
+   "title": "Sprechen Aufgabe 2: Präsentation — Reise Inland oder Ausland",
+   "source": "book",
+   "metadata": {
+    "book_page": 174
+   },
+   "topic": "Reise im Inland oder Ausland",
+   "prompt": "Bereiten Sie eine kurze Präsentation vor.\n1. Erfahrung: Wo waren Sie schon? In Deutschland oder im Ausland? Was haben Sie dort erlebt? Was hat Ihnen besonders gut gefallen?\n2. Vor- und Nachteile: Was sind die Vorteile einer Reise im Inland / ins Ausland? Gibt es auch Nachteile?\n3. Eigene Meinung: Bevorzugen Sie Reisen im Inland oder ins Ausland? Warum? Was ist Ihnen am wichtigsten? Wohin möchten Sie in Zukunft reisen?\n4. Schluss: Fassen Sie Ihre wichtigsten Punkte zusammen. Was würden Sie anderen empfehlen?",
+   "questions": [
+    "Erfahrung",
+    "Vor- und Nachteile",
+    "Eigene Meinung",
+    "Schluss"
+   ],
+   "response_type": "monolog",
+   "preparation_time": 300,
+   "min_duration": 120,
+   "max_duration": 180,
+   "speech_goal": "Strukturierte Präsentation in 4 Punkten (Buch S. 174)."
+  },
+  {
+   "content_id": "vizu-b1-l10-wortschatz-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 10,
+   "skill": "wortschatz",
+   "title": "Wortschatz: Reise und Urlaub — 15 Redewendungen",
+   "source": "book",
+   "metadata": {
+    "book_page": 175,
+    "note": "Das Buch gibt Beispielsätze; die usbekischen Übersetzungen stammen von VIZU."
+   },
+   "words": [
+    {
+     "word": "die Koffer packen",
+     "translation": "chamadonlarni yig'moq",
+     "example": "Morgen packe ich die Koffer, denn ich fahre in den Urlaub.",
+     "group": "Reise und Urlaub"
+    },
+    {
+     "word": "ab in den Urlaub",
+     "translation": "ta'tilga marsh!",
+     "example": "Endlich, ab in den Urlaub! Ich freue mich schon sehr.",
+     "group": "Reise und Urlaub"
+    },
+    {
+     "word": "neue Orte entdecken",
+     "translation": "yangi joylarni kashf qilmoq",
+     "example": "Im Urlaub liebe ich es, neue Orte zu entdecken.",
+     "group": "Reise und Urlaub"
+    },
+    {
+     "word": "die Natur genießen",
+     "translation": "tabiatdan zavqlanmoq",
+     "example": "Wir wandern viel und genießen die Natur in den Bergen.",
+     "group": "Reise und Urlaub"
+    },
+    {
+     "word": "am Strand entspannen",
+     "translation": "plyajda dam olmoq",
+     "example": "Nach einer anstrengenden Woche entspanne ich am Strand.",
+     "group": "Reise und Urlaub"
+    },
+    {
+     "word": "Erinnerungen sammeln",
+     "translation": "xotiralar to'plamoq",
+     "example": "Auf jeder Reise sammle ich viele schöne Erinnerungen.",
+     "group": "Reise und Urlaub"
+    },
+    {
+     "word": "Geld sparen für den Urlaub",
+     "translation": "ta'til uchun pul yig'moq",
+     "example": "Ich spare das ganze Jahr Geld für den Urlaub.",
+     "group": "Reise und Urlaub"
+    },
+    {
+     "word": "sich verlaufen",
+     "translation": "adashib qolmoq",
+     "example": "Wir haben uns in der Stadt verlaufen und nach dem Weg gefragt.",
+     "group": "Reise und Urlaub"
+    },
+    {
+     "word": "eine Unterkunft buchen",
+     "translation": "turar joy band qilmoq",
+     "example": "Ich habe online eine Unterkunft in Rom gebucht.",
+     "group": "Reise und Urlaub"
+    },
+    {
+     "word": "lokale Spezialitäten probieren",
+     "translation": "mahalliy taomlarni tatib ko'rmoq",
+     "example": "Im Urlaub probiere ich immer lokale Spezialitäten.",
+     "group": "Reise und Urlaub"
+    },
+    {
+     "word": "Fotos machen",
+     "translation": "suratga olmoq",
+     "example": "Ich mache überall Fotos, um die schönen Momente festzuhalten.",
+     "group": "Reise und Urlaub"
+    },
+    {
+     "word": "eine Reise planen",
+     "translation": "sayohatni rejalashtirmoq",
+     "example": "Wir planen unsere Reise schon seit zwei Monaten.",
+     "group": "Reise und Urlaub"
+    },
+    {
+     "word": "mit dem Zug reisen",
+     "translation": "poyezdda sayohat qilmoq",
+     "example": "Ich reise lieber mit dem Zug, das ist entspannter.",
+     "group": "Reise und Urlaub"
+    },
+    {
+     "word": "leicht packen",
+     "translation": "yengil yuk bilan yo'lga chiqmoq",
+     "example": "Ich packe immer leicht, damit ich flexibler bin.",
+     "group": "Reise und Urlaub"
+    },
+    {
+     "word": "eine gute Zeit haben",
+     "translation": "vaqtni yaxshi o'tkazmoq",
+     "example": "Wir hatten eine tolle Zeit und haben viel gelacht.",
+     "group": "Reise und Urlaub"
+    }
+   ],
+   "exercises": [
+    {
+     "title": "Zuordnung",
+     "source": "vizu",
+     "questions": [
+      {
+       "type": "matching",
+       "question": "Was passt zusammen? (Reise und Urlaub 1)",
+       "items": [
+        "die Koffer packen",
+        "ab in den Urlaub",
+        "neue Orte entdecken",
+        "die Natur genießen",
+        "am Strand entspannen",
+        "Erinnerungen sammeln"
+       ],
+       "targets": [
+        "chamadonlarni yig'moq",
+        "ta'tilga marsh!",
+        "yangi joylarni kashf qilmoq",
+        "tabiatdan zavqlanmoq",
+        "plyajda dam olmoq",
+        "xotiralar to'plamoq",
+        "ta'til uchun pul yig'moq"
+       ],
+       "pairs": {
+        "1": "A",
+        "2": "B",
+        "3": "C",
+        "4": "D",
+        "5": "E",
+        "6": "F"
+       },
+       "points": 6,
+       "passage": 1
+      },
+      {
+       "type": "matching",
+       "question": "Was passt zusammen? (Reise und Urlaub 2)",
+       "items": [
+        "Geld sparen für den Urlaub",
+        "sich verlaufen",
+        "eine Unterkunft buchen",
+        "lokale Spezialitäten probieren",
+        "Fotos machen",
+        "eine Reise planen"
+       ],
+       "targets": [
+        "ta'til uchun pul yig'moq",
+        "adashib qolmoq",
+        "turar joy band qilmoq",
+        "mahalliy taomlarni tatib ko'rmoq",
+        "suratga olmoq",
+        "sayohatni rejalashtirmoq",
+        "chamadonlarni yig'moq"
+       ],
+       "pairs": {
+        "1": "A",
+        "2": "B",
+        "3": "C",
+        "4": "D",
+        "5": "E",
+        "6": "F"
+       },
+       "points": 6,
+       "passage": 1
+      },
+      {
+       "type": "matching",
+       "question": "Was passt zusammen? (Reise und Urlaub 3)",
+       "items": [
+        "mit dem Zug reisen",
+        "leicht packen",
+        "eine gute Zeit haben"
+       ],
+       "targets": [
+        "poyezdda sayohat qilmoq",
+        "yengil yuk bilan yo'lga chiqmoq",
+        "vaqtni yaxshi o'tkazmoq",
+        "chamadonlarni yig'moq"
+       ],
+       "pairs": {
+        "1": "A",
+        "2": "B",
+        "3": "C"
+       },
+       "points": 3,
+       "passage": 1
+      }
+     ],
+     "instruction": "Nemischa so'zni tarjimasi bilan moslashtiring."
+    },
+    {
+     "title": "O'zbekcha → nemischa",
+     "source": "vizu",
+     "questions": [
+      {
+       "type": "multiple_choice",
+       "question": "„chamadonlarni yig'moq“ — nemischa qanday?",
+       "options": [
+        "die Koffer packen",
+        "ab in den Urlaub",
+        "eine gute Zeit haben"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„ta'tilga marsh!“ — nemischa qanday?",
+       "options": [
+        "Fotos machen",
+        "eine Unterkunft buchen",
+        "ab in den Urlaub"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„yangi joylarni kashf qilmoq“ — nemischa qanday?",
+       "options": [
+        "neue Orte entdecken",
+        "eine Unterkunft buchen",
+        "leicht packen"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„tabiatdan zavqlanmoq“ — nemischa qanday?",
+       "options": [
+        "eine gute Zeit haben",
+        "die Natur genießen",
+        "am Strand entspannen"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„plyajda dam olmoq“ — nemischa qanday?",
+       "options": [
+        "Erinnerungen sammeln",
+        "ab in den Urlaub",
+        "am Strand entspannen"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„xotiralar to'plamoq“ — nemischa qanday?",
+       "options": [
+        "eine Reise planen",
+        "Erinnerungen sammeln",
+        "neue Orte entdecken"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„ta'til uchun pul yig'moq“ — nemischa qanday?",
+       "options": [
+        "Erinnerungen sammeln",
+        "die Koffer packen",
+        "Geld sparen für den Urlaub"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„adashib qolmoq“ — nemischa qanday?",
+       "options": [
+        "die Koffer packen",
+        "Fotos machen",
+        "sich verlaufen"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„turar joy band qilmoq“ — nemischa qanday?",
+       "options": [
+        "eine Unterkunft buchen",
+        "die Koffer packen",
+        "am Strand entspannen"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„mahalliy taomlarni tatib ko'rmoq“ — nemischa qanday?",
+       "options": [
+        "lokale Spezialitäten probieren",
+        "eine Reise planen",
+        "neue Orte entdecken"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„suratga olmoq“ — nemischa qanday?",
+       "options": [
+        "ab in den Urlaub",
+        "Fotos machen",
+        "leicht packen"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„sayohatni rejalashtirmoq“ — nemischa qanday?",
+       "options": [
+        "Fotos machen",
+        "mit dem Zug reisen",
+        "eine Reise planen"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„poyezdda sayohat qilmoq“ — nemischa qanday?",
+       "options": [
+        "Fotos machen",
+        "mit dem Zug reisen",
+        "die Koffer packen"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„yengil yuk bilan yo'lga chiqmoq“ — nemischa qanday?",
+       "options": [
+        "leicht packen",
+        "Geld sparen für den Urlaub",
+        "die Natur genießen"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„vaqtni yaxshi o'tkazmoq“ — nemischa qanday?",
+       "options": [
+        "die Natur genießen",
+        "mit dem Zug reisen",
+        "eine gute Zeit haben"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      }
+     ],
+     "instruction": "O'zbekcha tarjimaga mos nemischa so'z yoki iborani tanlang."
+    }
+   ],
+   "auto_practice": false
+  },
+  {
+   "content_id": "vizu-b1-l10-schreiben-06",
+   "level": "B1",
+   "module": 1,
+   "lesson": 10,
+   "skill": "schreiben",
+   "title": "Wortschatz-Aufgabe: eigene Sätze zu den Redewendungen",
+   "source": "book",
+   "metadata": {
+    "book_page": 175
+   },
+   "task_type": "other",
+   "prompt": "Bilden Sie mit jeder Redewendung einen eigenen Satz zum Thema „Reise und Urlaub“ (mindestens 15 Sätze).\nBeispiel: die Koffer packen – Morgen packe ich die Koffer, denn ich fliege nach Spanien.\n\n1. die Koffer packen\n2. ab in den Urlaub\n3. neue Orte entdecken\n4. die Natur genießen\n5. am Strand entspannen\n6. Erinnerungen sammeln\n7. Geld sparen für den Urlaub\n8. sich verlaufen\n9. eine Unterkunft buchen\n10. lokale Spezialitäten probieren\n11. Fotos machen\n12. eine Reise planen\n13. mit dem Zug reisen\n14. leicht packen\n15. eine gute Zeit haben",
+   "min_words": 75,
+   "max_words": 300,
+   "time_limit": 20,
+   "competency": "WORTSCHATZ"
+  },
+  {
+   "content_id": "vizu-b1-l10-uebungen-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 10,
+   "skill": "uebungen",
+   "title": "Übungen: B1 10. Unterricht",
+   "source": "vizu",
+   "exercises": [
+    {
+     "title": "bevor, nachdem oder als?",
+     "source": "vizu",
+     "questions": [
+      {
+       "type": "multiple_choice",
+       "question": "Ich packe meinen Koffer, ___ ich in den Urlaub fahre.",
+       "options": [
+        "nachdem",
+        "als",
+        "bevor"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1,
+       "explanation": "Das Packen kommt vor der Fahrt."
+      },
+      {
+       "type": "multiple_choice",
+       "question": "___ ich angekommen bin, rufe ich meine Familie an.",
+       "options": [
+        "Bevor",
+        "Als",
+        "Nachdem"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1,
+       "explanation": "Erst ankommen, dann anrufen."
+      },
+      {
+       "type": "multiple_choice",
+       "question": "___ ich im Urlaub war, habe ich viele Fotos gemacht.",
+       "options": [
+        "Nachdem",
+        "Als",
+        "Ehe"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1,
+       "explanation": "Einmal in der Vergangenheit."
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Wir gehen schwimmen, ___ wir zu Mittag gegessen haben.",
+       "options": [
+        "bevor",
+        "als",
+        "nachdem"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1,
+       "explanation": "Erst essen, dann schwimmen."
+      },
+      {
+       "type": "multiple_choice",
+       "question": "___ wir losfahren, tanken wir noch.",
+       "options": [
+        "Bevor",
+        "Als",
+        "Nachdem"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1,
+       "explanation": "Tanken vor der Abfahrt."
+      },
+      {
+       "type": "multiple_choice",
+       "question": "___ wir am Strand ankamen, schien die Sonne.",
+       "options": [
+        "Als",
+        "Bevor",
+        "Nachdem"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1,
+       "explanation": "Einmal in der Vergangenheit."
+      },
+      {
+       "type": "multiple_choice",
+       "question": "___ ich das Haus verlasse, frühstücke ich.",
+       "options": [
+        "Ehe",
+        "Nachdem",
+        "Als"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1,
+       "explanation": "ehe = bevor."
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Er hat Musik gehört, ___ er Hausaufgaben machte.",
+       "options": [
+        "als",
+        "ehe",
+        "nachdem"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1,
+       "explanation": "Gleichzeitig in der Vergangenheit."
+      }
+     ],
+     "instruction": "Wählen Sie den passenden Konnektor (Beispiele aus dem Buch, S. 162)."
+    }
+   ]
+  },
+  {
+   "content_id": "vizu-b1-l10-yakuniy-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 10,
+   "skill": "yakuniy",
+   "title": "Abschlusstest: B1 10. Unterricht",
+   "source": "vizu",
+   "instruction": "Abschlusstest zu temporalen Nebensätzen, Lesen und Wortschatz.",
+   "questions": [
+    {
+     "type": "multiple_choice",
+     "question": "Wo steht das konjugierte Verb im Temporalsatz?",
+     "options": [
+      "am Anfang",
+      "an zweiter Stelle",
+      "am Ende"
+     ],
+     "correct_answer": "C",
+     "points": 1,
+     "passage": 1,
+     "explanation": "Buch S. 162."
+    },
+    {
+     "type": "multiple_choice",
+     "question": "„ehe“ bedeutet …",
+     "options": [
+      "bevor",
+      "während",
+      "nachdem"
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Welcher Konnektor steht für ein einmaliges Ereignis in der Vergangenheit?",
+     "options": [
+      "bevor",
+      "wenn",
+      "als"
+     ],
+     "correct_answer": "C",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "___ ich geduscht habe, entspanne ich mich.",
+     "options": [
+      "Nachdem",
+      "Ehe",
+      "Als"
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 1,
+     "explanation": "Erst duschen, dann entspannen."
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Ich bezahle, ___ ich das Geschäft verlasse.",
+     "options": [
+      "nachdem",
+      "als",
+      "bevor"
+     ],
+     "correct_answer": "C",
+     "points": 1,
+     "passage": 1,
+     "explanation": "Bezahlen kommt zuerst."
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Bei welcher Reise organisiert ein Veranstalter alles?",
+     "options": [
+      "Geschäftsreise",
+      "Pauschalreise",
+      "Abenteuerreise"
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1,
+     "explanation": "Lesen 1."
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Wie nennt man die Reise nach der Hochzeit?",
+     "options": [
+      "Bildungsreise",
+      "Hochzeitsreise",
+      "Städtereise"
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Warum reisten Adlige im 18. Jahrhundert hauptsächlich?",
+     "options": [
+      "um sich zu bilden",
+      "um Handel zu treiben",
+      "um sich zu erholen"
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 1,
+     "explanation": "Lesen 2."
+    },
+    {
+     "type": "multiple_choice",
+     "question": "„sich verlaufen“ bedeutet …",
+     "options": [
+      "früh abreisen",
+      "lange laufen",
+      "den Weg nicht mehr finden"
+     ],
+     "correct_answer": "C",
+     "points": 1,
+     "passage": 1,
+     "explanation": "Wortschatz S. 175."
+    },
+    {
+     "type": "multiple_choice",
+     "question": "„eine Unterkunft buchen“ bedeutet …",
+     "options": [
+      "ein Zimmer reservieren",
+      "die Koffer packen",
+      "ein Ticket verlieren"
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 1
+    }
+   ]
+  },
+  {
+   "content_id": "vizu-b1-l10-kompetenz-02",
+   "level": "B1",
+   "module": 1,
+   "lesson": 10,
+   "skill": "kompetenz",
+   "title": "Zusammenfassung: B1 10. Unterricht",
+   "source": "vizu",
+   "competency": "ZUSAMMENFASSUNG",
+   "html": "<h3>B1 10. Unterricht — qisqacha</h3><ul><li><strong>bevor / ehe</strong> = etwas geschieht <em>vor</em> einer anderen Handlung (ehe ist formeller).</li><li><strong>nachdem</strong> = etwas geschieht <em>nach</em> einer anderen Handlung; im Nebensatz Perfekt / Plusquamperfekt.</li><li><strong>als</strong> = einmal in der Vergangenheit; gleichzeitig oder eine Handlung unterbricht eine andere.</li><li>In Temporalsätzen steht das konjugierte Verb am Ende.</li><li><strong>Reise und Urlaub:</strong> die Koffer packen, eine Unterkunft buchen, neue Orte entdecken, Erinnerungen sammeln.</li></ul><p>Natijalaringiz pastda — tugallanmagan bo'limlarni yakunlang, so'ng keyingi darsga o'ting.</p>"
+  }
+ ]
+}

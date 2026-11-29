@@ -4,20 +4,24 @@ import { api } from "@/src/services/api";
  * (backend: app/api/lesson_skills/router.py). Questions never contain the
  * answer key — it is only part of a SUBMITTED attempt's result. */
 
-export type QuestionType = "MULTIPLE_CHOICE" | "TRUE_FALSE" | "MATCHING" | "GAP_FILL" | "SHORT_ANSWER";
+export type QuestionType = "MULTIPLE_CHOICE" | "TRUE_FALSE" | "MATCHING" | "GAP_FILL" | "SHORT_ANSWER" | "MULTI_SELECT" | "WORD_ORDER";
 
-/** option id (Multiple Choice, Richtig/Falsch), text (Kurzantwort) or
- * {item/gap id: value} (Zuordnung, Lückentext). */
+/** option id (Multiple Choice, Richtig/Falsch), text (Kurzantwort, Satzbildung) or
+ * {item/gap/option id: value} (Zuordnung, Lückentext, Mehrfachauswahl). */
 export type AnswerValue = string | Record<string, string>;
 export type Answers = Record<string, AnswerValue>;
 
-/** Student view of a Zuordnung / Lückentext / Kurzantwort — never the key. */
+/** Student view of a config-based question — never the key. */
 export interface PublicQuestionConfig {
   items?: { id: string; text: string }[];
   targets?: { id: string; text: string }[];
   text?: string;
   gaps?: { id: string; options?: { id: string; text: string }[] }[];
   max_length?: number;
+  /** Mehrfachauswahl */
+  options?: { id: string; text: string }[];
+  /** Satzbildung: the words, shuffled */
+  tokens?: { id: string; text: string }[];
 }
 
 export interface PublicOption {

@@ -57,7 +57,7 @@
    "rules": [
     {
      "title": "Reflexive Verben und reflexive Pronomen",
-     "html": "<h3>Reflexive Verben und reflexive Pronomen</h3><h4>1. Was sind reflexive Verben?</h4><p>Reflexive Verben sind Verben, bei denen das Subjekt die Handlung <strong>an sich selbst</strong> ausführt.</p><ul><li>Ich wasche <strong>mich</strong>.</li><li>Sie interessiert <strong>sich</strong> für Deutsch.</li></ul><p><strong>Struktur:</strong> Subjekt + Verb + reflexives Pronomen + …</p><h4>2. Reflexive Pronomen</h4><table><thead><tr><th>Person</th><th>Akkusativ</th><th>Dativ</th></tr></thead><tbody><tr><td>ich</td><td>mich</td><td>mir</td></tr><tr><td>du</td><td>dich</td><td>dir</td></tr><tr><td>er/sie/es</td><td>sich</td><td>sich</td></tr><tr><td>wir</td><td>uns</td><td>uns</td></tr><tr><td>ihr</td><td>euch</td><td>euch</td></tr><tr><td>sie/Sie</td><td>sich</td><td>sich</td></tr></tbody></table><p>Akkusativ-Objekt vorhanden → reflexives Pronomen im Dativ.</p><h4>3. Wichtige reflexive Verben</h4><ul><li>sich waschen</li><li>sich duschen</li><li>sich anziehen</li><li>sich ausziehen</li><li>sich treffen</li><li>sich beeilen</li><li>sich entschuldigen</li></ul><p><strong>Beispiele:</strong> Ich dusche <strong>mich</strong> jeden Morgen. · Wir treffen <strong>uns</strong> am Wochenende. · Beeil <strong>dich</strong> bitte!</p><h4>4. Verben mit Präpositionen</h4><ul><li><strong>sich freuen auf</strong> — Ich freue mich auf das Wochenende.</li><li><strong>sich freuen über</strong> — Ich freue mich über das Geschenk.</li><li><strong>sich interessieren für</strong> — Ich interessiere mich für deutsche Kultur.</li><li><strong>sich erinnern an</strong> — Ich erinnere mich an meine Schulzeit.</li><li><strong>sich vorbereiten auf</strong> — Ich bereite mich auf die Prüfung vor.</li></ul><h4>5. Satzstrukturen</h4><ul><li><strong>Präsens:</strong> Subjekt + Reflexivverb + Reflexivpronomen + Ergänzung</li><li><strong>Perfekt:</strong> Subjekt + haben + Reflexivpronomen + Partizip II</li><li><strong>Modalverben:</strong> Subjekt + Modalverb + Reflexivpronomen + Infinitiv</li></ul>"
+     "html": "<h4>1. Was sind reflexive Verben?</h4><p>Reflexive Verben sind Verben, bei denen das Subjekt die Handlung <strong>an sich selbst</strong> ausführt.</p><ul><li>Ich wasche <strong>mich</strong>.</li><li>Sie interessiert <strong>sich</strong> für Deutsch.</li></ul><p><strong>Struktur:</strong> Subjekt + Verb + reflexives Pronomen + …</p><h4>2. Reflexive Pronomen</h4><table><thead><tr><th>Person</th><th>Akkusativ</th><th>Dativ</th></tr></thead><tbody><tr><td>ich</td><td>mich</td><td>mir</td></tr><tr><td>du</td><td>dich</td><td>dir</td></tr><tr><td>er/sie/es</td><td>sich</td><td>sich</td></tr><tr><td>wir</td><td>uns</td><td>uns</td></tr><tr><td>ihr</td><td>euch</td><td>euch</td></tr><tr><td>sie/Sie</td><td>sich</td><td>sich</td></tr></tbody></table><p>Akkusativ-Objekt vorhanden → reflexives Pronomen im Dativ.</p><h4>3. Wichtige reflexive Verben</h4><ul><li>sich waschen</li><li>sich duschen</li><li>sich anziehen</li><li>sich ausziehen</li><li>sich treffen</li><li>sich beeilen</li><li>sich entschuldigen</li></ul><p><strong>Beispiele:</strong> Ich dusche <strong>mich</strong> jeden Morgen. · Wir treffen <strong>uns</strong> am Wochenende. · Beeil <strong>dich</strong> bitte!</p><h4>4. Verben mit Präpositionen</h4><ul><li><strong>sich freuen auf</strong> — Ich freue mich auf das Wochenende.</li><li><strong>sich freuen über</strong> — Ich freue mich über das Geschenk.</li><li><strong>sich interessieren für</strong> — Ich interessiere mich für deutsche Kultur.</li><li><strong>sich erinnern an</strong> — Ich erinnere mich an meine Schulzeit.</li><li><strong>sich vorbereiten auf</strong> — Ich bereite mich auf die Prüfung vor.</li></ul><h4>5. Satzstrukturen</h4><ul><li><strong>Präsens:</strong> Subjekt + Reflexivverb + Reflexivpronomen + Ergänzung</li><li><strong>Perfekt:</strong> Subjekt + haben + Reflexivpronomen + Partizip II</li><li><strong>Modalverben:</strong> Subjekt + Modalverb + Reflexivpronomen + Infinitiv</li></ul>"
     }
    ],
    "exercises": [
@@ -958,7 +958,302 @@
      "group": "30 wichtigste sich-Verben"
     }
    ],
-   "auto_practice": true
+   "auto_practice": true,
+   "exercises": [
+    {
+     "title": "Nemischa → o'zbekcha (1)",
+     "source": "vizu",
+     "questions": [
+      {
+       "type": "matching",
+       "question": "Was passt zusammen? (30 wichtigste sich-Verben 1)",
+       "items": [
+        "sich waschen",
+        "sich duschen",
+        "sich kämmen",
+        "sich anziehen",
+        "sich ausziehen",
+        "sich die Zähne putzen"
+       ],
+       "targets": [
+        "yuvinmoq",
+        "dush qabul qilmoq",
+        "sochini taramoq",
+        "kiyinmoq",
+        "yechinmoq",
+        "tishini yuvmoq",
+        "yuzini yuvmoq"
+       ],
+       "pairs": {
+        "1": "A",
+        "2": "B",
+        "3": "C",
+        "4": "D",
+        "5": "E",
+        "6": "F"
+       },
+       "points": 6,
+       "passage": 1
+      },
+      {
+       "type": "matching",
+       "question": "Was passt zusammen? (30 wichtigste sich-Verben 2)",
+       "items": [
+        "sich das Gesicht waschen",
+        "sich hinlegen",
+        "sich hinsetzen",
+        "sich verabschieden",
+        "sich begrüßen",
+        "sich treffen"
+       ],
+       "targets": [
+        "yuzini yuvmoq",
+        "yotmoq",
+        "o'tirmoq",
+        "xayrlashmoq",
+        "salomlashmoq",
+        "uchrashmoq",
+        "yuvinmoq"
+       ],
+       "pairs": {
+        "1": "A",
+        "2": "B",
+        "3": "C",
+        "4": "D",
+        "5": "E",
+        "6": "F"
+       },
+       "points": 6,
+       "passage": 1
+      },
+      {
+       "type": "matching",
+       "question": "Was passt zusammen? (30 wichtigste sich-Verben 3)",
+       "items": [
+        "sich umarmen",
+        "sich bedanken",
+        "sich freuen",
+        "sich ärgern",
+        "sich schämen",
+        "sich wundern"
+       ],
+       "targets": [
+        "quchoqlashmoq",
+        "minnatdorchilik bildirmoq",
+        "xursand bo'lmoq",
+        "jahli chiqmoq",
+        "uyalmoq",
+        "hayron qolmoq",
+        "yuvinmoq"
+       ],
+       "pairs": {
+        "1": "A",
+        "2": "B",
+        "3": "C",
+        "4": "D",
+        "5": "E",
+        "6": "F"
+       },
+       "points": 6,
+       "passage": 1
+      }
+     ],
+     "instruction": "Har bir nemischa so'z yoki iboraga mos o'zbekcha tarjimani tanlang."
+    },
+    {
+     "title": "Nemischa → o'zbekcha (2)",
+     "source": "vizu",
+     "questions": [
+      {
+       "type": "matching",
+       "question": "Was passt zusammen? (30 wichtigste sich-Verben 4)",
+       "items": [
+        "sich entspannen",
+        "sich beeilen",
+        "sich verlieben",
+        "sich erinnern",
+        "sich vorstellen",
+        "sich melden"
+       ],
+       "targets": [
+        "dam olmoq, bo'shashmoq",
+        "shoshilmoq",
+        "sevib qolmoq",
+        "eslamoq",
+        "o'zini tanishtirmoq",
+        "xabar bermoq, bog'lanmoq",
+        "yuvinmoq"
+       ],
+       "pairs": {
+        "1": "A",
+        "2": "B",
+        "3": "C",
+        "4": "D",
+        "5": "E",
+        "6": "F"
+       },
+       "points": 6,
+       "passage": 1
+      },
+      {
+       "type": "matching",
+       "question": "Was passt zusammen? (30 wichtigste sich-Verben 5)",
+       "items": [
+        "sich helfen",
+        "sich konzentrieren",
+        "sich sorgen",
+        "sich verletzen",
+        "sich fühlen (krank)"
+       ],
+       "targets": [
+        "bir-biriga yordam bermoq",
+        "diqqatni jamlamoq",
+        "xavotirlanmoq",
+        "jarohatlanmoq",
+        "o'zini (kasal) his qilmoq",
+        "yuvinmoq"
+       ],
+       "pairs": {
+        "1": "A",
+        "2": "B",
+        "3": "C",
+        "4": "D",
+        "5": "E"
+       },
+       "points": 5,
+       "passage": 1
+      }
+     ],
+     "instruction": "Har bir nemischa so'z yoki iboraga mos o'zbekcha tarjimani tanlang."
+    },
+    {
+     "title": "O'zbekcha → nemischa",
+     "source": "vizu",
+     "questions": [
+      {
+       "type": "multiple_choice",
+       "question": "„dush qabul qilmoq“ — nemischa qanday?",
+       "options": [
+        "sich duschen",
+        "sich verabschieden",
+        "sich erinnern"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„kiyinmoq“ — nemischa qanday?",
+       "options": [
+        "sich helfen",
+        "sich erinnern",
+        "sich anziehen"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„tishini yuvmoq“ — nemischa qanday?",
+       "options": [
+        "sich ärgern",
+        "sich begrüßen",
+        "sich die Zähne putzen"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„yotmoq“ — nemischa qanday?",
+       "options": [
+        "sich treffen",
+        "sich freuen",
+        "sich hinlegen"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„xayrlashmoq“ — nemischa qanday?",
+       "options": [
+        "sich hinlegen",
+        "sich verabschieden",
+        "sich bedanken"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„uchrashmoq“ — nemischa qanday?",
+       "options": [
+        "sich hinsetzen",
+        "sich begrüßen",
+        "sich treffen"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„minnatdorchilik bildirmoq“ — nemischa qanday?",
+       "options": [
+        "sich melden",
+        "sich helfen",
+        "sich bedanken"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„jahli chiqmoq“ — nemischa qanday?",
+       "options": [
+        "sich ärgern",
+        "sich erinnern",
+        "sich treffen"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„hayron qolmoq“ — nemischa qanday?",
+       "options": [
+        "sich vorstellen",
+        "sich verabschieden",
+        "sich wundern"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„shoshilmoq“ — nemischa qanday?",
+       "options": [
+        "sich konzentrieren",
+        "sich anziehen",
+        "sich beeilen"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      }
+     ],
+     "instruction": "O'zbekcha tarjimaga mos nemischa so'z yoki iborani tanlang."
+    }
+   ]
   },
   {
    "content_id": "vizu-b1-l06-lesen-01",
@@ -1608,11 +1903,11 @@
        "type": "multiple_choice",
        "question": "„an einer Hochschule lernen, ein Fach wissenschaftlich bearbeiten“ — welcher Ausdruck passt?",
        "options": [
+        "üben",
         "sich weiterbilden",
-        "studieren",
-        "üben"
+        "studieren"
        ],
-       "correct_answer": "B",
+       "correct_answer": "C",
        "points": 1,
        "passage": 1
       },
@@ -1620,11 +1915,11 @@
        "type": "multiple_choice",
        "question": "„Unterrichtseinheit zu einem bestimmten Thema“ — welcher Ausdruck passt?",
        "options": [
+        "die Online-Schulung",
         "das Zertifikat",
-        "der Kurs",
-        "die Online-Schulung"
+        "der Kurs"
        ],
-       "correct_answer": "B",
+       "correct_answer": "C",
        "points": 1,
        "passage": 1
       },
@@ -1632,8 +1927,8 @@
        "type": "multiple_choice",
        "question": "„offizieller Nachweis über den erfolgreichen Abschluss eines Kurses“ — welcher Ausdruck passt?",
        "options": [
-        "der Kurs",
         "die Fortbildung",
+        "der Kurs",
         "das Zertifikat"
        ],
        "correct_answer": "C",
@@ -1656,11 +1951,11 @@
        "type": "multiple_choice",
        "question": "„neue Kenntnisse erwerben, um beruflich besser zu werden“ — welcher Ausdruck passt?",
        "options": [
+        "sich weiterbilden",
         "studieren",
-        "üben",
-        "sich weiterbilden"
+        "üben"
        ],
-       "correct_answer": "C",
+       "correct_answer": "A",
        "points": 1,
        "passage": 1
       },
@@ -1680,6 +1975,184 @@
        "type": "multiple_choice",
        "question": "„etwas, das man erreichen möchte“ — welcher Ausdruck passt?",
        "options": [
+        "die Online-Schulung",
+        "die Fähigkeit",
+        "das Ziel"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„zusätzliche Weiterbildung nach einer Ausbildung oder im Beruf“ — welcher Ausdruck passt?",
+       "options": [
+        "die Fortbildung",
+        "die Fähigkeit",
+        "das Ziel"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      }
+     ],
+     "instruction": "Welcher Ausdruck passt zur Erklärung? (Erklärungen aus dem Buch)"
+    },
+    {
+     "title": "Nemischa → o'zbekcha (1)",
+     "source": "vizu",
+     "questions": [
+      {
+       "type": "matching",
+       "question": "Was passt zusammen? (Lernen und Weiterbildung 1)",
+       "items": [
+        "lernen",
+        "studieren",
+        "der Kurs",
+        "das Zertifikat",
+        "die Online-Schulung",
+        "sich weiterbilden"
+       ],
+       "targets": [
+        "o'rganmoq",
+        "universitetda o'qimoq",
+        "kurs",
+        "sertifikat",
+        "onlayn o'quv",
+        "malaka oshirmoq",
+        "qobiliyat"
+       ],
+       "pairs": {
+        "1": "A",
+        "2": "B",
+        "3": "C",
+        "4": "D",
+        "5": "E",
+        "6": "F"
+       },
+       "points": 6,
+       "passage": 1
+      },
+      {
+       "type": "matching",
+       "question": "Was passt zusammen? (Lernen und Weiterbildung 2)",
+       "items": [
+        "die Fähigkeit",
+        "das Ziel",
+        "die Fortbildung",
+        "üben"
+       ],
+       "targets": [
+        "qobiliyat",
+        "maqsad",
+        "malaka oshirish",
+        "mashq qilmoq",
+        "o'rganmoq"
+       ],
+       "pairs": {
+        "1": "A",
+        "2": "B",
+        "3": "C",
+        "4": "D"
+       },
+       "points": 4,
+       "passage": 1
+      }
+     ],
+     "instruction": "Har bir nemischa so'z yoki iboraga mos o'zbekcha tarjimani tanlang."
+    },
+    {
+     "title": "O'zbekcha → nemischa",
+     "source": "vizu",
+     "questions": [
+      {
+       "type": "multiple_choice",
+       "question": "„o'rganmoq“ — nemischa qanday?",
+       "options": [
+        "lernen",
+        "studieren",
+        "sich weiterbilden"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„universitetda o'qimoq“ — nemischa qanday?",
+       "options": [
+        "sich weiterbilden",
+        "studieren",
+        "üben"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„kurs“ — nemischa qanday?",
+       "options": [
+        "das Zertifikat",
+        "der Kurs",
+        "die Online-Schulung"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„sertifikat“ — nemischa qanday?",
+       "options": [
+        "der Kurs",
+        "die Fortbildung",
+        "das Zertifikat"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„onlayn o'quv“ — nemischa qanday?",
+       "options": [
+        "die Fähigkeit",
+        "der Kurs",
+        "die Online-Schulung"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„malaka oshirmoq“ — nemischa qanday?",
+       "options": [
+        "studieren",
+        "üben",
+        "sich weiterbilden"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„qobiliyat“ — nemischa qanday?",
+       "options": [
+        "der Kurs",
+        "die Fähigkeit",
+        "die Online-Schulung"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„maqsad“ — nemischa qanday?",
+       "options": [
         "die Fähigkeit",
         "das Ziel",
         "die Online-Schulung"
@@ -1690,7 +2163,7 @@
       },
       {
        "type": "multiple_choice",
-       "question": "„zusätzliche Weiterbildung nach einer Ausbildung oder im Beruf“ — welcher Ausdruck passt?",
+       "question": "„malaka oshirish“ — nemischa qanday?",
        "options": [
         "das Ziel",
         "die Fortbildung",
@@ -1699,9 +2172,21 @@
        "correct_answer": "B",
        "points": 1,
        "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„mashq qilmoq“ — nemischa qanday?",
+       "options": [
+        "sich weiterbilden",
+        "üben",
+        "lernen"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
       }
      ],
-     "instruction": "Welcher Ausdruck passt zur Erklärung? (Erklärungen aus dem Buch)"
+     "instruction": "O'zbekcha tarjimaga mos nemischa so'z yoki iborani tanlang."
     }
    ],
    "auto_practice": false
@@ -1722,7 +2207,8 @@
    "prompt": "Hier sind 10 wichtige Wörter und Ausdrücke zum Thema „Lernen und Weiterbildung“. Lesen Sie die Wörter, ihre Bedeutungen und schreiben Sie eigene Beispielsätze.\n\n1. lernen — Wissen oder Fähigkeiten durch Übung oder Unterricht erwerben\n2. studieren — an einer Hochschule lernen, ein Fach wissenschaftlich bearbeiten\n3. der Kurs — Unterrichtseinheit zu einem bestimmten Thema\n4. das Zertifikat — offizieller Nachweis über den erfolgreichen Abschluss eines Kurses\n5. die Online-Schulung — Lernen über das Internet, meist flexibel und ortsunabhängig\n6. sich weiterbilden — neue Kenntnisse erwerben, um beruflich besser zu werden\n7. die Fähigkeit — etwas gut können; eine Kompetenz\n8. das Ziel — etwas, das man erreichen möchte\n9. die Fortbildung — zusätzliche Weiterbildung nach einer Ausbildung oder im Beruf\n10. üben — etwas regelmäßig machen, um besser darin zu werden",
    "min_words": 40,
    "max_words": 300,
-   "time_limit": 20
+   "time_limit": 20,
+   "competency": "WORTSCHATZ"
   },
   {
    "content_id": "vizu-b1-l06-uebungen-01",
@@ -1745,7 +2231,7 @@
         "mir",
         "sich"
        ],
-       "correct_answer": 1,
+       "correct_answer": "A",
        "points": 1,
        "passage": 1,
        "explanation": "Ohne Objekt → Akkusativ."
@@ -1758,7 +2244,7 @@
         "mich",
         "sich"
        ],
-       "correct_answer": 1,
+       "correct_answer": "A",
        "points": 1,
        "passage": 1,
        "explanation": "Mit Akkusativ-Objekt (die Hände) → Dativ."
@@ -1767,11 +2253,11 @@
        "type": "multiple_choice",
        "question": "Wir treffen ___ am Wochenende.",
        "options": [
-        "uns",
+        "sich",
         "euch",
-        "sich"
+        "uns"
        ],
-       "correct_answer": 1,
+       "correct_answer": "C",
        "points": 1,
        "passage": 1
       },
@@ -1779,11 +2265,11 @@
        "type": "multiple_choice",
        "question": "Beeil ___ bitte!",
        "options": [
+        "sich",
         "dich",
-        "dir",
-        "sich"
+        "dir"
        ],
-       "correct_answer": 1,
+       "correct_answer": "B",
        "points": 1,
        "passage": 1
       },
@@ -1792,10 +2278,10 @@
        "question": "Ich freue mich ___ das Wochenende.",
        "options": [
         "auf",
-        "über",
-        "für"
+        "für",
+        "über"
        ],
-       "correct_answer": 1,
+       "correct_answer": "A",
        "points": 1,
        "passage": 1,
        "explanation": "sich freuen auf = etwas kommt noch."
@@ -1804,11 +2290,11 @@
        "type": "multiple_choice",
        "question": "Ich freue mich ___ das Geschenk.",
        "options": [
+        "an",
         "über",
-        "auf",
-        "an"
+        "auf"
        ],
-       "correct_answer": 1,
+       "correct_answer": "B",
        "points": 1,
        "passage": 1,
        "explanation": "sich freuen über = etwas ist schon da."
@@ -1817,11 +2303,11 @@
        "type": "multiple_choice",
        "question": "Ich interessiere mich ___ deutsche Kultur.",
        "options": [
-        "für",
         "an",
-        "auf"
+        "auf",
+        "für"
        ],
-       "correct_answer": 1,
+       "correct_answer": "C",
        "points": 1,
        "passage": 1
       },
@@ -1829,11 +2315,11 @@
        "type": "multiple_choice",
        "question": "Ich erinnere mich ___ meine Schulzeit.",
        "options": [
-        "an",
+        "über",
         "für",
-        "über"
+        "an"
        ],
-       "correct_answer": 1,
+       "correct_answer": "C",
        "points": 1,
        "passage": 1
       },
@@ -1841,11 +2327,11 @@
        "type": "multiple_choice",
        "question": "Ich bereite mich ___ die Prüfung vor.",
        "options": [
-        "auf",
+        "für",
         "an",
-        "für"
+        "auf"
        ],
-       "correct_answer": 1,
+       "correct_answer": "C",
        "points": 1,
        "passage": 1
       }
@@ -1868,11 +2354,11 @@
      "type": "multiple_choice",
      "question": "Was sind reflexive Verben?",
      "options": [
+      "Verben, die nur im Perfekt stehen",
       "Verben, bei denen das Subjekt die Handlung an sich selbst ausführt",
-      "Verben ohne Subjekt",
-      "Verben, die nur im Perfekt stehen"
+      "Verben ohne Subjekt"
      ],
-     "correct_answer": "A",
+     "correct_answer": "B",
      "points": 1,
      "passage": 1,
      "explanation": "Buch S. 98."
@@ -1881,11 +2367,11 @@
      "type": "multiple_choice",
      "question": "Welche Form steht mit Akkusativ-Objekt?",
      "options": [
-      "Dativ (mir, dir …)",
       "Akkusativ (mich, dich …)",
+      "Dativ (mir, dir …)",
       "Nominativ"
      ],
-     "correct_answer": "A",
+     "correct_answer": "B",
      "points": 1,
      "passage": 1,
      "explanation": "Buch S. 98/100: Mit Akkusativ-Objekt → reflexives Pronomen im Dativ."
@@ -1895,10 +2381,10 @@
      "question": "Du solltest ___ mehr Zeit nehmen.",
      "options": [
       "dir",
-      "dich",
-      "sich"
+      "sich",
+      "dich"
      ],
-     "correct_answer": 1,
+     "correct_answer": "A",
      "points": 1,
      "passage": 1
     },
@@ -1907,10 +2393,10 @@
      "question": "Ihr trefft ___ heute um 18 Uhr.",
      "options": [
       "euch",
-      "uns",
-      "sich"
+      "sich",
+      "uns"
      ],
-     "correct_answer": 1,
+     "correct_answer": "A",
      "points": 1,
      "passage": 1
     },
@@ -1918,11 +2404,11 @@
      "type": "multiple_choice",
      "question": "Er konzentriert sich ___ die Prüfung.",
      "options": [
-      "auf",
+      "für",
       "an",
-      "für"
+      "auf"
      ],
-     "correct_answer": 1,
+     "correct_answer": "C",
      "points": 1,
      "passage": 1
     },
@@ -1930,11 +2416,11 @@
      "type": "multiple_choice",
      "question": "Christiane Paul ___ 1974 in Ost-Berlin zur Welt.",
      "options": [
+      "ist gekommen",
       "kam",
-      "kommt",
-      "ist gekommen"
+      "kommt"
      ],
-     "correct_answer": 1,
+     "correct_answer": "B",
      "points": 1,
      "passage": 1,
      "explanation": "Lesen Aufgabe 3: Präteritum."
@@ -1956,11 +2442,11 @@
      "type": "multiple_choice",
      "question": "„das Zertifikat“ ist …",
      "options": [
+      "etwas, das man erreichen möchte",
       "ein offizieller Nachweis über den erfolgreichen Abschluss eines Kurses",
-      "eine Unterrichtseinheit",
-      "etwas, das man erreichen möchte"
+      "eine Unterrichtseinheit"
      ],
-     "correct_answer": "A",
+     "correct_answer": "B",
      "points": 1,
      "passage": 1,
      "explanation": "Wortschatz S. 110."
@@ -1969,11 +2455,11 @@
      "type": "multiple_choice",
      "question": "„sich beeilen“ — o'zbekchasi?",
      "options": [
-      "shoshilmoq",
       "uyalmoq",
+      "shoshilmoq",
       "eslamoq"
      ],
-     "correct_answer": "A",
+     "correct_answer": "B",
      "points": 1,
      "passage": 1,
      "explanation": "Buch S. 99."
@@ -1982,11 +2468,11 @@
      "type": "multiple_choice",
      "question": "Warum hatte die Autorin von „Meine Erlebnisse“ am Ende kein neues Handy gekauft?",
      "options": [
+      "Das Handy ging wieder",
       "Sie hat das Handy ihrer Oma bekommen",
-      "Die Garantie hat alles bezahlt",
-      "Das Handy ging wieder"
+      "Die Garantie hat alles bezahlt"
      ],
-     "correct_answer": "A",
+     "correct_answer": "B",
      "points": 1,
      "passage": 1,
      "explanation": "Lesen Teil 1: „… ich habe das Handy meiner Oma bekommen …“"

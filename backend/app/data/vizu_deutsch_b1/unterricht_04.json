@@ -55,7 +55,7 @@
    "rules": [
     {
      "title": "Passiv-Strukturen",
-     "html": "<h3>Passiv-Strukturen</h3><table><thead><tr><th>Zeitform</th><th>Struktur</th><th>Beispiel</th></tr></thead><tbody><tr><td>Präsens</td><td>werden + Partizip II</td><td>Die Texte werden jeden Tag korrigiert.<br>(Die Texte korrigieren jeden Tag.)</td></tr><tr><td>Präteritum</td><td>wurde + Partizip II</td><td>Die Wohnung wurde gestern gereinigt.<br>(Jemand reinigte gestern die Wohnung.)</td></tr><tr><td>Perfekt</td><td>ist/hat + Partizip II worden</td><td>Die Aufgaben sind schon erledigt worden.<br>(Jemand hat die Aufgaben schon erledigt.)</td></tr><tr><td>Plusquamperfekt</td><td>war/hatte + Partizip II worden</td><td>Die Bücher waren bereits gelesen worden.<br>(Jemand hatte die Bücher bereits gelesen.)</td></tr><tr><td>Futur I</td><td>wird + Partizip II werden</td><td>Das Projekt wird nächste Woche beendet werden.<br>(Jemand wird das Projekt nächste Woche beenden.)</td></tr><tr><td>Futur II</td><td>wird + Partizip II worden sein</td><td>Bis 2030 wird die Brücke gebaut worden sein.<br>(Jemand wird die Brücke bis 2030 gebaut haben.)</td></tr></tbody></table><p><em>Hinweis:</em> Das Passiv-Perfekt und -Plusquamperfekt bildet man mit <strong>sein</strong> (ist / war … worden).</p>"
+     "html": "<table><thead><tr><th>Zeitform</th><th>Struktur</th><th>Beispiel</th></tr></thead><tbody><tr><td>Präsens</td><td>werden + Partizip II</td><td>Die Texte werden jeden Tag korrigiert.<br>(Die Texte korrigieren jeden Tag.)</td></tr><tr><td>Präteritum</td><td>wurde + Partizip II</td><td>Die Wohnung wurde gestern gereinigt.<br>(Jemand reinigte gestern die Wohnung.)</td></tr><tr><td>Perfekt</td><td>ist/hat + Partizip II worden</td><td>Die Aufgaben sind schon erledigt worden.<br>(Jemand hat die Aufgaben schon erledigt.)</td></tr><tr><td>Plusquamperfekt</td><td>war/hatte + Partizip II worden</td><td>Die Bücher waren bereits gelesen worden.<br>(Jemand hatte die Bücher bereits gelesen.)</td></tr><tr><td>Futur I</td><td>wird + Partizip II werden</td><td>Das Projekt wird nächste Woche beendet werden.<br>(Jemand wird das Projekt nächste Woche beenden.)</td></tr><tr><td>Futur II</td><td>wird + Partizip II worden sein</td><td>Bis 2030 wird die Brücke gebaut worden sein.<br>(Jemand wird die Brücke bis 2030 gebaut haben.)</td></tr></tbody></table><p><em>Hinweis:</em> Das Passiv-Perfekt und -Plusquamperfekt bildet man mit <strong>sein</strong> (ist / war … worden).</p>"
     }
    ],
    "exercises": [
@@ -1442,11 +1442,11 @@
        "type": "multiple_choice",
        "question": "„tirbandlikda qolmoq“ — welcher Ausdruck passt?",
        "options": [
-        "in der Menge untergehen",
         "im Stau stehen",
-        "Kontakte knüpfen"
+        "Kontakte knüpfen",
+        "in der Menge untergehen"
        ],
-       "correct_answer": "B",
+       "correct_answer": "A",
        "points": 1,
        "passage": 1
       },
@@ -1467,8 +1467,8 @@
        "question": "„aloqalar o'rnatmoq“ — welcher Ausdruck passt?",
        "options": [
         "Kontakte knüpfen",
-        "in der Menge untergehen",
-        "Kulturangebote nutzen"
+        "Kulturangebote nutzen",
+        "in der Menge untergehen"
        ],
        "correct_answer": "A",
        "points": 1,
@@ -1478,11 +1478,11 @@
        "type": "multiple_choice",
        "question": "„xarid qilishga chiqmoq“ — welcher Ausdruck passt?",
        "options": [
-        "Kulturangebote nutzen",
         "einkaufen gehen",
-        "Hochhäuser prägen das Stadtbild"
+        "Hochhäuser prägen das Stadtbild",
+        "Kulturangebote nutzen"
        ],
-       "correct_answer": "B",
+       "correct_answer": "A",
        "points": 1,
        "passage": 1
       },
@@ -1490,11 +1490,11 @@
        "type": "multiple_choice",
        "question": "„jamoat transportidan foydalanmoq“ — welcher Ausdruck passt?",
        "options": [
+        "im Stau stehen",
         "öffentliche Verkehrsmittel nutzen",
-        "keine Zeit haben",
-        "im Stau stehen"
+        "keine Zeit haben"
        ],
-       "correct_answer": "A",
+       "correct_answer": "B",
        "points": 1,
        "passage": 1
       },
@@ -1514,6 +1514,184 @@
        "type": "multiple_choice",
        "question": "„ijarada yashamoq“ — welcher Ausdruck passt?",
        "options": [
+        "in der Menge untergehen",
+        "zur Miete wohnen",
+        "Hochhäuser prägen das Stadtbild"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„baland binolar shaharga xos ko'rinish beradi“ — welcher Ausdruck passt?",
+       "options": [
+        "Kontakte knüpfen",
+        "Hochhäuser prägen das Stadtbild",
+        "zur Miete wohnen"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      }
+     ],
+     "instruction": "Welcher Ausdruck passt zur Erklärung? (Erklärungen aus dem Buch)"
+    },
+    {
+     "title": "Nemischa → o'zbekcha (1)",
+     "source": "vizu",
+     "questions": [
+      {
+       "type": "matching",
+       "question": "Was passt zusammen? (Stadtleben 1)",
+       "items": [
+        "mitten im Geschehen sein",
+        "im Stau stehen",
+        "keine Zeit haben",
+        "Kontakte knüpfen",
+        "einkaufen gehen",
+        "öffentliche Verkehrsmittel nutzen"
+       ],
+       "targets": [
+        "voqealar markazida bo'lmoq",
+        "tirbandlikda qolmoq",
+        "vaqti bo'lmaslik",
+        "aloqalar o'rnatmoq",
+        "xarid qilishga bormoq",
+        "jamoat transportidan foydalanmoq",
+        "madaniy tadbirlardan foydalanmoq"
+       ],
+       "pairs": {
+        "1": "A",
+        "2": "B",
+        "3": "C",
+        "4": "D",
+        "5": "E",
+        "6": "F"
+       },
+       "points": 6,
+       "passage": 1
+      },
+      {
+       "type": "matching",
+       "question": "Was passt zusammen? (Stadtleben 2)",
+       "items": [
+        "Kulturangebote nutzen",
+        "zur Miete wohnen",
+        "Hochhäuser prägen das Stadtbild",
+        "in der Menge untergehen"
+       ],
+       "targets": [
+        "madaniy tadbirlardan foydalanmoq",
+        "ijarada yashamoq",
+        "osmono'par binolar shahar ko'rinishini belgilaydi",
+        "olomon ichida yo'qolib ketmoq",
+        "voqealar markazida bo'lmoq"
+       ],
+       "pairs": {
+        "1": "A",
+        "2": "B",
+        "3": "C",
+        "4": "D"
+       },
+       "points": 4,
+       "passage": 1
+      }
+     ],
+     "instruction": "Har bir nemischa so'z yoki iboraga mos o'zbekcha tarjimani tanlang."
+    },
+    {
+     "title": "O'zbekcha → nemischa",
+     "source": "vizu",
+     "questions": [
+      {
+       "type": "multiple_choice",
+       "question": "„voqealar markazida bo'lmoq“ — nemischa qanday?",
+       "options": [
+        "in der Menge untergehen",
+        "mitten im Geschehen sein",
+        "Kulturangebote nutzen"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„tirbandlikda qolmoq“ — nemischa qanday?",
+       "options": [
+        "in der Menge untergehen",
+        "im Stau stehen",
+        "Kontakte knüpfen"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„vaqti bo'lmaslik“ — nemischa qanday?",
+       "options": [
+        "einkaufen gehen",
+        "keine Zeit haben",
+        "in der Menge untergehen"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„aloqalar o'rnatmoq“ — nemischa qanday?",
+       "options": [
+        "Kontakte knüpfen",
+        "in der Menge untergehen",
+        "Kulturangebote nutzen"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„xarid qilishga bormoq“ — nemischa qanday?",
+       "options": [
+        "Kulturangebote nutzen",
+        "einkaufen gehen",
+        "Hochhäuser prägen das Stadtbild"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„jamoat transportidan foydalanmoq“ — nemischa qanday?",
+       "options": [
+        "öffentliche Verkehrsmittel nutzen",
+        "keine Zeit haben",
+        "im Stau stehen"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„madaniy tadbirlardan foydalanmoq“ — nemischa qanday?",
+       "options": [
+        "zur Miete wohnen",
+        "Hochhäuser prägen das Stadtbild",
+        "Kulturangebote nutzen"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„ijarada yashamoq“ — nemischa qanday?",
+       "options": [
         "zur Miete wohnen",
         "Hochhäuser prägen das Stadtbild",
         "in der Menge untergehen"
@@ -1524,7 +1702,7 @@
       },
       {
        "type": "multiple_choice",
-       "question": "„baland binolar shaharga xos ko'rinish beradi“ — welcher Ausdruck passt?",
+       "question": "„osmono'par binolar shahar ko'rinishini belgilaydi“ — nemischa qanday?",
        "options": [
         "zur Miete wohnen",
         "Kontakte knüpfen",
@@ -1533,9 +1711,21 @@
        "correct_answer": "C",
        "points": 1,
        "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„olomon ichida yo'qolib ketmoq“ — nemischa qanday?",
+       "options": [
+        "im Stau stehen",
+        "Hochhäuser prägen das Stadtbild",
+        "in der Menge untergehen"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
       }
      ],
-     "instruction": "Welcher Ausdruck passt zur Erklärung? (Erklärungen aus dem Buch)"
+     "instruction": "O'zbekcha tarjimaga mos nemischa so'z yoki iborani tanlang."
     }
    ],
    "auto_practice": false
@@ -1556,7 +1746,8 @@
    "prompt": "Hier sind 10 wichtige Redewendungen zum Thema „Stadtleben“. Lesen Sie die Redewendungen, ihre Bedeutungen und schreiben Sie eigene Sätze.\n\n1. mitten im Geschehen sein — im Zentrum von wichtigen Ereignissen oder Aktivitäten sein\n2. im Stau stehen — mit dem Auto nicht vorankommen, weil viel Verkehr ist\n3. keine Zeit haben — sehr beschäftigt sein\n4. Kontakte knüpfen — neue Leute kennenlernen und Verbindungen aufbauen\n5. einkaufen gehen — in Geschäfte gehen, um Dinge zu kaufen\n6. öffentliche Verkehrsmittel nutzen — Bus, Bahn usw. benutzen\n7. Kulturangebote nutzen — z. B. Theater, Kino, Museum besuchen\n8. zur Miete wohnen — in einer Wohnung leben, die man nicht gekauft hat\n9. Hochhäuser prägen das Stadtbild — viele hohe Gebäude bestimmen das Aussehen einer Stadt\n10. in der Menge untergehen — in einer großen Menschenmenge nicht auffallen",
    "min_words": 40,
    "max_words": 300,
-   "time_limit": 20
+   "time_limit": 20,
+   "competency": "WORTSCHATZ"
   },
   {
    "content_id": "vizu-b1-l04-uebungen-01",
@@ -1575,11 +1766,11 @@
        "type": "multiple_choice",
        "question": "Die Texte ___ jeden Tag korrigiert.",
        "options": [
-        "werden",
+        "sind",
         "wurden",
-        "sind"
+        "werden"
        ],
-       "correct_answer": 1,
+       "correct_answer": "C",
        "points": 1,
        "passage": 1,
        "explanation": "Präsens: werden + Partizip II."
@@ -1588,11 +1779,11 @@
        "type": "multiple_choice",
        "question": "Die Wohnung ___ gestern gereinigt.",
        "options": [
-        "wurde",
+        "ist",
         "wird",
-        "ist"
+        "wurde"
        ],
-       "correct_answer": 1,
+       "correct_answer": "C",
        "points": 1,
        "passage": 1,
        "explanation": "Präteritum: wurde + Partizip II."
@@ -1605,7 +1796,7 @@
         "geworden",
         "werden"
        ],
-       "correct_answer": 1,
+       "correct_answer": "A",
        "points": 1,
        "passage": 1,
        "explanation": "Perfekt: sind + Partizip II + worden."
@@ -1614,11 +1805,11 @@
        "type": "multiple_choice",
        "question": "Die Bücher ___ bereits gelesen worden.",
        "options": [
-        "waren",
         "wurden",
+        "waren",
         "sind"
        ],
-       "correct_answer": 1,
+       "correct_answer": "B",
        "points": 1,
        "passage": 1,
        "explanation": "Plusquamperfekt: waren … worden."
@@ -1627,11 +1818,11 @@
        "type": "multiple_choice",
        "question": "Das Projekt wird nächste Woche beendet ___.",
        "options": [
-        "werden",
+        "wurde",
         "worden",
-        "wurde"
+        "werden"
        ],
-       "correct_answer": 1,
+       "correct_answer": "C",
        "points": 1,
        "passage": 1,
        "explanation": "Futur I: wird … werden."
@@ -1640,11 +1831,11 @@
        "type": "multiple_choice",
        "question": "Bis 2030 wird die Brücke gebaut ___.",
        "options": [
-        "worden sein",
         "werden",
-        "geworden"
+        "geworden",
+        "worden sein"
        ],
-       "correct_answer": 1,
+       "correct_answer": "C",
        "points": 1,
        "passage": 1,
        "explanation": "Futur II: wird … worden sein."
@@ -1668,11 +1859,11 @@
      "type": "multiple_choice",
      "question": "Wie bildet man das Passiv Präteritum?",
      "options": [
-      "wurde + Partizip II",
+      "ist + Partizip II + worden",
       "werden + Partizip II",
-      "ist + Partizip II + worden"
+      "wurde + Partizip II"
      ],
-     "correct_answer": "A",
+     "correct_answer": "C",
      "points": 1,
      "passage": 1,
      "explanation": "Buch S. 63."
@@ -1681,11 +1872,11 @@
      "type": "multiple_choice",
      "question": "Wie bildet man das Passiv Futur II?",
      "options": [
+      "war + Partizip II + worden",
       "wird + Partizip II + worden sein",
-      "wird + Partizip II + werden",
-      "war + Partizip II + worden"
+      "wird + Partizip II + werden"
      ],
-     "correct_answer": "A",
+     "correct_answer": "B",
      "points": 1,
      "passage": 1,
      "explanation": "Buch S. 63."
@@ -1695,10 +1886,10 @@
      "question": "Neue Autos ___ von der Firma produziert.",
      "options": [
       "werden",
-      "wird",
-      "wurden"
+      "wurden",
+      "wird"
      ],
-     "correct_answer": 1,
+     "correct_answer": "A",
      "points": 1,
      "passage": 1,
      "explanation": "Präsens Plural."
@@ -1708,10 +1899,10 @@
      "question": "Das Museum ist von uns besucht ___.",
      "options": [
       "worden",
-      "geworden",
-      "werden"
+      "werden",
+      "geworden"
      ],
-     "correct_answer": 1,
+     "correct_answer": "A",
      "points": 1,
      "passage": 1
     },
@@ -1719,11 +1910,11 @@
      "type": "multiple_choice",
      "question": "Mein Fahrrad wird am Montag repariert ___.",
      "options": [
-      "werden",
       "worden",
+      "werden",
       "sein"
      ],
-     "correct_answer": 1,
+     "correct_answer": "B",
      "points": 1,
      "passage": 1
     },
@@ -1731,11 +1922,11 @@
      "type": "multiple_choice",
      "question": "Ich habe dort einige schöne Fotos ___.",
      "options": [
-      "gemacht",
       "machte",
-      "machen"
+      "machen",
+      "gemacht"
      ],
-     "correct_answer": 1,
+     "correct_answer": "C",
      "points": 1,
      "passage": 1,
      "explanation": "Lesen Aufgabe 1: Partizip Perfekt."
@@ -1744,11 +1935,11 @@
      "type": "multiple_choice",
      "question": "Das ___ eine Überraschung!",
      "options": [
-      "war",
+      "wurde",
       "ist gewesen",
-      "wurde"
+      "war"
      ],
-     "correct_answer": 1,
+     "correct_answer": "C",
      "points": 1,
      "passage": 1,
      "explanation": "Lesen Aufgabe 1: Präteritum von sein."
@@ -1757,11 +1948,11 @@
      "type": "multiple_choice",
      "question": "Welche Stadt hat laut Text den höchsten Anteil an Grünflächen?",
      "options": [
-      "Hamburg",
       "Berlin",
+      "Hamburg",
       "Dortmund"
      ],
-     "correct_answer": "A",
+     "correct_answer": "B",
      "points": 1,
      "passage": 1,
      "explanation": "Lesen Aufgabe 2."
@@ -1770,11 +1961,11 @@
      "type": "multiple_choice",
      "question": "„im Stau stehen“ bedeutet …",
      "options": [
-      "mit dem Auto nicht vorankommen, weil viel Verkehr ist",
       "sehr beschäftigt sein",
-      "in einer Wohnung leben, die man nicht gekauft hat"
+      "in einer Wohnung leben, die man nicht gekauft hat",
+      "mit dem Auto nicht vorankommen, weil viel Verkehr ist"
      ],
-     "correct_answer": "A",
+     "correct_answer": "C",
      "points": 1,
      "passage": 1,
      "explanation": "Wortschatz Stadtleben."
@@ -1783,11 +1974,11 @@
      "type": "multiple_choice",
      "question": "„zur Miete wohnen“ — o'zbekchasi?",
      "options": [
+      "xarid qilishga chiqmoq",
       "ijarada yashamoq",
-      "aloqalar o'rnatmoq",
-      "xarid qilishga chiqmoq"
+      "aloqalar o'rnatmoq"
      ],
-     "correct_answer": "A",
+     "correct_answer": "B",
      "points": 1,
      "passage": 1,
      "explanation": "Wortschatz Stadtleben."

@@ -1,0 +1,2327 @@
+{
+ "schema_version": "1.2",
+ "language": "de",
+ "source": "vizu-deutsch-b1-book",
+ "items": [
+  {
+   "content_id": "vizu-b1-l12-kompetenz-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 12,
+   "skill": "kompetenz",
+   "title": "Einführung: B1 12. Unterricht",
+   "source": "vizu",
+   "metadata": {
+    "book_page": 203
+   },
+   "competency": "EINFUEHRUNG",
+   "html": "<h3>B1 12. Unterricht — Technik und Digitalisierung</h3><p><strong>Mavzu:</strong> Technik und Digitalisierung · <strong>Grammatik:</strong> zweiteilige Konnektoren</p><h4>Dars maqsadlari</h4><ul><li>juft bog'lovchilar: sowohl … als auch, nicht nur … sondern auch, weder … noch, entweder … oder;</li><li>zwar … aber, einerseits … andererseits, je … desto / umso, teils … teils;</li><li>texnika va raqamlashtirishga oid so'zlar.</li></ul><h4>Dars oxirida siz quyidagilarni bajara olasiz</h4><ul><li>qaysi texnik qurilmalardan foydalanishingizni aytasiz;</li><li>xat, gazeta maqolalari, e'lonlar, forum va kutubxona qoidalarini o'qiysiz;</li><li>to'rt qismli Hören topshiriqlarini bajarasiz;</li><li>texnika haqida e-mail va fikr yozasiz;</li><li>birga aksiya rejalashtirasiz va taqdimot qilasiz.</li></ul><h4>Darsning tuzilishi</h4><p>Einführung → Wortschatz → Grammatik → Lesen → Hören → Sprechen → Schreiben → Übungen → Abschlusstest → Zusammenfassung</p>"
+  },
+  {
+   "content_id": "vizu-b1-l12-frage-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 12,
+   "skill": "frage",
+   "title": "Frage des Themas: Welche technischen Geräte nutzen Sie oft?",
+   "source": "book",
+   "metadata": {
+    "book_page": 204,
+    "book_samples": {
+     "Smartphone": "Ich nutze mein Smartphone oft, weil ich damit kommuniziere, surfe und viele Apps benutze.",
+     "Laptop / Computer": "Ich nutze meinen Laptop oft, weil ich damit lerne, arbeite und im Internet Informationen suche.",
+     "Tablet": "Ich nutze mein Tablet oft, weil ich damit Videos schaue, lese und Online-Kurse mache."
+    }
+   },
+   "prompt": "Welche technischen Geräte nutzen Sie oft?",
+   "questions": [
+    "Smartphone",
+    "Laptop / Computer",
+    "Tablet"
+   ],
+   "min_duration": 30,
+   "max_duration": 150
+  },
+  {
+   "content_id": "vizu-b1-l12-grammatik-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 12,
+   "skill": "grammatik",
+   "title": "Grammatik: Zweiteilige Konnektoren",
+   "source": "book",
+   "metadata": {
+    "book_page": "205-206",
+    "note": "Lösungen von VIZU: mehrere passende Konnektoren werden anerkannt."
+   },
+   "rules": [
+    {
+     "title": "Zweiteilige Konnektoren",
+     "html": "<table><thead><tr><th>Konnektor</th><th>Bedeutung</th><th>Beispiel</th></tr></thead><tbody><tr><td>sowohl … als auch</td><td>beide</td><td>Ich nutze sowohl das Smartphone als auch den Laptop.</td></tr><tr><td>nicht nur … sondern auch</td><td>und mehr</td><td>Ich informiere mich nicht nur online, sondern auch in Büchern.</td></tr><tr><td>je … desto</td><td>je mehr, desto mehr</td><td>Je schneller das Internet ist, desto besser kann man arbeiten.</td></tr><tr><td>je … umso</td><td>je mehr, umso mehr</td><td>Je mehr ich lerne, umso sicherer fühle ich mich.</td></tr><tr><td>zwar … aber</td><td>milder Gegensatz</td><td>Das Smartphone ist zwar praktisch, aber auch ablenkend.</td></tr><tr><td>einerseits … andererseits</td><td>zwei Seiten</td><td>Einerseits erleichtert Technik unser Leben, andererseits birgt sie auch Risiken.</td></tr><tr><td>weder … noch</td><td>keines von beiden</td><td>Ich nutze weder ein Tablet noch eine Smartwatch.</td></tr><tr><td>nicht so sehr … sondern eher</td><td>eher</td><td>Ich nutze soziale Medien nicht so sehr zum Spielen, sondern eher zum Lernen.</td></tr><tr><td>schon … aber noch</td><td>zwar schon, aber noch nicht</td><td>Ich habe schon einen Laptop, aber noch kein Tablet.</td></tr><tr><td>teils … teils</td><td>zum Teil … zum Teil</td><td>Ich arbeite teils im Homeoffice, teils im Büro.</td></tr><tr><td>entweder … oder</td><td>Alternative</td><td>Ich nutze entweder Windows oder macOS.</td></tr></tbody></table>"
+    }
+   ],
+   "exercises": [
+    {
+     "title": "Aufgabe 1: Zweiteilige Konnektoren",
+     "source": "book",
+     "questions": [
+      {
+       "type": "gap_fill",
+       "question": "1. Setzen Sie den passenden zweiteiligen Konnektor ein.",
+       "text": "Ich nutze [[1]] mein Smartphone [[2]] meinen Laptop, um zu lernen und zu arbeiten.",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "sowohl",
+          "nicht nur"
+         ],
+         "options": [
+          "sowohl",
+          "nicht nur",
+          "zwar",
+          "weder",
+          "entweder",
+          "einerseits",
+          "teils"
+         ]
+        },
+        "2": {
+         "accepted": [
+          "als auch",
+          "sondern auch"
+         ],
+         "options": [
+          "als auch",
+          "sondern auch",
+          "aber",
+          "noch",
+          "oder",
+          "andererseits",
+          "teils"
+         ]
+        }
+       },
+       "points": 2,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "sowohl … als auch / nicht nur … sondern auch"
+      },
+      {
+       "type": "gap_fill",
+       "question": "2. Setzen Sie den passenden zweiteiligen Konnektor ein.",
+       "text": "Online-Kurse sind [[1]] praktisch, [[2]] manchmal auch anstrengend.",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "zwar"
+         ],
+         "options": [
+          "zwar",
+          "sowohl",
+          "nicht nur",
+          "weder",
+          "entweder",
+          "einerseits",
+          "teils"
+         ]
+        },
+        "2": {
+         "accepted": [
+          "aber"
+         ],
+         "options": [
+          "aber",
+          "als auch",
+          "sondern auch",
+          "noch",
+          "oder",
+          "andererseits",
+          "teils"
+         ]
+        }
+       },
+       "points": 2,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "zwar … aber"
+      },
+      {
+       "type": "gap_fill",
+       "question": "3. Setzen Sie den passenden zweiteiligen Konnektor ein.",
+       "text": "Das Internet bietet [[1]] viele Möglichkeiten, [[2]] birgt es auch Risiken.",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "zwar",
+          "einerseits"
+         ],
+         "options": [
+          "zwar",
+          "einerseits",
+          "sowohl",
+          "nicht nur",
+          "weder",
+          "entweder",
+          "teils"
+         ]
+        },
+        "2": {
+         "accepted": [
+          "aber",
+          "andererseits"
+         ],
+         "options": [
+          "aber",
+          "andererseits",
+          "als auch",
+          "sondern auch",
+          "noch",
+          "oder",
+          "teils"
+         ]
+        }
+       },
+       "points": 2,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "zwar … aber / einerseits … andererseits"
+      },
+      {
+       "type": "gap_fill",
+       "question": "4. Setzen Sie den passenden zweiteiligen Konnektor ein.",
+       "text": "Im Homeoffice habe ich [[1]] mehr Freiheit, [[2]] weniger direkten Kontakt mit Kollegen.",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "zwar",
+          "einerseits"
+         ],
+         "options": [
+          "zwar",
+          "einerseits",
+          "sowohl",
+          "nicht nur",
+          "weder",
+          "entweder",
+          "teils"
+         ]
+        },
+        "2": {
+         "accepted": [
+          "aber",
+          "andererseits"
+         ],
+         "options": [
+          "aber",
+          "andererseits",
+          "als auch",
+          "sondern auch",
+          "noch",
+          "oder",
+          "teils"
+         ]
+        }
+       },
+       "points": 2,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "zwar … aber / einerseits … andererseits"
+      },
+      {
+       "type": "gap_fill",
+       "question": "5. Setzen Sie den passenden zweiteiligen Konnektor ein.",
+       "text": "Für mich ist es wichtig, [[1]] produktiv zu sein, [[2]] auch meine Freizeit zu genießen.",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "nicht nur",
+          "sowohl"
+         ],
+         "options": [
+          "nicht nur",
+          "sowohl",
+          "zwar",
+          "weder",
+          "entweder",
+          "einerseits",
+          "teils"
+         ]
+        },
+        "2": {
+         "accepted": [
+          "sondern",
+          "als"
+         ],
+         "options": [
+          "sondern",
+          "als",
+          "als auch",
+          "sondern auch",
+          "aber",
+          "noch",
+          "oder",
+          "andererseits"
+         ]
+        }
+       },
+       "points": 2,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "nicht nur … sondern / sowohl … als"
+      },
+      {
+       "type": "gap_fill",
+       "question": "6. Setzen Sie den passenden zweiteiligen Konnektor ein.",
+       "text": "Künstliche Intelligenz hilft uns [[1]] im Alltag [[2]] in der Arbeitswelt.",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "sowohl",
+          "nicht nur"
+         ],
+         "options": [
+          "sowohl",
+          "nicht nur",
+          "zwar",
+          "weder",
+          "entweder",
+          "einerseits",
+          "teils"
+         ]
+        },
+        "2": {
+         "accepted": [
+          "als auch",
+          "sondern auch"
+         ],
+         "options": [
+          "als auch",
+          "sondern auch",
+          "aber",
+          "noch",
+          "oder",
+          "andererseits",
+          "teils"
+         ]
+        }
+       },
+       "points": 2,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "sowohl … als auch / nicht nur … sondern auch"
+      },
+      {
+       "type": "gap_fill",
+       "question": "7. Setzen Sie den passenden zweiteiligen Konnektor ein.",
+       "text": "Ich lade [[1]] Musik [[2]] Podcasts herunter.",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "sowohl",
+          "nicht nur",
+          "entweder",
+          "teils",
+          "weder"
+         ],
+         "options": [
+          "sowohl",
+          "nicht nur",
+          "entweder",
+          "teils",
+          "weder",
+          "zwar",
+          "einerseits"
+         ]
+        },
+        "2": {
+         "accepted": [
+          "als auch",
+          "sondern auch",
+          "oder",
+          "teils",
+          "noch"
+         ],
+         "options": [
+          "als auch",
+          "sondern auch",
+          "oder",
+          "teils",
+          "noch",
+          "aber",
+          "andererseits"
+         ]
+        }
+       },
+       "points": 2,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "sowohl … als auch / nicht nur … sondern auch / entweder … oder / teils … teils / weder … noch"
+      },
+      {
+       "type": "gap_fill",
+       "question": "8. Setzen Sie den passenden zweiteiligen Konnektor ein.",
+       "text": "Digitale Medien sind [[1]] informativ, [[2]] manchmal auch ablenkend.",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "zwar"
+         ],
+         "options": [
+          "zwar",
+          "sowohl",
+          "nicht nur",
+          "weder",
+          "entweder",
+          "einerseits",
+          "teils"
+         ]
+        },
+        "2": {
+         "accepted": [
+          "aber"
+         ],
+         "options": [
+          "aber",
+          "als auch",
+          "sondern auch",
+          "noch",
+          "oder",
+          "andererseits",
+          "teils"
+         ]
+        }
+       },
+       "points": 2,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "zwar … aber"
+      },
+      {
+       "type": "gap_fill",
+       "question": "9. Setzen Sie den passenden zweiteiligen Konnektor ein.",
+       "text": "Viele Menschen nutzen [[1]] soziale Netzwerke, [[2]] Streaming-Dienste.",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "sowohl",
+          "nicht nur"
+         ],
+         "options": [
+          "sowohl",
+          "nicht nur",
+          "zwar",
+          "weder",
+          "entweder",
+          "einerseits",
+          "teils"
+         ]
+        },
+        "2": {
+         "accepted": [
+          "als auch",
+          "sondern auch"
+         ],
+         "options": [
+          "als auch",
+          "sondern auch",
+          "aber",
+          "noch",
+          "oder",
+          "andererseits",
+          "teils"
+         ]
+        }
+       },
+       "points": 2,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "sowohl … als auch / nicht nur … sondern auch"
+      },
+      {
+       "type": "gap_fill",
+       "question": "10. Setzen Sie den passenden zweiteiligen Konnektor ein.",
+       "text": "Ich lese [[1]] Nachrichten online, [[2]] in gedruckten Zeitungen.",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "nicht nur",
+          "sowohl",
+          "entweder"
+         ],
+         "options": [
+          "nicht nur",
+          "sowohl",
+          "entweder",
+          "zwar",
+          "weder",
+          "einerseits",
+          "teils"
+         ]
+        },
+        "2": {
+         "accepted": [
+          "sondern auch",
+          "als auch",
+          "oder"
+         ],
+         "options": [
+          "sondern auch",
+          "als auch",
+          "oder",
+          "aber",
+          "noch",
+          "andererseits",
+          "teils"
+         ]
+        }
+       },
+       "points": 2,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "nicht nur … sondern auch / sowohl … als auch / entweder … oder"
+      },
+      {
+       "type": "gap_fill",
+       "question": "11. Setzen Sie den passenden zweiteiligen Konnektor ein.",
+       "text": "Beim Lernen ist es wichtig, [[1]] Theorie [[2]] Praxis zu verbinden.",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "sowohl",
+          "nicht nur"
+         ],
+         "options": [
+          "sowohl",
+          "nicht nur",
+          "zwar",
+          "weder",
+          "entweder",
+          "einerseits",
+          "teils"
+         ]
+        },
+        "2": {
+         "accepted": [
+          "als auch",
+          "sondern auch"
+         ],
+         "options": [
+          "als auch",
+          "sondern auch",
+          "aber",
+          "noch",
+          "oder",
+          "andererseits",
+          "teils"
+         ]
+        }
+       },
+       "points": 2,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "sowohl … als auch / nicht nur … sondern auch"
+      },
+      {
+       "type": "gap_fill",
+       "question": "12. Setzen Sie den passenden zweiteiligen Konnektor ein.",
+       "text": "Ich kann [[1]] ein Tablet [[2]] einen Desktop-Computer empfehlen.",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "sowohl",
+          "entweder",
+          "weder"
+         ],
+         "options": [
+          "sowohl",
+          "entweder",
+          "weder",
+          "nicht nur",
+          "zwar",
+          "einerseits",
+          "teils"
+         ]
+        },
+        "2": {
+         "accepted": [
+          "als auch",
+          "oder",
+          "noch"
+         ],
+         "options": [
+          "als auch",
+          "oder",
+          "noch",
+          "sondern auch",
+          "aber",
+          "andererseits",
+          "teils"
+         ]
+        }
+       },
+       "points": 2,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "sowohl … als auch / entweder … oder / weder … noch"
+      }
+     ],
+     "instruction": "Mehrere Konnektoren können passen (Buch S. 206)."
+    }
+   ]
+  },
+  {
+   "content_id": "vizu-b1-l12-schreiben-04",
+   "level": "B1",
+   "module": 1,
+   "lesson": 12,
+   "skill": "schreiben",
+   "title": "Grammatik Aufgabe 2: Sätze verbinden",
+   "source": "book",
+   "metadata": {
+    "book_page": 207,
+    "note": "Kitobdagi ochiq topshiriq (gapni mazmunan to'ldirish) — o'qituvchi tekshiradi."
+   },
+   "task_type": "other",
+   "prompt": "Verbinden Sie die zwei Sätze mit dem passenden zweiteiligen Konnektor.\n\n1. Ich nutze ein Smartphone. + Ich nutze einen Laptop. …\n2. Online-Lernen ist flexibel. + Es kann auch anstrengend sein. …\n3. Ich lade Musik herunter. + Ich höre Podcasts. …\n4. Digitale Medien haben Vorteile. + Sie haben auch Nachteile. …\n5. Ich kaufe weder ein Tablet. + Ich kaufe einen E-Book-Reader. …\n6. Man kann im Internet lernen. + Man kann arbeiten. …\n7. Ich informiere mich online. + Ich treffe mich mit Freunden. …\n8. Die Technik entwickelt sich schnell. + Sie ist nicht immer zuverlässig. …\n9. Ich arbeite von zu Hause. + Ich arbeite im Büro. …\n10. Künstliche Intelligenz ist hilfreich. + Sie kann auch Risiken mit sich bringen. …\n11. Ich nutze soziale Netzwerke. + Ich lese Online-Nachrichten. …\n12. Ich kann ein neues Programm lernen. + Ich kann einfachere Apps benutzen. …",
+   "min_words": 48,
+   "max_words": 300,
+   "time_limit": 15,
+   "competency": "GRAMMATIK"
+  },
+  {
+   "content_id": "vizu-b1-l12-schreiben-05",
+   "level": "B1",
+   "module": 1,
+   "lesson": 12,
+   "skill": "schreiben",
+   "title": "Grammatik Aufgabe 3: Sätze verbinden",
+   "source": "book",
+   "metadata": {
+    "book_page": 208,
+    "note": "Kitobdagi ochiq topshiriq (gapni mazmunan to'ldirish) — o'qituvchi tekshiradi."
+   },
+   "task_type": "other",
+   "prompt": "Verbinden Sie die zwei Sätze mit dem passenden zweiteiligen Konnektor.\n\n1. Das Smartphone ist praktisch. + Es kann auch ablenken. …\n2. Ich nutze soziale Netzwerke. + Ich informiere mich dort. …\n3. Online-Tools sparen Zeit. + Sie erfordern auch Disziplin. …\n4. Ich arbeite im Büro. + Ich arbeite oft im Homeoffice. …\n5. Künstliche Intelligenz bietet Chancen. + Sie bringt auch Risiken mit sich. …\n6. Ich kann einen Laptop kaufen. + Ich kann ein Tablet kaufen. …\n7. Digitale Medien sind nützlich. + Sie sind manchmal auch problematisch. …\n8. Ich nutze E-Mails. + Ich nutze Messenger-Dienste. …\n9. Die Technik erleichtert das Leben. + Sie ersetzt nicht den persönlichen Kontakt. …\n10. Ich lerne teils online. + Ich lerne teils in der Schule. …\n11. Digitalisierung schafft neue Möglichkeiten. + Sie verändert auch die Arbeitswelt. …\n12. Ich finde die Technik spannend. + Manchmal finde ich sie überfordernd. …",
+   "min_words": 48,
+   "max_words": 300,
+   "time_limit": 15,
+   "competency": "GRAMMATIK"
+  },
+  {
+   "content_id": "vizu-b1-l12-lesen-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 12,
+   "skill": "lesen",
+   "title": "Lesen Teil 1: E-Mail aus Tübingen",
+   "source": "book",
+   "metadata": {
+    "book_page": 209,
+    "key_source": "vizu",
+    "publish_hold": "Lösung von VIZU aus dem Text abgeleitet (kein offizieller Schlüssel) — in Lösung prüfen und bestätigen",
+    "note": "Lösung von VIZU aus dem Text abgeleitet (Zitat in der Erklärung) — bitte prüfen."
+   },
+   "instruction": "Lesen Sie den Text. Sind die Aussagen richtig oder falsch?",
+   "passages": [
+    {
+     "title": "Sprachkurs in Tübingen",
+     "text": "Betreff: Sprachkurs in Tübingen\nHallo Bianca!\nIch hatte dir doch versprochen, dir gleich nach meiner Rückkehr aus Deutschland zu schreiben, solange die Erinnerungen noch frisch sind. Wer weiß, vielleicht entscheidest du dich spontan auch für den Besuch so eines Kurses, der Sommer ist ja noch lang.\nKurz gesagt, das Ganze war ein unvergessliches Erlebnis in einer traumhaften Atmosphäre. Vielleicht klingt das wie ein Werbeprospekt über Tübingen, aber glaub mir, es stimmt alles!\nTübingen ist weder Groß- noch Kleinstadt, es hat genau die richtige Größe für einen Sommeraufenthalt. Der Fluss Neckar, das prächtige Schloss auf dem höchsten Punkt Tübingens und die malerische Altstadt bilden eine echte Idylle. Und in der nahen Umgebung kann man viele schöne kleinere Orte besuchen. Dank der Sparpreise der Deutschen Bahn bin ich viel herumgereist.\nGewohnt habe ich bei einer Gastfamilie. Vor der Reise hatte ich oft überlegt, mir doch lieber ein Zimmer in einem Hotel zu nehmen, was etwas teurer gewesen wäre, aber zum Glück habe ich meine Meinung nicht geändert. Herr und Frau Schmidinger haben mich wie einen Sohn behandelt, ich fühlte mich ganz wie zu Hause und habe sehr viel Deutsch gesprochen. Frau Schmidinger hat früh entdeckt, wie sehr ich die traditionelle deutsche Küche mag, deswegen war ich abends oft bei meinen Gasteltern zum Essen eingeladen.\nMit dem Unterricht war ich mehr als zufrieden. Nach dem Einstufungstest bin ich in einem B2-Kurs gelandet. Insgesamt hatte mein Kurs nur sieben Teilnehmer. Wir waren auch nach dem Unterricht viel zusammen und sind an einem Sonntag als geschlossene Gruppe nach Heidelberg gefahren, das auch am Neckar liegt, aber deutlich mehr Touristen hat.\nIch habe sehr viele Fotos gemacht, die findest du alle auf meiner Facebook-Seite.\nAlles Liebe\nJuan"
+    }
+   ],
+   "questions": [
+    {
+     "type": "true_false",
+     "question": "1. Nach Juans Ansicht ist Tübingen sehr klein.",
+     "points": 1,
+     "passage": 1,
+     "correct_answer": "falsch",
+     "explanation": "„Tübingen ist weder Groß- noch Kleinstadt …“"
+    },
+    {
+     "type": "true_false",
+     "question": "2. Juan fand die Preise der Eisenbahn günstig.",
+     "points": 1,
+     "passage": 1,
+     "correct_answer": "richtig",
+     "explanation": "„Dank der Sparpreise der Deutschen Bahn bin ich viel herumgereist.“"
+    },
+    {
+     "type": "true_false",
+     "question": "3. Zunächst hatte Juan vor, ein Hotelzimmer zu reservieren.",
+     "points": 1,
+     "passage": 1,
+     "correct_answer": "richtig",
+     "explanation": "„Vor der Reise hatte ich oft überlegt, mir doch lieber ein Zimmer in einem Hotel zu nehmen …“"
+    },
+    {
+     "type": "true_false",
+     "question": "4. Juan hat oft bei den Schmidingers zu Abend gegessen.",
+     "points": 1,
+     "passage": 1,
+     "correct_answer": "richtig",
+     "explanation": "„… war ich abends oft bei meinen Gasteltern zum Essen eingeladen.“"
+    },
+    {
+     "type": "true_false",
+     "question": "5. Juan findet, dass sein Kurs zu voll war.",
+     "points": 1,
+     "passage": 1,
+     "correct_answer": "falsch",
+     "explanation": "„… nur sieben Teilnehmer“ und er war sehr zufrieden."
+    },
+    {
+     "type": "true_false",
+     "question": "6. Juan hat auch ein paar Tage in Heidelberg verbracht.",
+     "points": 1,
+     "passage": 1,
+     "correct_answer": "falsch",
+     "explanation": "Nur an einem Sonntag."
+    }
+   ],
+   "max_score": 6
+  },
+  {
+   "content_id": "vizu-b1-l12-lesen-02",
+   "level": "B1",
+   "module": 1,
+   "lesson": 12,
+   "skill": "lesen",
+   "title": "Lesen Teil 2: Zirkus Knie und Mütter",
+   "source": "book",
+   "metadata": {
+    "book_page": "210-211",
+    "key_source": "vizu",
+    "publish_hold": "Lösung von VIZU aus dem Text abgeleitet (kein offizieller Schlüssel) — in Lösung prüfen und bestätigen",
+    "note": "Lösung von VIZU aus dem Text abgeleitet (Zitat in der Erklärung) — bitte prüfen."
+   },
+   "instruction": "Wählen Sie bei jeder Aufgabe die richtige Lösung a, b oder c.",
+   "passages": [
+    {
+     "title": "„Zirkus Knie“ zu Gast in Darmstadt",
+     "text": "„Zirkus Knie“ zu Gast in Darmstadt\nMan kann darüber streiten, ob Tiere in einen Zirkus gehören oder ob man in Zukunft Attraktionen mit wilden Tieren nicht mehr erlauben sollte. Aber mal ehrlich: Was wäre ein Zirkus ohne Tiere?\nAuch in Darmstadt wird am Freitagabend schnell klar: Die Tiere gehören zu den Lieblingen des Publikums, besonders der sehr vielen Kinder. Gleich nach Eröffnung der Show folgt die erste Tiernummer, mit Zebras, Kamelen und Lamas. Später treten schöne schwarze Pferde auf und nach der Pause folgen drei Elefanten.\nEins wird am Freitagabend ebenso deutlich: Überraschungen erlebt man kaum. Und das gilt nicht nur für die Tiernummern. Auch bei den Clowns und Akrobaten hat man das Gefühl, dass das Programm alte, bekannte Traditionen wiederholt. Hinter all dem steckt sehr viel Training, Mühe und Können – kreativ im Sinne von neu ist es jedoch nicht. Im positiven Sinn aufregend ist, wenn etwas Ungewöhnliches passiert, wenn etwas nicht so klappt wie erwartet.\nMomente, wo es richtig spannend wird, sind selten. Das Publikum bleibt dann geduldig, hält den Atem an. In solchen Momenten wird die schwierige Kunst der Zirkusartisten ganz anders sichtbar – und man freut sich, in den Zirkus gegangen zu sein.\n(aus einer deutschen Regionalzeitung)"
+    },
+    {
+     "title": "Mütter wollen immer nur das Beste",
+     "text": "Mütter wollen immer nur das Beste für ihr Kind\nIn unserer heutigen Zeit ist das eigene Kind längst zu einem Projekt geworden, mit dem sich die Eltern beschäftigen müssen, bis sie es erfolgreich abgeschlossen haben. Viele Mütter spüren deshalb enormen Stress und brechen manchmal unter dem Druck von Familie, Beruf und Haushalt zusammen, denn sie denken, sie sind nur dann gute Mütter, wenn sie perfekt sind und immer alles unter Kontrolle haben.\nHinter dem Wunsch, perfekt zu sein, stecken jedoch Unsicherheit und viele Ängste. Eine Mutter, die glaubt, nur dann anerkannt und gut zu sein, wenn sie fehlerlos ist, gibt genau diese Unsicherheit an ihr Kind weiter. Das setzt Kinder unter einen schrecklichen Leistungsdruck.\nMütter, die ihre Kinder ganz selbstständig nach eigenen Vorstellungen erziehen und Fehler nicht fürchten, würden ihnen Folgendes sagen: „Du, mein Kind, bist toll, so wie du bist, und Fehler sind keine Katastrophe.“ Mütter dürfen also auch mal an sich denken, ohne dass es den Kindern gleich schadet.\n(aus dem Internet)"
+    }
+   ],
+   "questions": [
+    {
+     "type": "multiple_choice",
+     "question": "7. In diesem Text geht es um …",
+     "options": [
+      "die Zukunft des Zirkus.",
+      "den Zirkus in früheren Zeiten.",
+      "den heutigen Charakter des Zirkus."
+     ],
+     "correct_answer": "C",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "8. Was wird kritisiert?",
+     "options": [
+      "Dass Clowns und Akrobaten nicht wie früher trainieren.",
+      "Dass man im heutigen Zirkus wenig Neues sieht.",
+      "Dass man die Tiere benutzt, um die Besucher zu überraschen."
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1,
+     "explanation": "„Überraschungen erlebt man kaum.“"
+    },
+    {
+     "type": "multiple_choice",
+     "question": "9. In Augenblicken, wo es spannend wird, …",
+     "options": [
+      "verlieren viele Besucher den Mut.",
+      "zeigt sich, dass die Kunst der Zirkusartisten nicht leicht ist.",
+      "bleiben die Tiere still."
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "10. In diesem Text geht es darum, …",
+     "options": [
+      "dass für viele Mütter Kindererziehung einen starken psychologischen Druck bedeutet.",
+      "welche Forderungen Kinder an ihre Erzieher stellen.",
+      "wie sich moderne Eltern zu perfekten Erziehern entwickeln können."
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 2
+    },
+    {
+     "type": "multiple_choice",
+     "question": "11. Eine unsichere Mutter als Kindererzieherin …",
+     "options": [
+      "kann diese Unsicherheit auf das Kind übertragen.",
+      "kann trotzdem ganz ohne Fehler sein.",
+      "hat keine besonderen Wünsche."
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 2
+    },
+    {
+     "type": "multiple_choice",
+     "question": "12. Mütter, die ihre Kinder nach eigenen Ideen erziehen und dabei Fehler machen, …",
+     "options": [
+      "sind ganz einfach eine Katastrophe.",
+      "wissen nicht, wie sehr sie ihrem Kind schaden.",
+      "erfüllen ihre Aufgabe schon richtig."
+     ],
+     "correct_answer": "C",
+     "points": 1,
+     "passage": 2
+    }
+   ],
+   "max_score": 6
+  },
+  {
+   "content_id": "vizu-b1-l12-lesen-03",
+   "level": "B1",
+   "module": 1,
+   "lesson": 12,
+   "skill": "lesen",
+   "title": "Lesen Teil 3: Zu verschenken",
+   "source": "book",
+   "metadata": {
+    "book_page": "212-213",
+    "key_source": "vizu",
+    "publish_hold": "Lösung von VIZU aus dem Text abgeleitet (kein offizieller Schlüssel) — in Lösung prüfen und bestätigen",
+    "note": "Lösung von VIZU aus dem Text abgeleitet (Zitat in der Erklärung) — bitte prüfen."
+   },
+   "instruction": "Welche Anzeige passt? Für eine Situation gibt es keine passende Anzeige (0).",
+   "passages": [
+    {
+     "title": "Anzeigen A–J",
+     "text": "A — Mein neues Apartment ist dafür zu klein, deswegen verschenke ich Sofa und zwei Sessel in sehr gutem Zustand. Das Sofa ist 2 m breit. Farbe grau mit rosa Muster.\nB — Unser Sohn mag sich nicht mehr damit beschäftigen, drum verschenken wir ein voll funktionsfähiges Vogelhaus. Farbe hellblau, leicht zu befestigen und zu säubern.\nC — Wegen Umzugs zu verschenken: Kleiderschrank, 3-türig, groß genug für zwei Personen. In gutem Zustand. Der Abholer muss ihn selbst abbauen!\nD — Mikrowellengerät mit Grillfunktion gratis abzugeben. Habe keinen Platz dafür in meiner Mini-Küche. Funktioniert einwandfrei. Kann nur sonntags abgeholt werden.\nE — (Beispiel) Das Ding muss weg! Großer Schreibtisch (180 x 80 cm) mit Eisenbeinen (sehr schwer!), mehrere Schubladen.\nF — Wer zuerst kommt, kriegt alles: Komplettes Schlafzimmer zu verschenken! Bett (mit Matratze) und zwei Nachttische, Eiche massiv.\nG — Statt dass er unbenutzt rumsteht, soll unser alter Farbfernseher noch nützlich sein. Das Gerät ist in Ordnung, Breite 60 cm.\nH — Vielleicht ist irgendwo Bedarf für alte Möbel für draußen: ein runder Tisch und fünf Stühle, alles Plastik weiß. Ab sofort abholbar.\nI — Hurra! Studium beendet, ziehe um und verschenke robusten Eck-Computertisch aus Holz mit ausziehbarer Tastaturablage und Platz für Drucker.\nJ — Funktionsfähiger Kühlschrank mit Gemüsefach und Gefrierfach, an Selbstabholer aus dem Raum Duisburg gegen null Euro abzugeben. Maße 180 x 60 x 60 cm."
+    }
+   ],
+   "questions": [
+    {
+     "type": "matching",
+     "question": "Welche Anzeige passt zu welcher Situation? (Jede Anzeige nur einmal; E ist das Beispiel; „0“ = keine passt.)",
+     "items": [
+      "13. Gerhild möchte ihr Mittagessen in der Teeküche gegenüber ihrem Büro warm machen.",
+      "14. Ian würde sich freuen, wenn er im Gartenhäuschen ein paar Flaschen Bier kalt stellen könnte.",
+      "15. Frauke zieht in eine unmöblierte Wohngemeinschaft ein und sucht Möbel für das gemeinsame Wohnzimmer.",
+      "16. Herbert fängt mit seinem Studium in Köln an und sucht Teller, Gläser und Bestecke für seine Küche.",
+      "17. Ruth möchte das Interesse ihrer Tochter Evelyn (11) für Tiere wecken.",
+      "18. Arthur möchte dem schönen, jedoch leeren Garten hinter seiner neuen Wohnung neues Leben geben.",
+      "19. Claire würde gern ab und zu auch in ihrem Arbeitszimmer fernsehen."
+     ],
+     "targets": [
+      "Anzeige A",
+      "Anzeige B",
+      "Anzeige C",
+      "Anzeige D",
+      "Anzeige E",
+      "Anzeige F",
+      "Anzeige G",
+      "Anzeige H",
+      "Anzeige I",
+      "Anzeige J",
+      "0 — keine passende Anzeige"
+     ],
+     "pairs": {
+      "1": "D",
+      "2": "J",
+      "3": "A",
+      "4": "K",
+      "5": "B",
+      "6": "H",
+      "7": "G"
+     },
+     "points": 7,
+     "passage": 1,
+     "explanation": "13 D · 14 J · 15 A · 16 0 · 17 B · 18 H · 19 G"
+    }
+   ],
+   "max_score": 7
+  },
+  {
+   "content_id": "vizu-b1-l12-lesen-04",
+   "level": "B1",
+   "module": 1,
+   "lesson": 12,
+   "skill": "lesen",
+   "title": "Lesen Teil 4: Hundeführerschein",
+   "source": "book",
+   "metadata": {
+    "book_page": 214,
+    "key_source": "vizu",
+    "publish_hold": "Lösung von VIZU aus dem Text abgeleitet (kein offizieller Schlüssel) — in Lösung prüfen und bestätigen",
+    "note": "Lösung von VIZU aus dem Text abgeleitet (Zitat in der Erklärung) — bitte prüfen."
+   },
+   "instruction": "Ist die Person für einen „Hundeführerschein“? Ja oder Nein?",
+   "passages": [
+    {
+     "title": "Aus einem Internetforum",
+     "text": "Aus einem Internetforum: Sollten alle neuen Hundehalter verpflichtet sein, den „Hundeführerschein“ zu erwerben?\n20 — Felicitas, 18, Graz: Ich habe mit meiner Hündin einen solchen Kurs gemacht und viel dabei gelernt. Ich kann nun ohne Stress durch große Menschenmengen gehen und mit der Straßenbahn fahren. Auch auf der Straße reagiert sie nicht mehr auf Jogger oder Radfahrer.\n21 — Lukas, 35, Oberhausen: Viele Menschen, die sich einen Hund anschaffen, wissen nicht, welche Verantwortung damit verbunden ist. Ein Hundeführerschein würde zur Lösung des Problems führen, der Besuch entsprechender Kurse müsste deshalb obligatorisch sein.\n22 — Paula, 52, Leipzig: Sobald Hundehalter etwas tun müssen, was dem Schutz von Menschen dient, fangen die Proteste an. Hundehalter sollen nicht den Hundeführerschein in Zweifel ziehen, sondern überlegen, welchen Luxus ihnen der Staat gewährt.\n23 — Tina, 25, Fulda: Wenn man demnächst mit Hund spazieren geht, heißt es also: „Ihren Führerschein, bitte!“ Nichts wird sich dadurch ändern. Ob mit oder ohne Führerschein, Hundehalter sind in den Augen bestimmter Leute immer verdächtig.\n24 — Marco, 45, Sankt Pölten: Wer möglicherweise gefährliche Tiere in der Öffentlichkeit mit sich führen will, muss dazu geeignet sein. Eine regelmäßige strenge Prüfung ist somit Pflicht.\n25 — Marlies, 33, Kempten: Der Hundeführerschein wird vom Besitzer verlangt – der schickt dann aber seine 12-jährige Tochter mit dem Hund nach draußen. Es sollte vielmehr jeder einen Schein haben, der einen Hund spazieren führt. Mindestalter 14, mit Theoriestunden und einer echten Prüfung.\n26 — Heinrich, 51, Luzern: Das Ganze führt langsam zu einer Staatskontrolle, die übertrieben scheint. Wer außer der Staatskasse hat wirklichen Nutzen davon? Und wie soll ein alter, einsamer Mensch den Führerschein für den Hund bestehen?"
+    }
+   ],
+   "questions": [
+    {
+     "type": "multiple_choice",
+     "question": "20. Felicitas: Ist die Person für einen „Hundeführerschein“?",
+     "options": [
+      "Ja",
+      "Nein"
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "21. Lukas: Ist die Person für einen „Hundeführerschein“?",
+     "options": [
+      "Ja",
+      "Nein"
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "22. Paula: Ist die Person für einen „Hundeführerschein“?",
+     "options": [
+      "Ja",
+      "Nein"
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "23. Tina: Ist die Person für einen „Hundeführerschein“?",
+     "options": [
+      "Ja",
+      "Nein"
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "24. Marco: Ist die Person für einen „Hundeführerschein“?",
+     "options": [
+      "Ja",
+      "Nein"
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "25. Marlies: Ist die Person für einen „Hundeführerschein“?",
+     "options": [
+      "Ja",
+      "Nein"
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "26. Heinrich: Ist die Person für einen „Hundeführerschein“?",
+     "options": [
+      "Ja",
+      "Nein"
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    }
+   ],
+   "max_score": 7
+  },
+  {
+   "content_id": "vizu-b1-l12-lesen-05",
+   "level": "B1",
+   "module": 1,
+   "lesson": 12,
+   "skill": "lesen",
+   "title": "Lesen Teil 5: Benutzungsordnung der Stadtbibliothek",
+   "source": "book",
+   "metadata": {
+    "book_page": 215,
+    "key_source": "vizu",
+    "publish_hold": "Lösung von VIZU aus dem Text abgeleitet (kein offizieller Schlüssel) — in Lösung prüfen und bestätigen",
+    "note": "Lösung von VIZU aus dem Text abgeleitet (Zitat in der Erklärung) — bitte prüfen."
+   },
+   "instruction": "Lesen Sie die Ordnung und wählen Sie die richtige Lösung.",
+   "passages": [
+    {
+     "title": "Benutzungsordnung der Stadtbibliothek",
+     "text": "Anmeldung – Benutzerausweis: Bei der Anmeldung erhalten alle Benutzer einen Benutzerausweis. Dazu ist ein gültiger Personalausweis oder ein ähnliches Dokument mit Foto vorzulegen. Der Benutzerausweis muss bei der Ausleihe und der Rückgabe vorgelegt werden und verliert seine Gültigkeit, wenn er fünf Jahre lang nicht gebraucht worden ist.\nAusleihe: Bücher werden für 28 Tage, Zeitschriften und CDs für 14 Tage und DVDs für 7 Tage ausgeliehen. Die Stadtbibliothek gibt einen Ausgabebeleg aus, auf dem das jeweilige Rückgabedatum steht. Die Leihfrist kann höchstens zweimal verlängert werden.\nBehandlung der Medien: Die Benutzer müssen die entliehenen Medien sorgfältig behandeln. Für Verlust oder Beschädigung muss eine Entschädigung gezahlt werden.\nInternet-Nutzung: Die Stadtbibliothek stellt gegen eine Gebühr Internet-Plätze zur Verfügung. Kinder und Jugendliche brauchen dazu eine Einverständniserklärung ihrer Eltern. Internet-Shopping und Internet-Spiele sind nicht gestattet. Das Versenden und Lesen von E-Mails ist erlaubt.\nVerhalten in den Bibliotheksräumen: Jede Störung anderer Benutzer ist zu vermeiden. Rauchen sowie das Mitbringen und Konsumieren von Speisen und Getränken sind verboten. Tiere – mit Ausnahme von Blindenhunden – dürfen nicht mitgebracht werden."
+    }
+   ],
+   "questions": [
+    {
+     "type": "multiple_choice",
+     "question": "27. Auf dem Ausgabebeleg steht, …",
+     "options": [
+      "wie oft die Leihfrist verlängert wurde.",
+      "an welchem Tag man etwas ausgeliehen hat.",
+      "wann man das Entliehene zurückbringen soll."
+     ],
+     "correct_answer": "C",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "28. Minderjährige dürfen in der Bibliothek …",
+     "options": [
+      "Internet-Spiele herunterladen.",
+      "das Internet nur mit Erlaubnis der Eltern benutzen.",
+      "E-Mails nur mit Freunden austauschen."
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "29. Den Benutzerausweis …",
+     "options": [
+      "braucht man, wenn man etwas ausleihen möchte.",
+      "kann man wie einen Personalausweis verwenden.",
+      "muss man alle 5 Jahre erneuern."
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "30. Bibliothekbenutzer dürfen …",
+     "options": [
+      "in der Bibliothek miteinander diskutieren.",
+      "Tiere in die Bibliothek mitnehmen.",
+      "in der Bibliothek weder essen noch trinken."
+     ],
+     "correct_answer": "C",
+     "points": 1,
+     "passage": 1
+    }
+   ],
+   "max_score": 4
+  },
+  {
+   "content_id": "vizu-b1-l12-hoeren-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 12,
+   "skill": "hoeren",
+   "title": "Hören Teil 1: Fünf kurze Texte",
+   "source": "book",
+   "metadata": {
+    "book_page": 216,
+    "key_source": "pending",
+    "note": "Audio und Lösung fehlen im Quellmaterial — Audio hochladen und Lösung festlegen."
+   },
+   "key_pending": true,
+   "instruction": "Sie hören fünf kurze Texte zweimal. Zu jedem Text lösen Sie zwei Aufgaben.",
+   "questions": [
+    {
+     "type": "true_false",
+     "question": "Text 1 — 1. Samstag und Sonntag ist es in Österreich warm.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Text 1 — 2. Man erwartet …",
+     "options": [
+      "etwas Regen im Norden.",
+      "Temperaturen um 30 Grad.",
+      "Gewitter über Wien."
+     ],
+     "points": 1
+    },
+    {
+     "type": "true_false",
+     "question": "Text 2 — 3. Der Zug fährt nur bis Frankfurt.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Text 2 — 4. Die Frankfurter Buchmesse …",
+     "options": [
+      "kann man kostenlos besuchen.",
+      "beginnt morgen.",
+      "erreicht man mit öffentlichen Verkehrsmitteln."
+     ],
+     "points": 1
+    },
+    {
+     "type": "true_false",
+     "question": "Text 3 — 5. Die Veranstaltung ist nur für aktive Spieler.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Text 3 — 6. Kinder und Jugendliche …",
+     "options": [
+      "zahlen keinen Eintritt.",
+      "spielen gegen Herren und Damen.",
+      "spielen bis 18:00 Uhr."
+     ],
+     "points": 1
+    },
+    {
+     "type": "true_false",
+     "question": "Text 4 — 7. Die Freunde von Oliver kennen Alberto noch nicht.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Text 4 — 8. Alberto …",
+     "options": [
+      "hat blaue Augen.",
+      "ist jünger als Rosi.",
+      "ist musikalisch."
+     ],
+     "points": 1
+    },
+    {
+     "type": "true_false",
+     "question": "Text 5 — 9. Der Zoo schließt heute eine Stunde früher.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Text 5 — 10. Das Konzert dauert …",
+     "options": [
+      "von 15:00 bis 16:00 Uhr.",
+      "von 16:00 bis 17:00 Uhr.",
+      "von 17:00 bis 18:00 Uhr."
+     ],
+     "points": 1
+    }
+   ],
+   "max_score": 10
+  },
+  {
+   "content_id": "vizu-b1-l12-hoeren-02",
+   "level": "B1",
+   "module": 1,
+   "lesson": 12,
+   "skill": "hoeren",
+   "title": "Hören Teil 2: Studieren in der Schweiz",
+   "source": "book",
+   "metadata": {
+    "book_page": 217,
+    "key_source": "pending",
+    "note": "Audio und Lösung fehlen im Quellmaterial — Audio hochladen und Lösung festlegen."
+   },
+   "key_pending": true,
+   "instruction": "Sie hören einen Vortrag über Studienmöglichkeiten in der Schweiz einmal.",
+   "questions": [
+    {
+     "type": "multiple_choice",
+     "question": "11. In der Schweiz …",
+     "options": [
+      "ist an 50% der Hochschulen die Unterrichtssprache Deutsch.",
+      "gibt es nur eine Technische Hochschule.",
+      "gibt es keine zweisprachigen Kantone."
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "12. In der Schweiz …",
+     "options": [
+      "ist das Studiensystem anders als in der EU.",
+      "ist die Doktoratsstufe einheitlich geregelt.",
+      "heißen das Winter- und Sommersemester anders."
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "13. Wer Medizin studieren möchte, …",
+     "options": [
+      "kann sich nicht online bewerben.",
+      "braucht gute Englischkenntnisse.",
+      "muss eine Aufnahmeprüfung machen."
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "14. Für das Studium zahlt man jährlich …",
+     "options": [
+      "nichts.",
+      "bis über 2.000 Franken.",
+      "21.000 bis 31.000 Franken."
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "15. Viele Studierende aus Deutschland …",
+     "options": [
+      "trifft man in Zürich.",
+      "können die hohen Kosten nicht tragen.",
+      "finden die Landessprache lustig."
+     ],
+     "points": 1
+    }
+   ],
+   "max_score": 5
+  },
+  {
+   "content_id": "vizu-b1-l12-hoeren-03",
+   "level": "B1",
+   "module": 1,
+   "lesson": 12,
+   "skill": "hoeren",
+   "title": "Hören Teil 3: Gespräch über Sport",
+   "source": "book",
+   "metadata": {
+    "book_page": 218,
+    "key_source": "pending",
+    "note": "Audio und Lösung fehlen im Quellmaterial — Audio hochladen und Lösung festlegen."
+   },
+   "key_pending": true,
+   "instruction": "In der U-Bahn unterhalten sich ein junger Mann und eine junge Frau über Sport. Richtig oder falsch?",
+   "questions": [
+    {
+     "type": "true_false",
+     "question": "16. Holmar ist gestresst, weil ihm sein Chef zu viel Arbeit gibt.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "true_false",
+     "question": "17. Der Fußballplatz ist nicht überdacht.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "true_false",
+     "question": "18. Auch Nicht-Mitglieder können im Sportzentrum trainieren.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "true_false",
+     "question": "19. Die Ernährungsberatung ist für Mitglieder kostenlos.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "true_false",
+     "question": "20. Nach wichtigen Sportereignissen gibt es immer eine Party.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "true_false",
+     "question": "21. Es ist nicht schwer, einen Partner für Squash oder Badminton zu finden.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "true_false",
+     "question": "22. Samstag und Sonntag hat Holmar Fußballtraining.",
+     "points": 1,
+     "passage": 1
+    }
+   ],
+   "max_score": 7
+  },
+  {
+   "content_id": "vizu-b1-l12-hoeren-04",
+   "level": "B1",
+   "module": 1,
+   "lesson": 12,
+   "skill": "hoeren",
+   "title": "Hören Teil 4: Diskussion — Medikamente für Tiere",
+   "source": "book",
+   "metadata": {
+    "book_page": 219,
+    "key_source": "pending",
+    "note": "Audio und Lösung fehlen im Quellmaterial — Audio hochladen und Lösung festlegen."
+   },
+   "key_pending": true,
+   "instruction": "Sie hören die Diskussion zweimal. Wer sagt was?",
+   "questions": [
+    {
+     "type": "multiple_choice",
+     "question": "23. Wer sagt das? „Normale Apotheken verkaufen häufig auch Medikamente für Tiere.“",
+     "options": [
+      "Moderator",
+      "Andrea Seiler",
+      "Jens Schwarz"
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "24. Wer sagt das? „Ein krankes Tier sollte man nicht zuerst in eine Tierapotheke bringen.“",
+     "options": [
+      "Moderator",
+      "Andrea Seiler",
+      "Jens Schwarz"
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "25. Wer sagt das? „Ein Besuch beim Tierarzt ist in der Regel nicht billig.“",
+     "options": [
+      "Moderator",
+      "Andrea Seiler",
+      "Jens Schwarz"
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "26. Wer sagt das? „Man sollte nicht den Tierarzt spielen, wenn man kein Tierarzt ist.“",
+     "options": [
+      "Moderator",
+      "Andrea Seiler",
+      "Jens Schwarz"
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "27. Wer sagt das? „In Tierapotheken ist die persönliche Beratung besser.“",
+     "options": [
+      "Moderator",
+      "Andrea Seiler",
+      "Jens Schwarz"
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "28. Wer sagt das? „Online einkaufen ist jederzeit möglich.“",
+     "options": [
+      "Moderator",
+      "Andrea Seiler",
+      "Jens Schwarz"
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "29. Wer sagt das? „Online-Apotheken bieten niedrigere Preise.“",
+     "options": [
+      "Moderator",
+      "Andrea Seiler",
+      "Jens Schwarz"
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "30. Wer sagt das? „Lieferungen ab einem bestimmten Betrag sind versandkostenfrei.“",
+     "options": [
+      "Moderator",
+      "Andrea Seiler",
+      "Jens Schwarz"
+     ],
+     "points": 1
+    }
+   ],
+   "max_score": 8
+  },
+  {
+   "content_id": "vizu-b1-l12-schreiben-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 12,
+   "skill": "schreiben",
+   "title": "Schreiben Teil 1: E-Mail — Ein neuer Laptop",
+   "source": "book",
+   "metadata": {
+    "book_page": 220,
+    "note": "Buch S. 220 ist stellenweise unvollständig — Aufgabe sinngemäß ergänzt (Punkt 4)."
+   },
+   "task_type": "email",
+   "prompt": "Sie suchen für Ihre Arbeit einen Laptop. Schreiben Sie an einen Freund / eine Freundin eine E-Mail (circa 80 Wörter):\n1. Was wollen Sie sich anschaffen?\n2. Begründen Sie, warum der Computer, den Sie jetzt haben, nicht mehr ausreicht.\n3. Machen Sie einen Vorschlag, wo man solche Sachen finden kann (im Internet / in Geschäften).\n4. Bitten Sie um Rat.\nAchten Sie auf Anrede, Einleitung, Reihenfolge und Schluss.",
+   "audience": "Freund / Freundin (informell)",
+   "min_words": 60,
+   "max_words": 130,
+   "time_limit": 20
+  },
+  {
+   "content_id": "vizu-b1-l12-schreiben-02",
+   "level": "B1",
+   "module": 1,
+   "lesson": 12,
+   "skill": "schreiben",
+   "title": "Schreiben Teil 2: Gästebuch — Die Zukunft der Großstädte",
+   "source": "book",
+   "metadata": {
+    "book_page": 221
+   },
+   "task_type": "opinion",
+   "prompt": "Nach einer Fernsehdiskussion „Die Zukunft der Großstädte“ lesen Sie im Online-Gästebuch: Karla: „In früheren Zeiten schien das Leben in der Großstadt klare Vorteile zu bieten. Auch ich, aufgewachsen in einer langweiligen Kleinstadt, habe nach der Schule mein Glück in der Großstadt gesucht. Heute würde ich es mir wahrscheinlich anders überlegen.“\n\nSchreiben Sie Ihre Meinung (circa 80 Wörter). Beziehen Sie sich auf Karlas Beitrag, gehen Sie auf Chancen und Probleme von Großstädten ein und begründen Sie Ihre Meinung.",
+   "audience": "Online-Gästebuch",
+   "min_words": 60,
+   "max_words": 150,
+   "time_limit": 25
+  },
+  {
+   "content_id": "vizu-b1-l12-sprechen-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 12,
+   "skill": "sprechen",
+   "title": "Sprechen Teil 1: Gemeinsam planen — Aktion für ein Schulprojekt",
+   "source": "book",
+   "metadata": {
+    "book_page": 222
+   },
+   "topic": "Spendenaktion für ein Schulprojekt",
+   "prompt": "Ein Projekt fördert den Bau von Kindergärten und Grundschulen in Entwicklungsländern. Sie wollen eine Aktion organisieren. Planen Sie gemeinsam: Wer kann mitmachen? Wann und wo? Wie auf die Aktion aufmerksam machen? Wie Geld sammeln?",
+   "questions": [
+    "Wer macht mit?",
+    "Wann und wo?",
+    "Werbung",
+    "Geld sammeln"
+   ],
+   "response_type": "dialog",
+   "min_duration": 90,
+   "max_duration": 180,
+   "speech_goal": "Vorschläge machen, reagieren, gemeinsam entscheiden."
+  },
+  {
+   "content_id": "vizu-b1-l12-sprechen-02",
+   "level": "B1",
+   "module": 1,
+   "lesson": 12,
+   "skill": "sprechen",
+   "title": "Sprechen Teil 2: Präsentation — Reicht Englisch?",
+   "source": "book",
+   "metadata": {
+    "book_page": 223
+   },
+   "topic": "„Ich kann Englisch – das reicht doch!“",
+   "prompt": "Sie sollen Ihren Zuhörern ein aktuelles Thema präsentieren: Braucht man noch weitere Fremdsprachen außer Englisch?\nFolie 1: Stellen Sie das Thema vor („Ich kann Englisch – das reicht doch!“) und erklären Sie Inhalt und Struktur.\nFolie 2: Berichten Sie von Ihrer Situation oder einem Erlebnis (Meine persönlichen Erfahrungen).\nFolie 3: Berichten Sie von der Situation in Ihrem Heimatland (die Beliebtheit von Englisch) und geben Sie Beispiele.\nFolie 4: Nennen Sie Vor- und Nachteile und Ihre Meinung, mit Beispielen.\nFolie 5: Beenden Sie die Präsentation und bedanken Sie sich bei den Zuhörern.",
+   "questions": [
+    "Thema",
+    "Erfahrungen",
+    "Heimatland",
+    "Vor- und Nachteile",
+    "Abschluss"
+   ],
+   "response_type": "monolog",
+   "preparation_time": 300,
+   "min_duration": 120,
+   "max_duration": 180,
+   "speech_goal": "Präsentation mit fünf Folien."
+  },
+  {
+   "content_id": "vizu-b1-l12-sprechen-03",
+   "level": "B1",
+   "module": 1,
+   "lesson": 12,
+   "skill": "sprechen",
+   "title": "Sprechen Teil 2: Präsentation — Studium und Berufschancen",
+   "source": "book",
+   "metadata": {
+    "book_page": 224
+   },
+   "topic": "„Ich möchte unbedingt studieren!“",
+   "prompt": "Sie sollen Ihren Zuhörern ein aktuelles Thema präsentieren: Bedeutet ein Studium bessere Berufschancen?\nFolie 1: Stellen Sie das Thema vor („Ich möchte unbedingt studieren!“) und erklären Sie Inhalt und Struktur.\nFolie 2: Berichten Sie von Ihrer Situation oder einem Erlebnis (Meine persönlichen Erfahrungen).\nFolie 3: Berichten Sie von der Situation in Ihrem Heimatland (die Beliebtheit von Universitätsstudien) und geben Sie Beispiele.\nFolie 4: Nennen Sie Vor- und Nachteile und Ihre Meinung, mit Beispielen.\nFolie 5: Beenden Sie die Präsentation und bedanken Sie sich bei den Zuhörern.",
+   "questions": [
+    "Thema",
+    "Erfahrungen",
+    "Heimatland",
+    "Vor- und Nachteile",
+    "Abschluss"
+   ],
+   "response_type": "monolog",
+   "preparation_time": 300,
+   "min_duration": 120,
+   "max_duration": 180,
+   "speech_goal": "Präsentation mit fünf Folien."
+  },
+  {
+   "content_id": "vizu-b1-l12-wortschatz-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 12,
+   "skill": "wortschatz",
+   "title": "Wortschatz: Technik und Digitalisierung — 15 Wörter",
+   "source": "book",
+   "metadata": {
+    "book_page": 225,
+    "note": "Das Buch gibt Beispielsätze; die usbekischen Übersetzungen stammen von VIZU."
+   },
+   "words": [
+    {
+     "word": "Laptop",
+     "article": "der",
+     "translation": "noutbuk",
+     "example": "Ich arbeite viel am Laptop.",
+     "group": "Technik und Digitalisierung"
+    },
+    {
+     "word": "Smartphone",
+     "article": "das",
+     "translation": "smartfon",
+     "example": "Ohne Smartphone geht heute fast nichts.",
+     "group": "Technik und Digitalisierung"
+    },
+    {
+     "word": "WLAN",
+     "article": "das",
+     "translation": "simsiz internet",
+     "example": "Das WLAN ist hier sehr schnell.",
+     "group": "Technik und Digitalisierung"
+    },
+    {
+     "word": "Cloud",
+     "article": "die",
+     "translation": "bulutli xotira",
+     "example": "Ich speichere meine Dateien in der Cloud.",
+     "group": "Technik und Digitalisierung"
+    },
+    {
+     "word": "App",
+     "article": "die",
+     "translation": "ilova",
+     "example": "Diese App ist sehr nützlich.",
+     "group": "Technik und Digitalisierung"
+    },
+    {
+     "word": "Internet",
+     "article": "das",
+     "translation": "internet",
+     "example": "Das Internet verbindet Menschen auf der ganzen Welt.",
+     "group": "Technik und Digitalisierung"
+    },
+    {
+     "word": "E-Mail",
+     "article": "die",
+     "translation": "elektron xat",
+     "example": "Ich schreibe dir morgen eine E-Mail.",
+     "group": "Technik und Digitalisierung"
+    },
+    {
+     "word": "Datenschutz",
+     "article": "der",
+     "translation": "ma'lumotlar himoyasi",
+     "example": "Beim Internet ist Datenschutz sehr wichtig.",
+     "group": "Technik und Digitalisierung"
+    },
+    {
+     "word": "die sozialen Medien",
+     "translation": "ijtimoiy tarmoqlar",
+     "example": "Viele Menschen nutzen soziale Medien.",
+     "group": "Technik und Digitalisierung"
+    },
+    {
+     "word": "Computer",
+     "article": "der",
+     "translation": "kompyuter",
+     "example": "Der Computer erleichtert uns die Arbeit.",
+     "group": "Technik und Digitalisierung"
+    },
+    {
+     "word": "herunterladen",
+     "translation": "yuklab olmoq",
+     "example": "Ich lade die Datei herunter.",
+     "group": "Technik und Digitalisierung"
+    },
+    {
+     "word": "hochladen",
+     "translation": "yuklab qo'ymoq",
+     "example": "Ich lade das Foto in die Cloud hoch.",
+     "group": "Technik und Digitalisierung"
+    },
+    {
+     "word": "Kommunikation",
+     "article": "die",
+     "translation": "muloqot",
+     "example": "Digitale Technik verbessert die Kommunikation.",
+     "group": "Technik und Digitalisierung"
+    },
+    {
+     "word": "Digitalisierung",
+     "article": "die",
+     "translation": "raqamlashtirish",
+     "example": "Die Digitalisierung verändert unseren Alltag.",
+     "group": "Technik und Digitalisierung"
+    },
+    {
+     "word": "Künstliche Intelligenz (KI)",
+     "article": "die",
+     "translation": "sun'iy intellekt",
+     "example": "KI hilft in vielen Bereichen, zum Beispiel im Unterricht.",
+     "group": "Technik und Digitalisierung"
+    }
+   ],
+   "exercises": [
+    {
+     "title": "Zuordnung",
+     "source": "vizu",
+     "questions": [
+      {
+       "type": "matching",
+       "question": "Was passt zusammen? (Technik und Digitalisierung 1)",
+       "items": [
+        "der Laptop",
+        "das Smartphone",
+        "das WLAN",
+        "die Cloud",
+        "die App",
+        "das Internet"
+       ],
+       "targets": [
+        "noutbuk",
+        "smartfon",
+        "simsiz internet",
+        "bulutli xotira",
+        "ilova",
+        "internet",
+        "elektron xat"
+       ],
+       "pairs": {
+        "1": "A",
+        "2": "B",
+        "3": "C",
+        "4": "D",
+        "5": "E",
+        "6": "F"
+       },
+       "points": 6,
+       "passage": 1
+      },
+      {
+       "type": "matching",
+       "question": "Was passt zusammen? (Technik und Digitalisierung 2)",
+       "items": [
+        "die E-Mail",
+        "der Datenschutz",
+        "die sozialen Medien",
+        "der Computer",
+        "herunterladen",
+        "hochladen"
+       ],
+       "targets": [
+        "elektron xat",
+        "ma'lumotlar himoyasi",
+        "ijtimoiy tarmoqlar",
+        "kompyuter",
+        "yuklab olmoq",
+        "yuklab qo'ymoq",
+        "noutbuk"
+       ],
+       "pairs": {
+        "1": "A",
+        "2": "B",
+        "3": "C",
+        "4": "D",
+        "5": "E",
+        "6": "F"
+       },
+       "points": 6,
+       "passage": 1
+      },
+      {
+       "type": "matching",
+       "question": "Was passt zusammen? (Technik und Digitalisierung 3)",
+       "items": [
+        "die Kommunikation",
+        "die Digitalisierung",
+        "die Künstliche Intelligenz (KI)"
+       ],
+       "targets": [
+        "muloqot",
+        "raqamlashtirish",
+        "sun'iy intellekt",
+        "noutbuk"
+       ],
+       "pairs": {
+        "1": "A",
+        "2": "B",
+        "3": "C"
+       },
+       "points": 3,
+       "passage": 1
+      }
+     ],
+     "instruction": "Nemischa so'zni tarjimasi bilan moslashtiring."
+    },
+    {
+     "title": "O'zbekcha → nemischa",
+     "source": "vizu",
+     "questions": [
+      {
+       "type": "multiple_choice",
+       "question": "„noutbuk“ — nemischa qanday?",
+       "options": [
+        "das Smartphone",
+        "der Laptop",
+        "das WLAN"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„smartfon“ — nemischa qanday?",
+       "options": [
+        "das Smartphone",
+        "die Kommunikation",
+        "die Digitalisierung"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„simsiz internet“ — nemischa qanday?",
+       "options": [
+        "die Digitalisierung",
+        "die Künstliche Intelligenz (KI)",
+        "das WLAN"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„bulutli xotira“ — nemischa qanday?",
+       "options": [
+        "die Cloud",
+        "die E-Mail",
+        "die App"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„ilova“ — nemischa qanday?",
+       "options": [
+        "das Internet",
+        "die E-Mail",
+        "die App"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„internet“ — nemischa qanday?",
+       "options": [
+        "das Internet",
+        "die E-Mail",
+        "die Cloud"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„elektron xat“ — nemischa qanday?",
+       "options": [
+        "die E-Mail",
+        "die App",
+        "die Kommunikation"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„ma'lumotlar himoyasi“ — nemischa qanday?",
+       "options": [
+        "die Digitalisierung",
+        "der Datenschutz",
+        "die Kommunikation"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„ijtimoiy tarmoqlar“ — nemischa qanday?",
+       "options": [
+        "die sozialen Medien",
+        "hochladen",
+        "herunterladen"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„kompyuter“ — nemischa qanday?",
+       "options": [
+        "die E-Mail",
+        "die Cloud",
+        "der Computer"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„yuklab olmoq“ — nemischa qanday?",
+       "options": [
+        "herunterladen",
+        "hochladen",
+        "die sozialen Medien"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„yuklab qo'ymoq“ — nemischa qanday?",
+       "options": [
+        "hochladen",
+        "die sozialen Medien",
+        "herunterladen"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„muloqot“ — nemischa qanday?",
+       "options": [
+        "die Kommunikation",
+        "der Laptop",
+        "die App"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„raqamlashtirish“ — nemischa qanday?",
+       "options": [
+        "die Kommunikation",
+        "die Digitalisierung",
+        "der Laptop"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„sun'iy intellekt“ — nemischa qanday?",
+       "options": [
+        "die Digitalisierung",
+        "die Künstliche Intelligenz (KI)",
+        "das Smartphone"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      }
+     ],
+     "instruction": "O'zbekcha tarjimaga mos nemischa so'z yoki iborani tanlang."
+    },
+    {
+     "title": "Der, die oder das?",
+     "source": "vizu",
+     "questions": [
+      {
+       "type": "gap_fill",
+       "question": "Wählen Sie das richtige Wort.",
+       "text": "[[1]] Laptop (noutbuk)",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "der"
+         ],
+         "options": [
+          "der",
+          "die",
+          "das"
+         ]
+        }
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Wählen Sie das richtige Wort.",
+       "text": "[[1]] Smartphone (smartfon)",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "das"
+         ],
+         "options": [
+          "der",
+          "die",
+          "das"
+         ]
+        }
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Wählen Sie das richtige Wort.",
+       "text": "[[1]] WLAN (simsiz internet)",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "das"
+         ],
+         "options": [
+          "der",
+          "die",
+          "das"
+         ]
+        }
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Wählen Sie das richtige Wort.",
+       "text": "[[1]] Cloud (bulutli xotira)",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "die"
+         ],
+         "options": [
+          "der",
+          "die",
+          "das"
+         ]
+        }
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Wählen Sie das richtige Wort.",
+       "text": "[[1]] App (ilova)",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "die"
+         ],
+         "options": [
+          "der",
+          "die",
+          "das"
+         ]
+        }
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Wählen Sie das richtige Wort.",
+       "text": "[[1]] Internet (internet)",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "das"
+         ],
+         "options": [
+          "der",
+          "die",
+          "das"
+         ]
+        }
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Wählen Sie das richtige Wort.",
+       "text": "[[1]] E-Mail (elektron xat)",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "die"
+         ],
+         "options": [
+          "der",
+          "die",
+          "das"
+         ]
+        }
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Wählen Sie das richtige Wort.",
+       "text": "[[1]] Datenschutz (ma'lumotlar himoyasi)",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "der"
+         ],
+         "options": [
+          "der",
+          "die",
+          "das"
+         ]
+        }
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Wählen Sie das richtige Wort.",
+       "text": "[[1]] Computer (kompyuter)",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "der"
+         ],
+         "options": [
+          "der",
+          "die",
+          "das"
+         ]
+        }
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Wählen Sie das richtige Wort.",
+       "text": "[[1]] Kommunikation (muloqot)",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "die"
+         ],
+         "options": [
+          "der",
+          "die",
+          "das"
+         ]
+        }
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Wählen Sie das richtige Wort.",
+       "text": "[[1]] Digitalisierung (raqamlashtirish)",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "die"
+         ],
+         "options": [
+          "der",
+          "die",
+          "das"
+         ]
+        }
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Wählen Sie das richtige Wort.",
+       "text": "[[1]] Künstliche Intelligenz (KI) (sun'iy intellekt)",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "die"
+         ],
+         "options": [
+          "der",
+          "die",
+          "das"
+         ]
+        }
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      }
+     ],
+     "instruction": "Har bir so'zning artiklini tanlang."
+    }
+   ],
+   "auto_practice": false
+  },
+  {
+   "content_id": "vizu-b1-l12-schreiben-06",
+   "level": "B1",
+   "module": 1,
+   "lesson": 12,
+   "skill": "schreiben",
+   "title": "Wortschatz-Aufgabe: 5 Wörter — eigene Sätze",
+   "source": "book",
+   "metadata": {
+    "book_page": 225
+   },
+   "task_type": "other",
+   "prompt": "Wählen Sie 5 Wörter aus der Liste und schreiben Sie je einen eigenen Satz zum Thema „Technik und Digitalisierung“. Redemittel: Ich nutze …, um … zu … · Das finde ich (nicht) wichtig, weil … · In Zukunft möchte ich …\n\n1. der Laptop\n2. das Smartphone\n3. das WLAN\n4. die Cloud\n5. die App\n6. das Internet\n7. die E-Mail\n8. der Datenschutz\n9. die sozialen Medien\n10. der Computer\n11. herunterladen\n12. hochladen\n13. die Kommunikation\n14. die Digitalisierung\n15. die Künstliche Intelligenz (KI)",
+   "min_words": 30,
+   "max_words": 200,
+   "time_limit": 15,
+   "competency": "WORTSCHATZ"
+  },
+  {
+   "content_id": "vizu-b1-l12-uebungen-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 12,
+   "skill": "uebungen",
+   "title": "Übungen: B1 12. Unterricht",
+   "source": "vizu",
+   "exercises": [
+    {
+     "title": "Sätze mit zweiteiligen Konnektoren bauen",
+     "source": "vizu",
+     "questions": [
+      {
+       "type": "word_order",
+       "question": "Bilden Sie den Satz.",
+       "accepted": [
+        "Ich nutze weder ein Tablet noch eine Smartwatch"
+       ],
+       "points": 1
+      },
+      {
+       "type": "word_order",
+       "question": "Bilden Sie den Satz.",
+       "accepted": [
+        "Ich arbeite teils im Homeoffice, teils im Büro"
+       ],
+       "points": 1
+      },
+      {
+       "type": "word_order",
+       "question": "Bilden Sie den Satz.",
+       "accepted": [
+        "Je mehr ich lerne, umso sicherer fühle ich mich"
+       ],
+       "points": 1
+      },
+      {
+       "type": "word_order",
+       "question": "Bilden Sie den Satz.",
+       "accepted": [
+        "Das Smartphone ist zwar praktisch, aber auch ablenkend"
+       ],
+       "points": 1
+      },
+      {
+       "type": "word_order",
+       "question": "Bilden Sie den Satz.",
+       "accepted": [
+        "Ich nutze entweder Windows oder macOS"
+       ],
+       "points": 1
+      }
+     ],
+     "instruction": "Bringen Sie die Wörter in die richtige Reihenfolge (Beispiele aus dem Buch, S. 205)."
+    }
+   ]
+  },
+  {
+   "content_id": "vizu-b1-l12-yakuniy-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 12,
+   "skill": "yakuniy",
+   "title": "Abschlusstest: B1 12. Unterricht",
+   "source": "vizu",
+   "instruction": "Abschlusstest zu zweiteiligen Konnektoren, Lesen und Wortschatz.",
+   "questions": [
+    {
+     "type": "multiple_choice",
+     "question": "„weder … noch“ bedeutet …",
+     "options": [
+      "eine Alternative",
+      "beides",
+      "keines von beiden"
+     ],
+     "correct_answer": "C",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "„entweder … oder“ bedeutet …",
+     "options": [
+      "keines von beiden",
+      "beides",
+      "eine Alternative"
+     ],
+     "correct_answer": "C",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Ich nutze sowohl das Smartphone ___ den Laptop.",
+     "options": [
+      "noch",
+      "oder",
+      "als auch"
+     ],
+     "correct_answer": "C",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Je schneller das Internet ist, ___ besser kann man arbeiten.",
+     "options": [
+      "sondern",
+      "desto",
+      "aber"
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Ich informiere mich nicht nur online, ___ in Büchern.",
+     "options": [
+      "als auch",
+      "sondern auch",
+      "noch"
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "word_order",
+     "question": "Bilden Sie den Satz.",
+     "accepted": [
+      "Einerseits erleichtert Technik unser Leben, andererseits birgt sie auch Risiken"
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Wo hat Juan gewohnt?",
+     "options": [
+      "im Hotel",
+      "bei einer Gastfamilie",
+      "im Wohnheim"
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1,
+     "explanation": "Lesen Teil 1."
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Wie lange darf man Bücher in der Stadtbibliothek ausleihen?",
+     "options": [
+      "7 Tage",
+      "28 Tage",
+      "14 Tage"
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1,
+     "explanation": "Lesen Teil 5."
+    },
+    {
+     "type": "multiple_choice",
+     "question": "„der Datenschutz“ bedeutet auf Usbekisch …",
+     "options": [
+      "simsiz internet",
+      "ma'lumotlar himoyasi",
+      "bulutli xotira"
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "„hochladen“ bedeutet …",
+     "options": [
+      "yuklab qo'ymoq",
+      "o'chirmoq",
+      "yuklab olmoq"
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 1
+    }
+   ]
+  },
+  {
+   "content_id": "vizu-b1-l12-kompetenz-02",
+   "level": "B1",
+   "module": 1,
+   "lesson": 12,
+   "skill": "kompetenz",
+   "title": "Zusammenfassung: B1 12. Unterricht",
+   "source": "vizu",
+   "competency": "ZUSAMMENFASSUNG",
+   "html": "<h3>B1 12. Unterricht — qisqacha</h3><ul><li><strong>sowohl … als auch / nicht nur … sondern auch</strong> = beides.</li><li><strong>weder … noch</strong> = keines von beiden · <strong>entweder … oder</strong> = Alternative.</li><li><strong>zwar … aber</strong> und <strong>einerseits … andererseits</strong> = zwei Seiten, Gegensatz.</li><li><strong>je + Komparativ, desto / umso + Komparativ</strong>: Je schneller das Internet ist, desto besser kann man arbeiten.</li><li><strong>Technik:</strong> der Laptop, das WLAN, die Cloud, der Datenschutz, herunterladen, hochladen.</li></ul><p>Natijalaringiz pastda — tugallanmagan bo'limlarni yakunlang, so'ng keyingi darsga o'ting.</p>"
+  }
+ ]
+}

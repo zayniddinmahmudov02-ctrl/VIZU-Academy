@@ -62,6 +62,173 @@
      "title": "Kausale Angaben: deswegen / aufgrund + Genitiv",
      "html": "<h3>Grammatik: Kausale Angaben — deswegen / aufgrund + Genitiv</h3><table><thead><tr><th>DESWEGEN</th><th>AUFGRUND + GENITIV</th></tr></thead><tbody><tr><td>Deswegen leitet einen Hauptsatz ein. Die Folge (Ergebnis) kommt daraus.</td><td>Aufgrund + Genitiv leitet einen Nebensatz ein. Der Grund steht im Vordergrund.</td></tr><tr><td><strong>Struktur:</strong> Deswegen + Hauptsatz</td><td><strong>Struktur:</strong> Aufgrund + Genitiv + Nebensatz</td></tr><tr><td>01 Es hat geregnet, deswegen bleibt das Spiel aus.<br>02 Ich habe viel zu tun, deswegen kann ich heute nicht mitkommen.<br>03 Die Straßen sind voll, deswegen komme ich später nach Hause.</td><td>01 Aufgrund des schlechten Wetters bleiben wir zu Hause.<br>02 Aufgrund der hohen Preise kaufen viele Menschen weniger ein.<br>03 Aufgrund meines vollen Terminkalenders habe ich wenig Zeit für Hobbys.</td></tr></tbody></table>"
     }
+   ],
+   "exercises": [
+    {
+     "title": "weil, denn oder deshalb?",
+     "source": "vizu",
+     "questions": [
+      {
+       "type": "multiple_choice",
+       "question": "1. Ich lerne Deutsch, ___ ich in Deutschland studieren möchte.",
+       "options": [
+        "denn",
+        "weil",
+        "deshalb"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "2. Er bleibt zu Hause, ___ er ist krank.",
+       "options": [
+        "denn",
+        "weil",
+        "deshalb"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "3. Sie hat wenig Zeit, ___ treibt sie nur am Wochenende Sport.",
+       "options": [
+        "weil",
+        "deshalb",
+        "denn"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "4. ___ es regnet, fahren wir mit dem Bus.",
+       "options": [
+        "Da",
+        "Denn",
+        "Deshalb"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "5. Wir kochen selbst, ___ das ist billiger.",
+       "options": [
+        "deswegen",
+        "denn",
+        "da"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "6. Mein Handy ist kaputt, ___ kann ich dich nicht anrufen.",
+       "options": [
+        "denn",
+        "deswegen",
+        "weil"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "7. ___ des schlechten Wetters fällt das Konzert aus.",
+       "options": [
+        "Weil",
+        "Aufgrund",
+        "Deshalb"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "8. Ich bin müde, ___ ich schlecht geschlafen habe.",
+       "options": [
+        "denn",
+        "deshalb",
+        "weil"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      }
+     ],
+     "instruction": "Wählen Sie das richtige Wort. Achten Sie auf die Position des Verbs."
+    },
+    {
+     "title": "Kausale Sätze bauen",
+     "source": "vizu",
+     "questions": [
+      {
+       "type": "word_order",
+       "question": "Bilden Sie den Satz.",
+       "accepted": [
+        "Ich spare Geld, weil ich eine Reise machen möchte"
+       ],
+       "points": 1,
+       "tokens": [
+        "Ich",
+        "spare",
+        "Geld,",
+        "weil",
+        "ich",
+        "eine Reise",
+        "machen",
+        "möchte"
+       ]
+      },
+      {
+       "type": "word_order",
+       "question": "Bilden Sie den Satz.",
+       "accepted": [
+        "Er ist glücklich, denn er hat die Prüfung bestanden",
+        "Er ist glücklich, denn die Prüfung hat er bestanden"
+       ],
+       "points": 1,
+       "tokens": [
+        "Er",
+        "ist",
+        "glücklich,",
+        "denn",
+        "er",
+        "hat",
+        "die Prüfung",
+        "bestanden"
+       ]
+      },
+      {
+       "type": "word_order",
+       "question": "Bilden Sie den Satz.",
+       "accepted": [
+        "Sie ist krank, deshalb bleibt sie heute zu Hause"
+       ],
+       "points": 1,
+       "tokens": [
+        "Sie",
+        "ist",
+        "krank,",
+        "deshalb",
+        "bleibt",
+        "sie",
+        "heute",
+        "zu Hause"
+       ]
+      }
+     ],
+     "instruction": "Bringen Sie die Satzteile in die richtige Reihenfolge."
+    }
    ]
   },
   {
@@ -80,7 +247,8 @@
    "prompt": "Vervollständige die Sätze sinnvoll (denn / deshalb).\n\n1. Ich lerne jeden Tag Deutsch, denn …\n2. Es regnet heute stark, deshalb …\n3. Meine Freundin ist krank, denn …\n4. Ich habe morgen eine wichtige Prüfung, deshalb …\n5. Wir fahren mit dem Bus, denn …\n6. Mein Handy funktioniert nicht mehr, deshalb …\n7. Ich gehe heute früh schlafen, denn …\n8. Die Straßen sind sehr voll, deshalb …\n9. Sara macht regelmäßig Sport, denn …\n10. Ich habe viel gearbeitet, deshalb …",
    "min_words": 40,
    "max_words": 250,
-   "time_limit": 15
+   "time_limit": 15,
+   "competency": "GRAMMATIK"
   },
   {
    "content_id": "vizu-b1-l01-schreiben-04",
@@ -98,7 +266,8 @@
    "prompt": "Vervollständige die Sätze sinnvoll (weil / da).\n\n1. Ich bin heute glücklich, weil …\n2. Da das Wetter schön ist, …\n3. Wir können heute nicht schwimmen gehen, weil …\n4. Da ich morgen früh aufstehen muss, …\n5. Viele Menschen lernen Englisch, weil …\n6. Ich bleibe heute zu Hause, weil …\n7. Da meine Eltern Besuch bekommen, …\n8. Er kauft ein neues Fahrrad, weil …\n9. Da ich keine Zeit habe, …\n10. Wir trinken heute viel Wasser, weil …",
    "min_words": 40,
    "max_words": 250,
-   "time_limit": 15
+   "time_limit": 15,
+   "competency": "GRAMMATIK"
   },
   {
    "content_id": "vizu-b1-l01-schreiben-05",
@@ -116,7 +285,8 @@
    "prompt": "Vervollständige die Sätze sinnvoll (deswegen / aufgrund + Genitiv).\n\n1. Ich habe starke Kopfschmerzen, deswegen …\n2. Aufgrund des schlechten Wetters …\n3. Mein Zug hatte Verspätung, deswegen …\n4. Aufgrund der hohen Preise …\n5. Ich habe gestern wenig geschlafen, deswegen …\n6. Aufgrund eines technischen Problems …\n7. Die Prüfung war sehr schwer, deswegen …\n8. Aufgrund des starken Verkehrs …\n9. Mein Laptop ist kaputt, deswegen …\n10. Aufgrund meiner wichtigen Termine …",
    "min_words": 40,
    "max_words": 250,
-   "time_limit": 15
+   "time_limit": 15,
+   "competency": "GRAMMATIK"
   },
   {
    "content_id": "vizu-b1-l01-schreiben-06",
@@ -134,7 +304,8 @@
    "prompt": "Vervollständige die Sätze sinnvoll (kausale Konnektoren gemischt).\n\n1. Ich lerne intensiv Deutsch, weil …\n2. Es regnet heute stark, deshalb …\n3. Aufgrund des vielen Schnees …\n4. Da meine Freundin Geburtstag hat, …\n5. Wir bleiben heute zu Hause, denn …\n6. Ich habe morgen frei, deswegen …\n7. Aufgrund der Prüfung nächste Woche …\n8. Ich trinke viel Wasser, weil …\n9. Die Bahn hatte Verspätung, deshalb …\n10. Da ich am Wochenende Zeit habe, …",
    "min_words": 40,
    "max_words": 250,
-   "time_limit": 15
+   "time_limit": 15,
+   "competency": "GRAMMATIK"
   },
   {
    "content_id": "vizu-b1-l01-lesen-01",
@@ -936,32 +1107,8 @@
        "question": "„etwas nutzen oder verwenden“ — welcher Ausdruck passt?",
        "options": [
         "sich interessieren für + Akk.",
-        "in Anspruch nehmen",
-        "die Möglichkeit haben"
-       ],
-       "correct_answer": "B",
-       "points": 1,
-       "passage": 1
-      },
-      {
-       "type": "multiple_choice",
-       "question": "„bereit sein, genutzt zu werden“ — welcher Ausdruck passt?",
-       "options": [
-        "zur Verfügung stehen",
-        "einen Wunsch haben",
-        "Angst haben vor + Dat."
-       ],
-       "correct_answer": "A",
-       "points": 1,
-       "passage": 1
-      },
-      {
-       "type": "multiple_choice",
-       "question": "„jemanden oder etwas berücksichtigen“ — welcher Ausdruck passt?",
-       "options": [
-        "sich kümmern um + Akk.",
-        "sich vorbereiten auf + Akk.",
-        "Rücksicht nehmen auf + Akk."
+        "die Möglichkeit haben",
+        "in Anspruch nehmen"
        ],
        "correct_answer": "C",
        "points": 1,
@@ -969,13 +1116,37 @@
       },
       {
        "type": "multiple_choice",
-       "question": "„Interesse an etwas haben“ — welcher Ausdruck passt?",
+       "question": "„bereit sein, genutzt zu werden“ — welcher Ausdruck passt?",
        "options": [
-        "sich interessieren für + Akk.",
-        "sich vorbereiten auf + Akk.",
+        "einen Wunsch haben",
+        "zur Verfügung stehen",
         "Angst haben vor + Dat."
        ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„jemanden oder etwas berücksichtigen“ — welcher Ausdruck passt?",
+       "options": [
+        "Rücksicht nehmen auf + Akk.",
+        "sich kümmern um + Akk.",
+        "sich vorbereiten auf + Akk."
+       ],
        "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„Interesse an etwas haben“ — welcher Ausdruck passt?",
+       "options": [
+        "sich vorbereiten auf + Akk.",
+        "Angst haben vor + Dat.",
+        "sich interessieren für + Akk."
+       ],
+       "correct_answer": "C",
        "points": 1,
        "passage": 1
       },
@@ -984,10 +1155,10 @@
        "question": "„sich um jemanden oder etwas sorgen“ — welcher Ausdruck passt?",
        "options": [
         "sich vorbereiten auf + Akk.",
-        "sich kümmern um + Akk.",
-        "zur Verfügung stehen"
+        "zur Verfügung stehen",
+        "sich kümmern um + Akk."
        ],
-       "correct_answer": "B",
+       "correct_answer": "C",
        "points": 1,
        "passage": 1
       },
@@ -995,11 +1166,11 @@
        "type": "multiple_choice",
        "question": "„Furcht oder Besorgnis haben“ — welcher Ausdruck passt?",
        "options": [
-        "verantwortlich sein für + Akk.",
         "Angst haben vor + Dat.",
-        "sich kümmern um + Akk."
+        "sich kümmern um + Akk.",
+        "verantwortlich sein für + Akk."
        ],
-       "correct_answer": "B",
+       "correct_answer": "A",
        "points": 1,
        "passage": 1
       },
@@ -1019,6 +1190,184 @@
        "type": "multiple_choice",
        "question": "„die Verantwortung für etwas haben“ — welcher Ausdruck passt?",
        "options": [
+        "verantwortlich sein für + Akk.",
+        "Angst haben vor + Dat.",
+        "sich vorbereiten auf + Akk."
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      }
+     ],
+     "instruction": "Welcher Ausdruck passt zur Erklärung? (Erklärungen aus dem Buch)"
+    },
+    {
+     "title": "Nemischa → o'zbekcha (1)",
+     "source": "vizu",
+     "questions": [
+      {
+       "type": "matching",
+       "question": "Was passt zusammen? (Wichtige Redewendungen für Modul 1 1)",
+       "items": [
+        "einen Wunsch haben",
+        "in Anspruch nehmen",
+        "zur Verfügung stehen",
+        "Rücksicht nehmen auf + Akk.",
+        "sich interessieren für + Akk.",
+        "sich kümmern um + Akk."
+       ],
+       "targets": [
+        "biror istagi bo'lmoq",
+        "foydalanmoq (xizmat, huquqdan)",
+        "ixtiyorida bo'lmoq",
+        "e'tiborga olmoq, hisoblashmoq",
+        "...ga qiziqmoq",
+        "...ga g'amxo'rlik qilmoq",
+        "...dan qo'rqmoq"
+       ],
+       "pairs": {
+        "1": "A",
+        "2": "B",
+        "3": "C",
+        "4": "D",
+        "5": "E",
+        "6": "F"
+       },
+       "points": 6,
+       "passage": 1
+      },
+      {
+       "type": "matching",
+       "question": "Was passt zusammen? (Wichtige Redewendungen für Modul 1 2)",
+       "items": [
+        "Angst haben vor + Dat.",
+        "sich vorbereiten auf + Akk.",
+        "verantwortlich sein für + Akk.",
+        "die Möglichkeit haben"
+       ],
+       "targets": [
+        "...dan qo'rqmoq",
+        "...ga tayyorlanmoq",
+        "...uchun mas'ul bo'lmoq",
+        "imkoniyatga ega bo'lmoq",
+        "biror istagi bo'lmoq"
+       ],
+       "pairs": {
+        "1": "A",
+        "2": "B",
+        "3": "C",
+        "4": "D"
+       },
+       "points": 4,
+       "passage": 1
+      }
+     ],
+     "instruction": "Har bir nemischa so'z yoki iboraga mos o'zbekcha tarjimani tanlang."
+    },
+    {
+     "title": "O'zbekcha → nemischa",
+     "source": "vizu",
+     "questions": [
+      {
+       "type": "multiple_choice",
+       "question": "„biror istagi bo'lmoq“ — nemischa qanday?",
+       "options": [
+        "die Möglichkeit haben",
+        "einen Wunsch haben",
+        "Rücksicht nehmen auf + Akk."
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„foydalanmoq (xizmat, huquqdan)“ — nemischa qanday?",
+       "options": [
+        "sich interessieren für + Akk.",
+        "in Anspruch nehmen",
+        "die Möglichkeit haben"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„ixtiyorida bo'lmoq“ — nemischa qanday?",
+       "options": [
+        "zur Verfügung stehen",
+        "einen Wunsch haben",
+        "Angst haben vor + Dat."
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„e'tiborga olmoq, hisoblashmoq“ — nemischa qanday?",
+       "options": [
+        "sich kümmern um + Akk.",
+        "sich vorbereiten auf + Akk.",
+        "Rücksicht nehmen auf + Akk."
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„...ga qiziqmoq“ — nemischa qanday?",
+       "options": [
+        "sich interessieren für + Akk.",
+        "sich vorbereiten auf + Akk.",
+        "Angst haben vor + Dat."
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„...ga g'amxo'rlik qilmoq“ — nemischa qanday?",
+       "options": [
+        "sich vorbereiten auf + Akk.",
+        "sich kümmern um + Akk.",
+        "zur Verfügung stehen"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„...dan qo'rqmoq“ — nemischa qanday?",
+       "options": [
+        "verantwortlich sein für + Akk.",
+        "Angst haben vor + Dat.",
+        "sich kümmern um + Akk."
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„...ga tayyorlanmoq“ — nemischa qanday?",
+       "options": [
+        "sich kümmern um + Akk.",
+        "die Möglichkeit haben",
+        "sich vorbereiten auf + Akk."
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„...uchun mas'ul bo'lmoq“ — nemischa qanday?",
+       "options": [
         "Angst haben vor + Dat.",
         "sich vorbereiten auf + Akk.",
         "verantwortlich sein für + Akk."
@@ -1026,9 +1375,21 @@
        "correct_answer": "C",
        "points": 1,
        "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„imkoniyatga ega bo'lmoq“ — nemischa qanday?",
+       "options": [
+        "einen Wunsch haben",
+        "die Möglichkeit haben",
+        "verantwortlich sein für + Akk."
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
       }
      ],
-     "instruction": "Welcher Ausdruck passt zur Erklärung? (Erklärungen aus dem Buch)"
+     "instruction": "O'zbekcha tarjimaga mos nemischa so'z yoki iborani tanlang."
     }
    ],
    "auto_practice": false
@@ -1054,7 +1415,7 @@
         "deshalb",
         "denn"
        ],
-       "correct_answer": 1,
+       "correct_answer": "A",
        "points": 1,
        "passage": 1,
        "explanation": "Verb am Ende (möchte) → weil."
@@ -1064,10 +1425,10 @@
        "question": "Es hat stark geregnet, ___ ist das Spiel ausgefallen.",
        "options": [
         "weil",
-        "deshalb",
-        "denn"
+        "denn",
+        "deshalb"
        ],
-       "correct_answer": 2,
+       "correct_answer": "C",
        "points": 1,
        "passage": 1,
        "explanation": "Verb direkt danach (ist) → deshalb."
@@ -1076,11 +1437,11 @@
        "type": "multiple_choice",
        "question": "Wir nehmen den Zug, ___ es gibt heute Streik.",
        "options": [
-        "weil",
         "deshalb",
+        "weil",
         "denn"
        ],
-       "correct_answer": 3,
+       "correct_answer": "C",
        "points": 1,
        "passage": 1,
        "explanation": "Verb auf Position 2 nach dem Subjekt (es gibt) → denn."
@@ -1089,11 +1450,11 @@
        "type": "multiple_choice",
        "question": "___ es regnet, bleiben wir heute zu Hause.",
        "options": [
+        "Denn",
         "Da",
-        "Deshalb",
-        "Denn"
+        "Deshalb"
        ],
-       "correct_answer": 1,
+       "correct_answer": "B",
        "points": 1,
        "passage": 1,
        "explanation": "Da + Nebensatz, Hauptsatz."
@@ -1102,11 +1463,11 @@
        "type": "multiple_choice",
        "question": "___ des schlechten Wetters bleiben wir zu Hause.",
        "options": [
+        "Deswegen",
         "Aufgrund",
-        "Weil",
-        "Deswegen"
+        "Weil"
        ],
-       "correct_answer": 1,
+       "correct_answer": "B",
        "points": 1,
        "passage": 1,
        "explanation": "aufgrund + Genitiv (des Wetters)."
@@ -1115,11 +1476,11 @@
        "type": "multiple_choice",
        "question": "Die Straßen sind voll, ___ komme ich später nach Hause.",
        "options": [
+        "aufgrund",
         "deswegen",
-        "weil",
-        "aufgrund"
+        "weil"
        ],
-       "correct_answer": 1,
+       "correct_answer": "B",
        "points": 1,
        "passage": 1,
        "explanation": "deswegen + Verb (komme)."
@@ -1129,10 +1490,10 @@
        "question": "Ich lerne Deutsch, ___ ich später in Deutschland studieren möchte.",
        "options": [
         "weil",
-        "deshalb",
-        "denn"
+        "denn",
+        "deshalb"
        ],
-       "correct_answer": 1,
+       "correct_answer": "A",
        "points": 1,
        "passage": 1
       },
@@ -1140,11 +1501,11 @@
        "type": "multiple_choice",
        "question": "Ich gehe heute früher schlafen, ___ ich bin sehr müde.",
        "options": [
-        "weil",
+        "denn",
         "deshalb",
-        "denn"
+        "weil"
        ],
-       "correct_answer": 3,
+       "correct_answer": "A",
        "points": 1,
        "passage": 1
       },
@@ -1152,11 +1513,11 @@
        "type": "multiple_choice",
        "question": "Aufgrund ___ hohen Preise kaufen viele Menschen weniger ein.",
        "options": [
+        "den",
         "der",
-        "die",
-        "den"
+        "die"
        ],
-       "correct_answer": 1,
+       "correct_answer": "B",
        "points": 1,
        "passage": 1,
        "explanation": "aufgrund + Genitiv Plural: der Preise."
@@ -1165,11 +1526,11 @@
        "type": "multiple_choice",
        "question": "Aufgrund ___ vollen Terminkalenders habe ich wenig Zeit für Hobbys.",
        "options": [
-        "meines",
         "meinem",
+        "meines",
         "meinen"
        ],
-       "correct_answer": 1,
+       "correct_answer": "B",
        "points": 1,
        "passage": 1,
        "explanation": "Genitiv maskulin: meines Terminkalenders."
@@ -1193,11 +1554,11 @@
      "type": "multiple_choice",
      "question": "Ich bin mit dem Fahrrad zur Arbeit gefahren, ___ das Wetter schön war.",
      "options": [
-      "weil",
       "deshalb",
+      "weil",
       "denn"
      ],
-     "correct_answer": 1,
+     "correct_answer": "B",
      "points": 1,
      "passage": 1
     },
@@ -1205,11 +1566,11 @@
      "type": "multiple_choice",
      "question": "___ ich viel zu tun habe, kann ich heute nicht mitkommen.",
      "options": [
+      "Denn",
       "Da",
-      "Deshalb",
-      "Denn"
+      "Deshalb"
      ],
-     "correct_answer": 1,
+     "correct_answer": "B",
      "points": 1,
      "passage": 1
     },
@@ -1217,11 +1578,11 @@
      "type": "multiple_choice",
      "question": "Er lernt jeden Tag Deutsch, ___ er möchte in Deutschland studieren.",
      "options": [
-      "weil",
       "deshalb",
-      "denn"
+      "denn",
+      "weil"
      ],
-     "correct_answer": 3,
+     "correct_answer": "B",
      "points": 1,
      "passage": 1
     },
@@ -1229,11 +1590,11 @@
      "type": "multiple_choice",
      "question": "Ich habe viel gearbeitet, ___ habe ich gute Noten.",
      "options": [
-      "weil",
       "deshalb",
+      "weil",
       "denn"
      ],
-     "correct_answer": 2,
+     "correct_answer": "A",
      "points": 1,
      "passage": 1
     },
@@ -1242,10 +1603,10 @@
      "question": "Ich habe Angst ___ Prüfungen.",
      "options": [
       "vor",
-      "für",
-      "auf"
+      "auf",
+      "für"
      ],
-     "correct_answer": 1,
+     "correct_answer": "A",
      "points": 1,
      "passage": 1,
      "explanation": "Angst haben vor + Dativ."
@@ -1254,11 +1615,11 @@
      "type": "multiple_choice",
      "question": "Ich interessiere mich sehr ___ andere Kulturen.",
      "options": [
-      "für",
+      "auf",
       "um",
-      "auf"
+      "für"
      ],
-     "correct_answer": 1,
+     "correct_answer": "C",
      "points": 1,
      "passage": 1,
      "explanation": "sich interessieren für + Akkusativ."
@@ -1271,7 +1632,7 @@
       "für",
       "vor"
      ],
-     "correct_answer": 1,
+     "correct_answer": "A",
      "points": 1,
      "passage": 1,
      "explanation": "sich kümmern um + Akkusativ."
@@ -1281,10 +1642,10 @@
      "question": "Ich bereite mich ___ die Prüfung gut vor.",
      "options": [
       "auf",
-      "für",
-      "um"
+      "um",
+      "für"
      ],
-     "correct_answer": 1,
+     "correct_answer": "A",
      "points": 1,
      "passage": 1,
      "explanation": "sich vorbereiten auf + Akkusativ."
@@ -1297,7 +1658,7 @@
       "für",
       "vor"
      ],
-     "correct_answer": 1,
+     "correct_answer": "A",
      "points": 1,
      "passage": 1,
      "explanation": "Rücksicht nehmen auf + Akkusativ."
@@ -1306,11 +1667,11 @@
      "type": "multiple_choice",
      "question": "Wie viel Prozent der Deutschen sind laut Umfrage mit ihrem Alltag zufrieden?",
      "options": [
-      "76 Prozent",
       "56 Prozent",
+      "76 Prozent",
       "96 Prozent"
      ],
-     "correct_answer": "A",
+     "correct_answer": "B",
      "points": 1,
      "passage": 1,
      "explanation": "Lesen Aufgabe 1: „… dass 76 Prozent der Deutschen mit ihrem Alltag zufrieden sind.“"

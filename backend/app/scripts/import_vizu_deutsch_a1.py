@@ -26,10 +26,18 @@ Options for rebuilding a lesson from the book (explicit, per module):
   --lesson-meta                 set the lesson title / description from the book
   --images                      attach the book's page images as (draft) image
                                 resources of the matching competencies
+  --publish-lessons             show the imported lessons: publish the lesson and
+                                all its competencies, so published content is
+                                visible (a competency without content stays empty)
   --remove-grammar-images --archive-dir DIR
                                 only archive + remove the outdated Grammatik
                                 images (image resources, retired book pages,
                                 images in the Grammatik text); nothing else
+  --skip-kompetenz              for a draft import: leave out the competency
+                                texts (Einführung / Zusammenfassung). They have
+                                no draft state — on a published competency they
+                                are visible at once. A later run without this
+                                option adds them.
 
 Without --replace an existing lesson keeps its old content (new items are
 skipped by content_id) — to rebuild lessons from the book always use --replace.
@@ -368,6 +376,20 @@ def attach_audio(db, lesson: Lesson, mod, audio_dir: Path, publish: bool, dry_ru
     return report
 
 
+def publish_structure(db, lesson: Lesson) -> list[str]:
+    """--publish-lessons: students only see published competencies, so publishing the content alone would show nothing."""
+    from app.services.lms import structure
+
+    lesson.is_published = True
+    shown = []
+    for competency in structure.ensure_competencies(db, lesson):
+        if not competency.is_published:
+            competency.is_published = True
+            shown.append(competency.kind)
+    db.commit()
+    return shown
+
+
 def publish_images(db, lesson: Lesson, mod) -> int:
     titles = [t for _, _, t in getattr(mod, "IMAGES", [])]
     rows = list(db.scalars(select(LearningResource).where(LearningResource.lesson_id == lesson.id, LearningResource.title.in_(titles))))
@@ -390,14 +412,21 @@ def main() -> int:
     parser.add_argument("--archive-dir", help="where --replace writes the removed content (JSON lines)")
     parser.add_argument("--lesson-meta", action="store_true", help="set the lesson title / description from the book")
     parser.add_argument("--images", action="store_true", help="attach the book's page images as image resources")
+    parser.add_argument("--publish-lessons", action="store_true", help="publish the imported lessons and their competencies (needs --modules and --publish)")
     parser.add_argument("--audio-dir", help="upload the module's AUDIO files from this folder to their Hören tasks (after the import)")
     parser.add_argument("--remove-grammar-images", action="store_true",
                         help="only archive + remove the outdated Grammatik images (needs --archive-dir; content untouched, nothing imported)")
+    parser.add_argument("--skip-kompetenz", action="store_true",
+                        help="draft import: leave out the competency texts, which would be visible at once (not with --publish)")
     args = parser.parse_args()
+    if args.skip_kompetenz and args.publish:
+        parser.error("--skip-kompetenz is for drafts, not with --publish")
     if (args.replace or args.remove_grammar_images) and not args.archive_dir:
         parser.error("--replace / --remove-grammar-images need --archive-dir")
-    if (args.replace or args.lesson_meta or args.images or args.audio_dir) and not args.modules:
-        parser.error("--replace / --lesson-meta / --images / --audio-dir need explicit --modules")
+    if (args.replace or args.lesson_meta or args.images or args.audio_dir or args.publish_lessons) and not args.modules:
+        parser.error("--replace / --lesson-meta / --images / --audio-dir / --publish-lessons need explicit --modules")
+    if args.publish_lessons and not args.publish:
+        parser.error("--publish-lessons needs --publish")
 
     set_level(args.level)
     modules = args.modules or sorted(int(p.stem.split("_")[1]) for p in DATA_DIR.glob(f"{FILE_PREFIX}_*.json"))
@@ -407,6 +436,8 @@ def main() -> int:
     try:
         for n in modules:
             document = load(n)
+            if args.skip_kompetenz:
+                document = {**document, "items": [i for i in document["items"] if i.get("skill") != "kompetenz"]}
             mod = book_module(n)
             if args.remove_grammar_images:
                 lesson = lesson_of(db, n)
@@ -423,7 +454,7 @@ def main() -> int:
                     result = execute_replace(db, plan, Path(args.archive_dir) / f"modul_{n:02d}", stamp)
                     print(f"  -> {result}")
                 continue
-            needs_lesson = args.replace or args.lesson_meta or args.images or args.audio_dir
+            needs_lesson = args.replace or args.lesson_meta or args.images or args.audio_dir or args.publish_lessons
             lesson = lesson_of(db, n) if needs_lesson else None
             if needs_lesson and lesson is None:
                 print(f"\nModul {n}: lesson {LEVEL} -> module {MODULE} -> lesson {n} does not exist — skipped")
@@ -464,6 +495,8 @@ def main() -> int:
             if args.audio_dir:
                 for line in attach_audio(db, lesson, mod, Path(args.audio_dir), args.publish, args.dry_run):
                     print(f"  -> audio {line}")
+            if args.publish_lessons:
+                print(f"  -> lesson published; competencies shown: {', '.join(publish_structure(db, lesson)) or 'already'}")
     finally:
         db.close()
     return 1 if failed else 0

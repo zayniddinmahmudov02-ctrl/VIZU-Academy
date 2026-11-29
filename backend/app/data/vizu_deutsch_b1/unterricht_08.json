@@ -58,7 +58,147 @@
    "rules": [
     {
      "title": "Konditionalsätze: wenn und falls",
-     "html": "<h3>Konditionalsätze: wenn und falls</h3><h4>Regel</h4><p>Konditionalsätze drücken eine <strong>Bedingung</strong> oder <strong>Voraussetzung</strong> aus. Es gibt zwei mögliche Einleiter:</p><ul><li><strong>wenn</strong> (wahrscheinlicher)</li><li><strong>falls</strong> (formeller)</li></ul><h4>Struktur</h4><p><strong>Wenn</strong> + Nebensatz (Bedingung), Hauptsatz (Ergebnis) — z. B. Wenn es regnet, bleibe ich zu Hause.</p><p><strong>Falls</strong> + Nebensatz (Bedingung), Hauptsatz (Ergebnis) — z. B. Falls du Zeit hast, ruf mich bitte an.</p><h4>Beispiele</h4><ul><li><strong>Wenn</strong> es regnet, nehme ich den Regenschirm.</li><li><strong>Wenn</strong> du früh aufstehst, hast du mehr Zeit.</li><li><strong>Falls</strong> du kommst, bringe ich dir ein Geschenk mit.</li><li><strong>Falls</strong> ich viel lerne, bestehe ich die Prüfung.</li></ul><p><strong>Wichtig!</strong> Der Nebensatz mit wenn oder falls steht immer an erster Stelle, der Hauptsatz an zweiter Stelle.</p>"
+     "html": "<h4>Regel</h4><p>Konditionalsätze drücken eine <strong>Bedingung</strong> oder <strong>Voraussetzung</strong> aus. Es gibt zwei mögliche Einleiter:</p><ul><li><strong>wenn</strong> (wahrscheinlicher)</li><li><strong>falls</strong> (formeller)</li></ul><h4>Struktur</h4><p><strong>Wenn</strong> + Nebensatz (Bedingung), Hauptsatz (Ergebnis) — z. B. Wenn es regnet, bleibe ich zu Hause.</p><p><strong>Falls</strong> + Nebensatz (Bedingung), Hauptsatz (Ergebnis) — z. B. Falls du Zeit hast, ruf mich bitte an.</p><h4>Beispiele</h4><ul><li><strong>Wenn</strong> es regnet, nehme ich den Regenschirm.</li><li><strong>Wenn</strong> du früh aufstehst, hast du mehr Zeit.</li><li><strong>Falls</strong> du kommst, bringe ich dir ein Geschenk mit.</li><li><strong>Falls</strong> ich viel lerne, bestehe ich die Prüfung.</li></ul><p><strong>Wichtig!</strong> Der Nebensatz mit wenn oder falls steht immer an erster Stelle, der Hauptsatz an zweiter Stelle.</p>"
+    }
+   ],
+   "exercises": [
+    {
+     "title": "wenn oder falls: das Verb",
+     "source": "vizu",
+     "questions": [
+      {
+       "type": "multiple_choice",
+       "question": "1. Wenn man regelmäßig Sport ___, bleibt man fit.",
+       "options": [
+        "treiben",
+        "treibt",
+        "getrieben"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "2. Falls du Fieber ___, solltest du zum Arzt gehen.",
+       "options": [
+        "haben",
+        "habt",
+        "hast"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "3. Wenn ich mehr Zeit ___, würde ich öfter joggen.",
+       "options": [
+        "hätte",
+        "habe",
+        "hatte"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "4. Wenn er nicht raucht, ___ er gesünder.",
+       "options": [
+        "er lebt",
+        "gelebt",
+        "lebt"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "5. Falls es morgen regnet, ___ wir ins Fitnessstudio.",
+       "options": [
+        "gegangen",
+        "wir gehen",
+        "gehen"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "6. ___ du gesund bleiben willst, musst du genug schlafen.",
+       "options": [
+        "Als",
+        "Wenn",
+        "Dass"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      }
+     ],
+     "instruction": "Im wenn- / falls-Satz steht das Verb am Ende; folgt der Hauptsatz, beginnt er mit dem Verb."
+    },
+    {
+     "title": "Bedingungssätze bauen",
+     "source": "vizu",
+     "questions": [
+      {
+       "type": "word_order",
+       "question": "Bilden Sie den Satz.",
+       "accepted": [
+        "Wenn du viel Wasser trinkst, fühlst du dich besser"
+       ],
+       "points": 1,
+       "tokens": [
+        "Wenn",
+        "du",
+        "viel Wasser",
+        "trinkst,",
+        "fühlst",
+        "du",
+        "dich",
+        "besser"
+       ]
+      },
+      {
+       "type": "word_order",
+       "question": "Bilden Sie den Satz.",
+       "accepted": [
+        "Falls ich krank bin, bleibe ich im Bett"
+       ],
+       "points": 1,
+       "tokens": [
+        "Falls",
+        "ich",
+        "krank",
+        "bin,",
+        "bleibe",
+        "ich",
+        "im Bett"
+       ]
+      },
+      {
+       "type": "word_order",
+       "question": "Bilden Sie den Satz.",
+       "accepted": [
+        "Ich gehe zum Arzt, wenn die Schmerzen nicht aufhören"
+       ],
+       "points": 1,
+       "tokens": [
+        "Ich",
+        "gehe",
+        "zum Arzt,",
+        "wenn",
+        "die Schmerzen",
+        "nicht",
+        "aufhören"
+       ]
+      }
+     ],
+     "instruction": "Bringen Sie die Satzteile in die richtige Reihenfolge."
     }
    ]
   },
@@ -78,7 +218,8 @@
    "prompt": "Ergänze die Sätze mit einem passenden Hauptsatz. Beginne mit „wenn“.\n\n1. Wenn ich Zeit habe, …\n2. Wenn es morgen sonnig ist, …\n3. Wenn ich müde bin, …\n4. Wenn du Hilfe brauchst, …\n5. Wenn wir früh aufstehen, …\n6. Wenn das Wetter schlecht ist, …\n7. Wenn ich viel lerne, …\n8. Wenn du krank bist, …\n9. Wenn ich reich wäre, …\n10. Wenn wir Urlaub haben, …\n11. Wenn du mich anrufst, …\n12. Wenn ich Hunger habe, …\n13. Wenn mein Bus zu spät kommt, …\n14. Wenn ich Deutsch spreche, …\n15. Wenn du fleißig bist, …",
    "min_words": 60,
    "max_words": 375,
-   "time_limit": 15
+   "time_limit": 15,
+   "competency": "GRAMMATIK"
   },
   {
    "content_id": "vizu-b1-l08-schreiben-04",
@@ -96,7 +237,8 @@
    "prompt": "Ergänze die Sätze mit einem passenden Hauptsatz. Beginne mit „falls“.\n\n1. Falls es regnet, …\n2. Falls du Fragen hast, …\n3. Falls ich gewinne, …\n4. Falls du keine Zeit hast, …\n5. Falls wir zu spät kommen, …\n6. Falls du Lust hast, …\n7. Falls er krank ist, …\n8. Falls ich Geld habe, …\n9. Falls die Prüfung schwer ist, …\n10. Falls du nach Hause kommst, …\n11. Falls sie mich besucht, …\n12. Falls ich früh fertig bin, …\n13. Falls du mich brauchst, …\n14. Falls das Restaurant voll ist, …\n15. Falls ich einen Fehler mache, …",
    "min_words": 60,
    "max_words": 375,
-   "time_limit": 15
+   "time_limit": 15,
+   "competency": "GRAMMATIK"
   },
   {
    "content_id": "vizu-b1-l08-lesen-01",
@@ -694,7 +836,227 @@
      "group": "Gesundheit und Fitness"
     }
    ],
-   "auto_practice": false
+   "auto_practice": false,
+   "exercises": [
+    {
+     "title": "Nemischa → o'zbekcha (1)",
+     "source": "vizu",
+     "questions": [
+      {
+       "type": "matching",
+       "question": "Was passt zusammen? (Gesundheit und Fitness 1)",
+       "items": [
+        "Schlaf bekommen",
+        "Wasser trinken",
+        "Sport treiben",
+        "sich gesund ernähren",
+        "Gewicht verlieren",
+        "sich dehnen"
+       ],
+       "targets": [
+        "uyquga to'ymoq",
+        "suv ichmoq",
+        "sport bilan shug'ullanmoq",
+        "sog'lom ovqatlanmoq",
+        "ozmoq",
+        "cho'zilish mashqlarini bajarmoq",
+        "shifokorga bormoq"
+       ],
+       "pairs": {
+        "1": "A",
+        "2": "B",
+        "3": "C",
+        "4": "D",
+        "5": "E",
+        "6": "F"
+       },
+       "points": 6,
+       "passage": 1
+      },
+      {
+       "type": "matching",
+       "question": "Was passt zusammen? (Gesundheit und Fitness 2)",
+       "items": [
+        "zum Arzt gehen",
+        "Vitamine nehmen",
+        "Stress abbauen",
+        "Fahrrad fahren",
+        "tief durchatmen",
+        "Muskeln aufbauen"
+       ],
+       "targets": [
+        "shifokorga bormoq",
+        "vitamin ichmoq",
+        "stressni kamaytirmoq",
+        "velosiped haydamoq",
+        "chuqur nafas olmoq",
+        "mushaklarni rivojlantirmoq",
+        "uyquga to'ymoq"
+       ],
+       "pairs": {
+        "1": "A",
+        "2": "B",
+        "3": "C",
+        "4": "D",
+        "5": "E",
+        "6": "F"
+       },
+       "points": 6,
+       "passage": 1
+      },
+      {
+       "type": "matching",
+       "question": "Was passt zusammen? (Gesundheit und Fitness 3)",
+       "items": [
+        "mit dem Rauchen aufhören",
+        "einen Trainingsplan erstellen",
+        "auf seine Gesundheit achten"
+       ],
+       "targets": [
+        "chekishni tashlamoq",
+        "mashg'ulot rejasini tuzmoq",
+        "sog'lig'iga e'tibor bermoq",
+        "uyquga to'ymoq"
+       ],
+       "pairs": {
+        "1": "A",
+        "2": "B",
+        "3": "C"
+       },
+       "points": 3,
+       "passage": 1
+      }
+     ],
+     "instruction": "Har bir nemischa so'z yoki iboraga mos o'zbekcha tarjimani tanlang."
+    },
+    {
+     "title": "O'zbekcha → nemischa",
+     "source": "vizu",
+     "questions": [
+      {
+       "type": "multiple_choice",
+       "question": "„suv ichmoq“ — nemischa qanday?",
+       "options": [
+        "einen Trainingsplan erstellen",
+        "Wasser trinken",
+        "Vitamine nehmen"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„sport bilan shug'ullanmoq“ — nemischa qanday?",
+       "options": [
+        "auf seine Gesundheit achten",
+        "einen Trainingsplan erstellen",
+        "Sport treiben"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„sog'lom ovqatlanmoq“ — nemischa qanday?",
+       "options": [
+        "sich gesund ernähren",
+        "einen Trainingsplan erstellen",
+        "zum Arzt gehen"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„ozmoq“ — nemischa qanday?",
+       "options": [
+        "Vitamine nehmen",
+        "Gewicht verlieren",
+        "Muskeln aufbauen"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„cho'zilish mashqlarini bajarmoq“ — nemischa qanday?",
+       "options": [
+        "Vitamine nehmen",
+        "Fahrrad fahren",
+        "sich dehnen"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„shifokorga bormoq“ — nemischa qanday?",
+       "options": [
+        "mit dem Rauchen aufhören",
+        "sich dehnen",
+        "zum Arzt gehen"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„vitamin ichmoq“ — nemischa qanday?",
+       "options": [
+        "sich dehnen",
+        "sich gesund ernähren",
+        "Vitamine nehmen"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„stressni kamaytirmoq“ — nemischa qanday?",
+       "options": [
+        "tief durchatmen",
+        "Stress abbauen",
+        "zum Arzt gehen"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„velosiped haydamoq“ — nemischa qanday?",
+       "options": [
+        "Fahrrad fahren",
+        "Schlaf bekommen",
+        "Vitamine nehmen"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„chuqur nafas olmoq“ — nemischa qanday?",
+       "options": [
+        "Schlaf bekommen",
+        "Fahrrad fahren",
+        "tief durchatmen"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      }
+     ],
+     "instruction": "O'zbekcha tarjimaga mos nemischa so'z yoki iborani tanlang."
+    }
+   ]
   },
   {
    "content_id": "vizu-b1-l08-uebungen-01",
@@ -713,11 +1075,11 @@
        "type": "multiple_choice",
        "question": "Wenn es regnet, ___ ich den Regenschirm.",
        "options": [
-        "nehme",
         "ich nehme",
+        "nehme",
         "nehmen"
        ],
-       "correct_answer": 1,
+       "correct_answer": "B",
        "points": 1,
        "passage": 1,
        "explanation": "Hauptsatz an zweiter Stelle: Verb zuerst."
@@ -730,7 +1092,7 @@
         "du hast",
         "haben"
        ],
-       "correct_answer": 1,
+       "correct_answer": "A",
        "points": 1,
        "passage": 1
       },
@@ -738,11 +1100,11 @@
        "type": "multiple_choice",
        "question": "Falls du ___, bringe ich dir ein Geschenk mit.",
        "options": [
-        "kommst",
         "kommen",
-        "du kommst"
+        "du kommst",
+        "kommst"
        ],
-       "correct_answer": 1,
+       "correct_answer": "C",
        "points": 1,
        "passage": 1,
        "explanation": "Im Nebensatz steht das Verb am Ende."
@@ -751,11 +1113,11 @@
        "type": "multiple_choice",
        "question": "Falls ich viel lerne, ___ ich die Prüfung.",
        "options": [
-        "bestehe",
         "ich bestehe",
-        "bestehen"
+        "bestehen",
+        "bestehe"
        ],
-       "correct_answer": 1,
+       "correct_answer": "C",
        "points": 1,
        "passage": 1
       },
@@ -763,11 +1125,11 @@
        "type": "multiple_choice",
        "question": "___ du Zeit hast, ruf mich bitte an.",
        "options": [
-        "Falls",
         "Dass",
-        "Ob"
+        "Ob",
+        "Falls"
        ],
-       "correct_answer": 1,
+       "correct_answer": "C",
        "points": 1,
        "passage": 1,
        "explanation": "Bedingung: falls / wenn."
@@ -776,11 +1138,11 @@
        "type": "multiple_choice",
        "question": "Wenn es regnet, ___ ich zu Hause.",
        "options": [
+        "bleiben",
         "bleibe",
-        "ich bleibe",
-        "bleiben"
+        "ich bleibe"
        ],
-       "correct_answer": 1,
+       "correct_answer": "B",
        "points": 1,
        "passage": 1
       }
@@ -795,11 +1157,11 @@
        "type": "multiple_choice",
        "question": "Ich treibe dreimal pro Woche ___.",
        "options": [
+        "Gewicht",
         "Sport",
-        "Stress",
-        "Gewicht"
+        "Stress"
        ],
-       "correct_answer": 1,
+       "correct_answer": "B",
        "points": 1,
        "passage": 1,
        "explanation": "Sport treiben."
@@ -808,11 +1170,11 @@
        "type": "multiple_choice",
        "question": "Yoga hilft mir, ___ abzubauen.",
        "options": [
-        "Stress",
         "Muskeln",
-        "Schlaf"
+        "Schlaf",
+        "Stress"
        ],
-       "correct_answer": 1,
+       "correct_answer": "C",
        "points": 1,
        "passage": 1,
        "explanation": "Stress abbauen."
@@ -821,11 +1183,11 @@
        "type": "multiple_choice",
        "question": "Krafttraining hilft, ___ aufzubauen.",
        "options": [
+        "Wasser",
         "Muskeln",
-        "Vitamine",
-        "Wasser"
+        "Vitamine"
        ],
-       "correct_answer": 1,
+       "correct_answer": "B",
        "points": 1,
        "passage": 1,
        "explanation": "Muskeln aufbauen."
@@ -834,11 +1196,11 @@
        "type": "multiple_choice",
        "question": "Ich möchte ein paar Kilo ___ verlieren.",
        "options": [
-        "Gewicht",
         "Sport",
+        "Gewicht",
         "Stress"
        ],
-       "correct_answer": 1,
+       "correct_answer": "B",
        "points": 1,
        "passage": 1,
        "explanation": "Gewicht verlieren."
@@ -847,11 +1209,11 @@
        "type": "multiple_choice",
        "question": "Bei Anspannung atme ich tief ___.",
        "options": [
-        "durch",
         "auf",
+        "durch",
         "ab"
        ],
-       "correct_answer": 1,
+       "correct_answer": "B",
        "points": 1,
        "passage": 1,
        "explanation": "tief durchatmen."
@@ -860,11 +1222,11 @@
        "type": "multiple_choice",
        "question": "Ich möchte mit dem Rauchen ___.",
        "options": [
-        "aufhören",
         "abbauen",
+        "aufhören",
         "erstellen"
        ],
-       "correct_answer": 1,
+       "correct_answer": "B",
        "points": 1,
        "passage": 1,
        "explanation": "mit dem Rauchen aufhören."
@@ -873,11 +1235,11 @@
        "type": "multiple_choice",
        "question": "Vor dem Training ___ ich mich immer.",
        "options": [
-        "dehne",
+        "achte",
         "ernähre",
-        "achte"
+        "dehne"
        ],
-       "correct_answer": 1,
+       "correct_answer": "C",
        "points": 1,
        "passage": 1,
        "explanation": "sich dehnen."
@@ -886,11 +1248,11 @@
        "type": "multiple_choice",
        "question": "Wir sollten jeden Tag ___ unsere Gesundheit achten.",
        "options": [
-        "auf",
         "an",
-        "für"
+        "für",
+        "auf"
        ],
-       "correct_answer": 1,
+       "correct_answer": "C",
        "points": 1,
        "passage": 1,
        "explanation": "auf seine Gesundheit achten."
@@ -914,11 +1276,11 @@
      "type": "multiple_choice",
      "question": "Was drücken Konditionalsätze aus?",
      "options": [
+      "Ein Ziel",
       "Eine Bedingung oder Voraussetzung",
-      "Einen Grund",
-      "Ein Ziel"
+      "Einen Grund"
      ],
-     "correct_answer": "A",
+     "correct_answer": "B",
      "points": 1,
      "passage": 1,
      "explanation": "Buch S. 131."
@@ -927,11 +1289,11 @@
      "type": "multiple_choice",
      "question": "Welcher Einleiter ist formeller?",
      "options": [
-      "falls",
       "wenn",
+      "falls",
       "weil"
      ],
-     "correct_answer": "A",
+     "correct_answer": "B",
      "points": 1,
      "passage": 1,
      "explanation": "Buch S. 131: wenn (wahrscheinlicher), falls (formeller)."
@@ -940,11 +1302,11 @@
      "type": "multiple_choice",
      "question": "Wo steht der Nebensatz mit wenn / falls laut Buch?",
      "options": [
+      "In der Mitte",
       "An erster Stelle",
-      "An zweiter Stelle",
-      "In der Mitte"
+      "An zweiter Stelle"
      ],
-     "correct_answer": "A",
+     "correct_answer": "B",
      "points": 1,
      "passage": 1,
      "explanation": "Buch S. 131: „Wichtig!“"
@@ -953,11 +1315,11 @@
      "type": "multiple_choice",
      "question": "Wenn du früh aufstehst, hast du mehr ___.",
      "options": [
-      "Zeit",
       "Geld",
+      "Zeit",
       "Hunger"
      ],
-     "correct_answer": 1,
+     "correct_answer": "B",
      "points": 1,
      "passage": 1
     },
@@ -965,11 +1327,11 @@
      "type": "multiple_choice",
      "question": "Wie viel Prozent der Führungskräfte treiben regelmäßig Sport?",
      "options": [
-      "64 %",
+      "8 %",
       "90 %",
-      "8 %"
+      "64 %"
      ],
-     "correct_answer": "A",
+     "correct_answer": "C",
      "points": 1,
      "passage": 1,
      "explanation": "Lesen Teil 1."
@@ -991,11 +1353,11 @@
      "type": "multiple_choice",
      "question": "Wie viele Stunden Schlaf sind laut Buch ideal für Erwachsene?",
      "options": [
-      "7–8 Stunden",
       "4–5 Stunden",
-      "10–12 Stunden"
+      "10–12 Stunden",
+      "7–8 Stunden"
      ],
-     "correct_answer": "A",
+     "correct_answer": "C",
      "points": 1,
      "passage": 1,
      "explanation": "Sprechen Teil 2."
@@ -1004,11 +1366,11 @@
      "type": "multiple_choice",
      "question": "Es ist wichtig, genug ___ zu trinken.",
      "options": [
+      "Vitamine",
       "Wasser",
-      "Kaffee",
-      "Vitamine"
+      "Kaffee"
      ],
-     "correct_answer": 1,
+     "correct_answer": "B",
      "points": 1,
      "passage": 1,
      "explanation": "Wasser trinken."
@@ -1018,10 +1380,10 @@
      "question": "Du ___ dir einen ergonomischen Bürostuhl kaufen.",
      "options": [
       "solltest",
-      "sollst",
-      "sollte"
+      "sollte",
+      "sollst"
      ],
-     "correct_answer": 1,
+     "correct_answer": "A",
      "points": 1,
      "passage": 1,
      "explanation": "Ratschlag (Schreiben Teil 2)."
@@ -1030,11 +1392,11 @@
      "type": "multiple_choice",
      "question": "Es wäre gut, wenn du öfter aufstehen ___.",
      "options": [
+      "würde",
       "würdest",
-      "wirst",
-      "würde"
+      "wirst"
      ],
-     "correct_answer": 1,
+     "correct_answer": "B",
      "points": 1,
      "passage": 1,
      "explanation": "Schreiben Teil 2, Beispiel."

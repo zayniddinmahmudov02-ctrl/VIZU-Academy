@@ -1,0 +1,1534 @@
+{
+ "schema_version": "1.2",
+ "language": "de",
+ "source": "vizu-deutsch-b1-book",
+ "items": [
+  {
+   "content_id": "vizu-b1-l20-kompetenz-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 20,
+   "skill": "kompetenz",
+   "title": "Einführung: B1 20. Unterricht",
+   "source": "vizu",
+   "competency": "EINFUEHRUNG",
+   "html": "<h3>B1 20. Unterricht — Recht und Regeln im Alltag</h3><p><strong>Mavzu:</strong> Recht und Regeln im Alltag · <strong>Grammatik:</strong> laut, nach, zufolge</p><h4>Dars maqsadlari</h4><ul><li>ma'lumot manbasini aytish: laut, nach, zufolge + Dativ;</li><li>predlogning o'rni (otdan oldin yoki keyin);</li><li>huquq va qoidalar so'zlari; B1 takrorlash.</li></ul><h4>Dars oxirida siz quyidagilarni bajara olasiz</h4><ul><li>qoidalar haqida fikr bildirasiz;</li><li>uy tartibi va idoralar haqidagi matnlarni tushunasiz;</li><li>maslahat suhbatini tinglaysiz;</li><li>shikoyat va fikr yozasiz.</li></ul><h4>Darsning tuzilishi</h4><p>Einführung → Wortschatz → Grammatik → Lesen → Hören → Sprechen → Schreiben → Übungen → Abschlusstest → Zusammenfassung</p><p>Dars materiallari VIZU Academy tomonidan kurs mundarijasi asosida tayyorlangan.</p>"
+  },
+  {
+   "content_id": "vizu-b1-l20-frage-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 20,
+   "skill": "frage",
+   "title": "Frage des Themas: Welche Regeln finden Sie im Alltag besonders wichtig?",
+   "source": "vizu",
+   "prompt": "Welche Regeln finden Sie im Alltag besonders wichtig?",
+   "questions": [
+    "Meiner Meinung nach …",
+    "Laut Gesetz …",
+    "In meinem Heimatland ist es verboten, …",
+    "Man darf / muss …"
+   ],
+   "min_duration": 45,
+   "max_duration": 180
+  },
+  {
+   "content_id": "vizu-b1-l20-grammatik-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 20,
+   "skill": "grammatik",
+   "title": "Grammatik: laut, nach, zufolge",
+   "source": "vizu",
+   "metadata": {
+    "note": "Von VIZU nach dem Inhaltsverzeichnis erstellt (keine Buchseiten) — vor dem Veröffentlichen prüfen."
+   },
+   "rules": [
+    {
+     "title": "laut, nach, zufolge",
+     "html": "<h3>laut – nach – zufolge</h3><p>Mit diesen Präpositionen nennt man die <strong>Quelle</strong> einer Information. Sie stehen mit dem <strong>Dativ</strong>.</p><table><thead><tr><th>Präposition</th><th>Stellung</th><th>Beispiel</th></tr></thead><tbody><tr><td>laut</td><td>vor dem Nomen</td><td>Laut dem Gesetz muss man einen Helm tragen. / Laut Hausordnung ist Ruhe ab 22 Uhr.</td></tr><tr><td>nach</td><td>vor oder nach dem Nomen</td><td>Nach Angaben der Polizei … / Meiner Meinung nach ist die Regel sinnvoll.</td></tr><tr><td>zufolge</td><td>nach dem Nomen</td><td>Dem Bericht zufolge gab es weniger Unfälle.</td></tr></tbody></table><ul><li>Ohne Artikel ist „laut“ sehr häufig: laut Vertrag, laut Polizei, laut Fahrplan.</li><li>„zufolge“ steht in diesem Gebrauch <strong>hinter</strong> dem Nomen: einer Studie zufolge.</li><li>„nach“ hinter dem Nomen: meiner Ansicht nach, dem Gesetz nach.</li></ul>"
+    }
+   ],
+   "exercises": [
+    {
+     "title": "Dativ nach laut, nach, zufolge",
+     "source": "vizu",
+     "questions": [
+      {
+       "type": "gap_fill",
+       "question": "1. Welche Form ist richtig?",
+       "text": "Laut [[1]] Gesetz ist das verboten.",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "dem"
+         ],
+         "options": [
+          "dem",
+          "das",
+          "den"
+         ]
+        }
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "dem"
+      },
+      {
+       "type": "gap_fill",
+       "question": "2. Welche Form ist richtig?",
+       "text": "Laut [[1]] Hausordnung darf man hier nicht grillen.",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "der"
+         ],
+         "options": [
+          "der",
+          "die",
+          "das"
+         ]
+        }
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "der"
+      },
+      {
+       "type": "gap_fill",
+       "question": "3. Welche Form ist richtig?",
+       "text": "[[1]] Studie zufolge schlafen viele Menschen zu wenig.",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "Einer"
+         ],
+         "options": [
+          "Einer",
+          "Eine",
+          "Einen"
+         ]
+        }
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "Einer"
+      },
+      {
+       "type": "gap_fill",
+       "question": "4. Welche Form ist richtig?",
+       "text": "[[1]] Meinung nach ist die Regel richtig.",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "Meiner"
+         ],
+         "options": [
+          "Meiner",
+          "Meine",
+          "Meinen"
+         ]
+        }
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "Meiner"
+      },
+      {
+       "type": "gap_fill",
+       "question": "5. Welche Form ist richtig?",
+       "text": "Dem Bericht [[1]] steigen die Mieten.",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "zufolge"
+         ],
+         "options": [
+          "zufolge",
+          "laut",
+          "wegen"
+         ]
+        }
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "zufolge"
+      },
+      {
+       "type": "gap_fill",
+       "question": "6. Welche Form ist richtig?",
+       "text": "[[1]] Angaben der Polizei wurde niemand verletzt.",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "Nach"
+         ],
+         "options": [
+          "Nach",
+          "Zufolge",
+          "Bei"
+         ]
+        }
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "Nach"
+      },
+      {
+       "type": "gap_fill",
+       "question": "7. Welche Form ist richtig?",
+       "text": "Laut [[1]] Mietvertrag sind Haustiere erlaubt.",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "unserem"
+         ],
+         "options": [
+          "unserem",
+          "unseren",
+          "unser"
+         ]
+        }
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "unserem"
+      },
+      {
+       "type": "gap_fill",
+       "question": "8. Welche Form ist richtig?",
+       "text": "Den Zeugen [[1]] war die Ampel rot.",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "zufolge"
+         ],
+         "options": [
+          "zufolge",
+          "laut",
+          "seit"
+         ]
+        }
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "zufolge"
+      }
+     ],
+     "instruction": "Quelle angeben: Dativ."
+    },
+    {
+     "title": "Wo steht die Präposition?",
+     "source": "vizu",
+     "questions": [
+      {
+       "type": "multiple_choice",
+       "question": "Welcher Satz ist richtig?",
+       "options": [
+        "Dem zufolge Wetterbericht regnet es.",
+        "Zufolge dem Wetterbericht es regnet.",
+        "Dem Wetterbericht zufolge regnet es."
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Welcher Satz ist richtig?",
+       "options": [
+        "Meiner nach Meinung ist das fair.",
+        "Meiner Meinung nach ist das fair.",
+        "Nach meiner Meinung nach ist das fair."
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Welcher Satz ist richtig?",
+       "options": [
+        "Laut Fahrplan der Bus kommt um acht.",
+        "Fahrplan laut kommt der Bus um acht.",
+        "Laut Fahrplan kommt der Bus um acht."
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_select",
+       "question": "Welche Wörter können eine Quelle angeben? (Mehrere Antworten.)",
+       "options": [
+        "nach",
+        "laut",
+        "trotz",
+        "zufolge"
+       ],
+       "correct_answers": [
+        "A",
+        "B",
+        "D"
+       ],
+       "points": 1,
+       "passage": 1
+      }
+     ],
+     "instruction": "Achten Sie auf die Wortstellung."
+    },
+    {
+     "title": "Sätze bauen",
+     "source": "vizu",
+     "questions": [
+      {
+       "type": "word_order",
+       "question": "Bilden Sie den Satz.",
+       "accepted": [
+        "Laut der Hausordnung ist Rauchen verboten"
+       ],
+       "points": 1,
+       "tokens": [
+        "Laut der Hausordnung",
+        "ist",
+        "Rauchen",
+        "verboten"
+       ]
+      },
+      {
+       "type": "word_order",
+       "question": "Bilden Sie den Satz.",
+       "accepted": [
+        "Einer neuen Studie zufolge fahren mehr Menschen Rad"
+       ],
+       "points": 1,
+       "tokens": [
+        "Einer neuen Studie zufolge",
+        "fahren",
+        "mehr Menschen",
+        "Rad"
+       ]
+      },
+      {
+       "type": "word_order",
+       "question": "Bilden Sie den Satz.",
+       "accepted": [
+        "Meiner Ansicht nach brauchen wir klare Regeln",
+        "Wir brauchen meiner Ansicht nach klare Regeln"
+       ],
+       "points": 1,
+       "tokens": [
+        "Meiner Ansicht nach",
+        "brauchen",
+        "wir",
+        "klare Regeln"
+       ]
+      }
+     ],
+     "instruction": "Bringen Sie die Satzteile in die richtige Reihenfolge."
+    }
+   ]
+  },
+  {
+   "content_id": "vizu-b1-l20-lesen-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 20,
+   "skill": "lesen",
+   "title": "Lesen Teil 1: Regeln im Mietshaus",
+   "source": "vizu",
+   "metadata": {
+    "key_source": "vizu",
+    "publish_hold": "Lösung von VIZU aus dem Text abgeleitet (kein offizieller Schlüssel) — in Lösung prüfen und bestätigen",
+    "note": "Von VIZU nach dem Inhaltsverzeichnis erstellt (keine Buchseiten) — vor dem Veröffentlichen prüfen."
+   },
+   "instruction": "Lesen Sie den Text. Richtig oder falsch?",
+   "passages": [
+    {
+     "title": "Regeln im Mietshaus",
+     "text": "Regeln im Mietshaus\nWer in Deutschland eine Wohnung mietet, unterschreibt einen Mietvertrag. Zu ihm gehört meistens eine Hausordnung. Laut dieser Ordnung gelten Ruhezeiten, oft von 22 bis 6 Uhr und an Sonn- und Feiertagen. In dieser Zeit darf man weder bohren noch laute Musik hören.\nAuch die Mülltrennung ist geregelt: Papier, Verpackungen, Bioabfälle und Restmüll kommen in verschiedene Tonnen. Fahrräder dürfen nicht im Treppenhaus stehen, denn im Notfall muss der Weg frei sein.\nWer mit dem Vermieter Probleme hat, kann sich an einen Mieterverein wenden. Dessen Beratung ist für Mitglieder im Jahresbeitrag enthalten."
+    }
+   ],
+   "questions": [
+    {
+     "type": "true_false",
+     "question": "1. Zum Mietvertrag gehört meistens eine Hausordnung.",
+     "points": 1,
+     "passage": 1,
+     "correct_answer": "richtig"
+    },
+    {
+     "type": "true_false",
+     "question": "2. Während der Ruhezeiten darf man bohren.",
+     "points": 1,
+     "passage": 1,
+     "correct_answer": "falsch"
+    },
+    {
+     "type": "true_false",
+     "question": "3. Sonntags gelten oft auch Ruhezeiten.",
+     "points": 1,
+     "passage": 1,
+     "correct_answer": "richtig"
+    },
+    {
+     "type": "true_false",
+     "question": "4. Aller Müll kommt in dieselbe Tonne.",
+     "points": 1,
+     "passage": 1,
+     "correct_answer": "falsch"
+    },
+    {
+     "type": "true_false",
+     "question": "5. Fahrräder dürfen das Treppenhaus nicht versperren.",
+     "points": 1,
+     "passage": 1,
+     "correct_answer": "richtig"
+    },
+    {
+     "type": "true_false",
+     "question": "6. Die Beratung im Mieterverein ist für Mitglieder im Beitrag enthalten.",
+     "points": 1,
+     "passage": 1,
+     "correct_answer": "richtig"
+    }
+   ],
+   "max_score": 6
+  },
+  {
+   "content_id": "vizu-b1-l20-lesen-02",
+   "level": "B1",
+   "module": 1,
+   "lesson": 20,
+   "skill": "lesen",
+   "title": "Lesen Teil 2: Wohin gehe ich?",
+   "source": "vizu",
+   "metadata": {
+    "key_source": "vizu",
+    "publish_hold": "Lösung von VIZU aus dem Text abgeleitet (kein offizieller Schlüssel) — in Lösung prüfen und bestätigen",
+    "note": "Von VIZU nach dem Inhaltsverzeichnis erstellt (keine Buchseiten) — vor dem Veröffentlichen prüfen."
+   },
+   "instruction": "Welche Stelle hilft?",
+   "passages": [
+    {
+     "title": "Stellen A–E",
+     "text": "A — Mieterverein: Beratung rund um Mietvertrag, Nebenkosten und Kündigung.\nB — Bürgeramt: Anmeldung der Wohnung, Personalausweis, Führungszeugnis.\nC — Verbraucherzentrale: Hilfe bei Problemen mit Verträgen, Käufen und Reklamationen.\nD — Fundbüro: Annahme und Ausgabe verlorener Gegenstände.\nE — Führerscheinstelle: Antrag und Umtausch von Führerscheinen."
+    }
+   ],
+   "questions": [
+    {
+     "type": "matching",
+     "question": "Ordnen Sie jeder Situation die passende Stelle zu.",
+     "items": [
+      "Sie sind umgezogen und müssen sich anmelden.",
+      "Ihr neues Handy ist defekt und das Geschäft hilft nicht.",
+      "Sie haben Ihre Tasche im Bus vergessen.",
+      "Die Nebenkostenabrechnung scheint falsch zu sein."
+     ],
+     "targets": [
+      "Mieterverein",
+      "Bürgeramt",
+      "Verbraucherzentrale",
+      "Fundbüro",
+      "Führerscheinstelle"
+     ],
+     "pairs": {
+      "1": "B",
+      "2": "C",
+      "3": "D",
+      "4": "A"
+     },
+     "points": 4,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Wo beantragt man den Umtausch eines Führerscheins?",
+     "options": [
+      "bei der Führerscheinstelle",
+      "beim Mieterverein",
+      "im Fundbüro"
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 1
+    }
+   ],
+   "max_score": 5
+  },
+  {
+   "content_id": "vizu-b1-l20-hoeren-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 20,
+   "skill": "hoeren",
+   "title": "Hören: Beratung zum Widerruf",
+   "source": "vizu",
+   "metadata": {
+    "key_source": "vizu",
+    "publish_hold": "Lösung von VIZU aus dem Text abgeleitet (kein offizieller Schlüssel) — in Lösung prüfen und bestätigen",
+    "note": "Audio nach dem Skript (Transkript) aufnehmen, im Admin-Bereich hochladen und Lösung prüfen."
+   },
+   "instruction": "Sie hören ein Beratungsgespräch. Richtig oder falsch?",
+   "transcript": "Beraterin: Guten Tag, wie kann ich Ihnen helfen?\nHerr Karimov: Ich habe vor zehn Tagen im Internet Kopfhörer bestellt. Sie gefallen mir nicht. Kann ich sie zurückgeben?\nBeraterin: Laut Gesetz haben Sie bei einem Online-Kauf in der Regel vierzehn Tage Zeit für den Widerruf.\nHerr Karimov: Muss ich einen Grund nennen?\nBeraterin: Nein, das müssen Sie nicht. Sie sollten den Widerruf aber schriftlich erklären, zum Beispiel per E-Mail.\nHerr Karimov: Und wer bezahlt die Rücksendung?\nBeraterin: Das hängt vom Händler ab. Seinen Bedingungen zufolge tragen oft die Kunden die Kosten. Lesen Sie bitte die Bestellbestätigung.\nHerr Karimov: Gut, dann schreibe ich noch heute. Vielen Dank!",
+   "questions": [
+    {
+     "type": "true_false",
+     "question": "1. Herr Karimov hat die Kopfhörer vor zehn Tagen bestellt.",
+     "points": 1,
+     "passage": 1,
+     "correct_answer": "richtig"
+    },
+    {
+     "type": "true_false",
+     "question": "2. Beim Online-Kauf hat man in der Regel vierzehn Tage Zeit.",
+     "points": 1,
+     "passage": 1,
+     "correct_answer": "richtig"
+    },
+    {
+     "type": "true_false",
+     "question": "3. Man muss einen Grund für den Widerruf nennen.",
+     "points": 1,
+     "passage": 1,
+     "correct_answer": "falsch"
+    },
+    {
+     "type": "true_false",
+     "question": "4. Die Rücksendung ist immer kostenlos.",
+     "points": 1,
+     "passage": 1,
+     "correct_answer": "falsch"
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Wie soll Herr Karimov den Widerruf erklären?",
+     "options": [
+      "gar nicht",
+      "nur telefonisch",
+      "schriftlich"
+     ],
+     "correct_answer": "C",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Was soll er lesen?",
+     "options": [
+      "die Hausordnung",
+      "die Zeitung",
+      "die Bestellbestätigung"
+     ],
+     "correct_answer": "C",
+     "points": 1,
+     "passage": 1
+    }
+   ],
+   "max_score": 6
+  },
+  {
+   "content_id": "vizu-b1-l20-schreiben-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 20,
+   "skill": "schreiben",
+   "title": "Schreiben Teil 1: E-Mail — Neue Regeln im Haus",
+   "source": "vizu",
+   "task_type": "email",
+   "prompt": "In Ihrem Haus gibt es neue Regeln. Schreiben Sie einer Nachbarin / einem Nachbarn (circa 80 Wörter):\n- Beschreiben Sie eine neue Regel.\n- Sagen Sie Ihre Meinung dazu und begründen Sie sie.\n- Schlagen Sie ein Gespräch vor.",
+   "audience": "Nachbarin / Nachbar (informell)",
+   "min_words": 60,
+   "max_words": 130,
+   "time_limit": 20
+  },
+  {
+   "content_id": "vizu-b1-l20-schreiben-02",
+   "level": "B1",
+   "module": 1,
+   "lesson": 20,
+   "skill": "schreiben",
+   "title": "Schreiben Teil 2: Forum — Mehr oder weniger Regeln?",
+   "source": "vizu",
+   "task_type": "opinion",
+   "prompt": "Im Forum schreibt Alex: „Es gibt viel zu viele Regeln.“ Schreiben Sie Ihre Meinung (circa 80 Wörter) mit einem Beispiel.",
+   "audience": "Forum",
+   "min_words": 60,
+   "max_words": 150,
+   "time_limit": 25
+  },
+  {
+   "content_id": "vizu-b1-l20-schreiben-03",
+   "level": "B1",
+   "module": 1,
+   "lesson": 20,
+   "skill": "schreiben",
+   "title": "Schreiben Teil 3: Formelle E-Mail — Widerruf",
+   "source": "vizu",
+   "task_type": "email",
+   "prompt": "Sie möchten einen Online-Kauf widerrufen. Schreiben Sie an den Kundenservice: Nennen Sie das Produkt und das Bestelldatum und bitten Sie um eine Bestätigung (circa 40 Wörter).",
+   "audience": "Kundenservice (formell)",
+   "min_words": 30,
+   "max_words": 80,
+   "time_limit": 15
+  },
+  {
+   "content_id": "vizu-b1-l20-sprechen-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 20,
+   "skill": "sprechen",
+   "title": "Sprechen Teil 1: Gemeinsam planen — Regeln für den Kursraum",
+   "source": "vizu",
+   "topic": "Regeln für den Kursraum",
+   "prompt": "Ihr Kurs braucht Regeln. Planen Sie gemeinsam: Pünktlichkeit? Handys? Sprache im Unterricht? Was passiert, wenn jemand die Regeln nicht beachtet?",
+   "questions": [
+    "Pünktlichkeit",
+    "Handys",
+    "Sprache",
+    "Folgen"
+   ],
+   "response_type": "dialog",
+   "min_duration": 90,
+   "max_duration": 180,
+   "speech_goal": "Vorschläge machen, reagieren, gemeinsam entscheiden."
+  },
+  {
+   "content_id": "vizu-b1-l20-sprechen-02",
+   "level": "B1",
+   "module": 1,
+   "lesson": 20,
+   "skill": "sprechen",
+   "title": "Sprechen Teil 2: Präsentation — Handyverbot",
+   "source": "vizu",
+   "topic": "Handyverbot in der Schule",
+   "prompt": "Sie sollen Ihren Zuhörern ein aktuelles Thema präsentieren: Soll man Handys in der Schule verbieten?\nFolie 1: Stellen Sie das Thema vor und erklären Sie Inhalt und Struktur.\nFolie 2: Berichten Sie von Ihrer Situation oder einem Erlebnis.\nFolie 3: Berichten Sie von der Situation in Ihrem Heimatland (Regeln an Schulen) und geben Sie Beispiele.\nFolie 4: Nennen Sie Vor- und Nachteile und Ihre Meinung, mit Beispielen.\nFolie 5: Beenden Sie die Präsentation und bedanken Sie sich bei den Zuhörern.",
+   "questions": [
+    "Thema",
+    "Erfahrungen",
+    "Heimatland",
+    "Vor- und Nachteile",
+    "Abschluss"
+   ],
+   "response_type": "monolog",
+   "preparation_time": 300,
+   "min_duration": 120,
+   "max_duration": 180,
+   "speech_goal": "Präsentation mit fünf Folien."
+  },
+  {
+   "content_id": "vizu-b1-l20-wortschatz-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 20,
+   "skill": "wortschatz",
+   "title": "Wortschatz: Recht und Regeln im Alltag",
+   "source": "vizu",
+   "metadata": {
+    "note": "Von VIZU nach dem Inhaltsverzeichnis erstellt (keine Buchseiten) — vor dem Veröffentlichen prüfen."
+   },
+   "words": [
+    {
+     "word": "Recht",
+     "article": "das",
+     "translation": "huquq",
+     "example": "Jeder hat das Recht auf Bildung.",
+     "group": "Recht und Regeln im Alltag"
+    },
+    {
+     "word": "Pflicht",
+     "article": "die",
+     "translation": "majburiyat",
+     "example": "Wir haben Rechte und Pflichten.",
+     "group": "Recht und Regeln im Alltag"
+    },
+    {
+     "word": "Gesetz",
+     "article": "das",
+     "translation": "qonun",
+     "example": "Das Gesetz gilt für alle.",
+     "group": "Recht und Regeln im Alltag"
+    },
+    {
+     "word": "Regel",
+     "article": "die",
+     "translation": "qoida",
+     "example": "Diese Regel ist wichtig.",
+     "group": "Recht und Regeln im Alltag"
+    },
+    {
+     "word": "Vertrag",
+     "article": "der",
+     "translation": "shartnoma",
+     "example": "Ich unterschreibe den Vertrag.",
+     "group": "Recht und Regeln im Alltag"
+    },
+    {
+     "word": "Kündigung",
+     "article": "die",
+     "translation": "shartnomani bekor qilish",
+     "example": "Die Kündigung muss schriftlich sein.",
+     "group": "Recht und Regeln im Alltag"
+    },
+    {
+     "word": "Strafe",
+     "article": "die",
+     "translation": "jarima, jazo",
+     "example": "Wer zu schnell fährt, zahlt eine Strafe.",
+     "group": "Recht und Regeln im Alltag"
+    },
+    {
+     "word": "Erlaubnis",
+     "article": "die",
+     "translation": "ruxsat",
+     "example": "Dafür braucht man eine Erlaubnis.",
+     "group": "Recht und Regeln im Alltag"
+    },
+    {
+     "word": "Verbot",
+     "article": "das",
+     "translation": "taqiq",
+     "example": "Hier gilt ein Rauchverbot.",
+     "group": "Recht und Regeln im Alltag"
+    },
+    {
+     "word": "Beratung",
+     "article": "die",
+     "translation": "maslahat xizmati",
+     "example": "Die Beratung ist kostenlos.",
+     "group": "Recht und Regeln im Alltag"
+    },
+    {
+     "word": "Antrag",
+     "article": "der",
+     "translation": "ariza",
+     "example": "Ich stelle einen Antrag.",
+     "group": "Recht und Regeln im Alltag"
+    },
+    {
+     "word": "verbieten",
+     "translation": "taqiqlamoq",
+     "example": "Das Gesetz verbietet das.",
+     "group": "Recht und Regeln im Alltag"
+    },
+    {
+     "word": "erlauben",
+     "translation": "ruxsat bermoq",
+     "example": "Der Vertrag erlaubt Haustiere.",
+     "group": "Recht und Regeln im Alltag"
+    },
+    {
+     "word": "beachten",
+     "translation": "rioya qilmoq",
+     "example": "Bitte beachten Sie die Regeln.",
+     "group": "Recht und Regeln im Alltag"
+    },
+    {
+     "word": "kündigen",
+     "translation": "bekor qilmoq",
+     "example": "Ich möchte den Vertrag kündigen.",
+     "group": "Recht und Regeln im Alltag"
+    }
+   ],
+   "exercises": [
+    {
+     "title": "Zuordnung",
+     "source": "vizu",
+     "questions": [
+      {
+       "type": "matching",
+       "question": "Was passt zusammen? (Recht und Regeln im Alltag 1)",
+       "items": [
+        "das Recht",
+        "die Pflicht",
+        "das Gesetz",
+        "die Regel",
+        "der Vertrag",
+        "die Kündigung"
+       ],
+       "targets": [
+        "huquq",
+        "majburiyat",
+        "qonun",
+        "qoida",
+        "shartnoma",
+        "shartnomani bekor qilish",
+        "jarima, jazo"
+       ],
+       "pairs": {
+        "1": "A",
+        "2": "B",
+        "3": "C",
+        "4": "D",
+        "5": "E",
+        "6": "F"
+       },
+       "points": 6,
+       "passage": 1
+      },
+      {
+       "type": "matching",
+       "question": "Was passt zusammen? (Recht und Regeln im Alltag 2)",
+       "items": [
+        "die Strafe",
+        "die Erlaubnis",
+        "das Verbot",
+        "die Beratung",
+        "der Antrag",
+        "verbieten"
+       ],
+       "targets": [
+        "jarima, jazo",
+        "ruxsat",
+        "taqiq",
+        "maslahat xizmati",
+        "ariza",
+        "taqiqlamoq",
+        "huquq"
+       ],
+       "pairs": {
+        "1": "A",
+        "2": "B",
+        "3": "C",
+        "4": "D",
+        "5": "E",
+        "6": "F"
+       },
+       "points": 6,
+       "passage": 1
+      },
+      {
+       "type": "matching",
+       "question": "Was passt zusammen? (Recht und Regeln im Alltag 3)",
+       "items": [
+        "erlauben",
+        "beachten",
+        "kündigen"
+       ],
+       "targets": [
+        "ruxsat bermoq",
+        "rioya qilmoq",
+        "bekor qilmoq",
+        "huquq"
+       ],
+       "pairs": {
+        "1": "A",
+        "2": "B",
+        "3": "C"
+       },
+       "points": 3,
+       "passage": 1
+      }
+     ],
+     "instruction": "Nemischa so'zni tarjimasi bilan moslashtiring."
+    },
+    {
+     "title": "O'zbekcha → nemischa",
+     "source": "vizu",
+     "questions": [
+      {
+       "type": "multiple_choice",
+       "question": "„huquq“ — nemischa qanday?",
+       "options": [
+        "die Pflicht",
+        "das Recht",
+        "die Kündigung"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„majburiyat“ — nemischa qanday?",
+       "options": [
+        "das Verbot",
+        "die Pflicht",
+        "der Vertrag"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„qonun“ — nemischa qanday?",
+       "options": [
+        "das Gesetz",
+        "die Strafe",
+        "die Kündigung"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„qoida“ — nemischa qanday?",
+       "options": [
+        "die Regel",
+        "die Strafe",
+        "der Vertrag"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„shartnoma“ — nemischa qanday?",
+       "options": [
+        "die Strafe",
+        "die Kündigung",
+        "der Vertrag"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„shartnomani bekor qilish“ — nemischa qanday?",
+       "options": [
+        "der Antrag",
+        "die Kündigung",
+        "das Verbot"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„jarima, jazo“ — nemischa qanday?",
+       "options": [
+        "die Pflicht",
+        "die Strafe",
+        "die Beratung"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„ruxsat“ — nemischa qanday?",
+       "options": [
+        "die Strafe",
+        "die Regel",
+        "die Erlaubnis"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„taqiq“ — nemischa qanday?",
+       "options": [
+        "der Antrag",
+        "das Verbot",
+        "das Gesetz"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„maslahat xizmati“ — nemischa qanday?",
+       "options": [
+        "das Recht",
+        "die Beratung",
+        "der Vertrag"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„ariza“ — nemischa qanday?",
+       "options": [
+        "die Strafe",
+        "der Antrag",
+        "die Kündigung"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„taqiqlamoq“ — nemischa qanday?",
+       "options": [
+        "verbieten",
+        "kündigen",
+        "erlauben"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„ruxsat bermoq“ — nemischa qanday?",
+       "options": [
+        "beachten",
+        "erlauben",
+        "kündigen"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„rioya qilmoq“ — nemischa qanday?",
+       "options": [
+        "beachten",
+        "kündigen",
+        "erlauben"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„bekor qilmoq“ — nemischa qanday?",
+       "options": [
+        "beachten",
+        "verbieten",
+        "kündigen"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      }
+     ],
+     "instruction": "O'zbekcha tarjimaga mos nemischa so'z yoki iborani tanlang."
+    },
+    {
+     "title": "Der, die oder das?",
+     "source": "vizu",
+     "questions": [
+      {
+       "type": "gap_fill",
+       "question": "Wählen Sie das richtige Wort.",
+       "text": "[[1]] Recht (huquq)",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "das"
+         ],
+         "options": [
+          "der",
+          "die",
+          "das"
+         ]
+        }
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Wählen Sie das richtige Wort.",
+       "text": "[[1]] Pflicht (majburiyat)",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "die"
+         ],
+         "options": [
+          "der",
+          "die",
+          "das"
+         ]
+        }
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Wählen Sie das richtige Wort.",
+       "text": "[[1]] Gesetz (qonun)",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "das"
+         ],
+         "options": [
+          "der",
+          "die",
+          "das"
+         ]
+        }
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Wählen Sie das richtige Wort.",
+       "text": "[[1]] Regel (qoida)",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "die"
+         ],
+         "options": [
+          "der",
+          "die",
+          "das"
+         ]
+        }
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Wählen Sie das richtige Wort.",
+       "text": "[[1]] Vertrag (shartnoma)",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "der"
+         ],
+         "options": [
+          "der",
+          "die",
+          "das"
+         ]
+        }
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Wählen Sie das richtige Wort.",
+       "text": "[[1]] Kündigung (shartnomani bekor qilish)",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "die"
+         ],
+         "options": [
+          "der",
+          "die",
+          "das"
+         ]
+        }
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Wählen Sie das richtige Wort.",
+       "text": "[[1]] Strafe (jarima, jazo)",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "die"
+         ],
+         "options": [
+          "der",
+          "die",
+          "das"
+         ]
+        }
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Wählen Sie das richtige Wort.",
+       "text": "[[1]] Erlaubnis (ruxsat)",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "die"
+         ],
+         "options": [
+          "der",
+          "die",
+          "das"
+         ]
+        }
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Wählen Sie das richtige Wort.",
+       "text": "[[1]] Verbot (taqiq)",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "das"
+         ],
+         "options": [
+          "der",
+          "die",
+          "das"
+         ]
+        }
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Wählen Sie das richtige Wort.",
+       "text": "[[1]] Beratung (maslahat xizmati)",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "die"
+         ],
+         "options": [
+          "der",
+          "die",
+          "das"
+         ]
+        }
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Wählen Sie das richtige Wort.",
+       "text": "[[1]] Antrag (ariza)",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "der"
+         ],
+         "options": [
+          "der",
+          "die",
+          "das"
+         ]
+        }
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      }
+     ],
+     "instruction": "Har bir so'zning artiklini tanlang."
+    }
+   ],
+   "auto_practice": false
+  },
+  {
+   "content_id": "vizu-b1-l20-schreiben-06",
+   "level": "B1",
+   "module": 1,
+   "lesson": 20,
+   "skill": "schreiben",
+   "title": "Wortschatz-Aufgabe: 5 Wörter — eigene Sätze",
+   "source": "vizu",
+   "task_type": "other",
+   "prompt": "Wählen Sie 5 Wörter oder Ausdrücke aus der Liste und schreiben Sie je einen eigenen Satz zum Thema „Recht und Regeln im Alltag“.\n\n1. das Recht\n2. die Pflicht\n3. das Gesetz\n4. die Regel\n5. der Vertrag\n6. die Kündigung\n7. die Strafe\n8. die Erlaubnis\n9. das Verbot\n10. die Beratung\n11. der Antrag\n12. verbieten\n13. erlauben\n14. beachten\n15. kündigen",
+   "min_words": 30,
+   "max_words": 200,
+   "time_limit": 15,
+   "competency": "WORTSCHATZ"
+  },
+  {
+   "content_id": "vizu-b1-l20-uebungen-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 20,
+   "skill": "uebungen",
+   "title": "Übungen: B1 20. Unterricht",
+   "source": "vizu",
+   "exercises": [
+    {
+     "title": "Prüfungstraining: Wortschatz und Grammatik des Kurses",
+     "source": "vizu",
+     "questions": [
+      {
+       "type": "multiple_choice",
+       "question": "___ des Regens gehen wir spazieren.",
+       "options": [
+        "Wegen",
+        "Laut",
+        "Trotz"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1,
+       "explanation": "Lektion 9."
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Ich lerne Deutsch, ___ in Deutschland zu studieren.",
+       "options": [
+        "weil",
+        "um",
+        "damit"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1,
+       "explanation": "Lektion 2."
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Wissen Sie, ___ das Amt heute geöffnet ist?",
+       "options": [
+        "dass",
+        "wenn",
+        "ob"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1,
+       "explanation": "Lektion 15."
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Je früher du den Antrag stellst, ___ besser.",
+       "options": [
+        "als",
+        "desto",
+        "dass"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1,
+       "explanation": "Lektion 13."
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Die ___ Tür bleibt zu.",
+       "options": [
+        "schloss",
+        "schließende",
+        "geschlossene"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1,
+       "explanation": "Lektion 16."
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Er sagt, das Büro ___ heute geschlossen.",
+       "options": [
+        "sei",
+        "wird sein",
+        "ist gewesen"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1,
+       "explanation": "Lektion 19."
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Nachdem ich den Vertrag gelesen ___, unterschrieb ich ihn.",
+       "options": [
+        "hatte",
+        "habe",
+        "war"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1,
+       "explanation": "Lektion 17."
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Der Preis hängt ___ der Größe ab.",
+       "options": [
+        "von",
+        "für",
+        "an"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1,
+       "explanation": "Lektion 18."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "content_id": "vizu-b1-l20-yakuniy-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 20,
+   "skill": "yakuniy",
+   "title": "Abschlusstest: B1 20. Unterricht",
+   "source": "vizu",
+   "instruction": "Abschlusstest: laut, nach, zufolge, Lesen und Wortschatz.",
+   "questions": [
+    {
+     "type": "multiple_choice",
+     "question": "Welchen Kasus verlangen laut, nach und zufolge hier?",
+     "options": [
+      "Nominativ",
+      "Dativ",
+      "Akkusativ"
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Wo steht „zufolge“?",
+     "options": [
+      "hinter dem Nomen",
+      "am Satzende",
+      "immer vor dem Nomen"
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "___ dem Gesetz ist das verboten.",
+     "options": [
+      "Trotz",
+      "Zufolge",
+      "Laut"
+     ],
+     "correct_answer": "C",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Meiner Meinung ___ ist das richtig.",
+     "options": [
+      "laut",
+      "zufolge dem",
+      "nach"
+     ],
+     "correct_answer": "C",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "word_order",
+     "question": "Bilden Sie den Satz.",
+     "accepted": [
+      "Dem Bericht zufolge gab es weniger Unfälle"
+     ],
+     "points": 1,
+     "tokens": [
+      "Dem Bericht zufolge",
+      "gab",
+      "es",
+      "weniger Unfälle"
+     ]
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Was darf man in den Ruhezeiten nicht?",
+     "options": [
+      "lesen",
+      "schlafen",
+      "bohren"
+     ],
+     "correct_answer": "C",
+     "points": 1,
+     "passage": 1,
+     "explanation": "Lesen Teil 1."
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Wo meldet man seine Wohnung an?",
+     "options": [
+      "im Bürgeramt",
+      "im Fundbüro",
+      "in der Verbraucherzentrale"
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 1,
+     "explanation": "Lesen Teil 2."
+    },
+    {
+     "type": "multiple_choice",
+     "question": "„die Pflicht“ bedeutet auf Usbekisch …",
+     "options": [
+      "ariza",
+      "huquq",
+      "majburiyat"
+     ],
+     "correct_answer": "C",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "„verbieten“ bedeutet …",
+     "options": [
+      "nicht erlauben",
+      "erlauben",
+      "empfehlen"
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "„der Antrag“ bedeutet …",
+     "options": [
+      "taqiq",
+      "ariza",
+      "jarima"
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    }
+   ]
+  },
+  {
+   "content_id": "vizu-b1-l20-kompetenz-02",
+   "level": "B1",
+   "module": 1,
+   "lesson": 20,
+   "skill": "kompetenz",
+   "title": "Zusammenfassung: B1 20. Unterricht",
+   "source": "vizu",
+   "competency": "ZUSAMMENFASSUNG",
+   "html": "<h3>B1 20. Unterricht — qisqacha</h3><ul><li><strong>laut / nach / zufolge + Dativ</strong> nennen die Quelle einer Information.</li><li>laut steht vorn, zufolge hinten, nach vorn oder hinten (meiner Meinung nach).</li><li><strong>Recht und Regeln:</strong> das Gesetz, die Pflicht, der Vertrag, verbieten, erlauben.</li></ul><p>Natijalaringiz pastda — tugallanmagan bo'limlarni yakunlang, so'ng keyingi darsga o'ting.</p>"
+  }
+ ]
+}

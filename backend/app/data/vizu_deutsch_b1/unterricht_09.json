@@ -57,7 +57,7 @@
    "rules": [
     {
      "title": "Präpositionen mit Genitiv",
-     "html": "<h3>Präpositionen mit Genitiv</h3><table><thead><tr><th>Präposition</th><th>Struktur</th><th>Bedeutung</th><th>Beispielsatz</th></tr></thead><tbody><tr><td>wegen</td><td>Präp. + des/der/dieses + Nomen</td><td>Ursache, Grund</td><td>Wegen des schlechten Wetters bleiben wir zu Hause.</td></tr><tr><td>trotz</td><td>Präp. + des/der/dieses + Nomen</td><td>Gegensatz, obwohl</td><td>Trotz des Regens gehen wir spazieren.</td></tr><tr><td>während</td><td>Präp. + des/der/dieses + Nomen</td><td>Zeitliche Begleitung</td><td>Während der Vorlesung darf man nicht telefonieren.</td></tr><tr><td>statt / anstatt</td><td>Präp. + des/der/dieses + Nomen</td><td>Ersatz, etwas anderes</td><td>Statt eines Autos kaufte er ein Fahrrad.</td></tr><tr><td>außerhalb</td><td>Präp. + des/der/dieses + Nomen</td><td>Nicht im Inneren, draußen</td><td>Das Café liegt außerhalb der Stadt.</td></tr><tr><td>innerhalb</td><td>Präp. + des/der/dieses + Nomen</td><td>Im Inneren, in einem Zeitraum</td><td>Innerhalb einer Woche war alles erledigt.</td></tr><tr><td>aufgrund</td><td>Präp. + des/dieses + Nomen</td><td>Grund, Ursache, auf Basis von etwas</td><td>Aufgrund eines Fehlers wurde der Flug abgesagt.</td></tr></tbody></table><p><strong>Alle diese Präpositionen verlangen den Genitiv (2. Fall)!</strong> Sie zeigen Ursache, Gegensatz, Zeit, Ersatz oder Ort an. Beispiel: Wegen des Streiks fällt der Zug aus.</p><p>⚠ Achte auf die richtige Form des Genitivs!</p>"
+     "html": "<table><thead><tr><th>Präposition</th><th>Struktur</th><th>Bedeutung</th><th>Beispielsatz</th></tr></thead><tbody><tr><td>wegen</td><td>Präp. + des/der/dieses + Nomen</td><td>Ursache, Grund</td><td>Wegen des schlechten Wetters bleiben wir zu Hause.</td></tr><tr><td>trotz</td><td>Präp. + des/der/dieses + Nomen</td><td>Gegensatz, obwohl</td><td>Trotz des Regens gehen wir spazieren.</td></tr><tr><td>während</td><td>Präp. + des/der/dieses + Nomen</td><td>Zeitliche Begleitung</td><td>Während der Vorlesung darf man nicht telefonieren.</td></tr><tr><td>statt / anstatt</td><td>Präp. + des/der/dieses + Nomen</td><td>Ersatz, etwas anderes</td><td>Statt eines Autos kaufte er ein Fahrrad.</td></tr><tr><td>außerhalb</td><td>Präp. + des/der/dieses + Nomen</td><td>Nicht im Inneren, draußen</td><td>Das Café liegt außerhalb der Stadt.</td></tr><tr><td>innerhalb</td><td>Präp. + des/der/dieses + Nomen</td><td>Im Inneren, in einem Zeitraum</td><td>Innerhalb einer Woche war alles erledigt.</td></tr><tr><td>aufgrund</td><td>Präp. + des/dieses + Nomen</td><td>Grund, Ursache, auf Basis von etwas</td><td>Aufgrund eines Fehlers wurde der Flug abgesagt.</td></tr></tbody></table><p><strong>Alle diese Präpositionen verlangen den Genitiv (2. Fall)!</strong> Sie zeigen Ursache, Gegensatz, Zeit, Ersatz oder Ort an. Beispiel: Wegen des Streiks fällt der Zug aus.</p><p>⚠ Achte auf die richtige Form des Genitivs!</p>"
     }
    ],
    "exercises": [
@@ -1910,6 +1910,200 @@
        "type": "multiple_choice",
        "question": "„für eine bestimmte Zeit eine Wohnung nehmen“ — welcher Ausdruck passt?",
        "options": [
+        "die Wohnung einrichten",
+        "eine Wohnung mieten",
+        "ein Fenster einbauen"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„eine Wohnung modernisieren“ — welcher Ausdruck passt?",
+       "options": [
+        "die Wohnung renovieren",
+        "eine Baugenehmigung bekommen",
+        "aufs Land ziehen"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„Möbel kaufen und die Wohnung gestalten“ — welcher Ausdruck passt?",
+       "options": [
+        "aufs Land ziehen",
+        "etwas reparieren",
+        "die Wohnung einrichten"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„eine Wohnung erwerben“ — welcher Ausdruck passt?",
+       "options": [
+        "die Wohnung einrichten",
+        "eine Wohnung kaufen",
+        "Energie sparen"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„weniger Energie verbrauchen“ — welcher Ausdruck passt?",
+       "options": [
+        "Energie sparen",
+        "das Haus isolieren",
+        "einen Balkon haben"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„einen Balkon besitzen“ — welcher Ausdruck passt?",
+       "options": [
+        "eine Wohnung kaufen",
+        "die Wohnung einrichten",
+        "einen Balkon haben"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„in einer Stadt wohnen“ — welcher Ausdruck passt?",
+       "options": [
+        "die Wohnung einrichten",
+        "in der Stadt leben",
+        "einen Balkon haben"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„an einen ländlichen Ort ziehen“ — welcher Ausdruck passt?",
+       "options": [
+        "aufs Land ziehen",
+        "eine Wohnung mieten",
+        "einen Balkon haben"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      }
+     ],
+     "instruction": "Welcher Ausdruck passt zur Erklärung? (Erklärungen aus dem Buch)"
+    },
+    {
+     "title": "Nemischa → o'zbekcha (1)",
+     "source": "vizu",
+     "questions": [
+      {
+       "type": "matching",
+       "question": "Was passt zusammen? (Wohnen und Architektur 1)",
+       "items": [
+        "ein Haus bauen",
+        "eine Wohnung mieten",
+        "die Wohnung renovieren",
+        "die Wohnung einrichten",
+        "eine Wohnung kaufen",
+        "Energie sparen"
+       ],
+       "targets": [
+        "uy qurmoq",
+        "kvartira ijaraga olmoq",
+        "kvartirani ta'mirlamoq",
+        "kvartirani jihozlamoq",
+        "kvartira sotib olmoq",
+        "energiyani tejamoq",
+        "balkoni bo'lmoq"
+       ],
+       "pairs": {
+        "1": "A",
+        "2": "B",
+        "3": "C",
+        "4": "D",
+        "5": "E",
+        "6": "F"
+       },
+       "points": 6,
+       "passage": 1
+      },
+      {
+       "type": "matching",
+       "question": "Was passt zusammen? (Wohnen und Architektur 2)",
+       "items": [
+        "einen Balkon haben",
+        "in der Stadt leben",
+        "aufs Land ziehen",
+        "etwas reparieren",
+        "eine Mauer bauen",
+        "ein Fenster einbauen"
+       ],
+       "targets": [
+        "balkoni bo'lmoq",
+        "shaharda yashamoq",
+        "qishloqqa ko'chmoq",
+        "biror narsani tuzatmoq",
+        "devor qurmoq",
+        "deraza o'rnatmoq",
+        "uy qurmoq"
+       ],
+       "pairs": {
+        "1": "A",
+        "2": "B",
+        "3": "C",
+        "4": "D",
+        "5": "E",
+        "6": "F"
+       },
+       "points": 6,
+       "passage": 1
+      },
+      {
+       "type": "matching",
+       "question": "Was passt zusammen? (Wohnen und Architektur 3)",
+       "items": [
+        "das Haus isolieren",
+        "einen Garten anlegen",
+        "eine Baugenehmigung bekommen"
+       ],
+       "targets": [
+        "uyni issiqlik izolyatsiyasi bilan qoplamoq",
+        "bog' barpo qilmoq",
+        "qurilishga ruxsat olmoq",
+        "uy qurmoq"
+       ],
+       "pairs": {
+        "1": "A",
+        "2": "B",
+        "3": "C"
+       },
+       "points": 3,
+       "passage": 1
+      }
+     ],
+     "instruction": "Har bir nemischa so'z yoki iboraga mos o'zbekcha tarjimani tanlang."
+    },
+    {
+     "title": "O'zbekcha → nemischa",
+     "source": "vizu",
+     "questions": [
+      {
+       "type": "multiple_choice",
+       "question": "„kvartira ijaraga olmoq“ — nemischa qanday?",
+       "options": [
         "eine Wohnung mieten",
         "ein Fenster einbauen",
         "die Wohnung einrichten"
@@ -1920,7 +2114,7 @@
       },
       {
        "type": "multiple_choice",
-       "question": "„eine Wohnung modernisieren“ — welcher Ausdruck passt?",
+       "question": "„kvartirani ta'mirlamoq“ — nemischa qanday?",
        "options": [
         "eine Baugenehmigung bekommen",
         "die Wohnung renovieren",
@@ -1932,7 +2126,7 @@
       },
       {
        "type": "multiple_choice",
-       "question": "„Möbel kaufen und die Wohnung gestalten“ — welcher Ausdruck passt?",
+       "question": "„kvartirani jihozlamoq“ — nemischa qanday?",
        "options": [
         "die Wohnung einrichten",
         "etwas reparieren",
@@ -1944,7 +2138,7 @@
       },
       {
        "type": "multiple_choice",
-       "question": "„eine Wohnung erwerben“ — welcher Ausdruck passt?",
+       "question": "„kvartira sotib olmoq“ — nemischa qanday?",
        "options": [
         "die Wohnung einrichten",
         "Energie sparen",
@@ -1956,7 +2150,7 @@
       },
       {
        "type": "multiple_choice",
-       "question": "„weniger Energie verbrauchen“ — welcher Ausdruck passt?",
+       "question": "„energiyani tejamoq“ — nemischa qanday?",
        "options": [
         "einen Balkon haben",
         "Energie sparen",
@@ -1968,7 +2162,7 @@
       },
       {
        "type": "multiple_choice",
-       "question": "„einen Balkon besitzen“ — welcher Ausdruck passt?",
+       "question": "„balkoni bo'lmoq“ — nemischa qanday?",
        "options": [
         "die Wohnung einrichten",
         "einen Balkon haben",
@@ -1980,7 +2174,7 @@
       },
       {
        "type": "multiple_choice",
-       "question": "„in einer Stadt wohnen“ — welcher Ausdruck passt?",
+       "question": "„shaharda yashamoq“ — nemischa qanday?",
        "options": [
         "die Wohnung einrichten",
         "einen Balkon haben",
@@ -1992,7 +2186,7 @@
       },
       {
        "type": "multiple_choice",
-       "question": "„an einen ländlichen Ort ziehen“ — welcher Ausdruck passt?",
+       "question": "„qishloqqa ko'chmoq“ — nemischa qanday?",
        "options": [
         "eine Wohnung mieten",
         "aufs Land ziehen",
@@ -2001,9 +2195,33 @@
        "correct_answer": "B",
        "points": 1,
        "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„biror narsani tuzatmoq“ — nemischa qanday?",
+       "options": [
+        "in der Stadt leben",
+        "ein Haus bauen",
+        "etwas reparieren"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„devor qurmoq“ — nemischa qanday?",
+       "options": [
+        "eine Mauer bauen",
+        "eine Wohnung kaufen",
+        "Energie sparen"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
       }
      ],
-     "instruction": "Welcher Ausdruck passt zur Erklärung? (Erklärungen aus dem Buch)"
+     "instruction": "O'zbekcha tarjimaga mos nemischa so'z yoki iborani tanlang."
     }
    ],
    "auto_practice": false
@@ -2024,7 +2242,8 @@
    "prompt": "Wählen Sie 5 Redewendungen aus der Liste. Schreiben Sie für jede Redewendung einen passenden Satz zum Thema „Wohnen und Architektur“. Beispielstrukturen: Ich möchte … · Wir planen, … · Es ist wichtig, dass …\n\n1. ein Haus bauen — ein neues Haus errichten\n2. eine Wohnung mieten — für eine bestimmte Zeit eine Wohnung nehmen\n3. die Wohnung renovieren — eine Wohnung modernisieren\n4. die Wohnung einrichten — Möbel kaufen und die Wohnung gestalten\n5. eine Wohnung kaufen — eine Wohnung erwerben\n6. Energie sparen — weniger Energie verbrauchen\n7. einen Balkon haben — einen Balkon besitzen\n8. in der Stadt leben — in einer Stadt wohnen\n9. aufs Land ziehen — an einen ländlichen Ort ziehen\n10. etwas reparieren — etwas kaputtes wieder in Ordnung bringen\n11. eine Mauer bauen — eine Mauer errichten\n12. ein Fenster einbauen — ein Fenster in eine Wand setzen\n13. das Haus isolieren — das Haus gegen Kälte oder Wärme schützen\n14. einen Garten anlegen — einen Garten gestalten\n15. eine Baugenehmigung bekommen — von der Behörde die Erlaubnis zum Bauen erhalten",
    "min_words": 30,
    "max_words": 200,
-   "time_limit": 15
+   "time_limit": 15,
+   "competency": "WORTSCHATZ"
   },
   {
    "content_id": "vizu-b1-l09-uebungen-01",
@@ -2043,11 +2262,11 @@
        "type": "multiple_choice",
        "question": "___ des schlechten Wetters bleiben wir zu Hause.",
        "options": [
-        "Wegen",
         "Trotz",
+        "Wegen",
         "Statt"
        ],
-       "correct_answer": 1,
+       "correct_answer": "B",
        "points": 1,
        "passage": 1,
        "explanation": "Grund → wegen."
@@ -2056,11 +2275,11 @@
        "type": "multiple_choice",
        "question": "___ des Regens gehen wir spazieren.",
        "options": [
-        "Trotz",
+        "Während",
         "Wegen",
-        "Während"
+        "Trotz"
        ],
-       "correct_answer": 1,
+       "correct_answer": "C",
        "points": 1,
        "passage": 1,
        "explanation": "Gegensatz → trotz."
@@ -2070,10 +2289,10 @@
        "question": "___ der Vorlesung darf man nicht telefonieren.",
        "options": [
         "Während",
-        "Statt",
-        "Trotz"
+        "Trotz",
+        "Statt"
        ],
-       "correct_answer": 1,
+       "correct_answer": "A",
        "points": 1,
        "passage": 1,
        "explanation": "Zeit → während."
@@ -2082,11 +2301,11 @@
        "type": "multiple_choice",
        "question": "Statt ___ Autos kaufte er ein Fahrrad.",
        "options": [
-        "eines",
         "ein",
-        "einem"
+        "einem",
+        "eines"
        ],
-       "correct_answer": 1,
+       "correct_answer": "C",
        "points": 1,
        "passage": 1,
        "explanation": "Genitiv: eines Autos."
@@ -2095,11 +2314,11 @@
        "type": "multiple_choice",
        "question": "Das Café liegt außerhalb ___ Stadt.",
        "options": [
-        "der",
         "die",
+        "der",
         "den"
        ],
-       "correct_answer": 1,
+       "correct_answer": "B",
        "points": 1,
        "passage": 1,
        "explanation": "Genitiv feminin: der Stadt."
@@ -2108,11 +2327,11 @@
        "type": "multiple_choice",
        "question": "Innerhalb ___ Woche war alles erledigt.",
        "options": [
-        "einer",
+        "einem",
         "eine",
-        "einem"
+        "einer"
        ],
-       "correct_answer": 1,
+       "correct_answer": "C",
        "points": 1,
        "passage": 1,
        "explanation": "Genitiv: einer Woche."
@@ -2122,10 +2341,10 @@
        "question": "Aufgrund ___ Fehlers wurde der Flug abgesagt.",
        "options": [
         "eines",
-        "ein",
-        "einen"
+        "einen",
+        "ein"
        ],
-       "correct_answer": 1,
+       "correct_answer": "A",
        "points": 1,
        "passage": 1
       },
@@ -2137,7 +2356,7 @@
         "dem",
         "den"
        ],
-       "correct_answer": 1,
+       "correct_answer": "A",
        "points": 1,
        "passage": 1
       }
@@ -2173,11 +2392,11 @@
      "type": "multiple_choice",
      "question": "„trotz“ bedeutet …",
      "options": [
-      "Gegensatz, obwohl",
       "Ursache, Grund",
+      "Gegensatz, obwohl",
       "Ersatz"
      ],
-     "correct_answer": "A",
+     "correct_answer": "B",
      "points": 1,
      "passage": 1
     },
@@ -2198,10 +2417,10 @@
      "question": "___ des Sturms fiel der Strom aus.",
      "options": [
       "Wegen",
-      "Trotz",
-      "Statt"
+      "Statt",
+      "Trotz"
      ],
-     "correct_answer": 1,
+     "correct_answer": "A",
      "points": 1,
      "passage": 1,
      "explanation": "Grund."
@@ -2210,11 +2429,11 @@
      "type": "multiple_choice",
      "question": "Er blieb ruhig, trotz ___ Stresses.",
      "options": [
-      "des",
+      "der",
       "dem",
-      "der"
+      "des"
      ],
-     "correct_answer": 1,
+     "correct_answer": "C",
      "points": 1,
      "passage": 1
     },
@@ -2223,8 +2442,8 @@
      "question": "Wie oft ändert Thomas laut Text seine Adresse?",
      "options": [
       "nur viermal im Leben",
-      "jedes Jahr",
-      "nie"
+      "nie",
+      "jedes Jahr"
      ],
      "correct_answer": "A",
      "points": 1,
@@ -2235,11 +2454,11 @@
      "type": "multiple_choice",
      "question": "Was gehört laut Text nicht zwingend zur Grundausstattung der Küche?",
      "options": [
-      "die Mikrowelle",
       "der Herd mit Backofen",
-      "die Pfanne"
+      "die Pfanne",
+      "die Mikrowelle"
      ],
-     "correct_answer": "A",
+     "correct_answer": "C",
      "points": 1,
      "passage": 1,
      "explanation": "Lesen Teil 3."
@@ -2248,11 +2467,11 @@
      "type": "multiple_choice",
      "question": "„eine Baugenehmigung bekommen“ bedeutet …",
      "options": [
+      "eine Wohnung modernisieren",
       "von der Behörde die Erlaubnis zum Bauen erhalten",
-      "einen Garten gestalten",
-      "eine Wohnung modernisieren"
+      "einen Garten gestalten"
      ],
-     "correct_answer": "A",
+     "correct_answer": "B",
      "points": 1,
      "passage": 1,
      "explanation": "Wortschatz S. 159."
@@ -2261,11 +2480,11 @@
      "type": "multiple_choice",
      "question": "„das Haus isolieren“ bedeutet …",
      "options": [
-      "das Haus gegen Kälte oder Wärme schützen",
       "ein Haus errichten",
+      "das Haus gegen Kälte oder Wärme schützen",
       "etwas reparieren"
      ],
-     "correct_answer": "A",
+     "correct_answer": "B",
      "points": 1,
      "passage": 1
     },
@@ -2277,7 +2496,7 @@
       "wegen",
       "während"
      ],
-     "correct_answer": 1,
+     "correct_answer": "A",
      "points": 1,
      "passage": 1
     }

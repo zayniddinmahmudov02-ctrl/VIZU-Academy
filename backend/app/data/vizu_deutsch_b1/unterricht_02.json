@@ -65,6 +65,170 @@
      "title": "Finalsätze: damit / um … zu",
      "html": "<h3>Finalsätze — Ziel oder Zweck ausdrücken</h3><table><thead><tr><th>1. DAMIT</th><th>2. UM … ZU</th></tr></thead><tbody><tr><td><strong>Regel:</strong> „damit“ benutzt man, wenn die zwei Sätze <strong>verschiedene Subjekte</strong> haben.</td><td><strong>Regel:</strong> „um … zu“ benutzt man, wenn beide Sätze <strong>dasselbe Subjekt</strong> haben.</td></tr><tr><td><strong>Struktur:</strong> Hauptsatz + , damit + Subjekt + … + Verb<br>Das Verb steht am Ende.</td><td><strong>Struktur:</strong> Hauptsatz + , um + … + zu + Infinitiv<br>Nach „zu“ kommt der Infinitiv.</td></tr><tr><td>• Ich lerne Deutsch, damit ich in Deutschland arbeiten kann.<br>• Meine Eltern sparen Geld, damit ich studieren kann.<br>• Wir trainieren viel, damit wir gesund bleiben.<br>• Er erklärt alles langsam, damit die Schüler ihn verstehen können.</td><td>• Ich lerne Deutsch, um in Deutschland zu arbeiten.<br>• Er spart Geld, um ein Auto zu kaufen.<br>• Wir üben jeden Tag, um die Prüfung zu bestehen.<br>• Sie geht früh schlafen, um fit zu bleiben.</td></tr></tbody></table>"
     }
+   ],
+   "exercises": [
+    {
+     "title": "damit oder um … zu?",
+     "source": "vizu",
+     "questions": [
+      {
+       "type": "multiple_choice",
+       "question": "1. Ich lerne jeden Tag, ___ die Prüfung zu bestehen.",
+       "options": [
+        "damit",
+        "um",
+        "weil"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "2. Ich erkläre es noch einmal, ___ alle es verstehen.",
+       "options": [
+        "damit",
+        "um",
+        "ohne"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "3. Sie spart Geld, ___ sich ein Auto zu kaufen.",
+       "options": [
+        "um",
+        "dass",
+        "damit"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "4. Die Eltern arbeiten viel, ___ ihre Kinder studieren können.",
+       "options": [
+        "um",
+        "statt",
+        "damit"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "5. Er steht früh auf, ___ pünktlich zu sein.",
+       "options": [
+        "denn",
+        "um",
+        "damit"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "6. Sprich bitte lauter, ___ ich dich hören kann.",
+       "options": [
+        "damit",
+        "um",
+        "deshalb"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "7. Wir fahren nach Wien, ___ dort Freunde zu besuchen.",
+       "options": [
+        "um",
+        "weil",
+        "damit"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "8. Ich mache das Fenster zu, ___ das Baby ruhig schläft.",
+       "options": [
+        "damit",
+        "um",
+        "trotzdem"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      }
+     ],
+     "instruction": "Gleiches Subjekt: um … zu. Verschiedene Subjekte: damit."
+    },
+    {
+     "title": "Finalsätze bauen",
+     "source": "vizu",
+     "questions": [
+      {
+       "type": "word_order",
+       "question": "Bilden Sie den Satz.",
+       "accepted": [
+        "Ich gehe in die Bibliothek, um in Ruhe zu lernen"
+       ],
+       "points": 1,
+       "tokens": [
+        "Ich",
+        "gehe",
+        "in die Bibliothek,",
+        "um",
+        "in Ruhe",
+        "zu lernen"
+       ]
+      },
+      {
+       "type": "word_order",
+       "question": "Bilden Sie den Satz.",
+       "accepted": [
+        "Er schreibt alles auf, damit er nichts vergisst"
+       ],
+       "points": 1,
+       "tokens": [
+        "Er",
+        "schreibt",
+        "alles",
+        "auf,",
+        "damit",
+        "er",
+        "nichts",
+        "vergisst"
+       ]
+      },
+      {
+       "type": "word_order",
+       "question": "Bilden Sie den Satz.",
+       "accepted": [
+        "Wir rufen an, damit ihr nicht warten müsst"
+       ],
+       "points": 1,
+       "tokens": [
+        "Wir",
+        "rufen",
+        "an,",
+        "damit",
+        "ihr",
+        "nicht",
+        "warten",
+        "müsst"
+       ]
+      }
+     ],
+     "instruction": "Bringen Sie die Satzteile in die richtige Reihenfolge."
+    }
    ]
   },
   {
@@ -83,7 +247,8 @@
    "prompt": "Machen Sie die Sätze mit „damit“ weiter.\n\n1. Der Arzt gibt mir Medikamente, damit …\n2. Meine Schwester ruft mich an, damit …\n3. Die Eltern kaufen ihrem Kind Bücher, damit …\n4. Der Chef erklärt die Aufgabe noch einmal, damit …\n5. Wir fahren früher los, damit …\n6. Der Lehrer schreibt neue Wörter an die Tafel, damit …",
    "min_words": 24,
    "max_words": 200,
-   "time_limit": 15
+   "time_limit": 15,
+   "competency": "GRAMMATIK"
   },
   {
    "content_id": "vizu-b1-l02-schreiben-04",
@@ -101,7 +266,8 @@
    "prompt": "Machen Sie die Sätze mit „um … zu“ weiter.\n\n1. Ich besuche einen Sprachkurs, um …\n2. Er spart seit Monaten Geld, um …\n3. Wir fahren mit dem Fahrrad, um …\n4. Sie liest deutsche Nachrichten, um …\n5. Der Student macht ein Praktikum, um …\n6. Ich benutze mein Handy nur kurz, um …",
    "min_words": 24,
    "max_words": 200,
-   "time_limit": 15
+   "time_limit": 15,
+   "competency": "GRAMMATIK"
   },
   {
    "content_id": "vizu-b1-l02-schreiben-05",
@@ -119,7 +285,8 @@
    "prompt": "Machen Sie die Sätze weiter. Benutzen Sie „damit“ oder „um … zu“.\n\n1. Meine Freundin lernt jeden Abend, …\n2. Der Vater arbeitet auch am Wochenende, …\n3. Wir gehen in die Bibliothek, …\n4. Die Lehrerin wiederholt die Frage, …\n5. Ich mache jeden Morgen Sport, …\n6. Die Eltern kontrollieren die Internetnutzung ihrer Kinder, …\n7. Er sieht deutsche Filme ohne Untertitel, …\n8. Wir kaufen online Tickets, …",
    "min_words": 32,
    "max_words": 200,
-   "time_limit": 15
+   "time_limit": 15,
+   "competency": "GRAMMATIK"
   },
   {
    "content_id": "vizu-b1-l02-lesen-01",
@@ -887,6 +1054,184 @@
        "type": "multiple_choice",
        "question": "„etwas als Möglichkeit denken“ — welcher Ausdruck passt?",
        "options": [
+        "im Voraus planen",
+        "in Betracht ziehen",
+        "eine Rolle spielen"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„etwas verändern oder beeinflussen“ — welcher Ausdruck passt?",
+       "options": [
+        "Maßnahmen ergreifen",
+        "zum Ausdruck bringen",
+        "Einfluss nehmen auf"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„wichtig sein oder eine Bedeutung haben“ — welcher Ausdruck passt?",
+       "options": [
+        "eine Herausforderung annehmen",
+        "in Betracht ziehen",
+        "eine Rolle spielen"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„etwas tun, um ein Ziel zu erreichen“ — welcher Ausdruck passt?",
+       "options": [
+        "im Voraus planen",
+        "Maßnahmen ergreifen",
+        "eine Entscheidung treffen"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„wichtiger sein als andere Dinge“ — welcher Ausdruck passt?",
+       "options": [
+        "Priorität haben",
+        "im Voraus planen",
+        "in Betracht ziehen"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„frühzeitig Pläne machen und vorbereiten“ — welcher Ausdruck passt?",
+       "options": [
+        "in Betracht ziehen",
+        "im Voraus planen",
+        "zum Ausdruck bringen"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„sich für etwas einsetzen und aktiv sein“ — welcher Ausdruck passt?",
+       "options": [
+        "sich engagieren für",
+        "zum Ausdruck bringen",
+        "Maßnahmen ergreifen"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      }
+     ],
+     "instruction": "Welcher Ausdruck passt zur Erklärung? (Erklärungen aus dem Buch)"
+    },
+    {
+     "title": "Nemischa → o'zbekcha (1)",
+     "source": "vizu",
+     "questions": [
+      {
+       "type": "matching",
+       "question": "Was passt zusammen? (Wichtige Redewendungen für Modul 2 1)",
+       "items": [
+        "zum Ausdruck bringen",
+        "eine Entscheidung treffen",
+        "in Betracht ziehen",
+        "Einfluss nehmen auf",
+        "eine Rolle spielen",
+        "Maßnahmen ergreifen"
+       ],
+       "targets": [
+        "ifoda etmoq",
+        "qaror qabul qilmoq",
+        "ko'rib chiqmoq",
+        "...ga ta'sir o'tkazmoq",
+        "rol o'ynamoq, ahamiyatli bo'lmoq",
+        "chora ko'rmoq",
+        "ustuvor bo'lmoq"
+       ],
+       "pairs": {
+        "1": "A",
+        "2": "B",
+        "3": "C",
+        "4": "D",
+        "5": "E",
+        "6": "F"
+       },
+       "points": 6,
+       "passage": 1
+      },
+      {
+       "type": "matching",
+       "question": "Was passt zusammen? (Wichtige Redewendungen für Modul 2 2)",
+       "items": [
+        "Priorität haben",
+        "im Voraus planen",
+        "sich engagieren für",
+        "eine Herausforderung annehmen"
+       ],
+       "targets": [
+        "ustuvor bo'lmoq",
+        "oldindan rejalashtirmoq",
+        "...uchun faollik ko'rsatmoq",
+        "sinovni qabul qilmoq",
+        "ifoda etmoq"
+       ],
+       "pairs": {
+        "1": "A",
+        "2": "B",
+        "3": "C",
+        "4": "D"
+       },
+       "points": 4,
+       "passage": 1
+      }
+     ],
+     "instruction": "Har bir nemischa so'z yoki iboraga mos o'zbekcha tarjimani tanlang."
+    },
+    {
+     "title": "O'zbekcha → nemischa",
+     "source": "vizu",
+     "questions": [
+      {
+       "type": "multiple_choice",
+       "question": "„ifoda etmoq“ — nemischa qanday?",
+       "options": [
+        "im Voraus planen",
+        "zum Ausdruck bringen",
+        "eine Herausforderung annehmen"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„qaror qabul qilmoq“ — nemischa qanday?",
+       "options": [
+        "Maßnahmen ergreifen",
+        "eine Entscheidung treffen",
+        "Einfluss nehmen auf"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„ko'rib chiqmoq“ — nemischa qanday?",
+       "options": [
         "in Betracht ziehen",
         "im Voraus planen",
         "eine Rolle spielen"
@@ -897,7 +1242,7 @@
       },
       {
        "type": "multiple_choice",
-       "question": "„etwas verändern oder beeinflussen“ — welcher Ausdruck passt?",
+       "question": "„...ga ta'sir o'tkazmoq“ — nemischa qanday?",
        "options": [
         "Einfluss nehmen auf",
         "Maßnahmen ergreifen",
@@ -909,7 +1254,7 @@
       },
       {
        "type": "multiple_choice",
-       "question": "„wichtig sein oder eine Bedeutung haben“ — welcher Ausdruck passt?",
+       "question": "„rol o'ynamoq, ahamiyatli bo'lmoq“ — nemischa qanday?",
        "options": [
         "in Betracht ziehen",
         "eine Rolle spielen",
@@ -921,7 +1266,7 @@
       },
       {
        "type": "multiple_choice",
-       "question": "„etwas tun, um ein Ziel zu erreichen“ — welcher Ausdruck passt?",
+       "question": "„chora ko'rmoq“ — nemischa qanday?",
        "options": [
         "eine Entscheidung treffen",
         "im Voraus planen",
@@ -933,7 +1278,7 @@
       },
       {
        "type": "multiple_choice",
-       "question": "„wichtiger sein als andere Dinge“ — welcher Ausdruck passt?",
+       "question": "„ustuvor bo'lmoq“ — nemischa qanday?",
        "options": [
         "in Betracht ziehen",
         "im Voraus planen",
@@ -945,7 +1290,7 @@
       },
       {
        "type": "multiple_choice",
-       "question": "„frühzeitig Pläne machen und vorbereiten“ — welcher Ausdruck passt?",
+       "question": "„oldindan rejalashtirmoq“ — nemischa qanday?",
        "options": [
         "in Betracht ziehen",
         "zum Ausdruck bringen",
@@ -957,7 +1302,7 @@
       },
       {
        "type": "multiple_choice",
-       "question": "„sich für etwas einsetzen und aktiv sein“ — welcher Ausdruck passt?",
+       "question": "„...uchun faollik ko'rsatmoq“ — nemischa qanday?",
        "options": [
         "Maßnahmen ergreifen",
         "sich engagieren für",
@@ -966,9 +1311,21 @@
        "correct_answer": "B",
        "points": 1,
        "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„sinovni qabul qilmoq“ — nemischa qanday?",
+       "options": [
+        "Priorität haben",
+        "eine Herausforderung annehmen",
+        "in Betracht ziehen"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
       }
      ],
-     "instruction": "Welcher Ausdruck passt zur Erklärung? (Erklärungen aus dem Buch)"
+     "instruction": "O'zbekcha tarjimaga mos nemischa so'z yoki iborani tanlang."
     }
    ],
    "auto_practice": false
@@ -990,11 +1347,11 @@
        "type": "multiple_choice",
        "question": "Ich lerne Deutsch, ___ ich in Deutschland arbeiten kann.",
        "options": [
+        "weil",
         "damit",
-        "um",
-        "weil"
+        "um"
        ],
-       "correct_answer": 1,
+       "correct_answer": "B",
        "points": 1,
        "passage": 1,
        "explanation": "Subjekt im Nebensatz (ich) + Verb am Ende → damit."
@@ -1004,10 +1361,10 @@
        "question": "Meine Eltern sparen Geld, ___ ich studieren kann.",
        "options": [
         "damit",
-        "um",
-        "weil"
+        "weil",
+        "um"
        ],
-       "correct_answer": 1,
+       "correct_answer": "A",
        "points": 1,
        "passage": 1,
        "explanation": "Verschiedene Subjekte (Eltern / ich) → damit."
@@ -1016,11 +1373,11 @@
        "type": "multiple_choice",
        "question": "Er spart Geld, ___ ein Auto zu kaufen.",
        "options": [
-        "damit",
         "um",
-        "weil"
+        "weil",
+        "damit"
        ],
-       "correct_answer": 2,
+       "correct_answer": "A",
        "points": 1,
        "passage": 1,
        "explanation": "Dasselbe Subjekt + zu + Infinitiv → um … zu."
@@ -1029,11 +1386,11 @@
        "type": "multiple_choice",
        "question": "Wir üben jeden Tag, ___ die Prüfung zu bestehen.",
        "options": [
-        "damit",
+        "weil",
         "um",
-        "weil"
+        "damit"
        ],
-       "correct_answer": 2,
+       "correct_answer": "B",
        "points": 1,
        "passage": 1
       },
@@ -1041,11 +1398,11 @@
        "type": "multiple_choice",
        "question": "Er erklärt alles langsam, ___ die Schüler ihn verstehen können.",
        "options": [
+        "weil",
         "damit",
-        "um",
-        "weil"
+        "um"
        ],
-       "correct_answer": 1,
+       "correct_answer": "B",
        "points": 1,
        "passage": 1
       },
@@ -1054,10 +1411,10 @@
        "question": "Sie geht früh schlafen, um fit ___ bleiben.",
        "options": [
         "zu",
-        "damit",
-        "um"
+        "um",
+        "damit"
        ],
-       "correct_answer": 1,
+       "correct_answer": "A",
        "points": 1,
        "passage": 1,
        "explanation": "Nach „zu“ kommt der Infinitiv."
@@ -1067,10 +1424,10 @@
        "question": "Wir trainieren viel, damit wir gesund ___.",
        "options": [
         "bleiben",
-        "zu bleiben",
-        "bleibt"
+        "bleibt",
+        "zu bleiben"
        ],
-       "correct_answer": 1,
+       "correct_answer": "A",
        "points": 1,
        "passage": 1,
        "explanation": "Nach damit steht das Verb am Ende."
@@ -1079,11 +1436,11 @@
        "type": "multiple_choice",
        "question": "Ich lerne Deutsch, um in Deutschland zu ___.",
        "options": [
-        "arbeiten",
+        "gearbeitet",
         "arbeite",
-        "gearbeitet"
+        "arbeiten"
        ],
-       "correct_answer": 1,
+       "correct_answer": "C",
        "points": 1,
        "passage": 1
       }
@@ -1106,11 +1463,11 @@
      "type": "multiple_choice",
      "question": "Wann benutzt man „damit“?",
      "options": [
-      "Wenn die zwei Sätze verschiedene Subjekte haben",
       "Wenn beide Sätze dasselbe Subjekt haben",
+      "Wenn die zwei Sätze verschiedene Subjekte haben",
       "Nur in Fragen"
      ],
-     "correct_answer": "A",
+     "correct_answer": "B",
      "points": 1,
      "passage": 1,
      "explanation": "Buch S. 27: „damit“ benutzt man, wenn die zwei Sätze verschiedene Subjekte haben."
@@ -1119,11 +1476,11 @@
      "type": "multiple_choice",
      "question": "Wann benutzt man „um … zu“?",
      "options": [
-      "Wenn beide Sätze dasselbe Subjekt haben",
       "Wenn die Sätze verschiedene Subjekte haben",
+      "Wenn beide Sätze dasselbe Subjekt haben",
       "Nach „weil“"
      ],
-     "correct_answer": "A",
+     "correct_answer": "B",
      "points": 1,
      "passage": 1,
      "explanation": "Buch S. 27: „um … zu“ benutzt man, wenn beide Sätze dasselbe Subjekt haben."
@@ -1133,10 +1490,10 @@
      "question": "Er erklärt alles langsam, damit die Schüler ihn verstehen ___.",
      "options": [
       "können",
-      "zu können",
-      "kann"
+      "kann",
+      "zu können"
      ],
-     "correct_answer": 1,
+     "correct_answer": "A",
      "points": 1,
      "passage": 1
     },
@@ -1145,10 +1502,10 @@
      "question": "Wir üben jeden Tag, um die Prüfung zu ___.",
      "options": [
       "bestehen",
-      "besteht",
-      "bestanden"
+      "bestanden",
+      "besteht"
      ],
-     "correct_answer": 1,
+     "correct_answer": "A",
      "points": 1,
      "passage": 1
     },
@@ -1160,7 +1517,7 @@
       "machen",
       "nehmen"
      ],
-     "correct_answer": 1,
+     "correct_answer": "A",
      "points": 1,
      "passage": 1,
      "explanation": "eine Entscheidung treffen."
@@ -1169,11 +1526,11 @@
      "type": "multiple_choice",
      "question": "Gesundheit hat für mich oberste ___.",
      "options": [
+      "Maßnahme",
       "Priorität",
-      "Rolle",
-      "Maßnahme"
+      "Rolle"
      ],
-     "correct_answer": 1,
+     "correct_answer": "B",
      "points": 1,
      "passage": 1,
      "explanation": "Priorität haben."
@@ -1182,11 +1539,11 @@
      "type": "multiple_choice",
      "question": "Kommunikation spielt eine große ___ im Berufsleben.",
      "options": [
+      "Entscheidung",
       "Rolle",
-      "Priorität",
-      "Entscheidung"
+      "Priorität"
      ],
-     "correct_answer": 1,
+     "correct_answer": "B",
      "points": 1,
      "passage": 1,
      "explanation": "eine Rolle spielen."
@@ -1195,11 +1552,11 @@
      "type": "multiple_choice",
      "question": "Viele junge Leute engagieren sich ___ Umweltschutz.",
      "options": [
-      "für",
+      "um",
       "auf",
-      "um"
+      "für"
      ],
-     "correct_answer": 1,
+     "correct_answer": "C",
      "points": 1,
      "passage": 1,
      "explanation": "sich engagieren für."
@@ -1209,10 +1566,10 @@
      "question": "Wir sollten unsere Reise im ___ planen.",
      "options": [
       "Voraus",
-      "Betracht",
-      "Ausdruck"
+      "Ausdruck",
+      "Betracht"
      ],
-     "correct_answer": 1,
+     "correct_answer": "A",
      "points": 1,
      "passage": 1,
      "explanation": "im Voraus planen."
@@ -1221,11 +1578,11 @@
      "type": "multiple_choice",
      "question": "Warum möchte der Autor in „Ich werde Architekt“ Architektur studieren?",
      "options": [
+      "Um in einem Krankenhaus zu arbeiten",
       "Um moderne und schöne Häuser zu entwerfen",
-      "Um Lehrer zu werden",
-      "Um in einem Krankenhaus zu arbeiten"
+      "Um Lehrer zu werden"
      ],
-     "correct_answer": "A",
+     "correct_answer": "B",
      "points": 1,
      "passage": 1,
      "explanation": "Lesen Aufgabe 2: „… um moderne und schöne Häuser zu entwerfen.“"

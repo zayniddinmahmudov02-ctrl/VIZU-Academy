@@ -28,6 +28,7 @@ type Draft = {
   gaps: Record<string, Gap>;
   pairs: Record<string, string>;
   accepted: string;
+  correct: string[]; // Mehrfachauswahl
   explanation: string;
   note: string;
 };
@@ -57,6 +58,7 @@ function toDraft(q: KeyQuestion): Draft {
     gaps,
     pairs: { ...((cfg.pairs ?? {}) as Record<string, string>) },
     accepted: ((cfg.accepted ?? []) as string[]).join(" | "),
+    correct: [...((cfg.correct ?? []) as string[])],
     explanation: q.explanation ?? "",
     note: q.note ?? "",
   };
@@ -78,6 +80,8 @@ function toPayload(q: KeyQuestion, d: Draft): SaveKeyInput {
     };
   } else if (q.question_type === "MATCHING") out.config = { items: cfg.items, targets: cfg.targets, pairs: d.pairs };
   else if (q.question_type === "SHORT_ANSWER") out.config = { accepted: split(d.accepted), case_sensitive: Boolean(cfg.case_sensitive), max_length: cfg.max_length ?? 100 };
+  else if (q.question_type === "MULTI_SELECT") out.config = { options: cfg.options, correct: d.correct };
+  else if (q.question_type === "WORD_ORDER") out.config = { accepted: split(d.accepted), tokens: cfg.tokens };
   return out;
 }
 
@@ -392,8 +396,20 @@ function QuestionEditor({ kind, taskId, question: q, isLast, onSaved, onPrev, on
         </div>
       )}
 
-      {q.question_type === "SHORT_ANSWER" && (
+      {(q.question_type === "SHORT_ANSWER" || q.question_type === "WORD_ORDER") && (
         <AdminInput placeholder="Akzeptierte Antworten (mit | trennen)" value={d.accepted} onChange={(e) => setD({ ...d, accepted: e.target.value })} />
+      )}
+
+      {q.question_type === "MULTI_SELECT" && (
+        <div className="space-y-2">
+          {((cfg.options ?? []) as { id: string; text: string }[]).map((o) => (
+            <label key={o.id} className="flex items-center gap-2 text-sm text-[var(--admin-text-primary)]">
+              <input type="checkbox" checked={d.correct.includes(o.id)} aria-label={`Option ${o.id} ist richtig`}
+                     onChange={(e) => setD({ ...d, correct: e.target.checked ? [...d.correct, o.id] : d.correct.filter((x) => x !== o.id) })} />
+              {o.id}) {o.text}
+            </label>
+          ))}
+        </div>
       )}
 
       <div className="grid gap-3 sm:grid-cols-2">

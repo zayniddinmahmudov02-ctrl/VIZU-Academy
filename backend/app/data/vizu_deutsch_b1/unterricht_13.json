@@ -1,0 +1,2072 @@
+{
+ "schema_version": "1.2",
+ "language": "de",
+ "source": "vizu-deutsch-b1-book",
+ "items": [
+  {
+   "content_id": "vizu-b1-l13-kompetenz-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 13,
+   "skill": "kompetenz",
+   "title": "Einführung: B1 13. Unterricht",
+   "source": "vizu",
+   "metadata": {
+    "book_page": 226
+   },
+   "competency": "EINFUEHRUNG",
+   "html": "<h3>B1 13. Unterricht — Familie und Beziehungen</h3><p><strong>Mavzu:</strong> Familie und Beziehungen · <strong>Grammatik:</strong> doppelter Komparativ (je … desto, je … umso)</p><h4>Dars maqsadlari</h4><ul><li>je + qiyosiy daraja …, desto / umso + qiyosiy daraja …;</li><li>ikki o'sish bir-biriga bog'liqligini ifodalash;</li><li>oila va munosabatlar so'zlari.</li></ul><h4>Dars oxirida siz quyidagilarni bajara olasiz</h4><ul><li>oilangiz va do'stlaringiz bilan qancha vaqt o'tkazishingizni aytasiz;</li><li>blog, gazeta, e'lonlar, o'quvchi xatlari va ichki tartib qoidalarini o'qiysiz;</li><li>to'rt qismli Hören topshiriqlarini bajarasiz;</li><li>taklif, fikr va uzr so'rash xatlarini yozasiz;</li><li>kasal do'stga yordam rejalashtirasiz va taqdimot qilasiz.</li></ul><h4>Darsning tuzilishi</h4><p>Einführung → Wortschatz → Grammatik → Lesen → Hören → Sprechen → Schreiben → Übungen → Abschlusstest → Zusammenfassung</p>"
+  },
+  {
+   "content_id": "vizu-b1-l13-frage-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 13,
+   "skill": "frage",
+   "title": "Frage des Themas: Zeit mit Familie und Freunden",
+   "source": "book",
+   "metadata": {
+    "book_page": 227
+   },
+   "prompt": "Wie oft verbringen Sie Zeit mit Ihrer Familie und Ihren Freunden?",
+   "questions": [
+    "Ich verbringe oft / manchmal / selten Zeit mit …",
+    "Wir machen oft …",
+    "Es ist mir wichtig, …"
+   ],
+   "min_duration": 30,
+   "max_duration": 150
+  },
+  {
+   "content_id": "vizu-b1-l13-grammatik-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 13,
+   "skill": "grammatik",
+   "title": "Grammatik: Doppelter Komparativ",
+   "source": "book",
+   "metadata": {
+    "book_page": 228
+   },
+   "rules": [
+    {
+     "title": "Doppelter Komparativ",
+     "html": "<p>Mit dem doppelten Komparativ drückt man aus, dass sich eine Steigerung in zwei Teilen aufeinander bezieht.</p><table><thead><tr><th>Struktur</th><th>Beispiele</th></tr></thead><tbody><tr><td><strong>Je</strong> + Komparativ + Subjekt + Verb, <strong>desto</strong> + Komparativ + Verb + Subjekt</td><td>Je mehr Zeit ich habe, desto öfter treffe ich meine Familie.<br>Je älter man wird, desto wichtiger wird die Familie.<br>Je besser man sich versteht, desto stärker ist die Beziehung.<br>Je mehr man miteinander redet, desto weniger gibt es Missverständnisse.</td></tr><tr><td><strong>Je</strong> + Komparativ + Subjekt + Verb, <strong>umso</strong> + Komparativ + Verb + Subjekt</td><td>Je mehr ich über andere Kulturen lerne, umso offener werde ich.<br>Je früher man Probleme anspricht, umso leichter kann man sie lösen.<br>Je länger wir uns kennen, umso besser verstehen wir uns.<br>Je weniger Zeit ich habe, umso mehr schätze ich die gemeinsamen Momente.</td></tr></tbody></table><p><strong>Achtung:</strong> Im je-Satz steht das Verb am Ende, im desto- / umso-Satz gleich nach dem Komparativ.</p>"
+    }
+   ],
+   "exercises": [
+    {
+     "title": "Der Komparativ",
+     "source": "vizu",
+     "questions": [
+      {
+       "type": "gap_fill",
+       "question": "1. Ergänzen Sie.",
+       "text": "Je [[1]] (alt) die Kinder werden, desto selbstständiger sind sie.",
+       "gaps": {
+        "1": [
+         "älter"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "älter"
+      },
+      {
+       "type": "gap_fill",
+       "question": "2. Ergänzen Sie.",
+       "text": "Je mehr wir reden, desto [[1]] (gut) verstehen wir uns.",
+       "gaps": {
+        "1": [
+         "besser"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "besser"
+      },
+      {
+       "type": "gap_fill",
+       "question": "3. Ergänzen Sie.",
+       "text": "Je größer die Familie ist, desto [[1]] (laut) ist es zu Hause.",
+       "gaps": {
+        "1": [
+         "lauter"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "lauter"
+      },
+      {
+       "type": "gap_fill",
+       "question": "4. Ergänzen Sie.",
+       "text": "Je [[1]] (viel) Zeit wir zusammen verbringen, desto glücklicher sind wir.",
+       "gaps": {
+        "1": [
+         "mehr"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "mehr"
+      },
+      {
+       "type": "gap_fill",
+       "question": "5. Ergänzen Sie.",
+       "text": "Je früher du anrufst, desto [[1]] (gern) komme ich.",
+       "gaps": {
+        "1": [
+         "lieber"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "lieber"
+      },
+      {
+       "type": "gap_fill",
+       "question": "6. Ergänzen Sie.",
+       "text": "Je länger ich warte, desto [[1]] (nervös) werde ich.",
+       "gaps": {
+        "1": [
+         "nervöser"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "nervöser"
+      }
+     ],
+     "instruction": "je + Komparativ …, desto / umso + Komparativ …"
+    },
+    {
+     "title": "je … desto bauen",
+     "source": "vizu",
+     "questions": [
+      {
+       "type": "word_order",
+       "question": "Bilden Sie den Satz.",
+       "accepted": [
+        "Je mehr ich übe, desto besser spreche ich"
+       ],
+       "points": 1,
+       "tokens": [
+        "Je mehr",
+        "ich",
+        "übe,",
+        "desto besser",
+        "spreche",
+        "ich"
+       ]
+      },
+      {
+       "type": "word_order",
+       "question": "Bilden Sie den Satz.",
+       "accepted": [
+        "Je älter mein Opa wird, desto ruhiger ist er"
+       ],
+       "points": 1,
+       "tokens": [
+        "Je älter",
+        "mein Opa",
+        "wird,",
+        "desto ruhiger",
+        "ist",
+        "er"
+       ]
+      },
+      {
+       "type": "word_order",
+       "question": "Bilden Sie den Satz.",
+       "accepted": [
+        "Je öfter wir uns sehen, umso besser verstehen wir uns"
+       ],
+       "points": 1,
+       "tokens": [
+        "Je öfter",
+        "wir",
+        "uns",
+        "sehen,",
+        "umso besser",
+        "verstehen",
+        "wir",
+        "uns"
+       ]
+      }
+     ],
+     "instruction": "Bringen Sie die Satzteile in die richtige Reihenfolge."
+    }
+   ]
+  },
+  {
+   "content_id": "vizu-b1-l13-schreiben-04",
+   "level": "B1",
+   "module": 1,
+   "lesson": 13,
+   "skill": "schreiben",
+   "title": "Grammatik Aufgabe 1: Sätze mit je … desto / umso verbinden",
+   "source": "book",
+   "metadata": {
+    "book_page": 229,
+    "note": "Kitobdagi ochiq topshiriq (gapni mazmunan to'ldirish) — o'qituvchi tekshiradi."
+   },
+   "task_type": "other",
+   "prompt": "Verbinden Sie die beiden Sätze mit „je … desto …“ oder „je … umso …“.\n\n1. Du lernst mehr Deutsch. Du kannst dich besser ausdrücken. → …\n2. Du hast wenig Zeit. Du triffst deine Freunde selten. → …\n3. Die Menschen sind offen. Man fühlt sich schneller wohl. → …\n4. Du planst etwas früher. Alles läuft entspannter. → …\n5. Du kennst jemanden länger. Das Vertrauen wird größer. → …\n6. Das Wetter ist schöner. Wir unternehmen mehr zusammen. → …\n7. Du hast mehr Freizeit. Du verbringst mehr Zeit mit deiner Familie. → …\n8. Du bist gestresst. Du hast weniger Geduld. → …\n9. Du telefonierst öfter. Die Freundschaft bleibt stärker. → …\n10. Du verstehst andere besser. Es gibt weniger Missverständnisse. → …\n11. Die Kinder werden größer. Sie brauchen mehr Eigenständigkeit. → …\n12. Du interessierst dich für andere. Die Beziehungen werden tiefer. → …",
+   "min_words": 48,
+   "max_words": 300,
+   "time_limit": 15,
+   "competency": "GRAMMATIK"
+  },
+  {
+   "content_id": "vizu-b1-l13-schreiben-05",
+   "level": "B1",
+   "module": 1,
+   "lesson": 13,
+   "skill": "schreiben",
+   "title": "Grammatik Aufgabe 2: je … desto / umso ergänzen",
+   "source": "book",
+   "metadata": {
+    "book_page": 230,
+    "note": "Kitobdagi ochiq topshiriq (gapni mazmunan to'ldirish) — o'qituvchi tekshiradi."
+   },
+   "task_type": "other",
+   "prompt": "Ergänzen Sie die Sätze mit „desto“ oder „umso“.\n\n1. Je mehr ich Deutsch lerne, …\n2. Je älter man wird, …\n3. Je mehr Zeit wir miteinander verbringen, …\n4. Je weniger Stress ich habe, …\n5. Je früher du aufstehst, …\n6. Je besser man sich kennt, …\n7. Je länger du wartest, …\n8. Je weniger Geld man hat, …\n9. Je intensiver man sich bemüht, …\n10. Je mehr Verantwortung du übernimmst, …\n11. Je seltener wir uns sehen, …\n12. Je mehr Unterstützung ich bekomme, …",
+   "min_words": 48,
+   "max_words": 300,
+   "time_limit": 15,
+   "competency": "GRAMMATIK"
+  },
+  {
+   "content_id": "vizu-b1-l13-lesen-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 13,
+   "skill": "lesen",
+   "title": "Lesen Teil 1: Susannes Alltagsblog",
+   "source": "book",
+   "metadata": {
+    "book_page": "231-232",
+    "key_source": "vizu",
+    "publish_hold": "Lösung von VIZU aus dem Text abgeleitet (kein offizieller Schlüssel) — in Lösung prüfen und bestätigen",
+    "note": "Lösung von VIZU aus dem Text abgeleitet (Zitat in der Erklärung) — bitte prüfen."
+   },
+   "instruction": "Lesen Sie den Text. Sind die Aussagen richtig oder falsch?",
+   "passages": [
+    {
+     "title": "SusannesAlltagsBlog.at",
+     "text": "Donnerstag, den 23. Juni\nWas mir heute passiert ist, das glaubt mir keiner: Als ich zu Mittag nichts ahnend in der Küche beim Kochen stand, läutete mein Handy. Eine Frauenstimme erklärte mir, dass meine Brieftasche in der Bankfiliale abgegeben worden war und ich sie dort abholen könnte.\nMir wurde ganz heiß – mir war noch gar nicht aufgefallen, dass sie fehlte. Und ich hatte ja auch noch relativ viel Bargeld eingesteckt! Schnell holte ich meine Handtasche hervor und suchte nach der Brieftasche. Es stimmte! Mein Geld war tatsächlich verschwunden! Ich machte mich also auf den Weg zur Bank und überlegte, wo ich meine Brieftasche liegen gelassen hatte: Sicherlich im Supermarkt an der Kasse.\nDie Bankangestellte teilte mir mit, dass ein junger Mann die Brieftasche abgegeben hatte. Er hatte sie auf dem Parkplatz vor dem Supermarkt gefunden und wollte sie eigentlich ins Fundbüro bringen. Der Weg dorthin war für ihn zu weit und so suchte er nach einer anderen Möglichkeit. Er war so clever, dass er auf der Bankomatkarte nach meinem Namen und dem Namen meiner Bank suchte … Die Bank würde ja die Kontaktdaten zu meinem Namen haben. Er fuhr in die nächste Filiale meiner Bank und dank der Computervernetzung konnte meine Telefonnummer schnell herausgefunden werden. Zum Glück war alles noch da!\nNun weiß ich leider gar nicht, wie ich dem ehrlichen Finder danken kann. Vielleicht liest er ja diesen Blogeintrag: „Vielen, vielen Dank, lieber Finder!“\nBis bald\neure Susanne"
+    }
+   ],
+   "questions": [
+    {
+     "type": "true_false",
+     "question": "1. Erst durch den Anruf bemerkte Susanne das Fehlen ihrer Brieftasche.",
+     "points": 1,
+     "passage": 1,
+     "correct_answer": "richtig",
+     "explanation": "„… mir war noch gar nicht aufgefallen, dass sie fehlte.“"
+    },
+    {
+     "type": "true_false",
+     "question": "2. Susanne glaubte, die Brieftasche beim Bezahlen vergessen zu haben.",
+     "points": 1,
+     "passage": 1,
+     "correct_answer": "richtig",
+     "explanation": "„Sicherlich im Supermarkt an der Kasse.“"
+    },
+    {
+     "type": "true_false",
+     "question": "3. Der Finder hatte die Brieftasche ins Fundbüro gebracht.",
+     "points": 1,
+     "passage": 1,
+     "correct_answer": "falsch",
+     "explanation": "„… wollte sie eigentlich ins Fundbüro bringen. Der Weg dorthin war für ihn zu weit.“"
+    },
+    {
+     "type": "true_false",
+     "question": "4. Die Telefonnummer der Bank war in der Brieftasche.",
+     "points": 1,
+     "passage": 1,
+     "correct_answer": "falsch",
+     "explanation": "Er suchte auf der Karte nach ihrem Namen und dem Namen der Bank."
+    },
+    {
+     "type": "true_false",
+     "question": "5. In Susannes Brieftasche fehlte nichts.",
+     "points": 1,
+     "passage": 1,
+     "correct_answer": "richtig",
+     "explanation": "„Zum Glück war alles noch da!“"
+    },
+    {
+     "type": "true_false",
+     "question": "6. Susanne konnte dem Finder persönlich für seine Ehrlichkeit danken.",
+     "points": 1,
+     "passage": 1,
+     "correct_answer": "falsch",
+     "explanation": "„Nun weiß ich leider gar nicht, wie ich dem ehrlichen Finder danken kann.“"
+    }
+   ],
+   "max_score": 6
+  },
+  {
+   "content_id": "vizu-b1-l13-lesen-02",
+   "level": "B1",
+   "module": 1,
+   "lesson": 13,
+   "skill": "lesen",
+   "title": "Lesen Teil 2: Feldheim und Murten",
+   "source": "book",
+   "metadata": {
+    "book_page": "233-234",
+    "key_source": "vizu",
+    "publish_hold": "Lösung von VIZU aus dem Text abgeleitet (kein offizieller Schlüssel) — in Lösung prüfen und bestätigen",
+    "note": "Lösung von VIZU aus dem Text abgeleitet (Zitat in der Erklärung) — bitte prüfen."
+   },
+   "instruction": "Wählen Sie bei jeder Aufgabe die richtige Lösung a, b oder c.",
+   "passages": [
+    {
+     "title": "Ein Dorf für grüne Energie",
+     "text": "Ein Dorf für grüne Energie\nDas Dorf Feldheim in Brandenburg macht sich unabhängig von Öl und Kohle.\nSeit Kurzem deckt das Dorf seinen kompletten Strombedarf und drei Viertel des Wärmebedarfs durch moderne Energien. „Das funktioniert mithilfe einer modernen Anlage für Bio-Gas“, erklärt der Diplom-Physiker Eckhard Meier. „Da kommen Abfall von den Tieren, Getreide und Holz rein und werden erwärmt. Ein Motor verbrennt das Gas und erzeugt dabei Wärme. Der Motor treibt dann einen Generator an, der Strom produziert.“ Entstanden ist die Idee des „Bio-Energiedorfs“ an der Universität Göttingen. Ziel der Wissenschaftler war es zu zeigen, dass es möglich ist, ein Dorf komplett mit erneuerbaren Energien zu versorgen und damit einen Beitrag zum Klimaschutz zu leisten.\nTatsächlich: Die Bio-Gasanlage erzeugt jährlich doppelt so viel Strom wie die Gemeinde verbraucht. Der Rest wird in das Stromnetz abgegeben. Passt das Konzept auch für andere Dörfer? „Im Prinzip schon“, meint Eckhard Meier. Die technischen Anlagen könnten an anderen Orten genauso aufgebaut werden – der Raumbedarf ist gering. Man benötigt allerdings vor allem eines: aktive und begeisterte Einwohner!\n(aus einer deutschen Zeitung)"
+    },
+    {
+     "title": "Tour durch Murtens Geschichte",
+     "text": "Tour durch Murtens Geschichte\nMit der Rundfahrt „Zeitreise per Velo“ können Touristen das Städtchen Murten und seine Geschichte sportlich neu entdecken. Die Tour startet am Bahnhof von Murten, wo die sportlichen Teilnehmer auf das eigene oder ein gemietetes Velo steigen. Die weniger sportlichen und jene, die es schon immer ausprobieren wollten, steigen aufs Elektro-Velo. Dieses kann ebenfalls am Bahnhof gemietet werden.\nVom Bahnhof führt der Weg auf den historischen Hügel. Die Sportlichen kommen bei der Fahrt ins Schwitzen, während die E-Biker ganz einfach den Elektromotor nutzen. Oben angekommen kann man die wunderbare Aussicht auf den Murtensee genießen. Nach einer kurzen Pause geht es weiter nach Merlach, danach zum Hafen und in die Altstadt.\n„Mit der Velorundfahrt für Gruppen wollen wir unser Angebot für aktive Radfahrer erweitern“, sagt der Geschäftsführer von Murten Tourismus. Damit soll sowohl das Gebiet für Velo-Touristen interessant gemacht als auch der Trend zum E-Bike unterstützt werden.\n(aus einer Schweizer Broschüre)"
+    }
+   ],
+   "questions": [
+    {
+     "type": "multiple_choice",
+     "question": "7. In diesem Text geht es um …",
+     "options": [
+      "die neue Technologie von Eckhard Meier.",
+      "die umweltfreundliche Stromproduktion in Feldheim.",
+      "einen Studiengang an der Universität Göttingen."
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "8. Die Wissenschaftler wollten zeigen, dass …",
+     "options": [
+      "ein ganzes Dorf von modernen Energien leben kann.",
+      "eine Bio-Gasanlage mehr Strom produziert, als ein Dorf braucht.",
+      "man größere Mengen Strom sparen kann."
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "9. Damit die Idee auch in anderen Dörfern funktioniert, …",
+     "options": [
+      "benötigt man viel Geld.",
+      "braucht man genug Platz für die Technik.",
+      "muss die Bevölkerung dafür sein."
+     ],
+     "correct_answer": "C",
+     "points": 1,
+     "passage": 1,
+     "explanation": "„… aktive und begeisterte Einwohner!“"
+    },
+    {
+     "type": "multiple_choice",
+     "question": "10. In diesem Text geht es darum, dass …",
+     "options": [
+      "die Geschichte von Murten neu erzählt wird.",
+      "es ein neues Tourismus-Angebot gibt.",
+      "man in Murten neue Velo-Wege bauen will."
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 2
+    },
+    {
+     "type": "multiple_choice",
+     "question": "11. Für die Rundfahrt …",
+     "options": [
+      "braucht man ein eigenes Velo.",
+      "muss man nicht sportlich sein.",
+      "sollte man mit der Bahn anreisen."
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 2,
+     "explanation": "Weniger Sportliche nehmen das Elektro-Velo."
+    },
+    {
+     "type": "multiple_choice",
+     "question": "12. Der Geschäftsführer von Murten Tourismus will, dass …",
+     "options": [
+      "es in Murten mehr Stadtführungen für Gruppen gibt.",
+      "die Leute normale Velos statt Elektro-Velos benutzen.",
+      "mehr Velo-Touristen in die Region kommen."
+     ],
+     "correct_answer": "C",
+     "points": 1,
+     "passage": 2
+    }
+   ],
+   "max_score": 6
+  },
+  {
+   "content_id": "vizu-b1-l13-lesen-03",
+   "level": "B1",
+   "module": 1,
+   "lesson": 13,
+   "skill": "lesen",
+   "title": "Lesen Teil 3: Deutsch lernen und arbeiten",
+   "source": "book",
+   "metadata": {
+    "book_page": "235-236",
+    "key_source": "vizu",
+    "publish_hold": "Lösung von VIZU aus dem Text abgeleitet (kein offizieller Schlüssel) — in Lösung prüfen und bestätigen",
+    "note": "Lösung von VIZU aus dem Text abgeleitet (Zitat in der Erklärung) — bitte prüfen."
+   },
+   "instruction": "Welche Anzeige passt? Für eine Situation gibt es keine passende Anzeige (0).",
+   "passages": [
+    {
+     "title": "Anzeigen A–J",
+     "text": "A — Schweizer Autoren, leicht gemacht: Nach 100 Lernstunden schon literarische Kurzgeschichten, Romane und Gedichte lesen? Die Reihe bietet vereinfachte Originalversionen.\nB — Trainingsprogramm Deutsch: Sie wollen Ihre Sprachkenntnisse verbessern, haben aber keine Zeit für Kurse? Lernen Sie Deutsch im Internet! Gratis: 10 Kurslektionen, Erklärungen zur Grammatik, alle Übungen online.\nC — Deutsch in der Schweiz: Intensivkurse, Schreibkurse (auch als Fernstudium), Sommerkurse, Kurs „Deutsch im Hotel“. Wir bieten nur Tageskurse an!\nD — Job & Sprache-Net: Jobs für Deutschlernende in Deutschland, Österreich und der Schweiz. Erfahrungen in Hotel und Restaurant, Juni – August, Unterkunft und Verpflegung werden übernommen.\nE — Sprachschule ORION sucht engagierte Trainer und Trainerinnen (Vollzeit), Kurszeiten 8:00 – 17:00 h, Niveaus A1 – C1.\nF — Deutsch erLesen: Das Magazin erscheint einmal im Monat und enthält aktuelle Originalartikel aus der deutschen Presse.\nG — Verlag für deutsche Literatur sucht Lektor/Lektorin für die Auswahl und Korrektur von Werken junger deutscher Autoren.\nH — Deutsch in Linz: Intensivkurse Mo–Fr tagsüber. Für Berufstätige und Vielbeschäftigte flexible Kurszeiten (Termine nach Wunsch).\nI — Sprache und Kultur in Wien: Deutschkurse ganzjährig! Spezialangebote für den Sommer.\nJ — Neues Computerprogramm für Büromanagement und Buchhaltung in englischer und deutscher Sprache."
+    }
+   ],
+   "questions": [
+    {
+     "type": "matching",
+     "question": "Welche Anzeige passt zu welcher Situation? (Jede Anzeige nur einmal; „0“ = keine passt.)",
+     "items": [
+      "13. Leon möchte im Sommer im Tourismus-Bereich arbeiten, um sein Deutsch zu verbessern.",
+      "14. Giovanna sucht deutsche Hörbücher, damit sie unterwegs Deutsch lernen kann.",
+      "15. Mirjeta hat keine Zeit für einen Kurs, möchte sich aber regelmäßig über Neuigkeiten aus Deutschland informieren.",
+      "16. Maria möchte am Computer Deutsch lernen.",
+      "17. Susan liest am liebsten Literatur, wenn die Texte nicht zu schwierig sind.",
+      "18. Miroslav will den schriftlichen Ausdruck verbessern, weil er im Studium viel schreiben muss.",
+      "19. Juan kann nur am Abend einen Kurs besuchen."
+     ],
+     "targets": [
+      "Anzeige A",
+      "Anzeige B",
+      "Anzeige C",
+      "Anzeige D",
+      "Anzeige E",
+      "Anzeige F",
+      "Anzeige G",
+      "Anzeige H",
+      "Anzeige I",
+      "Anzeige J",
+      "0 — keine passende Anzeige"
+     ],
+     "pairs": {
+      "1": "D",
+      "2": "K",
+      "3": "F",
+      "4": "B",
+      "5": "A",
+      "6": "C",
+      "7": "H"
+     },
+     "points": 7,
+     "passage": 1,
+     "explanation": "13 D · 14 0 · 15 F · 16 B · 17 A · 18 C · 19 H"
+    }
+   ],
+   "max_score": 7
+  },
+  {
+   "content_id": "vizu-b1-l13-lesen-04",
+   "level": "B1",
+   "module": 1,
+   "lesson": 13,
+   "skill": "lesen",
+   "title": "Lesen Teil 4: Verbot von „Killerspielen“",
+   "source": "book",
+   "metadata": {
+    "book_page": 237,
+    "key_source": "vizu",
+    "publish_hold": "Lösung von VIZU aus dem Text abgeleitet (kein offizieller Schlüssel) — in Lösung prüfen und bestätigen",
+    "note": "Lösung von VIZU aus dem Text abgeleitet (Zitat in der Erklärung) — bitte prüfen."
+   },
+   "instruction": "Ist die Person für ein Verbot? Ja oder Nein?",
+   "passages": [
+    {
+     "title": "Leserbriefe",
+     "text": "Kommentare zu einem Artikel über das Verbot von Videospielen, in denen viel Gewalt vorkommt („Killerspiele“).\n20 — Stefan, 19, Graz: Ich könnte mir vorstellen, dass ein Verbot die gegenteilige Wirkung hätte, denn ein verbotenes Spiel ist doch noch interessanter. Außerdem ist es gar nicht möglich, alle Killerspiele abzuschaffen. Warum verbieten, wenn es im Endeffekt sowieso alle spielen?\n21 — Dagmar, 23, Leipzig: Wer entscheidet letztlich darüber, welche Spiele man nicht braucht? Viel wichtiger ist es, dass Kinder und Jugendliche lernen, selbst zwischen virtueller und realer Gewalt zu unterscheiden!\n22 — Kathleen, 49, Cuxhaven: „Töten auf Probe“ soll erlaubt sein? Nicht jeder wird zum Monster, aber die Einstellung dahinter ist Ausdruck einer unglaublichen Gleichgültigkeit. Das muss man stoppen, und zwar schnell.\n23 — Marius, 34, St. Gallen: Ich spiele solche Spiele seit bald drei Jahren. Müssen alle ein Verbot hinnehmen, nur weil einer durchdreht? Es wäre besser, die Altersbeschränkung auf 18 Jahre festzulegen und strikt einzuhalten.\n24 — Jonny, 21, Berlin: „Killerspiele“ machen schnell aggressiv und man wird davon abhängig. Außerdem besteht die Gefahr der Nachahmung. Warum man gegen diese Spiele endlich etwas tun sollte, ist klar.\n25 — Robert, 18, Winterthur: Meistens spielt man bei solchen Spielen in einem Team. Das stärkt den Teamgeist und fördert taktisches und logisches Denken!\n26 — Marinette, 38, Frankfurt: Gewisse Dinge können Menschen dazu bringen, etwas zu tun, was sie sonst nicht tun würden. Deshalb scheint mir ein Verbot sinnvoll zu sein."
+    }
+   ],
+   "questions": [
+    {
+     "type": "multiple_choice",
+     "question": "20. Stefan: Ist die Person für ein Verbot?",
+     "options": [
+      "Ja",
+      "Nein"
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "21. Dagmar: Ist die Person für ein Verbot?",
+     "options": [
+      "Ja",
+      "Nein"
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "22. Kathleen: Ist die Person für ein Verbot?",
+     "options": [
+      "Ja",
+      "Nein"
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "23. Marius: Ist die Person für ein Verbot?",
+     "options": [
+      "Ja",
+      "Nein"
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "24. Jonny: Ist die Person für ein Verbot?",
+     "options": [
+      "Ja",
+      "Nein"
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "25. Robert: Ist die Person für ein Verbot?",
+     "options": [
+      "Ja",
+      "Nein"
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "26. Marinette: Ist die Person für ein Verbot?",
+     "options": [
+      "Ja",
+      "Nein"
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 1
+    }
+   ],
+   "max_score": 7
+  },
+  {
+   "content_id": "vizu-b1-l13-lesen-05",
+   "level": "B1",
+   "module": 1,
+   "lesson": 13,
+   "skill": "lesen",
+   "title": "Lesen Teil 5: Hausordnung des BZW",
+   "source": "book",
+   "metadata": {
+    "book_page": 238,
+    "key_source": "vizu",
+    "publish_hold": "Lösung von VIZU aus dem Text abgeleitet (kein offizieller Schlüssel) — in Lösung prüfen und bestätigen",
+    "note": "Lösung von VIZU aus dem Text abgeleitet (Zitat in der Erklärung) — bitte prüfen."
+   },
+   "instruction": "Lesen Sie die Hausordnung und wählen Sie die richtige Lösung.",
+   "passages": [
+    {
+     "title": "Hausordnung",
+     "text": "Hausordnung des Dresdner Berufsbildungszentrums BZW\nUnterrichtszeiten: Die vereinbarten Unterrichtszeiten sind verbindlich. Ist die Lehrperson zehn Minuten nach Unterrichtsbeginn nicht da, informiert die Klassenvertretung das Sekretariat.\nOrdnung: In sämtlichen Räumen ist auf Ordnung und Sauberkeit zu achten. Außerhalb der Unterrichtszeiten dürfen sich Lernende nicht in den Klassenräumen aufhalten. Es ist untersagt, in den Klassenräumen etwas an die Wände zu kleben oder zu schreiben und Schulmöbel in andere Räume zu bringen.\nAlkohol- und Drogenkonsum: Der Konsum von Alkohol und Drogen ist auf dem gesamten Schulareal verboten. In Ausnahmefällen kann die Schulleitung den Konsum von Alkohol erlauben.\nRauchen: Rauchen ist nur im Freien beziehungsweise in den dafür vorgesehenen Zonen gestattet.\nDiebstahl: Die Schule stellt den Lernenden und Mitarbeitenden kostenlos Schließfächer zur Verfügung. Für verlorene Schlüssel wird eine Gebühr von 50 Euro erhoben. Die Schule übernimmt für Diebstähle keine Haftung.\nParkplätze: Fahrräder müssen in den dafür vorgesehenen Fahrradkeller gebracht und abgeschlossen werden. Mopeds und Motorräder sind nicht erlaubt."
+    }
+   ],
+   "questions": [
+    {
+     "type": "multiple_choice",
+     "question": "27. Schüler …",
+     "options": [
+      "dürfen keine Fahrräder mit zur Schule bringen.",
+      "dürfen ihre Fahrräder auf den Schulhof stellen.",
+      "müssen ihre Fahrräder in einen speziellen Raum stellen."
+     ],
+     "correct_answer": "C",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "28. Für die Klassenräume des BZW gilt:",
+     "options": [
+      "Schüler dürfen keine Poster aufhängen.",
+      "Schüler müssen dort selber aufräumen.",
+      "Schüler können dort nach dem Unterricht lernen."
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "29. Um die verschließbaren Fächer benutzen zu können, muss man …",
+     "options": [
+      "einen Schlüssel im Sekretariat verlangen.",
+      "einmalig 50 Euro zahlen.",
+      "Schüler sein oder im BZW arbeiten."
+     ],
+     "correct_answer": "C",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "30. Das Trinken von Alkohol …",
+     "options": [
+      "kann von der Schulleitung genehmigt werden.",
+      "muss der Lehrperson gemeldet werden.",
+      "ist ohne Ausnahme verboten."
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 1
+    }
+   ],
+   "max_score": 4
+  },
+  {
+   "content_id": "vizu-b1-l13-hoeren-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 13,
+   "skill": "hoeren",
+   "title": "Hören Teil 1: Fünf kurze Texte",
+   "source": "book",
+   "metadata": {
+    "book_page": 239,
+    "key_source": "pending",
+    "note": "Audio und Lösung fehlen im Quellmaterial — Audio hochladen und Lösung festlegen."
+   },
+   "key_pending": true,
+   "instruction": "Sie hören fünf kurze Texte zweimal. Zu jedem Text lösen Sie zwei Aufgaben.",
+   "questions": [
+    {
+     "type": "true_false",
+     "question": "1. Der Termin von Frau Stein wird verschoben.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "2. Frau Stein soll …",
+     "options": [
+      "die Chipkarte mitbringen.",
+      "zehn Euro bezahlen.",
+      "zurückrufen."
+     ],
+     "points": 1
+    },
+    {
+     "type": "true_false",
+     "question": "3. Herr Thomas informiert Frau Brahms über neue Versicherungstarife.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "4. Herr Thomas …",
+     "options": [
+      "möchte, dass Frau Brahms einen neuen Vertrag abschließt.",
+      "braucht Zeugnisse von Frau Brahms.",
+      "ruft später noch einmal an."
+     ],
+     "points": 1
+    },
+    {
+     "type": "true_false",
+     "question": "5. Sie hören Veranstaltungstipps für München.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "6. Auf der Autobahn gibt es Stau wegen …",
+     "options": [
+      "einer Baustelle.",
+      "des Berufsverkehrs.",
+      "eines Unfalls."
+     ],
+     "points": 1
+    },
+    {
+     "type": "true_false",
+     "question": "7. Sie hören eine Information für eine Reisegruppe.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "8. Welcher Zug fällt aus? Der Zug nach …",
+     "options": [
+      "Bern.",
+      "Genf.",
+      "Lausanne."
+     ],
+     "points": 1
+    },
+    {
+     "type": "true_false",
+     "question": "9. Das Wetter wird im Osten Deutschlands besser.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "10. Vorausgesagt werden …",
+     "options": [
+      "Gewitter an der Elbe.",
+      "Temperaturen unter 10 Grad.",
+      "starke Regenfälle im Westen."
+     ],
+     "points": 1
+    }
+   ],
+   "max_score": 10
+  },
+  {
+   "content_id": "vizu-b1-l13-hoeren-02",
+   "level": "B1",
+   "module": 1,
+   "lesson": 13,
+   "skill": "hoeren",
+   "title": "Hören Teil 2: Führung durch das Münchner Stadtmuseum",
+   "source": "book",
+   "metadata": {
+    "book_page": 240,
+    "key_source": "pending",
+    "note": "Audio und Lösung fehlen im Quellmaterial — Audio hochladen und Lösung festlegen."
+   },
+   "key_pending": true,
+   "instruction": "Sie hören einen Text einmal.",
+   "questions": [
+    {
+     "type": "multiple_choice",
+     "question": "11. Das Museum ist …",
+     "options": [
+      "sehr voll.",
+      "teilweise geschlossen.",
+      "ziemlich leer."
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "12. Was zeigt der Museumsführer den Touristen?",
+     "options": [
+      "alle Ausstellungen",
+      "die Hauptausstellung",
+      "die Sonderausstellungen"
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "13. Wo ist der Treffpunkt am Nachmittag?",
+     "options": [
+      "am Eingang",
+      "an der Garderobe",
+      "im Café"
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "14. Die Ausstellung beschäftigt sich mit …",
+     "options": [
+      "dem Oktoberfest.",
+      "der bayerischen Küche.",
+      "der Geschichte Münchens."
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "15. Der Museumsführer empfiehlt den Teilnehmern einen …",
+     "options": [
+      "Restaurantbesuch.",
+      "Cafébesuch.",
+      "Biergartenbesuch."
+     ],
+     "points": 1
+    }
+   ],
+   "max_score": 5
+  },
+  {
+   "content_id": "vizu-b1-l13-hoeren-03",
+   "level": "B1",
+   "module": 1,
+   "lesson": 13,
+   "skill": "hoeren",
+   "title": "Hören Teil 3: Gespräch über ein Fest",
+   "source": "book",
+   "metadata": {
+    "book_page": 241,
+    "key_source": "pending",
+    "note": "Audio und Lösung fehlen im Quellmaterial — Audio hochladen und Lösung festlegen."
+   },
+   "key_pending": true,
+   "instruction": "An einer Bushaltestelle unterhalten sich ein Mann und eine Frau über ein Fest. Richtig oder falsch?",
+   "questions": [
+    {
+     "type": "true_false",
+     "question": "16. Bei dem Fest wurde der Geburtstag von Annas Mann gefeiert.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "true_false",
+     "question": "17. Nadia ist vom Haus der Gastgeber begeistert.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "true_false",
+     "question": "18. Nadia arbeitet beim Fernsehen.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "true_false",
+     "question": "19. Das Essen war ausgezeichnet.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "true_false",
+     "question": "20. Nadia hat zusammen mit dem Musiker gespielt.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "true_false",
+     "question": "21. Nadia hat auch Jazz gespielt.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "true_false",
+     "question": "22. Das Fest dauerte bis nach 12 Uhr nachts.",
+     "points": 1,
+     "passage": 1
+    }
+   ],
+   "max_score": 7
+  },
+  {
+   "content_id": "vizu-b1-l13-hoeren-04",
+   "level": "B1",
+   "module": 1,
+   "lesson": 13,
+   "skill": "hoeren",
+   "title": "Hören Teil 4: Diskussion — Kinderkrippe",
+   "source": "book",
+   "metadata": {
+    "book_page": 242,
+    "key_source": "pending",
+    "note": "Audio und Lösung fehlen im Quellmaterial — Audio hochladen und Lösung festlegen."
+   },
+   "key_pending": true,
+   "instruction": "„Sollen kleine Kinder in die Kinderkrippe gehen?“ Sie hören zweimal. Wer sagt was?",
+   "questions": [
+    {
+     "type": "multiple_choice",
+     "question": "23. Wer sagt das? „Kinder lernen soziales Verhalten erst ab einem bestimmten Alter.“",
+     "options": [
+      "Moderator",
+      "Dana Schneider",
+      "Florian Bader"
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "24. Wer sagt das? „Für den Erfolg im Beruf ist es wichtig, immer zu arbeiten.“",
+     "options": [
+      "Moderator",
+      "Dana Schneider",
+      "Florian Bader"
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "25. Wer sagt das? „Es ist möglich, Kinder zu haben und auch zu arbeiten.“",
+     "options": [
+      "Moderator",
+      "Dana Schneider",
+      "Florian Bader"
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "26. Wer sagt das? „In der Krippe lernen Kinder andere Dinge als zu Hause.“",
+     "options": [
+      "Moderator",
+      "Dana Schneider",
+      "Florian Bader"
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "27. Wer sagt das? „In Krippen müssen Erzieherinnen viele Kinder gleichzeitig betreuen.“",
+     "options": [
+      "Moderator",
+      "Dana Schneider",
+      "Florian Bader"
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "28. Wer sagt das? „Kinder sollen lernen, sich auch mal alleine zu beschäftigen.“",
+     "options": [
+      "Moderator",
+      "Dana Schneider",
+      "Florian Bader"
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "29. Wer sagt das? „Manche Kindertagesstätten haben zu wenig Geld.“",
+     "options": [
+      "Moderator",
+      "Dana Schneider",
+      "Florian Bader"
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "30. Wer sagt das? „Auch Familien mit wenig Geld sollen Kinder haben können.“",
+     "options": [
+      "Moderator",
+      "Dana Schneider",
+      "Florian Bader"
+     ],
+     "points": 1
+    }
+   ],
+   "max_score": 8
+  },
+  {
+   "content_id": "vizu-b1-l13-schreiben-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 13,
+   "skill": "schreiben",
+   "title": "Schreiben Aufgabe 1: E-Mail — Meine Geburtstagsfeier",
+   "source": "book",
+   "metadata": {
+    "book_page": 243
+   },
+   "task_type": "email",
+   "prompt": "Sie haben vor einer Woche Ihren Geburtstag gefeiert. Ein Freund / Eine Freundin konnte nicht kommen, weil er / sie krank war. Schreiben Sie eine E-Mail (circa 80 Wörter):\n- Beschreiben Sie: Wie war die Feier?\n- Begründen Sie: Welches Geschenk finden Sie besonders toll und warum?\n- Machen Sie einen Vorschlag für ein Treffen.\nAchten Sie auf den Textaufbau (Anrede, Einleitung, Reihenfolge, Schluss).",
+   "audience": "Freund / Freundin (informell)",
+   "min_words": 60,
+   "max_words": 130,
+   "time_limit": 20
+  },
+  {
+   "content_id": "vizu-b1-l13-schreiben-02",
+   "level": "B1",
+   "module": 1,
+   "lesson": 13,
+   "skill": "schreiben",
+   "title": "Schreiben Aufgabe 2: Gästebuch — Persönliche Kontakte und Internet",
+   "source": "book",
+   "metadata": {
+    "book_page": 243
+   },
+   "task_type": "opinion",
+   "prompt": "Zur Fernsehsendung „Persönliche Kontakte und Internet“ lesen Sie im Gästebuch: Tanja: „Ich finde es schlimm, dass persönliche Treffen immer seltener werden. Freunde wohnen oft sehr weit auseinander, und da ist man froh über das Internet. Aber Kontakte im Internet können doch persönliche Treffen nicht ersetzen!“\n\nSchreiben Sie nun Ihre Meinung zum Thema (circa 80 Wörter).",
+   "audience": "Online-Gästebuch",
+   "min_words": 60,
+   "max_words": 150,
+   "time_limit": 25
+  },
+  {
+   "content_id": "vizu-b1-l13-schreiben-03",
+   "level": "B1",
+   "module": 1,
+   "lesson": 13,
+   "skill": "schreiben",
+   "title": "Schreiben Aufgabe 3: Formelle E-Mail — Termin absagen",
+   "source": "book",
+   "metadata": {
+    "book_page": 243
+   },
+   "task_type": "email",
+   "prompt": "Ihre Kursleiterin, Frau Müller, hat Sie zu einem Gespräch über Ihre persönlichen Lernziele eingeladen. Zu dem Termin können Sie nicht kommen. Entschuldigen Sie sich höflich und berichten Sie, warum (circa 40 Wörter). Vergessen Sie nicht die Anrede und den Gruß.",
+   "audience": "Frau Müller (formell)",
+   "min_words": 30,
+   "max_words": 80,
+   "time_limit": 15
+  },
+  {
+   "content_id": "vizu-b1-l13-sprechen-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 13,
+   "skill": "sprechen",
+   "title": "Sprechen Teil 1: Gemeinsam planen — Besuch im Krankenhaus",
+   "source": "book",
+   "metadata": {
+    "book_page": 244
+   },
+   "topic": "Besuch im Krankenhaus und Hilfe planen",
+   "prompt": "Ein Teilnehmer aus dem Deutschkurs hatte einen Unfall und liegt im Krankenhaus. Sie möchten ihn besuchen und ein Geschenk mitbringen. Nächste Woche wird er entlassen und braucht Hilfe. Planen Sie gemeinsam: Wann besuchen? Wie hinkommen? Was mitnehmen? Wie kann man helfen?",
+   "questions": [
+    "Wann besuchen?",
+    "Wie hinkommen?",
+    "Was mitnehmen?",
+    "Wie helfen?"
+   ],
+   "response_type": "dialog",
+   "min_duration": 90,
+   "max_duration": 180,
+   "speech_goal": "Vorschläge machen, reagieren, gemeinsam entscheiden."
+  },
+  {
+   "content_id": "vizu-b1-l13-sprechen-02",
+   "level": "B1",
+   "module": 1,
+   "lesson": 13,
+   "skill": "sprechen",
+   "title": "Sprechen Teil 2: Präsentation — Brauchen Kinder Handys?",
+   "source": "book",
+   "metadata": {
+    "book_page": 245
+   },
+   "topic": "„Papa, ich will ein Handy!“",
+   "prompt": "Sie sollen Ihren Zuhörern ein aktuelles Thema präsentieren: Brauchen Kinder Mobiltelefone?\nFolie 1: Stellen Sie das Thema vor („Papa, ich will ein Handy!“) und erklären Sie Inhalt und Struktur.\nFolie 2: Berichten Sie von Ihrer Situation oder einem Erlebnis (Meine persönlichen Erfahrungen).\nFolie 3: Berichten Sie von der Situation in Ihrem Heimatland (die Rolle von Handys) und geben Sie Beispiele.\nFolie 4: Nennen Sie Vor- und Nachteile und Ihre Meinung, mit Beispielen.\nFolie 5: Beenden Sie die Präsentation und bedanken Sie sich bei den Zuhörern.",
+   "questions": [
+    "Thema",
+    "Erfahrungen",
+    "Heimatland",
+    "Vor- und Nachteile",
+    "Abschluss"
+   ],
+   "response_type": "monolog",
+   "preparation_time": 300,
+   "min_duration": 120,
+   "max_duration": 180,
+   "speech_goal": "Präsentation mit fünf Folien."
+  },
+  {
+   "content_id": "vizu-b1-l13-sprechen-03",
+   "level": "B1",
+   "module": 1,
+   "lesson": 13,
+   "skill": "sprechen",
+   "title": "Sprechen Teil 2: Präsentation — Sehen Kinder zu viel fern?",
+   "source": "book",
+   "metadata": {
+    "book_page": 246
+   },
+   "topic": "„Nur noch 5 Minuten!“",
+   "prompt": "Sie sollen Ihren Zuhörern ein aktuelles Thema präsentieren: Sehen Kinder zu viel fern?\nFolie 1: Stellen Sie das Thema vor („Mama, es ist gerade so lustig … nur noch 5 Minuten!“) und erklären Sie Inhalt und Struktur.\nFolie 2: Berichten Sie von Ihrer Situation oder einem Erlebnis (Meine persönlichen Erfahrungen).\nFolie 3: Berichten Sie von der Situation in Ihrem Heimatland (die Situation) und geben Sie Beispiele.\nFolie 4: Nennen Sie Vor- und Nachteile und Ihre Meinung, mit Beispielen.\nFolie 5: Beenden Sie die Präsentation und bedanken Sie sich bei den Zuhörern.",
+   "questions": [
+    "Thema",
+    "Erfahrungen",
+    "Heimatland",
+    "Vor- und Nachteile",
+    "Abschluss"
+   ],
+   "response_type": "monolog",
+   "preparation_time": 300,
+   "min_duration": 120,
+   "max_duration": 180,
+   "speech_goal": "Präsentation mit fünf Folien."
+  },
+  {
+   "content_id": "vizu-b1-l13-wortschatz-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 13,
+   "skill": "wortschatz",
+   "title": "Wortschatz: Familie und Beziehungen",
+   "source": "book",
+   "metadata": {
+    "book_page": 247,
+    "note": "Das Buch gibt Beispielsätze; die usbekischen Übersetzungen stammen von VIZU."
+   },
+   "words": [
+    {
+     "word": "Familie",
+     "article": "die",
+     "translation": "oila",
+     "example": "Meine Familie ist mir sehr wichtig.",
+     "group": "Familie und Beziehungen"
+    },
+    {
+     "word": "Vater",
+     "article": "der",
+     "translation": "ota",
+     "example": "Mein Vater arbeitet als Ingenieur.",
+     "group": "Familie und Beziehungen"
+    },
+    {
+     "word": "Mutter",
+     "article": "die",
+     "translation": "ona",
+     "example": "Meine Mutter ist sehr fürsorglich.",
+     "group": "Familie und Beziehungen"
+    },
+    {
+     "word": "Bruder",
+     "article": "der",
+     "translation": "aka, uka",
+     "example": "Ich habe einen Bruder und eine Schwester.",
+     "group": "Familie und Beziehungen"
+    },
+    {
+     "word": "Schwester",
+     "article": "die",
+     "translation": "opa, singil",
+     "example": "Ich habe einen Bruder und eine Schwester.",
+     "group": "Familie und Beziehungen"
+    },
+    {
+     "word": "die Großeltern",
+     "translation": "buva-buvilar",
+     "example": "Meine Großeltern wohnen auf dem Land.",
+     "group": "Familie und Beziehungen"
+    },
+    {
+     "word": "die Verwandten",
+     "translation": "qarindoshlar",
+     "example": "Wir treffen uns oft mit unseren Verwandten.",
+     "group": "Familie und Beziehungen"
+    },
+    {
+     "word": "Partner",
+     "article": "der",
+     "translation": "juft, sherik (erkak)",
+     "example": "Ich bin seit zwei Jahren in einer festen Beziehung.",
+     "group": "Familie und Beziehungen"
+    },
+    {
+     "word": "Partnerin",
+     "article": "die",
+     "translation": "juft, sherik (ayol)",
+     "example": "Meine Partnerin kommt aus Wien.",
+     "group": "Familie und Beziehungen"
+    },
+    {
+     "word": "Ehe",
+     "article": "die",
+     "translation": "nikoh",
+     "example": "Sie haben letztes Jahr geheiratet.",
+     "group": "Familie und Beziehungen"
+    },
+    {
+     "word": "Kind",
+     "article": "das",
+     "translation": "bola",
+     "example": "Sie haben ein kleines Kind.",
+     "group": "Familie und Beziehungen"
+    },
+    {
+     "word": "Freund",
+     "article": "der",
+     "translation": "do'st",
+     "example": "Meine Freunde unterstützen mich immer.",
+     "group": "Familie und Beziehungen"
+    },
+    {
+     "word": "Freundin",
+     "article": "die",
+     "translation": "dugona",
+     "example": "Meine Freundin wohnt in der Nähe.",
+     "group": "Familie und Beziehungen"
+    },
+    {
+     "word": "Liebe",
+     "article": "die",
+     "translation": "muhabbat",
+     "example": "Liebe ist die Basis für eine gute Beziehung.",
+     "group": "Familie und Beziehungen"
+    },
+    {
+     "word": "Haushalt",
+     "article": "der",
+     "translation": "ro'zg'or",
+     "example": "Wir teilen uns die Aufgaben im Haushalt.",
+     "group": "Familie und Beziehungen"
+    },
+    {
+     "word": "Streit",
+     "article": "der",
+     "translation": "janjal",
+     "example": "In jeder Familie gibt es manchmal Streit.",
+     "group": "Familie und Beziehungen"
+    },
+    {
+     "word": "Vertrauen",
+     "article": "das",
+     "translation": "ishonch",
+     "example": "Vertrauen ist in einer Beziehung sehr wichtig.",
+     "group": "Familie und Beziehungen"
+    },
+    {
+     "word": "Unterstützung",
+     "article": "die",
+     "translation": "qo'llab-quvvatlash",
+     "example": "Meine Familie gibt mir immer Unterstützung.",
+     "group": "Familie und Beziehungen"
+    }
+   ],
+   "exercises": [
+    {
+     "title": "Zuordnung",
+     "source": "vizu",
+     "questions": [
+      {
+       "type": "matching",
+       "question": "Was passt zusammen? (Familie und Beziehungen 1)",
+       "items": [
+        "die Familie",
+        "der Vater",
+        "die Mutter",
+        "der Bruder",
+        "die Schwester",
+        "die Großeltern"
+       ],
+       "targets": [
+        "oila",
+        "ota",
+        "ona",
+        "aka, uka",
+        "opa, singil",
+        "buva-buvilar",
+        "qarindoshlar"
+       ],
+       "pairs": {
+        "1": "A",
+        "2": "B",
+        "3": "C",
+        "4": "D",
+        "5": "E",
+        "6": "F"
+       },
+       "points": 6,
+       "passage": 1
+      },
+      {
+       "type": "matching",
+       "question": "Was passt zusammen? (Familie und Beziehungen 2)",
+       "items": [
+        "die Verwandten",
+        "der Partner",
+        "die Partnerin",
+        "die Ehe",
+        "das Kind",
+        "der Freund"
+       ],
+       "targets": [
+        "qarindoshlar",
+        "juft, sherik (erkak)",
+        "juft, sherik (ayol)",
+        "nikoh",
+        "bola",
+        "do'st",
+        "oila"
+       ],
+       "pairs": {
+        "1": "A",
+        "2": "B",
+        "3": "C",
+        "4": "D",
+        "5": "E",
+        "6": "F"
+       },
+       "points": 6,
+       "passage": 1
+      },
+      {
+       "type": "matching",
+       "question": "Was passt zusammen? (Familie und Beziehungen 3)",
+       "items": [
+        "die Freundin",
+        "die Liebe",
+        "der Haushalt",
+        "der Streit",
+        "das Vertrauen",
+        "die Unterstützung"
+       ],
+       "targets": [
+        "dugona",
+        "muhabbat",
+        "ro'zg'or",
+        "janjal",
+        "ishonch",
+        "qo'llab-quvvatlash",
+        "oila"
+       ],
+       "pairs": {
+        "1": "A",
+        "2": "B",
+        "3": "C",
+        "4": "D",
+        "5": "E",
+        "6": "F"
+       },
+       "points": 6,
+       "passage": 1
+      }
+     ],
+     "instruction": "Nemischa so'zni tarjimasi bilan moslashtiring."
+    },
+    {
+     "title": "O'zbekcha → nemischa",
+     "source": "vizu",
+     "questions": [
+      {
+       "type": "multiple_choice",
+       "question": "„ota“ — nemischa qanday?",
+       "options": [
+        "der Vater",
+        "der Bruder",
+        "die Familie"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„ona“ — nemischa qanday?",
+       "options": [
+        "die Familie",
+        "das Kind",
+        "die Mutter"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„aka, uka“ — nemischa qanday?",
+       "options": [
+        "die Liebe",
+        "der Bruder",
+        "die Schwester"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„opa, singil“ — nemischa qanday?",
+       "options": [
+        "die Schwester",
+        "die Mutter",
+        "die Familie"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„buva-buvilar“ — nemischa qanday?",
+       "options": [
+        "das Vertrauen",
+        "der Streit",
+        "die Großeltern"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„qarindoshlar“ — nemischa qanday?",
+       "options": [
+        "der Haushalt",
+        "die Verwandten",
+        "die Ehe"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„juft, sherik (erkak)“ — nemischa qanday?",
+       "options": [
+        "das Vertrauen",
+        "der Partner",
+        "die Liebe"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„juft, sherik (ayol)“ — nemischa qanday?",
+       "options": [
+        "der Streit",
+        "die Partnerin",
+        "der Haushalt"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„nikoh“ — nemischa qanday?",
+       "options": [
+        "der Haushalt",
+        "die Unterstützung",
+        "die Ehe"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„bola“ — nemischa qanday?",
+       "options": [
+        "die Mutter",
+        "das Kind",
+        "der Bruder"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„do'st“ — nemischa qanday?",
+       "options": [
+        "die Ehe",
+        "der Freund",
+        "der Streit"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„dugona“ — nemischa qanday?",
+       "options": [
+        "die Partnerin",
+        "die Freundin",
+        "der Partner"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„muhabbat“ — nemischa qanday?",
+       "options": [
+        "der Partner",
+        "die Liebe",
+        "das Vertrauen"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„ro'zg'or“ — nemischa qanday?",
+       "options": [
+        "der Haushalt",
+        "der Streit",
+        "die Partnerin"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„janjal“ — nemischa qanday?",
+       "options": [
+        "der Streit",
+        "der Haushalt",
+        "die Familie"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      }
+     ],
+     "instruction": "O'zbekcha tarjimaga mos nemischa so'z yoki iborani tanlang."
+    },
+    {
+     "title": "Der, die oder das?",
+     "source": "vizu",
+     "questions": [
+      {
+       "type": "gap_fill",
+       "question": "Wählen Sie das richtige Wort.",
+       "text": "[[1]] Familie (oila)",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "die"
+         ],
+         "options": [
+          "der",
+          "die",
+          "das"
+         ]
+        }
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Wählen Sie das richtige Wort.",
+       "text": "[[1]] Vater (ota)",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "der"
+         ],
+         "options": [
+          "der",
+          "die",
+          "das"
+         ]
+        }
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Wählen Sie das richtige Wort.",
+       "text": "[[1]] Mutter (ona)",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "die"
+         ],
+         "options": [
+          "der",
+          "die",
+          "das"
+         ]
+        }
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Wählen Sie das richtige Wort.",
+       "text": "[[1]] Bruder (aka, uka)",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "der"
+         ],
+         "options": [
+          "der",
+          "die",
+          "das"
+         ]
+        }
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Wählen Sie das richtige Wort.",
+       "text": "[[1]] Schwester (opa, singil)",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "die"
+         ],
+         "options": [
+          "der",
+          "die",
+          "das"
+         ]
+        }
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Wählen Sie das richtige Wort.",
+       "text": "[[1]] Partner (juft, sherik (erkak))",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "der"
+         ],
+         "options": [
+          "der",
+          "die",
+          "das"
+         ]
+        }
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Wählen Sie das richtige Wort.",
+       "text": "[[1]] Partnerin (juft, sherik (ayol))",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "die"
+         ],
+         "options": [
+          "der",
+          "die",
+          "das"
+         ]
+        }
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Wählen Sie das richtige Wort.",
+       "text": "[[1]] Ehe (nikoh)",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "die"
+         ],
+         "options": [
+          "der",
+          "die",
+          "das"
+         ]
+        }
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Wählen Sie das richtige Wort.",
+       "text": "[[1]] Kind (bola)",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "das"
+         ],
+         "options": [
+          "der",
+          "die",
+          "das"
+         ]
+        }
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Wählen Sie das richtige Wort.",
+       "text": "[[1]] Freund (do'st)",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "der"
+         ],
+         "options": [
+          "der",
+          "die",
+          "das"
+         ]
+        }
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Wählen Sie das richtige Wort.",
+       "text": "[[1]] Freundin (dugona)",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "die"
+         ],
+         "options": [
+          "der",
+          "die",
+          "das"
+         ]
+        }
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Wählen Sie das richtige Wort.",
+       "text": "[[1]] Liebe (muhabbat)",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "die"
+         ],
+         "options": [
+          "der",
+          "die",
+          "das"
+         ]
+        }
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Wählen Sie das richtige Wort.",
+       "text": "[[1]] Haushalt (ro'zg'or)",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "der"
+         ],
+         "options": [
+          "der",
+          "die",
+          "das"
+         ]
+        }
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Wählen Sie das richtige Wort.",
+       "text": "[[1]] Streit (janjal)",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "der"
+         ],
+         "options": [
+          "der",
+          "die",
+          "das"
+         ]
+        }
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Wählen Sie das richtige Wort.",
+       "text": "[[1]] Vertrauen (ishonch)",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "das"
+         ],
+         "options": [
+          "der",
+          "die",
+          "das"
+         ]
+        }
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      }
+     ],
+     "instruction": "Har bir so'zning artiklini tanlang."
+    }
+   ],
+   "auto_practice": false
+  },
+  {
+   "content_id": "vizu-b1-l13-schreiben-06",
+   "level": "B1",
+   "module": 1,
+   "lesson": 13,
+   "skill": "schreiben",
+   "title": "Wortschatz-Aufgabe: 5 Wörter — eigene Sätze",
+   "source": "book",
+   "metadata": {
+    "book_page": 247
+   },
+   "task_type": "other",
+   "prompt": "Wählen Sie 5 Wörter aus der Liste und schreiben Sie je einen eigenen Satz zum Thema „Familie und Beziehungen“. Redemittel: In meiner Familie … · Für mich ist … wichtig, weil … · Ich verstehe mich gut / schlecht mit … · In Zukunft möchte ich …\n\n1. die Familie\n2. der Vater\n3. die Mutter\n4. der Bruder\n5. die Schwester\n6. die Großeltern\n7. die Verwandten\n8. der Partner\n9. die Partnerin\n10. die Ehe\n11. das Kind\n12. der Freund\n13. die Freundin\n14. die Liebe\n15. der Haushalt\n16. der Streit\n17. das Vertrauen\n18. die Unterstützung",
+   "min_words": 30,
+   "max_words": 200,
+   "time_limit": 15,
+   "competency": "WORTSCHATZ"
+  },
+  {
+   "content_id": "vizu-b1-l13-uebungen-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 13,
+   "skill": "uebungen",
+   "title": "Übungen: B1 13. Unterricht",
+   "source": "vizu",
+   "exercises": [
+    {
+     "title": "Sätze mit je … desto / umso bauen",
+     "source": "vizu",
+     "questions": [
+      {
+       "type": "word_order",
+       "question": "Bilden Sie den Satz.",
+       "accepted": [
+        "Je mehr Zeit ich habe, desto öfter treffe ich meine Familie"
+       ],
+       "points": 1
+      },
+      {
+       "type": "word_order",
+       "question": "Bilden Sie den Satz.",
+       "accepted": [
+        "Je älter man wird, desto wichtiger wird die Familie"
+       ],
+       "points": 1
+      },
+      {
+       "type": "word_order",
+       "question": "Bilden Sie den Satz.",
+       "accepted": [
+        "Je länger wir uns kennen, umso besser verstehen wir uns"
+       ],
+       "points": 1
+      },
+      {
+       "type": "word_order",
+       "question": "Bilden Sie den Satz.",
+       "accepted": [
+        "Je früher man Probleme anspricht, umso leichter kann man sie lösen"
+       ],
+       "points": 1
+      },
+      {
+       "type": "word_order",
+       "question": "Bilden Sie den Satz.",
+       "accepted": [
+        "Je besser man sich versteht, desto stärker ist die Beziehung"
+       ],
+       "points": 1
+      }
+     ],
+     "instruction": "Bringen Sie die Wörter in die richtige Reihenfolge (Beispiele aus dem Buch, S. 228)."
+    }
+   ]
+  },
+  {
+   "content_id": "vizu-b1-l13-yakuniy-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 13,
+   "skill": "yakuniy",
+   "title": "Abschlusstest: B1 13. Unterricht",
+   "source": "vizu",
+   "instruction": "Abschlusstest zum doppelten Komparativ, Lesen und Wortschatz.",
+   "questions": [
+    {
+     "type": "multiple_choice",
+     "question": "Wo steht das Verb im je-Satz?",
+     "options": [
+      "am Ende",
+      "an zweiter Stelle",
+      "nach „je“"
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "„umso“ kann man ersetzen durch …",
+     "options": [
+      "trotzdem",
+      "desto",
+      "als"
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Je mehr man miteinander redet, ___ weniger gibt es Missverständnisse.",
+     "options": [
+      "desto",
+      "dass",
+      "als"
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Je älter man wird, desto ___ wird die Familie.",
+     "options": [
+      "wichtig",
+      "wichtiger",
+      "am wichtigsten"
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "word_order",
+     "question": "Bilden Sie den Satz.",
+     "accepted": [
+      "Je weniger Zeit ich habe, umso mehr schätze ich die gemeinsamen Momente"
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Wer brachte Susannes Brieftasche zur Bank?",
+     "options": [
+      "die Polizei",
+      "eine Verkäuferin",
+      "ein junger Mann"
+     ],
+     "correct_answer": "C",
+     "points": 1,
+     "passage": 1,
+     "explanation": "Lesen Teil 1."
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Wie viel Strom erzeugt die Anlage in Feldheim?",
+     "options": [
+      "die Hälfte",
+      "doppelt so viel wie verbraucht",
+      "genau so viel wie verbraucht"
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1,
+     "explanation": "Lesen Teil 2."
+    },
+    {
+     "type": "multiple_choice",
+     "question": "„die Verwandten“ bedeutet auf Usbekisch …",
+     "options": [
+      "qarindoshlar",
+      "hamkasblar",
+      "qo'shnilar"
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "„das Vertrauen“ bedeutet …",
+     "options": [
+      "janjal",
+      "ishonch",
+      "nikoh"
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "„die Ehe“ bedeutet …",
+     "options": [
+      "nikoh",
+      "do'stlik",
+      "bolalik"
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 1
+    }
+   ]
+  },
+  {
+   "content_id": "vizu-b1-l13-kompetenz-02",
+   "level": "B1",
+   "module": 1,
+   "lesson": 13,
+   "skill": "kompetenz",
+   "title": "Zusammenfassung: B1 13. Unterricht",
+   "source": "vizu",
+   "competency": "ZUSAMMENFASSUNG",
+   "html": "<h3>B1 13. Unterricht — qisqacha</h3><ul><li><strong>Je + Komparativ + Subjekt + Verb (am Ende), desto / umso + Komparativ + Verb + Subjekt.</strong></li><li>Je mehr Zeit ich habe, desto öfter treffe ich meine Familie.</li><li>desto und umso bedeuten dasselbe.</li><li><strong>Familie:</strong> die Ehe, die Verwandten, das Vertrauen, die Unterstützung, der Streit.</li></ul><p>Natijalaringiz pastda — tugallanmagan bo'limlarni yakunlang, so'ng keyingi darsga o'ting.</p>"
+  }
+ ]
+}

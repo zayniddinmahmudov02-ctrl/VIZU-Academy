@@ -1755,11 +1755,11 @@
        "type": "multiple_choice",
        "question": "„eine Information, die man jemandem schreibt oder erhält“ — welcher Ausdruck passt?",
        "options": [
-        "die E-Mail",
         "die Nachricht",
-        "das Fernsehen"
+        "das Fernsehen",
+        "die E-Mail"
        ],
-       "correct_answer": "B",
+       "correct_answer": "A",
        "points": 1,
        "passage": 1
       },
@@ -1767,11 +1767,11 @@
        "type": "multiple_choice",
        "question": "„ein weltweites Netzwerk für Informationen und Kommunikation“ — welcher Ausdruck passt?",
        "options": [
+        "die Nachricht",
         "das Internet",
-        "das Fernsehen",
-        "die Nachricht"
+        "das Fernsehen"
        ],
-       "correct_answer": "A",
+       "correct_answer": "B",
        "points": 1,
        "passage": 1
       },
@@ -1791,9 +1791,9 @@
        "type": "multiple_choice",
        "question": "„Musik online hören, ohne sie herunterzuladen“ — welcher Ausdruck passt?",
        "options": [
-        "die E-Mail",
+        "das Fernsehen",
         "die Musik streamen",
-        "das Fernsehen"
+        "die E-Mail"
        ],
        "correct_answer": "B",
        "points": 1,
@@ -1815,11 +1815,11 @@
        "type": "multiple_choice",
        "question": "„Plattformen wie Facebook, Instagram oder TikTok“ — welcher Ausdruck passt?",
        "options": [
-        "die sozialen Medien",
         "das Smartphone",
-        "das Fernsehen"
+        "das Fernsehen",
+        "die sozialen Medien"
        ],
-       "correct_answer": "A",
+       "correct_answer": "C",
        "points": 1,
        "passage": 1
       },
@@ -1827,8 +1827,8 @@
        "type": "multiple_choice",
        "question": "„eine elektronische Nachricht“ — welcher Ausdruck passt?",
        "options": [
-        "das Fernsehen",
         "die Nachricht",
+        "das Fernsehen",
         "die E-Mail"
        ],
        "correct_answer": "C",
@@ -1849,6 +1849,196 @@
       }
      ],
      "instruction": "Welcher Ausdruck passt zur Erklärung? (Erklärungen aus dem Buch)"
+    },
+    {
+     "title": "Nemischa → o'zbekcha (1)",
+     "source": "vizu",
+     "questions": [
+      {
+       "type": "matching",
+       "question": "Was passt zusammen? (Medien und Alltag 1)",
+       "items": [
+        "das Smartphone",
+        "die Nachricht",
+        "das Internet",
+        "das Fernsehen",
+        "die Musik streamen",
+        "die Zeitung"
+       ],
+       "targets": [
+        "smartfon",
+        "xabar",
+        "internet",
+        "televideniye",
+        "musiqani onlayn tinglamoq",
+        "gazeta",
+        "ijtimoiy tarmoqlar"
+       ],
+       "pairs": {
+        "1": "A",
+        "2": "B",
+        "3": "C",
+        "4": "D",
+        "5": "E",
+        "6": "F"
+       },
+       "points": 6,
+       "passage": 1
+      },
+      {
+       "type": "matching",
+       "question": "Was passt zusammen? (Medien und Alltag 2)",
+       "items": [
+        "die sozialen Medien",
+        "die E-Mail",
+        "herunterladen",
+        "die Privatsphäre"
+       ],
+       "targets": [
+        "ijtimoiy tarmoqlar",
+        "elektron xat",
+        "yuklab olmoq",
+        "shaxsiy hayot daxlsizligi",
+        "smartfon"
+       ],
+       "pairs": {
+        "1": "A",
+        "2": "B",
+        "3": "C",
+        "4": "D"
+       },
+       "points": 4,
+       "passage": 1
+      }
+     ],
+     "instruction": "Har bir nemischa so'z yoki iboraga mos o'zbekcha tarjimani tanlang."
+    },
+    {
+     "title": "O'zbekcha → nemischa",
+     "source": "vizu",
+     "questions": [
+      {
+       "type": "multiple_choice",
+       "question": "„smartfon“ — nemischa qanday?",
+       "options": [
+        "das Smartphone",
+        "die Privatsphäre",
+        "das Internet"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„xabar“ — nemischa qanday?",
+       "options": [
+        "die E-Mail",
+        "die Nachricht",
+        "das Fernsehen"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„internet“ — nemischa qanday?",
+       "options": [
+        "das Internet",
+        "das Fernsehen",
+        "die Nachricht"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„televideniye“ — nemischa qanday?",
+       "options": [
+        "die Zeitung",
+        "das Fernsehen",
+        "die Privatsphäre"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„musiqani onlayn tinglamoq“ — nemischa qanday?",
+       "options": [
+        "die E-Mail",
+        "die Musik streamen",
+        "das Fernsehen"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„gazeta“ — nemischa qanday?",
+       "options": [
+        "die Zeitung",
+        "die E-Mail",
+        "das Smartphone"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„ijtimoiy tarmoqlar“ — nemischa qanday?",
+       "options": [
+        "die sozialen Medien",
+        "das Smartphone",
+        "das Fernsehen"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„elektron xat“ — nemischa qanday?",
+       "options": [
+        "das Fernsehen",
+        "die Nachricht",
+        "die E-Mail"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„yuklab olmoq“ — nemischa qanday?",
+       "options": [
+        "herunterladen",
+        "die Musik streamen",
+        "das Smartphone"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„shaxsiy hayot daxlsizligi“ — nemischa qanday?",
+       "options": [
+        "die Privatsphäre",
+        "das Smartphone",
+        "die Musik streamen"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      }
+     ],
+     "instruction": "O'zbekcha tarjimaga mos nemischa so'z yoki iborani tanlang."
     }
    ],
    "auto_practice": false
@@ -1869,7 +2059,8 @@
    "prompt": "Hier sind 10 wichtige Wörter und Ausdrücke zum Thema „Medien und Alltag“. Lesen Sie die Wörter, ihre Bedeutungen und schreiben Sie eigene Beispielsätze.\n\n1. das Smartphone — ein Handy, mit dem man telefonieren, schreiben und ins Internet gehen kann\n2. die Nachricht — eine Information, die man jemandem schreibt oder erhält\n3. das Internet — ein weltweites Netzwerk für Informationen und Kommunikation\n4. das Fernsehen — ein Medium, über das man Sendungen sehen kann\n5. die Musik streamen — Musik online hören, ohne sie herunterzuladen\n6. die Zeitung — ein gedrucktes oder digitales Medium mit Nachrichten\n7. die sozialen Medien — Plattformen wie Facebook, Instagram oder TikTok\n8. die E-Mail — eine elektronische Nachricht\n9. herunterladen — Daten aus dem Internet auf ein Gerät kopieren\n10. die Privatsphäre — der persönliche Bereich, der geschützt werden soll",
    "min_words": 40,
    "max_words": 300,
-   "time_limit": 20
+   "time_limit": 20,
+   "competency": "WORTSCHATZ"
   },
   {
    "content_id": "vizu-b1-l07-uebungen-01",
@@ -1888,11 +2079,11 @@
        "type": "multiple_choice",
        "question": "Das ist der Mann, ___ hier arbeitet.",
        "options": [
-        "der",
+        "dem",
         "den",
-        "dem"
+        "der"
        ],
-       "correct_answer": 1,
+       "correct_answer": "C",
        "points": 1,
        "passage": 1,
        "explanation": "Nominativ."
@@ -1902,10 +2093,10 @@
        "question": "Das ist der Mann, ___ ich kenne.",
        "options": [
         "den",
-        "der",
-        "dem"
+        "dem",
+        "der"
        ],
-       "correct_answer": 1,
+       "correct_answer": "A",
        "points": 1,
        "passage": 1,
        "explanation": "Akkusativ: Ich kenne den Mann."
@@ -1914,11 +2105,11 @@
        "type": "multiple_choice",
        "question": "Das ist der Mann, ___ ich helfe.",
        "options": [
-        "dem",
         "den",
+        "dem",
         "der"
        ],
-       "correct_answer": 1,
+       "correct_answer": "B",
        "points": 1,
        "passage": 1,
        "explanation": "Dativ: Ich helfe dem Mann."
@@ -1931,7 +2122,7 @@
         "die",
         "dem"
        ],
-       "correct_answer": 1,
+       "correct_answer": "A",
        "points": 1,
        "passage": 1,
        "explanation": "mit + Dativ → der."
@@ -1940,11 +2131,11 @@
        "type": "multiple_choice",
        "question": "Das ist der Freund, ___ den ich warte.",
        "options": [
+        "mit",
         "auf",
-        "über",
-        "mit"
+        "über"
        ],
-       "correct_answer": 1,
+       "correct_answer": "B",
        "points": 1,
        "passage": 1,
        "explanation": "warten auf."
@@ -1953,11 +2144,11 @@
        "type": "multiple_choice",
        "question": "Das ist das Thema, über ___ wir sprechen.",
        "options": [
-        "das",
         "dem",
+        "das",
         "den"
        ],
-       "correct_answer": 1,
+       "correct_answer": "B",
        "points": 1,
        "passage": 1,
        "explanation": "über + Akkusativ → das."
@@ -1967,10 +2158,10 @@
        "question": "Alles, ___ du lernst, ist wichtig.",
        "options": [
         "was",
-        "das",
-        "wer"
+        "wer",
+        "das"
        ],
-       "correct_answer": 1,
+       "correct_answer": "A",
        "points": 1,
        "passage": 1,
        "explanation": "Nach alles → was."
@@ -1979,11 +2170,11 @@
        "type": "multiple_choice",
        "question": "___ viel lernt, macht Fortschritte.",
        "options": [
-        "Wer",
+        "Wen",
         "Was",
-        "Wen"
+        "Wer"
        ],
-       "correct_answer": 1,
+       "correct_answer": "C",
        "points": 1,
        "passage": 1,
        "explanation": "Person, Nominativ → wer."
@@ -1992,11 +2183,11 @@
        "type": "multiple_choice",
        "question": "___ ich vertraue, dem erzähle ich mein Geheimnis.",
        "options": [
+        "Wer",
         "Wem",
-        "Wen",
-        "Wer"
+        "Wen"
        ],
-       "correct_answer": 1,
+       "correct_answer": "B",
        "points": 1,
        "passage": 1,
        "explanation": "vertrauen + Dativ → wem."
@@ -2020,11 +2211,11 @@
      "type": "multiple_choice",
      "question": "Wo steht das Verb im Relativsatz?",
      "options": [
-      "Am Ende",
       "Auf Position 2",
+      "Am Ende",
       "Am Anfang"
      ],
-     "correct_answer": "A",
+     "correct_answer": "B",
      "points": 1,
      "passage": 1,
      "explanation": "Buch S. 113: Das Verb steht am Ende des Relativsatzes."
@@ -2046,11 +2237,11 @@
      "type": "multiple_choice",
      "question": "Die Kinder, ___ wir geholfen haben, kommen aus Deutschland.",
      "options": [
-      "denen",
+      "dem",
       "die",
-      "dem"
+      "denen"
      ],
-     "correct_answer": 1,
+     "correct_answer": "C",
      "points": 1,
      "passage": 1,
      "explanation": "Dativ Plural → denen."
@@ -2059,11 +2250,11 @@
      "type": "multiple_choice",
      "question": "Das ist die Stadt, von ___ ich schon lange träume.",
      "options": [
-      "der",
       "die",
-      "dem"
+      "dem",
+      "der"
      ],
-     "correct_answer": 1,
+     "correct_answer": "C",
      "points": 1,
      "passage": 1
     },
@@ -2075,7 +2266,7 @@
       "das",
       "wer"
      ],
-     "correct_answer": 1,
+     "correct_answer": "A",
      "points": 1,
      "passage": 1
     },
@@ -2083,11 +2274,11 @@
      "type": "multiple_choice",
      "question": "___ anderen hilft, bekommt auch Hilfe.",
      "options": [
-      "Wer",
+      "Was",
       "Wen",
-      "Was"
+      "Wer"
      ],
-     "correct_answer": 1,
+     "correct_answer": "C",
      "points": 1,
      "passage": 1
     },
@@ -2095,11 +2286,11 @@
      "type": "multiple_choice",
      "question": "Wie viele Bücher lesen „Leseratten“ laut Text mindestens im Jahr?",
      "options": [
-      "19",
       "9",
-      "500"
+      "500",
+      "19"
      ],
-     "correct_answer": "A",
+     "correct_answer": "C",
      "points": 1,
      "passage": 1,
      "explanation": "Lesen Aufgabe 1: „Sie verschlingen jährlich mindestens 19 Bücher.“"
@@ -2121,11 +2312,11 @@
      "type": "multiple_choice",
      "question": "„herunterladen“ bedeutet …",
      "options": [
-      "Daten aus dem Internet auf ein Gerät kopieren",
+      "eine elektronische Nachricht",
       "Musik online hören",
-      "eine elektronische Nachricht"
+      "Daten aus dem Internet auf ein Gerät kopieren"
      ],
-     "correct_answer": "A",
+     "correct_answer": "C",
      "points": 1,
      "passage": 1,
      "explanation": "Wortschatz S. 128."
@@ -2134,11 +2325,11 @@
      "type": "multiple_choice",
      "question": "„die Privatsphäre“ ist …",
      "options": [
-      "der persönliche Bereich, der geschützt werden soll",
       "ein gedrucktes Medium",
+      "der persönliche Bereich, der geschützt werden soll",
       "ein weltweites Netzwerk"
      ],
-     "correct_answer": "A",
+     "correct_answer": "B",
      "points": 1,
      "passage": 1,
      "explanation": "Wortschatz S. 128."

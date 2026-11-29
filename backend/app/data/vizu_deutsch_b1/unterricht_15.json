@@ -1,0 +1,1919 @@
+{
+ "schema_version": "1.2",
+ "language": "de",
+ "source": "vizu-deutsch-b1-book",
+ "items": [
+  {
+   "content_id": "vizu-b1-l15-kompetenz-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 15,
+   "skill": "kompetenz",
+   "title": "Einführung: B1 15. Unterricht",
+   "source": "vizu",
+   "metadata": {
+    "book_page": 270
+   },
+   "competency": "EINFUEHRUNG",
+   "html": "<h3>B1 15. Unterricht — Einkaufen und Konsum</h3><p><strong>Mavzu:</strong> Einkaufen und Konsum · <strong>Grammatik:</strong> indirekte Fragen (W-Fragewort / ob)</p><h4>Dars maqsadlari</h4><ul><li>bilvosita savol: W-savol so'zi saqlanadi, fe'l oxirida;</li><li>ha / yo'q savollarida „ob“;</li><li>xarid va iste'mol iboralari.</li></ul><h4>Dars oxirida siz quyidagilarni bajara olasiz</h4><ul><li>qanday va qayerda xarid qilishingizni aytasiz;</li><li>blog, maqolalar, uy-joy e'lonlari, o'quvchi xatlari va qoidalarni o'qiysiz;</li><li>to'rt qismli Hören topshiriqlarini bajarasiz;</li><li>taklifnoma, fikr va rasmiy uzr xati yozasiz;</li><li>uy qidirishda yordamni rejalashtirasiz va taqdimot qilasiz.</li></ul><h4>Darsning tuzilishi</h4><p>Einführung → Wortschatz → Grammatik → Lesen → Hören → Sprechen → Schreiben → Übungen → Abschlusstest → Zusammenfassung</p>"
+  },
+  {
+   "content_id": "vizu-b1-l15-frage-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 15,
+   "skill": "frage",
+   "title": "Frage des Themas: Wie und wo kaufen Sie ein?",
+   "source": "book",
+   "metadata": {
+    "book_page": 271
+   },
+   "prompt": "Wie und wo kaufen Sie ein? Sprechen Sie über Ihre Gewohnheiten, Orte und Gründe.",
+   "questions": [
+    "Ich kaufe meistens …",
+    "Ich kaufe gerne …, weil …",
+    "Ich kaufe … am liebsten …",
+    "Ich achte beim Einkauf auf …",
+    "Manchmal kaufe ich auch …",
+    "In Zukunft möchte ich …"
+   ],
+   "min_duration": 45,
+   "max_duration": 180
+  },
+  {
+   "content_id": "vizu-b1-l15-grammatik-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 15,
+   "skill": "grammatik",
+   "title": "Grammatik: Indirekte Fragen",
+   "source": "book",
+   "metadata": {
+    "book_page": "272-275",
+    "note": "Lösungen von VIZU nach den Regeln im Buch."
+   },
+   "rules": [
+    {
+     "title": "Indirekte Fragen",
+     "html": "<p>Indirekte Fragen sind höfliche Fragen, oft in formellen Situationen oder im Alltag.</p><p><strong>Direkt:</strong> Wo kann ich das kaufen? → <strong>Indirekt:</strong> Können Sie mir sagen, wo ich das kaufen kann?</p><h4>W-Fragen (mit Fragewort)</h4><p>Hauptsatz + W-Fragewort + Subjekt + … + Verb</p><ul><li>Wann beginnt der Kurs? → Wissen Sie, wann der Kurs beginnt?</li><li>Wie viel kostet das? → Können Sie mir sagen, wie viel das kostet?</li></ul><h4>Ja-/Nein-Fragen (mit „ob“)</h4><p>Hauptsatz + ob + Subjekt + … + Verb</p><ul><li>Ist das Geschäft heute geöffnet? → Wissen Sie, ob das Geschäft heute geöffnet ist?</li><li>Kann ich mit Karte bezahlen? → Können Sie mir sagen, ob ich mit Karte bezahlen kann?</li><li>Gibt es hier einen Supermarkt? → Ich möchte wissen, ob es hier einen Supermarkt gibt.</li></ul><h4>Modalverben</h4><p>… + Infinitiv + Modalverb: Ich möchte wissen, wann ich bezahlen muss.</p><h4>Trennbare Verben</h4><p>Sie werden nicht getrennt: Wann macht das Geschäft auf? → Können Sie mir sagen, wann das Geschäft aufmacht?</p><h4>Redemittel</h4><p>Können / Könnten Sie mir sagen, …? · Wissen Sie, …? · Können Sie mir erklären, …? · Ich möchte / würde gern wissen, … · Mich würde interessieren, … · Ich frage mich, …</p><p><strong>Merke: In der indirekten Frage steht das Verb immer am Ende!</strong></p>"
+    }
+   ],
+   "exercises": [
+    {
+     "title": "Aufgabe 1: Direkte Fragen indirekt formulieren",
+     "source": "book",
+     "questions": [
+      {
+       "type": "short_answer",
+       "question": "1. Wo kann ich dieses Produkt kaufen? → Können Sie mir sagen, …",
+       "accepted": [
+        "wo ich dieses Produkt kaufen kann",
+        "Können Sie mir sagen, wo ich dieses Produkt kaufen kann"
+       ],
+       "points": 1,
+       "max_length": 160,
+       "passage": 1,
+       "explanation": "Können Sie mir sagen, wo ich dieses Produkt kaufen kann"
+      },
+      {
+       "type": "short_answer",
+       "question": "2. Wie viel kostet dieser Pullover? → Ich möchte gern wissen, …",
+       "accepted": [
+        "wie viel dieser Pullover kostet",
+        "Ich möchte gern wissen, wie viel dieser Pullover kostet"
+       ],
+       "points": 1,
+       "max_length": 160,
+       "passage": 1,
+       "explanation": "Ich möchte gern wissen, wie viel dieser Pullover kostet"
+      },
+      {
+       "type": "short_answer",
+       "question": "3. Wann beginnt der Schlussverkauf? → Wissen Sie, …",
+       "accepted": [
+        "wann der Schlussverkauf beginnt",
+        "Wissen Sie, wann der Schlussverkauf beginnt"
+       ],
+       "points": 1,
+       "max_length": 160,
+       "passage": 1,
+       "explanation": "Wissen Sie, wann der Schlussverkauf beginnt"
+      },
+      {
+       "type": "short_answer",
+       "question": "4. Gibt es dieses Handy auch in Schwarz? → Können Sie mir sagen, …",
+       "accepted": [
+        "ob es dieses Handy auch in Schwarz gibt",
+        "Können Sie mir sagen, ob es dieses Handy auch in Schwarz gibt"
+       ],
+       "points": 1,
+       "max_length": 160,
+       "passage": 1,
+       "explanation": "Können Sie mir sagen, ob es dieses Handy auch in Schwarz gibt"
+      },
+      {
+       "type": "short_answer",
+       "question": "5. Kann ich das Produkt online bestellen? → Ich möchte wissen, …",
+       "accepted": [
+        "ob ich das Produkt online bestellen kann",
+        "Ich möchte wissen, ob ich das Produkt online bestellen kann"
+       ],
+       "points": 1,
+       "max_length": 160,
+       "passage": 1,
+       "explanation": "Ich möchte wissen, ob ich das Produkt online bestellen kann"
+      },
+      {
+       "type": "short_answer",
+       "question": "6. Wie lange dauert die Lieferung? → Wissen Sie, …",
+       "accepted": [
+        "wie lange die Lieferung dauert",
+        "Wissen Sie, wie lange die Lieferung dauert"
+       ],
+       "points": 1,
+       "max_length": 160,
+       "passage": 1,
+       "explanation": "Wissen Sie, wie lange die Lieferung dauert"
+      },
+      {
+       "type": "short_answer",
+       "question": "7. Wo kann ich die Rechnung bezahlen? → Können Sie mir sagen, …",
+       "accepted": [
+        "wo ich die Rechnung bezahlen kann",
+        "Können Sie mir sagen, wo ich die Rechnung bezahlen kann"
+       ],
+       "points": 1,
+       "max_length": 160,
+       "passage": 1,
+       "explanation": "Können Sie mir sagen, wo ich die Rechnung bezahlen kann"
+      },
+      {
+       "type": "short_answer",
+       "question": "8. Hat das Geschäft heute geöffnet? → Wissen Sie, …",
+       "accepted": [
+        "ob das Geschäft heute geöffnet hat",
+        "Wissen Sie, ob das Geschäft heute geöffnet hat"
+       ],
+       "points": 1,
+       "max_length": 160,
+       "passage": 1,
+       "explanation": "Wissen Sie, ob das Geschäft heute geöffnet hat"
+      },
+      {
+       "type": "short_answer",
+       "question": "9. Welche Produkte sind im Angebot? → Ich möchte gern wissen, …",
+       "accepted": [
+        "welche Produkte im Angebot sind",
+        "Ich möchte gern wissen, welche Produkte im Angebot sind"
+       ],
+       "points": 1,
+       "max_length": 160,
+       "passage": 1,
+       "explanation": "Ich möchte gern wissen, welche Produkte im Angebot sind"
+      },
+      {
+       "type": "short_answer",
+       "question": "10. Kann ich die Ware zurückgeben? → Können Sie mir sagen, …",
+       "accepted": [
+        "ob ich die Ware zurückgeben kann",
+        "Können Sie mir sagen, ob ich die Ware zurückgeben kann"
+       ],
+       "points": 1,
+       "max_length": 160,
+       "passage": 1,
+       "explanation": "Können Sie mir sagen, ob ich die Ware zurückgeben kann"
+      },
+      {
+       "type": "short_answer",
+       "question": "11. Wann kommt meine Bestellung an? → Wissen Sie, …",
+       "accepted": [
+        "wann meine Bestellung ankommt",
+        "Wissen Sie, wann meine Bestellung ankommt"
+       ],
+       "points": 1,
+       "max_length": 160,
+       "passage": 1,
+       "explanation": "Wissen Sie, wann meine Bestellung ankommt"
+      },
+      {
+       "type": "short_answer",
+       "question": "12. Warum ist dieses Produkt so teuer? → Ich möchte gern wissen, …",
+       "accepted": [
+        "warum dieses Produkt so teuer ist",
+        "Ich möchte gern wissen, warum dieses Produkt so teuer ist"
+       ],
+       "points": 1,
+       "max_length": 160,
+       "passage": 1,
+       "explanation": "Ich möchte gern wissen, warum dieses Produkt so teuer ist"
+      },
+      {
+       "type": "short_answer",
+       "question": "13. Gibt es eine Garantie für dieses Gerät? → Können Sie mir sagen, …",
+       "accepted": [
+        "ob es eine Garantie für dieses Gerät gibt",
+        "Können Sie mir sagen, ob es eine Garantie für dieses Gerät gibt"
+       ],
+       "points": 1,
+       "max_length": 160,
+       "passage": 1,
+       "explanation": "Können Sie mir sagen, ob es eine Garantie für dieses Gerät gibt"
+      },
+      {
+       "type": "short_answer",
+       "question": "14. Wie kann ich dieses Produkt bezahlen? → Wissen Sie, …",
+       "accepted": [
+        "wie ich dieses Produkt bezahlen kann",
+        "Wissen Sie, wie ich dieses Produkt bezahlen kann"
+       ],
+       "points": 1,
+       "max_length": 160,
+       "passage": 1,
+       "explanation": "Wissen Sie, wie ich dieses Produkt bezahlen kann"
+      }
+     ],
+     "instruction": "Schreiben Sie den Nebensatz (Buch S. 274). Achten Sie auf die Wortstellung."
+    },
+    {
+     "title": "Aufgabe 2: Satzteile verbinden",
+     "source": "book",
+     "questions": [
+      {
+       "type": "short_answer",
+       "question": "1. Wissen Sie, wann / das Geschäft / öffnen ?",
+       "accepted": [
+        "wann das Geschäft öffnet",
+        "Wissen Sie, wann das Geschäft öffnet"
+       ],
+       "points": 1,
+       "max_length": 160,
+       "passage": 1,
+       "explanation": "Wissen Sie, wann das Geschäft öffnet?"
+      },
+      {
+       "type": "short_answer",
+       "question": "2. Können Sie mir sagen, wo / ich / diese Schuhe / kaufen können ?",
+       "accepted": [
+        "wo ich diese Schuhe kaufen kann",
+        "Können Sie mir sagen, wo ich diese Schuhe kaufen kann"
+       ],
+       "points": 1,
+       "max_length": 160,
+       "passage": 1,
+       "explanation": "Können Sie mir sagen, wo ich diese Schuhe kaufen kann?"
+      },
+      {
+       "type": "short_answer",
+       "question": "3. Ich möchte wissen, wie viel / das Handy / kosten ?",
+       "accepted": [
+        "wie viel das Handy kostet",
+        "Ich möchte wissen, wie viel das Handy kostet"
+       ],
+       "points": 1,
+       "max_length": 160,
+       "passage": 1,
+       "explanation": "Ich möchte wissen, wie viel das Handy kostet?"
+      },
+      {
+       "type": "short_answer",
+       "question": "4. Wissen Sie, ob / man / hier / mit Karte / bezahlen können ?",
+       "accepted": [
+        "ob man hier mit Karte bezahlen kann",
+        "Wissen Sie, ob man hier mit Karte bezahlen kann"
+       ],
+       "points": 1,
+       "max_length": 160,
+       "passage": 1,
+       "explanation": "Wissen Sie, ob man hier mit Karte bezahlen kann?"
+      },
+      {
+       "type": "short_answer",
+       "question": "5. Können Sie mir erklären, wie / ich / die Bestellung / stornieren können ?",
+       "accepted": [
+        "wie ich die Bestellung stornieren kann",
+        "Können Sie mir erklären, wie ich die Bestellung stornieren kann"
+       ],
+       "points": 1,
+       "max_length": 160,
+       "passage": 1,
+       "explanation": "Können Sie mir erklären, wie ich die Bestellung stornieren kann?"
+      },
+      {
+       "type": "short_answer",
+       "question": "6. Ich würde gern wissen, wann / die Lieferung / kommen ?",
+       "accepted": [
+        "wann die Lieferung kommt",
+        "Ich würde gern wissen, wann die Lieferung kommt"
+       ],
+       "points": 1,
+       "max_length": 160,
+       "passage": 1,
+       "explanation": "Ich würde gern wissen, wann die Lieferung kommt?"
+      },
+      {
+       "type": "short_answer",
+       "question": "7. Wissen Sie, ob / dieses Produkt / noch / verfügbar sein ?",
+       "accepted": [
+        "ob dieses Produkt noch verfügbar ist",
+        "Wissen Sie, ob dieses Produkt noch verfügbar ist"
+       ],
+       "points": 1,
+       "max_length": 160,
+       "passage": 1,
+       "explanation": "Wissen Sie, ob dieses Produkt noch verfügbar ist?"
+      },
+      {
+       "type": "short_answer",
+       "question": "8. Können Sie mir sagen, warum / der Preis / so hoch / sein ?",
+       "accepted": [
+        "warum der Preis so hoch ist",
+        "Können Sie mir sagen, warum der Preis so hoch ist"
+       ],
+       "points": 1,
+       "max_length": 160,
+       "passage": 1,
+       "explanation": "Können Sie mir sagen, warum der Preis so hoch ist?"
+      },
+      {
+       "type": "short_answer",
+       "question": "9. Ich möchte wissen, wo / ich / eine Rechnung / bekommen können ?",
+       "accepted": [
+        "wo ich eine Rechnung bekommen kann",
+        "Ich möchte wissen, wo ich eine Rechnung bekommen kann"
+       ],
+       "points": 1,
+       "max_length": 160,
+       "passage": 1,
+       "explanation": "Ich möchte wissen, wo ich eine Rechnung bekommen kann?"
+      },
+      {
+       "type": "short_answer",
+       "question": "10. Wissen Sie, ob / das Geschäft / sonntags / geöffnet sein ?",
+       "accepted": [
+        "ob das Geschäft sonntags geöffnet ist",
+        "Wissen Sie, ob das Geschäft sonntags geöffnet ist"
+       ],
+       "points": 1,
+       "max_length": 160,
+       "passage": 1,
+       "explanation": "Wissen Sie, ob das Geschäft sonntags geöffnet ist?"
+      },
+      {
+       "type": "short_answer",
+       "question": "11. Können Sie mir sagen, wie lange / die Garantie / dauern ?",
+       "accepted": [
+        "wie lange die Garantie dauert",
+        "Können Sie mir sagen, wie lange die Garantie dauert"
+       ],
+       "points": 1,
+       "max_length": 160,
+       "passage": 1,
+       "explanation": "Können Sie mir sagen, wie lange die Garantie dauert?"
+      },
+      {
+       "type": "short_answer",
+       "question": "12. Ich würde gern wissen, ob / ich / das Produkt / zurückgeben können ?",
+       "accepted": [
+        "ob ich das Produkt zurückgeben kann",
+        "Ich würde gern wissen, ob ich das Produkt zurückgeben kann"
+       ],
+       "points": 1,
+       "max_length": 160,
+       "passage": 1,
+       "explanation": "Ich würde gern wissen, ob ich das Produkt zurückgeben kann?"
+      },
+      {
+       "type": "short_answer",
+       "question": "13. Wissen Sie, welche / Produkte / besonders beliebt / sein ?",
+       "accepted": [
+        "welche Produkte besonders beliebt sind",
+        "Wissen Sie, welche Produkte besonders beliebt sind"
+       ],
+       "points": 1,
+       "max_length": 160,
+       "passage": 1,
+       "explanation": "Wissen Sie, welche Produkte besonders beliebt sind?"
+      },
+      {
+       "type": "short_answer",
+       "question": "14. Können Sie mir erklären, wie / man / online / sicher bezahlen können ?",
+       "accepted": [
+        "wie man online sicher bezahlen kann",
+        "Können Sie mir erklären, wie man online sicher bezahlen kann"
+       ],
+       "points": 1,
+       "max_length": 160,
+       "passage": 1,
+       "explanation": "Können Sie mir erklären, wie man online sicher bezahlen kann?"
+      }
+     ],
+     "instruction": "Bilden Sie die indirekte Frage; das konjugierte Verb steht am Ende (Buch S. 275)."
+    }
+   ]
+  },
+  {
+   "content_id": "vizu-b1-l15-schreiben-05",
+   "level": "B1",
+   "module": 1,
+   "lesson": 15,
+   "skill": "schreiben",
+   "title": "Grammatik Aufgabe 3: Höflich fragen",
+   "source": "book",
+   "metadata": {
+    "book_page": 276,
+    "note": "Kitobdagi ochiq topshiriq (gapni mazmunan to'ldirish) — o'qituvchi tekshiradi."
+   },
+   "task_type": "other",
+   "prompt": "Formulieren Sie zu den Situationen eine höfliche indirekte Frage. Verwenden Sie verschiedene Redemittel.\n\n1. Sie möchten wissen, wann das Geschäft schließt. → …\n2. Sie möchten wissen, ob es dieses Produkt in einer anderen Größe gibt. → …\n3. Sie möchten wissen, wie viel die Lieferung kostet. → …\n4. Sie möchten wissen, ob Sie mit Kreditkarte bezahlen können. → …\n5. Sie möchten wissen, wo Sie die bestellten Waren abholen können. → …\n6. Sie möchten wissen, wie lange die Lieferung dauert. → …\n7. Sie möchten wissen, ob das Produkt noch im Angebot ist. → …\n8. Sie möchten wissen, warum der Preis plötzlich gestiegen ist. → …\n9. Sie möchten wissen, ob Sie die Ware zurückgeben können. → …\n10. Sie möchten wissen, wann der nächste Schlussverkauf beginnt. → …\n11. Sie möchten wissen, ob das Geschäft nachhaltige Produkte verkauft. → …\n12. Sie möchten wissen, wie man ein Kundenkonto online erstellen kann. → …\n13. Sie möchten wissen, welche Zahlungsmöglichkeiten es gibt. → …\n14. Sie möchten wissen, ob Sie für das Produkt eine Garantie bekommen. → …",
+   "min_words": 56,
+   "max_words": 350,
+   "time_limit": 15,
+   "competency": "GRAMMATIK"
+  },
+  {
+   "content_id": "vizu-b1-l15-lesen-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 15,
+   "skill": "lesen",
+   "title": "Lesen Teil 1: Wandas Diät-Blog",
+   "source": "book",
+   "metadata": {
+    "book_page": "277-278",
+    "key_source": "vizu",
+    "publish_hold": "Lösung von VIZU aus dem Text abgeleitet (kein offizieller Schlüssel) — in Lösung prüfen und bestätigen",
+    "note": "Lösung von VIZU aus dem Text abgeleitet (Zitat in der Erklärung) — bitte prüfen."
+   },
+   "instruction": "Lesen Sie den Text. Sind die Aussagen richtig oder falsch?",
+   "passages": [
+    {
+     "title": "Wandas Diät-Blog",
+     "text": "Mittwoch, den 10. Oktober\nDa ich auf dem Land geboren bin und bis zum Ende der Grundschule auf einem Bauernhof mit vielen Tieren gelebt habe, wo ich viel Bewegung hatte, hatte ich bis zum zehnten Lebensjahr keine Gewichtsprobleme. Auch meine Eltern sind beide heute noch relativ schlank.\nDer Ärger mit den Kilos begann ein, zwei Jahre, nachdem wir in die Stadt umgezogen waren. Am Anfang habe ich es nicht bemerkt, denn es war die Zeit, wo ich jeden Monat etwas größer wurde. Zusammen mit meiner Körpergröße wuchs aber auch mein Gewicht. Plötzlich wog ich fast hundert Kilo! Dieses Problem war für mich nie da gewesen, deswegen zeigte ich zunächst mal keine Reaktion. Vielleicht hat dabei auch eine Rolle gespielt, dass ich schon immer ein fröhliches Mädchen war, das sehr viele Freundinnen hatte.\nAber nun wollte ich allen gefallen, auch den Jungs. Und da verlor ich in der 8. Klasse meinen Platz in der Handball-Mannschaft meiner Schule. Die Trainerin erklärte es mir mit einem Satz: „Du bist zu langsam, vielleicht solltest du abnehmen.“ Sie war der erste Mensch, der mein Gewichtsproblem direkt ansprach. Zum Glück gab es dadurch keinen weiteren Streit innerhalb der Familie. Meine Eltern haben mit mir in Ruhe diskutiert und ihre Hilfe angeboten.\nDa habe ich folgenden Fehler gemacht: Weil ich eben ein sportlicher Typ bin, habe ich mich in einem Fitness-Studio angemeldet. Jeden Abend war ich dort und habe mit allen möglichen Geräten trainiert. Aber ich habe meine Muskeln trainiert, habe viel geschwitzt ohne Ergebnis. Mein Gewicht blieb unverändert. Natürlich habe ich in dieser Zeit auch verschiedene Diäten ausprobiert, die ich im Internet oder in Zeitschriften fand. Am Anfang ging es meistens gut, ich hatte zwar Hunger, aber ich nahm ab. Jedes Mal aber, wenn ich mit der Diät Schluss machte, nahm ich wieder zu, oft wog ich sogar mehr als vor der Diät.\nIm Moment habe ich mit dem Fitness-Studio aufgehört und versuche, nicht viel weniger, sondern regelmäßiger zu essen – und auch gesund. Ich glaube, ich habe den richtigen Weg gefunden. Wünscht mir Glück!\nWanda"
+    }
+   ],
+   "questions": [
+    {
+     "type": "true_false",
+     "question": "1. Solange Wanda größer wurde, merkte sie nicht, dass sie zunahm.",
+     "points": 1,
+     "passage": 1,
+     "correct_answer": "richtig",
+     "explanation": "„Am Anfang habe ich es nicht bemerkt … wo ich jeden Monat etwas größer wurde.“"
+    },
+    {
+     "type": "true_false",
+     "question": "2. Wandas Freundinnen haben sie nicht auf ihr Gewicht aufmerksam gemacht.",
+     "points": 1,
+     "passage": 1,
+     "correct_answer": "richtig",
+     "explanation": "Die Trainerin war der erste Mensch, der das Problem ansprach."
+    },
+    {
+     "type": "true_false",
+     "question": "3. Wandas Eltern waren böse auf ihre Trainerin.",
+     "points": 1,
+     "passage": 1,
+     "correct_answer": "falsch",
+     "explanation": "„Meine Eltern haben mit mir in Ruhe diskutiert …“"
+    },
+    {
+     "type": "true_false",
+     "question": "4. Durch den Besuch des Fitness-Studios verlor Wanda nur ein paar Kilo.",
+     "points": 1,
+     "passage": 1,
+     "correct_answer": "falsch",
+     "explanation": "„Mein Gewicht blieb unverändert.“"
+    },
+    {
+     "type": "true_false",
+     "question": "5. Wanda hat ohne Erfolg mal die eine, mal die andere Diät versucht.",
+     "points": 1,
+     "passage": 1,
+     "correct_answer": "richtig",
+     "explanation": "„Jedes Mal … nahm ich wieder zu.“"
+    },
+    {
+     "type": "true_false",
+     "question": "6. Zurzeit probiert sie eine Kombination aus gesunder Ernährung und Training.",
+     "points": 1,
+     "passage": 1,
+     "correct_answer": "falsch",
+     "explanation": "„Im Moment habe ich mit dem Fitness-Studio aufgehört …“"
+    }
+   ],
+   "max_score": 6
+  },
+  {
+   "content_id": "vizu-b1-l15-lesen-02",
+   "level": "B1",
+   "module": 1,
+   "lesson": 15,
+   "skill": "lesen",
+   "title": "Lesen Teil 2: Mehr Radfahrer und eine neue Privatschule",
+   "source": "book",
+   "metadata": {
+    "book_page": "279-280",
+    "key_source": "vizu",
+    "publish_hold": "Lösung von VIZU aus dem Text abgeleitet (kein offizieller Schlüssel) — in Lösung prüfen und bestätigen",
+    "note": "Lösung von VIZU aus dem Text abgeleitet (Zitat in der Erklärung) — bitte prüfen."
+   },
+   "instruction": "Wählen Sie bei jeder Aufgabe die richtige Lösung a, b oder c.",
+   "passages": [
+    {
+     "title": "Mehr Radfahrer!",
+     "text": "Mehr Radfahrer!\n32 Prozent der Wege legen die Berliner heute mit dem Auto zurück, 29 Prozent zu Fuß und 26 Prozent mit öffentlichen Verkehrsmitteln. Das Fahrrad verwenden heute „nur“ 13 Prozent.\nIn den letzten 20 Jahren haben sich in der deutschen Hauptstadt die Anteile des Fuß- und Autoverkehrs nur wenig verändert und die öffentlichen Verkehrsmittel mussten sogar einen Rückgang von 31 auf 26 Prozent registrieren, während sich der Anteil des Radverkehrs in diesem Zeitraum fast verdoppelt hat.\nImmer mehr Berliner erkennen: Radfahren macht Spaß, fördert die Gesundheit und ist klimafreundlich. So hält man eine erneute Verdoppelung des Radverkehrsanteils auf bis zu 25 Prozent für möglich.\nEntsprechend sehen die Ziele der Berliner Verkehrsplanung aus: Umweltfreundliche Methoden der Fortbewegung wie Laufen, Radfahren und öffentlicher Nahverkehr sollen häufiger genutzt werden. Die Anzahl der privaten Kraftfahrzeuge dagegen soll möglichst nicht steigen.\nGleichzeitig soll aber auch die Zahl der bei Verkehrsunfällen getöteten Radfahrer abnehmen. Rund 400 waren es nämlich im letzten Jahr. Nach Angaben des Statistischen Bundesamtes sind Jungen und junge Männer fast doppelt so häufig an Unfällen beteiligt wie Mädchen und Frauen der gleichen Altersgruppen. Zudem steigt die Zahl der verunglückten Radfahrer mit dem Alter. Fast die Hälfte aller getöteten Radfahrer war über 65 Jahre alt.\n(aus einer deutschen Zeitung)"
+    },
+    {
+     "title": "Privatschul-Riese kommt in die Schweiz",
+     "text": "Privatschul-Riese aus Dubai kommt in die Schweiz\nDie Gems World Academy ist eine der größten Privatschulgruppen der Welt mit Sitz in Dubai. Sie hat bereits in acht Ländern Schulen eröffnet, in denen rund 110.000 Kinder unterrichtet werden. Mit der Eröffnung einer Privatschule in der Gemeinde Etoy im Kanton Waadt will der Privatschul-Riese nun auch in der Schweiz Fuß fassen.\nDas erste Schulgebäude ist bald fertig, 400 Schüler werden im kommenden September dort ihre Ausbildung beginnen. Auf lange Sicht sollen in Etoy 1000 Schüler unterrichtet werden, ein zweites Gebäude ist bereits geplant. Angeboten werden zunächst die Stufen vom Kindergarten bis zur 8. Klasse, später dann bis zur Matur*. Der Unterricht wird zum größten Teil in englischer Sprache erteilt.\nFür die vielen ausländischen Familien mit Kindern in der Region am Genfer See sind das gute Nachrichten. Profitieren von der neuen Schule soll aber auch die Gemeinde Etoy: Gems hat einen Vertrag unterschrieben, wonach 50 Prozent aller Schüler mit öffentlichen Verkehrsmitteln zur Schule gebracht werden sollen.\nWie viel es genau kostet, sein Kind an der neuen Schule unterrichten zu lassen, wollen die Verantwortlichen nicht verraten. Der Preis sei „sinnvoll“, sagt ein Vertreter der Schule, er bewegt sich zwischen 26.000 und 33.000 Franken im Jahr.\n* Matur = Schweizerdeutsch für „Abitur“\n(aus einer schweizerischen Zeitung)"
+    }
+   ],
+   "questions": [
+    {
+     "type": "multiple_choice",
+     "question": "7. In diesem Text geht es darum, …",
+     "options": [
+      "dass das Berliner Straßennetz unbedingt verbessert werden soll.",
+      "welche Änderungen man im Berliner Verkehr plant.",
+      "die Ursachen von Verkehrsunfällen genauer zu untersuchen."
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "8. Die Unfallstatistiken zeigen, dass …",
+     "options": [
+      "Radfahrerinnen ebenso oft wie Radfahrer Unfälle verursachen.",
+      "jüngere Radfahrer besser als ältere aufpassen.",
+      "besonders junge männliche Radfahrer an Unfällen beteiligt sind."
+     ],
+     "correct_answer": "C",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "9. Die Zahl der Opfer im Radverkehr …",
+     "options": [
+      "hat im letzten Jahr abgenommen.",
+      "ist unter Senioren besonders groß.",
+      "ist größer als im Autoverkehr."
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1,
+     "explanation": "„Fast die Hälfte aller getöteten Radfahrer war über 65.“"
+    },
+    {
+     "type": "multiple_choice",
+     "question": "10. In diesem Text geht es um …",
+     "options": [
+      "die Eröffnung einer neuen internationalen Privatschule.",
+      "eine neue Schulform mit Englisch als Unterrichtssprache.",
+      "den Bau einer Schule für arabische Kinder in der Schweiz."
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 2
+    },
+    {
+     "type": "multiple_choice",
+     "question": "11. Wenn die Gems-Schule ganz fertig ist, …",
+     "options": [
+      "wird sie Unterricht in allen Stufen anbieten.",
+      "wird sie 1.400 Schülern Platz bieten.",
+      "wird sie sich über drei Gebäude verteilen."
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 2,
+     "explanation": "„… später dann bis zur Matur.“"
+    },
+    {
+     "type": "multiple_choice",
+     "question": "12. Die Hälfte der Schüler wird …",
+     "options": [
+      "mit Bus, Bahn o. Ä. zur Schule kommen.",
+      "aus Familien kommen, die in Etoy wohnen.",
+      "jährlich ca. 30.000 Franken Schulgeld zahlen."
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 2
+    }
+   ],
+   "max_score": 6
+  },
+  {
+   "content_id": "vizu-b1-l15-lesen-03",
+   "level": "B1",
+   "module": 1,
+   "lesson": 15,
+   "skill": "lesen",
+   "title": "Lesen Teil 3: Wohnungsanzeigen",
+   "source": "book",
+   "metadata": {
+    "book_page": "281-282",
+    "key_source": "vizu",
+    "publish_hold": "Lösung von VIZU aus dem Text abgeleitet (kein offizieller Schlüssel) — in Lösung prüfen und bestätigen",
+    "note": "Lösung von VIZU aus dem Text abgeleitet (Zitat in der Erklärung) — bitte prüfen."
+   },
+   "instruction": "Welche Anzeige passt? Für eine Situation gibt es keine passende Anzeige (0).",
+   "passages": [
+    {
+     "title": "Anzeigen A–J",
+     "text": "A — Große möblierte 1-Zimmer-Wohnung für Einzelperson oder Paar, 45 qm im 4. Stock (mit Lift), Schlafraum, Mini-Küche mit Esstisch, Wohnraum mit TV und Bad, Waschmaschine im Keller, monatlich 350 €.\nB — Ab sofort in bester Lage im Stadtzentrum: hochwertige Büro-Etage, passend als Arztpraxis oder Anwaltskanzlei, 230 m², 11 Räume, Tiefgarage, Gesamtmiete (warm) 3.300 €.\nC — Einfamilienhaus am Waldrand, absolut ruhig, Kamin, Sauna, Terrasse, drei Etagen, Parkettboden (daher leider keine Haustiere), 315 m², 5 Schlafzimmer, 3 Badezimmer.\nD — Moderne 2-Zimmer-Erdgeschoss-Wohnung (77 qm), Fußbodenheizung, Einbauküche, Zugang zu Terrasse und Garten, monatlich 1550 € (kalt).\nE — Frisch sanierte romantische Altbauwohnung am Park, 90 qm, 3 Zimmer + große Küche + Bad, schöner Garten, ideal für Familie mit Kind, gerne auch für Wohngemeinschaft, 700 € plus 250 € Nebenkosten.\nF — 1-Zimmer-Appartement, Nähe Ostbahnhof und Uni-Klinik, 30 qm, 2. Etage, Balkon, Einbauküche, renoviert, frei ab sofort, 380 € + 120 € Nebenkosten.\nG — Ein Paradies für Kinder und/oder Tiere: 5-Zimmer-Maisonette in einem Zweifamilienhaus mit riesigem Garten und großer Terrasse, drei Schlafzimmer, großer Keller als Spielzimmer, 1.390 € inkl. Nebenkosten.\nH — (Beispiel) Modern wohnen und arbeiten in einem Loft (Atelier), offener Raum 130 qm, ländliche Lage.\nI — Appartements für mobiles Firmenpersonal auf Tages-Basis (12,50 € pro Person und Tag), 2–3 möblierte Mehrbettzimmer, Küche, Bad, Waschmaschinen im Keller.\nJ — Für junge Leute, die niedrige Preise schätzen: 1-Zi-Wohnung mit Balkon, ruhig am Ortsrand, 33 m², Zentralheizung, Kabel-TV, nur an Nichtraucher! 190 € + 95 € Nebenkosten."
+    }
+   ],
+   "questions": [
+    {
+     "type": "matching",
+     "question": "Welche Anzeige passt zu welcher Situation? (Jede Anzeige nur einmal; H ist das Beispiel; „0“ = keine passt.)",
+     "items": [
+      "13. Christa, Cindy und Alice suchen eine größere Wohnung, die sie sich teilen können.",
+      "14. Familie Suhr sucht ein Haus, das groß genug ist für ihre drei Kinder und fünf Hunde.",
+      "15. Marita, Krankenschwester, möchte in der Nähe eines Krankenhauses wohnen.",
+      "16. Lothar sucht ein altes Bauernhaus, das er selbst renovieren könnte.",
+      "17. Hanno sucht eine nicht zu teure Wohnung für sich und seine Freundin.",
+      "18. Birgit sucht ein billiges Zimmer am Stadtrand.",
+      "19. Die Firma Elektra sucht eine günstige Wohnmöglichkeit für Techniker, die sie nur kurz beschäftigt."
+     ],
+     "targets": [
+      "Anzeige A",
+      "Anzeige B",
+      "Anzeige C",
+      "Anzeige D",
+      "Anzeige E",
+      "Anzeige F",
+      "Anzeige G",
+      "Anzeige H",
+      "Anzeige I",
+      "Anzeige J",
+      "0 — keine passende Anzeige"
+     ],
+     "pairs": {
+      "1": "E",
+      "2": "G",
+      "3": "F",
+      "4": "K",
+      "5": "A",
+      "6": "J",
+      "7": "I"
+     },
+     "points": 7,
+     "passage": 1,
+     "explanation": "13 E · 14 G · 15 F · 16 0 · 17 A · 18 J · 19 I"
+    }
+   ],
+   "max_score": 7
+  },
+  {
+   "content_id": "vizu-b1-l15-lesen-04",
+   "level": "B1",
+   "module": 1,
+   "lesson": 15,
+   "skill": "lesen",
+   "title": "Lesen Teil 4: Rente mit 67",
+   "source": "book",
+   "metadata": {
+    "book_page": 283,
+    "key_source": "vizu",
+    "publish_hold": "Lösung von VIZU aus dem Text abgeleitet (kein offizieller Schlüssel) — in Lösung prüfen und bestätigen",
+    "note": "Lösung von VIZU aus dem Text abgeleitet (Zitat in der Erklärung) — bitte prüfen."
+   },
+   "instruction": "Ist die Person für Rente mit 67? Ja oder Nein?",
+   "passages": [
+    {
+     "title": "Leserbriefe",
+     "text": "In einer deutschen Zeitung lesen Sie Leserbriefe zum Thema, ob man erst mit 67 in Rente gehen darf.\n20 — Dieter, 43, Mainz: Nur wenn alle ein paar Jahre länger arbeiten und Beiträge zahlen, werden wir alle eine gute Rente bekommen. Es freut mich nicht, so was zu sagen, aber das ist leider die bittere Wahrheit.\n21 — Carmen, 56, Marburg: Wer Rente mit 67 propagiert, der will uns ganz einfach betrügen. Es wird mit Sicherheit keine höhere Rente sein, vielleicht ist sie niedriger – und man bekommt sie mit zwei Jahren Verspätung.\n22 — Julius, 58, Oberammergau: Haben all jene, die von Rente mit 67 reden, darüber nachgedacht, dass es viele Berufe gibt, die man mit 65, geschweige denn mit 67 nicht mehr machen kann? Ich arbeite trotz meiner 58 Jahre bei jedem Wetter auf der Baustelle.\n23 — Gisela, 36, Chemnitz: Die Zahl der jüngeren Arbeitnehmer nimmt ständig ab. Wenn man nichts tut, zum Beispiel das Rentenalter nicht erhöht, wird man in Zukunft eine viel niedrigere Rente erwarten müssen. Das will doch niemand, oder?\n24 — Karoline, 49, Bielefeld: Der normale Bürger weiß nur zu gut, dass die über 50-Jährigen keine Stelle mehr finden, wenn sie arbeitslos werden. Wer wird sie beschäftigen, bis sie – mit 67 – in Rente gehen können?\n25 — Robert, 34, Gera: Man kann früher in Rente gehen, aber dann bekommt man 3,6 % weniger pro fehlendes Jahr. Rente mit 67 würde das Problem nur noch schlimmer machen.\n26 — Maximilian, 32, Göppingen: Ist denn zwei Jahre längeres Arbeiten so schlimm, wenn man im Vergleich zu früher zehn oder mehr Jahre länger lebt? Ohne Rente mit 67 können wir das Problem nicht lösen."
+    }
+   ],
+   "questions": [
+    {
+     "type": "multiple_choice",
+     "question": "20. Dieter: Ist die Person für Rente mit 67?",
+     "options": [
+      "Ja",
+      "Nein"
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "21. Carmen: Ist die Person für Rente mit 67?",
+     "options": [
+      "Ja",
+      "Nein"
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "22. Julius: Ist die Person für Rente mit 67?",
+     "options": [
+      "Ja",
+      "Nein"
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "23. Gisela: Ist die Person für Rente mit 67?",
+     "options": [
+      "Ja",
+      "Nein"
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "24. Karoline: Ist die Person für Rente mit 67?",
+     "options": [
+      "Ja",
+      "Nein"
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "25. Robert: Ist die Person für Rente mit 67?",
+     "options": [
+      "Ja",
+      "Nein"
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "26. Maximilian: Ist die Person für Rente mit 67?",
+     "options": [
+      "Ja",
+      "Nein"
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 1
+    }
+   ],
+   "max_score": 7
+  },
+  {
+   "content_id": "vizu-b1-l15-lesen-05",
+   "level": "B1",
+   "module": 1,
+   "lesson": 15,
+   "skill": "lesen",
+   "title": "Lesen Teil 5: Hausordnung des Zoos",
+   "source": "book",
+   "metadata": {
+    "book_page": 284,
+    "key_source": "vizu",
+    "publish_hold": "Lösung von VIZU aus dem Text abgeleitet (kein offizieller Schlüssel) — in Lösung prüfen und bestätigen",
+    "note": "Lösung von VIZU aus dem Text abgeleitet (Zitat in der Erklärung) — bitte prüfen."
+   },
+   "instruction": "Lesen Sie die Hausordnung und wählen Sie die richtige Lösung.",
+   "passages": [
+    {
+     "title": "Hausordnung des Zoologischen Gartens Berlin",
+     "text": "Hausordnung des Zoologischen Gartens Berlin\nJeder Besucher erkennt mit dem Kauf der Eintrittskarte die Hausordnung als verbindlich an. Die Besucher müssen die Eintrittskarten während des gesamten Aufenthalts bei sich behalten und bei Kontrollen vorzeigen. Das Personal ist berechtigt, Besucher, die sich nicht an diese Hausordnung halten, des Hauses zu verweisen.\nKinder unter 10 Jahren dürfen die Anlage nur in Begleitung Erwachsener besuchen. Schulklassen bzw. Gruppen stehen unter der Aufsicht der sie begleitenden Lehrer bzw. des Leiters. Die Lehrer und Gruppenleiter sind angewiesen, bei ihren Klassen zu bleiben und die Gruppe zusammenzuhalten. Lautes Rufen und Schreien ist untersagt. Musikgeräte, Handys etc. müssen ausgeschaltet sein.\nDie gärtnerischen Anlagen sollen nicht betreten oder beschädigt werden. Alle Besucher werden gebeten, dafür Sorge zu tragen, dass Abfall in die dafür vorgesehenen Behälter entsorgt wird. Das Rauchen in den Tierhäusern bitten wir zu unterlassen.\nDas Mitführen von Tieren ist nicht gestattet. Fahrräder, Inlineskates und Roller dürfen nicht in den Zoo mitgenommen werden, auch nicht solche Gegenstände, die geeignet sind, andere Menschen zu verletzen oder die Tiere zu beunruhigen. Mitgeführte Radiogeräte dürfen nicht eingeschaltet werden. Das Fotografieren und Filmen zu privaten Zwecken ist erlaubt.\nEs ist verboten, die Tiere in irgendeiner Form zu beunruhigen, zu reizen oder zu füttern."
+    }
+   ],
+   "questions": [
+    {
+     "type": "multiple_choice",
+     "question": "27. Keinen Eintritt in den Zoo haben …",
+     "options": [
+      "Radfahrer.",
+      "Musiker.",
+      "Fotografen."
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 1,
+     "explanation": "Fahrräder dürfen nicht mitgenommen werden."
+    },
+    {
+     "type": "multiple_choice",
+     "question": "28. Lehrer, die Schulklassen begleiten, …",
+     "options": [
+      "können nur Kinder über 10 mitnehmen.",
+      "müssen ihr Handy immer dabei haben.",
+      "dürfen die Schüler nicht allein lassen."
+     ],
+     "correct_answer": "C",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "29. Die Eintrittskarte …",
+     "options": [
+      "wird am Ende des Besuchs zurückgegeben.",
+      "wird während des Aufenthalts im Zoo oft kontrolliert.",
+      "verpflichtet die Besucher, die Hausordnung einzuhalten."
+     ],
+     "correct_answer": "C",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "30. Im Zoo darf man …",
+     "options": [
+      "keinen Abfall liegen lassen.",
+      "Hunde spazieren führen.",
+      "nur in bestimmten Tierhäusern rauchen."
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 1,
+     "explanation": "Gemeint ist das Verbot: Abfall gehört in die Behälter."
+    }
+   ],
+   "max_score": 4
+  },
+  {
+   "content_id": "vizu-b1-l15-hoeren-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 15,
+   "skill": "hoeren",
+   "title": "Hören Teil 1: Fünf kurze Texte",
+   "source": "book",
+   "metadata": {
+    "book_page": 285,
+    "key_source": "pending",
+    "note": "Audio und Lösung fehlen im Quellmaterial — Audio hochladen und Lösung festlegen."
+   },
+   "key_pending": true,
+   "instruction": "Sie hören fünf kurze Texte zweimal. Zu jedem Text lösen Sie zwei Aufgaben.",
+   "questions": [
+    {
+     "type": "true_false",
+     "question": "Text 1 — 1. Das Wetter bleibt an beiden Tagen trocken.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Text 1 — 2. Übermorgen …",
+     "options": [
+      "bleibt es den ganzen Tag neblig.",
+      "fällt kein Regen.",
+      "fällt neuer Schnee."
+     ],
+     "points": 1
+    },
+    {
+     "type": "true_false",
+     "question": "Text 2 — 3. Die fünf Freunde wollen ein Wochenende in Nürnberg verbringen.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Text 2 — 4. Im Hostel zahlt man …",
+     "options": [
+      "für Bett und Frühstück 40 Euro.",
+      "für das Frühstück acht Euro.",
+      "23 Euro pro Person."
+     ],
+     "points": 1
+    },
+    {
+     "type": "true_false",
+     "question": "Text 3 — 5. Susi und ihre Freundin fahren zusammen nach Salzburg.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Text 3 — 6. Das Abendessen …",
+     "options": [
+      "ist nach einem Mozart-Konzert.",
+      "findet in romantischer Umgebung statt.",
+      "ist in einem neu eröffneten Lokal."
+     ],
+     "points": 1
+    },
+    {
+     "type": "true_false",
+     "question": "Text 4 — 7. Es werden neue Mitarbeiter für die Straßenbahn gesucht.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Text 4 — 8. Für die Beantwortung der Fragen …",
+     "options": [
+      "braucht man nur wenig Zeit.",
+      "braucht man einen Kugelschreiber.",
+      "bekommt man einen Dankesbrief."
+     ],
+     "points": 1
+    },
+    {
+     "type": "true_false",
+     "question": "Text 5 — 9. Im Angebot sind Produkte aus ein und demselben Land.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Text 5 — 10. Die Weine …",
+     "options": [
+      "sind alles Rotweine.",
+      "kosten die Flasche zwei Euro.",
+      "stammen aus Südtirol."
+     ],
+     "points": 1
+    }
+   ],
+   "max_score": 10
+  },
+  {
+   "content_id": "vizu-b1-l15-hoeren-02",
+   "level": "B1",
+   "module": 1,
+   "lesson": 15,
+   "skill": "hoeren",
+   "title": "Hören Teil 2: Stadtlauf in Travemünde",
+   "source": "book",
+   "metadata": {
+    "book_page": 286,
+    "key_source": "pending",
+    "note": "Audio und Lösung fehlen im Quellmaterial — Audio hochladen und Lösung festlegen."
+   },
+   "key_pending": true,
+   "instruction": "Sie hören einen Text einmal.",
+   "questions": [
+    {
+     "type": "multiple_choice",
+     "question": "11. Der Stadtlauf findet dieses Jahr …",
+     "options": [
+      "nach zweijähriger Pause statt.",
+      "auf dem Sandstrand statt.",
+      "in engen Straßen statt."
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "12. Der Hobbylauf ist …",
+     "options": [
+      "10 km lang.",
+      "5 km lang.",
+      "1609 m lang."
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "13. Als Souvenir erhalten die Läufer …",
+     "options": [
+      "ein T-Shirt.",
+      "eine Uhr.",
+      "eine Kaffeetasse."
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "14. Die Teilnehmer laufen …",
+     "options": [
+      "praktisch an den Kaffeetischen vorbei.",
+      "auf Straßen ohne Spaziergänger.",
+      "bei großer Hitze."
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "15. Im Park der Stadt …",
+     "options": [
+      "können die Läufer bis zum Start warten.",
+      "können die Kinder spielen.",
+      "gibt es gleichzeitig Musik und Tanz."
+     ],
+     "points": 1
+    }
+   ],
+   "max_score": 5
+  },
+  {
+   "content_id": "vizu-b1-l15-hoeren-03",
+   "level": "B1",
+   "module": 1,
+   "lesson": 15,
+   "skill": "hoeren",
+   "title": "Hören Teil 3: Freiwillige Arbeit im Ausland",
+   "source": "book",
+   "metadata": {
+    "book_page": 287,
+    "key_source": "pending",
+    "note": "Audio und Lösung fehlen im Quellmaterial — Audio hochladen und Lösung festlegen."
+   },
+   "key_pending": true,
+   "instruction": "Gespräch zwischen einem jungen Schweizer und einer Bekannten. Richtig oder falsch?",
+   "questions": [
+    {
+     "type": "true_false",
+     "question": "16. Carsten war zuerst in Argentinien und dann in Brasilien.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "true_false",
+     "question": "17. In Brasilien war es nur etwas wärmer als in der Schweiz.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "true_false",
+     "question": "18. Solange er Portugiesisch lernte, hat Carsten in einem Hotel gewohnt.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "true_false",
+     "question": "19. Jeden Tag bekam Carsten frisches vegetarisches Essen.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "true_false",
+     "question": "20. Carsten hat im Heim für die Kinder geputzt und gekocht.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "true_false",
+     "question": "21. Carsten konnte manche älteren Kinder nicht gut verstehen.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "true_false",
+     "question": "22. Carsten traf sich oft mit den anderen Freiwilligen in der Region.",
+     "points": 1,
+     "passage": 1
+    }
+   ],
+   "max_score": 7
+  },
+  {
+   "content_id": "vizu-b1-l15-hoeren-04",
+   "level": "B1",
+   "module": 1,
+   "lesson": 15,
+   "skill": "hoeren",
+   "title": "Hören Teil 4: Diskussion — Kinder und Computer",
+   "source": "book",
+   "metadata": {
+    "book_page": 288,
+    "key_source": "pending",
+    "note": "Audio und Lösung fehlen im Quellmaterial — Audio hochladen und Lösung festlegen."
+   },
+   "key_pending": true,
+   "instruction": "Sie hören die Diskussion zweimal. Wer sagt was?",
+   "questions": [
+    {
+     "type": "multiple_choice",
+     "question": "23. Wer sagt das? „Im internationalen Vergleich liegt Deutschland im Mittelfeld.“",
+     "options": [
+      "Moderator",
+      "Jan Dietrich",
+      "Michaela May"
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "24. Wer sagt das? „Computer verwendet man viel im Sprachunterricht.“",
+     "options": [
+      "Moderator",
+      "Jan Dietrich",
+      "Michaela May"
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "25. Wer sagt das? „Eltern sind mit der Situation an Schulen unzufrieden.“",
+     "options": [
+      "Moderator",
+      "Jan Dietrich",
+      "Michaela May"
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "26. Wer sagt das? „Kinder mit einem Computer zu Hause sind nicht besser in der Schule.“",
+     "options": [
+      "Moderator",
+      "Jan Dietrich",
+      "Michaela May"
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "27. Wer sagt das? „In den USA gibt es Stimmen gegen Computer an Schulen.“",
+     "options": [
+      "Moderator",
+      "Jan Dietrich",
+      "Michaela May"
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "28. Wer sagt das? „Firmen, die Computer produzieren, sind die großen Gewinner.“",
+     "options": [
+      "Moderator",
+      "Jan Dietrich",
+      "Michaela May"
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "29. Wer sagt das? „Unter Lehrern sind soziale Netzwerke weniger beliebt.“",
+     "options": [
+      "Moderator",
+      "Jan Dietrich",
+      "Michaela May"
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "30. Wer sagt das? „Die Rechner werden nie aus den Schulen verschwinden.“",
+     "options": [
+      "Moderator",
+      "Jan Dietrich",
+      "Michaela May"
+     ],
+     "points": 1
+    }
+   ],
+   "max_score": 8
+  },
+  {
+   "content_id": "vizu-b1-l15-schreiben-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 15,
+   "skill": "schreiben",
+   "title": "Schreiben Teil 1: E-Mail — Einladung zum Sommerfest",
+   "source": "book",
+   "metadata": {
+    "book_page": 289
+   },
+   "task_type": "email",
+   "prompt": "Am kommenden Wochenende findet in Ihrer Stadt das traditionelle Sommerfest statt. Laden Sie einen Freund / eine Freundin aus einer nahe gelegenen Stadt ein (E-Mail, circa 80 Wörter):\n- Beschreiben Sie: Wie ist das Sommerfest?\n- Begründen Sie: Warum sollte Ihr Freund / Ihre Freundin kommen?\n- Machen Sie einen Vorschlag, wo er / sie übernachten könnte.\nAchten Sie auf Anrede, Einleitung, Reihenfolge und Schluss.",
+   "audience": "Freund / Freundin (informell)",
+   "min_words": 60,
+   "max_words": 130,
+   "time_limit": 20
+  },
+  {
+   "content_id": "vizu-b1-l15-schreiben-02",
+   "level": "B1",
+   "module": 1,
+   "lesson": 15,
+   "skill": "schreiben",
+   "title": "Schreiben Teil 2: Gästebuch — Wie viel Mode braucht der Mensch?",
+   "source": "book",
+   "metadata": {
+    "book_page": 289
+   },
+   "task_type": "opinion",
+   "prompt": "Cornelius schrieb: „In der Sendung wurde behauptet, dass Mode einer der wichtigsten Bereiche unserer Wirtschaft ist. Dass ich nicht lache! Der Mensch braucht die Mode nicht, sondern die Mode braucht den Menschen, denn sie hängt von ihren zahlenden Kunden ab.“\n\nSchreiben Sie nun Ihre Meinung (circa 80 Wörter).",
+   "audience": "Online-Gästebuch",
+   "min_words": 60,
+   "max_words": 150,
+   "time_limit": 25
+  },
+  {
+   "content_id": "vizu-b1-l15-schreiben-03",
+   "level": "B1",
+   "module": 1,
+   "lesson": 15,
+   "skill": "schreiben",
+   "title": "Schreiben Teil 3: Formelle E-Mail — Treffen absagen",
+   "source": "book",
+   "metadata": {
+    "book_page": 289
+   },
+   "task_type": "email",
+   "prompt": "Aus einem wichtigen Grund müssen Sie ein geplantes Treffen mit Herrn Hansen, Vertreter einer Versicherungsfirma, absagen. Entschuldigen Sie sich höflich und berichten Sie, warum (circa 40 Wörter). Vergessen Sie nicht die Anrede und die Grußformel.",
+   "audience": "Herr Hansen (formell)",
+   "min_words": 30,
+   "max_words": 80,
+   "time_limit": 15
+  },
+  {
+   "content_id": "vizu-b1-l15-sprechen-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 15,
+   "skill": "sprechen",
+   "title": "Sprechen Teil 1: Gemeinsam planen — Hilfe bei der Wohnungssuche",
+   "source": "book",
+   "metadata": {
+    "book_page": 290
+   },
+   "topic": "Hilfe bei der Wohnungssuche",
+   "prompt": "Ihr jüngerer Bruder / Ihre jüngere Schwester beginnt in einem Monat das Studium in Frankfurt und braucht eine Wohnung. Planen Sie gemeinsam: Wo wohnen? Größe und Lage? Wie teuer? Was braucht man noch (Möbel, Wäsche, Geschirr)?",
+   "questions": [
+    "Wo wohnen?",
+    "Größe und Lage",
+    "Preis",
+    "Was noch?"
+   ],
+   "response_type": "dialog",
+   "min_duration": 90,
+   "max_duration": 180,
+   "speech_goal": "Vorschläge machen, reagieren, gemeinsam entscheiden."
+  },
+  {
+   "content_id": "vizu-b1-l15-sprechen-02",
+   "level": "B1",
+   "module": 1,
+   "lesson": 15,
+   "skill": "sprechen",
+   "title": "Sprechen Teil 2: Präsentation — Umweltschutz",
+   "source": "book",
+   "metadata": {
+    "book_page": 291
+   },
+   "topic": "„Was tun Sie denn für die Umwelt?“",
+   "prompt": "Sie sollen Ihren Zuhörern ein aktuelles Thema präsentieren: Umweltschutz ist eine Aufgabe für alle!\nFolie 1: Stellen Sie das Thema vor („Was tun Sie denn für die Umwelt?“) und erklären Sie Inhalt und Struktur.\nFolie 2: Berichten Sie von Ihrer Situation oder einem Erlebnis (Meine persönlichen Erfahrungen).\nFolie 3: Berichten Sie von der Situation in Ihrem Heimatland (wichtige Umweltprobleme) und geben Sie Beispiele.\nFolie 4: Nennen Sie Vor- und Nachteile und Ihre Meinung, mit Beispielen.\nFolie 5: Beenden Sie die Präsentation und bedanken Sie sich bei den Zuhörern.",
+   "questions": [
+    "Thema",
+    "Erfahrungen",
+    "Heimatland",
+    "Vor- und Nachteile",
+    "Abschluss"
+   ],
+   "response_type": "monolog",
+   "preparation_time": 300,
+   "min_duration": 120,
+   "max_duration": 180,
+   "speech_goal": "Präsentation mit fünf Folien."
+  },
+  {
+   "content_id": "vizu-b1-l15-sprechen-03",
+   "level": "B1",
+   "module": 1,
+   "lesson": 15,
+   "skill": "sprechen",
+   "title": "Sprechen Teil 2: Präsentation — E-Bücher",
+   "source": "book",
+   "metadata": {
+    "book_page": 292
+   },
+   "topic": "„E-Bücher lesen macht Spaß“",
+   "prompt": "Sie sollen Ihren Zuhörern ein aktuelles Thema präsentieren: Gibt es in Zukunft nur noch elektronische Bücher?\nFolie 1: Stellen Sie das Thema vor („E-Bücher lesen macht Spaß.“) und erklären Sie Inhalt und Struktur.\nFolie 2: Berichten Sie von Ihrer Situation oder einem Erlebnis (Meine persönlichen Erfahrungen).\nFolie 3: Berichten Sie von der Situation in Ihrem Heimatland (die Beliebtheit von E-Büchern) und geben Sie Beispiele.\nFolie 4: Nennen Sie Vor- und Nachteile und Ihre Meinung, mit Beispielen.\nFolie 5: Beenden Sie die Präsentation und bedanken Sie sich bei den Zuhörern.",
+   "questions": [
+    "Thema",
+    "Erfahrungen",
+    "Heimatland",
+    "Vor- und Nachteile",
+    "Abschluss"
+   ],
+   "response_type": "monolog",
+   "preparation_time": 300,
+   "min_duration": 120,
+   "max_duration": 180,
+   "speech_goal": "Präsentation mit fünf Folien."
+  },
+  {
+   "content_id": "vizu-b1-l15-wortschatz-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 15,
+   "skill": "wortschatz",
+   "title": "Wortschatz: Einkaufen und Konsum — 15 Redewendungen",
+   "source": "book",
+   "metadata": {
+    "book_page": 293,
+    "note": "Das Buch gibt Beispielsätze; die usbekischen Übersetzungen stammen von VIZU."
+   },
+   "words": [
+    {
+     "word": "Kleidung anprobieren",
+     "translation": "kiyimni kiyib ko'rmoq",
+     "example": "Ich möchte diese Jacke gerne anprobieren.",
+     "group": "Einkaufen und Konsum"
+    },
+    {
+     "word": "etwas kaufen",
+     "translation": "biror narsa sotib olmoq",
+     "example": "Ich kaufe heute ein neues T-Shirt.",
+     "group": "Einkaufen und Konsum"
+    },
+    {
+     "word": "nach dem Preis fragen",
+     "translation": "narxini so'ramoq",
+     "example": "Ich möchte nach dem Preis fragen.",
+     "group": "Einkaufen und Konsum"
+    },
+    {
+     "word": "einen Rabatt bekommen",
+     "translation": "chegirma olmoq",
+     "example": "Wir bekommen heute 10 % Rabatt.",
+     "group": "Einkaufen und Konsum"
+    },
+    {
+     "word": "an der Kasse bezahlen",
+     "translation": "kassada to'lamoq",
+     "example": "Ich bezahle an der Kasse mit Karte.",
+     "group": "Einkaufen und Konsum"
+    },
+    {
+     "word": "etwas umtauschen",
+     "translation": "biror narsani almashtirmoq",
+     "example": "Ich möchte diese Schuhe umtauschen.",
+     "group": "Einkaufen und Konsum"
+    },
+    {
+     "word": "eine Rechnung bekommen",
+     "translation": "chek, hisob-faktura olmoq",
+     "example": "Kann ich bitte eine Rechnung bekommen?",
+     "group": "Einkaufen und Konsum"
+    },
+    {
+     "word": "etwas zurückgeben",
+     "translation": "biror narsani qaytarmoq",
+     "example": "Ich möchte das Produkt zurückgeben.",
+     "group": "Einkaufen und Konsum"
+    },
+    {
+     "word": "etwas bestellen",
+     "translation": "biror narsaga buyurtma bermoq",
+     "example": "Ich bestelle die Schuhe online.",
+     "group": "Einkaufen und Konsum"
+    },
+    {
+     "word": "etwas reservieren",
+     "translation": "biror narsani band qilmoq",
+     "example": "Ich möchte den Artikel gerne reservieren.",
+     "group": "Einkaufen und Konsum"
+    },
+    {
+     "word": "etwas vergleichen",
+     "translation": "biror narsani solishtirmoq",
+     "example": "Ich vergleiche die Preise, bevor ich kaufe.",
+     "group": "Einkaufen und Konsum"
+    },
+    {
+     "word": "auf die Qualität achten",
+     "translation": "sifatiga e'tibor bermoq",
+     "example": "Ich achte beim Kauf auf die Qualität.",
+     "group": "Einkaufen und Konsum"
+    },
+    {
+     "word": "nach der Größe fragen",
+     "translation": "o'lchamini so'ramoq",
+     "example": "Haben Sie das auch in einer anderen Größe?",
+     "group": "Einkaufen und Konsum"
+    },
+    {
+     "word": "sich beraten lassen",
+     "translation": "maslahat olmoq",
+     "example": "Ich lasse mich gerne von einer Verkäuferin beraten.",
+     "group": "Einkaufen und Konsum"
+    },
+    {
+     "word": "ein Angebot nutzen",
+     "translation": "aksiyadan foydalanmoq",
+     "example": "Ich nutze das Angebot und kaufe zwei zum Preis von einem.",
+     "group": "Einkaufen und Konsum"
+    }
+   ],
+   "exercises": [
+    {
+     "title": "Zuordnung",
+     "source": "vizu",
+     "questions": [
+      {
+       "type": "matching",
+       "question": "Was passt zusammen? (Einkaufen und Konsum 1)",
+       "items": [
+        "Kleidung anprobieren",
+        "etwas kaufen",
+        "nach dem Preis fragen",
+        "einen Rabatt bekommen",
+        "an der Kasse bezahlen",
+        "etwas umtauschen"
+       ],
+       "targets": [
+        "kiyimni kiyib ko'rmoq",
+        "biror narsa sotib olmoq",
+        "narxini so'ramoq",
+        "chegirma olmoq",
+        "kassada to'lamoq",
+        "biror narsani almashtirmoq",
+        "chek, hisob-faktura olmoq"
+       ],
+       "pairs": {
+        "1": "A",
+        "2": "B",
+        "3": "C",
+        "4": "D",
+        "5": "E",
+        "6": "F"
+       },
+       "points": 6,
+       "passage": 1
+      },
+      {
+       "type": "matching",
+       "question": "Was passt zusammen? (Einkaufen und Konsum 2)",
+       "items": [
+        "eine Rechnung bekommen",
+        "etwas zurückgeben",
+        "etwas bestellen",
+        "etwas reservieren",
+        "etwas vergleichen",
+        "auf die Qualität achten"
+       ],
+       "targets": [
+        "chek, hisob-faktura olmoq",
+        "biror narsani qaytarmoq",
+        "biror narsaga buyurtma bermoq",
+        "biror narsani band qilmoq",
+        "biror narsani solishtirmoq",
+        "sifatiga e'tibor bermoq",
+        "kiyimni kiyib ko'rmoq"
+       ],
+       "pairs": {
+        "1": "A",
+        "2": "B",
+        "3": "C",
+        "4": "D",
+        "5": "E",
+        "6": "F"
+       },
+       "points": 6,
+       "passage": 1
+      },
+      {
+       "type": "matching",
+       "question": "Was passt zusammen? (Einkaufen und Konsum 3)",
+       "items": [
+        "nach der Größe fragen",
+        "sich beraten lassen",
+        "ein Angebot nutzen"
+       ],
+       "targets": [
+        "o'lchamini so'ramoq",
+        "maslahat olmoq",
+        "aksiyadan foydalanmoq",
+        "kiyimni kiyib ko'rmoq"
+       ],
+       "pairs": {
+        "1": "A",
+        "2": "B",
+        "3": "C"
+       },
+       "points": 3,
+       "passage": 1
+      }
+     ],
+     "instruction": "Nemischa so'zni tarjimasi bilan moslashtiring."
+    },
+    {
+     "title": "O'zbekcha → nemischa",
+     "source": "vizu",
+     "questions": [
+      {
+       "type": "multiple_choice",
+       "question": "„kiyimni kiyib ko'rmoq“ — nemischa qanday?",
+       "options": [
+        "eine Rechnung bekommen",
+        "Kleidung anprobieren",
+        "nach der Größe fragen"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„biror narsa sotib olmoq“ — nemischa qanday?",
+       "options": [
+        "etwas kaufen",
+        "nach der Größe fragen",
+        "ein Angebot nutzen"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„narxini so'ramoq“ — nemischa qanday?",
+       "options": [
+        "etwas reservieren",
+        "nach dem Preis fragen",
+        "etwas umtauschen"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„chegirma olmoq“ — nemischa qanday?",
+       "options": [
+        "einen Rabatt bekommen",
+        "sich beraten lassen",
+        "etwas umtauschen"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„kassada to'lamoq“ — nemischa qanday?",
+       "options": [
+        "ein Angebot nutzen",
+        "einen Rabatt bekommen",
+        "an der Kasse bezahlen"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„biror narsani almashtirmoq“ — nemischa qanday?",
+       "options": [
+        "etwas umtauschen",
+        "sich beraten lassen",
+        "nach der Größe fragen"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„chek, hisob-faktura olmoq“ — nemischa qanday?",
+       "options": [
+        "eine Rechnung bekommen",
+        "etwas vergleichen",
+        "etwas umtauschen"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„biror narsani qaytarmoq“ — nemischa qanday?",
+       "options": [
+        "etwas zurückgeben",
+        "etwas kaufen",
+        "an der Kasse bezahlen"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„biror narsaga buyurtma bermoq“ — nemischa qanday?",
+       "options": [
+        "etwas bestellen",
+        "einen Rabatt bekommen",
+        "etwas reservieren"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„biror narsani band qilmoq“ — nemischa qanday?",
+       "options": [
+        "etwas reservieren",
+        "etwas zurückgeben",
+        "nach dem Preis fragen"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„biror narsani solishtirmoq“ — nemischa qanday?",
+       "options": [
+        "etwas vergleichen",
+        "ein Angebot nutzen",
+        "etwas umtauschen"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„sifatiga e'tibor bermoq“ — nemischa qanday?",
+       "options": [
+        "ein Angebot nutzen",
+        "an der Kasse bezahlen",
+        "auf die Qualität achten"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„o'lchamini so'ramoq“ — nemischa qanday?",
+       "options": [
+        "etwas zurückgeben",
+        "nach der Größe fragen",
+        "etwas bestellen"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„maslahat olmoq“ — nemischa qanday?",
+       "options": [
+        "ein Angebot nutzen",
+        "sich beraten lassen",
+        "eine Rechnung bekommen"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„aksiyadan foydalanmoq“ — nemischa qanday?",
+       "options": [
+        "etwas bestellen",
+        "ein Angebot nutzen",
+        "nach dem Preis fragen"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      }
+     ],
+     "instruction": "O'zbekcha tarjimaga mos nemischa so'z yoki iborani tanlang."
+    }
+   ],
+   "auto_practice": false
+  },
+  {
+   "content_id": "vizu-b1-l15-schreiben-06",
+   "level": "B1",
+   "module": 1,
+   "lesson": 15,
+   "skill": "schreiben",
+   "title": "Wortschatz-Aufgabe: 5 Redewendungen — eigene Sätze",
+   "source": "book",
+   "metadata": {
+    "book_page": 293
+   },
+   "task_type": "other",
+   "prompt": "Wählen Sie 5 Redewendungen aus der Liste und schreiben Sie je einen eigenen Satz zum Thema „Einkaufen und Konsum“.\n\n1. Kleidung anprobieren\n2. etwas kaufen\n3. nach dem Preis fragen\n4. einen Rabatt bekommen\n5. an der Kasse bezahlen\n6. etwas umtauschen\n7. eine Rechnung bekommen\n8. etwas zurückgeben\n9. etwas bestellen\n10. etwas reservieren\n11. etwas vergleichen\n12. auf die Qualität achten\n13. nach der Größe fragen\n14. sich beraten lassen\n15. ein Angebot nutzen",
+   "min_words": 30,
+   "max_words": 200,
+   "time_limit": 15,
+   "competency": "WORTSCHATZ"
+  },
+  {
+   "content_id": "vizu-b1-l15-uebungen-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 15,
+   "skill": "uebungen",
+   "title": "Übungen: B1 15. Unterricht",
+   "source": "vizu",
+   "exercises": [
+    {
+     "title": "Indirekte Fragen bauen",
+     "source": "vizu",
+     "questions": [
+      {
+       "type": "word_order",
+       "question": "Bilden Sie den Satz.",
+       "accepted": [
+        "Können Sie mir sagen, wo ich das kaufen kann"
+       ],
+       "points": 1
+      },
+      {
+       "type": "word_order",
+       "question": "Bilden Sie den Satz.",
+       "accepted": [
+        "Wissen Sie, wann der Kurs beginnt"
+       ],
+       "points": 1
+      },
+      {
+       "type": "word_order",
+       "question": "Bilden Sie den Satz.",
+       "accepted": [
+        "Wissen Sie, ob das Geschäft heute geöffnet ist"
+       ],
+       "points": 1
+      },
+      {
+       "type": "word_order",
+       "question": "Bilden Sie den Satz.",
+       "accepted": [
+        "Ich möchte wissen, ob es hier einen Supermarkt gibt"
+       ],
+       "points": 1
+      },
+      {
+       "type": "word_order",
+       "question": "Bilden Sie den Satz.",
+       "accepted": [
+        "Können Sie mir sagen, wann das Geschäft aufmacht"
+       ],
+       "points": 1
+      },
+      {
+       "type": "word_order",
+       "question": "Bilden Sie den Satz.",
+       "accepted": [
+        "Ich möchte wissen, wann ich bezahlen muss"
+       ],
+       "points": 1
+      }
+     ],
+     "instruction": "Bringen Sie die Wörter in die richtige Reihenfolge (Beispiele aus dem Buch, S. 272-273)."
+    }
+   ]
+  },
+  {
+   "content_id": "vizu-b1-l15-yakuniy-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 15,
+   "skill": "yakuniy",
+   "title": "Abschlusstest: B1 15. Unterricht",
+   "source": "vizu",
+   "instruction": "Abschlusstest zu indirekten Fragen, Lesen und Wortschatz.",
+   "questions": [
+    {
+     "type": "multiple_choice",
+     "question": "Wo steht das Verb in der indirekten Frage?",
+     "options": [
+      "am Anfang",
+      "an zweiter Stelle",
+      "am Ende"
+     ],
+     "correct_answer": "C",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Womit beginnt die indirekte Ja-/Nein-Frage?",
+     "options": [
+      "mit „ob“",
+      "mit „dass“",
+      "mit „wenn“"
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Wissen Sie, ___ der Kurs beginnt?",
+     "options": [
+      "wann",
+      "dass",
+      "ob"
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Können Sie mir sagen, ___ ich mit Karte bezahlen kann?",
+     "options": [
+      "dass",
+      "ob",
+      "wenn"
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Welcher Satz ist richtig?",
+     "options": [
+      "Wissen Sie, wann das Geschäft macht auf?",
+      "Wissen Sie, wann das Geschäft aufmacht?",
+      "Wissen Sie, wann macht das Geschäft auf?"
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "word_order",
+     "question": "Bilden Sie den Satz.",
+     "accepted": [
+      "Mich würde interessieren, wie lange die Lieferung dauert"
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Warum verlor Wanda ihren Platz in der Handball-Mannschaft?",
+     "options": [
+      "Sie hatte keine Lust.",
+      "Sie kam zu spät.",
+      "Sie war zu langsam."
+     ],
+     "correct_answer": "C",
+     "points": 1,
+     "passage": 1,
+     "explanation": "Lesen Teil 1."
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Welches Verkehrsmittel nutzen die Berliner laut Text am seltensten?",
+     "options": [
+      "die Bahn",
+      "das Auto",
+      "das Fahrrad"
+     ],
+     "correct_answer": "C",
+     "points": 1,
+     "passage": 1,
+     "explanation": "Lesen Teil 2."
+    },
+    {
+     "type": "multiple_choice",
+     "question": "„etwas umtauschen“ bedeutet auf Usbekisch …",
+     "options": [
+      "band qilmoq",
+      "almashtirmoq",
+      "solishtirmoq"
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "„einen Rabatt bekommen“ bedeutet …",
+     "options": [
+      "gar nichts kaufen",
+      "mehr bezahlen",
+      "weniger bezahlen"
+     ],
+     "correct_answer": "C",
+     "points": 1,
+     "passage": 1
+    }
+   ]
+  },
+  {
+   "content_id": "vizu-b1-l15-kompetenz-02",
+   "level": "B1",
+   "module": 1,
+   "lesson": 15,
+   "skill": "kompetenz",
+   "title": "Zusammenfassung: B1 15. Unterricht",
+   "source": "vizu",
+   "competency": "ZUSAMMENFASSUNG",
+   "html": "<h3>B1 15. Unterricht — qisqacha</h3><ul><li><strong>W-Frage:</strong> Können Sie mir sagen, <em>wo</em> ich das kaufen <em>kann</em>?</li><li><strong>Ja-/Nein-Frage:</strong> Wissen Sie, <em>ob</em> das Geschäft geöffnet <em>ist</em>?</li><li>In der indirekten Frage steht das Verb am Ende; trennbare Verben bleiben zusammen (wann das Geschäft aufmacht).</li><li><strong>Einkaufen:</strong> anprobieren, umtauschen, zurückgeben, bestellen, einen Rabatt bekommen, auf die Qualität achten.</li></ul><p>Natijalaringiz pastda — tugallanmagan bo'limlarni yakunlang, so'ng keyingi darsga o'ting.</p>"
+  }
+ ]
+}
