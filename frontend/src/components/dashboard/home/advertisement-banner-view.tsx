@@ -45,24 +45,24 @@ const AdvertisementBannerView = forwardRef<HTMLAnchorElement, Props>(function Ad
       initial={!animateIn ? false : reduce ? { opacity: 0 } : { opacity: 0, y: 14 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.35, ease: "easeOut" }}
-      className="group relative flex flex-row overflow-hidden rounded-[22px] border border-orange-100 bg-gradient-to-br from-white via-[#fff8ee] to-white shadow-[0_10px_30px_-12px_rgba(15,23,42,0.18)] transition-shadow hover:shadow-[0_16px_40px_-14px_rgba(15,23,42,0.28)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-300"
+      className={`group relative flex w-full max-w-full overflow-hidden rounded-[22px] border border-orange-100 bg-gradient-to-br from-white via-[#fff8ee] to-white shadow-[0_10px_30px_-12px_rgba(15,23,42,0.18)] transition-shadow hover:shadow-[0_16px_40px_-14px_rgba(15,23,42,0.28)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-300 ${image ? "flex-col sm:flex-row" : "flex-row"}`}
     >
-      {/* Compact (2026-11-05): ~29 % lower than before on desktop (220 → 156 px); horizontal on phones too
-          (image left, text + CTA right) instead of a tall stacked card. */}
-      <div className="relative w-[34%] min-h-[128px] shrink-0 overflow-hidden bg-slate-100 sm:w-[36%] sm:min-h-[156px]">
-        {image ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={image}
-            alt=""
-            className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-          />
-        ) : (
+      {image ? (
+        // Responsive picture (2026-11-29, owner): always whole and in its own proportions, never cropped or stretched. Phone: the full
+        // banner width, text below; tablet: about half, text beside it; desktop: the larger part. The height cap only shrinks a tall
+        // picture (object-contain, centred).
+        <div className="flex w-full shrink-0 items-center justify-center overflow-hidden bg-slate-100 sm:w-[52%] lg:w-[62%]">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={image} alt="" className="block h-auto max-h-[360px] w-full max-w-full object-contain sm:max-h-[400px] lg:max-h-[450px] 2xl:max-h-[520px]" />
+        </div>
+      ) : (
+        // without a picture: the compact box (2026-11-05)
+        <div className="relative w-[34%] min-h-[128px] shrink-0 overflow-hidden bg-slate-100 sm:w-[36%] sm:min-h-[156px]">
           <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-[#0f2a4a] to-blue-700">
             <Megaphone size={32} className="text-white/80" />
           </div>
-        )}
-      </div>
+        </div>
+      )}
 
       <div className="flex min-w-0 flex-1 flex-col justify-center gap-1 px-3 py-3 sm:gap-2 sm:px-7 sm:py-4">
         {badge && <div>{badge}</div>}

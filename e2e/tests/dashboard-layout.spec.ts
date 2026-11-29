@@ -98,6 +98,44 @@ test("order, compact banner, five hub cards (no level buttons), quick buttons, l
   expect((await stats.boundingBox())!.height).toBeLessThan(isMobile ? 220 : 140);
 });
 
+test.describe("banner picture", () => {
+  test.use({ serviceWorkers: "block" }); // the PWA worker would answer before page.route()
+
+  // 2026-11-29: one picture, shown whole and in its own proportions on every screen, bigger on bigger screens
+  for (const [shape, w, h] of [["wide", 1600, 600], ["landscape", 1280, 720], ["tall", 800, 1000]] as const) {
+    test(`${shape} banner picture scales with the screen without cropping`, async ({ page, isMobile }) => {
+      test.skip(isMobile, "viewport sweep runs once (desktop project)");
+      await page.route("**/api/v1/advertisements/active-list", (r) => r.fulfill({ json: [{ id: "00000000-0000-0000-0000-000000000001", title: "Yangi kurs",
+        description: "Qisqa tavsif", image_url: "https://banner.test/p.svg", cta_text: "Batafsil", click_path: "/x", link_type: "INTERNAL", internal_path: "/kurse" }] }));
+      await page.route("**/advertisements/*/impression", (r) => r.fulfill({ json: { counted: false } }));
+      await page.route("https://banner.test/**", (r) => r.fulfill({ contentType: "image/svg+xml",
+        body: `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><rect width="100%" height="100%" fill="#1d4ed8"/><rect x="8" y="8" width="${w - 16}" height="${h - 16}" fill="none" stroke="#f59e0b" stroke-width="16"/></svg>` }));
+      await login(page);
+      const widths: number[] = [];
+      for (const [vw, vh] of [[360, 800], [820, 1180], [1366, 768], [1920, 1080]]) {
+        await page.setViewportSize({ width: vw, height: vh });
+        const img = page.getByTestId("dashboard-ad").locator("img").first();
+        await expect.poll(() => img.evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0)).toBe(true);
+        await page.waitForTimeout(500);
+        const m = await img.evaluate((i: HTMLImageElement) => {
+          const box = i.getBoundingClientRect(), banner = i.closest("a")!.getBoundingClientRect();
+          return { fit: getComputedStyle(i).objectFit, w: box.width, h: box.height, ratio: i.naturalWidth / i.naturalHeight, banner: banner.width,
+            inside: box.left >= banner.left - 1 && box.right <= banner.right + 1 && box.bottom <= banner.bottom + 1 };
+        });
+        expect(m.fit).toBe("contain"); // never cropped or stretched
+        expect(m.inside).toBe(true);
+        const shown = Math.min(m.w, m.h * m.ratio); // the picture as painted inside its box
+        widths.push(shown);
+        if (vw === 360 && shape !== "tall") expect(shown).toBeGreaterThan(m.banner - 4); // phone: the whole banner width
+        expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
+        if (process.env.E2E_SHOTS) await page.screenshot({ path: `${process.env.E2E_SHOTS}/banner-${shape}-${vw}.png` });
+      }
+      expect(widths[2]).toBeGreaterThan(widths[0]);
+      expect(widths[3]).toBeGreaterThanOrEqual(widths[2]);
+    });
+  }
+});
+
 for (const vp of [
   { width: 1920, height: 1080 }, { width: 1440, height: 900 }, { width: 1366, height: 768 },
   { width: 820, height: 1180 }, { width: 390, height: 844 }, { width: 360, height: 800 },
