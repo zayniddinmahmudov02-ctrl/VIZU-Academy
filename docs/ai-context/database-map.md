@@ -5,7 +5,11 @@ PostgreSQL; connection from settings `DATABASE_HOST/PORT/NAME/USER/PASSWORD` (na
 
 ## Migrations
 
-- Linear history, one head. **Head = `d8f3a2b6c4e1`** (local only; production still `c7f4a1e9d3b2`, see `current-state.md`)
+- Linear history, one head. **Head = `e1a7c4b9f2d6`** (local only; production still `c7f4a1e9d3b2`, see `current-state.md`)
+- `e1a7c4b9f2d6` (2026-11-29, not deployed): Online Kurslar — additive: `teacher_courses.lesson_count` (CHECK 1–500), `sales_closed_at`,
+  `archived_at`, `teacher_materials_allowed` (default true); `advertisements.course_id` (FK `teacher_courses` SET NULL, indexed); new table
+  `teacher_course_materials` (CASCADE with the course; files in `protected_storage/course-materials`). Downgrade drops exactly these
+  (`test_online_courses_migration`).
 - `d8f3a2b6c4e1` (2026-11-29, not deployed): new tables `payment_transactions` (verified provider callbacks, unique provider / tx / event),
   `video_room_invitations`, `video_room_invitees`; additive, downgrade drops them (`test_payment_invitations_migration`).
 - `c7f4a1e9d3b2` (2026-11-28): Multilevel scoring trail — additive on `mock_attempt_sections`: nullable `auto_score`, `override_score` (CHECK 0–75
@@ -106,7 +110,7 @@ PostgreSQL; connection from settings `DATABASE_HOST/PORT/NAME/USER/PASSWORD` (na
   video_rooms (group lesson or special lesson), video_room_participants, video_room_events, teacher_assignments,
   teacher_profiles (Kontroll permission + public My Teacher profile + stored rating)
 - **My Teacher (teacher_market):** teacher_certificates, teacher_courses, teacher_course_enrollments, teacher_course_interests, teacher_reviews,
-  teacher_review_reports, special_lessons, special_lesson_signups; paid course orders = subscription_orders `plan = TEACHER_COURSE` +
+  teacher_review_reports, special_lessons, special_lesson_signups, teacher_course_materials; paid course orders = subscription_orders `plan = TEACHER_COURSE` +
   `teacher_course_id`; admin setting `app_settings["teacher_market"]`
 - **Engagement/ops:** notifications, broadcast_notifications, broadcast_notification_reads, support_tickets, support_messages,
   advertisements, advertisement_events, achievement_categories, achievements, user_achievements, dictionary_entries,

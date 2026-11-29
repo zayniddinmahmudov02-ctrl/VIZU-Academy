@@ -321,6 +321,21 @@ API prefixes are listed without `/api/v1` (every router is mounted bare and unde
 - **Tests:** `test_teacher_market`, `test_teacher_market_migration`, unit `teacher-market.test.mjs` (texts, error codes, multipart uploads),
   E2E `teacher-marketplace.spec.ts` (seed `D:\vz_tmp\work\tm_e2e_seed.py`).
 
+## 13d. Online Kurslar (2026-11-29, migration `e1a7c4b9f2d6`)
+
+- **What:** sale catalog + Super Admin management on top of §13c: an online course IS a `teacher_courses` row (same teacher, price, enrollment,
+  VIZU Pay `TEACHER_COURSE` payment, classroom group). Sale states (`courses.sale_status`): DRAFT → PUBLISHED → CLOSED → ARCHIVED
+  (`sales_closed_at`, `archived_at`; enrolled students keep access; a teacher cannot reopen). Materials (file / link / text) for
+  ACTIVE / COMPLETED enrollments, teacher (own course, `teacher_materials_allowed`) and Super Admin. Manual enrollment (source `admin`, 0 UZS,
+  no order) / cancel with audit `online_course_*`; PENDING payments only in Admin → Payments; delete only without enrollments and orders.
+- **Announcements:** the Werbung-Banner rows; `advertisements.course_id` links one (other fields unchanged); while the course is on sale the
+  banner opens `/online-kurse/{id}` (`advertisement_service.course_path`).
+- **Backend:** `be/api/online_courses/router.py`, `be/services/teacher_market/{online,materials}.py`; teacher material routes in
+  `teacher_market/router.py`. **Frontend:** `fe/features/online-courses/`, pages `(dashboard)/online-kurse{,/[courseId]}`,
+  `admin/online-kurse{,/[courseId]}`; dashboard quick button + sidebar; `/kurse` "Mening kurslarim" lists them; teacher `meine-kurse` →
+  Materiallar. Checkout reuses `PaymentForm` with `masked` (card shown as last four digits, copy button). Texts namespace `online` + `market.err_*`.
+- **Tests:** `test_online_courses`, `test_online_courses_migration`, E2E `online-courses.spec.ts` (seed `tm_e2e_seed.py`).
+
 ## 14. Groups & Classroom
 
 - **Backend:** `be/api/study_groups/router.py` (`/groups`), `be/services/study_groups/{access,chat,codes,groups,notify,progress,scope}.py`.

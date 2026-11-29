@@ -113,13 +113,15 @@ export default function OnlineCourseView({ courseId, startPaying }: { courseId: 
               <Link href={`/my-teacher/${c.teacher.id}`} className="mt-3 inline-block text-sm font-semibold text-accent-blue hover:underline">
                 {t("online.teacher")}: {c.teacher.name} →</Link>
             </section>
-            <section className={`${card} space-y-3`} data-testid="online-materials">
-              <h2 className="text-base font-bold text-text-primary">{t("online.materials")}</h2>
-              {c.access && c.materials ? <MaterialList materials={c.materials} /> : (
-                <p className="flex items-center gap-2 text-sm text-text-muted" data-testid="online-materials-locked">
-                  <Lock size={16} aria-hidden /> {t("online.materialsLocked", { n: c.materials_count })}</p>
-              )}
-            </section>
+            {(c.access || c.materials_count > 0) && (
+              <section className={`${card} space-y-3`} data-testid="online-materials">
+                <h2 className="text-base font-bold text-text-primary">{t("online.materials")}</h2>
+                {c.access && c.materials ? <MaterialList materials={c.materials} /> : (
+                  <p className="flex items-center gap-2 text-sm text-text-muted" data-testid="online-materials-locked">
+                    <Lock size={16} aria-hidden /> {t("online.materialsLocked", { n: c.materials_count })}</p>
+                )}
+              </section>
+            )}
           </>
         )}
     </div>
