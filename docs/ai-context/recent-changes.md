@@ -4,7 +4,7 @@ Newest first, about 10 entries (one row, ≤ 600 characters); move older ones to
 
 | Date | Change | Modules | Key files / docs |
 |---|---|---|---|
-| 2026-11-29 | **Dashboard recomposed for 100 % / 50 % zoom (not deployed)**: one screen from 1366 × 768, full width, banner 150–190 px, 44 px coloured buttons, compact cards / tools / streak | Student dashboard | `module-registry.md` §18 |
+| 2026-11-29 | **Dashboard recomposed for 100 % / 50 % zoom (deployed 2026-11-30, deploy 39)**: one screen from 1366 × 768, full width, banner 150–190 px, 44 px coloured buttons, compact cards / tools / streak | Student dashboard | `module-registry.md` §18 |
 | 2026-11-29 | **Header search works (deployed 2026-11-29, deploy 38)**: pages, lessons, online courses, dictionary, books, films, songs, teachers through the existing student endpoints; keyboard + phone | Frontend & UI, Wörterbuch, Medien | `fe/features/search/`, `module-registry.md` §18 |
 | 2026-11-29 | **Premium UI redesign of the student dashboard (deployed 2026-11-29, deploy 38)**: new colour / radius / shadow tokens, button system, sidebar, compact header (real user name instead of a hard-coded one, Ctrl + K), equal white cards, Next image banner, focus rings, reduced motion. Frontend only | Frontend & UI, Student dashboard | `module-registry.md` §18 |
 | 2026-11-29 | **Overlay 37**: responsive Werbung banner picture (never cropped, bigger on bigger screens) | Student dashboard, Advertisements | `advertisement-banner-view.tsx` |
