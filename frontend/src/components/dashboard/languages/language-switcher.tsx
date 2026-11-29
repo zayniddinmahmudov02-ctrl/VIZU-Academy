@@ -89,7 +89,7 @@ export default function LanguageSwitcher({ variant = "default", className }: Pro
                 <motion.span
                   layoutId={`${variant}-language-pill`}
                   className="absolute inset-0 rounded-xl bg-white shadow-md"
-                  transition={{ type: "spring", stiffness: 500, damping: 34 }}
+                  transition={{ duration: 0.2, ease: "easeOut" }}
                 />
               )}
               <span className="relative">{item.code}</span>

@@ -16,12 +16,6 @@ export const dynamic = "force-dynamic";
 export default function DashboardPage() {
   return (
     <div className="relative">
-      {/* Subtle page-scoped background glow (dashboard only) */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -inset-x-4 -top-8 -z-10 h-[420px] bg-[radial-gradient(ellipse_at_top,_var(--accent-gold)_0%,transparent_65%)] opacity-[0.08]"
-      />
-
       <DashboardMotion>
         <div className="space-y-6 lg:space-y-8">
           <DashboardWelcome />

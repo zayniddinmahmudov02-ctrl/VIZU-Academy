@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { CalendarDays } from "lucide-react";
 
+import { iconChip } from "@/components/ui/icon-chip";
 import Popover from "@/components/ui/popover";
 import { useTranslation } from "@/lib/i18n/use-translation";
 import { buildMonthGrid, localeFor, toDateKey, weekdayLabels } from "../utils/date-helpers";
@@ -36,12 +37,10 @@ export default function CalendarDropdown() {
 
   return (
     <Popover
+      triggerLabel={t("header.calendarAria")}
       trigger={
-        <span
-          aria-label={t("header.calendarAria")}
-          className="flex h-10 w-10 items-center justify-center rounded-full bg-surface-card text-text-secondary shadow-[var(--shadow-3d-soft)] ring-1 ring-surface-border transition-all duration-200 hover:-translate-y-px hover:text-accent-blue"
-        >
-          <CalendarDays size={15} />
+        <span className={iconChip}>
+          <CalendarDays size={18} aria-hidden="true" />
         </span>
       }
     >

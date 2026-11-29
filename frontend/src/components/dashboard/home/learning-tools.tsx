@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { ArrowRight, Gauge } from "lucide-react";
 
 import BattleBanner from "@/components/dashboard/home/battle-banner";
+import { dashboardTile, tileAction, tileIcon } from "@/components/dashboard/home/tile";
 import { cardEntrance, staggerContainer } from "@/lib/motion";
 import { useTranslation } from "@/lib/i18n/use-translation";
 
@@ -16,9 +17,8 @@ const tools = [
     ctaKey: "dashboard.vizuMultilevelCta",
     href: "/vizu-multilevel",
     icon: Gauge,
-    gradient: "from-accent-blue to-blue-500",
   },
-  // Wörterbuch (Lug'at) is a quick button in the dashboard welcome header since 2026-11-25 — one link, no duplicate here
+  // Wörterbuch (Lug'at) is a quick button under the Werbung banner — one link, no duplicate here
 ];
 
 export default function LearningTools() {
@@ -34,14 +34,9 @@ export default function LearningTools() {
         variants={staggerContainer}
         initial="hidden"
         animate="show"
-        className="grid auto-rows-fr grid-cols-2 gap-3 sm:gap-4"
+        className="grid auto-rows-fr grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4"
       >
-        <motion.div
-          variants={cardEntrance}
-          whileHover={{ y: -3, scale: 1.01 }}
-          whileTap={{ scale: 0.99 }}
-          className="h-full"
-        >
+        <motion.div variants={cardEntrance} className="h-full min-w-0">
           <BattleBanner />
         </motion.div>
 
@@ -49,34 +44,23 @@ export default function LearningTools() {
           const Icon = tool.icon;
 
           return (
-            <motion.div
-              key={tool.href}
-              variants={cardEntrance}
-              whileHover={{ y: -3, scale: 1.01 }}
-              whileTap={{ scale: 0.99 }}
-              className="h-full"
-            >
-              <Link
-                href={tool.href}
-                prefetch={false}
-                aria-label={t(tool.ariaKey)}
-                className={`group flex h-full min-h-[204px] min-w-0 flex-col overflow-hidden rounded-card bg-gradient-to-br p-4 text-white shadow-[var(--shadow-card)] transition-shadow duration-200 hover:shadow-[var(--shadow-card-hover)] ${tool.gradient}`}
-              >
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/20 shadow-[var(--shadow-3d-soft)]">
-                  <Icon size={17} aria-hidden="true" />
+            <motion.div key={tool.href} variants={cardEntrance} className="h-full min-w-0">
+              <Link href={tool.href} prefetch={false} aria-label={t(tool.ariaKey)} className={`${dashboardTile} min-h-[204px]`}>
+                <div className={`${tileIcon} bg-accent-blue/10 text-accent-blue group-hover:bg-brand-600 group-hover:text-white`}>
+                  <Icon size={20} aria-hidden="true" />
                 </div>
 
                 <div className="mt-3">
                   {/* hyphens-manual: only soft hyphens in the labels may break a word ("Zertifikats-prüfungen") */}
-                  <h3 className="hyphens-manual break-words text-sm font-bold leading-snug sm:text-base">
+                  <h3 className="hyphens-manual break-words text-base font-bold leading-snug text-text-primary">
                     {t(tool.titleKey)}
                   </h3>
-                  <p className="mt-1 text-xs leading-relaxed text-white/85 sm:text-sm">
+                  <p className="mt-1 text-sm leading-relaxed text-text-secondary">
                     {t(tool.subtitleKey)}
                   </p>
                 </div>
 
-                <span className="mt-auto inline-flex min-h-10 w-fit max-w-full items-center gap-2 pt-3 text-sm font-bold">
+                <span className={tileAction}>
                   <span>{t(tool.ctaKey)}</span>
                   <ArrowRight
                     size={15}

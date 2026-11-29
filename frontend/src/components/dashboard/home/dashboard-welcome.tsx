@@ -7,7 +7,7 @@ export default function DashboardWelcome() {
 
   return (
     <header className="space-y-1" data-testid="dashboard-welcome">
-      <h1 className="text-xl font-bold tracking-tight text-text-primary sm:text-2xl">
+      <h1 className="text-[clamp(1.375rem,1.1rem+1.2vw,1.875rem)] font-extrabold leading-tight tracking-tight text-text-primary">
         {t("dashboard.welcomeBack")}
       </h1>
       <p className="text-sm text-text-secondary sm:text-base">

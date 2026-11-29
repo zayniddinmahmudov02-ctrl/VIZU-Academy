@@ -147,7 +147,7 @@ export function Modal({ open, onClose, title, children, wide, testId }: {
   return createPortal(
     <div className="fixed inset-0 z-[70] flex items-end justify-center sm:items-center" data-testid={testId}>
       <div className="absolute inset-0 bg-black/50" onClick={onClose} aria-hidden />
-      <div ref={ref} role="dialog" aria-modal="true" aria-label={title}
+      <div ref={ref} role="dialog" aria-modal="true" aria-label={title} data-open=""
            className={cn("relative z-10 flex max-h-[92dvh] w-full flex-col overflow-hidden rounded-t-3xl bg-surface-card shadow-[var(--shadow-lg)] sm:rounded-3xl",
              wide ? "sm:max-w-3xl" : "sm:max-w-lg")}>
         <div className="flex items-center justify-between gap-3 border-b border-surface-border px-5 py-4">

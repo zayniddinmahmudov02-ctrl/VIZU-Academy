@@ -91,7 +91,7 @@ type CssVars = React.CSSProperties & Record<`--${string}`, string>;
 function Shatter({ leaving }: { leaving: Leaving }) {
   const { ad, pattern } = leaving;
   return (
-    <div aria-hidden="true" inert className="pointer-events-none absolute inset-0 z-10 overflow-hidden rounded-[22px]" data-testid="ad-shatter">
+    <div aria-hidden="true" inert className="pointer-events-none absolute inset-0 z-10 overflow-hidden rounded-card" data-testid="ad-shatter">
       {pattern.shards.map((shard, i) => {
         const style: CssVars = {
           clipPath: shard.clipPath,

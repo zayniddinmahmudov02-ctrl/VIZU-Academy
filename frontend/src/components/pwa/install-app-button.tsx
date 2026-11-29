@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Download, Share, SquarePlus, X } from "lucide-react";
 
+import { iconChip } from "@/components/ui/icon-chip";
 import { useInstallPrompt } from "@/features/pwa/hooks/use-install-prompt";
 
 /** "App installieren" — only rendered when the platform can actually do
@@ -35,8 +36,7 @@ export default function InstallAppButton() {
     };
   }, [iosDialogOpen]);
 
-  const buttonClass =
-    "flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-surface-card text-text-secondary shadow-[var(--shadow-3d-soft)] ring-1 ring-surface-border transition-all duration-200 hover:-translate-y-px hover:text-accent-blue active:translate-y-0";
+  const buttonClass = iconChip;
 
   if (canInstall) {
     return (

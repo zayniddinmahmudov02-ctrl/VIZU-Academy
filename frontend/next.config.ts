@@ -23,7 +23,23 @@ const LEGACY_SECTION_TO_COMPETENCY: Record<string, string> = {
   natijalar: "zusammenfassung",
 };
 
+// next/image: only our own uploads (the API address the build talks to) are optimized — the dashboard banner picture.
+const apiUrl = (() => {
+  try {
+    return new URL(process.env.NEXT_PUBLIC_API_URL ?? "");
+  } catch {
+    return null;
+  }
+})();
+
 const nextConfig: NextConfig = {
+  images: {
+    remotePatterns: apiUrl
+      ? [{ protocol: apiUrl.protocol.replace(":", "") as "http" | "https", hostname: apiUrl.hostname, port: apiUrl.port, pathname: "/uploads/**" }]
+      : [],
+    // the optimizer refuses private addresses; only a local build (development, E2E) talks to the API on this machine
+    dangerouslyAllowLocalIP: apiUrl ? ["127.0.0.1", "localhost"].includes(apiUrl.hostname) : false,
+  },
   // The VIZU LMS (/kurse, /lektion) replaces the old course pages and lesson
   // player. Their code stays in the repo (rollback = revert this block); old
   // links / bookmarks land on the matching new page. 307 = not cached.

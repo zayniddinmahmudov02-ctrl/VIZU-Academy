@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ComponentType } from "react";
-import { ChevronRight } from "lucide-react";
 import { motion } from "framer-motion";
 
 import Tooltip from "@/components/ui/tooltip";
@@ -16,6 +15,7 @@ interface Props {
   collapsed?: boolean;
 }
 
+/** A navy-sidebar link: quiet until hovered; the active page has a sliding highlight with a gold bar and a gold icon. */
 export default function NavItem({
   titleKey,
   href,
@@ -43,53 +43,36 @@ export default function NavItem({
         // lesson sections). None of these links benefit meaningfully from
         // being prefetched milliseconds early, so it's not worth the cost.
         prefetch={false}
-        className={`group relative flex items-center gap-3 overflow-hidden rounded-2xl px-3.5 py-3 text-sm font-semibold transition-all duration-300 ${
+        aria-current={active ? "page" : undefined}
+        aria-label={collapsed ? title : undefined}
+        className={`group relative flex h-[44px] shrink-0 items-center gap-3 rounded-xl px-3.5 text-sm transition-colors duration-200 ease-out ${
           collapsed ? "justify-center" : ""
-        } ${
-          active
-            ? "text-accent-gold dark:text-white"
-            : "text-accent-gold dark:text-white hover:bg-white/5 hover:text-[#FFD700] dark:hover:text-white"
-        }`}
+        } ${active ? "font-semibold" : "font-medium hover:bg-white/[0.07]"}`}
       >
         {active && (
           <motion.span
             layoutId="active-nav-pill"
-            transition={{
-              type: "spring",
-              stiffness: 420,
-              damping: 35,
-            }}
-            className="absolute inset-0 rounded-2xl border border-accent-gold/40 bg-gradient-to-r from-[#18243F] via-[#22395A] to-[#18243F] shadow-[var(--shadow-3d-gold)]"
-          />
+            transition={{ duration: 0.22, ease: "easeOut" }}
+            aria-hidden="true"
+            className="absolute inset-0 rounded-xl bg-white/[0.1] ring-1 ring-inset ring-white/10"
+          >
+            <span className="absolute inset-y-2.5 left-0 w-[3px] rounded-r-full bg-accent-gold" />
+          </motion.span>
         )}
 
         <Icon
           size={18}
           strokeWidth={2}
-          className={`relative z-10 shrink-0 transition-all duration-300 group-hover:scale-110 ${
-            active
-              ? "text-accent-gold dark:text-white"
-              : "text-accent-gold dark:text-white group-hover:text-[#FFD700] dark:group-hover:text-white"
+          className={`relative z-10 shrink-0 transition-colors duration-200 ${
+            active ? "text-accent-gold" : "text-slate-400 group-hover:text-accent-gold"
           }`}
         />
 
+        {/* the colour sits on the text itself: the global `a { color: inherit }` beats colour classes on the link */}
         {!collapsed && (
-          <span
-            className={`relative z-10 flex-1 truncate transition-colors duration-300 ${
-              active
-                ? "text-accent-gold dark:text-white"
-                : "text-accent-gold dark:text-white group-hover:text-[#FFD700] dark:group-hover:text-white"
-            }`}
-          >
+          <span className={`relative z-10 min-w-0 flex-1 truncate transition-colors duration-200 ${active ? "text-white" : "text-slate-300 group-hover:text-white"}`}>
             {title}
           </span>
-        )}
-
-        {!collapsed && active && (
-          <ChevronRight
-            size={14}
-            className="relative z-10 shrink-0 text-accent-gold dark:text-white"
-          />
         )}
       </Link>
     </Tooltip>

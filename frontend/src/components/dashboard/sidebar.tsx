@@ -30,7 +30,7 @@ export default function Sidebar() {
   return (
     <motion.aside
       animate={{ width: collapsed ? 80 : 270 }}
-      transition={{ duration: ready ? 0.25 : 0, ease: "easeOut" }}
+      transition={{ duration: ready ? 0.22 : 0, ease: "easeOut" }}
       className="sticky top-0 z-30 hidden h-screen shrink-0 lg:block"
     >
       <div className="relative flex h-full flex-col p-4">
@@ -43,7 +43,7 @@ export default function Sidebar() {
           {/* Logo */}
           <div
             className={`relative z-10 flex items-center border-b border-white/10 ${
-              collapsed ? "h-20 justify-center px-2" : "flex-col justify-center gap-2 px-5 py-6"
+              collapsed ? "h-20 justify-center px-2" : "flex-col justify-center gap-2 px-5 py-5 [@media(max-height:760px)]:py-3"
             }`}
           >
             <Logo
@@ -56,7 +56,7 @@ export default function Sidebar() {
           </div>
 
           {/* Navigation */}
-          <nav className="relative z-10 space-y-1 overflow-y-auto overflow-x-hidden px-3 py-5">
+          <nav className="scrollbar-thin relative z-10 flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto overflow-x-hidden px-3 py-3">
             {sidebarItems.map((item) => (
               <NavItem key={item.href} {...item} collapsed={collapsed} />
             ))}
@@ -66,14 +66,14 @@ export default function Sidebar() {
           <button
             onClick={toggle}
             aria-label={collapsed ? t("sidebar.expand") : t("sidebar.collapse")}
-            className="absolute -right-3 top-24 z-20 flex h-7 w-7 items-center justify-center rounded-full bg-surface-card text-text-secondary shadow-[var(--shadow-3d-soft)] ring-1 ring-surface-border transition-all duration-200 hover:-translate-y-px hover:text-accent-blue"
+            className="absolute -right-3 top-24 z-20 flex h-7 w-7 items-center justify-center rounded-full bg-surface-card text-text-secondary shadow-md ring-1 ring-surface-border transition-colors duration-200 hover:text-accent-blue"
           >
             {collapsed ? <ChevronRight size={14} /> : <ChevronLeft size={14} />}
           </button>
 
           {/* Hilfe benötigt? — opens the support form */}
           {!collapsed && (
-            <div className="relative z-10 mx-3.5 mt-3 rounded-2xl bg-white/[0.06] p-3.5 ring-1 ring-white/10" data-testid="sidebar-help">
+            <div className="relative z-10 mx-3.5 mt-2 shrink-0 rounded-2xl bg-white/[0.06] p-3.5 ring-1 ring-white/10 [@media(max-height:700px)]:hidden" data-testid="sidebar-help">
               <p className="flex items-center gap-1.5 text-sm font-bold text-white"><LifeBuoy size={15} className="text-accent-gold" aria-hidden="true" /> {t("support.helpTitle")}</p>
               <p className="mt-1 text-xs text-sidebar-muted">{t("support.helpBody")}</p>
               <Link href="/support?new=1" prefetch={false}
@@ -85,7 +85,7 @@ export default function Sidebar() {
 
           {/* Brand card — mini replica of the header lockup, sits directly below the nav */}
           <div
-            className="relative z-10 mt-auto border-t border-white/10 px-3.5 pb-3.5 pt-3.5"
+            className="relative z-10 mt-auto shrink-0 border-t border-white/10 px-3.5 pb-3.5 pt-3.5 [@media(max-height:900px)]:hidden"
           >
             <div
               className={`flex flex-col items-center gap-2 rounded-2xl border border-accent-gold/30 bg-gradient-to-b from-white/[0.05] to-transparent py-4 shadow-[var(--shadow-3d-soft)] ${

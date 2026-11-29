@@ -22,6 +22,8 @@ export const part1: Record<string, Record<string, [string, string]>> = {
   },
   header: {
     menuOpen: ["Open menu", "Открыть меню"],
+    themeToggle: ["Light / dark theme", "Светлая / тёмная тема"],
+    profileMenu: ["Profile menu", "Меню профиля"],
     searchPlaceholder: ["Search…", "Поиск…"],
     notifications: ["Notifications", "Уведомления"],
     notificationsEmpty: ["You have no notifications yet.", "У вас пока нет уведомлений."],

@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { Bell } from "lucide-react";
 
+import { iconChip } from "@/components/ui/icon-chip";
 import Popover from "@/components/ui/popover";
 import { useTranslation } from "@/lib/i18n/use-translation";
 import { useMarkAllRead, useMarkRead, useNotificationFeed, useUnreadCount } from "../hooks/use-notifications";
@@ -29,10 +30,10 @@ export default function NotificationDropdown() {
       }}
       triggerLabel={t("notifications.bellAria", { n: unread })}
       trigger={
-        <span className="relative flex h-10 w-10 items-center justify-center rounded-full bg-surface-card text-text-secondary shadow-[var(--shadow-3d-soft)] ring-1 ring-surface-border transition-all duration-200 hover:-translate-y-px hover:text-accent-blue">
-          <Bell size={15} aria-hidden="true" />
+        <span className={iconChip}>
+          <Bell size={18} aria-hidden="true" />
           {unread > 0 && (
-            <span className="absolute right-2 top-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-danger px-0.5 text-[9px] font-bold text-white ring-2 ring-surface-card" data-testid="notification-badge">
+            <span className="absolute right-1.5 top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-danger px-0.5 text-[9px] font-bold text-white ring-2 ring-surface-card" data-testid="notification-badge">
               {unread > 9 ? "9+" : unread}
             </span>
           )}

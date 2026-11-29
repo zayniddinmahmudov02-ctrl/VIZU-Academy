@@ -25,18 +25,21 @@ export default function MobileNav({ open, onOpenChange }: Props) {
         <div className="border-b border-white/10 p-3" data-testid="mobile-language">
           <LanguageSwitcher variant="drawer" />
         </div>
-        <div className="flex h-20 items-center justify-between border-b border-white/10 px-5">
-          <Logo size={36} dark />
+        <div className="flex h-20 items-center justify-between gap-2 border-b border-white/10 pl-4 pr-2">
+          {/* the name stays on one line beside the 44 px close button */}
+          <div className="min-w-0 whitespace-nowrap [&_h1]:text-lg">
+            <Logo size={36} dark />
+          </div>
           <button
             onClick={() => onOpenChange(false)}
             aria-label={t("sidebar.closeMenu")}
-            className="flex h-9 w-9 items-center justify-center rounded-full text-white/60 transition-colors hover:bg-white/[0.08] hover:text-white"
+            className="flex size-[44px] shrink-0 items-center justify-center rounded-xl text-white/70 transition-colors hover:bg-white/[0.08] hover:text-white"
           >
             <X size={16} />
           </button>
         </div>
 
-        <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-5" onClick={() => onOpenChange(false)}>
+        <nav className="scrollbar-thin flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto px-3 py-4" onClick={() => onOpenChange(false)}>
           {sidebarItems.map((item) => (
             <NavItem key={item.href} {...item} />
           ))}

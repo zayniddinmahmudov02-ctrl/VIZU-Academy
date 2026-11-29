@@ -412,6 +412,13 @@ See `database-map.md` and `.claude/rules/database.md`.
 See `frontend-map.md` and `.claude/rules/frontend.md`. PWA: `fe/features/pwa`, `fe/components/pwa`,
 `frontend/scripts/verify-pwa.mjs`; i18n `fe/lib/i18n/translations.ts`.
 
+**Design system (2026-11-29, frontend only):** tokens in `app/globals.css` (`@theme` + light / dark variables), one button
+`components/ui/button.tsx` (primary / secondary / outline / ghost / destructive, sm / md / lg / icon, `loading`; `buttonVariants` for links),
+header icon buttons `ui/icon-chip.ts`, dashboard cards `dashboard/home/tile.ts`. The global unlayered `a { color: inherit }` beats colour
+classes on a link: put text colour on a child element. `--spacing` is 0.22rem: use `h-[44px]` / `size-[44px]` for 44 px targets. Header:
+real user name, Ctrl / ⌘ + K search, below 400 px the search is an icon that opens over the header. Dialog / press animations respect
+`prefers-reduced-motion`.
+
 **Student navigation (since 2026-11-15, frontend only):** the dashboard `fe/components/dashboard/home/dashboard-hub.tsx` has five cards
 (`data-card` courses → `/kurse`, media → `/medien`, prep → `/vorbereitung`, certificates → `/certificates`, purchase → `/angebote`); quick buttons
 directly under the Werbung banner (`dashboard-quick-links.tsx`, since 2026-11-29, `data-testid="quick-link"`): my-teacher → `/my-teacher`

@@ -333,6 +333,8 @@ export const translations: Record<string, Namespace> = {
 
   header: {
     menuOpen: { de: "Menü öffnen", uz: "Menyuni ochish" },
+    themeToggle: { de: "Helles / dunkles Design", uz: "Yorug' / tungi rejim" },
+    profileMenu: { de: "Profilmenü", uz: "Profil menyusi" },
     searchPlaceholder: { de: "Suchen…", uz: "Qidirish…" },
     notifications: { de: "Benachrichtigungen", uz: "Bildirishnomalar" },
     notificationsEmpty: {
