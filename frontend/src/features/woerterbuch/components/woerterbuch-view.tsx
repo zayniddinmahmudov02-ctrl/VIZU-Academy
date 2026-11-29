@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
 import { BookText, Search, Shuffle, Star } from "lucide-react";
 
@@ -23,6 +24,13 @@ type Tab = (typeof TABS)[number]["id"];
 export default function WoerterbuchView() {
   const { t } = useTranslation();
   const [tab, setTab] = useState<Tab>("search");
+  // a word picked in the header search is shown in the search tab, whichever tab was open
+  const link = useSearchParams().toString();
+  const [seenLink, setSeenLink] = useState(link);
+  if (link !== seenLink) {
+    setSeenLink(link);
+    if (link) setTab("search");
+  }
   const meta = useQuery({ queryKey: ["dictionary", "meta"], queryFn: getDictionaryMeta, staleTime: 10 * 60_000 });
 
   return (

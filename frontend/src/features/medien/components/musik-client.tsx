@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ArrowDown, ArrowLeft, ArrowUp, Heart, ListPlus, ListMusic, Lock, Pause, Play, Plus, Search, Trash2 } from "lucide-react";
 
@@ -179,10 +180,21 @@ function PlaylistsTab({ playlists }: { playlists: Playlist[] }) {
  * (floating disc there) and coming back here shows this page again without restarting it. */
 export default function MusikClient() {
   const { t } = useTranslation();
+  // a song picked in the header search arrives as ?q=<title>; typing here clears the address, so it can be picked again
+  const linkQuery = useSearchParams().get("q");
+  const [seenLink, setSeenLink] = useState(linkQuery);
   const [tab, setTab] = useState<Tab>("discover");
-  const [search, setSearch] = useState("");
+  const [search, setSearch] = useState(linkQuery ?? "");
   const [page, setPage] = useState(1);
   const q = useDebounced(search);
+  if (linkQuery !== seenLink) {
+    setSeenLink(linkQuery);
+    if (linkQuery !== null) {
+      setSearch(linkQuery);
+      setPage(1);
+      setTab("discover");
+    }
+  }
   const playlists = useQuery({ queryKey: ["medien-playlists"], queryFn: getPlaylists });
   const featured = useQuery({ queryKey: ["medien-songs", "featured"], queryFn: () => getSongs({ featured: true, page_size: 8 }), enabled: tab === "discover" && !q });
   const fresh = useQuery({ queryKey: ["medien-songs", "new"], queryFn: () => getSongs({ sort: "new", page_size: 8 }), enabled: tab === "discover" && !q });
@@ -208,7 +220,7 @@ export default function MusikClient() {
         {tab === "discover" && (
           <label className="relative ml-auto min-w-[14rem] flex-1 sm:max-w-xs">
             <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-text-muted" />
-            <input value={search} onChange={(e) => { setSearch(e.target.value); setPage(1); }} placeholder={t("medien.searchSongs")} aria-label={t("medien.searchSongs")} data-testid="song-search"
+            <input value={search} onChange={(e) => { if (linkQuery !== null) window.history.replaceState(null, "", window.location.pathname); setSearch(e.target.value); setPage(1); }} placeholder={t("medien.searchSongs")} aria-label={t("medien.searchSongs")} data-testid="song-search"
                    className="w-full rounded-xl bg-surface-card py-2 pl-9 pr-3 text-sm ring-1 ring-surface-border" />
           </label>
         )}

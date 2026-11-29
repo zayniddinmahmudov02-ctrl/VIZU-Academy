@@ -10,12 +10,11 @@ None in progress.
 
 - **Premium UI redesign of the student dashboard — local only, NOT deployed** (frontend only, no API / DB change; `module-registry.md` §18).
   Deploy needs the owner's word; it also changes `next.config.ts` (image optimizer for banner uploads).
+- **Header search now works — local only, NOT deployed** (`fe/features/search/`, frontend only). tsc, eslint, unit 125, build ok; E2E
+  `global-search` 8, with dashboard / logo / Medien / vinyl 57 passed.
 - **Overlay 37 on production** (owner; slot `.next-b`, backup `/var/backups/vizu/pre-banner-responsive-20261129-165843`): responsive Werbung banner picture (`advertisement-banner-view.tsx`: whole picture, own proportions, bigger
   on bigger screens; banner without picture unchanged). `dashboard-layout.spec.ts` 11 passed.
-- **Overlay 36 on production** (owner): dashboard quick buttons under the Werbung banner. Slot `.next-a`, backup `/var/backups/vizu/pre-dashboard-buttons-20261129-024326`.
-- **Overlay 35 on production** (owner): "Kursga yozilish" under every open course + payment window (whole card, receipt → Super Admin →
-  course group). Backup `/var/backups/vizu/pre-enroll-window-20261129-022157` (`current-state.md`).
-- Overlay 34 earlier the same day: enrollment, invitations, Uzbek sign-in, Online Kurslar, page-transition fix; Alembic `e1a7c4b9f2d6`.
+- Overlays 34–36 the same day (quick buttons, payment window, Online Kurslar; Alembic `e1a7c4b9f2d6`): backups in `deployment-map.md`.
 
 ## Waiting for the owner
 

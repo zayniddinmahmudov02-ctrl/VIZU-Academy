@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
+import { useSearchParams } from "next/navigation";
 import { keepPreviousData, useInfiniteQuery, useQuery } from "@tanstack/react-query";
 import { Loader2, Search, Star } from "lucide-react";
 
@@ -17,14 +18,35 @@ const select = "rounded-xl border border-surface-border bg-surface-card px-3 py-
 export default function SearchPanel({ meta }: { meta?: DictionaryMeta }) {
   const { t } = useTranslation();
   const listId = useId();
-  const [query, setQuery] = useState("");
+  // a result of the header search arrives as ?q=<word>&word=<id>: the field is filled and the card opened
+  const params = useSearchParams();
+  const linkQuery = params.get("q");
+  const linkWord = params.get("word");
+  const link = linkQuery === null ? "" : `${linkQuery}|${linkWord ?? ""}`;
+  const [seenLink, setSeenLink] = useState(link);
+  const [query, setQuery] = useState(linkQuery ?? "");
   const [level, setLevel] = useState<CefrLevel | "">("");
   const [wordType, setWordType] = useState("");
   // the highlighted option belongs to one result list; a new query / filter starts at the top
   const [cursor, setCursor] = useState({ list: "", index: 0 });
-  const [selected, setSelected] = useState<string | null>(null);
+  const [selected, setSelected] = useState<string | null>(linkWord);
   const cardRef = useRef<HTMLDivElement>(null);
   const q = useDebouncedValue(query.trim(), 150);
+
+  if (link !== seenLink) {
+    setSeenLink(link);
+    if (link) {
+      setQuery(linkQuery ?? "");
+      setSelected(linkWord);
+      setLevel("");
+      setWordType("");
+    }
+  }
+
+  // once the student goes on by hand the link is done: the address is cleared, so the same result can be picked again
+  function forgetLink() {
+    if (link) window.history.replaceState(null, "", window.location.pathname);
+  }
 
   const results = useInfiniteQuery({
     queryKey: ["dictionary", "search", q, level, wordType],
@@ -45,6 +67,7 @@ export default function SearchPanel({ meta }: { meta?: DictionaryMeta }) {
     setCursor({ list: listKey, index: typeof next === "function" ? next(active) : next });
 
   function open(id: string) {
+    forgetLink();
     setSelected(id);
     // on a phone the card is below the list: bring it into view
     requestAnimationFrame(() => cardRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
@@ -74,7 +97,7 @@ export default function SearchPanel({ meta }: { meta?: DictionaryMeta }) {
         <label className="flex flex-1 items-center gap-2 px-3">
           <Search size={18} className="shrink-0 text-brand-700" aria-hidden />
           <span className="sr-only">{t("woerterbuch.placeholder")}</span>
-          <input value={query} onChange={(e) => setQuery(e.target.value)} onKeyDown={onKeyDown} type="search" maxLength={80}
+          <input value={query} onChange={(e) => { forgetLink(); setQuery(e.target.value); }} onKeyDown={onKeyDown} type="search" maxLength={80}
                  autoComplete="off" autoCorrect="off" autoCapitalize="off" spellCheck={false} enterKeyHint="search"
                  role="combobox" aria-expanded={items.length > 0} aria-controls={listId} aria-autocomplete="list"
                  aria-activedescendant={items.length ? `${listId}-${active}` : undefined}

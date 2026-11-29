@@ -419,6 +419,13 @@ classes on a link: put text colour on a child element. `--spacing` is 0.22rem: u
 real user name, Ctrl / ⌘ + K search, below 400 px the search is an icon that opens over the header. Dialog / press animations respect
 `prefers-reduced-motion`.
 
+**Header search (2026-11-29, frontend only):** `fe/features/search/` (`global-search.tsx`, `use-global-search.ts`, pure
+`search-index.ts` = pages with uz / de / en / ru keywords; a new student page is added there). No search backend: it reuses the student
+endpoints (dictionary search, medien books / films / songs `q`, teacher catalog `q`; online courses and the five LMS level lists are
+filtered in the browser), so access rules stay server-side. Server results show only for the exact text in the field. Deep links:
+`/woerterbuch?q=&word=`, `/medien/musik?q=` (cleared by typing on the page; both pages need `Suspense`). Unit `global-search`, E2E
+`global-search.spec.ts` (needs a published song and book in the E2E database).
+
 **Student navigation (since 2026-11-15, frontend only):** the dashboard `fe/components/dashboard/home/dashboard-hub.tsx` has five cards
 (`data-card` courses → `/kurse`, media → `/medien`, prep → `/vorbereitung`, certificates → `/certificates`, purchase → `/angebote`); quick buttons
 directly under the Werbung banner (`dashboard-quick-links.tsx`, since 2026-11-29, `data-testid="quick-link"`): my-teacher → `/my-teacher`
