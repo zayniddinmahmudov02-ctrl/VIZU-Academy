@@ -17,12 +17,14 @@ export default function DashboardPage() {
   return (
     <div className="relative">
       <DashboardMotion>
-        <div className="space-y-6 lg:space-y-8">
+        {/* one spacing step between all blocks, so that the main part fits one desktop screen */}
+        <div className="flex flex-col gap-3 desk-short:gap-2 3xl:gap-5 wide-tall:gap-8">
           <DashboardWelcome />
 
-          {/* Werbung-Banner (admin-managed): compact, right under the welcome; the quick buttons sit directly under it */}
-          <div className="space-y-3">
-            <div data-testid="dashboard-ad">
+          {/* Werbung-Banner (admin-managed): low, right under the welcome; the quick buttons sit directly under it
+              (beside it on very wide screens, where a row of its own would leave the width unused) */}
+          <div className="grid grid-cols-[minmax(0,1fr)] gap-3 desk-short:gap-2 3xl:grid-cols-[minmax(0,4fr)_minmax(0,1fr)] 3xl:gap-5">
+            <div data-testid="dashboard-ad" className="min-w-0">
               <AdvertisementBanner />
             </div>
             <DashboardQuickLinks />
@@ -40,14 +42,11 @@ export default function DashboardPage() {
           </div>
 
           {/* Footer */}
-          <footer className="border-t border-surface-border pt-8 pb-4 text-center">
-            <AppDownloadLink className="mb-6" />
+          <footer className="mt-1 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 border-t border-surface-border pt-3 text-center">
+            <AppDownloadLink />
             <p className="text-sm font-semibold text-text-secondary">
-              Author des Projekts
-            </p>
-
-            <p className="mt-1 text-lg font-bold text-accent-gold">
-              Zayniddinkhuja Makhmudov
+              Author des Projekts{" "}
+              <span className="ml-1 font-bold text-accent-gold">Zayniddinkhuja Makhmudov</span>
             </p>
           </footer>
         </div>

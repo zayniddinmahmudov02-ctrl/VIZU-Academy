@@ -419,6 +419,12 @@ classes on a link: put text colour on a child element. `--spacing` is 0.22rem: u
 real user name, Ctrl / ⌘ + K search, below 400 px the search is an icon that opens over the header. Dialog / press animations respect
 `prefers-reduced-motion`.
 
+**Dashboard layout (2026-11-29, 100 % and 50 % zoom):** `/dashboard` uses the full width (other pages keep the 1440 px column); sidebar
+252 px, header 62 px, banner 150–190 px from 640 px on (`BANNER_HEIGHT`), every button 44 px (`buttonVariants`: also `navy` / `purple` /
+`success` / `gold`; a link styled as a button puts `buttonInk` on a child span). Columns follow container queries; custom variants in
+`globals.css`: `desk-short` (low desktop), `3xl` (≥ 2400 px), `wide-tall`. Welcome → learning tools fit 1366 × 768 and up (E2E
+`dashboard-layout.spec.ts` "one screen"). No CSS `zoom` / `scale()`.
+
 **Header search (2026-11-29, frontend only):** `fe/features/search/` (`global-search.tsx`, `use-global-search.ts`, pure
 `search-index.ts` = pages with uz / de / en / ru keywords; a new student page is added there). No search backend: it reuses the student
 endpoints (dictionary search, medien books / films / songs `q`, teacher catalog `q`; online courses and the five LMS level lists are

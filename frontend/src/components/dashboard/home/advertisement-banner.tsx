@@ -5,7 +5,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "@/lib/i18n/use-translation";
 import { getActiveAdvertisements } from "@/features/advertisements/advertisement";
 
-import AdvertisementBannerView from "./advertisement-banner-view";
+import AdvertisementBannerView, { BANNER_HEIGHT } from "./advertisement-banner-view";
 import AdvertisementCarousel from "./advertisement-carousel";
 
 /** Dashboard top: the admin-managed Werbung-Banner. Every eligible
@@ -23,7 +23,7 @@ export default function AdvertisementBanner() {
   });
 
   if (isLoading) {
-    return <div className="h-[156px] animate-pulse rounded-card bg-surface-card ring-1 ring-surface-border motion-reduce:animate-none" />;
+    return <div className={`h-[150px] animate-pulse rounded-card bg-surface-card ring-1 ring-surface-border motion-reduce:animate-none ${BANNER_HEIGHT}`} />;
   }
 
   if (!ads || ads.length === 0) {

@@ -23,6 +23,7 @@ export default function DashboardLayout({ children }: Props) {
   // VIZU LMS pages learn on a white surface (light theme; see .lms-theme)
   const pathname = usePathname() ?? "";
   const lms = /^\/(kurse|lektion)(\/|$)/.test(pathname);
+  const home = pathname === "/dashboard";
 
   return (
     <MotionConfig reducedMotion="user">
@@ -35,7 +36,8 @@ export default function DashboardLayout({ children }: Props) {
 
         <main className="relative flex-1 overflow-x-hidden overflow-y-auto">
           {/* pb-24: the end of every page can scroll clear of the floating buttons (Global Chat on /dashboard only, the music disc) */}
-          <section className="relative z-10 mx-auto w-full max-w-[1440px] px-4 pb-24 pt-6 sm:px-6 lg:px-8 lg:pb-24 lg:pt-8">
+          {/* the dashboard uses the whole width, in line with the header's edges; reading pages keep their centred column */}
+          <section className={cn("relative z-10 mx-auto w-full pb-24", home ? "px-3 pt-3 sm:px-4" : "max-w-[1440px] px-4 pt-6 sm:px-6 lg:px-8 lg:pt-8")}>
             <PageTransition>{children}</PageTransition>
           </section>
         </main>

@@ -25,47 +25,50 @@ export default function LearningStreakCard() {
   const locale = localeFor(language);
 
   return (
-    <section className="rounded-card bg-surface-card p-4 shadow-[var(--shadow-card)] ring-1 ring-surface-border sm:p-5" aria-labelledby="streak-title" data-testid="dashboard-streak">
-      <div className="flex items-center gap-2">
-        <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-orange-500/15 text-orange-500"><Flame size={16} aria-hidden="true" /></span>
-        <h2 id="streak-title" className="font-bold text-text-primary">{t("dashboard.streakTitle")}</h2>
-      </div>
-
-      {isLoading ? (
-        <div className="mt-3 h-12 animate-pulse rounded-xl bg-surface-hover" aria-busy="true" aria-label={t("dashboard.loading")} />
-      ) : isError || !data ? (
-        <p className="mt-4 text-sm text-text-secondary">
-          {t("dashboard.loadError")}{" "}
-          <button type="button" onClick={() => refetch()} className="font-semibold text-accent-blue hover:underline">{t("dashboard.retry")}</button>
-        </p>
-      ) : (
-        <div className="mt-3 grid grid-cols-2 gap-3 lg:grid-cols-4">
-          <div className="min-w-0">
-            <p className="text-lg font-extrabold text-text-primary sm:text-xl" data-testid="streak-days">
-              {data.streak_days === 1 ? t("dashboard.streakDay") : t("dashboard.streakDays", { n: data.streak_days })}
-            </p>
-            <p className="text-xs text-text-muted">{t("dashboard.streakCurrent")}</p>
-          </div>
-          <div className="min-w-0">
-            <p className="text-lg font-extrabold text-text-primary sm:text-xl" data-testid="streak-active-days">
-              {data.active_days_week} / 7
-            </p>
-            <p className="text-xs text-text-muted">{t("dashboard.streakActiveDays")}</p>
-          </div>
-          <div className="min-w-0">
-            <p className="text-lg font-extrabold text-text-primary sm:text-xl" data-testid="streak-time">{duration(t, data.total_seconds)}</p>
-            <p className="text-xs text-text-muted">{t("dashboard.totalTime")}</p>
-          </div>
-          <div className="min-w-0">
-            <p className="text-sm font-semibold text-text-primary">
-              {data.last_activity_at
-                ? new Date(data.last_activity_at).toLocaleString(locale, { dateStyle: "medium", timeStyle: "short" })
-                : t("dashboard.noActivity")}
-            </p>
-            <p className="text-xs text-text-muted">{t("dashboard.lastActivity")}</p>
-          </div>
+    // one low strip on wide screens: title, then the four facts beside it; the right padding keeps them clear of the floating buttons
+    <section className="@container rounded-card bg-surface-card px-4 py-3 shadow-[var(--shadow-card)] ring-1 ring-surface-border desk-short:py-2 lg:pr-16 3xl:px-6 3xl:py-5 wide-tall:py-10" aria-labelledby="streak-title" data-testid="dashboard-streak">
+      <div className="flex flex-col gap-2 @min-[760px]:flex-row @min-[760px]:items-center @min-[760px]:gap-6">
+        <div className="flex shrink-0 items-center gap-2">
+          <span className="flex size-[36px] items-center justify-center rounded-lg bg-orange-500/15 text-orange-500"><Flame size={16} aria-hidden="true" /></span>
+          <h2 id="streak-title" className="font-bold text-text-primary 3xl:text-2xl">{t("dashboard.streakTitle")}</h2>
         </div>
-      )}
+
+        {isLoading ? (
+          <div className="h-10 flex-1 animate-pulse rounded-xl bg-surface-hover" aria-busy="true" aria-label={t("dashboard.loading")} />
+        ) : isError || !data ? (
+          <p className="text-sm text-text-secondary">
+            {t("dashboard.loadError")}{" "}
+            <button type="button" onClick={() => refetch()} className="min-h-[44px] font-semibold text-accent-blue hover:underline">{t("dashboard.retry")}</button>
+          </p>
+        ) : (
+          <div className="grid min-w-0 flex-1 grid-cols-2 gap-x-3 gap-y-2 @min-[560px]:grid-cols-4">
+            <div className="min-w-0">
+              <p className="text-base font-extrabold leading-tight text-text-primary sm:text-lg 3xl:text-3xl" data-testid="streak-days">
+                {data.streak_days === 1 ? t("dashboard.streakDay") : t("dashboard.streakDays", { n: data.streak_days })}
+              </p>
+              <p className="text-[11px] leading-tight text-text-muted 3xl:text-base">{t("dashboard.streakCurrent")}</p>
+            </div>
+            <div className="min-w-0">
+              <p className="text-base font-extrabold leading-tight text-text-primary sm:text-lg 3xl:text-3xl" data-testid="streak-active-days">
+                {data.active_days_week} / 7
+              </p>
+              <p className="text-[11px] leading-tight text-text-muted 3xl:text-base">{t("dashboard.streakActiveDays")}</p>
+            </div>
+            <div className="min-w-0">
+              <p className="text-base font-extrabold leading-tight text-text-primary sm:text-lg 3xl:text-3xl" data-testid="streak-time">{duration(t, data.total_seconds)}</p>
+              <p className="text-[11px] leading-tight text-text-muted 3xl:text-base">{t("dashboard.totalTime")}</p>
+            </div>
+            <div className="min-w-0">
+              <p className="text-sm font-semibold leading-tight text-text-primary 3xl:text-xl">
+                {data.last_activity_at
+                  ? new Date(data.last_activity_at).toLocaleString(locale, { dateStyle: "medium", timeStyle: "short" })
+                  : t("dashboard.noActivity")}
+              </p>
+              <p className="text-[11px] leading-tight text-text-muted 3xl:text-base">{t("dashboard.lastActivity")}</p>
+            </div>
+          </div>
+        )}
+      </div>
     </section>
   );
 }

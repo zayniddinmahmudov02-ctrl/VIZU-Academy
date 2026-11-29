@@ -4,6 +4,10 @@
    instead of the default `prefers-color-scheme` media query. */
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Dashboard on desktops: a low screen (1366 × 768) tightens the spacing; a very wide AND tall one (browser zoomed far out) grows the cards */
+@custom-variant desk-short (@media (min-width: 1024px) and (max-height: 820px));
+@custom-variant wide-tall (@media (min-width: 150rem) and (min-height: 1300px));
+
 /* Phones held sideways (Battle arena gets its own two-column layout) */
 @custom-variant landscape-short (@media (orientation: landscape) and (max-height: 520px));
 
@@ -20,6 +24,9 @@
      "premium/compact" SaaS density pass; prefer this over per-component
      spacing edits. */
   --spacing: 0.22rem;
+
+  /* very wide viewports (a large monitor, or the browser zoomed far out): the dashboard uses larger cards and type */
+  --breakpoint-3xl: 150rem;
 
   /* Type scale — anchored to the reference sizes (body 16 / caption 14 /
      card title 20 / section title 30 / large title 42); only the

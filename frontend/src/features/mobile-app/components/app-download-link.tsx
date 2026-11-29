@@ -14,7 +14,7 @@ export default function AppDownloadLink({ className = "" }: { className?: string
   if (runsAsApp) return null;
   return (
     <Link href="/download" prefetch={false} data-testid="app-download-link"
-          className={`inline-flex min-h-10 items-center rounded-xl px-4 ring-1 ring-accent-blue/30 transition-colors hover:bg-accent-blue/10 ${className}`}>
+          className={`inline-flex min-h-[44px] items-center rounded-button px-4 ring-1 ring-accent-blue/30 transition-[background-color,scale] duration-150 hover:bg-accent-blue/10 motion-safe:active:scale-[0.97] ${className}`}>
       {/* colour on the child: globals.css `a { color: inherit }` beats utilities on the <a> */}
       <span className="inline-flex items-center gap-2 text-sm font-semibold text-accent-blue">
         <Smartphone size={16} aria-hidden="true" /> {t("mobileApp.getTheApp")}

@@ -8,6 +8,9 @@ None in progress.
 
 ## Last completed
 
+- **Dashboard layout redesign for 100 % / 50 % zoom — local only, NOT deployed** (frontend only; `module-registry.md` §18). tsc, eslint,
+  unit 125, build ok; E2E dashboard / logo / search / auth / admin / panels 110 (known `battle-dashboard` photo failure ×2), purchase /
+  premium / Medien 22 passed.
 - **Deploy 38 on production** (owner, 2026-11-29): student dashboard redesign + working header search (`module-registry.md` §18).
   Server = `origin/main` `4c83564e`, clean; slot `.next-a`; backup `/var/backups/vizu/pre-ui-search-20261129-190959` (`current-state.md`).
 - Overlays 34–37 the same day: `deploy-history.md` / `deployment-map.md`; Alembic `e1a7c4b9f2d6`.

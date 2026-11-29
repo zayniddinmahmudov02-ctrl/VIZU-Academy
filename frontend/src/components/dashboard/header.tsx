@@ -40,7 +40,7 @@ export default function Header({ onMenuClick }: Props) {
   const role = user?.role === "SUPER_ADMIN" ? t("settings.panelAdmin") : user?.role === "TEACHER" ? t("settings.panelTeacher") : t("header.learner");
 
   return (
-    <header className="glass sticky top-3 z-20 mx-3 mt-3 flex h-[64px] items-center justify-between gap-2 rounded-card px-2.5 shadow-sm ring-1 ring-surface-border sm:top-4 sm:mx-4 sm:mt-4 sm:gap-3 sm:px-4">
+    <header className="glass sticky top-3 z-20 mx-3 mt-3 flex h-[62px] shrink-0 items-center justify-between gap-2 rounded-card px-2.5 shadow-sm ring-1 ring-surface-border sm:mx-4 sm:gap-3 sm:px-3">
       {/* Left */}
       <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-3">
         <button type="button" onClick={onMenuClick} aria-label={t("header.menuOpen")} data-testid="header-menu" className={`${iconChip} lg:hidden`}>

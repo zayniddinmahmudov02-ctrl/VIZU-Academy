@@ -35,13 +35,13 @@ test("order, compact banner, five hub cards (no level buttons), quick buttons, l
   await expect(page.getByTestId("dashboard-course")).toHaveCount(0);
   for (const level of ["A1", "A2", "B1", "B2", "C1"]) await expect(page.locator(`main [data-level="${level}"]`)).toHaveCount(0);
 
-  // compact banner: one link with a CTA; desktop height ~156 px (was 220), phone well under half the screen
+  // compact banner: one link with a CTA; 150–190 px high from 640 px on, phone well under half the screen
   const ad = page.getByTestId("dashboard-ad").locator("a").first();
   await expect(ad).toBeVisible();
   expect(await ad.getAttribute("href")).toBeTruthy();
   const adBox = (await ad.boundingBox())!;
   if (isMobile) expect(adBox.height).toBeLessThan(page.viewportSize()!.height * 0.45);
-  else expect(adBox.height).toBeLessThanOrEqual(175);
+  else expect(adBox.height).toBeLessThanOrEqual(191);
 
   // hub: names, descriptions and targets (German)
   const card = (id: string) => hub.locator(`[data-card="${id}"]`);
@@ -98,12 +98,38 @@ test("order, compact banner, five hub cards (no level buttons), quick buttons, l
   expect((await stats.boundingBox())!.height).toBeLessThan(isMobile ? 220 : 140);
 });
 
+// 2026-11-29: the main part of the dashboard fits one desktop screen at 100 %, the whole width is used when zoomed far out (a very
+// wide viewport), and every button is 44 px
+for (const [width, height] of [[1920, 1080], [1919, 868], [1366, 768], [3838, 1736]] as const) {
+  test(`one screen, full width, one button height at ${width}×${height}`, async ({ page, isMobile }) => {
+    test.skip(isMobile, "viewport sweep runs once (desktop project)");
+    await page.setViewportSize({ width, height });
+    await login(page);
+    await expect(page.getByTestId("hub-card")).toHaveCount(CARDS.length);
+    const end = async (id: string) => { const b = (await page.getByTestId(id).boundingBox())!; return b.y + b.height; };
+    // welcome, banner, quick buttons, cards and the learning tools are on the first screen (polled: entrance animations)
+    await expect.poll(() => end("dashboard-learning-tools")).toBeLessThanOrEqual(height);
+    // the sidebar settles to its width first (it is animated)
+    const asideWidth = async () => Math.round((await page.locator("aside").first().boundingBox())!.width);
+    await expect.poll(asideWidth).toBe(252);
+    const main = (await page.locator("main").boundingBox())!;
+    for (const id of ["dashboard-hub", "dashboard-learning-tools", "dashboard-stats"]) {
+      expect((await page.getByTestId(id).boundingBox())!.width, `${id} uses the width`).toBeGreaterThan(main.width - 40);
+    }
+    expect((await page.locator("header").first().boundingBox())!.height).toBeLessThanOrEqual(68);
+    const heights = await page.locator('main [data-ui="button"], main [data-testid="quick-link"], [data-testid="battle-banner-cta"], header button')
+      .evaluateAll((els) => [...new Set(els.map((e) => (e as HTMLElement).offsetHeight).filter(Boolean))]);
+    expect(heights).toEqual([44]);
+  });
+}
+
 test.describe("banner picture", () => {
   test.use({ serviceWorkers: "block" }); // the PWA worker would answer before page.route()
 
-  // 2026-11-29: one picture, shown whole and in its own proportions on every screen, bigger on bigger screens
+  // 2026-11-29: one picture, shown whole and in its own proportions on every screen; across the banner on a phone, as high as the
+  // low banner (150–190 px) from 640 px on, with the button always beside or under it
   for (const [shape, w, h] of [["wide", 1600, 600], ["landscape", 1280, 720], ["tall", 800, 1000]] as const) {
-    test(`${shape} banner picture scales with the screen without cropping`, async ({ page, isMobile }) => {
+    test(`${shape} banner picture fits the screen without cropping`, async ({ page, isMobile }) => {
       test.skip(isMobile, "viewport sweep runs once (desktop project)");
       await page.route("**/api/v1/advertisements/active-list", (r) => r.fulfill({ json: [{ id: "00000000-0000-0000-0000-000000000001", title: "Yangi kurs",
         description: "Qisqa tavsif", image_url: "https://banner.test/p.svg", cta_text: "Batafsil", click_path: "/x", link_type: "INTERNAL", internal_path: "/kurse" }] }));
@@ -119,19 +145,29 @@ test.describe("banner picture", () => {
         await page.waitForTimeout(500);
         const m = await img.evaluate((i: HTMLImageElement) => {
           const box = i.getBoundingClientRect(), banner = i.closest("a")!.getBoundingClientRect();
-          return { fit: getComputedStyle(i).objectFit, w: box.width, h: box.height, ratio: i.naturalWidth / i.naturalHeight, banner: banner.width,
-            inside: box.left >= banner.left - 1 && box.right <= banner.right + 1 && box.bottom <= banner.bottom + 1 };
+          const cta = i.closest("a")!.querySelector('[data-ui="button"]')!.getBoundingClientRect();
+          return { fit: getComputedStyle(i).objectFit, w: box.width, h: box.height, ratio: i.naturalWidth / i.naturalHeight, banner: banner.width, bannerHeight: banner.height,
+            inside: box.left >= banner.left - 1 && box.right <= banner.right + 1 && box.bottom <= banner.bottom + 1,
+            cta: { h: cta.height, inside: cta.left >= banner.left && cta.right <= banner.right && cta.top >= banner.top && cta.bottom <= banner.bottom },
+            apart: cta.left >= box.right - 1 || cta.top >= box.bottom - 1 };
         });
         expect(m.fit).toBe("contain"); // never cropped or stretched
         expect(m.inside).toBe(true);
+        expect(m.cta.inside, `button inside the banner @${vw}`).toBe(true);
+        expect(m.cta.h).toBeGreaterThanOrEqual(44);
+        expect(m.apart, `button never over the picture @${vw}`).toBe(true);
         const shown = Math.min(m.w, m.h * m.ratio); // the picture as painted inside its box
         widths.push(shown);
         if (vw === 360 && shape !== "tall") expect(shown).toBeGreaterThan(m.banner - 4); // phone: the whole banner width
+        if (vw >= 640) {
+          expect(m.bannerHeight).toBeGreaterThanOrEqual(149);
+          expect(m.bannerHeight).toBeLessThanOrEqual(191);
+          expect(m.w).toBeLessThanOrEqual(m.banner * 0.45 + 1);
+        }
         expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
         if (process.env.E2E_SHOTS) await page.screenshot({ path: `${process.env.E2E_SHOTS}/banner-${shape}-${vw}.png` });
       }
-      expect(widths[2]).toBeGreaterThan(widths[0]);
-      expect(widths[3]).toBeGreaterThanOrEqual(widths[2]);
+      expect(widths[3]).toBeGreaterThanOrEqual(widths[2]); // a taller screen gets the taller banner
     });
   }
 });
@@ -161,7 +197,7 @@ for (const vp of [
       expect(clipped, `${id} text clipped`).toBe(false);
     }
     const adBox = (await page.getByTestId("dashboard-ad").boundingBox())!;
-    expect(adBox.height).toBeLessThanOrEqual(vp.width < 640 ? 190 : 175);
+    expect(adBox.height).toBeLessThanOrEqual(191);
     if (process.env.E2E_SHOTS) await page.screenshot({ path: `${process.env.E2E_SHOTS}/dashboard-${vp.width}.png`, fullPage: true });
   });
 }
