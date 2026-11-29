@@ -1,11 +1,11 @@
 # Deployment map
 
-Updated 2026-11-28 · verified on the server 2026-11-28. Procedure: skill `vizu-deploy`. No secrets here.
+Updated 2026-11-29 · verified on the server 2026-11-29. Procedure: skill `vizu-deploy`. No secrets here.
 
 | | |
 |---|---|
 | Server | `217.76.62.208`, checkout `/opt/vizu/VIZU-Academy` (git, branch `main`, LF) |
-| Checkout state | HEAD `0cb7b165` + overlays 1–37 (dirty working tree: 2026-11-28 audit = 525 entries, 522 byte-identical to the local tree, 2 old stray files at the repo root left alone, `current-state.md` newer locally). GitHub `main` `b079aac2` (owner push) is 20 files older than the server: **no `git pull` / auto-deploy can run** until the owner pushes the current local tree — `scripts/deploy/server-deploy.sh --check` stops with exit 3 and touches nothing. Overlays: drift check per file against the server copy fetched just before |
+| Checkout state | HEAD `4c83564e` = GitHub `main`, no tracked changes (2026-11-29, deploy 38; 2 old stray files at the repo root left alone). The overlay era (1–37) ended: deploy through the push path (`scripts/deploy/server-deploy.sh --check` first). Backup of deploy 38: `/var/backups/vizu/pre-ui-search-20261129-190959` |
 | Auto-deploy (2026-11-28) | push to `main` → `.github/workflows/deploy-production.yml` (tests) → SSH key restricted by `command="/usr/local/bin/vizu-deploy-gate"` (only `check <sha>` or `deploy <sha>` of a commit on origin/main) → `scripts/deploy/server-deploy.sh` from that commit (3-way file check, backup + restore check, additive migrations only, A/B frontend, smoke). Private key `D:\vz_keys\github_actions_deploy\` (local, never in the repo); secrets `PROD_SSH_KEY`, `PROD_SSH_HOST`, `PROD_SSH_KNOWN_HOSTS` set by the owner. Runbook `docs/github-auto-deploy.md`. Server git access: read-only deploy key `/root/.ssh/github_deploy_key` (fetch works) |
 | Access | SSH `root`, key `~/.ssh/claude_vizu_new` |
 | Services | `vizu-backend` (uvicorn, `127.0.0.1:8000`, health `/api/v1/health`), `vizu-frontend` (Next.js `:3000`) |
