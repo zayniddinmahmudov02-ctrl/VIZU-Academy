@@ -7,7 +7,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ArrowLeft, CheckCircle2, Lock, Megaphone } from "lucide-react";
 
 import { EmptyState, ErrorState, Loading } from "@/components/teacher/teacher-ui";
-import { PaymentForm } from "@/features/teacher-market/components/course-dialog";
+import { PaymentModal } from "@/features/teacher-market/components/course-dialog";
 import { Pill, buttonPrimary, formatDate, formatPrice, useErrorText } from "@/features/teacher-market/components/ui";
 import { enrollFree } from "@/features/teacher-market/services/market-service";
 import { useTranslation } from "@/lib/i18n/use-translation";
@@ -23,7 +23,7 @@ function Enrollment({ course, startPaying }: { course: OnlineDetail; startPaying
   const { t } = useTranslation();
   const errorText = useErrorText();
   const qc = useQueryClient();
-  const [paying, setPaying] = useState(startPaying);
+  const [paying, setPaying] = useState(() => startPaying && !!course.enroll_open && course.course_type === "PAID");
   const [message, setMessage] = useState("");
   const refresh = () => {
     for (const queryKey of [["online-course", course.id], ["online-courses"], ["my-teacher-courses"], ["teacher-profile"]]) {
@@ -53,18 +53,16 @@ function Enrollment({ course, startPaying }: { course: OnlineDetail; startPaying
       ) : (
         <>
           {status === "REJECTED" && <p className="text-sm text-danger">{t("online.rejectedNote")}</p>}
-          {!course.can_enroll ? (
+          {!course.enroll_open ? (
             <p className="text-sm text-text-secondary" data-testid="online-unavailable">
-              {!course.on_sale ? t("online.notOnSale") : course.seats_left === 0 ? t("online.full") : t("online.studentOnly")}</p>
-          ) : course.course_type === "FREE" ? (
-            <button type="button" className={buttonPrimary} disabled={free.isPending} onClick={() => free.mutate()} data-testid="online-enroll">{t("online.enroll")}</button>
-          ) : paying ? (
-            <PaymentForm course={course} masked onDone={() => { setPaying(false); setMessage(t("market.paySent")); refresh(); }} />
+              {course.on_sale && course.seats_left === 0 ? t("online.full") : t("online.notOnSale")}</p>
           ) : (
-            <button type="button" className={buttonPrimary} onClick={() => setPaying(true)} data-testid="online-enroll">{t("online.enroll")}</button>
+            <button type="button" className={`${buttonPrimary} w-full`} disabled={free.isPending} data-testid="online-enroll"
+                    onClick={() => (course.course_type === "FREE" ? free.mutate() : setPaying(true))}>{t("online.enroll")}</button>
           )}
         </>
       )}
+      <PaymentModal course={paying ? course : null} onClose={() => setPaying(false)} />
     </section>
   );
 }

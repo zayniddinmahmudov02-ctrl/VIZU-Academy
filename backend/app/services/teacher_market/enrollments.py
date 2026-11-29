@@ -17,6 +17,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.core.audit import write_audit
+from app.core.security.roles import UserRole
 from app.models.subscription_order import SubscriptionOrder
 from app.models.teacher_market import (
     COURSE_FREE,
@@ -69,6 +70,10 @@ def _check_open(db: Session, course: TeacherCourse, student: User, kind: str) ->
 
 def _activate(db: Session, course: TeacherCourse, e: TeacherCourseEnrollment) -> None:
     e.status, e.activated_at = EN_ACTIVE, c.now()
+    if not course.group_id:  # every activated student joins the course group: create it if the course has none (any more)
+        db.flush()
+        courses_svc.ensure_group(db, course, course.teacher_id)
+        db.flush()
     courses_svc.join_group(db, course, e.student_id)
     link = f"/groups/{course.group_id}" if course.group_id else f"/my-teacher/{course.teacher_id}?course={course.id}"
     c.notify(db, e.student_id, "Kursga yozildingiz / Anmeldung bestätigt", f"«{course.title}» — {c.display_name(course.teacher)}.", link, course=True)
@@ -114,11 +119,12 @@ def interest(db: Session, student: User, course_id, on: bool) -> dict:
 
 
 def checkout(db: Session, student: User, course_id) -> dict:
-    """What the payment window shows (read only; create_order checks everything again)."""
+    """What the payment window shows (read only; create_order checks everything again). Staff accounts see the same window as a
+    preview (`student_only`); only a STUDENT account can send a receipt."""
     from app.services.vizu_pay import plans as plan_config
     from app.services.vizu_pay.service import VizuPayService
 
-    c.require_student(student)
+    preview = student.role != UserRole.STUDENT
     course = db.get(TeacherCourse, c.parse_uuid(course_id))
     if course is None or course.approval_status != "APPROVED" or course.course_type != COURSE_PAID:
         raise c.err(404, "COURSE_NOT_FOUND")
@@ -129,7 +135,7 @@ def checkout(db: Session, student: User, course_id) -> dict:
             "cards": plan_config.PAYMENT_CARDS, "blocked": pay.is_user_blocked(student.id),
             "enrollment": {"id": mine.id, "status": mine.status} if mine else None,
             "pending_order": pay.serialize_order(order) if order is not None and order.status == "PENDING" else None,
-            "can_pay": mine is None and courses_svc.enrollable(db, course)}
+            "student_only": preview, "can_pay": not preview and mine is None and courses_svc.enrollable(db, course)}
 
 
 async def create_order(db: Session, student: User, course_id, *, no_receipt: bool, paid_date: str | None, paid_time: str | None,

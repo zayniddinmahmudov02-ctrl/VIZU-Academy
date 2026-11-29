@@ -110,15 +110,20 @@ test.describe("online courses", () => {
     await expect(card.getByTestId("online-card-price")).toContainText("350 000");
     await expect(card.getByTestId("online-card-announcement")).toHaveCount(0); // the linked banner is inactive
 
+    // "Kursga yozilish" under the card opens the payment window: note, whole card number, receipt upload, to the administrator
     await card.getByTestId("online-card-enroll").click();
-    await expect(page.getByTestId("online-materials-locked")).toBeVisible({ timeout: 20_000 });
-    const payment = page.getByTestId("payment-form");
-    await expect(payment.getByTestId("payment-card").first()).toContainText("•••• 3742");
-    expect(await payment.innerText()).not.toMatch(/(\d[ ]?){12,}/); // never the full card number on screen
-    await payment.getByTestId("payment-no-receipt").check();
-    await payment.getByTestId("payment-date").fill(new Date().toISOString().slice(0, 10));
-    await payment.getByTestId("payment-time").fill("00:01");
+    const modal = page.getByTestId("payment-modal");
+    const payment = modal.getByTestId("payment-form");
+    await expect(payment.getByTestId("payment-join-note")).toContainText("To'lov chekini yuklang va kurs guruhiga qo'shilasiz", { timeout: 20_000 });
+    await expect(payment.getByTestId("payment-card-number").first()).toContainText(/\d{4} \d{4} \d{4} 3742/);
+    await payment.getByTestId("payment-file").setInputFiles({ name: "chek.png", mimeType: "image/png",
+      buffer: Buffer.from("89504e470d0a1a0a0000000d49484452000000010000000108060000001f15c4890000000d49444154789c6360000002000154a24f5d0000000049454e44ae426082", "hex") });
     await payment.getByTestId("payment-submit").click();
+    await expect(modal.getByTestId("payment-sent")).toContainText("kurs guruhiga qo'shilasiz", { timeout: 20_000 });
+    await modal.getByTestId("modal-close").click();
+    await expect(card.getByTestId("online-card-enrollment")).toHaveText("To'lov tekshirilmoqda");
+    await expect(card.getByTestId("online-card-enroll")).toHaveCount(0); // no second payment
+    await card.getByTestId("online-card-details").click();
     await expect(page.getByTestId("online-my-status")).toHaveText("To'lov tekshirilmoqda", { timeout: 20_000 });
     await expect(page.getByTestId("online-materials-locked")).toBeVisible();
 
@@ -133,6 +138,9 @@ test.describe("online courses", () => {
     await page.reload();
     await expect(page.getByTestId("online-my-status")).toHaveText("Faol", { timeout: 20_000 });
     await expect(page.getByTestId("online-classroom")).toHaveAttribute("href", /\/groups\//);
+    // the approval added the student to the course group
+    const groups = await api("GET", "/groups/my", token);
+    expect(JSON.stringify(groups.json)).toContain(TITLE);
     const material = page.getByTestId("material-row").filter({ hasText: "Arbeitsblatt 1" });
     const download = page.waitForEvent("download");
     await material.getByTestId("material-open").click();
@@ -147,6 +155,14 @@ test.describe("online courses", () => {
     test.setTimeout(90_000);
     const second = await createStudent();
     await adminLogin(page);
+    // in the student view the admin sees the same button and payment window as a preview (nothing can be sent)
+    await page.evaluate(() => localStorage.setItem("vizu-active-panel", "student"));
+    await useLanguage(page, "uz");
+    await page.goto("/online-kurse");
+    await page.getByTestId("online-card").filter({ hasText: TITLE }).getByTestId("online-card-enroll").click({ timeout: 20_000 });
+    await expect(page.getByTestId("payment-student-only")).toBeVisible();
+    await expect(page.getByTestId("payment-submit")).toBeDisabled();
+    await page.getByTestId("payment-modal").getByTestId("modal-close").click();
     await page.goto(`/admin/online-kurse/${courseId}`);
     const paid = page.getByTestId("admin-student-row").filter({ hasText: "Bezahlt" });
     await expect(paid).toHaveCount(1, { timeout: 20_000 });

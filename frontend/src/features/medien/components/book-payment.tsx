@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Check, Clock, Copy, FileUp, Loader2, Lock, ShoppingCart, X } from "lucide-react";
 
+import { CardCopyFallback, useCardCopy } from "@/features/vizu-pay/components/receiving-card";
 import { useTranslation } from "@/lib/i18n/use-translation";
 import { cn } from "@/lib/utils";
 
@@ -30,8 +31,6 @@ function tashkentNow(): { date: string; time: string } {
   const get = (type: string) => parts.find((p) => p.type === type)?.value ?? "00";
   return { date: `${get("year")}-${get("month")}-${get("day")}`, time: `${get("hour")}:${get("minute")}` };
 }
-
-const groups = (digits: string) => digits.replace(/\D/g, "").replace(/(\d{4})(?=\d)/g, "$1 ");
 
 export function PaymentStatusBadge({ status }: { status: PaymentStatus }) {
   const { t } = useTranslation();
@@ -60,11 +59,11 @@ export function BookPaymentModal({ book, onClose }: { book: BookLite; onClose: (
   const [date, setDate] = useState(() => tashkentNow().date);
   const [time, setTime] = useState("");
   const [note, setNote] = useState("");
-  const [copied, setCopied] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
   const [sent, setSent] = useState(false);
 
   const info = useQuery({ queryKey: ["medien-book-payment-info"], queryFn: getBookPaymentInfo, staleTime: 60_000 });
+  const cardCopy = useCardCopy(info.data?.card_number ?? "");
   const mine = useQuery({ queryKey: ["medien-book-payments"], queryFn: getMyBookPayments, staleTime: 5_000 });
   const pending = mine.data?.find((p) => p.book_id === book.id && p.status === "PENDING");
   const today = tashkentNow().date;
@@ -95,18 +94,6 @@ export function BookPaymentModal({ book, onClose }: { book: BookLite; onClose: (
     document.body.style.overflow = "hidden";
     return () => { window.removeEventListener("keydown", onKey); document.body.style.overflow = before; };
   }, [onClose]);
-
-  async function copyCard() {
-    const number = info.data?.card_number;
-    if (!number) return;
-    try {
-      await navigator.clipboard.writeText(number);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1800);
-    } catch {
-      setProblem(t("medien.pay.copyFailed"));
-    }
-  }
 
   function pickFile(next: File | null) {
     setProblem(null);
@@ -164,16 +151,19 @@ export function BookPaymentModal({ book, onClose }: { book: BookLite; onClose: (
               <div className="rounded-2xl bg-surface-hover p-3.5" data-testid="pay-card">
                 <p className="text-[11px] font-semibold uppercase tracking-wide text-text-muted">{t("medien.pay.card")}</p>
                 {info.isLoading ? <Loader2 size={16} className="mt-1 animate-spin text-text-muted" /> : configured ? (
-                  <div className="mt-1 flex items-center justify-between gap-2">
-                    <div className="min-w-0">
-                      <p className="font-mono text-lg font-bold tracking-wide text-text-primary" data-testid="pay-card-number">{groups(info.data?.card_number ?? "")}</p>
-                      {info.data?.card_holder && <p className="truncate text-xs text-text-secondary" data-testid="pay-card-holder">{info.data.card_holder}</p>}
+                  <>
+                    <div className="mt-1 flex items-center justify-between gap-2">
+                      <div className="min-w-0">
+                        <p className="font-mono text-lg font-bold tracking-wide text-text-primary" data-testid="pay-card-number">{cardCopy.display}</p>
+                        {info.data?.card_holder && <p className="truncate text-xs text-text-secondary" data-testid="pay-card-holder">{info.data.card_holder}</p>}
+                      </div>
+                      <button type="button" onClick={() => void cardCopy.copy()} data-testid="pay-copy"
+                              className="flex shrink-0 items-center gap-1.5 rounded-lg border border-surface-border px-3 py-1.5 text-xs font-semibold text-text-secondary transition-colors hover:bg-surface-card">
+                        {cardCopy.copied ? <Check size={13} className="text-success" /> : <Copy size={13} />}{cardCopy.copied ? t("medien.pay.copied") : t("medien.pay.copy")}
+                      </button>
                     </div>
-                    <button type="button" onClick={() => void copyCard()} data-testid="pay-copy"
-                            className="flex shrink-0 items-center gap-1.5 rounded-lg border border-surface-border px-3 py-1.5 text-xs font-semibold text-text-secondary transition-colors hover:bg-surface-card">
-                      {copied ? <Check size={13} className="text-success" /> : <Copy size={13} />}{copied ? t("medien.pay.copied") : t("medien.pay.copy")}
-                    </button>
-                  </div>
+                    <CardCopyFallback card={cardCopy} />
+                  </>
                 ) : <p className="mt-1 text-sm text-danger" role="alert">{t("medien.pay.noCard")}</p>}
               </div>
 

@@ -226,6 +226,11 @@ test.describe("teacher marketplace", () => {
     await expect(dialog.getByTestId("to-classroom")).toBeVisible();
     await dialog.getByTestId("modal-close").click();
 
+    // "Kursga yozilish" sits under every open course card and opens the payment window
+    await row(page, "course-card", PAID).getByTestId("course-enroll").click();
+    await expect(page.getByTestId("payment-modal").getByTestId("payment-card-number").first()).toContainText("3742");
+    await page.getByTestId("payment-modal").getByTestId("modal-close").click();
+
     // paid course: card transfer without a receipt → pending, no access yet
     await row(page, "course-card", PAID).getByTestId("course-open").click();
     await dialog.getByTestId("enroll-paid").click();

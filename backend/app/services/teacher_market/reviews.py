@@ -59,8 +59,8 @@ def _started(course: TeacherCourse) -> bool:
 def _eligible_courses(db: Session, student: User, teacher_id) -> list[TeacherCourse]:
     rows = db.scalars(select(TeacherCourse).join(TeacherCourseEnrollment, TeacherCourseEnrollment.course_id == TeacherCourse.id).where(
         TeacherCourse.teacher_id == teacher_id, TeacherCourseEnrollment.student_id == student.id,
-        TeacherCourseEnrollment.status.in_((EN_ACTIVE, EN_COMPLETED)))).unique()
-    return [r for r in rows if _started(r)]
+        TeacherCourseEnrollment.status.in_((EN_ACTIVE, EN_COMPLETED))).order_by(TeacherCourse.created_at, TeacherCourse.id)).unique()
+    return [r for r in rows if _started(r)]  # a fixed order: the review form preselects the first one
 
 
 def _out(r: TeacherReview, course_title: str | None = None, mine: bool = False) -> dict:

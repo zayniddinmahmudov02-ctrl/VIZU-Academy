@@ -9,7 +9,7 @@ import { useTranslation } from "@/lib/i18n/use-translation";
 
 import { certificateBlobUrl, createReview, getTeacherReviews, reportReview, updateReview } from "../services/market-service";
 import type { Review, TeacherProfileView } from "../types";
-import { CourseCard, CourseDialog } from "./course-dialog";
+import { CourseCard, CourseDialog, PaymentModal } from "./course-dialog";
 import { Modal, Pill, StarInput, Stars, TeacherPhoto, VerifiedBadge, buttonPrimary, buttonSecondary, formatDate, inputClass, useErrorText } from "./ui";
 
 function Fact({ icon: Icon, label, value }: { icon: typeof Users; label: string; value: string | number | null | undefined }) {
@@ -133,6 +133,7 @@ export default function TeacherProfileView({ profile, preview = false }: { profi
   const { t, language } = useTranslation();
   const errorText = useErrorText();
   const [openCourse, setOpenCourse] = useState<string | null>(null);
+  const [payFor, setPayFor] = useState<string | null>(null);
   const [reporting, setReporting] = useState<Review | null>(null);
   const [reason, setReason] = useState("");
   const [reported, setReported] = useState(false);
@@ -222,7 +223,8 @@ export default function TeacherProfileView({ profile, preview = false }: { profi
       <Panel title={t("market.coursesTitle")} testId="profile-courses">
         {profile.courses.length === 0 ? <EmptyState text={t("market.noCourses")} testId="profile-no-courses" /> : (
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-            {profile.courses.map((c) => <CourseCard key={c.id} course={c} onOpen={() => !preview && setOpenCourse(c.id)} />)}
+            {profile.courses.map((c) => <CourseCard key={c.id} course={c} onOpen={() => !preview && setOpenCourse(c.id)}
+              onEnroll={() => !preview && (c.course_type === "PAID" ? setPayFor(c.id) : setOpenCourse(c.id))} />)}
           </div>
         )}
       </Panel>
@@ -243,6 +245,7 @@ export default function TeacherProfileView({ profile, preview = false }: { profi
       </Panel>
 
       <CourseDialog course={course} open={!!course} onClose={() => setOpenCourse(null)} />
+      <PaymentModal course={profile.courses.find((c) => c.id === payFor) ?? null} onClose={() => setPayFor(null)} />
       <Modal open={!!reporting} onClose={() => setReporting(null)} title={t("market.report")} testId="report-dialog">
         {reported ? <p className="text-sm text-text-secondary" role="status">{t("market.reported")}</p> : (
           <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); report.mutate(); }}>

@@ -11,8 +11,10 @@ import { part7 } from "../../src/lib/i18n/extra/part7.ts";
 import { part8 } from "../../src/lib/i18n/extra/part8.ts";
 import { part9 } from "../../src/lib/i18n/extra/part9.ts";
 import { part10 } from "../../src/lib/i18n/extra/part10.ts";
+import { part13 } from "../../src/lib/i18n/extra/part13.ts";
+import { onlineTranslations } from "../../src/lib/i18n/online-translations.ts";
 
-const parts = [part1, part2, part3, part4, part5, part6, part7, part8, part9, part10];
+const parts = [part1, part2, part3, part4, part5, part6, part7, part8, part9, part10, part13];
 const placeholders = (s) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort().join(",");
 
 test("every English / Russian text is filled and both use the same {placeholders}", () => {
@@ -36,6 +38,13 @@ test("no namespace is split across two files", () => {
       assert.ok(!seen.has(ns), `${ns} in part${seen.get(ns) + 1} and part${i + 1}`);
       seen.set(ns, i);
     }
+  }
+});
+
+test("every Online Kurslar text exists in uz, de, en and ru with the same {placeholders}", () => {
+  assert.deepEqual(Object.keys(part13.online).sort(), Object.keys(onlineTranslations).sort());
+  for (const [key, value] of Object.entries(onlineTranslations)) {
+    for (const text of [value.uz, ...part13.online[key]]) assert.equal(placeholders(text), placeholders(value.de), key);
   }
 });
 

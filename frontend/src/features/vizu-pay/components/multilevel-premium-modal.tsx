@@ -7,6 +7,7 @@ import { Check, CheckCircle2, Clock3, Copy, Crown, Infinity as InfinityIcon, Loa
 import { useTranslation } from "@/lib/i18n/use-translation";
 import { apiCode, createMlOrder, getMlQuote, mlErrorKey, redeemMlPromo } from "../services/multilevel-premium-service";
 import type { MlQuote, MlStatus } from "../services/multilevel-premium-service";
+import { CardCopyFallback, useCardCopy } from "./receiving-card";
 
 // mirrors the server (vizu_pay/service.py MAX_PROOF_SIZE_BYTES, ALLOWED_PROOF_EXTENSIONS) — the server checks the content again
 const MAX_BYTES = 10 * 1024 * 1024;
@@ -40,7 +41,6 @@ function PremiumDialog({ status, initialStep = "intro", onClose, onChanged }: Pr
   const [appliedPromo, setAppliedPromo] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [copied, setCopied] = useState(false);
   const [file, setFile] = useState<File | null>(null);
   const [noReceipt, setNoReceipt] = useState(false);
   const [paidDate, setPaidDate] = useState("");
@@ -51,6 +51,7 @@ function PremiumDialog({ status, initialStep = "intro", onClose, onChanged }: Pr
   const price = product?.price ?? 0;
   const amount = appliedPromo && quote ? quote.final_amount : price;
   const card = status?.cards?.[0];
+  const cardCopy = useCardCopy(card?.number ?? "");
   const canBuy = !!status && !status.entitled && !status.staff && !status.pending_order && !status.blocked && !!product?.purchasable;
 
   async function checkPromo() {
@@ -112,17 +113,6 @@ function PremiumDialog({ status, initialStep = "intro", onClose, onChanged }: Pr
       setError(t(mlErrorKey(apiCode(err))));
     } finally {
       setBusy(false);
-    }
-  }
-
-  async function copyCard() {
-    if (!card) return;
-    try {
-      await navigator.clipboard.writeText(card.number.replace(/\s/g, ""));
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1500);
-    } catch {
-      /* clipboard blocked: the number stays visible to copy by hand */
     }
   }
 
@@ -215,18 +205,19 @@ function PremiumDialog({ status, initialStep = "intro", onClose, onChanged }: Pr
             <div className="space-y-4">
               <h4 className="text-sm font-bold text-text-primary">{t("mlPremium.payTitle")}</h4>
               {card && (
-                <div className="flex items-center justify-between gap-2 rounded-xl bg-surface-hover px-3.5 py-2.5">
-                  <div className="min-w-0">
-                    <p className="text-[11px] font-semibold uppercase tracking-wide text-text-muted">{t("mlPremium.cardLabel")}</p>
-                    <p className="font-mono text-base font-bold tracking-wide text-text-primary" data-testid="ml-card-number">
-                      {card.number.replace(/\s/g, "").replace(/(\d{4})(?=\d)/g, "$1 ")}
-                    </p>
+                <div className="rounded-xl bg-surface-hover px-3.5 py-2.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="min-w-0">
+                      <p className="text-[11px] font-semibold uppercase tracking-wide text-text-muted">{t("mlPremium.cardLabel")}</p>
+                      <p className="font-mono text-base font-bold tracking-wide text-text-primary" data-testid="ml-card-number">{cardCopy.display}</p>
+                    </div>
+                    <button type="button" onClick={() => void cardCopy.copy()} data-testid="ml-card-copy"
+                      className="flex shrink-0 items-center gap-1.5 rounded-lg border border-surface-border px-3 py-1.5 text-xs font-semibold text-text-secondary transition-colors hover:bg-surface-card">
+                      {cardCopy.copied ? <Check size={13} className="text-success" /> : <Copy size={13} />}
+                      {cardCopy.copied ? t("mlPremium.copied") : t("mlPremium.copy")}
+                    </button>
                   </div>
-                  <button type="button" onClick={() => void copyCard()} data-testid="ml-card-copy"
-                    className="flex shrink-0 items-center gap-1.5 rounded-lg border border-surface-border px-3 py-1.5 text-xs font-semibold text-text-secondary transition-colors hover:bg-surface-card">
-                    {copied ? <Check size={13} className="text-success" /> : <Copy size={13} />}
-                    {copied ? t("mlPremium.copied") : t("mlPremium.copy")}
-                  </button>
+                  <CardCopyFallback card={cardCopy} />
                 </div>
               )}
               <div>

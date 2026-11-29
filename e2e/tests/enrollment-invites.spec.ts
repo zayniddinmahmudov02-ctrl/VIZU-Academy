@@ -129,8 +129,9 @@ test.describe("video lesson invitations", () => {
     await expect(vp).toHaveURL(/\/login\?next=%2Fvideo-invite%2F/);
     await vp.getByRole("link", { name: "Ro'yxatdan o'tish" }).click();
     await expect(vp).toHaveURL(/\/register\?next=/);
-    await vp.waitForTimeout(1300);  // the shared page transition remounts a page once ~1 s after a client-side navigation
     await vp.getByPlaceholder("Ism", { exact: true }).fill("Mehmon");
+    await vp.waitForTimeout(1500);  // regression: the page transition used to remount the page ~1 s later and wipe the input
+    await expect(vp.getByPlaceholder("Ism", { exact: true })).toHaveValue("Mehmon");
     await vp.getByPlaceholder("Familiya", { exact: true }).fill("Talaba");
     await vp.getByPlaceholder("Elektron pochta yoki +998 90 123 45 67").fill(`guest-${Date.now()}@example.com`);
     await vp.getByPlaceholder("Parol", { exact: true }).fill(PASSWORD);

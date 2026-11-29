@@ -77,7 +77,7 @@ def _card(db: Session, course: TeacherCourse, viewer: User, taken: int, announce
     mine = courses._viewer_part(db, course, viewer, taken)
     sale = courses.sale_status(course)
     shown = sale == courses.SALE_PUBLISHED and listed(db, course)
-    mine["can_enroll"] = mine["can_enroll"] and shown
+    mine["can_enroll"], mine["enroll_open"] = mine["can_enroll"] and shown, mine["enroll_open"] and shown
     profile = c.profile_of(db, course.teacher_id)
     body = {**courses._base_out(course, taken), **mine}
     body["teacher"]["photo_url"] = profile.photo_path if profile else None

@@ -237,6 +237,15 @@ class TestIntegration(unittest.TestCase):
 
         self.addCleanup(materials.remove_file, self.db.get(TeacherCourseMaterial, pdf["id"]).file_name)
 
+        from app.services.teacher_market import enrollments
+
+        preview = enrollments.checkout(self.db, admin, cid)  # staff see the payment window, but cannot send a receipt
+        self.assertEqual((preview["student_only"], preview["can_pay"]), (True, False))
+        self.assertEqual(self._err(self._order, admin, cid).detail, "STUDENT_ONLY")
+        card = next(i for i in online.catalog(self.db, admin)["items"] if i["id"] == course["id"])
+        self.assertEqual((card["enroll_open"], card["can_enroll"]), (True, False))
+        mine = enrollments.checkout(self.db, student, cid)
+        self.assertEqual((mine["student_only"], mine["can_pay"], mine["cards"][0]["number"][-4:]), (False, True, "3742"))
         first = self._order(student, cid)
         order_id = first["order"]["id"]
         self.assertEqual((first["order"]["status"], first["order"]["final_amount"]), ("PENDING", 400_000))
@@ -254,8 +263,17 @@ class TestIntegration(unittest.TestCase):
         self.assertEqual(self._err(materials.file_for, self.db, student, pdf["id"]).status_code, 404)
 
         second = self._order(student, cid)
+        row = materials.any_course(self.db, cid)
+        row.group_id = None  # a course without a classroom group gets one on the approval
+        self.db.commit()
         AdminVizuPayService(self.db).approve_order(str(second["order"]["id"]), admin, None)
+        from sqlalchemy import select
+
+        from app.models.study_group import StudyGroupMember
+
         view = online.detail(self.db, student, cid)
+        self.assertEqual(self.db.scalar(select(StudyGroupMember.status).where(
+            StudyGroupMember.group_id == view["my_enrollment"]["group_id"], StudyGroupMember.user_id == student.id)), "active")
         self.assertEqual((view["access"], view["my_enrollment"]["status"], len(view["materials"])), (True, "ACTIVE", 1))
         self.assertIsNotNone(view["my_enrollment"]["group_id"])
         path, media_type, _ = materials.file_for(self.db, student, pdf["id"])

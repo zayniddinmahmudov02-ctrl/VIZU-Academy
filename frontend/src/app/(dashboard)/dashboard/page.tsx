@@ -2,6 +2,7 @@ import AdvertisementBanner from "@/components/dashboard/home/advertisement-banne
 import AppDownloadLink from "@/features/mobile-app/components/app-download-link";
 import DashboardHub from "@/components/dashboard/home/dashboard-hub";
 import DashboardMotion from "@/components/dashboard/home/dashboard-motion";
+import DashboardQuickLinks from "@/components/dashboard/home/dashboard-quick-links";
 import DashboardWelcome from "@/components/dashboard/home/dashboard-welcome";
 import LearningTools from "@/components/dashboard/home/learning-tools";
 import LearningStreakCard from "@/components/dashboard/home/learning-streak-card";
@@ -25,13 +26,16 @@ export default function DashboardPage() {
         <div className="space-y-6 lg:space-y-8">
           <DashboardWelcome />
 
-          {/* Werbung-Banner (admin-managed): compact, right under the welcome */}
-          <div data-testid="dashboard-ad">
-            <AdvertisementBanner />
+          {/* Werbung-Banner (admin-managed): compact, right under the welcome; the quick buttons sit directly under it */}
+          <div className="space-y-3">
+            <div data-testid="dashboard-ad">
+              <AdvertisementBanner />
+            </div>
+            <DashboardQuickLinks />
           </div>
 
           {/* The five main entries: A1–C1 Kurse (one card — the levels live on /kurse), Medien, Vorbereitung, Zertifikate, Angebote
-              (Mein Lehrer/in and Lug'at are quick buttons in the welcome header) */}
+              (Mein Lehrer/in, Online Kurslar and Lug'at are the quick buttons under the banner) */}
           <DashboardHub />
 
           {/* Battle and Stufe Bestimmung (Vorbereitung is a main card above, the Wörterbuch a quick button) */}

@@ -73,7 +73,7 @@ test("dashboard: Battle banner on top for a new student without any course, icon
   await expect(banner.locator('svg[data-icon="battle"]')).toHaveCount(1);
   await expect(tools.getByRole("heading", { name: "Lernwerkzeuge" })).toBeVisible();
   await expect(tools.getByRole("link", { name: "Stufe Bestimmung öffnen" })).toBeVisible();
-  // the Wörterbuch is a quick button in the welcome header since 2026-11-25 (no second link in the tools row)
+  // the Wörterbuch is a quick button under the Werbung banner (no second link in the tools row)
   await expect(tools.locator('a[href="/woerterbuch"]')).toHaveCount(0);
   await expect(page.locator('[data-testid="quick-link"][data-link="dictionary"]')).toHaveAttribute("href", "/woerterbuch");
   // Vorbereitung and the A1–C1 courses are cards of the dashboard hub now (one navigation, no duplicates in the tools row)
@@ -97,8 +97,8 @@ test("dashboard: Battle banner on top for a new student without any course, icon
   const bannerBox = await banner.boundingBox();
   const hubBox = await page.getByTestId("dashboard-hub").boundingBox();
   expect(hubBox!.y).toBeLessThan(bannerBox!.y); // the five main cards come first, the Battle banner follows directly below
-  // visible without scrolling (the compact Werbung banner sits above it since 2026-11-05)
-  if (!isMobile) expect(bannerBox!.y + 60).toBeLessThan(page.viewportSize()!.height);
+  // starts on the first screen (above it: the compact Werbung banner and, since 2026-11-29, the quick buttons under it)
+  if (!isMobile) expect(bannerBox!.y).toBeLessThan(page.viewportSize()!.height);
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   expect(overflow).toBeLessThanOrEqual(1);
   if (!isMobile) await expect(page.locator('aside a[href="/battle"] svg[data-icon="battle"]')).toHaveCount(1);

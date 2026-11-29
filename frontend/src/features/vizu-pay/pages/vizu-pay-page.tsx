@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { Tag } from "lucide-react";
 
 import PageHeader from "@/components/dashboard/page-header";
@@ -36,10 +36,11 @@ export default function VizuPayPage() {
     if (offer.kind === "PACKAGE" && laterLevels(offer).length > 0) setWarnFor(offer);
     else setPicked(offer);
   }
-  // `?offer=A1` from a course card — read once, cleared when the modal closes.
-  const [requestedCode, setRequestedCode] = useState<string | null>(() =>
-    typeof window === "undefined" ? null : new URLSearchParams(window.location.search).get("offer"),
-  );
+  // `?offer=A1` from a course card — dismissed once the modal closes. From the router, not window.location: during a client-side
+  // navigation the browser URL is not updated yet while the new page renders.
+  const offerParam = useSearchParams().get("offer");
+  const [dismissed, setDismissed] = useState(false);
+  const requestedCode = dismissed ? null : offerParam;
 
   const packages = offers.filter((o) => o.kind === "PACKAGE");
   const levels = offers.filter((o) => o.kind === "LEVEL");
@@ -57,7 +58,7 @@ export default function VizuPayPage() {
 
   function closeCheckout() {
     setPicked(null);
-    setRequestedCode(null);
+    setDismissed(true);
   }
 
   const checkoutPlan: PlanOption | null = selected

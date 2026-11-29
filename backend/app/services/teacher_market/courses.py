@@ -207,6 +207,8 @@ def _viewer_part(db: Session, course: TeacherCourse, viewer: User | None, taken:
                                                                       TeacherCourseInterest.student_id == viewer.id)) is not None
     can = enrollable(db, course, taken) and (mine is None or mine.status not in EN_LIVE)
     return {
+        # `enroll_open`: the "Kursga yozilish" button is shown (to every account); `can_enroll`: this account may actually enroll
+        "enroll_open": can,
         "can_enroll": can and (viewer is None or viewer.role == "STUDENT"),
         "can_interest": course.approval_status == APPROVAL_APPROVED and course.course_type == COURSE_UPCOMING
         and course.status in (ST_BALD, ST_VORBEREITUNG),

@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { CalendarDays, CheckCircle2, Clock, Copy, Users } from "lucide-react";
 
+import { CardCopyFallback, useCardCopy } from "@/features/vizu-pay/components/receiving-card";
 import { useTranslation } from "@/lib/i18n/use-translation";
 import { resolveMediaUrl } from "@/lib/media";
 
@@ -13,9 +14,10 @@ import { enrollFree, getCheckout, payCourse, setInterest } from "../services/mar
 import type { CourseItem } from "../types";
 import { Modal, Pill, buttonPrimary, buttonSecondary, formatDate, formatPrice, inputClass, useErrorText } from "./ui";
 
-export function CourseCard({ course, onOpen }: { course: CourseItem; onOpen: () => void }) {
+export function CourseCard({ course, onOpen, onEnroll }: { course: CourseItem; onOpen: () => void; onEnroll: () => void }) {
   const { t, language } = useTranslation();
   const img = resolveMediaUrl(course.image_url);
+  const live = !!course.my_enrollment && ["ACTIVE", "PENDING_PAYMENT", "COMPLETED"].includes(course.my_enrollment.status);
   return (
     <article className="flex flex-col overflow-hidden rounded-2xl bg-surface-card shadow-[var(--shadow-md)] ring-1 ring-surface-border" data-testid="course-card">
       <div className="relative aspect-video bg-gradient-to-br from-brand-700/30 to-brand-900/50">
@@ -39,40 +41,35 @@ export function CourseCard({ course, onOpen }: { course: CourseItem; onOpen: () 
           </span>
           <button type="button" onClick={onOpen} className={buttonSecondary} data-testid="course-open">{t("market.details")}</button>
         </div>
+        {course.enroll_open && !live ? (
+          <button type="button" onClick={onEnroll} className={`${buttonPrimary} w-full`} data-testid="course-enroll">{t("online.enroll")}</button>
+        ) : course.my_enrollment?.group_id ? (
+          <Link href={`/groups/${course.my_enrollment.group_id}`} className={`${buttonPrimary} w-full`} data-testid="course-group">{t("online.group")}</Link>
+        ) : null}
       </div>
     </article>
   );
 }
 
-/** The receiving card of VIZU Pay: `masked` (Online Kurslar) shows only the last four digits; the copy button copies the number, and
- * only if copying is impossible it is shown, so a transfer stays possible. */
-function PayCard({ card, masked }: { card: { label: string; number: string }; masked: boolean }) {
+function PayCard({ card }: { card: { label: string; number: string } }) {
   const { t } = useTranslation();
-  const [state, setState] = useState<"" | "copied" | "failed">("");
-  const full = card.number.replace(/(\d{4})(?=\d)/g, "$1 ");
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(card.number);
-      setState("copied");
-    } catch {
-      setState("failed");
-    }
-  };
+  const copy = useCardCopy(card.number);
   return (
     <div className="mb-2 rounded-xl bg-surface-bg px-3 py-2 ring-1 ring-surface-border" data-testid="payment-card">
       <div className="flex items-center justify-between gap-2">
-        <span className="font-mono text-sm text-text-primary">{card.label} · {masked ? `•••• ${card.number.slice(-4)}` : full}</span>
-        <button type="button" className="inline-flex min-h-9 items-center gap-1 text-xs font-semibold text-accent-blue" onClick={() => void copy()}
+        <span className="min-w-0 font-mono text-base font-bold text-text-primary" data-testid="payment-card-number">{copy.display}
+          <span className="block text-xs font-normal text-text-muted">{card.label}</span></span>
+        <button type="button" className="inline-flex min-h-9 items-center gap-1 text-xs font-semibold text-accent-blue" onClick={() => void copy.copy()}
                 data-testid="payment-card-copy">
-          <Copy size={14} /> {state === "copied" ? t("market.copied") : masked ? t("online.copyCard") : t("market.copy")}
+          <Copy size={14} /> {copy.copied ? t("market.copied") : t("online.copyCard")}
         </button>
       </div>
-      {masked && state === "failed" && <p className="mt-1 select-all text-xs text-text-secondary">{t("online.copyFailed")} <span className="font-mono">{full}</span></p>}
+      <CardCopyFallback card={copy} />
     </div>
   );
 }
 
-export function PaymentForm({ course, onDone, masked = false }: { course: CourseItem; onDone: () => void; masked?: boolean }) {
+export function PaymentForm({ course, onDone }: { course: CourseItem; onDone: () => void }) {
   const { t } = useTranslation();
   const errorText = useErrorText();
   const qc = useQueryClient();
@@ -86,8 +83,9 @@ export function PaymentForm({ course, onDone, masked = false }: { course: Course
     mutationFn: () => payCourse(course.id, { noReceipt, paidDate: paidDate || undefined, paidTime: paidTime || undefined, note: note || undefined,
                                             proof: noReceipt ? null : file }),
     onSuccess: () => {
-      void qc.invalidateQueries({ queryKey: ["teacher-profile"] });
-      void qc.invalidateQueries({ queryKey: ["my-teacher-courses"] });
+      for (const queryKey of [["course-checkout", course.id], ["teacher-profile"], ["my-teacher-courses"], ["online-courses"], ["online-course", course.id]]) {
+        void qc.invalidateQueries({ queryKey });
+      }
       onDone();
     },
   });
@@ -99,14 +97,14 @@ export function PaymentForm({ course, onDone, masked = false }: { course: Course
 
   return (
     <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); pay.mutate(); }} data-testid="payment-form">
-      <p className="rounded-xl bg-accent-blue/5 px-3 py-2 text-xs text-text-secondary ring-1 ring-accent-blue/15">{t("market.payNoProvider")}</p>
+      <p className="rounded-xl bg-accent-blue/5 px-3 py-2.5 text-sm font-semibold text-text-primary ring-1 ring-accent-blue/15" data-testid="payment-join-note">{t("market.payNoProvider")}</p>
       <div className="flex items-center justify-between rounded-xl bg-surface-bg px-3 py-2.5 ring-1 ring-surface-border">
         <span className="text-sm text-text-secondary">{t("market.amount")}</span>
         <span className="text-lg font-extrabold text-text-primary" data-testid="payment-amount">{t("market.price", { price: formatPrice(data.course.price) })}</span>
       </div>
       <div>
         <p className="mb-2 text-sm font-medium text-text-primary">{t("market.payStep1")}</p>
-        {data.cards.map((card) => <PayCard key={card.number} card={card} masked={masked} />)}
+        {data.cards.map((card) => <PayCard key={card.number} card={card} />)}
       </div>
       <p className="text-sm font-medium text-text-primary">{t("market.payStep2")}</p>
       <label className="flex items-center gap-2 text-sm text-text-primary">
@@ -131,8 +129,25 @@ export function PaymentForm({ course, onDone, masked = false }: { course: Course
         <textarea className={inputClass} rows={2} maxLength={1000} value={note} onChange={(e) => setNote(e.target.value)} />
       </label>
       {pay.isError && <p className="text-sm text-danger" role="alert">{errorText(pay.error)}</p>}
-      <button type="submit" className={`${buttonPrimary} w-full`} disabled={pay.isPending} data-testid="payment-submit">{t("market.paySend")}</button>
+      {data.student_only && <p className="text-sm text-text-secondary" data-testid="payment-student-only">{t("market.payStudentOnly")}</p>}
+      <button type="submit" className={`${buttonPrimary} w-full`} disabled={pay.isPending || data.student_only} data-testid="payment-submit">{t("market.paySend")}</button>
     </form>
+  );
+}
+
+/** The payment window of a paid course: card, receipt upload, sent to the administrator; the approval adds the student to the course group. */
+export function PaymentModal({ course, onClose }: { course: CourseItem | null; onClose: () => void }) {
+  const { t } = useTranslation();
+  const [sentFor, setSentFor] = useState<string | null>(null);
+  if (!course) return null;
+  const close = () => { setSentFor(null); onClose(); };
+  return (
+    <Modal open onClose={close} title={`${t("online.enroll")}: ${course.title}`} testId="payment-modal">
+      {sentFor === course.id ? (
+        <p className="flex items-start gap-2 rounded-xl bg-emerald-500/10 px-3 py-3 text-sm font-semibold text-emerald-700 dark:text-emerald-300" role="status" data-testid="payment-sent">
+          <CheckCircle2 size={18} className="mt-0.5 shrink-0" /> {t("market.paySent")}</p>
+      ) : <PaymentForm course={course} onDone={() => setSentFor(course.id)} />}
+    </Modal>
   );
 }
 
@@ -193,10 +208,10 @@ export function CourseDialog({ course, open, onClose }: { course: CourseItem | n
         </div>
       ) : paying ? (
         <PaymentForm course={course} onDone={() => { setPaying(false); setMessage(t("market.paySent")); }} />
-      ) : course.can_enroll && course.course_type === "FREE" ? (
-        <button type="button" className={buttonPrimary} disabled={enroll.isPending} onClick={() => enroll.mutate()} data-testid="enroll-free">{t("market.enroll")}</button>
-      ) : course.can_enroll && course.course_type === "PAID" ? (
-        <button type="button" className={buttonPrimary} onClick={() => setPaying(true)} data-testid="enroll-paid">{t("market.enroll")}</button>
+      ) : course.enroll_open && course.course_type === "FREE" ? (
+        <button type="button" className={buttonPrimary} disabled={enroll.isPending} onClick={() => enroll.mutate()} data-testid="enroll-free">{t("online.enroll")}</button>
+      ) : course.enroll_open && course.course_type === "PAID" ? (
+        <button type="button" className={buttonPrimary} onClick={() => setPaying(true)} data-testid="enroll-paid">{t("online.enroll")}</button>
       ) : course.can_interest ? (
         <button type="button" className={course.interested ? buttonSecondary : buttonPrimary} disabled={interest.isPending}
                 onClick={() => interest.mutate(!course.interested)} data-testid="course-interest">

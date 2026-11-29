@@ -1,12 +1,14 @@
 "use client";
 
 /* eslint-disable @next/next/no-img-element -- course images are our own files in /uploads */
+import { useState } from "react";
 import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
 import { BookOpen, CalendarClock, Megaphone, MonitorPlay } from "lucide-react";
 
 import PageHeader from "@/components/dashboard/page-header";
 import { EmptyState, ErrorState, Loading } from "@/components/teacher/teacher-ui";
+import { PaymentModal } from "@/features/teacher-market/components/course-dialog";
 import { Pill, buttonPrimary, buttonSecondary, formatPrice } from "@/features/teacher-market/components/ui";
 import { useTranslation } from "@/lib/i18n/use-translation";
 import { resolveMediaUrl } from "@/lib/media";
@@ -14,7 +16,7 @@ import { resolveMediaUrl } from "@/lib/media";
 import { getOnlineCourses } from "../services/online-service";
 import type { OnlineCard } from "../types";
 
-function Card({ course }: { course: OnlineCard }) {
+function Card({ course, onPay }: { course: OnlineCard; onPay: () => void }) {
   const { t } = useTranslation();
   const img = resolveMediaUrl(course.image_url);
   const href = `/online-kurse/${course.id}`;
@@ -45,9 +47,14 @@ function Card({ course }: { course: OnlineCard }) {
             {live && <Pill tone={status === "PENDING_PAYMENT" ? "PENDING" : "APPROVED"} testId="online-card-enrollment">
               {status === "PENDING_PAYMENT" ? t("market.enrollmentStatus_PENDING_PAYMENT") : t("online.enrolled")}</Pill>}
           </div>
-          {course.can_enroll
-            ? <Link href={`${href}?enroll=1`} className={`${buttonPrimary} w-full`} data-testid="online-card-enroll">{t("online.enroll")}</Link>
-            : <Link href={href} className={`${buttonSecondary} w-full`} data-testid="online-card-details">{t("online.details")}</Link>}
+          {/* "Kursga yozilish" under every course that takes enrollments: paid → the payment window, free → the course page */}
+          {course.enroll_open && (course.course_type === "PAID"
+            ? <button type="button" onClick={onPay} className={`${buttonPrimary} w-full`} data-testid="online-card-enroll">{t("online.enroll")}</button>
+            : <Link href={`${href}?enroll=1`} className={`${buttonPrimary} w-full`} data-testid="online-card-enroll">{t("online.enroll")}</Link>)}
+          {!course.enroll_open && course.my_enrollment?.group_id && (
+            <Link href={`/groups/${course.my_enrollment.group_id}`} className={`${buttonPrimary} w-full`} data-testid="online-card-group">{t("online.group")}</Link>
+          )}
+          <Link href={href} className={`${buttonSecondary} w-full`} data-testid="online-card-details">{t("online.details")}</Link>
         </div>
       </div>
     </article>
@@ -57,12 +64,14 @@ function Card({ course }: { course: OnlineCard }) {
 export default function OnlineCatalog() {
   const { t } = useTranslation();
   const q = useQuery({ queryKey: ["online-courses"], queryFn: getOnlineCourses });
+  const [payFor, setPayFor] = useState<string | null>(null);
   return (
     <div className="space-y-6" data-testid="online-catalog">
       <PageHeader icon={MonitorPlay} titleKey="online.title" subtitleKey="online.subtitle" gradient="from-violet-600 to-fuchsia-500" />
       {q.isLoading ? <Loading /> : q.isError ? <ErrorState onRetry={() => q.refetch()} /> : !q.data?.length
         ? <EmptyState text={t("online.empty")} testId="online-empty" />
-        : <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">{q.data.map((c) => <Card key={c.id} course={c} />)}</div>}
+        : <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">{q.data.map((c) => <Card key={c.id} course={c} onPay={() => setPayFor(c.id)} />)}</div>}
+      <PaymentModal course={q.data?.find((c) => c.id === payFor) ?? null} onClose={() => setPayFor(null)} />
     </div>
   );
 }

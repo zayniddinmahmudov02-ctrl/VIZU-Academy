@@ -12,6 +12,7 @@ import { useTranslation } from "@/lib/i18n/use-translation";
 import { getCheckoutQuote, requestPromo, validatePromo } from "../services/vizu-pay-service";
 import { PAYMENT_METHODS } from "../types";
 import type { PaymentCard, PlanOption } from "../types";
+import { CardCopyFallback, useCardCopy } from "./receiving-card";
 
 interface Props {
   plan: PlanOption | null;
@@ -26,29 +27,26 @@ const MAX_PROOF_SIZE_BYTES = 10 * 1024 * 1024;
 
 function CardRow({ card }: { card: PaymentCard }) {
   const { t } = useTranslation();
-  const [copied, setCopied] = useState(false);
-
-  async function handleCopy() {
-    await navigator.clipboard.writeText(card.number);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1500);
-  }
+  const copy = useCardCopy(card.number);
 
   return (
-    <div className="flex items-center justify-between gap-2 rounded-xl bg-surface-hover px-3.5 py-2.5">
-      <div>
-        <p className="text-[11px] font-semibold uppercase tracking-wide text-text-muted">{card.label}</p>
-        {/* shown in groups of four, copied as plain digits */}
-        <p className="font-mono text-sm font-semibold text-text-primary">{card.number.replace(/\s/g, "").replace(/(\d{4})(?=\d)/g, "$1 ")}</p>
+    <div className="rounded-xl bg-surface-hover px-3.5 py-2.5" data-testid="checkout-card">
+      <div className="flex items-center justify-between gap-2">
+        <div>
+          <p className="text-[11px] font-semibold uppercase tracking-wide text-text-muted">{card.label}</p>
+          {/* shown in groups of four, copied as plain digits */}
+          <p className="font-mono text-sm font-semibold text-text-primary">{copy.display}</p>
+        </div>
+        <button
+          type="button"
+          onClick={() => void copy.copy()}
+          className="flex shrink-0 items-center gap-1.5 rounded-lg border border-surface-border px-3 py-1.5 text-xs font-semibold text-text-secondary transition-colors hover:bg-surface-card"
+        >
+          {copy.copied ? <Check size={13} className="text-success" /> : <Copy size={13} />}
+          {copy.copied ? t("vizuPay.paymentCardCopied") : t("vizuPay.paymentCardCopy")}
+        </button>
       </div>
-      <button
-        type="button"
-        onClick={handleCopy}
-        className="flex shrink-0 items-center gap-1.5 rounded-lg border border-surface-border px-3 py-1.5 text-xs font-semibold text-text-secondary transition-colors hover:bg-surface-card"
-      >
-        {copied ? <Check size={13} className="text-success" /> : <Copy size={13} />}
-        {copied ? t("vizuPay.paymentCardCopied") : t("vizuPay.paymentCardCopy")}
-      </button>
+      <CardCopyFallback card={copy} />
     </div>
   );
 }

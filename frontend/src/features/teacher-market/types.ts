@@ -84,6 +84,8 @@ export interface CourseItem {
   image_url: string | null;
   status: CourseStatus;
   teacher: { id: string; name: string; photo_url?: string | null; verified?: boolean };
+  /** the "Kursga yozilish" button is shown (every account); can_enroll = this account may actually enroll */
+  enroll_open?: boolean;
   can_enroll?: boolean;
   can_interest?: boolean;
   interested?: boolean;
@@ -175,6 +177,8 @@ export interface Checkout {
   blocked: boolean;
   enrollment: { id: string; status: EnrollmentStatus } | null;
   pending_order: { id: string; final_amount: number; status: string; created_at: string } | null;
+  /** a staff account looking at the window: it cannot send a receipt */
+  student_only?: boolean;
   can_pay: boolean;
 }
 

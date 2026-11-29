@@ -4,8 +4,8 @@ import { createStudent, loginViaForm, PASSWORD, useLanguage } from "./helpers";
 
 // Dashboard order (2026-11-15): welcome → compact Werbung banner → hub with the main cards → Lernwerkzeuge → compact Lernserie;
 // the A1–C1 levels are no longer separate buttons here (they live behind "A1–C1 Kurse"); no Erfolge / Zertifikate cards.
-// 2026-11-25 (owner): quick buttons "Mein Lehrer/in" (My Teacher) and "Wörterbuch / Lug'at" in the welcome header (right on wide screens,
-// no extra height: the hub stays one row of five on xl); the Wörterbuch is no longer a card of the Lernwerkzeuge row.
+// 2026-11-29 (owner): the quick buttons "Mein Lehrer/in" (My Teacher), "Online Kurslar" and "Wörterbuch / Lug'at" sit directly under the
+// Werbung banner (the hub stays one row of five on xl); the Wörterbuch is no longer a card of the Lernwerkzeuge row.
 // Checked at the brief's viewports. Local stack only.
 
 async function login(page: Page) {
@@ -24,7 +24,7 @@ test("order, compact banner, five hub cards (no level buttons), quick buttons, l
   await expect(hub.getByTestId("hub-card")).toHaveCount(CARDS.length);
   expect(await hub.getByTestId("hub-card").evaluateAll((els) => els.map((e) => e.getAttribute("data-card")))).toEqual(CARDS);
 
-  const order = ["dashboard-welcome", "dashboard-ad", "dashboard-hub", "dashboard-learning-tools", "dashboard-stats"];
+  const order = ["dashboard-welcome", "dashboard-ad", "dashboard-quick-links", "dashboard-hub", "dashboard-learning-tools", "dashboard-stats"];
   const ys = [];
   for (const id of order) ys.push(await top(page, id));
   expect(ys).toEqual([...ys].sort((a, b) => a - b));
@@ -60,15 +60,20 @@ test("order, compact banner, five hub cards (no level buttons), quick buttons, l
     // xl: one row of five — polled, the cards slide in with a staggered entrance animation first
     await expect.poll(async () => new Set(await hub.getByTestId("hub-card").evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)))).size, { timeout: 5_000 }).toBe(1);
   }
-  // quick buttons in the welcome header: Mein Lehrer/in + Wörterbuch (Lug'at); the Wörterbuch is no second link in the tools row
-  const quick = (id: string) => page.getByTestId("dashboard-welcome").locator(`[data-testid="quick-link"][data-link="${id}"]`);
+  // quick buttons under the banner: Mein Lehrer/in, Online Kurslar, Wörterbuch (Lug'at); the Wörterbuch is no second link in the tools row
+  const quick = (id: string) => page.getByTestId("dashboard-quick-links").locator(`[data-testid="quick-link"][data-link="${id}"]`);
+  const bannerBox = (await page.getByTestId("dashboard-ad").boundingBox())!;
+  expect(await top(page, "dashboard-quick-links")).toBeGreaterThanOrEqual(bannerBox.y + bannerBox.height);
+  await expect(page.getByTestId("dashboard-welcome").getByTestId("quick-link")).toHaveCount(0);
+  await expect(quick("online-courses")).toHaveAttribute("href", "/online-kurse");
   await expect(quick("my-teacher")).toHaveText("Mein Lehrer/in");
   await expect(quick("my-teacher")).toHaveAttribute("href", "/my-teacher");
   await expect(quick("dictionary")).toHaveText("Wörterbuch");
   await expect(quick("dictionary")).toHaveAttribute("href", "/woerterbuch");
   await expect(page.getByTestId("dashboard-learning-tools").locator('a[href="/woerterbuch"]')).toHaveCount(0);
   if (!isMobile) {
-    // on wide screens they sit beside the greeting: the welcome header is not taller than the buttons + text
+    // on wide screens the three buttons share one row and the greeting stays compact
+    expect(new Set(await page.getByTestId("quick-link").evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)))).size).toBe(1);
     const welcome = (await page.getByTestId("dashboard-welcome").boundingBox())!;
     expect(welcome.height).toBeLessThan(90);
   }

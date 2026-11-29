@@ -132,14 +132,17 @@ export function Modal({ open, onClose, title, children, wide, testId }: {
   open: boolean; onClose: () => void; title: string; children: ReactNode; wide?: boolean; testId?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
+  const closeRef = useRef(onClose);
+  useEffect(() => { closeRef.current = onClose; });
+  // runs on opening only: a re-render of the page behind must not pull the focus out of a field being typed in
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") closeRef.current(); };
     document.addEventListener("keydown", onKey);
     const first = ref.current?.querySelector<HTMLElement>("input, textarea, select, button");
     first?.focus();
     return () => document.removeEventListener("keydown", onKey);
-  }, [open, onClose]);
+  }, [open]);
   if (!open || typeof document === "undefined") return null;
   return createPortal(
     <div className="fixed inset-0 z-[70] flex items-end justify-center sm:items-center" data-testid={testId}>
