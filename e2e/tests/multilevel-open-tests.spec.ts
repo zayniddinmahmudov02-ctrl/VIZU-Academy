@@ -48,6 +48,8 @@ test.describe.serial("Multilevel Modelltest 1–6 open", () => {
       if (lesen.keys_set === 0) { number = t.sort_order; ids.open = entry(t.model_test_id); break; }
     }
     expect(number, "no Modelltest 2–6 without audio and Lesen keys in the local DB").toBeGreaterThan(0);
+    // a new Hören section has no keys until the owner enters them: one key makes it "scored" here
+    expect((await api("PUT", `/admin/multilevel-exam/model-tests/${ids.open.id}/answer-keys`, admin, { section: "HOEREN", answers: { "1": "a" } })).status).toBe(200);
     ids.seven = entry(overview.tests.find((x) => x.sort_order === 7)!.model_test_id);
   });
 

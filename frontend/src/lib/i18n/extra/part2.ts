@@ -85,6 +85,11 @@ export const part2: Record<string, Record<string, [string, string]>> = {
     feedback: ["Feedback", "Отзыв"],
     back: ["Back to Multilevel", "Назад к Multilevel"],
     viewResult: ["View result", "Смотреть результат"],
+    cancelledTitle: ["Attempt cancelled", "Попытка отменена"],
+    cancelledText: [
+      "This model test was replaced by a new version, so the attempt ended without a result. Your earlier results are kept.",
+      "Этот пробный тест заменён новой версией, поэтому попытка завершена без результата. Ваши прежние результаты сохранены.",
+    ],
     resultsAfterFinish: ["Results and answers appear only after the exam has ended.", "Результаты и ответы появятся только после окончания экзамена."],
     overallUnconfirmed: ["The rule for the overall level has not been confirmed yet.", "Правило определения общего уровня ещё не утверждено."],
     levelNICHT_BESTANDEN: ["Below B1", "Ниже B1"],

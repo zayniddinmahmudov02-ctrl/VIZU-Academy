@@ -69,7 +69,7 @@ function SettingsForm({ data, onSaved }: { data: ScoringSettings; onSaved: () =>
     <AdminCard>
       <h2 className="mb-1 text-sm font-semibold text-[var(--admin-text-primary)]">Bewertungsregeln</h2>
       <p className={`mb-3 ${muted}`}>
-        Je Teil 0–75 Punkte, gesamt 0–300. Lesen / Hören: richtige Antworten auf der 35er-Skala (Hören 30 → × 35 / 30) → Tabelle. Schreiben: KI
+        Je Teil 0–75 Punkte, gesamt 0–300. Lesen / Hören: richtige Antworten auf der 35er-Skala → Tabelle (ältere Ergebnisse mit 30 Hören-Fragen: × 35 / 30). Schreiben: KI
         bewertet Teil 1.1 (0–5), 1.2 (0–7), 2 (0–24) → Rohpunkte 0–36 → offizielle Tabelle. Sprechen: KI bewertet drei Aufgaben (Teil 1 = 1.1 + 1.2,
         Teil 2, Teil 3) je 0–7 → Rohpunkte 0–21 → offizielle Speaking-Tabelle. Umgerechnet wird nur auf dem Server.
       </p>

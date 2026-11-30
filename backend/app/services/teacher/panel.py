@@ -25,7 +25,7 @@ from app.models.homework import Homework
 from app.models.homework_submission import STATUS_SUBMITTED, HomeworkSubmission
 from app.models.lesson import Lesson
 from app.models.model_test import ModelTest
-from app.models.mock_test_attempt import MockTestAttempt
+from app.models.mock_test_attempt import STATUS_CANCELLED, MockTestAttempt
 from app.models.module import Module
 from app.models.student_activity import AREA_COURSE, AREA_EXAM, AREA_WORTSCHATZ, StudentActivityEvent, StudentSession
 from app.models.student_progress import StudentProgress
@@ -179,7 +179,8 @@ def student_profile(db: Session, teacher: User, student_id: UUID) -> dict:
                          "score": sub.score, "max_score": hw.max_score, "submitted_at": _aware(sub.submitted_at)})
     exams = []
     for att, test in db.execute(select(MockTestAttempt, ModelTest).join(ModelTest, ModelTest.id == MockTestAttempt.model_test_id)
-                                .where(MockTestAttempt.user_id == user.id).order_by(MockTestAttempt.started_at.desc()).limit(10)):
+                                .where(MockTestAttempt.user_id == user.id, MockTestAttempt.status != STATUS_CANCELLED)
+                                .order_by(MockTestAttempt.started_at.desc()).limit(10)):
         exams.append({"id": att.id, "title": test.title, "status": att.status, "total_score": att.total_score, "max_score": att.max_score,
                       "level": att.result_level, "started_at": _aware(att.started_at), "submitted_at": _aware(att.submitted_at)})
     scored = [h for h in homework if h["score"] is not None]

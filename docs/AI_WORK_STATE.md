@@ -4,19 +4,21 @@ Updated 2026-11-30. Overwrite at the end of each substantial task (≤ 40 lines)
 
 ## Current task
 
-None open. **B1 course on production** (2026-11-30): 20 lessons from the book, all 88 Lesen tasks verified and published; Hören waits
-(`docs/b1-course-status.md`). Server = `767ba46b` + 7 uncommitted files until the owner pushes: then sync first (`current-state.md`).
+None open. **Multilevel Modelltests 1–10 on production** (2026-11-30, overlay 42): 2–10 are DRAFT until the owner uploads the Hören audio,
+enters 35 Hören keys per test, checks the 7–10 Lesen keys and publishes (`docs/multilevel-modelltests.md`). Server = `94957a3c` + 42
+uncommitted files until the owner pushes: then sync first (`current-state.md`).
 
 **Standing authorization (owner, 2026-11-29 "deploy qil doim"):** release finished, tested changes without asking (usual backup and
 checks). Still ask for a GitHub push, destructive / data steps and anything that failed tests.
 
 ## Last completed
 
+- B1 course: 20 lessons from the book, 88 Lesen tasks verified and published; Hören waits (`docs/b1-course-status.md`).
 - Deploy 39 (dashboard zoom layout), deploy 38 (redesign + header search), overlays 34–37: `deploy-history.md`; Alembic `e1a7c4b9f2d6`.
 
 ## Waiting for the owner
 
-0. B1: push the code; Hören audio / keys (lessons 11–20 have no audio).
+0. Push from GitHub Desktop. Multilevel 2–10: Hören audio, keys, publish. B1: Hören audio / keys (lessons 11–20 have no audio).
 1. The A1 course is open until its enrollment deadline 2026-12-05 (extend in Admin → Online Kurslar if wanted).
 2. No auto-deploy call reached the server after the pushes of 23:03 and 23:55: check
    the GitHub Actions run and the secrets `PROD_SSH_KEY`, `PROD_SSH_HOST`, `PROD_SSH_KNOWN_HOSTS` (`docs/github-auto-deploy.md`).
@@ -33,6 +35,5 @@ checks). Still ask for a GitHub push, destructive / data steps and anything that
 
 ## Last test results (2026-11-30)
 
-Backend 1404 passed / 18 skipped / 1 known failure (#33). Unit 127, tsc, build, E2E B1 + gating + all-lesson page check 10 passed
-(before overlay 40). Overlay 41 (content only): 20 documents build, local import of 17–20, 1 834 B1 questions graded right / empty /
-wrong without a problem; no E2E rerun. `frontend/.next-e2e/` (gitignored) could not be removed by Claude (access blocked).
+Overlay 42: backend 1404 passed / 18 skipped / 1 known failure (#33), unit 127, tsc, eslint, build `.next-e2e`, Multilevel E2E (all 9 specs
+pass after updating two for the 35-question Hören; cancelled-attempt page checked once). `frontend/.next-e2e/` (gitignored) stays locally.

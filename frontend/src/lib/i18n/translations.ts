@@ -658,6 +658,11 @@ export const translations: Record<string, Namespace> = {
     feedback: { de: "Rückmeldung", uz: "Izoh" },
     back: { de: "Zurück zu Multilevel", uz: "Multilevelga qaytish" },
     viewResult: { de: "Ergebnis ansehen", uz: "Natijani ko'rish" },
+    cancelledTitle: { de: "Versuch abgebrochen", uz: "Urinish bekor qilindi" },
+    cancelledText: {
+      de: "Dieser Modelltest wurde durch eine neue Version ersetzt, deshalb wurde der Versuch ohne Ergebnis beendet. Deine früheren Ergebnisse bleiben erhalten.",
+      uz: "Bu Modelltest yangi versiyaga almashtirildi, shuning uchun urinish natijasiz yakunlandi. Oldingi natijalaringiz saqlanib qoladi.",
+    },
     resultsAfterFinish: {
       de: "Ergebnisse und Lösungen erscheinen erst nach dem Ende der Prüfung.",
       uz: "Natija va to'g'ri javoblar faqat imtihon yakunlangach ko'rsatiladi.",

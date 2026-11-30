@@ -27,7 +27,7 @@ from app.models.certification_provider import CertificationProvider
 from app.models.kompetenz import Kompetenz
 from app.models.listening_content import ListeningContent
 from app.models.mock_exam_level import MockExamLevel
-from app.models.model_test import STATUS_DRAFT, STATUS_PUBLISHED, ModelTest
+from app.models.model_test import STATUS_ARCHIVED, STATUS_DRAFT, STATUS_PUBLISHED, ModelTest
 from app.models.teil import Teil
 from app.models.user import User
 from app.services.audio_files import service as audio_service
@@ -72,14 +72,17 @@ def _slot(db: Session, lc: ListeningContent, teil: Teil, test: ModelTest, shared
 
 
 def overview(db: Session) -> dict:
-    """Every Modelltest of the Multilevel level with its Hören slots (also tests without Hören tasks yet)."""
+    """Every Modelltest of the Multilevel level with its Hören slots (also tests without Hören tasks yet). Archived old versions are not
+    listed: their audio stays as it is for the old results."""
     tests = db.scalars(select(ModelTest).join(MockExamLevel, ModelTest.level_id == MockExamLevel.id)
                        .join(CertificationProvider, MockExamLevel.provider_id == CertificationProvider.id)
-                       .where(MockExamLevel.title == ml.LEVEL_TITLE, CertificationProvider.code == ml.PROVIDER_CODE)
+                       .where(MockExamLevel.title == ml.LEVEL_TITLE, CertificationProvider.code == ml.PROVIDER_CODE,
+                              ModelTest.status != STATUS_ARCHIVED)
                        .order_by(ModelTest.sort_order)).all()
     by_test: dict = {t.id: [] for t in tests}
     shared_of: dict = {}
-    for lc, teil, komp, test in db.execute(_slots_query().order_by(ModelTest.sort_order, Teil.sort_order)).all():
+    for lc, teil, komp, test in db.execute(_slots_query().where(ModelTest.status != STATUS_ARCHIVED)
+                                           .order_by(ModelTest.sort_order, Teil.sort_order)).all():
         if ml.shared_audio_test(test) and test.id not in shared_of:
             shared_of[test.id] = _shared_status(db, komp, test)
         by_test[test.id].append(_slot(db, lc, teil, test, shared_of.get(test.id)))

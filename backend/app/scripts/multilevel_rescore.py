@@ -26,7 +26,7 @@ import app.models  # noqa: F401
 from app.core.audit import write_audit
 from app.db.session import SessionLocal
 from app.models.mock_attempt_section import MockAttemptSection
-from app.models.mock_test_attempt import STATUS_IN_PROGRESS, MockTestAttempt
+from app.models.mock_test_attempt import STATUS_CANCELLED, STATUS_IN_PROGRESS, MockTestAttempt
 from app.models.model_test import ModelTest
 from app.services.mock_exam import multilevel_exam_service as exam
 
@@ -36,7 +36,7 @@ def _attempts(db: Session) -> list[MockTestAttempt]:
     if not ids:
         return []
     return list(db.scalars(select(MockTestAttempt).join(ModelTest, MockTestAttempt.model_test_id == ModelTest.id)
-                           .where(ModelTest.level_id.in_(ids), MockTestAttempt.status != STATUS_IN_PROGRESS)
+                           .where(ModelTest.level_id.in_(ids), MockTestAttempt.status.not_in((STATUS_IN_PROGRESS, STATUS_CANCELLED)))
                            .order_by(MockTestAttempt.started_at).with_for_update(of=MockTestAttempt)))
 
 

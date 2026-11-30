@@ -30,7 +30,8 @@ export interface ModelltestCertificate {
 
 export interface AttemptSummary {
   attempt_id: string;
-  status: "IN_PROGRESS" | "SUBMITTED" | "GRADED";
+  /** CANCELLED: stopped without a result because the Modelltest was replaced by a new version (never in the history) */
+  status: "IN_PROGRESS" | "SUBMITTED" | "GRADED" | "CANCELLED";
   started_at: string;
   submitted_at: string | null;
   total_score: number | null;
@@ -336,7 +337,7 @@ export interface ScoringSettings {
   overall_rule: "UNCONFIRMED" | "AVERAGE" | "LOWEST";
   /** level bands (lower bounds), owner's default B1 38 · B2 51 · C1 65 */
   bands: ScoringBands;
-  /** 36 scores for 0–35 correct (Hören 30 is put on this 35 scale first) */
+  /** 36 scores for 0–35 correct (a result with another number of questions is put on this 35 scale first) */
   lesen_table: number[];
   /** official Schreiben 36 → 75 rows [from, to, score]; raw scores outside every row wait for the Super Admin */
   schreiben_table: [number, number, number][];

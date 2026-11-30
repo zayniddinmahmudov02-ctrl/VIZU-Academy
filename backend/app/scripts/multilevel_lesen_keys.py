@@ -1,9 +1,10 @@
-"""Multilevel Modelltest 1-6: the Lesen answer keys from the owner's PDF (app/data/multilevel/lesen-keys.json). Default is the read-only plan.
+"""Multilevel Modelltest 1-10: the Lesen answer keys (app/data/multilevel/lesen-keys.json; 1-6 from the owner's answer PDF, 7-10 determined from
+the texts). Default is the read-only plan. Archived old versions of a Modelltest are never touched.
 
     python -m app.scripts.multilevel_lesen_keys plan
     python -m app.scripts.multilevel_lesen_keys apply --confirm <plan id> [--overwrite]
 
-What apply does (and nothing else): sets the LESEN keys of Modelltest 1-6 through the same service the admin Answer Key page uses
+What apply does (and nothing else): sets the LESEN keys of the Modelltests in the file through the same service the admin Answer Key page uses
 (multilevel_keys.apply_keys: letter -> option per question type, exactly one correct option per question, 35 answers required, the tokens kept as
 written). Every variant is checked before anything is written: 35 answers numbered 1-35, Teil 1 (Nr. 1-5) a permutation of a-e, Teil 3 (Nr. 11-17)
 seven different letters, every letter valid for its question. Hören keys, questions, options' texts, audio, Schreiben, Sprechen, other Modelltests,
@@ -23,7 +24,7 @@ from sqlalchemy.orm import Session
 
 from app.core.audit import write_audit
 from app.db.session import SessionLocal
-from app.models.model_test import ModelTest
+from app.models.model_test import STATUS_ARCHIVED, ModelTest
 from app.services.mock_exam import multilevel_exam_service as exam
 from app.services.mock_exam import multilevel_keys as keys
 
@@ -54,7 +55,8 @@ def entries_of(lines: list[str]) -> tuple[dict[int, str], list[str]]:
 
 def _tests(db: Session) -> dict[int, ModelTest]:
     ids = exam._multilevel_level_ids(db)
-    rows = db.scalars(select(ModelTest).where(ModelTest.level_id.in_(ids)).order_by(ModelTest.sort_order)) if ids else []
+    rows = (db.scalars(select(ModelTest).where(ModelTest.level_id.in_(ids), ModelTest.status != STATUS_ARCHIVED)
+                       .order_by(ModelTest.sort_order)) if ids else [])
     return {t.sort_order: t for t in rows}
 
 

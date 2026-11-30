@@ -47,7 +47,11 @@ export default function MultilevelExamPage() {
   async function finish() {
     setBusy(true);
     try {
-      await finishAttempt(attemptId);
+      const finished = await finishAttempt(attemptId);
+      if (finished.status === "CANCELLED") {
+        await queryClient.invalidateQueries({ queryKey: ["multilevel-attempt", attemptId] });
+        return;
+      }
       await queryClient.invalidateQueries({ queryKey: ["multilevel-history"] });
       router.push(`/vorbereitung/multilevel/ergebnis/${attemptId}`);
     } finally {
@@ -60,12 +64,28 @@ export default function MultilevelExamPage() {
   if (paper) return <div className="mx-auto max-w-3xl"><ExamSection paper={paper} onClosed={closed} /></div>;
 
   const anyOpen = view?.sections.some((s) => s.status === "OPEN");
+  const back = (
+    <Link href="/vorbereitung/multilevel" className="inline-flex items-center gap-1.5 text-sm font-medium text-text-secondary hover:text-accent-blue">
+      <ArrowLeft size={16} /> {t("multilevelExam.back")}
+    </Link>
+  );
+
+  // the Modelltest was replaced by a new version while this attempt was running: no sections, no result
+  if (view?.status === "CANCELLED") {
+    return (
+      <div className="mx-auto max-w-3xl space-y-6" data-testid="exam-cancelled">
+        {back}
+        <div className="rounded-2xl bg-surface-card p-5 ring-1 ring-surface-border">
+          <h1 className="text-lg font-bold text-text-primary">{t("multilevelExam.cancelledTitle")}</h1>
+          <p className="mt-2 text-sm text-text-secondary">{t("multilevelExam.cancelledText")}</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="mx-auto max-w-3xl space-y-6" data-testid="exam-overview">
-      <Link href="/vorbereitung/multilevel" className="inline-flex items-center gap-1.5 text-sm font-medium text-text-secondary hover:text-accent-blue">
-        <ArrowLeft size={16} /> {t("multilevelExam.back")}
-      </Link>
+      {back}
       <header>
         <p className="text-xs font-bold uppercase tracking-wide text-accent-blue" data-testid="exam-brand">VIZU MULTILEVEL MODELLTEST{view?.number ? ` ${view.number}` : ""}</p>
         <h1 className="text-2xl font-bold text-text-primary">{view?.title ?? "…"}</h1>

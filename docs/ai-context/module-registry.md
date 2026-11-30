@@ -499,7 +499,11 @@ VIZU-Multilevel level test (student UI name "Stufe Bestimmung" since 2026-11-05;
 "VIZU-Multilevel"; `/vizu-multilevel`, legacy alias `/vizu-mock`, `be/services/vizu_multilevel/`,
 `fe/app/(dashboard)/vizu-multilevel`), Vorbereitung mock exams (`/mock-exam*`, `be/services/mock_exam/`,
 `fe/app/(dashboard)/vorbereitung`; **every Multilevel Modelltest 1–10 needs the Multilevel Premium** (2026-11-19, see §11; 1–6 keep the lenient publish rule) — the student list shows every
-test, DRAFT ones as "Tayyorlanmoqda"; Multilevel Modelltest 1–10 import, keys, source PDF, publish guard:
+test, DRAFT ones as "Tayyorlanmoqda"; **new versions (2026-11-30, owner; production):** Modelltest 2–10 from the owner's 2026 PDF, Hören 35
+questions in every test, script `app/scripts/multilevel_new_version.py` (plan / apply --confirm --report: new DRAFT test, old one renamed
+`… (alte Version)` + ARCHIVED with all its attempts, running attempts → `CANCELLED` = no result, hidden from history / statistics / groups /
+teacher review, never rescored; scripts that map tests by number skip ARCHIVED), test `test_multilevel_new_version`;
+Multilevel Modelltest 1–10 import, keys, source PDF, publish guard:
 `be/services/mock_exam/multilevel_service.py`, `scripts/multilevel_import.py`, `docs/multilevel-modelltests.md`; **open tests 1–6** (2026-11-19, no migration):
 `readiness()` gives `warn_only` / `publishable` / `warnings` — missing keys and audio are warnings, only a missing section blocks; 7–10 keep the full rule
 (`MODEL_TEST_NOT_READY`); a question without a key is not scored (`multilevel_exam_service._has_key`, not in `raw_max`), a closed Lesen / Hören without any key
@@ -544,7 +548,7 @@ student `fe/features/vorbereitung/components/multilevel/shared-audio-player.tsx`
 sessionStorage; audio length and exam time independent; tests `test_multilevel_shared_audio*`, E2E `multilevel-shared-audio.spec.ts`): `be/services/mock_exam/multilevel_audio.py`,
 `be/api/audio_files/router.py`, `fe/features/admin/components/mock-exam/multilevel-audio-client.tsx`, tests
 `test_multilevel_audio*`, E2E `multilevel-audio.spec.ts`; **Answer Key tool + exam times** (2026-11-16, migration `d4b9e2a7c3f1`: owner's Hören keys of Modelltest 1–6
-(35 / 30 / 30 / 30 / 30 / 30 answers, `app/data/multilevel/hoeren-keys.json`), `be/services/mock_exam/multilevel_keys.py` = numbered table / text import ("1-b, 2-R …") /
+(`app/data/multilevel/hoeren-keys.json`: only Modelltest 1 since 2026-11-30), `be/services/mock_exam/multilevel_keys.py` = numbered table / text import ("1-b, 2-R …") /
 single edits, letters per question type (a–c, a–h, r / f / a / b for true-false), count checked against the test, token kept as typed in `mock_questions.answer_key`, scoring
 still reads `options.is_correct`; endpoints `/admin/multilevel-exam/model-tests/{id}/answer-keys` (GET, PUT, POST `/import`); script `app/scripts/multilevel_hoeren_keys.py`
 plan / apply --confirm (also sets the exam times Lesen 60, Hören 60, Schreiben 60, Sprechen 15 = 195 min on every Modelltest; `DEFAULT_MINUTES` / `TOTAL_MINUTES`);
@@ -552,7 +556,7 @@ plan / apply --confirm (also sets the exam times Lesen 60, Hören 60, Schreiben 
 `fe/features/admin/components/mock-exam/multilevel-answer-keys.tsx`; tests `test_multilevel_keys`, `test_multilevel_keys_migration`, E2E `multilevel-keys.spec.ts`);
 **Lesen keys of Modelltest 1–6** (2026-11-23, production): from the owner's `Antworten.pdf` (pages 1–5 tables, page 6 infographic = Variant 6;
 Variant N = Modelltest N) in `app/data/multilevel/lesen-keys.json` (6 × 35; the PDF wins where the owner's typed list differed: V1 Nr. 28–33,
-V6 Nr. 16–17 and Teil 4–5), script `app/scripts/multilevel_lesen_keys.py` (plan / apply --confirm; Teil 1 a permutation of a–e, Teil 3 seven
+V6 Nr. 16–17 and Teil 4–5; 7–10 determined from the texts 2026-11-30, owner to check), script `app/scripts/multilevel_lesen_keys.py` (plan / apply --confirm; Teil 1 a permutation of a–e, Teil 3 seven
 different letters, conflicts refused). The key tool now also takes ORDERING (Teil 1, A1–A5 → a–e) and a third true / false option
 (Lesen Teil 4: a Richtig, b Falsch, c Der Text sagt nichts dazu; Hören true / false has two options and stays a / b / r / f). Scoring unchanged
 (`options.is_correct`). Lesen sections closed before the keys: `app/scripts/multilevel_lesen_regrade.py` (plan runs the real `_grade_auto` +

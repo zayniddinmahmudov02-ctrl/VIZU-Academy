@@ -5,7 +5,7 @@ from app.models.certification_provider import CertificationProvider
 from app.models.kompetenz import Kompetenz
 from app.models.mock_exam_level import MockExamLevel
 from app.models.mock_speaking_submission import MockSpeakingSubmission
-from app.models.mock_test_attempt import MockTestAttempt
+from app.models.mock_test_attempt import STATUS_CANCELLED, MockTestAttempt
 from app.models.mock_writing_submission import MockWritingSubmission
 from app.models.model_test import ModelTest
 from app.models.speaking_task import SpeakingTask
@@ -41,6 +41,7 @@ def list_writing_for_teacher(db: Session) -> list[dict]:
         .join(ModelTest, Kompetenz.model_test_id == ModelTest.id)
         .join(MockExamLevel, ModelTest.level_id == MockExamLevel.id)
         .join(CertificationProvider, MockExamLevel.provider_id == CertificationProvider.id)
+        .where(MockTestAttempt.status != STATUS_CANCELLED)  # a replaced Modelltest's stopped attempt needs no review
         .order_by(MockWritingSubmission.submitted_at.desc())
     ).all()
 
@@ -90,6 +91,7 @@ def list_speaking_for_teacher(db: Session) -> list[dict]:
         .join(ModelTest, Kompetenz.model_test_id == ModelTest.id)
         .join(MockExamLevel, ModelTest.level_id == MockExamLevel.id)
         .join(CertificationProvider, MockExamLevel.provider_id == CertificationProvider.id)
+        .where(MockTestAttempt.status != STATUS_CANCELLED)
         .order_by(MockSpeakingSubmission.submitted_at.desc())
     ).all()
 

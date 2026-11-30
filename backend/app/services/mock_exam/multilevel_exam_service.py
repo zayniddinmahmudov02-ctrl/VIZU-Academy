@@ -56,7 +56,7 @@ from app.models.mock_exam_level import MockExamLevel
 from app.models.mock_question import TYPE_MULTIPLE_CHOICE, MockQuestion
 from app.models.mock_question_answer import MockQuestionAnswer
 from app.models.mock_speaking_submission import MockSpeakingSubmission
-from app.models.mock_test_attempt import STATUS_GRADED, STATUS_IN_PROGRESS, STATUS_SUBMITTED, MockTestAttempt
+from app.models.mock_test_attempt import STATUS_CANCELLED, STATUS_GRADED, STATUS_IN_PROGRESS, STATUS_SUBMITTED, MockTestAttempt
 from app.models.mock_writing_submission import MockWritingSubmission
 from app.models.model_test import STATUS_PUBLISHED, ModelTest
 from app.models.reading_content import ReadingContent
@@ -263,7 +263,8 @@ def list_exams(db: Session, user: User) -> list[dict]:
                         "sections": sections, "total_minutes": sum(s["duration_minutes"] for s in sections), "state": "PREPARING",
                         "last_result": None})
             continue
-        attempts = list(db.scalars(select(MockTestAttempt).where(MockTestAttempt.model_test_id == t.id, MockTestAttempt.user_id == user.id)
+        attempts = list(db.scalars(select(MockTestAttempt).where(MockTestAttempt.model_test_id == t.id, MockTestAttempt.user_id == user.id,
+                                                                 MockTestAttempt.status != STATUS_CANCELLED)
                                    .order_by(MockTestAttempt.started_at.desc())))
         open_attempt = next((a for a in attempts if a.status == STATUS_IN_PROGRESS), None)
         last = next((a for a in attempts if a.status != STATUS_IN_PROGRESS), None)
@@ -344,7 +345,7 @@ def start_section(db: Session, user: User, attempt_id: UUID, section_type: str) 
     _expire_overdue(db, attempt)
     if attempt.status != STATUS_IN_PROGRESS:
         db.commit()
-        raise _err(409, "ATTEMPT_FINISHED")
+        raise _err(409, "ATTEMPT_CANCELLED" if attempt.status == STATUS_CANCELLED else "ATTEMPT_FINISHED")
     secs = _sections(db, attempt)
     if section_type in secs:
         db.commit()
@@ -718,7 +719,7 @@ def _close_section(db: Session, attempt: MockTestAttempt, s: MockAttemptSection,
 
 def _recompute(db: Session, attempt: MockTestAttempt, settings: dict, secs: dict | None = None) -> None:
     secs = secs if secs is not None else _sections(db, attempt)
-    if attempt.status == STATUS_IN_PROGRESS:
+    if attempt.status in (STATUS_IN_PROGRESS, STATUS_CANCELLED):
         return
     for s in secs.values():
         s.level = section_level(s.score, settings) if s.score is not None else None
@@ -776,6 +777,8 @@ def results(db: Session, user: User, attempt_id: UUID) -> dict:
     db.commit()
     if attempt.status == STATUS_IN_PROGRESS:
         raise _err(409, "EXAM_NOT_FINISHED")
+    if attempt.status == STATUS_CANCELLED:
+        raise _err(409, "ATTEMPT_CANCELLED")  # no result: the Modelltest was replaced while the attempt was running
     return _result_detail(db, attempt, include_review=True)
 
 
@@ -817,7 +820,8 @@ def history(db: Session, user: User) -> list[dict]:
     if not ids:
         return []
     rows = db.execute(select(MockTestAttempt, ModelTest.title).join(ModelTest, MockTestAttempt.model_test_id == ModelTest.id)
-                      .where(MockTestAttempt.user_id == user.id, ModelTest.level_id.in_(ids)).order_by(MockTestAttempt.started_at.desc())).all()
+                      .where(MockTestAttempt.user_id == user.id, ModelTest.level_id.in_(ids), MockTestAttempt.status != STATUS_CANCELLED)
+                      .order_by(MockTestAttempt.started_at.desc())).all()
     return [_summary(db, a) | {"title": title, "duration_seconds": a.time_spent_seconds} for a, title in rows]
 
 
@@ -932,6 +936,8 @@ def _locked_section(db: Session, attempt_id: UUID, section_type: str) -> tuple[M
     test = db.get(ModelTest, attempt.model_test_id) if attempt else None
     if attempt is None or test is None or test.level_id not in _multilevel_level_ids(db):
         raise _err(404, "ATTEMPT_NOT_FOUND")
+    if attempt.status == STATUS_CANCELLED:
+        raise _err(409, "ATTEMPT_CANCELLED")  # never graded, also not by hand
     _expire_overdue(db, attempt)
     s = _sections(db, attempt).get(section_type)
     if s is None or s.status == SECTION_OPEN:
@@ -1035,8 +1041,8 @@ def rescore_attempt(db: Session, attempt: MockTestAttempt, settings: dict) -> bo
     """Recompute one finished attempt under the current tables (overrides stay). Older rows without a scoring trail: a Schreiben / Sprechen
     score given by a teacher / admin becomes a manual score, one that was never graded is queued for the AI. True when anything changed."""
     secs = _sections(db, attempt)
-    if not secs:
-        return False  # an attempt without any section row (never really started): nothing to score, its status stays
+    if not secs or attempt.status == STATUS_CANCELLED:
+        return False  # a cancelled attempt, or one without any section row (never really started): nothing to score, its status stays
     before = (attempt.total_score, attempt.result_level, tuple((t, secs[t].score, secs[t].level) for t in sorted(secs)))
     for s in secs.values():
         if s.status == SECTION_OPEN:
@@ -1070,7 +1076,8 @@ def statistics(db: Session) -> dict:
     ids = _multilevel_level_ids(db)
     if not ids:
         return {"attempts": 0, "finished": 0, "graded": 0, "sections": {}, "levels": {}, "tests": []}
-    base = select(MockTestAttempt).join(ModelTest, MockTestAttempt.model_test_id == ModelTest.id).where(ModelTest.level_id.in_(ids))
+    base = (select(MockTestAttempt).join(ModelTest, MockTestAttempt.model_test_id == ModelTest.id)
+            .where(ModelTest.level_id.in_(ids), MockTestAttempt.status != STATUS_CANCELLED))
     attempts = list(db.scalars(base))
     secs = list(db.scalars(select(MockAttemptSection).where(MockAttemptSection.attempt_id.in_([a.id for a in attempts])))) if attempts else []
     by_type: dict[str, list[int]] = {t: [] for t in SECTIONS}

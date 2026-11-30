@@ -31,7 +31,7 @@ from app.db.session import SessionLocal
 from app.models.audio_file import KIND_ORIGINAL, AudioFile
 from app.models.kompetenz import Kompetenz
 from app.models.listening_content import ListeningContent
-from app.models.model_test import STATUS_DRAFT, STATUS_PUBLISHED, ModelTest
+from app.models.model_test import STATUS_ARCHIVED, STATUS_DRAFT, STATUS_PUBLISHED, ModelTest
 from app.services.mock_exam import multilevel_exam_service as exam
 from app.services.mock_exam import multilevel_keys as keys
 from app.services.mock_exam import multilevel_service as ml
@@ -42,7 +42,8 @@ HOEREN = re.compile(r"h(?:ö|o|oe)ren", re.IGNORECASE)
 
 def _tests(db: Session) -> dict[int, ModelTest]:
     ids = exam._multilevel_level_ids(db)
-    rows = db.scalars(select(ModelTest).where(ModelTest.level_id.in_(ids)).order_by(ModelTest.sort_order)) if ids else []
+    rows = (db.scalars(select(ModelTest).where(ModelTest.level_id.in_(ids), ModelTest.status != STATUS_ARCHIVED)
+                       .order_by(ModelTest.sort_order)) if ids else [])
     return {t.sort_order: t for t in rows if t.sort_order in ml.OPEN_TEST_NUMBERS}
 
 

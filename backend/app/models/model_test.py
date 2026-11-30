@@ -7,6 +7,8 @@ from app.models.base import BaseModel
 STATUS_DRAFT = "DRAFT"
 STATUS_PUBLISHED = "PUBLISHED"
 STATUS_ARCHIVED = "ARCHIVED"
+# title suffix of a Multilevel Modelltest that was replaced by a new version (scripts/multilevel_new_version): archived, kept for old results
+OLD_VERSION_SUFFIX = " (alte Version)"
 
 
 class ModelTest(BaseModel):

@@ -185,7 +185,7 @@ class TestSharedAudioAgainstDatabase(unittest.TestCase):
                 self.assertIsNone(overview[number]["shared"], number)  # every other Modelltest keeps one slot per Teil
                 self.assertFalse(any(s["shared"] for s in overview[number]["slots"]), number)
             self.assertEqual(ml.readiness(db, self.tid(1))["missing_audio"], ["Hören: gemeinsames Audio"])  # one thing missing, not six
-            self.assertEqual(len(ml.readiness(db, self.tid(2))["missing_audio"]), 4)
+            self.assertEqual(len(ml.readiness(db, self.tid(2))["missing_audio"]), 6)
             with self.assertRaises(HTTPException) as ctx:
                 ml_audio.shared_status(db, self.tid(2))
             self.assertEqual((ctx.exception.status_code, ctx.exception.detail), (404, "SHARED_AUDIO_NOT_AVAILABLE"))

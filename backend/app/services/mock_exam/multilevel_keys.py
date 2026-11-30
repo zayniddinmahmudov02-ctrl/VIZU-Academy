@@ -199,6 +199,18 @@ def _summary(errors: list[dict]) -> str:
     return "; ".join(e["message"] for e in errors[:4]) + (f"; … (+{len(errors) - 4})" if len(errors) > 4 else "")
 
 
+def write_keys(check: dict) -> int:
+    """Marks the options of a validated key set (no commit); returns how many questions got another correct option."""
+    changed = 0
+    for q, index, token in check["resolved"].values():
+        if _correct_index(q) != index:
+            changed += 1
+        for i, o in enumerate(q.options):
+            o.is_correct = i == index
+        q.answer_key = token
+    return changed
+
+
 def apply_keys(db: Session, actor: User | None, model_test_id: UUID, section: str, entries: dict[int, str], *, require_complete: bool = False,
                source: str = "admin") -> dict:
     """Sets the keys (all or nothing). 422 INVALID_KEYS lists what is wrong; on success the fresh table is returned."""
@@ -211,14 +223,8 @@ def apply_keys(db: Session, actor: User | None, model_test_id: UUID, section: st
     check = validate(rows, entries, require_complete)
     if check["errors"]:
         raise _err(422, "INVALID_KEYS: " + _summary(check["errors"]))
-    changed = 0
     try:
-        for number, (q, index, token) in check["resolved"].items():
-            if _correct_index(q) != index:
-                changed += 1
-            for i, o in enumerate(q.options):
-                o.is_correct = i == index
-            q.answer_key = token
+        changed = write_keys(check)
         db.commit()
     except Exception:
         db.rollback()

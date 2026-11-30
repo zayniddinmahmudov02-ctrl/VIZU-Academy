@@ -6,11 +6,9 @@ Provider `NATIONAL` (National-Multilevel Zertifikat) → yangi daraja **„Multi
 
 - 1–6: `D:\Multilevel_Pdf\Multilevel Mock Variant 1–6.pdf` dan so'zma-so'z (qisqartirilmagan). PDF larda javob kaliti,
   vaqt va baholash mezonlari **yo'q** → kalitlar bo'sh, vaqtlar (2026-11-16, egasi): Lesen 60, Hören 60, Schreiben 60, Sprechen 15 daq. = 195 daq.
-- 7–10: VIZU tomonidan yozilgan, namunalar bilan bir xil format: 7↔V1, 8↔V2, 9↔V3, 10↔V4 (Teil, savol va variant soni,
-  matnlar so'z soni ±1%, `tests/test_multilevel_modelltests.py` tekshiradi). Kalitlar bor, Hören yo'q („Noch nicht verfügbar").
-  Tavsif: „von VIZU erstellt (Übungstest, kein offizielles Prüfungsmaterial)".
-- Ma'lumot: `backend/app/data/multilevel/modelltest-NN.json` (+ `images/`, 7–10 manbasi `src/mtNN.ml`),
-  quruvchi `app/scripts/multilevel_build.py`.
+- 2–10 (2026-11-30 dan): egasining „Multilevel Mock Test 2026 - Modelltest 1-10.pdf“ faylidan; Hören har testda **35 savol** (6 Teil).
+  2–6 ning Lesen / Schreiben / Sprechen qismi avvalgisi bilan bir xil. Eski VIZU yozgan 7–10 endi ishlatilmaydi (pastda „Yangi versiyalar“).
+- Ma'lumot: `backend/app/data/multilevel/modelltest-NN.json` (+ `images/`).
 - Import: `python -m app.scripts.multilevel_import plan --pdf-dir DIR` → `apply --confirm <plan id> --pdf-dir DIR`.
   Idempotent: bor test o'zgartirilmaydi/o'chirilmaydi, yangilari DRAFT. PDF + tekshiruv ro'yxati
   `app/protected_storage/mock-exam-sources/<model_test_id>.pdf|.json` (faqat Super Admin).
@@ -19,20 +17,22 @@ Provider `NATIONAL` (National-Multilevel Zertifikat) → yangi daraja **„Multi
   yo'qligi faqat ogohlantirish, faqat bo'lim yo'q bo'lsa rad etadi (pastda „Modelltest 1–6 ochiq"). Talaba sahifasi
   `/vorbereitung/multilevel` faqat PUBLISHED testlarni ochadi.
 
-## Admin tekshiruv ro'yxati (qisqa)
+## Yangi versiyalar (2026-11-30, productionda)
 
-| Test | Tekshirish kerak |
-|---|---|
-| 1–6 | Barcha kalitlar (Lesen 35, Hören 35/30) PDF da yo'q — admin kiritadi; Hören audio yuklanadi |
-| 1 | Sprechen T3 (S. 24) Pro/Contra jadvali |
-| 2 | Hören T3 (S. 15) o'zbekcha ko'rsatma qatori olib tashlangan; Hören T4 (S. 17) jadval |
-| 3 | Sprechen T1.1 (S. 22) asl grammatik xatolar; Sprechen T3 (S. 23) jadval |
-| 4 | Sprechen T2 (S. 20) asl xatolar; Sprechen T3 (S. 20) Pro/Contra tartibi |
-| 5 | Hören S. 12–15 va Sprechen S. 18–19 rasmdan ko'chirilgan; Schreiben T1 (S. 16) tartib; Sprechen T1.2 rasm butun sahifa |
-| 6 | Butun PDF rasm (18 bet) — hammasi rasmdan ko'chirilgan; Lesen T3 (S. 5) ko'rsatma V5 dan; Sprechen T1.2 (S. 17) rasm |
-| 7–10 | Sprechen T1.2 uchun ikki rasm yuklash kerak |
+- Skript: `python -m app.scripts.multilevel_new_version plan --pdf-dir DIR` → `apply --confirm <plan id> --pdf-dir DIR --report <fayl>`.
+  2–10 uchun yangi „Modelltest N“ (DRAFT) yaratadi; eskisi „Modelltest N (alte Version)“ nomi bilan arxivlanadi. Hech narsa o'chirilmaydi:
+  eski urinishlar, javoblar, yozuvlar va natijalar o'z testida qoladi. Davom etayotgan urinishlar `CANCELLED` (natijasiz, tarixda yo'q).
+  Modelltest 1 o'zgarmadi (PDF dagi bilan bir xil).
+- 35 savolli Hören shkalasi: to'g'ri javoblar to'g'ridan-to'g'ri 0–35 → 0–75 jadvalidan; eski 30 savolli natijalar o'zgarmaydi.
+- Lesen kalitlari: 1–6 avvalgidek; **7–10 ni VIZU matnlardan aniqlagan** (PDF da javob yo'q) — Answer Key da tekshirib chiqing.
 
-To'liq ro'yxat har bir test sahifasida („Prüfliste").
+### Egasi nima qilishi kerak (har bir 2–10 test uchun)
+
+1. Admin → Multilevel Audio: 6 ta Hören Teil audiosini yuklash.
+2. Admin → Multilevel → Answer Key → Hören: 35 ta javobni kiritish (`1-a, 2-b, …`).
+3. 7–10: Lesen kalitlarini tekshirish.
+4. Modelltest sahifasida „Veröffentlichen“. 7–10 audio va kalitlarsiz nashr qilinmaydi; 2–6 ogohlantirish bilan nashr qilinishi mumkin —
+   shuning uchun avval 1–2 bandni bajaring.
 
 ## Imtihon rejimi (2026-11-06)
 
@@ -47,9 +47,9 @@ To'liq ro'yxat har bir test sahifasida („Prüfliste").
 - Umumiy daraja: sozlama „Gesamtniveau" — standart **„Nicht bestätigt" → Ungeklärt** (rasmiy qoida yo'q); Super Admin
   „Durchschnitt" yoki „Niedrigstes Teilniveau" ni tanlashi mumkin, saqlangan natijalar qayta hisoblanadi (audit log).
 - Natija va to'g'ri javoblar faqat 4 bo'lim yopilgandan keyin. Sprechen yozuvlari private (`protected_storage/mock-exam-speaking`).
-- Nashr qilish: barcha 4 bo'lim to'liq bo'lishi shart → 7–10 (Hören bo'sh) nashr qilinmaydi; 1–6 — kalit / audio yo'qligi ogohlantirish (2026-11-19).
+- Nashr qilish: barcha 4 bo'lim to'liq bo'lishi shart; 7–10 kalit va audiosiz nashr qilinmaydi, 1–6 — kalit / audio yo'qligi ogohlantirish (2026-11-19).
 
-## Hören kalitlari 1–6 va imtihon vaqtlari (2026-11-16)
+## Hören kalitlari va imtihon vaqtlari (2026-11-16; 2–6 uchun 2026-11-30 gacha amalda bo'lgan)
 
 - Egasi bergan Hören kalitlari: `backend/app/data/multilevel/hoeren-keys.json` (harflar aynan yozilganidek: R / F / A / B / C, katta-kichik harf tekshiruvda bir xil).
   Soni: 1-test 35, 2–6 testlar 30 ta (jami 185). Harf → variant: a/b/c = 1/2/3-variant, A–H moslashtirishda, R/F (yoki a/b) rost-yolg'on uchun.

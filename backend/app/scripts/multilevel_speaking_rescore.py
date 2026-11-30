@@ -76,7 +76,8 @@ def _sections(db: Session):
         return []
     return db.execute(select(MockAttemptSection, MockTestAttempt, ModelTest).join(MockTestAttempt, MockAttemptSection.attempt_id == MockTestAttempt.id)
                       .join(ModelTest, MockTestAttempt.model_test_id == ModelTest.id)
-                      .where(ModelTest.level_id.in_(ids), MockAttemptSection.section_type == "SPRECHEN", MockAttemptSection.status != SECTION_OPEN)
+                      .where(ModelTest.level_id.in_(ids), MockAttemptSection.section_type == "SPRECHEN", MockAttemptSection.status != SECTION_OPEN,
+                             MockTestAttempt.status != "CANCELLED")
                       .order_by(MockTestAttempt.started_at)).all()
 
 

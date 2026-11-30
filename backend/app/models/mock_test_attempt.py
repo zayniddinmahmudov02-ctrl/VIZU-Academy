@@ -9,6 +9,9 @@ from app.models.base import BaseModel
 STATUS_IN_PROGRESS = "IN_PROGRESS"
 STATUS_SUBMITTED = "SUBMITTED"
 STATUS_GRADED = "GRADED"
+# stopped without a result because its Modelltest was replaced by a new version (scripts/multilevel_new_version): never graded, never counted,
+# every saved answer / text / recording stays
+STATUS_CANCELLED = "CANCELLED"
 
 
 class MockTestAttempt(BaseModel):

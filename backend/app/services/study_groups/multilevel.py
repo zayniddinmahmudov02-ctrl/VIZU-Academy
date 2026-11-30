@@ -9,7 +9,7 @@ Admin → Multilevel). Source = mock_test_attempts + mock_attempt_sections (ever
 * student_detail (managers): every Modelltest of the level with all attempts of that student (sections: score, raw points, level, feedback).
 * mine (an active student member): the same list for the student's own attempts.
 Only attempts on Modelltests of the group's level count. An attempt still IN_PROGRESS is listed without any score (the student sees results
-only after all four sections are closed; teachers see the same)."""
+only after all four sections are closed; teachers see the same). A CANCELLED attempt (its Modelltest was replaced) is not listed."""
 
 from collections import defaultdict
 from uuid import UUID
@@ -21,7 +21,7 @@ from sqlalchemy.orm import Session
 from app.models.mock_attempt_section import SECTION_OPEN, MockAttemptSection
 from app.models.mock_exam_level import MockExamLevel
 from app.models.mock_speaking_submission import MockSpeakingSubmission
-from app.models.mock_test_attempt import STATUS_IN_PROGRESS, MockTestAttempt
+from app.models.mock_test_attempt import STATUS_CANCELLED, STATUS_IN_PROGRESS, MockTestAttempt
 from app.models.mock_writing_submission import MockWritingSubmission
 from app.models.model_test import STATUS_ARCHIVED, STATUS_PUBLISHED, ModelTest
 from app.models.speaking_task import SpeakingTask
@@ -47,7 +47,8 @@ def _tests(db: Session, level_id) -> list[ModelTest]:
 def _attempts(db: Session, test_ids: list, user_ids: list) -> list[MockTestAttempt]:
     if not test_ids or not user_ids:
         return []
-    return list(db.scalars(select(MockTestAttempt).where(MockTestAttempt.model_test_id.in_(test_ids), MockTestAttempt.user_id.in_(user_ids))
+    return list(db.scalars(select(MockTestAttempt).where(MockTestAttempt.model_test_id.in_(test_ids), MockTestAttempt.user_id.in_(user_ids),
+                                                         MockTestAttempt.status != STATUS_CANCELLED)
                            .order_by(MockTestAttempt.started_at.desc())))
 
 

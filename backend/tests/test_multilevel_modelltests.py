@@ -1,7 +1,6 @@
 """Multilevel Modelltests 1–10 (app/data/multilevel, app/services/mock_exam/multilevel_service.py): the data files
-(1–6 from the PDFs without keys, 7–10 by VIZU with one key per question, same structure and word counts as their
-reference variant, Hören empty), super-admin-only endpoints (401/403), and against PostgreSQL (VIZU_WB_TEST_DB_URL)
-the idempotent import, the publish guard and the key rules."""
+(all from the owner's PDFs without keys, 35 Lesen + 35 Hören questions each; 2–10 from the 2026 PDF), super-admin-only
+endpoints (401/403), and against PostgreSQL (VIZU_WB_TEST_DB_URL) the idempotent import, the publish guard and the key rules."""
 
 import os
 import re
@@ -12,12 +11,9 @@ from pathlib import Path
 from unittest.mock import patch
 
 DB_URL = os.environ.get("VIZU_WB_TEST_DB_URL")
-WORD = re.compile(r"[0-9A-Za-zÄÖÜäöüß]+(?:[’'\-][0-9A-Za-zÄÖÜäöüß]+)*")
-REFERENCE = {7: 1, 8: 2, 9: 3, 10: 4}
-
-
-def _wc(s):
-    return len(WORD.findall(s or ""))
+DATA = Path(__file__).resolve().parents[1] / "app" / "data" / "multilevel"
+PDF_2026 = "Multilevel Mock Test 2026 - Modelltest 1-10.pdf"
+HOEREN_PARTS = [5, 5, 6, 7, 6, 6]
 
 
 def _docs():
@@ -32,56 +28,44 @@ class TestMultilevelData(unittest.TestCase):
         self.assertEqual(sorted(docs), list(range(1, 11)))
         for n, d in docs.items():
             self.assertEqual(d["title"], f"Modelltest {n}")
-            self.assertEqual(d["origin"], "pdf" if n <= 6 else "vizu")
+            self.assertEqual(d["origin"], "pdf")
+            self.assertEqual(d["source_pdf"], "Multilevel Mock Variant 1.pdf" if n == 1 else PDF_2026)
 
     def test_pdf_tests_have_no_invented_keys(self):
-        for n in range(1, 7):
+        for n in range(1, 11):
             d = _docs()[n]
-            self.assertTrue(d["source_pdf"])
             for k in d["kompetenzen"]:
                 for t in k["teile"]:
                     for q in t["questions"]:
                         self.assertFalse(any(o.get("correct") for o in q["options"]), f"MT{n} {q['no']}")
 
-    def test_vizu_tests_marked_keys_and_no_hoeren(self):
-        for n in range(7, 11):
-            d = _docs()[n]
-            self.assertIn("kein offizielles Prüfungsmaterial", d["description"])
-            hoeren = [k for k in d["kompetenzen"] if k["type"] == "HOEREN"]
-            self.assertEqual(len(hoeren), 1)
-            self.assertEqual(hoeren[0]["teile"], [])
-            lesen = next(k for k in d["kompetenzen"] if k["type"] == "LESEN")
-            numbers = [q["no"] for t in lesen["teile"] for q in t["questions"]]
-            self.assertEqual(numbers, [f"A{i}" for i in range(1, 36)])
-            for t in lesen["teile"]:
-                for q in t["questions"]:
-                    self.assertEqual(sum(1 for o in q["options"] if o.get("correct")), 1, f"MT{n} {q['no']}")
-
-    def test_vizu_tests_mirror_reference_structure_and_word_counts(self):
-        docs = _docs()
-        for n, ref_n in REFERENCE.items():
-            new, ref = docs[n], docs[ref_n]
-            for kn, kr in zip(new["kompetenzen"], ref["kompetenzen"]):
-                self.assertEqual(kn["type"], kr["type"])
-                if kn["type"] == "HOEREN":
-                    continue
-                self.assertEqual([t["title"] for t in kn["teile"]], [t["title"] for t in kr["teile"]])
-                for tn, tr in zip(kn["teile"], kr["teile"]):
-                    with self.subTest(mt=n, teil=f"{kn['type']} {tn['title']}"):
-                        self.assertEqual(len(tn["questions"]), len(tr["questions"]))
-                        self.assertEqual([len(q["options"]) for q in tn["questions"]], [len(q["options"]) for q in tr["questions"]])
-                        a, b = _wc(tr["text"]), _wc(tn["text"])
-                        self.assertLessEqual(abs(a - b), max(2, round(a * 0.01)), f"words {a} → {b}")
-
-    def test_vizu_texts_are_new(self):
-        docs = _docs()
-        old = {re.sub(r"\s+", " ", t["text"]).strip() for n in range(1, 7) for k in docs[n]["kompetenzen"] for t in k["teile"]
-               if _wc(t["text"]) > 40}
-        for n in range(7, 11):
-            for k in docs[n]["kompetenzen"]:
+    def test_every_test_has_four_sections_35_lesen_and_35_hoeren(self):
+        for n, d in _docs().items():
+            komps = {k["type"]: k for k in d["kompetenzen"]}
+            self.assertEqual([k["type"] for k in d["kompetenzen"]], ["LESEN", "HOEREN", "SCHREIBEN", "SPRECHEN"], n)
+            for section in ("LESEN", "HOEREN"):
+                numbers = [q["no"] for t in komps[section]["teile"] for q in t["questions"]]
+                self.assertEqual(numbers, [f"A{i}" for i in range(1, 36)], (n, section))
+            self.assertEqual([len(t["questions"]) for t in komps["HOEREN"]["teile"]], HOEREN_PARTS, n)
+            # Teil 4 / 5 of the old variants 5 and 6 have 10 + 8 questions, all others 9 + 9
+            self.assertEqual([len(t["questions"]) for t in komps["LESEN"]["teile"]], [5, 5, 7, 10, 8] if n in (5, 6) else [5, 5, 7, 9, 9], n)
+            self.assertEqual([len(komps[s]["teile"]) for s in ("SCHREIBEN", "SPRECHEN")], [3, 4], n)
+            for k in d["kompetenzen"]:
                 for t in k["teile"]:
-                    if k["type"] == "LESEN":
-                        self.assertNotIn(re.sub(r"\s+", " ", t["text"]).strip(), old)
+                    blob = str(t)
+                    self.assertFalse(any(bad in blob for bad in ("\x00", "\u0308", "VIZU ACADEMY |")), (n, k["type"], t["title"]))
+                    if t.get("image"):
+                        self.assertTrue((DATA / "images" / t["image"]).is_file(), t["image"])
+
+    def test_lesen_texts_are_not_repeated_between_tests(self):
+        seen = {}
+        for n, d in _docs().items():
+            for k in d["kompetenzen"]:
+                for t in k["teile"]:
+                    text = re.sub(r"\s+", " ", t["text"]).strip()
+                    if k["type"] == "LESEN" and len(text.split()) > 40:
+                        self.assertNotIn(text, seen, (n, seen.get(text)))
+                        seen[text] = n
 
 
 class TestMultilevelEndpointsAuth(unittest.TestCase):
@@ -148,8 +132,8 @@ class TestMultilevelImport(unittest.TestCase):
             p.start()
         cls.pdf_dir = root / "pdfs"
         cls.pdf_dir.mkdir()
-        for n in range(1, 7):
-            (cls.pdf_dir / f"Multilevel Mock Variant {n}.pdf").write_bytes(b"%PDF-1.4\n% test " + str(n).encode())
+        for name in ("Multilevel Mock Variant 1.pdf", PDF_2026):
+            (cls.pdf_dir / name).write_bytes(b"%PDF-1.4\n% test " + name.encode())
 
     @classmethod
     def tearDownClass(cls):
@@ -190,7 +174,7 @@ class TestMultilevelImport(unittest.TestCase):
             with self.assertRaises(RuntimeError):
                 svc.apply(db, "wrong", self.pdf_dir)
             result = svc.apply(db, first["plan_id"], self.pdf_dir)
-            self.assertEqual(sum(1 for r in result["results"] if r["pdf_stored"]), 6)
+            self.assertEqual(sum(1 for r in result["results"] if r["pdf_stored"]), 10)
 
         with self.Session() as db:
             again = svc.plan(db, self.pdf_dir)
@@ -207,7 +191,7 @@ class TestMultilevelImport(unittest.TestCase):
             self.assertEqual(info["readiness"]["keys_set"], 0)
             self.assertTrue(svc.source_pdf_path(db, mt1.id).read_bytes().startswith(b"%PDF"))
             with self.assertRaises(HTTPException) as ctx:
-                svc.source_pdf_path(db, mt7.id)
+                svc.source_pdf_path(db, uuid.uuid4())
             self.assertEqual(ctx.exception.status_code, 404)
 
             # Modelltest 1–6 (2026-11-18): missing keys / audio are warnings only — the guard lets them through (no status change here)
@@ -215,11 +199,12 @@ class TestMultilevelImport(unittest.TestCase):
             self.assertEqual((r1["ready"], r1["warn_only"], r1["publishable"]), (False, True, True))
             self.assertTrue(any("ohne Lösung" in w for w in r1["warnings"]))
             svc.assert_publishable(db, mt1.id)  # does not raise
-            # 7–10 have keys but no Hören yet: not a complete exam → still refused
+            # 7–10 keep the full publish rule: no keys and no Hören audio yet → refused
             with self.assertRaises(HTTPException) as ctx:
                 hierarchy_service.update_model_test(db, mt7.id, ModelTestUpdate(status="PUBLISHED"))
-            self.assertIn("HOEREN", ctx.exception.detail)
-            self.assertEqual(svc.readiness(db, mt7.id)["missing_keys"], [])
+            self.assertIn("ohne Audio", ctx.exception.detail)
+            r7 = svc.readiness(db, mt7.id)
+            self.assertEqual((len(r7["missing_keys"]), len(r7["missing_audio"]), r7["missing_sections"]), (70, 6, []))
 
             q = db.scalar(select(MockQuestion).join(ReadingContent, MockQuestion.reading_content_id == ReadingContent.id)
                           .join(Teil, ReadingContent.teil_id == Teil.id).join(Kompetenz, Teil.kompetenz_id == Kompetenz.id)

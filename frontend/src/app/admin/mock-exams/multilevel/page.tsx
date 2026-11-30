@@ -39,7 +39,8 @@ export default function MultilevelAdminPage() {
   const { data: tests } = useCrudList("mock-exam-model-tests", mockExamModelTestsApi, level_ ? { level_id: level_.id } : undefined);
   const [selected, setSelected] = useState<string | null>(null);
 
-  const sorted = level_ ? [...(tests ?? [])].filter((t) => t.level_id === level_.id).sort((a, b) => a.sort_order - b.sort_order) : [];
+  // archived old versions of a Modelltest are not listed here (their attempts and results stay in "Versuche")
+  const sorted = level_ ? [...(tests ?? [])].filter((t) => t.level_id === level_.id && t.status !== "ARCHIVED").sort((a, b) => a.sort_order - b.sort_order) : [];
 
   return (
     <div className="space-y-6">
@@ -131,6 +132,7 @@ function AttemptsCard({ onSelect, selected }: { onSelect: (id: string) => void; 
             <option value="SUBMITTED">Bewertung ausstehend</option>
             <option value="GRADED">Bewertet</option>
             <option value="IN_PROGRESS">Läuft</option>
+            <option value="CANCELLED">Abgebrochen</option>
           </AdminSelect>
         </div>
       </div>
@@ -152,7 +154,7 @@ function AttemptsCard({ onSelect, selected }: { onSelect: (id: string) => void; 
                   {(Object.keys(SECTION_DE) as ExamSection[]).map((k) => <td key={k}>{r.sections[k]?.no_key ? "ohne Lösung" : r.sections[k]?.score ?? "—"}</td>)}
                   <td className="font-semibold" data-testid="admin-final-score">{r.final_score ?? "—"}</td>
                   <td>{r.total_score ?? "—"} / {r.max_score ?? 300}</td>
-                  <td>{r.status === "IN_PROGRESS" ? "läuft" : level(r.result_level)}{r.certificate?.available ? " · Zertifikat" : ""}</td>
+                  <td>{r.status === "IN_PROGRESS" ? "läuft" : r.status === "CANCELLED" ? "abgebrochen" : level(r.result_level)}{r.certificate?.available ? " · Zertifikat" : ""}</td>
                 </tr>
               ))}
             </tbody>

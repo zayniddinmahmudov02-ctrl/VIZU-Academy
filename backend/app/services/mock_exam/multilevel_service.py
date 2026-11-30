@@ -1,7 +1,9 @@
 """Multilevel Modelltests (provider NATIONAL, level "Multilevel B1–C1"): import, readiness, answer keys, source PDF.
 
-Data: app/data/multilevel/modelltest-NN.json, built by app/scripts/multilevel_build.py. 1–6 are copied verbatim from
-the owner's PDFs (no answer keys: the PDFs have none), 7–10 are written by VIZU (keys included, Hören empty).
+Data: app/data/multilevel/modelltest-NN.json. All ten are copied verbatim from the owner's PDFs, which have no answer keys: 1 from
+"Multilevel Mock Variant 1.pdf", 2–10 (since 2026-11-30, 35 Hören questions) from "Multilevel Mock Test 2026 - Modelltest 1-10.pdf"
+(Lesen / Schreiben / Sprechen of 2–6 are the same as in the earlier variant PDFs). A changed Modelltest reaches an existing database as a
+NEW version (scripts/multilevel_new_version): the old one is archived and keeps its attempts and results.
 
 Rules:
 - import is idempotent and additive: a level or Modelltest that already exists (same provider / title) is never
@@ -9,8 +11,7 @@ Rules:
   existing test is (re)attached.
 - source PDFs and the check-list live in private storage (ProtectedMockExamSourceStorage), only for super admins.
 - a Modelltest can only be PUBLISHED when every option-based question has a key and every Hören Teil has audio
-  (`readiness`, enforced in hierarchy_service.update_model_test). A Kompetenz without Teile (Hören of 7–10) is shown
-  as "Noch nicht verfügbar".
+  (`readiness`, enforced in hierarchy_service.update_model_test). A Kompetenz without Teile is shown as "Noch nicht verfügbar".
 """
 
 import hashlib
@@ -42,7 +43,7 @@ DATA_DIR = Path(__file__).resolve().parents[2] / "data" / "multilevel"
 PROVIDER_CODE = "NATIONAL"
 LEVEL_CODE = "B1–C1"
 LEVEL_TITLE = "Multilevel B1–C1"
-LEVEL_DESCRIPTION = "Multilevel Modelltests 1–10: 1–6 aus den PDF-Vorlagen, 7–10 von VIZU erstellt (Übungstests)."
+LEVEL_DESCRIPTION = "Multilevel Modelltests 1–10 aus den PDF-Vorlagen (Der Deutschlehrer: Zayniddinkhuja Makhmudov)."
 IMAGE_DIR = "images/mock-exams/multilevel"
 NOT_AVAILABLE = "Noch nicht verfügbar"
 QUESTION_TYPES = {"ORDERING": "ORDERING", "MATCHING": "MATCHING", "TRUE_FALSE": "TRUE_FALSE", "TF": "TRUE_FALSE"}
@@ -203,34 +204,38 @@ def _create_test(db: Session, level: MockExamLevel, doc: dict, data_dir: Path) -
     db.add(test)
     db.flush()
     for ks, k in enumerate(doc["kompetenzen"], start=1):
-        empty = not k["teile"]
-        komp = Kompetenz(model_test_id=test.id, type=k["type"], title=k["title"], description=NOT_AVAILABLE if empty else None,
-                         total_points=k["total_points"], duration_minutes=0 if empty else k["duration_minutes"], sort_order=ks)
-        db.add(komp)
-        db.flush()
-        for ts, t in enumerate(k["teile"], start=1):
-            description = "Gleiche Situation wie in Teil 1.1." if t.get("same_situation") else None
-            if k["type"] == "HOEREN" and t.get("text"):
-                description = t["text"]
-            teil = Teil(kompetenz_id=komp.id, title=t["title"], instructions=t.get("instructions") or None, description=description,
-                        points=len(t["questions"]), sort_order=ts)
-            db.add(teil)
-            db.flush()
-            if k["type"] == "LESEN":
-                rc = ReadingContent(teil_id=teil.id, content_type=CONTENT_TEXT, text=t.get("text") or "")
-                db.add(rc)
-                db.flush()
-                _add_questions(db, t, reading_id=rc.id)
-            elif k["type"] == "HOEREN":
-                lc = ListeningContent(teil_id=teil.id, audio_url="", transcript=None)
-                db.add(lc)
-                db.flush()
-                _add_questions(db, t, listening_id=lc.id)
-            elif k["type"] == "SCHREIBEN":
-                db.add(WritingTask(teil_id=teil.id, task_text=t.get("text") or "", word_limit=t.get("words"), points=0))
-            elif k["type"] == "SPRECHEN":
-                db.add(SpeakingTask(teil_id=teil.id, task_text=t.get("text") or "", image_url=_copy_image(t.get("image"), data_dir)))
+        _add_kompetenz(db, test, ks, k, data_dir)
     return test
+
+
+def _add_kompetenz(db: Session, test: ModelTest, ks: int, k: dict, data_dir: Path) -> None:
+    empty = not k["teile"]
+    komp = Kompetenz(model_test_id=test.id, type=k["type"], title=k["title"], description=NOT_AVAILABLE if empty else None,
+                     total_points=k["total_points"], duration_minutes=0 if empty else k["duration_minutes"], sort_order=ks)
+    db.add(komp)
+    db.flush()
+    for ts, t in enumerate(k["teile"], start=1):
+        description = "Gleiche Situation wie in Teil 1.1." if t.get("same_situation") else None
+        if k["type"] == "HOEREN" and t.get("text"):
+            description = t["text"]
+        teil = Teil(kompetenz_id=komp.id, title=t["title"], instructions=t.get("instructions") or None, description=description,
+                    points=len(t["questions"]), sort_order=ts)
+        db.add(teil)
+        db.flush()
+        if k["type"] == "LESEN":
+            rc = ReadingContent(teil_id=teil.id, content_type=CONTENT_TEXT, text=t.get("text") or "")
+            db.add(rc)
+            db.flush()
+            _add_questions(db, t, reading_id=rc.id)
+        elif k["type"] == "HOEREN":
+            lc = ListeningContent(teil_id=teil.id, audio_url="", transcript=None)
+            db.add(lc)
+            db.flush()
+            _add_questions(db, t, listening_id=lc.id)
+        elif k["type"] == "SCHREIBEN":
+            db.add(WritingTask(teil_id=teil.id, task_text=t.get("text") or "", word_limit=t.get("words"), points=0))
+        elif k["type"] == "SPRECHEN":
+            db.add(SpeakingTask(teil_id=teil.id, task_text=t.get("text") or "", image_url=_copy_image(t.get("image"), data_dir)))
 
 
 def apply(db: Session, confirm: str, pdf_dir: Path | None = None, data_dir: Path = DATA_DIR) -> dict:
@@ -310,7 +315,7 @@ def readiness(db: Session, model_test_id: UUID) -> dict:
             select(ListeningContent, Teil, Kompetenz).join(Teil, ListeningContent.teil_id == Teil.id)
             .join(Kompetenz, Teil.kompetenz_id == Kompetenz.id).where(Kompetenz.model_test_id == model_test_id)
             .order_by(Kompetenz.sort_order, Teil.sort_order)).all() if not (lc.audio_url or "").strip()]
-    # a Multilevel test is a full exam: all four sections with content (7–10: Hören still empty → not publishable)
+    # a Multilevel test is a full exam: all four sections with content
     multilevel = test is not None and is_multilevel_test(db, test)
     missing_sections = exam_gaps(db, model_test_id) if multilevel else []
     ready = not missing_keys and not missing_audio and not missing_sections

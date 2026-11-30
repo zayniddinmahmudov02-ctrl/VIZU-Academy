@@ -1,10 +1,10 @@
-"""Multilevel Modelltest 1–6: the owner's Hören answer keys, the key tool (table / import / edit / validation) and the exam times.
+"""Multilevel Modelltests: the owner's Hören answer key of Modelltest 1, the key tool (table / import / edit / validation) and the exam times.
 
-Pure (no database): the text parser, the letter → option rules, and the six key lists of the owner checked against the real Modelltest data files
-(35 answers for Modelltest 1, 30 for 2–6; every letter valid for its question type).
-Against PostgreSQL (VIZU_WB_TEST_DB_URL): the real ten Modelltests are built, the script plan / apply sets exactly the six Hören key sets (tokens keep their
-case, other tests and Lesen untouched, idempotent, conflict refused), the editing / import rules, per-test server scoring (35 and 30 questions), the exam
-times 60 / 60 / 60 / 15 = 195, a timer that survives a refresh, the automatic close at the deadline, and 401 / 403 on the new routes."""
+Pure (no database): the text parser, the letter → option rules, and the owner's key list checked against the real Modelltest data file (35 answers,
+every letter valid for its question type; since 2026-11-30 every Modelltest has 35 Hören questions, the owner enters the keys of 2–10 in the admin).
+Against PostgreSQL (VIZU_WB_TEST_DB_URL): the real ten Modelltests are built, the script plan / apply sets exactly that key set (tokens keep their
+case, other tests and Lesen untouched, idempotent, conflict refused), the editing / import rules, server scoring with 35 and with 30 keyed questions,
+the exam times 60 / 60 / 60 / 15 = 195, a timer that survives a refresh, the automatic close at the deadline, and 401 / 403 on the routes."""
 
 import json
 import os
@@ -20,7 +20,7 @@ from fastapi import HTTPException
 
 DB_URL = os.environ.get("VIZU_WB_TEST_DB_URL")
 DATA = Path(__file__).resolve().parents[1] / "app" / "data" / "multilevel"
-EXPECTED_COUNTS = {1: 35, 2: 30, 3: 30, 4: 30, 5: 30, 6: 30}
+EXPECTED_COUNTS = {1: 35}
 
 
 def _fake(question_type: str, options: list[str], correct: int | None = None, token: str | None = None):
@@ -70,7 +70,7 @@ class TestParserAndRules(unittest.TestCase):
 
 
 class TestOwnerKeyLists(unittest.TestCase):
-    """The six lists against the real data files — no database."""
+    """The key list against the real data files — no database."""
 
     def rows(self, number: int):
         doc = json.loads((DATA / f"modelltest-{number:02d}.json").read_text(encoding="utf-8"))
@@ -81,7 +81,8 @@ class TestOwnerKeyLists(unittest.TestCase):
         from app.services.mock_exam import multilevel_keys as k
 
         data = json.loads((DATA / "hoeren-keys.json").read_text(encoding="utf-8"))
-        self.assertEqual(sorted(int(n) for n in data["tests"]), [1, 2, 3, 4, 5, 6])
+        self.assertEqual(sorted(int(n) for n in data["tests"]), [1])
+        self.assertEqual({len(self.rows(n)) for n in range(1, 11)}, {35})
         for number, lines in data["tests"].items():
             entries, parse_errors = k.parse_text("\n".join(lines))
             rows = self.rows(int(number))
@@ -90,8 +91,7 @@ class TestOwnerKeyLists(unittest.TestCase):
         # spot checks of the owner's exact tokens
         t = {n: k.parse_text("\n".join(lines))[0] for n, lines in data["tests"].items()}
         self.assertEqual((t["1"][16], t["1"][15], t["1"][35]), ("h", "f", "b"))
-        self.assertEqual((t["2"][1], t["3"][1], t["3"][3], t["6"][1], t["6"][2]), ("r", "F", "R", "R", "B"))
-        self.assertEqual(sum(len(v) for v in t.values()), 185)
+        self.assertEqual(sum(len(v) for v in t.values()), 35)
 
     def test_every_other_count_is_refused(self):
         from app.services.mock_exam import multilevel_keys as k
@@ -227,14 +227,14 @@ class TestKeysAgainstDatabase(unittest.TestCase):
         return {i["number"]: i for i in k.key_table(db, self.tid(number), section)["items"]}
 
     # ---------------- tests (order matters: later ones build on the applied keys) ----------------
-    def test_1_before_the_script_nothing_is_set_and_the_counts_are_35_and_30(self):
+    def test_1_before_the_script_nothing_is_set_and_every_test_has_35_questions(self):
         from app.scripts import multilevel_hoeren_keys as script
         from app.services.mock_exam import multilevel_keys as k
 
         with self.Session() as db:
-            for number, expected in EXPECTED_COUNTS.items():
+            for number in range(1, 11):
                 table = k.key_table(db, self.tid(number), "HOEREN")
-                self.assertEqual((table["question_count"], table["keys_set"], table["complete"]), (expected, 0, False), number)
+                self.assertEqual((table["question_count"], table["keys_set"], table["complete"]), (35, 0, False), number)
             plan = script.build_plan(db)
             self.assertEqual([(i["number"], i["action"], i["expected"], i["given"]) for i in plan["items"]], [(n, "set", c, c) for n, c in EXPECTED_COUNTS.items()])
 
@@ -259,7 +259,7 @@ class TestKeysAgainstDatabase(unittest.TestCase):
             hoeren_ids = {n: [q.id for q, _ in k._questions(db, self.tid(n), "HOEREN")] for n in EXPECTED_COUNTS}
             plan, done = self.run_script(db)
             self.assertEqual({d["number"]: d["action"] for d in done["keys"]}, {n: "set" for n in EXPECTED_COUNTS})
-            self.assertEqual(sum(d["answers"] for d in done["keys"]), 185)
+            self.assertEqual(sum(d["answers"] for d in done["keys"]), 35)
             self.assertEqual(done["minutes_changed"], 8)  # six Hören + one Lesen + one Sprechen
             data = json.loads((DATA / "hoeren-keys.json").read_text(encoding="utf-8"))
             for number, lines in data["tests"].items():
@@ -273,17 +273,18 @@ class TestKeysAgainstDatabase(unittest.TestCase):
             t1 = {i["number"]: i for i in self.answers(db, 1).values()}
             self.assertEqual((t1[16]["answer"], t1[16]["option_text"]), ("h", "H"))  # matching A–H: the 8th option
             self.assertEqual((t1[6]["answer"], t1[6]["option_text"]), ("a", "Richtig"))  # a = the first true / false option
+            k.apply_keys(db, None, self.tid(3), "HOEREN", {6: "F", 8: "R", 9: "r"}, source="test")  # Nr. 6-10: true / false
             t3 = self.answers(db, 3)
-            self.assertEqual((t3[1]["answer"], t3[1]["option_text"], t3[3]["answer"], t3[3]["option_text"]), ("F", "Falsch", "R", "Richtig"))
-            self.assertEqual(self.answers(db, 2)[1]["option_text"], "Richtig")  # lower-case r is the same answer as R
+            self.assertEqual((t3[6]["answer"], t3[6]["option_text"], t3[8]["answer"], t3[8]["option_text"]), ("F", "Falsch", "R", "Richtig"))
+            self.assertEqual(t3[9]["option_text"], "Richtig")  # lower-case r is the same answer as R
             # exactly one correct option per question, Lesen untouched, other options of the database untouched
             for number in EXPECTED_COUNTS:
                 for q, _ in k._questions(db, self.tid(number), "HOEREN"):
                     self.assertEqual(sum(1 for o in q.options if o.is_correct), 1)
             self.assertEqual({n: (i["answer"], i["source"]) for n, i in self.answers(db, 1, "LESEN").items()}, lesen_before)
             self.assertEqual(self.answers(db, 2, "LESEN")[first["number"]]["answer"], None)  # another test's Lesen: still no key
-            # isolation: a different key in test 4 does not appear in test 3
-            self.assertNotEqual(self.answers(db, 3)[2]["answer"], self.answers(db, 4)[2]["answer"])
+            # isolation: the keys set by hand in test 3 do not appear in test 4
+            self.assertIsNone(self.answers(db, 4)[6]["answer"])
 
     def test_3_exam_times_60_60_60_15_for_every_modelltest(self):
         from sqlalchemy import select
@@ -295,11 +296,7 @@ class TestKeysAgainstDatabase(unittest.TestCase):
             for number, test_id in self.test_ids.items():
                 komps = {kz.type: kz for kz in db.scalars(select(Kompetenz).where(Kompetenz.model_test_id == test_id))}
                 self.assertEqual({t: komps[t].duration_minutes for t in ("LESEN", "SCHREIBEN", "SPRECHEN")}, {"LESEN": 60, "SCHREIBEN": 60, "SPRECHEN": 15}, number)
-                if number <= 6:
-                    self.assertEqual(komps["HOEREN"].duration_minutes, 60, number)
-                else:
-                    self.assertEqual(komps["HOEREN"].duration_minutes, 0)  # Hören of 7–10 is "Noch nicht verfügbar": no length until it exists
-                    self.assertEqual(exam._duration(komps["HOEREN"]), 60)  # and its fallback is 60 too
+                self.assertEqual((komps["HOEREN"].duration_minutes, exam._duration(komps["HOEREN"])), (60, 60), number)
             self.assertEqual((exam.DEFAULT_MINUTES, exam.TOTAL_MINUTES), ({"LESEN": 60, "HOEREN": 60, "SCHREIBEN": 60, "SPRECHEN": 15}, 195))
 
     def test_4_the_script_is_idempotent_and_refuses_a_conflicting_key(self):
@@ -313,15 +310,15 @@ class TestKeysAgainstDatabase(unittest.TestCase):
             self.assertEqual(script.apply_plan(db, plan["plan_id"])["minutes_changed"], 0)
             with self.assertRaises(RuntimeError):
                 script.apply_plan(db, "wrongplanid0")
-            # somebody changes one Hören key of test 3 by hand: the script reports a conflict and keeps the hand-made change unless told otherwise
-            k.apply_keys(db, None, self.tid(3), "HOEREN", {2: "b"}, source="test")
+            # somebody changes one Hören key of test 1 by hand: the script reports a conflict and keeps the hand-made change unless told otherwise
+            k.apply_keys(db, None, self.tid(1), "HOEREN", {2: "a"}, source="test")
             plan = script.build_plan(db)
-            self.assertEqual({i["number"]: i["action"] for i in plan["items"]}[3], "conflict")
+            self.assertEqual({i["number"]: i["action"] for i in plan["items"]}[1], "conflict")
             with self.assertRaises(RuntimeError):
                 script.apply_plan(db, plan["plan_id"])
-            self.assertEqual(self.answers(db, 3)[2]["answer"], "b")
+            self.assertEqual(self.answers(db, 1)[2]["answer"], "a")
             script.apply_plan(db, plan["plan_id"], overwrite=True)
-            self.assertEqual(self.answers(db, 3)[2]["answer"], "a")  # the owner's token again
+            self.assertEqual(self.answers(db, 1)[2]["answer"], "b")  # the owner's token again
 
     def test_5_editing_import_and_validation(self):
         from sqlalchemy import select
@@ -329,34 +326,35 @@ class TestKeysAgainstDatabase(unittest.TestCase):
         from app.models.audit_log import AuditLog
         from app.services.mock_exam import multilevel_keys as k
 
+        data = json.loads((DATA / "hoeren-keys.json").read_text(encoding="utf-8"))
+        full = "\n".join(data["tests"]["1"])  # the same question types in every Modelltest: usable as a list for test 2
         with self.Session() as db:
             _, editor = self.users(db)
+            k.import_text(db, editor, self.tid(2), "HOEREN", full, dry_run=False)
             before = self.answers(db, 2)
             # one edit changes one question (R / F tokens keep their case)
-            table = k.apply_keys(db, editor, self.tid(2), "HOEREN", {3: "R"}, source="admin")
-            self.assertEqual((table["items"][2]["answer"], table["items"][2]["option_text"]), ("R", "Richtig"))
-            self.assertEqual({n: i["answer"] for n, i in self.answers(db, 2).items() if n != 3}, {n: i["answer"] for n, i in before.items() if n != 3})
+            table = k.apply_keys(db, editor, self.tid(2), "HOEREN", {8: "F"}, source="admin")
+            self.assertEqual((table["items"][7]["answer"], table["items"][7]["option_text"]), ("F", "Falsch"))
+            self.assertEqual({n: i["answer"] for n, i in self.answers(db, 2).items() if n != 8}, {n: i["answer"] for n, i in before.items() if n != 8})
             # invalid input changes nothing at all
-            for entries, complete in (({1: "z"}, False), ({31: "a"}, False), ({2: "r"}, False), ({n: "a" for n in range(1, 30)}, True)):
+            for entries, complete in (({1: "z"}, False), ({36: "a"}, False), ({2: "r"}, False), ({n: "a" for n in range(1, 35)}, True)):
                 with self.assertRaises(HTTPException) as ctx:
                     k.apply_keys(db, editor, self.tid(2), "HOEREN", entries, require_complete=complete)
                 self.assertEqual(ctx.exception.status_code, 422)
                 self.assertTrue(str(ctx.exception.detail).startswith("INVALID_KEYS"))
-            self.assertEqual(self.answers(db, 2)[3]["answer"], "R")
+            self.assertEqual(self.answers(db, 2)[8]["answer"], "F")
             self.assertEqual(self.answers(db, 2)[1]["answer"], before[1]["answer"])
             # import: a dry run reports, a list with a wrong count is not saved, the full list is
-            data = json.loads((DATA / "hoeren-keys.json").read_text(encoding="utf-8"))
-            full = "\n".join(data["tests"]["2"])
-            short = k.import_text(db, editor, self.tid(2), "HOEREN", full.replace("30-a", ""), dry_run=False)
-            self.assertEqual((short["ok"], short["applied"], short["given"], short["expected"]), (False, False, 29, 30))
+            short = k.import_text(db, editor, self.tid(2), "HOEREN", full.replace("35-b", ""), dry_run=False)
+            self.assertEqual((short["ok"], short["applied"], short["given"], short["expected"]), (False, False, 34, 35))
             self.assertIn("COUNT_MISMATCH", [e["code"] for e in short["errors"]])
-            self.assertEqual(self.answers(db, 2)[3]["answer"], "R")
+            self.assertEqual(self.answers(db, 2)[8]["answer"], "F")
             dry = k.import_text(db, editor, self.tid(2), "HOEREN", full, dry_run=True)
-            self.assertEqual((dry["ok"], dry["applied"], len(dry["preview"])), (True, False, 30))
-            self.assertEqual(self.answers(db, 2)[3]["answer"], "R")  # the dry run saved nothing
+            self.assertEqual((dry["ok"], dry["applied"], len(dry["preview"])), (True, False, 35))
+            self.assertEqual(self.answers(db, 2)[8]["answer"], "F")  # the dry run saved nothing
             applied = k.import_text(db, editor, self.tid(2), "HOEREN", full, dry_run=False)
             self.assertEqual((applied["ok"], applied["applied"]), (True, True))
-            self.assertEqual(self.answers(db, 2)[3]["answer"], "f")  # the owner's list again
+            self.assertEqual(self.answers(db, 2)[8]["answer"], "a")  # the full list again
             # Lesen: the same tool, its own questions; Schreiben / Sprechen are not key sections; a non-Multilevel id is not found
             self.assertEqual(k.key_table(db, self.tid(1), "LESEN")["question_count"], 35)
             with self.assertRaises(HTTPException) as ctx:
@@ -376,10 +374,10 @@ class TestKeysAgainstDatabase(unittest.TestCase):
             r = k.key_table(db, self.tid(1), "HOEREN")["readiness"]
             self.assertFalse(r["ready"])  # Lesen keys and Hören audio of this test are not there
             self.assertEqual(r["missing_audio"], ["Hören: gemeinsames Audio"])  # Modelltest 1: ONE audio for its six Hören Teile
-            self.assertEqual(len(k.key_table(db, self.tid(2), "HOEREN")["readiness"]["missing_audio"]), 4)
+            self.assertEqual(len(k.key_table(db, self.tid(2), "HOEREN")["readiness"]["missing_audio"]), 6)
             self.assertTrue(r["missing_keys"])  # the Lesen questions
 
-    def test_7_scoring_per_test_35_and_30_questions(self):
+    def test_7_scoring_with_35_and_with_30_keyed_questions(self):
         from sqlalchemy import func, select
 
         from app.models.mock_attempt_section import MockAttemptSection
@@ -393,6 +391,9 @@ class TestKeysAgainstDatabase(unittest.TestCase):
             for number in (1, 2):
                 test = db.get(ModelTest, self.tid(number))
                 test.status = "PUBLISHED"
+            for q, _ in k._questions(db, self.tid(2), "HOEREN")[30:]:  # test 2: five questions without a key — left out of the score
+                for o in q.options:
+                    o.is_correct = False
             db.commit()
             listed = exam.list_exams(db, student)
             # all 10 Modelltests are shown (2026-11-16); only the published ones can be started, the others are "Tayyorlanmoqda"
@@ -400,13 +401,13 @@ class TestKeysAgainstDatabase(unittest.TestCase):
             self.assertEqual([e["number"] for e in listed if e["available"]], [1, 2])
             self.assertTrue(all(e["state"] == "PREPARING" for e in listed if not e["available"]))
             results = {}
-            for number, expected_total, wrong in ((1, 35, 1), (2, 30, 1)):
+            for number, keyed, wrong in ((1, 35, 1), (2, 30, 1)):
                 attempt = exam.start_attempt(db, student, self.tid(number))
                 exam.start_section(db, student, attempt.id, "HOEREN")
                 rows = k._questions(db, self.tid(number), "HOEREN")
-                self.assertEqual(len(rows), expected_total)
+                self.assertEqual(len(rows), 35)
                 for index, (q, _) in enumerate(rows):
-                    good = next(o for o in q.options if o.is_correct)
+                    good = next((o for o in q.options if o.is_correct), q.options[0])
                     chosen = good if index >= wrong else next(o for o in q.options if not o.is_correct)  # the first `wrong` questions are answered wrongly
                     exam.save_answer(db, student, attempt.id, "HOEREN", q.id, [chosen.id])
                 exam.submit_section(db, student, attempt.id, "HOEREN")
@@ -414,7 +415,7 @@ class TestKeysAgainstDatabase(unittest.TestCase):
                 results[number] = (s.raw_points, s.raw_max, s.score, s.status)
                 # every answer is stored with its own correctness
                 stored = db.execute(select(MockQuestionAnswer.is_correct, func.count()).where(MockQuestionAnswer.attempt_id == attempt.id).group_by(MockQuestionAnswer.is_correct)).all()
-                self.assertEqual(dict(stored), {True: expected_total - wrong, False: wrong})
+                self.assertEqual(dict(stored), {mark: n for mark, n in ((True, keyed - wrong), (False, wrong), (None, 35 - keyed)) if n})  # None: no key
             # the owner's Lesen table (2026-11-28): 34 / 35 → 74; 29 / 30 → 33.8 → 34 on the 35 scale → 74 — the same level for 30 and 35 questions
             self.assertEqual(results[1], (34, 35, 74, "SUBMITTED"))
             self.assertEqual(results[2], (29, 30, 74, "SUBMITTED"))

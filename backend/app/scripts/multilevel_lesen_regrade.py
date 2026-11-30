@@ -25,8 +25,8 @@ from app.db.session import SessionLocal
 from app.models.kompetenz import Kompetenz
 from app.models.mock_attempt_section import MockAttemptSection
 from app.models.mock_question_answer import MockQuestionAnswer
-from app.models.mock_test_attempt import MockTestAttempt
-from app.models.model_test import ModelTest
+from app.models.mock_test_attempt import STATUS_CANCELLED, MockTestAttempt
+from app.models.model_test import STATUS_ARCHIVED, ModelTest
 from app.services.mock_exam import multilevel_exam_service as exam
 from app.services.mock_exam import multilevel_keys as keys
 
@@ -36,7 +36,8 @@ OPEN = "OPEN"
 
 def _tests(db: Session) -> dict[int, ModelTest]:
     ids = exam._multilevel_level_ids(db)
-    rows = db.scalars(select(ModelTest).where(ModelTest.level_id.in_(ids), ModelTest.sort_order.in_(list(NUMBERS)))) if ids else []
+    rows = db.scalars(select(ModelTest).where(ModelTest.level_id.in_(ids), ModelTest.sort_order.in_(list(NUMBERS)),
+                                              ModelTest.status != STATUS_ARCHIVED)) if ids else []
     return {t.sort_order: t for t in rows}
 
 
@@ -47,7 +48,8 @@ def _candidates(db: Session, lock: bool = False) -> list[tuple[int, MockTestAtte
             continue  # no Lesen keys in this test: nothing to score with
         lesen = db.scalar(select(Kompetenz.id).where(Kompetenz.model_test_id == test.id, Kompetenz.type == "LESEN"))
         q = (select(MockAttemptSection, MockTestAttempt).join(MockTestAttempt, MockAttemptSection.attempt_id == MockTestAttempt.id)
-             .where(MockAttemptSection.kompetenz_id == lesen, MockAttemptSection.status != OPEN, MockAttemptSection.score.is_(None))
+             .where(MockAttemptSection.kompetenz_id == lesen, MockAttemptSection.status != OPEN, MockAttemptSection.score.is_(None),
+                    MockTestAttempt.status != STATUS_CANCELLED)
              .order_by(MockTestAttempt.started_at, MockTestAttempt.id))
         if lock:
             q = q.with_for_update(of=MockTestAttempt)

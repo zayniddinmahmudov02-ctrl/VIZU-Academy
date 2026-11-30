@@ -1,5 +1,5 @@
 {
- "source": "Owner's PDF 'Antworten.pdf' (sha256 ad96cbbafcec6af3175901671d809ad772fa9d1dd5c1ebed6630790ce8287840), tables 'Variant N Lesen Antworten' on pages 1-5 and the LESEN half of the infographic on page 6 (Variant 6), read 2026-11-23 and checked letter by letter; the page-6 image was zoomed cell by cell (no unclear cell). Variant N = Modelltest N (the same PDF's Hören tables equal hoeren-keys.json).",
+ "source": "Owner's PDF 'Antworten.pdf' (sha256 ad96cbbafcec6af3175901671d809ad772fa9d1dd5c1ebed6630790ce8287840), tables 'Variant N Lesen Antworten' on pages 1-5 and the LESEN half of the infographic on page 6 (Variant 6), read 2026-11-23 and checked letter by letter; the page-6 image was zoomed cell by cell (no unclear cell). Variant N = Modelltest N (the same PDF's Hören tables equal hoeren-keys.json). Variant 7-10 (2026-11-30): the PDF 'Multilevel Mock Test 2026 - Modelltest 1-10.pdf' has no answers; the keys were determined from the texts at the owner's request ('Matnga qarab belgilang') and should be checked by the owner.",
  "differences_from_owner_message": "The owner's typed lists of 2026-11-23 differ from the PDF in Variant 1 (Nr. 28-33: typed c b c b a c, PDF b c b c b a) and Variant 6 (Nr. 16-17 and Teil 4-5). The PDF values are used.",
  "section": "LESEN",
  "letters": "Teil 1 (1-5, order A-E): a-e; Teil 2 (6-10): a-c; Teil 3 (11-17, headings A-J): a-j; Teil 4 (true / false): a = Richtig, b = Falsch, c = Der Text sagt nichts dazu; Teil 5: a-c",
@@ -45,6 +45,34 @@
    "11-f, 12-a, 13-c, 14-e, 15-d, 16-i, 17-j",
    "18-b, 19-a, 20-a, 21-b, 22-a, 23-b, 24-a, 25-b, 26-b, 27-a",
    "28-b, 29-b, 30-b, 31-c, 32-b, 33-b, 34-c, 35-b"
+  ],
+  "7": [
+   "1-b, 2-d, 3-e, 4-a, 5-c",
+   "6-a, 7-b, 8-c, 9-a, 10-b",
+   "11-b, 12-e, 13-d, 14-j, 15-f, 16-c, 17-g",
+   "18-b, 19-a, 20-b, 21-a, 22-c, 23-a, 24-b, 25-c, 26-b",
+   "27-a, 28-b, 29-c, 30-b, 31-a, 32-c, 33-b, 34-a, 35-c"
+  ],
+  "8": [
+   "1-c, 2-e, 3-a, 4-d, 5-b",
+   "6-a, 7-b, 8-c, 9-a, 10-b",
+   "11-a, 12-d, 13-h, 14-f, 15-i, 16-j, 17-e",
+   "18-a, 19-b, 20-b, 21-a, 22-c, 23-a, 24-c, 25-b, 26-a",
+   "27-b, 28-c, 29-a, 30-c, 31-b, 32-a, 33-c, 34-b, 35-a"
+  ],
+  "9": [
+   "1-c, 2-a, 3-e, 4-b, 5-d",
+   "6-b, 7-a, 8-c, 9-b, 10-c",
+   "11-g, 12-a, 13-e, 14-c, 15-d, 16-b, 17-i",
+   "18-b, 19-a, 20-c, 21-a, 22-b, 23-a, 24-c, 25-b, 26-b",
+   "27-c, 28-a, 29-b, 30-a, 31-c, 32-b, 33-c, 34-a, 35-b"
+  ],
+  "10": [
+   "1-d, 2-c, 3-b, 4-e, 5-a",
+   "6-c, 7-b, 8-a, 9-c, 10-a",
+   "11-b, 12-a, 13-f, 14-c, 15-g, 16-e, 17-h",
+   "18-a, 19-b, 20-c, 21-a, 22-b, 23-a, 24-c, 25-b, 26-a",
+   "27-b, 28-c, 29-a, 30-c, 31-b, 32-a, 33-b, 34-c, 35-a"
   ]
  }
 }

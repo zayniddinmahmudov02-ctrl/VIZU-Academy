@@ -1,9 +1,10 @@
-"""Multilevel Modelltest 1-6: the Lesen answer keys of the owner's PDF (app/data/multilevel/lesen-keys.json, script multilevel_lesen_keys).
+"""Multilevel Modelltest 1-10: the Lesen answer keys (app/data/multilevel/lesen-keys.json, script multilevel_lesen_keys; 1-6 from the owner's answer
+PDF, 7-10 determined from the texts, 2026-11-30).
 
-Pure (no database): six variants x 35 answers numbered 1-35, Teil 1 an order of a-e, Teil 3 seven different headings, every letter valid for its
+Pure (no database): ten variants x 35 answers numbered 1-35, Teil 1 an order of a-e, Teil 3 seven different headings, every letter valid for its
 question in the real Modelltest data files (ORDERING a-e, matching a-j, Lesen true / false a-c), spot checks against the PDF, the variants differ from
 each other and from Hören, the letter rules (ORDERING, three-option true / false; Hören true / false still a / b / r / f only).
-Against PostgreSQL (VIZU_WB_TEST_DB_URL): the real ten Modelltests are built, plan / apply sets exactly the 6 x 35 Lesen keys (Hören, other tests, option
+Against PostgreSQL (VIZU_WB_TEST_DB_URL): the real ten Modelltests are built, plan / apply sets exactly the 10 x 35 Lesen keys (Hören, option
 texts untouched; idempotent; a conflict is refused), and the server scores each variant: 35 / 35 = full score, all wrong = 0, a mixed sheet exactly,
 and one variant's letters on another variant score only where the two keys agree (no key mixing). Regrade (script multilevel_lesen_regrade): Lesen
 sections closed before the keys existed get scored exactly like a new attempt (10 right = 10 / 35, nothing answered = 0 / 35), the attempt total now
@@ -38,12 +39,12 @@ def _fake(question_type: str, options: list[str], correct: int | None = None):
 
 
 class TestKeyFile(unittest.TestCase):
-    def test_six_variants_35_answers_and_their_own_rules(self):
+    def test_ten_variants_35_answers_and_their_own_rules(self):
         from app.scripts import multilevel_lesen_keys as script
 
         data = _keys_file()
         self.assertEqual(data["section"], "LESEN")
-        self.assertEqual(sorted(int(n) for n in data["tests"]), [1, 2, 3, 4, 5, 6])
+        self.assertEqual(sorted(int(n) for n in data["tests"]), list(range(1, 11)))
         for number, lines in data["tests"].items():
             entries, errors = script.entries_of(lines)
             self.assertEqual((sorted(entries), errors), (list(range(1, 36)), []), number)
@@ -69,17 +70,17 @@ class TestKeyFile(unittest.TestCase):
             5: "abcedcbbbchijafdeb" + "baababacbbbcbcbcc",
             6: "abcde" + "bbbcc" + "facedij" + "baabababba" + "bbbcbbcb",
         }
-        self.assertEqual(t, pdf)
+        self.assertEqual({n: v for n, v in t.items() if n <= 6}, pdf)
         self.assertTrue(all(len(v) == 35 for v in pdf.values()))
         # where the owner's typed message differed from the PDF, the PDF wins
         self.assertEqual(t[1][27:33], "bcbcba")  # Nr. 28-33 (typed: c b c b a c)
         self.assertEqual((t[6][15], t[6][16]), ("i", "j"))  # Nr. 16, 17 (typed: j, i)
-        self.assertEqual(len(set(t.values())), 6)  # no two variants share a key list
+        self.assertEqual(len(set(t.values())), 10)  # no two variants share a key list
 
     def test_lesen_keys_are_not_the_hoeren_keys(self):
         hoeren = json.loads((DATA / "hoeren-keys.json").read_text(encoding="utf-8"))["tests"]
-        for number, lines in _keys_file()["tests"].items():
-            self.assertNotEqual(_letters(lines), _letters(hoeren[number]).lower(), number)
+        for number, lines in hoeren.items():
+            self.assertNotEqual(_letters(_keys_file()["tests"][number]), _letters(lines).lower(), number)
 
 
 class TestLetterRules(unittest.TestCase):
@@ -147,7 +148,7 @@ class TestLesenKeysAgainstDatabase(unittest.TestCase):
         for doc in multilevel_service.load_docs():
             test = multilevel_service._create_test(db, level, doc, multilevel_service.DATA_DIR)
             cls.test_ids[doc["number"]] = test.id
-            test.status = "PUBLISHED" if doc["number"] <= 6 else test.status
+            test.status = "PUBLISHED"
         db.commit()
         cls.student_id, cls.provider_id = student.id, provider.id
         db.close()
@@ -208,22 +209,19 @@ class TestLesenKeysAgainstDatabase(unittest.TestCase):
 
         with self.Session() as db:
             option_texts = {n: [[o.option_text for o in q.options] for q, _ in k._questions(db, self.test_ids[n], "LESEN")] for n in range(1, 11)}
-            others_before = {n: [(i["answer"], i["source"]) for i in self.table(db, n)["items"]] for n in range(7, 11)}  # 7-10 bring their own keys
-            for n in range(1, 7):
+            for n in range(1, 11):
                 self.assertEqual((self.table(db, n)["question_count"], self.table(db, n)["keys_set"]), (35, 0), n)
             plan = script.build_plan(db)
-            self.assertEqual([(i["number"], i["action"], i["given"], i["expected"]) for i in plan["items"]], [(n, "set", 35, 35) for n in range(1, 7)])
+            self.assertEqual([(i["number"], i["action"], i["given"], i["expected"]) for i in plan["items"]], [(n, "set", 35, 35) for n in range(1, 11)])
             done = script.apply_plan(db, plan["plan_id"])
-            self.assertEqual(sum(d["answers"] for d in done["keys"]), 210)
+            self.assertEqual(sum(d["answers"] for d in done["keys"]), 350)
             data = {int(n): _letters(lines) for n, lines in _keys_file()["tests"].items()}
-            for n in range(1, 7):
+            for n in range(1, 11):
                 table = self.table(db, n)
                 self.assertEqual((table["keys_set"], table["complete"]), (35, True), n)
                 self.assertEqual("".join(i["answer"] for i in table["items"]), data[n], n)  # Nr. 1-35 in order, the tokens as written
                 self.assertTrue(all(sum(o.is_correct for o in q.options) == 1 for q, _ in k._questions(db, self.test_ids[n], "LESEN")))
                 self.assertEqual(self.table(db, n, "HOEREN")["keys_set"], 0, n)  # Hören untouched
-            for n in range(7, 11):
-                self.assertEqual([(i["answer"], i["source"]) for i in self.table(db, n)["items"]], others_before[n], n)  # other Modelltests untouched
             after = {n: [[o.option_text for o in q.options] for q, _ in k._questions(db, self.test_ids[n], "LESEN")] for n in range(1, 11)}
             self.assertEqual(after, option_texts)  # no question or option text changed
             # the letter names the right option: spot checks on the real texts
@@ -275,7 +273,7 @@ class TestLesenKeysAgainstDatabase(unittest.TestCase):
     def test_3_scoring_per_variant(self):
         data = {int(n): _letters(lines) for n, lines in _keys_file()["tests"].items()}
         with self.Session() as db:
-            for n in range(1, 7):
+            for n in range(1, 11):
                 self.assertEqual(self._sheet(db, n, data[n]), (35, 35, 75), n)  # all right: full score
             self.assertEqual(self._sheet(db, 3, [None] * 35), (0, 35, 0))  # all wrong
             mixed = list(data[5][:20]) + [None] * 15

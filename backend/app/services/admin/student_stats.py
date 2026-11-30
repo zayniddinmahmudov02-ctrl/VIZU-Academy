@@ -32,6 +32,7 @@ from app.models.assessment_attempt import AssessmentAttempt
 from app.models.course import Course
 from app.models.lesson import Lesson
 from app.models.lesson_skill import ATTEMPT_IN_PROGRESS, LessonSkillAttempt
+from app.models.mock_test_attempt import STATUS_CANCELLED as MOCK_CANCELLED
 from app.models.mock_test_attempt import STATUS_IN_PROGRESS as MOCK_IN_PROGRESS
 from app.models.mock_test_attempt import MockTestAttempt
 from app.models.module import Module
@@ -97,7 +98,7 @@ def is_active(now: datetime):
 def took_a_test():
     return or_(
         exists().where(LessonSkillAttempt.user_id == User.id, LessonSkillAttempt.status != ATTEMPT_IN_PROGRESS),
-        exists().where(MockTestAttempt.user_id == User.id, MockTestAttempt.status != MOCK_IN_PROGRESS),
+        exists().where(MockTestAttempt.user_id == User.id, MockTestAttempt.status.not_in((MOCK_IN_PROGRESS, MOCK_CANCELLED))),
         exists().where(VizuMultilevelAttempt.user_id == User.id, VizuMultilevelAttempt.status == LEVEL_TEST_COMPLETED),
         exists().where(AssessmentAttempt.user_id == User.id, AssessmentAttempt.status != ASSESSMENT_IN_PROGRESS),
         exists().where(StudentQuiz.user_id == User.id),

@@ -22,7 +22,7 @@ from sqlalchemy.orm import Session
 from app.core.audit import write_audit
 from app.db.session import SessionLocal
 from app.models.kompetenz import Kompetenz
-from app.models.model_test import ModelTest
+from app.models.model_test import STATUS_ARCHIVED, ModelTest
 from app.models.teil import Teil
 from app.services.mock_exam import multilevel_exam_service as exam
 from app.services.mock_exam import multilevel_keys as keys
@@ -37,7 +37,8 @@ def load_data(path: Path = DATA_FILE) -> dict:
 
 def _tests(db: Session) -> dict[int, ModelTest]:
     ids = exam._multilevel_level_ids(db)
-    rows = db.scalars(select(ModelTest).where(ModelTest.level_id.in_(ids)).order_by(ModelTest.sort_order)) if ids else []
+    rows = (db.scalars(select(ModelTest).where(ModelTest.level_id.in_(ids), ModelTest.status != STATUS_ARCHIVED)
+                       .order_by(ModelTest.sort_order)) if ids else [])
     return {t.sort_order: t for t in rows}
 
 

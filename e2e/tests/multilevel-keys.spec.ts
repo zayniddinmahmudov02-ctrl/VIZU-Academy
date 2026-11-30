@@ -4,14 +4,14 @@ import { expect, test, type Page } from "@playwright/test";
 
 import { ADMIN, API_URL, PASSWORD, createStudent, grantMultilevelPremium, loginViaForm, useLanguage } from "./helpers";
 
-// Multilevel Modelltest 1–6: the Hören answer keys in the admin (numbered table, edit, import check), the exam times 60 / 60 / 60 / 15 = 195 and the server timer in the
-// student exam. Local stack only: the Hören keys + exam times of the local e2e database were set before by
+// Multilevel Modelltests: the Hören answer keys in the admin (numbered table, edit, import check; 35 questions in every test), the exam times
+// 60 / 60 / 60 / 15 = 195 and the server timer in the student exam. Local stack only: the Hören keys of Modelltest 1 + exam times were set before by
 //   python -m app.scripts.multilevel_hoeren_keys apply --confirm <plan id> --overwrite
 // and one part of the timer test moves a deadline with D:\vz_tmp\work\ml_expire.py (E2E_PYTHON / E2E_EXPIRE_SCRIPT override the paths).
 const PYTHON = process.env.E2E_PYTHON ?? "D:\\vz_tmp\\venv\\Scripts\\python.exe";
 const EXPIRE = process.env.E2E_EXPIRE_SCRIPT ?? "D:\\vz_tmp\\work\\ml_expire.py";
-const COUNTS: Record<number, number> = { 1: 35, 2: 30, 3: 30, 4: 30, 5: 30, 6: 30 };
-const MT2 = "1-r, 2-a, 3-f, 4-b, 5-r\n6-c, 7-f, 8-c, 9-f, 10-c\n11-b, 12-a, 13-c, 14-a, 15-b\n16-b, 17-c, 18-a, 19-b, 20-c\n21-c, 22-c, 23-c, 24-a, 25-b\n26-b, 27-a, 28-c, 29-b, 30-a";
+// the owner's list of Modelltest 1: every Modelltest has the same question types, so it is a valid list for Modelltest 2 too
+const FULL = "1-b, 2-b, 3-b, 4-a, 5-a\n6-a, 7-a, 8-a, 9-a, 10-a\n11-a, 12-b, 13-c, 14-d, 15-f\n16-h, 17-b, 18-a, 19-b, 20-b\n21-a, 22-b, 23-a, 24-a, 25-a\n26-b, 27-b, 28-c, 29-c, 30-c\n31-a, 32-b, 33-a, 34-c, 35-b";
 
 async function token(email: string, password: string) {
   const res = await fetch(`${API_URL}/api/v1/auth/login`, { method: "POST", headers: { "Content-Type": "application/json", "X-Forwarded-For": `10.94.${Math.floor(Math.random() * 250)}.${Math.floor(Math.random() * 250)}` }, body: JSON.stringify({ identifier: email, password }) });
@@ -55,7 +55,7 @@ test.describe.serial("Multilevel Modelltest: Hören answer keys and exam times",
     expect((await call("GET", base, admin)).status).toBe(404); // an admin may read, an unknown test does not exist
   });
 
-  test("admin: six Hören answer keys with 35 / 30 questions, edit, validation, import check", async ({ page }) => {
+  test("admin: Hören answer keys with 35 questions per test, import check, edit, validation", async ({ page }) => {
     await adminLogin(page);
     await page.goto("/admin/mock-exams/multilevel");
     const card = page.getByTestId("keys-card");
@@ -63,30 +63,40 @@ test.describe.serial("Multilevel Modelltest: Hören answer keys and exam times",
     const select = page.getByTestId("keys-test");
     const options = await select.locator("option").allTextContents();
     expect(options.slice(0, 6).map((o) => o.split(" · ")[0])).toEqual(["Modelltest 1", "Modelltest 2", "Modelltest 3", "Modelltest 4", "Modelltest 5", "Modelltest 6"]);
-    // every test has its own numbered table of the right size, complete, in the owner's letters
-    for (const [number, count] of Object.entries(COUNTS)) {
-      await select.selectOption({ label: options[Number(number) - 1] });
+    // every test has its own numbered table of 35 questions
+    for (let number = 1; number <= 6; number += 1) {
+      await select.selectOption({ label: options[number - 1] });
       await expect(page.getByTestId("keys-summary")).toContainText(`Modelltest ${number} · Hören`);
-      await expect(page.getByTestId("keys-summary")).toContainText(`${count} Fragen`);
-      await expect(page.getByTestId("keys-summary")).toContainText(`${count} Antworten`);
-      await expect(page.getByTestId("keys-summary")).toHaveAttribute("data-complete", "1");
-      await expect(page.getByTestId("key-row")).toHaveCount(count);
+      await expect(page.getByTestId("keys-summary")).toContainText("35 Fragen");
+      await expect(page.getByTestId("key-row")).toHaveCount(35);
     }
     const answerOf = (n: number) => page.locator(`[data-testid="key-row"][data-number="${n}"]`).getByTestId("key-input");
     await select.selectOption({ label: options[0] });
+    await expect(page.getByTestId("keys-summary")).toHaveAttribute("data-complete", "1");
     await expect(answerOf(1)).toHaveValue("b");
     await expect(answerOf(16)).toHaveValue("h"); // matching A–H: the 8th option
     await expect(answerOf(35)).toHaveValue("b");
-    await select.selectOption({ label: options[2] });
-    await expect(answerOf(1)).toHaveValue("F"); // upper case stays upper case
-    await expect(answerOf(3)).toHaveValue("R");
-    await select.selectOption({ label: options[5] });
-    await expect(answerOf(2)).toHaveValue("B");
     await select.selectOption({ label: options[1] });
-    await expect(answerOf(1)).toHaveValue("r");
 
-    // the publish check names what is still missing (Lesen keys and Hören audio of the owner)
+    // the publish check names what is still missing (the Hören audio of the owner)
     await expect(page.getByTestId("keys-readiness")).toHaveAttribute("data-ready", "0");
+
+    // import: a list with a wrong count is checked and cannot be applied; the full list can
+    await page.getByTestId("keys-import-text").fill(FULL.replace("35-b", ""));
+    await page.getByTestId("keys-import-check").click();
+    await expect(page.getByTestId("keys-import-result")).toHaveAttribute("data-ok", "0");
+    await expect(page.getByTestId("keys-import-result")).toContainText("34 Antworten für 35 Fragen");
+    await expect(page.getByTestId("keys-import-apply")).toBeDisabled();
+    await page.getByTestId("keys-import-text").fill(`${FULL}\n36-a`);
+    await page.getByTestId("keys-import-check").click();
+    await expect(page.getByTestId("keys-import-result")).toContainText("Diese Frage gibt es nicht");
+    await page.getByTestId("keys-import-text").fill(FULL);
+    await page.getByTestId("keys-import-check").click();
+    await expect(page.getByTestId("keys-import-result")).toHaveAttribute("data-ok", "1");
+    await page.getByTestId("keys-import-apply").click();
+    await expect(page.getByTestId("keys-message")).toContainText("35 Antworten übernommen");
+    await expect(answerOf(2)).toHaveValue("b");
+    await expect(answerOf(8)).toHaveValue("a");
 
     // an invalid letter is refused before anything is sent; a valid change is saved and survives a reload
     await answerOf(2).fill("z");
@@ -94,33 +104,16 @@ test.describe.serial("Multilevel Modelltest: Hören answer keys and exam times",
     await page.getByTestId("keys-save").click();
     await expect(page.getByTestId("keys-message")).toContainText("Ungültige Antwort bei Nr. 2");
     await answerOf(2).fill("c");
-    await answerOf(3).fill("R");
+    await answerOf(8).fill("F"); // Nr. 6–10 are true / false; upper case stays upper case
     await page.getByTestId("keys-save").click();
     await expect(page.getByTestId("keys-message")).toContainText("2 Antwort(en) gespeichert");
     await page.reload();
     await page.getByTestId("keys-test").selectOption({ label: options[1] });
     await expect(answerOf(2)).toHaveValue("c");
-    await expect(answerOf(3)).toHaveValue("R");
+    await expect(answerOf(8)).toHaveValue("F");
     const stored = await call("GET", `/admin/multilevel-exam/model-tests/${await modelTestId(page)}/answer-keys?section=HOEREN`, admin);
-    expect(stored.json.items[2].answer).toBe("R"); // the token as typed
-    expect(stored.json.items[2].option_text).toBe("Richtig");
-
-    // import: a list with a wrong count is checked and cannot be applied; the full list restores the owner's keys
-    await page.getByTestId("keys-import-text").fill(MT2.replace("30-a", ""));
-    await page.getByTestId("keys-import-check").click();
-    await expect(page.getByTestId("keys-import-result")).toHaveAttribute("data-ok", "0");
-    await expect(page.getByTestId("keys-import-result")).toContainText("29 Antworten für 30 Fragen");
-    await expect(page.getByTestId("keys-import-apply")).toBeDisabled();
-    await page.getByTestId("keys-import-text").fill(`${MT2}\n31-a`);
-    await page.getByTestId("keys-import-check").click();
-    await expect(page.getByTestId("keys-import-result")).toContainText("Diese Frage gibt es nicht");
-    await page.getByTestId("keys-import-text").fill(MT2);
-    await page.getByTestId("keys-import-check").click();
-    await expect(page.getByTestId("keys-import-result")).toHaveAttribute("data-ok", "1");
-    await page.getByTestId("keys-import-apply").click();
-    await expect(page.getByTestId("keys-message")).toContainText("30 Antworten übernommen");
-    await expect(answerOf(2)).toHaveValue("a");
-    await expect(answerOf(3)).toHaveValue("f");
+    expect(stored.json.items[7].answer).toBe("F"); // the token as typed
+    expect(stored.json.items[7].option_text).toBe("Falsch");
   });
 
   test("exam times: Lesen 60, Hören 60, Schreiben 60, Sprechen 15 = 195 minutes in every Modelltest", async () => {

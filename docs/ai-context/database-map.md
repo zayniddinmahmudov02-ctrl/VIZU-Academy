@@ -69,6 +69,8 @@ PostgreSQL; connection from settings `DATABASE_HOST/PORT/NAME/USER/PASSWORD` (na
   deadline, raw points, 0–75 score CHECK, level, grader), `mock_test_attempts.result_level/result_rule`, unique
   (attempt, question/task) on `mock_question_answers` / `mock_writing_submissions` / `mock_speaking_submissions`
   (`test_multilevel_exam_migration`).
+- Status strings without a migration (2026-11-30): `mock_test_attempts.status` also `CANCELLED` (replaced Modelltest, no result);
+  replaced versions are `model_tests` rows with status ARCHIVED and title ending "(alte Version)" (`multilevel_new_version`).
 - Migration tests (upgrade → downgrade → upgrade): `test_global_chat_reply_migration`,
   `test_listening_task_key_migration`, `test_a2_audio_transcripts_migration`, `test_a2_module_separation`
   (`TestModuleSeparationMigration`), `test_battle_migration`, `test_app_releases_migration`. Rules: `.claude/rules/database.md`.

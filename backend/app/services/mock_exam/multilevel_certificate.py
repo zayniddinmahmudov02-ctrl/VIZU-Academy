@@ -19,7 +19,7 @@ from sqlalchemy.orm import Session
 
 from app.models.mock_attempt_section import MockAttemptSection
 from app.models.mock_test_attempt import STATUS_GRADED, MockTestAttempt
-from app.models.model_test import ModelTest
+from app.models.model_test import OLD_VERSION_SUFFIX, ModelTest
 from app.models.user import User
 from app.services.mock_exam import multilevel_scoring as scoring
 
@@ -101,7 +101,7 @@ def build(db: Session, attempt: MockTestAttempt, user: User | None = None) -> Ce
     cert = result["certificate"]
     if not cert["available"]:
         raise CertificateUnavailable(cert["reason"])
-    return CertificateData(student_name=student_name(user or db.get(User, attempt.user_id)), test_title=test.title or "Multilevel-Modelltest",
+    return CertificateData(student_name=student_name(user or db.get(User, attempt.user_id)), test_title=(test.title or "Multilevel-Modelltest").removesuffix(OLD_VERSION_SUFFIX),
                            level=result["cefr_level"], final_score=result["final_score"],
                            skills=tuple((label, secs[t].score) for t, label in SKILLS),
                            exam_date=attempt.submitted_at, certificate_number=cert["number"])
@@ -129,6 +129,6 @@ def collect(db: Session, user_id: UUID | None = None) -> list[dict]:
     for a, title in rows:
         result = exam.final_result(a, secs.get(a.id, {}))
         if result["certificate"]["available"]:
-            out.append({"attempt": a, "title": title, "final_score": result["final_score"], "level": result["cefr_level"],
+            out.append({"attempt": a, "title": title.removesuffix(OLD_VERSION_SUFFIX), "final_score": result["final_score"], "level": result["cefr_level"],
                         "number": result["certificate"]["number"]})
     return out
