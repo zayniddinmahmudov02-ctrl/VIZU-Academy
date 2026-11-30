@@ -3,8 +3,8 @@
  "content_id": "vizu-multilevel-mt06",
  "title": "Modelltest 6",
  "origin": "pdf",
- "source_pdf": "Multilevel Mock Variant 6.pdf",
- "description": "Multilevel Modelltest 6 — aus „Multilevel Mock Variant 6.pdf“ (Der Deutschlehrer: Zayniddinkhuja Makhmudov).",
+ "source_pdf": "Multilevel Mock Test 2026 - Modelltest 1-10.pdf",
+ "description": "Multilevel Modelltest 6 — aus „Multilevel Mock Test 2026 - Modelltest 1-10.pdf“ (Der Deutschlehrer: Zayniddinkhuja Makhmudov).",
  "kompetenzen": [
   {
    "type": "LESEN",
@@ -989,610 +989,824 @@
    "teile": [
     {
      "title": "Teil 1",
-     "instructions": "Sie hören fünf Gespräche und Äußerungen.\nSie hören jeden Text einmal. Zu jedem Text lösen Sie zwei Aufgaben.\nWählen Sie bei jeder Aufgabe die richtige Lösung.\nLesen Sie jetzt das Beispiel. Dazu haben Sie 15 Sekunden Zeit.",
-     "text": "Beispiel\n01 Im Radio wird über Krankheiten gesprochen. (Richtig / Falsch)\n02 Wie kann man sein Gehirn trainieren? a) Durch Forschung. b) Mit schwierigen Strategiespielen. c) Durch Gymnastik.",
+     "pages": [
+      139
+     ],
+     "instructions": "In diesem Teil hören Sie fünf Fragen. Wie können die Fragen beantwortet werden?\nMarkieren Sie die richtige Antwort A, B oder C. Sie hören die Fragen zwei Mal.\nHinweis: Sie hören nur die Fragen. Lesen Sie jetzt die Antworten von A1 bis A5.",
+     "text": "",
+     "words": null,
+     "same_situation": false,
      "questions": [
       {
-       "no": "1",
-       "type": "TRUE_FALSE",
-       "text": "Zwei Personen sprechen über Hundezucht.",
-       "options": [
-        {
-         "text": "Richtig",
-         "correct": null
-        },
-        {
-         "text": "Falsch",
-         "correct": null
-        }
-       ]
-      },
-      {
-       "no": "2",
+       "no": "A1",
        "type": "SINGLE_CHOICE",
-       "text": "Welches Problem gibt es in Südeuropa mit Hunden?",
+       "text": "A1",
        "options": [
         {
-         "text": "Die Tierheime möchten keine Hunde mehr adoptieren.",
+         "text": "Ich habe leider kein Geld.",
          "correct": null
         },
         {
-         "text": "Man kann die Hunde nicht mehr unterbringen.",
+         "text": "Er funktioniert seit gestern.",
          "correct": null
         },
         {
-         "text": "Die Hunde werden nicht über Facebook vermittelt.",
+         "text": "Gleich um die Ecke, neben der Post.",
          "correct": null
         }
        ]
       },
       {
-       "no": "3",
-       "type": "TRUE_FALSE",
-       "text": "Im Radio wird über Osterreisen gesprochen.",
-       "options": [
-        {
-         "text": "Richtig",
-         "correct": null
-        },
-        {
-         "text": "Falsch",
-         "correct": null
-        }
-       ]
-      },
-      {
-       "no": "4",
+       "no": "A2",
        "type": "SINGLE_CHOICE",
-       "text": "Wo muss man mit Staus rechnen?",
+       "text": "A2",
        "options": [
         {
-         "text": "Um die großen Städte.",
+         "text": "Ich mache um fünf Uhr Feierabend.",
          "correct": null
         },
         {
-         "text": "Auf den Nebenstraßen.",
+         "text": "Ich bin Elektriker in einer kleinen",
          "correct": null
         },
         {
-         "text": "In den Innenstädten.",
+         "text": "Ich fahre mit dem Bus zur Arbeit. Firma.",
          "correct": null
         }
        ]
       },
       {
-       "no": "5",
-       "type": "TRUE_FALSE",
-       "text": "Zwei Frauen sprechen über eine bestimmte Ernährungsweise.",
-       "options": [
-        {
-         "text": "Richtig",
-         "correct": null
-        },
-        {
-         "text": "Falsch",
-         "correct": null
-        }
-       ]
-      },
-      {
-       "no": "6",
+       "no": "A3",
        "type": "SINGLE_CHOICE",
-       "text": "Was hat der Frau besonders geschmeckt?",
+       "text": "A3",
        "options": [
         {
-         "text": "Obst aus exotischen Ländern.",
+         "text": "Ich esse gern um zwölf.",
          "correct": null
         },
         {
-         "text": "Getreideprodukte.",
+         "text": "Das Restaurant ist ganz neu.",
          "correct": null
         },
         {
-         "text": "Salat als Zwischenmahlzeit.",
+         "text": "Ausgezeichnet, vor allem die Suppe.",
          "correct": null
         }
        ]
       },
       {
-       "no": "7",
-       "type": "TRUE_FALSE",
-       "text": "Zwei Personen sprechen über eine Überraschung.",
-       "options": [
-        {
-         "text": "Richtig",
-         "correct": null
-        },
-        {
-         "text": "Falsch",
-         "correct": null
-        }
-       ]
-      },
-      {
-       "no": "8",
+       "no": "A4",
        "type": "SINGLE_CHOICE",
-       "text": "Warum hat die Frau Bens Wohnungsschlüssel?",
+       "text": "A4",
        "options": [
         {
-         "text": "Weil sie eine Maklerin ist.",
+         "text": "Gute Idee, welcher Film läuft denn?",
          "correct": null
         },
         {
-         "text": "Zur Sicherheit.",
+         "text": "Ja, gestern war ich im Kino.",
          "correct": null
         },
         {
-         "text": "Weil sie ihn gefunden hat.",
+         "text": "Das Kino hat hundert Plätze.",
          "correct": null
         }
        ]
       },
       {
-       "no": "9",
-       "type": "TRUE_FALSE",
-       "text": "Das Gesprächsthema ist Musik, die bei Jugendlichen populär ist.",
-       "options": [
-        {
-         "text": "Richtig",
-         "correct": null
-        },
-        {
-         "text": "Falsch",
-         "correct": null
-        }
-       ]
-      },
-      {
-       "no": "10",
+       "no": "A5",
        "type": "SINGLE_CHOICE",
-       "text": "Was hat das Mädchen bekommen?",
+       "text": "A5",
        "options": [
         {
-         "text": "Einen Platz in einem Orchester.",
+         "text": "In einer Dreizimmerwohnung.",
          "correct": null
         },
         {
-         "text": "Ein Stipendium.",
+         "text": "Seit fast drei Jahren.",
          "correct": null
         },
         {
-         "text": "Die Chance, beim Landeswettbewerb mitzumachen.",
+         "text": "Bis nächsten Sommer.",
          "correct": null
         }
        ]
       }
      ],
-     "pages": [
-      11
-     ],
-     "words": null,
-     "same_situation": false,
-     "text_words": 27
+     "text_words": 0
     },
     {
      "title": "Teil 2",
-     "instructions": "Sie hören im Radio ein Interview mit einer Persönlichkeit aus der Wissenschaft.\nSie hören den Text zweimal. Wählen Sie bei jeder Aufgabe die richtige Lösung.\nLesen Sie jetzt die Aufgaben 11 bis 16. Dazu haben Sie 90 Sekunden Zeit.",
+     "pages": [
+      140
+     ],
+     "instructions": "In diesem Teil hören Sie fünf kurze Nachrichten. Entscheiden Sie bei den Aufgaben A6 bis A10, ob die Aussagen richtig oder falsch sind.\nSie hören jeden Text zweimal.\nHinweis: Wenn die Aussage richtig ist, markieren Sie A. Wenn die Aussage falsch ist, markieren Sie B.",
      "text": "",
+     "words": null,
+     "same_situation": false,
      "questions": [
       {
-       "no": "11",
-       "type": "SINGLE_CHOICE",
-       "text": "Was möchte Mark Zuckerberg nicht machen?",
+       "no": "A6",
+       "type": "TRUE_FALSE",
+       "text": "In dringenden Fällen kann man in dieser Zeit zu einem anderen Arzt gehen.",
        "options": [
         {
-         "text": "Falsche Meldungen verbreiten.",
+         "text": "Richtig",
          "correct": null
         },
         {
-         "text": "Entscheiden, welche Meldungen wahr sind.",
-         "correct": null
-        },
-        {
-         "text": "Probleme lösen.",
+         "text": "Falsch",
          "correct": null
         }
        ]
       },
       {
-       "no": "12",
-       "type": "SINGLE_CHOICE",
-       "text": "Was ist eine Gefahr für liberale Gesellschaften?",
+       "no": "A7",
+       "type": "TRUE_FALSE",
+       "text": "Herr Baumann soll sein Paket bei der Post abholen.",
        "options": [
         {
-         "text": "Die Einrichtung einer Institution zur Wahrheitskontrolle.",
+         "text": "Richtig",
          "correct": null
         },
         {
-         "text": "Die unkontrollierte Verbreitung falscher Nachrichten.",
-         "correct": null
-        },
-        {
-         "text": "Die Armut der Bevölkerung.",
+         "text": "Falsch",
          "correct": null
         }
        ]
       },
       {
-       "no": "13",
-       "type": "SINGLE_CHOICE",
-       "text": "Wenn man ohne nachzudenken „like“ im Internet anklickt, …",
+       "no": "A8",
+       "type": "TRUE_FALSE",
+       "text": "Besucher dürfen die Tiere nicht selbst füttern.",
        "options": [
         {
-         "text": "ist man ein ernsthafter Nutzer sozialer Netzwerke.",
+         "text": "Richtig",
          "correct": null
         },
         {
-         "text": "zeigt man sein Interesse.",
-         "correct": null
-        },
-        {
-         "text": "fördert man unseriöse Nachrichten.",
+         "text": "Falsch",
          "correct": null
         }
        ]
       },
       {
-       "no": "14",
-       "type": "SINGLE_CHOICE",
-       "text": "Eine Sensationsmeldung wird schneller verbreitet, weil …",
+       "no": "A9",
+       "type": "TRUE_FALSE",
+       "text": "Auch in der Gegenrichtung gibt es Stau.",
        "options": [
         {
-         "text": "sich alle darüber freuen.",
+         "text": "Richtig",
          "correct": null
         },
         {
-         "text": "sie wichtiger als andere Meldungen ist.",
-         "correct": null
-        },
-        {
-         "text": "sie die Menschen unterhält.",
+         "text": "Falsch",
          "correct": null
         }
        ]
       },
       {
-       "no": "15",
-       "type": "SINGLE_CHOICE",
-       "text": "Professor Hauser fordert, dass …",
+       "no": "A10",
+       "type": "TRUE_FALSE",
+       "text": "Der Kurs am Donnerstag ist teurer.",
        "options": [
         {
-         "text": "Schulen mehr Informatikunterricht geben.",
+         "text": "Richtig",
          "correct": null
         },
         {
-         "text": "Schüler zu kritischen Nutzern sozialer Netzwerke erzogen werden.",
-         "correct": null
-        },
-        {
-         "text": "soziale Netzwerke in den Schulen verboten werden.",
-         "correct": null
-        }
-       ]
-      },
-      {
-       "no": "16",
-       "type": "SINGLE_CHOICE",
-       "text": "Nachrichten auf Facebook gegenüber kritisch sein, bedeutet …",
-       "options": [
-        {
-         "text": "Kommentare zu Meldungen zu posten.",
-         "correct": null
-        },
-        {
-         "text": "darauf zu achten, von welchem Facebook-Profil die Meldung kam.",
-         "correct": null
-        },
-        {
-         "text": "sie auch an anderer Stelle nachzuprüfen.",
+         "text": "Falsch",
          "correct": null
         }
        ]
       }
      ],
-     "pages": [
-      12
-     ],
-     "words": null,
-     "same_situation": false,
      "text_words": 0
     },
     {
      "title": "Teil 3",
-     "instructions": "Sie hören im Radio ein Gespräch mit mehreren Personen. Die Personen sprechen über Carsharing.\nSie hören den Text einmal. Wählen Sie bei jeder Aufgabe: Wer sagt das?\nLesen Sie jetzt die Aufgaben 17 bis 22. Dazu haben Sie 60 Sekunden Zeit.",
-     "text": "Personen: a) Moderator · b) Mann · c) Frau\nBeispiel: 0 Ein Drittel der Deutschen erwägen, beim Carsharing mitzumachen. (a)",
+     "pages": [
+      141
+     ],
+     "instructions": "In diesem Teil hören Sie sechs kurze Monologe. Entscheiden Sie bei den Aufgaben A11 bis A16, wer was sagt. Zwei Aussagen bleiben übrig.\nSie hören den Text zweimal.",
+     "text": "Aussagen\nA) Durch meinen Hund bewege ich mich viel mehr als früher.\nB) Meine Katze ist selbstständig, das passt gut zu meinem Alltag.\nC) Ich würde niemals ein Tier in der Wohnung halten.\nD) Ich hätte gern ein Tier, aber in meiner Wohnung ist es nicht erlaubt.\nE) Durch das Tier hat mein Kind gelernt, Verantwortung zu übernehmen.\nF) Die Kosten für den Tierarzt sind mir zu hoch geworden.\nG) Für ein eigenes Tier fehlt mir die Zeit, deshalb helfe ich im Tierheim.\nH) Meine Fische zu beobachten, beruhigt mich.",
+     "words": null,
+     "same_situation": false,
      "questions": [
       {
-       "no": "17",
+       "no": "A11",
        "type": "MATCHING",
-       "text": "Innerhalb des Carsharings lassen sich verschiedene Arten differenzieren.",
+       "text": "Person 1",
        "options": [
         {
-         "text": "Moderator",
+         "text": "A",
          "correct": null
         },
         {
-         "text": "Mann",
+         "text": "B",
          "correct": null
         },
         {
-         "text": "Frau",
+         "text": "C",
+         "correct": null
+        },
+        {
+         "text": "D",
+         "correct": null
+        },
+        {
+         "text": "E",
+         "correct": null
+        },
+        {
+         "text": "F",
+         "correct": null
+        },
+        {
+         "text": "G",
+         "correct": null
+        },
+        {
+         "text": "H",
          "correct": null
         }
        ]
       },
       {
-       "no": "18",
+       "no": "A12",
        "type": "MATCHING",
-       "text": "Bei einem der Carsharing-Modelle findet man freie Autos über eine App.",
+       "text": "Person 2",
        "options": [
         {
-         "text": "Moderator",
+         "text": "A",
          "correct": null
         },
         {
-         "text": "Mann",
+         "text": "B",
          "correct": null
         },
         {
-         "text": "Frau",
+         "text": "C",
+         "correct": null
+        },
+        {
+         "text": "D",
+         "correct": null
+        },
+        {
+         "text": "E",
+         "correct": null
+        },
+        {
+         "text": "F",
+         "correct": null
+        },
+        {
+         "text": "G",
+         "correct": null
+        },
+        {
+         "text": "H",
          "correct": null
         }
        ]
       },
       {
-       "no": "19",
+       "no": "A13",
        "type": "MATCHING",
-       "text": "Beim Carsharing übernimmt der Anbieter die technische Überwachung des Wagens.",
+       "text": "Person 3",
        "options": [
         {
-         "text": "Moderator",
+         "text": "A",
          "correct": null
         },
         {
-         "text": "Mann",
+         "text": "B",
          "correct": null
         },
         {
-         "text": "Frau",
+         "text": "C",
+         "correct": null
+        },
+        {
+         "text": "D",
+         "correct": null
+        },
+        {
+         "text": "E",
+         "correct": null
+        },
+        {
+         "text": "F",
+         "correct": null
+        },
+        {
+         "text": "G",
+         "correct": null
+        },
+        {
+         "text": "H",
          "correct": null
         }
        ]
       },
       {
-       "no": "20",
+       "no": "A14",
        "type": "MATCHING",
-       "text": "Für regelmäßige Fahrten zur Arbeit ist Carsharing nicht die ideale Lösung.",
+       "text": "Person 4",
        "options": [
         {
-         "text": "Moderator",
+         "text": "A",
          "correct": null
         },
         {
-         "text": "Mann",
+         "text": "B",
          "correct": null
         },
         {
-         "text": "Frau",
+         "text": "C",
+         "correct": null
+        },
+        {
+         "text": "D",
+         "correct": null
+        },
+        {
+         "text": "E",
+         "correct": null
+        },
+        {
+         "text": "F",
+         "correct": null
+        },
+        {
+         "text": "G",
+         "correct": null
+        },
+        {
+         "text": "H",
          "correct": null
         }
        ]
       },
       {
-       "no": "21",
+       "no": "A15",
        "type": "MATCHING",
-       "text": "Es ist interessant, immer wieder mit anderen Autos zu fahren.",
+       "text": "Person 5",
        "options": [
         {
-         "text": "Moderator",
+         "text": "A",
          "correct": null
         },
         {
-         "text": "Mann",
+         "text": "B",
          "correct": null
         },
         {
-         "text": "Frau",
+         "text": "C",
+         "correct": null
+        },
+        {
+         "text": "D",
+         "correct": null
+        },
+        {
+         "text": "E",
+         "correct": null
+        },
+        {
+         "text": "F",
+         "correct": null
+        },
+        {
+         "text": "G",
+         "correct": null
+        },
+        {
+         "text": "H",
          "correct": null
         }
        ]
       },
       {
-       "no": "22",
+       "no": "A16",
        "type": "MATCHING",
-       "text": "Die größere Sicherheit im Verkehr ist der wichtigste Grund, Carsharing zu machen.",
+       "text": "Person 6",
        "options": [
         {
-         "text": "Moderator",
+         "text": "A",
          "correct": null
         },
         {
-         "text": "Mann",
+         "text": "B",
          "correct": null
         },
         {
-         "text": "Frau",
+         "text": "C",
+         "correct": null
+        },
+        {
+         "text": "D",
+         "correct": null
+        },
+        {
+         "text": "E",
+         "correct": null
+        },
+        {
+         "text": "F",
+         "correct": null
+        },
+        {
+         "text": "G",
+         "correct": null
+        },
+        {
+         "text": "H",
          "correct": null
         }
        ]
       }
      ],
-     "pages": [
-      13
-     ],
-     "words": null,
-     "same_situation": false,
-     "text_words": 18
+     "text_words": 90
     },
     {
      "title": "Teil 4",
-     "instructions": "Sie hören einen kurzen Vortrag. Der Redner spricht über das Thema „isolierte Völker“.\nSie hören den Text zweimal. Wählen Sie bei jeder Aufgabe die richtige Lösung.\nLesen Sie jetzt die Aufgaben 23 bis 30. Dazu haben Sie 90 Sekunden Zeit.",
+     "pages": [
+      142
+     ],
+     "instructions": "In diesem Teil hören Sie ein Interview. Entscheiden Sie bei den Aufgaben A17 bis A23, ob die Aussagen richtig oder falsch sind.\nSie hören den Text zweimal.\nHinweis: Wenn die Aussage richtig ist, markieren Sie auf dem Antwortblatt A. Wenn die Aussage falsch ist, markieren Sie auf dem Antwortblatt B. B",
      "text": "",
+     "words": null,
+     "same_situation": false,
      "questions": [
       {
-       "no": "23",
-       "type": "SINGLE_CHOICE",
-       "text": "Von welchen Dokumentarsrsendungen ist hier die Rede?",
+       "no": "A17",
+       "type": "TRUE_FALSE",
+       "text": "Im Repair-Café muss man die Arbeit der Helfer bezahlen.",
        "options": [
         {
-         "text": "Von Sendungen über Besonderheiten des Regenwalds.",
+         "text": "Richtig",
          "correct": null
         },
         {
-         "text": "Von Sendungen über bis heute nicht erforschte Menschengruppen.",
-         "correct": null
-        },
-        {
-         "text": "Von Sendungen über Gefahren im Dschungel.",
+         "text": "Falsch",
          "correct": null
         }
        ]
       },
       {
-       "no": "24",
-       "type": "SINGLE_CHOICE",
-       "text": "Es gibt ungefähr 100 Völker, die …",
+       "no": "A18",
+       "type": "TRUE_FALSE",
+       "text": "Die Besucher sollen bei der Reparatur selbst mitmachen.",
        "options": [
         {
-         "text": "als isolierte Gruppen leben.",
+         "text": "Richtig",
          "correct": null
         },
         {
-         "text": "im Amazonas-Gebiet leben.",
-         "correct": null
-        },
-        {
-         "text": "sich der Zivilisation verschließen.",
+         "text": "Falsch",
          "correct": null
         }
        ]
       },
       {
-       "no": "25",
-       "type": "SINGLE_CHOICE",
-       "text": "Der Begriff „unkontaktierte Stämme“ ist nicht eindeutig, weil …",
+       "no": "A19",
+       "type": "TRUE_FALSE",
+       "text": "Jedes Gerät, das gebracht wird, kann repariert werden.",
        "options": [
         {
-         "text": "die Betroffenen wissen, dass es woanders andere Menschen gibt.",
+         "text": "Richtig",
          "correct": null
         },
         {
-         "text": "diese oft heimlich Kontakt suchen.",
-         "correct": null
-        },
-        {
-         "text": "man genau weiß, wo sie leben.",
+         "text": "Falsch",
          "correct": null
         }
        ]
       },
       {
-       "no": "26",
-       "type": "SINGLE_CHOICE",
-       "text": "Holzfäller stellen in den Augen der isolierten Völker …",
+       "no": "A20",
+       "type": "TRUE_FALSE",
+       "text": "Am häufigsten werden elektrische Haushaltsgeräte gebracht.",
        "options": [
         {
-         "text": "eine Bedrohung dar.",
+         "text": "Richtig",
          "correct": null
         },
         {
-         "text": "eine Rettung aus der Isolation dar.",
-         "correct": null
-        },
-        {
-         "text": "eine Bereicherung ihrer Welt dar.",
+         "text": "Falsch",
          "correct": null
         }
        ]
       },
       {
-       "no": "27",
-       "type": "SINGLE_CHOICE",
-       "text": "Warum sind die isolierten Völker vom Aussterben bedroht?",
+       "no": "A21",
+       "type": "TRUE_FALSE",
+       "text": "Dort kann man auch Kleidung reparieren.",
        "options": [
         {
-         "text": "Weil sich auch Drogenschmuggler für sie interessieren.",
+         "text": "Richtig",
          "correct": null
         },
         {
-         "text": "Weil sich Forscher für sie interessieren.",
-         "correct": null
-        },
-        {
-         "text": "Weil sie tödlich erkranken können.",
+         "text": "Falsch",
          "correct": null
         }
        ]
       },
       {
-       "no": "28",
-       "type": "SINGLE_CHOICE",
-       "text": "Wie setzt sich ein Kontaktteam zusammen?",
+       "no": "A22",
+       "type": "TRUE_FALSE",
+       "text": "Alle Helfer sind ausgebildete Techniker.",
        "options": [
         {
-         "text": "Aus Aktivisten und Ärzten.",
+         "text": "Richtig",
          "correct": null
         },
         {
-         "text": "Aus Ärzten und Krankenpflegern.",
-         "correct": null
-        },
-        {
-         "text": "Aus Ärzten und Dolmetschern.",
+         "text": "Falsch",
          "correct": null
         }
        ]
       },
       {
-       "no": "29",
-       "type": "SINGLE_CHOICE",
-       "text": "Warum ist die Arbeit eines Kontaktteams gefährlich?",
+       "no": "A23",
+       "type": "TRUE_FALSE",
+       "text": "Das Repair-Café findet jede Woche statt.",
        "options": [
         {
-         "text": "Weil die Teammitglieder krank werden können.",
+         "text": "Richtig",
          "correct": null
         },
         {
-         "text": "Weil die Teammitglieder durch die Hand der Kontaktierten sterben können.",
-         "correct": null
-        },
-        {
-         "text": "Weil die Arbeit im Dschungel stattfindet.",
-         "correct": null
-        }
-       ]
-      },
-      {
-       "no": "30",
-       "type": "SINGLE_CHOICE",
-       "text": "Wenn isolierte Völker Kontakt aufgenommen haben, …",
-       "options": [
-        {
-         "text": "werden sie diesen Schritt bereuen.",
-         "correct": null
-        },
-        {
-         "text": "müssen sie ihre Lebensweise ändern.",
-         "correct": null
-        },
-        {
-         "text": "muss man damit rechnen, dass sie anders als vorher leben.",
+         "text": "Falsch",
          "correct": null
         }
        ]
       }
      ],
+     "text_words": 0
+    },
+    {
+     "title": "Teil 5",
      "pages": [
-      14
+      143
      ],
+     "instructions": "In diesem Teil hören Sie ein Gespräch zwischen mehreren Personen. Ordnen Sie die Aussagen A24 bis A29 den Sprechern A, B oder C zu.\nSie hören den Text zweimal.",
+     "text": "Sprecher: A) Abgeordnete Frau Richter · B) Pflegeheimleiter Herr Sahin · C) Student Jonas Weber",
      "words": null,
      "same_situation": false,
+     "questions": [
+      {
+       "no": "A24",
+       "type": "MATCHING",
+       "text": "Ein Pflichtjahr könnte den Zusammenhalt in der Gesellschaft stärken.",
+       "options": [
+        {
+         "text": "Abgeordnete Frau Richter",
+         "correct": null
+        },
+        {
+         "text": "Pflegeheimleiter Herr Sahin",
+         "correct": null
+        },
+        {
+         "text": "Student Jonas Weber",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A25",
+       "type": "MATCHING",
+       "text": "Unmotivierte Helfer wären für Einrichtungen eher eine Belastung.",
+       "options": [
+        {
+         "text": "Abgeordnete Frau Richter",
+         "correct": null
+        },
+        {
+         "text": "Pflegeheimleiter Herr Sahin",
+         "correct": null
+        },
+        {
+         "text": "Student Jonas Weber",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A26",
+       "type": "MATCHING",
+       "text": "Manche Freiwillige haben sich später für den Pflegeberuf entschieden.",
+       "options": [
+        {
+         "text": "Abgeordnete Frau Richter",
+         "correct": null
+        },
+        {
+         "text": "Pflegeheimleiter Herr Sahin",
+         "correct": null
+        },
+        {
+         "text": "Student Jonas Weber",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A27",
+       "type": "MATCHING",
+       "text": "Ein Zwang würde stark in die Lebensplanung junger Menschen eingreifen.",
+       "options": [
+        {
+         "text": "Abgeordnete Frau Richter",
+         "correct": null
+        },
+        {
+         "text": "Pflegeheimleiter Herr Sahin",
+         "correct": null
+        },
+        {
+         "text": "Student Jonas Weber",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A28",
+       "type": "MATCHING",
+       "text": "Wer den Dienst leistet, muss von dem Geld leben können.",
+       "options": [
+        {
+         "text": "Abgeordnete Frau Richter",
+         "correct": null
+        },
+        {
+         "text": "Pflegeheimleiter Herr Sahin",
+         "correct": null
+        },
+        {
+         "text": "Student Jonas Weber",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A29",
+       "type": "MATCHING",
+       "text": "Statt Pflicht sollte man den freiwilligen Dienst attraktiver machen.",
+       "options": [
+        {
+         "text": "Abgeordnete Frau Richter",
+         "correct": null
+        },
+        {
+         "text": "Pflegeheimleiter Herr Sahin",
+         "correct": null
+        },
+        {
+         "text": "Student Jonas Weber",
+         "correct": null
+        }
+       ]
+      }
+     ],
+     "text_words": 15
+    },
+    {
+     "title": "Teil 6",
+     "pages": [
+      144,
+      145
+     ],
+     "instructions": "In diesem Teil hören Sie einen Vortrag. Zu diesem Text lösen Sie sechs Aufgaben.\nMarkieren Sie bei den Aufgaben A30 bis A35 die richtige Antwort A, B oder C.\nSie hören den Text zweimal.",
+     "text": "",
+     "words": null,
+     "same_situation": false,
+     "questions": [
+      {
+       "no": "A30",
+       "type": "SINGLE_CHOICE",
+       "text": "Welchen Schluss hält Herr Wolf für fragwürdig?",
+       "options": [
+        {
+         "text": "Dass Auswahl uns freier macht.",
+         "correct": null
+        },
+        {
+         "text": "Dass mehr Möglichkeiten immer zufriedener machen.",
+         "correct": null
+        },
+        {
+         "text": "Dass man beim Einkaufen Zeit sparen sollte.",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A31",
+       "type": "SINGLE_CHOICE",
+       "text": "Was ergab der Versuch mit der Marmelade?",
+       "options": [
+        {
+         "text": "Bei kleiner Auswahl wurde häufiger gekauft.",
+         "correct": null
+        },
+        {
+         "text": "Der kleine Tisch lockte mehr Menschen an.",
+         "correct": null
+        },
+        {
+         "text": "Bei großer Auswahl wurde mehr gekauft.",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A32",
+       "type": "SINGLE_CHOICE",
+       "text": "Wann tritt dieser Effekt vor allem auf?",
+       "options": [
+        {
+         "text": "Wenn man genau weiß, was man will.",
+         "correct": null
+        },
+        {
+         "text": "Wenn die Waren besonders billig sind.",
+         "correct": null
+        },
+        {
+         "text": "Wenn Angebote schwer vergleichbar sind und klare Vorlieben fehlen.",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A33",
+       "type": "SINGLE_CHOICE",
+       "text": "Was gilt für Menschen, die immer nach der besten Möglichkeit suchen?",
+       "options": [
+        {
+         "text": "Sie sind nach der Entscheidung oft weniger zufrieden.",
+         "correct": null
+        },
+        {
+         "text": "Sie entscheiden schneller als andere.",
+         "correct": null
+        },
+        {
+         "text": "Sie treffen grundsätzlich schlechtere Entscheidungen.",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A34",
+       "type": "SINGLE_CHOICE",
+       "text": "Was empfiehlt der Redner, bevor man mit der Suche beginnt?",
+       "options": [
+        {
+         "text": "Möglichst viele Angebote zu sammeln.",
+         "correct": null
+        },
+        {
+         "text": "Sich auf die „beliebteste Wahl“ zu verlassen.",
+         "correct": null
+        },
+        {
+         "text": "Festzulegen, welche wenigen Eigenschaften wichtig sind.",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A35",
+       "type": "SINGLE_CHOICE",
+       "text": "Wie lautet sein Fazit?",
+       "options": [
+        {
+         "text": "Alle Entscheidungen sollte man gleich gründlich treffen.",
+         "correct": null
+        },
+        {
+         "text": "Wichtige Entscheidungen verdienen mehr Aufwand als unwichtige.",
+         "correct": null
+        },
+        {
+         "text": "Den Beruf sollte man möglichst schnell wählen.",
+         "correct": null
+        }
+       ]
+      }
+     ],
      "text_words": 0
     }
    ],
    "title": "Hören",
    "duration_minutes": 60,
-   "total_points": 30
+   "total_points": 35
   },
   {
    "type": "SCHREIBEN",
@@ -1700,7 +1914,7 @@
  "review": [
   {
    "where": "allgemein",
-   "note": "Im PDF gibt es keine Lösungen: alle Antwortschlüssel fehlen und müssen im Admin-Panel eingetragen werden."
+   "note": "Im PDF gibt es keine Lösungen: die 35 Hören-Schlüssel im Admin-Panel eintragen und die Hören-Audios hochladen, dann veröffentlichen."
   },
   {
    "where": "allgemein",
@@ -1713,14 +1927,6 @@
   {
    "where": "Lesen Teil 3",
    "note": "Lesen Teil 3 (S. 5): Die Arbeitsanweisung steht im Bild nicht; aus Variante 5 (gleiches Format) übernommen."
-  },
-  {
-   "where": "Hören",
-   "note": "source: Variante 6 ist ein Bild-PDF — Hören aus den Seitenbildern abgeschrieben, bitte prüfen"
-  },
-  {
-   "where": "Hören Teil 4",
-   "note": "Hören Teil 4 (S. 14): Aufgabe 23 im Bild „Dokumentarsrsendungen“ (Tippfehler im Original) — unverändert übernommen."
   },
   {
    "where": "Schreiben",

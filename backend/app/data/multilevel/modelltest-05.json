@@ -3,8 +3,8 @@
  "content_id": "vizu-multilevel-mt05",
  "title": "Modelltest 5",
  "origin": "pdf",
- "source_pdf": "Multilevel Mock Variant 5.pdf",
- "description": "Multilevel Modelltest 5 — aus „Multilevel Mock Variant 5.pdf“ (Der Deutschlehrer: Zayniddinkhuja Makhmudov).",
+ "source_pdf": "Multilevel Mock Test 2026 - Modelltest 1-10.pdf",
+ "description": "Multilevel Modelltest 5 — aus „Multilevel Mock Test 2026 - Modelltest 1-10.pdf“ (Der Deutschlehrer: Zayniddinkhuja Makhmudov).",
  "kompetenzen": [
   {
    "type": "LESEN",
@@ -991,610 +991,824 @@
    "teile": [
     {
      "title": "Teil 1",
-     "instructions": "Sie hören fünf Gespräche und Äußerungen.\nSie hören jeden Text einmal. Zu jedem Text lösen Sie zwei Aufgaben.\nWählen Sie bei jeder Aufgabe die richtige Lösung. Lesen Sie jetzt das Beispiel.\nDazu haben Sie 15 Sekunden Zeit.",
-     "text": "Beispiel\n01 Ein Mann bestellt Blumen. (Richtig / Falsch)\n02 Welche Angaben braucht die Frau? a) Einen Grund, warum Blumen geschickt werden. b) Ein Datum für die Lieferung. c) Den Text für die Karte.",
+     "pages": [
+      114
+     ],
+     "instructions": "In diesem Teil hören Sie fünf Fragen. Wie können die Fragen beantwortet werden?\nMarkieren Sie die richtige Antwort A, B oder C. Sie hören die Fragen zwei Mal.\nHinweis: Sie hören nur die Fragen. Lesen Sie jetzt die Antworten von A1 bis A5.",
+     "text": "",
+     "words": null,
+     "same_situation": false,
      "questions": [
       {
-       "no": "1",
-       "type": "TRUE_FALSE",
-       "text": "Man hört eine Meldung über einen Waldbrand.",
-       "options": [
-        {
-         "text": "Richtig",
-         "correct": null
-        },
-        {
-         "text": "Falsch",
-         "correct": null
-        }
-       ]
-      },
-      {
-       "no": "2",
+       "no": "A1",
        "type": "SINGLE_CHOICE",
-       "text": "Was darf man nicht machen?",
+       "text": "A1",
        "options": [
         {
-         "text": "Den Wald betreten.",
+         "text": "Am Samstag und Sonntag.",
          "correct": null
         },
         {
-         "text": "Rauchen.",
+         "text": "Sehr schön, ich war bei meinen",
          "correct": null
         },
         {
-         "text": "Rauchentwicklung beobachten.",
+         "text": "Ich habe nächste Woche Urlaub. Großeltern.",
          "correct": null
         }
        ]
       },
       {
-       "no": "3",
-       "type": "TRUE_FALSE",
-       "text": "Die beiden Personen sprechen über einen Wettkampf.",
-       "options": [
-        {
-         "text": "Richtig",
-         "correct": null
-        },
-        {
-         "text": "Falsch",
-         "correct": null
-        }
-       ]
-      },
-      {
-       "no": "4",
+       "no": "A2",
        "type": "SINGLE_CHOICE",
-       "text": "Die Frau findet die Schneeskulptur schön, weil …",
+       "text": "A2",
        "options": [
         {
-         "text": "sie eine Filmszene darstellt.",
+         "text": "Der Supermarkt ist bis zwanzig Uhr",
          "correct": null
         },
         {
-         "text": "sie von Japanern gebaut wurde.",
+         "text": "Ja, ich war schon einkaufen.",
          "correct": null
         },
         {
-         "text": "sie eine interessante Mischung verschiedener Stile ist.",
+         "text": "Ja, bitte zwei Flaschen Wasser. offen.",
          "correct": null
         }
        ]
       },
       {
-       "no": "5",
-       "type": "TRUE_FALSE",
-       "text": "Eine Frau spricht mit einem Mann über ihren Umzug.",
-       "options": [
-        {
-         "text": "Richtig",
-         "correct": null
-        },
-        {
-         "text": "Falsch",
-         "correct": null
-        }
-       ]
-      },
-      {
-       "no": "6",
+       "no": "A3",
        "type": "SINGLE_CHOICE",
-       "text": "Wo steht das Klavier?",
+       "text": "A3",
        "options": [
         {
-         "text": "In einem Einfamilienhaus.",
+         "text": "Ungefähr drei Stunden.",
          "correct": null
         },
         {
-         "text": "In einem Haus mit mehreren Etagen.",
+         "text": "Um zehn Uhr morgens.",
          "correct": null
         },
         {
-         "text": "In einem Haus mit Aufzug.",
+         "text": "Mit der Bahn.",
          "correct": null
         }
        ]
       },
       {
-       "no": "7",
-       "type": "TRUE_FALSE",
-       "text": "Eine Tierärztin spricht über eine Patientin.",
-       "options": [
-        {
-         "text": "Richtig",
-         "correct": null
-        },
-        {
-         "text": "Falsch",
-         "correct": null
-        }
-       ]
-      },
-      {
-       "no": "8",
+       "no": "A4",
        "type": "SINGLE_CHOICE",
-       "text": "Was rät die Frau?",
+       "text": "A4",
        "options": [
         {
-         "text": "Rixie soll bis zum Abend nichts fressen.",
+         "text": "Nein, ich bezahle nicht.",
          "correct": null
         },
         {
-         "text": "Rixie soll das Haus nicht verlassen.",
+         "text": "Der Platz ist vor dem Rathaus.",
          "correct": null
         },
         {
-         "text": "Rixie soll nicht noch einmal kommen.",
+         "text": "Ja, bitte, setzen Sie sich.",
          "correct": null
         }
        ]
       },
       {
-       "no": "9",
-       "type": "TRUE_FALSE",
-       "text": "Ein Mann begrüßt Fernsehzuschauer.",
-       "options": [
-        {
-         "text": "Richtig",
-         "correct": null
-        },
-        {
-         "text": "Falsch",
-         "correct": null
-        }
-       ]
-      },
-      {
-       "no": "10",
+       "no": "A5",
        "type": "SINGLE_CHOICE",
-       "text": "Wer wird vorgestellt?",
+       "text": "A5",
        "options": [
         {
-         "text": "Eine Fußballmannschaft.",
+         "text": "Ich habe keinen Hunger.",
          "correct": null
         },
         {
-         "text": "Fußballfans.",
+         "text": "Einen Tee mit Zitrone, bitte.",
          "correct": null
         },
         {
-         "text": "Der Schiedsrichter.",
+         "text": "Das trinkt er jeden Morgen.",
          "correct": null
         }
        ]
       }
      ],
-     "pages": [
-      12
-     ],
-     "words": null,
-     "same_situation": false,
-     "text_words": 33
+     "text_words": 0
     },
     {
      "title": "Teil 2",
-     "instructions": "Sie hören im Radio ein Interview mit einer Persönlichkeit aus der Welt der Kunst.\nSie hören den Text zweimal. Wählen Sie bei jeder Aufgabe die richtige Lösung.\nLesen Sie jetzt die Aufgaben 11 bis 16. Dazu haben Sie 90 Sekunden Zeit.",
+     "pages": [
+      115
+     ],
+     "instructions": "In diesem Teil hören Sie fünf kurze Nachrichten. Entscheiden Sie bei den Aufgaben A6 bis A10, ob die Aussagen richtig oder falsch sind.\nSie hören jeden Text zweimal.\nHinweis: Wenn die Aussage richtig ist, markieren Sie A. Wenn die Aussage falsch ist, markieren Sie B.",
      "text": "",
+     "words": null,
+     "same_situation": false,
      "questions": [
       {
-       "no": "11",
-       "type": "SINGLE_CHOICE",
-       "text": "Worin unterscheiden sich Modefotografie und Kunstfotografie?",
+       "no": "A6",
+       "type": "TRUE_FALSE",
+       "text": "Herr Schulz kann sein Medikament schon heute abholen.",
        "options": [
         {
-         "text": "Modefotografie dient der Werbung.",
+         "text": "Richtig",
          "correct": null
         },
         {
-         "text": "Modefotografien werden zu höheren Preisen verkauft.",
-         "correct": null
-        },
-        {
-         "text": "Kunstfotografien sind von höherer ästhetischer Qualität.",
+         "text": "Falsch",
          "correct": null
         }
        ]
       },
       {
-       "no": "12",
-       "type": "SINGLE_CHOICE",
-       "text": "Daniela Wicke …",
+       "no": "A7",
+       "type": "TRUE_FALSE",
+       "text": "Heute schließt das ganze Schwimmbad um siebzehn Uhr.",
        "options": [
         {
-         "text": "sucht immer noch das perfekte Model.",
+         "text": "Richtig",
          "correct": null
         },
         {
-         "text": "fotografiert keine Männer.",
-         "correct": null
-        },
-        {
-         "text": "könnte mit andersartigen Fotos eventuell mehr verdienen.",
+         "text": "Falsch",
          "correct": null
         }
        ]
       },
       {
-       "no": "13",
-       "type": "SINGLE_CHOICE",
-       "text": "Die wachsende Kritik an der „Perfektionsindustrie“ …",
+       "no": "A8",
+       "type": "TRUE_FALSE",
+       "text": "Sophie lädt Dilnoza zu einem Konzert ein.",
        "options": [
         {
-         "text": "zwingt viele Modefotografen, ihren Beruf zu wechseln.",
+         "text": "Richtig",
          "correct": null
         },
         {
-         "text": "hat Daniela Wickes Karriere ermöglicht.",
-         "correct": null
-        },
-        {
-         "text": "hat auch die Supermarktwerbung beeinflusst.",
+         "text": "Falsch",
          "correct": null
         }
        ]
       },
       {
-       "no": "14",
-       "type": "SINGLE_CHOICE",
-       "text": "Was kritisiert Daniela Wicke am „Terror der Schönheit“?",
+       "no": "A9",
+       "type": "TRUE_FALSE",
+       "text": "Die Fahrgäste können im Zug trotzdem Getränke bekommen.",
        "options": [
         {
-         "text": "Dass alle Abweichungen vom Ideal als unschön gelten.",
+         "text": "Richtig",
          "correct": null
         },
         {
-         "text": "Dass die Fotos unnatürlich wirken.",
-         "correct": null
-        },
-        {
-         "text": "Dass für Frauen und Männer unterschiedliche Maßstäbe gelten.",
+         "text": "Falsch",
          "correct": null
         }
        ]
       },
       {
-       "no": "15",
-       "type": "SINGLE_CHOICE",
-       "text": "Es können faszinierende Fotos entstehen, wenn …",
+       "no": "A10",
+       "type": "TRUE_FALSE",
+       "text": "Frau Nazarova hat die Stelle schon bekommen.",
        "options": [
         {
-         "text": "man die moderne Technologie auszunutzen versteht.",
+         "text": "Richtig",
          "correct": null
         },
         {
-         "text": "Fotografin und Model eine gute persönliche Beziehung haben.",
-         "correct": null
-        },
-        {
-         "text": "das Model besonders interessant aussieht.",
-         "correct": null
-        }
-       ]
-      },
-      {
-       "no": "16",
-       "type": "SINGLE_CHOICE",
-       "text": "Warum geht Daniela Wicke selten auf Modenschauen?",
-       "options": [
-        {
-         "text": "Man sieht dort nur wenige wirklich gute Models.",
-         "correct": null
-        },
-        {
-         "text": "Dort arbeiten andere Models, als sie sucht.",
-         "correct": null
-        },
-        {
-         "text": "Was sie in einem Model sucht, kann sie dort nicht sehen.",
+         "text": "Falsch",
          "correct": null
         }
        ]
       }
      ],
-     "pages": [
-      13
-     ],
-     "words": null,
-     "same_situation": false,
      "text_words": 0
     },
     {
      "title": "Teil 3",
-     "instructions": "Sie hören im Radio ein Gespräch mit mehreren Personen. Die Personen sprechen über Auslandssemester für Studierende.\nSie hören den Text einmal. Wählen Sie bei jeder Aufgabe: Wer sagt das?\nLesen Sie jetzt die Aufgaben 17 bis 22. Dazu haben Sie 60 Sekunden Zeit.",
-     "text": "Personen: a) Moderatorin · b) Studentin · c) Experte\nBeispiel: 0 Im Ausland gewesen zu sein, ist für Arbeitssuchende oft ein Vorteil.",
+     "pages": [
+      116
+     ],
+     "instructions": "In diesem Teil hören Sie sechs kurze Monologe. Entscheiden Sie bei den Aufgaben A11 bis A16, wer was sagt. Zwei Aussagen bleiben übrig.\nSie hören den Text zweimal.",
+     "text": "Aussagen\nA) Ich plane jede Reise schon Monate vorher bis ins Detail.\nB) Auf Reisen übernachte ich am liebsten bei Einheimischen.\nC) Ich fahre jedes Jahr in dasselbe Hotel.\nD) Ich reise am liebsten ohne festen Plan.\nE) Im Urlaub möchte ich nur am Strand liegen.\nF) Ich verreise nicht mehr mit dem Flugzeug.\nG) Am liebsten bin ich allein unterwegs.\nH) Für mich ist ein Urlaub zu Hause die beste Erholung.",
+     "words": null,
+     "same_situation": false,
      "questions": [
       {
-       "no": "17",
+       "no": "A11",
        "type": "MATCHING",
-       "text": "Es gibt verschiedene Möglichkeiten, um Auslandserfahrungen zu erwerben.",
+       "text": "Person 1",
        "options": [
         {
-         "text": "Moderatorin",
+         "text": "A",
          "correct": null
         },
         {
-         "text": "Studentin",
+         "text": "B",
          "correct": null
         },
         {
-         "text": "Experte",
+         "text": "C",
+         "correct": null
+        },
+        {
+         "text": "D",
+         "correct": null
+        },
+        {
+         "text": "E",
+         "correct": null
+        },
+        {
+         "text": "F",
+         "correct": null
+        },
+        {
+         "text": "G",
+         "correct": null
+        },
+        {
+         "text": "H",
          "correct": null
         }
        ]
       },
       {
-       "no": "18",
+       "no": "A12",
        "type": "MATCHING",
-       "text": "Im Erasmus-Programm kann man auch Punkte für das Studium im Inland sammeln.",
+       "text": "Person 2",
        "options": [
         {
-         "text": "Moderatorin",
+         "text": "A",
          "correct": null
         },
         {
-         "text": "Studentin",
+         "text": "B",
          "correct": null
         },
         {
-         "text": "Experte",
+         "text": "C",
+         "correct": null
+        },
+        {
+         "text": "D",
+         "correct": null
+        },
+        {
+         "text": "E",
+         "correct": null
+        },
+        {
+         "text": "F",
+         "correct": null
+        },
+        {
+         "text": "G",
+         "correct": null
+        },
+        {
+         "text": "H",
          "correct": null
         }
        ]
       },
       {
-       "no": "19",
+       "no": "A13",
        "type": "MATCHING",
-       "text": "Erasmus-Studienkurse werden auf Englisch abgehalten.",
+       "text": "Person 3",
        "options": [
         {
-         "text": "Moderatorin",
+         "text": "A",
          "correct": null
         },
         {
-         "text": "Studentin",
+         "text": "B",
          "correct": null
         },
         {
-         "text": "Experte",
+         "text": "C",
+         "correct": null
+        },
+        {
+         "text": "D",
+         "correct": null
+        },
+        {
+         "text": "E",
+         "correct": null
+        },
+        {
+         "text": "F",
+         "correct": null
+        },
+        {
+         "text": "G",
+         "correct": null
+        },
+        {
+         "text": "H",
          "correct": null
         }
        ]
       },
       {
-       "no": "20",
+       "no": "A14",
        "type": "MATCHING",
-       "text": "Manchmal nehmen Studenten nur an Erasmus teil, weil es ein beliebter Trend ist.",
+       "text": "Person 4",
        "options": [
         {
-         "text": "Moderatorin",
+         "text": "A",
          "correct": null
         },
         {
-         "text": "Studentin",
+         "text": "B",
          "correct": null
         },
         {
-         "text": "Experte",
+         "text": "C",
+         "correct": null
+        },
+        {
+         "text": "D",
+         "correct": null
+        },
+        {
+         "text": "E",
+         "correct": null
+        },
+        {
+         "text": "F",
+         "correct": null
+        },
+        {
+         "text": "G",
+         "correct": null
+        },
+        {
+         "text": "H",
          "correct": null
         }
        ]
       },
       {
-       "no": "21",
+       "no": "A15",
        "type": "MATCHING",
-       "text": "Statt Auslandserfahrungen kann auch ein gutes Netzwerk bei der Stellensuche helfen.",
+       "text": "Person 5",
        "options": [
         {
-         "text": "Moderatorin",
+         "text": "A",
          "correct": null
         },
         {
-         "text": "Studentin",
+         "text": "B",
          "correct": null
         },
         {
-         "text": "Experte",
+         "text": "C",
+         "correct": null
+        },
+        {
+         "text": "D",
+         "correct": null
+        },
+        {
+         "text": "E",
+         "correct": null
+        },
+        {
+         "text": "F",
+         "correct": null
+        },
+        {
+         "text": "G",
+         "correct": null
+        },
+        {
+         "text": "H",
          "correct": null
         }
        ]
       },
       {
-       "no": "22",
+       "no": "A16",
        "type": "MATCHING",
-       "text": "Die Statistik zur Partnerwahl der Studierenden könnte falsch sein.",
+       "text": "Person 6",
        "options": [
         {
-         "text": "Moderatorin",
+         "text": "A",
          "correct": null
         },
         {
-         "text": "Studentin",
+         "text": "B",
          "correct": null
         },
         {
-         "text": "Experte",
+         "text": "C",
+         "correct": null
+        },
+        {
+         "text": "D",
+         "correct": null
+        },
+        {
+         "text": "E",
+         "correct": null
+        },
+        {
+         "text": "F",
+         "correct": null
+        },
+        {
+         "text": "G",
+         "correct": null
+        },
+        {
+         "text": "H",
          "correct": null
         }
        ]
       }
      ],
-     "pages": [
-      14
-     ],
-     "words": null,
-     "same_situation": false,
-     "text_words": 20
+     "text_words": 72
     },
     {
      "title": "Teil 4",
-     "instructions": "Sie hören einen kurzen Vortrag. Der Redner spricht über das Thema „Drohnen“.\nSie hören den Text zweimal. Wählen Sie bei jeder Aufgabe die richtige Lösung.\nLesen Sie jetzt die Aufgaben 23 bis 30. Dazu haben Sie 90 Sekunden Zeit.",
+     "pages": [
+      117
+     ],
+     "instructions": "In diesem Teil hören Sie ein Interview. Entscheiden Sie bei den Aufgaben A17 bis A23, ob die Aussagen richtig oder falsch sind.\nSie hören den Text zweimal.\nHinweis: Wenn die Aussage richtig ist, markieren Sie auf dem Antwortblatt A. Wenn die Aussage falsch ist, markieren Sie auf dem Antwortblatt B. B",
      "text": "",
+     "words": null,
+     "same_situation": false,
      "questions": [
       {
-       "no": "23",
-       "type": "SINGLE_CHOICE",
-       "text": "Der Informationsabend …",
+       "no": "A17",
+       "type": "TRUE_FALSE",
+       "text": "Herr Fischer arbeitet schon seit mehr als zehn Jahren vor allem nachts.",
        "options": [
         {
-         "text": "wird von Herrn Kessler allein bestritten.",
+         "text": "Richtig",
          "correct": null
         },
         {
-         "text": "beschränkt sich auf das Thema Hobbydrohnen.",
-         "correct": null
-        },
-        {
-         "text": "bietet Informationen zu den geltenden Vorschriften.",
+         "text": "Falsch",
          "correct": null
         }
        ]
       },
       {
-       "no": "24",
-       "type": "SINGLE_CHOICE",
-       "text": "Was wird die Zukunft der Drohnenentwicklung bringen?",
+       "no": "A18",
+       "type": "TRUE_FALSE",
+       "text": "Seine Nachtschicht dauert länger als acht Stunden.",
        "options": [
         {
-         "text": "Die Aufnahmetechnik soll revolutioniert werden.",
+         "text": "Richtig",
          "correct": null
         },
         {
-         "text": "Das lässt sich nicht voraussagen.",
-         "correct": null
-        },
-        {
-         "text": "Es werden spezielle Drohnen zur Tierbeobachtung entwickelt werden.",
+         "text": "Falsch",
          "correct": null
         }
        ]
       },
       {
-       "no": "25",
-       "type": "SINGLE_CHOICE",
-       "text": "Die Bilder von Drohnen in der Verkehrsüberwachung …",
+       "no": "A19",
+       "type": "TRUE_FALSE",
+       "text": "Nachts gibt es für ihn nie viel zu tun.",
        "options": [
         {
-         "text": "ermöglichen eine rasche Entscheidung über notwendige Maßnahmen.",
+         "text": "Richtig",
          "correct": null
         },
         {
-         "text": "werden direkt an Helikopter übermittelt.",
-         "correct": null
-        },
-        {
-         "text": "sind bislang noch sehr kostenintensiv.",
+         "text": "Falsch",
          "correct": null
         }
        ]
       },
       {
-       "no": "26",
-       "type": "SINGLE_CHOICE",
-       "text": "Durch den Einsatz von Drohnen kann man …",
+       "no": "A20",
+       "type": "TRUE_FALSE",
+       "text": "Manche Patienten möchten in der Nacht vor allem, dass ihnen jemand zuhört.",
        "options": [
         {
-         "text": "Rettungsmaßnahmen effektiver aufeinander abstimmen.",
+         "text": "Richtig",
          "correct": null
         },
         {
-         "text": "viele Notsituationen abwenden.",
-         "correct": null
-        },
-        {
-         "text": "die Rettungsmannschaften einfacher verständigen.",
+         "text": "Falsch",
          "correct": null
         }
        ]
       },
       {
-       "no": "27",
-       "type": "SINGLE_CHOICE",
-       "text": "Wie viele US-Landwirte interessieren sich für Drohnen?",
+       "no": "A21",
+       "type": "TRUE_FALSE",
+       "text": "Nach der Arbeit schläft Herr Fischer meistens nur drei Stunden.",
        "options": [
         {
-         "text": "Fast jeder Zweite.",
+         "text": "Richtig",
          "correct": null
         },
         {
-         "text": "Ungefähr ein Drittel.",
-         "correct": null
-        },
-        {
-         "text": "Circa 60 Prozent.",
+         "text": "Falsch",
          "correct": null
         }
        ]
       },
       {
-       "no": "28",
-       "type": "SINGLE_CHOICE",
-       "text": "Es gibt eine Drohne, die …",
+       "no": "A22",
+       "type": "TRUE_FALSE",
+       "text": "Er würde gern in den Tagdienst wechseln.",
        "options": [
         {
-         "text": "eine Bedrohung für Bienen darstellt.",
+         "text": "Richtig",
          "correct": null
         },
         {
-         "text": "wie Bienen Nektar sammelt.",
-         "correct": null
-        },
-        {
-         "text": "die Rolle von Bienen bei der Pflanzenbefruchtung übernehmen kann.",
+         "text": "Falsch",
          "correct": null
         }
        ]
       },
       {
-       "no": "29",
-       "type": "SINGLE_CHOICE",
-       "text": "Man benötigt einen Kenntnisnachweis, …",
+       "no": "A23",
+       "type": "TRUE_FALSE",
+       "text": "Herr Fischer hält mehr Personal in der Nacht für nötig.",
        "options": [
         {
-         "text": "um mit der Drohne ein fremdes Wohngrundstück zu überfliegen.",
+         "text": "Richtig",
          "correct": null
         },
         {
-         "text": "wenn die Drohne ein bestimmtes Gewicht überschreitet.",
-         "correct": null
-        },
-        {
-         "text": "wenn man noch nicht volljährig ist.",
-         "correct": null
-        }
-       ]
-      },
-      {
-       "no": "30",
-       "type": "SINGLE_CHOICE",
-       "text": "Das Rätselhafte an dem Beinahe-Unfall war …",
-       "options": [
-        {
-         "text": "der plötzliche Betriebsausfall der Drohne.",
-         "correct": null
-        },
-        {
-         "text": "die erstaunliche Reaktion des Skifahrers.",
-         "correct": null
-        },
-        {
-         "text": "die Fluggeschwindigkeit der Drohne.",
+         "text": "Falsch",
          "correct": null
         }
        ]
       }
      ],
+     "text_words": 0
+    },
+    {
+     "title": "Teil 5",
      "pages": [
-      15
+      118
      ],
+     "instructions": "In diesem Teil hören Sie ein Gespräch zwischen mehreren Personen. Ordnen Sie die Aussagen A24 bis A29 den Sprechern A, B oder C zu.\nSie hören den Text zweimal.",
+     "text": "Sprecher: A) Wirtschaftswissenschaftlerin Frau Dr. Stein · B) Bäckermeister Herr Koch · C) Frau Ahmadi von der Verbraucherberatung",
      "words": null,
      "same_situation": false,
+     "questions": [
+      {
+       "no": "A24",
+       "type": "MATCHING",
+       "text": "Kartenzahlungen kosten kleine Geschäfte spürbar Geld.",
+       "options": [
+        {
+         "text": "Wirtschaftswissenschaftlerin Frau Dr. Stein",
+         "correct": null
+        },
+        {
+         "text": "Bäckermeister Herr Koch",
+         "correct": null
+        },
+        {
+         "text": "Frau Ahmadi von der Verbraucherberatung",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A25",
+       "type": "MATCHING",
+       "text": "Ohne Bargeld wäre es schwerer, Einnahmen vor dem Staat zu verstecken.",
+       "options": [
+        {
+         "text": "Wirtschaftswissenschaftlerin Frau Dr. Stein",
+         "correct": null
+        },
+        {
+         "text": "Bäckermeister Herr Koch",
+         "correct": null
+        },
+        {
+         "text": "Frau Ahmadi von der Verbraucherberatung",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A26",
+       "type": "MATCHING",
+       "text": "Beim digitalen Bezahlen entstehen viele Daten über unser Privatleben.",
+       "options": [
+        {
+         "text": "Wirtschaftswissenschaftlerin Frau Dr. Stein",
+         "correct": null
+        },
+        {
+         "text": "Bäckermeister Herr Koch",
+         "correct": null
+        },
+        {
+         "text": "Frau Ahmadi von der Verbraucherberatung",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A27",
+       "type": "MATCHING",
+       "text": "Für manche Gruppen wäre es ohne Münzen sehr schwierig.",
+       "options": [
+        {
+         "text": "Wirtschaftswissenschaftlerin Frau Dr. Stein",
+         "correct": null
+        },
+        {
+         "text": "Bäckermeister Herr Koch",
+         "correct": null
+        },
+        {
+         "text": "Frau Ahmadi von der Verbraucherberatung",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A28",
+       "type": "MATCHING",
+       "text": "Statt Bargeld ganz zu verbieten, könnte man hohe Barzahlungen begrenzen.",
+       "options": [
+        {
+         "text": "Wirtschaftswissenschaftlerin Frau Dr. Stein",
+         "correct": null
+        },
+        {
+         "text": "Bäckermeister Herr Koch",
+         "correct": null
+        },
+        {
+         "text": "Frau Ahmadi von der Verbraucherberatung",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A29",
+       "type": "MATCHING",
+       "text": "Mit Karte geht es an der Kasse schneller.",
+       "options": [
+        {
+         "text": "Wirtschaftswissenschaftlerin Frau Dr. Stein",
+         "correct": null
+        },
+        {
+         "text": "Bäckermeister Herr Koch",
+         "correct": null
+        },
+        {
+         "text": "Frau Ahmadi von der Verbraucherberatung",
+         "correct": null
+        }
+       ]
+      }
+     ],
+     "text_words": 18
+    },
+    {
+     "title": "Teil 6",
+     "pages": [
+      119,
+      120
+     ],
+     "instructions": "In diesem Teil hören Sie einen Vortrag. Zu diesem Text lösen Sie sechs Aufgaben.\nMarkieren Sie bei den Aufgaben A30 bis A35 die richtige Antwort A, B oder C.\nSie hören den Text zweimal.",
+     "text": "",
+     "words": null,
+     "same_situation": false,
+     "questions": [
+      {
+       "no": "A30",
+       "type": "SINGLE_CHOICE",
+       "text": "Was versteht die Rednerin unter Lärm?",
+       "options": [
+        {
+         "text": "Geräusche, die als störend empfunden werden.",
+         "correct": null
+        },
+        {
+         "text": "Alle Geräusche über zehn Dezibel.",
+         "correct": null
+        },
+        {
+         "text": "Ausschließlich die Geräusche des Verkehrs.",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A31",
+       "type": "SINGLE_CHOICE",
+       "text": "Was bedeutet eine Zunahme um zehn Dezibel?",
+       "options": [
+        {
+         "text": "Man hört kaum einen Unterschied.",
+         "correct": null
+        },
+        {
+         "text": "Das Gehör wird sofort geschädigt.",
+         "correct": null
+        },
+        {
+         "text": "Man empfindet das Geräusch etwa doppelt so laut.",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A32",
+       "type": "SINGLE_CHOICE",
+       "text": "Welche Folge kann ständiger Verkehrslärm haben?",
+       "options": [
+        {
+         "text": "Man verliert innerhalb weniger Tage das Gehör.",
+         "correct": null
+        },
+        {
+         "text": "Der Puls wird dauerhaft langsamer.",
+         "correct": null
+        },
+        {
+         "text": "Das Risiko für Erkrankungen des Herzens steigt.",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A33",
+       "type": "SINGLE_CHOICE",
+       "text": "Was zeigen die Messungen im Schlaflabor?",
+       "options": [
+        {
+         "text": "Nach kurzer Zeit reagiert der Körper nicht mehr auf Lärm.",
+         "correct": null
+        },
+        {
+         "text": "Der Körper reagiert auch dann, wenn man nicht aufwacht.",
+         "correct": null
+        },
+        {
+         "text": "Wer sich gewöhnt hat, schläft besser als andere.",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A34",
+       "type": "SINGLE_CHOICE",
+       "text": "Was wurde an Schulen in der Nähe von Flughäfen beobachtet?",
+       "options": [
+        {
+         "text": "Kinder lernen dort möglicherweise langsamer lesen.",
+         "correct": null
+        },
+        {
+         "text": "Kinder interessieren sich dort weniger für Musik.",
+         "correct": null
+        },
+        {
+         "text": "Kinder lernen dort, sich besonders gut zu konzentrieren.",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A35",
+       "type": "SINGLE_CHOICE",
+       "text": "Welche Maßnahme hält die Rednerin für am wirksamsten?",
+       "options": [
+        {
+         "text": "Schallschutzfenster in allen Wohnungen.",
+         "correct": null
+        },
+        {
+         "text": "Den Lärm dort zu verringern, wo er entsteht.",
+         "correct": null
+        },
+        {
+         "text": "Beim Spazierengehen Kopfhörer zu tragen.",
+         "correct": null
+        }
+       ]
+      }
+     ],
      "text_words": 0
     }
    ],
    "title": "Hören",
    "duration_minutes": 60,
-   "total_points": 30
+   "total_points": 35
   },
   {
    "type": "SCHREIBEN",
@@ -1702,7 +1916,7 @@
  "review": [
   {
    "where": "allgemein",
-   "note": "Im PDF gibt es keine Lösungen: alle Antwortschlüssel fehlen und müssen im Admin-Panel eingetragen werden."
+   "note": "Im PDF gibt es keine Lösungen: die 35 Hören-Schlüssel im Admin-Panel eintragen und die Hören-Audios hochladen, dann veröffentlichen."
   },
   {
    "where": "allgemein",
@@ -1723,14 +1937,6 @@
   {
    "where": "Sprechen Teil 2",
    "note": "Sprechen Teil 2 (S. 19): Anders als in Variante 1–4 ist Teil 2 hier ein Bild mit drei Fragen (kein Monolog mit Stichpunkten) — so übernommen."
-  },
-  {
-   "where": "Hören",
-   "note": "source: Bildseiten 12–15 (Grafik, kein Textlayer) — aus Bild abgeschrieben, prüfen"
-  },
-  {
-   "where": "Hören Teil 1",
-   "note": "Teil 1: Die Grafik zeigt auch bei den Aufgaben 2, 4, 6, 8, 10 zusätzlich „Richtig / Falsch“ — vermutlich Layoutfehler; importiert als a/b/c."
   }
  ]
 }

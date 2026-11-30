@@ -3,8 +3,8 @@
  "content_id": "vizu-multilevel-mt02",
  "title": "Modelltest 2",
  "origin": "pdf",
- "source_pdf": "Multilevel Mock Variant 2.pdf",
- "description": "Multilevel Modelltest 2 — aus „Multilevel Mock Variant 2.pdf“ (Der Deutschlehrer: Zayniddinkhuja Makhmudov).",
+ "source_pdf": "Multilevel Mock Test 2026 - Modelltest 1-10.pdf",
+ "description": "Multilevel Modelltest 2 — aus „Multilevel Mock Test 2026 - Modelltest 1-10.pdf“ (Der Deutschlehrer: Zayniddinkhuja Makhmudov).",
  "kompetenzen": [
   {
    "type": "LESEN",
@@ -992,611 +992,824 @@
    "teile": [
     {
      "title": "Teil 1",
-     "instructions": "Sie hören fünf Gespräche und Äußerungen. Sie hören jeden Text einmal.\nZu jedem Text lösen Sie zwei Aufgaben. Wählen Sie bei jeder Aufgabe die richtige Lösung.\nLesen Sie jetzt das Beispiel. Dazu haben Sie 15 Sekunden Zeit.",
-     "text": "Beispiel\n0 Ein Mann telefoniert mit der Autowerkstatt. (Richtig / Falsch)\n0 Was für ein Problem gibt es mit dem Wagen? a) Es gab einen Unfall auf der Autobahn b) Er hat kein Benzin mehr c) Er kann nicht mehr fahren",
+     "pages": [
+      39
+     ],
+     "instructions": "In diesem Teil hören Sie fünf Fragen. Wie können die Fragen beantwortet werden?\nMarkieren Sie die richtige Antwort A, B oder C. Sie hören die Fragen zwei Mal.\nHinweis: Sie hören nur die Fragen. Lesen Sie jetzt die Antworten von A1 bis A5.",
+     "text": "",
+     "words": null,
+     "same_situation": false,
      "questions": [
       {
-       "no": "1",
-       "type": "TRUE_FALSE",
-       "text": "Ein Jugendlicher ruft bei einem Fitness-Studio an.",
-       "options": [
-        {
-         "text": "Richtig",
-         "correct": null
-        },
-        {
-         "text": "Falsch",
-         "correct": null
-        }
-       ]
-      },
-      {
-       "no": "2",
+       "no": "A1",
        "type": "SINGLE_CHOICE",
-       "text": "Wann findet die Ski-Gymnastik statt?",
+       "text": "A1",
        "options": [
         {
-         "text": "Wenn es genügend Teilnehmer gibt",
+         "text": "Um sieben Uhr.",
          "correct": null
         },
         {
-         "text": "Wenn die Ski-Saison beginnt",
+         "text": "Meistens mit der Straßenbahn.",
          "correct": null
         },
         {
-         "text": "Sobald jemand sich dafür interessiert",
+         "text": "Ich arbeite bei einer Bank.",
          "correct": null
         }
        ]
       },
       {
-       "no": "3",
-       "type": "TRUE_FALSE",
-       "text": "Im Radio wird eine Sehenswürdigkeit empfohlen.",
-       "options": [
-        {
-         "text": "Richtig",
-         "correct": null
-        },
-        {
-         "text": "Falsch",
-         "correct": null
-        }
-       ]
-      },
-      {
-       "no": "4",
+       "no": "A2",
        "type": "SINGLE_CHOICE",
-       "text": "Bei der Veranstaltung kann man …",
+       "text": "A2",
        "options": [
         {
-         "text": "das Schloss besichtigen",
+         "text": "Ja, gern. Wann trefft ihr euch?",
          "correct": null
         },
         {
-         "text": "Musik aus verschiedenen Epochen hören",
+         "text": "Nein, ich war am Samstag zu Hause.",
          "correct": null
         },
         {
-         "text": "historische Kostüme anziehen",
+         "text": "Das Schwimmbad ist neben der Schule.",
          "correct": null
         }
        ]
       },
       {
-       "no": "5",
-       "type": "TRUE_FALSE",
-       "text": "Die Bibliothekarin verlangt für die Ausleihe einen Bibliotheksausweis.",
-       "options": [
-        {
-         "text": "Richtig",
-         "correct": null
-        },
-        {
-         "text": "Falsch",
-         "correct": null
-        }
-       ]
-      },
-      {
-       "no": "6",
+       "no": "A3",
        "type": "SINGLE_CHOICE",
-       "text": "Was möchte die Jugendliche?",
+       "text": "A3",
        "options": [
         {
-         "text": "Einen Bibliotheksausweis beantragen",
+         "text": "Jeden Montag und Mittwoch.",
          "correct": null
         },
         {
-         "text": "Für ihren Bruder haften",
+         "text": "In einer Sprachschule.",
          "correct": null
         },
         {
-         "text": "Ohne eigenen Bibliotheksausweis Bücher ausleihen",
+         "text": "Seit ungefähr einem Jahr.",
          "correct": null
         }
        ]
       },
       {
-       "no": "7",
-       "type": "TRUE_FALSE",
-       "text": "Zwei Personen unterhalten sich über einen Zahnarzt.",
-       "options": [
-        {
-         "text": "Richtig",
-         "correct": null
-        },
-        {
-         "text": "Falsch",
-         "correct": null
-        }
-       ]
-      },
-      {
-       "no": "8",
+       "no": "A4",
        "type": "SINGLE_CHOICE",
-       "text": "Die Betäubung dauert …",
+       "text": "A4",
        "options": [
         {
-         "text": "etwa drei Stunden",
+         "text": "Sie kostet einen Euro zwanzig.",
          "correct": null
         },
         {
-         "text": "unterschiedlich lange",
+         "text": "Dort hinten, neben dem Käse.",
          "correct": null
         },
         {
-         "text": "höchstens drei Stunden",
+         "text": "Ja, ich trinke sie gern.",
          "correct": null
         }
        ]
       },
       {
-       "no": "9",
-       "type": "TRUE_FALSE",
-       "text": "Ein Professor hält eine Linguistik-Vorlesung.",
-       "options": [
-        {
-         "text": "Richtig",
-         "correct": null
-        },
-        {
-         "text": "Falsch",
-         "correct": null
-        }
-       ]
-      },
-      {
-       "no": "10",
+       "no": "A5",
        "type": "SINGLE_CHOICE",
-       "text": "Die Ergebnisse erhalten die Prüflinge …",
+       "text": "A5",
        "options": [
         {
-         "text": "in wenigen Tagen",
+         "text": "Ich habe mit meiner Mutter gekocht.",
          "correct": null
         },
         {
-         "text": "so schnell wie möglich",
+         "text": "Ich gehe heute früh ins Bett.",
          "correct": null
         },
         {
-         "text": "über das Internet",
+         "text": "Am Abend habe ich leider keine Zeit.",
          "correct": null
         }
        ]
       }
      ],
-     "pages": [
-      13
-     ],
-     "words": null,
-     "same_situation": false,
-     "text_words": 40
+     "text_words": 0
     },
     {
      "title": "Teil 2",
-     "instructions": "Sie hören im Radio ein Interview mit einer Persönlichkeit aus der Welt der Kunst. Sie hören den Text zweimal.\nWählen Sie bei jeder Aufgabe die richtige Lösung. Lesen Sie jetzt die Aufgaben 11 bis 16.\nDazu haben Sie 90 Sekunden Zeit.",
+     "pages": [
+      40
+     ],
+     "instructions": "In diesem Teil hören Sie fünf kurze Nachrichten. Entscheiden Sie bei den Aufgaben A6 bis A10, ob die Aussagen richtig oder falsch sind.\nSie hören jeden Text zweimal.\nHinweis: Wenn die Aussage richtig ist, markieren Sie A. Wenn die Aussage falsch ist, markieren Sie B.",
      "text": "",
+     "words": null,
+     "same_situation": false,
      "questions": [
       {
-       "no": "11",
-       "type": "SINGLE_CHOICE",
-       "text": "Leser, die gern Krimis lesen, …",
+       "no": "A6",
+       "type": "TRUE_FALSE",
+       "text": "Die Praxis bietet Frau Weber einen neuen Termin am Donnerstag um zehn Uhr an.",
        "options": [
         {
-         "text": "finden regionale Krimis besonders spannend",
+         "text": "Richtig",
          "correct": null
         },
         {
-         "text": "kennen wahrscheinlich Krimis von Lisa Graf-Riemann",
-         "correct": null
-        },
-        {
-         "text": "interessieren sich für ein Interview mit der Autorin",
+         "text": "Falsch",
          "correct": null
         }
        ]
       },
       {
-       "no": "12",
-       "type": "SINGLE_CHOICE",
-       "text": "Woher bekommt die Autorin ihre Inspiration?",
+       "no": "A7",
+       "type": "TRUE_FALSE",
+       "text": "Der Zug nach Salzburg fällt heute aus.",
        "options": [
         {
-         "text": "Von der Gegend, in der sie wohnt",
+         "text": "Richtig",
          "correct": null
         },
         {
-         "text": "Von der Polizei in München",
-         "correct": null
-        },
-        {
-         "text": "Von sieben weiteren Krimis",
+         "text": "Falsch",
          "correct": null
         }
        ]
       },
       {
-       "no": "13",
-       "type": "SINGLE_CHOICE",
-       "text": "Was für Figuren kommen in den Krimis vor?",
+       "no": "A8",
+       "type": "TRUE_FALSE",
+       "text": "Das Angebot für Äpfel gilt die ganze Woche.",
        "options": [
         {
-         "text": "Wirklich existierende",
+         "text": "Richtig",
          "correct": null
         },
         {
-         "text": "Gut recherchierte",
-         "correct": null
-        },
-        {
-         "text": "Figuren mit ihren positiven und negativen Seiten",
+         "text": "Falsch",
          "correct": null
         }
        ]
       },
       {
-       "no": "14",
-       "type": "SINGLE_CHOICE",
-       "text": "Alfred Hitchcock hatte in seinen Filmen …",
+       "no": "A9",
+       "type": "TRUE_FALSE",
+       "text": "Markus kommt erst später zur Party, weil er arbeiten muss.",
        "options": [
         {
-         "text": "oft einen kleinen Auftritt",
+         "text": "Richtig",
          "correct": null
         },
         {
-         "text": "besondere Szenen mit Passanten",
-         "correct": null
-        },
-        {
-         "text": "oft bestimmte Hauptfiguren",
+         "text": "Falsch",
          "correct": null
         }
        ]
       },
       {
-       "no": "15",
-       "type": "SINGLE_CHOICE",
-       "text": "Mit einem Co-Autor zu schreiben …",
+       "no": "A10",
+       "type": "TRUE_FALSE",
+       "text": "Herr Aliev muss für das bestellte Buch eine Gebühr bezahlen.",
        "options": [
         {
-         "text": "erschwert die Arbeit",
+         "text": "Richtig",
          "correct": null
         },
         {
-         "text": "nimmt der Autorin Arbeit ab",
-         "correct": null
-        },
-        {
-         "text": "ist immer ein ziemliches Risiko",
-         "correct": null
-        }
-       ]
-      },
-      {
-       "no": "16",
-       "type": "SINGLE_CHOICE",
-       "text": "Warum würde die Autorin einer Krimi-Verfilmung zustimmen?",
-       "options": [
-        {
-         "text": "Weil ihr Filme gefallen",
-         "correct": null
-        },
-        {
-         "text": "Weil sie dann ihre Figuren sprechen hört",
-         "correct": null
-        },
-        {
-         "text": "Weil ihre Figuren dann berühmt werden",
+         "text": "Falsch",
          "correct": null
         }
        ]
       }
      ],
-     "pages": [
-      14
-     ],
-     "words": null,
-     "same_situation": false,
      "text_words": 0
     },
     {
      "title": "Teil 3",
-     "instructions": "Sie hören im Radio ein Gespräch mit mehreren Personen. Die Personen sprechen über einen YouTube-Kanal für Schüler.\nSie hören den Text einmal. Wählen Sie bei jeder Aufgabe: Wer sagt das?\nLesen Sie jetzt die Aufgaben 17 bis 22. Dazu haben Sie 60 Sekunden Zeit.",
-     "text": "Personen: a) Moderatorin · b) YouTuberin · c) YouTuber\nBeispiel: 0 Auch wenn man kein Popstar ist, kann man bei YouTube viele Fans haben. (a)",
+     "pages": [
+      41
+     ],
+     "instructions": "In diesem Teil hören Sie sechs kurze Monologe. Entscheiden Sie bei den Aufgaben A11 bis A16, wer was sagt. Zwei Aussagen bleiben übrig.\nSie hören den Text zweimal.",
+     "text": "Aussagen\nA) Ich spare Geld, weil ich mir die Wohnung mit anderen teile.\nB) Ich genieße die Ruhe auf dem Land, obwohl ich lange unterwegs bin.\nC) Ich wohne noch bei meinen Eltern und möchte vorerst nicht ausziehen.\nD) Mir ist wichtig, dass ich alles schnell erreichen kann, auch ohne Auto.\nE) Ich suche schon lange eine Wohnung, habe aber noch keine gefunden.\nF) Ich habe mich bewusst für eine sehr kleine Wohnung entschieden.\nG) Ich möchte mir bald ein eigenes Haus kaufen.\nH) Mit meinen Nachbarn habe ich oft Streit.",
+     "words": null,
+     "same_situation": false,
      "questions": [
       {
-       "no": "17",
+       "no": "A11",
        "type": "MATCHING",
-       "text": "Das Angebot des YouTube-Kanals beschränkt sich nicht auf Mathematik.",
+       "text": "Person 1",
        "options": [
         {
-         "text": "Moderatorin",
+         "text": "A",
          "correct": null
         },
         {
-         "text": "YouTuberin",
+         "text": "B",
          "correct": null
         },
         {
-         "text": "YouTuber",
+         "text": "C",
+         "correct": null
+        },
+        {
+         "text": "D",
+         "correct": null
+        },
+        {
+         "text": "E",
+         "correct": null
+        },
+        {
+         "text": "F",
+         "correct": null
+        },
+        {
+         "text": "G",
+         "correct": null
+        },
+        {
+         "text": "H",
          "correct": null
         }
        ]
       },
       {
-       "no": "18",
+       "no": "A12",
        "type": "MATCHING",
-       "text": "In den Videos wird nicht die übliche Unterrichtssprache verwendet.",
+       "text": "Person 2",
        "options": [
         {
-         "text": "Moderatorin",
+         "text": "A",
          "correct": null
         },
         {
-         "text": "YouTuberin",
+         "text": "B",
          "correct": null
         },
         {
-         "text": "YouTuber",
+         "text": "C",
+         "correct": null
+        },
+        {
+         "text": "D",
+         "correct": null
+        },
+        {
+         "text": "E",
+         "correct": null
+        },
+        {
+         "text": "F",
+         "correct": null
+        },
+        {
+         "text": "G",
+         "correct": null
+        },
+        {
+         "text": "H",
          "correct": null
         }
        ]
       },
       {
-       "no": "19",
+       "no": "A13",
        "type": "MATCHING",
-       "text": "Der YouTube-Kanal hat nicht nur festes Personal.",
+       "text": "Person 3",
        "options": [
         {
-         "text": "Moderatorin",
+         "text": "A",
          "correct": null
         },
         {
-         "text": "YouTuberin",
+         "text": "B",
          "correct": null
         },
         {
-         "text": "YouTuber",
+         "text": "C",
+         "correct": null
+        },
+        {
+         "text": "D",
+         "correct": null
+        },
+        {
+         "text": "E",
+         "correct": null
+        },
+        {
+         "text": "F",
+         "correct": null
+        },
+        {
+         "text": "G",
+         "correct": null
+        },
+        {
+         "text": "H",
          "correct": null
         }
        ]
       },
       {
-       "no": "20",
+       "no": "A14",
        "type": "MATCHING",
-       "text": "Die Werbeeinnahmen sind mehr als kostendeckend.",
+       "text": "Person 4",
        "options": [
         {
-         "text": "Moderatorin",
+         "text": "A",
          "correct": null
         },
         {
-         "text": "YouTuberin",
+         "text": "B",
          "correct": null
         },
         {
-         "text": "YouTuber",
+         "text": "C",
+         "correct": null
+        },
+        {
+         "text": "D",
+         "correct": null
+        },
+        {
+         "text": "E",
+         "correct": null
+        },
+        {
+         "text": "F",
+         "correct": null
+        },
+        {
+         "text": "G",
+         "correct": null
+        },
+        {
+         "text": "H",
          "correct": null
         }
        ]
       },
       {
-       "no": "21",
+       "no": "A15",
        "type": "MATCHING",
-       "text": "Die Nutzer bevorzugen es, Werbung zu sehen, anstatt zu bezahlen.",
+       "text": "Person 5",
        "options": [
         {
-         "text": "Moderatorin",
+         "text": "A",
          "correct": null
         },
         {
-         "text": "YouTuberin",
+         "text": "B",
          "correct": null
         },
         {
-         "text": "YouTuber",
+         "text": "C",
+         "correct": null
+        },
+        {
+         "text": "D",
+         "correct": null
+        },
+        {
+         "text": "E",
+         "correct": null
+        },
+        {
+         "text": "F",
+         "correct": null
+        },
+        {
+         "text": "G",
+         "correct": null
+        },
+        {
+         "text": "H",
          "correct": null
         }
        ]
       },
       {
-       "no": "22",
+       "no": "A16",
        "type": "MATCHING",
-       "text": "Für gute Schüler gab es vorher praktisch keine Nachhilfeangebote.",
+       "text": "Person 6",
        "options": [
         {
-         "text": "Moderatorin",
+         "text": "A",
          "correct": null
         },
         {
-         "text": "YouTuberin",
+         "text": "B",
          "correct": null
         },
         {
-         "text": "YouTuber",
+         "text": "C",
+         "correct": null
+        },
+        {
+         "text": "D",
+         "correct": null
+        },
+        {
+         "text": "E",
+         "correct": null
+        },
+        {
+         "text": "F",
+         "correct": null
+        },
+        {
+         "text": "G",
+         "correct": null
+        },
+        {
+         "text": "H",
          "correct": null
         }
        ]
       }
      ],
-     "pages": [
-      15,
-      16
-     ],
-     "words": null,
-     "same_situation": false,
-     "text_words": 23
+     "text_words": 91
     },
     {
      "title": "Teil 4",
-     "instructions": "Sie hören einen kurzen Vortrag. Der Redner spricht über das Thema „Aufsicht beim Spielen“.\nSie hören den Text zweimal. Wählen Sie bei jeder Aufgabe die richtige Lösung.\nLesen Sie jetzt die Aufgaben 23 bis 30. Dazu haben Sie 90 Sekunden Zeit.",
+     "pages": [
+      42
+     ],
+     "instructions": "In diesem Teil hören Sie ein Interview. Entscheiden Sie bei den Aufgaben A17 bis A23, ob die Aussagen richtig oder falsch sind.\nSie hören den Text zweimal.\nHinweis: Wenn die Aussage richtig ist, markieren Sie auf dem Antwortblatt A. Wenn die Aussage falsch ist, markieren Sie auf dem Antwortblatt B. B",
      "text": "",
+     "words": null,
+     "same_situation": false,
      "questions": [
       {
-       "no": "23",
-       "type": "SINGLE_CHOICE",
-       "text": "Spielen ist wichtig für Kinder, weil …",
+       "no": "A17",
+       "type": "TRUE_FALSE",
+       "text": "Die Freiwilligen erhalten für ihren Einsatz einen kleinen Lohn.",
        "options": [
         {
-         "text": "sie sich sonst langweilen.",
+         "text": "Richtig",
          "correct": null
         },
         {
-         "text": "sie viel lernen wollen.",
-         "correct": null
-        },
-        {
-         "text": "ihr Gehirn dies braucht.",
+         "text": "Falsch",
          "correct": null
         }
        ]
       },
       {
-       "no": "24",
-       "type": "SINGLE_CHOICE",
-       "text": "Wie sollte das Gebiet sein, in dem Kinder spielen?",
+       "no": "A18",
+       "type": "TRUE_FALSE",
+       "text": "Heute ist die größte Gruppe der neuen Freiwilligen zwischen Mitte zwanzig und vierzig.",
        "options": [
         {
-         "text": "Möglichst groß.",
+         "text": "Richtig",
          "correct": null
         },
         {
-         "text": "Ohne jede Gefahr.",
-         "correct": null
-        },
-        {
-         "text": "In der Nähe.",
+         "text": "Falsch",
          "correct": null
         }
        ]
       },
       {
-       "no": "25",
-       "type": "SINGLE_CHOICE",
-       "text": "Woran mangelt es vielen Kindern?",
+       "no": "A19",
+       "type": "TRUE_FALSE",
+       "text": "Bei allen Projekten muss man mindestens einmal pro Woche Zeit haben.",
        "options": [
         {
-         "text": "An Gelegenheiten, mit anderen zu spielen.",
+         "text": "Richtig",
          "correct": null
         },
         {
-         "text": "An der Möglichkeit, ohne Erwachsene etwas zu tun.",
-         "correct": null
-        },
-        {
-         "text": "An elterlicher Fürsorge.",
+         "text": "Falsch",
          "correct": null
         }
        ]
       },
       {
-       "no": "26",
-       "type": "SINGLE_CHOICE",
-       "text": "Wie sollten sich Eltern verhalten?",
+       "no": "A20",
+       "type": "TRUE_FALSE",
+       "text": "Bevor man Einsatzorte vorgeschlagen bekommt, führt man ein persönliches Gespräch.",
        "options": [
         {
-         "text": "Sie sollten immer bei ihren Kindern bleiben.",
+         "text": "Richtig",
          "correct": null
         },
         {
-         "text": "Sie sollten ihre Kinder bei eigenen Ideen unterstützen.",
-         "correct": null
-        },
-        {
-         "text": "Sie sollten ihren Kindern immer helfen.",
+         "text": "Falsch",
          "correct": null
         }
        ]
       },
       {
-       "no": "27",
-       "type": "SINGLE_CHOICE",
-       "text": "Welches Verhalten demotiviert die Kinder?",
+       "no": "A21",
+       "type": "TRUE_FALSE",
+       "text": "Für das Tierheim ist es besonders schwer, Helfer zu finden.",
        "options": [
         {
-         "text": "Ständiges Eingreifen und Helfen.",
+         "text": "Richtig",
          "correct": null
         },
         {
-         "text": "Häufiges Unterbrechen.",
-         "correct": null
-        },
-        {
-         "text": "Dass man sie Dinge allein schaffen lässt.",
+         "text": "Falsch",
          "correct": null
         }
        ]
       },
       {
-       "no": "28",
-       "type": "SINGLE_CHOICE",
-       "text": "Warum besuchen viele Familien Museen?",
+       "no": "A22",
+       "type": "TRUE_FALSE",
+       "text": "Laut Herrn Sommer interessieren sich Arbeitgeber nicht für ein Ehrenamt.",
        "options": [
         {
-         "text": "Damit die Kinder etwas ausprobieren können.",
+         "text": "Richtig",
          "correct": null
         },
         {
-         "text": "Damit die Kinder inspiriert werden.",
-         "correct": null
-        },
-        {
-         "text": "Damit die Kinder Neues lernen.",
+         "text": "Falsch",
          "correct": null
         }
        ]
       },
       {
-       "no": "29",
-       "type": "SINGLE_CHOICE",
-       "text": "Was erwartet die Schule von den Kindern?",
+       "no": "A23",
+       "type": "TRUE_FALSE",
+       "text": "Im Oktober gibt es im Rathaus eine Veranstaltung, bei der sich Vereine vorstellen.",
        "options": [
         {
-         "text": "Dass sie viel lernen.",
+         "text": "Richtig",
          "correct": null
         },
         {
-         "text": "Dass sie Regeln beachten.",
-         "correct": null
-        },
-        {
-         "text": "Dass sie kreativ sind.",
-         "correct": null
-        }
-       ]
-      },
-      {
-       "no": "30",
-       "type": "SINGLE_CHOICE",
-       "text": "Jungen Erwachsenen mangelt es an …",
-       "options": [
-        {
-         "text": "dem Willen, etwas nach ihren Ideen zu formen.",
-         "correct": null
-        },
-        {
-         "text": "Wissen zu ihrem Fachgebiet.",
-         "correct": null
-        },
-        {
-         "text": "Möglichkeiten, ihr Wissen anzuwenden.",
+         "text": "Falsch",
          "correct": null
         }
        ]
       }
      ],
+     "text_words": 0
+    },
+    {
+     "title": "Teil 5",
      "pages": [
-      17
+      43
      ],
+     "instructions": "In diesem Teil hören Sie ein Gespräch zwischen mehreren Personen. Ordnen Sie die Aussagen A24 bis A29 den Sprechern A, B oder C zu.\nSie hören den Text zweimal.",
+     "text": "Sprecher: A) Arbeitspsychologin Frau Dr. Brandt · B) Unternehmer Herr Yilmaz · C) Gewerkschaftsvertreterin Frau Lindner",
      "words": null,
      "same_situation": false,
+     "questions": [
+      {
+       "no": "A24",
+       "type": "MATCHING",
+       "text": "Seit der Umstellung sind die Beschäftigten seltener krank.",
+       "options": [
+        {
+         "text": "Arbeitspsychologin Frau Dr. Brandt",
+         "correct": null
+        },
+        {
+         "text": "Unternehmer Herr Yilmaz",
+         "correct": null
+        },
+        {
+         "text": "Gewerkschaftsvertreterin Frau Lindner",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A25",
+       "type": "MATCHING",
+       "text": "Weniger Arbeitstage führen nicht automatisch zu weniger Stress.",
+       "options": [
+        {
+         "text": "Arbeitspsychologin Frau Dr. Brandt",
+         "correct": null
+        },
+        {
+         "text": "Unternehmer Herr Yilmaz",
+         "correct": null
+        },
+        {
+         "text": "Gewerkschaftsvertreterin Frau Lindner",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A26",
+       "type": "MATCHING",
+       "text": "Wegen der kürzeren Woche darf niemand weniger verdienen.",
+       "options": [
+        {
+         "text": "Arbeitspsychologin Frau Dr. Brandt",
+         "correct": null
+        },
+        {
+         "text": "Unternehmer Herr Yilmaz",
+         "correct": null
+        },
+        {
+         "text": "Gewerkschaftsvertreterin Frau Lindner",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A27",
+       "type": "MATCHING",
+       "text": "Auch am Freitag muss man für die Kunden da sein.",
+       "options": [
+        {
+         "text": "Arbeitspsychologin Frau Dr. Brandt",
+         "correct": null
+        },
+        {
+         "text": "Unternehmer Herr Yilmaz",
+         "correct": null
+        },
+        {
+         "text": "Gewerkschaftsvertreterin Frau Lindner",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A28",
+       "type": "MATCHING",
+       "text": "Für die Gesundheit ist auch die tägliche Erholung sehr wichtig.",
+       "options": [
+        {
+         "text": "Arbeitspsychologin Frau Dr. Brandt",
+         "correct": null
+        },
+        {
+         "text": "Unternehmer Herr Yilmaz",
+         "correct": null
+        },
+        {
+         "text": "Gewerkschaftsvertreterin Frau Lindner",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A29",
+       "type": "MATCHING",
+       "text": "In manchen Berufen ist das Modell nur mit mehr Personal möglich.",
+       "options": [
+        {
+         "text": "Arbeitspsychologin Frau Dr. Brandt",
+         "correct": null
+        },
+        {
+         "text": "Unternehmer Herr Yilmaz",
+         "correct": null
+        },
+        {
+         "text": "Gewerkschaftsvertreterin Frau Lindner",
+         "correct": null
+        }
+       ]
+      }
+     ],
+     "text_words": 16
+    },
+    {
+     "title": "Teil 6",
+     "pages": [
+      44,
+      45
+     ],
+     "instructions": "In diesem Teil hören Sie einen Vortrag. Zu diesem Text lösen Sie sechs Aufgaben.\nMarkieren Sie bei den Aufgaben A30 bis A35 die richtige Antwort A, B oder C.\nSie hören den Text zweimal.",
+     "text": "",
+     "words": null,
+     "same_situation": false,
+     "questions": [
+      {
+       "no": "A30",
+       "type": "SINGLE_CHOICE",
+       "text": "Welchen verbreiteten Irrtum nennt Frau Hartmann zu Beginn?",
+       "options": [
+        {
+         "text": "Das Gehirn sei im Schlaf abgeschaltet.",
+         "correct": null
+        },
+        {
+         "text": "Erwachsene brauchten mehr Schlaf als Jugendliche.",
+         "correct": null
+        },
+        {
+         "text": "Man vergesse im Schlaf alles, was man am Tag erlebt hat.",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A31",
+       "type": "SINGLE_CHOICE",
+       "text": "Was passiert laut Vortrag vor allem im Tiefschlaf?",
+       "options": [
+        {
+         "text": "Man träumt besonders lebhaft.",
+         "correct": null
+        },
+        {
+         "text": "Neu gelernte Fakten werden gefestigt.",
+         "correct": null
+        },
+        {
+         "text": "Puls und Atmung werden schneller.",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A32",
+       "type": "SINGLE_CHOICE",
+       "text": "Was rät Frau Hartmann Studierenden vor einer Prüfung?",
+       "options": [
+        {
+         "text": "Die ganze Nacht zu lernen, um nichts zu vergessen.",
+         "correct": null
+        },
+        {
+         "text": "Den Stoff erst am Morgen vor der Prüfung zu wiederholen.",
+         "correct": null
+        },
+        {
+         "text": "Rechtzeitig mit dem Lernen aufzuhören und zu schlafen.",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A33",
+       "type": "SINGLE_CHOICE",
+       "text": "Warum kommen viele Jugendliche abends schwer ins Bett?",
+       "options": [
+        {
+         "text": "Weil sich ihre innere Uhr in der Pubertät nach hinten verschiebt.",
+         "correct": null
+        },
+        {
+         "text": "Weil ihr Schlafbedarf in diesem Alter stark sinkt.",
+         "correct": null
+        },
+        {
+         "text": "Weil sie meistens einfach faul sind.",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A34",
+       "type": "SINGLE_CHOICE",
+       "text": "Was sagt Frau Hartmann über das Lernen im Schlaf?",
+       "options": [
+        {
+         "text": "Völlig neue Wörter kann man mit Kopfhörern problemlos lernen.",
+         "correct": null
+        },
+        {
+         "text": "Dazu gibt es bisher keine Experimente.",
+         "correct": null
+        },
+        {
+         "text": "Das Abspielen kann höchstens bereits Gelerntes unterstützen.",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A35",
+       "type": "SINGLE_CHOICE",
+       "text": "Was empfiehlt Frau Hartmann zum Schlaf am Tag?",
+       "options": [
+        {
+         "text": "Er sollte möglichst lange dauern.",
+         "correct": null
+        },
+        {
+         "text": "Etwa zwanzig Minuten können sinnvoll sein.",
+         "correct": null
+        },
+        {
+         "text": "Man sollte tagsüber grundsätzlich nicht schlafen.",
+         "correct": null
+        }
+       ]
+      }
+     ],
      "text_words": 0
     }
    ],
    "title": "Hören",
    "duration_minutes": 60,
-   "total_points": 30
+   "total_points": 35
   },
   {
    "type": "SCHREIBEN",
@@ -1703,19 +1916,11 @@
  "review": [
   {
    "where": "allgemein",
-   "note": "Im PDF gibt es keine Lösungen: alle Antwortschlüssel fehlen und müssen im Admin-Panel eingetragen werden."
+   "note": "Im PDF gibt es keine Lösungen: die 35 Hören-Schlüssel im Admin-Panel eintragen und die Hören-Audios hochladen, dann veröffentlichen."
   },
   {
    "where": "allgemein",
    "note": "Zeiten (Lesen 60, Hören 60, Schreiben 60, Sprechen 15 Min.) und Bewertungskriterien stehen nicht im PDF — Standardwerte, bitte prüfen."
-  },
-  {
-   "where": "Hören Teil 3",
-   "note": "Teil 3 (S. 15): Die Zeile „Berilishi / Anweisung:“ (Uzbekisch/Deutsch) im Original weggelassen."
-  },
-  {
-   "where": "Hören Teil 4",
-   "note": "Teil 4 (S. 17): Aufgaben stehen im PDF als Tabelle (Frage | a | b | c); Spalten wurden zeilenweise zusammengesetzt — prüfen."
   }
  ]
 }

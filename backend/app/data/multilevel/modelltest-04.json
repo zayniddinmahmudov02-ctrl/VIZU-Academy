@@ -3,8 +3,8 @@
  "content_id": "vizu-multilevel-mt04",
  "title": "Modelltest 4",
  "origin": "pdf",
- "source_pdf": "Multilevel Mock Variant 4.pdf",
- "description": "Multilevel Modelltest 4 — aus „Multilevel Mock Variant 4.pdf“ (Der Deutschlehrer: Zayniddinkhuja Makhmudov).",
+ "source_pdf": "Multilevel Mock Test 2026 - Modelltest 1-10.pdf",
+ "description": "Multilevel Modelltest 4 — aus „Multilevel Mock Test 2026 - Modelltest 1-10.pdf“ (Der Deutschlehrer: Zayniddinkhuja Makhmudov).",
  "kompetenzen": [
   {
    "type": "LESEN",
@@ -992,610 +992,824 @@
    "teile": [
     {
      "title": "Teil 1",
-     "instructions": "Sie hören fünf Gespräche und Äußerungen. Sie hören jeden Text einmal. Zu jedem Text lösen Sie zwei Aufgaben. Wählen Sie bei jeder Aufgabe die richtige Lösung. Lesen Sie jetzt das Beispiel. Dazu haben Sie 15 Sekunden Zeit.",
-     "text": "Beispiel\n01 Eine Frau erklärt, wie man Fleisch im Ofen zubereiten kann. a) Richtig b) Falsch\n02 Zum Fleisch kann man … a) auch Nudeln essen b) Reis zubereiten c) Kartoffeln kochen",
+     "pages": [
+      89
+     ],
+     "instructions": "In diesem Teil hören Sie fünf Fragen. Wie können die Fragen beantwortet werden?\nMarkieren Sie die richtige Antwort A, B oder C. Sie hören die Fragen zwei Mal.\nHinweis: Sie hören nur die Fragen. Lesen Sie jetzt die Antworten von A1 bis A5.",
+     "text": "",
+     "words": null,
+     "same_situation": false,
      "questions": [
       {
-       "no": "1",
-       "type": "TRUE_FALSE",
-       "text": "Ein Mann macht Werbung für prämierte Filme.",
-       "options": [
-        {
-         "text": "Richtig",
-         "correct": null
-        },
-        {
-         "text": "Falsch",
-         "correct": null
-        }
-       ]
-      },
-      {
-       "no": "2",
+       "no": "A1",
        "type": "SINGLE_CHOICE",
-       "text": "Was soll man in der Nacht machen?",
+       "text": "A1",
        "options": [
         {
-         "text": "Sterne ansehen",
+         "text": "Wahrscheinlich ans Meer.",
          "correct": null
         },
         {
-         "text": "Mit Freunden ausgehen",
+         "text": "Wir sind mit dem Zug gefahren.",
          "correct": null
         },
         {
-         "text": "Sich mit anderen Kinoliebhabern zusammentun",
+         "text": "Die Ferien beginnen im Juli.",
          "correct": null
         }
        ]
       },
       {
-       "no": "3",
-       "type": "TRUE_FALSE",
-       "text": "Jemand organisiert eine Fahrgelegenheit.",
-       "options": [
-        {
-         "text": "Richtig",
-         "correct": null
-        },
-        {
-         "text": "Falsch",
-         "correct": null
-        }
-       ]
-      },
-      {
-       "no": "4",
+       "no": "A2",
        "type": "SINGLE_CHOICE",
-       "text": "Was für Fahrer machen bei „UBER“ mit?",
+       "text": "A2",
        "options": [
         {
-         "text": "Ausgebildete Taxifahrer",
+         "text": "Sie ist aus Italien.",
          "correct": null
         },
         {
-         "text": "Fahrer, die einen privat mitnehmen",
+         "text": "Ich trage Größe vierzig.",
          "correct": null
         },
         {
-         "text": "Junge Fahrer",
+         "text": "Neununddreißig Euro neunzig.",
          "correct": null
         }
        ]
       },
       {
-       "no": "5",
-       "type": "TRUE_FALSE",
-       "text": "Die beiden Frauen sind in einer Reinigung.",
-       "options": [
-        {
-         "text": "Richtig",
-         "correct": null
-        },
-        {
-         "text": "Falsch",
-         "correct": null
-        }
-       ]
-      },
-      {
-       "no": "6",
+       "no": "A3",
        "type": "SINGLE_CHOICE",
-       "text": "Wie ist der Fleck wahrscheinlich entstanden?",
+       "text": "A3",
        "options": [
         {
-         "text": "Durch Schweiß",
+         "text": "Ich komme gleich nach dem Essen.",
          "correct": null
         },
         {
-         "text": "Durch Parfüm",
+         "text": "Weil ich starke Kopfschmerzen hatte.",
          "correct": null
         },
         {
-         "text": "Durch Kosmetika",
+         "text": "Ja, gestern war Dienstag.",
          "correct": null
         }
        ]
       },
       {
-       "no": "7",
-       "type": "TRUE_FALSE",
-       "text": "Die Frau gibt Ratschläge für Hundehalter.",
-       "options": [
-        {
-         "text": "Richtig",
-         "correct": null
-        },
-        {
-         "text": "Falsch",
-         "correct": null
-        }
-       ]
-      },
-      {
-       "no": "8",
+       "no": "A4",
        "type": "SINGLE_CHOICE",
-       "text": "Was brauchen die Tiere?",
+       "text": "A4",
        "options": [
         {
-         "text": "Intensives Laufen",
+         "text": "Ich habe leider kein Feuerzeug.",
          "correct": null
         },
         {
-         "text": "Spiele mit einem Partner",
+         "text": "Tut mir leid, das ist hier verboten.",
          "correct": null
         },
         {
-         "text": "Häufiges Schwimmen",
+         "text": "Rauchen ist sehr teuer geworden.",
          "correct": null
         }
        ]
       },
       {
-       "no": "9",
-       "type": "TRUE_FALSE",
-       "text": "Eine Person spricht über einen Ausbildungsplatz.",
-       "options": [
-        {
-         "text": "Richtig",
-         "correct": null
-        },
-        {
-         "text": "Falsch",
-         "correct": null
-        }
-       ]
-      },
-      {
-       "no": "10",
+       "no": "A5",
        "type": "SINGLE_CHOICE",
-       "text": "Bei den Besuchern des Cafés handelt es sich um …",
+       "text": "A5",
        "options": [
         {
-         "text": "Jugendliche, die ein Freiwilliges Soziales Jahr machen",
+         "text": "Ich werde zwanzig Gäste einladen.",
          "correct": null
         },
         {
-         "text": "gefährliche Jugendliche",
+         "text": "Die Party war sehr schön.",
          "correct": null
         },
         {
-         "text": "junge Leute aus dem Stadtteil Wedding",
+         "text": "Am dritten Mai.",
          "correct": null
         }
        ]
       }
      ],
-     "pages": [
-      13
-     ],
-     "words": null,
-     "same_situation": false,
-     "text_words": 31
+     "text_words": 0
     },
     {
      "title": "Teil 2",
-     "instructions": "Sie hören im Radio ein Interview mit einer Persönlichkeit aus der Wissenschaft.\nSie hören den Text zweimal. Wählen Sie bei jeder Aufgabe die richtige Lösung.\nLesen Sie jetzt die Aufgaben 11 bis 16. Dazu haben Sie 90 Sekunden Zeit.",
+     "pages": [
+      90
+     ],
+     "instructions": "In diesem Teil hören Sie fünf kurze Nachrichten. Entscheiden Sie bei den Aufgaben A6 bis A10, ob die Aussagen richtig oder falsch sind.\nSie hören jeden Text zweimal.\nHinweis: Wenn die Aussage richtig ist, markieren Sie A. Wenn die Aussage falsch ist, markieren Sie B.",
      "text": "",
+     "words": null,
+     "same_situation": false,
      "questions": [
       {
-       "no": "11",
-       "type": "SINGLE_CHOICE",
-       "text": "Von „regionaler Ernährung“ spricht man, wenn eine Stadt …",
+       "no": "A6",
+       "type": "TRUE_FALSE",
+       "text": "Frau Rahimova soll ihren Sohn früher als sonst abholen.",
        "options": [
         {
-         "text": "mit Nahrungsmitteln aus der näheren Umgebung versorgt wird",
+         "text": "Richtig",
          "correct": null
         },
         {
-         "text": "Nahrungsmittel für alle Einwohner selbst produzieren kann",
-         "correct": null
-        },
-        {
-         "text": "alle landwirtschaftlichen Betriebe der Region unterstützt",
+         "text": "Falsch",
          "correct": null
         }
        ]
       },
       {
-       "no": "12",
-       "type": "SINGLE_CHOICE",
-       "text": "Welche Ernährungsweise erfordert eine sehr große landwirtschaftliche Anbaufläche?",
+       "no": "A7",
+       "type": "TRUE_FALSE",
+       "text": "Am Sonntag fahren auf einem Teil der Strecke Busse statt der Straßenbahn.",
        "options": [
         {
-         "text": "Die Ernährungsweise mit viel Fleisch",
+         "text": "Richtig",
          "correct": null
         },
         {
-         "text": "Die ökologische Ernährungsweise",
-         "correct": null
-        },
-        {
-         "text": "Die vegetarische Ernährungsweise",
+         "text": "Falsch",
          "correct": null
         }
        ]
       },
       {
-       "no": "13",
-       "type": "SINGLE_CHOICE",
-       "text": "Was erlernt man in der Kindheit?",
+       "no": "A8",
+       "type": "TRUE_FALSE",
+       "text": "Die Kollegen sollen mit der Besprechung auf Julia warten.",
        "options": [
         {
-         "text": "Unterschiedliche Ernährungsweisen",
+         "text": "Richtig",
          "correct": null
         },
         {
-         "text": "Sich gesund zu ernähren",
-         "correct": null
-        },
-        {
-         "text": "Einen bestimmten Ernährungsstil",
+         "text": "Falsch",
          "correct": null
         }
        ]
       },
       {
-       "no": "14",
-       "type": "SINGLE_CHOICE",
-       "text": "Durch die regionale Ernährung könnte man …",
+       "no": "A9",
+       "type": "TRUE_FALSE",
+       "text": "Max wartet im ersten Stock auf seine Eltern.",
        "options": [
         {
-         "text": "auch der Umwelt nützen",
+         "text": "Richtig",
          "correct": null
         },
         {
-         "text": "neue Transportwege nutzen",
-         "correct": null
-        },
-        {
-         "text": "jederzeit alles essen",
+         "text": "Falsch",
          "correct": null
         }
        ]
       },
       {
-       "no": "15",
-       "type": "SINGLE_CHOICE",
-       "text": "Bei einer regionalen Ernährungsweise müsste man …",
+       "no": "A10",
+       "type": "TRUE_FALSE",
+       "text": "Der Abendkurs findet statt.",
        "options": [
         {
-         "text": "auf die Jahreszeiten achten",
+         "text": "Richtig",
          "correct": null
         },
         {
-         "text": "Lebensmittel ausschließlich von kleinen Betrieben kaufen",
-         "correct": null
-        },
-        {
-         "text": "mit höheren Preisen rechnen",
-         "correct": null
-        }
-       ]
-      },
-      {
-       "no": "16",
-       "type": "SINGLE_CHOICE",
-       "text": "Frau Griffel schlägt vor, dass der Staat …",
-       "options": [
-        {
-         "text": "mit Bauern der Region zusammenarbeitet",
-         "correct": null
-        },
-        {
-         "text": "Konzepte zur regionalen Ernährung prämiert",
-         "correct": null
-        },
-        {
-         "text": "kleine Händler und Bauern unterstützt",
+         "text": "Falsch",
          "correct": null
         }
        ]
       }
      ],
-     "pages": [
-      14
-     ],
-     "words": null,
-     "same_situation": false,
      "text_words": 0
     },
     {
      "title": "Teil 3",
-     "instructions": "Sie hören im Radio ein Gespräch mit mehreren Personen. Die Personen sprechen über das Urheberrecht an Universitäten.\nSie hören den Text einmal. Wählen Sie bei jeder Aufgabe: Wer sagt das?\nLesen Sie jetzt die Aufgaben 17 bis 22. Dazu haben Sie 60 Sekunden Zeit.",
-     "text": "Beispiel: 0 Studenten und Professoren beachten die Autorenrechte nicht immer. a) Moderator b) Verlagsangestellte c) Studentin",
+     "pages": [
+      91
+     ],
+     "instructions": "In diesem Teil hören Sie sechs kurze Monologe. Entscheiden Sie bei den Aufgaben A11 bis A16, wer was sagt. Zwei Aussagen bleiben übrig.\nSie hören den Text zweimal.",
+     "text": "Aussagen\nA) Am meisten lerne ich, wenn ich Serien in der Originalsprache sehe.\nB) Ich lerne eine Sprache vor allem, weil ich sie im Beruf brauche.\nC) Mit einem Tandempartner übe ich regelmäßig das Sprechen.\nD) Aus Angst vor Fehlern habe ich lange kaum gesprochen.\nE) Ich lerne am liebsten allein mit Grammatikbüchern.\nF) Ein längerer Aufenthalt im Ausland hat mir am meisten geholfen.\nG) Kurze tägliche Übungen mit dem Handy passen am besten zu mir.\nH) Ich habe den Sprachkurs abgebrochen, weil er zu teuer war.",
+     "words": null,
+     "same_situation": false,
      "questions": [
       {
-       "no": "17",
+       "no": "A11",
        "type": "MATCHING",
-       "text": "In wissenschaftlichen Arbeiten muss man immer alle Quellen angeben.",
+       "text": "Person 1",
        "options": [
         {
-         "text": "Moderator",
+         "text": "A",
          "correct": null
         },
         {
-         "text": "Verlagsangestellte",
+         "text": "B",
          "correct": null
         },
         {
-         "text": "Studentin",
+         "text": "C",
+         "correct": null
+        },
+        {
+         "text": "D",
+         "correct": null
+        },
+        {
+         "text": "E",
+         "correct": null
+        },
+        {
+         "text": "F",
+         "correct": null
+        },
+        {
+         "text": "G",
+         "correct": null
+        },
+        {
+         "text": "H",
          "correct": null
         }
        ]
       },
       {
-       "no": "18",
+       "no": "A12",
        "type": "MATCHING",
-       "text": "Die Universitäten bezahlen oft nicht, wenn sie Bücher digital zur Verfügung stellen.",
+       "text": "Person 2",
        "options": [
         {
-         "text": "Moderator",
+         "text": "A",
          "correct": null
         },
         {
-         "text": "Verlagsangestellte",
+         "text": "B",
          "correct": null
         },
         {
-         "text": "Studentin",
+         "text": "C",
+         "correct": null
+        },
+        {
+         "text": "D",
+         "correct": null
+        },
+        {
+         "text": "E",
+         "correct": null
+        },
+        {
+         "text": "F",
+         "correct": null
+        },
+        {
+         "text": "G",
+         "correct": null
+        },
+        {
+         "text": "H",
          "correct": null
         }
        ]
       },
       {
-       "no": "19",
+       "no": "A13",
        "type": "MATCHING",
-       "text": "Die Verlage wollen, dass man pro digitale Buchseite einen Beitrag zahlt.",
+       "text": "Person 3",
        "options": [
         {
-         "text": "Moderator",
+         "text": "A",
          "correct": null
         },
         {
-         "text": "Verlagsangestellte",
+         "text": "B",
          "correct": null
         },
         {
-         "text": "Studentin",
+         "text": "C",
+         "correct": null
+        },
+        {
+         "text": "D",
+         "correct": null
+        },
+        {
+         "text": "E",
+         "correct": null
+        },
+        {
+         "text": "F",
+         "correct": null
+        },
+        {
+         "text": "G",
+         "correct": null
+        },
+        {
+         "text": "H",
          "correct": null
         }
        ]
       },
       {
-       "no": "20",
+       "no": "A14",
        "type": "MATCHING",
-       "text": "Der von Universitäten gezahlte Betrag ist bei Weitem zu niedrig.",
+       "text": "Person 4",
        "options": [
         {
-         "text": "Moderator",
+         "text": "A",
          "correct": null
         },
         {
-         "text": "Verlagsangestellte",
+         "text": "B",
          "correct": null
         },
         {
-         "text": "Studentin",
+         "text": "C",
+         "correct": null
+        },
+        {
+         "text": "D",
+         "correct": null
+        },
+        {
+         "text": "E",
+         "correct": null
+        },
+        {
+         "text": "F",
+         "correct": null
+        },
+        {
+         "text": "G",
+         "correct": null
+        },
+        {
+         "text": "H",
          "correct": null
         }
        ]
       },
       {
-       "no": "21",
+       "no": "A15",
        "type": "MATCHING",
-       "text": "Kopieren ist schlecht für die Umwelt.",
+       "text": "Person 5",
        "options": [
         {
-         "text": "Moderator",
+         "text": "A",
          "correct": null
         },
         {
-         "text": "Verlagsangestellte",
+         "text": "B",
          "correct": null
         },
         {
-         "text": "Studentin",
+         "text": "C",
+         "correct": null
+        },
+        {
+         "text": "D",
+         "correct": null
+        },
+        {
+         "text": "E",
+         "correct": null
+        },
+        {
+         "text": "F",
+         "correct": null
+        },
+        {
+         "text": "G",
+         "correct": null
+        },
+        {
+         "text": "H",
          "correct": null
         }
        ]
       },
       {
-       "no": "22",
+       "no": "A16",
        "type": "MATCHING",
-       "text": "Es ist den Studenten finanziell nicht möglich, alle Bücher für ihr Studium zu kaufen.",
+       "text": "Person 6",
        "options": [
         {
-         "text": "Moderator",
+         "text": "A",
          "correct": null
         },
         {
-         "text": "Verlagsangestellte",
+         "text": "B",
          "correct": null
         },
         {
-         "text": "Studentin",
+         "text": "C",
+         "correct": null
+        },
+        {
+         "text": "D",
+         "correct": null
+        },
+        {
+         "text": "E",
+         "correct": null
+        },
+        {
+         "text": "F",
+         "correct": null
+        },
+        {
+         "text": "G",
+         "correct": null
+        },
+        {
+         "text": "H",
          "correct": null
         }
        ]
       }
      ],
-     "pages": [
-      15
-     ],
-     "words": null,
-     "same_situation": false,
-     "text_words": 16
+     "text_words": 87
     },
     {
      "title": "Teil 4",
-     "instructions": "Sie hören einen kurzen Vortrag. Der Redner spricht über das Thema „War früher wirklich alles besser?“.\nSie hören den Text zweimal. Wählen Sie bei jeder Aufgabe die richtige Lösung.\nLesen Sie jetzt die Aufgaben 23 bis 30. Dazu haben Sie 90 Sekunden Zeit.",
+     "pages": [
+      92
+     ],
+     "instructions": "In diesem Teil hören Sie ein Interview. Entscheiden Sie bei den Aufgaben A17 bis A23, ob die Aussagen richtig oder falsch sind.\nSie hören den Text zweimal.\nHinweis: Wenn die Aussage richtig ist, markieren Sie auf dem Antwortblatt A. Wenn die Aussage falsch ist, markieren Sie auf dem Antwortblatt B. B",
      "text": "",
+     "words": null,
+     "same_situation": false,
      "questions": [
       {
-       "no": "23",
-       "type": "SINGLE_CHOICE",
-       "text": "Die Menschheit …",
+       "no": "A17",
+       "type": "TRUE_FALSE",
+       "text": "Schon als Kind wollte Frau Lorenz unbedingt Tierärztin werden.",
        "options": [
         {
-         "text": "wird dümmer",
+         "text": "Richtig",
          "correct": null
         },
         {
-         "text": "wird intelligenter",
-         "correct": null
-        },
-        {
-         "text": "profitiert vom besseren Internet",
+         "text": "Falsch",
          "correct": null
         }
        ]
       },
       {
-       "no": "24",
-       "type": "SINGLE_CHOICE",
-       "text": "Die Alphabetisierung …",
+       "no": "A18",
+       "type": "TRUE_FALSE",
+       "text": "In ihrer Praxis behandelt sie vor allem Tiere vom Bauernhof.",
        "options": [
         {
-         "text": "dauerte im Westen länger als in vielen ärmeren Ländern",
+         "text": "Richtig",
          "correct": null
         },
         {
-         "text": "trägt nur unwesentlich zu höherer Intelligenz bei",
-         "correct": null
-        },
-        {
-         "text": "ist für knapp die Hälfte der Menschheit leider noch ein Fernziel",
+         "text": "Falsch",
          "correct": null
         }
        ]
       },
       {
-       "no": "25",
-       "type": "SINGLE_CHOICE",
-       "text": "Was ergibt sich bei globaler Betrachtung?",
+       "no": "A19",
+       "type": "TRUE_FALSE",
+       "text": "Viele Haustiere haben Übergewicht.",
        "options": [
         {
-         "text": "Das Schlagwort über immer reichere Reiche und immer ärmere Arme bewahrheitet sich nicht",
+         "text": "Richtig",
          "correct": null
         },
         {
-         "text": "Die Kluft zwischen Arm und Reich verbreitert sich",
-         "correct": null
-        },
-        {
-         "text": "Der Reichtum konzentriert sich in den Händen weniger",
+         "text": "Falsch",
          "correct": null
         }
        ]
       },
       {
-       "no": "26",
-       "type": "SINGLE_CHOICE",
-       "text": "Im Jahr 1970 …",
+       "no": "A20",
+       "type": "TRUE_FALSE",
+       "text": "Vor dem Kauf eines Tieres sollte man sich gut informieren.",
        "options": [
         {
-         "text": "hatte die Industrialisierung der Entwicklungsländer bereits eingesetzt",
+         "text": "Richtig",
          "correct": null
         },
         {
-         "text": "erreichte die Industrialisierung des Westens ihren Höhepunkt",
-         "correct": null
-        },
-        {
-         "text": "war der Reichtum ungleicher verteilt als in der Gegenwart",
+         "text": "Falsch",
          "correct": null
         }
        ]
       },
       {
-       "no": "27",
-       "type": "SINGLE_CHOICE",
-       "text": "Im Vergleich zu früher …",
+       "no": "A21",
+       "type": "TRUE_FALSE",
+       "text": "Am schwersten findet Frau Lorenz die Arbeit mit aggressiven Hunden.",
        "options": [
         {
-         "text": "wächst nur in wenigen Ländern die Reichtumskluft",
+         "text": "Richtig",
          "correct": null
         },
         {
-         "text": "gibt es weltweit mehr Armut",
-         "correct": null
-        },
-        {
-         "text": "sind weltweit die meisten Menschen weder arm noch reich",
+         "text": "Falsch",
          "correct": null
         }
        ]
       },
       {
-       "no": "28",
-       "type": "SINGLE_CHOICE",
-       "text": "Würde eine heutige Spitzenmannschaft gegen die deutschen Fußballstars der 70er Jahre antreten, so …",
+       "no": "A22",
+       "type": "TRUE_FALSE",
+       "text": "Viele Besitzer haben vor dem Besuch schon im Internet nachgelesen.",
        "options": [
         {
-         "text": "würde sie unterliegen",
+         "text": "Richtig",
          "correct": null
         },
         {
-         "text": "wäre sie überlegen",
-         "correct": null
-        },
-        {
-         "text": "wäre sie vermutlich gleich gut",
+         "text": "Falsch",
          "correct": null
         }
        ]
       },
       {
-       "no": "29",
-       "type": "SINGLE_CHOICE",
-       "text": "Wie erklärt sich die Sehnsucht nach der Vergangenheit?",
+       "no": "A23",
+       "type": "TRUE_FALSE",
+       "text": "Am Wochenende kann man in der Region einen Notdienst erreichen.",
        "options": [
         {
-         "text": "Früher war die Welt einfacher und verständlicher",
+         "text": "Richtig",
          "correct": null
         },
         {
-         "text": "Man behält meist nur das Positive im Gedächtnis",
-         "correct": null
-        },
-        {
-         "text": "Im Gehirn verwandeln sich schlechte Erfahrungen in etwas Positives",
-         "correct": null
-        }
-       ]
-      },
-      {
-       "no": "30",
-       "type": "SINGLE_CHOICE",
-       "text": "Was ist das Besondere an der Zeit zwischen 15 und 25?",
-       "options": [
-        {
-         "text": "Meist hat man nur an diese Lebensphase schöne Erinnerungen bewahrt",
-         "correct": null
-        },
-        {
-         "text": "Für die meisten ist dies die schönste Zeit ihres Lebens",
-         "correct": null
-        },
-        {
-         "text": "Meist beeinflusst diese Phase das spätere Leben in entscheidendem Maße",
+         "text": "Falsch",
          "correct": null
         }
        ]
       }
      ],
+     "text_words": 0
+    },
+    {
+     "title": "Teil 5",
      "pages": [
-      16
+      93
      ],
+     "instructions": "In diesem Teil hören Sie ein Gespräch zwischen mehreren Personen. Ordnen Sie die Aussagen A24 bis A29 den Sprechern A, B oder C zu.\nSie hören den Text zweimal.",
+     "text": "Sprecher: A) Schulleiterin Frau Hoffmann · B) Elternvertreter Herr Demir · C) Schülersprecherin Lena Vogt",
      "words": null,
      "same_situation": false,
+     "questions": [
+      {
+       "no": "A24",
+       "type": "MATCHING",
+       "text": "Seit dem Verbot unternehmen die Schüler in den Pausen wieder mehr miteinander.",
+       "options": [
+        {
+         "text": "Schulleiterin Frau Hoffmann",
+         "correct": null
+        },
+        {
+         "text": "Elternvertreter Herr Demir",
+         "correct": null
+        },
+        {
+         "text": "Schülersprecherin Lena Vogt",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A25",
+       "type": "MATCHING",
+       "text": "Durch ein Verbot allein lernt man nicht, richtig mit dem Handy umzugehen.",
+       "options": [
+        {
+         "text": "Schulleiterin Frau Hoffmann",
+         "correct": null
+        },
+        {
+         "text": "Elternvertreter Herr Demir",
+         "correct": null
+        },
+        {
+         "text": "Schülersprecherin Lena Vogt",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A26",
+       "type": "MATCHING",
+       "text": "Der Unterricht wird seltener gestört.",
+       "options": [
+        {
+         "text": "Schulleiterin Frau Hoffmann",
+         "correct": null
+        },
+        {
+         "text": "Elternvertreter Herr Demir",
+         "correct": null
+        },
+        {
+         "text": "Schülersprecherin Lena Vogt",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A27",
+       "type": "MATCHING",
+       "text": "Eltern wollen ihre Kinder nach der Schule erreichen können.",
+       "options": [
+        {
+         "text": "Schulleiterin Frau Hoffmann",
+         "correct": null
+        },
+        {
+         "text": "Elternvertreter Herr Demir",
+         "correct": null
+        },
+        {
+         "text": "Schülersprecherin Lena Vogt",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A28",
+       "type": "MATCHING",
+       "text": "Für ältere Schüler sollten andere Regeln gelten als für jüngere.",
+       "options": [
+        {
+         "text": "Schulleiterin Frau Hoffmann",
+         "correct": null
+        },
+        {
+         "text": "Elternvertreter Herr Demir",
+         "correct": null
+        },
+        {
+         "text": "Schülersprecherin Lena Vogt",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A29",
+       "type": "MATCHING",
+       "text": "Auch die Erwachsenen sollten beim Handy ein Vorbild sein.",
+       "options": [
+        {
+         "text": "Schulleiterin Frau Hoffmann",
+         "correct": null
+        },
+        {
+         "text": "Elternvertreter Herr Demir",
+         "correct": null
+        },
+        {
+         "text": "Schülersprecherin Lena Vogt",
+         "correct": null
+        }
+       ]
+      }
+     ],
+     "text_words": 15
+    },
+    {
+     "title": "Teil 6",
+     "pages": [
+      94,
+      95
+     ],
+     "instructions": "In diesem Teil hören Sie einen Vortrag. Zu diesem Text lösen Sie sechs Aufgaben.\nMarkieren Sie bei den Aufgaben A30 bis A35 die richtige Antwort A, B oder C.\nSie hören den Text zweimal.",
+     "text": "",
+     "words": null,
+     "same_situation": false,
+     "questions": [
+      {
+       "no": "A30",
+       "type": "SINGLE_CHOICE",
+       "text": "Warum bezeichnet Herr Brenner Gewohnheiten als nützlich?",
+       "options": [
+        {
+         "text": "Sie machen uns kreativer als bewusstes Nachdenken.",
+         "correct": null
+        },
+        {
+         "text": "Sie verhindern, dass wir Fehler machen.",
+         "correct": null
+        },
+        {
+         "text": "Sie entlasten uns, weil man nicht alles neu entscheiden muss.",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A31",
+       "type": "SINGLE_CHOICE",
+       "text": "Was sollte jemand tun, der aus Langeweile Schokolade isst?",
+       "options": [
+        {
+         "text": "Den Auslöser seines Verhaltens verstehen.",
+         "correct": null
+        },
+        {
+         "text": "Sich mit etwas anderem Süßen belohnen.",
+         "correct": null
+        },
+        {
+         "text": "Sich alle Süßigkeiten für immer verbieten.",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A32",
+       "type": "SINGLE_CHOICE",
+       "text": "Was sagt der Redner über die Zeit, bis eine Gewohnheit entsteht?",
+       "options": [
+        {
+         "text": "Sie beträgt bei allen Menschen genau 21 Tage.",
+         "correct": null
+        },
+        {
+         "text": "Sie ist von Person zu Person sehr unterschiedlich.",
+         "correct": null
+        },
+        {
+         "text": "Sie ist immer länger als ein halbes Jahr.",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A33",
+       "type": "SINGLE_CHOICE",
+       "text": "Was zeigte die Untersuchung für den Fall, dass jemand einen Tag ausließ?",
+       "options": [
+        {
+         "text": "Man musste wieder ganz von vorn beginnen.",
+         "correct": null
+        },
+        {
+         "text": "Die neue Gewohnheit entstand dadurch schneller.",
+         "correct": null
+        },
+        {
+         "text": "Der Fortschritt ging dadurch nicht verloren.",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A34",
+       "type": "SINGLE_CHOICE",
+       "text": "Welcher Vorsatz ist ein Wenn-dann-Plan, wie ihn der Redner beschreibt?",
+       "options": [
+        {
+         "text": "„Ich will in Zukunft gesünder leben.“",
+         "correct": null
+        },
+        {
+         "text": "„Wenn ich von der Arbeit komme, ziehe ich meine Laufschuhe an.“",
+         "correct": null
+        },
+        {
+         "text": "„Nächstes Jahr melde ich mich vielleicht im Sportverein an.“",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A35",
+       "type": "SINGLE_CHOICE",
+       "text": "Was erklärt der Redner zur Gestaltung der Umgebung?",
+       "options": [
+        {
+         "text": "Was leicht erreichbar ist, wird häufiger getan.",
+         "correct": null
+        },
+        {
+         "text": "Man sollte sich vor allem auf seine Willenskraft verlassen.",
+         "correct": null
+        },
+        {
+         "text": "Das Telefon sollte nachts neben dem Bett liegen.",
+         "correct": null
+        }
+       ]
+      }
+     ],
      "text_words": 0
     }
    ],
    "title": "Hören",
    "duration_minutes": 60,
-   "total_points": 30
+   "total_points": 35
   },
   {
    "type": "SCHREIBEN",
@@ -1702,7 +1916,7 @@
  "review": [
   {
    "where": "allgemein",
-   "note": "Im PDF gibt es keine Lösungen: alle Antwortschlüssel fehlen und müssen im Admin-Panel eingetragen werden."
+   "note": "Im PDF gibt es keine Lösungen: die 35 Hören-Schlüssel im Admin-Panel eintragen und die Hören-Audios hochladen, dann veröffentlichen."
   },
   {
    "where": "allgemein",

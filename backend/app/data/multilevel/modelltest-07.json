@@ -2,17 +2,22 @@
  "number": 7,
  "content_id": "vizu-multilevel-mt07",
  "title": "Modelltest 7",
- "origin": "vizu",
- "source_pdf": null,
- "description": "Multilevel Modelltest 7 — von VIZU erstellt (Übungstest, kein offizielles Prüfungsmaterial).",
+ "origin": "pdf",
+ "source_pdf": "Multilevel Mock Test 2026 - Modelltest 1-10.pdf",
+ "description": "Multilevel Modelltest 7 — aus „Multilevel Mock Test 2026 - Modelltest 1-10.pdf“ (Der Deutschlehrer: Zayniddinkhuja Makhmudov).",
  "kompetenzen": [
   {
    "type": "LESEN",
    "teile": [
     {
      "title": "Teil 1",
-     "instructions": "Aufgabe\nBringen Sie die Textteile A–E in eine sinnvolle Reihenfolge.\nIhre Lösung:\nEinleitung → Lösung → Tipps → Zusatz → Fazit.",
-     "text": "A. Hilfreich ist es, sich vorzustellen und bei Problemen immer freundlich miteinander zu sprechen.\nB. Wer offen und respektvoll mit seinen Nachbarn umgeht, fühlt sich in seinem Zuhause wirklich wohl.\nC. Gute Nachbarn sind ein Glück – doch in Städten kennen sich die Menschen im Haus kaum noch.\nD. Auch gemeinsame Feste im Hof oder ein kleines Geschenk zum Einzug können Beziehungen stärken.\nE. Mit etwas Aufmerksamkeit und Geduld lässt sich das Zusammenleben im Haus jedoch angenehmer gestalten.",
+     "pages": [
+      155
+     ],
+     "instructions": "Thema: Ein Instrument lernen\n\nAufgabe\nBringen Sie die Textteile A–E in eine sinnvolle Reihenfolge.",
+     "text": "A. Danach lohnt es sich, lieber täglich zehn Minuten zu üben als einmal in der Woche zwei Stunden.\n\nB. Viele Erwachsene träumen davon, ein Instrument zu spielen, glauben aber, dafür sei es zu spät.\n\nC. Wer so vorgeht, merkt nach einigen Monaten: Der alte Traum ist längst Wirklichkeit geworden.\n\nD. Dabei zeigt die Erfahrung vieler Musikschulen, dass man in jedem Alter beginnen kann – man braucht vor allem Geduld.\n\nE. Der erste Schritt ist die Wahl des richtigen Instruments: Es sollte zum eigenen Geschmack und auch zur Wohnung passen.",
+     "words": null,
+     "same_situation": false,
      "questions": [
       {
        "no": "A1",
@@ -29,7 +34,7 @@
         },
         {
          "text": "C",
-         "correct": true
+         "correct": null
         },
         {
          "text": "D",
@@ -64,7 +69,7 @@
         },
         {
          "text": "E",
-         "correct": true
+         "correct": null
         }
        ]
       },
@@ -75,7 +80,7 @@
        "options": [
         {
          "text": "A",
-         "correct": true
+         "correct": null
         },
         {
          "text": "B",
@@ -114,7 +119,7 @@
         },
         {
          "text": "D",
-         "correct": true
+         "correct": null
         },
         {
          "text": "E",
@@ -133,7 +138,7 @@
         },
         {
          "text": "B",
-         "correct": true
+         "correct": null
         },
         {
          "text": "C",
@@ -150,31 +155,34 @@
        ]
       }
      ],
-     "pages": [],
-     "words": null,
-     "same_situation": false,
-     "text_words": 77
+     "text_words": 89
     },
     {
      "title": "Teil 2",
-     "instructions": "",
-     "text": "Bienen gehören zu den wichtigsten Tieren der Welt, auch wenn viele Menschen das kaum wissen. Sie produzieren nicht nur Honig, sondern bestäuben auch zahlreiche Pflanzen. Ohne diese Arbeit gäbe es viel weniger Obst, Gemüse und Nüsse. Fachleute schätzen, dass ungefähr ein Drittel unserer Nahrungsmittel direkt oder indirekt von der Bestäubung durch Insekten abhängt.\nDoch seit einigen Jahren beobachten Forscher, dass die Zahl der Bienen in vielen Regionen deutlich zurückgeht. Dafür gibt es mehrere Gründe. In der Landwirtschaft werden oft Pflanzenschutzmittel eingesetzt, die für Insekten gefährlich sind. Außerdem verschwinden blühende Wiesen und Hecken, weil immer mehr Flächen bebaut oder als große Felder mit nur einer Pflanzenart genutzt werden. So finden die Bienen nicht mehr genug Nahrung.\nAuch Krankheiten und Parasiten machen den Tieren zu schaffen. Besonders gefährlich ist eine kleine Milbe, die ganze Bienenvölker schwächen kann. Hinzu kommt der Klimawandel: Wenn Pflanzen wegen milder Winter früher blühen als sonst, passt der Rhythmus der Bienen nicht mehr zur Natur.\nWie wichtig Bienen sind, zeigt ein Beispiel aus China. In einigen Regionen gibt es so wenige Insekten, dass Arbeiterinnen die Blüten der Obstbäume mit kleinen Pinseln von Hand bestäuben müssen. Diese Arbeit ist sehr mühsam und teuer – und sie zeigt, was die Bienen jeden Tag kostenlos leisten.\nUm die Bienen zu schützen, haben viele Städte und Gemeinden neue Projekte gestartet. Auf Dächern, in Parks und auf Schulhöfen werden Blumenwiesen angelegt. Manche Unternehmen stellen sogar eigene Bienenstöcke auf ihr Firmengelände. Die Mitarbeiter können dort beobachten, wie die Tiere arbeiten, und lernen viel über ihre Bedeutung.\nJeder Einzelne kann ebenfalls etwas beitragen. Wer einen Garten oder Balkon hat, sollte heimische Blumen pflanzen, die viel Nektar bieten. Auf chemische Mittel sollte man dabei möglichst verzichten. Auch kleine „Insektenhotels“ aus Holz und Stroh helfen Wildbienen, einen Platz zum Nisten zu finden.\nIn den letzten Jahren ist außerdem das Imkern als Hobby immer beliebter geworden. In vielen Städten gibt es Kurse, in denen Anfänger lernen, wie man ein Bienenvolk pflegt. Allerdings warnen Experten davor, dass zu viele Honigbienen in einem kleinen Gebiet den Wildbienen die Nahrung wegnehmen können. Wichtig ist deshalb ein gutes Gleichgewicht.\nAm Ende zeigt das Beispiel der Bienen, wie eng Mensch und Natur miteinander verbunden sind. Wenn wir die kleinen Helfer schützen, schützen wir gleichzeitig unsere eigene Ernährung und die Vielfalt unserer Landschaft.",
+     "pages": [
+      156,
+      157
+     ],
+     "instructions": "Wählen Sie die richtige Antwort (A, B oder C).",
+     "text": "Die Bibliothek auf vier Rädern\n\nJeden Dienstag um halb drei hält ein großer gelber Bus auf dem Dorfplatz von Oberfelden. Er bringt keine Fahrgäste, sondern Bücher. Seit sechs Jahren ist die Bibliothekarin Martina Sommerfeld mit ihrer rollenden Bücherei in zwölf Dörfern unterwegs, in denen es weder eine Buchhandlung noch eine öffentliche Bibliothek gibt.\n\nIm Inneren des Busses stehen rund viertausend Medien in schmalen Regalen: Romane, Sachbücher, Kinderbücher, Hörbücher und sogar Brettspiele. Damit auf den kurvigen Straßen nichts herunterfällt, sind alle Regalbretter leicht nach hinten geneigt. Wer ein bestimmtes Buch sucht, das gerade nicht an Bord ist, kann es bestellen. Beim nächsten Besuch liegt es dann bereit.\n\nDie ersten Gäste sind meistens Kinder, die direkt von der Schule kommen. Für sie ist der Bus ein Treffpunkt. Später am Nachmittag kommen vor allem ältere Menschen. Viele von ihnen fahren nicht mehr selbst Auto und könnten die Bibliothek in der Kreisstadt kaum erreichen. „Manche leihen nur ein einziges Buch aus und bleiben trotzdem eine halbe Stunde“, erzählt Frau Sommerfeld. „Sie wollen erzählen, was sie gelesen haben.“\n\nDie Ausleihe ist für Kinder und Jugendliche kostenlos, Erwachsene zahlen zwölf Euro im Jahr. Dieses Geld deckt natürlich nur einen kleinen Teil der Kosten. Vor drei Jahren wollte der Landkreis das Angebot deshalb einstellen. Doch die Dorfbewohner sammelten innerhalb weniger Wochen mehr als zweitausend Unterschriften, und der Bus durfte weiterfahren.\n\nFrau Sommerfeld sitzt übrigens nicht selbst am Steuer. Das übernimmt ihr Kollege Detlef, der früher Linienbusse gefahren ist. Während er den Bus durch die engen Gassen lenkt, plant sie, welche Titel sie in der nächsten Woche mitnimmt. Ihr größter Wunsch? Ein neuer Bus mit einer Rampe, damit auch Menschen im Rollstuhl ohne Hilfe einsteigen können.",
+     "words": null,
+     "same_situation": false,
      "questions": [
       {
        "no": "A6",
        "type": "SINGLE_CHOICE",
-       "text": "Warum sind Bienen laut Text so wichtig?",
+       "text": "Wo fährt der Bibliotheksbus hin?",
        "options": [
         {
-         "text": "Weil sie vor allem Honig für den Export produzieren.",
+         "text": "In Dörfer ohne Bibliothek und Buchhandlung.",
          "correct": null
         },
         {
-         "text": "Weil viele Lebensmittel von ihrer Bestäubung abhängen.",
-         "correct": true
+         "text": "Nur in die Kreisstadt.",
+         "correct": null
         },
         {
-         "text": "Weil sie andere Insekten von den Feldern vertreiben.",
+         "text": "Nur zu Schulen in großen Städten.",
          "correct": null
         }
        ]
@@ -182,18 +190,18 @@
       {
        "no": "A7",
        "type": "SINGLE_CHOICE",
-       "text": "Warum finden Bienen immer weniger Nahrung?",
+       "text": "Warum sind die Regalbretter schräg?",
        "options": [
         {
-         "text": "Weil blühende Wiesen und Hecken verschwinden.",
-         "correct": true
-        },
-        {
-         "text": "Weil Bauern keine Felder mehr anlegen.",
+         "text": "Damit man die Titel besser lesen kann.",
          "correct": null
         },
         {
-         "text": "Weil es in den Städten zu viele Parks gibt.",
+         "text": "Damit unterwegs keine Bücher herausfallen.",
+         "correct": null
+        },
+        {
+         "text": "Damit mehr Bücher Platz haben.",
          "correct": null
         }
        ]
@@ -201,37 +209,37 @@
       {
        "no": "A8",
        "type": "SINGLE_CHOICE",
-       "text": "Welche Folge hat der Klimawandel für die Bienen?",
+       "text": "Was sagt Frau Sommerfeld über manche Besucher am Nachmittag?",
        "options": [
         {
-         "text": "Die Bienenvölker werden größer.",
+         "text": "Sie leihen besonders viele Bücher aus.",
          "correct": null
         },
         {
-         "text": "Die Bienen fliegen im Winter in den Süden.",
+         "text": "Sie kommen nur wegen der Brettspiele.",
          "correct": null
         },
         {
-         "text": "Die Blütezeit der Pflanzen passt nicht mehr zum Rhythmus der Bienen.",
-         "correct": true
+         "text": "Sie möchten vor allem über ihre Lektüre sprechen.",
+         "correct": null
         }
        ]
       },
       {
        "no": "A9",
        "type": "SINGLE_CHOICE",
-       "text": "Was kann man im eigenen Garten für Bienen tun?",
+       "text": "Was geschah, als der Landkreis das Angebot beenden wollte?",
        "options": [
         {
-         "text": "Möglichst exotische Pflanzen kaufen.",
+         "text": "Die Bewohner setzten sich mit Unterschriften für den Bus ein.",
          "correct": null
         },
         {
-         "text": "Heimische Blumen pflanzen und auf Chemie verzichten.",
-         "correct": true
+         "text": "Die Jahresgebühr wurde stark erhöht.",
+         "correct": null
         },
         {
-         "text": "Den Garten regelmäßig mit Pflanzenschutzmitteln behandeln.",
+         "text": "Der Bus fährt seitdem nur noch einmal im Monat.",
          "correct": null
         }
        ]
@@ -239,76 +247,79 @@
       {
        "no": "A10",
        "type": "SINGLE_CHOICE",
-       "text": "Wovor warnen Experten beim Hobby-Imkern?",
+       "text": "Was wünscht sich Frau Sommerfeld?",
        "options": [
         {
-         "text": "Vor den hohen Kosten der Kurse.",
+         "text": "Einen zweiten Fahrer.",
          "correct": null
         },
         {
-         "text": "Vor dem gefährlichen Stich der Honigbienen.",
+         "text": "Einen Bus, den auch Rollstuhlfahrer leicht benutzen können.",
          "correct": null
         },
         {
-         "text": "Vor zu vielen Honigbienen auf kleinem Raum.",
-         "correct": true
+         "text": "Mehr Zeit zum Planen.",
+         "correct": null
         }
        ]
       }
      ],
-     "pages": [],
-     "words": null,
-     "same_situation": false,
-     "text_words": 378
+     "text_words": 278
     },
     {
      "title": "Teil 3",
+     "pages": [
+      158,
+      159
+     ],
      "instructions": "Lesen Sie die zehn Überschriften und die sieben Texte. Entscheiden Sie, welche Überschrift A–J zu welchem Text (A11–A17) passt. Pro Text passt nur eine Überschrift. Drei Überschriften passen nicht.",
-     "text": "Überschriften\nA. Großeltern übernehmen wichtige Aufgaben\nB. Paare heiraten später\nC. Väter betreuen häufiger ihre Kinder\nD. Mehrgenerationenhäuser werden beliebter\nE. Streit ums Erbe\nF. Kinder helfen weniger im Haushalt\nG. Familienessen verliert an Bedeutung\nH. Junge Erwachsene ziehen später aus\nI. Hilfe für pflegende Angehörige\nJ. Familienurlaub wird teurer",
+     "text": "Überschriften\nA. Immer mehr Erwachsene singen im Chor\nB. Brettspiele erleben ein Comeback\nC. Gärtnern mitten in der Stadt\nD. Wandern ist nicht mehr nur etwas für Ältere\nE. Handarbeit hilft beim Abschalten\nF. Weniger Zeit für Vereine\nG. Kochkurse als beliebtes Geschenk\nH. Fotografieren mit dem Handy\nI. Reparieren statt wegwerfen\nJ. Tanzen hält den Kopf fit",
+     "words": null,
+     "same_situation": false,
      "questions": [
       {
        "no": "A11",
        "type": "MATCHING",
-       "text": "In vielen Familien spielen Großeltern heute eine zentrale Rolle. Sie holen die Enkel von der Schule ab, kochen am Mittag und helfen bei den Hausaufgaben. Für berufstätige Eltern ist diese Unterstützung oft unverzichtbar. Studien zeigen außerdem, dass Kinder von dem engen Kontakt zu älteren Menschen profitieren und dabei viel über frühere Zeiten lernen. Viele Großeltern fühlen sich dadurch auch selbst jünger.",
+       "text": "An vielen Abenden hört man in Cafés wieder Würfel rollen. Mehrere Spieleverlage melden gute Verkaufszahlen, und in zahlreichen Städten treffen sich Gruppen, um gemeinsam eine Runde nach der anderen zu spielen. Viele schätzen, dass man dabei einander gegenübersitzt, statt auf einen Bildschirm zu schauen.",
        "options": [
         {
-         "text": "A",
-         "correct": true
-        },
-        {
-         "text": "B",
+         "text": "Immer mehr Erwachsene singen im Chor",
          "correct": null
         },
         {
-         "text": "C",
+         "text": "Brettspiele erleben ein Comeback",
          "correct": null
         },
         {
-         "text": "D",
+         "text": "Gärtnern mitten in der Stadt",
          "correct": null
         },
         {
-         "text": "E",
+         "text": "Wandern ist nicht mehr nur etwas für Ältere",
          "correct": null
         },
         {
-         "text": "F",
+         "text": "Handarbeit hilft beim Abschalten",
          "correct": null
         },
         {
-         "text": "G",
+         "text": "Weniger Zeit für Vereine",
          "correct": null
         },
         {
-         "text": "H",
+         "text": "Kochkurse als beliebtes Geschenk",
          "correct": null
         },
         {
-         "text": "I",
+         "text": "Fotografieren mit dem Handy",
          "correct": null
         },
         {
-         "text": "J",
+         "text": "Reparieren statt wegwerfen",
+         "correct": null
+        },
+        {
+         "text": "Tanzen hält den Kopf fit",
          "correct": null
         }
        ]
@@ -316,46 +327,46 @@
       {
        "no": "A12",
        "type": "MATCHING",
-       "text": "Immer mehr Männer nehmen nach der Geburt eines Kindes Elternzeit. Während es früher fast ausschließlich die Mütter waren, die zu Hause blieben, teilen sich viele Paare die Betreuung heute. Arbeitgeber reagieren darauf mit flexibleren Arbeitszeiten. Experten sehen darin einen wichtigen Schritt zu mehr Gleichberechtigung. Auch in kleinen Firmen arbeiten Väter inzwischen immer öfter Teilzeit.",
+       "text": "Stricken galt lange als altmodisch. Heute greifen auch junge Berufstätige zu Nadel und Wolle. Wer Masche für Masche arbeitet, berichtet oft, dass die Gedanken an den Arbeitstag dabei verschwinden. Am Ende hat man nicht nur Ruhe gefunden, sondern auch einen Schal in der Hand.",
        "options": [
         {
-         "text": "A",
+         "text": "Immer mehr Erwachsene singen im Chor",
          "correct": null
         },
         {
-         "text": "B",
+         "text": "Brettspiele erleben ein Comeback",
          "correct": null
         },
         {
-         "text": "C",
-         "correct": true
-        },
-        {
-         "text": "D",
+         "text": "Gärtnern mitten in der Stadt",
          "correct": null
         },
         {
-         "text": "E",
+         "text": "Wandern ist nicht mehr nur etwas für Ältere",
          "correct": null
         },
         {
-         "text": "F",
+         "text": "Handarbeit hilft beim Abschalten",
          "correct": null
         },
         {
-         "text": "G",
+         "text": "Weniger Zeit für Vereine",
          "correct": null
         },
         {
-         "text": "H",
+         "text": "Kochkurse als beliebtes Geschenk",
          "correct": null
         },
         {
-         "text": "I",
+         "text": "Fotografieren mit dem Handy",
          "correct": null
         },
         {
-         "text": "J",
+         "text": "Reparieren statt wegwerfen",
+         "correct": null
+        },
+        {
+         "text": "Tanzen hält den Kopf fit",
          "correct": null
         }
        ]
@@ -363,46 +374,46 @@
       {
        "no": "A13",
        "type": "MATCHING",
-       "text": "In mehreren Städten entstehen Wohnprojekte, in denen junge Familien, Studierende und Senioren unter einem Dach leben. Man trifft sich in einem gemeinsamen Garten, organisiert Feste und hilft sich gegenseitig. Die Bewohner betonen, dass niemand allein ist und jeder von den anderen lernen kann. Die Wartelisten für freie Wohnungen sind lang.",
+       "text": "Wer an Menschen mit Rucksack und Wanderstock denkt, sieht häufig Rentner vor sich. Dieses Bild stimmt nicht mehr. Auf beliebten Wegen trifft man inzwischen viele Zwanzig- und Dreißigjährige, die am Wochenende lange Strecken zu Fuß zurücklegen und ihre Touren anschließend im Internet teilen.",
        "options": [
         {
-         "text": "A",
+         "text": "Immer mehr Erwachsene singen im Chor",
          "correct": null
         },
         {
-         "text": "B",
+         "text": "Brettspiele erleben ein Comeback",
          "correct": null
         },
         {
-         "text": "C",
+         "text": "Gärtnern mitten in der Stadt",
          "correct": null
         },
         {
-         "text": "D",
-         "correct": true
-        },
-        {
-         "text": "E",
+         "text": "Wandern ist nicht mehr nur etwas für Ältere",
          "correct": null
         },
         {
-         "text": "F",
+         "text": "Handarbeit hilft beim Abschalten",
          "correct": null
         },
         {
-         "text": "G",
+         "text": "Weniger Zeit für Vereine",
          "correct": null
         },
         {
-         "text": "H",
+         "text": "Kochkurse als beliebtes Geschenk",
          "correct": null
         },
         {
-         "text": "I",
+         "text": "Fotografieren mit dem Handy",
          "correct": null
         },
         {
-         "text": "J",
+         "text": "Reparieren statt wegwerfen",
+         "correct": null
+        },
+        {
+         "text": "Tanzen hält den Kopf fit",
          "correct": null
         }
        ]
@@ -410,46 +421,46 @@
       {
        "no": "A14",
        "type": "MATCHING",
-       "text": "Viele junge Menschen bleiben heute bis Mitte zwanzig in ihrem Elternhaus. Gründe dafür sind lange Ausbildungszeiten und hohe Mieten in den Städten. Manche Eltern freuen sich über die Gesellschaft, andere wünschen sich mehr Ruhe. Forscher erwarten, dass sich dieser Trend in nächster Zeit fortsetzt.",
+       "text": "Beim Tanzen muss man Schritte behalten, auf die Musik achten und gleichzeitig auf den Partner reagieren. Genau diese Mischung scheint dem Gedächtnis gutzutun. Einige Studien deuten darauf hin, dass ältere Menschen, die regelmäßig tanzen, geistig länger beweglich bleiben.",
        "options": [
         {
-         "text": "A",
+         "text": "Immer mehr Erwachsene singen im Chor",
          "correct": null
         },
         {
-         "text": "B",
+         "text": "Brettspiele erleben ein Comeback",
          "correct": null
         },
         {
-         "text": "C",
+         "text": "Gärtnern mitten in der Stadt",
          "correct": null
         },
         {
-         "text": "D",
+         "text": "Wandern ist nicht mehr nur etwas für Ältere",
          "correct": null
         },
         {
-         "text": "E",
+         "text": "Handarbeit hilft beim Abschalten",
          "correct": null
         },
         {
-         "text": "F",
+         "text": "Weniger Zeit für Vereine",
          "correct": null
         },
         {
-         "text": "G",
+         "text": "Kochkurse als beliebtes Geschenk",
          "correct": null
         },
         {
-         "text": "H",
-         "correct": true
-        },
-        {
-         "text": "I",
+         "text": "Fotografieren mit dem Handy",
          "correct": null
         },
         {
-         "text": "J",
+         "text": "Reparieren statt wegwerfen",
+         "correct": null
+        },
+        {
+         "text": "Tanzen hält den Kopf fit",
          "correct": null
         }
        ]
@@ -457,46 +468,46 @@
       {
        "no": "A15",
        "type": "MATCHING",
-       "text": "Wer einen kranken oder alten Familienangehörigen zu Hause betreut, ist oft stark belastet. Deshalb bieten Krankenkassen und Gemeinden jetzt mehr Beratung, Kurse und kurzfristige Entlastung an. So können sich pflegende Angehörige auch einmal erholen. Eine Frau aus Köln, die ihre Mutter pflegt, findet die neuen Angebote sehr hilfreich.",
+       "text": "Viele Sportgruppen und Orchester klagen über Nachwuchssorgen. Schule, Nebenjob und lange Arbeitswege lassen oft keinen festen Termin in der Woche mehr zu. Wer sich engagieren möchte, will sich häufig nicht über Jahre binden, sondern lieber nur gelegentlich mitmachen.",
        "options": [
         {
-         "text": "A",
+         "text": "Immer mehr Erwachsene singen im Chor",
          "correct": null
         },
         {
-         "text": "B",
+         "text": "Brettspiele erleben ein Comeback",
          "correct": null
         },
         {
-         "text": "C",
+         "text": "Gärtnern mitten in der Stadt",
          "correct": null
         },
         {
-         "text": "D",
+         "text": "Wandern ist nicht mehr nur etwas für Ältere",
          "correct": null
         },
         {
-         "text": "E",
+         "text": "Handarbeit hilft beim Abschalten",
          "correct": null
         },
         {
-         "text": "F",
+         "text": "Weniger Zeit für Vereine",
          "correct": null
         },
         {
-         "text": "G",
+         "text": "Kochkurse als beliebtes Geschenk",
          "correct": null
         },
         {
-         "text": "H",
+         "text": "Fotografieren mit dem Handy",
          "correct": null
         },
         {
-         "text": "I",
-         "correct": true
+         "text": "Reparieren statt wegwerfen",
+         "correct": null
         },
         {
-         "text": "J",
+         "text": "Tanzen hält den Kopf fit",
          "correct": null
         }
        ]
@@ -504,46 +515,46 @@
       {
        "no": "A16",
        "type": "MATCHING",
-       "text": "Laut einer Umfrage essen nur noch wenige Familien regelmäßig gemeinsam zu Abend. Unterschiedliche Arbeitszeiten, Freizeittermine und Smartphones am Tisch machen das schwierig. Ernährungsexperten bedauern diese Entwicklung, weil gemeinsame Mahlzeiten Gespräche fördern. Einige Schulen haben Projekte gestartet, in denen Kinder lernen, gemeinsam mit ihrer Familie Gerichte zu kochen.",
+       "text": "Zwischen Parkplätzen und Hochhäusern wachsen Tomaten in alten Holzkisten. In sogenannten Gemeinschaftsgärten bauen Nachbarn zusammen Gemüse an, auch wenn sie selbst weder Garten noch Balkon haben. Geerntet wird gemeinsam, und nebenbei lernt man die Leute aus dem eigenen Viertel kennen.",
        "options": [
         {
-         "text": "A",
+         "text": "Immer mehr Erwachsene singen im Chor",
          "correct": null
         },
         {
-         "text": "B",
+         "text": "Brettspiele erleben ein Comeback",
          "correct": null
         },
         {
-         "text": "C",
+         "text": "Gärtnern mitten in der Stadt",
          "correct": null
         },
         {
-         "text": "D",
+         "text": "Wandern ist nicht mehr nur etwas für Ältere",
          "correct": null
         },
         {
-         "text": "E",
+         "text": "Handarbeit hilft beim Abschalten",
          "correct": null
         },
         {
-         "text": "F",
+         "text": "Weniger Zeit für Vereine",
          "correct": null
         },
         {
-         "text": "G",
-         "correct": true
-        },
-        {
-         "text": "H",
+         "text": "Kochkurse als beliebtes Geschenk",
          "correct": null
         },
         {
-         "text": "I",
+         "text": "Fotografieren mit dem Handy",
          "correct": null
         },
         {
-         "text": "J",
+         "text": "Reparieren statt wegwerfen",
+         "correct": null
+        },
+        {
+         "text": "Tanzen hält den Kopf fit",
          "correct": null
         }
        ]
@@ -551,65 +562,68 @@
       {
        "no": "A17",
        "type": "MATCHING",
-       "text": "Das Durchschnittsalter bei der ersten Hochzeit steigt seit Jahren. Viele Paare möchten zuerst ihre Ausbildung beenden und beruflich sicher sein. Andere leben lange zusammen, ohne überhaupt zu heiraten. Frauen sind bei der ersten Hochzeit heute im Durchschnitt älter als dreißig.",
+       "text": "Statt Blumen oder Parfüm verschenken manche Menschen lieber einen Abend am Herd. Anbieter berichten, dass ihre Gutscheine vor Weihnachten besonders gefragt sind. Die Beschenkten lernen, frische Nudeln oder Gerichte aus fernen Ländern zuzubereiten, und essen anschließend zusammen, was sie gekocht haben.",
        "options": [
         {
-         "text": "A",
+         "text": "Immer mehr Erwachsene singen im Chor",
          "correct": null
         },
         {
-         "text": "B",
-         "correct": true
-        },
-        {
-         "text": "C",
+         "text": "Brettspiele erleben ein Comeback",
          "correct": null
         },
         {
-         "text": "D",
+         "text": "Gärtnern mitten in der Stadt",
          "correct": null
         },
         {
-         "text": "E",
+         "text": "Wandern ist nicht mehr nur etwas für Ältere",
          "correct": null
         },
         {
-         "text": "F",
+         "text": "Handarbeit hilft beim Abschalten",
          "correct": null
         },
         {
-         "text": "G",
+         "text": "Weniger Zeit für Vereine",
          "correct": null
         },
         {
-         "text": "H",
+         "text": "Kochkurse als beliebtes Geschenk",
          "correct": null
         },
         {
-         "text": "I",
+         "text": "Fotografieren mit dem Handy",
          "correct": null
         },
         {
-         "text": "J",
+         "text": "Reparieren statt wegwerfen",
+         "correct": null
+        },
+        {
+         "text": "Tanzen hält den Kopf fit",
          "correct": null
         }
        ]
       }
      ],
-     "pages": [],
-     "words": null,
-     "same_situation": false,
-     "text_words": 50
+     "text_words": 58
     },
     {
      "title": "Teil 4",
-     "instructions": "Lesen Sie den Text „Die Rückkehr der Wölfe“ und lösen Sie dazu die Aufgaben A18–A26.\nWelche der Aussagen sind Richtig (A), Falsch (B) oder gar nicht im Text enthalten (C)?\nEs gibt jeweils nur eine richtige Lösung.",
-     "text": "Text: Die Rückkehr der Wölfe\nMehr als hundert Jahre lang gab es in Deutschland keine wild lebenden Wölfe. Die Tiere waren gejagt und schließlich vollständig ausgerottet worden, weil man sie als Gefahr für Menschen und Nutztiere betrachtete. Erst um das Jahr 2000 wanderten wieder einzelne Wölfe aus Polen nach Ostdeutschland ein. Seitdem hat sich die Zahl der Tiere deutlich erhöht, und heute leben in mehreren Bundesländern wieder Wolfsrudel.\nFür viele Naturschützer ist diese Entwicklung ein großer Erfolg. Sie betonen, dass der Wolf ein natürlicher Teil des Ökosystems ist. Als Jäger hält er die Bestände von Rehen und Wildschweinen im Gleichgewicht und sorgt dafür, dass vor allem kranke und schwache Tiere gefressen werden. Dadurch können sich Wälder besser erholen, weil weniger junge Bäume von Wildtieren beschädigt werden.\nGleichzeitig führt die Rückkehr der Wölfe zu Konflikten. Besonders Schäfer und Landwirte machen sich Sorgen, denn Wölfe greifen immer wieder Schafe oder Ziegen an. In manchen Regionen wurden in einer einzigen Nacht mehrere Tiere getötet. Die betroffenen Tierhalter erhalten zwar eine finanzielle Entschädigung vom Staat, doch viele empfinden das nur als kleinen Trost. Sie fordern, dass auffällige Wölfe leichter abgeschossen werden dürfen.\nUm Angriffe zu verhindern, unterstützen die Bundesländer den Bau von Schutzzäunen. Elektrische Zäune, die hoch genug sind, halten die meisten Wölfe zuverlässig fern. Auch speziell ausgebildete Herdenschutzhunde haben sich bewährt. Allerdings sind solche Maßnahmen teuer und bedeuten für die Tierhalter viel zusätzliche Arbeit.\nIn Niedersachsen und Brandenburg haben einige Gemeinden außerdem vor einigen Jahren Informationszentren eröffnet. Dort erfahren Interessierte und Schulklassen, wie Wölfe leben, wie man ihre Spuren erkennt und warum die Tiere geschützt sind. Die Verantwortlichen hoffen, dass sachliche Informationen Ängste abbauen und die oft emotionale Debatte versachlichen.\nViele Menschen fragen sich außerdem, ob Wölfe für sie selbst gefährlich sind. Fachleute weisen darauf hin, dass gesunde Wölfe den Kontakt zu Menschen normalerweise meiden. Seit der Rückkehr der Tiere ist in Deutschland kein Mensch von einem Wolf angegriffen worden. Wer einem Wolf begegnet, sollte ruhig bleiben, auf sich aufmerksam machen und langsam zurückgehen.\nProblematisch wird es, wenn Wölfe ihre natürliche Scheu verlieren. Das geschieht vor allem dann, wenn sie von Menschen gefüttert werden oder in der Nähe von Dörfern leicht Futter finden. Deshalb ist es streng verboten, Wölfe zu füttern.\nDie Diskussion über den Wolf zeigt, wie schwierig es sein kann, Naturschutz und die Interessen der Menschen in Einklang zu bringen. Experten sind sich einig, dass ein Zusammenleben möglich ist – wenn alle Beteiligten bereit sind, Kompromisse zu finden und voneinander zu lernen.",
+     "pages": [
+      160,
+      161
+     ],
+     "instructions": "Lesen Sie den Text „Vom Göttertrank zur Tafel“ und lösen Sie dazu die Aufgaben A18–A26.\nWelche der Aussagen sind Richtig (A), Falsch (B) oder gar nicht im Text enthalten (C)?\nEs gibt jeweils nur eine richtige Lösung.",
+     "text": "Text: Vom Göttertrank zur Tafel\n\nKaum ein Lebensmittel löst so viel Freude aus wie Schokolade. Ihre Geschichte beginnt jedoch nicht in europäischen Fabriken, sondern in Mittelamerika. Dort nutzten schon die Maya die Bohnen des Kakaobaums. Auch bei den Azteken waren sie so wertvoll, dass man mit ihnen sogar bezahlen konnte.\n\nGenossen wurde der Kakao damals vor allem als Getränk. Mit süßer Trinkschokolade hatte es allerdings wenig zu tun: Man mischte die gemahlenen Bohnen mit Wasser und würzte sie oft kräftig, zum Beispiel mit Chili. Das Ergebnis war bitter und schaumig.\n\nIm 16. Jahrhundert brachten Spanier den Kakao nach Europa. Erst durch die Zugabe von Zucker wurde das Getränk dort beliebt. Zunächst konnten es sich nur Adlige und reiche Bürger leisten. An den Höfen gehörte eine Tasse Schokolade bald zum guten Ton.\n\nDie feste Tafel, wie wir sie heute kennen, ist wesentlich jünger. Sie entstand im 19. Jahrhundert, als neue Maschinen es ermöglichten, das Fett der Bohne abzutrennen und in anderer Mischung wieder hinzuzufügen. In England wurden um die Mitte des Jahrhunderts die ersten Tafeln zum Essen verkauft. In der Schweiz kam einige Jahrzehnte später Milch hinzu, und ein Verfahren, bei dem die Masse viele Stunden lang gerührt wird, machte die Schokolade besonders zart.\n\nHeute wachsen Kakaobäume vor allem in Ländern nahe dem Äquator. Ein großer Teil der Ernte stammt aus Westafrika. Die Bäume sind empfindlich: Sie brauchen Wärme, viel Feuchtigkeit und am liebsten den Schatten höherer Pflanzen. Die Früchte werden mit der Hand geerntet und geöffnet; anschließend werden die Bohnen getrocknet.\n\nHinter dem süßen Genuss stehen auch Probleme. Viele Bauernfamilien verdienen trotz harter Arbeit sehr wenig, und noch immer müssen Kinder auf den Plantagen mithelfen. Verschiedene Siegel versprechen fairere Bedingungen. Wer beim Einkauf darauf achtet, kann einen Beitrag leisten – auch wenn ein Siegel allein nicht alle Schwierigkeiten löst.",
+     "words": null,
+     "same_situation": false,
      "questions": [
       {
        "no": "A18",
        "type": "TRUE_FALSE",
-       "text": "In Deutschland haben immer wild lebende Wölfe gelebt.",
+       "text": "Die Geschichte der Schokolade beginnt in Europa.",
        "options": [
         {
          "text": "Richtig",
@@ -617,7 +631,7 @@
         },
         {
          "text": "Falsch",
-         "correct": true
+         "correct": null
         },
         {
          "text": "der Text sagt nicht dazu",
@@ -628,11 +642,11 @@
       {
        "no": "A19",
        "type": "TRUE_FALSE",
-       "text": "Die ersten Wölfe kamen um das Jahr 2000 aus Polen.",
+       "text": "Bei den Azteken dienten Kakaobohnen auch als Zahlungsmittel.",
        "options": [
         {
          "text": "Richtig",
-         "correct": true
+         "correct": null
         },
         {
          "text": "Falsch",
@@ -647,7 +661,7 @@
       {
        "no": "A20",
        "type": "TRUE_FALSE",
-       "text": "Wölfe fressen vor allem gesunde und starke Tiere.",
+       "text": "Die Azteken süßten ihren Kakao mit viel Zucker.",
        "options": [
         {
          "text": "Richtig",
@@ -655,7 +669,7 @@
         },
         {
          "text": "Falsch",
-         "correct": true
+         "correct": null
         },
         {
          "text": "der Text sagt nicht dazu",
@@ -666,11 +680,11 @@
       {
        "no": "A21",
        "type": "TRUE_FALSE",
-       "text": "Tierhalter bekommen eine Entschädigung, wenn ein Wolf ihre Tiere tötet.",
+       "text": "In Europa wurde das Getränk durch Zucker beliebt.",
        "options": [
         {
          "text": "Richtig",
-         "correct": true
+         "correct": null
         },
         {
          "text": "Falsch",
@@ -685,7 +699,7 @@
       {
        "no": "A22",
        "type": "TRUE_FALSE",
-       "text": "In Bayern leben mehr Wölfe als in allen anderen Bundesländern.",
+       "text": "Die spanischen Könige tranken jeden Morgen drei Tassen Schokolade.",
        "options": [
         {
          "text": "Richtig",
@@ -697,14 +711,14 @@
         },
         {
          "text": "der Text sagt nicht dazu",
-         "correct": true
+         "correct": null
         }
        ]
       },
       {
        "no": "A23",
        "type": "TRUE_FALSE",
-       "text": "Herdenschutzhunde sind billiger als elektrische Zäune.",
+       "text": "Feste Schokoladentafeln entstanden im 19. Jahrhundert.",
        "options": [
         {
          "text": "Richtig",
@@ -716,18 +730,18 @@
         },
         {
          "text": "der Text sagt nicht dazu",
-         "correct": true
+         "correct": null
         }
        ]
       },
       {
        "no": "A24",
        "type": "TRUE_FALSE",
-       "text": "In Deutschland wurde seit der Rückkehr der Wölfe kein Mensch angegriffen.",
+       "text": "Milch wurde zuerst in England zur Schokolade gegeben.",
        "options": [
         {
          "text": "Richtig",
-         "correct": true
+         "correct": null
         },
         {
          "text": "Falsch",
@@ -742,7 +756,7 @@
       {
        "no": "A25",
        "type": "TRUE_FALSE",
-       "text": "Es ist erlaubt, Wölfe in der Nähe von Dörfern zu füttern.",
+       "text": "Die Schweiz verbraucht heute weltweit die meiste Schokolade.",
        "options": [
         {
          "text": "Richtig",
@@ -750,7 +764,7 @@
         },
         {
          "text": "Falsch",
-         "correct": true
+         "correct": null
         },
         {
          "text": "der Text sagt nicht dazu",
@@ -761,7 +775,7 @@
       {
        "no": "A26",
        "type": "TRUE_FALSE",
-       "text": "Viele Touristen besuchen Regionen, in denen Wölfe leben.",
+       "text": "Laut Text löst ein Siegel alle Probleme der Bauern.",
        "options": [
         {
          "text": "Richtig",
@@ -773,36 +787,39 @@
         },
         {
          "text": "der Text sagt nicht dazu",
-         "correct": true
+         "correct": null
         }
        ]
       }
      ],
-     "pages": [],
-     "words": null,
-     "same_situation": false,
-     "text_words": 410
+     "text_words": 299
     },
     {
      "title": "Teil 5",
+     "pages": [
+      162,
+      163
+     ],
      "instructions": "Lesen Sie den Text und dazu die Aufgaben A27–A35. Entscheiden Sie, welche der Antworten A, B oder C richtig ist. Zu jeder Aufgabe gibt es jeweils nur eine richtige Lösung.",
-     "text": "Schnelle Mode – teurer Preis?\nNoch nie war Kleidung so günstig und so schnell verfügbar wie heute. Große Modeketten bringen beinahe jede Woche neue Kollektionen in ihre Geschäfte und Onlineshops. Was gestern auf dem Laufsteg zu sehen war, hängt wenige Tage später als preiswerte Kopie im Laden. Dieses Geschäftsmodell wird „Fast Fashion“ genannt – und es steht zunehmend in der Kritik.\nDie Folgen für die Umwelt sind erheblich. Für die Herstellung eines einzigen Baumwoll-T-Shirts werden mehrere tausend Liter Wasser benötigt. Viele Stoffe bestehen zudem aus Kunstfasern, die aus Erdöl hergestellt werden und beim Waschen winzige Plastikteilchen ins Abwasser abgeben. Da Kleidungsstücke oft nur wenige Male getragen werden, wachsen gleichzeitig die Berge an Textilmüll.\nEin weiteres Problem ist der Transport. Viele Kleidungsstücke legen auf ihrem Weg vom Baumwollfeld bis in den Kleiderschrank Tausende Kilometer zurück, weil Anbau, Spinnerei, Färberei und Näherei in verschiedenen Ländern stattfinden. Jeder dieser Schritte verursacht zusätzliche klimaschädliche Emissionen und Kosten.\nAuch die sozialen Bedingungen in den Produktionsländern sind problematisch. Näherinnen arbeiten häufig für sehr niedrige Löhne, lange Schichten und unter mangelhaften Sicherheitsvorkehrungen. Schwere Unfälle in Textilfabriken haben in den vergangenen Jahren weltweit für Empörung gesorgt und die Branche unter Druck gesetzt.\nInzwischen reagieren manche Unternehmen und versprechen mehr Nachhaltigkeit. Sie bieten Kollektionen aus recycelten Materialien an oder nehmen alte Kleidung im Geschäft zurück. Kritiker halten diese Maßnahmen jedoch oft für reine Werbung, solange das Grundprinzip – möglichst viel, möglichst billig – unverändert bleibt.\nGleichzeitig wächst eine Gegenbewegung. Secondhand-Läden, Kleidertauschpartys und Reparaturcafés erfreuen sich besonders bei jungen Menschen großer Beliebtheit. Wer bewusst weniger kauft, auf Qualität achtet und Kleidung länger trägt, kann den eigenen ökologischen Fußabdruck spürbar verringern.\nOb sich die Modebranche grundlegend verändert, hängt letztlich auch von den Verbraucherinnen und Verbrauchern ab: Werden sie bereit sein, für fair produzierte Kleidung mehr zu bezahlen?",
+     "text": "Warum wir vergessen – und warum das gut sein kann\n\nDer Schlüssel ist verschwunden, der Name des neuen Nachbarn will einem nicht einfallen, und was stand noch einmal auf dem Einkaufszettel? Wer vergisst, ärgert sich. Viele Menschen betrachten ihr Gedächtnis wie ein Archiv, in dem im Idealfall jede Information unbeschädigt auf ihren Abruf wartet. Die Forschung zeichnet jedoch ein anderes Bild.\n\nErinnerungen werden nicht wie Dateien abgelegt. Jedes Mal, wenn wir uns an etwas erinnern, setzen wir das Ereignis neu zusammen. Dabei können sich Einzelheiten verändern, ohne dass wir es bemerken. Zwei Geschwister, die am selben Familienfest teilgenommen haben, erzählen Jahre später oft verschiedene Geschichten – und beide sind überzeugt, recht zu haben.\n\nSchon im 19. Jahrhundert untersuchte der Psychologe Hermann Ebbinghaus in Selbstversuchen, wie schnell Gelerntes verloren geht. Er prägte sich sinnlose Silben ein und prüfte später, wie viel davon noch vorhanden war. Sein Befund: Ein großer Teil verschwindet bereits kurz nach dem Lernen, danach verläuft der Verlust deutlich langsamer. Wiederholt man den Stoff in wachsenden Abständen, bleibt er weitaus länger erhalten.\n\nDass wir vergessen, ist allerdings nicht bloß eine Schwäche. Ein Gehirn, das jedes Nummernschild und jedes beiläufige Gespräch festhielte, hätte Mühe, Wichtiges von Belanglosem zu unterscheiden. Indem Nebensachen verblassen, treten Zusammenhänge hervor. Wir erinnern uns nicht an jede einzelne Fahrt zur Arbeit, wissen aber sehr genau, wo morgens der Stau beginnt.\n\nAuch für das seelische Wohlbefinden spielt das Vergessen eine Rolle. Unangenehme Erlebnisse verlieren mit der Zeit häufig an Schärfe. Wer dagegen von einer Erinnerung immer wieder in voller Stärke eingeholt wird, kann darunter erheblich leiden.\n\nBeunruhigend wird Vergesslichkeit erst, wenn sie den Alltag ernsthaft stört, etwa wenn jemand vertraute Wege nicht mehr findet. Gelegentliches Suchen nach der Brille gehört nicht dazu. Oft liegt die Ursache schlicht darin, dass wir beim Ablegen mit den Gedanken woanders waren: Was nie aufmerksam wahrgenommen wurde, kann auch nicht erinnert werden.\n\nWer sein Gedächtnis unterstützen möchte, braucht deshalb keine teuren Programme. Ausreichend Schlaf, Bewegung, neugieriges Lernen und der Austausch mit anderen helfen nach heutigem Wissen mehr als viele Versprechen aus der Werbung. Und manchmal genügt ein fester Platz für den Schlüssel.",
+     "words": null,
+     "same_situation": false,
      "questions": [
       {
        "no": "A27",
        "type": "SINGLE_CHOICE",
-       "text": "Was versteht man unter „Fast Fashion“?",
+       "text": "Viele Menschen stellen sich ihr Gedächtnis...",
        "options": [
         {
-         "text": "Ständig neue, billige Kollektionen in kurzer Zeit.",
-         "correct": true
-        },
-        {
-         "text": "Besonders hochwertige Kleidung von Designern.",
+         "text": "als Archiv vor, aus dem man Informationen unverändert abrufen kann.",
          "correct": null
         },
         {
-         "text": "Kleidung, die nur im Internet verkauft wird.",
+         "text": "als Muskel vor, den man täglich trainieren muss.",
+         "correct": null
+        },
+        {
+         "text": "als Film vor, der sich nicht anhalten lässt.",
          "correct": null
         }
        ]
@@ -810,18 +827,18 @@
       {
        "no": "A28",
        "type": "SINGLE_CHOICE",
-       "text": "Warum ist Kleidung aus Kunstfasern problematisch?",
+       "text": "Was geschieht beim Erinnern?",
        "options": [
         {
-         "text": "Weil sie sehr viel Wasser bei der Herstellung braucht.",
+         "text": "Das Gespeicherte wird jedes Mal genau gleich wiedergegeben.",
          "correct": null
         },
         {
-         "text": "Weil sie beim Waschen Plastikteilchen abgibt.",
-         "correct": true
+         "text": "Das Ereignis wird neu zusammengesetzt und kann sich verändern.",
+         "correct": null
         },
         {
-         "text": "Weil sie nicht gefärbt werden kann.",
+         "text": "Alte Erinnerungen werden dabei vollständig gelöscht.",
          "correct": null
         }
        ]
@@ -829,37 +846,37 @@
       {
        "no": "A29",
        "type": "SINGLE_CHOICE",
-       "text": "Warum wächst die Menge an Textilmüll?",
+       "text": "Das Beispiel der Geschwister zeigt, dass...",
        "options": [
         {
-         "text": "Weil die Kleidung schneller kaputtgeht als früher.",
+         "text": "ältere Kinder ein besseres Gedächtnis haben.",
          "correct": null
         },
         {
-         "text": "Weil Recycling verboten ist.",
+         "text": "man sich an Familienfeste kaum erinnert.",
          "correct": null
         },
         {
-         "text": "Weil viele Kleidungsstücke nur wenige Male getragen werden.",
-         "correct": true
+         "text": "Menschen dasselbe Ereignis unterschiedlich erinnern können.",
+         "correct": null
         }
        ]
       },
       {
        "no": "A30",
        "type": "SINGLE_CHOICE",
-       "text": "Wie werden die Arbeitsbedingungen der Näherinnen beschrieben?",
+       "text": "Wie untersuchte Ebbinghaus das Vergessen?",
        "options": [
         {
-         "text": "Als schlecht bezahlt und oft unsicher.",
-         "correct": true
-        },
-        {
-         "text": "Als modern und gut organisiert.",
+         "text": "Er befragte Hunderte von Schülern.",
          "correct": null
         },
         {
-         "text": "Als streng kontrolliert durch internationale Behörden.",
+         "text": "Er lernte selbst Silben ohne Bedeutung und prüfte später sein Wissen.",
+         "correct": null
+        },
+        {
+         "text": "Er beobachtete Patienten in einer Klinik.",
          "correct": null
         }
        ]
@@ -867,18 +884,18 @@
       {
        "no": "A31",
        "type": "SINGLE_CHOICE",
-       "text": "Was hat die Branche in den letzten Jahren unter Druck gesetzt?",
+       "text": "Was fand er heraus?",
        "options": [
         {
-         "text": "Sinkende Verkaufszahlen in Europa.",
+         "text": "Besonders viel geht kurz nach dem Lernen verloren.",
          "correct": null
         },
         {
-         "text": "Schwere Unfälle in Textilfabriken.",
-         "correct": true
+         "text": "Das Vergessen verläuft immer gleich schnell.",
+         "correct": null
         },
         {
-         "text": "Neue Steuern auf Baumwolle.",
+         "text": "Wiederholungen haben keinen Einfluss.",
          "correct": null
         }
        ]
@@ -886,37 +903,37 @@
       {
        "no": "A32",
        "type": "SINGLE_CHOICE",
-       "text": "Wie reagieren manche Modeunternehmen auf die Kritik?",
+       "text": "Warum kann Vergessen nützlich sein?",
        "options": [
         {
-         "text": "Sie schließen ihre Onlineshops.",
+         "text": "Weil man dadurch weniger Schlaf braucht.",
          "correct": null
         },
         {
-         "text": "Sie produzieren nur noch in Europa.",
+         "text": "Weil man so jede Einzelheit besser behält.",
          "correct": null
         },
         {
-         "text": "Sie bieten recycelte Kollektionen an und nehmen alte Kleidung zurück.",
-         "correct": true
+         "text": "Weil dadurch Zusammenhänge deutlicher hervortreten.",
+         "correct": null
         }
        ]
       },
       {
        "no": "A33",
        "type": "SINGLE_CHOICE",
-       "text": "Was denken Kritiker über diese Maßnahmen?",
+       "text": "Was gilt für unangenehme Erlebnisse?",
        "options": [
         {
-         "text": "Sie seien oft nur Werbung.",
-         "correct": true
-        },
-        {
-         "text": "Sie würden die Branche vollständig verändern.",
+         "text": "Sie bleiben immer gleich stark.",
          "correct": null
         },
         {
-         "text": "Sie seien für Kunden zu teuer.",
+         "text": "Sie werden oft mit der Zeit weniger belastend.",
+         "correct": null
+        },
+        {
+         "text": "Man vergisst sie schon am nächsten Tag.",
          "correct": null
         }
        ]
@@ -924,18 +941,18 @@
       {
        "no": "A34",
        "type": "SINGLE_CHOICE",
-       "text": "Was gehört laut Text zur Gegenbewegung?",
+       "text": "Warum findet man Alltagsgegenstände oft nicht?",
        "options": [
         {
-         "text": "Der Kauf von besonders billiger Kleidung.",
+         "text": "Weil man beim Ablegen nicht aufmerksam war.",
          "correct": null
         },
         {
-         "text": "Secondhand-Läden und Reparaturcafés.",
-         "correct": true
+         "text": "Weil dies immer ein Zeichen einer Krankheit ist.",
+         "correct": null
         },
         {
-         "text": "Wöchentliche neue Kollektionen.",
+         "text": "Weil das Gedächtnis überfüllt ist.",
          "correct": null
         }
        ]
@@ -943,27 +960,24 @@
       {
        "no": "A35",
        "type": "SINGLE_CHOICE",
-       "text": "Welche Frage stellt der Text am Ende?",
+       "text": "Was empfiehlt der Text zur Unterstützung des Gedächtnisses?",
        "options": [
         {
-         "text": "Ob die Mode in Zukunft noch billiger wird.",
+         "text": "Teure Trainingsprogramme.",
          "correct": null
         },
         {
-         "text": "Ob die Unternehmen mehr Werbung machen sollten.",
+         "text": "Möglichst nie Werbung anzusehen.",
          "correct": null
         },
         {
-         "text": "Ob Kunden bereit sind, für faire Kleidung mehr zu zahlen.",
-         "correct": true
+         "text": "Schlaf, Bewegung, Lernen und Austausch mit anderen.",
+         "correct": null
         }
        ]
       }
      ],
-     "pages": [],
-     "words": null,
-     "same_situation": false,
-     "text_words": 293
+     "text_words": 350
     }
    ],
    "title": "Lesen",
@@ -972,43 +986,867 @@
   },
   {
    "type": "HOEREN",
-   "teile": [],
+   "teile": [
+    {
+     "title": "Teil 1",
+     "pages": [
+      164
+     ],
+     "instructions": "In diesem Teil hören Sie fünf Fragen. Wie können die Fragen beantwortet werden?\nMarkieren Sie die richtige Antwort A, B oder C. Sie hören die Fragen zwei Mal.\nHinweis: Sie hören nur die Fragen. Lesen Sie jetzt die Antworten von A1 bis A5.",
+     "text": "",
+     "words": null,
+     "same_situation": false,
+     "questions": [
+      {
+       "no": "A1",
+       "type": "SINGLE_CHOICE",
+       "text": "A1",
+       "options": [
+        {
+         "text": "Kurz nach halb vier.",
+         "correct": null
+        },
+        {
+         "text": "Ich komme immer zu spät.",
+         "correct": null
+        },
+        {
+         "text": "Meine Uhr war ein Geschenk.",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A2",
+       "type": "SINGLE_CHOICE",
+       "text": "A2",
+       "options": [
+        {
+         "text": "Ich koche heute Fisch.",
+         "correct": null
+        },
+        {
+         "text": "Bei meinem Vater, er ist Koch.",
+         "correct": null
+        },
+        {
+         "text": "Das Rezept ist ganz einfach.",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A3",
+       "type": "SINGLE_CHOICE",
+       "text": "A3",
+       "options": [
+        {
+         "text": "Um achtzehn Uhr.",
+         "correct": null
+        },
+        {
+         "text": "Neben dem Bahnhof.",
+         "correct": null
+        },
+        {
+         "text": "Zweimal pro Woche.",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A4",
+       "type": "SINGLE_CHOICE",
+       "text": "A4",
+       "options": [
+        {
+         "text": "Entschuldigung, natürlich.",
+         "correct": null
+        },
+        {
+         "text": "Ja, ich spreche drei Sprachen.",
+         "correct": null
+        },
+        {
+         "text": "Nein, ich höre sehr gut.",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A5",
+       "type": "SINGLE_CHOICE",
+       "text": "A5",
+       "options": [
+        {
+         "text": "Sie wird nächste Woche dreißig.",
+         "correct": null
+        },
+        {
+         "text": "Wir feiern bei ihr zu Hause.",
+         "correct": null
+        },
+        {
+         "text": "Wahrscheinlich ein Buch.",
+         "correct": null
+        }
+       ]
+      }
+     ],
+     "text_words": 0
+    },
+    {
+     "title": "Teil 2",
+     "pages": [
+      165
+     ],
+     "instructions": "In diesem Teil hören Sie fünf kurze Nachrichten. Entscheiden Sie bei den Aufgaben A6 bis A10, ob die Aussagen richtig oder falsch sind.\nSie hören jeden Text zweimal.\nHinweis: Wenn die Aussage richtig ist, markieren Sie A. Wenn die Aussage falsch ist, markieren Sie B.",
+     "text": "",
+     "words": null,
+     "same_situation": false,
+     "questions": [
+      {
+       "no": "A6",
+       "type": "TRUE_FALSE",
+       "text": "Frau Berg kann ihre Hemden noch nicht abholen.",
+       "options": [
+        {
+         "text": "Richtig",
+         "correct": null
+        },
+        {
+         "text": "Falsch",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A7",
+       "type": "TRUE_FALSE",
+       "text": "Ab zweihundert Euro Einkaufswert ist die Lieferung kostenlos.",
+       "options": [
+        {
+         "text": "Richtig",
+         "correct": null
+        },
+        {
+         "text": "Falsch",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A8",
+       "type": "TRUE_FALSE",
+       "text": "Nora kommt später an als geplant.",
+       "options": [
+        {
+         "text": "Richtig",
+         "correct": null
+        },
+        {
+         "text": "Falsch",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A9",
+       "type": "TRUE_FALSE",
+       "text": "Man kann heute in der Bibliothek trotzdem drucken.",
+       "options": [
+        {
+         "text": "Richtig",
+         "correct": null
+        },
+        {
+         "text": "Falsch",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A10",
+       "type": "TRUE_FALSE",
+       "text": "Herr Yusupov kann am Samstag wie geplant im Restaurant essen.",
+       "options": [
+        {
+         "text": "Richtig",
+         "correct": null
+        },
+        {
+         "text": "Falsch",
+         "correct": null
+        }
+       ]
+      }
+     ],
+     "text_words": 0
+    },
+    {
+     "title": "Teil 3",
+     "pages": [
+      166
+     ],
+     "instructions": "In diesem Teil hören Sie sechs kurze Monologe. Entscheiden Sie bei den Aufgaben A11 bis A16, wer was sagt. Zwei Aussagen bleiben übrig.\nSie hören den Text zweimal.",
+     "text": "Aussagen\nA) Ich kaufe Kleidung am liebsten gebraucht.\nB) Ich gehe nur einmal im Monat einkaufen.\nC) Ohne Einkaufszettel gebe ich zu viel Geld aus.\nD) Ich bestelle fast alles im Internet, weil ich wenig Zeit habe.\nE) Teure Marken sind mir sehr wichtig.\nF) Ich kaufe Lebensmittel am liebsten auf dem Wochenmarkt.\nG) Ich überlege lange, bevor ich etwas Neues kaufe.\nH) Gute Beratung im Geschäft ist mir wichtiger als der niedrigste Preis.",
+     "words": null,
+     "same_situation": false,
+     "questions": [
+      {
+       "no": "A11",
+       "type": "MATCHING",
+       "text": "Person 1",
+       "options": [
+        {
+         "text": "A",
+         "correct": null
+        },
+        {
+         "text": "B",
+         "correct": null
+        },
+        {
+         "text": "C",
+         "correct": null
+        },
+        {
+         "text": "D",
+         "correct": null
+        },
+        {
+         "text": "E",
+         "correct": null
+        },
+        {
+         "text": "F",
+         "correct": null
+        },
+        {
+         "text": "G",
+         "correct": null
+        },
+        {
+         "text": "H",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A12",
+       "type": "MATCHING",
+       "text": "Person 2",
+       "options": [
+        {
+         "text": "A",
+         "correct": null
+        },
+        {
+         "text": "B",
+         "correct": null
+        },
+        {
+         "text": "C",
+         "correct": null
+        },
+        {
+         "text": "D",
+         "correct": null
+        },
+        {
+         "text": "E",
+         "correct": null
+        },
+        {
+         "text": "F",
+         "correct": null
+        },
+        {
+         "text": "G",
+         "correct": null
+        },
+        {
+         "text": "H",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A13",
+       "type": "MATCHING",
+       "text": "Person 3",
+       "options": [
+        {
+         "text": "A",
+         "correct": null
+        },
+        {
+         "text": "B",
+         "correct": null
+        },
+        {
+         "text": "C",
+         "correct": null
+        },
+        {
+         "text": "D",
+         "correct": null
+        },
+        {
+         "text": "E",
+         "correct": null
+        },
+        {
+         "text": "F",
+         "correct": null
+        },
+        {
+         "text": "G",
+         "correct": null
+        },
+        {
+         "text": "H",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A14",
+       "type": "MATCHING",
+       "text": "Person 4",
+       "options": [
+        {
+         "text": "A",
+         "correct": null
+        },
+        {
+         "text": "B",
+         "correct": null
+        },
+        {
+         "text": "C",
+         "correct": null
+        },
+        {
+         "text": "D",
+         "correct": null
+        },
+        {
+         "text": "E",
+         "correct": null
+        },
+        {
+         "text": "F",
+         "correct": null
+        },
+        {
+         "text": "G",
+         "correct": null
+        },
+        {
+         "text": "H",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A15",
+       "type": "MATCHING",
+       "text": "Person 5",
+       "options": [
+        {
+         "text": "A",
+         "correct": null
+        },
+        {
+         "text": "B",
+         "correct": null
+        },
+        {
+         "text": "C",
+         "correct": null
+        },
+        {
+         "text": "D",
+         "correct": null
+        },
+        {
+         "text": "E",
+         "correct": null
+        },
+        {
+         "text": "F",
+         "correct": null
+        },
+        {
+         "text": "G",
+         "correct": null
+        },
+        {
+         "text": "H",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A16",
+       "type": "MATCHING",
+       "text": "Person 6",
+       "options": [
+        {
+         "text": "A",
+         "correct": null
+        },
+        {
+         "text": "B",
+         "correct": null
+        },
+        {
+         "text": "C",
+         "correct": null
+        },
+        {
+         "text": "D",
+         "correct": null
+        },
+        {
+         "text": "E",
+         "correct": null
+        },
+        {
+         "text": "F",
+         "correct": null
+        },
+        {
+         "text": "G",
+         "correct": null
+        },
+        {
+         "text": "H",
+         "correct": null
+        }
+       ]
+      }
+     ],
+     "text_words": 74
+    },
+    {
+     "title": "Teil 4",
+     "pages": [
+      167
+     ],
+     "instructions": "In diesem Teil hören Sie ein Interview. Entscheiden Sie bei den Aufgaben A17 bis A23, ob die Aussagen richtig oder falsch sind.\nSie hören den Text zweimal.\nHinweis: Wenn die Aussage richtig ist, markieren Sie auf dem Antwortblatt A. Wenn die Aussage falsch ist, markieren Sie auf dem Antwortblatt B. B",
+     "text": "",
+     "words": null,
+     "same_situation": false,
+     "questions": [
+      {
+       "no": "A17",
+       "type": "TRUE_FALSE",
+       "text": "Im Leihladen bekommt man Dinge, die man nur selten braucht.",
+       "options": [
+        {
+         "text": "Richtig",
+         "correct": null
+        },
+        {
+         "text": "Falsch",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A18",
+       "type": "TRUE_FALSE",
+       "text": "Die Idee zum Leihladen ist Herrn Lang im Urlaub gekommen.",
+       "options": [
+        {
+         "text": "Richtig",
+         "correct": null
+        },
+        {
+         "text": "Falsch",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A19",
+       "type": "TRUE_FALSE",
+       "text": "Für jeden ausgeliehenen Gegenstand zahlt man eine eigene Gebühr.",
+       "options": [
+        {
+         "text": "Richtig",
+         "correct": null
+        },
+        {
+         "text": "Falsch",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A20",
+       "type": "TRUE_FALSE",
+       "text": "Die meisten Gegenstände wurden gespendet.",
+       "options": [
+        {
+         "text": "Richtig",
+         "correct": null
+        },
+        {
+         "text": "Falsch",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A21",
+       "type": "TRUE_FALSE",
+       "text": "Man darf die Sachen höchstens einen Tag behalten.",
+       "options": [
+        {
+         "text": "Richtig",
+         "correct": null
+        },
+        {
+         "text": "Falsch",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A22",
+       "type": "TRUE_FALSE",
+       "text": "Vor dem Verleihen wird geprüft, ob ein Gerät funktioniert.",
+       "options": [
+        {
+         "text": "Richtig",
+         "correct": null
+        },
+        {
+         "text": "Falsch",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A23",
+       "type": "TRUE_FALSE",
+       "text": "Herr Lang sucht Menschen, die im Laden mithelfen.",
+       "options": [
+        {
+         "text": "Richtig",
+         "correct": null
+        },
+        {
+         "text": "Falsch",
+         "correct": null
+        }
+       ]
+      }
+     ],
+     "text_words": 0
+    },
+    {
+     "title": "Teil 5",
+     "pages": [
+      168
+     ],
+     "instructions": "In diesem Teil hören Sie ein Gespräch zwischen mehreren Personen. Ordnen Sie die Aussagen A24 bis A29 den Sprechern A, B oder C zu.\nSie hören den Text zweimal.",
+     "text": "Sprecher: A) Bürgermeisterin Frau Huber · B) Hotelbesitzer Herr Moser · C) Anwohnerin Frau Gruber",
+     "words": null,
+     "same_situation": false,
+     "questions": [
+      {
+       "no": "A24",
+       "type": "MATCHING",
+       "text": "Für junge Einheimische ist bezahlbarer Wohnraum schwer zu finden.",
+       "options": [
+        {
+         "text": "Bürgermeisterin Frau Huber",
+         "correct": null
+        },
+        {
+         "text": "Hotelbesitzer Herr Moser",
+         "correct": null
+        },
+        {
+         "text": "Anwohnerin Frau Gruber",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A25",
+       "type": "MATCHING",
+       "text": "Ohne den Tourismus gäbe es im Ort viele Arbeitsplätze nicht.",
+       "options": [
+        {
+         "text": "Bürgermeisterin Frau Huber",
+         "correct": null
+        },
+        {
+         "text": "Hotelbesitzer Herr Moser",
+         "correct": null
+        },
+        {
+         "text": "Anwohnerin Frau Gruber",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A26",
+       "type": "MATCHING",
+       "text": "Eine Gebühr für Tagesgäste soll den Andrang verringern.",
+       "options": [
+        {
+         "text": "Bürgermeisterin Frau Huber",
+         "correct": null
+        },
+        {
+         "text": "Hotelbesitzer Herr Moser",
+         "correct": null
+        },
+        {
+         "text": "Anwohnerin Frau Gruber",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A27",
+       "type": "MATCHING",
+       "text": "Manche Besucher behandeln den Ort wie einen Freizeitpark.",
+       "options": [
+        {
+         "text": "Bürgermeisterin Frau Huber",
+         "correct": null
+        },
+        {
+         "text": "Hotelbesitzer Herr Moser",
+         "correct": null
+        },
+        {
+         "text": "Anwohnerin Frau Gruber",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A28",
+       "type": "MATCHING",
+       "text": "Gäste, die länger bleiben, nützen dem Ort mehr.",
+       "options": [
+        {
+         "text": "Bürgermeisterin Frau Huber",
+         "correct": null
+        },
+        {
+         "text": "Hotelbesitzer Herr Moser",
+         "correct": null
+        },
+        {
+         "text": "Anwohnerin Frau Gruber",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A29",
+       "type": "MATCHING",
+       "text": "Die Besucher sollen besser auf das ganze Jahr verteilt werden.",
+       "options": [
+        {
+         "text": "Bürgermeisterin Frau Huber",
+         "correct": null
+        },
+        {
+         "text": "Hotelbesitzer Herr Moser",
+         "correct": null
+        },
+        {
+         "text": "Anwohnerin Frau Gruber",
+         "correct": null
+        }
+       ]
+      }
+     ],
+     "text_words": 15
+    },
+    {
+     "title": "Teil 6",
+     "pages": [
+      169,
+      170
+     ],
+     "instructions": "In diesem Teil hören Sie einen Vortrag. Zu diesem Text lösen Sie sechs Aufgaben.\nMarkieren Sie bei den Aufgaben A30 bis A35 die richtige Antwort A, B oder C.\nSie hören den Text zweimal.",
+     "text": "",
+     "words": null,
+     "same_situation": false,
+     "questions": [
+      {
+       "no": "A30",
+       "type": "SINGLE_CHOICE",
+       "text": "Wann ist der Temperaturunterschied zwischen Stadt und Land oft besonders groß?",
+       "options": [
+        {
+         "text": "Am frühen Morgen im Winter.",
+         "correct": null
+        },
+        {
+         "text": "In der Nacht.",
+         "correct": null
+        },
+        {
+         "text": "Genau zur Mittagszeit.",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A31",
+       "type": "SINGLE_CHOICE",
+       "text": "Was kann ein Baum im Unterschied zu einem Sonnenschirm?",
+       "options": [
+        {
+         "text": "Schatten spenden.",
+         "correct": null
+        },
+        {
+         "text": "Wärme für die Nacht speichern.",
+         "correct": null
+        },
+        {
+         "text": "Die Luft durch Verdunstung kühlen.",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A32",
+       "type": "SINGLE_CHOICE",
+       "text": "Was empfiehlt die Rednerin in Bezug auf alte Bäume?",
+       "options": [
+        {
+         "text": "Man sollte sie durch mehrere junge ersetzen.",
+         "correct": null
+        },
+        {
+         "text": "Man sollte gesunde alte Bäume möglichst erhalten.",
+         "correct": null
+        },
+        {
+         "text": "Man sollte sie jedes Jahr stark zurückschneiden.",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A33",
+       "type": "SINGLE_CHOICE",
+       "text": "Was passiert, wenn ein Baum zu wenig Wasser bekommt?",
+       "options": [
+        {
+         "text": "Er kühlt die Umgebung nicht mehr.",
+         "correct": null
+        },
+        {
+         "text": "Seine Wurzeln wachsen in den Asphalt.",
+         "correct": null
+        },
+        {
+         "text": "Er verliert sofort seine gesamte Krone.",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A34",
+       "type": "SINGLE_CHOICE",
+       "text": "Warum rät die Rednerin zu verschiedenen Baumarten?",
+       "options": [
+        {
+         "text": "Weil die Straßen dann schöner aussehen.",
+         "correct": null
+        },
+        {
+         "text": "Weil heimische Bäume zu teuer sind.",
+         "correct": null
+        },
+        {
+         "text": "Weil sonst ein einziger Schädling alle Bäume zerstören kann.",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A35",
+       "type": "SINGLE_CHOICE",
+       "text": "Wie sollte man Stadtbäume laut Vortrag betrachten?",
+       "options": [
+        {
+         "text": "Als wichtigen Teil der städtischen Infrastruktur.",
+         "correct": null
+        },
+        {
+         "text": "Als Schmuck, den man sich selten leisten kann.",
+         "correct": null
+        },
+        {
+         "text": "Als Hindernis für Leitungen und Brücken.",
+         "correct": null
+        }
+       ]
+      }
+     ],
+     "text_words": 0
+    }
+   ],
    "title": "Hören",
    "duration_minutes": 60,
-   "total_points": 0
+   "total_points": 35
   },
   {
    "type": "SCHREIBEN",
    "teile": [
     {
      "title": "Teil 1.1",
+     "pages": [
+      171,
+      172
+     ],
      "instructions": "",
-     "text": "Sie wohnen in einem Mehrfamilienhaus in Ihrer Stadt.\nSie haben eine E-Mail von der Hausverwaltung erhalten:\nLiebe Mieterinnen und Mieter,\nwir möchten Sie darüber informieren, dass der Innenhof unseres Hauses im nächsten Monat umgebaut wird. In dieser Zeit können der Spielplatz und die Fahrradständer leider nicht benutzt werden. Nach dem Umbau planen wir mehr Grünflächen und neue Sitzplätze für alle Bewohnerinnen und Bewohner.\nWir würden gerne Ihre Meinung hören: Wie sollte der neue Innenhof gestaltet werden? Haben Sie Ideen für gemeinsame Angebote?\nVielen Dank für Ihre Vorschläge.\nMit freundlichen Grüßen\nDie Hausverwaltung\n\nSchreiben Sie einen kurzen Brief an Ihre Freundin / Ihren Freund, die / der auch in diesem Haus wohnt.\nSchreiben Sie über Ihre Gefühle und Ihre Meinung zu dieser Situation.\nSchreiben Sie ca. 50 Wörter.",
-     "questions": [],
-     "pages": [],
+     "text": "Sie besuchen einen Deutschkurs an einer Sprachschule in Ihrer Stadt.\nSie haben eine E-Mail von der Leitung der Sprachschule erhalten:\nLiebe Kursteilnehmerinnen und Kursteilnehmer,\nwir möchten Sie darüber informieren, dass unsere Sprachschule ab dem nächsten Monat in ein neues Gebäude umzieht. Deshalb ändern sich auch die Kurszeiten: Die Abendkurse beginnen künftig erst um 19 Uhr. Im neuen Haus gibt es dafür größere Räume und eine kleine Bibliothek.\nWir würden gerne Ihre Meinung hören: Passen Ihnen die neuen Zeiten? Welche Angebote wünschen Sie sich am neuen Standort?\nVielen Dank für Ihre Vorschläge.\nMit freundlichen Grüßen\nDie Leitung der Sprachschule\n\nSchreiben Sie einen kurzen Brief an Ihre Freundin / Ihren Freund, der auch in diesem Kurs lernt.\nSchreiben Sie über Ihre Gefühle und Ihre Meinung zu dieser Situation.\nSchreiben Sie ca. 50 Wörter.",
      "words": 50,
      "same_situation": false,
-     "text_words": 125
+     "questions": [],
+     "text_words": 131
     },
     {
      "title": "Teil 1.2",
+     "pages": [
+      173
+     ],
      "instructions": "",
-     "text": "Schreiben Sie eine E-Mail an die Hausverwaltung.\nBeschreiben Sie Ihre Meinung zum Umbau und machen Sie Vorschläge, wie der neue Innenhof gestaltet und gemeinsam genutzt werden könnte.\nSchreiben Sie ca. 120–150 Wörter.",
-     "questions": [],
-     "pages": [],
+     "text": "Schreiben Sie eine E-Mail an die Leitung der Sprachschule.\nBeschreiben Sie Ihre Meinung zu den Änderungen und machen Sie Vorschläge, welche neuen Angebote organisiert werden könnten.\nSchreiben Sie ca. 120–150 Wörter.",
      "words": 150,
      "same_situation": true,
-     "text_words": 33
+     "questions": [],
+     "text_words": 31
     },
     {
      "title": "Teil 2",
+     "pages": [
+      174
+     ],
      "instructions": "",
-     "text": "Sie nehmen an einer Online-Diskussion für Bürgerinnen und Bürger in Usbekistan teil.\nDie Frage lautet:\n„Immer mehr Schulen führen Schuluniformen ein. Sollten wirklich alle Schülerinnen und Schüler eine Uniform tragen?“\nPosten Sie Ihre Meinung in einem Diskussionsbeitrag.\nBegründen Sie Ihre Meinung und nennen Sie Beispiele.\nSchreiben Sie 180–200 Wörter.",
-     "questions": [],
-     "pages": [],
+     "text": "Sie nehmen an einer Online-Diskussion für Bürgerinnen und Bürger in Usbekistan teil.\nDie Frage lautet:\n„Museen kosten oft Eintritt. Sollte der Besuch für alle kostenlos sein?“\nPosten Sie Ihre Meinung in einem Diskussionsbeitrag.\nBegründen Sie Ihre Meinung und nennen Sie Beispiele.\nSchreiben Sie 180–200 Wörter.",
      "words": 200,
      "same_situation": false,
-     "text_words": 50
+     "questions": [],
+     "text_words": 45
     }
    ],
    "title": "Schreiben",
@@ -1020,43 +1858,53 @@
    "teile": [
     {
      "title": "Teil 1.1",
+     "pages": [
+      175
+     ],
      "instructions": "",
-     "text": "• Hören Sie gern Musik?\n• Welche Musik hören Sie am liebsten und wann?\n• Glauben Sie, dass Musik die Stimmung eines Menschen verändern kann?",
-     "questions": [],
-     "pages": [],
+     "text": "• Welche Musik hören Sie gern?\n• Wann und wo hören Sie Musik?\n• Haben Sie schon einmal ein Instrument gespielt?",
      "words": null,
      "same_situation": false,
-     "text_words": 22
+     "questions": [],
+     "text_words": 21
     },
     {
      "title": "Teil 1.2",
+     "pages": [
+      176
+     ],
      "instructions": "",
-     "text": "Fragen\n1. Was ist auf den Bildern zu sehen?\n2. Warum lesen manche Menschen lieber gedruckte Bücher und andere lieber am Bildschirm?\n3. Welche Bücher lesen Sie besonders gern?",
-     "questions": [],
-     "pages": [],
+     "text": "Fragen\n1. Was ist auf den Bildern zu sehen?\n2. Was ist der Unterschied zwischen einem Konzert und dem Musikhören zu Hause?\n3. Wie hören Sie lieber Musik? Warum?",
      "words": null,
      "same_situation": false,
-     "text_words": 29
+     "questions": [],
+     "text_words": 29,
+     "image": "mt07-1.jpg"
     },
     {
      "title": "Teil 2",
+     "pages": [
+      177
+     ],
      "instructions": "",
-     "text": "Beschreiben Sie ein Fest, das Sie gern feiern.\nSie sollten sagen:\n• Wie dieses Fest heißt;\n• Wann und mit wem Sie es feiern;\n• Was man an diesem Tag macht;\n• Und erklären Sie, warum es für Sie wichtig ist.",
-     "questions": [],
-     "pages": [],
+     "text": "Beschreiben Sie ein Fest, das Sie gern feiern.\nSie sollten sagen:\n• Welches Fest es ist;\n• Wann und mit wem Sie es feiern;\n• Was man an diesem Tag macht oder isst;\n• Und erklären Sie, warum Ihnen dieses Fest wichtig ist.",
      "words": null,
      "same_situation": false,
-     "text_words": 37
+     "questions": [],
+     "text_words": 43,
+     "image": "mt07-2.jpg"
     },
     {
      "title": "Teil 3",
+     "pages": [
+      178
+     ],
      "instructions": "",
-     "text": "Sollten Kinder schon im Kindergarten eine Fremdsprache lernen?\nPro: Kinder lernen Sprachen spielerisch und leicht · Bessere Chancen in Schule und Beruf · Offenheit für andere Kulturen\nContra: Zu viel Druck für kleine Kinder · Die Muttersprache kommt zu kurz · Fehlende qualifizierte Lehrkräfte",
-     "questions": [],
-     "pages": [],
+     "text": "Sollten alle Kinder ein Musikinstrument lernen?\nPro: Fördert Konzentration und Geduld · Macht kreativ und selbstbewusst · Verbindet Kinder durch gemeinsames Musizieren\nContra: Kostet viel Geld · Nimmt Zeit für Schule und Freunde · Zwang kann die Freude an Musik nehmen",
      "words": null,
      "same_situation": false,
-     "text_words": 40
+     "questions": [],
+     "text_words": 41
     }
    ],
    "title": "Sprechen",
@@ -1066,8 +1914,16 @@
  ],
  "review": [
   {
-   "where": "Sprechen Teil 1.2",
-   "note": "Sprechen Teil 1.2: Bilder fehlen noch — bitte zwei Fotos hochladen (1: Person liest ein gedrucktes Buch, 2: Person liest auf einem E-Reader/Tablet)."
+   "where": "Lesen",
+   "note": "Im PDF gibt es keine Lösungen: die 35 Lesen-Schlüssel hat VIZU aus den Texten bestimmt — bitte prüfen (Answer Key)."
+  },
+  {
+   "where": "Hören",
+   "note": "Die 35 Hören-Schlüssel im Admin-Panel eintragen und die 6 Hören-Audios hochladen, dann veröffentlichen."
+  },
+  {
+   "where": "allgemein",
+   "note": "Zeiten (Lesen 60, Hören 60, Schreiben 60, Sprechen 15 Min.) und Bewertungskriterien stehen nicht im PDF — Standardwerte, bitte prüfen."
   }
  ]
 }

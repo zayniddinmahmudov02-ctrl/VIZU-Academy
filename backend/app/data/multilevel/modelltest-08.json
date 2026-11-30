@@ -2,17 +2,22 @@
  "number": 8,
  "content_id": "vizu-multilevel-mt08",
  "title": "Modelltest 8",
- "origin": "vizu",
- "source_pdf": null,
- "description": "Multilevel Modelltest 8 — von VIZU erstellt (Übungstest, kein offizielles Prüfungsmaterial).",
+ "origin": "pdf",
+ "source_pdf": "Multilevel Mock Test 2026 - Modelltest 1-10.pdf",
+ "description": "Multilevel Modelltest 8 — aus „Multilevel Mock Test 2026 - Modelltest 1-10.pdf“ (Der Deutschlehrer: Zayniddinkhuja Makhmudov).",
  "kompetenzen": [
   {
    "type": "LESEN",
    "teile": [
     {
      "title": "Teil 1",
-     "instructions": "Aufgabe\nBringen Sie die Textteile A–E in eine sinnvolle Reihenfolge.\nIhre Lösung:",
-     "text": "A. Zuerst sollte man unbedingt Ruhe bewahren, die Situation genau ansehen und darauf achten, dass man sich dabei nicht selbst in Gefahr bringt.\nB. Danach ruft man so schnell wie möglich den Notruf an und beschreibt kurz, was passiert ist und wo man sich befindet.\nC. Ein Unfall kann jederzeit passieren – im Verkehr, bei der Arbeit oder zu Hause, oft sind Laien als Erste vor Ort.\nD. Bis der Rettungsdienst kommt, bleibt man immer bei der verletzten Person, spricht beruhigend mit ihr und hält sie mit einer Decke warm.\nE. Wer regelmäßig einen Erste-Hilfe-Kurs besucht, fühlt sich im Ernstfall sicherer und kann schneller helfen.",
+     "pages": [
+      180
+     ],
+     "instructions": "Thema: Richtig lernen vor der Prüfung\n\nAufgabe\nBringen Sie die Textteile A–E in eine sinnvolle Reihenfolge.",
+     "text": "A. Hilfreicher als bloßes Wiederlesen ist es, das Buch zu schließen und sich selbst abzufragen.\n\nB. So geht man am Ende nicht nur mit mehr Wissen, sondern auch deutlich ruhiger in die Prüfung.\n\nC. Kurz vor einer Prüfung sitzen viele bis tief in die Nacht vor ihren Büchern und haben trotzdem das Gefühl, nichts zu behalten.\n\nD. Außerdem sollte man den Stoff auf mehrere Tage verteilen und zwischendurch Pausen einplanen.\n\nE. Das liegt häufig nicht an mangelndem Fleiß, sondern an der Art, wie gelernt wird.",
+     "words": null,
+     "same_situation": false,
      "questions": [
       {
        "no": "A1",
@@ -29,7 +34,7 @@
         },
         {
          "text": "C",
-         "correct": true
+         "correct": null
         },
         {
          "text": "D",
@@ -48,7 +53,7 @@
        "options": [
         {
          "text": "A",
-         "correct": true
+         "correct": null
         },
         {
          "text": "B",
@@ -79,7 +84,7 @@
         },
         {
          "text": "B",
-         "correct": true
+         "correct": null
         },
         {
          "text": "C",
@@ -114,7 +119,7 @@
         },
         {
          "text": "D",
-         "correct": true
+         "correct": null
         },
         {
          "text": "E",
@@ -145,36 +150,39 @@
         },
         {
          "text": "E",
-         "correct": true
+         "correct": null
         }
        ]
       }
      ],
-     "pages": [],
-     "words": null,
-     "same_situation": false,
-     "text_words": 104
+     "text_words": 85
     },
     {
      "title": "Teil 2",
-     "instructions": "",
-     "text": "Viele Menschen haben in ihrer Kindheit Brettspiele gespielt – an langen Winterabenden, im Urlaub oder bei Familienfesten. Lange Zeit galten solche Spiele jedoch als altmodisch, denn Computer, Spielkonsolen und Smartphones boten scheinbar viel spannendere Unterhaltung. Doch in den letzten Jahren erleben Brettspiele ein überraschendes Comeback.\nIn vielen Städten haben Spielecafés eröffnet, in denen Gäste aus hunderten Spielen auswählen können. Man bezahlt einen kleinen Eintritt, bestellt etwas zu trinken und verbringt den Abend mit Freunden am Tisch. Besonders junge Erwachsene schätzen diese Treffen, weil sie eine Abwechslung zum Alltag vor dem Bildschirm bieten.\nAuch die Zahl der neuen Spiele wächst ständig. Auf der größten Spielemesse der Welt in Essen werden jedes Jahr über tausend Neuheiten vorgestellt. Die modernen Spiele sind oft aufwendig gestaltet und erzählen ganze Geschichten. Manche dauern nur zehn Minuten, andere einen ganzen Nachmittag.\nPsychologen sehen in diesem Trend viele positive Seiten. Beim gemeinsamen Spielen lernt man, Regeln zu beachten, Strategien zu entwickeln und auch einmal zu verlieren. Außerdem fördert das Spielen die Kommunikation, denn man sitzt sich direkt gegenüber und muss miteinander sprechen.\nAuch Schulen und Seniorenheime setzen inzwischen ganz gezielt auf Brettspiele. In manchen Klassen gibt es eine feste Spielstunde pro Woche, in der Kinder Mathematik oder Sprache spielerisch üben können. Ältere Menschen trainieren beim Spielen ihr Gedächtnis, bleiben geistig fit und kommen leichter mit anderen ins Gespräch.\nInteressant ist, dass sich die digitale und die analoge Welt dabei nicht ausschließen. Viele Spieler entdecken neue Spiele über Videos im Internet, und einige Brettspiele werden sogar mit einer App kombiniert.\nFür die Hersteller ist der Boom ein gutes Geschäft. Trotzdem bleibt für viele Fans der wichtigste Grund ein ganz einfacher: Spielen macht Spaß und bringt Menschen zusammen.",
+     "pages": [
+      181,
+      182
+     ],
+     "instructions": "Wählen Sie die richtige Antwort (A, B oder C).",
+     "text": "Mit dem Fahrrad nach Samarkand\n\nAls Jana Brenner ihren Eltern erzählte, dass sie mit dem Fahrrad von Leipzig nach Samarkand fahren wolle, hielten diese das zunächst für einen Scherz. Die 27-jährige Krankenschwester war bis dahin höchstens fünfzig Kilometer am Stück geradelt. Doch sie hatte unbezahlten Urlaub beantragt, ein stabiles Rad gekauft und sich ein halbes Jahr lang vorbereitet.\n\nIm April ging es los. In den ersten Wochen kämpfte Jana vor allem mit Regen und mit ihrem viel zu schweren Gepäck. In Wien schickte sie ein ganzes Paket nach Hause: zwei Paar Schuhe, einen dicken Pullover und eine Pfanne, die sie nie benutzt hatte.\n\nJe weiter sie nach Osten kam, desto öfter wurde sie eingeladen. In einem kleinen Ort in der Türkei bot ihr eine Familie einen Schlafplatz an, obwohl man sich kaum verständigen konnte. „Wir haben mit Händen und Zeichnungen geredet und bis Mitternacht gelacht“, erinnert sie sich. Diese Abende seien für sie wichtiger gewesen als jede Sehenswürdigkeit.\n\nSchwierig wurde es in der Wüste. Die Hitze zwang sie, schon um vier Uhr morgens aufzubrechen und mittags im Schatten zu warten. Einmal ging ihr das Wasser aus. Ein Lastwagenfahrer hielt an, füllte ihre Flaschen und fuhr weiter, ohne seinen Namen zu nennen.\n\nNach fünf Monaten erreichte sie Samarkand. Auf die Frage, ob sie noch einmal so eine Reise machen würde, antwortet sie sofort mit Ja. Nur eines würde sie ändern: Sie würde vorher lernen, einen Reifen richtig zu flicken.",
+     "words": null,
+     "same_situation": false,
      "questions": [
       {
        "no": "A6",
        "type": "SINGLE_CHOICE",
-       "text": "Wie galten Brettspiele lange Zeit?",
+       "text": "Wie reagierten Janas Eltern zuerst auf ihren Plan?",
        "options": [
         {
-         "text": "Als altmodisch.",
-         "correct": true
-        },
-        {
-         "text": "Als zu teuer.",
+         "text": "Sie glaubten, sie mache Spaß.",
          "correct": null
         },
         {
-         "text": "Als gefährlich für Kinder.",
+         "text": "Sie wollten sofort mitfahren.",
+         "correct": null
+        },
+        {
+         "text": "Sie kauften ihr ein Fahrrad.",
          "correct": null
         }
        ]
@@ -182,18 +190,18 @@
       {
        "no": "A7",
        "type": "SINGLE_CHOICE",
-       "text": "Was macht man in einem Spielecafé?",
+       "text": "Warum schickte Jana in Wien ein Paket nach Hause?",
        "options": [
         {
-         "text": "Man kauft neue Spiele zu günstigen Preisen.",
+         "text": "Es enthielt Geschenke für die Eltern.",
          "correct": null
         },
         {
-         "text": "Man spielt mit Freunden aus vielen verschiedenen Spielen.",
-         "correct": true
+         "text": "Ihr Gepäck war zu schwer.",
+         "correct": null
         },
         {
-         "text": "Man lernt, eigene Spiele zu entwickeln.",
+         "text": "Ihre Sachen waren kaputt.",
          "correct": null
         }
        ]
@@ -201,37 +209,37 @@
       {
        "no": "A8",
        "type": "SINGLE_CHOICE",
-       "text": "Was erfährt man über die modernen Spiele?",
+       "text": "Was war ihr auf der Reise besonders wichtig?",
        "options": [
         {
-         "text": "Sie dauern immer mehrere Stunden.",
+         "text": "Die berühmten Sehenswürdigkeiten.",
          "correct": null
         },
         {
-         "text": "Sie sind nur für Kinder gedacht.",
+         "text": "Möglichst schnell voranzukommen.",
          "correct": null
         },
         {
-         "text": "Sie sind oft aufwendig gestaltet und erzählen Geschichten.",
-         "correct": true
+         "text": "Die Abende mit Menschen, die sie einluden.",
+         "correct": null
         }
        ]
       },
       {
        "no": "A9",
        "type": "SINGLE_CHOICE",
-       "text": "Was lernt man laut Psychologen beim Spielen?",
+       "text": "Was geschah in der Wüste, als sie kein Wasser mehr hatte?",
        "options": [
         {
-         "text": "Regeln zu beachten und verlieren zu können.",
-         "correct": true
-        },
-        {
-         "text": "Schneller am Computer zu arbeiten.",
+         "text": "Ein Fahrer half ihr.",
          "correct": null
         },
         {
-         "text": "Allein Entscheidungen zu treffen.",
+         "text": "Sie fand einen Brunnen.",
+         "correct": null
+        },
+        {
+         "text": "Sie musste die Reise abbrechen.",
          "correct": null
         }
        ]
@@ -239,76 +247,79 @@
       {
        "no": "A10",
        "type": "SINGLE_CHOICE",
-       "text": "Wie stehen digitale und analoge Welt laut Text zueinander?",
+       "text": "Was würde Jana beim nächsten Mal anders machen?",
        "options": [
         {
-         "text": "Sie sind strenge Konkurrenten.",
+         "text": "Sie würde nicht allein fahren.",
          "correct": null
         },
         {
-         "text": "Sie schließen sich nicht aus.",
-         "correct": true
+         "text": "Sie würde vorher lernen, einen Reifen zu reparieren.",
+         "correct": null
         },
         {
-         "text": "Die digitale Welt ersetzt die analoge.",
+         "text": "Sie würde im Winter starten.",
          "correct": null
         }
        ]
       }
      ],
-     "pages": [],
-     "words": null,
-     "same_situation": false,
-     "text_words": 279
+     "text_words": 238
     },
     {
      "title": "Teil 3",
-     "instructions": "Aufgabe\nOrdnen Sie die Überschriften A–J den Texten A11–A17 zu.\nIhre Lösungen:",
-     "text": "Überschriften\nA. Sprachenlernen per App wird beliebter\nB. Kinder lernen früher eine zweite Sprache\nC. Kritik an zu großen Klassen in Sprachkursen\nD. Sprachreisen werden teurer\nE. Mehrsprachigkeit verbessert die Berufschancen\nF. Dialekte werden seltener gesprochen\nG. Neue Tandem-Programme an Universitäten\nH. Ältere Menschen entdecken das Sprachenlernen\nI. Deutsch wird im Ausland weniger gelernt\nJ. Übersetzungsprogramme machen Fortschritte",
+     "pages": [
+      183,
+      184
+     ],
+     "instructions": "Lesen Sie die zehn Überschriften und die sieben Texte. Entscheiden Sie, welche Überschrift A–J zu welchem Text (A11–A17) passt. Pro Text passt nur eine Überschrift. Drei Überschriften passen nicht.",
+     "text": "Überschriften\nA. Studierende wohnen bei Senioren\nB. Möbel zum Mieten\nC. Die Mieten in Großstädten sinken\nD. Leben auf wenigen Quadratmetern\nE. Ein Dach voller Pflanzen\nF. Mehrere Generationen unter einem Dach\nG. Arbeiten, wo andere Urlaub machen\nH. Vom Büro zur Wohnung\nI. Nachbarn teilen Garten und Geräte\nJ. Immer mehr Menschen ziehen aufs Land",
+     "words": null,
+     "same_situation": false,
      "questions": [
       {
        "no": "A11",
        "type": "MATCHING",
-       "text": "Immer mehr Menschen lernen eine Fremdsprache mit einer App. Kurze Übungen von wenigen Minuten lassen sich leicht in den Alltag einbauen, etwa im Bus oder in der Mittagspause. Laut einer Umfrage nutzt inzwischen fast jeder dritte Sprachlerner regelmäßig eine solche Anwendung. Kritiker meinen allerdings, dass man so kaum lernt, frei zu sprechen.",
+       "text": "Ein junger Student zieht bei einer 80-jährigen Dame ein. Miete zahlt er kaum, dafür erledigt er Einkäufe und mäht den Rasen. Solche Wohnpartnerschaften werden in mehreren Universitätsstädten vermittelt. Beide Seiten profitieren: Die einen sparen Geld, die anderen fühlen sich weniger allein.",
        "options": [
         {
-         "text": "A",
-         "correct": true
-        },
-        {
-         "text": "B",
+         "text": "Studierende wohnen bei Senioren",
          "correct": null
         },
         {
-         "text": "C",
+         "text": "Möbel zum Mieten",
          "correct": null
         },
         {
-         "text": "D",
+         "text": "Die Mieten in Großstädten sinken",
          "correct": null
         },
         {
-         "text": "E",
+         "text": "Leben auf wenigen Quadratmetern",
          "correct": null
         },
         {
-         "text": "F",
+         "text": "Ein Dach voller Pflanzen",
          "correct": null
         },
         {
-         "text": "G",
+         "text": "Mehrere Generationen unter einem Dach",
          "correct": null
         },
         {
-         "text": "H",
+         "text": "Arbeiten, wo andere Urlaub machen",
          "correct": null
         },
         {
-         "text": "I",
+         "text": "Vom Büro zur Wohnung",
          "correct": null
         },
         {
-         "text": "J",
+         "text": "Nachbarn teilen Garten und Geräte",
+         "correct": null
+        },
+        {
+         "text": "Immer mehr Menschen ziehen aufs Land",
          "correct": null
         }
        ]
@@ -316,46 +327,46 @@
       {
        "no": "A12",
        "type": "MATCHING",
-       "text": "In vielen Kindergärten wird heute spielerisch Englisch oder Französisch angeboten. Fachleute betonen, dass kleine Kinder Sprachen besonders leicht aufnehmen. Einige Eltern befürchten jedoch, dass ihre Kinder dadurch überfordert werden. In einer Kita in Hamburg singen die Kinder morgens Lieder auf Englisch und lernen dabei nebenbei neue Wörter.",
+       "text": "Bett über dem Schreibtisch, Küche hinter einer Schiebetür: In sogenannten Mini-Häusern muss jeder Zentimeter genutzt werden. Ihre Bewohner besitzen bewusst wenige Dinge. Sie sagen, dass sie so weniger Geld ausgeben und mehr Zeit für anderes haben.",
        "options": [
         {
-         "text": "A",
+         "text": "Studierende wohnen bei Senioren",
          "correct": null
         },
         {
-         "text": "B",
-         "correct": true
-        },
-        {
-         "text": "C",
+         "text": "Möbel zum Mieten",
          "correct": null
         },
         {
-         "text": "D",
+         "text": "Die Mieten in Großstädten sinken",
          "correct": null
         },
         {
-         "text": "E",
+         "text": "Leben auf wenigen Quadratmetern",
          "correct": null
         },
         {
-         "text": "F",
+         "text": "Ein Dach voller Pflanzen",
          "correct": null
         },
         {
-         "text": "G",
+         "text": "Mehrere Generationen unter einem Dach",
          "correct": null
         },
         {
-         "text": "H",
+         "text": "Arbeiten, wo andere Urlaub machen",
          "correct": null
         },
         {
-         "text": "I",
+         "text": "Vom Büro zur Wohnung",
          "correct": null
         },
         {
-         "text": "J",
+         "text": "Nachbarn teilen Garten und Geräte",
+         "correct": null
+        },
+        {
+         "text": "Immer mehr Menschen ziehen aufs Land",
          "correct": null
         }
        ]
@@ -363,46 +374,46 @@
       {
        "no": "A13",
        "type": "MATCHING",
-       "text": "Wer mehrere Sprachen spricht, hat auf dem Arbeitsmarkt deutliche Vorteile. Viele Unternehmen arbeiten international und suchen Mitarbeiter, die mit Kunden in deren Sprache kommunizieren können. Oft wird dafür sogar ein höheres Gehalt gezahlt. Am meisten gesucht werden derzeit Englisch, Spanisch und Chinesisch.",
+       "text": "Seit viele Beschäftigte von zu Hause arbeiten, stehen in den Innenstädten ganze Etagen leer. Einige Eigentümer bauen sie nun um. Wo früher Schreibtische standen, entstehen Zimmer mit Bad und Küche. Billig ist der Umbau allerdings nicht, vor allem wegen der neuen Leitungen.",
        "options": [
         {
-         "text": "A",
+         "text": "Studierende wohnen bei Senioren",
          "correct": null
         },
         {
-         "text": "B",
+         "text": "Möbel zum Mieten",
          "correct": null
         },
         {
-         "text": "C",
+         "text": "Die Mieten in Großstädten sinken",
          "correct": null
         },
         {
-         "text": "D",
+         "text": "Leben auf wenigen Quadratmetern",
          "correct": null
         },
         {
-         "text": "E",
-         "correct": true
-        },
-        {
-         "text": "F",
+         "text": "Ein Dach voller Pflanzen",
          "correct": null
         },
         {
-         "text": "G",
+         "text": "Mehrere Generationen unter einem Dach",
          "correct": null
         },
         {
-         "text": "H",
+         "text": "Arbeiten, wo andere Urlaub machen",
          "correct": null
         },
         {
-         "text": "I",
+         "text": "Vom Büro zur Wohnung",
          "correct": null
         },
         {
-         "text": "J",
+         "text": "Nachbarn teilen Garten und Geräte",
+         "correct": null
+        },
+        {
+         "text": "Immer mehr Menschen ziehen aufs Land",
          "correct": null
         }
        ]
@@ -410,46 +421,46 @@
       {
        "no": "A14",
        "type": "MATCHING",
-       "text": "In vielen Regionen sprechen vor allem junge Menschen kaum noch die traditionelle Mundart ihrer Großeltern. Sprachforscher sammeln deshalb Aufnahmen älterer Sprecher, um die regionalen Besonderheiten zu dokumentieren. Manche Schulen bieten freiwillige Kurse an, in denen Kinder die Mundart ihrer Region spielerisch kennenlernen und Lieder singen.",
+       "text": "Im Erdgeschoss wohnt die Großmutter, darüber die Eltern mit zwei Kindern. Was früher auf dem Land selbstverständlich war, wird wieder häufiger geplant. Die Älteren passen auf die Enkel auf, die Jüngeren helfen, wenn es der Oma schlecht geht.",
        "options": [
         {
-         "text": "A",
+         "text": "Studierende wohnen bei Senioren",
          "correct": null
         },
         {
-         "text": "B",
+         "text": "Möbel zum Mieten",
          "correct": null
         },
         {
-         "text": "C",
+         "text": "Die Mieten in Großstädten sinken",
          "correct": null
         },
         {
-         "text": "D",
+         "text": "Leben auf wenigen Quadratmetern",
          "correct": null
         },
         {
-         "text": "E",
+         "text": "Ein Dach voller Pflanzen",
          "correct": null
         },
         {
-         "text": "F",
-         "correct": true
-        },
-        {
-         "text": "G",
+         "text": "Mehrere Generationen unter einem Dach",
          "correct": null
         },
         {
-         "text": "H",
+         "text": "Arbeiten, wo andere Urlaub machen",
          "correct": null
         },
         {
-         "text": "I",
+         "text": "Vom Büro zur Wohnung",
          "correct": null
         },
         {
-         "text": "J",
+         "text": "Nachbarn teilen Garten und Geräte",
+         "correct": null
+        },
+        {
+         "text": "Immer mehr Menschen ziehen aufs Land",
          "correct": null
         }
        ]
@@ -457,46 +468,46 @@
       {
        "no": "A15",
        "type": "MATCHING",
-       "text": "Mehrere Hochschulen bringen jetzt Studierende aus verschiedenen Ländern zusammen, die sich gegenseitig ihre Muttersprache beibringen. Die Teilnehmer treffen sich einmal pro Woche und sprechen abwechselnd beide Sprachen. Viele Teilnehmer berichten, dass sie nicht nur ihre Sprachkenntnisse verbessern, sondern auch neue Freundschaften schließen und andere Kulturen kennenlernen.",
+       "text": "In einer Siedlung am Stadtrand steht im Hof ein Schuppen mit Rasenmäher, Leiter und Bohrmaschine für alle. Auch die Beete werden gemeinsam gepflegt. Wer etwas nutzt, trägt sich in eine Liste ein. Das spart Geld und führt dazu, dass man miteinander ins Gespräch kommt.",
        "options": [
         {
-         "text": "A",
+         "text": "Studierende wohnen bei Senioren",
          "correct": null
         },
         {
-         "text": "B",
+         "text": "Möbel zum Mieten",
          "correct": null
         },
         {
-         "text": "C",
+         "text": "Die Mieten in Großstädten sinken",
          "correct": null
         },
         {
-         "text": "D",
+         "text": "Leben auf wenigen Quadratmetern",
          "correct": null
         },
         {
-         "text": "E",
+         "text": "Ein Dach voller Pflanzen",
          "correct": null
         },
         {
-         "text": "F",
+         "text": "Mehrere Generationen unter einem Dach",
          "correct": null
         },
         {
-         "text": "G",
-         "correct": true
-        },
-        {
-         "text": "H",
+         "text": "Arbeiten, wo andere Urlaub machen",
          "correct": null
         },
         {
-         "text": "I",
+         "text": "Vom Büro zur Wohnung",
          "correct": null
         },
         {
-         "text": "J",
+         "text": "Nachbarn teilen Garten und Geräte",
+         "correct": null
+        },
+        {
+         "text": "Immer mehr Menschen ziehen aufs Land",
          "correct": null
         }
        ]
@@ -504,46 +515,46 @@
       {
        "no": "A16",
        "type": "MATCHING",
-       "text": "Die Volkshochschulen melden einen Anstieg bei Teilnehmern über sechzig Jahren. Viele Rentner möchten sich auf Reisen besser verständigen oder einfach geistig aktiv bleiben. Besonders gefragt sind Italienisch und Spanisch. Die Kurse finden meist am Vormittag statt, damit auch Menschen ohne Auto sie erreichen können.",
+       "text": "Mehr Platz, ein eigener Garten und ruhige Nächte: Solche Gründe bewegen viele Familien dazu, die Stadt zu verlassen. Dörfer mit guter Bahnverbindung und schnellem Internet verzeichnen besonders viele neue Einwohner. Der längere Weg zur Arbeit wird dafür in Kauf genommen.",
        "options": [
         {
-         "text": "A",
+         "text": "Studierende wohnen bei Senioren",
          "correct": null
         },
         {
-         "text": "B",
+         "text": "Möbel zum Mieten",
          "correct": null
         },
         {
-         "text": "C",
+         "text": "Die Mieten in Großstädten sinken",
          "correct": null
         },
         {
-         "text": "D",
+         "text": "Leben auf wenigen Quadratmetern",
          "correct": null
         },
         {
-         "text": "E",
+         "text": "Ein Dach voller Pflanzen",
          "correct": null
         },
         {
-         "text": "F",
+         "text": "Mehrere Generationen unter einem Dach",
          "correct": null
         },
         {
-         "text": "G",
+         "text": "Arbeiten, wo andere Urlaub machen",
          "correct": null
         },
         {
-         "text": "H",
-         "correct": true
-        },
-        {
-         "text": "I",
+         "text": "Vom Büro zur Wohnung",
          "correct": null
         },
         {
-         "text": "J",
+         "text": "Nachbarn teilen Garten und Geräte",
+         "correct": null
+        },
+        {
+         "text": "Immer mehr Menschen ziehen aufs Land",
          "correct": null
         }
        ]
@@ -551,65 +562,68 @@
       {
        "no": "A17",
        "type": "MATCHING",
-       "text": "Computerprogramme übersetzen Texte heute deutlich besser als noch vor wenigen Jahren. Für einfache Nachrichten reichen sie oft völlig aus. Bei wichtigen Dokumenten empfehlen Experten aber weiterhin professionelle Übersetzer, weil Fehler teuer werden können. Auch im Urlaub nutzen viele Reisende inzwischen ihr Smartphone, um Speisekarten, Schilder oder kurze Gespräche schnell und ohne Wörterbuch zu verstehen.",
+       "text": "Oben auf dem Haus summen Bienen zwischen Lavendel und Gräsern. Begrünte Dächer halten im Sommer die darunterliegenden Wohnungen kühler und nehmen Regenwasser auf. Manche Städte fördern solche Anlagen inzwischen mit Zuschüssen.",
        "options": [
         {
-         "text": "A",
+         "text": "Studierende wohnen bei Senioren",
          "correct": null
         },
         {
-         "text": "B",
+         "text": "Möbel zum Mieten",
          "correct": null
         },
         {
-         "text": "C",
+         "text": "Die Mieten in Großstädten sinken",
          "correct": null
         },
         {
-         "text": "D",
+         "text": "Leben auf wenigen Quadratmetern",
          "correct": null
         },
         {
-         "text": "E",
+         "text": "Ein Dach voller Pflanzen",
          "correct": null
         },
         {
-         "text": "F",
+         "text": "Mehrere Generationen unter einem Dach",
          "correct": null
         },
         {
-         "text": "G",
+         "text": "Arbeiten, wo andere Urlaub machen",
          "correct": null
         },
         {
-         "text": "H",
+         "text": "Vom Büro zur Wohnung",
          "correct": null
         },
         {
-         "text": "I",
+         "text": "Nachbarn teilen Garten und Geräte",
          "correct": null
         },
         {
-         "text": "J",
-         "correct": true
+         "text": "Immer mehr Menschen ziehen aufs Land",
+         "correct": null
         }
        ]
       }
      ],
-     "pages": [],
-     "words": null,
-     "same_situation": false,
-     "text_words": 58
+     "text_words": 56
     },
     {
      "title": "Teil 4",
-     "instructions": "Lesen Sie den Text „Lachen ist gesund“ und lösen Sie dazu die Aufgaben A18–A26.\nWelche der Aussagen sind Richtig (A), Falsch (B) oder gar nicht im Text enthalten (C)?\nEs gibt jeweils nur eine richtige Lösung.",
-     "text": "Text: Lachen ist gesund\nKinder lachen bis zu dreihundert Mal am Tag, Erwachsene dagegen nur etwa fünfzehn Mal. Dabei ist Lachen viel mehr als nur ein Ausdruck von Freude. Wissenschaftler untersuchen schon seit Jahrzehnten, welche Wirkung das Lachen auf unseren Körper und unsere Psyche hat.\nBeim Lachen werden zahlreiche Muskeln im Gesicht und im Bauch aktiviert. Die Atmung wird tiefer, und das Herz schlägt kurzzeitig schneller. Gleichzeitig schüttet das Gehirn Glückshormone aus, während das Stresshormon Cortisol abnimmt. Viele Menschen fühlen sich nach einem herzhaften Lachen deshalb entspannt und zufrieden.\nEinige Studien deuten außerdem darauf hin, dass Lachen das Immunsystem stärken und Schmerzen lindern kann. Allerdings sind sich die Forscher hier noch nicht einig, denn die Ergebnisse vieler Untersuchungen sind schwer zu vergleichen.\nBesonders wichtig ist die soziale Funktion des Lachens. Wir lachen viel häufiger, wenn wir mit anderen Menschen zusammen sind, als wenn wir allein sind. Gemeinsames Lachen schafft Vertrauen und kann Konflikte entschärfen.\nInteressant ist auch, dass Lachen ansteckend wirkt. Schon wenn wir jemanden lachen hören, werden in unserem Gehirn ähnliche Bereiche aktiv wie beim eigenen Lachen. Deshalb beginnen wir oft ganz automatisch mitzulachen, selbst wenn wir den Grund gar nicht kennen.\nDiese Erkenntnisse nutzt man inzwischen auch in Krankenhäusern. Sogenannte Klinikclowns besuchen kranke Kinder und bringen sie mit kleinen Spielen und Späßen zum Lachen. Ärzte berichten, dass die jungen Patienten danach oft weniger Angst haben.\nIn den letzten Jahren ist zudem das „Lachyoga“ bekannt geworden. Dabei lachen die Teilnehmer zunächst ohne Grund, bis aus dem künstlichen Lachen ein echtes wird. Der Erfinder dieser Methode stammt aus Indien.\nMediziner warnen allerdings davor, das Lachen als Wundermittel zu betrachten. Bei ernsthaften Krankheiten ersetzt es keine ärztliche Behandlung und keine Medikamente.",
+     "pages": [
+      185,
+      186
+     ],
+     "instructions": "Lesen Sie den Text „Waldkindergärten: Spielen unter freiem Himmel“ und lösen Sie dazu die Aufgaben A18–A26.\nWelche der Aussagen sind Richtig (A), Falsch (B) oder gar nicht im Text enthalten (C)?\nEs gibt jeweils nur eine richtige Lösung.",
+     "text": "Text: Waldkindergärten: Spielen unter freiem Himmel\n\nKein festes Gebäude, keine große Heizung und kaum fertiges Spielzeug: In einem Waldkindergarten verbringen die Kinder fast den ganzen Vormittag draußen. Die Idee stammt aus Skandinavien. In Deutschland wurde der erste staatlich anerkannte Waldkindergarten 1993 in Flensburg eröffnet. Seitdem sind viele weitere entstanden.\n\nDer Tag beginnt meist mit einem Morgenkreis. Danach wandert die Gruppe zu einem ihrer Plätze, etwa an einen Bach oder zu umgestürzten Bäumen. Stöcke werden zu Angeln, Steine zu Geld und Blätter zu Tellern. Weil nichts eine feste Bedeutung hat, müssen die Kinder gemeinsam aushandeln, was ein Gegenstand sein soll. Erzieherinnen berichten, dass dabei besonders viel gesprochen wird.\n\nFür sehr schlechtes Wetter gibt es einen Rückzugsort, häufig einen beheizbaren Bauwagen. Bei Sturm bleibt der Wald allerdings tabu, weil Äste herabfallen können. Wichtig ist die richtige Kleidung: mehrere Schichten, feste Schuhe und im Winter wasserdichte Handschuhe.\n\nBefürworter betonen, dass Kinder im Wald ihre Bewegungen trainieren. Sie klettern, balancieren und lernen, Gefahren selbst einzuschätzen. Auch Lärm ist ein geringeres Problem als in vollen Gruppenräumen. Untersuchungen deuten zudem darauf hin, dass sich Waldkinder in der Schule mindestens ebenso gut zurechtfinden wie andere.\n\nKritische Stimmen fragen, ob das Basteln und der Umgang mit Stift und Schere zu kurz kommen. Viele Einrichtungen haben darauf reagiert und bieten im Bauwagen regelmäßig solche Beschäftigungen an. Ein weiteres Thema sind Zecken. Eltern werden gebeten, ihre Kinder jeden Abend gründlich zu untersuchen.\n\nOb ein Waldkindergarten zu einer Familie passt, hängt nicht zuletzt von den Eltern ab. Wer schmutzige Hosen gelassen nimmt und auch bei Frost für passende Ausrüstung sorgt, wird sich dort wohlfühlen.",
+     "words": null,
+     "same_situation": false,
      "questions": [
       {
        "no": "A18",
        "type": "TRUE_FALSE",
-       "text": "Erwachsene lachen häufiger als Kinder.",
+       "text": "Die Idee der Waldkindergärten stammt aus Skandinavien.",
        "options": [
         {
          "text": "Richtig",
@@ -617,7 +631,7 @@
         },
         {
          "text": "Falsch",
-         "correct": true
+         "correct": null
         },
         {
          "text": "der Text sagt nicht dazu",
@@ -628,11 +642,11 @@
       {
        "no": "A19",
        "type": "TRUE_FALSE",
-       "text": "Beim Lachen nimmt das Stresshormon Cortisol ab.",
+       "text": "In Deutschland gibt es anerkannte Waldkindergärten erst seit 2010.",
        "options": [
         {
          "text": "Richtig",
-         "correct": true
+         "correct": null
         },
         {
          "text": "Falsch",
@@ -647,7 +661,7 @@
       {
        "no": "A20",
        "type": "TRUE_FALSE",
-       "text": "Alle Forscher sind sich einig, dass Lachen das Immunsystem stärkt.",
+       "text": "Im Waldkindergarten gibt es sehr viel gekauftes Spielzeug.",
        "options": [
         {
          "text": "Richtig",
@@ -655,7 +669,7 @@
         },
         {
          "text": "Falsch",
-         "correct": true
+         "correct": null
         },
         {
          "text": "der Text sagt nicht dazu",
@@ -666,11 +680,11 @@
       {
        "no": "A21",
        "type": "TRUE_FALSE",
-       "text": "Menschen lachen in Gesellschaft öfter als allein.",
+       "text": "Beim Spielen müssen sich die Kinder absprechen, was die Dinge darstellen.",
        "options": [
         {
          "text": "Richtig",
-         "correct": true
+         "correct": null
         },
         {
          "text": "Falsch",
@@ -685,7 +699,7 @@
       {
        "no": "A22",
        "type": "TRUE_FALSE",
-       "text": "Frauen lachen insgesamt mehr als Männer.",
+       "text": "Ein Platz im Waldkindergarten ist teurer als in anderen Kindergärten.",
        "options": [
         {
          "text": "Richtig",
@@ -697,18 +711,18 @@
         },
         {
          "text": "der Text sagt nicht dazu",
-         "correct": true
+         "correct": null
         }
        ]
       },
       {
        "no": "A23",
        "type": "TRUE_FALSE",
-       "text": "Klinikclowns arbeiten vor allem mit kranken Kindern.",
+       "text": "Bei Sturm geht die Gruppe nicht in den Wald.",
        "options": [
         {
          "text": "Richtig",
-         "correct": true
+         "correct": null
         },
         {
          "text": "Falsch",
@@ -723,7 +737,7 @@
       {
        "no": "A24",
        "type": "TRUE_FALSE",
-       "text": "Klinikclowns werden von den Krankenkassen bezahlt.",
+       "text": "Alle Erzieherinnen haben zusätzlich eine Ausbildung als Försterin.",
        "options": [
         {
          "text": "Richtig",
@@ -735,14 +749,14 @@
         },
         {
          "text": "der Text sagt nicht dazu",
-         "correct": true
+         "correct": null
         }
        ]
       },
       {
        "no": "A25",
        "type": "TRUE_FALSE",
-       "text": "Beim Lachyoga lacht man von Anfang an über Witze.",
+       "text": "Untersuchungen zeigen, dass Waldkinder in der Schule größere Probleme haben.",
        "options": [
         {
          "text": "Richtig",
@@ -750,7 +764,7 @@
         },
         {
          "text": "Falsch",
-         "correct": true
+         "correct": null
         },
         {
          "text": "der Text sagt nicht dazu",
@@ -761,7 +775,7 @@
       {
        "no": "A26",
        "type": "TRUE_FALSE",
-       "text": "Lachyoga wird in Deutschland in allen Volkshochschulen angeboten.",
+       "text": "Manche Waldkindergärten bieten im Bauwagen Bastelarbeiten an.",
        "options": [
         {
          "text": "Richtig",
@@ -773,36 +787,39 @@
         },
         {
          "text": "der Text sagt nicht dazu",
-         "correct": true
+         "correct": null
         }
        ]
       }
      ],
-     "pages": [],
-     "words": null,
-     "same_situation": false,
-     "text_words": 280
+     "text_words": 263
     },
     {
      "title": "Teil 5",
+     "pages": [
+      187,
+      188
+     ],
      "instructions": "Lesen Sie den Text und dazu die Aufgaben A27–A35. Entscheiden Sie, welche der Antworten A, B oder C richtig ist. Zu jeder Aufgabe gibt es jeweils nur eine richtige Lösung.",
-     "text": "Die Vier-Tage-Woche – Zukunftsmodell oder Wunschtraum?\nKaum eine Idee wird in der Arbeitswelt derzeit so leidenschaftlich diskutiert wie die Vier-Tage-Woche. Das Prinzip klingt verlockend: vier Tage arbeiten, drei Tage frei – und das möglichst bei gleichem Lohn. Befürworter versprechen sich davon zufriedenere Beschäftigte, weniger Krankheitstage und eine bessere Vereinbarkeit von Beruf und Familie.\nErste Pilotprojekte in Großbritannien, Spanien und Deutschland liefern ermutigende Ergebnisse. In vielen der beteiligten Unternehmen blieb die Produktivität stabil, teilweise stieg sie sogar. Die Mitarbeiter berichteten von weniger Stress und mehr Zeit für Erholung. Ein Großteil der Firmen entschied sich nach der Testphase, das Modell beizubehalten.\nKritiker geben jedoch zu bedenken, dass sich die Ergebnisse nicht ohne Weiteres auf alle Branchen übertragen lassen. In Krankenhäusern, in der Pflege oder im Einzelhandel muss der Betrieb an sieben Tagen in der Woche laufen. Weniger Arbeitszeit pro Person bedeutet dort, dass zusätzliches Personal eingestellt werden müsste – in Zeiten des Fachkräftemangels eine kaum lösbare Aufgabe.\nBefürworter halten dem jedoch entgegen, dass gerade attraktive Arbeitszeiten helfen könnten, neue und qualifizierte Fachkräfte zu gewinnen. Unternehmen, die eine Vier-Tage-Woche anbieten, erhalten nach eigenen Angaben deutlich mehr und oft bessere Bewerbungen als zuvor.\nHinzu kommt die Frage der Arbeitsverdichtung. Wer dieselbe Leistung in kürzerer Zeit erbringen soll, steht unter Umständen sogar unter größerem Druck als zuvor. Manche Beschäftigte arbeiten an ihren vier Tagen deshalb deutlich länger, um ihr Pensum zu schaffen.\nÖkonomen betonen, dass es weniger um die Zahl der Tage als um eine sinnvolle Organisation der Arbeit gehe. Überflüssige Besprechungen, unklare Zuständigkeiten und ständige Unterbrechungen kosteten oft mehr Zeit als nötig.\nOb sich die Vier-Tage-Woche durchsetzt, wird wohl davon abhängen, wie flexibel Unternehmen und Beschäftigte sind.",
+     "text": "Die Macht der Werbung\n\nNiemand lässt sich gern nachsagen, er kaufe etwas, nur weil die Werbung es ihm nahelegt. Die meisten Menschen sind überzeugt, selbst frei zu entscheiden, während „die anderen“ auf bunte Plakate hereinfallen. Gerade diese Gewissheit macht es der Werbung leicht.\n\nModerne Werbung versucht nur selten, mit Argumenten zu überzeugen. Sie zeigt eine Familie, die lachend beim Frühstück sitzt, oder einen jungen Mann, der allein auf einem Berggipfel steht. Das Produkt erscheint beinahe nebenbei. Verkauft werden soll nicht in erster Linie ein Brotaufstrich oder eine Jacke, sondern ein Gefühl: Geborgenheit, Freiheit, Zugehörigkeit.\n\nEine wichtige Rolle spielt dabei die Wiederholung. Was uns oft begegnet, wirkt vertraut, und Vertrautes halten wir leicht für zuverlässig. Stehen im Geschäft zwei ähnliche Waren nebeneinander, greifen viele zu der Marke, deren Namen sie schon einmal gehört haben – auch wenn sie sich an die Anzeige selbst gar nicht erinnern.\n\nIm Internet kommt eine neue Möglichkeit hinzu. Aus Suchanfragen, besuchten Seiten und Standortdaten lässt sich ableiten, wofür sich jemand vermutlich interessiert. Die Anzeigen werden entsprechend ausgewählt. Das kann nützlich sein, wirft aber die Frage auf, wie viel Anbieter über uns wissen sollten.\n\nBesonders anspruchsvoll ist es, Werbung zu erkennen, die nicht wie Werbung aussieht. Wenn eine beliebte Person in einem Video beiläufig ihre Lieblingscreme lobt, wirkt das wie ein privater Tipp. In vielen Ländern muss bezahlte Werbung deshalb gekennzeichnet werden. Gerade jüngere Zuschauer übersehen solche Hinweise jedoch häufig.\n\nMan sollte Werbung allerdings nicht ausschließlich als Gegner betrachten. Sie informiert über neue Angebote und finanziert zahlreiche Medien, die sonst Geld verlangen müssten. Auch kann ein kleiner Betrieb ohne sie kaum auf sich aufmerksam machen.\n\nVöllig entziehen kann sich ihrem Einfluss wohl niemand. Hilfreich ist es aber, sich vor einem Kauf eine einfache Frage zu stellen: Hätte ich diesen Wunsch auch gehabt, wenn ich die Anzeige nie gesehen hätte? Allein das Innehalten schafft den Abstand, den eine gute Entscheidung braucht.",
+     "words": null,
+     "same_situation": false,
      "questions": [
       {
        "no": "A27",
        "type": "SINGLE_CHOICE",
-       "text": "Die Vier-Tage-Woche wird im Text dargestellt als …",
+       "text": "Was glauben die meisten Menschen laut Text?",
        "options": [
         {
-         "text": "ein bereits überall eingeführtes Modell.",
+         "text": "Dass sie Werbung besonders gern sehen.",
          "correct": null
         },
         {
-         "text": "ein Thema, das leidenschaftlich diskutiert wird.",
-         "correct": true
+         "text": "Dass Werbung sie selbst kaum beeinflusst.",
+         "correct": null
         },
         {
-         "text": "eine Idee, die niemand unterstützt.",
+         "text": "Dass nur Plakate wirksam sind.",
          "correct": null
         }
        ]
@@ -810,37 +827,37 @@
       {
        "no": "A28",
        "type": "SINGLE_CHOICE",
-       "text": "Was erhoffen sich Befürworter von der Vier-Tage-Woche?",
+       "text": "Womit arbeitet moderne Werbung vor allem?",
        "options": [
         {
-         "text": "Höhere Löhne für alle Beschäftigten.",
+         "text": "Mit ausführlichen Sachargumenten.",
          "correct": null
         },
         {
-         "text": "Mehr Arbeitsplätze in der Industrie.",
+         "text": "Mit genauen Preisvergleichen.",
          "correct": null
         },
         {
-         "text": "Zufriedenere Beschäftigte und weniger Krankheitstage.",
-         "correct": true
+         "text": "Mit Bildern, die Gefühle ansprechen.",
+         "correct": null
         }
        ]
       },
       {
        "no": "A29",
        "type": "SINGLE_CHOICE",
-       "text": "Was zeigten die ersten Pilotprojekte?",
+       "text": "Welche Wirkung hat die Wiederholung?",
        "options": [
         {
-         "text": "Die Produktivität blieb meist stabil.",
-         "correct": true
-        },
-        {
-         "text": "Die meisten Firmen beendeten das Modell sofort.",
+         "text": "Sie lässt eine Marke vertraut und zuverlässig erscheinen.",
          "correct": null
         },
         {
-         "text": "Die Mitarbeiter hatten mehr Stress.",
+         "text": "Sie macht die Menschen schnell misstrauisch.",
+         "correct": null
+        },
+        {
+         "text": "Sie sorgt dafür, dass man sich an jede Anzeige genau erinnert.",
          "correct": null
         }
        ]
@@ -848,18 +865,18 @@
       {
        "no": "A30",
        "type": "SINGLE_CHOICE",
-       "text": "Warum ist das Modell in der Pflege schwer umzusetzen?",
+       "text": "Was passiert oft, wenn zwei ähnliche Waren zur Wahl stehen?",
        "options": [
         {
-         "text": "Weil die Beschäftigten dort keine Freizeit wünschen.",
+         "text": "Man nimmt immer die billigere.",
          "correct": null
         },
         {
-         "text": "Weil zusätzliches Personal kaum zu finden ist.",
-         "correct": true
+         "text": "Man kauft vorsichtshalber beide.",
+         "correct": null
         },
         {
-         "text": "Weil Krankenhäuser am Wochenende geschlossen sind.",
+         "text": "Man nimmt die Marke, deren Namen man kennt.",
          "correct": null
         }
        ]
@@ -867,18 +884,18 @@
       {
        "no": "A31",
        "type": "SINGLE_CHOICE",
-       "text": "Was bedeutet „Arbeitsverdichtung“ im Text?",
+       "text": "Wie werden Anzeigen im Internet ausgewählt?",
        "options": [
         {
-         "text": "Die gleiche Arbeit muss in kürzerer Zeit erledigt werden.",
-         "correct": true
-        },
-        {
-         "text": "Mehrere Beschäftigte teilen sich einen Arbeitsplatz.",
+         "text": "Zufällig und für alle gleich.",
          "correct": null
         },
         {
-         "text": "Die Arbeit wird auf mehr Tage verteilt.",
+         "text": "Nach Daten über Verhalten und Interessen der Nutzer.",
+         "correct": null
+        },
+        {
+         "text": "Nach dem Alter der Anbieter.",
          "correct": null
         }
        ]
@@ -886,18 +903,18 @@
       {
        "no": "A32",
        "type": "SINGLE_CHOICE",
-       "text": "Manche Beschäftigte arbeiten an ihren vier Tagen länger, …",
+       "text": "Warum ist Werbung durch beliebte Personen schwer zu erkennen?",
        "options": [
         {
-         "text": "weil sie mehr Geld verdienen möchten.",
+         "text": "Weil sie wie eine persönliche Empfehlung wirkt.",
          "correct": null
         },
         {
-         "text": "um ihr Pensum zu schaffen.",
-         "correct": true
+         "text": "Weil sie niemals bezahlt wird.",
+         "correct": null
         },
         {
-         "text": "weil ihre Chefs es verlangen.",
+         "text": "Weil sie nur sehr kurz zu sehen ist.",
          "correct": null
         }
        ]
@@ -905,37 +922,37 @@
       {
        "no": "A33",
        "type": "SINGLE_CHOICE",
-       "text": "Worauf kommt es laut Ökonomen vor allem an?",
+       "text": "Was gilt für die Kennzeichnung bezahlter Werbung?",
        "options": [
         {
-         "text": "Auf die genaue Zahl der Arbeitstage.",
+         "text": "Sie ist überall freiwillig.",
          "correct": null
         },
         {
-         "text": "Auf möglichst viele Besprechungen.",
+         "text": "Ältere Menschen halten sie für überflüssig.",
          "correct": null
         },
         {
-         "text": "Auf eine sinnvolle Organisation der Arbeit.",
-         "correct": true
+         "text": "Junge Zuschauer nehmen die Hinweise oft nicht wahr.",
+         "correct": null
         }
        ]
       },
       {
        "no": "A34",
        "type": "SINGLE_CHOICE",
-       "text": "Was kostet laut Ökonomen oft unnötig Zeit?",
+       "text": "Welchen Vorteil der Werbung nennt der Text?",
        "options": [
         {
-         "text": "Überflüssige Besprechungen und Unterbrechungen.",
-         "correct": true
-        },
-        {
-         "text": "Die Arbeit im Homeoffice.",
+         "text": "Sie macht alle Waren billiger.",
          "correct": null
         },
         {
-         "text": "Lange Pausen am Mittag.",
+         "text": "Sie hilft, viele Medien zu finanzieren.",
+         "correct": null
+        },
+        {
+         "text": "Sie ersetzt die Beratung im Geschäft.",
          "correct": null
         }
        ]
@@ -943,27 +960,24 @@
       {
        "no": "A35",
        "type": "SINGLE_CHOICE",
-       "text": "Wovon hängt laut Text der Erfolg der Vier-Tage-Woche ab?",
+       "text": "Was empfiehlt der Autor vor einem Kauf?",
        "options": [
         {
-         "text": "Von neuen Gesetzen der Regierung.",
+         "text": "Sich zu fragen, ob der Wunsch auch ohne Werbung entstanden wäre.",
          "correct": null
         },
         {
-         "text": "Von der Zahl der Pilotprojekte.",
+         "text": "Keine Anzeigen mehr anzusehen.",
          "correct": null
         },
         {
-         "text": "Von der Flexibilität der Unternehmen und Beschäftigten.",
-         "correct": true
+         "text": "Zuerst Freunde um Erlaubnis zu fragen.",
+         "correct": null
         }
        ]
       }
      ],
-     "pages": [],
-     "words": null,
-     "same_situation": false,
-     "text_words": 270
+     "text_words": 313
     }
    ],
    "title": "Lesen",
@@ -972,43 +986,867 @@
   },
   {
    "type": "HOEREN",
-   "teile": [],
+   "teile": [
+    {
+     "title": "Teil 1",
+     "pages": [
+      189
+     ],
+     "instructions": "In diesem Teil hören Sie fünf Fragen. Wie können die Fragen beantwortet werden?\nMarkieren Sie die richtige Antwort A, B oder C. Sie hören die Fragen zwei Mal.\nHinweis: Sie hören nur die Fragen. Lesen Sie jetzt die Antworten von A1 bis A5.",
+     "text": "",
+     "words": null,
+     "same_situation": false,
+     "questions": [
+      {
+       "no": "A1",
+       "type": "SINGLE_CHOICE",
+       "text": "A1",
+       "options": [
+        {
+         "text": "Von der Haltestelle am Markt.",
+         "correct": null
+        },
+        {
+         "text": "In zehn Minuten.",
+         "correct": null
+        },
+        {
+         "text": "Er kostet zwei Euro.",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A2",
+       "type": "SINGLE_CHOICE",
+       "text": "A2",
+       "options": [
+        {
+         "text": "Nein, danke, ich bin wirklich satt.",
+         "correct": null
+        },
+        {
+         "text": "Den habe ich selbst gebacken.",
+         "correct": null
+        },
+        {
+         "text": "Er steht in der Küche.",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A3",
+       "type": "SINGLE_CHOICE",
+       "text": "A3",
+       "options": [
+        {
+         "text": "Ich besuche meine Tante.",
+         "correct": null
+        },
+        {
+         "text": "Das Wochenende war zu kurz.",
+         "correct": null
+        },
+        {
+         "text": "Ich habe vor dem Haus gewartet.",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A4",
+       "type": "SINGLE_CHOICE",
+       "text": "A4",
+       "options": [
+        {
+         "text": "Der Kurs ist in Raum drei.",
+         "correct": null
+        },
+        {
+         "text": "Ich komme aus Japan.",
+         "correct": null
+        },
+        {
+         "text": "Ja, aber nur ein bisschen.",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A5",
+       "type": "SINGLE_CHOICE",
+       "text": "A5",
+       "options": [
+        {
+         "text": "Sie heißt Maria.",
+         "correct": null
+        },
+        {
+         "text": "Schon viel besser, danke.",
+         "correct": null
+        },
+        {
+         "text": "Sie geht um acht aus dem Haus.",
+         "correct": null
+        }
+       ]
+      }
+     ],
+     "text_words": 0
+    },
+    {
+     "title": "Teil 2",
+     "pages": [
+      190
+     ],
+     "instructions": "In diesem Teil hören Sie fünf kurze Nachrichten. Entscheiden Sie bei den Aufgaben A6 bis A10, ob die Aussagen richtig oder falsch sind.\nSie hören jeden Text zweimal.\nHinweis: Wenn die Aussage richtig ist, markieren Sie A. Wenn die Aussage falsch ist, markieren Sie B.",
+     "text": "",
+     "words": null,
+     "same_situation": false,
+     "questions": [
+      {
+       "no": "A6",
+       "type": "TRUE_FALSE",
+       "text": "Am Montagvormittag soll jemand zu Hause sein.",
+       "options": [
+        {
+         "text": "Richtig",
+         "correct": null
+        },
+        {
+         "text": "Falsch",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A7",
+       "type": "TRUE_FALSE",
+       "text": "Wer heute nicht mehr fahren kann, muss eine neue Fahrkarte kaufen.",
+       "options": [
+        {
+         "text": "Richtig",
+         "correct": null
+        },
+        {
+         "text": "Falsch",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A8",
+       "type": "TRUE_FALSE",
+       "text": "Karim kommt heute Abend überhaupt nicht.",
+       "options": [
+        {
+         "text": "Richtig",
+         "correct": null
+        },
+        {
+         "text": "Falsch",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A9",
+       "type": "TRUE_FALSE",
+       "text": "Am Donnerstagvormittag gibt es im Haus kein Wasser.",
+       "options": [
+        {
+         "text": "Richtig",
+         "correct": null
+        },
+        {
+         "text": "Falsch",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A10",
+       "type": "TRUE_FALSE",
+       "text": "Alle Fotos von Herrn Winter sind schon fertig.",
+       "options": [
+        {
+         "text": "Richtig",
+         "correct": null
+        },
+        {
+         "text": "Falsch",
+         "correct": null
+        }
+       ]
+      }
+     ],
+     "text_words": 0
+    },
+    {
+     "title": "Teil 3",
+     "pages": [
+      191
+     ],
+     "instructions": "In diesem Teil hören Sie sechs kurze Monologe. Entscheiden Sie bei den Aufgaben A11 bis A16, wer was sagt. Zwei Aussagen bleiben übrig.\nSie hören den Text zweimal.",
+     "text": "Aussagen\nA) Ich bin nicht mehr im Verein, sondern treibe Sport, wann und wie ich will.\nB) Seit einer Verletzung achte ich viel mehr auf meinen Körper.\nC) Im Mannschaftssport motiviert mich vor allem die Gruppe.\nD) Ich trainiere nur, um abzunehmen.\nE) Ich habe erst spät angefangen und bin stolz auf meine Fortschritte.\nF) Ich sehe beim Sport lieber zu, als selbst aktiv zu sein.\nG) Ohne persönlichen Trainer mache ich keinen Sport.\nH) Der Weg zur Arbeit ist mein tägliches Training.",
+     "words": null,
+     "same_situation": false,
+     "questions": [
+      {
+       "no": "A11",
+       "type": "MATCHING",
+       "text": "Person 1",
+       "options": [
+        {
+         "text": "A",
+         "correct": null
+        },
+        {
+         "text": "B",
+         "correct": null
+        },
+        {
+         "text": "C",
+         "correct": null
+        },
+        {
+         "text": "D",
+         "correct": null
+        },
+        {
+         "text": "E",
+         "correct": null
+        },
+        {
+         "text": "F",
+         "correct": null
+        },
+        {
+         "text": "G",
+         "correct": null
+        },
+        {
+         "text": "H",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A12",
+       "type": "MATCHING",
+       "text": "Person 2",
+       "options": [
+        {
+         "text": "A",
+         "correct": null
+        },
+        {
+         "text": "B",
+         "correct": null
+        },
+        {
+         "text": "C",
+         "correct": null
+        },
+        {
+         "text": "D",
+         "correct": null
+        },
+        {
+         "text": "E",
+         "correct": null
+        },
+        {
+         "text": "F",
+         "correct": null
+        },
+        {
+         "text": "G",
+         "correct": null
+        },
+        {
+         "text": "H",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A13",
+       "type": "MATCHING",
+       "text": "Person 3",
+       "options": [
+        {
+         "text": "A",
+         "correct": null
+        },
+        {
+         "text": "B",
+         "correct": null
+        },
+        {
+         "text": "C",
+         "correct": null
+        },
+        {
+         "text": "D",
+         "correct": null
+        },
+        {
+         "text": "E",
+         "correct": null
+        },
+        {
+         "text": "F",
+         "correct": null
+        },
+        {
+         "text": "G",
+         "correct": null
+        },
+        {
+         "text": "H",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A14",
+       "type": "MATCHING",
+       "text": "Person 4",
+       "options": [
+        {
+         "text": "A",
+         "correct": null
+        },
+        {
+         "text": "B",
+         "correct": null
+        },
+        {
+         "text": "C",
+         "correct": null
+        },
+        {
+         "text": "D",
+         "correct": null
+        },
+        {
+         "text": "E",
+         "correct": null
+        },
+        {
+         "text": "F",
+         "correct": null
+        },
+        {
+         "text": "G",
+         "correct": null
+        },
+        {
+         "text": "H",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A15",
+       "type": "MATCHING",
+       "text": "Person 5",
+       "options": [
+        {
+         "text": "A",
+         "correct": null
+        },
+        {
+         "text": "B",
+         "correct": null
+        },
+        {
+         "text": "C",
+         "correct": null
+        },
+        {
+         "text": "D",
+         "correct": null
+        },
+        {
+         "text": "E",
+         "correct": null
+        },
+        {
+         "text": "F",
+         "correct": null
+        },
+        {
+         "text": "G",
+         "correct": null
+        },
+        {
+         "text": "H",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A16",
+       "type": "MATCHING",
+       "text": "Person 6",
+       "options": [
+        {
+         "text": "A",
+         "correct": null
+        },
+        {
+         "text": "B",
+         "correct": null
+        },
+        {
+         "text": "C",
+         "correct": null
+        },
+        {
+         "text": "D",
+         "correct": null
+        },
+        {
+         "text": "E",
+         "correct": null
+        },
+        {
+         "text": "F",
+         "correct": null
+        },
+        {
+         "text": "G",
+         "correct": null
+        },
+        {
+         "text": "H",
+         "correct": null
+        }
+       ]
+      }
+     ],
+     "text_words": 83
+    },
+    {
+     "title": "Teil 4",
+     "pages": [
+      192
+     ],
+     "instructions": "In diesem Teil hören Sie ein Interview. Entscheiden Sie bei den Aufgaben A17 bis A23, ob die Aussagen richtig oder falsch sind.\nSie hören den Text zweimal.\nHinweis: Wenn die Aussage richtig ist, markieren Sie auf dem Antwortblatt A. Wenn die Aussage falsch ist, markieren Sie auf dem Antwortblatt B. B",
+     "text": "",
+     "words": null,
+     "same_situation": false,
+     "questions": [
+      {
+       "no": "A17",
+       "type": "TRUE_FALSE",
+       "text": "Frau Egger führt die Hütte das ganze Jahr über.",
+       "options": [
+        {
+         "text": "Richtig",
+         "correct": null
+        },
+        {
+         "text": "Falsch",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A18",
+       "type": "TRUE_FALSE",
+       "text": "Ein Teil der Lebensmittel wird mit dem Hubschrauber gebracht.",
+       "options": [
+        {
+         "text": "Richtig",
+         "correct": null
+        },
+        {
+         "text": "Falsch",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A19",
+       "type": "TRUE_FALSE",
+       "text": "Der Strom kommt auf der Hütte vor allem von der Sonne.",
+       "options": [
+        {
+         "text": "Richtig",
+         "correct": null
+        },
+        {
+         "text": "Falsch",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A20",
+       "type": "TRUE_FALSE",
+       "text": "Die Gäste können so lange warm duschen, wie sie möchten.",
+       "options": [
+        {
+         "text": "Richtig",
+         "correct": null
+        },
+        {
+         "text": "Falsch",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A21",
+       "type": "TRUE_FALSE",
+       "text": "Frau Egger rät dazu, einen Schlafplatz vorher zu reservieren.",
+       "options": [
+        {
+         "text": "Richtig",
+         "correct": null
+        },
+        {
+         "text": "Falsch",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A22",
+       "type": "TRUE_FALSE",
+       "text": "Am anstrengendsten findet sie das frühe Aufstehen.",
+       "options": [
+        {
+         "text": "Richtig",
+         "correct": null
+        },
+        {
+         "text": "Falsch",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A23",
+       "type": "TRUE_FALSE",
+       "text": "Ihre Tochter kann sich vorstellen, die Hütte später zu übernehmen.",
+       "options": [
+        {
+         "text": "Richtig",
+         "correct": null
+        },
+        {
+         "text": "Falsch",
+         "correct": null
+        }
+       ]
+      }
+     ],
+     "text_words": 0
+    },
+    {
+     "title": "Teil 5",
+     "pages": [
+      193
+     ],
+     "instructions": "In diesem Teil hören Sie ein Gespräch zwischen mehreren Personen. Ordnen Sie die Aussagen A24 bis A29 den Sprechern A, B oder C zu.\nSie hören den Text zweimal.",
+     "text": "Sprecher: A) Deutschlehrerin Frau Winkler · B) Bildungsforscher Prof. Aziz · C) Schüler David Roth",
+     "words": null,
+     "same_situation": false,
+     "questions": [
+      {
+       "no": "A24",
+       "type": "MATCHING",
+       "text": "Bisher gibt es kaum verlässliche Ergebnisse über längere Zeiträume.",
+       "options": [
+        {
+         "text": "Deutschlehrerin Frau Winkler",
+         "correct": null
+        },
+        {
+         "text": "Bildungsforscher Prof. Aziz",
+         "correct": null
+        },
+        {
+         "text": "Schüler David Roth",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A25",
+       "type": "MATCHING",
+       "text": "Ein Programm erklärt mir den Stoff auch mehrmals, ohne ungeduldig zu werden.",
+       "options": [
+        {
+         "text": "Deutschlehrerin Frau Winkler",
+         "correct": null
+        },
+        {
+         "text": "Bildungsforscher Prof. Aziz",
+         "correct": null
+        },
+        {
+         "text": "Schüler David Roth",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A26",
+       "type": "MATCHING",
+       "text": "Beim Vorbereiten von Übungen spare ich Zeit.",
+       "options": [
+        {
+         "text": "Deutschlehrerin Frau Winkler",
+         "correct": null
+        },
+        {
+         "text": "Bildungsforscher Prof. Aziz",
+         "correct": null
+        },
+        {
+         "text": "Schüler David Roth",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A27",
+       "type": "MATCHING",
+       "text": "Wer sich alle Lösungen liefern lässt, lernt wahrscheinlich weniger.",
+       "options": [
+        {
+         "text": "Deutschlehrerin Frau Winkler",
+         "correct": null
+        },
+        {
+         "text": "Bildungsforscher Prof. Aziz",
+         "correct": null
+        },
+        {
+         "text": "Schüler David Roth",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A28",
+       "type": "MATCHING",
+       "text": "Die Hausaufgaben müssen heute anders gestellt werden als früher.",
+       "options": [
+        {
+         "text": "Deutschlehrerin Frau Winkler",
+         "correct": null
+        },
+        {
+         "text": "Bildungsforscher Prof. Aziz",
+         "correct": null
+        },
+        {
+         "text": "Schüler David Roth",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A29",
+       "type": "MATCHING",
+       "text": "Was solche Programme schreiben, sollte man kritisch prüfen.",
+       "options": [
+        {
+         "text": "Deutschlehrerin Frau Winkler",
+         "correct": null
+        },
+        {
+         "text": "Bildungsforscher Prof. Aziz",
+         "correct": null
+        },
+        {
+         "text": "Schüler David Roth",
+         "correct": null
+        }
+       ]
+      }
+     ],
+     "text_words": 15
+    },
+    {
+     "title": "Teil 6",
+     "pages": [
+      194,
+      195
+     ],
+     "instructions": "In diesem Teil hören Sie einen Vortrag. Zu diesem Text lösen Sie sechs Aufgaben.\nMarkieren Sie bei den Aufgaben A30 bis A35 die richtige Antwort A, B oder C.\nSie hören den Text zweimal.",
+     "text": "",
+     "words": null,
+     "same_situation": false,
+     "questions": [
+      {
+       "no": "A30",
+       "type": "SINGLE_CHOICE",
+       "text": "Was versteht Herr Albers unter Lichtverschmutzung?",
+       "options": [
+        {
+         "text": "Jede Art von Licht in der Nacht.",
+         "correct": null
+        },
+        {
+         "text": "Schmutz auf den Lampen in der Stadt.",
+         "correct": null
+        },
+        {
+         "text": "Künstliches Licht, das unnötig stark oder an der falschen Stelle leuchtet.",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A31",
+       "type": "SINGLE_CHOICE",
+       "text": "Welche Folge hat das Licht für viele Insekten?",
+       "options": [
+        {
+         "text": "Sie kreisen um die Lampen, bis sie erschöpft sind.",
+         "correct": null
+        },
+        {
+         "text": "Sie finden dadurch leichter Nahrung.",
+         "correct": null
+        },
+        {
+         "text": "Sie vermehren sich in den Städten stärker.",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A32",
+       "type": "SINGLE_CHOICE",
+       "text": "Was passiert mit manchen jungen Meeresschildkröten?",
+       "options": [
+        {
+         "text": "Sie schlüpfen wegen des Lichts gar nicht mehr.",
+         "correct": null
+        },
+        {
+         "text": "Sie bewegen sich vom Meer weg.",
+         "correct": null
+        },
+        {
+         "text": "Sie verlieren beim Tauchen die Orientierung.",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A33",
+       "type": "SINGLE_CHOICE",
+       "text": "Wie wirkt helles Licht am Abend auf den Menschen?",
+       "options": [
+        {
+         "text": "Es beschleunigt das Einschlafen.",
+         "correct": null
+        },
+        {
+         "text": "Es kann die Bildung eines Schlafhormons verzögern.",
+         "correct": null
+        },
+        {
+         "text": "Es hat keinerlei Einfluss auf den Körper.",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A34",
+       "type": "SINGLE_CHOICE",
+       "text": "Was ist das Besondere an diesem Umweltproblem?",
+       "options": [
+        {
+         "text": "Man kann es erst in Jahrzehnten lösen.",
+         "correct": null
+        },
+        {
+         "text": "Es betrifft ausschließlich die Wissenschaft.",
+         "correct": null
+        },
+        {
+         "text": "Die Belastung verschwindet, sobald das Licht ausgeht.",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A35",
+       "type": "SINGLE_CHOICE",
+       "text": "Welche Beleuchtung empfiehlt der Redner?",
+       "options": [
+        {
+         "text": "Abgeschirmte, warmweiße Lampen, die nach unten leuchten.",
+         "correct": null
+        },
+        {
+         "text": "Möglichst helles, bläuliches Licht.",
+         "correct": null
+        },
+        {
+         "text": "Gar keine Lampen mehr auf den Wegen.",
+         "correct": null
+        }
+       ]
+      }
+     ],
+     "text_words": 0
+    }
+   ],
    "title": "Hören",
    "duration_minutes": 60,
-   "total_points": 0
+   "total_points": 35
   },
   {
    "type": "SCHREIBEN",
    "teile": [
     {
      "title": "Teil 1.1",
+     "pages": [
+      196,
+      197
+     ],
      "instructions": "",
-     "text": "Sie sind Mitglied der Stadtbibliothek in Ihrer Stadt.\nSie haben eine E-Mail von der Leitung der Bibliothek erhalten:\nLiebe Leserinnen und Leser,\nwir möchten Sie darüber informieren, dass unsere Bibliothek im nächsten Monat umgebaut wird. In dieser Zeit sind die Öffnungszeiten stark verkürzt, und der Lesesaal bleibt geschlossen. Nach dem Umbau planen wir mehr Arbeitsplätze, digitale Angebote und Veranstaltungen.\nWir würden gerne Ihre Meinung hören: Welche Angebote wünschen Sie sich? Haben Sie Ideen für neue Veranstaltungen?\nVielen Dank für Ihre Vorschläge.\nMit freundlichen Grüßen\nDie Leitung der Stadtbibliothek\n\nSchreiben Sie einen kurzen Brief an Ihre Freundin / Ihren Freund, die / der auch die Bibliothek nutzt.\nSchreiben Sie über Ihre Gefühle und Ihre Meinung zu dieser Situation.\nSchreiben Sie ca. 50 Wörter.",
-     "questions": [],
-     "pages": [],
+     "text": "Sie sind Mitglied in einem Sportverein in Ihrer Stadt.\nSie haben eine E-Mail vom Vorstand des Vereins erhalten:\nLiebe Mitglieder,\nwir möchten Sie darüber informieren, dass die Mitgliedsbeiträge ab Januar erhöht werden, weil die Kosten für die Sporthalle stark gestiegen sind. Außerdem können wir das Training am Wochenende nur noch eingeschränkt anbieten.\nWir würden gerne Ihre Meinung hören: Wie finden Sie diese Pläne? Haben Sie Ideen, wie der Verein Geld sparen oder neue Einnahmen gewinnen könnte?\nVielen Dank für Ihre Vorschläge.\nMit freundlichen Grüßen\nDer Vorstand des Sportvereins\n\nSchreiben Sie einen kurzen Brief an Ihre Freundin / Ihren Freund, der auch Mitglied im Sportverein ist.\nSchreiben Sie über Ihre Gefühle und Ihre Meinung zu dieser Situation.\nSchreiben Sie ca. 50 Wörter.",
      "words": 50,
      "same_situation": false,
-     "text_words": 120
+     "questions": [],
+     "text_words": 121
     },
     {
      "title": "Teil 1.2",
+     "pages": [
+      198
+     ],
      "instructions": "",
-     "text": "Schreiben Sie eine E-Mail an die Leitung der Bibliothek.\nBeschreiben Sie Ihre Meinung zum Umbau und schlagen Sie konkrete neue Angebote vor.\nSchreiben Sie ca. 120–150 Wörter.",
-     "questions": [],
-     "pages": [],
+     "text": "Schreiben Sie eine E-Mail an den Vorstand des Vereins.\nBeschreiben Sie Ihre Meinung zu den Änderungen und machen Sie Vorschläge, wie der Verein Geld sparen oder neue Einnahmen gewinnen könnte.\nSchreiben Sie ca. 120–150 Wörter.",
      "words": 150,
      "same_situation": true,
-     "text_words": 28
+     "questions": [],
+     "text_words": 35
     },
     {
      "title": "Teil 2",
+     "pages": [
+      199
+     ],
      "instructions": "",
-     "text": "Sie nehmen an einer Online-Diskussion für Bürgerinnen und Bürger in Usbekistan teil.\nDie Frage lautet:\n„In einigen Ländern haben Geschäfte auch am Sonntag geöffnet. Sollten Supermärkte auch sonntags geöffnet sein?“\nPosten Sie Ihre Meinung in einem Diskussionsbeitrag.\nBegründen Sie Ihre Meinung und nennen Sie Beispiele.\nSchreiben Sie 180–200 Wörter.",
-     "questions": [],
-     "pages": [],
+     "text": "Sie nehmen an einer Online-Diskussion für Bürgerinnen und Bürger in Usbekistan teil.\nDie Frage lautet:\n„In vielen Städten sollen Parkplätze verschwinden, damit neue Radwege entstehen. Ist das eine gute Idee?“\nPosten Sie Ihre Meinung in einem Diskussionsbeitrag.\nBegründen Sie Ihre Meinung und nennen Sie Beispiele.\nSchreiben Sie 180–200 Wörter.",
      "words": 200,
      "same_situation": false,
-     "text_words": 50
+     "questions": [],
+     "text_words": 49
     }
    ],
    "title": "Schreiben",
@@ -1020,43 +1858,53 @@
    "teile": [
     {
      "title": "Teil 1.1",
+     "pages": [
+      200
+     ],
      "instructions": "",
-     "text": "• Welche Jahreszeit mögen Sie am liebsten?\n• Was machen Sie gern, wenn es draußen regnet?\n• Hat das Wetter Einfluss auf Ihre Laune?",
-     "questions": [],
-     "pages": [],
+     "text": "• Was essen Sie besonders gern?\n• Wer kocht bei Ihnen zu Hause?\n• Wie oft essen Sie im Restaurant oder im Café?",
      "words": null,
      "same_situation": false,
-     "text_words": 21
+     "questions": [],
+     "text_words": 23
     },
     {
      "title": "Teil 1.2",
+     "pages": [
+      201
+     ],
      "instructions": "",
-     "text": "Fragen\n1. Was sehen Sie auf diesen beiden Bildern?\n2. Was ist der Unterschied zwischen der Arbeit im Team und der Arbeit ganz allein?\n3. Arbeiten Sie selbst lieber allein oder in einem Team? Warum?",
-     "questions": [],
-     "pages": [],
+     "text": "Fragen\n1. Was ist auf den Bildern zu sehen?\n2. Welche Vorteile hat es, zu Hause zu kochen oder im Restaurant zu essen?\n3. Was machen Sie lieber? Warum?",
      "words": null,
      "same_situation": false,
-     "text_words": 35
+     "questions": [],
+     "text_words": 29,
+     "image": "mt08-1.jpg"
     },
     {
      "title": "Teil 2",
+     "pages": [
+      202
+     ],
      "instructions": "",
-     "text": "Erzählen Sie über einen Ort aus Ihrer Kindheit, an den Sie sich gern erinnern.\nSie sollten sagen:\n• Um welchen Ort es sich handelt\n• Was Sie dort meistens gemacht haben\n• Mit wem Sie dort oft waren\n• Und warum dieser Ort für Sie auch heute noch wichtig ist",
-     "questions": [],
-     "pages": [],
+     "text": "Beschreiben Sie ein Buch, das Ihnen gut gefallen hat.\nSie sollten sagen:\n• Wie das Buch heißt;\n• Wovon es handelt;\n• Wann Sie es gelesen haben;\n• Und erklären Sie, warum es Ihnen gefallen hat.",
      "words": null,
      "same_situation": false,
-     "text_words": 46
+     "questions": [],
+     "text_words": 36,
+     "image": "mt08-2.jpg"
     },
     {
      "title": "Teil 3",
+     "pages": [
+      203
+     ],
      "instructions": "",
-     "text": "Sollten Haustiere in allen Mietwohnungen erlaubt sein?\nPro: ✔ Haustiere machen Menschen glücklicher und gesünder · ✔ Kinder lernen früh, Verantwortung zu übernehmen · ✔ Ältere und alleinstehende Menschen fühlen sich weniger einsam\nContra: ✔ Lärm und Schmutz stören die Nachbarn · ✔ Mögliche Schäden in der Wohnung · ✔ Manche Nachbarn haben Allergien gegen Tierhaare",
-     "questions": [],
-     "pages": [],
+     "text": "Sollten Schülerinnen und Schüler Schuluniformen tragen?\nPro: Weniger Streit über teure Kleidung · Stärkt das Gemeinschaftsgefühl · Spart morgens Zeit\nContra: Weniger Raum für die eigene Persönlichkeit · Zusätzliche Kosten für Familien · Uniformen sind nicht für alle bequem",
      "words": null,
      "same_situation": false,
-     "text_words": 46
+     "questions": [],
+     "text_words": 39
     }
    ],
    "title": "Sprechen",
@@ -1066,8 +1914,16 @@
  ],
  "review": [
   {
-   "where": "Sprechen Teil 1.2",
-   "note": "Sprechen Teil 1.2: Bilder fehlen noch — bitte zwei Fotos hochladen (1: Gruppe arbeitet zusammen an einem Tisch, 2: eine Person arbeitet allein am Schreibtisch)."
+   "where": "Lesen",
+   "note": "Im PDF gibt es keine Lösungen: die 35 Lesen-Schlüssel hat VIZU aus den Texten bestimmt — bitte prüfen (Answer Key)."
+  },
+  {
+   "where": "Hören",
+   "note": "Die 35 Hören-Schlüssel im Admin-Panel eintragen und die 6 Hören-Audios hochladen, dann veröffentlichen."
+  },
+  {
+   "where": "allgemein",
+   "note": "Zeiten (Lesen 60, Hören 60, Schreiben 60, Sprechen 15 Min.) und Bewertungskriterien stehen nicht im PDF — Standardwerte, bitte prüfen."
   }
  ]
 }

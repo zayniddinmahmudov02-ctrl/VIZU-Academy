@@ -3,8 +3,8 @@
  "content_id": "vizu-multilevel-mt03",
  "title": "Modelltest 3",
  "origin": "pdf",
- "source_pdf": "Multilevel Mock Variant 3.pdf",
- "description": "Multilevel Modelltest 3 — aus „Multilevel Mock Variant 3.pdf“ (Der Deutschlehrer: Zayniddinkhuja Makhmudov).",
+ "source_pdf": "Multilevel Mock Test 2026 - Modelltest 1-10.pdf",
+ "description": "Multilevel Modelltest 3 — aus „Multilevel Mock Test 2026 - Modelltest 1-10.pdf“ (Der Deutschlehrer: Zayniddinkhuja Makhmudov).",
  "kompetenzen": [
   {
    "type": "LESEN",
@@ -992,614 +992,824 @@
    "teile": [
     {
      "title": "Teil 1",
-     "instructions": "Sie hören fünf Gespräche und Äußerungen.\nSie hören jeden Text einmal. Zu jedem Text lösen Sie zwei Aufgaben. Wählen Sie bei jeder Aufgabe die richtige Lösung. Lesen Sie jetzt das Beispiel. Dazu haben Sie 15 Sekunden Zeit.",
-     "text": "Beispiel\n01 Zwei Jugendliche sprechen über ein Problem mit Tieren. (Richtig / Falsch)\n02 Warum muss der Gartenzaun zwei Meter tief in die Erde reichen? a) Weil das vom Tierschutzverein so empfohlen wird. b) Weil man so Wildschweine einfangen kann. c) Weil die Wildschweine nicht so tief graben.",
+     "pages": [
+      64
+     ],
+     "instructions": "In diesem Teil hören Sie fünf Fragen. Wie können die Fragen beantwortet werden?\nMarkieren Sie die richtige Antwort A, B oder C. Sie hören die Fragen zwei Mal.\nHinweis: Sie hören nur die Fragen. Lesen Sie jetzt die Antworten von A1 bis A5.",
+     "text": "",
+     "words": null,
+     "same_situation": false,
      "questions": [
       {
-       "no": "1",
-       "type": "TRUE_FALSE",
-       "text": "Ein junger Mann spricht über seine Bank.",
-       "options": [
-        {
-         "text": "Richtig",
-         "correct": null
-        },
-        {
-         "text": "Falsch",
-         "correct": null
-        }
-       ]
-      },
-      {
-       "no": "2",
+       "no": "A1",
        "type": "SINGLE_CHOICE",
-       "text": "Die Bank wird …",
+       "text": "A1",
        "options": [
         {
-         "text": "ihm seine Bankautomatenkarte zurückgeben.",
+         "text": "Im Kino am Markt.",
          "correct": null
         },
         {
-         "text": "den Geldautomaten reparieren.",
+         "text": "Er dauert zwei Stunden.",
          "correct": null
         },
         {
-         "text": "den Geldautomaten überprüfen.",
+         "text": "Um Viertel nach acht.",
          "correct": null
         }
        ]
       },
       {
-       "no": "3",
-       "type": "TRUE_FALSE",
-       "text": "Man hört einen Tipp für England-Reisende.",
-       "options": [
-        {
-         "text": "Richtig",
-         "correct": null
-        },
-        {
-         "text": "Falsch",
-         "correct": null
-        }
-       ]
-      },
-      {
-       "no": "4",
+       "no": "A2",
        "type": "SINGLE_CHOICE",
-       "text": "Was für Zimmer bietet das Hotel „Green Rooms“?",
+       "text": "A2",
        "options": [
         {
-         "text": "Großräumige Suiten.",
+         "text": "Na klar, was soll ich tun?",
          "correct": null
         },
         {
-         "text": "Preisgünstige Zimmer ohne eigenes Bad.",
+         "text": "Ja, das hat mir sehr geholfen.",
          "correct": null
         },
         {
-         "text": "Zimmer, in denen Kunst entsteht.",
+         "text": "Nein, danke, ich habe schon gegessen.",
          "correct": null
         }
        ]
       },
       {
-       "no": "5",
-       "type": "TRUE_FALSE",
-       "text": "Die beiden Männer sprechen über ein Ereignis in der vergangenen Nacht.",
-       "options": [
-        {
-         "text": "Richtig",
-         "correct": null
-        },
-        {
-         "text": "Falsch",
-         "correct": null
-        }
-       ]
-      },
-      {
-       "no": "6",
+       "no": "A3",
        "type": "SINGLE_CHOICE",
-       "text": "Was hat die Polizei kontrolliert?",
+       "text": "A3",
        "options": [
         {
-         "text": "Wem das Auto gehört.",
+         "text": "Sie kommt aus Köln.",
          "correct": null
         },
         {
-         "text": "Ob man die Verkehrsregeln beachtet.",
+         "text": "Wir arbeiten in derselben Firma.",
          "correct": null
         },
         {
-         "text": "Ob man Alkohol getrunken hat.",
+         "text": "Ich kenne die Stadt nicht gut.",
          "correct": null
         }
        ]
       },
       {
-       "no": "7",
-       "type": "TRUE_FALSE",
-       "text": "Eine Frau möchte eine Stadt kennenlernen.",
-       "options": [
-        {
-         "text": "Richtig",
-         "correct": null
-        },
-        {
-         "text": "Falsch",
-         "correct": null
-        }
-       ]
-      },
-      {
-       "no": "8",
+       "no": "A4",
        "type": "SINGLE_CHOICE",
-       "text": "Was wollen sich die Personen ansehen?",
+       "text": "A4",
        "options": [
         {
-         "text": "Eine ruhig gelegene Wohnung.",
+         "text": "Das Wetter ist morgen wichtig.",
          "correct": null
         },
         {
-         "text": "Eine verkehrsberuhigte Zone.",
+         "text": "Ja, ich nehme einen Schirm.",
          "correct": null
         },
         {
-         "text": "Ein zentral gelegenes Stadtviertel.",
+         "text": "Es regnet schon seit heute früh.",
          "correct": null
         }
        ]
       },
       {
-       "no": "9",
-       "type": "TRUE_FALSE",
-       "text": "Die Personen sprechen über eine Feier.",
-       "options": [
-        {
-         "text": "Richtig",
-         "correct": null
-        },
-        {
-         "text": "Falsch",
-         "correct": null
-        }
-       ]
-      },
-      {
-       "no": "10",
+       "no": "A5",
        "type": "SINGLE_CHOICE",
-       "text": "Welches Problem gab es mit dem Geschirr?",
+       "text": "A5",
        "options": [
         {
-         "text": "Das Geschirr hat den Gästen nicht gefallen.",
+         "text": "Nein, noch nicht, ich fange gleich an.",
          "correct": null
         },
         {
-         "text": "Das Geschirr hat nicht für alle Gäste gereicht.",
+         "text": "Ja, ich mache gern Hausmusik.",
          "correct": null
         },
         {
-         "text": "Es gab keine zusätzlichen Teller.",
+         "text": "Die Aufgaben sind auf Seite zwölf.",
          "correct": null
         }
        ]
       }
      ],
-     "pages": [
-      13,
-      14
-     ],
-     "words": null,
-     "same_situation": false,
-     "text_words": 47
+     "text_words": 0
     },
     {
      "title": "Teil 2",
-     "instructions": "Sie hören im Radio ein Interview mit einer Persönlichkeit aus der Wissenschaft.\nSie hören den Text zweimal. Wählen Sie bei jeder Aufgabe die richtige Lösung.\nLesen Sie jetzt die Aufgaben 11 bis 16. Dazu haben Sie 90 Sekunden Zeit.",
+     "pages": [
+      65
+     ],
+     "instructions": "In diesem Teil hören Sie fünf kurze Nachrichten. Entscheiden Sie bei den Aufgaben A6 bis A10, ob die Aussagen richtig oder falsch sind.\nSie hören jeden Text zweimal.\nHinweis: Wenn die Aussage richtig ist, markieren Sie A. Wenn die Aussage falsch ist, markieren Sie B.",
      "text": "",
+     "words": null,
+     "same_situation": false,
      "questions": [
       {
-       "no": "11",
-       "type": "SINGLE_CHOICE",
-       "text": "Konflikte zwischen Geschwistern treten …",
+       "no": "A6",
+       "type": "TRUE_FALSE",
+       "text": "Herr Müller kann sein Auto auch am Samstag abholen.",
        "options": [
         {
-         "text": "unabhängig vom Alter auf",
+         "text": "Richtig",
          "correct": null
         },
         {
-         "text": "immer bei Geburt eines neuen Geschwisterchens auf",
-         "correct": null
-        },
-        {
-         "text": "ausschließlich bei Kleinkindern auf",
+         "text": "Falsch",
          "correct": null
         }
        ]
       },
       {
-       "no": "12",
-       "type": "SINGLE_CHOICE",
-       "text": "Warum verstehen sich Jugendliche oft nicht gut mit ihren Geschwistern?",
+       "no": "A7",
+       "type": "TRUE_FALSE",
+       "text": "Die Fluggäste nach Istanbul müssen zu einem anderen Gate gehen.",
        "options": [
         {
-         "text": "Weil sie kein Interesse an ihrer Familie haben",
+         "text": "Richtig",
          "correct": null
         },
         {
-         "text": "Weil sie sich in einer schwierigen Lebensphase befinden",
-         "correct": null
-        },
-        {
-         "text": "Weil sie sich mit ihren Geschwistern vergleichen",
+         "text": "Falsch",
          "correct": null
         }
        ]
       },
       {
-       "no": "13",
-       "type": "SINGLE_CHOICE",
-       "text": "Zwei Brüder können Probleme miteinander haben, wenn …",
+       "no": "A8",
+       "type": "TRUE_FALSE",
+       "text": "Morgen regnet es schon den ganzen Vormittag.",
        "options": [
         {
-         "text": "ein Bruder ernster als der andere ist",
+         "text": "Richtig",
          "correct": null
         },
         {
-         "text": "sie sich in dasselbe Mädchen verlieben",
-         "correct": null
-        },
-        {
-         "text": "sie auch eine Schwester haben",
+         "text": "Falsch",
          "correct": null
         }
        ]
       },
       {
-       "no": "14",
-       "type": "SINGLE_CHOICE",
-       "text": "Was passiert, wenn Geschwister nicht mehr zusammen wohnen?",
+       "no": "A9",
+       "type": "TRUE_FALSE",
+       "text": "Das Training ist diese Woche an einem anderen Tag.",
        "options": [
         {
-         "text": "Dann verstehen sie sich in der Regel besser",
+         "text": "Richtig",
          "correct": null
         },
         {
-         "text": "Dann haben sie andere Konflikte als vorher",
-         "correct": null
-        },
-        {
-         "text": "Dann ändert sich ihr Charakter",
+         "text": "Falsch",
          "correct": null
         }
        ]
       },
       {
-       "no": "15",
-       "type": "SINGLE_CHOICE",
-       "text": "Um sich mit seinen Geschwistern gut zu verstehen, sollte man …",
+       "no": "A10",
+       "type": "TRUE_FALSE",
+       "text": "Für die Führung muss man nichts bezahlen.",
        "options": [
         {
-         "text": "einige zwischenmenschliche Regeln beachten",
+         "text": "Richtig",
          "correct": null
         },
         {
-         "text": "sie bevormunden",
-         "correct": null
-        },
-        {
-         "text": "sich vorbehaltlos lieben",
-         "correct": null
-        }
-       ]
-      },
-      {
-       "no": "16",
-       "type": "SINGLE_CHOICE",
-       "text": "Das mittlere von drei Kindern hat es oft schwer, weil …",
-       "options": [
-        {
-         "text": "es häufig das jüngste ins Bett bringen muss",
-         "correct": null
-        },
-        {
-         "text": "es mehr helfen muss als das jüngste",
-         "correct": null
-        },
-        {
-         "text": "es das ältere beneidet",
+         "text": "Falsch",
          "correct": null
         }
        ]
       }
      ],
-     "pages": [
-      15,
-      16
-     ],
-     "words": null,
-     "same_situation": false,
      "text_words": 0
     },
     {
      "title": "Teil 3",
-     "instructions": "Sie hören im Radio ein Gespräch mit mehreren Personen.\nDie Personen sprechen über die Verschönerung von Stadtvierteln.\nSie hören den Text einmal. Wählen Sie bei jeder Aufgabe: Wer sagt das?\nLesen Sie jetzt die Aufgaben 17 bis 22. Dazu haben Sie 60 Sekunden Zeit.",
-     "text": "Beispiel: 0 Allen Menschen gefällt es, in einem schönen Wohngebiet zu leben.",
+     "pages": [
+      66
+     ],
+     "instructions": "In diesem Teil hören Sie sechs kurze Monologe. Entscheiden Sie bei den Aufgaben A11 bis A16, wer was sagt. Zwei Aussagen bleiben übrig.\nSie hören den Text zweimal.",
+     "text": "Aussagen\nA) Beim Kochen kann ich nach einem anstrengenden Tag am besten entspannen.\nB) Durch mein Hobby habe ich neue Freunde gefunden.\nC) Früher hatte ich viel Zeit für mein Hobby, heute fehlt sie mir.\nD) Mein Hobby ist mir inzwischen zu teuer geworden.\nE) Ich verdiene mit meinem Hobby sogar ein bisschen Geld.\nF) Ich brauche in meiner Freizeit vor allem Bewegung an der frischen Luft.\nG) Am Wochenende möchte ich am liebsten gar nichts tun.\nH) Durch mein Hobby habe ich gelernt, geduldig zu sein.",
+     "words": null,
+     "same_situation": false,
      "questions": [
       {
-       "no": "17",
+       "no": "A11",
        "type": "MATCHING",
-       "text": "Ein Amt sollte private Initiativen zur Verschönerung der Stadt genehmigen.",
+       "text": "Person 1",
        "options": [
         {
-         "text": "Moderator",
+         "text": "A",
          "correct": null
         },
         {
-         "text": "Frau",
+         "text": "B",
          "correct": null
         },
         {
-         "text": "Mann",
+         "text": "C",
+         "correct": null
+        },
+        {
+         "text": "D",
+         "correct": null
+        },
+        {
+         "text": "E",
+         "correct": null
+        },
+        {
+         "text": "F",
+         "correct": null
+        },
+        {
+         "text": "G",
+         "correct": null
+        },
+        {
+         "text": "H",
          "correct": null
         }
        ]
       },
       {
-       "no": "18",
+       "no": "A12",
        "type": "MATCHING",
-       "text": "Das für Grünanlagen zuständige Amt im Bezirk arbeitet viel zu langsam.",
+       "text": "Person 2",
        "options": [
         {
-         "text": "Moderator",
+         "text": "A",
          "correct": null
         },
         {
-         "text": "Frau",
+         "text": "B",
          "correct": null
         },
         {
-         "text": "Mann",
+         "text": "C",
+         "correct": null
+        },
+        {
+         "text": "D",
+         "correct": null
+        },
+        {
+         "text": "E",
+         "correct": null
+        },
+        {
+         "text": "F",
+         "correct": null
+        },
+        {
+         "text": "G",
+         "correct": null
+        },
+        {
+         "text": "H",
          "correct": null
         }
        ]
       },
       {
-       "no": "19",
+       "no": "A13",
        "type": "MATCHING",
-       "text": "Baumpaten müssen sich mit ihren Gärtnerarbeiten an Regeln halten.",
+       "text": "Person 3",
        "options": [
         {
-         "text": "Moderator",
+         "text": "A",
          "correct": null
         },
         {
-         "text": "Frau",
+         "text": "B",
          "correct": null
         },
         {
-         "text": "Mann",
+         "text": "C",
+         "correct": null
+        },
+        {
+         "text": "D",
+         "correct": null
+        },
+        {
+         "text": "E",
+         "correct": null
+        },
+        {
+         "text": "F",
+         "correct": null
+        },
+        {
+         "text": "G",
+         "correct": null
+        },
+        {
+         "text": "H",
          "correct": null
         }
        ]
       },
       {
-       "no": "20",
+       "no": "A14",
        "type": "MATCHING",
-       "text": "Wenn die Straßen bunter werden, verschönert sich das Wohnviertel.",
+       "text": "Person 4",
        "options": [
         {
-         "text": "Moderator",
+         "text": "A",
          "correct": null
         },
         {
-         "text": "Frau",
+         "text": "B",
          "correct": null
         },
         {
-         "text": "Mann",
+         "text": "C",
+         "correct": null
+        },
+        {
+         "text": "D",
+         "correct": null
+        },
+        {
+         "text": "E",
+         "correct": null
+        },
+        {
+         "text": "F",
+         "correct": null
+        },
+        {
+         "text": "G",
+         "correct": null
+        },
+        {
+         "text": "H",
          "correct": null
         }
        ]
       },
       {
-       "no": "21",
+       "no": "A15",
        "type": "MATCHING",
-       "text": "Die Antwort auf einen Antrag zur Bemalung von Stromkästen steht noch aus.",
+       "text": "Person 5",
        "options": [
         {
-         "text": "Moderator",
+         "text": "A",
          "correct": null
         },
         {
-         "text": "Frau",
+         "text": "B",
          "correct": null
         },
         {
-         "text": "Mann",
+         "text": "C",
+         "correct": null
+        },
+        {
+         "text": "D",
+         "correct": null
+        },
+        {
+         "text": "E",
+         "correct": null
+        },
+        {
+         "text": "F",
+         "correct": null
+        },
+        {
+         "text": "G",
+         "correct": null
+        },
+        {
+         "text": "H",
          "correct": null
         }
        ]
       },
       {
-       "no": "22",
+       "no": "A16",
        "type": "MATCHING",
-       "text": "Bekannt werden Verschönerungspläne zum Beispiel durch das Radio.",
+       "text": "Person 6",
        "options": [
         {
-         "text": "Moderator",
+         "text": "A",
          "correct": null
         },
         {
-         "text": "Frau",
+         "text": "B",
          "correct": null
         },
         {
-         "text": "Mann",
+         "text": "C",
+         "correct": null
+        },
+        {
+         "text": "D",
+         "correct": null
+        },
+        {
+         "text": "E",
+         "correct": null
+        },
+        {
+         "text": "F",
+         "correct": null
+        },
+        {
+         "text": "G",
+         "correct": null
+        },
+        {
+         "text": "H",
          "correct": null
         }
        ]
       }
      ],
-     "pages": [
-      16,
-      17
-     ],
-     "words": null,
-     "same_situation": false,
-     "text_words": 12
+     "text_words": 87
     },
     {
      "title": "Teil 4",
-     "instructions": "Sie hören einen kurzen Vortrag. Die Rednerin spricht über das Thema „Bedrohung der Meerestiere“.\nSie hören den Text zweimal. Wählen Sie bei jeder Aufgabe die richtige Lösung.\nLesen Sie jetzt die Aufgaben 23 bis 30. Dazu haben Sie 90 Sekunden Zeit.",
+     "pages": [
+      67
+     ],
+     "instructions": "In diesem Teil hören Sie ein Interview. Entscheiden Sie bei den Aufgaben A17 bis A23, ob die Aussagen richtig oder falsch sind.\nSie hören den Text zweimal.\nHinweis: Wenn die Aussage richtig ist, markieren Sie auf dem Antwortblatt A. Wenn die Aussage falsch ist, markieren Sie auf dem Antwortblatt B. B",
      "text": "",
+     "words": null,
+     "same_situation": false,
      "questions": [
       {
-       "no": "23",
-       "type": "SINGLE_CHOICE",
-       "text": "Was hat der „Census of Marine Life“ gemacht?",
+       "no": "A17",
+       "type": "TRUE_FALSE",
+       "text": "Frau Berger arbeitet mehr am Schreibtisch, als sie früher erwartet hatte.",
        "options": [
         {
-         "text": "Er hat die Lebewesen im Meer registriert",
+         "text": "Richtig",
          "correct": null
         },
         {
-         "text": "Er hat festgestellt, welche Fische bald aussterben werden",
-         "correct": null
-        },
-        {
-         "text": "Er hat sich für den Meeresschutz eingesetzt",
+         "text": "Falsch",
          "correct": null
         }
        ]
       },
       {
-       "no": "24",
-       "type": "SINGLE_CHOICE",
-       "text": "Die unbekannten Arten …",
+       "no": "A18",
+       "type": "TRUE_FALSE",
+       "text": "Die wichtigste Aufgabe von Frau Berger ist die Jagd.",
        "options": [
         {
-         "text": "leben vorwiegend im Meer",
+         "text": "Richtig",
          "correct": null
         },
         {
-         "text": "sind zur Hälfte Wassertiere",
-         "correct": null
-        },
-        {
-         "text": "können alle aussterben",
+         "text": "Falsch",
          "correct": null
         }
        ]
       },
       {
-       "no": "25",
-       "type": "SINGLE_CHOICE",
-       "text": "Eine höhere Wassertemperatur im Meer führt dazu, dass …",
+       "no": "A19",
+       "type": "TRUE_FALSE",
+       "text": "Besonders die Fichten haben unter den trockenen Sommern zu leiden.",
        "options": [
         {
-         "text": "sich das Klima ändert",
+         "text": "Richtig",
          "correct": null
         },
         {
-         "text": "Fische sterben oder sich einen anderen Lebensraum suchen",
-         "correct": null
-        },
-        {
-         "text": "Fische sich nicht mehr fortpflanzen können",
+         "text": "Falsch",
          "correct": null
         }
        ]
       },
       {
-       "no": "26",
-       "type": "SINGLE_CHOICE",
-       "text": "Wenn Fischer Grundschleppnetze verwenden, …",
+       "no": "A20",
+       "type": "TRUE_FALSE",
+       "text": "Im Revier wird jetzt nur noch eine einzige neue Baumart gepflanzt.",
        "options": [
         {
-         "text": "verstoßen sie damit gegen die Fangquoten",
+         "text": "Richtig",
          "correct": null
         },
         {
-         "text": "fangen sie die Fische mithilfe von Dynamit",
-         "correct": null
-        },
-        {
-         "text": "zerstören sie das Leben auf dem Meeresgrund",
+         "text": "Falsch",
          "correct": null
         }
        ]
       },
       {
-       "no": "27",
-       "type": "SINGLE_CHOICE",
-       "text": "Beim Ressourcenabbau …",
+       "no": "A21",
+       "type": "TRUE_FALSE",
+       "text": "Mit dem Fahrrad darf man im Wald überall fahren.",
        "options": [
         {
-         "text": "geht man immer besonders vorsichtig vor",
+         "text": "Richtig",
          "correct": null
         },
         {
-         "text": "entstehen Metalle",
-         "correct": null
-        },
-        {
-         "text": "gewinnt man Rohstoffe",
+         "text": "Falsch",
          "correct": null
         }
        ]
       },
       {
-       "no": "28",
-       "type": "SINGLE_CHOICE",
-       "text": "Für elektronische Geräte benötigt man …",
+       "no": "A22",
+       "type": "TRUE_FALSE",
+       "text": "Frau Berger hält die Führungen mit Schulklassen für wichtig.",
        "options": [
         {
-         "text": "recycelte Rohstoffe",
+         "text": "Richtig",
          "correct": null
         },
         {
-         "text": "einige wertvolle Metalle",
-         "correct": null
-        },
-        {
-         "text": "Tiefseeschlamm",
+         "text": "Falsch",
          "correct": null
         }
        ]
       },
       {
-       "no": "29",
-       "type": "SINGLE_CHOICE",
-       "text": "Warum darf der Tiefseeschlamm nicht entfernt werden?",
+       "no": "A23",
+       "type": "TRUE_FALSE",
+       "text": "Laut Frau Berger genügt für diesen Beruf die Liebe zur Natur.",
        "options": [
         {
-         "text": "Weil er eine Ressource ist",
+         "text": "Richtig",
          "correct": null
         },
         {
-         "text": "Weil das Meer die Metalle benötigt",
-         "correct": null
-        },
-        {
-         "text": "Weil sich darin Lebewesen aufhalten",
-         "correct": null
-        }
-       ]
-      },
-      {
-       "no": "30",
-       "type": "SINGLE_CHOICE",
-       "text": "Welche Maßnahme kann zum Meeresschutz beitragen?",
-       "options": [
-        {
-         "text": "Geringerer Energieverbrauch",
-         "correct": null
-        },
-        {
-         "text": "Verzicht auf Elektrizität",
-         "correct": null
-        },
-        {
-         "text": "Vorträge der Wissenschaftler",
+         "text": "Falsch",
          "correct": null
         }
        ]
       }
      ],
+     "text_words": 0
+    },
+    {
+     "title": "Teil 5",
      "pages": [
-      18,
-      19
+      68
      ],
+     "instructions": "In diesem Teil hören Sie ein Gespräch zwischen mehreren Personen. Ordnen Sie die Aussagen A24 bis A29 den Sprechern A, B oder C zu.\nSie hören den Text zweimal.",
+     "text": "Sprecher: A) Stadtplanerin Frau Wagner · B) Einzelhändler Herr Öztürk · C) Herr Albrecht vom Seniorenverband",
      "words": null,
      "same_situation": false,
+     "questions": [
+      {
+       "no": "A24",
+       "type": "MATCHING",
+       "text": "Für Menschen, die nicht gut laufen können, sind lange Wege ein Problem.",
+       "options": [
+        {
+         "text": "Stadtplanerin Frau Wagner",
+         "correct": null
+        },
+        {
+         "text": "Einzelhändler Herr Öztürk",
+         "correct": null
+        },
+        {
+         "text": "Herr Albrecht vom Seniorenverband",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A25",
+       "type": "MATCHING",
+       "text": "In anderen Städten wurde das Zentrum nach einigen Monaten lebendiger.",
+       "options": [
+        {
+         "text": "Stadtplanerin Frau Wagner",
+         "correct": null
+        },
+        {
+         "text": "Einzelhändler Herr Öztürk",
+         "correct": null
+        },
+        {
+         "text": "Herr Albrecht vom Seniorenverband",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A26",
+       "type": "MATCHING",
+       "text": "Viele meiner Kunden kommen mit dem Auto aus der Umgebung.",
+       "options": [
+        {
+         "text": "Stadtplanerin Frau Wagner",
+         "correct": null
+        },
+        {
+         "text": "Einzelhändler Herr Öztürk",
+         "correct": null
+        },
+        {
+         "text": "Herr Albrecht vom Seniorenverband",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A27",
+       "type": "MATCHING",
+       "text": "Zuerst muss das Angebot an Bus und Bahn besser werden.",
+       "options": [
+        {
+         "text": "Stadtplanerin Frau Wagner",
+         "correct": null
+        },
+        {
+         "text": "Einzelhändler Herr Öztürk",
+         "correct": null
+        },
+        {
+         "text": "Herr Albrecht vom Seniorenverband",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A28",
+       "type": "MATCHING",
+       "text": "Es werden mehr Sitzgelegenheiten und Toiletten gebraucht.",
+       "options": [
+        {
+         "text": "Stadtplanerin Frau Wagner",
+         "correct": null
+        },
+        {
+         "text": "Einzelhändler Herr Öztürk",
+         "correct": null
+        },
+        {
+         "text": "Herr Albrecht vom Seniorenverband",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A29",
+       "type": "MATCHING",
+       "text": "Grundsätzlich lehne ich eine autofreie Innenstadt nicht ab.",
+       "options": [
+        {
+         "text": "Stadtplanerin Frau Wagner",
+         "correct": null
+        },
+        {
+         "text": "Einzelhändler Herr Öztürk",
+         "correct": null
+        },
+        {
+         "text": "Herr Albrecht vom Seniorenverband",
+         "correct": null
+        }
+       ]
+      }
+     ],
+     "text_words": 16
+    },
+    {
+     "title": "Teil 6",
+     "pages": [
+      69,
+      70
+     ],
+     "instructions": "In diesem Teil hören Sie einen Vortrag. Zu diesem Text lösen Sie sechs Aufgaben.\nMarkieren Sie bei den Aufgaben A30 bis A35 die richtige Antwort A, B oder C.\nSie hören den Text zweimal.",
+     "text": "",
+     "words": null,
+     "same_situation": false,
+     "questions": [
+      {
+       "no": "A30",
+       "type": "SINGLE_CHOICE",
+       "text": "Welche frühere Annahme ist laut Frau Neumann heute widerlegt?",
+       "options": [
+        {
+         "text": "Kinder könnten Fremdsprachen nur in der Schule lernen.",
+         "correct": null
+        },
+        {
+         "text": "Zwei Sprachen bremsten die Entwicklung eines Kindes.",
+         "correct": null
+        },
+        {
+         "text": "Erwachsene mischten ihre Sprachen niemals.",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A31",
+       "type": "SINGLE_CHOICE",
+       "text": "Was sagt die Rednerin über den Wortschatz mehrsprachiger Kinder?",
+       "options": [
+        {
+         "text": "Er ist in jeder einzelnen Sprache immer größer.",
+         "correct": null
+        },
+        {
+         "text": "Er bleibt ein Leben lang deutlich kleiner.",
+         "correct": null
+        },
+        {
+         "text": "Zusammengenommen ist er meist nicht kleiner als bei einsprachigen Kindern.",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A32",
+       "type": "SINGLE_CHOICE",
+       "text": "Welche Sprache sollten Eltern mit ihrem Kind sprechen?",
+       "options": [
+        {
+         "text": "Die, in der sie sich am wohlsten fühlen.",
+         "correct": null
+        },
+        {
+         "text": "Immer die Sprache des Landes, in dem sie leben.",
+         "correct": null
+        },
+        {
+         "text": "Die Sprache, die das Kind im Fernsehen hört.",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A33",
+       "type": "SINGLE_CHOICE",
+       "text": "Was erfährt man über die Konzentrationsfähigkeit?",
+       "options": [
+        {
+         "text": "Neue Studien haben den Vorteil eindeutig bewiesen.",
+         "correct": null
+        },
+        {
+         "text": "Die Forschung ist sich in diesem Punkt nicht einig.",
+         "correct": null
+        },
+        {
+         "text": "Mehrsprachige konzentrieren sich schlechter als andere.",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A34",
+       "type": "SINGLE_CHOICE",
+       "text": "Was gilt für Erwachsene, die eine neue Sprache beginnen?",
+       "options": [
+        {
+         "text": "Am Anfang kommen sie oft sogar schneller voran als Kinder.",
+         "correct": null
+        },
+        {
+         "text": "Sie erreichen bei der Aussprache leichter ein hohes Niveau als Kinder.",
+         "correct": null
+        },
+        {
+         "text": "Ab einem bestimmten Alter lohnt sich das Lernen nicht mehr.",
+         "correct": null
+        }
+       ]
+      },
+      {
+       "no": "A35",
+       "type": "SINGLE_CHOICE",
+       "text": "Zu welchem Fazit kommt Frau Neumann?",
+       "options": [
+        {
+         "text": "Mehrsprachigkeit ist ein Wundermittel gegen Krankheiten.",
+         "correct": null
+        },
+        {
+         "text": "Mehrsprachigkeit ist mit zu vielen Risiken verbunden.",
+         "correct": null
+        },
+        {
+         "text": "Mehrsprachigkeit ist vor allem eine Chance, mit mehr Menschen zu sprechen.",
+         "correct": null
+        }
+       ]
+      }
+     ],
      "text_words": 0
     }
    ],
    "title": "Hören",
    "duration_minutes": 60,
-   "total_points": 30
+   "total_points": 35
   },
   {
    "type": "SCHREIBEN",
@@ -1706,7 +1916,7 @@
  "review": [
   {
    "where": "allgemein",
-   "note": "Im PDF gibt es keine Lösungen: alle Antwortschlüssel fehlen und müssen im Admin-Panel eingetragen werden."
+   "note": "Im PDF gibt es keine Lösungen: die 35 Hören-Schlüssel im Admin-Panel eintragen und die Hören-Audios hochladen, dann veröffentlichen."
   },
   {
    "where": "allgemein",
