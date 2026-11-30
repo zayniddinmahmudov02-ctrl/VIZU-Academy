@@ -1,0 +1,35 @@
+{
+ "number": 1,
+ "h1": [
+  ["Jörgs Mama ist …", "im Supermarkt.", "zu Hause.", "in der Arbeit."],
+  ["Jörg soll …", "zum Supermarkt gehen.", "das Essen kochen.", "vor der Schule warten."],
+  ["Lea schreibt eine Klassenarbeit in …", "Mathe.", "Physik.", "Deutsch."],
+  ["Sie ruft Marion wieder an …", "am Montag.", "am Wochenende.", "heute Abend."],
+  ["Für die Party brauchen sie noch …", "Getränke.", "einen Kuchen.", "ein Geschenk."],
+  ["Mark soll Leon …", "besuchen.", "eine Nachricht schicken.", "anrufen."]
+ ],
+ "h2": ["Emmas Mutter arbeitet in Berlin.", "Emma bekommt von Frau Rot ein Käsebrot.", "Der Unterricht beginnt wieder um 10:30 Uhr.",
+  "Jonas hat jetzt Klavierunterricht.", "Jonas muss noch 30 Minuten lernen.", "Jonas und Philipp wollen im Garten Fußball spielen."],
+ "a": [
+  "Großer Winterschlussverkauf!\n\nVon Mitte Januar bis Mitte Februar finden Sie in unserem Schuhgeschäft tolle und billige Schuhe. Unglaublich, aber wahr: Modische Herrenschuhe nur 25 Euro, schicke Damenstiefel nur 35 Euro, Sportschuhe (alle Marken) ab nur 40 Euro! Und für unsere Kleinen: Babyschuhe nur 15 Euro!\n\nBesuchen Sie uns bis Mitte Februar und kaufen Sie die Schuhe Ihrer Träume! Alle Schuhe müssen raus!\n\nSchuhgeschäft „Mainhof“, Endgasse 16, 60306 Frankfurt",
+  "Hunde- und Katzensalon Berger\n\nWir lieben Tiere!\nWenn euer Liebling einen neuen Schnitt oder ein Bad braucht, dann seid ihr bei uns genau richtig! Wir kümmern uns um eure lieben Vierbeiner – ob Hunde oder Katzen – wir pflegen alle Kleintiere. Außerdem kann euch unser Team zu Hause besuchen oder das Tier von dort abholen. Und für alle neuen Kunden: Für den ersten Besuch bezahlt ihr bei uns nichts!\n\nRuft einfach mal an!\nKontakt: Hunde und Katzensalon Berger\nWedelstr. 19, 20038 Hamburg, Tel.: 040/ 23194047\nUnser Salon ist mittwochs und an den Wochenenden immer zu."
+ ],
+ "l1": [
+  ["Billige Schuhe kann man … kaufen.", "bis zum 15. Januar", "nach dem 15. Februar", "einen Monat lang", "c"],
+  ["Für wen sind die Schuhe?", "Für jedes Alter.", "Nur für Jugendliche und Babys.", "Nur für Männer und Frauen.", "a"],
+  ["Sportschuhe kosten …", "40 Euro oder mehr.", "weniger als 40 Euro.", "nur 35 Euro.", "a"],
+  ["Die Anzeige ist …", "für Kleintierbesitzer.", "für Sportsfreunde.", "für Zoobesucher.", "a"],
+  ["Im Salon kann man …", "die Tiere besuchen.", "die Tiere baden.", "mit den Tieren spielen.", "b"],
+  ["Am … ist der Salon offen.", "Montag", "Mittwoch", "Samstag", "a"]
+ ],
+ "b": [
+  "Hallo, ich heiße Vanessa Schulze und ich wohne mit meiner Familie in Köln. Ich bin ein Einzelkind. Das ist nicht so schlimm, denn ich habe ein großes Zimmer für mich allein. Dort gibt es einen modernen Kleiderschrank mit ganz vielen Klamotten. Ich finde Mode sehr wichtig und kaufe mir immer die neuesten Sachen zum Anziehen. Die alten Kleider schenke ich dann meiner Freundin Martina. Das findet sie super.",
+  "Mein Name ist Patrick Hirsch und ich wohne mit meinen Eltern und meiner Schwester in Neckarsulm. Ich bin 15. Mein bester Freund heißt Marcel und wir mögen beide Second-Hand-Mode. Deshalb besuchen wir oft an den Wochenenden den Flohmarkt unserer Stadt. Dort finden wir immer modische Mützen oder Jeans-Jacken für nur 5 Euro. Die ziehen wir zum Skateboardfahren an, denn das ist unser Lieblingshobby. Toll, nicht?"
+ ],
+ "l2": [
+  ["Vanessa hat kein großes Zimmer.", "f"], ["Vanessa kauft gern modische Kleider.", "r"], ["Vanessa verkauft alle ihre alten Sachen.", "f"],
+  ["Patrick mag billige Kleidung nicht.", "f"], ["Patrick kauft gern Mützen.", "r"], ["Patrick skatet gern.", "r"]
+ ],
+ "mail": {"from": "Hanna", "text": "Hallo!\n\nMein Name ist Hanna und ich wohne in Amsterdam.\n\nIch bin 14 Jahre alt und suche E-Mail-Freundinnen und -Freunde aus der ganzen Welt! Mein Lieblingshobby ist Shoppen und ich gebe fast mein ganzes Taschengeld für Klamotten aus. Am liebsten trage ich Röcke und Kleider, die stehen mir total! Sportschuhe finde ich auch super. Außerdem höre ich gerne Musik (Rock, Pop und Disko) und habe eine sehr große Musiksammlung.\n\nLiebst du auch Mode oder auch Musik und Tanzen? Dann schreib mir bald!"},
+ "s2": {"theme": "Einkaufen / Mode", "cards": ["einkaufen", "modern", "T-Shirt", "teuer", "tragen", "Modegeschäft", "finden"]}
+}

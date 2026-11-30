@@ -1,0 +1,35 @@
+{
+ "number": 2,
+ "h1": [
+  ["Was tut dem Kind weh?", "Der Bauch.", "Das Bein.", "Der Kopf."],
+  ["Das Kind ist …", "im Krankenhaus.", "in der Schule.", "zu Hause."],
+  ["Anna findet ihre Haare …", "zu kurz.", "richtig cool.", "zu lang."],
+  ["Marion soll bis 19.00 Uhr …", "zu Anna gehen.", "zum Frisör gehen.", "Anna anrufen."],
+  ["Das Kind sucht …", "den Tee.", "die Zitronen.", "die Suppe."],
+  ["Die Mutter soll …", "Orangen kaufen.", "Honig kaufen.", "zur Apotheke gehen."]
+ ],
+ "h2": ["Der Arzt ist heute Vormittag nicht da.", "Simone muss um 16.30 beim Arzt sein.", "Doktor Rötels Praxis ist in der Bachstraße.",
+  "Alexander geht in die 8. Klasse.", "Markus muss jeden Tag zum Arzt gehen.", "Markus darf in 3 Monaten wieder Fußball spielen."],
+ "a": [
+  "Das Schokoladen-Museum\nEin Schlecker-Paradies für Groß und Klein!\n\nWoher kommt die Kakao-Bohne?\nWie macht man aus Kakao Schokolade?\n\nIn unserem Schokoladen-Museum findet ihr bestimmt eine Antwort auf diese Fragen rund um eure Lieblingssüßigkeit! Hier könnt ihr von Montag bis Samstag erleben, wie Kakao zu Schokolade wird. Worauf wartet ihr noch? Besucht mit euren Familien oder der Schulklasse unser Museum und fühlt euch wie im Paradies!\n\nEintrittspreise:\nSchulklassen: 3 € / Schüler(in) – Begleiter frei\nFamilien: Kinder 2 € – Erwachsene 4 €",
+  "Hallo Leute!\n\nSucht ihr immer noch nach den richtigen Klamotten für die nächste Schulparty? Oder findet ihr eure alten Jeans langweilig und abgetragen? In unserem Modegeschäft „Freak“ findet ihr bestimmt die richtige Kleidung, natürlich zu den besten Preisen.\n\nSchaut doch mal vorbei! Wir warten auf euch!\n\nModegeschäft „Freak“\nWaldstr. 12 (hinter dem Rathaus)\n74076 Heilbronn\nMo. – Do. 9:00 – 12:00 und 14:00 – 19:00\nFr. und Sa. bis 20:30 geöffnet!\n\nUnseren Modekatalog gibt es auch im Internet unter:\nwww.freakmode-haben.de"
+ ],
+ "l1": [
+  ["Das Museum ist …", "nur für Familien.", "nur für Schulklassen.", "für alle.", "c"],
+  ["Das Museum ist geschlossen …", "am Sonntag.", "am Samstag.", "am Montag.", "a"],
+  ["Was kostet 3 Euro?", "Der Eintritt für Erwachsene.", "Der Eintritt für Schüler.", "Der Eintritt für Familien und Kinder.", "b"],
+  ["Das ist eine Anzeige für …", "eine Schulparty.", "ein Kleidergeschäft.", "Second-Hand-Kleidung.", "b"],
+  ["Wo?", "Gegenüber vom Rathaus.", "In der Waldstraße.", "Im Stadtpark.", "b"],
+  ["Wann?", "Von Montag bis Samstag.", "Am Montag und Donnerstag.", "Nur Freitag und Samstag.", "a"]
+ ],
+ "b": [
+  "Hallo, ich heiße Ursula, aber meine Freunde nennen mich Uschi. Ich liebe den Winter und besonders den Dezember, denn da feiern wir Weihnachten. Zu Hause schmücke ich mit meinen beiden Geschwistern immer den Weihnachtsbaum und wir singen Weihnachtslieder. Am 24. Dezember besuchen uns Onkel Martin und Tante Susi mit ihren drei Kindern und es gibt ein großes Festessen! Um Mitternacht dürfen wir unsere Geschenke aufmachen, die unter dem Weihnachtsbaum liegen. Das ist unser schönster Moment!",
+  "Ich bin die Marianne und ich wohne in Aachen. Bald haben wir Weihnachtsferien, aber dieses Jahr bleiben wir nicht wie letztes und vorletztes Jahr zu Hause, sondern feiern Weihnachten woanders. Am 20. Dezember fliegen wir zu meiner Tante nach Australien und bleiben 3 Wochen dort! Meine Tante hat ein großes Haus am Meer und wir feiern in Badeanzügen und Bikinis, denn im Winter ist es dort sehr warm! Das wird bestimmt sehr lustig und ich freue mich sehr darauf."
+ ],
+ "l2": [
+  ["Uschi hat noch 2 Geschwister.", "r"], ["Uschi feiert Weihnachten bei Oma und Opa.", "f"], ["Uschi macht nach Mitternacht ihre Geschenke auf.", "f"],
+  ["Marianne fliegt dieses Jahr ins Ausland.", "r"], ["Marianne hat ein Haus am Meer.", "f"], ["Marianne trägt dieses Jahr zu Weihnachten einen Bikini.", "r"]
+ ],
+ "mail": {"from": "Lisa", "text": "Hallo!\n\nIch heiße Lisa, bin 11 Jahre alt und wohne in Österreich.\n\nIch komme aus Italien und lebe seit August hier in Salzburg. In der Schule lerne ich natürlich Deutsch und außerdem Englisch. Italienisch lerne ich zu Hause mit Frau Lucia. Leider habe ich noch nicht so viele Freunde, aber ich fühle mich nie allein, denn ich habe eine Hündin! Sie heißt Tessa. Wir spielen zusammen und gehen jeden Tag spazieren. Hast du vielleicht auch ein Haustier und bist 10 – 12 Jahre alt?\n\nDann schick mir eine Mail!"},
+ "s2": {"theme": "Reisen", "cards": ["Ausland", "fliegen", "Auto", "Gepäck", "Sommer", "Bahnhof", "kosten"]}
+}

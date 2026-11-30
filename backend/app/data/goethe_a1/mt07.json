@@ -1,0 +1,35 @@
+{
+ "number": 7,
+ "h1": [
+  ["Was soll Jonah mitbringen?", "Ein Geschenk.", "Tanzmusik.", "Essen oder Getränke."],
+  ["Die Party ist …", "am 10. Februar.", "am 5. Februar.", "im März."],
+  ["Warum fährt Eva lieber mit dem Auto zum Flughafen?", "Der Flughafen ist zu weit.", "Ihr Gepäck ist zu schwer.", "Die U-Bahn-Fahrt ist zu teuer."],
+  ["Wann muss Finja Eva von zu Hause abholen?", "Um 12.30 Uhr.", "Um 10.30 Uhr.", "Um 10.00 Uhr."],
+  ["Leonies richtige Antwort war …", "Lissabon liegt im Westen.", "Lissabon liegt im Osten.", "Lissabon liegt im Norden."],
+  ["Was haben sie schon?", "Tickets für das Flugzeug und das Schiff.", "Tickets für das Flugzeug und ein Hotelzimmer.", "Tickets für das Flugzeug und das Schiff und ein Hotelzimmer."]
+ ],
+ "h2": ["Vincent kauft die Tickets am Bahnhof.", "Seine Tante und sein Onkel haben kein Auto.", "In Hamburg braucht man ein Fahrrad.",
+  "Mila möchte ein Jahr in den USA zur Schule gehen.", "Gastschüler müssen 16 oder 17 Jahre alt sein.", "Jason fliegt gern in die USA."],
+ "a": [
+  "Ein Poster für ein Brettspiel?\n\nHast du noch alte Walt-Disney-Poster aus den 90er-Jahren, die du nicht mehr brauchst? Bitte nicht wegwerfen! Ich gebe dafür meine alten Brettspiele her, die sind mir zu langweilig! Wer hat also zu Hause „Bambi“, „Cinderella“ oder „Tarzan“? Du bekommst dafür „Monopoly“ oder „Trivial Pursuit“ von mir.\n\nRuf mich an, dann kannst du die Sachen abholen, aber von Montag bis Freitag kann ich leider nicht.\n\nTanja Gänger, Tel. 0624/94572\nParkstr. 91 (hinter dem Marktplatz)",
+  "Aufgepasst!\n\nFür alle Schüler, die sehr wenig Zeit haben, eine Sprachenschule zu besuchen, haben wir die perfekte Lösung: Deutschlernen übers Internet! Wenn du deinen persönlichen Lehrer suchst, der dir Grammatik und Vokabeln erklärt, dir aber auch vom Leben in Deutschland erzählt, dann bist du hier richtig! Das Einzige, was du brauchst, ist ein Computer, und mit einem einfachen Klick kommt der Lehrer zu dir ins Zimmer.\n\nAgentur „Klicken und Lernen“, 30159 Hannover,\nTel. 0511/28164048"
+ ],
+ "l1": [
+  ["Das Mädchen … Spiele.", "verkauft", "sucht", "verschenkt", "c"],
+  ["Wann kann Tanja?", "Von Montag bis Freitag.", "Montags und freitags.", "Nur am Wochenende.", "c"],
+  ["Wo findet man Tanja?", "Im Park.", "Bei ihr zu Hause.", "Im Kino.", "b"],
+  ["Die Anzeige ist für …", "Online-Lernen.", "einen Computerkurs.", "arbeitslose Deutschlehrer.", "a"],
+  ["Du lernst …", "in einem Sprachkurs.", "bei dir zu Hause.", "bei einem Deutschlehrer.", "b"],
+  ["Der Lehrer …", "lernt mit dir Deutsch.", "erklärt dir alle Fächer.", "hilft dir nur bei der Grammatik.", "a"]
+ ],
+ "b": [
+  "Mein Name ist Marianna Sereti und ich bin 12 Jahre alt. Ich komme aus Griechenland, aber ich bin in Deutschland geboren. Ich habe noch einen jüngeren Bruder, er heißt Stefanos. Wir besuchen beide das Gymnasium hier in Dortmund und dreimal in der Woche haben wir auch nachmittags Griechisch-Unterricht. Das ist nicht sehr leicht, denn wir haben nur wenig Freizeit, aber wir sind gute Schüler. Später möchten wir in Griechenland studieren und für immer dort leben.",
+  "Ich heiße Patrizia und bin schon 15. Ich wohne in einem Einfamilienhaus im Stadtzentrum. Das ist praktisch, denn bis zu meiner Schule sind es nur 5 Minuten zu Fuß. Unter uns wohnen auch meine Großeltern. Am Mittag bringt mir meine Oma immer das Mittagessen, denn meine Mutter arbeitet und kommt erst gegen 17.00 Uhr nach Hause. Ich finde schön, dass meine Großmutter Zeit für mich hat, manchmal hilft sie mir sogar bei den Hausaufgaben."
+ ],
+ "l2": [
+  ["Marianna ist älter als ihr Bruder.", "r"], ["Marianna kann kein Deutsch.", "f"], ["Marianna hat nicht so viel Freizeit.", "r"],
+  ["Patrizia muss nicht lange bis zur Schule laufen.", "r"], ["Patrizia isst bei ihren Großeltern zu Mittag.", "f"], ["Patrizia macht die Hausaufgaben immer allein.", "f"]
+ ],
+ "mail": {"from": "Dejan", "text": "Hey!\n\nMein Name ist Dejan und ich bin 15 Jahre alt.\n\nIch komme aus Slowenien und wohne in einem Dorf in der Nähe der Hauptstadt, in Bled.\n\nIch besuche die 9. Klasse und in der Schule lerne ich Deutsch und Englisch. Leider liegt die Schule weit weg und ich muss jeden Tag 30 Minuten mit dem Bus fahren. Mein Hobby ist Schwimmen und ich gehe jedes Wochenende ins Schwimmbad.\n\nWie ist deine Schule und was machst du gern in deiner Freizeit?\n\nSchreib mir bald!"},
+ "s2": {"theme": "Freizeit", "cards": ["machen", "Musik", "Bücher lesen", "Freunde treffen", "basteln", "Kino", "viel / wenig"]}
+}

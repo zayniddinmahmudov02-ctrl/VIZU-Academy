@@ -173,17 +173,17 @@ def _store_sources(test: ModelTest, doc: dict, pdf_dir: Path | None) -> bool:
     return pdf_stored
 
 
-def _copy_image(name: str | None, data_dir: Path) -> str | None:
+def _copy_image(name: str | None, data_dir: Path, image_dir: str = IMAGE_DIR) -> str | None:
     if not name:
         return None
     src = data_dir / "images" / name
     if not src.is_file():
         raise RuntimeError(f"image {name} missing in {data_dir / 'images'} — nothing was changed")
-    target = LocalStorage.ROOT / IMAGE_DIR / name
+    target = LocalStorage.ROOT / image_dir / name
     target.parent.mkdir(parents=True, exist_ok=True)
     if not target.is_file():
         shutil.copyfile(src, target)
-    return f"/uploads/{IMAGE_DIR}/{name}"
+    return f"/uploads/{image_dir}/{name}"
 
 
 def _add_questions(db: Session, teil_doc: dict, *, reading_id=None, listening_id=None) -> None:
@@ -222,20 +222,30 @@ def _add_kompetenz(db: Session, test: ModelTest, ks: int, k: dict, data_dir: Pat
                     points=len(t["questions"]), sort_order=ts)
         db.add(teil)
         db.flush()
-        if k["type"] == "LESEN":
-            rc = ReadingContent(teil_id=teil.id, content_type=CONTENT_TEXT, text=t.get("text") or "")
+        _add_content(db, teil, k["type"], t, data_dir)
+
+
+def _add_content(db: Session, teil: Teil, ktype: str, t: dict, data_dir: Path, image_dir: str = IMAGE_DIR) -> None:
+    """The content of one new Teil, or of an existing EMPTY one (a content row without questions is reused)."""
+    if ktype == "LESEN":
+        rc = teil.reading_content
+        if rc is None:
+            rc = ReadingContent(teil_id=teil.id, content_type=CONTENT_TEXT)
             db.add(rc)
-            db.flush()
-            _add_questions(db, t, reading_id=rc.id)
-        elif k["type"] == "HOEREN":
+        rc.text = t.get("text") or ""
+        db.flush()
+        _add_questions(db, t, reading_id=rc.id)
+    elif ktype == "HOEREN":
+        lc = teil.listening_content
+        if lc is None:
             lc = ListeningContent(teil_id=teil.id, audio_url="", transcript=None)
             db.add(lc)
-            db.flush()
-            _add_questions(db, t, listening_id=lc.id)
-        elif k["type"] == "SCHREIBEN":
-            db.add(WritingTask(teil_id=teil.id, task_text=t.get("text") or "", word_limit=t.get("words"), points=0))
-        elif k["type"] == "SPRECHEN":
-            db.add(SpeakingTask(teil_id=teil.id, task_text=t.get("text") or "", image_url=_copy_image(t.get("image"), data_dir)))
+        db.flush()
+        _add_questions(db, t, listening_id=lc.id)
+    elif ktype == "SCHREIBEN":
+        db.add(WritingTask(teil_id=teil.id, task_text=t.get("text") or "", word_limit=t.get("words"), points=0))
+    elif ktype == "SPRECHEN":
+        db.add(SpeakingTask(teil_id=teil.id, task_text=t.get("text") or "", image_url=_copy_image(t.get("image"), data_dir, image_dir)))
 
 
 def apply(db: Session, confirm: str, pdf_dir: Path | None = None, data_dir: Path = DATA_DIR) -> dict:
@@ -302,7 +312,7 @@ def readiness(db: Session, model_test_id: UUID) -> dict:
         total += 1
         if not any(o.is_correct for o in question.options):
             missing_keys.append(f"{komp.title} {teil.title}: {question.question_text.split('.', 1)[0][:20]}")
-    from app.services.mock_exam.multilevel_exam_service import exam_gaps, is_multilevel_test  # import cycle
+    from app.services.mock_exam.multilevel_exam_service import exam_gaps, is_exam_mode_test, is_multilevel_test  # import cycle
 
     test = db.get(ModelTest, model_test_id)
     if test is not None and shared_audio_test(test) and is_multilevel_test(db, test):
@@ -315,9 +325,9 @@ def readiness(db: Session, model_test_id: UUID) -> dict:
             select(ListeningContent, Teil, Kompetenz).join(Teil, ListeningContent.teil_id == Teil.id)
             .join(Kompetenz, Teil.kompetenz_id == Kompetenz.id).where(Kompetenz.model_test_id == model_test_id)
             .order_by(Kompetenz.sort_order, Teil.sort_order)).all() if not (lc.audio_url or "").strip()]
-    # a Multilevel test is a full exam: all four sections with content
+    # a Multilevel or Goethe A1 test is a full exam: all four sections with content
     multilevel = test is not None and is_multilevel_test(db, test)
-    missing_sections = exam_gaps(db, model_test_id) if multilevel else []
+    missing_sections = exam_gaps(db, model_test_id) if test is not None and is_exam_mode_test(db, test) else []
     ready = not missing_keys and not missing_audio and not missing_sections
     warn_only = multilevel and open_test(test)
     warnings = []

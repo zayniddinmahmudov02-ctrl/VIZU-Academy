@@ -2,6 +2,7 @@
 
 import { Check } from "lucide-react";
 
+import { resolveMediaUrl } from "@/lib/media";
 import { cn } from "@/lib/utils";
 import { useTranslation } from "@/lib/i18n/use-translation";
 
@@ -47,7 +48,9 @@ export default function PaperTeilView({ teil, mode, answers = {}, onAnswer, disa
 
       {teil.image_url && (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={teil.image_url} alt="" className="mt-4 max-h-[460px] w-full rounded-xl object-contain" />
+        <img src={resolveMediaUrl(teil.image_url)!} alt="" data-testid="teil-image"
+          // picture questions of a Hören Teil (Goethe A1) are a tall page: full width, never squeezed into a fixed height
+          className={cn("mt-4 w-full rounded-xl", teil.kind === "listening" ? "mx-auto h-auto max-w-2xl" : "max-h-[460px] object-contain")} />
       )}
       {teil.text && <TaskText value={teil.text} className="mt-4 text-[15px] leading-relaxed" />}
 
@@ -56,7 +59,7 @@ export default function PaperTeilView({ teil, mode, answers = {}, onAnswer, disa
           <TaskText value={teil.writing_task.task_text} />
           {teil.writing_task.image_url && (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={teil.writing_task.image_url} alt="" className="max-h-[420px] w-full rounded-xl object-contain" />
+            <img src={resolveMediaUrl(teil.writing_task.image_url)!} alt="" className="max-h-[420px] w-full rounded-xl object-contain" />
           )}
           {mode === "preview" && teil.writing_task.evaluation_rubric && (
             <p className="whitespace-pre-line rounded-xl bg-surface-hover p-3 text-xs text-text-muted">{teil.writing_task.evaluation_rubric}</p>
@@ -68,7 +71,7 @@ export default function PaperTeilView({ teil, mode, answers = {}, onAnswer, disa
           <TaskText value={teil.speaking_task.task_text} />
           {teil.speaking_task.image_url && (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={teil.speaking_task.image_url} alt="" className="max-h-[460px] w-full rounded-xl object-contain" />
+            <img src={resolveMediaUrl(teil.speaking_task.image_url)!} alt="" className="max-h-[460px] w-full rounded-xl object-contain" />
           )}
         </div>
       )}

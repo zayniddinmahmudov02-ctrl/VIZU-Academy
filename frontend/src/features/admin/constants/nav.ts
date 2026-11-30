@@ -76,6 +76,7 @@ export const ADMIN_NAV_GROUPS: AdminNavGroup[] = [
       { label: "Vorbereitung", href: "/admin/mock-exams", icon: ShieldCheck },
       { label: "Multilevel Modelltest", href: "/admin/mock-exams/multilevel", icon: GraduationCap, child: true },
       { label: "Multilevel Audio", href: "/admin/mock-exams/multilevel-audio", icon: AudioLines, child: true },
+      { label: "Goethe A1 Modelltest", href: "/admin/mock-exams/goethe-a1", icon: GraduationCap, child: true },
       { label: "Stufe Bestimmung", href: "/admin/vizu-multilevel", icon: FlaskConical },
       { label: "Users", href: "/admin/users", icon: Users },
       { label: "Team", href: "/admin/team", icon: Contact },

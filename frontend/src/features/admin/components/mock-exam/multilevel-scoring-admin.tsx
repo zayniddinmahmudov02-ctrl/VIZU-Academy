@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { AlertTriangle, History, RotateCw } from "lucide-react";
 
@@ -9,7 +9,7 @@ import { apiErrorMessage } from "@/features/admin/services/lesson-skills-admin-s
 import {
   formatGaps, formatSchreibenTable, lesenTableProblems, parseSchreibenTable, sprechenRawAt, sprechenTableProblems,
 } from "@/features/vorbereitung/lib/multilevel-scoring";
-import { getScoringSettings, gradeSection, putScoringSettings, reevaluateSection } from "@/features/vorbereitung/services/multilevel-exam-service";
+import { getScoringSettings, getStaffRecording, gradeSection, putScoringSettings, reevaluateSection } from "@/features/vorbereitung/services/multilevel-exam-service";
 import type { AdminResultSection, AiEvaluationView, ExamSection, ScoringBands, ScoringSettings } from "@/features/vorbereitung/types/multilevel-exam.types";
 
 const RULES: Record<string, string> = {
@@ -152,7 +152,7 @@ function ScoreFacts({ s }: { s: AdminResultSection }) {
     ["Rohpunkte", manualRaw ? `${manualRaw.raw} (Super Admin)` : ev ? String(ev.raw) : s.ai_raw != null ? String(s.ai_raw) : "—"],
     ["Max. Rohpunkte", String(manualRaw?.raw_max ?? ev?.raw_max ?? s.ai_raw_max ?? "—")],
     ["Bewertung", s.score != null ? String(s.score) : "—"],
-    ["Max. Bewertung", "75"],
+    ["Max. Bewertung", String(s.max ?? 75)],
     ["Quelle", s.score_source ? SOURCE_DE[s.score_source] ?? s.score_source : "—"],
     ["Status", s.ai_status ? STATUS_DE[s.ai_status] ?? s.ai_status : s.score != null ? "Abgeschlossen" : "—"],
     ["Skalenversion", manualRaw?.scale_version ?? ev?.scale_version ?? "— (vor der offiziellen Skala)"],
@@ -177,7 +177,7 @@ function EvaluationView({ ev }: { ev: AiEvaluationView }) {
   return (
     <div className="mt-2 space-y-2 rounded-md bg-white/[0.02] p-2 text-xs" data-testid="ml-ai-evaluation">
       <p className="font-semibold text-[var(--admin-text-primary)]">
-        KI: {ev.raw} / {ev.raw_max} Rohpunkte → {ev.converted ?? (ev.needs_admin ? "Super Admin entscheidet" : "keine Umrechnung")}{ev.converted != null ? " / 75" : ""}
+        KI: {ev.raw} / {ev.raw_max} Rohpunkte → {ev.converted ?? (ev.needs_admin ? "Super Admin entscheidet" : "keine Umrechnung")}{ev.converted != null ? ` / ${ev.max_converted_score ?? ev.max_converted ?? 75}` : ""}
       </p>
       {notes.length > 0 && <p className="text-amber-500">Normalisiert: {notes.join("; ")}</p>}
       {ev.summary && <p className="text-[var(--admin-text-primary)]">{ev.summary}</p>}
@@ -211,6 +211,8 @@ export function SectionScoring({ attemptId, s, onChanged }: { attemptId: string;
   const [showHistory, setShowHistory] = useState(false);
   const closed = s.status !== "OPEN" && s.status !== "NOT_STARTED";
   const ai = s.type === "SCHREIBEN" || s.type === "SPRECHEN";
+  const max = s.max ?? 75;
+  const converted = max === 75; // Multilevel: raw score → official table; Goethe A1: the section score is the raw score (0–12)
 
   async function run(fn: () => Promise<unknown>, ok: string) {
     setMsg(null);
@@ -226,7 +228,7 @@ export function SectionScoring({ attemptId, s, onChanged }: { attemptId: string;
 
   function save() {
     if (reason.trim().length < 3) return setMsg("Bitte einen Grund angeben.");
-    if (ai && raw.trim() !== "") {
+    if (ai && converted && raw.trim() !== "") {
       // raw score: the SERVER converts it with the official table (a Schreiben raw score outside the table needs the final score too)
       const rawValue = Number(raw.replace(",", "."));
       if (!Number.isFinite(rawValue) || rawValue < 0) return setMsg("Rohpunkte: Zahl ≥ 0.");
@@ -235,7 +237,7 @@ export function SectionScoring({ attemptId, s, onChanged }: { attemptId: string;
       return;
     }
     const value = Number(score);
-    if (!Number.isInteger(value) || value < 0 || value > 75) return setMsg("Punkte: ganze Zahl 0–75.");
+    if (!Number.isInteger(value) || value < 0 || value > max) return setMsg(`Punkte: ganze Zahl 0–${max}.`);
     void run(() => gradeSection(attemptId, s.type as ExamSection, value, reason.trim()), "Gespeichert — die Änderung steht im Verlauf.");
   }
 
@@ -257,15 +259,15 @@ export function SectionScoring({ attemptId, s, onChanged }: { attemptId: string;
       {closed && (
         <>
           <div className="flex flex-wrap items-end gap-2">
-            {ai && (
+            {ai && converted && (
               <div className="w-32">
                 <AdminLabel>Rohpunkte (0–{s.type === "SPRECHEN" ? 21 : 36})</AdminLabel>
                 <AdminInput inputMode="decimal" value={raw} onChange={(e) => setRaw(e.target.value)} placeholder="z. B. 18,5" data-testid={`override-raw-${s.type}`} />
               </div>
             )}
             <div className="w-28">
-              <AdminLabel>{ai ? "oder Punkte (0–75)" : "Punkte (0–75)"}</AdminLabel>
-              <AdminInput type="number" min={0} max={75} value={score} onChange={(e) => setScore(e.target.value)} data-testid={`override-score-${s.type}`} />
+              <AdminLabel>{ai && converted ? `oder Punkte (0–${max})` : `Punkte (0–${max})`}</AdminLabel>
+              <AdminInput type="number" min={0} max={max} value={score} onChange={(e) => setScore(e.target.value)} data-testid={`override-score-${s.type}`} />
             </div>
             <div className="min-w-[12rem] flex-1">
               <AdminLabel>Grund (Pflicht)</AdminLabel>
@@ -308,6 +310,23 @@ export function SectionScoring({ attemptId, s, onChanged }: { attemptId: string;
             </ul>
           )}
         </div>
+      )}
+    </div>
+  );
+}
+
+/** A student's Sprechen recording, loaded on demand (staff only, private stream). */
+export function RecordingRow({ id, label }: { id: string; label: string }) {
+  const [url, setUrl] = useState<string | null>(null);
+  useEffect(() => () => {
+    if (url) URL.revokeObjectURL(url);
+  }, [url]);
+  return (
+    <div className="mt-2 text-xs">
+      <p className="font-semibold text-[var(--admin-text-primary)]">{label}</p>
+      {url ? <audio controls src={url} className="mt-1 w-full" /> : (
+        <AdminButton size="sm" variant="secondary" className="mt-1"
+          onClick={async () => setUrl(URL.createObjectURL(await getStaffRecording(id)))}>Aufnahme laden</AdminButton>
       )}
     </div>
   );

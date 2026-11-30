@@ -568,6 +568,24 @@ different letters, conflicts refused). The key tool now also takes ORDERING (Tei
 (`/certificates`, `/my-certificates`), books (`/books`), homework (`/homeworks`), quizzes, exams, calendar,
 notifications, support, advertisements ("Werbung-Banner"), achievements.
 
+## 23. Vorbereitung Goethe A1 Modelltests (2026-11-30)
+
+- **What:** Modelltest 1–10 of provider `GOETHE`, level `A1` = the youth exam "Goethe-Zertifikat A1: Fit in Deutsch 1" (owner's book "Arena
+  A1"). Runs on the Multilevel exam engine (`multilevel_exam_service` dispatches by level): same attempts, timers (Hören / Lesen / Schreiben
+  20, Sprechen 15 min), saving, AI worker, override, untimed endpoints blocked. No migration.
+- **Scoring** (`services/mock_exam/goethe_a1.py`, official Durchführungsbestimmungen): section score = raw 0–12; result points Hören / Sprechen
+  × 1.5 → total 0–60 (half up), passed ≥ 30 **and** all four parts opened; sehr gut 50, gut 40, befriedigend 30. `result_rule` `FIT1`.
+  AI: Schreiben Inhalt + Form (0–3 each, word caps, a 0 zeroes the part, ×2), Sprechen 2 + 4 + 4 + Aussprache 2 (unheard → Super Admin).
+- **Certificate** (`goethe_a1_certificate.py`): passed attempts only, "VIZU-Academy Vorbereitung zum Goethe" with a "no official Goethe
+  certificate" line, number `VIZU-GA1-…`, registry id `ga1:<attempt>`.
+- **Content:** `app/data/goethe_a1/mt01–10.json` + `images/` (Hören Teil 1 and Sprechen Teil 3 are pictures); scripts, each plan / apply
+  --confirm: `goethe_a1_import` (fills only empty DRAFT tests), `goethe_a1_keys` (publisher's Lösungsschlüssel `loesungen.json`, Hören + Lesen),
+  `goethe_a1_audio --dir <folder> [--publish]` (files "…Test<n>, Teil<1|2>.mp3", fills only empty Teile). All 10 published 2026-11-30.
+  Access: Modelltest 1 free, 2–10 legacy Premium (`vizu_pay/access.py`; not sold any more — owner decision open).
+- **UI:** student `fe/app/(dashboard)/vorbereitung/goethe-a1/` (the exam overview is the shared `exam-overview.tsx`), admin
+  `/admin/mock-exams/goethe-a1` (publish, answer keys, audio `?exam=goethe-a1`, attempts + override 0–12).
+- **Tests:** `tests/test_goethe_a1.py`; E2E `goethe-a1.spec.ts` (local seed `D:\vz_tmp\work\ga_e2e_seed.py`).
+
 ## 22. VIZU Medienwelt (Bibliothek · Musik · Filme)
 
 - **Purpose:** student media centre (`/medien`) + admin management (`/admin/medien`). Content: books (PDF), songs, films

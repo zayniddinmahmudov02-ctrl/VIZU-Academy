@@ -1,0 +1,35 @@
+{
+ "number": 8,
+ "h1": [
+  ["Julian schreibt eine Klassenarbeit …", "in Englisch.", "in Deutsch.", "in Französisch."],
+  ["Julian …", "hat ein englisches, aber kein deutsches Wörterbuch.", "hat ein deutsches und ein englisches Wörterbuch.", "hat ein deutsches, aber kein englisches Wörterbuch."],
+  ["Lotta …", "ist heute krank und geht nicht zum Kurs.", "kommt heute später zum Kurs.", "hat ein bisschen Fieber, aber sie geht zum Kurs."],
+  ["Wann kann Lotta den Test nachschreiben?", "Jeden Tag, von Montag bis Donnerstag.", "Am Dienstag oder am Donnerstag.", "Montags, dienstags oder donnerstags."],
+  ["Der Spanisch-Kurs ist …", "am Dienstag und am Freitag, 15.30 – 17.00 Uhr.", "am Montag und am Mittwoch, 16.00 – 17.30 Uhr.", "am Montag und am Mittwoch, 15.30 – 17.00 Uhr."],
+  ["Der Kurs beginnt …", "am Freitag.", "nächste Woche.", "heute um 19.00 Uhr."]
+ ],
+ "h2": ["Lara war letzte Woche krank.", "Henri ist in Physik, Mathe und Geografie sehr gut.", "Lara soll nur einen Kugelschreiber mitnehmen.",
+  "Mohammed kann nicht so gut Rad fahren.", "Er fährt zu Tobias mit dem Bus.", "Das Wetter ist schlecht."],
+ "a": [
+  "Jugendclub „Coole Ecke“\n\nDer coolste Treffpunkt für alle über 12 Jahren!\nHier könnt ihr eure Freizeit kreativ verbringen, Freunde treffen und natürlich sehr viel Spaß haben!\n\nUnser Wochenprogramm:\nMo.: ab 15 Uhr Hausaufgabenhilfe\nDi.: Kochgruppe (bis max. 5 Personen)\nMi.: Kinoabend\nDo.: 20 Uhr Mädchentreff\nFr.: 19–21 Uhr Jungenrunde\n\nWeitere Aktionen:\n• Sommercamp (für alle ab 13)\n• Nacht-Wanderungen\n• Projekt „Sauberer Wald“",
+  "Der beliebteste Kinderzahnarzt\n\nKann ein Besuch beim Zahnarzt Spaß machen? Beim Kinder-Zahnarzt Dr. Kümmerling bestimmt! Der Lieblings-Zahnarzt aller Kinder zeigt euch, wie man die Zähne richtig putzt und gibt auch die besten Tipps für eine gesunde Ernährung. Wenn also euer Zahn wehtut, dann habt keine Angst! Dr. Kümmerling lässt alle Schmerzen verschwinden und sorgt für strahlend weiße Kinderzähne!\n\nKinder-Zahnarztpraxis Dr. Kümmerling\nMerkurstr. 4, dritter Stock\nTermine: täglich Mo.–Fr. von 9–12 und 17–20 Uhr\nAn Sonn- und Feiertagen geschlossen."
+ ],
+ "l1": [
+  ["Nachmittags …", "kann man einen Film sehen.", "bekommt man Hilfe bei den Hausaufgaben.", "treffen sich alle Mädchen.", "b"],
+  ["Kochen können …", "Gruppen mit über fünf Personen.", "fünf Jungen und fünf Mädchen.", "nicht mehr als fünf Personen.", "c"],
+  ["Im Sommercamp können … mitmachen.", "Kinder und Jugendliche älter als 13", "Kinder bis 13", "bis 13 Teilnehmer", "a"],
+  ["Die Anzeige ist für …", "Kinderärzte.", "Psychologen.", "Kinder mit Zahnschmerzen.", "c"],
+  ["Bei Dr. Kümmerling …", "bekommt man gute Tipps.", "haben nur wenige Angst.", "isst man gesund.", "a"],
+  ["Wann ist die Praxis offen?", "An fünf Tagen in der Woche.", "Nur Montag und Freitag.", "Auch an Sonn- und Feiertagen.", "a"]
+ ],
+ "b": [
+  "Hi! Ich bin die Johanna und wohne mit meinen Eltern und meinen zwei Geschwistern, Lukas und Susanne, in einem großen Haus in Augsburg. Zum Glück habe ich ein eigenes Zimmer. Meine Geschwister müssen sich ein Zimmer teilen, aber das stört sie nicht, da sie viel jünger sind als ich und gerne miteinander spielen. Außerdem haben wir im Keller einen riesigen Spielraum mit Schaukel und Kletterwand, wo wir mit unseren Freunden spielen, klettern und schaukeln können. Das finde ich toll!",
+  "Hallo! Mein Name ist Sebastian und ich gehe in die 5. Klasse. Ich habe keine Geschwister, aber ich habe viele Freunde. Nikolas und Tobi sind Mitschüler und meine besten Freunde. Wir treffen uns jeden Morgen und fahren mit unseren Fahrrädern zusammen zur Schule. Auch mittags fahren wir wieder zu dritt zurück nach Hause. Wir wohnen nämlich ganz nah beieinander. Nach der Schule treffen wir uns auch oft bei mir zu Hause und spielen Tischtennis. Am liebsten spielen wir aber bei Tobi Fußball. Sein Papa ist Fußballtrainer und er zeigt uns immer coole Tricks. Das macht Spaß!"
+ ],
+ "l2": [
+  ["Johanna hat zwei jüngere Schwestern.", "f"], ["Johanna hat ein großes Haus.", "r"], ["Johanna spielt nicht gern im Keller.", "f"],
+  ["Sebastian hat ein Fahrrad.", "r"], ["Sebastian fährt nach der Schule mit dem Bus nach Hause.", "f"], ["Sebastian spielt gern mit seinem Vater Fußball.", "f"]
+ ],
+ "mail": {"from": "Felix", "text": "Hallo!\n\nMein Name ist Felix und ich bin 14 Jahre alt.\n\nMit meiner Familie wohne ich in einem großen Einfamilienhaus mit Garten in einem Vorort von Stuttgart. Mein Geburtstag ist im Sommer, deshalb feiere ich immer draußen. Ich lade alle meine Mitschüler ein und ich bekomme viele Geschenke. Wir tanzen auch zu toller Musik und es wird eine super Party.\n\nWer feiert auch gern seinen Geburtstag und möchte mir schreiben?\n\nIch warte auf deine E-Mail!"},
+ "s2": {"theme": "Computer – Internet", "cards": ["neu", "suchen", "Spaß", "Stunden", "spielen", "chatten", "Videos"]}
+}

@@ -23,7 +23,11 @@ Scoring (owner, 2026-11-28 — tables in multilevel_scoring.py): every section 0
   (multilevel_scoring.final_score), CEFR level C1 65–75 / B2 51–64 / B1 38–50 / below B1 0–37, only when all four skills have a score (never
   0 for a missing one); B1 / B2 / C1 → an automatic certificate (multilevel_certificate, derived from the attempt), below B1 → none.
 Settings live in app_settings["multilevel_scoring"]; changing them recomputes the stored results (audit log). `score_50` is no longer used
-(the bands decide 50)."""
+(the bands decide 50).
+
+Goethe A1 Modelltests (goethe_a1, 2026-11-30) run on the same engine (same attempts, sections, timers, saving, AI worker, overrides). Only the
+scoring differs there: a section score is the raw 0–12, the total 0–60 with Hören / Sprechen × 1.5, passed from 30 → certificate
+(goethe_a1_certificate). The Multilevel settings never apply to them."""
 
 import json
 import re
@@ -64,6 +68,8 @@ from app.models.speaking_task import SpeakingTask
 from app.models.teil import Teil
 from app.models.user import User
 from app.models.writing_task import WritingTask
+from app.services.mock_exam import goethe_a1 as goethe
+from app.services.mock_exam import goethe_a1_certificate
 from app.services.mock_exam import multilevel_certificate
 from app.services.mock_exam import multilevel_scoring as scoring
 from app.services.mock_exam.multilevel_service import LEVEL_TITLE
@@ -181,6 +187,23 @@ def is_multilevel_test(db: Session, model_test: ModelTest) -> bool:
     return model_test.level_id in _multilevel_level_ids(db)
 
 
+def _exam_level_ids(db: Session) -> list[UUID]:
+    """Every level whose Modelltests run in exam mode: Multilevel and Goethe A1."""
+    return _multilevel_level_ids(db) + goethe.level_ids(db)
+
+
+def is_exam_mode_test(db: Session, model_test: ModelTest) -> bool:
+    return model_test.level_id in _exam_level_ids(db)
+
+
+def _is_goethe(db: Session, model_test_id: UUID) -> bool:
+    return goethe.is_goethe_test(db, db.get(ModelTest, model_test_id))
+
+
+def _goethe_section(db: Session, s: MockAttemptSection) -> bool:
+    return _is_goethe(db, db.get(Kompetenz, s.kompetenz_id).model_test_id)
+
+
 def _kompetenzen(db: Session, model_test_id: UUID) -> dict[str, Kompetenz]:
     rows = db.scalars(select(Kompetenz).where(Kompetenz.model_test_id == model_test_id).order_by(Kompetenz.sort_order))
     out: dict[str, Kompetenz] = {}
@@ -243,18 +266,18 @@ def _own_attempt(db: Session, user: User, attempt_id: UUID, lock: bool = False) 
     return attempt
 
 
-def _all_tests(db: Session) -> list[ModelTest]:
-    ids = _multilevel_level_ids(db)
+def _all_tests(db: Session, level_ids: list[UUID] | None = None) -> list[ModelTest]:
+    ids = _multilevel_level_ids(db) if level_ids is None else level_ids
     if not ids:
         return []
     return list(db.scalars(select(ModelTest).where(ModelTest.level_id.in_(ids), ModelTest.status != "ARCHIVED").order_by(ModelTest.sort_order)))
 
 
-def list_exams(db: Session, user: User) -> list[dict]:
-    """Every Multilevel Modelltest (1–10) as a card. `is_locked` = no Multilevel Premium (all 10 are locked until the purchase / promo is
+def list_exams(db: Session, user: User, level_ids: list[UUID] | None = None) -> list[dict]:
+    """Every Modelltest of one exam (default Multilevel; Goethe A1 passes its level) as a card. Multilevel Modelltest (1–10): `is_locked` = no Multilevel Premium (all 10 are locked until the purchase / promo is
     approved); `available` = PUBLISHED (a DRAFT test is "Tayyorlanmoqda": shown, never startable, none of its content is sent)."""
     out = []
-    for t in _all_tests(db):
+    for t in _all_tests(db, level_ids):
         if t.status != STATUS_PUBLISHED:
             komps = _kompetenzen(db, t.id)
             sections = [{"type": s, "title": komps[s].title, "duration_minutes": _duration(komps[s])} for s in SECTIONS if s in komps]
@@ -281,7 +304,7 @@ def list_exams(db: Session, user: User) -> list[dict]:
 
 def start_attempt(db: Session, user: User, model_test_id: UUID) -> MockTestAttempt:
     test = db.get(ModelTest, model_test_id)
-    if test is None or test.status != STATUS_PUBLISHED or not is_multilevel_test(db, test):
+    if test is None or test.status != STATUS_PUBLISHED or not is_exam_mode_test(db, test):
         raise _err(404, "EXAM_NOT_FOUND")
     if not can_access_model_test(test, user):
         raise _err(403, "PREMIUM_REQUIRED")
@@ -294,7 +317,8 @@ def start_attempt(db: Session, user: User, model_test_id: UUID) -> MockTestAttem
     if existing is not None:
         db.commit()
         return existing
-    attempt = MockTestAttempt(model_test_id=test.id, user_id=user.id, status=STATUS_IN_PROGRESS, max_score=TOTAL_MAX)
+    attempt = MockTestAttempt(model_test_id=test.id, user_id=user.id, status=STATUS_IN_PROGRESS,
+                              max_score=goethe.TOTAL_MAX if goethe.is_goethe_test(db, test) else TOTAL_MAX)
     db.add(attempt)
     db.commit()
     db.refresh(attempt)
@@ -615,7 +639,12 @@ def _grade_auto(db: Session, attempt: MockTestAttempt, s: MockAttemptSection, se
         a.points_earned = q.points if a.is_correct else 0
         raw += a.points_earned
     s.raw_points, s.raw_max = raw, raw_max
-    _apply_auto(s, settings)
+    if _is_goethe(db, attempt.model_test_id):  # Goethe: the section score is the raw count itself (0–12)
+        s.auto_score = min(raw, goethe.RAW_MAX) if raw_max else None
+        _settle(s, SOURCE_AUTO)
+        s.level = None
+    else:
+        _apply_auto(s, settings)
 
 
 def _apply_auto(s: MockAttemptSection, settings: dict) -> None:
@@ -704,7 +733,7 @@ def _close_section(db: Session, attempt: MockTestAttempt, s: MockAttemptSection,
         # nothing written / recorded: there is nothing to grade — 0 points, no AI, no teacher needed
         s.raw_points, s.raw_max, s.auto_score = 0, None, 0
         _settle(s, SOURCE_AUTO)
-        s.level = section_level(s.score, settings)
+        s.level = None if _is_goethe(db, attempt.model_test_id) else section_level(s.score, settings)
     else:
         # Schreiben / Sprechen: the AI grades it in the background (multilevel_ai); until then "baholanmoqda"
         s.ai_status, s.ai_claimed_at = AI_PENDING, None
@@ -721,6 +750,9 @@ def _recompute(db: Session, attempt: MockTestAttempt, settings: dict, secs: dict
     secs = secs if secs is not None else _sections(db, attempt)
     if attempt.status in (STATUS_IN_PROGRESS, STATUS_CANCELLED):
         return
+    if _is_goethe(db, attempt.model_test_id):
+        _recompute_goethe(attempt, secs)
+        return
     for s in secs.values():
         s.level = section_level(s.score, settings) if s.score is not None else None
     # a section that cannot be scored (no answer key at all) is left out: the total and the overall level use the others
@@ -735,6 +767,35 @@ def _recompute(db: Session, attempt: MockTestAttempt, settings: dict, secs: dict
     else:
         attempt.total_score = sum(scores)
         attempt.status = STATUS_GRADED
+
+
+def _taken(s: MockAttemptSection) -> bool:
+    return s.duration_seconds != 0  # 0: never opened, closed by "Prüfung beenden"
+
+
+def _recompute_goethe(attempt: MockTestAttempt, secs: dict[str, MockAttemptSection]) -> None:
+    for s in secs.values():
+        s.level = None
+    attempt.result_rule, attempt.max_score = goethe.RULE, goethe.TOTAL_MAX
+    scores = {t: secs[t].score if t in secs else None for t in SECTIONS}
+    if any(v is None for v in scores.values()):
+        attempt.total_score, attempt.result_level, attempt.status = None, PENDING, STATUS_SUBMITTED
+        return
+    attempt.total_score = goethe.total(scores)
+    attempt.result_level = goethe.grade(attempt.total_score, all(_taken(secs[t]) for t in SECTIONS))
+    attempt.status = STATUS_GRADED
+
+
+def _goethe_summary(attempt: MockTestAttempt, secs: dict[str, MockAttemptSection]) -> dict:
+    graded = attempt.status == STATUS_GRADED
+    return {"attempt_id": attempt.id, "status": attempt.status, "started_at": attempt.started_at, "submitted_at": attempt.submitted_at,
+            "total_score": attempt.total_score, "max_score": goethe.TOTAL_MAX, "result_level": attempt.result_level, "exam": "GOETHE_A1",
+            "pass_points": goethe.PASS_POINTS, "passed": graded and attempt.result_level not in (goethe.NICHT_BESTANDEN, PENDING, None),
+            "sections": {t: ({"score": secs[t].score, "level": None, "status": secs[t].status, "no_key": _unscorable(secs[t]),
+                              "points": goethe.points(t, secs[t].score), "points_max": goethe.POINTS_MAX[t], "taken": _taken(secs[t])}
+                             if t in secs else None) for t in SECTIONS},
+            "final_score": attempt.total_score if graded else None, "final_max": goethe.TOTAL_MAX, "cefr_level": None,
+            "certificate": goethe_a1_certificate.view(attempt)}
 
 
 def submit_section(db: Session, user: User, attempt_id: UUID, section_type: str) -> dict:
@@ -764,6 +825,8 @@ def final_result(attempt: MockTestAttempt, secs: dict[str, MockAttemptSection]) 
 
 def _summary(db: Session, attempt: MockTestAttempt) -> dict:
     secs = _sections(db, attempt)
+    if _is_goethe(db, attempt.model_test_id):
+        return _goethe_summary(attempt, secs)
     return {"attempt_id": attempt.id, "status": attempt.status, "started_at": attempt.started_at, "submitted_at": attempt.submitted_at,
             # 300, or less when a section could not be scored (no answer key)
             "total_score": attempt.total_score, "max_score": attempt.max_score or TOTAL_MAX, "result_level": attempt.result_level,
@@ -788,11 +851,13 @@ def _result_detail(db: Session, attempt: MockTestAttempt, include_review: bool) 
     komps = _kompetenzen(db, attempt.model_test_id)
     out = _summary(db, attempt) | {"title": test.title if test else "", "duration_seconds": attempt.time_spent_seconds,
                                    "result_rule": attempt.result_rule}
+    is_goethe = _is_goethe(db, attempt.model_test_id)
     sections = []
     for t in SECTIONS:
         s = secs.get(t)
         item = {"type": t, "section_id": s.id if s else None, "title": komps[t].title if t in komps else t, "score": s.score if s else None,
-                "max": SECTION_MAX,
+                "max": goethe.RAW_MAX if is_goethe else SECTION_MAX,
+                "points": goethe.points(t, s.score) if is_goethe and s else None, "points_max": goethe.POINTS_MAX[t] if is_goethe else None,
                 "level": s.level if s else None, "status": s.status if s else "NOT_STARTED",
                 "raw_points": s.raw_points if s else None, "raw_max": s.raw_max if s else None,
                 "no_key": _unscorable(s),  # Lesen / Hören without any answer key: not scored, not in the total
@@ -815,8 +880,8 @@ def _result_detail(db: Session, attempt: MockTestAttempt, include_review: bool) 
     return out
 
 
-def history(db: Session, user: User) -> list[dict]:
-    ids = _multilevel_level_ids(db)
+def history(db: Session, user: User, level_ids: list[UUID] | None = None) -> list[dict]:
+    ids = _multilevel_level_ids(db) if level_ids is None else level_ids
     if not ids:
         return []
     rows = db.execute(select(MockTestAttempt, ModelTest.title).join(ModelTest, MockTestAttempt.model_test_id == ModelTest.id)
@@ -830,8 +895,9 @@ def history(db: Session, user: User) -> list[dict]:
 # ============================================================
 
 
-def admin_attempts(db: Session, model_test_id: UUID | None = None, status: str | None = None, limit: int = 200) -> list[dict]:
-    ids = _multilevel_level_ids(db)
+def admin_attempts(db: Session, model_test_id: UUID | None = None, status: str | None = None, limit: int = 200,
+                   level_ids: list[UUID] | None = None) -> list[dict]:
+    ids = _multilevel_level_ids(db) if level_ids is None else level_ids
     if not ids:
         return []
     query = (select(MockTestAttempt, ModelTest.title, User.username, User.email).join(ModelTest, MockTestAttempt.model_test_id == ModelTest.id)
@@ -845,9 +911,21 @@ def admin_attempts(db: Session, model_test_id: UUID | None = None, status: str |
             for a, title, username, email in rows]
 
 
+def admin_tests(db: Session, level_ids: list[UUID]) -> list[dict]:
+    """Every Modelltest of the levels with what still blocks publishing (admin overview)."""
+    from app.services.mock_exam.multilevel_service import readiness
+
+    out = []
+    for t in _all_tests(db, level_ids):
+        attempts = db.scalar(select(func.count()).select_from(MockTestAttempt).where(MockTestAttempt.model_test_id == t.id)) or 0
+        out.append({"model_test_id": t.id, "title": t.title, "number": t.sort_order, "status": t.status, "level_id": t.level_id,
+                    "provider_id": t.level.provider_id, "attempts": attempts, "readiness": readiness(db, t.id)})
+    return out
+
+
 def admin_attempt_detail(db: Session, attempt_id: UUID) -> dict:
     attempt = db.get(MockTestAttempt, attempt_id)
-    if attempt is None or db.get(ModelTest, attempt.model_test_id).level_id not in _multilevel_level_ids(db):
+    if attempt is None or db.get(ModelTest, attempt.model_test_id).level_id not in _exam_level_ids(db):
         raise _err(404, "ATTEMPT_NOT_FOUND")
     _expire_overdue(db, attempt)
     db.commit()
@@ -882,7 +960,7 @@ def admin_attempt_detail(db: Session, attempt_id: UUID) -> dict:
         item["ai_runs"] = s.ai_runs if s else 0
         item["history"] = _history(db, s.id) if s else []
         item["evaluation_full"] = (_latest_ai(db, s.id) or {}).get("result") if s and item["type"] in GRADED_SECTIONS else None
-        item["conversion_missing"] = bool(s and item["type"] == "SCHREIBEN" and s.ai_raw is not None
+        item["conversion_missing"] = bool(s and item["type"] == "SCHREIBEN" and s.ai_raw is not None and detail.get("exam") != "GOETHE_A1"
                                           and scoring.schreiben_score(s.ai_raw, settings["schreiben_table"]) is None)
     return detail
 
@@ -934,7 +1012,7 @@ def _history(db: Session, section_id: UUID) -> list[dict]:
 def _locked_section(db: Session, attempt_id: UUID, section_type: str) -> tuple[MockTestAttempt, MockAttemptSection]:
     attempt = db.scalar(select(MockTestAttempt).where(MockTestAttempt.id == attempt_id).with_for_update())
     test = db.get(ModelTest, attempt.model_test_id) if attempt else None
-    if attempt is None or test is None or test.level_id not in _multilevel_level_ids(db):
+    if attempt is None or test is None or test.level_id not in _exam_level_ids(db):
         raise _err(404, "ATTEMPT_NOT_FOUND")
     if attempt.status == STATUS_CANCELLED:
         raise _err(409, "ATTEMPT_CANCELLED")  # never graded, also not by hand
@@ -956,8 +1034,13 @@ def override_section(db: Session, admin: User, attempt_id: UUID, section_type: s
 
     if section_type not in SECTIONS:
         raise _err(422, "UNKNOWN_SECTION")
-    if score is not None and not 0 <= score <= SECTION_MAX:
+    target = db.get(MockTestAttempt, attempt_id)
+    is_goethe = target is not None and _is_goethe(db, target.model_test_id)
+    maximum = goethe.RAW_MAX if is_goethe else SECTION_MAX
+    if score is not None and not 0 <= score <= maximum:
         raise _err(422, "SCORE_OUT_OF_RANGE")
+    if is_goethe and raw is not None:
+        raise _err(422, "RAW_NOT_USED: a Goethe A1 section score is the raw score (0–12)")
     reason = (reason or "").strip()
     if len(reason) < 3:
         raise _err(422, "REASON_REQUIRED")
@@ -984,12 +1067,12 @@ def override_section(db: Session, admin: User, attempt_id: UUID, section_type: s
     _settle(s, scoring_source(s))
     if feedback is not None:
         s.feedback = feedback.strip() or None
-    s.level = section_level(s.score, settings) if s.score is not None else None
+    s.level = section_level(s.score, settings) if s.score is not None and not is_goethe else None
     db.add(AiEvaluation(kind=ML_SECTION_KIND, submission_id=s.id, user_id=attempt.user_id, source=EVAL_SOURCE_OVERRIDE, status=EVAL_SUCCEEDED,
                         score=score, actor_id=admin.id,
                         result={"old_score": old, "new_score": s.score, "reason": reason[:1000], "auto_score": s.auto_score, "cleared": score is None,
                                 "section_type": section_type, "attempt_id": str(attempt.id), "raw": raw,
-                                "raw_max": scoring.RAW_MAX.get(section_type) if raw is not None else None, "max_converted": SECTION_MAX,
+                                "raw_max": scoring.RAW_MAX.get(section_type) if raw is not None else None, "max_converted": maximum,
                                 "scale_version": scoring.get_scoring_scale_version(settings) if raw is not None else None,
                                 "normalization": note, "score_source": "MANUAL"}))
     _recompute(db, attempt, settings)
@@ -1031,10 +1114,14 @@ def apply_ai_result(db: Session, s: MockAttemptSection, raw: float, raw_max: flo
     """Store the AI's raw score on the section and settle the score (the caller holds the attempt lock and commits). `needs_admin`: the AI
     could not judge everything (e.g. a recording nobody could hear) — the raw score is kept, the section waits for the Super Admin."""
     s.ai_raw, s.ai_raw_max = raw, raw_max
-    s.auto_score = None if needs_admin else convert_raw(s.section_type, raw, settings)
+    is_goethe = _goethe_section(db, s)
+    if needs_admin:
+        s.auto_score = None
+    else:
+        s.auto_score = int(raw) if is_goethe else convert_raw(s.section_type, raw, settings)
     s.ai_status = AI_DONE if s.auto_score is not None else AI_NEEDS_ADMIN
     _settle(s, SOURCE_AI)
-    s.level = section_level(s.score, settings) if s.score is not None else None
+    s.level = section_level(s.score, settings) if s.score is not None and not is_goethe else None
 
 
 def rescore_attempt(db: Session, attempt: MockTestAttempt, settings: dict) -> bool:

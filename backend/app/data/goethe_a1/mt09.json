@@ -1,0 +1,35 @@
+{
+ "number": 9,
+ "h1": [
+  ["Karl spielt …", "Fußball.", "Tennis.", "Basketball."],
+  ["Wann holt Karls Bruder die Sporttasche?", "Heute Vormittag.", "Morgen Nachmittag.", "Heute Abend."],
+  ["Tante Jana …", "heiratet.", "tanzt gern.", "hat Geburtstag."],
+  ["Wann?", "Am 10.06.", "Am 16.10.", "Am 16.06."],
+  ["Jasmin möchte heute …", "zum Supermarkt gehen.", "einen Artikel lesen.", "reiten."],
+  ["Papa soll …", "am Kiosk eine Zeitung kaufen.", "in 5 Minuten am Marktplatz sein.", "mit Jasmin einkaufen gehen."]
+ ],
+ "h2": ["Tim liest überhaupt nicht gern.", "Louis schenkt Tim ein Comicbuch und ein Quizbuch.", "Das Quizbuch ist ein Buch mit Rätseln für Kinder.",
+  "Der Wandertag ist übermorgen.", "Timo muss noch Englisch lernen.", "Timo macht gern Fotos."],
+ "a": [
+  "Hallo Jungs!\n\nFür unsere Basketballmannschaft suchen wir noch 2 weitere Spieler, für unser Endspiel im Frühling. Seid ihr sportlich, zwischen 13 und 15 und habt dreimal in der Woche nachmittags Zeit zum Trainieren?\nDann kommt jetzt am Samstag um 10.00 Uhr zum Sportclub „Herkules“ für die erste Trainingsstunde. Wir warten vor der Sporthalle auf euch.\n\nRuft uns an:\n7123598 Matthias\n4592104 Tobias",
+  "Raus aus dem Klassenzimmer – rein in die Natur!\n\nUnterricht mal anders: Die Biologie-AG unserer Schule lädt alle interessierten Schüler der Klassen 8–12 zu einer Entdeckungsreise in die Natur ein. Im Wald könnt ihr verschiedene Pflanzen, Bäume und Blumen sehen, fotografieren und für den Bio-Unterricht sammeln.\n\nDie Biologielehrerin, Frau Lorbeer, wird euch über diesen besonderen Unterricht informieren. Bringt etwas zum Schreiben mit. Eure Schultaschen und Bücher könnt ihr in den Klassen lassen.\n\nWann? Am Dienstag, 24.04.\nWo? In der Schulbibliothek (der Biologieraum ist an diesem Tag besetzt und alle Klassenzimmer sind leider zu klein.)"
+ ],
+ "l1": [
+  ["Wann kann man trainieren?", "Am Samstag.", "Dreimal in der Woche.", "Täglich zwischen 13 und 15 Uhr.", "b"],
+  ["Wie viele Trainingsstunden im Monat?", "24", "18", "12", "c"],
+  ["Sie treffen sich …", "in der Schule.", "vor der Sporthalle.", "bei Matthias und Tobias.", "b"],
+  ["Die Anzeige ist interessant für Schüler, die …", "gern reisen.", "Biologie mögen.", "gern Sachen sammeln.", "b"],
+  ["Was ist am 24.04. frei?", "Die Schulbibliothek.", "Der Biologieraum.", "Alle Klassenzimmer.", "a"],
+  ["Was brauchen die Schüler?", "Etwas zum Schreiben.", "Ihre Schultaschen.", "Ihre Biologie-Bücher.", "a"]
+ ],
+ "b": [
+  "Ciao! Mein Name ist Pedro, ich bin Italiener, wohne aber seit 6 Monaten in der Schweiz, in Basel, und besuche hier eine italienische Schule. Es gefällt mir hier sehr gut. Der Unterricht beginnt morgens um 9 Uhr, und um 14 Uhr ist er zu Ende. In meiner Klasse sind noch 18 Schüler, alle kommen aus Italien. Deutsch finde ich ein bisschen schwierig, deshalb lese ich am Wochenende viele deutsche Bücher und Zeitschriften. So lerne ich schneller und habe bald keine Probleme mit der Sprache.",
+  "Hallo, ich heiße Jin und ich besuche das Goethe-Gymnasium in Frankfurt. Dort lerne ich seit einem Jahr Französisch und ich mag diese Sprache sehr. Außerdem finde ich französische Filme und Lieder super, deshalb werde ich diesen Sommer für 3 Wochen eine Sprachreise nach Lyon machen. So kann ich besser Französisch lernen. Meine Eltern finden das auch super und sind mit der Idee einverstanden."
+ ],
+ "l2": [
+  ["Pedro geht nicht in Italien zur Schule.", "r"], ["Pedro hat nur italienische Mitschüler.", "r"], ["Pedro hat keine Probleme mit Deutsch.", "f"],
+  ["Jin ist noch Schülerin.", "r"], ["Jin spricht schon perfekt Französisch.", "f"], ["Jin darf ohne ihre Eltern nach Lyon fahren.", "r"]
+ ],
+ "mail": {"from": "Max", "text": "Hallo!\n\nLeider geht es mir nicht so gut, denn ich hatte wirklich eine schreckliche Woche. Mein Hund Rony war drei Tage lang krank und ich musste ihn zweimal zum Tierarzt bringen. In der Schule läuft es auch nicht viel besser. In der Englischarbeit habe ich eine schlechte Note bekommen und jetzt sind meine Eltern böse auf mich.\n\nWie geht es dir eigentlich so? Sind deine Noten besser als meine?\n\nSchreib mir doch mal!\n\nMax"},
+ "s2": {"theme": "Essen – Trinken", "cards": ["Lieblingsessen", "Frühstück", "kochen", "Milch / Kakao", "Fast-Food", "schmecken", "gesund"]}
+}

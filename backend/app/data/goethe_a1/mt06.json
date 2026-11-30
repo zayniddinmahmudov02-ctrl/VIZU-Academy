@@ -1,0 +1,35 @@
+{
+ "number": 6,
+ "h1": [
+  ["Samuel möchte …", "morgen Nachmittag skypen.", "Lennard am Strand treffen.", "Lennards Hotelzimmer sehen."],
+  ["Lennard soll …", "Salami und Kaffee mitbringen.", "Kaffee trinken und Eis essen.", "Pizza und Salami mitbringen."],
+  ["Es ist jetzt …", "Morgen.", "Mittag.", "Abend."],
+  ["Emelie …", "soll aufwachen.", "soll Josefine Fotos mailen.", "gibt heute eine Party."],
+  ["Annika muss für die Klassenarbeit in Geschichte …", "Seiten 10, 26, 34, 39 und 2 lernen.", "Seiten 2, 10–26, 34–39 lernen.", "Seiten 10–26 und 34–39 lernen."],
+  ["Die Klassenarbeit ist …", "am Montag.", "am Mittwoch.", "übermorgen."]
+ ],
+ "h2": ["Collin soll Till in Mathe helfen.", "Collins Bruder sieht heute Abend fern.", "Till ruft Linus heute noch an.",
+  "Joschuas Handy ist nicht neu.", "Selina kann mit ihrem Handy im Internet surfen.", "Selina wünscht sich zum Geburtstag ein Tablet."],
+ "a": [
+  "Chor-Mitglieder gesucht!\n\nDer Kinderchor „Amadeus“ sucht Mädchen und Jungen zwischen 10 und 16 Jahren, die mit unserem Musiklehrer Herrn König an den nächsten drei Wochenenden für das Weihnachtsfest unserer Stadt am 25.12. proben wollen. Wenn du schön singen kannst und nachmittags zwischen 15 und 17 Uhr Zeit hast, dann mach mit! Diesen Samstag stehen die beliebtesten Adventslieder auf dem Programm.\n\nMelde dich bis Freitag, den 01.12. auf unserer Homepage unter kinderchor.amadeus@yahoo.de an oder ruf Herrn König an: 0711/83161719",
+  "An alle Schüler der 8. Klasse!\n\nIn der letzten Chemiearbeit habe ich (Tim, Klasse 7a) eine 5 bekommen und brauche Hilfe. Wer ist gut in Chemie und hat montags und freitags zwischen 16 und 17 Uhr Zeit, mir beim Lernen für die nächste Klassenarbeit zu helfen? Mein Taschengeld ist leider zu wenig, ich kann dir aber dafür in Englisch oder Französisch helfen.\n\nKontakt: 07131/9588105 Tim Kanter"
+ ],
+ "l1": [
+  ["Was muss man gut können?", "Ein Musikinstrument spielen.", "Singen.", "Lieder schreiben.", "b"],
+  ["Wann ist das Fest?", "An diesem Samstag.", "Am Freitag, dem 01.12.", "Am 25. Dezember.", "c"],
+  ["Wie kann man sich anmelden?", "Nur telefonisch.", "Per E-Mail.", "Herrn König besuchen.", "b"],
+  ["Tim ist schlecht in …", "Chemie.", "Englisch.", "Französisch.", "a"],
+  ["Er braucht …", "einen Schüler mit guten Englisch-Kenntnissen.", "einen Lehrer für Nachhilfe in Chemie.", "einen Schüler mit guten Chemie-Kenntnissen.", "c"],
+  ["Der Unterricht ist …", "am Montag oder am Freitag.", "zweimal in der Woche.", "von Montag bis Freitag.", "b"]
+ ],
+ "b": [
+  "Hallo! Mein Name ist Bernd Roth und ich bin noch nicht 14 Jahre alt. Ich habe sehr viele Freunde und mit meiner Clique gehe ich jeden Samstagabend aus. Zusammen gehen wir meistens ins Kino und dann in ein Fastfood-Restaurant. Mir schmecken Hamburger und Pommes, das ist mein Lieblingsessen. Leider bin ich etwas dick, aber ich versuche Sport zu treiben. Deshalb gehe ich so oft ich kann auf den Sportplatz.\n\nWas sind deine Hobbys? Interessierst du dich auch für Sport?",
+  "Ich heiße Pia und wohne in Frankfurt. Meine Mutter ist eine sehr gute Köchin und kocht immer sehr leckere, aber auch gesunde Sachen für uns alle. Wir sind nämlich fünf Personen in der Familie. Am liebsten esse ich Fleisch mit Kartoffeln und Salat, aber mir schmeckt auch Huhn mit Reis. Fisch esse ich überhaupt nicht gern, das mag nur mein Bruder. Fastfood esse ich nur manchmal auf Partys, denn das ist schlecht für die Gesundheit und schmeckt mir auch nicht so gut."
+ ],
+ "l2": [
+  ["Bernd ist schon vierzehn Jahre alt.", "f"], ["Bernd isst sehr oft Fastfood.", "r"], ["Bernd mag Sport nicht.", "f"],
+  ["Pia kocht für die ganze Familie.", "f"], ["Pia schmeckt Fisch gut.", "f"], ["Pia findet Fastfood total schlecht.", "f"]
+ ],
+ "mail": {"from": "Tom", "text": "Hallo!\n\nIch heiße Tom und komme aus Deutschland.\n\nIch suche Brieffreunde, die das gleiche Hobby haben wie ich: Filme! Abends sitze ich sehr gern vor dem Fernseher und schau mir am liebsten Krimis an. Ich liebe Sherlock Holmes und seine Rätsel. Außerdem lese ich auch gern Bücher und Comics. Ich habe auch schon eine große Sammlung von alten Comicheften, die habe ich von meinem Vater.\n\nLiebst du Filme oder Comics? Dann schreib mir!"},
+ "s2": {"theme": "Familie", "cards": ["Beruf", "Vater", "Geschwister", "kochen", "wohnen", "Großeltern", "Onkel / Tante"]}
+}

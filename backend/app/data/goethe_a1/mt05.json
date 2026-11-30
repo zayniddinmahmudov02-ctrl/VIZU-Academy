@@ -1,0 +1,35 @@
+{
+ "number": 5,
+ "h1": [
+  ["Wann ist das Treffen bei Oma?", "Am Samstagmorgen.", "Am Sonntagvormittag.", "Am Sonntagabend."],
+  ["Nele …", "kommt etwas später.", "bringt was zu essen mit.", "kommt pünktlich um 11."],
+  ["Sie brauchen …", "kein Brot.", "auch Obst und Gemüse.", "Käse."],
+  ["Niklas soll …", "eine Einkaufsliste machen.", "seinen Vater anrufen.", "Spaghetti kochen."],
+  ["Neben dem Kino kann man …", "Pizza essen.", "Eis essen.", "Wurst essen."],
+  ["Wann läuft der Film am Samstag?", "Um 20.30 Uhr.", "Um 20.00 Uhr.", "Um 19.00 Uhr."]
+ ],
+ "h2": ["Kilian und seine Mutter essen zu Mittag.", "Kilian isst gern Nudeln.", "Kilian darf die Pizza am nächsten Tag essen.",
+  "Franziska und Ronja machen Omas Kuchen.", "Sie nehmen 150 Gramm Butter und 200 Gramm Zucker.", "Für den Kuchen brauchen sie 1 Liter Milch."],
+ "a": [
+  "Möbel zu verkaufen\n\nWir, die Familie Schmidt, haben jetzt eine neue Wohnung und wollen die Möbel von Sabine (7) und Timo (4) verkaufen. Das sind:\n• 2 Kinderbetten plus Matratzen, nur 140 €\n• 1 Schreibtisch mit Lampe, nur 60 €\n• 1 Bücherregal, nur 15 €\n\nAlle Möbel sind nur ein Jahr alt und in sehr gutem Zustand.\n\nDu kannst alle Möbel zusammen oder getrennt kaufen!\n\nKontakt: Jürgen Schmidt\n030-93775198\nJeden Tag 9.00–12.00 und 18.00–20.00 Uhr",
+  "Bastel-Ideen gesucht!\n\nDas Kindermagazin „Schnick-Schnack“ sucht für seine April-Ausgabe Ideen zum Basteln und Falten! Seid ihr kreativ und zwischen 10 und 12? Dann macht doch mit und schickt uns eure besten Bastelideen bis zum 31. März. Der Gewinner darf mit seinen Eltern im Sommer nach Mannheim reisen und dort einen Bastelkurs besuchen.\n\nWir warten gespannt auf eure Vorschläge!\n\nRedaktion: Schnick-Schnack\nKarlstr. 27\n50259 Köln"
+ ],
+ "l1": [
+  ["Es gibt Möbel für …", "das Wohnzimmer.", "das Kinderzimmer.", "die Küche.", "b"],
+  ["Wie sind die Möbel?", "Fast neu.", "Nicht mehr so neu.", "Ziemlich alt.", "a"],
+  ["Wann kann man anrufen?", "Morgens.", "Am Nachmittag.", "Vormittags und abends.", "c"],
+  ["Die Anzeige ist für …", "Omas und Opas.", "Mädchen und Jungen.", "Jugendliche.", "b"],
+  ["Man sucht …", "Artikel für die Zeitschrift.", "Plätze für Bastelkurse.", "Ideen für Basteleien.", "c"],
+  ["Man kann … mitmachen.", "bis Ende März", "im Sommer", "nach dem 31.03.", "a"]
+ ],
+ "b": [
+  "Hallo, mein Name ist Ali Sahir und ich bin 13 Jahre alt. Mit meiner Mutter wohne ich in Norddeutschland, in Bremen. In dieser Stadt gibt es einen bekannten Fußball-Club, den FC Werder Bremen und dort spiele ich seit 8 Jahren Fußball. Ich spiele sehr gut, deshalb möchte ich später mein Hobby zum Beruf machen. Fußballspieler verdienen nämlich viel Geld. Ich werde auch viel reisen, andere Länder und sicher auch berühmte Sportler kennenlernen.",
+  "Ich heiße Marlene und mein Hobby ist Fotografieren. An den Wochenenden mache ich gern Ausflüge und da nehme ich immer meinen Fotoapparat mit, ein Geschenk von meinen Eltern zu meinem 14. Geburtstag. Am liebsten mache ich Fotos von Tieren oder Blumen, deshalb gehe ich oft in den Zoo und in den Park. Ich habe schon eine große Sammlung von vielen Bildern, die schönsten hänge ich dann in meinem Zimmer auf."
+ ],
+ "l2": [
+  ["Ali spielt seit seinem 8. Lebensjahr Fußball.", "f"], ["Ali möchte später Fußballspieler werden.", "r"], ["Ali verdient bei Werder Bremen viel Geld.", "f"],
+  ["Marlene hat den Fotoapparat von ihren Eltern bekommen.", "r"], ["Marlene fotografiert gern im Park.", "r"], ["Marlene hat noch nicht sehr viele Fotos.", "f"]
+ ],
+ "mail": {"from": "Tanya", "text": "Hallo!\n\nMein Name ist Tanya.\n\nIch bin 12 Jahre alt, komme aus Russland und wohne in München. Ich suche Menschen aus dem Ausland, mit denen ich auf Deutsch kommunizieren kann. Mich interessieren Geographie und die verschiedenen Kulturen, die man so auf der Welt findet. Kunst ist meine große Liebe, besonders Musik.\n\nUnd du? Findest du auch Kunst und die Kulturen der Welt interessant?\n\nSchreib mir bald!"},
+ "s2": {"theme": "Gesundheit", "cards": ["Energy-Getränke", "Sportplatz", "Apotheke", "krank", "Salat", "Süßigkeiten", "wehtun"]}
+}

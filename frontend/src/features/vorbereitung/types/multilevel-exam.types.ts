@@ -4,7 +4,8 @@
 export const EXAM_SECTIONS = ["LESEN", "HOEREN", "SCHREIBEN", "SPRECHEN"] as const;
 export type ExamSection = (typeof EXAM_SECTIONS)[number];
 export type SectionStatus = "NOT_STARTED" | "OPEN" | "SUBMITTED" | "EXPIRED";
-export type ResultLevel = "NICHT_BESTANDEN" | "B1" | "B2" | "C1" | "UNGEKLAERT" | "PENDING";
+/** SEHR_GUT / GUT / BEFRIEDIGEND: the Prädikat of a Goethe A1 Modelltest (same engine) */
+export type ResultLevel = "NICHT_BESTANDEN" | "B1" | "B2" | "C1" | "UNGEKLAERT" | "PENDING" | "SEHR_GUT" | "GUT" | "BEFRIEDIGEND";
 
 export interface SectionSummary {
   score: number | null;
@@ -12,19 +13,23 @@ export interface SectionSummary {
   status: SectionStatus;
   /** Lesen / Hören without any answer key: not scored */
   no_key?: boolean;
+  /** Goethe A1: result points of the part (raw `score` 0–12, Hören / Sprechen × 1.5) and whether it was taken */
+  points?: number | null;
+  points_max?: number | null;
+  taken?: boolean;
 }
 
 /** Why a finished attempt has no certificate (backend multilevel_certificate.py) */
-export type CertificateReason = "NOT_GRADED" | "INCOMPLETE" | "OTHER_RULE" | "BELOW_B1";
+export type CertificateReason = "NOT_GRADED" | "INCOMPLETE" | "OTHER_RULE" | "BELOW_B1" | "NOT_PASSED";
 
 /** The automatic B1 / B2 / C1 Modelltest certificate — derived on the server from the attempt's result */
 export interface ModelltestCertificate {
   available: boolean;
   reason: CertificateReason | null;
-  level: "B1" | "B2" | "C1" | null;
-  /** "VIZU-MT-2026-…" */
+  level: "A1" | "B1" | "B2" | "C1" | null;
+  /** "VIZU-MT-2026-…" (Goethe A1: "VIZU-GA1-2026-…") */
   number: string | null;
-  /** registry id "mt:<attempt id>" for /my-certificates/{id}/pdf and /admin/zertifikate/{id}/pdf */
+  /** registry id "mt:<attempt id>" / "ga1:<attempt id>" for /my-certificates/{id}/pdf and /admin/zertifikate/{id}/pdf */
   item_id: string | null;
 }
 
@@ -44,6 +49,10 @@ export interface AttemptSummary {
   /** CEFR level of the final score (null without one); NICHT_BESTANDEN = below B1 */
   cefr_level: ResultLevel | null;
   certificate: ModelltestCertificate;
+  /** Goethe A1 only: 60 points, passed from `pass_points` with all four parts taken */
+  exam?: "GOETHE_A1";
+  passed?: boolean;
+  pass_points?: number;
   title?: string;
   duration_seconds?: number;
 }
@@ -209,6 +218,9 @@ export interface ResultSection {
   title: string;
   score: number | null;
   max: number;
+  /** Goethe A1: result points of the part and their maximum */
+  points?: number | null;
+  points_max?: number | null;
   level: ResultLevel | null;
   status: SectionStatus;
   raw_points: number | null;

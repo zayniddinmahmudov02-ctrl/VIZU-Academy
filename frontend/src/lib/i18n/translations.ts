@@ -704,6 +704,37 @@ export const translations: Record<string, Namespace> = {
     noKeyQuestion: { de: "Für diese Frage gibt es noch keine Lösung — nicht bewertet.", uz: "Bu savol uchun hali javob kaliti yo'q — baholanmadi." },
   },
 
+  // Goethe A1 Modelltests (Vorbereitung → Goethe A1: Fit in Deutsch 1, 60 points).
+  goetheA1: {
+    title: { de: "Goethe-Zertifikat A1: Fit in Deutsch 1", uz: "Goethe-Zertifikat A1: Fit in Deutsch 1" },
+    kicker: { de: "VIZU-Academy Vorbereitung zum Goethe", uz: "VIZU-Academy Vorbereitung zum Goethe" },
+    subtitle: { de: "10 Modelltests mit Hören, Lesen, Schreiben und Sprechen.", uz: "Hören, Lesen, Schreiben va Sprechen bo'limli 10 ta Modelltest." },
+    howItWorks: { de: "Bewertung wie in der Prüfung: 60 Punkte (Hören 18 · Lesen 12 · Schreiben 12 · Sprechen 18), bestanden ab 30. Nach jedem bestandenen Modelltest bekommst du ein Zertifikat.", uz: "Baholash imtihondagidek: 60 ball (Hören 18 · Lesen 12 · Schreiben 12 · Sprechen 18), 30 balldan o'tiladi. Har bir muvaffaqiyatli Modelltestdan keyin sertifikat beriladi." },
+    disclaimer: { de: "Übungsangebot der VIZU-Academy – kein offizielles Angebot und kein Zertifikat des Goethe-Instituts.", uz: "Bu VIZU-Academy mashq testi — Goethe-Institut'ning rasmiy xizmati yoki sertifikati emas." },
+    back: { de: "Zurück zu Goethe A1", uz: "Goethe A1 ga qaytish" },
+    test: { de: "Modelltest {number}", uz: "Modelltest {number}" },
+    cardDesc: { de: "Kompletter Übungstest mit allen vier Teilen.", uz: "To'rt bo'limli to'liq mashq imtihoni." },
+    locked: { de: "Premium", uz: "Premium" },
+    open: { de: "Offen", uz: "Ochiq" },
+    preparing: { de: "In Vorbereitung", uz: "Tayyorlanmoqda" },
+    unlock: { de: "Premium freischalten", uz: "Premium sotib olish" },
+    score: { de: "Punkte", uz: "Ball" },
+    grade: { de: "Prädikat", uz: "Baho" },
+    gradeSEHR_GUT: { de: "sehr gut", uz: "a'lo (sehr gut)" },
+    gradeGUT: { de: "gut", uz: "yaxshi (gut)" },
+    gradeBEFRIEDIGEND: { de: "befriedigend", uz: "qoniqarli (befriedigend)" },
+    gradeNICHT_BESTANDEN: { de: "nicht bestanden", uz: "o'tmadi" },
+    gradePENDING: { de: "Bewertung läuft", uz: "Baholanmoqda" },
+    passRule: { de: "Bestanden ab {pass} von {max} Punkten, wenn alle vier Teile abgelegt sind.", uz: "{max} balldan kamida {pass} ball va to'rtala bo'lim topshirilgan bo'lsa, imtihondan o'tiladi." },
+    rawPoints: { de: "{raw} von {max} Rohpunkten", uz: "{max} xom balldan {raw}" },
+    notTaken: { de: "Dieser Teil wurde nicht abgelegt.", uz: "Bu bo'lim topshirilmagan." },
+    totalPending: { de: "Das Gesamtergebnis erscheint, sobald alle vier Teile bewertet sind.", uz: "Umumiy natija to'rtala bo'lim baholangach chiqadi." },
+    certificateTitle: { de: "Zertifikat · VIZU-Academy Vorbereitung zum Goethe", uz: "Sertifikat · VIZU-Academy Vorbereitung zum Goethe" },
+    certificateReady: { de: "Dein Zertifikat ist bereit.", uz: "Sertifikatingiz tayyor." },
+    certificateNOT_PASSED: { de: "Für das Zertifikat brauchst du mindestens 30 Punkte und alle vier Teile.", uz: "Sertifikat uchun kamida 30 ball va to'rtala bo'limni topshirish kerak." },
+    certificateNOT_GRADED: { de: "Das Zertifikat erscheint, sobald alle vier Teile bewertet sind.", uz: "Sertifikat to'rtala bo'lim baholangach chiqadi." },
+  },
+
   // Multilevel Modelltest Premium: one purchase (price from GET /vizu-pay/multilevel) opens all 10 Modelltests
   mlPremium: {
     title: { de: "VIZU MULTILEVEL MODELLTEST PREMIUM", uz: "VIZU MULTILEVEL MODELLTEST PREMIUM" },

@@ -1,0 +1,35 @@
+{
+ "number": 4,
+ "h1": [
+  ["Was möchte Lina kaufen?", "Eine Hose und einen Rucksack.", "Schwarze Turnschuhe.", "Eine Hose, Turnschuhe und vielleicht einen Rucksack."],
+  ["Lina hat …", "100 € von ihrer Oma und 140 € von ihrem Taschengeld.", "140 € von ihrem Opa.", "140 € von ihren Großeltern und ihrem Taschengeld."],
+  ["Was kann man auf der Internetseite kaufen?", "Landkarten.", "Computerspiele.", "Smartphones, Computer, Tablets und Laptops."],
+  ["Wie viel kann David ausgeben?", "200 Euro.", "300 Euro.", "400 Euro."],
+  ["Laura ist bei Johanna …", "um fünf.", "in einer halben Stunde.", "um sechs."],
+  ["Laura und Johanna wollen heute …", "Bleistifte und einen Spitzer kaufen.", "Burger und Cola bestellen.", "einen Film sehen."]
+ ],
+ "h2": ["Leas Mutter hat morgen Geburtstag.", "Das Kleid kostet 30 Euro.", "Lea und Maria treffen sich morgen.",
+  "Liam wird 13 Jahre alt.", "Das weiße Tablet kostet 99 Euro und 90 Cent.", "Liam hat in 2 Tagen Geburtstag."],
+ "a": [
+  "Europa-Park – Deutschlands größter Freizeitpark!\n\nHallo, Kids!\n\nEuer Lieblingspark feiert dieses Jahr seinen 45. Geburtstag und lädt euch alle zu neuen Abenteuern ein. Ob „Märchenwald“ oder „Geisterbahn“, im Europa-Park gibt es über 10 Bahnen und Vieles mehr zu entdecken! Besucht das ganze Jahr lang Deutschlands aufregenden Freizeitpark mit über 100 Attraktionen und bestellt noch heute eure Tickets, denn unseren Park besuchen nicht nur Familien aus Deutschland, sondern auch Touristen aus ganz Frankreich, Holland und der Schweiz.\n\nInformationen:\nE-Mail: info@europapark.de\n\nÖffnungszeiten:\nIm Herbst und Winter: täglich 10–18 Uhr\nIm Frühling und Sommer: täglich 9–19 Uhr",
+  "Hundesitter gesucht!\n\nMöchtest du in den Sommerferien etwas Geld verdienen?\n\nWir, die Familie Klein, fahren vom 23.06. bis 07.07. in Urlaub und dürfen Rocky leider nicht ins Hotel mitnehmen. Bist du ein/e Schüler/in, der/die Hunde liebt und vor einem großen Schäferhund keine Angst hat? Du musst mit dem Hund jeden Tag von Montag bis Sonntag für 30 Minuten spazieren gehen, Ball spielen und ihn natürlich füttern!\n\nHonorar: 5 € / Tag\nMartin und Helga Klein\nBrückenstr. 22\nTel.: 0171-8613577"
+ ],
+ "l1": [
+  ["Wie alt wird der Park?", "10", "100", "45", "c"],
+  ["Längere Öffnungszeiten gibt es …", "im Herbst und Winter.", "im Frühling und Sommer.", "das ganze Jahr lang.", "b"],
+  ["Woher kommen viele Besucher?", "Aus Spanien.", "Aus Holland.", "Aus Italien.", "b"],
+  ["Das ist eine Anzeige für …", "Hundehotels.", "einen Ferienjob.", "Familienurlaub mit Hund.", "b"],
+  ["Für wie lange?", "2 Wochen.", "23 Tage.", "7 Tage.", "a"],
+  ["Jede Woche bekommt man …", "35 Euro.", "25 Euro.", "30 Euro.", "a"]
+ ],
+ "b": [
+  "Mein Name ist Sibylle Knauff. Ich gehe in die 8. Klasse und in meiner Freizeit besuche ich gerne Museen und Theater. Was mir aber am meisten Spaß macht, ist auf meinem Laptop Informationen für den Geschichtsunterricht zu suchen. Geschichte ist nämlich mein Lieblingsfach und nur da bekomme ich immer die besten Noten. Im April macht meine Schule eine Klassenfahrt nach Griechenland und ich darf mitfahren. Ich liebe dieses Land und seine Geschichte und freue mich sehr darauf!",
+  "Hallo, ich heiße Kevin und im März werde ich 16. Ich bin kein guter Schüler, denn mich interessiert nur eins: mein Computer. Täglich sitze ich nach der Schule an meinem Schreibtisch und chatte mit meinen Freunden. Außerdem habe ich auch einen eigenen Blog und schreibe Texte über Computerspiele. Meine Mutter schimpft, denn meine Noten werden in der Schule immer schlechter. Im letzten Mathetest habe ich eine 5 bekommen, deshalb darf ich dieses Wochenende meine Freunde nicht treffen."
+ ],
+ "l2": [
+  ["Sibylle bekommt in allen Fächern die beste Note.", "f"], ["Sibylle fährt im Frühling nach Griechenland.", "r"], ["Sibylle findet Griechenlands Geschichte interessant.", "r"],
+  ["Kevin lernt nicht gern für die Schule.", "r"], ["Kevin weiß viel über Computerspiele.", "r"], ["Kevin hat in Mathe eine gute Note bekommen.", "f"]
+ ],
+ "mail": {"from": "Lars", "text": "Hallo!\n\nMein Name ist Lars und ich bin 15 Jahre alt. Mit meiner Familie wohne ich in Wien.\n\nSeit 5 Jahren lerne ich Gitarre, deshalb besuche ich eine Musikschule. Dort spiele ich in einer Schulband und wir geben manchmal auch Konzerte. Wer liebt auch Musik, ist zwischen 13 und 15 und möchte mir schreiben?\n\nIch freue mich auf E-Mails auf Deutsch aus der ganzen Welt!"},
+ "s2": {"theme": "Wohnen", "cards": ["Fernseher", "Wohnung / Haus", "Zimmer", "Großeltern", "Haustier", "Adresse", "aufräumen"]}
+}

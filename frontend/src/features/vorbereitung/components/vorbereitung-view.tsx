@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
 import { AnimatePresence, motion } from "framer-motion";
 import {
@@ -61,6 +62,7 @@ interface ProviderLevel {
 
 export default function VorbereitungView() {
   const { t } = useTranslation();
+  const router = useRouter();
   const [levelCode, setLevelCode] = useState<string | null>(null);
   const [selected, setSelected] = useState<ProviderLevel | null>(null);
 
@@ -182,7 +184,9 @@ export default function VorbereitungView() {
                 <button
                   key={pl.provider.id}
                   type="button"
-                  onClick={() => setSelected(pl)}
+                  // Goethe A1 Modelltests are timed exams with their own page (60 points, certificate)
+                  onClick={() => (pl.provider.code === "GOETHE" && levelCode === "A1" ? router.push("/vorbereitung/goethe-a1") : setSelected(pl))}
+                  data-testid={`provider-${pl.provider.code}-${levelCode}`}
                   className="group flex items-center justify-between rounded-2xl bg-surface-card p-5 text-left shadow-[var(--shadow-sm)] ring-1 ring-surface-border transition-all duration-200 hover:-translate-y-1 hover:shadow-[var(--shadow-lg)]"
                 >
                   <div className="flex items-center gap-4">

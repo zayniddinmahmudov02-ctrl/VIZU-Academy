@@ -19,6 +19,7 @@ A Super Admin override is never replaced by an AI result (it only updates auto_s
   a recording is 0. If a recording could not be heard (no audio observations), Aussprache / Flüssigkeit cannot be judged — the raw score is kept
   but the section waits for the Super Admin (NEEDS_ADMIN), nothing is guessed from the transcript.
 * A score that is not a step of 0.5 is normalized half up; every normalization is listed in the result and written to the audit log.
+* Goethe A1 attempts (Vorbereitung → Goethe A1) run through the same worker with their own prompts and raw 0–12 rules (goethe_a1).
 * Failures (no key, network, malformed answer) → FAILED, retried automatically up to MAX_AUTO_RUNS times (RETRY_AFTER apart); the text /
   audio stays; the Super Admin can re-run or score by hand."""
 
@@ -36,9 +37,11 @@ from app.models.mock_attempt_section import AI_FAILED, AI_RUNNING, MockAttemptSe
 from app.models.mock_speaking_submission import MockSpeakingSubmission
 from app.models.mock_test_attempt import STATUS_GRADED, MockTestAttempt
 from app.models.mock_writing_submission import MockWritingSubmission
+from app.models.model_test import ModelTest
 from app.models.speaking_task import SpeakingTask
 from app.models.teil import Teil
 from app.models.writing_task import WritingTask
+from app.services.mock_exam import goethe_a1 as goethe
 from app.services.mock_exam import multilevel_scoring as scoring
 
 log = logging.getLogger(__name__)
@@ -310,6 +313,9 @@ def _call(prompt: str) -> tuple[dict, str]:
 
 def evaluate(db: Session, s: MockAttemptSection) -> tuple[dict, str | None]:
     """(validated result, model). Raises InvalidAIResult / AIServiceError / SpeechToTextError on failure."""
+    attempt = db.get(MockTestAttempt, s.attempt_id)
+    if goethe.is_goethe_test(db, db.get(ModelTest, attempt.model_test_id)):
+        return _evaluate_goethe(db, s)
     if s.section_type == "SCHREIBEN":
         parts = _writing_parts(db, s)
         if not any(p["answer"] for p in parts):
@@ -322,6 +328,33 @@ def evaluate(db: Session, s: MockAttemptSection) -> tuple[dict, str | None]:
         return validate_sprechen({"tasks": []}, parts), None
     raw, model = _call(sprechen_prompt(parts))
     return validate_sprechen(raw, parts), model
+
+
+def _goethe_writing(db: Session, s: MockAttemptSection) -> tuple[str, str]:
+    """(task, answer) of the one e-mail task of a Goethe A1 Schreiben section."""
+    tasks = list(db.scalars(select(WritingTask).join(Teil, WritingTask.teil_id == Teil.id).where(Teil.kompetenz_id == s.kompetenz_id)
+                            .order_by(Teil.sort_order)))
+    answers = {w.writing_task_id: w.answer_text or "" for w in
+               db.scalars(select(MockWritingSubmission).where(MockWritingSubmission.attempt_id == s.attempt_id))}
+    return "\n".join(t.task_text for t in tasks)[:4000], "\n".join(answers.get(t.id, "") for t in tasks).strip()[:8000]
+
+
+def _evaluate_goethe(db: Session, s: MockAttemptSection) -> tuple[dict, str | None]:
+    if s.section_type == "SCHREIBEN":
+        task, answer = _goethe_writing(db, s)
+        if not goethe.count_words(answer):
+            return goethe.validate_schreiben(None, answer), None
+        raw, model = _call(goethe.schreiben_prompt(task, answer))
+        return goethe.validate_schreiben(raw, answer), model
+    parts = _speaking_parts(db, s)
+    for key, p in zip((k for k, _, _ in goethe.SPRECHEN_TASKS), parts):  # the Teile are stored in the official order 1–3
+        p["key"] = key
+    _transcribe(parts)
+    spoken = [p for p in parts if p["transcript"]]
+    if not spoken:
+        return goethe.validate_sprechen({"tasks": []}, parts), None
+    raw, model = _call(goethe.sprechen_prompt(spoken))
+    return goethe.validate_sprechen(raw, parts), model
 
 
 def claim(db: Session, section_id: UUID | None = None) -> UUID | None:
@@ -394,8 +427,9 @@ def store_result(db: Session, attempt: MockTestAttempt, s: MockAttemptSection, r
     s.ai_claimed_at = None
     result["converted"] = s.auto_score
     result["conversion_missing"] = s.auto_score is None and not result.get("needs_admin")
-    result["max_converted"] = exam.SECTION_MAX
-    result["scale_version"] = scoring.get_scoring_scale_version(settings)
+    is_goethe = goethe.is_goethe_test(db, db.get(ModelTest, attempt.model_test_id))
+    result["max_converted"] = goethe.RAW_MAX if is_goethe else exam.SECTION_MAX
+    result["scale_version"] = goethe.RULE if is_goethe else scoring.get_scoring_scale_version(settings)
     result["score_source"] = "AI"
     if source_note:
         result["source_note"] = source_note
@@ -403,13 +437,13 @@ def store_result(db: Session, attempt: MockTestAttempt, s: MockAttemptSection, r
                         score=s.auto_score, result=result, model=model))
     exam._recompute(db, attempt, settings)
     if attempt.status == STATUS_GRADED and not was_graded:
-        _notify_result(db, attempt)
+        _notify_result(db, attempt, "goethe-a1" if is_goethe else "multilevel")
 
 
-def _notify_result(db: Session, attempt: MockTestAttempt) -> None:
+def _notify_result(db: Session, attempt: MockTestAttempt, area: str = "multilevel") -> None:
     from app.models.notification import TYPE_COURSE, Notification
 
-    db.add(Notification(user_id=attempt.user_id, type=TYPE_COURSE, link_path=f"/vorbereitung/multilevel/ergebnis/{attempt.id}",
+    db.add(Notification(user_id=attempt.user_id, type=TYPE_COURSE, link_path=f"/vorbereitung/{area}/ergebnis/{attempt.id}",
                         title="Modelltest natijasi tayyor / Ergebnis ist da",
                         message=f"Natijangiz: {attempt.total_score} / {attempt.max_score or 300}. / Ihr Ergebnis: {attempt.total_score} / {attempt.max_score or 300}."))
 

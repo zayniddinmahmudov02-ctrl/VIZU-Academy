@@ -1,0 +1,35 @@
+{
+ "number": 3,
+ "h1": [
+  ["Was machen die Eltern?", "Sie schlafen.", "Sie arbeiten.", "Sie kaufen ein."],
+  ["Wie spät ist es jetzt?", "18.30 Uhr", "17.30 Uhr", "18.00 Uhr"],
+  ["Die Party ist am …", "Samstag, den 05.05.", "Sonntag, den 09.05.", "Samstag, den 09.05."],
+  ["Zum Jugendclub kommt man …", "mit dem Bus und dann zu Fuß.", "mit der U-Bahn und dann mit dem Bus.", "mit der U-Bahn und dann zu Fuß."],
+  ["Wie alt wird Tante Johanna?", "85", "58", "75"],
+  ["Tanja besucht ihre Tante …", "heute.", "am Freitag.", "am Samstag."]
+ ],
+ "h2": ["Ulrich kann Bello nicht mitnehmen.", "Florian spielt heute Mittag Fußball.", "Florian ist ab 18.30 Uhr zu Hause.",
+  "Marion geht nicht zum Arzt, denn sie hat keine Zeit.", "Dr. Schmidts Telefonnummer ist 380 28 25.", "Marion und Florian gehen zusammen zum Zahnarzt."],
+ "a": [
+  "Das Theodor-Heuss-Gymnasium lädt zum Tag der offenen Tür ein!\n\nAm Montag, 20.03. findet, wie jedes Jahr um diese Zeit, an unserem Gymnasium der Tag der offenen Tür statt.\n\nProgramm:\n9.30 Uhr: Begrüßung der Schüler und ihrer Eltern\n10.00–10.20 Uhr: Informationen über die Fremdsprachen Englisch, Französisch und Italienisch\n10.25–10.50 Uhr: Offener Unterricht in den Hauptfächern Physik und Mathematik\n10.50–11.00 Uhr: Pause\n11.00–13.00 Uhr: Spiele in der Turnhalle\n13.00–14.30 Uhr: Weitere Informationen über: Schülerbibliothek, Projekte, Theater- und Sport-AG",
+  "Kindergeburtstag mal anders!\n\nHabt ihr bald Geburtstag und möchtet für eure Freunde was Besonderes? Dann haben wir genau das Richtige für euch:\n\nHokuspokus\n\nDie lustigsten Clowns der Stadt! Sie kommen zu euch nach Hause, bringen eure Gäste garantiert zum Lachen und bieten außerdem ein volles Programm mit vielen Zaubertricks, Spielaktionen, Ballondekoration usw. an!\n\nWenn ihr einen Garten habt und das Wetter schön ist, dann könnt ihr mit den Clowns auch draußen feiern.\n\nKontakt: Tel. 07131-78207 – info@hokuspokus.de\nHonorar: 40 € / Stunde"
+ ],
+ "l1": [
+  ["Wann?", "Montag, 02. März.", "Montag, 20. März.", "Mittwoch, 20. März.", "b"],
+  ["Wie viele Sprachen kann man lernen?", "2", "3", "5", "b"],
+  ["Am Vormittag kann man:", "In der Bibliothek lesen.", "Theater spielen.", "In der Turnhalle spielen.", "c"],
+  ["Für wen ist die Anzeige?", "Für Geburtstagskinder.", "Für Clowns.", "Für Gärtner.", "a"],
+  ["Man kann …", "anrufen oder eine E-Mail schicken.", "einen Brief schreiben.", "die Clowns zu Hause besuchen.", "a"],
+  ["Für 3 Stunden zahlt man:", "40 €", "80 €", "120 €", "c"]
+ ],
+ "b": [
+  "Hallo, ich heiße Annette und ich bin 16 Jahre alt. Ich wohne in einem kleinen Dorf im Schwarzwald, in Triberg. Meine Mutter ist Tanzlehrerin und sie hat eine eigene Tanzschule. Zweimal in der Woche mache ich dort Hip-Hop, denn Tanzen ist mein Hobby! Leider gibt es bei uns keine Disco. Deshalb fahre ich manchmal mit meiner Freundin mit dem Zug nach München, denn dort gibt es viele Discotheken. Meine Mutter ist damit einverstanden, aber ich muss immer mein Handy dabeihaben.",
+  "Hi! Mein Name ist Andrew McNight und ich bin 13. Meine Mutter ist Deutsche und mein Vater Amerikaner. Seit 5 Jahren wohnen wir nicht mehr in den USA, sondern in Deutschland, in Hamburg. Mein Vater war ein Jahr lang arbeitslos, aber im Moment arbeitet er als Arzt in einem Krankenhaus. Meine Mutter arbeitet als Managerin bei einer großen Firma. Beide fehlen oft und haben nicht genug Zeit für mich, deshalb bin ich manchmal traurig. Hoffentlich darf ich in den Ferien zu meinen Cousins nach Amerika fliegen und den Sommer dort verbringen!"
+ ],
+ "l2": [
+  ["Annette findet Tanzen langweilig.", "f"], ["Annette geht nicht allein in die Disco.", "r"], ["Annette hat kein eigenes Handy.", "f"],
+  ["Andrew wohnt mit seinen Eltern in Amerika.", "f"], ["Andrew ist nicht oft mit seinen Eltern zusammen.", "r"], ["Andrew darf vielleicht seine Cousins besuchen.", "r"]
+ ],
+ "mail": {"from": "Sven", "text": "Hallo!\n\nMein Name ist Sven, ich bin 15 Jahre alt und komme aus Finnland.\n\nFinnland ist ein schönes Land mit vielen Seen und Wäldern. Im Winter schneit es immer und ich fahre sehr gern Snowboard oder Ski. Im Sommer besuche ich mit meinen Eltern den Süden, denn dort ist es schön warm.\n\nWer mag auch den Sommer, ist zwischen 13 und 15 und möchte mir schreiben?"},
+ "s2": {"theme": "Schule", "cards": ["Lieblingsfach", "Lehrer", "schreiben", "leicht", "Hausaufgaben", "Klasse", "Noten"]}
+}

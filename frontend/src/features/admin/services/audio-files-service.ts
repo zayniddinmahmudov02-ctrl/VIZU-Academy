@@ -112,8 +112,8 @@ export async function getAudioFileBlob(id: string): Promise<Blob> {
 
 // ---- Multilevel Audio slots ----
 
-export async function getMultilevelAudio(): Promise<MultilevelAudioOverview> {
-  return (await api.get<MultilevelAudioOverview>(SLOTS)).data;
+export async function getMultilevelAudio(exam: "multilevel" | "goethe-a1" = "multilevel"): Promise<MultilevelAudioOverview> {
+  return (await api.get<MultilevelAudioOverview>(SLOTS, { params: { exam } })).data;
 }
 
 export async function getMultilevelSlot(contentId: string): Promise<MultilevelAudioSlot> {

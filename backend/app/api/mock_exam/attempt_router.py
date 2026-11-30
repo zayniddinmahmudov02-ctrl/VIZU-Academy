@@ -37,10 +37,10 @@ def _ensure_owner_or_staff(attempt: MockTestAttempt, current_user: User) -> None
 
 
 def _ensure_not_multilevel(db: Session, model_test_id: UUID) -> None:
-    """Multilevel tests run only in the timed exam mode (/multilevel-exam); these untimed generic writes would
+    """Multilevel and Goethe A1 tests run only in the timed exam mode (/multilevel-exam); these untimed generic writes would
     bypass its deadlines and server-side scoring."""
     test = db.get(ModelTest, model_test_id)
-    if test is not None and multilevel_exam_service.is_multilevel_test(db, test):
+    if test is not None and multilevel_exam_service.is_exam_mode_test(db, test):
         raise HTTPException(status_code=409, detail="USE_EXAM_MODE")
 
 

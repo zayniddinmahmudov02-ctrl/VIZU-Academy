@@ -10,7 +10,7 @@
 
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, File, Form, UploadFile
+from fastapi import APIRouter, Depends, File, Form, Query, UploadFile
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy.orm import Session
@@ -80,8 +80,9 @@ def file_stream(audio_id: UUID, db: Session = Depends(get_db), _: User = Depends
 
 
 @slots_router.get("")
-def overview(db: Session = Depends(get_db), _: User = Depends(require_admin_panel_access)):
-    return ml_audio.overview(db)
+def overview(exam: str = Query(default="multilevel", pattern="^(multilevel|goethe-a1)$"), db: Session = Depends(get_db),
+             _: User = Depends(require_admin_panel_access)):
+    return ml_audio.overview(db, exam)
 
 
 @slots_router.get("/slots/{content_id}")

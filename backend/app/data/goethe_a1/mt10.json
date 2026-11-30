@@ -1,0 +1,35 @@
+{
+ "number": 10,
+ "h1": [
+  ["Der Action-Film ist für …", "Kinder.", "Kinder und Jugendliche.", "Jugendliche und Erwachsene."],
+  ["Maja möchte die Tickets …", "heute im Internet kaufen.", "am Freitag an der Kasse kaufen.", "am Freitag online kaufen."],
+  ["In der Band spielen …", "Anton, Markus und Jan.", "Erik, Anton und Jan.", "Erik, Markus und Jan."],
+  ["Im Jugendzentrum spielen sie …", "jeden Samstag.", "zweimal in der Woche.", "diesen Samstag."],
+  ["Alexander Fehling ist …", "Sänger.", "Schauspieler.", "DJ."],
+  ["Lisa möchte mit Alina …", "am Samstag fernsehen.", "ins Theater gehen.", "ins Kino gehen."]
+ ],
+ "h2": ["Emily kommt pünktlich.", "Jonas ist schon seit 10 Minuten da.", "Emily und Jonas treffen Isabell und Hannes in der Disco.",
+  "Philipp und Leander sind Mitschüler.", "Philipp war in den Osterferien in Italien.", "Leander campt vielleicht."],
+ "a": [
+  "An alle Rockfans!\n\nEs ist endlich soweit! Eure Lieblingsgruppe „The Doctors“ aus England geht auf Tour durch Europa und kommt im Sommer für ein Konzert auch nach Deutschland.\n\nWann? Samstag, 28.07.\nWo? In der Konzerthalle „O2 World“\nTickets: 30 – 45 €\nKarten für das Konzert gibt es ab Mittwoch, 14.04.\n\nTelefonische Vorreservierung ab sofort unter Tel.: 030/52227041 möglich\n\nInfo über weitere Konzerte auf unserer Webseite: www.die-tollsten-konzerte.de",
+  "He Leute!\n\nWir, die 9. Klasse der Helene-Lange-Realschule, möchten Geld für unseren 5-tägigen Ausflug nach Österreich sammeln und brauchen eure Hilfe!\n\nWie? Bringt eure alten Sachen (Kleidung, Bücher, Spielzeug, usw.) bis Ende Mai zum Rathaus, am Marktplatz. Die Sachen verkaufen wir dann auf dem Sommerfest in unserer Schule am 10. und 11. Juni.\n\nAlso, los! Macht alle mit!"
+ ],
+ "l1": [
+  ["Das Konzert ist am …", "Samstag, 4. April.", "Mittwoch, 14. April.", "Samstag, 28. Juli.", "c"],
+  ["Die Konzertkarten kann man …", "auch telefonisch bestellen.", "nur am Konzert-Tag kaufen.", "sich per Post schicken lassen.", "a"],
+  ["Eine Konzertkarte kostet …", "30 €.", "45 €.", "zwischen 30 € und 45 €.", "c"],
+  ["Für wen ist die Anzeige?", "Für die, die nach Österreich fahren.", "Für alle, die alte Sachen zu Hause haben.", "Für die Schüler der 9. Klasse.", "b"],
+  ["Das Fest ist …", "im Frühling.", "im Sommer.", "im Herbst.", "b"],
+  ["Wo?", "In der Schule.", "Im Rathaus.", "Am Marktplatz.", "a"]
+ ],
+ "b": [
+  "Hallo, Leute! Mein Name ist Olaf, ich bin ein 14-jähriger Schüler und wohne in Stuttgart. Ich bin ein großer Tierfreund, deshalb arbeite ich in den Sommerferien im berühmten Zoo meiner Stadt, in der Wilhelma. Dort gibt es viele Tiere: Tiger, Löwen, Elefanten und natürlich auch Affen. Mit noch anderen Schülern mache ich die Tierhäuser im Zoo sauber und bringe den Tieren Wasser. Ich liebe diese Arbeit sehr und es ist schön, mit den Tieren zusammen zu sein. Was ich nicht so toll finde, ist der lange Weg bis zum Zoo, denn das dauert ungefähr 30 Minuten.",
+  "Ich heiße Simone und bin leider ein Einzelkind. Deshalb wünsche ich mir zum Geburtstag eine Katze, dann bin ich nicht so oft allein. Meine Mutter sagt, ein Haustier macht viel Arbeit und kostet viel Geld, aber das ist mir egal. Katzen sind besser für Kinder als Hunde, denn die brauchen nicht so viel Platz und unsere Wohnung ist auch nicht sehr groß. Nächsten Monat gehen wir in ein Tierheim und holen uns ein süßes Kätzchen. Ich freue mich so darauf!"
+ ],
+ "l2": [
+  ["Olaf gibt den Tieren zu essen.", "f"], ["Olaf macht die Arbeit im Zoo allein.", "f"], ["Olaf braucht eine halbe Stunde bis zum Zoo.", "r"],
+  ["Simone möchte ein Haustier zum Geburtstag.", "r"], ["Simone findet Haustiere teuer.", "f"], ["Simone bekommt von ihrer Mutter einen kleinen Hund.", "f"]
+ ],
+ "mail": {"from": "Andrée", "text": "Hallo!\n\nIch bin ein 11-jähriger Junge und komme aus Luxemburg und ich heiße Andrée.\n\nIn der Schule lerne ich Deutsch, Englisch und, seit einem Jahr, Französisch. Deutsch ist mein Lieblingsfach, deshalb suche ich einen Brieffreund, der mir auf Deutsch schreibt. Mein bester Freund heißt Alois und er ist ein Jahr älter als ich. Am Wochenende fahren wir mit unseren Fahrrädern in den Park oder spielen zusammen Computerspiele. Was machst du gern mit deinem besten Freund oder deiner besten Freundin? Schreib mir doch darüber.\n\nAndrée"},
+ "s2": {"theme": "Sport", "cards": ["machen", "Sportplatz", "sportlich", "Schwimmbad", "spielen", "mögen", "radfahren"]}
+}

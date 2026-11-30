@@ -1,13 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Eye, Pencil } from "lucide-react";
 
 import { AdminButton, AdminCard, AdminPageHeader, AdminSelect } from "@/components/admin/admin-ui";
 import MultilevelAnswerKeys from "@/features/admin/components/mock-exam/multilevel-answer-keys";
-import { ScoringSettingsCard, SectionScoring } from "@/features/admin/components/mock-exam/multilevel-scoring-admin";
+import { RecordingRow, ScoringSettingsCard, SectionScoring } from "@/features/admin/components/mock-exam/multilevel-scoring-admin";
 import { useCrudList } from "@/features/admin/hooks/use-crud";
 import { fetchZertifikatPdf } from "@/features/admin/services/certificates-service";
 import { apiErrorMessage } from "@/features/admin/services/lesson-skills-admin-service";
@@ -15,7 +15,6 @@ import { mockExamLevelsApi, mockExamModelTestsApi, mockExamProvidersApi } from "
 import {
   getAdminAttempt,
   getAdminAttempts,
-  getStaffRecording,
   getStatistics,
 } from "@/features/vorbereitung/services/multilevel-exam-service";
 import type { AdminAttemptDetail, ExamSection } from "@/features/vorbereitung/types/multilevel-exam.types";
@@ -238,21 +237,5 @@ function AttemptDetailCard({ attemptId }: { attemptId: string }) {
         ))}
       </div>
     </AdminCard>
-  );
-}
-
-function RecordingRow({ id, label }: { id: string; label: string }) {
-  const [url, setUrl] = useState<string | null>(null);
-  useEffect(() => () => {
-    if (url) URL.revokeObjectURL(url);
-  }, [url]);
-  return (
-    <div className="mt-2 text-xs">
-      <p className="font-semibold text-[var(--admin-text-primary)]">{label}</p>
-      {url ? <audio controls src={url} className="mt-1 w-full" /> : (
-        <AdminButton size="sm" variant="secondary" className="mt-1"
-          onClick={async () => setUrl(URL.createObjectURL(await getStaffRecording(id)))}>Aufnahme laden</AdminButton>
-      )}
-    </div>
   );
 }

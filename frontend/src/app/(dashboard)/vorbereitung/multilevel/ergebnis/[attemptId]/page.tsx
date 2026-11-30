@@ -4,12 +4,13 @@ import { useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowLeft, Award, Check, Download, Loader2, Minus, X } from "lucide-react";
+import { ArrowLeft, Award, Download, Loader2 } from "lucide-react";
 
 import { fetchMyCertificatePdf } from "@/features/certificates/services/my-certificates-service";
 import { levelLabel, levelTone, SECTION_LABEL_KEY } from "@/features/vorbereitung/lib/multilevel-labels";
 import { getHistory, getResult } from "@/features/vorbereitung/services/multilevel-exam-service";
 import AiEvaluationDetails from "@/features/vorbereitung/components/multilevel/ai-evaluation-details";
+import AnswerReview from "@/features/vorbereitung/components/multilevel/answer-review";
 import type { ExamResult, ResultSection } from "@/features/vorbereitung/types/multilevel-exam.types";
 import { useTranslation } from "@/lib/i18n/use-translation";
 import { openBlob } from "@/lib/save-blob";
@@ -106,31 +107,7 @@ export default function MultilevelResultPage() {
                   )}
           </section>
 
-          {result.sections.filter((s) => s.review?.length).map((s) => (
-            <details key={s.type} className="rounded-2xl bg-surface-card p-4 ring-1 ring-surface-border sm:p-5">
-              <summary className="cursor-pointer text-sm font-semibold text-text-primary">{t("multilevelExam.review")} — {t(SECTION_LABEL_KEY[s.type])}</summary>
-              <ol className="mt-3 space-y-2">
-                {s.review!.map((r) => {
-                  const text = (ids: string[]) => ids.map((id) => {
-                    const i = r.options.findIndex((o) => o.id === id);
-                    return i >= 0 ? `${"ABCDEFGHIJ"[i] ?? i + 1}) ${r.options[i].option_text}` : "";
-                  }).join(", ");
-                  return (
-                    <li key={r.question_id} className="rounded-xl bg-surface-hover/50 p-3 text-sm" data-testid="review-item" data-has-key={r.has_key === false ? "0" : "1"}>
-                      <p className="flex items-start gap-2 font-medium text-text-primary">
-                        {r.has_key === false ? <Minus size={15} className="mt-0.5 shrink-0 text-text-muted" />
-                          : r.is_correct ? <Check size={15} className="mt-0.5 shrink-0 text-success" /> : <X size={15} className="mt-0.5 shrink-0 text-danger" />}
-                        <span className="line-clamp-3 break-words">{r.question_text}</span>
-                      </p>
-                      <p className="mt-1 text-xs text-text-secondary">{t("multilevelExam.yourAnswer")}: {r.chosen.length ? text(r.chosen) : t("multilevelExam.noAnswer")}</p>
-                      {r.has_key === false ? <p className="text-xs text-text-muted">{t("multilevelExam.noKeyQuestion")}</p>
-                        : !r.is_correct && <p className="text-xs text-success">{t("multilevelExam.correctAnswer")}: {text(r.correct)}</p>}
-                    </li>
-                  );
-                })}
-              </ol>
-            </details>
-          ))}
+          {result.sections.filter((s) => s.review?.length).map((s) => <AnswerReview key={s.type} section={s} />)}
         </>
       )}
     </div>

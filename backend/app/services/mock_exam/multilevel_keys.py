@@ -13,7 +13,8 @@ Letter → option, per question (the question numbers are the running numbers of
 - anything else (multiple choice, free text) is refused: this tool sets exactly one correct option.
 
 Rules: a whole key set must cover every question and nothing beyond (`require_complete`), so a wrong count can never be saved by accident; a single
-edit may change one question. Everything is all-or-nothing in one transaction and goes to the audit log (no personal data). Only Multilevel tests.
+edit may change one question. Everything is all-or-nothing in one transaction and goes to the audit log (no personal data). Only exam-mode tests
+(Multilevel and Goethe A1).
 """
 
 from __future__ import annotations
@@ -35,7 +36,7 @@ from app.models.reading_content import ReadingContent
 from app.models.teil import Teil
 from app.models.user import User
 from app.services.mock_exam import multilevel_service
-from app.services.mock_exam.multilevel_exam_service import is_multilevel_test
+from app.services.mock_exam.multilevel_exam_service import is_exam_mode_test
 
 SECTIONS = ("LESEN", "HOEREN")
 LETTER_TYPES = {TYPE_SINGLE_CHOICE, TYPE_MATCHING, TYPE_DROPDOWN, TYPE_TRUE_FALSE, TYPE_ORDERING}
@@ -131,7 +132,7 @@ def _test(db: Session, model_test_id: UUID, section: str) -> ModelTest:
     test = db.get(ModelTest, model_test_id)
     if test is None:
         raise _err(404, "MODEL_TEST_NOT_FOUND")
-    if not is_multilevel_test(db, test):
+    if not is_exam_mode_test(db, test):
         raise _err(404, "NOT_A_MULTILEVEL_TEST")
     if section not in SECTIONS:
         raise _err(422, "UNKNOWN_SECTION")

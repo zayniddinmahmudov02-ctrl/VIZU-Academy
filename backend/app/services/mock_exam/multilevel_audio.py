@@ -16,7 +16,7 @@ The student paper carries one signed URL for the section, the exam page plays it
 from uuid import UUID
 
 from fastapi import HTTPException
-from sqlalchemy import select
+from sqlalchemy import and_, or_, select
 from sqlalchemy.orm import Session
 
 from app.core.audit import write_audit
@@ -31,6 +31,7 @@ from app.models.model_test import STATUS_ARCHIVED, STATUS_DRAFT, STATUS_PUBLISHE
 from app.models.teil import Teil
 from app.models.user import User
 from app.services.audio_files import service as audio_service
+from app.services.mock_exam import goethe_a1 as goethe
 from app.services.mock_exam import multilevel_service as ml
 
 PURPOSE = "multilevel_audio"
@@ -42,12 +43,29 @@ def _err(code: int, detail: str) -> HTTPException:
     return HTTPException(status_code=code, detail=detail)
 
 
-def _slots_query():
+def _of_exam(exam: str | None = None):
+    """The levels whose Hören slots this tool manages: Multilevel and Goethe A1 (`exam` narrows to one of them)."""
+    multilevel = and_(MockExamLevel.title == ml.LEVEL_TITLE, CertificationProvider.code == ml.PROVIDER_CODE)
+    goethe_a1 = and_(MockExamLevel.level == goethe.LEVEL_CODE, CertificationProvider.code == goethe.PROVIDER_CODE)
+    return {"multilevel": multilevel, "goethe-a1": goethe_a1}.get(exam, or_(multilevel, goethe_a1))
+
+
+def _shared_mode(db: Session, test: ModelTest) -> bool:
+    """Shared audio is a Multilevel rule (Modelltest 1); a Goethe A1 Modelltest 1 plays one audio per Teil."""
+    return ml.shared_audio_test(test) and not goethe.is_goethe_test(db, test)
+
+
+def _stays_open(db: Session, test: ModelTest) -> bool:
+    """True: the test stays published without this audio (the open Multilevel Modelltests only)."""
+    return ml.open_test(test) and not goethe.is_goethe_test(db, test)
+
+
+def _slots_query(exam: str | None = None):
     return (select(ListeningContent, Teil, Kompetenz, ModelTest)
             .join(Teil, ListeningContent.teil_id == Teil.id).join(Kompetenz, Teil.kompetenz_id == Kompetenz.id)
             .join(ModelTest, Kompetenz.model_test_id == ModelTest.id).join(MockExamLevel, ModelTest.level_id == MockExamLevel.id)
             .join(CertificationProvider, MockExamLevel.provider_id == CertificationProvider.id)
-            .where(Kompetenz.type == "HOEREN", MockExamLevel.title == ml.LEVEL_TITLE, CertificationProvider.code == ml.PROVIDER_CODE))
+            .where(Kompetenz.type == "HOEREN", _of_exam(exam)))
 
 
 def _status_of(audio: AudioFile | None, legacy: bool = False) -> str:
@@ -71,24 +89,23 @@ def _slot(db: Session, lc: ListeningContent, teil: Teil, test: ModelTest, shared
             "duration_ms": audio.duration_ms if audio is not None else None, "model_test_id": test.id, "shared": False}
 
 
-def overview(db: Session) -> dict:
-    """Every Modelltest of the Multilevel level with its Hören slots (also tests without Hören tasks yet). Archived old versions are not
+def overview(db: Session, exam: str = "multilevel") -> dict:
+    """Every Modelltest of one exam (Multilevel or Goethe A1) with its Hören slots (also tests without Hören tasks yet). Archived old versions are not
     listed: their audio stays as it is for the old results."""
     tests = db.scalars(select(ModelTest).join(MockExamLevel, ModelTest.level_id == MockExamLevel.id)
                        .join(CertificationProvider, MockExamLevel.provider_id == CertificationProvider.id)
-                       .where(MockExamLevel.title == ml.LEVEL_TITLE, CertificationProvider.code == ml.PROVIDER_CODE,
-                              ModelTest.status != STATUS_ARCHIVED)
+                       .where(_of_exam(exam), ModelTest.status != STATUS_ARCHIVED)
                        .order_by(ModelTest.sort_order)).all()
     by_test: dict = {t.id: [] for t in tests}
     shared_of: dict = {}
-    for lc, teil, komp, test in db.execute(_slots_query().where(ModelTest.status != STATUS_ARCHIVED)
+    for lc, teil, komp, test in db.execute(_slots_query(exam).where(ModelTest.status != STATUS_ARCHIVED)
                                            .order_by(ModelTest.sort_order, Teil.sort_order)).all():
-        if ml.shared_audio_test(test) and test.id not in shared_of:
+        if _shared_mode(db, test) and test.id not in shared_of:
             shared_of[test.id] = _shared_status(db, komp, test)
         by_test[test.id].append(_slot(db, lc, teil, test, shared_of.get(test.id)))
     out = [{"model_test_id": t.id, "title": t.title, "status": t.status, "sort_order": t.sort_order, "slots": by_test[t.id], "shared": shared_of.get(t.id)} for t in tests]
     slots = [s for t in out for s in t["slots"]]
-    return {"level": ml.LEVEL_TITLE, "tests": out, "total": len(slots), "with_audio": sum(s["status"] in ("ok", "external") for s in slots)}
+    return {"level": ml.LEVEL_TITLE if exam == "multilevel" else "Goethe A1", "tests": out, "total": len(slots), "with_audio": sum(s["status"] in ("ok", "external") for s in slots)}
 
 
 def _slot_row(db: Session, content_id: UUID):
@@ -100,17 +117,17 @@ def _slot_row(db: Session, content_id: UUID):
 
 def slot_status(db: Session, content_id: UUID) -> dict:
     lc, teil, komp, test = _slot_row(db, content_id)
-    return _slot(db, lc, teil, test, _shared_status(db, komp, test) if ml.shared_audio_test(test) else None)
+    return _slot(db, lc, teil, test, _shared_status(db, komp, test) if _shared_mode(db, test) else None)
 
 
 def _marker(audio: AudioFile) -> str:
     return f"{MARKER}{audio.id}"
 
 
-async def attach(db: Session, content_id: UUID, audio_id: UUID, user: User) -> dict:
-    """Upload / replace: the slot plays this file from now on (a TRIMMED file replaced by it is removed, originals stay)."""
+async def attach(db: Session, content_id: UUID, audio_id: UUID, user: User | None) -> dict:
+    """Upload / replace: the slot plays this file from now on (a TRIMMED file replaced by it is removed, originals stay). `user` None: a script."""
     lc, teil, _, test = _slot_row(db, content_id)
-    _refuse_shared(test)
+    _refuse_shared(db, test)
     audio = audio_service.get_active(db, audio_id)
     if audio_service.path_of(audio) is None:
         raise _err(409, "AUDIO_FILE_MISSING")
@@ -118,7 +135,7 @@ async def attach(db: Session, content_id: UUID, audio_id: UUID, user: User) -> d
     lc.audio_file_id = audio.id
     lc.audio_url = _marker(audio)
     db.commit()
-    write_audit(db, actor_id=user.id, action="multilevel_audio_set", details=f"test={test.id} teil={teil.id} audio={audio.id}")
+    write_audit(db, actor_id=user.id if user else None, action="multilevel_audio_set", details=f"test={test.id} teil={teil.id} audio={audio.id}")
     if old is not None and old.id != audio.id:
         await audio_service.discard(db, old)
     db.refresh(lc)
@@ -127,13 +144,13 @@ async def attach(db: Session, content_id: UUID, audio_id: UUID, user: User) -> d
 
 async def detach(db: Session, content_id: UUID, user: User) -> dict:
     lc, teil, _, test = _slot_row(db, content_id)
-    _refuse_shared(test)
+    _refuse_shared(db, test)
     if not lc.audio_file_id and not (lc.audio_url or "").strip():
         raise _err(404, "AUDIO_NOT_FOUND")
     old = lc.audio_file
     lc.audio_file_id = None
     lc.audio_url = ""
-    reopened = test.status == STATUS_PUBLISHED and not ml.open_test(test)
+    reopened = test.status == STATUS_PUBLISHED and not _stays_open(db, test)
     if reopened:  # no longer takeable: the publish rule needs audio for every Hören Teil (not for the open Modelltest 1–6)
         test.status = STATUS_DRAFT
     db.commit()
@@ -147,7 +164,7 @@ async def detach(db: Session, content_id: UUID, user: User) -> dict:
 async def trim_slot(db: Session, content_id: UUID, start_ms: int, end_ms: int, user: User) -> dict:
     """Re-trim the slot's audio from its ORIGINAL (the previous cut is replaced, the original stays)."""
     lc, _, _, test = _slot_row(db, content_id)
-    _refuse_shared(test)
+    _refuse_shared(db, test)
     audio = lc.audio_file
     if audio is None or audio.deleted_at is not None:
         raise _err(404, "AUDIO_NOT_FOUND")
@@ -163,8 +180,8 @@ def file_path(db: Session, content_id: UUID):
 # ---------------- shared audio of one Modelltest (Modelltest 1) ----------------
 
 
-def _refuse_shared(test: ModelTest) -> None:
-    if ml.shared_audio_test(test):
+def _refuse_shared(db: Session, test: ModelTest) -> None:
+    if _shared_mode(db, test):
         raise _err(409, "SHARED_AUDIO_TEST: this Modelltest plays one shared audio for all Hören Teile — use the shared audio.")
 
 

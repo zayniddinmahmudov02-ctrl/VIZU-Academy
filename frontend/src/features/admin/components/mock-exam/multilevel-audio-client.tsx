@@ -43,9 +43,9 @@ interface Trimming {
  * plays ONE shared audio (one upload / replacement / cut for all Teile; the Teile keep their own questions). An upload / replacement / cut plays in the
  * exam at once; a deleted audio leaves the task (or the whole Hören section) without audio (a published test goes back to Entwurf). Questions, scoring and the
  * exam time are never touched — the audio length is shown for orientation only. */
-export default function MultilevelAudioClient() {
+export default function MultilevelAudioClient({ exam = "multilevel" }: { exam?: "multilevel" | "goethe-a1" }) {
   const queryClient = useQueryClient();
-  const { data, isLoading, error, refetch } = useQuery({ queryKey: ["multilevel-audio"], queryFn: getMultilevelAudio });
+  const { data, isLoading, error, refetch } = useQuery({ queryKey: ["multilevel-audio", exam], queryFn: () => getMultilevelAudio(exam) });
   const input = useRef<HTMLInputElement>(null);
   const target = useRef<Target | null>(null);
   const [trimming, setTrimming] = useState<Trimming | null>(null);
@@ -54,7 +54,10 @@ export default function MultilevelAudioClient() {
   const [playing, setPlaying] = useState<{ id: string; url: string } | null>(null);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
 
-  const refresh = () => queryClient.invalidateQueries({ queryKey: ["multilevel-audio"] });
+  const refresh = async () => {
+    await queryClient.invalidateQueries({ queryKey: ["multilevel-audio"] });
+    await queryClient.invalidateQueries({ queryKey: ["mock-exam-model-tests"] });
+  };
 
   function pick(t: Target) {
     target.current = t;
@@ -117,11 +120,18 @@ export default function MultilevelAudioClient() {
 
   return (
     <div className="space-y-6" data-testid="multilevel-audio">
-      <AdminPageHeader
-        title="Multilevel Audio"
-        description="Hören-Audio der Multilevel Modelltests: pro Aufgabe hochladen, kürzen, anhören, ersetzen oder löschen — Modelltest 1 hat ein gemeinsames Audio für alle Hören-Teile. Das Audio wird sofort in der Prüfung abgespielt; Fragen, Lösungen, Prüfungszeit und Bewertung bleiben unverändert."
-        action={data ? <span className="text-sm font-semibold text-[var(--admin-text-secondary)]" data-testid="ml-audio-summary">{data.with_audio} / {data.total} Aufgaben mit Audio</span> : undefined}
-      />
+      {exam === "multilevel" ? (
+        <AdminPageHeader
+          title="Multilevel Audio"
+          description="Hören-Audio der Multilevel Modelltests: pro Aufgabe hochladen, kürzen, anhören, ersetzen oder löschen — Modelltest 1 hat ein gemeinsames Audio für alle Hören-Teile. Das Audio wird sofort in der Prüfung abgespielt; Fragen, Lösungen, Prüfungszeit und Bewertung bleiben unverändert."
+          action={data ? <span className="text-sm font-semibold text-[var(--admin-text-secondary)]" data-testid="ml-audio-summary">{data.with_audio} / {data.total} Aufgaben mit Audio</span> : undefined}
+        />
+      ) : (
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 className="text-sm font-semibold text-[var(--admin-text-primary)]">Hören-Audio (pro Teil)</h2>
+          {data && <span className="text-sm font-semibold text-[var(--admin-text-secondary)]" data-testid="ml-audio-summary">{data.with_audio} / {data.total} Aufgaben mit Audio</span>}
+        </div>
+      )}
       <input ref={input} type="file" accept={ACCEPT} className="hidden" onChange={(e) => onFile(e.target.files?.[0])} data-testid="ml-audio-file" />
 
       {msg && <p role="status" className={`rounded-lg px-3 py-2 text-sm ${msg.ok ? "bg-[var(--admin-success)]/10 text-[var(--admin-success)]" : "bg-[var(--admin-danger)]/10 text-[var(--admin-danger)]"}`} data-testid="ml-audio-msg">{msg.text}</p>}
