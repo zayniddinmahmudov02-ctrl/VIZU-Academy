@@ -1,0 +1,1922 @@
+{
+ "level": "A2",
+ "source": "Word lists of 'VIZU-Deutsch A2.pdf' (lessons 5-13, the book prints them without translation). Uzbek translations: the system dictionary (woerterbuch:ID), else the lesson handout of the first edition (handout), else written for this list (vizu - to be checked by the owner). Lesson 9's six book words keep their German explanation behind the Uzbek translation.",
+ "lessons": {
+  "5": {
+   "page": 62,
+   "words": [
+    {
+     "german_word": "wohnen",
+     "article": null,
+     "plural": null,
+     "translation": "yashamoq",
+     "source": "woerterbuch:A1-47"
+    },
+    {
+     "german_word": "Wohnung",
+     "article": "die",
+     "plural": null,
+     "translation": "xonadon",
+     "source": "woerterbuch:A1-502"
+    },
+    {
+     "german_word": "Haus",
+     "article": "das",
+     "plural": null,
+     "translation": "uy",
+     "source": "woerterbuch:A1-2"
+    },
+    {
+     "german_word": "Zimmer",
+     "article": "das",
+     "plural": null,
+     "translation": "xona",
+     "source": "woerterbuch:A1-71"
+    },
+    {
+     "german_word": "Miete",
+     "article": "die",
+     "plural": null,
+     "translation": "ijara",
+     "source": "woerterbuch:A2-184"
+    },
+    {
+     "german_word": "Vermieter",
+     "article": "der",
+     "plural": null,
+     "translation": "uy egasi",
+     "source": "woerterbuch:A2-189"
+    },
+    {
+     "german_word": "Nachbar",
+     "article": "der",
+     "plural": null,
+     "translation": "qo‘shni",
+     "source": "woerterbuch:A1-504"
+    },
+    {
+     "german_word": "Stadt",
+     "article": "die",
+     "plural": null,
+     "translation": "shahar",
+     "source": "woerterbuch:A1-38"
+    },
+    {
+     "german_word": "Dorf",
+     "article": "das",
+     "plural": null,
+     "translation": "qishloq",
+     "source": "woerterbuch:A1-183"
+    },
+    {
+     "german_word": "auf dem Land",
+     "article": null,
+     "plural": null,
+     "translation": "qishloqda",
+     "source": "handout"
+    },
+    {
+     "german_word": "Natur",
+     "article": "die",
+     "plural": null,
+     "translation": "tabiat",
+     "source": "woerterbuch:B2-1264"
+    },
+    {
+     "german_word": "ruhig",
+     "article": null,
+     "plural": null,
+     "translation": "tinch",
+     "source": "woerterbuch:A2-507"
+    },
+    {
+     "german_word": "laut",
+     "article": null,
+     "plural": null,
+     "translation": "shovqinli, baland",
+     "source": "vizu"
+    },
+    {
+     "german_word": "modern",
+     "article": null,
+     "plural": null,
+     "translation": "zamonaviy",
+     "source": "woerterbuch:A1-292"
+    },
+    {
+     "german_word": "groß",
+     "article": null,
+     "plural": null,
+     "translation": "katta",
+     "source": "woerterbuch:A1-115"
+    },
+    {
+     "german_word": "klein",
+     "article": null,
+     "plural": null,
+     "translation": "kichik",
+     "source": "woerterbuch:A1-46"
+    },
+    {
+     "german_word": "sauber",
+     "article": null,
+     "plural": null,
+     "translation": "toza",
+     "source": "woerterbuch:A1-27"
+    },
+    {
+     "german_word": "gemütlich",
+     "article": null,
+     "plural": null,
+     "translation": "shinam",
+     "source": "woerterbuch:A2-195"
+    },
+    {
+     "german_word": "teuer",
+     "article": null,
+     "plural": null,
+     "translation": "qimmat",
+     "source": "woerterbuch:A1-118"
+    },
+    {
+     "german_word": "günstig",
+     "article": null,
+     "plural": null,
+     "translation": "arzon",
+     "source": "handout"
+    },
+    {
+     "german_word": "Familie",
+     "article": "die",
+     "plural": null,
+     "translation": "oila",
+     "source": "woerterbuch:A1-76"
+    },
+    {
+     "german_word": "Freunde",
+     "article": "die",
+     "plural": "Freunde",
+     "translation": "do‘stlar",
+     "source": "handout"
+    },
+    {
+     "german_word": "zusammen leben",
+     "article": null,
+     "plural": null,
+     "translation": "birga yashamoq",
+     "source": "handout"
+    },
+    {
+     "german_word": "Verkehr",
+     "article": "der",
+     "plural": null,
+     "translation": "transport",
+     "source": "handout"
+    },
+    {
+     "german_word": "U-Bahn",
+     "article": "die",
+     "plural": null,
+     "translation": "metro",
+     "source": "woerterbuch:A1-545"
+    },
+    {
+     "german_word": "Bus",
+     "article": "der",
+     "plural": null,
+     "translation": "avtobus",
+     "source": "handout"
+    },
+    {
+     "german_word": "Schule",
+     "article": "die",
+     "plural": null,
+     "translation": "maktab",
+     "source": "woerterbuch:A1-3"
+    },
+    {
+     "german_word": "Krankenhaus",
+     "article": "das",
+     "plural": null,
+     "translation": "kasalxona",
+     "source": "woerterbuch:A1-168"
+    },
+    {
+     "german_word": "ich möchte leben",
+     "article": null,
+     "plural": null,
+     "translation": "yashamoqchiman",
+     "source": "handout"
+    },
+    {
+     "german_word": "Lebensstil",
+     "article": "der",
+     "plural": null,
+     "translation": "yashash tarzi",
+     "source": "handout"
+    }
+   ]
+  },
+  "6": {
+   "page": 72,
+   "words": [
+    {
+     "german_word": "Beziehung",
+     "article": "die",
+     "plural": null,
+     "translation": "munosabat",
+     "source": "woerterbuch:A2-41"
+    },
+    {
+     "german_word": "Missverständnis",
+     "article": "das",
+     "plural": null,
+     "translation": "tushunmovchilik",
+     "source": "woerterbuch:A2-45"
+    },
+    {
+     "german_word": "Freundschaft",
+     "article": "die",
+     "plural": null,
+     "translation": "do‘stlik",
+     "source": "woerterbuch:A1-982"
+    },
+    {
+     "german_word": "zusammenleben",
+     "article": null,
+     "plural": null,
+     "translation": "birga yashamoq",
+     "source": "handout"
+    },
+    {
+     "german_word": "sich verstehen",
+     "article": null,
+     "plural": null,
+     "translation": "bir-birini tushunmoq, til topishmoq",
+     "source": "vizu"
+    },
+    {
+     "german_word": "erklären",
+     "article": null,
+     "plural": null,
+     "translation": "tushuntirmoq",
+     "source": "woerterbuch:A1-433"
+    },
+    {
+     "german_word": "hoffen",
+     "article": null,
+     "plural": null,
+     "translation": "umid qilmoq",
+     "source": "handout"
+    },
+    {
+     "german_word": "vermissen",
+     "article": null,
+     "plural": null,
+     "translation": "sog‘inmoq",
+     "source": "handout"
+    },
+    {
+     "german_word": "unterstützen",
+     "article": null,
+     "plural": null,
+     "translation": "qo‘llab-quvvatlamoq",
+     "source": "woerterbuch:A2-73"
+    },
+    {
+     "german_word": "respektieren",
+     "article": null,
+     "plural": null,
+     "translation": "hurmat qilmoq",
+     "source": "woerterbuch:A2-56"
+    },
+    {
+     "german_word": "ehrlich",
+     "article": null,
+     "plural": null,
+     "translation": "halol",
+     "source": "woerterbuch:A2-52"
+    },
+    {
+     "german_word": "schwierig",
+     "article": null,
+     "plural": null,
+     "translation": "qiyin",
+     "source": "woerterbuch:A2-470"
+    },
+    {
+     "german_word": "Veränderung",
+     "article": "die",
+     "plural": null,
+     "translation": "o‘zgarish",
+     "source": "woerterbuch:B1-335"
+    },
+    {
+     "german_word": "sich gewöhnen",
+     "article": null,
+     "plural": null,
+     "translation": "ko‘nikmoq",
+     "source": "handout"
+    },
+    {
+     "german_word": "Erfahrungen",
+     "article": "die",
+     "plural": "Erfahrungen",
+     "translation": "tajribalar",
+     "source": "vizu"
+    },
+    {
+     "german_word": "im Ausland",
+     "article": null,
+     "plural": null,
+     "translation": "chet elda",
+     "source": "handout"
+    },
+    {
+     "german_word": "Studium",
+     "article": "das",
+     "plural": null,
+     "translation": "o‘qish",
+     "source": "woerterbuch:A2-22"
+    },
+    {
+     "german_word": "arbeiten",
+     "article": null,
+     "plural": null,
+     "translation": "ishlamoq",
+     "source": "woerterbuch:A1-41"
+    },
+    {
+     "german_word": "Alltag",
+     "article": "der",
+     "plural": null,
+     "translation": "kundalik hayot",
+     "source": "handout"
+    },
+    {
+     "german_word": "Nachricht",
+     "article": "die",
+     "plural": null,
+     "translation": "xabar",
+     "source": "woerterbuch:A1-170"
+    },
+    {
+     "german_word": "E-Mail",
+     "article": "die",
+     "plural": null,
+     "translation": "elektron xat",
+     "source": "woerterbuch:B2-1065"
+    },
+    {
+     "german_word": "schreiben",
+     "article": null,
+     "plural": null,
+     "translation": "yozmoq",
+     "source": "woerterbuch:A1-67"
+    },
+    {
+     "german_word": "antworten",
+     "article": null,
+     "plural": null,
+     "translation": "javob bermoq",
+     "source": "woerterbuch:A1-179"
+    },
+    {
+     "german_word": "sich treffen",
+     "article": null,
+     "plural": null,
+     "translation": "uchrashmoq",
+     "source": "handout"
+    },
+    {
+     "german_word": "verbringen",
+     "article": null,
+     "plural": null,
+     "translation": "vaqt o‘tkazmoq",
+     "source": "handout"
+    },
+    {
+     "german_word": "allein",
+     "article": null,
+     "plural": null,
+     "translation": "yolg‘iz",
+     "source": "handout"
+    },
+    {
+     "german_word": "zusammen",
+     "article": null,
+     "plural": null,
+     "translation": "birga",
+     "source": "woerterbuch:A1-70"
+    },
+    {
+     "german_word": "oft",
+     "article": null,
+     "plural": null,
+     "translation": "tez-tez",
+     "source": "woerterbuch:A1-45"
+    },
+    {
+     "german_word": "selten",
+     "article": null,
+     "plural": null,
+     "translation": "kamdan-kam",
+     "source": "woerterbuch:A1-194"
+    },
+    {
+     "german_word": "verstehen",
+     "article": null,
+     "plural": null,
+     "translation": "tushunmoq",
+     "source": "woerterbuch:A1-63"
+    }
+   ]
+  },
+  "7": {
+   "page": 83,
+   "words": [
+    {
+     "german_word": "Flughafen",
+     "article": "der",
+     "plural": null,
+     "translation": "aeroport",
+     "source": "woerterbuch:A1-128"
+    },
+    {
+     "german_word": "Ticket",
+     "article": "das",
+     "plural": null,
+     "translation": "chipta",
+     "source": "woerterbuch:A1-127"
+    },
+    {
+     "german_word": "buchen",
+     "article": null,
+     "plural": null,
+     "translation": "bron qilmoq",
+     "source": "woerterbuch:B2-927"
+    },
+    {
+     "german_word": "ankommen",
+     "article": null,
+     "plural": null,
+     "translation": "yetib kelmoq",
+     "source": "woerterbuch:A1-553"
+    },
+    {
+     "german_word": "abfahren",
+     "article": null,
+     "plural": null,
+     "translation": "jo‘nab ketmoq",
+     "source": "woerterbuch:A1-811"
+    },
+    {
+     "german_word": "warten",
+     "article": null,
+     "plural": null,
+     "translation": "kutmoq",
+     "source": "woerterbuch:A1-196"
+    },
+    {
+     "german_word": "Fahrplan",
+     "article": "der",
+     "plural": null,
+     "translation": "qatnov jadvali",
+     "source": "woerterbuch:A1-526"
+    },
+    {
+     "german_word": "Reisezeit",
+     "article": "die",
+     "plural": null,
+     "translation": "sayohat vaqti",
+     "source": "handout"
+    },
+    {
+     "german_word": "Unterkunft",
+     "article": "die",
+     "plural": null,
+     "translation": "turar joy",
+     "source": "woerterbuch:A2-104"
+    },
+    {
+     "german_word": "Hotel",
+     "article": "das",
+     "plural": null,
+     "translation": "mehmonxona",
+     "source": "woerterbuch:A1-130"
+    },
+    {
+     "german_word": "reservieren",
+     "article": null,
+     "plural": null,
+     "translation": "band qilmoq",
+     "source": "woerterbuch:A2-111"
+    },
+    {
+     "german_word": "Sehenswürdigkeit",
+     "article": "die",
+     "plural": null,
+     "translation": "diqqatga sazovor joy",
+     "source": "woerterbuch:A2-281"
+    },
+    {
+     "german_word": "Museum",
+     "article": "das",
+     "plural": null,
+     "translation": "muzey",
+     "source": "woerterbuch:A1-224"
+    },
+    {
+     "german_word": "Kirche",
+     "article": "die",
+     "plural": null,
+     "translation": "cherkov",
+     "source": "handout"
+    },
+    {
+     "german_word": "Foto",
+     "article": "das",
+     "plural": null,
+     "translation": "rasm",
+     "source": "woerterbuch:A1-105"
+    },
+    {
+     "german_word": "fotografieren",
+     "article": null,
+     "plural": null,
+     "translation": "rasmga olmoq",
+     "source": "woerterbuch:A1-493"
+    },
+    {
+     "german_word": "Kultur",
+     "article": "die",
+     "plural": null,
+     "translation": "madaniyat",
+     "source": "woerterbuch:B2-950"
+    },
+    {
+     "german_word": "Essen",
+     "article": "das",
+     "plural": null,
+     "translation": "ovqat",
+     "source": "woerterbuch:A1-52"
+    },
+    {
+     "german_word": "probieren",
+     "article": null,
+     "plural": null,
+     "translation": "sinab ko‘rmoq",
+     "source": "handout"
+    },
+    {
+     "german_word": "kaufen",
+     "article": null,
+     "plural": null,
+     "translation": "sotib olmoq",
+     "source": "woerterbuch:A1-83"
+    },
+    {
+     "german_word": "Reisegruppe",
+     "article": "die",
+     "plural": null,
+     "translation": "sayohat guruhi",
+     "source": "woerterbuch:A2-477"
+    },
+    {
+     "german_word": "allein",
+     "article": null,
+     "plural": null,
+     "translation": "yolg‘iz",
+     "source": "handout"
+    },
+    {
+     "german_word": "zusammen",
+     "article": null,
+     "plural": null,
+     "translation": "birga",
+     "source": "woerterbuch:A1-70"
+    },
+    {
+     "german_word": "erleben",
+     "article": null,
+     "plural": null,
+     "translation": "boshdan kechirmoq",
+     "source": "handout"
+    },
+    {
+     "german_word": "Wetter",
+     "article": "das",
+     "plural": null,
+     "translation": "ob-havo",
+     "source": "woerterbuch:A1-93"
+    },
+    {
+     "german_word": "schön",
+     "article": null,
+     "plural": null,
+     "translation": "chiroyli",
+     "source": "woerterbuch:A1-62"
+    },
+    {
+     "german_word": "interessant",
+     "article": null,
+     "plural": null,
+     "translation": "qiziqarli",
+     "source": "woerterbuch:A2-570"
+    },
+    {
+     "german_word": "teuer",
+     "article": null,
+     "plural": null,
+     "translation": "qimmat",
+     "source": "woerterbuch:A1-118"
+    },
+    {
+     "german_word": "schnell",
+     "article": null,
+     "plural": null,
+     "translation": "tez",
+     "source": "woerterbuch:A1-42"
+    },
+    {
+     "german_word": "bequem",
+     "article": null,
+     "plural": null,
+     "translation": "qulay",
+     "source": "woerterbuch:A2-292"
+    }
+   ]
+  },
+  "8": {
+   "page": 93,
+   "words": [
+    {
+     "german_word": "kaufen",
+     "article": null,
+     "plural": null,
+     "translation": "sotib olmoq",
+     "source": "woerterbuch:A1-83"
+    },
+    {
+     "german_word": "Preis",
+     "article": "der",
+     "plural": null,
+     "translation": "narx",
+     "source": "woerterbuch:A1-163"
+    },
+    {
+     "german_word": "günstig",
+     "article": null,
+     "plural": null,
+     "translation": "arzon",
+     "source": "handout"
+    },
+    {
+     "german_word": "vergleichen",
+     "article": null,
+     "plural": null,
+     "translation": "taqqoslamoq",
+     "source": "woerterbuch:A2-461"
+    },
+    {
+     "german_word": "online",
+     "article": null,
+     "plural": null,
+     "translation": "onlayn",
+     "source": "woerterbuch:A1-294"
+    },
+    {
+     "german_word": "Rabatt",
+     "article": "der",
+     "plural": null,
+     "translation": "chegirma",
+     "source": "vizu"
+    },
+    {
+     "german_word": "Werbung",
+     "article": "die",
+     "plural": null,
+     "translation": "reklama",
+     "source": "handout"
+    },
+    {
+     "german_word": "beeinflussen",
+     "article": null,
+     "plural": null,
+     "translation": "ta’sir qilmoq",
+     "source": "woerterbuch:A2-233"
+    },
+    {
+     "german_word": "überzeugen",
+     "article": null,
+     "plural": null,
+     "translation": "ishontirmoq",
+     "source": "woerterbuch:A2-213"
+    },
+    {
+     "german_word": "Angebot",
+     "article": "das",
+     "plural": null,
+     "translation": "taklif",
+     "source": "woerterbuch:B2-1071"
+    },
+    {
+     "german_word": "Entscheidung",
+     "article": "die",
+     "plural": null,
+     "translation": "qaror",
+     "source": "woerterbuch:B1-11"
+    },
+    {
+     "german_word": "auswählen",
+     "article": null,
+     "plural": null,
+     "translation": "tanlamoq",
+     "source": "woerterbuch:A2-626"
+    },
+    {
+     "german_word": "Geschäft",
+     "article": "das",
+     "plural": null,
+     "translation": "do‘kon",
+     "source": "woerterbuch:A1-165"
+    },
+    {
+     "german_word": "anprobieren",
+     "article": null,
+     "plural": null,
+     "translation": "kiyib ko‘rmoq",
+     "source": "woerterbuch:A2-869"
+    },
+    {
+     "german_word": "Qualität",
+     "article": "die",
+     "plural": null,
+     "translation": "sifat",
+     "source": "handout"
+    },
+    {
+     "german_word": "unterscheiden",
+     "article": null,
+     "plural": null,
+     "translation": "farqlamoq",
+     "source": "woerterbuch:B2-747"
+    },
+    {
+     "german_word": "sofort",
+     "article": null,
+     "plural": null,
+     "translation": "darhol",
+     "source": "vizu"
+    },
+    {
+     "german_word": "Erfahrung",
+     "article": "die",
+     "plural": null,
+     "translation": "tajriba",
+     "source": "woerterbuch:A2-4"
+    },
+    {
+     "german_word": "bestellen",
+     "article": null,
+     "plural": null,
+     "translation": "buyurtma bermoq",
+     "source": "woerterbuch:A2-463"
+    },
+    {
+     "german_word": "Lieferung",
+     "article": "die",
+     "plural": null,
+     "translation": "yetkazib berish",
+     "source": "woerterbuch:B2-1075"
+    },
+    {
+     "german_word": "dauern",
+     "article": null,
+     "plural": null,
+     "translation": "davom etmoq",
+     "source": "vizu"
+    },
+    {
+     "german_word": "zurückgeben",
+     "article": null,
+     "plural": null,
+     "translation": "qaytarib bermoq",
+     "source": "woerterbuch:A2-483"
+    },
+    {
+     "german_word": "erhalten",
+     "article": null,
+     "plural": null,
+     "translation": "olmoq, qabul qilib olmoq",
+     "source": "vizu"
+    },
+    {
+     "german_word": "bequem",
+     "article": null,
+     "plural": null,
+     "translation": "qulay",
+     "source": "woerterbuch:A2-292"
+    },
+    {
+     "german_word": "teuer",
+     "article": null,
+     "plural": null,
+     "translation": "qimmat",
+     "source": "woerterbuch:A1-118"
+    },
+    {
+     "german_word": "sparen",
+     "article": null,
+     "plural": null,
+     "translation": "tejamoq",
+     "source": "woerterbuch:A2-529"
+    },
+    {
+     "german_word": "Budget",
+     "article": "das",
+     "plural": null,
+     "translation": "byudjet",
+     "source": "vizu"
+    },
+    {
+     "german_word": "planen",
+     "article": null,
+     "plural": null,
+     "translation": "rejalashtirmoq",
+     "source": "woerterbuch:A1-336"
+    },
+    {
+     "german_word": "notwendig",
+     "article": null,
+     "plural": null,
+     "translation": "zarur",
+     "source": "woerterbuch:B2-676"
+    },
+    {
+     "german_word": "verzichten",
+     "article": null,
+     "plural": null,
+     "translation": "voz kechmoq",
+     "source": "woerterbuch:B1-92"
+    }
+   ]
+  },
+  "9": {
+   "page": 103,
+   "words": [
+    {
+     "german_word": "lesen",
+     "article": null,
+     "plural": null,
+     "translation": "o‘qimoq",
+     "source": "woerterbuch:A1-65"
+    },
+    {
+     "german_word": "Nachrichten",
+     "article": "die",
+     "plural": "Nachrichten",
+     "translation": "yangiliklar",
+     "source": "vizu"
+    },
+    {
+     "german_word": "online",
+     "article": null,
+     "plural": null,
+     "translation": "onlayn",
+     "source": "woerterbuch:A1-294"
+    },
+    {
+     "german_word": "informieren",
+     "article": null,
+     "plural": null,
+     "translation": "ma’lumot bermoq",
+     "source": "woerterbuch:B1-80"
+    },
+    {
+     "german_word": "wichtig",
+     "article": null,
+     "plural": null,
+     "translation": "muhim",
+     "source": "woerterbuch:A1-87"
+    },
+    {
+     "german_word": "Information",
+     "article": "die",
+     "plural": null,
+     "translation": "ma’lumot",
+     "source": "woerterbuch:B2-1181"
+    },
+    {
+     "german_word": "Medien",
+     "article": "die",
+     "plural": "Medien",
+     "translation": "ommaviy axborot vositalari",
+     "source": "woerterbuch:B2-1176"
+    },
+    {
+     "german_word": "benutzen",
+     "article": null,
+     "plural": null,
+     "translation": "foydalanmoq",
+     "source": "vizu"
+    },
+    {
+     "german_word": "Smartphone",
+     "article": "das",
+     "plural": null,
+     "translation": "smartfon",
+     "source": "woerterbuch:B2-585"
+    },
+    {
+     "german_word": "schnell",
+     "article": null,
+     "plural": null,
+     "translation": "tez",
+     "source": "woerterbuch:A1-42"
+    },
+    {
+     "german_word": "modern",
+     "article": null,
+     "plural": null,
+     "translation": "zamonaviy",
+     "source": "woerterbuch:A1-292"
+    },
+    {
+     "german_word": "App",
+     "article": "die",
+     "plural": null,
+     "translation": "ilova",
+     "source": "woerterbuch:B2-461"
+    },
+    {
+     "german_word": "Fernsehen",
+     "article": "das",
+     "plural": null,
+     "translation": "televideniye",
+     "source": "vizu"
+    },
+    {
+     "german_word": "sehen",
+     "article": null,
+     "plural": null,
+     "translation": "ko‘rmoq",
+     "source": "handout"
+    },
+    {
+     "german_word": "Sendung",
+     "article": "die",
+     "plural": null,
+     "translation": "ko‘rsatuv, eshittirish",
+     "source": "vizu"
+    },
+    {
+     "german_word": "interessant",
+     "article": null,
+     "plural": null,
+     "translation": "qiziqarli",
+     "source": "woerterbuch:A2-570"
+    },
+    {
+     "german_word": "berichten",
+     "article": null,
+     "plural": null,
+     "translation": "xabar bermoq",
+     "source": "woerterbuch:B2-1178"
+    },
+    {
+     "german_word": "hören",
+     "article": null,
+     "plural": null,
+     "translation": "eshitmoq",
+     "source": "woerterbuch:A1-313"
+    },
+    {
+     "german_word": "Radio",
+     "article": "das",
+     "plural": null,
+     "translation": "radio",
+     "source": "woerterbuch:A1-186"
+    },
+    {
+     "german_word": "Musik",
+     "article": "die",
+     "plural": null,
+     "translation": "musiqa",
+     "source": "woerterbuch:A1-73"
+    },
+    {
+     "german_word": "täglich",
+     "article": null,
+     "plural": null,
+     "translation": "har kuni",
+     "source": "woerterbuch:A2-464"
+    },
+    {
+     "german_word": "unterwegs",
+     "article": null,
+     "plural": null,
+     "translation": "yo‘lda",
+     "source": "woerterbuch:A2-114"
+    },
+    {
+     "german_word": "Meinung",
+     "article": "die",
+     "plural": null,
+     "translation": "fikr",
+     "source": "woerterbuch:A2-50"
+    },
+    {
+     "german_word": "schreiben",
+     "article": null,
+     "plural": null,
+     "translation": "yozmoq",
+     "source": "woerterbuch:A1-67"
+    },
+    {
+     "german_word": "kommentieren",
+     "article": null,
+     "plural": null,
+     "translation": "izoh bermoq",
+     "source": "vizu"
+    },
+    {
+     "german_word": "diskutieren",
+     "article": null,
+     "plural": null,
+     "translation": "muhokama qilmoq",
+     "source": "woerterbuch:A2-13"
+    },
+    {
+     "german_word": "Internet",
+     "article": "das",
+     "plural": null,
+     "translation": "internet",
+     "source": "woerterbuch:A1-284"
+    }
+   ]
+  },
+  "10": {
+   "page": 124,
+   "words": [
+    {
+     "german_word": "lernen",
+     "article": null,
+     "plural": null,
+     "translation": "o‘rganmoq",
+     "source": "woerterbuch:A1-44"
+    },
+    {
+     "german_word": "Kurs",
+     "article": "der",
+     "plural": null,
+     "translation": "kurs",
+     "source": "vizu"
+    },
+    {
+     "german_word": "Aufgabe",
+     "article": "die",
+     "plural": null,
+     "translation": "vazifa",
+     "source": "handout"
+    },
+    {
+     "german_word": "Lehrbuch",
+     "article": "das",
+     "plural": null,
+     "translation": "darslik",
+     "source": "vizu"
+    },
+    {
+     "german_word": "Test",
+     "article": "der",
+     "plural": null,
+     "translation": "test, sinov",
+     "source": "vizu"
+    },
+    {
+     "german_word": "Hausaufgaben",
+     "article": "die",
+     "plural": "Hausaufgaben",
+     "translation": "uy vazifasi",
+     "source": "handout"
+    },
+    {
+     "german_word": "Lehrer",
+     "article": "der",
+     "plural": null,
+     "translation": "o‘qituvchi",
+     "source": "woerterbuch:A1-4"
+    },
+    {
+     "german_word": "erklären",
+     "article": null,
+     "plural": null,
+     "translation": "tushuntirmoq",
+     "source": "woerterbuch:A1-433"
+    },
+    {
+     "german_word": "sich erinnern",
+     "article": null,
+     "plural": null,
+     "translation": "eslamoq",
+     "source": "vizu"
+    },
+    {
+     "german_word": "Sprache",
+     "article": "die",
+     "plural": null,
+     "translation": "til",
+     "source": "woerterbuch:A1-104"
+    },
+    {
+     "german_word": "Wörterbuch",
+     "article": "das",
+     "plural": null,
+     "translation": "lug‘at",
+     "source": "woerterbuch:A1-421"
+    },
+    {
+     "german_word": "verbessern",
+     "article": null,
+     "plural": null,
+     "translation": "yaxshilamoq",
+     "source": "woerterbuch:A2-486"
+    },
+    {
+     "german_word": "Schule",
+     "article": "die",
+     "plural": null,
+     "translation": "maktab",
+     "source": "woerterbuch:A1-3"
+    },
+    {
+     "german_word": "Prüfung",
+     "article": "die",
+     "plural": null,
+     "translation": "imtihon",
+     "source": "woerterbuch:B2-1098"
+    },
+    {
+     "german_word": "Note",
+     "article": "die",
+     "plural": null,
+     "translation": "baho",
+     "source": "vizu"
+    },
+    {
+     "german_word": "Klassenarbeit",
+     "article": "die",
+     "plural": null,
+     "translation": "nazorat ishi",
+     "source": "woerterbuch:A1-762"
+    },
+    {
+     "german_word": "Wiederholung",
+     "article": "die",
+     "plural": null,
+     "translation": "takrorlash",
+     "source": "vizu"
+    },
+    {
+     "german_word": "bestehen",
+     "article": null,
+     "plural": null,
+     "translation": "(imtihondan) o‘tmoq",
+     "source": "vizu"
+    },
+    {
+     "german_word": "Weiterbildung",
+     "article": "die",
+     "plural": null,
+     "translation": "malaka oshirish",
+     "source": "woerterbuch:A2-204"
+    },
+    {
+     "german_word": "Kursleiter",
+     "article": "der",
+     "plural": null,
+     "translation": "kurs rahbari",
+     "source": "vizu"
+    },
+    {
+     "german_word": "Seminar",
+     "article": "das",
+     "plural": null,
+     "translation": "seminar",
+     "source": "woerterbuch:B2-1097"
+    },
+    {
+     "german_word": "teilnehmen",
+     "article": null,
+     "plural": null,
+     "translation": "qatnashmoq",
+     "source": "woerterbuch:A2-501"
+    },
+    {
+     "german_word": "sich anmelden",
+     "article": null,
+     "plural": null,
+     "translation": "ro‘yxatdan o‘tmoq",
+     "source": "vizu"
+    },
+    {
+     "german_word": "Zertifikat",
+     "article": "das",
+     "plural": null,
+     "translation": "sertifikat",
+     "source": "vizu"
+    },
+    {
+     "german_word": "Universität",
+     "article": "die",
+     "plural": null,
+     "translation": "universitet",
+     "source": "woerterbuch:A1-167"
+    },
+    {
+     "german_word": "Ausbildung",
+     "article": "die",
+     "plural": null,
+     "translation": "ta’lim",
+     "source": "woerterbuch:A2-21"
+    },
+    {
+     "german_word": "Praktikum",
+     "article": "das",
+     "plural": null,
+     "translation": "amaliyot",
+     "source": "woerterbuch:A2-148"
+    },
+    {
+     "german_word": "die Prüfung bestehen",
+     "article": null,
+     "plural": null,
+     "translation": "imtihondan o‘tmoq",
+     "source": "vizu"
+    },
+    {
+     "german_word": "Beruf",
+     "article": "der",
+     "plural": null,
+     "translation": "kasb",
+     "source": "woerterbuch:A1-166"
+    },
+    {
+     "german_word": "Karriere",
+     "article": "die",
+     "plural": null,
+     "translation": "karera",
+     "source": "woerterbuch:B2-367"
+    }
+   ]
+  },
+  "11": {
+   "page": 146,
+   "words": [
+    {
+     "german_word": "Umwelt",
+     "article": "die",
+     "plural": null,
+     "translation": "atrof-muhit",
+     "source": "woerterbuch:B2-658"
+    },
+    {
+     "german_word": "schützen",
+     "article": null,
+     "plural": null,
+     "translation": "himoya qilmoq",
+     "source": "woerterbuch:A2-79"
+    },
+    {
+     "german_word": "Natur",
+     "article": "die",
+     "plural": null,
+     "translation": "tabiat",
+     "source": "woerterbuch:B2-1264"
+    },
+    {
+     "german_word": "Erde",
+     "article": "die",
+     "plural": null,
+     "translation": "yer",
+     "source": "woerterbuch:A1-305"
+    },
+    {
+     "german_word": "Müll",
+     "article": "der",
+     "plural": null,
+     "translation": "axlat",
+     "source": "woerterbuch:B2-1276"
+    },
+    {
+     "german_word": "recyceln",
+     "article": null,
+     "plural": null,
+     "translation": "qayta ishlamoq",
+     "source": "woerterbuch:A2-371"
+    },
+    {
+     "german_word": "trennen",
+     "article": null,
+     "plural": null,
+     "translation": "ajratmoq, saralamoq",
+     "source": "vizu"
+    },
+    {
+     "german_word": "Müllberg",
+     "article": "der",
+     "plural": null,
+     "translation": "axlat uyumi",
+     "source": "vizu"
+    },
+    {
+     "german_word": "Müllcontainer",
+     "article": "der",
+     "plural": null,
+     "translation": "axlat konteyneri",
+     "source": "vizu"
+    },
+    {
+     "german_word": "Abfall",
+     "article": "der",
+     "plural": null,
+     "translation": "chiqindi",
+     "source": "vizu"
+    },
+    {
+     "german_word": "Klima",
+     "article": "das",
+     "plural": null,
+     "translation": "iqlim",
+     "source": "woerterbuch:B2-1263"
+    },
+    {
+     "german_word": "Wetter",
+     "article": "das",
+     "plural": null,
+     "translation": "ob-havo",
+     "source": "woerterbuch:A1-93"
+    },
+    {
+     "german_word": "sich verändern",
+     "article": null,
+     "plural": null,
+     "translation": "o‘zgarmoq",
+     "source": "vizu"
+    },
+    {
+     "german_word": "Klimakatastrophe",
+     "article": "die",
+     "plural": null,
+     "translation": "iqlim falokati",
+     "source": "vizu"
+    },
+    {
+     "german_word": "Erderwärmung",
+     "article": "die",
+     "plural": null,
+     "translation": "global isish",
+     "source": "woerterbuch:B2-1262"
+    },
+    {
+     "german_word": "Energiesparen",
+     "article": null,
+     "plural": null,
+     "translation": "energiyani tejash",
+     "source": "vizu"
+    },
+    {
+     "german_word": "Fahrt",
+     "article": "die",
+     "plural": null,
+     "translation": "safar, yo‘l yurish",
+     "source": "vizu"
+    },
+    {
+     "german_word": "zu Fuß",
+     "article": null,
+     "plural": null,
+     "translation": "piyoda",
+     "source": "vizu"
+    },
+    {
+     "german_word": "Fahrrad",
+     "article": "das",
+     "plural": null,
+     "translation": "velosiped",
+     "source": "woerterbuch:A1-74"
+    },
+    {
+     "german_word": "öffentlichen Verkehrsmittel",
+     "article": "die",
+     "plural": "öffentlichen Verkehrsmittel",
+     "translation": "jamoat transporti",
+     "source": "vizu"
+    },
+    {
+     "german_word": "erneuerbar",
+     "article": null,
+     "plural": null,
+     "translation": "qayta tiklanuvchi",
+     "source": "woerterbuch:B2-1269"
+    },
+    {
+     "german_word": "stoßen",
+     "article": null,
+     "plural": null,
+     "translation": "itarmoq, turtmoq",
+     "source": "vizu"
+    },
+    {
+     "german_word": "Strom",
+     "article": "der",
+     "plural": null,
+     "translation": "elektr toki",
+     "source": "vizu"
+    },
+    {
+     "german_word": "Energie",
+     "article": "die",
+     "plural": null,
+     "translation": "energiya",
+     "source": "woerterbuch:B2-1270"
+    },
+    {
+     "german_word": "Wasser",
+     "article": "das",
+     "plural": null,
+     "translation": "suv",
+     "source": "woerterbuch:A1-10"
+    }
+   ]
+  },
+  "12": {
+   "page": 163,
+   "words": [
+    {
+     "german_word": "Fest",
+     "article": "das",
+     "plural": null,
+     "translation": "bayram",
+     "source": "woerterbuch:A1-347"
+    },
+    {
+     "german_word": "Tradition",
+     "article": "die",
+     "plural": null,
+     "translation": "an’ana",
+     "source": "woerterbuch:B2-952"
+    },
+    {
+     "german_word": "Bräuche",
+     "article": "die",
+     "plural": "Bräuche",
+     "translation": "urf-odatlar",
+     "source": "vizu"
+    },
+    {
+     "german_word": "Kultur",
+     "article": "die",
+     "plural": null,
+     "translation": "madaniyat",
+     "source": "woerterbuch:B2-950"
+    },
+    {
+     "german_word": "Gesellschaft",
+     "article": "die",
+     "plural": null,
+     "translation": "jamiyat",
+     "source": "woerterbuch:B2-1301"
+    },
+    {
+     "german_word": "Werte",
+     "article": "die",
+     "plural": "Werte",
+     "translation": "qadriyatlar",
+     "source": "vizu"
+    },
+    {
+     "german_word": "feiern",
+     "article": null,
+     "plural": null,
+     "translation": "nishonlamoq",
+     "source": "woerterbuch:A1-351"
+    },
+    {
+     "german_word": "bewahren",
+     "article": null,
+     "plural": null,
+     "translation": "saqlab qolmoq",
+     "source": "woerterbuch:B2-965"
+    },
+    {
+     "german_word": "weitergeben",
+     "article": null,
+     "plural": null,
+     "translation": "(avloddan avlodga) yetkazmoq",
+     "source": "vizu"
+    },
+    {
+     "german_word": "teilnehmen",
+     "article": null,
+     "plural": null,
+     "translation": "qatnashmoq",
+     "source": "woerterbuch:A2-501"
+    },
+    {
+     "german_word": "respektieren",
+     "article": null,
+     "plural": null,
+     "translation": "hurmat qilmoq",
+     "source": "woerterbuch:A2-56"
+    },
+    {
+     "german_word": "verbinden",
+     "article": null,
+     "plural": null,
+     "translation": "bog‘lamoq, birlashtirmoq",
+     "source": "vizu"
+    },
+    {
+     "german_word": "Familie",
+     "article": "die",
+     "plural": null,
+     "translation": "oila",
+     "source": "woerterbuch:A1-76"
+    },
+    {
+     "german_word": "Gemeinschaft",
+     "article": "die",
+     "plural": null,
+     "translation": "jamoa",
+     "source": "woerterbuch:B2-973"
+    },
+    {
+     "german_word": "Freundschaft",
+     "article": "die",
+     "plural": null,
+     "translation": "do‘stlik",
+     "source": "woerterbuch:A1-982"
+    },
+    {
+     "german_word": "Nachbarn",
+     "article": "die",
+     "plural": "Nachbarn",
+     "translation": "qo‘shnilar",
+     "source": "vizu"
+    },
+    {
+     "german_word": "Zusammenleben",
+     "article": "das",
+     "plural": null,
+     "translation": "birga yashash",
+     "source": "woerterbuch:A2-345"
+    },
+    {
+     "german_word": "Hilfe",
+     "article": "die",
+     "plural": null,
+     "translation": "yordam",
+     "source": "vizu"
+    },
+    {
+     "german_word": "Vielfalt",
+     "article": "die",
+     "plural": null,
+     "translation": "xilma-xillik",
+     "source": "woerterbuch:B2-969"
+    },
+    {
+     "german_word": "Integration",
+     "article": "die",
+     "plural": null,
+     "translation": "integratsiya",
+     "source": "woerterbuch:B2-944"
+    },
+    {
+     "german_word": "Sprache",
+     "article": "die",
+     "plural": null,
+     "translation": "til",
+     "source": "woerterbuch:A1-104"
+    },
+    {
+     "german_word": "Identität",
+     "article": "die",
+     "plural": null,
+     "translation": "shaxsiyat",
+     "source": "woerterbuch:B2-964"
+    },
+    {
+     "german_word": "Unterschiede",
+     "article": "die",
+     "plural": "Unterschiede",
+     "translation": "farqlar",
+     "source": "vizu"
+    },
+    {
+     "german_word": "Zusammenhalt",
+     "article": "der",
+     "plural": null,
+     "translation": "ahillik, jipslik",
+     "source": "vizu"
+    },
+    {
+     "german_word": "Ehrenamt",
+     "article": "das",
+     "plural": null,
+     "translation": "ko‘ngilli faoliyat",
+     "source": "woerterbuch:B2-1326"
+    },
+    {
+     "german_word": "Engagement",
+     "article": "das",
+     "plural": null,
+     "translation": "faollik",
+     "source": "woerterbuch:B2-431"
+    },
+    {
+     "german_word": "Verantwortung",
+     "article": "die",
+     "plural": null,
+     "translation": "mas’uliyat",
+     "source": "woerterbuch:A2-7"
+    },
+    {
+     "german_word": "Toleranz",
+     "article": "die",
+     "plural": null,
+     "translation": "bag‘rikenglik",
+     "source": "woerterbuch:B2-782"
+    },
+    {
+     "german_word": "Gleichberechtigung",
+     "article": "die",
+     "plural": null,
+     "translation": "teng huquqlilik",
+     "source": "woerterbuch:B2-1307"
+    },
+    {
+     "german_word": "Zukunft",
+     "article": "die",
+     "plural": null,
+     "translation": "kelajak",
+     "source": "woerterbuch:B2-1283"
+    }
+   ]
+  },
+  "13": {
+   "page": 183,
+   "words": [
+    {
+     "german_word": "Geld",
+     "article": "das",
+     "plural": null,
+     "translation": "pul",
+     "source": "woerterbuch:A1-162"
+    },
+    {
+     "german_word": "Preis",
+     "article": "der",
+     "plural": null,
+     "translation": "narx",
+     "source": "woerterbuch:A1-163"
+    },
+    {
+     "german_word": "Einkauf",
+     "article": "der",
+     "plural": null,
+     "translation": "xarid",
+     "source": "vizu"
+    },
+    {
+     "german_word": "Supermarkt",
+     "article": "der",
+     "plural": null,
+     "translation": "supermarket",
+     "source": "woerterbuch:A1-523"
+    },
+    {
+     "german_word": "Rechnung",
+     "article": "die",
+     "plural": null,
+     "translation": "hisob, chek",
+     "source": "vizu"
+    },
+    {
+     "german_word": "Angebot",
+     "article": "das",
+     "plural": null,
+     "translation": "taklif",
+     "source": "woerterbuch:B2-1071"
+    },
+    {
+     "german_word": "bezahlen",
+     "article": null,
+     "plural": null,
+     "translation": "to‘lamoq",
+     "source": "woerterbuch:A1-28"
+    },
+    {
+     "german_word": "sparen",
+     "article": null,
+     "plural": null,
+     "translation": "tejamoq",
+     "source": "woerterbuch:A2-529"
+    },
+    {
+     "german_word": "kaufen",
+     "article": null,
+     "plural": null,
+     "translation": "sotib olmoq",
+     "source": "woerterbuch:A1-83"
+    },
+    {
+     "german_word": "verkaufen",
+     "article": null,
+     "plural": null,
+     "translation": "sotmoq",
+     "source": "woerterbuch:A1-153"
+    },
+    {
+     "german_word": "kosten",
+     "article": null,
+     "plural": null,
+     "translation": "(narxi) turmoq",
+     "source": "vizu"
+    },
+    {
+     "german_word": "verdienen",
+     "article": null,
+     "plural": null,
+     "translation": "pul ishlamoq",
+     "source": "woerterbuch:A2-159"
+    },
+    {
+     "german_word": "Konto",
+     "article": "das",
+     "plural": null,
+     "translation": "bank hisob raqami",
+     "source": "vizu"
+    },
+    {
+     "german_word": "Bank",
+     "article": "die",
+     "plural": null,
+     "translation": "bank",
+     "source": "woerterbuch:A1-164"
+    },
+    {
+     "german_word": "Karte",
+     "article": "die",
+     "plural": null,
+     "translation": "karta (bank kartasi)",
+     "source": "vizu"
+    },
+    {
+     "german_word": "Bargeld",
+     "article": "das",
+     "plural": null,
+     "translation": "naqd pul",
+     "source": "vizu"
+    },
+    {
+     "german_word": "Überweisung",
+     "article": "die",
+     "plural": null,
+     "translation": "pul o‘tkazmasi",
+     "source": "vizu"
+    },
+    {
+     "german_word": "Automat",
+     "article": "der",
+     "plural": null,
+     "translation": "bankomat, avtomat",
+     "source": "vizu"
+    },
+    {
+     "german_word": "Budget",
+     "article": "das",
+     "plural": null,
+     "translation": "byudjet",
+     "source": "vizu"
+    },
+    {
+     "german_word": "Ausgaben",
+     "article": "die",
+     "plural": "Ausgaben",
+     "translation": "xarajatlar",
+     "source": "vizu"
+    },
+    {
+     "german_word": "Einnahmen",
+     "article": "die",
+     "plural": "Einnahmen",
+     "translation": "daromadlar",
+     "source": "vizu"
+    },
+    {
+     "german_word": "Miete",
+     "article": "die",
+     "plural": null,
+     "translation": "ijara",
+     "source": "woerterbuch:A2-184"
+    },
+    {
+     "german_word": "Kosten",
+     "article": "die",
+     "plural": "Kosten",
+     "translation": "xarajatlar, narx",
+     "source": "vizu"
+    },
+    {
+     "german_word": "Einkommen",
+     "article": "das",
+     "plural": null,
+     "translation": "daromad",
+     "source": "handout"
+    },
+    {
+     "german_word": "Job",
+     "article": "der",
+     "plural": null,
+     "translation": "ish",
+     "source": "vizu"
+    },
+    {
+     "german_word": "Taschengeld",
+     "article": "das",
+     "plural": null,
+     "translation": "cho‘ntak puli",
+     "source": "vizu"
+    },
+    {
+     "german_word": "Zukunft",
+     "article": "die",
+     "plural": null,
+     "translation": "kelajak",
+     "source": "woerterbuch:B2-1283"
+    },
+    {
+     "german_word": "Planung",
+     "article": "die",
+     "plural": null,
+     "translation": "rejalashtirish",
+     "source": "woerterbuch:B2-648"
+    },
+    {
+     "german_word": "Sicherheit",
+     "article": "die",
+     "plural": null,
+     "translation": "xavfsizlik",
+     "source": "handout"
+    }
+   ]
+  }
+ },
+ "bilingual": [
+  {
+   "lesson": "9",
+   "german_word": "Medien",
+   "article": "die",
+   "old": "Zeitungen, Internet, Fernsehen, Radio usw.",
+   "new": "ommaviy axborot vositalari (Zeitungen, Internet, Fernsehen, Radio usw.)"
+  },
+  {
+   "lesson": "9",
+   "german_word": "Nachrichten",
+   "article": "die",
+   "old": "Informationen über aktuelle Ereignisse",
+   "new": "yangiliklar (Informationen über aktuelle Ereignisse)"
+  },
+  {
+   "lesson": "9",
+   "german_word": "Vorteil",
+   "article": "der",
+   "old": "etwas Gutes, ein positiver Aspekt",
+   "new": "afzallik, foydali tomon (etwas Gutes, ein positiver Aspekt)"
+  },
+  {
+   "lesson": "9",
+   "german_word": "Nachteil",
+   "article": "der",
+   "old": "etwas Schlechtes, ein negativer Aspekt",
+   "new": "kamchilik, salbiy tomon (etwas Schlechtes, ein negativer Aspekt)"
+  },
+  {
+   "lesson": "9",
+   "german_word": "Quellen",
+   "article": "die",
+   "old": "Orte, wo man Informationen findet",
+   "new": "manbalar (Orte, wo man Informationen findet)"
+  },
+  {
+   "lesson": "9",
+   "german_word": "Meinung",
+   "article": "die",
+   "old": "das, was man denkt",
+   "new": "fikr (das, was man denkt)"
+  }
+ ]
+}

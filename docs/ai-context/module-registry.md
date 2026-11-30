@@ -109,8 +109,11 @@ API prefixes are listed without `/api/v1` (every router is mounted bare and unde
 - **Tests:** `test_woerterbuch`, `test_a2_module_separation`; unit `wortschatz-filter.test.mjs`; E2E `a2-module-separation.spec.ts`.
 - **Rules:** never overwrite the book's word / article / translation; never use a `needs_review` entry; "die" + plural == word
   = plural form (no Artikel / Plural question). Written Wortschatz worksheets are `writings.competency = WORTSCHATZ`.
-- **A2:** words L1 60 · L2 40 · L3 60 · L4 50 · L9 6 (L5–8, L10–13: book page has no translated list); L9 "translations" are
-  German explanations (book).
+- **A2:** words L1 60 · L2 40 · L3 60 · L4 50 (book, translated) and since 2026-11-30 L5–13 from the book's untranslated lists
+  (`app/data/a2_wortliste.json`: Uzbek from the Wörterbuch / lesson handout / written by VIZU — source in `data_sources`; script
+  `app/scripts/a2_wortschatz_book.py` plan / apply): L5–L10 30, L11 25, L12 30, L13 29; L9's six words keep the German explanation.
+- **Completion (A2, 2026-11-30):** `lms/progress.CORE_COMPETENCIES` — only Lesen, Hören, Sprechen, Schreiben decide; videos count nowhere
+  on A2; Wortschatz, Frage des Themas and the rest are optional (`test_a2_core_completion`). Other levels unchanged.
 
 ## 6. Lesen
 

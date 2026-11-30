@@ -11,6 +11,9 @@ Signals are read from the existing sources, never re-implemented:
     server-graded attempts (results.py), with the legacy VOCABULARY / LESSON
     quiz as fallback while old lessons still have them.
 
+A level in CORE_COMPETENCIES (A2) is completed by those competencies alone and
+watching videos counts nowhere on it; everything else there is optional.
+
 A competency is "tracked" when it has such a signal; only tracked, published,
 available competencies decide lesson completion — opening a page or pressing
 a button never completes a lesson. A competency with only text / resources is
@@ -69,6 +72,9 @@ SKILL_OF = {
     "ABSCHLUSSTEST": "yakuniy",
 }
 LEGACY_QUIZ_OF = {"WORTSCHATZ": QUIZ_TYPE_VOCABULARY, "ABSCHLUSSTEST": QUIZ_TYPE_LESSON}
+# level -> the only competencies that decide lesson completion there (owner, 2026-11-30: A2 = Lesen, Hören, Schreiben, Sprechen; videos do
+# not count, Wortschatz, Frage des Themas and the rest are optional)
+CORE_COMPETENCIES = {"A2": ("LESEN", "HOEREN", "SCHREIBEN", "SPRECHEN")}
 
 
 def competency_order_for_level(level: str | None) -> tuple[str, ...]:
@@ -194,6 +200,7 @@ def compute(db: Session, user: User, lesson: Lesson) -> dict:
     competency, hidden ones included, no lock overlay (see present())."""
     course, _ = structure.lesson_level(db, lesson)
     competency_order = competency_order_for_level(course.level if course else None)
+    core = CORE_COMPETENCIES.get(((course.level if course else None) or "").strip().upper())
     stored_comps = {comp.kind: comp for comp in structure.ensure_competencies(db, lesson)}
     comps = [stored_comps[kind] for kind in competency_order]
     skills = skill_results.lesson_skill_results(db, user.id, lesson.id)["skills"]
@@ -234,7 +241,7 @@ def compute(db: Session, user: User, lesson: Lesson) -> dict:
                     part = _legacy_quiz_part(db, user.id, lesson.id, LEGACY_QUIZ_OF[kind])
                 if part:
                     parts.append(part)
-            if kind_videos:
+            if kind_videos and not core:
                 parts.append(_video_part(kind_videos, vprog))
 
         tracked = bool(parts)
@@ -275,9 +282,10 @@ def compute(db: Session, user: User, lesson: Lesson) -> dict:
         )
 
     visible = [c for c in items if c["is_published"]]
-    counted = [c for c in visible if c["available"] and c["tracked"]]
+    deciding = [c for c in visible if c["kind"] in core] if core else visible
+    counted = [c for c in deciding if c["available"] and c["tracked"]]
     if not counted:
-        counted = [c for c in visible if c["available"]]
+        counted = [c for c in deciding if c["available"]]
     for c in counted:
         c["counts_for_completion"] = True
     done = sum(c["progress_status"] == PROGRESS_COMPLETED for c in counted)

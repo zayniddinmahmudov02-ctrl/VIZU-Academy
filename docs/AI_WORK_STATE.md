@@ -5,8 +5,8 @@ Updated 2026-11-30. Overwrite at the end of each substantial task (≤ 40 lines)
 ## Current task
 
 None open. **Multilevel Modelltests 1–10 on production** (overlays 42 + 43, 2026-11-30): all keys entered; 2–10 are DRAFT until the owner
-uploads the Hören audio and publishes (`docs/multilevel-modelltests.md`). Overlay 44 (connection fixes) is live. Server = `7b8f9f97` + 17
-uncommitted files until the owner pushes: then sync first (`current-state.md`). **Never restart / build during a live video lesson.**
+uploads the Hören audio and publishes (`docs/multilevel-modelltests.md`). Overlays 44 (connection fixes) and 45 (A2 completion + word lists) are live. Server = `afd07fca` +
+4 uncommitted files until the owner pushes: then sync first (`current-state.md`). **Never restart / build during a live video lesson.**
 
 **Standing authorization (owner, 2026-11-29 "deploy qil doim"):** release finished, tested changes without asking (usual backup and
 checks). Still ask for a GitHub push, destructive / data steps and anything that failed tests.
@@ -18,7 +18,7 @@ checks). Still ask for a GitHub push, destructive / data steps and anything that
 
 ## Waiting for the owner
 
-0. Cloudflare: switch HTTP/3 (QUIC) off. Push from GitHub Desktop. Multilevel 2–10: Hören audio, publish. B1: Hören audio / keys (lessons 11–20 have no audio).
+0. Check the 58 VIZU-written A2 translations (`data_sources.translation = vizu`). Cloudflare: switch HTTP/3 (QUIC) off. Push from GitHub Desktop. Multilevel 2–10: Hören audio, publish. B1: Hören audio / keys (lessons 11–20 have no audio).
 1. The A1 course is open until its enrollment deadline 2026-12-05 (extend in Admin → Online Kurslar if wanted).
 2. No auto-deploy call reached the server after the pushes of 23:03 and 23:55: check
    the GitHub Actions run and the secrets `PROD_SSH_KEY`, `PROD_SSH_HOST`, `PROD_SSH_KNOWN_HOSTS` (`docs/github-auto-deploy.md`).
