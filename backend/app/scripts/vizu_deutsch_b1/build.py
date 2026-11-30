@@ -1,5 +1,5 @@
 """Writes the VIZU-DEUTSCH B1 book content as import documents:
-app/data/vizu_deutsch_b1/unterricht_01.json … unterricht_16.json.
+app/data/vizu_deutsch_b1/unterricht_01.json … unterricht_20.json.
 
     python -m app.scripts.vizu_deutsch_b1.build
     python -m app.scripts.vizu_deutsch_b1.build --modules 1
@@ -14,7 +14,7 @@ from app.scripts.vizu_deutsch_b1.grammar_extra import GRAMMAR
 from app.scripts.vizu_deutsch_b1.uz import uzbek_sets
 from app.services.content_import.schema import SCHEMA_VERSION, ContentDocument
 
-MODULES = range(1, 21)  # 1-16 from the book; 17-20 written by VIZU from the table of contents (the files have no pages for them)
+MODULES = range(1, 21)  # the book's 20 lessons
 OUT_DIR = Path(__file__).resolve().parents[2] / "data" / "vizu_deutsch_b1"
 LETTERS = "ABCDEFGHIJ"
 

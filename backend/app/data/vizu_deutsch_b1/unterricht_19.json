@@ -11,8 +11,11 @@
    "skill": "kompetenz",
    "title": "Einführung: B1 19. Unterricht",
    "source": "vizu",
+   "metadata": {
+    "book_page": 362
+   },
    "competency": "EINFUEHRUNG",
-   "html": "<h3>B1 19. Unterricht — Feste und Traditionen</h3><p><strong>Mavzu:</strong> Feste und Traditionen · <strong>Grammatik:</strong> Konjunktiv I (indirekte Rede)</p><h4>Dars maqsadlari</h4><ul><li>Konjunktiv I yasalishi: er komme, sie sei;</li><li>boshqaning gapini yetkazish va olmoshlarning o'zgarishi;</li><li>bayram va urf-odat so'zlari.</li></ul><h4>Dars oxirida siz quyidagilarni bajara olasiz</h4><ul><li>o'z bayramingiz haqida gapirasiz;</li><li>bayramlar haqidagi matnlarni tushunasiz;</li><li>radio xabarini tinglaysiz;</li><li>taklifnoma va fikr yozasiz, bayram rejalashtirasiz.</li></ul><h4>Darsning tuzilishi</h4><p>Einführung → Wortschatz → Grammatik → Lesen → Hören → Sprechen → Schreiben → Übungen → Abschlusstest → Zusammenfassung</p><p>Dars materiallari VIZU Academy tomonidan kurs mundarijasi asosida tayyorlangan.</p>"
+   "html": "<h3>B1 19. Unterricht — Feste und Traditionen</h3><p><strong>Mavzu:</strong> Feste und Traditionen · <strong>Grammatik:</strong> Indirekte Rede — Konjunktiv I</p><h4>Dars maqsadlari</h4><ul><li>boshqaning gapini yetkazish: dass, ob, W-so'z + Konjunktiv I;</li><li>shakl Indikativ bilan bir xil bo'lsa — Konjunktiv II;</li><li>bayram va urf-odat so'zlari.</li></ul><h4>Dars oxirida siz quyidagilarni bajara olasiz</h4><ul><li>qaysi bayram siz uchun muhimligini aytasiz;</li><li>blog, maqola, film e'lonlari, o'quvchi xatlari va qoidalarni o'qiysiz;</li><li>to'rt qismli Hören topshiriqlarini bajarasiz;</li><li>xat, fikr va rasmiy uzr xati yozasiz;</li><li>aksiyani birga rejalashtirasiz va taqdimot qilasiz.</li></ul><h4>Darsning tuzilishi</h4><p>Einführung → Wortschatz → Grammatik → Lesen → Hören → Sprechen → Schreiben → Übungen → Abschlusstest → Zusammenfassung</p>"
   },
   {
    "content_id": "vizu-b1-l19-frage-01",
@@ -20,17 +23,19 @@
    "module": 1,
    "lesson": 19,
    "skill": "frage",
-   "title": "Frage des Themas: Welches Fest ist für Sie besonders wichtig?",
-   "source": "vizu",
-   "prompt": "Welches Fest ist für Sie besonders wichtig?",
+   "title": "Frage des Themas: Welche Feste und Traditionen sind Ihnen wichtig?",
+   "source": "book",
+   "metadata": {
+    "book_page": 363
+   },
+   "prompt": "Welche Feste und Traditionen sind Ihnen besonders wichtig und warum?",
    "questions": [
-    "Für mich ist … besonders wichtig, weil …",
-    "An diesem Tag …",
-    "Meine Großeltern sagen, das Fest sei …",
-    "Zur Tradition gehört …"
+    "Fest",
+    "Tradition",
+    "Familie"
    ],
-   "min_duration": 45,
-   "max_duration": 180
+   "min_duration": 30,
+   "max_duration": 150
   },
   {
    "content_id": "vizu-b1-l19-grammatik-01",
@@ -38,26 +43,27 @@
    "module": 1,
    "lesson": 19,
    "skill": "grammatik",
-   "title": "Grammatik: Konjunktiv I (indirekte Rede)",
-   "source": "vizu",
+   "title": "Grammatik: Indirekte Rede — Konjunktiv I",
+   "source": "book",
    "metadata": {
-    "note": "Von VIZU nach dem Inhaltsverzeichnis erstellt (keine Buchseiten) — vor dem Veröffentlichen prüfen."
+    "book_page": "364-367",
+    "note": "Lösungen von VIZU nach den Regeln im Buch; S. 364 „fuhren“ korrigiert: führen."
    },
    "rules": [
     {
-     "title": "Konjunktiv I (indirekte Rede)",
-     "html": "<h3>Konjunktiv I — indirekte Rede</h3><p>Mit dem Konjunktiv I gibt man wieder, was eine andere Person gesagt hat, vor allem in Nachrichten, Zeitungen und Berichten.</p><p><strong>Bildung:</strong> Verbstamm + Endung (-e, -est, -e, -en, -et, -en). Am häufigsten ist die 3. Person Singular: er komm<strong>e</strong>.</p><table><thead><tr><th>Infinitiv</th><th>er / sie / es</th><th>sie (Plural)</th></tr></thead><tbody><tr><td>sein</td><td>sei</td><td>seien</td></tr><tr><td>haben</td><td>habe</td><td>(hätten)</td></tr><tr><td>werden</td><td>werde</td><td>(würden)</td></tr><tr><td>kommen</td><td>komme</td><td>(kämen / würden kommen)</td></tr><tr><td>können</td><td>könne</td><td>(könnten)</td></tr><tr><td>müssen</td><td>müsse</td><td>(müssten)</td></tr><tr><td>wissen</td><td>wisse</td><td>(wüssten)</td></tr></tbody></table><p>Ist der Konjunktiv I nicht vom Präsens zu unterscheiden (z. B. sie haben), nimmt man den Konjunktiv II (sie hätten).</p><h4>Beispiele</h4><ul><li>Er sagt: „Ich komme zum Fest.“ → Er sagt, er <strong>komme</strong> zum Fest.</li><li>Sie sagt: „Das Fest ist schön.“ → Sie sagt, das Fest <strong>sei</strong> schön.</li><li>Vergangenheit: Er sagte, er <strong>sei</strong> dort <strong>gewesen</strong> / er <strong>habe</strong> viel <strong>getanzt</strong>.</li></ul><p>In der indirekten Rede ändern sich auch die Pronomen: ich → er / sie, mein → sein / ihr.</p>"
+     "title": "Indirekte Rede — Konjunktiv I",
+     "html": "<p>Mit der indirekten Rede geben wir wieder, was jemand gesagt, gedacht oder gefragt hat. Wir benutzen dafür den Konjunktiv I. Sie wird oft in Nachrichten, Berichten und formellen Texten verwendet.</p><h4>Struktur: Hauptsatz + dass / ob / W-Fragewort … Verb im Konjunktiv I</h4><ul><li>Aussagesatz: Er sagt, dass er keine Zeit habe.</li><li>Fragesatz: Sie fragt, ob er komme.</li><li>W-Frage: Er möchte wissen, wann sie ankomme.</li></ul><h4>Formen: meist Präsens-Stamm + Endungen</h4><table><thead><tr><th>Person</th><th>machen</th><th>sein / haben</th></tr></thead><tbody><tr><td>ich</td><td>mache</td><td>sei / habe</td></tr><tr><td>du</td><td>machest</td><td>seiest / habest</td></tr><tr><td>er / sie / es</td><td>mache</td><td>sei / habe</td></tr><tr><td>wir</td><td>machen</td><td>seien / haben</td></tr><tr><td>ihr</td><td>machet</td><td>seiet / habet</td></tr><tr><td>sie / Sie</td><td>machen</td><td>seien / haben</td></tr></tbody></table><h4>Direkte → indirekte Rede</h4><table><thead><tr><th>Art</th><th>direkt</th><th>indirekt</th></tr></thead><tbody><tr><td>Aussagesatz</td><td>„Ich habe keine Zeit.“</td><td>Er sagt, dass er keine Zeit habe.</td></tr><tr><td>Ja / Nein-Frage</td><td>„Kommst du morgen?“</td><td>Sie fragt, ob ich morgen komme.</td></tr><tr><td>W-Frage</td><td>„Wann fährst du ab?“</td><td>Er möchte wissen, wann ich abfahre.</td></tr><tr><td>Aufforderung</td><td>„Sei leise!“</td><td>Er bittet, leise zu sein.</td></tr><tr><td>Wunsch</td><td>„Ich wünsche mir ein Auto.“</td><td>Sie sagt, sie wünsche sich ein Auto.</td></tr></tbody></table><h4>Weitere Beispiele</h4><ul><li>„Ich bin krank.“ → Er sagt, dass er krank sei.</li><li>„Wir kommen später.“ → Sie sagt, dass sie später kämen.</li><li>„Hast du Zeit?“ → Er fragt, ob ich Zeit habe.</li><li>„Wir fahren nach Berlin.“ → Sie erklärt, dass sie nach Berlin führen.</li><li>„Ich will einen Apfel.“ → Sie sagt, sie wolle einen Apfel.</li></ul><h4>Wichtige Hinweise</h4><ul><li>Nach Verben des Sagens, Fragens, Denkens, Erklärens und Berichtens verwendet man den Konjunktiv I.</li><li>Die Zeit bleibt meist gleich wie in der direkten Rede.</li><li>Pronomen, Zeit- und Ortsangaben können sich ändern (ich → er / sie, heute → an diesem Tag).</li><li>Gesprochen wird oft der Konjunktiv II verwendet; schriftlich ist der Konjunktiv I üblicher.</li></ul>"
     }
    ],
    "exercises": [
     {
-     "title": "Konjunktiv I bilden",
-     "source": "vizu",
+     "title": "Aufgabe 1: Direkte → indirekte Rede",
+     "source": "book",
      "questions": [
       {
        "type": "gap_fill",
-       "question": "1. Setzen Sie „sein“ im Konjunktiv I ein.",
-       "text": "Der Bürgermeister sagt, das Fest [[1]] ein großer Erfolg.",
+       "question": "1. Anna sagt: „Ich bin heute krank.“",
+       "text": "Anna sagt, dass sie heute krank [[1]].",
        "gaps": {
         "1": [
          "sei"
@@ -66,26 +72,12 @@
        "points": 1,
        "passage": 1,
        "case_sensitive": false,
-       "explanation": "sei"
+       "explanation": "Anna sagt, dass sie heute krank sei."
       },
       {
        "type": "gap_fill",
-       "question": "2. Setzen Sie „feiern“ im Konjunktiv I ein.",
-       "text": "Anna erzählt, sie [[1]] jedes Jahr Nouruz.",
-       "gaps": {
-        "1": [
-         "feiere"
-        ]
-       },
-       "points": 1,
-       "passage": 1,
-       "case_sensitive": false,
-       "explanation": "feiere"
-      },
-      {
-       "type": "gap_fill",
-       "question": "3. Setzen Sie „haben“ im Konjunktiv I ein.",
-       "text": "Er behauptet, er [[1]] keine Zeit.",
+       "question": "2. Peter sagt: „Ich habe keine Zeit.“",
+       "text": "Peter sagt, dass er keine Zeit [[1]].",
        "gaps": {
         "1": [
          "habe"
@@ -94,26 +86,54 @@
        "points": 1,
        "passage": 1,
        "case_sensitive": false,
-       "explanation": "habe"
+       "explanation": "Peter sagt, dass er keine Zeit habe."
       },
       {
        "type": "gap_fill",
-       "question": "4. Setzen Sie „beginnen“ im Konjunktiv I ein.",
-       "text": "Die Zeitung schreibt, der Umzug [[1]] um zehn Uhr.",
+       "question": "3. Maria sagt: „Ich lerne Deutsch.“",
+       "text": "Maria sagt, dass sie Deutsch [[1]].",
        "gaps": {
         "1": [
-         "beginne"
+         "lerne"
         ]
        },
        "points": 1,
        "passage": 1,
        "case_sensitive": false,
-       "explanation": "beginne"
+       "explanation": "Maria sagt, dass sie Deutsch lerne."
       },
       {
        "type": "gap_fill",
-       "question": "5. Setzen Sie „müssen“ im Konjunktiv I ein.",
-       "text": "Sie meint, man [[1]] früh kommen.",
+       "question": "4. Tom sagt: „Ich wohne in Berlin.“",
+       "text": "Tom sagt, dass er in Berlin [[1]].",
+       "gaps": {
+        "1": [
+         "wohne"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "Tom sagt, dass er in Berlin wohne."
+      },
+      {
+       "type": "gap_fill",
+       "question": "5. Lisa sagt: „Ich komme morgen.“",
+       "text": "Lisa sagt, dass sie morgen [[1]].",
+       "gaps": {
+        "1": [
+         "komme"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "Lisa sagt, dass sie morgen komme."
+      },
+      {
+       "type": "gap_fill",
+       "question": "6. Max sagt: „Ich muss heute arbeiten.“",
+       "text": "Max sagt, dass er heute arbeiten [[1]].",
        "gaps": {
         "1": [
          "müsse"
@@ -122,40 +142,291 @@
        "points": 1,
        "passage": 1,
        "case_sensitive": false,
-       "explanation": "müsse"
+       "explanation": "Max sagt, dass er heute arbeiten müsse."
       },
       {
        "type": "gap_fill",
-       "question": "6. Setzen Sie „rühren“ im Konjunktiv I ein.",
-       "text": "Der Koch erklärt, er [[1]] den Sumalak die ganze Nacht.",
+       "question": "7. Sara sagt: „Ich kann gut kochen.“",
+       "text": "Sara sagt, dass sie gut kochen [[1]].",
        "gaps": {
         "1": [
-         "rühre"
+         "könne"
         ]
        },
        "points": 1,
        "passage": 1,
        "case_sensitive": false,
-       "explanation": "rühre"
+       "explanation": "Sara sagt, dass sie gut kochen könne."
       },
       {
        "type": "gap_fill",
-       "question": "7. Setzen Sie „können“ im Konjunktiv I ein.",
-       "text": "Der Veranstalter sagt, Kinder [[1]] kostenlos teilnehmen. (Plural)",
+       "question": "8. Paul sagt: „Ich werde bald nach Deutschland reisen.“",
+       "text": "Paul sagt, dass er bald nach Deutschland reisen [[1]].",
        "gaps": {
         "1": [
-         "könnten"
+         "werde"
         ]
        },
        "points": 1,
        "passage": 1,
        "case_sensitive": false,
-       "explanation": "könnten"
+       "explanation": "Paul sagt, dass er bald nach Deutschland reisen werde."
+      }
+     ],
+     "instruction": "Formen Sie die direkte Rede in die indirekte Rede um: Konjunktiv I (Buch S. 365)."
+    },
+    {
+     "title": "Aufgabe 2: Fragen indirekt wiedergeben",
+     "source": "book",
+     "questions": [
+      {
+       "type": "gap_fill",
+       "question": "1. Eva fragt: „Hast du heute Zeit?“",
+       "text": "Eva fragt, ob ich heute Zeit [[1]].",
+       "gaps": {
+        "1": [
+         "habe",
+         "hätte"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "Eva fragt, ob ich heute Zeit habe."
       },
       {
        "type": "gap_fill",
-       "question": "8. Setzen Sie „sein“ im Konjunktiv I ein.",
-       "text": "Man berichtet, viele Gäste [[1]] zufrieden. (Plural)",
+       "question": "2. Paul fragt: „Wo wohnst du?“",
+       "text": "Paul fragt, wo ich [[1]].",
+       "gaps": {
+        "1": [
+         "wohne",
+         "wohnte"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "Paul fragt, wo ich wohne."
+      },
+      {
+       "type": "gap_fill",
+       "question": "3. Der Lehrer fragt: „Habt ihr die Hausaufgaben gemacht?“",
+       "text": "Der Lehrer fragt, ob wir die Hausaufgaben gemacht [[1]].",
+       "gaps": {
+        "1": [
+         "hätten",
+         "haben"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "Der Lehrer fragt, ob wir die Hausaufgaben gemacht hätten."
+      },
+      {
+       "type": "gap_fill",
+       "question": "4. Maria fragt: „Wann kommt der Zug?“",
+       "text": "Maria fragt, wann der Zug [[1]].",
+       "gaps": {
+        "1": [
+         "komme"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "Maria fragt, wann der Zug komme."
+      },
+      {
+       "type": "gap_fill",
+       "question": "5. Ali fragt: „Kannst du mir helfen?“",
+       "text": "Ali fragt, ob ich ihm helfen [[1]].",
+       "gaps": {
+        "1": [
+         "könne",
+         "könnte"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "Ali fragt, ob ich ihm helfen könne."
+      },
+      {
+       "type": "gap_fill",
+       "question": "6. Die Mutter fragt: „Warum bist du so müde?“",
+       "text": "Die Mutter fragt, warum ich so müde [[1]].",
+       "gaps": {
+        "1": [
+         "sei"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "Die Mutter fragt, warum ich so müde sei."
+      },
+      {
+       "type": "gap_fill",
+       "question": "7. Der Journalist fragt: „Wie heißt der Minister?“",
+       "text": "Der Journalist fragt, wie der Minister [[1]].",
+       "gaps": {
+        "1": [
+         "heiße"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "Der Journalist fragt, wie der Minister heiße."
+      },
+      {
+       "type": "gap_fill",
+       "question": "8. Anna fragt: „Wirst du morgen kommen?“",
+       "text": "Anna fragt, ob ich morgen kommen [[1]].",
+       "gaps": {
+        "1": [
+         "werde",
+         "würde"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "Anna fragt, ob ich morgen kommen werde."
+      },
+      {
+       "type": "gap_fill",
+       "question": "9. Der Student fragt: „Wann beginnt die Vorlesung?“",
+       "text": "Der Student fragt, wann die Vorlesung [[1]].",
+       "gaps": {
+        "1": [
+         "beginne"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "Der Student fragt, wann die Vorlesung beginne."
+      },
+      {
+       "type": "gap_fill",
+       "question": "10. Lisa fragt: „Hast du das Buch gelesen?“",
+       "text": "Lisa fragt, ob ich das Buch gelesen [[1]].",
+       "gaps": {
+        "1": [
+         "habe",
+         "hätte"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "Lisa fragt, ob ich das Buch gelesen habe."
+      },
+      {
+       "type": "gap_fill",
+       "question": "11. Der Vater fragt: „Wer hat das Fenster geöffnet?“",
+       "text": "Der Vater fragt, wer das Fenster geöffnet [[1]].",
+       "gaps": {
+        "1": [
+         "habe"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "Der Vater fragt, wer das Fenster geöffnet habe."
+      },
+      {
+       "type": "gap_fill",
+       "question": "12. Der Chef fragt: „Warum arbeitet ihr heute nicht?“",
+       "text": "Der Chef fragt, warum wir heute nicht [[1]].",
+       "gaps": {
+        "1": [
+         "arbeiteten",
+         "arbeiten",
+         "arbeiten würden"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "Der Chef fragt, warum wir heute nicht arbeiteten."
+      },
+      {
+       "type": "gap_fill",
+       "question": "13. Sara fragt: „Musst du lange lernen?“",
+       "text": "Sara fragt, ob ich lange lernen [[1]].",
+       "gaps": {
+        "1": [
+         "müsse",
+         "müsste"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "Sara fragt, ob ich lange lernen müsse."
+      },
+      {
+       "type": "gap_fill",
+       "question": "14. Der Reporter fragt: „Wie viele Menschen leben hier?“",
+       "text": "Der Reporter fragt, wie viele Menschen dort [[1]].",
+       "gaps": {
+        "1": [
+         "lebten",
+         "leben",
+         "leben würden"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "Der Reporter fragt, wie viele Menschen dort lebten."
+      },
+      {
+       "type": "gap_fill",
+       "question": "15. Der Lehrer fragt: „Versteht ihr die Regel?“",
+       "text": "Der Lehrer fragt, ob wir die Regel [[1]].",
+       "gaps": {
+        "1": [
+         "verstünden",
+         "verständen",
+         "verstehen"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "Der Lehrer fragt, ob wir die Regel verstünden."
+      },
+      {
+       "type": "gap_fill",
+       "question": "16. Nina fragt: „Wann fährt der Bus ab?“",
+       "text": "Nina fragt, wann der Bus [[1]].",
+       "gaps": {
+        "1": [
+         "abfahre"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "Nina fragt, wann der Bus abfahre."
+      }
+     ],
+     "instruction": "ob / W-Fragewort — setzen Sie das Verb in den Konjunktiv I (Buch S. 366)."
+    },
+    {
+     "title": "Aufgabe 3: Aussagen, Fragen, Modalverben",
+     "source": "book",
+     "questions": [
+      {
+       "type": "gap_fill",
+       "question": "1. Der Politiker sagt: „Wir sind bereit für die Verhandlungen.“",
+       "text": "Der Politiker sagt, dass sie bereit für die Verhandlungen [[1]].",
        "gaps": {
         "1": [
          "seien"
@@ -164,117 +435,227 @@
        "points": 1,
        "passage": 1,
        "case_sensitive": false,
-       "explanation": "seien"
-      }
-     ],
-     "instruction": "3. Person Singular: Stamm + -e; sein → sei / seien."
-    },
-    {
-     "title": "Direkte → indirekte Rede",
-     "source": "vizu",
-     "questions": [
-      {
-       "type": "multiple_choice",
-       "question": "Er sagt: „Ich bringe Kuchen mit.“",
-       "options": [
-        "Er sagt, er brachte Kuchen mit.",
-        "Er sagt, er bringe Kuchen mit.",
-        "Er sagt, ich bringe Kuchen mit."
-       ],
-       "correct_answer": "B",
-       "points": 1,
-       "passage": 1
+       "explanation": "Der Politiker sagt, dass sie bereit für die Verhandlungen seien."
       },
       {
-       "type": "multiple_choice",
-       "question": "Sie sagt: „Mein Bruder ist krank.“",
-       "options": [
-        "Sie sagt, ihr Bruder sei krank.",
-        "Sie sagt, mein Bruder ist krank.",
-        "Sie sagt, sein Bruder wäre krank."
-       ],
-       "correct_answer": "A",
-       "points": 1,
-       "passage": 1
-      },
-      {
-       "type": "multiple_choice",
-       "question": "Der Lehrer sagte: „Ich habe das Fest besucht.“",
-       "options": [
-        "Der Lehrer sagte, er habe das Fest besucht.",
-        "Der Lehrer sagte, er werde das Fest besucht.",
-        "Der Lehrer sagte, er hatte das Fest besuchen."
-       ],
-       "correct_answer": "A",
-       "points": 1,
-       "passage": 1
-      },
-      {
-       "type": "multiple_choice",
-       "question": "Die Kinder sagen: „Wir haben Hunger.“",
-       "options": [
-        "Die Kinder sagen, sie hätten Hunger.",
-        "Die Kinder sagen, sie habe Hunger.",
-        "Die Kinder sagen, wir hätten Hunger."
-       ],
-       "correct_answer": "A",
+       "type": "gap_fill",
+       "question": "2. Laura sagt: „Ich habe meine Prüfung bestanden.“",
+       "text": "Laura sagt, dass sie ihre Prüfung bestanden [[1]].",
+       "gaps": {
+        "1": [
+         "habe"
+        ]
+       },
        "points": 1,
        "passage": 1,
-       "explanation": "Plural: haben = Präsens → Konjunktiv II."
+       "case_sensitive": false,
+       "explanation": "Laura sagt, dass sie ihre Prüfung bestanden habe."
       },
       {
-       "type": "multiple_choice",
-       "question": "Er sagte: „Ich war in München.“",
-       "options": [
-        "Er sagte, er sei in München gewesen.",
-        "Er sagte, er habe in München gewesen.",
-        "Er sagte, er sei in München."
-       ],
-       "correct_answer": "A",
+       "type": "gap_fill",
+       "question": "3. Der Arzt sagt: „Der Patient muss im Bett bleiben.“",
+       "text": "Der Arzt sagt, dass der Patient im Bett bleiben [[1]].",
+       "gaps": {
+        "1": [
+         "müsse"
+        ]
+       },
        "points": 1,
-       "passage": 1
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "Der Arzt sagt, dass der Patient im Bett bleiben müsse."
+      },
+      {
+       "type": "gap_fill",
+       "question": "4. Der Journalist fragt: „Ist die Information korrekt?“",
+       "text": "Der Journalist fragt, ob die Information korrekt [[1]].",
+       "gaps": {
+        "1": [
+         "sei"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "Der Journalist fragt, ob die Information korrekt sei."
+      },
+      {
+       "type": "gap_fill",
+       "question": "5. Der Sprecher sagt: „Die Regierung wird neue Maßnahmen einführen.“",
+       "text": "Der Sprecher sagt, dass die Regierung neue Maßnahmen einführen [[1]].",
+       "gaps": {
+        "1": [
+         "werde"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "Der Sprecher sagt, dass die Regierung neue Maßnahmen einführen werde."
+      },
+      {
+       "type": "gap_fill",
+       "question": "6. Der Professor sagt: „Die Ergebnisse zeigen einen deutlichen Unterschied.“",
+       "text": "Der Professor sagt, dass die Ergebnisse einen deutlichen Unterschied [[1]].",
+       "gaps": {
+        "1": [
+         "zeigten",
+         "zeigen",
+         "zeigen würden"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "Der Professor sagt, dass die Ergebnisse einen deutlichen Unterschied zeigten."
+      },
+      {
+       "type": "gap_fill",
+       "question": "7. Die Zeugin sagt: „Ich habe den Unfall gesehen.“",
+       "text": "Die Zeugin sagt, dass sie den Unfall gesehen [[1]].",
+       "gaps": {
+        "1": [
+         "habe"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "Die Zeugin sagt, dass sie den Unfall gesehen habe."
+      },
+      {
+       "type": "gap_fill",
+       "question": "8. Der Chef sagt: „Alle Mitarbeiter können von zu Hause arbeiten.“",
+       "text": "Der Chef sagt, dass alle Mitarbeiter von zu Hause arbeiten [[1]].",
+       "gaps": {
+        "1": [
+         "könnten",
+         "können"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "Der Chef sagt, dass alle Mitarbeiter von zu Hause arbeiten könnten."
+      },
+      {
+       "type": "gap_fill",
+       "question": "9. Der Student fragt: „Wann werden die Ergebnisse veröffentlicht?“",
+       "text": "Der Student fragt, wann die Ergebnisse veröffentlicht [[1]].",
+       "gaps": {
+        "1": [
+         "würden",
+         "werden"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "Der Student fragt, wann die Ergebnisse veröffentlicht würden."
+      },
+      {
+       "type": "gap_fill",
+       "question": "10. Die Ministerin sagt: „Wir wollen die Bildung verbessern.“",
+       "text": "Die Ministerin sagt, dass sie die Bildung verbessern [[1]].",
+       "gaps": {
+        "1": [
+         "wollten",
+         "wollen"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "Die Ministerin sagt, dass sie die Bildung verbessern wollten."
+      },
+      {
+       "type": "gap_fill",
+       "question": "11. Der Nachbar sagt: „Ich weiß nichts über den Vorfall.“",
+       "text": "Der Nachbar sagt, dass er nichts über den Vorfall [[1]].",
+       "gaps": {
+        "1": [
+         "wisse"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "Der Nachbar sagt, dass er nichts über den Vorfall wisse."
+      },
+      {
+       "type": "gap_fill",
+       "question": "12. Die Forscher erklären: „Die Ergebnisse sind noch nicht vollständig.“",
+       "text": "Die Forscher erklären, dass die Ergebnisse noch nicht vollständig [[1]].",
+       "gaps": {
+        "1": [
+         "seien"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "Die Forscher erklären, dass die Ergebnisse noch nicht vollständig seien."
+      },
+      {
+       "type": "gap_fill",
+       "question": "13. Der Trainer sagt: „Ihr müsst regelmäßig trainieren.“",
+       "text": "Der Trainer sagt, dass sie regelmäßig trainieren [[1]].",
+       "gaps": {
+        "1": [
+         "müssten",
+         "müssen"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "Der Trainer sagt, dass sie regelmäßig trainieren müssten."
+      },
+      {
+       "type": "gap_fill",
+       "question": "14. Der Reporter fragt: „Warum hat der Zug Verspätung?“",
+       "text": "Der Reporter fragt, warum der Zug Verspätung [[1]].",
+       "gaps": {
+        "1": [
+         "habe"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "Der Reporter fragt, warum der Zug Verspätung habe."
+      },
+      {
+       "type": "gap_fill",
+       "question": "15. Die Studentin sagt: „Ich werde mein Studium nächstes Jahr abschließen.“",
+       "text": "Die Studentin sagt, dass sie ihr Studium nächstes Jahr abschließen [[1]].",
+       "gaps": {
+        "1": [
+         "werde"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "Die Studentin sagt, dass sie ihr Studium nächstes Jahr abschließen werde."
+      },
+      {
+       "type": "gap_fill",
+       "question": "16. Der Sprecher sagt: „Die Menschen haben das Recht auf freie Meinungsäußerung.“",
+       "text": "Der Sprecher sagt, dass die Menschen das Recht auf freie Meinungsäußerung [[1]].",
+       "gaps": {
+        "1": [
+         "hätten",
+         "haben"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "Der Sprecher sagt, dass die Menschen das Recht auf freie Meinungsäußerung hätten."
       }
      ],
-     "instruction": "Wählen Sie die richtige indirekte Rede."
-    },
-    {
-     "title": "Sätze bauen",
-     "source": "vizu",
-     "questions": [
-      {
-       "type": "word_order",
-       "question": "Bilden Sie den Satz.",
-       "accepted": [
-        "Er sagt, das Fest sei sehr schön"
-       ],
-       "points": 1
-      },
-      {
-       "type": "word_order",
-       "question": "Bilden Sie den Satz.",
-       "accepted": [
-        "Sie erzählt, sie habe die ganze Nacht getanzt",
-        "Sie erzählt, die ganze Nacht habe sie getanzt"
-       ],
-       "points": 1
-      },
-      {
-       "type": "word_order",
-       "question": "Bilden Sie den Satz.",
-       "accepted": [
-        "Die Zeitung berichtet, der Markt öffne am Montag"
-       ],
-       "points": 1,
-       "tokens": [
-        "Die Zeitung",
-        "berichtet,",
-        "der Markt",
-        "öffne",
-        "am Montag"
-       ]
-      }
-     ],
-     "instruction": "Bringen Sie die Wörter in die richtige Reihenfolge."
+     "instruction": "Konjunktiv I; ist er mit dem Indikativ identisch, ggf. Konjunktiv II (Buch S. 367)."
     }
    ]
   },
@@ -284,62 +665,69 @@
    "module": 1,
    "lesson": 19,
    "skill": "lesen",
-   "title": "Lesen Teil 1: Nouruz",
-   "source": "vizu",
+   "title": "Lesen Teil 1: Alfreds Blog",
+   "source": "book",
    "metadata": {
+    "book_page": 368,
     "key_source": "vizu",
     "publish_hold": "Lösung von VIZU aus dem Text abgeleitet (kein offizieller Schlüssel) — in Lösung prüfen und bestätigen",
-    "note": "Von VIZU nach dem Inhaltsverzeichnis erstellt (keine Buchseiten) — vor dem Veröffentlichen prüfen."
+    "note": "Buch S. 368: eine Zeile ist unleserlich gedruckt (sinngemäß ergänzt)."
    },
-   "instruction": "Lesen Sie den Text. Richtig oder falsch?",
+   "instruction": "Lesen Sie den Text. Richtig oder Falsch?",
    "passages": [
     {
-     "title": "Nouruz — das Frühlingsfest",
-     "text": "Nouruz — das Frühlingsfest\nAm 21. März feiern Millionen Menschen Nouruz, den Beginn des neuen Jahres und des Frühlings. In Usbekistan putzt man vor dem Fest das Haus, besucht Verwandte und deckt den Tisch mit besonderen Speisen. Die bekannteste ist Sumalak, eine süße Paste aus Weizenkeimen. Frauen aus der Nachbarschaft kochen ihn gemeinsam in einem großen Kessel und rühren die ganze Nacht, wobei sie singen und Geschichten erzählen.\nAm Festtag finden auf den Plätzen Konzerte und Spiele statt. Ein Sprecher der Stadt erklärte, in diesem Jahr erwarte man besonders viele Besucher; der Eintritt sei frei. Auch Gäste aus dem Ausland seien herzlich willkommen."
+     "title": "Verzicht aufs Auto",
+     "text": "Alfreds Blog: Verzicht aufs Auto — Freitag, den 28. April\nDie autofreie Zeit hat an einem Montag vor vier Monaten begonnen. Ich hatte mich lange mit dem Gedanken getragen, aufs Auto zu verzichten, und an einem Sonntag, als ich vor Wien wieder im Stau steckte, habe ich den Entschluss gefasst: Ab morgen bleibt das Auto in der Garage!\nAusgerechnet am ersten Tag ohne vier Räder gab es ein großes Problem, genauer gesagt etwas, was ich zunächst für problematisch hielt: Es schneite sehr stark. Mit dem Auto hätte ich früher losfahren müssen und wäre wahrscheinlich mit Verspätung im Büro angekommen. Ohne Auto musste ich nur die zehn Minuten bis zur nächsten S-Bahn-Station laufen. Dort saß ich im Warmen, stieg dann in die U-Bahn um und fuhr blitzschnell in die Stadt. Meine Kollegen waren total überrascht, als sie mich am Computer vorfanden. Seitdem benutze ich für längere Fahrten immer die öffentlichen Verkehrsmittel, am liebsten die Tram, weil man aus dem Fenster sehen kann. Als Autofahrer musste ich mich immer auf den Verkehr konzentrieren, nun sehe ich meine Stadt mit anderen Augen. Aber auch für Wochenendausflüge nehme ich das Auto nicht, habe ich doch entdeckt, dass man mit dem Zug, dem Bus oder gar dem Schiff (Donau!) fast jedes Ziel erreichen kann.\nZum Einkaufen fahre ich nicht mehr ins riesige Einkaufscenter am Stadtrand, sondern gehe zu Fuß in den kleinen Laden um die Ecke oder fahre mit dem Rad zum nächsten Supermarkt. Klar, ich bezahle etwas mehr, aber wenn ich überlege, wie viel Benzingeld ich dabei spare, sieht die Rechnung schon wieder positiv aus. Überhaupt gehe ich in letzter Zeit viel zu Fuß, ich gehe auch einfach mehr spazieren. Dabei war ich nie ein unsportlicher Typ, aber selbst den Weg ins Fitnesszentrum hatte ich mit dem Auto zurückgelegt.\nDas Auto steht also seit Jänner in der Garage. Die Batterie habe ich bereits rausgenommen, ich könnte also nicht einsteigen, den Motor starten und losfahren, wenn ich wollte oder müsste. Ich erwäge es sogar, mich für immer von meinem Auto zu trennen, solange ich noch etwas Geld dafür bekomme.\nAlfred"
     }
    ],
    "questions": [
     {
      "type": "true_false",
-     "question": "1. Nouruz feiert man am Anfang des Frühlings.",
+     "question": "1. Wegen Schneefalls konnte Alfred oft nicht mit dem Auto ins Büro fahren.",
      "points": 1,
      "passage": 1,
-     "correct_answer": "richtig"
+     "correct_answer": "falsch",
+     "explanation": "Er verzichtet freiwillig; es schneite am ersten Tag."
     },
     {
      "type": "true_false",
-     "question": "2. Vor dem Fest wird das Haus geputzt.",
+     "question": "2. Fahrten mit der Straßenbahn genießt Alfred ganz besonders.",
      "points": 1,
      "passage": 1,
-     "correct_answer": "richtig"
+     "correct_answer": "richtig",
+     "explanation": "„am liebsten die Tram“"
     },
     {
      "type": "true_false",
-     "question": "3. Sumalak ist eine salzige Suppe.",
+     "question": "3. Samstag oder Sonntag fährt Alfred manchmal im Auto von Freunden mit.",
      "points": 1,
      "passage": 1,
-     "correct_answer": "falsch"
+     "correct_answer": "falsch",
+     "explanation": "„… mit dem Zug, dem Bus oder gar dem Schiff“"
     },
     {
      "type": "true_false",
-     "question": "4. Die Frauen kochen Sumalak allein zu Hause.",
+     "question": "4. Alfred zahlt nun mehr für seine Einkäufe, dafür aber nichts für Benzin.",
      "points": 1,
      "passage": 1,
-     "correct_answer": "falsch"
+     "correct_answer": "richtig",
+     "explanation": "„ich bezahle etwas mehr, aber … Benzingeld … spare“"
     },
     {
      "type": "true_false",
-     "question": "5. Laut dem Sprecher ist der Eintritt frei.",
+     "question": "5. Statt ins Fitnesszentrum zu gehen, macht Alfred nun längere Spaziergänge.",
      "points": 1,
      "passage": 1,
-     "correct_answer": "richtig"
+     "correct_answer": "falsch",
+     "explanation": "Vom Aufhören im Fitnesszentrum steht nichts."
     },
     {
      "type": "true_false",
-     "question": "6. Gäste aus dem Ausland dürfen nicht teilnehmen.",
+     "question": "6. Alfred überlegt sein Auto zu verkaufen.",
      "points": 1,
      "passage": 1,
-     "correct_answer": "falsch"
+     "correct_answer": "richtig",
+     "explanation": "„Ich erwäge es sogar, mich für immer von meinem Auto zu trennen“"
     }
    ],
    "max_score": 6
@@ -350,60 +738,363 @@
    "module": 1,
    "lesson": 19,
    "skill": "lesen",
-   "title": "Lesen Teil 2: Feste in Deutschland",
-   "source": "vizu",
+   "title": "Lesen Teil 2: Junge Autoren gesucht",
+   "source": "book",
    "metadata": {
+    "book_page": 369,
     "key_source": "vizu",
     "publish_hold": "Lösung von VIZU aus dem Text abgeleitet (kein offizieller Schlüssel) — in Lösung prüfen und bestätigen",
-    "note": "Von VIZU nach dem Inhaltsverzeichnis erstellt (keine Buchseiten) — vor dem Veröffentlichen prüfen."
+    "note": "Lösung von VIZU aus dem Text abgeleitet (Zitat in der Erklärung) — bitte prüfen."
    },
-   "instruction": "Welches Fest passt zu welcher Aussage?",
+   "instruction": "Wählen Sie bei jeder Aufgabe die richtige Lösung a, b oder c.",
    "passages": [
     {
-     "title": "Feste A–E",
-     "text": "A — Karneval: Umzüge, bunte Kostüme und Süßigkeiten für die Kinder, vor allem im Februar.\nB — Oktoberfest: großes Volksfest in München mit Musik, Fahrgeschäften und traditioneller Kleidung.\nC — Weihnachtsmarkt: Lichter, Handwerk und warme Getränke in der Adventszeit.\nD — Ostern: Kinder suchen im Garten bunte Eier.\nE — Silvester: Feuerwerk um Mitternacht zum neuen Jahr."
+     "title": "Junge Autoren gesucht",
+     "text": "Junge Autoren gesucht\n„Jugendliche sind dann gut, wenn sie die Möglichkeit bekommen, sich über sich selbst zu äußern.“ Artur Nickel hat als Herausgeber der Reihe „Ruhr-Lesebuch“ schon Tausende Texte von Mädchen und Jungen zwischen 10 und 20 Jahren gelesen – er weiß, wovon er spricht. Noch bis zum 1. August können sich Kinder und Jugendliche aus dem ganzen Ruhrgebiet mit eigenen Werken für die nächste – neunte – Ausgabe des bekannten Schreibprojektes bewerben.\nJeder Teilnehmer kann maximal drei Seiten Text einreichen. Ein Thema wird zwar vorgegeben – dieses Jahr: „Dann öffnete sich mir die Tür. …“ – doch haben die Teilnehmer die Freiheit, die Form zu wählen, in der sie sich mit dem Thema beschäftigen wollen. Sie sollen in der Sprache schreiben, in der sie sich zu Hause fühlen, können eine Erzählung einreichen, ein Gedicht, einen Rap, ein Interview oder was ihnen sonst passend erscheint.\nEinfließen sollen die Einsendungen dann in ein richtiges Buch, das im November erscheint. Erfahrungsgemäß landen durchschnittlich bis zu 120 Texte im Buch. Dabei geht es nicht um die formal besten Texte, sondern die interessantesten. Zu gewinnen gibt es nichts und doch eine ganze Menge. Der Anreiz ist, dass man als junger Autor in einem Buch vertreten ist – eine großartige Erfahrung.\n(aus einer deutschen Zeitung)"
     }
    ],
    "questions": [
     {
-     "type": "matching",
-     "question": "Ordnen Sie jeder Aussage das passende Fest zu.",
-     "items": [
-      "Wir möchten uns verkleiden.",
-      "Um Mitternacht schauen wir in den Himmel.",
-      "Die Kinder suchen etwas im Garten.",
-      "Wir wollen im Dezember Geschenke aus Holz kaufen."
+     "type": "multiple_choice",
+     "question": "7. In diesem Text geht es um …",
+     "options": [
+      "einen neuen Verlag im Ruhrgebiet.",
+      "eine Sammlung von Texten 10- bis 20-Jähriger.",
+      "einen Wettbewerb unter Kinderbuchautoren."
      ],
-     "targets": [
-      "Karneval",
-      "Oktoberfest",
-      "Weihnachtsmarkt",
-      "Ostern",
-      "Silvester"
-     ],
-     "pairs": {
-      "1": "A",
-      "2": "E",
-      "3": "D",
-      "4": "C"
-     },
-     "points": 4,
+     "correct_answer": "B",
+     "points": 1,
      "passage": 1
     },
     {
      "type": "multiple_choice",
-     "question": "In welcher Stadt findet das Oktoberfest statt?",
+     "question": "8. Das „Ruhr-Lesebuch“ …",
      "options": [
-      "in Hamburg",
-      "in Köln",
-      "in München"
+      "erscheint am 01.08.",
+      "enthält nur die besten der eingereichten Texte.",
+      "enthält meistens über hundert Texte."
+     ],
+     "correct_answer": "C",
+     "points": 1,
+     "passage": 1,
+     "explanation": "„durchschnittlich bis zu 120 Texte“"
+    },
+    {
+     "type": "multiple_choice",
+     "question": "9. Die Texte im Lesebuch …",
+     "options": [
+      "dürfen nicht sehr lang sein.",
+      "müssen in der Muttersprache des Autors geschrieben sein.",
+      "müssen sich streng ans vorgegebene Thema halten."
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 1,
+     "explanation": "„maximal drei Seiten“"
+    }
+   ],
+   "max_score": 3
+  },
+  {
+   "content_id": "vizu-b1-l19-lesen-03",
+   "level": "B1",
+   "module": 1,
+   "lesson": 19,
+   "skill": "lesen",
+   "title": "Lesen Teil 2: Not bringt Probleme mit sich",
+   "source": "book",
+   "metadata": {
+    "book_page": 370,
+    "key_source": "vizu",
+    "publish_hold": "Lösung von VIZU aus dem Text abgeleitet (kein offizieller Schlüssel) — in Lösung prüfen und bestätigen",
+    "note": "Lösung von VIZU aus dem Text abgeleitet (Zitat in der Erklärung) — bitte prüfen."
+   },
+   "instruction": "Wählen Sie bei jeder Aufgabe die richtige Lösung a, b oder c.",
+   "passages": [
+    {
+     "title": "Not bringt Probleme mit sich",
+     "text": "Not bringt Probleme mit sich\nEinst war das Haus in der Weserstraße 5 Treffpunkt der Wohnungslosen einer deutschen Großstadt. Hier konnten sie sich aufwärmen, duschen und ihre Wäsche waschen.\n200 Leute im Raum, bis zu 80 Prozent von ihnen sind Rumänen oder Bulgaren. Sie kommen aus der Armut in der Hoffnung, hier ein besseres Leben zu beginnen, suchen Tagesjobs, machen Straßenmusik oder betteln – und bleiben auch im reichen Deutschland oft auf der Strecke. In der Weserstraße 5 leben sie dann in ihrer eigenen Welt, von den traditionellen Besuchern des Hauses, den deutschen Wohnungslosen, isoliert.\nMit solchen Massen kommt aber das Haus nicht zurecht. Besonders die Duschen und Toiletten stoßen an ihre Grenzen. Früher hat die Stadt täglich 50 Mittagessen für einen Euro pro Person zur Verfügung gestellt, heute sind es 120 – und reichen immer noch nicht aus. Das Sprachproblem ist enorm, eine Kommunikation ist zum Teil überhaupt nicht möglich.\nViele der deutschen Besucher der Einrichtung sehen das Ganze jedoch kritischer, glauben, dass die „Neuen“ aus dem Balkan gar nicht obdachlos sind, sondern in der Weserstraße 5 die Stunden, in denen sie nicht arbeiten, zusammen mit Landsleuten so gut wie kostenlos verbringen. In einem Haus, das in Notsituationen helfen soll, scheint der innere Frieden in Gefahr.\n(aus einer deutschen Regionalzeitung)"
+    }
+   ],
+   "questions": [
+    {
+     "type": "multiple_choice",
+     "question": "10. In diesem Text geht es um …",
+     "options": [
+      "Hilfsorganisation für ausländische Besucher.",
+      "Einrichtung für Menschen, die auf der Straße leben.",
+      "Behörde, die Wohnungslosen Arbeit vermittelt."
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "11. Ein großer Teil der deutschen Gäste im Treffpunkt …",
+     "options": [
+      "sucht keinen Kontakt zu den ausländischen Besuchern.",
+      "kann dort kostenlos zu Mittag essen.",
+      "hat Arbeit und eine Wohnung."
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "12. Das größte Problem ist zurzeit im Treffpunkt, …",
+     "options": [
+      "dass das Mittagessen zu teuer ist.",
+      "dass es keine Duschen und WCs gibt.",
+      "dass man sich mit den Gästen aus dem Balkan nicht verständigen kann."
      ],
      "correct_answer": "C",
      "points": 1,
      "passage": 1
     }
    ],
-   "max_score": 5
+   "max_score": 3
+  },
+  {
+   "content_id": "vizu-b1-l19-lesen-04",
+   "level": "B1",
+   "module": 1,
+   "lesson": 19,
+   "skill": "lesen",
+   "title": "Lesen Teil 3: Woche des deutschen Films",
+   "source": "book",
+   "metadata": {
+    "book_page": "371-372",
+    "key_source": "vizu",
+    "publish_hold": "Lösung von VIZU aus dem Text abgeleitet (kein offizieller Schlüssel) — in Lösung prüfen und bestätigen",
+    "note": "Lösung von VIZU aus dem Text abgeleitet (Zitat in der Erklärung) — bitte prüfen."
+   },
+   "instruction": "Welche Anzeige passt? Für eine Situation gibt es keine passende Anzeige (0).",
+   "passages": [
+    {
+     "title": "Filme A–J",
+     "text": "A — Angst essen Seele auf: In einer Ausländerkneipe lernt die 60-jährige Witwe Emmi Ali, einen 20 Jahre jüngeren Marokkaner, kennen. Er zieht zu Emmi, schließlich heiraten sie – für ihre Umwelt ein Skandal.\nB — Nirgendwo in Afrika: 1938 kommt die jüdische Familie Redlich auf der Flucht vor den Nazis nach Kenia. Für die kleine Regina ist das Leben auf dem Bauernhof ein Abenteuer.\nC — (Beispiel) Sophie Scholl – Die letzten Tage: Sophie und ihr Bruder Hans gehören während der Nazi-Diktatur zum Widerstand.\nD — Das Leben der Anderen: Stasi-Offizier Gerd Wiesler soll das Leben eines Schriftstellers und einer Schauspielerin ausspionieren – und bekommt Zweifel an seiner eigenen Linientreue.\nE — Lola rennt: Als Manni eine Tüte mit 100.000 Mark verliert, steht er vor einem tödlichen Problem. Seine Freundin Lola rennt los, um das Geld aufzutreiben.\nF — Der Untergang: Kurz vor der deutschen Kapitulation im Zweiten Weltkrieg spielt sich das Leben von Adolf Hitler und seinen Vertrauten nur noch im unterirdischen Bunker ab.\nG — Das Boot: 1941 bekommt das U-Boot 96 den Auftrag, britische Schiffe anzugreifen.\nH — Good Bye, Lenin!: 1989, kurz vor dem Fall der Mauer, fällt die Mutter von Alex ins Koma. Als sie erwacht, soll Alex so tun, als würde die DDR weiter existieren.\nI — Das Wunder von Bern: Ein Sportfilm über den unerwarteten Sieg der deutschen Nationalmannschaft bei der Weltmeisterschaft 1954 und ein Film zum Familienleben im Nachkriegsdeutschland.\nJ — Das fliegende Klassenzimmer: Bevor er seine neue Schule betritt, ist Jonathan bereits aus acht anderen Schulen geflogen."
+    }
+   ],
+   "questions": [
+    {
+     "type": "matching",
+     "question": "Welcher Film passt zu welcher Person? (Jede Anzeige nur einmal; C ist das Beispiel; „0“ = keine passt.)",
+     "items": [
+      "13. Lukas mag Filme mit Kriegsschiffen und U-Booten.",
+      "14. Franz interessiert sich für den letzten Abschnitt des Zweiten Weltkriegs.",
+      "15. Florian interessiert sich für Filme rund um das Thema „Sport“.",
+      "16. Rachel mag Filme, die sich in fernen Ländern abspielen.",
+      "17. Gerda mag sentimentale Liebesfilme.",
+      "18. Diana interessiert sich für Filme, die das Verhältnis zwischen Deutschen und Ausländern zum Thema haben.",
+      "19. Oskar interessiert sich für Filme zum Thema „Schule“."
+     ],
+     "targets": [
+      "Anzeige A",
+      "Anzeige B",
+      "Anzeige C",
+      "Anzeige D",
+      "Anzeige E",
+      "Anzeige F",
+      "Anzeige G",
+      "Anzeige H",
+      "Anzeige I",
+      "Anzeige J",
+      "0 — keine passende Anzeige"
+     ],
+     "pairs": {
+      "1": "G",
+      "2": "F",
+      "3": "I",
+      "4": "B",
+      "5": "K",
+      "6": "A",
+      "7": "J"
+     },
+     "points": 7,
+     "passage": 1,
+     "explanation": "13 G · 14 F · 15 I · 16 B · 17 0 · 18 A · 19 J"
+    }
+   ],
+   "max_score": 7
+  },
+  {
+   "content_id": "vizu-b1-l19-lesen-05",
+   "level": "B1",
+   "module": 1,
+   "lesson": 19,
+   "skill": "lesen",
+   "title": "Lesen Teil 4: Managergehälter",
+   "source": "book",
+   "metadata": {
+    "book_page": 373,
+    "key_source": "vizu",
+    "publish_hold": "Lösung von VIZU aus dem Text abgeleitet (kein offizieller Schlüssel) — in Lösung prüfen und bestätigen",
+    "note": "Buch S. 373: Nr. 24 (Marisa) ist ironisch — prüfen."
+   },
+   "instruction": "Ist die Person für eine Begrenzung der Managergehälter? Ja oder Nein?",
+   "passages": [
+    {
+     "title": "Leserbriefe",
+     "text": "In einer schweizerischen Zeitung: Sollte man die Gehälter von Managern privater und staatlicher Unternehmen begrenzen?\nBeispiel — Juliane, 52, Lugano: Ich würde das Managergehalt auf das Zehnfache des niedrigsten Gehalts im Unternehmen begrenzen. Das wäre gerecht.\n20 — Anton, 58, St. Gallen: Diese Diskussion hat doch ihren Ursprung in niedrigen Gefühlen. Durch die Begrenzung würde nichts besser werden, nur jene, die im Leben erfolglos geblieben sind, hätten keinen Grund mehr zu protestieren.\n21 — Theo, 27, Winterthur: Das wäre ein erster, richtiger Schritt. Als Nächstes würde ich für die Übernahme von Verantwortung bei falschen Entscheidungen plädieren.\n22 — Joseph, 41, Basel: Gehälter müssen insgesamt wieder gerechter werden. Ein Managergehalt ist dann gerecht, wenn sich der Topmanager und eine Putzfrau der Firma in die Augen schauen können. Leider sind wir davon noch weit entfernt.\n23 — Nina, 45, Luzern: Ich bin für eine allgemeine Begrenzung zu hoher Gehälter, nicht nur in staatlichen, sondern auch in privaten Unternehmen.\n24 — Marisa, 19, Bern: Bin die Tochter eines „bösen“ Managers, die ihren voll gestressten Vater ganz selten sieht. Wollt ihr in diesem Sinne auch die Gehälter von Sportprofis, Models und Pop-Stars begrenzen? Von den Politikern ganz zu schweigen. Dann wäre ich mit all dem einverstanden.\n25 — Lilian, 25, Genf: Die Schere zwischen Arm und Reich wird immer größer. Manager werden wie Könige belohnt, sogar wenn sie ihr Unternehmen in die Katastrophe steuern. Das kann doch kein vernünftiger Mensch für richtig halten!\n26 — Falk, 37, Zürich: Es ist Sache des jeweiligen Unternehmens, wie viel es seinen Angestellten zahlt. Für eine allgemeine Begrenzung besteht kein Anlass."
+    }
+   ],
+   "questions": [
+    {
+     "type": "multiple_choice",
+     "question": "20. Anton: Ist die Person für eine Begrenzung der Managergehälter?",
+     "options": [
+      "Ja",
+      "Nein"
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "21. Theo: Ist die Person für eine Begrenzung der Managergehälter?",
+     "options": [
+      "Ja",
+      "Nein"
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "22. Joseph: Ist die Person für eine Begrenzung der Managergehälter?",
+     "options": [
+      "Ja",
+      "Nein"
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "23. Nina: Ist die Person für eine Begrenzung der Managergehälter?",
+     "options": [
+      "Ja",
+      "Nein"
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "24. Marisa: Ist die Person für eine Begrenzung der Managergehälter?",
+     "options": [
+      "Ja",
+      "Nein"
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "25. Lilian: Ist die Person für eine Begrenzung der Managergehälter?",
+     "options": [
+      "Ja",
+      "Nein"
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "26. Falk: Ist die Person für eine Begrenzung der Managergehälter?",
+     "options": [
+      "Ja",
+      "Nein"
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    }
+   ],
+   "max_score": 7
+  },
+  {
+   "content_id": "vizu-b1-l19-lesen-06",
+   "level": "B1",
+   "module": 1,
+   "lesson": 19,
+   "skill": "lesen",
+   "title": "Lesen Teil 5: Veloparking",
+   "source": "book",
+   "metadata": {
+    "book_page": 374,
+    "key_source": "vizu",
+    "publish_hold": "Lösung von VIZU aus dem Text abgeleitet (kein offizieller Schlüssel) — in Lösung prüfen und bestätigen",
+    "note": "Lösung von VIZU aus dem Text abgeleitet (Zitat in der Erklärung) — bitte prüfen."
+   },
+   "instruction": "Lesen Sie die Benutzungsordnung und wählen Sie die richtige Lösung.",
+   "passages": [
+    {
+     "title": "Benutzungsordnung Veloparking",
+     "text": "Benutzungsordnung Veloparking (Velo = Fahrrad, Kassa = Kasse, parkieren = parken, campieren = zelten)\nVelofahrern stehen in Basel in der Nähe des Bahnhofs zwei Velostationen zur Verfügung: Das Veloparking Bahnhof ist für Inhaber eines Parkingtickets durchgehend geöffnet. Das Parkingticket (Tageskarte) erhalten Sie direkt am Automaten bei der Einfahrt. Eine Tageskarte kostet 1 CHF, die ersten 30 Minuten sind jedoch gratis. Beim Verlassen des Parkings müssen Sie zuerst am Kassaautomaten den Betrag bezahlen. Außerdem gibt es Dauertickets (Wochen-, Monats- und Jahreskarte), die man gegen Angabe des Personals an der Parkingkasse erhält.\nMit beiden Kartentypen haben Sie jederzeit Zutritt in die abgeschlossene Anlage. Das mit dem Veloparking Bahnhof verbundene Veloparking Elisabethen ist gratis, es bleibt jedoch von 02:00 – 04:30 Uhr geschlossen.\nZugelassen sind ausschließlich fahrtüchtige Velos. Die Velos müssen in die Ständer, Boxen oder eingezeichneten Parkflächen abgestellt und abgeschlossen werden. Die Verwaltung behält sich vor, falsch parkierte Velos zu entfernen und der Polizei zu übergeben, ebenso Velos, die während längerer Zeit ungenutzt herumstehen.\nDas Veloparking wird elektronisch überwacht. Das Verteilen und Anbringen von Werbemitteln ist nicht erlaubt. Das Konsumieren von Alkohol außerhalb der gastronomischen Einrichtungen sowie das Campieren innerhalb des Veloparkings sind untersagt."
+    }
+   ],
+   "questions": [
+    {
+     "type": "multiple_choice",
+     "question": "27. Das Veloparking Elisabethen …",
+     "options": [
+      "ist den ganzen Tag geöffnet.",
+      "steht allen kostenlos zur Verfügung.",
+      "liegt direkt im Bahnhof."
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1,
+     "explanation": "„… ist gratis“"
+    },
+    {
+     "type": "multiple_choice",
+     "question": "28. Es ist verboten, …",
+     "options": [
+      "im Veloparking alkoholische Getränke zu verkaufen.",
+      "im Veloparking zu übernachten.",
+      "für die Restaurants im Veloparking Werbung zu machen."
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1,
+     "explanation": "„das Campieren … untersagt“"
+    },
+    {
+     "type": "multiple_choice",
+     "question": "29. Die geparkten Velos …",
+     "options": [
+      "werden jeden Tag mehrmals kontrolliert.",
+      "können mehrere Wochen nicht benutzt werden.",
+      "müssen abgeschlossen sein."
+     ],
+     "correct_answer": "C",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "30. Um ins Veloparking hineinzukommen, …",
+     "options": [
+      "muss man an der Einfahrt die Parkgebühr bezahlen.",
+      "braucht man ein Tages- oder ein Dauerticket.",
+      "muss man seinen Namen angeben."
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    }
+   ],
+   "max_score": 4
   },
   {
    "content_id": "vizu-b1-l19-hoeren-01",
@@ -411,70 +1102,327 @@
    "module": 1,
    "lesson": 19,
    "skill": "hoeren",
-   "title": "Hören: Nachricht über das Fest der Kulturen",
-   "source": "vizu",
+   "title": "Hören Teil 1: Fünf kurze Texte",
+   "source": "book",
    "metadata": {
-    "key_source": "vizu",
-    "publish_hold": "Lösung von VIZU aus dem Text abgeleitet (kein offizieller Schlüssel) — in Lösung prüfen und bestätigen",
-    "note": "Audio nach dem Skript (Transkript) aufnehmen, im Admin-Bereich hochladen und Lösung prüfen."
+    "book_page": 375,
+    "key_source": "pending",
+    "note": "Audio und Lösung fehlen im Quellmaterial — Audio hochladen und Lösung festlegen."
    },
-   "instruction": "Sie hören eine Radiomeldung. Richtig oder falsch?",
-   "transcript": "Sprecherin: Und nun eine Meldung aus unserer Region. Am Wochenende findet auf dem Marktplatz das Fest der Kulturen statt. Wie der Veranstalter mitteilte, beginne das Programm am Samstag um elf Uhr. Mehr als zwanzig Vereine seien dabei. Besucher könnten Speisen aus vielen Ländern probieren. Der Bürgermeister sagte, er freue sich besonders auf die Tanzgruppen. Der Eintritt sei frei. Bei Regen finde das Fest in der Stadthalle statt. Die Veranstalter bitten die Gäste, mit dem Bus zu kommen, denn es gebe nur wenige Parkplätze.",
+   "key_pending": true,
+   "instruction": "Sie hören fünf kurze Texte zweimal. Zu jedem Text lösen Sie zwei Aufgaben.",
    "questions": [
     {
      "type": "true_false",
-     "question": "1. Das Fest beginnt am Samstag um elf Uhr.",
-     "points": 1,
-     "passage": 1,
-     "correct_answer": "richtig"
-    },
-    {
-     "type": "true_false",
-     "question": "2. Weniger als zehn Vereine nehmen teil.",
-     "points": 1,
-     "passage": 1,
-     "correct_answer": "falsch"
-    },
-    {
-     "type": "true_false",
-     "question": "3. Man kann Essen aus vielen Ländern probieren.",
-     "points": 1,
-     "passage": 1,
-     "correct_answer": "richtig"
-    },
-    {
-     "type": "true_false",
-     "question": "4. Der Eintritt kostet Geld.",
-     "points": 1,
-     "passage": 1,
-     "correct_answer": "falsch"
-    },
-    {
-     "type": "multiple_choice",
-     "question": "Was passiert bei Regen?",
-     "options": [
-      "Das Fest fällt aus.",
-      "Das Fest wird verschoben.",
-      "Das Fest findet in der Stadthalle statt."
-     ],
-     "correct_answer": "C",
+     "question": "Text 1 — 1. Man hört das Theaterprogramm der nächsten drei Tage.",
      "points": 1,
      "passage": 1
     },
     {
      "type": "multiple_choice",
-     "question": "Wie sollen die Gäste kommen?",
+     "question": "Text 1 — 2. Keine Tickets mehr gibt es für …",
      "options": [
-      "mit dem Taxi",
-      "mit dem Auto",
-      "mit dem Bus"
+      "heute.",
+      "morgen.",
+      "übermorgen."
      ],
-     "correct_answer": "C",
+     "points": 1
+    },
+    {
+     "type": "true_false",
+     "question": "Text 2 — 3. Der Flughafen muss seinen Betrieb unterbrechen.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Text 2 — 4. Der Lufthansa-Flug LH 2473 …",
+     "options": [
+      "fliegt nach Kopenhagen zurück.",
+      "landet in zwei Minuten.",
+      "kann nicht mehr abfliegen."
+     ],
+     "points": 1
+    },
+    {
+     "type": "true_false",
+     "question": "Text 3 — 5. Manja hat immer wieder Ärger mit der Heizung.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Text 3 — 6. Erich …",
+     "options": [
+      "hat die Heizung installiert.",
+      "hat auch Probleme mit der Heizung.",
+      "weiß über Heizsysteme Bescheid."
+     ],
+     "points": 1
+    },
+    {
+     "type": "true_false",
+     "question": "Text 4 — 7. Die Opernaufführungen finden parallel zur Porsche-Ausstellung statt.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Text 4 — 8. Die letzte Opernaufführung in diesem Jahr ist …",
+     "options": [
+      "„Der Ring des Nibelungen“.",
+      "„Der Rosenkavalier“.",
+      "eine neue Oper von Philip Glass."
+     ],
+     "points": 1
+    },
+    {
+     "type": "true_false",
+     "question": "Text 5 — 9. Marita will mit ihren Kolleginnen essen gehen.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Text 5 — 10. Das Besondere an diesem Braten …",
+     "options": [
+      "ist die Schokoladenfüllung.",
+      "sind die vielen Gewürze.",
+      "sind die frischen Früchte."
+     ],
+     "points": 1
+    }
+   ],
+   "max_score": 10
+  },
+  {
+   "content_id": "vizu-b1-l19-hoeren-02",
+   "level": "B1",
+   "module": 1,
+   "lesson": 19,
+   "skill": "hoeren",
+   "title": "Hören Teil 2: Schaukäserei",
+   "source": "book",
+   "metadata": {
+    "book_page": 376,
+    "key_source": "pending",
+    "note": "Audio und Lösung fehlen im Quellmaterial — Audio hochladen und Lösung festlegen."
+   },
+   "key_pending": true,
+   "instruction": "Sie besuchen eine Schaukäserei in der Schweiz (einmal).",
+   "questions": [
+    {
+     "type": "multiple_choice",
+     "question": "11. In der Schweiz …",
+     "options": [
+      "wird an 450 Orten Käse hergestellt.",
+      "wird bei der Käseproduktion auch importierte Milch verwendet.",
+      "wird die Hälfte der Kuhmilch zu Käse."
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "12. Auf dem Wochenmarkt kann man …",
+     "options": [
+      "die Käsequalität nicht kontrollieren.",
+      "auch weniger bekannte Käsesorten finden.",
+      "Käse gegen Wein umtauschen."
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "13. Für die Herstellung von Käse …",
+     "options": [
+      "wurde die Milch anfangs nicht erhitzt.",
+      "muss man heute nicht mehr mit den Händen arbeiten.",
+      "darf man keine pasteurisierte Milch nehmen."
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "14. Gute Käsequalität erreicht man, …",
+     "options": [
+      "wenn der Käse kein Salz enthält.",
+      "wenn man die Milch schon am ersten Tag verarbeitet.",
+      "wenn die Milch einen neutralen Geschmack hat."
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "15. Das Besondere an Bio-Käse …",
+     "options": [
+      "ist die Verwendung biologischer Farbstoffe.",
+      "sind die ungewöhnlichen Rezepte.",
+      "ist die tierfreundlichere Produktion der Milch."
+     ],
+     "points": 1
+    }
+   ],
+   "max_score": 5
+  },
+  {
+   "content_id": "vizu-b1-l19-hoeren-03",
+   "level": "B1",
+   "module": 1,
+   "lesson": 19,
+   "skill": "hoeren",
+   "title": "Hören Teil 3: Gespräch über ein Klassentreffen",
+   "source": "book",
+   "metadata": {
+    "book_page": 377,
+    "key_source": "pending",
+    "note": "Audio und Lösung fehlen im Quellmaterial — Audio hochladen und Lösung festlegen."
+   },
+   "key_pending": true,
+   "instruction": "Zwei frühere Schulkameraden sprechen über ein Klassentreffen. Richtig oder falsch?",
+   "questions": [
+    {
+     "type": "true_false",
+     "question": "16. Das Klassentreffen hat vor wenigen Tagen stattgefunden.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "true_false",
+     "question": "17. Conny lebt seit 2004 mit ihren Eltern in Dubai.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "true_false",
+     "question": "18. Connys beide Kinder studieren in Deutschland.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "true_false",
+     "question": "19. Insgesamt waren zwölf von den 52 Abiturienten nicht anwesend.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "true_false",
+     "question": "20. Die frühere Schule von Conny und Johann existiert nicht mehr.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "true_false",
+     "question": "21. Von den früheren Lehrern sind nur noch zwei aktiv tätig.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "true_false",
+     "question": "22. Johann hatte in den Jahren nach dem Abitur häufigen Kontakt zu allen Schulkameraden.",
      "points": 1,
      "passage": 1
     }
    ],
-   "max_score": 6
+   "max_score": 7
+  },
+  {
+   "content_id": "vizu-b1-l19-hoeren-04",
+   "level": "B1",
+   "module": 1,
+   "lesson": 19,
+   "skill": "hoeren",
+   "title": "Hören Teil 4: Diskussion — Der Mann als Vater",
+   "source": "book",
+   "metadata": {
+    "book_page": 378,
+    "key_source": "pending",
+    "note": "Audio und Lösung fehlen im Quellmaterial — Audio hochladen und Lösung festlegen."
+   },
+   "key_pending": true,
+   "instruction": "Sie hören die Diskussion zweimal. Wer sagt was?",
+   "questions": [
+    {
+     "type": "multiple_choice",
+     "question": "23. Wer sagt das? „Der Mann hat sich früher nicht mit dem Haushalt beschäftigt.“",
+     "options": [
+      "Moderatorin",
+      "Armin Fuchs",
+      "Vera Lehmann"
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "24. Wer sagt das? „Der Mann erfüllt heute seine Vaterrolle mit besonderem Erfolg bei der Kindererziehung.“",
+     "options": [
+      "Moderatorin",
+      "Armin Fuchs",
+      "Vera Lehmann"
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "25. Wer sagt das? „Die Stellung der Frau verbessert sich auf der ganzen Welt.“",
+     "options": [
+      "Moderatorin",
+      "Armin Fuchs",
+      "Vera Lehmann"
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "26. Wer sagt das? „Der Vater muss jeden Tag und zu jeder Zeit für seine Kinder da sein.“",
+     "options": [
+      "Moderatorin",
+      "Armin Fuchs",
+      "Vera Lehmann"
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "27. Wer sagt das? „Männer übernehmen am liebsten Aufgaben, die sie mögen.“",
+     "options": [
+      "Moderatorin",
+      "Armin Fuchs",
+      "Vera Lehmann"
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "28. Wer sagt das? „Frauen können mit Krisen besser umgehen als Männer.“",
+     "options": [
+      "Moderatorin",
+      "Armin Fuchs",
+      "Vera Lehmann"
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "29. Wer sagt das? „Besondere Unterstützung brauchen Mütter, wenn die Kinder noch nicht zur Schule gehen.“",
+     "options": [
+      "Moderatorin",
+      "Armin Fuchs",
+      "Vera Lehmann"
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "30. Wer sagt das? „Man darf nicht mehr zwischen männlichen und weiblichen Pflichten unterscheiden.“",
+     "options": [
+      "Moderatorin",
+      "Armin Fuchs",
+      "Vera Lehmann"
+     ],
+     "points": 1
+    }
+   ],
+   "max_score": 8
   },
   {
    "content_id": "vizu-b1-l19-schreiben-01",
@@ -482,10 +1430,13 @@
    "module": 1,
    "lesson": 19,
    "skill": "schreiben",
-   "title": "Schreiben Teil 1: E-Mail — Einladung zu Nouruz",
-   "source": "vizu",
+   "title": "Schreiben Teil 1: E-Mail — Die Nachtwanderung",
+   "source": "book",
+   "metadata": {
+    "book_page": 379
+   },
    "task_type": "email",
-   "prompt": "Laden Sie eine deutsche Freundin / einen deutschen Freund zu Nouruz ein (circa 80 Wörter):\n- Beschreiben Sie das Fest.\n- Begründen Sie, warum es Ihnen wichtig ist.\n- Schlagen Sie vor, wann er / sie kommen soll.",
+   "prompt": "Sie studieren an der Uni Freiburg und haben vor ein paar Tagen mit einer Studentengruppe eine Nachtwanderung rund um den Titisee gemacht. Ihr bester Freund / Ihre beste Freundin war verreist. Schreiben Sie eine E-Mail (circa 80 Wörter):\n- Beschreiben Sie: Wie war die Nachtwanderung?\n- Begründen Sie: Warum eine Nachtwanderung und keine Wanderung bei Tageslicht?\n- Schlagen Sie vor, an der nächsten Nachtwanderung durch die Wutachschlucht teilzunehmen.\nAchten Sie auf Anrede, Einleitung, Reihenfolge und Schluss.",
    "audience": "Freund / Freundin (informell)",
    "min_words": 60,
    "max_words": 130,
@@ -497,11 +1448,14 @@
    "module": 1,
    "lesson": 19,
    "skill": "schreiben",
-   "title": "Schreiben Teil 2: Forum — Alte Traditionen",
-   "source": "vizu",
+   "title": "Schreiben Teil 2: Blog — Macht Geld glücklich?",
+   "source": "book",
+   "metadata": {
+    "book_page": 380
+   },
    "task_type": "opinion",
-   "prompt": "Im Forum schreibt Leon: „Alte Traditionen braucht heute niemand mehr.“ Schreiben Sie Ihre Meinung (circa 80 Wörter) und geben Sie ein Beispiel.",
-   "audience": "Forum",
+   "prompt": "Cornelia schrieb: „Als praktisch denkender Mensch muss ich sagen, dass Geld sicher nicht unglücklich macht. Zum Glück braucht man allerdings auch andere Sachen, beispielsweise eine Arbeit, die Spaß macht, viele gute Freunde, vor allem aber eine intakte Familie.“\n\nSchreiben Sie nun Ihre Meinung (circa 80 Wörter).",
+   "audience": "Blog-Leser",
    "min_words": 60,
    "max_words": 150,
    "time_limit": 25
@@ -512,11 +1466,14 @@
    "module": 1,
    "lesson": 19,
    "skill": "schreiben",
-   "title": "Schreiben Teil 3: Formelle E-Mail — Teilnahme am Fest",
-   "source": "vizu",
+   "title": "Schreiben Teil 3: Formelle E-Mail — Einladung zum Konzert",
+   "source": "book",
+   "metadata": {
+    "book_page": 381
+   },
    "task_type": "email",
-   "prompt": "Sie möchten beim Fest der Kulturen mit einem Stand mitmachen. Schreiben Sie an Frau Hoffmann: Stellen Sie sich kurz vor und fragen Sie nach der Anmeldung (circa 40 Wörter).",
-   "audience": "Frau Hoffmann (formell)",
+   "prompt": "Frau Töni, Ihre frühere Musiklehrerin, hat Sie zu einem Konzert eingeladen, doch Sie können der Einladung nicht folgen. Schreiben Sie an Frau Töni: Entschuldigen Sie sich höflich und berichten Sie, warum Sie nicht kommen können (circa 40 Wörter). Vergessen Sie nicht die Anrede und die Grußformel.",
+   "audience": "Frau Töni (formell)",
    "min_words": 30,
    "max_words": 80,
    "time_limit": 15
@@ -527,15 +1484,18 @@
    "module": 1,
    "lesson": 19,
    "skill": "sprechen",
-   "title": "Sprechen Teil 1: Gemeinsam planen — Ein Fest im Kurs",
-   "source": "vizu",
-   "topic": "Fest im Deutschkurs",
-   "prompt": "Ihr Kurs möchte ein Fest mit Traditionen aus verschiedenen Ländern feiern. Planen Sie gemeinsam: Wann und wo? Essen? Musik und Spiele? Wer macht was?",
+   "title": "Sprechen Teil 1: Gemeinsam planen — Aktion „Licht aus!“",
+   "source": "book",
+   "metadata": {
+    "book_page": 382
+   },
+   "topic": "Aktion „Licht aus!“",
+   "prompt": "Nächste Woche geht bei der Aktion „Licht aus!“ in Tausenden Städten um 20 Uhr für eine Stunde das Licht aus – ein Zeichen für mehr Klimaschutz. Überlegen Sie gemeinsam, wie die Aktion ein Erfolg wird: Wen und wie informieren? Aktivitäten für eine Stunde ohne Fernsehen und Computer? Treffen nach der Aktion? Wie oft kann so eine Aktion stattfinden?",
    "questions": [
-    "Wann und wo?",
-    "Essen",
-    "Programm",
-    "Aufgaben"
+    "Information",
+    "Aktivitäten",
+    "Treffen",
+    "Wie oft?"
    ],
    "response_type": "dialog",
    "min_duration": 90,
@@ -548,10 +1508,39 @@
    "module": 1,
    "lesson": 19,
    "skill": "sprechen",
-   "title": "Sprechen Teil 2: Präsentation — Feste heute",
-   "source": "vizu",
-   "topic": "Feste heute",
-   "prompt": "Sie sollen Ihren Zuhörern ein aktuelles Thema präsentieren: Werden Feste heute zu teuer?\nFolie 1: Stellen Sie das Thema vor und erklären Sie Inhalt und Struktur.\nFolie 2: Berichten Sie von Ihrer Situation oder einem Erlebnis.\nFolie 3: Berichten Sie von der Situation in Ihrem Heimatland (die wichtigsten Feste) und geben Sie Beispiele.\nFolie 4: Nennen Sie Vor- und Nachteile und Ihre Meinung, mit Beispielen.\nFolie 5: Beenden Sie die Präsentation und bedanken Sie sich bei den Zuhörern.",
+   "title": "Sprechen Teil 2: Präsentation — Rauchen verbieten?",
+   "source": "book",
+   "metadata": {
+    "book_page": 383
+   },
+   "topic": "„Rauchen wir noch eine?“",
+   "prompt": "Sie sollen Ihren Zuhörern ein aktuelles Thema präsentieren: Sollte man das Rauchen im Allgemeinen verbieten?\nFolie 1: Stellen Sie das Thema vor („Rauchen wir noch eine?“) und erklären Sie Inhalt und Struktur.\nFolie 2: Berichten Sie von Ihrer Situation oder einem Erlebnis (Meine persönlichen Erfahrungen).\nFolie 3: Berichten Sie von der Situation in Ihrem Heimatland (die Rauchergewohnheiten) und geben Sie Beispiele.\nFolie 4: Nennen Sie Vor- und Nachteile und Ihre Meinung, mit Beispielen.\nFolie 5: Beenden Sie die Präsentation und bedanken Sie sich bei den Zuhörern.",
+   "questions": [
+    "Thema",
+    "Erfahrungen",
+    "Heimatland",
+    "Vor- und Nachteile",
+    "Abschluss"
+   ],
+   "response_type": "monolog",
+   "preparation_time": 300,
+   "min_duration": 120,
+   "max_duration": 180,
+   "speech_goal": "Präsentation mit fünf Folien."
+  },
+  {
+   "content_id": "vizu-b1-l19-sprechen-03",
+   "level": "B1",
+   "module": 1,
+   "lesson": 19,
+   "skill": "sprechen",
+   "title": "Sprechen Teil 2: Präsentation — Urlaub und Reisen",
+   "source": "book",
+   "metadata": {
+    "book_page": 384
+   },
+   "topic": "„Nächsten Sommer fahre ich nach …“",
+   "prompt": "Sie sollen Ihren Zuhörern ein aktuelles Thema präsentieren: Urlaub und Reisen\nFolie 1: Stellen Sie das Thema vor („Nächsten Sommer fahre ich nach …“) und erklären Sie Inhalt und Struktur.\nFolie 2: Berichten Sie von Ihrer Situation oder einem Erlebnis (Meine persönlichen Erfahrungen).\nFolie 3: Berichten Sie von der Situation in Ihrem Heimatland (die Beliebtheit von Urlaubsreisen) und geben Sie Beispiele.\nFolie 4: Nennen Sie Vor- und Nachteile und Ihre Meinung, mit Beispielen.\nFolie 5: Beenden Sie die Präsentation und bedanken Sie sich bei den Zuhörern.",
    "questions": [
     "Thema",
     "Erfahrungen",
@@ -571,111 +1560,116 @@
    "module": 1,
    "lesson": 19,
    "skill": "wortschatz",
-   "title": "Wortschatz: Feste und Traditionen",
-   "source": "vizu",
+   "title": "Wortschatz: Feste und Traditionen — 15 Wörter",
+   "source": "book",
    "metadata": {
-    "note": "Von VIZU nach dem Inhaltsverzeichnis erstellt (keine Buchseiten) — vor dem Veröffentlichen prüfen."
+    "book_page": 385,
+    "note": "„der Brauch“ steht im Buch doppelt. Usbekische Übersetzungen von VIZU."
    },
    "words": [
     {
      "word": "Fest",
      "article": "das",
      "translation": "bayram",
-     "example": "Das Fest beginnt am Abend.",
+     "example": "Wir feiern am Wochenende ein Fest.",
      "group": "Feste und Traditionen"
     },
     {
      "word": "Tradition",
      "article": "die",
      "translation": "an'ana",
-     "example": "Diese Tradition ist sehr alt.",
+     "example": "Diese Tradition wird seit Generationen weitergegeben.",
+     "group": "Feste und Traditionen"
+    },
+    {
+     "word": "Feiertag",
+     "article": "der",
+     "translation": "bayram (dam olish) kuni",
+     "example": "Am Feiertag bleibt die Schule geschlossen.",
      "group": "Feste und Traditionen"
     },
     {
      "word": "Brauch",
      "article": "der",
      "translation": "urf-odat",
-     "example": "In jedem Dorf gibt es eigene Bräuche.",
+     "example": "Viele Bräuche sind regional unterschiedlich.",
+     "group": "Feste und Traditionen"
+    },
+    {
+     "word": "Festessen",
+     "article": "das",
+     "translation": "bayram ziyofati",
+     "example": "Zum Festessen gibt es oft Geflügel.",
      "group": "Feste und Traditionen"
     },
     {
      "word": "Feier",
      "article": "die",
-     "translation": "tantana",
-     "example": "Die Feier war wunderschön.",
+     "translation": "tantana, bazm",
+     "example": "Wir haben eine schöne Feier gehabt.",
+     "group": "Feste und Traditionen"
+    },
+    {
+     "word": "Brauchtumstag",
+     "article": "der",
+     "translation": "urf-odatlar kuni",
+     "example": "Der Brauchtumstag ist in vielen Ländern sehr beliebt.",
+     "group": "Feste und Traditionen"
+    },
+    {
+     "word": "Dekoration",
+     "article": "die",
+     "translation": "bezak",
+     "example": "Die Dekoration macht das Fest besonders schön.",
+     "group": "Feste und Traditionen"
+    },
+    {
+     "word": "Karneval",
+     "article": "der",
+     "translation": "karnaval",
+     "example": "Beim Karneval verkleiden sich viele Menschen.",
      "group": "Feste und Traditionen"
     },
     {
      "word": "Neujahr",
      "article": "das",
      "translation": "yangi yil",
-     "example": "Zu Neujahr besuchen wir Verwandte.",
+     "example": "Wir feiern das Neujahr mit Freunden.",
      "group": "Feste und Traditionen"
     },
     {
-     "word": "Hochzeit",
-     "article": "die",
-     "translation": "to'y",
-     "example": "Zur Hochzeit kommen viele Gäste.",
-     "group": "Feste und Traditionen"
-    },
-    {
-     "word": "Gast",
-     "article": "der",
-     "translation": "mehmon",
-     "example": "Der Gast bringt Blumen mit.",
-     "group": "Feste und Traditionen"
-    },
-    {
-     "word": "Geschenk",
+     "word": "Osterfest",
      "article": "das",
-     "translation": "sovg'a",
-     "example": "Das Geschenk ist eine Überraschung.",
+     "translation": "Pasxa bayrami",
+     "example": "Das Osterfest ist ein wichtiges Familienfest.",
      "group": "Feste und Traditionen"
     },
     {
-     "word": "Umzug",
-     "article": "der",
-     "translation": "bayram yurishi",
-     "example": "Der Umzug geht durch die Stadt.",
-     "group": "Feste und Traditionen"
-    },
-    {
-     "word": "Feuerwerk",
+     "word": "Weihnachtsfest",
      "article": "das",
-     "translation": "mushakbozlik",
-     "example": "Um Mitternacht gibt es Feuerwerk.",
+     "translation": "Rojdestvo bayrami",
+     "example": "Das Weihnachtsfest feiern wir im Dezember.",
      "group": "Feste und Traditionen"
     },
     {
-     "word": "Speise",
+     "word": "Feierlichkeit",
      "article": "die",
-     "translation": "taom",
-     "example": "Zum Fest gibt es besondere Speisen.",
+     "translation": "tantanali marosim",
+     "example": "Die Feierlichkeit findet im Rathaus statt.",
      "group": "Feste und Traditionen"
     },
     {
-     "word": "feiern",
-     "translation": "nishonlamoq",
-     "example": "Wir feiern gemeinsam.",
+     "word": "Festprogramm",
+     "article": "das",
+     "translation": "bayram dasturi",
+     "example": "Im Festprogramm gibt es Musik, Essen und Spiele.",
      "group": "Feste und Traditionen"
     },
     {
-     "word": "sich verkleiden",
-     "translation": "boshqacha kiyinmoq",
-     "example": "Im Karneval verkleiden wir uns.",
-     "group": "Feste und Traditionen"
-    },
-    {
-     "word": "gratulieren",
-     "translation": "tabriklamoq",
-     "example": "Ich gratuliere dir zum Geburtstag.",
-     "group": "Feste und Traditionen"
-    },
-    {
-     "word": "eine Tradition pflegen",
-     "translation": "an'anani saqlab yurmoq",
-     "example": "Unsere Familie pflegt diese Tradition.",
+     "word": "Feierlaune",
+     "article": "die",
+     "translation": "bayramona kayfiyat",
+     "example": "Heute ist gute Feierlaune – alle sind fröhlich!",
      "group": "Feste und Traditionen"
     }
    ],
@@ -690,19 +1684,19 @@
        "items": [
         "das Fest",
         "die Tradition",
+        "der Feiertag",
         "der Brauch",
-        "die Feier",
-        "das Neujahr",
-        "die Hochzeit"
+        "das Festessen",
+        "die Feier"
        ],
        "targets": [
         "bayram",
         "an'ana",
+        "bayram (dam olish) kuni",
         "urf-odat",
-        "tantana",
-        "yangi yil",
-        "to'y",
-        "mehmon"
+        "bayram ziyofati",
+        "tantana, bazm",
+        "urf-odatlar kuni"
        ],
        "pairs": {
         "1": "A",
@@ -719,20 +1713,20 @@
        "type": "matching",
        "question": "Was passt zusammen? (Feste und Traditionen 2)",
        "items": [
-        "der Gast",
-        "das Geschenk",
-        "der Umzug",
-        "das Feuerwerk",
-        "die Speise",
-        "feiern"
+        "der Brauchtumstag",
+        "die Dekoration",
+        "der Karneval",
+        "das Neujahr",
+        "das Osterfest",
+        "das Weihnachtsfest"
        ],
        "targets": [
-        "mehmon",
-        "sovg'a",
-        "bayram yurishi",
-        "mushakbozlik",
-        "taom",
-        "nishonlamoq",
+        "urf-odatlar kuni",
+        "bezak",
+        "karnaval",
+        "yangi yil",
+        "Pasxa bayrami",
+        "Rojdestvo bayrami",
         "bayram"
        ],
        "pairs": {
@@ -750,14 +1744,14 @@
        "type": "matching",
        "question": "Was passt zusammen? (Feste und Traditionen 3)",
        "items": [
-        "sich verkleiden",
-        "gratulieren",
-        "eine Tradition pflegen"
+        "die Feierlichkeit",
+        "das Festprogramm",
+        "die Feierlaune"
        ],
        "targets": [
-        "boshqacha kiyinmoq",
-        "tabriklamoq",
-        "an'anani saqlab yurmoq",
+        "tantanali marosim",
+        "bayram dasturi",
+        "bayramona kayfiyat",
         "bayram"
        ],
        "pairs": {
@@ -779,11 +1773,11 @@
        "type": "multiple_choice",
        "question": "„bayram“ — nemischa qanday?",
        "options": [
-        "das Feuerwerk",
-        "das Fest",
-        "der Umzug"
+        "die Dekoration",
+        "das Weihnachtsfest",
+        "das Fest"
        ],
-       "correct_answer": "B",
+       "correct_answer": "C",
        "points": 1,
        "passage": 1
       },
@@ -791,8 +1785,8 @@
        "type": "multiple_choice",
        "question": "„an'ana“ — nemischa qanday?",
        "options": [
+        "das Osterfest",
         "der Brauch",
-        "die Hochzeit",
         "die Tradition"
        ],
        "correct_answer": "C",
@@ -801,11 +1795,35 @@
       },
       {
        "type": "multiple_choice",
+       "question": "„bayram (dam olish) kuni“ — nemischa qanday?",
+       "options": [
+        "die Tradition",
+        "der Feiertag",
+        "die Feierlichkeit"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
        "question": "„urf-odat“ — nemischa qanday?",
        "options": [
-        "der Brauch",
-        "der Gast",
-        "die Speise"
+        "das Festprogramm",
+        "die Feierlaune",
+        "der Brauch"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„bayram ziyofati“ — nemischa qanday?",
+       "options": [
+        "das Festessen",
+        "der Karneval",
+        "der Feiertag"
        ],
        "correct_answer": "A",
        "points": 1,
@@ -813,13 +1831,49 @@
       },
       {
        "type": "multiple_choice",
-       "question": "„tantana“ — nemischa qanday?",
+       "question": "„tantana, bazm“ — nemischa qanday?",
        "options": [
-        "die Speise",
-        "der Umzug",
+        "die Feierlichkeit",
+        "das Weihnachtsfest",
         "die Feier"
        ],
        "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„urf-odatlar kuni“ — nemischa qanday?",
+       "options": [
+        "der Brauchtumstag",
+        "das Festprogramm",
+        "die Dekoration"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„bezak“ — nemischa qanday?",
+       "options": [
+        "die Feierlaune",
+        "die Dekoration",
+        "das Festprogramm"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„karnaval“ — nemischa qanday?",
+       "options": [
+        "der Karneval",
+        "die Feierlichkeit",
+        "das Osterfest"
+       ],
+       "correct_answer": "A",
        "points": 1,
        "passage": 1
       },
@@ -827,7 +1881,7 @@
        "type": "multiple_choice",
        "question": "„yangi yil“ — nemischa qanday?",
        "options": [
-        "die Hochzeit",
+        "die Tradition",
         "das Neujahr",
         "die Feier"
        ],
@@ -837,11 +1891,35 @@
       },
       {
        "type": "multiple_choice",
-       "question": "„to'y“ — nemischa qanday?",
+       "question": "„Pasxa bayrami“ — nemischa qanday?",
+       "options": [
+        "die Feierlichkeit",
+        "der Brauchtumstag",
+        "das Osterfest"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„Rojdestvo bayrami“ — nemischa qanday?",
+       "options": [
+        "das Osterfest",
+        "das Neujahr",
+        "das Weihnachtsfest"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„tantanali marosim“ — nemischa qanday?",
        "options": [
         "das Neujahr",
-        "die Speise",
-        "die Hochzeit"
+        "das Festessen",
+        "die Feierlichkeit"
        ],
        "correct_answer": "C",
        "points": 1,
@@ -849,11 +1927,11 @@
       },
       {
        "type": "multiple_choice",
-       "question": "„mehmon“ — nemischa qanday?",
+       "question": "„bayram dasturi“ — nemischa qanday?",
        "options": [
-        "die Speise",
-        "der Gast",
-        "das Fest"
+        "das Weihnachtsfest",
+        "das Festprogramm",
+        "der Feiertag"
        ],
        "correct_answer": "B",
        "points": 1,
@@ -861,95 +1939,11 @@
       },
       {
        "type": "multiple_choice",
-       "question": "„sovg'a“ — nemischa qanday?",
+       "question": "„bayramona kayfiyat“ — nemischa qanday?",
        "options": [
-        "der Umzug",
-        "das Feuerwerk",
-        "das Geschenk"
-       ],
-       "correct_answer": "C",
-       "points": 1,
-       "passage": 1
-      },
-      {
-       "type": "multiple_choice",
-       "question": "„bayram yurishi“ — nemischa qanday?",
-       "options": [
-        "der Umzug",
-        "das Geschenk",
-        "die Speise"
-       ],
-       "correct_answer": "A",
-       "points": 1,
-       "passage": 1
-      },
-      {
-       "type": "multiple_choice",
-       "question": "„mushakbozlik“ — nemischa qanday?",
-       "options": [
-        "die Feier",
-        "die Speise",
-        "das Feuerwerk"
-       ],
-       "correct_answer": "C",
-       "points": 1,
-       "passage": 1
-      },
-      {
-       "type": "multiple_choice",
-       "question": "„taom“ — nemischa qanday?",
-       "options": [
-        "der Brauch",
-        "die Speise",
-        "die Feier"
-       ],
-       "correct_answer": "B",
-       "points": 1,
-       "passage": 1
-      },
-      {
-       "type": "multiple_choice",
-       "question": "„nishonlamoq“ — nemischa qanday?",
-       "options": [
-        "sich verkleiden",
-        "feiern",
-        "gratulieren"
-       ],
-       "correct_answer": "B",
-       "points": 1,
-       "passage": 1
-      },
-      {
-       "type": "multiple_choice",
-       "question": "„boshqacha kiyinmoq“ — nemischa qanday?",
-       "options": [
-        "feiern",
-        "gratulieren",
-        "sich verkleiden"
-       ],
-       "correct_answer": "C",
-       "points": 1,
-       "passage": 1
-      },
-      {
-       "type": "multiple_choice",
-       "question": "„tabriklamoq“ — nemischa qanday?",
-       "options": [
-        "sich verkleiden",
-        "eine Tradition pflegen",
-        "gratulieren"
-       ],
-       "correct_answer": "C",
-       "points": 1,
-       "passage": 1
-      },
-      {
-       "type": "multiple_choice",
-       "question": "„an'anani saqlab yurmoq“ — nemischa qanday?",
-       "options": [
-        "gratulieren",
-        "eine Tradition pflegen",
-        "sich verkleiden"
+        "der Karneval",
+        "die Feierlaune",
+        "der Feiertag"
        ],
        "correct_answer": "B",
        "points": 1,
@@ -1005,6 +1999,26 @@
       {
        "type": "gap_fill",
        "question": "Wählen Sie das richtige Wort.",
+       "text": "[[1]] Feiertag (bayram (dam olish) kuni)",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "der"
+         ],
+         "options": [
+          "der",
+          "die",
+          "das"
+         ]
+        }
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Wählen Sie das richtige Wort.",
        "text": "[[1]] Brauch (urf-odat)",
        "gaps": {
         "1": {
@@ -1025,11 +2039,91 @@
       {
        "type": "gap_fill",
        "question": "Wählen Sie das richtige Wort.",
-       "text": "[[1]] Feier (tantana)",
+       "text": "[[1]] Festessen (bayram ziyofati)",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "das"
+         ],
+         "options": [
+          "der",
+          "die",
+          "das"
+         ]
+        }
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Wählen Sie das richtige Wort.",
+       "text": "[[1]] Feier (tantana, bazm)",
        "gaps": {
         "1": {
          "accepted": [
           "die"
+         ],
+         "options": [
+          "der",
+          "die",
+          "das"
+         ]
+        }
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Wählen Sie das richtige Wort.",
+       "text": "[[1]] Brauchtumstag (urf-odatlar kuni)",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "der"
+         ],
+         "options": [
+          "der",
+          "die",
+          "das"
+         ]
+        }
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Wählen Sie das richtige Wort.",
+       "text": "[[1]] Dekoration (bezak)",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "die"
+         ],
+         "options": [
+          "der",
+          "die",
+          "das"
+         ]
+        }
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Wählen Sie das richtige Wort.",
+       "text": "[[1]] Karneval (karnaval)",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "der"
          ],
          "options": [
           "der",
@@ -1065,7 +2159,47 @@
       {
        "type": "gap_fill",
        "question": "Wählen Sie das richtige Wort.",
-       "text": "[[1]] Hochzeit (to'y)",
+       "text": "[[1]] Osterfest (Pasxa bayrami)",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "das"
+         ],
+         "options": [
+          "der",
+          "die",
+          "das"
+         ]
+        }
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Wählen Sie das richtige Wort.",
+       "text": "[[1]] Weihnachtsfest (Rojdestvo bayrami)",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "das"
+         ],
+         "options": [
+          "der",
+          "die",
+          "das"
+         ]
+        }
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Wählen Sie das richtige Wort.",
+       "text": "[[1]] Feierlichkeit (tantanali marosim)",
        "gaps": {
         "1": {
          "accepted": [
@@ -1085,27 +2219,7 @@
       {
        "type": "gap_fill",
        "question": "Wählen Sie das richtige Wort.",
-       "text": "[[1]] Gast (mehmon)",
-       "gaps": {
-        "1": {
-         "accepted": [
-          "der"
-         ],
-         "options": [
-          "der",
-          "die",
-          "das"
-         ]
-        }
-       },
-       "points": 1,
-       "passage": 1,
-       "case_sensitive": false
-      },
-      {
-       "type": "gap_fill",
-       "question": "Wählen Sie das richtige Wort.",
-       "text": "[[1]] Geschenk (sovg'a)",
+       "text": "[[1]] Festprogramm (bayram dasturi)",
        "gaps": {
         "1": {
          "accepted": [
@@ -1125,47 +2239,7 @@
       {
        "type": "gap_fill",
        "question": "Wählen Sie das richtige Wort.",
-       "text": "[[1]] Umzug (bayram yurishi)",
-       "gaps": {
-        "1": {
-         "accepted": [
-          "der"
-         ],
-         "options": [
-          "der",
-          "die",
-          "das"
-         ]
-        }
-       },
-       "points": 1,
-       "passage": 1,
-       "case_sensitive": false
-      },
-      {
-       "type": "gap_fill",
-       "question": "Wählen Sie das richtige Wort.",
-       "text": "[[1]] Feuerwerk (mushakbozlik)",
-       "gaps": {
-        "1": {
-         "accepted": [
-          "das"
-         ],
-         "options": [
-          "der",
-          "die",
-          "das"
-         ]
-        }
-       },
-       "points": 1,
-       "passage": 1,
-       "case_sensitive": false
-      },
-      {
-       "type": "gap_fill",
-       "question": "Wählen Sie das richtige Wort.",
-       "text": "[[1]] Speise (taom)",
+       "text": "[[1]] Feierlaune (bayramona kayfiyat)",
        "gaps": {
         "1": {
          "accepted": [
@@ -1195,9 +2269,12 @@
    "lesson": 19,
    "skill": "schreiben",
    "title": "Wortschatz-Aufgabe: 5 Wörter — eigene Sätze",
-   "source": "vizu",
+   "source": "book",
+   "metadata": {
+    "book_page": 385
+   },
    "task_type": "other",
-   "prompt": "Wählen Sie 5 Wörter oder Ausdrücke aus der Liste und schreiben Sie je einen eigenen Satz zum Thema „Feste und Traditionen“.\n\n1. das Fest\n2. die Tradition\n3. der Brauch\n4. die Feier\n5. das Neujahr\n6. die Hochzeit\n7. der Gast\n8. das Geschenk\n9. der Umzug\n10. das Feuerwerk\n11. die Speise\n12. feiern\n13. sich verkleiden\n14. gratulieren\n15. eine Tradition pflegen",
+   "prompt": "Wählen Sie 5 Wörter aus der Liste und schreiben Sie je einen eigenen Satz zum Thema „Feste und Traditionen“.\n\n1. das Fest\n2. die Tradition\n3. der Feiertag\n4. der Brauch\n5. das Festessen\n6. die Feier\n7. der Brauchtumstag\n8. die Dekoration\n9. der Karneval\n10. das Neujahr\n11. das Osterfest\n12. das Weihnachtsfest\n13. die Feierlichkeit\n14. das Festprogramm\n15. die Feierlaune",
    "min_words": 30,
    "max_words": 200,
    "time_limit": 15,
@@ -1213,53 +2290,74 @@
    "source": "vizu",
    "exercises": [
     {
-     "title": "Feste und Traditionen im Zusammenhang",
+     "title": "Sätze in der indirekten Rede bauen",
      "source": "vizu",
      "questions": [
       {
-       "type": "multiple_choice",
-       "question": "Was gibt es an Silvester um Mitternacht?",
-       "options": [
-        "Ostereier",
-        "einen Karnevalsumzug",
-        "Feuerwerk"
-       ],
-       "correct_answer": "C",
-       "points": 1,
-       "passage": 1
-      },
-      {
-       "type": "multiple_select",
-       "question": "Womit kann man jemandem eine Freude machen? (Mehrere Antworten.)",
-       "options": [
-        "mit einem Stau",
-        "mit Blumen",
-        "mit einem Geschenk"
-       ],
-       "correct_answers": [
-        "B",
-        "C"
+       "type": "word_order",
+       "question": "Bilden Sie den Satz.",
+       "accepted": [
+        "Er sagt, dass er keine Zeit habe"
        ],
        "points": 1,
-       "passage": 1
+       "tokens": [
+        "Er",
+        "sagt,",
+        "dass",
+        "er",
+        "keine Zeit",
+        "habe"
+       ]
       },
       {
        "type": "word_order",
        "question": "Bilden Sie den Satz.",
        "accepted": [
-        "Wir gratulieren dir herzlich zur Hochzeit",
-        "Zur Hochzeit gratulieren wir dir herzlich"
+        "Sie fragt, ob er komme"
        ],
        "points": 1,
        "tokens": [
-        "Wir",
-        "gratulieren",
-        "dir",
-        "herzlich",
-        "zur Hochzeit"
+        "Sie",
+        "fragt,",
+        "ob",
+        "er",
+        "komme"
+       ]
+      },
+      {
+       "type": "word_order",
+       "question": "Bilden Sie den Satz.",
+       "accepted": [
+        "Er möchte wissen, wann sie ankomme"
+       ],
+       "points": 1,
+       "tokens": [
+        "Er",
+        "möchte",
+        "wissen,",
+        "wann",
+        "sie",
+        "ankomme"
+       ]
+      },
+      {
+       "type": "word_order",
+       "question": "Bilden Sie den Satz.",
+       "accepted": [
+        "Sie sagt, sie wünsche sich ein Auto"
+       ],
+       "points": 1,
+       "tokens": [
+        "Sie",
+        "sagt,",
+        "sie",
+        "wünsche",
+        "sich",
+        "ein Auto"
        ]
       }
-     ]
+     ],
+     "instruction": "Bringen Sie die Satzteile in die richtige Reihenfolge (Beispiele aus dem Buch, S. 364)."
     }
    ]
   },
@@ -1271,7 +2369,7 @@
    "skill": "yakuniy",
    "title": "Abschlusstest: B1 19. Unterricht",
    "source": "vizu",
-   "instruction": "Abschlusstest: Konjunktiv I (indirekte Rede), Lesen und Wortschatz.",
+   "instruction": "Abschlusstest zur indirekten Rede, Lesen und Wortschatz.",
    "questions": [
     {
      "type": "multiple_choice",
@@ -1299,35 +2397,35 @@
     },
     {
      "type": "multiple_choice",
-     "question": "Sie sagt, sie ___ morgen. (kommen)",
+     "question": "Womit gibt man eine Ja / Nein-Frage indirekt wieder?",
      "options": [
-      "kommen",
-      "komme",
-      "kam"
+      "mit „ob“",
+      "mit „wenn“",
+      "mit „dass“"
      ],
-     "correct_answer": "B",
+     "correct_answer": "A",
      "points": 1,
      "passage": 1
     },
     {
      "type": "multiple_choice",
-     "question": "Wo benutzt man den Konjunktiv I besonders oft?",
+     "question": "Max sagt, dass er heute arbeiten ___.",
      "options": [
-      "in Befehlen",
-      "in Nachrichten",
-      "in Einkaufslisten"
+      "muss",
+      "musste",
+      "müsse"
      ],
-     "correct_answer": "B",
+     "correct_answer": "C",
      "points": 1,
      "passage": 1
     },
     {
      "type": "multiple_choice",
-     "question": "Er sagte, er ___ dort gewesen.",
+     "question": "Was verwendet man, wenn Konjunktiv I und Indikativ gleich sind?",
      "options": [
-      "habe",
-      "sei",
-      "werde"
+      "das Perfekt",
+      "den Konjunktiv II",
+      "das Futur"
      ],
      "correct_answer": "B",
      "points": 1,
@@ -1337,17 +2435,26 @@
      "type": "word_order",
      "question": "Bilden Sie den Satz.",
      "accepted": [
-      "Der Sprecher erklärte, der Eintritt sei frei"
+      "Anna sagt, dass sie heute krank sei"
      ],
-     "points": 1
+     "points": 1,
+     "tokens": [
+      "Anna",
+      "sagt,",
+      "dass",
+      "sie",
+      "heute",
+      "krank",
+      "sei"
+     ]
     },
     {
      "type": "multiple_choice",
-     "question": "Was ist Sumalak?",
+     "question": "Welches Verkehrsmittel benutzt Alfred am liebsten?",
      "options": [
-      "ein Kostüm",
-      "eine süße Paste aus Weizenkeimen",
-      "ein Tanz"
+      "das Schiff",
+      "die Tram",
+      "das Fahrrad"
      ],
      "correct_answer": "B",
      "points": 1,
@@ -1356,38 +2463,38 @@
     },
     {
      "type": "multiple_choice",
-     "question": "Bei welchem Fest sucht man bunte Eier?",
+     "question": "Wann ist das Veloparking Elisabethen geschlossen?",
      "options": [
-      "Ostern",
-      "Oktoberfest",
-      "Silvester"
+      "von 02:00 bis 04:30 Uhr",
+      "nie",
+      "am Wochenende"
      ],
      "correct_answer": "A",
      "points": 1,
      "passage": 1,
-     "explanation": "Lesen Teil 2."
+     "explanation": "Lesen Teil 5."
     },
     {
      "type": "multiple_choice",
      "question": "„der Brauch“ bedeutet auf Usbekisch …",
      "options": [
-      "mehmon",
-      "sovg'a",
-      "urf-odat"
+      "bezak",
+      "urf-odat",
+      "bayram dasturi"
      ],
-     "correct_answer": "C",
+     "correct_answer": "B",
      "points": 1,
      "passage": 1
     },
     {
      "type": "multiple_choice",
-     "question": "„gratulieren“ bedeutet …",
+     "question": "„der Feiertag“ bedeutet …",
      "options": [
-      "kutmoq",
-      "tabriklamoq",
-      "boshqacha kiyinmoq"
+      "ein Tag, an dem man wegen eines Festes frei hat",
+      "ein Prüfungstag",
+      "ein Arbeitstag"
      ],
-     "correct_answer": "B",
+     "correct_answer": "A",
      "points": 1,
      "passage": 1
     }
@@ -1402,7 +2509,7 @@
    "title": "Zusammenfassung: B1 19. Unterricht",
    "source": "vizu",
    "competency": "ZUSAMMENFASSUNG",
-   "html": "<h3>B1 19. Unterricht — qisqacha</h3><ul><li><strong>Konjunktiv I:</strong> er komme, er habe, er sei — für die indirekte Rede.</li><li>Ist die Form wie im Präsens, nimmt man den Konjunktiv II: sie hätten.</li><li><strong>Feste:</strong> die Tradition, der Brauch, der Umzug, feiern, gratulieren.</li></ul><p>Natijalaringiz pastda — tugallanmagan bo'limlarni yakunlang, so'ng keyingi darsga o'ting.</p>"
+   "html": "<h3>B1 19. Unterricht — qisqacha</h3><ul><li>Die <strong>indirekte Rede</strong> gibt wieder, was jemand gesagt, gedacht oder gefragt hat — mit dem <strong>Konjunktiv I</strong>.</li><li>Aussage: <strong>dass</strong> · Ja/Nein-Frage: <strong>ob</strong> · W-Frage: W-Fragewort; das Verb steht am Ende.</li><li>Sind Konjunktiv I und Indikativ gleich, verwendet man den <strong>Konjunktiv II</strong>.</li><li><strong>Feste:</strong> die Tradition, der Feiertag, der Brauch, das Festessen, die Feierlichkeit.</li></ul><p>Natijalaringiz pastda — tugallanmagan bo'limlarni yakunlang, so'ng keyingi darsga o'ting.</p>"
   }
  ]
 }

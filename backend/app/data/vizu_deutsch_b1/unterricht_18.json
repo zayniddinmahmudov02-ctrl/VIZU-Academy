@@ -11,8 +11,11 @@
    "skill": "kompetenz",
    "title": "Einführung: B1 18. Unterricht",
    "source": "vizu",
+   "metadata": {
+    "book_page": 338
+   },
    "competency": "EINFUEHRUNG",
-   "html": "<h3>B1 18. Unterricht — Kunst und Kultur</h3><p><strong>Mavzu:</strong> Kunst und Kultur · <strong>Grammatik:</strong> Verben mit Präpositionen</p><h4>Dars maqsadlari</h4><ul><li>fe'llarning doimiy predloglari va kelishigi;</li><li>Worauf? Wofür? / Auf wen? savollari va darauf, dafür;</li><li>san'at va madaniyat so'zlari.</li></ul><h4>Dars oxirida siz quyidagilarni bajara olasiz</h4><ul><li>sevimli san'at turingiz haqida gapirasiz;</li><li>muzey va to'garaklar haqidagi matnlarni tushunasiz;</li><li>intervyuni tinglaysiz;</li><li>taklifnoma va fikr yozasiz, madaniy tadbir rejalashtirasiz.</li></ul><h4>Darsning tuzilishi</h4><p>Einführung → Wortschatz → Grammatik → Lesen → Hören → Sprechen → Schreiben → Übungen → Abschlusstest → Zusammenfassung</p><p>Dars materiallari VIZU Academy tomonidan kurs mundarijasi asosida tayyorlangan.</p>"
+   "html": "<h3>B1 18. Unterricht — Kunst und Kultur</h3><p><strong>Mavzu:</strong> Kunst und Kultur · <strong>Grammatik:</strong> Verben mit Präpositionen</p><h4>Dars maqsadlari</h4><ul><li>fe'llarning doimiy predloglari (warten auf, denken an …);</li><li>predlogdan keyin ot yoki olmosh; darauf / auf ihn kabi javoblar;</li><li>san'at va madaniyat so'zlari.</li></ul><h4>Dars oxirida siz quyidagilarni bajara olasiz</h4><ul><li>qaysi san'at turi sizni qiziqtirishini aytasiz;</li><li>xat, maqola, e'lonlar, o'quvchi xatlari va qo'llanmani o'qiysiz;</li><li>to'rt qismli Hören topshiriqlarini bajarasiz;</li><li>maslahat, fikr va rasmiy uzr xati yozasiz;</li><li>loyihani birga rejalashtirasiz va taqdimot qilasiz.</li></ul><h4>Darsning tuzilishi</h4><p>Einführung → Wortschatz → Grammatik → Lesen → Hören → Sprechen → Schreiben → Übungen → Abschlusstest → Zusammenfassung</p>"
   },
   {
    "content_id": "vizu-b1-l18-frage-01",
@@ -20,17 +23,19 @@
    "module": 1,
    "lesson": 18,
    "skill": "frage",
-   "title": "Frage des Themas: Wofür interessieren Sie sich in Kunst und Kultur?",
-   "source": "vizu",
-   "prompt": "Wofür interessieren Sie sich in Kunst und Kultur?",
+   "title": "Frage des Themas: Welche Kunst und Kultur interessiert Sie?",
+   "source": "book",
+   "metadata": {
+    "book_page": 339
+   },
+   "prompt": "Welche Art von Kunst und Kultur interessiert Sie am meisten und warum?",
    "questions": [
-    "Ich interessiere mich für …",
-    "Ich beschäftige mich oft mit …",
-    "Ich träume von …",
-    "Zu unserer Kultur gehört …"
+    "Malerei / Literatur",
+    "Musik / Theater",
+    "Film"
    ],
-   "min_duration": 45,
-   "max_duration": 180
+   "min_duration": 30,
+   "max_duration": 150
   },
   {
    "content_id": "vizu-b1-l18-grammatik-01",
@@ -39,39 +44,30 @@
    "lesson": 18,
    "skill": "grammatik",
    "title": "Grammatik: Verben mit Präpositionen",
-   "source": "vizu",
+   "source": "book",
    "metadata": {
-    "note": "Von VIZU nach dem Inhaltsverzeichnis erstellt (keine Buchseiten) — vor dem Veröffentlichen prüfen."
+    "book_page": "340-343",
+    "note": "Lösungen von VIZU nach den Regeln im Buch."
    },
    "rules": [
     {
      "title": "Verben mit Präpositionen",
-     "html": "<p>Viele Verben stehen mit einer festen Präposition. Die Präposition bestimmt den Kasus — lernen Sie Verb, Präposition und Kasus zusammen.</p><table><thead><tr><th>Verb + Präposition</th><th>Kasus</th><th>Beispiel</th></tr></thead><tbody><tr><td>warten auf</td><td>Akkusativ</td><td>Wir warten auf den Beginn des Konzerts.</td></tr><tr><td>sich interessieren für</td><td>Akkusativ</td><td>Ich interessiere mich für moderne Kunst.</td></tr><tr><td>sich freuen auf</td><td>Akkusativ</td><td>Sie freut sich auf die Premiere. (Zukunft)</td></tr><tr><td>sich freuen über</td><td>Akkusativ</td><td>Er freut sich über das Geschenk. (jetzt / vergangen)</td></tr><tr><td>denken an</td><td>Akkusativ</td><td>Ich denke oft an unsere Reise.</td></tr><tr><td>sich erinnern an</td><td>Akkusativ</td><td>Erinnerst du dich an den Film?</td></tr><tr><td>sprechen über</td><td>Akkusativ</td><td>Wir sprechen über das Theaterstück.</td></tr><tr><td>teilnehmen an</td><td>Dativ</td><td>Viele Gäste nehmen an der Führung teil.</td></tr><tr><td>träumen von</td><td>Dativ</td><td>Sie träumt von einer eigenen Ausstellung.</td></tr><tr><td>sich beschäftigen mit</td><td>Dativ</td><td>Er beschäftigt sich mit Fotografie.</td></tr><tr><td>gehören zu</td><td>Dativ</td><td>Musik gehört zu unserem Alltag.</td></tr><tr><td>einladen zu</td><td>Dativ</td><td>Ich lade dich zu der Eröffnung ein.</td></tr><tr><td>bitten um</td><td>Akkusativ</td><td>Der Künstler bittet um Ruhe.</td></tr><tr><td>sich ärgern über</td><td>Akkusativ</td><td>Wir ärgern uns über die hohen Preise.</td></tr><tr><td>abhängen von</td><td>Dativ</td><td>Der Preis hängt von der Sitzreihe ab.</td></tr></tbody></table><h4>Fragen und Pronominaladverbien</h4><ul><li>Sachen: <strong>wo(r) + Präposition</strong> — Worauf wartest du? — Ich warte darauf.</li><li>Personen: <strong>Präposition + wem / wen</strong> — Auf wen wartest du? — Ich warte auf ihn.</li></ul>"
+     "html": "<p>Manche Verben brauchen eine feste Präposition. Die Präposition gehört dazu und kann nicht einfach weggelassen oder verändert werden. Nach der Präposition steht meist ein Nomen oder ein Pronomen.</p><h4>Struktur: Verb + Präposition + Nomen / Pronomen</h4><ul><li>Ich warte auf den Bus.</li><li>Sie denkt an dich.</li></ul><h4>Wichtige Präpositionen</h4><p>an · auf · über · in · mit · nach · von · zu · bei · für · gegen · unter · seit · vor · während · trotz</p><h4>Häufige Verben mit Präpositionen</h4><table><thead><tr><th>Verb + Präposition</th><th>Bedeutung</th></tr></thead><tbody><tr><td>sich interessieren für</td><td>an etwas interessiert sein</td></tr><tr><td>sich freuen über</td><td>sich positiv fühlen</td></tr><tr><td>sich ärgern über</td><td>sich negativ fühlen</td></tr><tr><td>denken an</td><td>an jemanden / etwas denken</td></tr><tr><td>warten auf</td><td>auf jemanden / etwas warten</td></tr><tr><td>sprechen über</td><td>über ein Thema sprechen</td></tr><tr><td>sich kümmern um</td><td>sich um jemanden / etwas sorgen</td></tr><tr><td>teilnehmen an</td><td>bei etwas mitmachen</td></tr><tr><td>sich erinnern an</td><td>sich an etwas erinnern</td></tr><tr><td>sich bedanken bei</td><td>Dank sagen</td></tr></tbody></table><h4>Beispiele im Kontext</h4><ul><li>Ich interessiere mich für Kunst und Kultur.</li><li>Wir freuen uns über die Reise.</li><li>Er ärgert sich über die Verspätung.</li><li>Ich warte auf den Bus.</li><li>Wir sprechen über das Projekt.</li></ul><h4>Weitere Beispiele</h4><ul><li>Sie denkt an ihre Zukunft.</li><li>Wir kümmern uns um die Kinder.</li><li>Er bedankt sich bei seinem Freund.</li><li>Ich nehme an dem Kurs teil.</li><li>Sie kommt trotz des schlechten Wetters.</li><li>Wir arbeiten seit zwei Stunden.</li><li>Er träumt von einer Weltreise.</li><li>Ich bin gegen Gewalt.</li></ul>"
     }
    ],
    "exercises": [
     {
-     "title": "Die richtige Präposition",
-     "source": "vizu",
+     "title": "Aufgabe 1: Die passende Präposition",
+     "source": "book",
      "questions": [
       {
        "type": "gap_fill",
-       "question": "1. Welche Präposition passt?",
-       "text": "Ich interessiere mich [[1]] klassische Musik.",
+       "question": "1. Ergänzen Sie die Präposition.",
+       "text": "Ich interessiere mich [[1]] deutsche Kultur.",
        "gaps": {
-        "1": {
-         "accepted": [
-          "für"
-         ],
-         "options": [
-          "für",
-          "auf",
-          "über",
-          "an",
-          "von",
-          "mit"
-         ]
-        }
+        "1": [
+         "für"
+        ]
        },
        "points": 1,
        "passage": 1,
@@ -80,142 +76,27 @@
       },
       {
        "type": "gap_fill",
-       "question": "2. Welche Präposition passt?",
-       "text": "Wir warten [[1]] den Bus zum Museum.",
+       "question": "2. Ergänzen Sie die Präposition.",
+       "text": "Wir freuen uns [[1]] die Ferien.",
        "gaps": {
-        "1": {
-         "accepted": [
-          "auf"
-         ],
-         "options": [
-          "auf",
-          "für",
-          "über",
-          "an",
-          "von",
-          "mit"
-         ]
-        }
+        "1": [
+         "auf",
+         "über"
+        ]
        },
        "points": 1,
        "passage": 1,
        "case_sensitive": false,
-       "explanation": "auf"
+       "explanation": "auf / über"
       },
       {
        "type": "gap_fill",
-       "question": "3. Welche Präposition passt?",
-       "text": "Sie nimmt [[1]] einem Malkurs teil.",
+       "question": "3. Ergänzen Sie die Präposition.",
+       "text": "Er ärgert sich [[1]] seinen Kollegen.",
        "gaps": {
-        "1": {
-         "accepted": [
-          "an"
-         ],
-         "options": [
-          "an",
-          "auf",
-          "für",
-          "über",
-          "von",
-          "mit"
-         ]
-        }
-       },
-       "points": 1,
-       "passage": 1,
-       "case_sensitive": false,
-       "explanation": "an"
-      },
-      {
-       "type": "gap_fill",
-       "question": "4. Welche Präposition passt?",
-       "text": "Er träumt [[1]] einer Reise nach Wien.",
-       "gaps": {
-        "1": {
-         "accepted": [
-          "von"
-         ],
-         "options": [
-          "von",
-          "auf",
-          "für",
-          "über",
-          "an",
-          "mit"
-         ]
-        }
-       },
-       "points": 1,
-       "passage": 1,
-       "case_sensitive": false,
-       "explanation": "von"
-      },
-      {
-       "type": "gap_fill",
-       "question": "5. Welche Präposition passt?",
-       "text": "Die Kinder beschäftigen sich [[1]] ihren Bildern.",
-       "gaps": {
-        "1": {
-         "accepted": [
-          "mit"
-         ],
-         "options": [
-          "mit",
-          "auf",
-          "für",
-          "über",
-          "an",
-          "von"
-         ]
-        }
-       },
-       "points": 1,
-       "passage": 1,
-       "case_sensitive": false,
-       "explanation": "mit"
-      },
-      {
-       "type": "gap_fill",
-       "question": "6. Welche Präposition passt?",
-       "text": "Ich lade dich [[1]] meinem Konzert ein.",
-       "gaps": {
-        "1": {
-         "accepted": [
-          "zu"
-         ],
-         "options": [
-          "zu",
-          "auf",
-          "für",
-          "über",
-          "an",
-          "von"
-         ]
-        }
-       },
-       "points": 1,
-       "passage": 1,
-       "case_sensitive": false,
-       "explanation": "zu"
-      },
-      {
-       "type": "gap_fill",
-       "question": "7. Welche Präposition passt?",
-       "text": "Wir sprechen [[1]] das neue Theaterstück.",
-       "gaps": {
-        "1": {
-         "accepted": [
-          "über"
-         ],
-         "options": [
-          "über",
-          "auf",
-          "für",
-          "an",
-          "von",
-          "mit"
-         ]
-        }
+        "1": [
+         "über"
+        ]
        },
        "points": 1,
        "passage": 1,
@@ -224,46 +105,12 @@
       },
       {
        "type": "gap_fill",
-       "question": "8. Welche Präposition passt?",
-       "text": "Darf ich [[1]] Ihre Aufmerksamkeit bitten?",
+       "question": "4. Ergänzen Sie die Präposition.",
+       "text": "Sie denkt oft [[1]] ihre Zukunft.",
        "gaps": {
-        "1": {
-         "accepted": [
-          "um"
-         ],
-         "options": [
-          "um",
-          "auf",
-          "für",
-          "über",
-          "an",
-          "von"
-         ]
-        }
-       },
-       "points": 1,
-       "passage": 1,
-       "case_sensitive": false,
-       "explanation": "um"
-      },
-      {
-       "type": "gap_fill",
-       "question": "9. Welche Präposition passt?",
-       "text": "Erinnerst du dich [[1]] den Namen des Malers?",
-       "gaps": {
-        "1": {
-         "accepted": [
-          "an"
-         ],
-         "options": [
-          "an",
-          "auf",
-          "für",
-          "über",
-          "von",
-          "mit"
-         ]
-        }
+        "1": [
+         "an"
+        ]
        },
        "points": 1,
        "passage": 1,
@@ -272,22 +119,167 @@
       },
       {
        "type": "gap_fill",
-       "question": "10. Welche Präposition passt?",
-       "text": "Tanz gehört [[1]] unserer Kultur.",
+       "question": "5. Ergänzen Sie die Präposition.",
+       "text": "Ich warte [[1]] den Bus.",
        "gaps": {
-        "1": {
-         "accepted": [
-          "zu"
-         ],
-         "options": [
-          "zu",
-          "auf",
-          "für",
-          "über",
-          "an",
-          "von"
-         ]
-        }
+        "1": [
+         "auf"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "auf"
+      },
+      {
+       "type": "gap_fill",
+       "question": "6. Ergänzen Sie die Präposition.",
+       "text": "Wir sprechen [[1]] unsere Prüfung.",
+       "gaps": {
+        "1": [
+         "über",
+         "von"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "über / von"
+      },
+      {
+       "type": "gap_fill",
+       "question": "7. Ergänzen Sie die Präposition.",
+       "text": "Meine Mutter kümmert sich [[1]] die Kinder.",
+       "gaps": {
+        "1": [
+         "um"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "um"
+      },
+      {
+       "type": "gap_fill",
+       "question": "8. Ergänzen Sie die Präposition.",
+       "text": "Er nimmt [[1]] einem Sprachkurs teil.",
+       "gaps": {
+        "1": [
+         "an"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "an"
+      },
+      {
+       "type": "gap_fill",
+       "question": "9. Ergänzen Sie die Präposition.",
+       "text": "Ich erinnere mich gern [[1]] meine Schulzeit.",
+       "gaps": {
+        "1": [
+         "an"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "an"
+      },
+      {
+       "type": "gap_fill",
+       "question": "10. Ergänzen Sie die Präposition.",
+       "text": "Sie bedankt sich [[1]] ihrem Lehrer.",
+       "gaps": {
+        "1": [
+         "bei"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "bei"
+      },
+      {
+       "type": "gap_fill",
+       "question": "11. Ergänzen Sie die Präposition.",
+       "text": "Wir hoffen [[1]] gutes Wetter.",
+       "gaps": {
+        "1": [
+         "auf"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "auf"
+      },
+      {
+       "type": "gap_fill",
+       "question": "12. Ergänzen Sie die Präposition.",
+       "text": "Er träumt [[1]] einer Reise nach Deutschland.",
+       "gaps": {
+        "1": [
+         "von"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "von"
+      },
+      {
+       "type": "gap_fill",
+       "question": "13. Ergänzen Sie die Präposition.",
+       "text": "Ich bitte dich [[1]] Hilfe.",
+       "gaps": {
+        "1": [
+         "um"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "um"
+      },
+      {
+       "type": "gap_fill",
+       "question": "14. Ergänzen Sie die Präposition.",
+       "text": "Sie entscheidet sich [[1]] ein neues Studium.",
+       "gaps": {
+        "1": [
+         "für"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "für"
+      },
+      {
+       "type": "gap_fill",
+       "question": "15. Ergänzen Sie die Präposition.",
+       "text": "Wir beschäftigen uns [[1]] deutscher Grammatik.",
+       "gaps": {
+        "1": [
+         "mit"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "mit"
+      },
+      {
+       "type": "gap_fill",
+       "question": "16. Ergänzen Sie die Präposition.",
+       "text": "Er gratuliert seinem Freund [[1]] dem Geburtstag.",
+       "gaps": {
+        "1": [
+         "zu"
+        ]
        },
        "points": 1,
        "passage": 1,
@@ -295,126 +287,425 @@
        "explanation": "zu"
       }
      ],
-     "instruction": "Verben mit fester Präposition."
+     "instruction": "Ergänzen Sie die Sätze mit der passenden Präposition (Buch S. 341)."
     },
     {
-     "title": "Worauf? Woran? Wofür?",
-     "source": "vizu",
+     "title": "Aufgabe 2: Präposition und Pronomen",
+     "source": "book",
      "questions": [
       {
-       "type": "multiple_choice",
-       "question": "___ wartest du? — Auf die Pause.",
-       "options": [
-        "Wofür",
-        "Worauf",
-        "Auf wen"
-       ],
-       "correct_answer": "B",
-       "points": 1,
-       "passage": 1
-      },
-      {
-       "type": "multiple_choice",
-       "question": "___ interessiert sie sich? — Für Fotografie.",
-       "options": [
-        "Wofür",
-        "Für wen",
-        "Worüber"
-       ],
-       "correct_answer": "A",
-       "points": 1,
-       "passage": 1
-      },
-      {
-       "type": "multiple_choice",
-       "question": "___ denkst du? — An meine Oma.",
-       "options": [
-        "Worauf",
-        "Woran",
-        "An wen"
-       ],
-       "correct_answer": "C",
+       "type": "gap_fill",
+       "question": "1. Interessierst du dich für deutsche Literatur?",
+       "text": "Ja, ich interessiere mich [[1]].",
+       "gaps": {
+        "1": [
+         "dafür"
+        ]
+       },
        "points": 1,
        "passage": 1,
-       "explanation": "Personen: Präposition + wen / wem."
+       "case_sensitive": false,
+       "explanation": "dafür"
       },
       {
-       "type": "multiple_choice",
-       "question": "___ habt ihr gesprochen? — Über den Film.",
-       "options": [
-        "Über wen",
-        "Wovon",
-        "Worüber"
-       ],
-       "correct_answer": "C",
+       "type": "gap_fill",
+       "question": "2. Freust du dich auf die Reise?",
+       "text": "Ja, ich freue mich [[1]].",
+       "gaps": {
+        "1": [
+         "darauf"
+        ]
+       },
        "points": 1,
-       "passage": 1
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "darauf"
       },
       {
-       "type": "multiple_choice",
-       "question": "Freust du dich auf das Fest? — Ja, ich freue mich sehr ___ .",
-       "options": [
-        "dafür",
-        "auf ihn",
-        "darauf"
-       ],
-       "correct_answer": "C",
+       "type": "gap_fill",
+       "question": "3. Ärgerst du dich über den Lärm?",
+       "text": "Ja, ich ärgere mich [[1]].",
+       "gaps": {
+        "1": [
+         "darüber"
+        ]
+       },
        "points": 1,
-       "passage": 1
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "darüber"
       },
       {
-       "type": "multiple_choice",
-       "question": "___ träumst du? — Von einem Atelier.",
-       "options": [
-        "Wovon",
-        "Worauf",
-        "Von wem"
-       ],
-       "correct_answer": "A",
+       "type": "gap_fill",
+       "question": "4. Denkst du an deine Familie?",
+       "text": "Ja, ich denke oft [[1]].",
+       "gaps": {
+        "1": [
+         "an sie",
+         "daran"
+        ]
+       },
        "points": 1,
-       "passage": 1
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "an sie / daran"
+      },
+      {
+       "type": "gap_fill",
+       "question": "5. Wartest du auf deinen Freund?",
+       "text": "Ja, ich warte [[1]].",
+       "gaps": {
+        "1": [
+         "auf ihn"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "auf ihn"
+      },
+      {
+       "type": "gap_fill",
+       "question": "6. Sprecht ihr über das neue Projekt?",
+       "text": "Ja, wir sprechen [[1]].",
+       "gaps": {
+        "1": [
+         "darüber"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "darüber"
+      },
+      {
+       "type": "gap_fill",
+       "question": "7. Kümmert er sich um seine Eltern?",
+       "text": "Ja, er kümmert sich [[1]].",
+       "gaps": {
+        "1": [
+         "um sie"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "um sie"
+      },
+      {
+       "type": "gap_fill",
+       "question": "8. Nehmt ihr an dem Wettbewerb teil?",
+       "text": "Ja, wir nehmen [[1]] teil.",
+       "gaps": {
+        "1": [
+         "daran"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "daran"
+      },
+      {
+       "type": "gap_fill",
+       "question": "9. Erinnerst du dich an den Urlaub?",
+       "text": "Ja, ich erinnere mich [[1]].",
+       "gaps": {
+        "1": [
+         "daran"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "daran"
+      },
+      {
+       "type": "gap_fill",
+       "question": "10. Bedankt sie sich bei ihrer Lehrerin?",
+       "text": "Ja, sie bedankt sich [[1]].",
+       "gaps": {
+        "1": [
+         "bei ihr"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "bei ihr"
+      },
+      {
+       "type": "gap_fill",
+       "question": "11. Hofft ihr auf eine gute Note?",
+       "text": "Ja, wir hoffen [[1]].",
+       "gaps": {
+        "1": [
+         "darauf"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "darauf"
+      },
+      {
+       "type": "gap_fill",
+       "question": "12. Träumt er von einem eigenen Haus?",
+       "text": "Ja, er träumt [[1]].",
+       "gaps": {
+        "1": [
+         "davon"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "davon"
+      },
+      {
+       "type": "gap_fill",
+       "question": "13. Bittet sie um Unterstützung?",
+       "text": "Ja, sie bittet [[1]].",
+       "gaps": {
+        "1": [
+         "darum"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "darum"
+      },
+      {
+       "type": "gap_fill",
+       "question": "14. Entscheiden Sie sich für diesen Kurs?",
+       "text": "Ja, ich entscheide mich [[1]].",
+       "gaps": {
+        "1": [
+         "dafür"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "dafür"
+      },
+      {
+       "type": "gap_fill",
+       "question": "15. Beschäftigt ihr euch mit der Grammatik?",
+       "text": "Ja, wir beschäftigen uns [[1]].",
+       "gaps": {
+        "1": [
+         "damit"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "damit"
+      },
+      {
+       "type": "gap_fill",
+       "question": "16. Gratuliert er seinem Bruder zum Geburtstag?",
+       "text": "Ja, er gratuliert ihm [[1]].",
+       "gaps": {
+        "1": [
+         "dazu"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "dazu"
       }
      ],
-     "instruction": "Sachen: wo(r) + Präposition; Personen: Präposition + wen / wem."
+     "instruction": "Ergänzen Sie die richtige Präposition mit dem passenden Pronomen, z. B. darauf / auf ihn (Buch S. 342)."
     },
     {
-     "title": "Sätze bauen",
-     "source": "vizu",
+     "title": "Aufgabe 3: Vollständige Sätze",
+     "source": "book",
      "questions": [
       {
-       "type": "word_order",
-       "question": "Bilden Sie den Satz.",
+       "type": "short_answer",
+       "question": "1. ich / sich interessieren / für / moderne Kunst → Satz",
        "accepted": [
-        "Ich interessiere mich sehr für moderne Kunst",
-        "Für moderne Kunst interessiere ich mich sehr"
-       ],
-       "points": 1
-      },
-      {
-       "type": "word_order",
-       "question": "Bilden Sie den Satz.",
-       "accepted": [
-        "Wir freuen uns auf die Premiere",
-        "Auf die Premiere freuen wir uns"
-       ],
-       "points": 1
-      },
-      {
-       "type": "word_order",
-       "question": "Bilden Sie den Satz.",
-       "accepted": [
-        "Worauf wartest du denn"
+        "Ich interessiere mich für moderne Kunst."
        ],
        "points": 1,
-       "tokens": [
-        "Worauf",
-        "wartest",
-        "du",
-        "denn"
-       ]
+       "max_length": 200,
+       "passage": 1,
+       "explanation": "Ich interessiere mich für moderne Kunst."
+      },
+      {
+       "type": "short_answer",
+       "question": "2. wir / sich freuen / auf / die Sommerferien → Satz",
+       "accepted": [
+        "Wir freuen uns auf die Sommerferien."
+       ],
+       "points": 1,
+       "max_length": 200,
+       "passage": 1,
+       "explanation": "Wir freuen uns auf die Sommerferien."
+      },
+      {
+       "type": "short_answer",
+       "question": "3. er / sich ärgern / über / die Verspätung → Satz",
+       "accepted": [
+        "Er ärgert sich über die Verspätung."
+       ],
+       "points": 1,
+       "max_length": 200,
+       "passage": 1,
+       "explanation": "Er ärgert sich über die Verspätung."
+      },
+      {
+       "type": "short_answer",
+       "question": "4. sie / denken / an / ihre Zukunft → Satz",
+       "accepted": [
+        "Sie denkt an ihre Zukunft.",
+        "Sie denken an ihre Zukunft."
+       ],
+       "points": 1,
+       "max_length": 200,
+       "passage": 1,
+       "explanation": "Sie denkt an ihre Zukunft."
+      },
+      {
+       "type": "short_answer",
+       "question": "5. ich / warten / auf / der Zug → Satz",
+       "accepted": [
+        "Ich warte auf den Zug."
+       ],
+       "points": 1,
+       "max_length": 200,
+       "passage": 1,
+       "explanation": "Ich warte auf den Zug."
+      },
+      {
+       "type": "short_answer",
+       "question": "6. wir / sprechen / über / das neue Buch → Satz",
+       "accepted": [
+        "Wir sprechen über das neue Buch."
+       ],
+       "points": 1,
+       "max_length": 200,
+       "passage": 1,
+       "explanation": "Wir sprechen über das neue Buch."
+      },
+      {
+       "type": "short_answer",
+       "question": "7. meine Schwester / sich kümmern / um / der Hund → Satz",
+       "accepted": [
+        "Meine Schwester kümmert sich um den Hund."
+       ],
+       "points": 1,
+       "max_length": 200,
+       "passage": 1,
+       "explanation": "Meine Schwester kümmert sich um den Hund."
+      },
+      {
+       "type": "short_answer",
+       "question": "8. die Studenten / teilnehmen / an / ein Wettbewerb → Satz",
+       "accepted": [
+        "Die Studenten nehmen an einem Wettbewerb teil."
+       ],
+       "points": 1,
+       "max_length": 200,
+       "passage": 1,
+       "explanation": "Die Studenten nehmen an einem Wettbewerb teil."
+      },
+      {
+       "type": "short_answer",
+       "question": "9. ich / sich erinnern / an / mein erster Deutschkurs → Satz",
+       "accepted": [
+        "Ich erinnere mich an meinen ersten Deutschkurs."
+       ],
+       "points": 1,
+       "max_length": 200,
+       "passage": 1,
+       "explanation": "Ich erinnere mich an meinen ersten Deutschkurs."
+      },
+      {
+       "type": "short_answer",
+       "question": "10. er / sich bedanken / bei / sein Kollege → Satz",
+       "accepted": [
+        "Er bedankt sich bei seinem Kollegen."
+       ],
+       "points": 1,
+       "max_length": 200,
+       "passage": 1,
+       "explanation": "Er bedankt sich bei seinem Kollegen."
+      },
+      {
+       "type": "short_answer",
+       "question": "11. wir / hoffen / auf / eine positive Antwort → Satz",
+       "accepted": [
+        "Wir hoffen auf eine positive Antwort."
+       ],
+       "points": 1,
+       "max_length": 200,
+       "passage": 1,
+       "explanation": "Wir hoffen auf eine positive Antwort."
+      },
+      {
+       "type": "short_answer",
+       "question": "12. sie / träumen / von / ein Studium in Deutschland → Satz",
+       "accepted": [
+        "Sie träumt von einem Studium in Deutschland.",
+        "Sie träumen von einem Studium in Deutschland."
+       ],
+       "points": 1,
+       "max_length": 200,
+       "passage": 1,
+       "explanation": "Sie träumt von einem Studium in Deutschland."
+      },
+      {
+       "type": "short_answer",
+       "question": "13. der Schüler / bitten / um / eine Erklärung → Satz",
+       "accepted": [
+        "Der Schüler bittet um eine Erklärung."
+       ],
+       "points": 1,
+       "max_length": 200,
+       "passage": 1,
+       "explanation": "Der Schüler bittet um eine Erklärung."
+      },
+      {
+       "type": "short_answer",
+       "question": "14. ich / sich entscheiden / für / ein Auslandssemester → Satz",
+       "accepted": [
+        "Ich entscheide mich für ein Auslandssemester."
+       ],
+       "points": 1,
+       "max_length": 200,
+       "passage": 1,
+       "explanation": "Ich entscheide mich für ein Auslandssemester."
+      },
+      {
+       "type": "short_answer",
+       "question": "15. wir / sich beschäftigen / mit / deutsche Literatur → Satz",
+       "accepted": [
+        "Wir beschäftigen uns mit deutscher Literatur."
+       ],
+       "points": 1,
+       "max_length": 200,
+       "passage": 1,
+       "explanation": "Wir beschäftigen uns mit deutscher Literatur."
+      },
+      {
+       "type": "short_answer",
+       "question": "16. er / sich entschuldigen / bei / seine Lehrerin / für / sein Fehler → Satz",
+       "accepted": [
+        "Er entschuldigt sich bei seiner Lehrerin für seinen Fehler.",
+        "Er entschuldigt sich für seinen Fehler bei seiner Lehrerin."
+       ],
+       "points": 1,
+       "max_length": 200,
+       "passage": 1,
+       "explanation": "Er entschuldigt sich bei seiner Lehrerin für seinen Fehler."
       }
      ],
-     "instruction": "Bringen Sie die Wörter in die richtige Reihenfolge."
+     "instruction": "Bilden Sie vollständige Sätze und achten Sie auf den Kasus (Buch S. 343)."
     }
    ]
   },
@@ -424,62 +715,69 @@
    "module": 1,
    "lesson": 18,
    "skill": "lesen",
-   "title": "Lesen Teil 1: Die Lange Nacht der Museen",
-   "source": "vizu",
+   "title": "Lesen Teil 1: Klassenreise an den Bodensee",
+   "source": "book",
    "metadata": {
+    "book_page": "344-345",
     "key_source": "vizu",
     "publish_hold": "Lösung von VIZU aus dem Text abgeleitet (kein offizieller Schlüssel) — in Lösung prüfen und bestätigen",
-    "note": "Von VIZU nach dem Inhaltsverzeichnis erstellt (keine Buchseiten) — vor dem Veröffentlichen prüfen."
+    "note": "Lösung von VIZU aus dem Text abgeleitet (Zitat in der Erklärung) — bitte prüfen."
    },
-   "instruction": "Lesen Sie den Text. Richtig oder falsch?",
+   "instruction": "Lesen Sie den Text. Richtig oder Falsch?",
    "passages": [
     {
-     "title": "Die Lange Nacht der Museen",
-     "text": "Die Lange Nacht der Museen\nEinmal im Jahr öffnen in vielen Städten die Museen bis spät in die Nacht. Mit nur einer Eintrittskarte kann man an einem Abend zahlreiche Häuser besuchen. Die Karte gilt auch für die Sonderbusse, die zwischen den Museen fahren.\nBesonders beliebt ist das Programm für Familien: Kinder dürfen selbst malen, drucken oder alte Instrumente ausprobieren. In manchen Museen gibt es außerdem Konzerte und kurze Führungen, an denen man ohne Anmeldung teilnehmen kann.\nWer viel sehen möchte, sollte früh beginnen und einen Plan machen, denn vor bekannten Museen entstehen oft lange Schlangen. Für Kinder unter zwölf Jahren ist der Eintritt meistens frei."
+     "title": "Klassenreise an den Bodensee",
+     "text": "Betreff: Klassenreise an den Bodensee — Freitag, den 6. Juni\nHallo lieber Raphael!\nHier, wie versprochen, mein Bericht von unserer Klassenfahrt an den Bodensee, falls du auch Lust hast, es mit deiner Klasse zu versuchen:\nIch bin mit einer 6. Klasse hingefahren, du hast, glaube ich, eine 7. Klasse, das passt auch, mit viel jüngeren oder älteren Kindern würde ich das nicht machen. Wir sind also mit einem Reisebus an den Bodensee gefahren, und zwar nach Meersburg. Wir haben in der Jugendherberge gewohnt, die Kinder in Vierbettzimmern mit Dusche und WC und wir Begleiter(innen) in Einzelzimmern. Von meinem Zimmer hatte ich eine sehr schöne Sicht auf den See und die Berge dahinter.\nZum Glück hat das Wetter mitgespielt, eine Woche lang kein Regen, im Gegenteil, es war so warm, dass wir dreimal im See schwimmen gegangen sind. Das ist am Bodensee nicht ungewöhnlich, das Klima ist sehr mild, man merkt es auch an den Pflanzen, die dort wachsen. Das gute Wetter hat uns geholfen, uns ohne Probleme in Meersburg und Umgebung zu bewegen, wir hatten nämlich für die Dauer unseres Aufenthalts Fahrräder gemietet. Zwar sind die Straßen am Bodensee nicht sehr breit und haben auch viele Kurven, aber die Autofahrer sind Radfahrergruppen gewohnt – vorne zwei Lehrerinnen, hinten zwei Lehrer, dazwischen 44 Kinder, kein Problem.\nIch habe überall Fotos für dich gemacht, die schönsten lege ich dir bei. Das Interessanteste von allen waren die prähistorischen Bauten direkt am See, über dem Wasser! Die nette Führerin hat den Kindern genau erzählt, wie die Menschen vor 5.000 Jahren dort gelebt haben, es war wirklich lebensnah und beeindruckend. Aber auch der Besuch in der Burg von Meersburg war für die Kinder ein Erlebnis, denn die Burg ist nicht zu groß und man kann alle Räume besichtigen – am schönsten fanden sie die Küche!\nWir hatten übrigens Vollpension gebucht, was ein kluger Gedanke war, denn wir mussten uns um nichts kümmern. Ein Eis hier, ein Cola dort und das war dann auch alles. Gekostet hat der Spaß 208 Euro pro Nase, Lehrer(innen) hatten überall freien Eintritt.\nMit herzlichen Grüßen\nRolf"
     }
    ],
    "questions": [
     {
      "type": "true_false",
-     "question": "1. Für jedes Museum braucht man eine eigene Eintrittskarte.",
+     "question": "1. Die Kinder haben in vier Zimmern gewohnt, die Lehrer in einem anderen.",
      "points": 1,
      "passage": 1,
-     "correct_answer": "falsch"
+     "correct_answer": "falsch",
+     "explanation": "„… die Kinder in Vierbettzimmern … Begleiter(innen) in Einzelzimmern.“"
     },
     {
      "type": "true_false",
-     "question": "2. Mit der Karte kann man die Sonderbusse benutzen.",
+     "question": "2. Am Bodensee regnet es sehr oft.",
      "points": 1,
      "passage": 1,
-     "correct_answer": "richtig"
+     "correct_answer": "falsch",
+     "explanation": "„eine Woche lang kein Regen … das Klima ist sehr mild“"
     },
     {
      "type": "true_false",
-     "question": "3. Kinder dürfen in manchen Programmen selbst etwas ausprobieren.",
+     "question": "3. Am Bodensee sind ziemlich viele Radfahrer unterwegs.",
      "points": 1,
      "passage": 1,
-     "correct_answer": "richtig"
+     "correct_answer": "richtig",
+     "explanation": "„… die Autofahrer sind Radfahrergruppen gewohnt“"
     },
     {
      "type": "true_false",
-     "question": "4. Für alle Führungen muss man sich anmelden.",
+     "question": "4. Die Beschreibung des Lebens in der Vorgeschichte fanden die Kinder langweilig.",
      "points": 1,
      "passage": 1,
-     "correct_answer": "falsch"
+     "correct_answer": "falsch",
+     "explanation": "„… lebensnah und beeindruckend“"
     },
     {
      "type": "true_false",
-     "question": "5. Vor bekannten Museen muss man oft warten.",
+     "question": "5. Besonderen Eindruck auf die Kinder hat in der Burg der Ort gemacht, wo gekocht wurde.",
      "points": 1,
      "passage": 1,
-     "correct_answer": "richtig"
+     "correct_answer": "richtig",
+     "explanation": "„am schönsten fanden sie die Küche“"
     },
     {
      "type": "true_false",
-     "question": "6. Kinder unter zwölf zahlen meistens den vollen Preis.",
+     "question": "6. Zum Essen gab es jeden Tag Eis und Cola.",
      "points": 1,
      "passage": 1,
-     "correct_answer": "falsch"
+     "correct_answer": "falsch",
+     "explanation": "„Wir hatten übrigens Vollpension gebucht …“"
     }
    ],
    "max_score": 6
@@ -490,60 +788,362 @@
    "module": 1,
    "lesson": 18,
    "skill": "lesen",
-   "title": "Lesen Teil 2: Kulturangebote",
-   "source": "vizu",
+   "title": "Lesen Teil 2: Mein Auto ist dein Auto",
+   "source": "book",
    "metadata": {
+    "book_page": 346,
     "key_source": "vizu",
     "publish_hold": "Lösung von VIZU aus dem Text abgeleitet (kein offizieller Schlüssel) — in Lösung prüfen und bestätigen",
-    "note": "Von VIZU nach dem Inhaltsverzeichnis erstellt (keine Buchseiten) — vor dem Veröffentlichen prüfen."
+    "note": "Lösung von VIZU aus dem Text abgeleitet (Zitat in der Erklärung) — bitte prüfen."
    },
-   "instruction": "Welches Angebot passt zu welcher Person?",
+   "instruction": "Wählen Sie bei jeder Aufgabe die richtige Lösung a, b oder c.",
    "passages": [
     {
-     "title": "Angebote A–E",
-     "text": "A — Theaterwerkstatt für Jugendliche: Proben jeden Freitag, am Ende steht eine eigene Aufführung.\nB — Chor der Volkshochschule: Singen ohne Notenkenntnisse, mittwochs um 19 Uhr.\nC — Fotokurs „Stadt bei Nacht“: Eigene Kamera mitbringen, drei Abende.\nD — Führung durch die Gemäldegalerie in einfacher Sprache, jeden ersten Sonntag im Monat.\nE — Keramikatelier: offene Werkstatt am Samstag, Material wird gestellt."
+     "title": "Mein Auto ist dein Auto ist unser Auto",
+     "text": "Mein Auto ist dein Auto ist unser Auto\n„Der Deutsche verleiht sein Auto nicht“, habe es immer geheißen. „Ich habe mich dann nur gefragt, warum?“, erzählt Christian Piepenbrock. Vor zwei Jahren hat der 44-Jährige zusammen mit vier Freunden die Internet-Plattform nachbarschaftsauto.de gegründet und bringt seitdem viele Deutsche dazu, ihr „liebstes Kind“ auch an unbekannte Dritte zu vermieten.\nDas Teilen über das Internet wird immer populärer. Gründer Piepenbrock kann den Trend für seine Firma nur bestätigen: Die Nutzerzahlen steigen kontinuierlich. Im Moment zählt seine Plattform rund 15.000 Mitglieder, mehr als 1.000 Autos stehen deutschlandweit ständig zur Verfügung.\nDie Nutzer sind meist 30 bis 45 Jahre alt und leben in Großstädten. Für viele ist das Auto lediglich ein Transportmittel. Neben ökologischen Aspekten spielen auch soziale Aspekte eine große Rolle. „Bei uns lernen sich Mieter und Vermieter persönlich kennen.“ Das macht es vielen leichter, ihr Auto herzugeben.\nDie größte Hürde für Piepenbrocks Angebot war die Versicherung. Ein Jahr dauerte es, bis sich ein Unternehmen fand, das einen passenden Vertrag anbot. Viele Versicherer glaubten nicht, dass jemand seinen Wagen an einen Fremden vermieten will. Nach langen Verhandlungen ist Nachbarschaftsauto.de aber schließlich das erste Unternehmen in Deutschland, das Wagen von privat zu privat mit einer Versicherung vermittelt.\n(aus einer deutschen Zeitung)"
     }
    ],
    "questions": [
     {
-     "type": "matching",
-     "question": "Ordnen Sie jeder Person das passende Angebot zu.",
-     "items": [
-      "Aziz möchte singen, kann aber keine Noten lesen.",
-      "Mia (15) möchte auf der Bühne stehen.",
-      "Herr Lang will lernen, wie man abends gute Bilder macht.",
-      "Frau Umarova möchte mit Ton arbeiten."
+     "type": "multiple_choice",
+     "question": "7. In diesem Text geht es darum, …",
+     "options": [
+      "dass man ein Auto gemeinsam mit anderen Personen kaufen kann.",
+      "dass mehr als eine Person gleichzeitig im selben Auto mitfahren können.",
+      "dass man sein Auto an andere Personen vermieten kann."
      ],
-     "targets": [
-      "Angebot A",
-      "Angebot B",
-      "Angebot C",
-      "Angebot D",
-      "Angebot E"
-     ],
-     "pairs": {
-      "1": "B",
-      "2": "A",
-      "3": "C",
-      "4": "E"
-     },
-     "points": 4,
+     "correct_answer": "C",
+     "points": 1,
      "passage": 1
     },
     {
      "type": "multiple_choice",
-     "question": "Wann findet die Führung in einfacher Sprache statt?",
+     "question": "8. Das größte Problem für Piepenbrocks Firma war, …",
      "options": [
-      "jeden Freitag",
-      "samstags",
-      "jeden ersten Sonntag im Monat"
+      "eine passende Autoversicherung abzuschließen.",
+      "dass die Autos ohne Versicherung gefahren sind.",
+      "dass jeder Nutzer eine Jahresversicherung abschließen musste."
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 1,
+     "explanation": "„Die größte Hürde … war die Versicherung.“"
+    },
+    {
+     "type": "multiple_choice",
+     "question": "9. Positiv ist, dass viele Mitglieder der Plattform …",
+     "options": [
+      "nicht mehr in Großstädten leben möchten.",
+      "einander persönlich kennen lernen.",
+      "auch andere Transportmittel benutzen."
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    }
+   ],
+   "max_score": 3
+  },
+  {
+   "content_id": "vizu-b1-l18-lesen-03",
+   "level": "B1",
+   "module": 1,
+   "lesson": 18,
+   "skill": "lesen",
+   "title": "Lesen Teil 2: Prüfungsstress",
+   "source": "book",
+   "metadata": {
+    "book_page": 347,
+    "key_source": "vizu",
+    "publish_hold": "Lösung von VIZU aus dem Text abgeleitet (kein offizieller Schlüssel) — in Lösung prüfen und bestätigen",
+    "note": "Buch S. 347: Druckfehler im ersten Absatz korrigiert."
+   },
+   "instruction": "Wählen Sie bei jeder Aufgabe die richtige Lösung a, b oder c.",
+   "passages": [
+    {
+     "title": "Prüfungsstress",
+     "text": "Prüfungsstress\nPrüfungssituationen sind gefürchtet. Wer in einer Prüfung einen Moment lang keinen klaren Gedanken fassen kann, sollte jedoch nicht in Panik geraten. Innere Ruhe zu finden, ist oberstes Gebot, um die eigene Aufregung unter Kontrolle zu bringen. Hilfreich ist zunächst, vorbereitet zu sein, und die Einstellung, dass dies nicht eine Angelegenheit auf Leben und Tod ist. Besser ist, sich Mut zu machen, kontraproduktiv ist es dagegen, wenn der Geprüfte sich selbst und sein „dämliches Gehirn“ beschimpft, weil es nicht funktioniert.\nWer bei einer Antwort plötzlich ein Brett vor dem Kopf hat, sollte dies offen vor den Prüfenden ansprechen, etwa: „Ich habe im Augenblick den Faden verloren. Bitte wiederholen Sie die Frage noch mal.“ Damit gewinnt der Betroffene Zeit und die Chance, sich beim Zuhören schon mögliche Antworten zu überlegen.\nEine einfache Atemübung kann beim Warten vor dem Prüfungszimmer oder während einer schriftlichen Prüfung die Anspannung nehmen. Nach wenigen Minuten konzentrierten Atmens stellt sich innere Ruhe ein. Auch eine Körperhaltung, die Selbstvertrauen verleiht, zum Beispiel ein aufgerichteter, gerader Rücken, kann die Angst vor der Prüfung mindern. Ausreichend Flüssigkeitszufuhr in Form von Wasser, Kräutertees und Säften ist ebenfalls hilfreich. Auf aufputschende Getränke wie Cola und Kaffee sollten Aufgeregte hingegen lieber verzichten.\n(aus dem Internet)"
+    }
+   ],
+   "questions": [
+    {
+     "type": "multiple_choice",
+     "question": "10. In diesem Text geht es darum, …",
+     "options": [
+      "was man vor einer Prüfung vermeiden sollte.",
+      "wie man sich nach einer Prüfung entspannen kann.",
+      "wie man sich in schwierigen Prüfungssituationen verhalten muss."
+     ],
+     "correct_answer": "C",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "11. Vor einer Prüfung sollte man es vermeiden, …",
+     "options": [
+      "Kaffee oder Cola-Getränke zu sich zu nehmen.",
+      "Wasser oder Saft zu trinken.",
+      "sich körperlich zu entspannen."
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 1,
+     "explanation": "„… lieber verzichten“"
+    },
+    {
+     "type": "multiple_choice",
+     "question": "12. Wenn man plötzlich eine Antwort nicht weiß, …",
+     "options": [
+      "sollte man an die Wichtigkeit der Prüfung denken.",
+      "sollte man die Prüfer um eine andere Frage bitten.",
+      "sollte man das den Prüfern offen sagen."
      ],
      "correct_answer": "C",
      "points": 1,
      "passage": 1
     }
    ],
-   "max_score": 5
+   "max_score": 3
+  },
+  {
+   "content_id": "vizu-b1-l18-lesen-04",
+   "level": "B1",
+   "module": 1,
+   "lesson": 18,
+   "skill": "lesen",
+   "title": "Lesen Teil 3: Freizeit-Anzeigen",
+   "source": "book",
+   "metadata": {
+    "book_page": "348-349",
+    "key_source": "vizu",
+    "publish_hold": "Lösung von VIZU aus dem Text abgeleitet (kein offizieller Schlüssel) — in Lösung prüfen und bestätigen",
+    "note": "Lösung von VIZU aus dem Text abgeleitet (Zitat in der Erklärung) — bitte prüfen."
+   },
+   "instruction": "Welche Anzeige passt? Für eine Situation gibt es keine passende Anzeige (0).",
+   "passages": [
+    {
+     "title": "Anzeigen A–J",
+     "text": "A — Hobby-Kicker suchen noch Mitspieler. Ca. 12 Mann, keine Profis, haben einfach nur Spaß am Kicken. Training samstags 10–12 Uhr, im Winter in der Halle.\nB — Für unsere Hausmusik-Gruppe suchen wir Verstärkung in den Instrumenten Klavier, Gitarre, Akkordeon und auch Keyboard.\nC — 40 Plus und alleinstehend: Wir sind ein lustiger, gemischter Single-Stammtisch und treffen uns regelmäßig für diverse Unternehmungen am Wochenende (Musik, Kultur, Bewegung in der freien Natur).\nD — Ich würde gern eine lustige Mädchen-Runde in Heilbronn gründen: essen oder trinken gehen, Straßenfeste, plaudern, wandern, shoppen gehen.\nE — (Beispiel) Wasserfreund gesucht: Bin Mitte 40 und suche jemanden oder eine nette Gruppe für das Hallenbad Luzern.\nF — Ich (weiblich, 40) suche eine Freundin zum Walking oder Jogging, die auch Lust hat, die frische Luft zu genießen.\nG — Diskussionsgruppe: Jeden Mittwochabend reden wir über Gott und die Welt. Alter und Geschlecht spielen keine, Intelligenz und Offenheit dagegen eine große Rolle. Café Dombusch am Markt, mittwochs ab 19 Uhr.\nH — Wir (beide 59) suchen ein Paar zwischen 57 und 63, welches so wie wir Kunst und das Leben zu genießen weiß, durch Museum- und Theaterbesuche und ein schönes Glas Wein.\nI — Gemischter Studententreff sucht neue Mitglieder aus allen Fachbereichen für gemeinsames Lernen vor den Prüfungen in entspannter Atmosphäre.\nJ — Freizeitclub Miramar lädt Damen und Herren in jedem Alter, die endlich einmal richtig tanzen lernen möchten, zum neuen Anfängerkurs ein. Die Teilnahme ist kostenlos."
+    }
+   ],
+   "questions": [
+    {
+     "type": "matching",
+     "question": "Welche Anzeige passt zu welcher Situation? (Jede Anzeige nur einmal; E ist das Beispiel; „0“ = keine passt.)",
+     "items": [
+      "13. Emma möchte sich einer Yoga-Gruppe anschließen.",
+      "14. Tobias K. ist 50, ledig, und sucht Gesellschaft fürs Wochenende.",
+      "15. Hannah sucht einen Tanzkurs, den sie gratis besuchen kann.",
+      "16. Lori R. und ihr Mann, beide 62 Jahre alt, gehen gern und oft ins Theater.",
+      "17. Alexander sucht Anschluss an eine Fußballergruppe.",
+      "18. Lenia, Medizinstudentin, lernt immer besser in einer Gruppe als allein.",
+      "19. Thomas spielt Klavier und würde gern in einer Gruppe musizieren."
+     ],
+     "targets": [
+      "Anzeige A",
+      "Anzeige B",
+      "Anzeige C",
+      "Anzeige D",
+      "Anzeige E",
+      "Anzeige F",
+      "Anzeige G",
+      "Anzeige H",
+      "Anzeige I",
+      "Anzeige J",
+      "0 — keine passende Anzeige"
+     ],
+     "pairs": {
+      "1": "K",
+      "2": "C",
+      "3": "J",
+      "4": "H",
+      "5": "A",
+      "6": "I",
+      "7": "B"
+     },
+     "points": 7,
+     "passage": 1,
+     "explanation": "13 0 · 14 C · 15 J · 16 H · 17 A · 18 I · 19 B"
+    }
+   ],
+   "max_score": 7
+  },
+  {
+   "content_id": "vizu-b1-l18-lesen-05",
+   "level": "B1",
+   "module": 1,
+   "lesson": 18,
+   "skill": "lesen",
+   "title": "Lesen Teil 4: Studiengebühren",
+   "source": "book",
+   "metadata": {
+    "book_page": 350,
+    "key_source": "vizu",
+    "publish_hold": "Lösung von VIZU aus dem Text abgeleitet (kein offizieller Schlüssel) — in Lösung prüfen und bestätigen",
+    "note": "Lösung von VIZU aus dem Text abgeleitet (Zitat in der Erklärung) — bitte prüfen."
+   },
+   "instruction": "Ist die Person für die Einführung von Studiengebühren? Ja oder Nein?",
+   "passages": [
+    {
+     "title": "Leserbriefe",
+     "text": "In einer österreichischen Zeitung: Sollte man für das Studium an einer Hochschule Gebühren zahlen?\nBeispiel — Kai, 24, Klagenfurt: Studiengebühren würden junge Menschen aus sozial benachteiligten Schichten vom Studium abschrecken. Das wäre eine große soziale Ungerechtigkeit.\n20 — Imke, 36, Graz: Unser Land braucht viele akademisch gut ausgebildete Fachleute. Würde man die Studieninteressierten zur Kasse bitten, dann würden wohl einige aufs Studium verzichten. Den Schaden hätten wir dann aber alle und wir müssten die fehlenden Fachleute teuer importieren.\n21 — Viktor, 43, Linz: Studiengebühren würden mit ziemlicher Sicherheit zu einer wesentlichen Verkürzung des Studiums führen. Dadurch würden etliche Studienplätze frei werden und mehr junge Menschen könnten studieren.\n22 — Laura, 22, Innsbruck: Bildung muss frei bleiben, damit Kinder unabhängig vom Einkommen der Eltern die gleichen Chancen erhalten. Warum sollte nun plötzlich das Studium an der Uni nicht mehr kostenlos sein?\n23 — Dominik, 51, Kitzbühel: Ich bin fest davon überzeugt, dass Studiengebühren zu einer deutlichen Verbesserung der Qualität des Studiums führen würden, denn die Hochschulen hätten endlich das Geld für notwendige Modernisierungen.\n24 — Alina, 40, Wien: Studiengebühren ja, aber die Studierenden müssen nicht gleich zahlen, sondern bekommen vom Staat einen Kredit, den sie erst nach dem Studium zurückzahlen müssen. Das würde alle zufrieden stellen.\n25 — Emil, 32, Salzburg: Studiengebühren würden wahrscheinlich die finanziellen Probleme der Unis lösen, doch was käme dann? Müsste man auch den überschuldeten Krankenhäusern dadurch helfen, dass man für Behandlung etwas zahlt?\n26 — Elsa, 19, Villach: Ein Studium darf nicht am Geld scheitern! Es muss allen Schichten offen stehen. Junge Menschen mit finanziell schwachem Elternhaus haben es jetzt schon erheblich schwerer."
+    }
+   ],
+   "questions": [
+    {
+     "type": "multiple_choice",
+     "question": "20. Imke: Ist die Person für die Einführung von Studiengebühren?",
+     "options": [
+      "Ja",
+      "Nein"
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "21. Viktor: Ist die Person für die Einführung von Studiengebühren?",
+     "options": [
+      "Ja",
+      "Nein"
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "22. Laura: Ist die Person für die Einführung von Studiengebühren?",
+     "options": [
+      "Ja",
+      "Nein"
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "23. Dominik: Ist die Person für die Einführung von Studiengebühren?",
+     "options": [
+      "Ja",
+      "Nein"
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "24. Alina: Ist die Person für die Einführung von Studiengebühren?",
+     "options": [
+      "Ja",
+      "Nein"
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "25. Emil: Ist die Person für die Einführung von Studiengebühren?",
+     "options": [
+      "Ja",
+      "Nein"
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "26. Elsa: Ist die Person für die Einführung von Studiengebühren?",
+     "options": [
+      "Ja",
+      "Nein"
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    }
+   ],
+   "max_score": 7
+  },
+  {
+   "content_id": "vizu-b1-l18-lesen-06",
+   "level": "B1",
+   "module": 1,
+   "lesson": 18,
+   "skill": "lesen",
+   "title": "Lesen Teil 5: Brotbackautomat",
+   "source": "book",
+   "metadata": {
+    "book_page": 351,
+    "key_source": "vizu",
+    "publish_hold": "Lösung von VIZU aus dem Text abgeleitet (kein offizieller Schlüssel) — in Lösung prüfen und bestätigen",
+    "note": "Lösung von VIZU aus dem Text abgeleitet (Zitat in der Erklärung) — bitte prüfen."
+   },
+   "instruction": "Lesen Sie die Anleitung und wählen Sie die richtige Lösung.",
+   "passages": [
+    {
+     "title": "Bedienungsanleitung",
+     "text": "Bedienungsanleitung Brotbackautomat\nMit dem Brotbackautomaten BBA 25 kann neben drei Bräunungsgraden („hell“, „mittel“ und „dunkel“) auch zwischen drei Brotgrößen ausgewählt werden (750 g, 1000 g und 1250 g). Mit den wählbaren 14 Programmen und dem zusätzlichen Rosinen-Nuss-Verteiler, der Zutaten gegen Ende des Knetvorgangs dazugibt, finden Sie für jedes Brot das richtige Programm.\nWenn das Brot zu einem späteren Zeitpunkt fertig gebacken sein soll, können Sie über die Zeitvorwahltaste die Zeitverzögerung erhöhen oder verringern. Die maximal einstellbare Verzögerung beträgt 15 Stunden. Verwenden Sie diese Funktion nicht bei Rezepten, für die frische Zutaten benötigt werden, wie Eier, frische Milch oder Käse!\nStellen Sie das Gerät auf eine stabile, ebene und waagerechte Unterlage. Nehmen Sie die Backform aus dem Gerät, bevor Sie Zutaten einfüllen. So vermeiden Sie, dass Zutaten in das Gerät gelangen. Setzen Sie immer die Backform in das Gerät ein, bevor Sie das Gerät einschalten. Bewegen Sie das Gerät nicht, während es in Betrieb ist!\nWährend des Backvorgangs darf das Gerät auf keinen Fall geöffnet werden. Nach Abschluss des Backvorgangs kann das fertige Brot eine Stunde im Gerät bleiben, spätestens dann muss es aus der Backform entfernt werden. Verwenden Sie immer Ofenhandschuhe!\nDas Gerät speichert seinen Status vor einem Stromausfall, sofern der Stromausfall nicht länger als 7 Minuten dauert."
+    }
+   ],
+   "questions": [
+    {
+     "type": "multiple_choice",
+     "question": "27. Die Zeitvorwahl …",
+     "options": [
+      "erlaubt, dass man die Zutaten bis zu 15 Stunden früher in die Backform gibt.",
+      "funktioniert nur, wenn frische Zutaten verwendet werden.",
+      "verkürzt die Zeit des Backvorgangs."
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "28. Wenn das Brot fertig gebacken ist, …",
+     "options": [
+      "muss es innerhalb von 7 Minuten aus der Backform entfernt werden.",
+      "darf das Gerät nicht sofort geöffnet werden.",
+      "kann es noch eine Stunde im Gerät bleiben."
+     ],
+     "correct_answer": "C",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "29. Dieser Brotbackautomat erlaubt …",
+     "options": [
+      "über zehn verschiedene Bräunungsgrade und Brotgrößen.",
+      "das gleichzeitige Backen verschiedener Brotsorten.",
+      "die Zugabe einiger Zutaten erst zum Schluss."
+     ],
+     "correct_answer": "C",
+     "points": 1,
+     "passage": 1,
+     "explanation": "„… gegen Ende des Knetvorgangs“"
+    },
+    {
+     "type": "multiple_choice",
+     "question": "30. Für gutes Backresultat …",
+     "options": [
+      "soll man die Zutaten nicht direkt ins Gerät eingeben.",
+      "muss das Gerät während des Backens kurz ausgeschaltet werden.",
+      "sollte man immer dasselbe Rezept befolgen."
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 1
+    }
+   ],
+   "max_score": 4
   },
   {
    "content_id": "vizu-b1-l18-hoeren-01",
@@ -551,70 +1151,327 @@
    "module": 1,
    "lesson": 18,
    "skill": "hoeren",
-   "title": "Hören: Interview mit einer Galeristin",
-   "source": "vizu",
+   "title": "Hören Teil 1: Fünf kurze Texte",
+   "source": "book",
    "metadata": {
-    "key_source": "vizu",
-    "publish_hold": "Lösung von VIZU aus dem Text abgeleitet (kein offizieller Schlüssel) — in Lösung prüfen und bestätigen",
-    "note": "Audio nach dem Skript (Transkript) aufnehmen, im Admin-Bereich hochladen und Lösung prüfen."
+    "book_page": 352,
+    "key_source": "pending",
+    "note": "Audio und Lösung fehlen im Quellmaterial — Audio hochladen und Lösung festlegen."
    },
-   "instruction": "Sie hören ein Interview. Richtig oder falsch?",
-   "transcript": "Moderator: Heute spreche ich mit Nora Fischer, die in unserer Stadt eine kleine Galerie leitet. Frau Fischer, womit beschäftigen Sie sich im Moment?\nFrau Fischer: Wir bereiten eine Ausstellung mit Bildern von jungen Malerinnen und Malern vor.\nModerator: Wann ist die Eröffnung?\nFrau Fischer: Am Freitag um 18 Uhr. Ich lade alle herzlich dazu ein.\nModerator: Kostet das etwas?\nFrau Fischer: Nein, der Eintritt ist frei. Wir freuen uns aber über Spenden.\nModerator: Wer kann bei Ihnen ausstellen?\nFrau Fischer: Jeder, der sich bewirbt. Wichtig ist, dass die Arbeiten neu sind.\nModerator: Und wovon träumen Sie?\nFrau Fischer: Von größeren Räumen. Unsere Galerie hat nur zwei Zimmer.",
+   "key_pending": true,
+   "instruction": "Sie hören fünf kurze Texte zweimal. Zu jedem Text lösen Sie zwei Aufgaben.",
    "questions": [
     {
      "type": "true_false",
-     "question": "1. Frau Fischer leitet eine Galerie.",
-     "points": 1,
-     "passage": 1,
-     "correct_answer": "richtig"
-    },
-    {
-     "type": "true_false",
-     "question": "2. Die Ausstellung zeigt Bilder junger Künstler.",
-     "points": 1,
-     "passage": 1,
-     "correct_answer": "richtig"
-    },
-    {
-     "type": "true_false",
-     "question": "3. Die Eröffnung ist am Samstag.",
-     "points": 1,
-     "passage": 1,
-     "correct_answer": "falsch"
-    },
-    {
-     "type": "true_false",
-     "question": "4. Der Eintritt kostet 18 Euro.",
-     "points": 1,
-     "passage": 1,
-     "correct_answer": "falsch"
-    },
-    {
-     "type": "multiple_choice",
-     "question": "Wovon träumt Frau Fischer?",
-     "options": [
-      "von mehr Mitarbeitern",
-      "von größeren Räumen",
-      "von einer Weltreise"
-     ],
-     "correct_answer": "B",
+     "question": "Text 1 — 1. Der verspätete Zug fährt von Hamburg nach Frankfurt.",
      "points": 1,
      "passage": 1
     },
     {
      "type": "multiple_choice",
-     "question": "Was müssen Künstler beachten, die ausstellen wollen?",
+     "question": "Text 1 — 2. Der Zug …",
      "options": [
-      "Sie müssen bezahlen.",
-      "Die Arbeiten müssen neu sein.",
-      "Sie müssen Mitglied sein."
+      "fährt auf Gleis 5.",
+      "hält in Köln für drei Minuten.",
+      "kommt kurz vor 7 Uhr an."
      ],
-     "correct_answer": "B",
+     "points": 1
+    },
+    {
+     "type": "true_false",
+     "question": "Text 2 — 3. Es handelt sich um eine Einladung zu einer Geburtstagsparty.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Text 2 — 4. Die Party findet …",
+     "options": [
+      "in Jochens Wohnung statt.",
+      "sehr spät abends statt.",
+      "noch in diesem Monat statt."
+     ],
+     "points": 1
+    },
+    {
+     "type": "true_false",
+     "question": "Text 3 — 5. Eva plant einen Urlaub auf Kreta.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Text 3 — 6. Der Kurs …",
+     "options": [
+      "ist gratis.",
+      "ist zweimal in der Woche.",
+      "dauert gut drei Monate."
+     ],
+     "points": 1
+    },
+    {
+     "type": "true_false",
+     "question": "Text 4 — 7. Man sucht Interessenten für eine Abenteuer-Show.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Text 4 — 8. Was spielt bei der Bewerbung keine Rolle?",
+     "options": [
+      "Ob man Mann oder Frau ist.",
+      "Ob man gern reist.",
+      "Ob man sportlich ist."
+     ],
+     "points": 1
+    },
+    {
+     "type": "true_false",
+     "question": "Text 5 — 9. Man hört, wie das Wetter heute und morgen sein wird.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Text 5 — 10. In diesem Zeitraum …",
+     "options": [
+      "wird es überhaupt nicht regnen.",
+      "sieht man keine Wolke am Himmel.",
+      "fällt kein Schnee."
+     ],
+     "points": 1
+    }
+   ],
+   "max_score": 10
+  },
+  {
+   "content_id": "vizu-b1-l18-hoeren-02",
+   "level": "B1",
+   "module": 1,
+   "lesson": 18,
+   "skill": "hoeren",
+   "title": "Hören Teil 2: Führung durch Schloss Sanssouci",
+   "source": "book",
+   "metadata": {
+    "book_page": 353,
+    "key_source": "pending",
+    "note": "Audio und Lösung fehlen im Quellmaterial — Audio hochladen und Lösung festlegen."
+   },
+   "key_pending": true,
+   "instruction": "Sie nehmen an einer Führung durch das Schloss Sanssouci in der Nähe von Berlin teil (einmal).",
+   "questions": [
+    {
+     "type": "multiple_choice",
+     "question": "11. Gebaut wurde das Schloss Sanssouci …",
+     "options": [
+      "in einer fast menschenleeren Gegend.",
+      "in einem Zeitraum von über 20 Jahren.",
+      "vom Vater des Königs Friedrich des Großen."
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "12. Im Schloss Sanssouci …",
+     "options": [
+      "genoss der König die Gesellschaft seiner Hunde.",
+      "wurde nur Französisch gesprochen.",
+      "hat Friedrich der Große in seiner Jugend gewohnt."
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "13. Friedrich ist heute noch beliebt, …",
+     "options": [
+      "weil er in Preußen schöne Schlösser bauen ließ.",
+      "weil er das einfache Volk unterstützte.",
+      "weil er den Deutschen die Kartoffel geschenkt hat."
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "14. Die Räume des Schlosses …",
+     "options": [
+      "sind nicht luxuriös eingerichtet.",
+      "haben keinen Zugang zum Garten.",
+      "tragen Namen bekannter Persönlichkeiten."
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "15. Der Park Sanssouci …",
+     "options": [
+      "ist 2 km vom Schloss entfernt.",
+      "kann kostenlos besichtigt werden.",
+      "ist nur vormittags geöffnet."
+     ],
+     "points": 1
+    }
+   ],
+   "max_score": 5
+  },
+  {
+   "content_id": "vizu-b1-l18-hoeren-03",
+   "level": "B1",
+   "module": 1,
+   "lesson": 18,
+   "skill": "hoeren",
+   "title": "Hören Teil 3: Gespräch über Sommersprachreisen",
+   "source": "book",
+   "metadata": {
+    "book_page": 354,
+    "key_source": "pending",
+    "note": "Audio und Lösung fehlen im Quellmaterial — Audio hochladen und Lösung festlegen."
+   },
+   "key_pending": true,
+   "instruction": "Freunde sprechen über Sommersprachreisen. Richtig oder falsch?",
+   "questions": [
+    {
+     "type": "true_false",
+     "question": "16. Janna hatte Angst, dass es in England oft regnen würde.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "true_false",
+     "question": "17. Das Essen musste Janna aus eigener Tasche zahlen.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "true_false",
+     "question": "18. Janna hatte für drei Wochen gebucht, konnte aber die letzte Woche nicht bleiben.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "true_false",
+     "question": "19. Janna ist nicht jeden Tag schwimmen gegangen.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "true_false",
+     "question": "20. Jannas Schwester hat im Zimmer neben Janna geschlafen.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "true_false",
+     "question": "21. Die Fischgerichte haben Janna besonders gut geschmeckt.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "true_false",
+     "question": "22. Janna und ihre Schwester sind nicht sehr spät schlafen gegangen.",
      "points": 1,
      "passage": 1
     }
    ],
-   "max_score": 6
+   "max_score": 7
+  },
+  {
+   "content_id": "vizu-b1-l18-hoeren-04",
+   "level": "B1",
+   "module": 1,
+   "lesson": 18,
+   "skill": "hoeren",
+   "title": "Hören Teil 4: Diskussion — Erwartungen an den Beruf",
+   "source": "book",
+   "metadata": {
+    "book_page": 355,
+    "key_source": "pending",
+    "note": "Audio und Lösung fehlen im Quellmaterial — Audio hochladen und Lösung festlegen."
+   },
+   "key_pending": true,
+   "instruction": "Sie hören die Diskussion zweimal. Wer sagt was?",
+   "questions": [
+    {
+     "type": "multiple_choice",
+     "question": "23. Wer sagt das? „Hilfe für die anderen ist im Beruf wichtig.“",
+     "options": [
+      "Moderator",
+      "Oskar Engel",
+      "Dora Stein"
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "24. Wer sagt das? „Der Beruf muss ein hohes Einkommen versprechen.“",
+     "options": [
+      "Moderator",
+      "Oskar Engel",
+      "Dora Stein"
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "25. Wer sagt das? „Das Allerwichtigste ist ein sicherer Arbeitsplatz.“",
+     "options": [
+      "Moderator",
+      "Oskar Engel",
+      "Dora Stein"
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "26. Wer sagt das? „Es ist schön, wenn man auch im Ausland Arbeit finden kann.“",
+     "options": [
+      "Moderator",
+      "Oskar Engel",
+      "Dora Stein"
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "27. Wer sagt das? „Die Gesellschaft sieht jeden Beruf mit anderen Augen.“",
+     "options": [
+      "Moderator",
+      "Oskar Engel",
+      "Dora Stein"
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "28. Wer sagt das? „Der Beruf muss es einem ermöglichen, vorwärts zu kommen.“",
+     "options": [
+      "Moderator",
+      "Oskar Engel",
+      "Dora Stein"
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "29. Wer sagt das? „Entscheidungen über den Beruf werden auch von der Familienplanung beeinflusst.“",
+     "options": [
+      "Moderator",
+      "Oskar Engel",
+      "Dora Stein"
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "30. Wer sagt das? „Die Frauen stellen heute die gleichen Erwartungen an den Beruf wie die Männer.“",
+     "options": [
+      "Moderator",
+      "Oskar Engel",
+      "Dora Stein"
+     ],
+     "points": 1
+    }
+   ],
+   "max_score": 8
   },
   {
    "content_id": "vizu-b1-l18-schreiben-01",
@@ -622,10 +1479,13 @@
    "module": 1,
    "lesson": 18,
    "skill": "schreiben",
-   "title": "Schreiben Teil 1: E-Mail — Einladung ins Museum",
-   "source": "vizu",
+   "title": "Schreiben Teil 1: E-Mail — Auswandern in die USA",
+   "source": "book",
+   "metadata": {
+    "book_page": 356
+   },
    "task_type": "email",
-   "prompt": "Nächste Woche ist die Lange Nacht der Museen. Laden Sie einen Freund / eine Freundin ein (circa 80 Wörter):\n- Beschreiben Sie das Programm.\n- Begründen Sie, warum er / sie mitkommen soll.\n- Schlagen Sie einen Treffpunkt vor.",
+   "prompt": "Ein guter Freund / Eine gute Freundin, seit einem Jahr arbeitslos, überlegt in die USA auszuwandern und bittet Sie um Rat, weil Sie ein paar Jahre dort gelebt haben. Schreiben Sie eine E-Mail (circa 80 Wörter):\n- Beschreiben Sie: Wie war Ihr Leben in den USA?\n- Begründen Sie: Warum muss Ihr Freund / Ihre Freundin gut Englisch sprechen können?\n- Machen Sie einen Vorschlag, wie er / sie die Englischkenntnisse verbessern könnte.\nAchten Sie auf Anrede, Einleitung, Reihenfolge und Schluss.",
    "audience": "Freund / Freundin (informell)",
    "min_words": 60,
    "max_words": 130,
@@ -637,11 +1497,14 @@
    "module": 1,
    "lesson": 18,
    "skill": "schreiben",
-   "title": "Schreiben Teil 2: Forum — Eintritt frei?",
-   "source": "vizu",
+   "title": "Schreiben Teil 2: Gästebuch — Ohne Computerkenntnisse",
+   "source": "book",
+   "metadata": {
+    "book_page": 357
+   },
    "task_type": "opinion",
-   "prompt": "Im Forum schreibt Sara: „Alle Museen sollten kostenlos sein.“ Schreiben Sie Ihre Meinung (circa 80 Wörter) und begründen Sie sie.",
-   "audience": "Forum",
+   "prompt": "Heinrich schrieb: „Nun gut, diese Menschen werden zum Beispiel nicht so einen Beitrag schreiben können, den jeder andere im Netz lesen kann, aber das ist nicht das Ende. Es gibt sicher – noch – viele Berufe und Lebensbereiche, wo man auch ohne Computer ein voller Mensch ist.“\n\nSchreiben Sie Ihre Meinung (circa 80 Wörter) zu der Frage: Haben Menschen ohne Computerkenntnisse überhaupt noch eine Chance im Leben?",
+   "audience": "Online-Gästebuch",
    "min_words": 60,
    "max_words": 150,
    "time_limit": 25
@@ -652,11 +1515,14 @@
    "module": 1,
    "lesson": 18,
    "skill": "schreiben",
-   "title": "Schreiben Teil 3: Formelle E-Mail — Frage zu einem Kurs",
-   "source": "vizu",
+   "title": "Schreiben Teil 3: Formelle E-Mail — Semesterarbeit",
+   "source": "book",
+   "metadata": {
+    "book_page": 358
+   },
    "task_type": "email",
-   "prompt": "Sie interessieren sich für den Fotokurs. Schreiben Sie an Herrn Becker: Fragen Sie nach Termin, Preis und Material (circa 40 Wörter).",
-   "audience": "Herr Becker (formell)",
+   "prompt": "In der nächsten Woche sollten Sie eine Semesterarbeit zum Thema „Globalisierung und Multikulturalität“ bei Prof. Miller abgeben, aber Sie schaffen es nicht. Schreiben Sie an Prof. Miller: Entschuldigen Sie sich höflich und erklären Sie, warum Sie nicht rechtzeitig fertig werden können (circa 40 Wörter). Vergessen Sie nicht die Anrede und die Grußformel.",
+   "audience": "Prof. Miller (formell)",
    "min_words": 30,
    "max_words": 80,
    "time_limit": 15
@@ -667,15 +1533,18 @@
    "module": 1,
    "lesson": 18,
    "skill": "sprechen",
-   "title": "Sprechen Teil 1: Gemeinsam planen — Ein Kulturabend",
-   "source": "vizu",
-   "topic": "Kulturabend im Deutschkurs",
-   "prompt": "Ihr Deutschkurs möchte einen Kulturabend organisieren. Planen Sie gemeinsam: Wann und wo? Welches Programm? Essen und Trinken? Wer lädt die Gäste ein?",
+   "title": "Sprechen Teil 1: Gemeinsam planen — Eine Mediothek",
+   "source": "book",
+   "metadata": {
+    "book_page": 359
+   },
+   "topic": "Eine Mediothek für die Schule",
+   "prompt": "An Ihrer Schule ist eine Mediothek geplant: ein Raum, in dem die Schüler mithilfe moderner Medien allein lernen können. Besprechen Sie gemeinsam: Eigener Raum oder Teil der Schulbibliothek? Platz für wie viele Schüler? Einrichtung und technische Ausstattung (Rechner, Internetanschluss, Möbel)? Öffnungszeiten?",
    "questions": [
-    "Wann und wo?",
-    "Programm",
-    "Essen",
-    "Einladung"
+    "Raum",
+    "Plätze",
+    "Ausstattung",
+    "Öffnungszeiten"
    ],
    "response_type": "dialog",
    "min_duration": 90,
@@ -688,10 +1557,13 @@
    "module": 1,
    "lesson": 18,
    "skill": "sprechen",
-   "title": "Sprechen Teil 2: Präsentation — Kunst in der Schule",
-   "source": "vizu",
-   "topic": "Kunst und Musik in der Schule",
-   "prompt": "Sie sollen Ihren Zuhörern ein aktuelles Thema präsentieren: Sind Kunst und Musik in der Schule wichtig?\nFolie 1: Stellen Sie das Thema vor und erklären Sie Inhalt und Struktur.\nFolie 2: Berichten Sie von Ihrer Situation oder einem Erlebnis.\nFolie 3: Berichten Sie von der Situation in Ihrem Heimatland (Kunstunterricht) und geben Sie Beispiele.\nFolie 4: Nennen Sie Vor- und Nachteile und Ihre Meinung, mit Beispielen.\nFolie 5: Beenden Sie die Präsentation und bedanken Sie sich bei den Zuhörern.",
+   "title": "Sprechen Teil 2: Präsentation — Die Familien werden immer kleiner",
+   "source": "book",
+   "metadata": {
+    "book_page": 360
+   },
+   "topic": "„Haben Sie Kinder?“",
+   "prompt": "Sie sollen Ihren Zuhörern ein aktuelles Thema präsentieren: Die Familien werden immer kleiner.\nFolie 1: Stellen Sie das Thema vor („Haben Sie Kinder?“) und erklären Sie Inhalt und Struktur.\nFolie 2: Berichten Sie von Ihrer Situation oder einem Erlebnis (Meine persönlichen Erfahrungen).\nFolie 3: Berichten Sie von der Situation in Ihrem Heimatland (die Entwicklung der Familie) und geben Sie Beispiele.\nFolie 4: Nennen Sie Vor- und Nachteile und Ihre Meinung, mit Beispielen.\nFolie 5: Beenden Sie die Präsentation und bedanken Sie sich bei den Zuhörern.",
    "questions": [
     "Thema",
     "Erfahrungen",
@@ -711,112 +1583,123 @@
    "module": 1,
    "lesson": 18,
    "skill": "wortschatz",
-   "title": "Wortschatz: Kunst und Kultur",
-   "source": "vizu",
+   "title": "Wortschatz: Kunst und Kultur — 16 Wörter",
+   "source": "book",
    "metadata": {
-    "note": "Von VIZU nach dem Inhaltsverzeichnis erstellt (keine Buchseiten) — vor dem Veröffentlichen prüfen."
+    "book_page": 361,
+    "note": "„Der Brandenburger Tor“ im Buch korrigiert: das Brandenburger Tor. Usbekisch von VIZU."
    },
    "words": [
-    {
-     "word": "Kunst",
-     "article": "die",
-     "translation": "san'at",
-     "example": "Kunst macht das Leben bunter.",
-     "group": "Kunst und Kultur"
-    },
-    {
-     "word": "Kultur",
-     "article": "die",
-     "translation": "madaniyat",
-     "example": "Jedes Land hat seine Kultur.",
-     "group": "Kunst und Kultur"
-    },
     {
      "word": "Museum",
      "article": "das",
      "translation": "muzey",
-     "example": "Das Museum ist heute geöffnet.",
+     "example": "Ich besuche am Sonntag das Museum.",
      "group": "Kunst und Kultur"
     },
     {
      "word": "Ausstellung",
      "article": "die",
      "translation": "ko'rgazma",
-     "example": "Die Ausstellung beginnt am Freitag.",
+     "example": "In der Ausstellung gibt es viele interessante Bilder.",
      "group": "Kunst und Kultur"
     },
     {
      "word": "Gemälde",
      "article": "das",
      "translation": "rasm, tasviriy asar",
-     "example": "Dieses Gemälde ist sehr alt.",
+     "example": "Dieses Gemälde ist sehr bekannt.",
      "group": "Kunst und Kultur"
     },
     {
-     "word": "Maler",
+     "word": "Künstler",
      "article": "der",
-     "translation": "rassom",
-     "example": "Der Maler lebt in Wien.",
+     "translation": "ijodkor, rassom (ayol: die Künstlerin)",
+     "example": "Der Künstler hat viele berühmte Werke geschaffen.",
+     "group": "Kunst und Kultur"
+    },
+    {
+     "word": "Kultur",
+     "article": "die",
+     "translation": "madaniyat",
+     "example": "Die Kultur eines Landes ist sehr vielfältig.",
      "group": "Kunst und Kultur"
     },
     {
      "word": "Theater",
      "article": "das",
      "translation": "teatr",
-     "example": "Wir gehen ins Theater.",
+     "example": "Wir gehen heute Abend ins Theater.",
      "group": "Kunst und Kultur"
     },
     {
-     "word": "Bühne",
+     "word": "Film",
+     "article": "der",
+     "translation": "film",
+     "example": "Ich schaue mir gerne einen guten Film an.",
+     "group": "Kunst und Kultur"
+    },
+    {
+     "word": "Musik",
      "article": "die",
-     "translation": "sahna",
-     "example": "Die Schauspieler stehen auf der Bühne.",
+     "translation": "musiqa",
+     "example": "Musik macht mich glücklich.",
      "group": "Kunst und Kultur"
     },
     {
      "word": "Konzert",
      "article": "das",
      "translation": "konsert",
-     "example": "Das Konzert war ausverkauft.",
+     "example": "Ich gehe nächste Woche auf ein Konzert.",
      "group": "Kunst und Kultur"
     },
     {
-     "word": "Eintritt",
-     "article": "der",
-     "translation": "kirish haqi",
-     "example": "Der Eintritt ist frei.",
-     "group": "Kunst und Kultur"
-    },
-    {
-     "word": "Führung",
+     "word": "Oper",
      "article": "die",
-     "translation": "ekskursiya",
-     "example": "Die Führung dauert eine Stunde.",
+     "translation": "opera",
+     "example": "Die Oper in Wien ist weltberühmt.",
      "group": "Kunst und Kultur"
     },
     {
-     "word": "Künstler",
-     "article": "der",
-     "translation": "ijodkor",
-     "example": "Der Künstler zeigt neue Werke.",
+     "word": "Buch",
+     "article": "das",
+     "translation": "kitob",
+     "example": "Ich lese gerade ein interessantes Buch.",
      "group": "Kunst und Kultur"
     },
     {
-     "word": "sich interessieren für",
-     "translation": "...ga qiziqmoq",
-     "example": "Ich interessiere mich für Theater.",
+     "word": "Bibliothek",
+     "article": "die",
+     "translation": "kutubxona",
+     "example": "In der Bibliothek kann ich in Ruhe lernen.",
      "group": "Kunst und Kultur"
     },
     {
-     "word": "teilnehmen an",
-     "translation": "...da qatnashmoq",
-     "example": "Wir nehmen an der Führung teil.",
+     "word": "Sehenswürdigkeit",
+     "article": "die",
+     "translation": "diqqatga sazovor joy",
+     "example": "Das Brandenburger Tor ist eine wichtige Sehenswürdigkeit.",
      "group": "Kunst und Kultur"
     },
     {
-     "word": "träumen von",
-     "translation": "...ni orzu qilmoq",
-     "example": "Sie träumt von einer Ausstellung.",
+     "word": "Festival",
+     "article": "das",
+     "translation": "festival",
+     "example": "Im Sommer besuche ich ein Musikfestival.",
+     "group": "Kunst und Kultur"
+    },
+    {
+     "word": "Kino",
+     "article": "das",
+     "translation": "kinoteatr",
+     "example": "Wir gehen am Wochenende ins Kino.",
+     "group": "Kunst und Kultur"
+    },
+    {
+     "word": "Tradition",
+     "article": "die",
+     "translation": "an'ana",
+     "example": "Diese Tradition gibt es seit vielen Jahren.",
      "group": "Kunst und Kultur"
     }
    ],
@@ -829,21 +1712,21 @@
        "type": "matching",
        "question": "Was passt zusammen? (Kunst und Kultur 1)",
        "items": [
-        "die Kunst",
-        "die Kultur",
         "das Museum",
         "die Ausstellung",
         "das Gemälde",
-        "der Maler"
+        "der Künstler",
+        "die Kultur",
+        "das Theater"
        ],
        "targets": [
-        "san'at",
-        "madaniyat",
         "muzey",
         "ko'rgazma",
         "rasm, tasviriy asar",
-        "rassom",
-        "teatr"
+        "ijodkor, rassom (ayol: die Künstlerin)",
+        "madaniyat",
+        "teatr",
+        "film"
        ],
        "pairs": {
         "1": "A",
@@ -860,21 +1743,21 @@
        "type": "matching",
        "question": "Was passt zusammen? (Kunst und Kultur 2)",
        "items": [
-        "das Theater",
-        "die Bühne",
+        "der Film",
+        "die Musik",
         "das Konzert",
-        "der Eintritt",
-        "die Führung",
-        "der Künstler"
+        "die Oper",
+        "das Buch",
+        "die Bibliothek"
        ],
        "targets": [
-        "teatr",
-        "sahna",
+        "film",
+        "musiqa",
         "konsert",
-        "kirish haqi",
-        "ekskursiya",
-        "ijodkor",
-        "san'at"
+        "opera",
+        "kitob",
+        "kutubxona",
+        "muzey"
        ],
        "pairs": {
         "1": "A",
@@ -891,22 +1774,25 @@
        "type": "matching",
        "question": "Was passt zusammen? (Kunst und Kultur 3)",
        "items": [
-        "sich interessieren für",
-        "teilnehmen an",
-        "träumen von"
+        "die Sehenswürdigkeit",
+        "das Festival",
+        "das Kino",
+        "die Tradition"
        ],
        "targets": [
-        "...ga qiziqmoq",
-        "...da qatnashmoq",
-        "...ni orzu qilmoq",
-        "san'at"
+        "diqqatga sazovor joy",
+        "festival",
+        "kinoteatr",
+        "an'ana",
+        "muzey"
        ],
        "pairs": {
         "1": "A",
         "2": "B",
-        "3": "C"
+        "3": "C",
+        "4": "D"
        },
-       "points": 3,
+       "points": 4,
        "passage": 1
       }
      ],
@@ -918,13 +1804,37 @@
      "questions": [
       {
        "type": "multiple_choice",
-       "question": "„san'at“ — nemischa qanday?",
+       "question": "„ko'rgazma“ — nemischa qanday?",
        "options": [
-        "das Museum",
-        "die Kunst",
-        "das Theater"
+        "der Künstler",
+        "die Tradition",
+        "die Ausstellung"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„rasm, tasviriy asar“ — nemischa qanday?",
+       "options": [
+        "der Film",
+        "das Gemälde",
+        "die Musik"
        ],
        "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„ijodkor, rassom (ayol: die Künstlerin)“ — nemischa qanday?",
+       "options": [
+        "die Ausstellung",
+        "die Bibliothek",
+        "der Künstler"
+       ],
+       "correct_answer": "C",
        "points": 1,
        "passage": 1
       },
@@ -942,58 +1852,10 @@
       },
       {
        "type": "multiple_choice",
-       "question": "„muzey“ — nemischa qanday?",
-       "options": [
-        "das Theater",
-        "die Bühne",
-        "das Museum"
-       ],
-       "correct_answer": "C",
-       "points": 1,
-       "passage": 1
-      },
-      {
-       "type": "multiple_choice",
-       "question": "„ko'rgazma“ — nemischa qanday?",
-       "options": [
-        "der Künstler",
-        "der Eintritt",
-        "die Ausstellung"
-       ],
-       "correct_answer": "C",
-       "points": 1,
-       "passage": 1
-      },
-      {
-       "type": "multiple_choice",
-       "question": "„rasm, tasviriy asar“ — nemischa qanday?",
-       "options": [
-        "das Gemälde",
-        "das Museum",
-        "der Eintritt"
-       ],
-       "correct_answer": "A",
-       "points": 1,
-       "passage": 1
-      },
-      {
-       "type": "multiple_choice",
-       "question": "„rassom“ — nemischa qanday?",
-       "options": [
-        "die Kunst",
-        "der Maler",
-        "das Konzert"
-       ],
-       "correct_answer": "B",
-       "points": 1,
-       "passage": 1
-      },
-      {
-       "type": "multiple_choice",
        "question": "„teatr“ — nemischa qanday?",
        "options": [
-        "der Eintritt",
-        "die Kunst",
+        "die Bibliothek",
+        "die Musik",
         "das Theater"
        ],
        "correct_answer": "C",
@@ -1002,13 +1864,25 @@
       },
       {
        "type": "multiple_choice",
-       "question": "„sahna“ — nemischa qanday?",
+       "question": "„film“ — nemischa qanday?",
        "options": [
-        "die Bühne",
-        "das Konzert",
-        "die Kunst"
+        "das Buch",
+        "das Museum",
+        "der Film"
        ],
-       "correct_answer": "A",
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„musiqa“ — nemischa qanday?",
+       "options": [
+        "der Film",
+        "die Musik",
+        "das Buch"
+       ],
+       "correct_answer": "B",
        "points": 1,
        "passage": 1
       },
@@ -1016,8 +1890,8 @@
        "type": "multiple_choice",
        "question": "„konsert“ — nemischa qanday?",
        "options": [
-        "die Bühne",
-        "das Museum",
+        "das Buch",
+        "die Tradition",
         "das Konzert"
        ],
        "correct_answer": "C",
@@ -1026,11 +1900,23 @@
       },
       {
        "type": "multiple_choice",
-       "question": "„kirish haqi“ — nemischa qanday?",
+       "question": "„opera“ — nemischa qanday?",
        "options": [
-        "die Führung",
-        "die Bühne",
-        "der Eintritt"
+        "das Museum",
+        "die Oper",
+        "der Künstler"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„kitob“ — nemischa qanday?",
+       "options": [
+        "die Bibliothek",
+        "der Film",
+        "das Buch"
        ],
        "correct_answer": "C",
        "points": 1,
@@ -1038,23 +1924,23 @@
       },
       {
        "type": "multiple_choice",
-       "question": "„ekskursiya“ — nemischa qanday?",
+       "question": "„kutubxona“ — nemischa qanday?",
        "options": [
-        "die Führung",
-        "das Museum",
-        "die Kultur"
+        "der Künstler",
+        "die Bibliothek",
+        "die Musik"
        ],
-       "correct_answer": "A",
+       "correct_answer": "B",
        "points": 1,
        "passage": 1
       },
       {
        "type": "multiple_choice",
-       "question": "„ijodkor“ — nemischa qanday?",
+       "question": "„diqqatga sazovor joy“ — nemischa qanday?",
        "options": [
         "die Ausstellung",
-        "der Künstler",
-        "die Bühne"
+        "die Sehenswürdigkeit",
+        "das Gemälde"
        ],
        "correct_answer": "B",
        "points": 1,
@@ -1062,11 +1948,11 @@
       },
       {
        "type": "multiple_choice",
-       "question": "„...ga qiziqmoq“ — nemischa qanday?",
+       "question": "„festival“ — nemischa qanday?",
        "options": [
-        "teilnehmen an",
-        "träumen von",
-        "sich interessieren für"
+        "die Kultur",
+        "die Oper",
+        "das Festival"
        ],
        "correct_answer": "C",
        "points": 1,
@@ -1074,11 +1960,11 @@
       },
       {
        "type": "multiple_choice",
-       "question": "„...da qatnashmoq“ — nemischa qanday?",
+       "question": "„kinoteatr“ — nemischa qanday?",
        "options": [
-        "träumen von",
-        "teilnehmen an",
-        "sich interessieren für"
+        "der Film",
+        "das Kino",
+        "der Künstler"
        ],
        "correct_answer": "B",
        "points": 1,
@@ -1086,13 +1972,13 @@
       },
       {
        "type": "multiple_choice",
-       "question": "„...ni orzu qilmoq“ — nemischa qanday?",
+       "question": "„an'ana“ — nemischa qanday?",
        "options": [
-        "träumen von",
-        "sich interessieren für",
-        "teilnehmen an"
+        "die Musik",
+        "die Tradition",
+        "das Museum"
        ],
-       "correct_answer": "A",
+       "correct_answer": "B",
        "points": 1,
        "passage": 1
       }
@@ -1103,46 +1989,6 @@
      "title": "Der, die oder das?",
      "source": "vizu",
      "questions": [
-      {
-       "type": "gap_fill",
-       "question": "Wählen Sie das richtige Wort.",
-       "text": "[[1]] Kunst (san'at)",
-       "gaps": {
-        "1": {
-         "accepted": [
-          "die"
-         ],
-         "options": [
-          "der",
-          "die",
-          "das"
-         ]
-        }
-       },
-       "points": 1,
-       "passage": 1,
-       "case_sensitive": false
-      },
-      {
-       "type": "gap_fill",
-       "question": "Wählen Sie das richtige Wort.",
-       "text": "[[1]] Kultur (madaniyat)",
-       "gaps": {
-        "1": {
-         "accepted": [
-          "die"
-         ],
-         "options": [
-          "der",
-          "die",
-          "das"
-         ]
-        }
-       },
-       "points": 1,
-       "passage": 1,
-       "case_sensitive": false
-      },
       {
        "type": "gap_fill",
        "question": "Wählen Sie das richtige Wort.",
@@ -1206,11 +2052,31 @@
       {
        "type": "gap_fill",
        "question": "Wählen Sie das richtige Wort.",
-       "text": "[[1]] Maler (rassom)",
+       "text": "[[1]] Künstler (ijodkor, rassom (ayol: die Künstlerin))",
        "gaps": {
         "1": {
          "accepted": [
           "der"
+         ],
+         "options": [
+          "der",
+          "die",
+          "das"
+         ]
+        }
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Wählen Sie das richtige Wort.",
+       "text": "[[1]] Kultur (madaniyat)",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "die"
          ],
          "options": [
           "der",
@@ -1246,7 +2112,27 @@
       {
        "type": "gap_fill",
        "question": "Wählen Sie das richtige Wort.",
-       "text": "[[1]] Bühne (sahna)",
+       "text": "[[1]] Film (film)",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "der"
+         ],
+         "options": [
+          "der",
+          "die",
+          "das"
+         ]
+        }
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Wählen Sie das richtige Wort.",
+       "text": "[[1]] Musik (musiqa)",
        "gaps": {
         "1": {
          "accepted": [
@@ -1286,27 +2172,7 @@
       {
        "type": "gap_fill",
        "question": "Wählen Sie das richtige Wort.",
-       "text": "[[1]] Eintritt (kirish haqi)",
-       "gaps": {
-        "1": {
-         "accepted": [
-          "der"
-         ],
-         "options": [
-          "der",
-          "die",
-          "das"
-         ]
-        }
-       },
-       "points": 1,
-       "passage": 1,
-       "case_sensitive": false
-      },
-      {
-       "type": "gap_fill",
-       "question": "Wählen Sie das richtige Wort.",
-       "text": "[[1]] Führung (ekskursiya)",
+       "text": "[[1]] Oper (opera)",
        "gaps": {
         "1": {
          "accepted": [
@@ -1326,11 +2192,91 @@
       {
        "type": "gap_fill",
        "question": "Wählen Sie das richtige Wort.",
-       "text": "[[1]] Künstler (ijodkor)",
+       "text": "[[1]] Buch (kitob)",
        "gaps": {
         "1": {
          "accepted": [
-          "der"
+          "das"
+         ],
+         "options": [
+          "der",
+          "die",
+          "das"
+         ]
+        }
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Wählen Sie das richtige Wort.",
+       "text": "[[1]] Bibliothek (kutubxona)",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "die"
+         ],
+         "options": [
+          "der",
+          "die",
+          "das"
+         ]
+        }
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Wählen Sie das richtige Wort.",
+       "text": "[[1]] Sehenswürdigkeit (diqqatga sazovor joy)",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "die"
+         ],
+         "options": [
+          "der",
+          "die",
+          "das"
+         ]
+        }
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Wählen Sie das richtige Wort.",
+       "text": "[[1]] Festival (festival)",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "das"
+         ],
+         "options": [
+          "der",
+          "die",
+          "das"
+         ]
+        }
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Wählen Sie das richtige Wort.",
+       "text": "[[1]] Kino (kinoteatr)",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "das"
          ],
          "options": [
           "der",
@@ -1356,9 +2302,12 @@
    "lesson": 18,
    "skill": "schreiben",
    "title": "Wortschatz-Aufgabe: 5 Wörter — eigene Sätze",
-   "source": "vizu",
+   "source": "book",
+   "metadata": {
+    "book_page": 361
+   },
    "task_type": "other",
-   "prompt": "Wählen Sie 5 Wörter oder Ausdrücke aus der Liste und schreiben Sie je einen eigenen Satz zum Thema „Kunst und Kultur“.\n\n1. die Kunst\n2. die Kultur\n3. das Museum\n4. die Ausstellung\n5. das Gemälde\n6. der Maler\n7. das Theater\n8. die Bühne\n9. das Konzert\n10. der Eintritt\n11. die Führung\n12. der Künstler\n13. sich interessieren für\n14. teilnehmen an\n15. träumen von",
+   "prompt": "Wählen Sie 5 Wörter aus der Liste und schreiben Sie je einen eigenen Satz zum Thema „Kunst und Kultur“.\n\n1. das Museum\n2. die Ausstellung\n3. das Gemälde\n4. der Künstler\n5. die Kultur\n6. das Theater\n7. der Film\n8. die Musik\n9. das Konzert\n10. die Oper\n11. das Buch\n12. die Bibliothek\n13. die Sehenswürdigkeit\n14. das Festival\n15. das Kino\n16. die Tradition",
    "min_words": 30,
    "max_words": 200,
    "time_limit": 15,
@@ -1374,53 +2323,70 @@
    "source": "vizu",
    "exercises": [
     {
-     "title": "Kunst und Kultur im Zusammenhang",
+     "title": "Sätze mit Verben und Präpositionen bauen",
      "source": "vizu",
      "questions": [
       {
-       "type": "multiple_choice",
-       "question": "Wo hängen Gemälde?",
-       "options": [
-        "an der Haltestelle",
-        "im Museum",
-        "in der Mensa"
-       ],
-       "correct_answer": "B",
-       "points": 1,
-       "passage": 1
-      },
-      {
-       "type": "multiple_select",
-       "question": "Was passt zu „teilnehmen an“? (Mehrere Antworten.)",
-       "options": [
-        "für ein Konzert",
-        "an einem Kurs",
-        "an einer Führung"
-       ],
-       "correct_answers": [
-        "B",
-        "C"
+       "type": "word_order",
+       "question": "Bilden Sie den Satz.",
+       "accepted": [
+        "Ich interessiere mich für Kunst und Kultur",
+        "Für Kunst und Kultur interessiere ich mich"
        ],
        "points": 1,
-       "passage": 1
+       "tokens": [
+        "Ich",
+        "interessiere",
+        "mich",
+        "für Kunst und Kultur"
+       ]
       },
       {
        "type": "word_order",
        "question": "Bilden Sie den Satz.",
        "accepted": [
-        "Der Eintritt in das Museum ist heute frei",
-        "Heute ist der Eintritt in das Museum frei"
+        "Er ärgert sich über die Verspätung",
+        "Über die Verspätung ärgert er sich"
        ],
        "points": 1,
        "tokens": [
-        "Der Eintritt",
-        "in das Museum",
-        "ist",
-        "heute",
-        "frei"
+        "Er",
+        "ärgert",
+        "sich",
+        "über die Verspätung"
+       ]
+      },
+      {
+       "type": "word_order",
+       "question": "Bilden Sie den Satz.",
+       "accepted": [
+        "Wir kümmern uns um die Kinder",
+        "Um die Kinder kümmern wir uns"
+       ],
+       "points": 1,
+       "tokens": [
+        "Wir",
+        "kümmern",
+        "uns",
+        "um die Kinder"
+       ]
+      },
+      {
+       "type": "word_order",
+       "question": "Bilden Sie den Satz.",
+       "accepted": [
+        "Er träumt von einer Weltreise",
+        "Von einer Weltreise träumt er"
+       ],
+       "points": 1,
+       "tokens": [
+        "Er",
+        "träumt",
+        "von einer Weltreise"
        ]
       }
-     ]
+     ],
+     "instruction": "Bringen Sie die Satzteile in die richtige Reihenfolge (Beispiele aus dem Buch, S. 340)."
     }
    ]
   },
@@ -1432,7 +2398,7 @@
    "skill": "yakuniy",
    "title": "Abschlusstest: B1 18. Unterricht",
    "source": "vizu",
-   "instruction": "Abschlusstest: Verben mit Präpositionen, Lesen und Wortschatz.",
+   "instruction": "Abschlusstest zu Verben mit Präpositionen, Lesen und Wortschatz.",
    "questions": [
     {
      "type": "multiple_choice",
@@ -1484,72 +2450,75 @@
     },
     {
      "type": "multiple_choice",
-     "question": "___ freust du dich? — Auf die Ferien.",
+     "question": "sich kümmern ___ + Akkusativ",
      "options": [
-      "Auf wen",
-      "Wofür",
-      "Worauf"
+      "um",
+      "bei",
+      "gegen"
      ],
-     "correct_answer": "C",
+     "correct_answer": "A",
      "points": 1,
      "passage": 1
     },
     {
-     "type": "word_order",
-     "question": "Bilden Sie den Satz.",
-     "accepted": [
-      "Ich lade dich zu meinem Konzert ein",
-      "Zu meinem Konzert lade ich dich ein"
+     "type": "multiple_choice",
+     "question": "Wartest du auf deinen Freund? — Ja, ich warte ___.",
+     "options": [
+      "darauf",
+      "auf ihn",
+      "bei ihm"
      ],
-     "points": 1
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
     },
     {
      "type": "multiple_choice",
-     "question": "Was gilt in der Langen Nacht der Museen auch für die Sonderbusse?",
+     "question": "Wo haben die Kinder in Meersburg gewohnt?",
      "options": [
-      "der Studentenausweis",
-      "die Eintrittskarte",
-      "nichts"
+      "auf dem Campingplatz",
+      "in einem Hotel",
+      "in der Jugendherberge"
      ],
-     "correct_answer": "B",
+     "correct_answer": "C",
      "points": 1,
      "passage": 1,
      "explanation": "Lesen Teil 1."
     },
     {
      "type": "multiple_choice",
-     "question": "Welches Angebot ist für Menschen ohne Notenkenntnisse?",
+     "question": "Wie lange kann das fertige Brot im Gerät bleiben?",
      "options": [
-      "der Chor",
-      "das Keramikatelier",
-      "der Fotokurs"
+      "15 Stunden",
+      "7 Minuten",
+      "eine Stunde"
      ],
-     "correct_answer": "A",
+     "correct_answer": "C",
      "points": 1,
      "passage": 1,
-     "explanation": "Lesen Teil 2."
+     "explanation": "Lesen Teil 5."
     },
     {
      "type": "multiple_choice",
      "question": "„die Ausstellung“ bedeutet auf Usbekisch …",
      "options": [
+      "an'ana",
       "ko'rgazma",
-      "ekskursiya",
-      "sahna"
+      "kutubxona"
      ],
-     "correct_answer": "A",
+     "correct_answer": "B",
      "points": 1,
      "passage": 1
     },
     {
      "type": "multiple_choice",
-     "question": "„der Eintritt“ bedeutet …",
+     "question": "„die Sehenswürdigkeit“ bedeutet …",
      "options": [
-      "die Bühne",
-      "das Geld oder das Recht, hineinzugehen",
-      "das Ende der Vorstellung"
+      "kinoteatr",
+      "konsert",
+      "diqqatga sazovor joy"
      ],
-     "correct_answer": "B",
+     "correct_answer": "C",
      "points": 1,
      "passage": 1
     }
@@ -1564,7 +2533,7 @@
    "title": "Zusammenfassung: B1 18. Unterricht",
    "source": "vizu",
    "competency": "ZUSAMMENFASSUNG",
-   "html": "<h3>B1 18. Unterricht — qisqacha</h3><ul><li>Verb, Präposition und Kasus zusammen lernen: warten auf + Akk., teilnehmen an + Dat.</li><li>Sachen: <strong>worauf / darauf</strong>; Personen: <strong>auf wen / auf ihn</strong>.</li><li><strong>Kunst und Kultur:</strong> die Ausstellung, die Bühne, die Führung, der Eintritt.</li></ul><p>Natijalaringiz pastda — tugallanmagan bo'limlarni yakunlang, so'ng keyingi darsga o'ting.</p>"
+   "html": "<h3>B1 18. Unterricht — qisqacha</h3><ul><li>Manche Verben haben eine <strong>feste Präposition</strong>: warten auf, denken an, sich interessieren für, träumen von.</li><li>Nach der Präposition steht ein Nomen oder Pronomen: Ich warte auf den Bus. Sie denkt an dich.</li><li>Bei Sachen antwortet man mit <strong>da(r)-</strong>: darauf, daran, dafür; bei Personen mit Präposition + Pronomen: auf ihn, bei ihr.</li><li><strong>Kunst und Kultur:</strong> die Ausstellung, das Gemälde, die Oper, die Sehenswürdigkeit, die Tradition.</li></ul><p>Natijalaringiz pastda — tugallanmagan bo'limlarni yakunlang, so'ng keyingi darsga o'ting.</p>"
   }
  ]
 }

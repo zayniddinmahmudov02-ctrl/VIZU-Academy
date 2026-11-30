@@ -11,8 +11,11 @@
    "skill": "kompetenz",
    "title": "Einführung: B1 17. Unterricht",
    "source": "vizu",
+   "metadata": {
+    "book_page": 315
+   },
    "competency": "EINFUEHRUNG",
-   "html": "<h3>B1 17. Unterricht — Schule und Studium</h3><p><strong>Mavzu:</strong> Schule und Studium · <strong>Grammatik:</strong> Plusquamperfekt</p><h4>Dars maqsadlari</h4><ul><li>Plusquamperfekt: hatte / war + Partizip II;</li><li>nachdem bilan o'tmishdagi ikki voqea ketma-ketligi;</li><li>maktab va universitet so'zlari.</li></ul><h4>Dars oxirida siz quyidagilarni bajara olasiz</h4><ul><li>ta'limingiz haqida gapirasiz;</li><li>universitet haqidagi matn va e'lonlarni tushunasiz;</li><li>imtihon haqidagi suhbatni tinglaysiz;</li><li>xat va fikr yozasiz, birga o'quv rejasini tuzasiz.</li></ul><h4>Darsning tuzilishi</h4><p>Einführung → Wortschatz → Grammatik → Lesen → Hören → Sprechen → Schreiben → Übungen → Abschlusstest → Zusammenfassung</p><p>Dars materiallari VIZU Academy tomonidan kurs mundarijasi asosida tayyorlangan.</p>"
+   "html": "<h3>B1 17. Unterricht — Schule und Studium</h3><p><strong>Mavzu:</strong> Schule und Studium · <strong>Grammatik:</strong> Plusquamperfekt</p><h4>Dars maqsadlari</h4><ul><li>Plusquamperfekt: hatte / war + Partizip II — boshqa o'tgan voqeadan oldin bo'lgan harakat;</li><li>nachdem, als, bevor, ehe bilan voqealar ketma-ketligini aytish;</li><li>maktab va universitet so'zlari.</li></ul><h4>Dars oxirida siz quyidagilarni bajara olasiz</h4><ul><li>maktab yoki o'qish tajribangiz haqida gapirasiz;</li><li>blog, maqola, kitob e'lonlari, o'quvchi xatlari va qoidalarni o'qiysiz;</li><li>to'rt qismli Hören topshiriqlarini bajarasiz;</li><li>taklif, fikr va rasmiy uzr xati yozasiz;</li><li>tadbirni birga rejalashtirasiz va taqdimot qilasiz.</li></ul><h4>Darsning tuzilishi</h4><p>Einführung → Wortschatz → Grammatik → Lesen → Hören → Sprechen → Schreiben → Übungen → Abschlusstest → Zusammenfassung</p>"
   },
   {
    "content_id": "vizu-b1-l17-frage-01",
@@ -20,17 +23,19 @@
    "module": 1,
    "lesson": 17,
    "skill": "frage",
-   "title": "Frage des Themas: Wie war Ihre Schulzeit und was möchten Sie noch lernen?",
-   "source": "vizu",
-   "prompt": "Wie war Ihre Schulzeit und was möchten Sie noch lernen?",
+   "title": "Frage des Themas: Ihre Erfahrungen mit Schule oder Studium",
+   "source": "book",
+   "metadata": {
+    "book_page": 316
+   },
+   "prompt": "Welche Erfahrungen haben Sie mit Schule oder Studium gemacht?",
    "questions": [
-    "In der Schule hatte ich …",
-    "Nachdem ich die Schule beendet hatte, …",
-    "Mein Lieblingsfach war …",
-    "In Zukunft möchte ich …"
+    "Schule",
+    "Studium",
+    "Ausbildung / Beruf"
    ],
-   "min_duration": 45,
-   "max_duration": 180
+   "min_duration": 30,
+   "max_duration": 150
   },
   {
    "content_id": "vizu-b1-l17-grammatik-01",
@@ -39,266 +44,494 @@
    "lesson": 17,
    "skill": "grammatik",
    "title": "Grammatik: Plusquamperfekt",
-   "source": "vizu",
+   "source": "book",
    "metadata": {
-    "note": "Von VIZU nach dem Inhaltsverzeichnis erstellt (keine Buchseiten) — vor dem Veröffentlichen prüfen."
+    "book_page": "317-319",
+    "note": "Lösungen von VIZU nach den Regeln im Buch."
    },
    "rules": [
     {
      "title": "Plusquamperfekt",
-     "html": "<p>Das Plusquamperfekt beschreibt, was <strong>vor</strong> einem anderen Ereignis in der Vergangenheit passiert ist.</p><p><strong>Bildung:</strong> Präteritum von <em>haben</em> (hatte) oder <em>sein</em> (war) + Partizip II.</p><table><thead><tr><th>Person</th><th>mit haben</th><th>mit sein</th></tr></thead><tbody><tr><td>ich</td><td>hatte gelernt</td><td>war gegangen</td></tr><tr><td>du</td><td>hattest gelernt</td><td>warst gegangen</td></tr><tr><td>er / sie / es</td><td>hatte gelernt</td><td>war gegangen</td></tr><tr><td>wir</td><td>hatten gelernt</td><td>waren gegangen</td></tr><tr><td>ihr</td><td>hattet gelernt</td><td>wart gegangen</td></tr><tr><td>sie / Sie</td><td>hatten gelernt</td><td>waren gegangen</td></tr></tbody></table><h4>Mit „nachdem“</h4><p>Nebensatz im Plusquamperfekt, Hauptsatz im Präteritum oder Perfekt:</p><ul><li>Nachdem ich die Prüfung bestanden hatte, feierte ich mit meinen Freunden.</li><li>Nachdem sie das Abitur gemacht hatte, begann sie zu studieren.</li><li>Als der Unterricht begann, war der Lehrer noch nicht gekommen.</li></ul>"
+     "html": "<p>Das Plusquamperfekt beschreibt eine Handlung, die vor einer anderen vergangenen Handlung stattgefunden hat. Es zeigt also die „Vergangenheit der Vergangenheit“.</p><h4>Bildung: hatte / war + Partizip II</h4><table><thead><tr><th>mit haben (die meisten Verben)</th><th>mit sein (Verben der Bewegung und Zustandsänderung)</th></tr></thead><tbody><tr><td>ich hatte gemacht</td><td>ich war gegangen</td></tr></tbody></table><h4>Verwendung</h4><ul><li>Eine Handlung, die vor einer anderen Vergangenheit stattfand.</li><li>Oft mit Zeitangaben wie: nachdem, als, bevor, ehe, bis, schon …, als, zu der Zeit, als, vorher.</li><li>In Erzählungen, Berichten, Geschichten.</li><li>Bei indirekter Rede in der Vergangenheit.</li></ul><h4>Beispiele mit haben</h4><ul><li>Ich hatte den Zug schon verpasst, als du am Bahnhof ankamst.</li><li>Sie hatte das Geschenk vorher gekauft.</li><li>Er hatte die Hausaufgaben nicht gemacht.</li></ul><h4>Beispiele mit sein</h4><ul><li>Ich war schon gereist, bevor du dort ankamst.</li><li>Sie war nach Hause gegangen, als es zu regnen begann.</li><li>Wir waren schon dort gewesen, als sie kamen.</li></ul><p><strong>Merke:</strong> hatte / war werden wie im Präteritum konjugiert (hatte, hattest, war, warst …). Ich hatte bereits gegessen, als er kam.</p>"
     }
    ],
    "exercises": [
     {
-     "title": "hatte oder war?",
-     "source": "vizu",
+     "title": "Aufgabe 1: Plusquamperfekt",
+     "source": "book",
      "questions": [
       {
        "type": "gap_fill",
-       "question": "1. Setzen Sie die richtige Form von „haben“ oder „sein“ ein.",
-       "text": "Ich [[1]] die Hausaufgaben schon gemacht, bevor der Film begann.",
-       "gaps": {
-        "1": [
-         "hatte"
-        ]
-       },
-       "points": 1,
-       "passage": 1,
-       "case_sensitive": false,
-       "explanation": "hatte"
-      },
-      {
-       "type": "gap_fill",
-       "question": "2. Setzen Sie die richtige Form von „haben“ oder „sein“ ein.",
-       "text": "Er [[1]] schon nach Hause gegangen, als ich ankam.",
+       "question": "1. Setzen Sie „abfahren“ ins Plusquamperfekt.",
+       "text": "Als ich am Bahnhof ankam, [[1]] der Zug schon [[2]].",
        "gaps": {
         "1": [
          "war"
+        ],
+        "2": [
+         "abgefahren"
         ]
        },
        "points": 1,
        "passage": 1,
        "case_sensitive": false,
-       "explanation": "war"
+       "explanation": "war … abgefahren"
       },
       {
        "type": "gap_fill",
-       "question": "3. Setzen Sie die richtige Form von „haben“ oder „sein“ ein.",
-       "text": "Wir [[1]] lange für die Prüfung gelernt.",
+       "question": "2. Setzen Sie „machen“ ins Plusquamperfekt.",
+       "text": "Nachdem sie ihre Hausaufgaben [[1]], durfte sie fernsehen.",
+       "gaps": {
+        "1": [
+         "gemacht hatte"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "gemacht hatte"
+      },
+      {
+       "type": "gap_fill",
+       "question": "3. Setzen Sie „schlafen“ ins Plusquamperfekt.",
+       "text": "Er war müde, weil er in der Nacht nicht gut [[1]].",
+       "gaps": {
+        "1": [
+         "geschlafen hatte"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "geschlafen hatte"
+      },
+      {
+       "type": "gap_fill",
+       "question": "4. Setzen Sie „kaufen“ ins Plusquamperfekt.",
+       "text": "Wir konnten nicht ins Kino gehen, weil wir die Eintrittskarten nicht [[1]].",
+       "gaps": {
+        "1": [
+         "gekauft hatten"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "gekauft hatten"
+      },
+      {
+       "type": "gap_fill",
+       "question": "5. Setzen Sie „erklären“ ins Plusquamperfekt.",
+       "text": "Nachdem der Lehrer die Regel [[1]], machten die Schüler eine Übung.",
+       "gaps": {
+        "1": [
+         "erklärt hatte"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "erklärt hatte"
+      },
+      {
+       "type": "gap_fill",
+       "question": "6. Setzen Sie „bestellen“ ins Plusquamperfekt.",
+       "text": "Als wir im Restaurant ankamen, [[1]] unsere Freunde schon [[2]].",
        "gaps": {
         "1": [
          "hatten"
+        ],
+        "2": [
+         "bestellt"
         ]
        },
        "points": 1,
        "passage": 1,
        "case_sensitive": false,
-       "explanation": "hatten"
+       "explanation": "hatten … bestellt"
       },
       {
        "type": "gap_fill",
-       "question": "4. Setzen Sie die richtige Form von „haben“ oder „sein“ ein.",
-       "text": "Die Studenten [[1]] pünktlich in die Vorlesung gekommen.",
+       "question": "7. Setzen Sie „lernen“ ins Plusquamperfekt.",
+       "text": "Sie konnte die Prüfung nicht bestehen, weil sie nicht genug [[1]].",
+       "gaps": {
+        "1": [
+         "gelernt hatte"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "gelernt hatte"
+      },
+      {
+       "type": "gap_fill",
+       "question": "8. Setzen Sie „lesen“ ins Plusquamperfekt.",
+       "text": "Nachdem ich das Buch [[1]], gab ich es meinem Bruder.",
+       "gaps": {
+        "1": [
+         "gelesen hatte"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "gelesen hatte"
+      },
+      {
+       "type": "gap_fill",
+       "question": "9. Setzen Sie „kommen“ ins Plusquamperfekt.",
+       "text": "Als der Unterricht begann, [[1]] einige Schüler noch nicht [[2]].",
        "gaps": {
         "1": [
          "waren"
+        ],
+        "2": [
+         "gekommen"
         ]
        },
        "points": 1,
        "passage": 1,
        "case_sensitive": false,
-       "explanation": "waren"
+       "explanation": "waren … gekommen"
       },
       {
        "type": "gap_fill",
-       "question": "5. Setzen Sie die richtige Form von „haben“ oder „sein“ ein.",
-       "text": "Du [[1]] das Buch noch nicht gelesen.",
+       "question": "10. Setzen Sie „vergessen“ ins Plusquamperfekt.",
+       "text": "Er fand sein Handy nicht, weil er es zu Hause [[1]].",
        "gaps": {
         "1": [
-         "hattest"
+         "vergessen hatte"
         ]
        },
        "points": 1,
        "passage": 1,
        "case_sensitive": false,
-       "explanation": "hattest"
+       "explanation": "vergessen hatte"
       },
       {
        "type": "gap_fill",
-       "question": "6. Setzen Sie die richtige Form von „haben“ oder „sein“ ein.",
-       "text": "Sie (Singular) [[1]] in Berlin studiert, bevor sie nach Wien zog.",
+       "question": "11. Setzen Sie „besichtigen“ ins Plusquamperfekt.",
+       "text": "Nachdem wir die Stadt [[1]], fuhren wir zum Hotel.",
        "gaps": {
         "1": [
-         "hatte"
+         "besichtigt hatten"
         ]
        },
        "points": 1,
        "passage": 1,
        "case_sensitive": false,
-       "explanation": "hatte"
+       "explanation": "besichtigt hatten"
       },
       {
        "type": "gap_fill",
-       "question": "7. Setzen Sie die richtige Form von „haben“ oder „sein“ ein.",
-       "text": "Der Zug [[1]] schon abgefahren.",
+       "question": "12. Setzen Sie „bestehen“ ins Plusquamperfekt.",
+       "text": "Sie war glücklich, weil sie die Prüfung [[1]].",
+       "gaps": {
+        "1": [
+         "bestanden hatte"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "bestanden hatte"
+      },
+      {
+       "type": "gap_fill",
+       "question": "13. Setzen Sie „einschlafen“ ins Plusquamperfekt.",
+       "text": "Als ich ihn anrief, [[1]] er bereits [[2]].",
        "gaps": {
         "1": [
          "war"
+        ],
+        "2": [
+         "eingeschlafen"
         ]
        },
        "points": 1,
        "passage": 1,
        "case_sensitive": false,
-       "explanation": "war"
+       "explanation": "war … eingeschlafen"
       },
       {
        "type": "gap_fill",
-       "question": "8. Setzen Sie die richtige Form von „haben“ oder „sein“ ein.",
-       "text": "Ihr [[1]] den Raum bereits verlassen (haben).",
+       "question": "14. Setzen Sie „essen“ ins Plusquamperfekt.",
+       "text": "Wir hatten Hunger, weil wir den ganzen Tag nichts [[1]].",
        "gaps": {
         "1": [
-         "hattet"
+         "gegessen hatten"
         ]
        },
        "points": 1,
        "passage": 1,
        "case_sensitive": false,
-       "explanation": "hattet"
+       "explanation": "gegessen hatten"
+      },
+      {
+       "type": "gap_fill",
+       "question": "15. Setzen Sie „enden“ ins Plusquamperfekt.",
+       "text": "Nachdem der Film [[1]], gingen wir nach Hause.",
+       "gaps": {
+        "1": [
+         "geendet hatte"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "geendet hatte"
+      },
+      {
+       "type": "gap_fill",
+       "question": "16. Setzen Sie „fliehen“ ins Plusquamperfekt.",
+       "text": "Als die Polizei eintraf, [[1]] der Dieb bereits [[2]].",
+       "gaps": {
+        "1": [
+         "war"
+        ],
+        "2": [
+         "geflohen"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "war … geflohen"
       }
      ],
-     "instruction": "Plusquamperfekt: hatte / war + Partizip II."
+     "instruction": "Setzen Sie das Verb ins Plusquamperfekt: hatte / war + Partizip II (Buch S. 318)."
     },
     {
-     "title": "Das Partizip II",
-     "source": "vizu",
+     "title": "Aufgabe 2: Sätze mit „nachdem“",
+     "source": "book",
      "questions": [
       {
        "type": "gap_fill",
-       "question": "1. Schreiben Sie das Partizip II von „machen“.",
-       "text": "Nachdem ich das Abitur [[1]] hatte, suchte ich einen Studienplatz.",
+       "question": "1. Anna frühstückte. Danach fuhr sie zur Universität.",
+       "text": "Nachdem Anna [[1]], fuhr sie zur Universität.",
        "gaps": {
         "1": [
-         "gemacht"
+         "gefrühstückt hatte"
         ]
        },
        "points": 1,
        "passage": 1,
        "case_sensitive": false,
-       "explanation": "gemacht"
+       "explanation": "Nachdem Anna gefrühstückt hatte, fuhr sie zur Universität."
       },
       {
        "type": "gap_fill",
-       "question": "2. Schreiben Sie das Partizip II von „beginnen“.",
-       "text": "Als wir ankamen, hatte die Vorlesung schon [[1]].",
+       "question": "2. Wir kauften Fahrkarten. Danach stiegen wir in den Zug.",
+       "text": "Nachdem wir Fahrkarten [[1]], stiegen wir in den Zug.",
        "gaps": {
         "1": [
-         "begonnen"
+         "gekauft hatten"
         ]
        },
        "points": 1,
        "passage": 1,
        "case_sensitive": false,
-       "explanation": "begonnen"
+       "explanation": "Nachdem wir Fahrkarten gekauft hatten, stiegen wir in den Zug."
       },
       {
        "type": "gap_fill",
-       "question": "3. Schreiben Sie das Partizip II von „vergessen“.",
-       "text": "Er hatte seinen Ausweis zu Hause [[1]].",
+       "question": "3. Er beendete seine Arbeit. Danach ging er nach Hause.",
+       "text": "Nachdem er seine Arbeit [[1]], ging er nach Hause.",
        "gaps": {
         "1": [
-         "vergessen"
+         "beendet hatte"
         ]
        },
        "points": 1,
        "passage": 1,
        "case_sensitive": false,
-       "explanation": "vergessen"
+       "explanation": "Nachdem er seine Arbeit beendet hatte, ging er nach Hause."
       },
       {
        "type": "gap_fill",
-       "question": "4. Schreiben Sie das Partizip II von „ziehen“.",
-       "text": "Nachdem sie nach München [[1]] war, fand sie schnell Freunde.",
+       "question": "4. Die Schüler wiederholten die Grammatik. Danach schrieben sie den Test.",
+       "text": "Nachdem die Schüler die Grammatik [[1]], schrieben sie den Test.",
        "gaps": {
         "1": [
-         "gezogen"
+         "wiederholt hatten"
         ]
        },
        "points": 1,
        "passage": 1,
        "case_sensitive": false,
-       "explanation": "gezogen"
+       "explanation": "Nachdem die Schüler die Grammatik wiederholt hatten, schrieben sie den Test."
       },
       {
        "type": "gap_fill",
-       "question": "5. Schreiben Sie das Partizip II von „verstehen“.",
-       "text": "Ich hatte die Aufgabe nicht [[1]].",
+       "question": "5. Ich reservierte einen Tisch. Danach rief ich meine Freunde an.",
+       "text": "Nachdem ich einen Tisch [[1]], rief ich meine Freunde an.",
        "gaps": {
         "1": [
-         "verstanden"
+         "reserviert hatte"
         ]
        },
        "points": 1,
        "passage": 1,
        "case_sensitive": false,
-       "explanation": "verstanden"
+       "explanation": "Nachdem ich einen Tisch reserviert hatte, rief ich meine Freunde an."
       },
       {
        "type": "gap_fill",
-       "question": "6. Schreiben Sie das Partizip II von „bestehen“.",
-       "text": "Nachdem er die Prüfung [[1]] hatte, war er sehr glücklich.",
+       "question": "6. Sie packte ihren Koffer. Danach fuhr sie zum Flughafen.",
+       "text": "Nachdem sie ihren Koffer [[1]], fuhr sie zum Flughafen.",
        "gaps": {
         "1": [
-         "bestanden"
+         "gepackt hatte"
         ]
        },
        "points": 1,
        "passage": 1,
        "case_sensitive": false,
-       "explanation": "bestanden"
+       "explanation": "Nachdem sie ihren Koffer gepackt hatte, fuhr sie zum Flughafen."
+      },
+      {
+       "type": "gap_fill",
+       "question": "7. Der Arzt untersuchte den Patienten. Danach verschrieb er Medikamente.",
+       "text": "Nachdem der Arzt den Patienten [[1]], verschrieb er Medikamente.",
+       "gaps": {
+        "1": [
+         "untersucht hatte"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "Nachdem der Arzt den Patienten untersucht hatte, verschrieb er Medikamente."
+      },
+      {
+       "type": "gap_fill",
+       "question": "8. Wir besichtigten das Museum. Danach gingen wir ins Café.",
+       "text": "Nachdem wir das Museum [[1]], gingen wir ins Café.",
+       "gaps": {
+        "1": [
+         "besichtigt hatten"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "Nachdem wir das Museum besichtigt hatten, gingen wir ins Café."
+      },
+      {
+       "type": "gap_fill",
+       "question": "9. Peter las den Brief. Danach beantwortete er ihn.",
+       "text": "Nachdem Peter den Brief [[1]], beantwortete er ihn.",
+       "gaps": {
+        "1": [
+         "gelesen hatte"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "Nachdem Peter den Brief gelesen hatte, beantwortete er ihn."
+      },
+      {
+       "type": "gap_fill",
+       "question": "10. Die Gäste kamen an. Danach begann die Feier.",
+       "text": "Nachdem die Gäste [[1]], begann die Feier.",
+       "gaps": {
+        "1": [
+         "angekommen waren"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "Nachdem die Gäste angekommen waren, begann die Feier."
+      },
+      {
+       "type": "gap_fill",
+       "question": "11. Sie sparte genug Geld. Danach kaufte sie einen Laptop.",
+       "text": "Nachdem sie genug Geld [[1]], kaufte sie einen Laptop.",
+       "gaps": {
+        "1": [
+         "gespart hatte"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "Nachdem sie genug Geld gespart hatte, kaufte sie einen Laptop."
+      },
+      {
+       "type": "gap_fill",
+       "question": "12. Der Mechaniker reparierte das Auto. Danach konnten wir weiterfahren.",
+       "text": "Nachdem der Mechaniker das Auto [[1]], konnten wir weiterfahren.",
+       "gaps": {
+        "1": [
+         "repariert hatte"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "Nachdem der Mechaniker das Auto repariert hatte, konnten wir weiterfahren."
+      },
+      {
+       "type": "gap_fill",
+       "question": "13. Ich lud die Datei herunter. Danach öffnete ich sie.",
+       "text": "Nachdem ich die Datei [[1]], öffnete ich sie.",
+       "gaps": {
+        "1": [
+         "heruntergeladen hatte"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "Nachdem ich die Datei heruntergeladen hatte, öffnete ich sie."
+      },
+      {
+       "type": "gap_fill",
+       "question": "14. Die Mannschaft gewann das Spiel. Danach feierte sie den Sieg.",
+       "text": "Nachdem die Mannschaft das Spiel [[1]], feierte sie den Sieg.",
+       "gaps": {
+        "1": [
+         "gewonnen hatte"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "Nachdem die Mannschaft das Spiel gewonnen hatte, feierte sie den Sieg."
+      },
+      {
+       "type": "gap_fill",
+       "question": "15. Er lernte Deutsch. Danach bewarb er sich um einen Studienplatz.",
+       "text": "Nachdem er Deutsch [[1]], bewarb er sich um einen Studienplatz.",
+       "gaps": {
+        "1": [
+         "gelernt hatte"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "Nachdem er Deutsch gelernt hatte, bewarb er sich um einen Studienplatz."
+      },
+      {
+       "type": "gap_fill",
+       "question": "16. Wir buchten das Hotel. Danach planten wir die Reise.",
+       "text": "Nachdem wir das Hotel [[1]], planten wir die Reise.",
+       "gaps": {
+        "1": [
+         "gebucht hatten"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false,
+       "explanation": "Nachdem wir das Hotel gebucht hatten, planten wir die Reise."
       }
      ],
-     "instruction": "Ergänzen Sie das Partizip II."
-    },
-    {
-     "title": "Sätze mit nachdem",
-     "source": "vizu",
-     "questions": [
-      {
-       "type": "word_order",
-       "question": "Bilden Sie den Satz.",
-       "accepted": [
-        "Nachdem ich die Prüfung bestanden hatte, feierte ich"
-       ],
-       "points": 1
-      },
-      {
-       "type": "word_order",
-       "question": "Bilden Sie den Satz.",
-       "accepted": [
-        "Nachdem sie das Abitur gemacht hatte, begann sie zu studieren"
-       ],
-       "points": 1
-      },
-      {
-       "type": "word_order",
-       "question": "Bilden Sie den Satz.",
-       "accepted": [
-        "Als der Unterricht begann, war der Lehrer noch nicht gekommen"
-       ],
-       "points": 1,
-       "tokens": [
-        "Als",
-        "der Unterricht",
-        "begann,",
-        "war",
-        "der Lehrer",
-        "noch nicht",
-        "gekommen"
-       ]
-      }
-     ],
-     "instruction": "Bringen Sie die Wörter in die richtige Reihenfolge."
+     "instruction": "Verbinden Sie die Sätze mit „nachdem“ (Buch S. 319)."
     }
    ]
   },
@@ -308,62 +541,69 @@
    "module": 1,
    "lesson": 17,
    "skill": "lesen",
-   "title": "Lesen Teil 1: Mein Weg an die Universität",
-   "source": "vizu",
+   "title": "Lesen Teil 1: Gregors Blog",
+   "source": "book",
    "metadata": {
+    "book_page": "320-321",
     "key_source": "vizu",
     "publish_hold": "Lösung von VIZU aus dem Text abgeleitet (kein offizieller Schlüssel) — in Lösung prüfen und bestätigen",
-    "note": "Von VIZU nach dem Inhaltsverzeichnis erstellt (keine Buchseiten) — vor dem Veröffentlichen prüfen."
+    "note": "Lösung von VIZU aus dem Text abgeleitet (Zitat in der Erklärung) — bitte prüfen."
    },
-   "instruction": "Lesen Sie den Text. Richtig oder falsch?",
+   "instruction": "Lesen Sie den Text. Richtig oder Falsch?",
    "passages": [
     {
-     "title": "Mein Weg an die Universität",
-     "text": "Mein Weg an die Universität\nIch heiße Dilnoza und studiere im zweiten Semester Informatik in Leipzig. Bevor ich nach Deutschland kam, hatte ich in Samarkand die Schule abgeschlossen und ein Jahr lang Deutsch gelernt. Meine Eltern waren am Anfang skeptisch, weil noch niemand aus unserer Familie im Ausland studiert hatte.\nNachdem ich die B2-Prüfung bestanden hatte, bewarb ich mich an drei Universitäten. Zwei haben mir abgesagt, die dritte hat mich angenommen. Das Visum bekam ich erst kurz vor Semesterbeginn.\nDie ersten Wochen waren schwer. In der Schule hatte ich immer viele Hausaufgaben gehabt, an der Universität musste ich nun selbst planen, was ich lerne. Geholfen hat mir eine Lerngruppe: Wir treffen uns jeden Dienstag in der Bibliothek. Nebenbei arbeite ich zehn Stunden pro Woche in einem Café."
+     "title": "Gregors Blog",
+     "text": "Gregors Blog — Montag, den 4. Dezember\nLetzte Woche Donnerstag bekam ich abends einen Anruf von der Sekretärin meiner alten Firma. Es gäbe dort eine interessante Aufgabe für mich und ob ich nicht Lust hätte, mich beim neuen Chef vorzustellen. Der frühere Chef, mit dem ich immer Ärger gehabt hatte, sei voriges Jahr gegangen, der neue sei ganz nett.\nDas hat mich natürlich neugierig gemacht. Bin nun schon fast sechs Jahre bei „Linguarama“ und mit der Zeit wird auch die interessanteste Aufgabe zur Routine. Ein Wechsel könnte mir gut tun, vielleicht war das die Chance dazu.\nFreitag nach der Arbeit saß ich dem neuen Chef vom „Sprach-Studio“ gegenüber. Er erklärte mir genau, was meine neue Arbeit wäre: Gruppen von jungen Leuten auf das Studium an der Uni vorzubereiten, und zwar nicht nur sprachlich, sondern auch kulturell. Ein Angebot, wo man nicht „nein“ sagen kann. Die Bezahlung wäre auch nicht schlecht, etwas mehr, als ich jetzt verdiene, und ich hätte das Wochenende frei.\nHeute dann das Gespräch mit meinem jetzigen Arbeitgeber. Wir mögen einander sehr, so hat er mir freundlich zugehört und mir keine Steine in den Weg gelegt. Sobald meine Sommerkurse zu Ende sind, darf ich gehen. Leicht wird es für mich nicht sein, „Linguarama“ zu verlassen, ich habe dort als Deutschlehrer viel gelernt und meine Kolleg(inn)en waren teilweise sehr traurig. Das habe ich natürlich als ein ganz liebes Kompliment an mich empfunden.\nDas einzige Problem bei diesem Wechsel wird die Entfernung sein. Das „Sprach-Studio“ ist in Erlangen, wenn ich also meine Wohnung im Stadtzentrum von Nürnberg behalten will, muss ich jeden Tag eine Stunde U-Bahn fahren. Naja, meine jetzige Wohnung ist günstig für die Freizeit und teuer ist sie auch nicht, da werde ich wohl bis Ende des Jahres in Nürnberg bleiben.\nIch verlasse meine Arbeit in Nürnberg mit einem weinenden und einem lachenden Auge, kann nur hoffen, dass ich es nicht bereuen werde. Aber einem Lehrer bieten sich solche Chancen, nämlich eine Tätigkeit, die das Gewohnte übersteigt, nicht oft. Dieser Wechsel wird meiner Karriere gut tun!\nGregor"
     }
    ],
    "questions": [
     {
      "type": "true_false",
-     "question": "1. Dilnoza studiert Informatik.",
+     "question": "1. Gregor findet seine jetzige Arbeit nicht mehr so interessant.",
      "points": 1,
      "passage": 1,
-     "correct_answer": "richtig"
+     "correct_answer": "richtig",
+     "explanation": "„… mit der Zeit wird auch die interessanteste Aufgabe zur Routine.“"
     },
     {
      "type": "true_false",
-     "question": "2. Vor ihrer Reise hatte sie noch kein Deutsch gelernt.",
+     "question": "2. Im „Sprach-Studio“ wird Gregor Leute unterrichten, die dabei sind, ein Universitätsstudium zu beginnen.",
      "points": 1,
      "passage": 1,
-     "correct_answer": "falsch"
+     "correct_answer": "richtig",
+     "explanation": "„Gruppen von jungen Leuten auf das Studium an der Uni vorzubereiten“"
     },
     {
      "type": "true_false",
-     "question": "3. Vor ihr hatte niemand aus der Familie im Ausland studiert.",
+     "question": "3. Gregor wird mehr verdienen, wenn er auch Samstag und Sonntag arbeitet.",
      "points": 1,
      "passage": 1,
-     "correct_answer": "richtig"
+     "correct_answer": "falsch",
+     "explanation": "„… und ich hätte das Wochenende frei.“"
     },
     {
      "type": "true_false",
-     "question": "4. Alle drei Universitäten haben sie angenommen.",
+     "question": "4. Sein jetziger Chef ist über Gregors Weggang nicht traurig.",
      "points": 1,
      "passage": 1,
-     "correct_answer": "falsch"
+     "correct_answer": "falsch",
+     "explanation": "„Wir mögen einander sehr …“"
     },
     {
      "type": "true_false",
-     "question": "5. Das Visum bekam sie lange vor Semesterbeginn.",
+     "question": "5. Gregors neuer Arbeitsort ist von seinem Wohnort relativ weit entfernt.",
      "points": 1,
      "passage": 1,
-     "correct_answer": "falsch"
+     "correct_answer": "richtig",
+     "explanation": "„… jeden Tag eine Stunde U-Bahn fahren.“"
     },
     {
      "type": "true_false",
-     "question": "6. Ihre Lerngruppe trifft sich dienstags in der Bibliothek.",
+     "question": "6. Gregor hat starke Zweifel, ob dieser Schritt der richtige ist.",
      "points": 1,
      "passage": 1,
-     "correct_answer": "richtig"
+     "correct_answer": "falsch",
+     "explanation": "„Dieser Wechsel wird meiner Karriere gut tun!“"
     }
    ],
    "max_score": 6
@@ -374,60 +614,270 @@
    "module": 1,
    "lesson": 17,
    "skill": "lesen",
-   "title": "Lesen Teil 2: Angebote an der Universität",
-   "source": "vizu",
+   "title": "Lesen Teil 2: Die Erfolgsgeschichte des Handys",
+   "source": "book",
    "metadata": {
+    "book_page": 322,
     "key_source": "vizu",
     "publish_hold": "Lösung von VIZU aus dem Text abgeleitet (kein offizieller Schlüssel) — in Lösung prüfen und bestätigen",
-    "note": "Von VIZU nach dem Inhaltsverzeichnis erstellt (keine Buchseiten) — vor dem Veröffentlichen prüfen."
+    "note": "Lösung von VIZU aus dem Text abgeleitet (Zitat in der Erklärung) — bitte prüfen."
    },
-   "instruction": "Welche Anzeige passt zu welcher Person?",
+   "instruction": "Wählen Sie bei jeder Aufgabe die richtige Lösung a, b oder c.",
    "passages": [
     {
-     "title": "Anzeigen A–E",
-     "text": "A — Studienberatung: Sie wissen noch nicht, welches Fach zu Ihnen passt? Gespräche ohne Anmeldung, montags 10–12 Uhr, Raum 105.\nB — Universitätsbibliothek: Lernplätze rund um die Uhr während der Prüfungszeit. Gruppenräume bitte online reservieren.\nC — Sprachenzentrum: Kostenlose Deutschkurse B2 und C1 für internationale Studierende, Beginn im Oktober.\nD — Studentenwerk: Zimmer im Wohnheim ab 250 Euro. Bewerben Sie sich mindestens drei Monate vor Semesterbeginn.\nE — Jobbörse: Studentische Hilfskräfte am Institut für Informatik gesucht, 8 Stunden pro Woche."
+     "title": "Die Erfolgsgeschichte des Handys",
+     "text": "Die Erfolgsgeschichte des Handys\nAuf der Erde könnte es schon im kommenden Jahr so viele Mobiltelefone wie Menschen geben. Die Zahl der Handys wird dann voraussichtlich die Marke von sieben Milliarden erreichen, die Weltbevölkerung umfasst nach Schätzungen der UNO zurzeit 7,1 Milliarden Menschen.\nDas größte Wachstum bei der mobilen Kommunikation vollzieht sich in Asien, bereits jetzt entfällt mehr als die Hälfte der weltweiten Mobilfunkverträge auf diesen Erdteil. Allerdings zeichnet sich insgesamt eine Verlangsamung des Wachstums als Folge der zunehmenden Sättigung der Märkte ab: Bis Ende des Jahres wird die Marktabdeckung mit Mobiltelefonen global 96 Prozent ausmachen, in den Industrieländern bereits 128 Prozent und in den Entwicklungsländern 89 Prozent.\nDeutlich langsamer als erhofft wächst inzwischen der Zugang zum Internet. Bis Ende des Jahres werden voraussichtlich 39 Prozent der Weltbevölkerung – 2,7 Milliarden Menschen – im Netz sein. Dabei wird es große Unterschiede geben: In Europa wird mit einer Internetabdeckung von 75 Prozent gerechnet, in Afrika hingegen mit nur 16 Prozent. Im ersten Abschnitt des neuen Millenniums wurden zwar große Fortschritte gemacht, aber noch haben wir einen langen Weg vor uns. Denn zwei Drittel der Weltbevölkerung – rund 4,5 Milliarden Menschen – sind immer noch nicht online … und damit ausgeschlossen von der größten und wertvollsten Bibliothek der Welt.\n(aus dem Internet)"
+    }
+   ],
+   "questions": [
+    {
+     "type": "multiple_choice",
+     "question": "7. In diesem Text geht es um …",
+     "options": [
+      "die Möglichkeiten der neuen Handy-Generation.",
+      "die Verbreitung von Mobilfunk und Internet.",
+      "Mobiltelefone ohne Internetzugang."
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "8. Anschluss ans Internet …",
+     "options": [
+      "hat nur 16% der Menschheit.",
+      "werden bald alle Menschen haben.",
+      "hat drei Viertel der Bevölkerung Europas."
+     ],
+     "correct_answer": "C",
+     "points": 1,
+     "passage": 1,
+     "explanation": "„In Europa … von 75 Prozent“"
+    },
+    {
+     "type": "multiple_choice",
+     "question": "9. Die meisten Handys …",
+     "options": [
+      "gibt es in den asiatischen Ländern.",
+      "besitzen die Einwohner der Industrieländer.",
+      "wird es in Zukunft in den Entwicklungsländern geben."
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 1,
+     "explanation": "„mehr als die Hälfte … auf diesen Erdteil“"
+    }
+   ],
+   "max_score": 3
+  },
+  {
+   "content_id": "vizu-b1-l17-lesen-03",
+   "level": "B1",
+   "module": 1,
+   "lesson": 17,
+   "skill": "lesen",
+   "title": "Lesen Teil 3: Bücher",
+   "source": "book",
+   "metadata": {
+    "book_page": "323-324",
+    "key_source": "vizu",
+    "publish_hold": "Lösung von VIZU aus dem Text abgeleitet (kein offizieller Schlüssel) — in Lösung prüfen und bestätigen",
+    "note": "Lösung von VIZU aus dem Text abgeleitet (Zitat in der Erklärung) — bitte prüfen."
+   },
+   "instruction": "Welche Anzeige passt? Für eine Situation gibt es keine passende Anzeige (0).",
+   "passages": [
+    {
+     "title": "Anzeigen A–J",
+     "text": "A — Mein Leben, die Liebe und der ganze Rest: Conni ist endlich fünfzehn geworden, aber sie fühlt sich kein bisschen anders. Das kann nicht sein! Ab heute hat sie genau ein Jahr Zeit, um den Unterschied herauszufinden – falls es einen gibt.\nB — Viel Energie mit wenig Kalorien: Kann ich wirklich schlemmen und dabei schlank werden? Wie das geht, zeigt Starkoch Alfons Schuhbeck in seinem neuen Buch. Beste, kalorienarme Lebensmittel, leichte, köstliche Rezepte, höchster Geschmack – ein neuer Weg zum Wohlfühlen.\nC — Ich geh Schulhof: Aushilfslehrer? Leichter Job, denkt Philipp Möller – bis zur ersten Stunde. Möllers Geschichten aus dem deutschen Bildungschaos sind brisant, berührend und urkomisch.\nD — Mein Lern-Spiel-Abenteuer: Erste Zahlen. Zusammen mit Freunden, Eltern und Großeltern erleben Emma und Leo die Welt der Zahlen in ihrem Alltag und lernen den spielerischen Umgang damit.\nE — Wie viel ist genug? Wachstum ist kein Selbstzweck, und die Wirtschaft soll den Menschen dienen. Wir sind viermal reicher als vor 100 Jahren und doch abhängig von einem System, in dem manche zu viel und viele nicht genug haben.\nF — (Beispiel) Das Dorf der Mörder: Ein grausamer Mord ereignet sich im Berliner Tierpark. Kommissar Karl Rubin vermutet, dass der Mord mit der Kindheit des Opfers in einem kleinen Dorf in Brandenburg zusammenhängt.\nG — Heiraten und entspannt bleiben: Wie lädt man ein und vor allem wen? Wer sitzt wo, wie sieht die Dekoration aus? Humorvoller Ratgeber mit vielen Tipps und Tricks.\nH — Er ist wieder da! Sommer 2011: Adolf Hitler erwacht auf einem leeren Grundstück in Berlin-Mitte – 66 Jahre nach seinem vermeintlichen Ende – und startet eine neue Karriere.\nI — Was wir sind und was wir sein könnten: Das Burnout-Syndrom ist die Krankheit unserer Zeit. Man wandert von Krise zu Krise, man funktioniert, aber man lebt nicht mehr. Schluss damit!\nJ — Die verlorenen Spuren: England, 1941: Während einer Familienfeier am Flussufer beobachtet der junge Laurel, wie ein Fremder das Grundstück betritt und seine Mutter aufsucht."
     }
    ],
    "questions": [
     {
      "type": "matching",
-     "question": "Ordnen Sie jeder Person die passende Anzeige zu.",
+     "question": "Welche Anzeige passt zu welcher Situation? (Jede Anzeige nur einmal; F ist das Beispiel; „0“ = keine passt.)",
      "items": [
-      "Amir sucht ein günstiges Zimmer.",
-      "Sofia kann sich nicht zwischen zwei Studienfächern entscheiden.",
-      "Ben möchte neben dem Studium Geld verdienen.",
-      "Lina will vor der Prüfung nachts in Ruhe lernen."
+      "13. Andreas mag witzige Bücher, wo Unerwartetes passiert.",
+      "14. Christiane S. möchte ihrer Nichte zu ihrem 15. Geburtstag etwas Passendes schenken.",
+      "15. Nathan fühlt sich lustlos und kraftlos, ist mit seinem Leben unzufrieden.",
+      "16. Gertrud liest gern Biographien bekannter Persönlichkeiten.",
+      "17. Jörg möchte abnehmen ohne auf Sachen zu verzichten, die gut schmecken.",
+      "18. Daphne M. möchte die Hochzeit ihrer Tochter perfekt planen.",
+      "19. Gerd sucht ein schönes Buchgeschenk für seinen Vater, der pensionierter Grundschullehrer ist."
      ],
      "targets": [
       "Anzeige A",
       "Anzeige B",
       "Anzeige C",
       "Anzeige D",
-      "Anzeige E"
+      "Anzeige E",
+      "Anzeige F",
+      "Anzeige G",
+      "Anzeige H",
+      "Anzeige I",
+      "Anzeige J",
+      "0 — keine passende Anzeige"
      ],
      "pairs": {
-      "1": "D",
+      "1": "H",
       "2": "A",
-      "3": "E",
-      "4": "B"
+      "3": "I",
+      "4": "K",
+      "5": "B",
+      "6": "G",
+      "7": "C"
      },
-     "points": 4,
+     "points": 7,
+     "passage": 1,
+     "explanation": "13 H · 14 A · 15 I · 16 0 · 17 B · 18 G · 19 C"
+    }
+   ],
+   "max_score": 7
+  },
+  {
+   "content_id": "vizu-b1-l17-lesen-04",
+   "level": "B1",
+   "module": 1,
+   "lesson": 17,
+   "skill": "lesen",
+   "title": "Lesen Teil 4: Frauen und Familie",
+   "source": "book",
+   "metadata": {
+    "book_page": 325,
+    "key_source": "vizu",
+    "publish_hold": "Lösung von VIZU aus dem Text abgeleitet (kein offizieller Schlüssel) — in Lösung prüfen und bestätigen",
+    "note": "Buch S. 325: Leserbriefe nur gekürzt gedruckt („…“); Mayra ohne Text, Tim und Samuel nicht eindeutig lösbar (weggelassen)."
+   },
+   "instruction": "Ist die Person dafür, dass sich Frauen wieder mehr um die Familie kümmern sollten?",
+   "passages": [
+    {
+     "title": "Leserbriefe",
+     "text": "In einer deutschen Zeitung: Sollten sich Frauen – bei entsprechender finanzieller Unterstützung durch den Staat – wieder mehr um die Familie und die Kindererziehung kümmern?\nBeispiel — Rebekka, 35, Nürnberg: Da machen es sich Männer mit solchen Vorschlägen zu bequem. … dass die damalige Gesellschaftsstruktur effizienter war.\n22 — Ingo, 58, Halle: Die Arbeit zu Hause ist für die Gesellschaft die wichtigste Arbeit überhaupt … mal zur Rente führen.\n23 — Cora, 42, Dresden: Es ist nicht Aufgabe des Staates zu bestimmen … führt zu keinem befriedigenden Ergebnis.\n24 — Fiona, 36, Leipzig: Diese Position ist absurd … und mehr Verantwortung auf Seiten der Väter.\n25 — Hennes, 50, Magdeburg: Frauen sind von Natur aus dafür geschaffen … zu Hause und bei den Kindern zu bleiben."
+    }
+   ],
+   "questions": [
+    {
+     "type": "multiple_choice",
+     "question": "22. Ingo: Ist die Person dafür, dass sich Frauen wieder mehr um die Familie kümmern sollten?",
+     "options": [
+      "Ja",
+      "Nein"
+     ],
+     "correct_answer": "A",
+     "points": 1,
      "passage": 1
     },
     {
      "type": "multiple_choice",
-     "question": "Für wen sind die Deutschkurse kostenlos?",
+     "question": "23. Cora: Ist die Person dafür, dass sich Frauen wieder mehr um die Familie kümmern sollten?",
      "options": [
-      "für alle Einwohner",
-      "für Lehrkräfte",
-      "für internationale Studierende"
+      "Ja",
+      "Nein"
      ],
-     "correct_answer": "C",
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "24. Fiona: Ist die Person dafür, dass sich Frauen wieder mehr um die Familie kümmern sollten?",
+     "options": [
+      "Ja",
+      "Nein"
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "25. Hennes: Ist die Person dafür, dass sich Frauen wieder mehr um die Familie kümmern sollten?",
+     "options": [
+      "Ja",
+      "Nein"
+     ],
+     "correct_answer": "A",
      "points": 1,
      "passage": 1
     }
    ],
-   "max_score": 5
+   "max_score": 4
+  },
+  {
+   "content_id": "vizu-b1-l17-lesen-05",
+   "level": "B1",
+   "module": 1,
+   "lesson": 17,
+   "skill": "lesen",
+   "title": "Lesen Teil 5: Schwimmbad-Ordnung",
+   "source": "book",
+   "metadata": {
+    "book_page": 326,
+    "key_source": "vizu",
+    "publish_hold": "Lösung von VIZU aus dem Text abgeleitet (kein offizieller Schlüssel) — in Lösung prüfen und bestätigen",
+    "note": "Lösung von VIZU aus dem Text abgeleitet (Zitat in der Erklärung) — bitte prüfen."
+   },
+   "instruction": "Lesen Sie die Besucherordnung und wählen Sie die richtige Lösung.",
+   "passages": [
+    {
+     "title": "Schwimmbad-Ordnung",
+     "text": "Schwimmbad-Ordnung\n• Das Schwimmbad ist werktags von 09:00 bis 20:00 Uhr und an Wochenenden von 10:00 bis 20:30 Uhr geöffnet. Bei Schlechtwetter sowie bei Reinigungsarbeiten kann der Betrieb eingeschränkt oder ganz eingestellt werden.\n• Es gibt Eintritt mit Dauerkarte (gültig für ein Halbjahr) bzw. Einzelkarte (für einen Besuch). Für den Erwerb einer Dauerkarte sind Personalausweis und zwei Passbilder vorzulegen. Es gibt drei Preiskategorien: Schüler, Erwachsene und Familien.\n• Kinder unter 10 Jahren müssen in Begleitung einer Person – Mindestalter 14 Jahre – in Badebekleidung sein. Kinder unter 6 Jahren dürfen nur in Begleitung schwimmen.\n• Schwimmen ist nur in Schwimmbekleidung erlaubt. Es ist Pflicht, vor dem Schwimmen zu duschen sowie durch die Fußwaschanlage zu laufen.\n• Das Springen ins Schwimmbecken geschieht auf eigene Verantwortung und Gefahr. Für Unfälle, die durch eigenes oder Verschulden Dritter verursacht werden, haftet das Schwimmbad nicht.\n• Das Schwimmbad trägt keine Verantwortung für gestohlene oder verlorene Gegenstände oder Kleider. Fundsachen sind an der Kasse abzugeben.\n• Es ist verboten: a) Hunde oder andere Haustiere in den Schwimmbadbereich mitzubringen, b) der Verzehr von Lebensmitteln jeglicher Art außerhalb des Kantinenbereichs, c) das Mitbringen von Gläsern und Glasflaschen, d) das Rauchen und e) der Genuss von Alkohol."
+    }
+   ],
+   "questions": [
+    {
+     "type": "multiple_choice",
+     "question": "27. Im Schwimmbad …",
+     "options": [
+      "sind außer Hunden keine Haustiere erlaubt.",
+      "darf man nur in der Kantine rauchen.",
+      "ist der Konsum alkoholischer Getränke verboten."
+     ],
+     "correct_answer": "C",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "28. Kinder unter 6 …",
+     "options": [
+      "dürfen nicht allein ins Wasser.",
+      "müssen vor dem Schwimmen die Hände waschen.",
+      "dürfen auch ohne Badeanzug schwimmen."
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 1,
+     "explanation": "„… dürfen nur in Begleitung schwimmen.“"
+    },
+    {
+     "type": "multiple_choice",
+     "question": "29. Die Schwimmbadbenutzer …",
+     "options": [
+      "müssen ihre Sachen an der Kasse abgeben.",
+      "sind gegen Verletzungen versichert.",
+      "tragen beim Springen das volle Risiko."
+     ],
+     "correct_answer": "C",
+     "points": 1,
+     "passage": 1,
+     "explanation": "„auf eigene Verantwortung und Gefahr“"
+    },
+    {
+     "type": "multiple_choice",
+     "question": "30. Eine Dauerkarte …",
+     "options": [
+      "erhalten nur Familien.",
+      "hat eine Gültigkeit von sechs Monaten.",
+      "ist erforderlich, wenn man keinen Ausweis hat."
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1,
+     "explanation": "„gültig für ein Halbjahr“"
+    }
+   ],
+   "max_score": 4
   },
   {
    "content_id": "vizu-b1-l17-hoeren-01",
@@ -435,65 +885,327 @@
    "module": 1,
    "lesson": 17,
    "skill": "hoeren",
-   "title": "Hören: Nach der Klausur",
-   "source": "vizu",
+   "title": "Hören Teil 1: Fünf kurze Texte",
+   "source": "book",
    "metadata": {
-    "key_source": "vizu",
-    "publish_hold": "Lösung von VIZU aus dem Text abgeleitet (kein offizieller Schlüssel) — in Lösung prüfen und bestätigen",
-    "note": "Audio nach dem Skript (Transkript) aufnehmen, im Admin-Bereich hochladen und Lösung prüfen."
+    "book_page": 327,
+    "key_source": "pending",
+    "note": "Audio und Lösung fehlen im Quellmaterial — Audio hochladen und Lösung festlegen."
    },
-   "instruction": "Sie hören ein Gespräch zwischen Lena und Jonas. Richtig oder falsch?",
-   "transcript": "Lena: Hallo Jonas! Du siehst müde aus. Was ist passiert?\nJonas: Ich habe heute meine erste Klausur geschrieben.\nLena: Und? Wie war es?\nJonas: Besser als erwartet. Ich hatte die ganze Woche gelernt, aber gestern Abend hatte ich trotzdem Angst.\nLena: Hast du allein gelernt?\nJonas: Nein, mit zwei Kommilitonen. Nachdem wir alle alten Aufgaben gelöst hatten, fühlte ich mich sicherer.\nLena: Wann bekommst du das Ergebnis?\nJonas: In drei Wochen. Heute Abend gehe ich aber erst einmal früh ins Bett.\nLena: Schade, ich wollte dich ins Kino einladen.\nJonas: Vielleicht am Samstag? Da habe ich Zeit.",
+   "key_pending": true,
+   "instruction": "Sie hören fünf kurze Texte zweimal. Zu jedem Text lösen Sie zwei Aufgaben.",
    "questions": [
     {
      "type": "true_false",
-     "question": "1. Jonas hat heute seine erste Klausur geschrieben.",
+     "question": "Text 1 — 1. Im Herbst sind die Voraussetzungen zum Fotografieren ideal.",
      "points": 1,
-     "passage": 1,
-     "correct_answer": "richtig"
-    },
-    {
-     "type": "true_false",
-     "question": "2. Die Klausur war schlechter als erwartet.",
-     "points": 1,
-     "passage": 1,
-     "correct_answer": "falsch"
-    },
-    {
-     "type": "true_false",
-     "question": "3. Jonas hat allein gelernt.",
-     "points": 1,
-     "passage": 1,
-     "correct_answer": "falsch"
-    },
-    {
-     "type": "true_false",
-     "question": "4. Das Ergebnis kommt in drei Wochen.",
-     "points": 1,
-     "passage": 1,
-     "correct_answer": "richtig"
-    },
-    {
-     "type": "true_false",
-     "question": "5. Jonas geht heute Abend ins Kino.",
-     "points": 1,
-     "passage": 1,
-     "correct_answer": "falsch"
+     "passage": 1
     },
     {
      "type": "multiple_choice",
-     "question": "Wann hat Jonas Zeit?",
+     "question": "Text 1 — 2. Am schönsten ist Wandern …",
      "options": [
-      "in drei Wochen",
-      "heute Abend",
-      "am Samstag"
+      "wenn man Gesellschaft hat.",
+      "in der Stadtmitte.",
+      "auf leerem Magen."
      ],
-     "correct_answer": "C",
+     "points": 1
+    },
+    {
+     "type": "true_false",
+     "question": "Text 2 — 3. Frau Schurkel sucht ihren Koffer.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Text 2 — 4. Der Koffer …",
+     "options": [
+      "ist dunkelblau.",
+      "wurde im Zug vergessen.",
+      "bleibt nur zwei Wochen im Fundbüro."
+     ],
+     "points": 1
+    },
+    {
+     "type": "true_false",
+     "question": "Text 3 — 5. Die Produktion von Gemüse geht in der Schweiz zurück.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Text 3 — 6. Am meisten gekauft wurden letztes Jahr …",
+     "options": [
+      "Karotten.",
+      "Tomaten.",
+      "Zwiebeln."
+     ],
+     "points": 1
+    },
+    {
+     "type": "true_false",
+     "question": "Text 4 — 7. Nach Viola ist nun auch Marco arbeitslos geworden.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Text 4 — 8. Marco muss nun …",
+     "options": [
+      "mit seinem Chef sprechen.",
+      "einen Kredit aufnehmen.",
+      "möglichst bald was finden."
+     ],
+     "points": 1
+    },
+    {
+     "type": "true_false",
+     "question": "Text 5 — 9. Man hört Verhaltensregeln für die Konzertbesucher.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Text 5 — 10. Die Konzertbesucher …",
+     "options": [
+      "dürfen nicht rauchen.",
+      "dürfen das Sicherheitspersonal nicht stören.",
+      "müssen einen Abstand zur Bühne halten."
+     ],
+     "points": 1
+    }
+   ],
+   "max_score": 10
+  },
+  {
+   "content_id": "vizu-b1-l17-hoeren-02",
+   "level": "B1",
+   "module": 1,
+   "lesson": 17,
+   "skill": "hoeren",
+   "title": "Hören Teil 2: Alternative Energieformen",
+   "source": "book",
+   "metadata": {
+    "book_page": 328,
+    "key_source": "pending",
+    "note": "Audio und Lösung fehlen im Quellmaterial — Audio hochladen und Lösung festlegen."
+   },
+   "key_pending": true,
+   "instruction": "Auf einer Ausstellung über alternative Energieformen hören Sie eine Präsentation (einmal).",
+   "questions": [
+    {
+     "type": "multiple_choice",
+     "question": "11. Viele Deutsche schaffen sich noch kein Erdgasauto an, …",
+     "options": [
+      "weil Erdgasautos nicht so sicher wie Benzinautos sind.",
+      "weil Erdgasautos noch relativ teuer sind.",
+      "weil in Deutschland keine Erdgasautos produziert werden."
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "12. Wer heute ein Erdgasauto kauft, …",
+     "options": [
+      "steigt später auf ein Diesel-Auto um.",
+      "spart viel beim Tanken.",
+      "zahlt deutlich höhere Steuern."
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "13. Zurzeit …",
+     "options": [
+      "sind Erdgasautos ebenso umweltfreundlich wie Benzinautos.",
+      "werden monatlich über 3000 Erdgasautos verkauft.",
+      "gibt es nur wenige Modelle mit Erdgasmotor."
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "14. Das Positive an Elektroautos ist, …",
+     "options": [
+      "dass sie lautlos fahren.",
+      "dass sie nicht mehr Abgase als Benzinautos produzieren.",
+      "dass sie auch sehr lange Strecken fahren können."
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "15. Hybridautos …",
+     "options": [
+      "brauchen keine Batterie für den Elektromotor.",
+      "können auch mit Erdgas fahren.",
+      "nutzen die Vorteile des Benzin- und des Elektromotors."
+     ],
+     "points": 1
+    }
+   ],
+   "max_score": 5
+  },
+  {
+   "content_id": "vizu-b1-l17-hoeren-03",
+   "level": "B1",
+   "module": 1,
+   "lesson": 17,
+   "skill": "hoeren",
+   "title": "Hören Teil 3: Gespräch über Ikebana",
+   "source": "book",
+   "metadata": {
+    "book_page": 329,
+    "key_source": "pending",
+    "note": "Audio und Lösung fehlen im Quellmaterial — Audio hochladen und Lösung festlegen."
+   },
+   "key_pending": true,
+   "instruction": "Eine junge Frau spricht mit einem Freund über die japanische Blumenkunst Ikebana. Richtig oder falsch?",
+   "questions": [
+    {
+     "type": "true_false",
+     "question": "16. Michaela besucht das Ikebana-Seminar im Rahmen ihres Studiums.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "true_false",
+     "question": "17. Allein frische Blumen reichen für die Arbeit beim Ikebana nicht aus.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "true_false",
+     "question": "18. Beim Ikebana gelten die gleichen Regeln wie beim Dekorieren mit Blumen.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "true_false",
+     "question": "19. Am Ende des Seminars nimmt man seine Blumen-Figur mit nach Hause.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "true_false",
+     "question": "20. Frische Blumen und andere Materialien zahlt man extra.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "true_false",
+     "question": "21. Mit Ikebana kann man sich nur in bestimmten Jahreszeiten beschäftigen.",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "true_false",
+     "question": "22. Für den Probe-Unterricht muss Paul zehn Euro zahlen.",
      "points": 1,
      "passage": 1
     }
    ],
-   "max_score": 6
+   "max_score": 7
+  },
+  {
+   "content_id": "vizu-b1-l17-hoeren-04",
+   "level": "B1",
+   "module": 1,
+   "lesson": 17,
+   "skill": "hoeren",
+   "title": "Hören Teil 4: Diskussion — Angst vorm Fliegen",
+   "source": "book",
+   "metadata": {
+    "book_page": 330,
+    "key_source": "pending",
+    "note": "Audio und Lösung fehlen im Quellmaterial — Audio hochladen und Lösung festlegen."
+   },
+   "key_pending": true,
+   "instruction": "Sie hören die Diskussion zweimal. Wer sagt was?",
+   "questions": [
+    {
+     "type": "multiple_choice",
+     "question": "23. Wer sagt das? „Was Flugangst genau ist, lässt sich nur schwer sagen.“",
+     "options": [
+      "Moderatorin",
+      "Sascha Rentsch",
+      "Sonja Sturm"
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "24. Wer sagt das? „Mit keinem anderen Verkehrsmittel fährt man sicherer als mit dem Flugzeug.“",
+     "options": [
+      "Moderatorin",
+      "Sascha Rentsch",
+      "Sonja Sturm"
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "25. Wer sagt das? „Wer unter Flugangst leidet, soll es schon vor dem Start dem Flugpersonal mitteilen.“",
+     "options": [
+      "Moderatorin",
+      "Sascha Rentsch",
+      "Sonja Sturm"
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "26. Wer sagt das? „Solange der Flug dauert, sollte man versuchen, auf andere Gedanken zu kommen.“",
+     "options": [
+      "Moderatorin",
+      "Sascha Rentsch",
+      "Sonja Sturm"
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "27. Wer sagt das? „Starke Medikamente gegen Flugangst sollte man nicht nehmen.“",
+     "options": [
+      "Moderatorin",
+      "Sascha Rentsch",
+      "Sonja Sturm"
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "28. Wer sagt das? „Beim Fliegen sollte man am liebsten keinen Alkohol trinken.“",
+     "options": [
+      "Moderatorin",
+      "Sascha Rentsch",
+      "Sonja Sturm"
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "29. Wer sagt das? „Das Training gegen Flugangst muss nicht in der Luft stattfinden.“",
+     "options": [
+      "Moderatorin",
+      "Sascha Rentsch",
+      "Sonja Sturm"
+     ],
+     "points": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "30. Wer sagt das? „Am Ende einer Flugreise fühlt man sich nicht müde.“",
+     "options": [
+      "Moderatorin",
+      "Sascha Rentsch",
+      "Sonja Sturm"
+     ],
+     "points": 1
+    }
+   ],
+   "max_score": 8
   },
   {
    "content_id": "vizu-b1-l17-schreiben-01",
@@ -501,11 +1213,14 @@
    "module": 1,
    "lesson": 17,
    "skill": "schreiben",
-   "title": "Schreiben Teil 1: E-Mail — Die erste Woche an der Uni",
-   "source": "vizu",
+   "title": "Schreiben Teil 1: E-Mail — Der gemeinsame Kinobesuch",
+   "source": "book",
+   "metadata": {
+    "book_page": 331
+   },
    "task_type": "email",
-   "prompt": "Sie haben gerade mit dem Studium angefangen. Schreiben Sie einem Freund / einer Freundin eine E-Mail (circa 80 Wörter):\n- Beschreiben Sie: Wie war die erste Woche?\n- Begründen Sie: Was war anders als in der Schule?\n- Schlagen Sie ein Treffen vor.",
-   "audience": "Freund / Freundin (informell)",
+   "prompt": "Zusammen mit Bekannten aus Ihrem Deutschkurs wollen Sie am kommenden Samstag in einer Sondervorstellung den Film „Das Leben der Anderen“ sehen. Ein Kursteilnehmer / Eine Kursteilnehmerin hat jedoch nicht viel Lust zu kommen. Schreiben Sie eine E-Mail (circa 80 Wörter):\n- Beschreiben Sie: Wie stellen Sie sich den gemeinsamen Kinobesuch vor?\n- Begründen Sie: Warum sollte Ihr Kurskamerad / Ihre Kurskameradin unbedingt mitkommen?\n- Machen Sie einen Vorschlag, wann und wo Sie sich treffen könnten.\nAchten Sie auf Anrede, Einleitung, Reihenfolge und Schluss.",
+   "audience": "Kursteilnehmer / Kursteilnehmerin (informell)",
    "min_words": 60,
    "max_words": 130,
    "time_limit": 20
@@ -516,11 +1231,14 @@
    "module": 1,
    "lesson": 17,
    "skill": "schreiben",
-   "title": "Schreiben Teil 2: Forum — Studium oder Ausbildung?",
-   "source": "vizu",
+   "title": "Schreiben Teil 2: Gästebuch — Freier Eintritt in Museen",
+   "source": "book",
+   "metadata": {
+    "book_page": 332
+   },
    "task_type": "opinion",
-   "prompt": "Im Forum schreibt Karim: „Ein Studium ist immer besser als eine Ausbildung.“ Schreiben Sie Ihre Meinung (circa 80 Wörter) und begründen Sie sie mit einem Beispiel.",
-   "audience": "Forum",
+   "prompt": "Melanie schrieb: „Alle sollten freien Eintritt in Museen haben – in allen Ländern auf dieser Welt. Denn wenn zum Beispiel für den Besuch einer Pinakothek zehn Euro oder mehr bezahlt werden müssen, werden es sich viele anders überlegen und nicht in den Genuss von Kunst kommen.“\n\nSchreiben Sie nun Ihre Meinung (circa 80 Wörter).",
+   "audience": "Online-Gästebuch",
    "min_words": 60,
    "max_words": 150,
    "time_limit": 25
@@ -531,11 +1249,14 @@
    "module": 1,
    "lesson": 17,
    "skill": "schreiben",
-   "title": "Schreiben Teil 3: Formelle E-Mail — Prüfungstermin verpasst",
-   "source": "vizu",
+   "title": "Schreiben Teil 3: Formelle E-Mail — Lehrerkonferenz absagen",
+   "source": "book",
+   "metadata": {
+    "book_page": 333
+   },
    "task_type": "email",
-   "prompt": "Sie konnten nicht zur Prüfung kommen. Schreiben Sie an Ihre Dozentin, Frau Weber: Entschuldigen Sie sich höflich, erklären Sie den Grund und bitten Sie um einen neuen Termin (circa 40 Wörter).",
-   "audience": "Frau Weber (formell)",
+   "prompt": "Sie sind Mathe-Lehrer und können, weil etwas Unerwartetes passiert ist, an der für übermorgen geplanten Lehrerkonferenz an Ihrer Schule nicht teilnehmen. Schreiben Sie an die Schulleiterin, Frau Franke. Entschuldigen Sie sich höflich und berichten Sie, warum (circa 40 Wörter). Vergessen Sie nicht die Anrede und die Grußformel.",
+   "audience": "Frau Franke (formell)",
    "min_words": 30,
    "max_words": 80,
    "time_limit": 15
@@ -546,15 +1267,18 @@
    "module": 1,
    "lesson": 17,
    "skill": "sprechen",
-   "title": "Sprechen Teil 1: Gemeinsam planen — Eine Lerngruppe",
-   "source": "vizu",
-   "topic": "Lerngruppe vor der Prüfung",
-   "prompt": "In zwei Wochen ist eine wichtige Prüfung. Planen Sie zu zweit eine Lerngruppe: Wann und wo? Welche Themen? Wer bereitet was vor? Wie machen Sie Pausen?",
+   "title": "Sprechen Teil 1: Gemeinsam planen — Neue Mitglieder für einen Sportverein",
+   "source": "book",
+   "metadata": {
+    "book_page": 334
+   },
+   "topic": "Neue Mitglieder für einen Sportverein",
+   "prompt": "Ihr Sportverein will eine Informationsveranstaltung organisieren, um neue Mitglieder zu gewinnen. Das Geld ist knapp: Überlegen Sie gemeinsam, wie die Veranstaltung ohne hohe Kosten mit großem Erfolg durchgeführt werden kann. Wann und wo (Vereinshaus, Jugendzentrum)? Wie darauf aufmerksam machen (Facebook, Stadtteilzeitung)? Wie die Gäste informieren? Unterhaltung (Musik, Tanz)?",
    "questions": [
     "Wann und wo?",
-    "Themen",
-    "Aufgaben",
-    "Pausen"
+    "Werbung",
+    "Information",
+    "Unterhaltung"
    ],
    "response_type": "dialog",
    "min_duration": 90,
@@ -567,10 +1291,39 @@
    "module": 1,
    "lesson": 17,
    "skill": "sprechen",
-   "title": "Sprechen Teil 2: Präsentation — Online lernen",
-   "source": "vizu",
-   "topic": "Online-Studium",
-   "prompt": "Sie sollen Ihren Zuhörern ein aktuelles Thema präsentieren: Ist Online-Unterricht so gut wie Unterricht vor Ort?\nFolie 1: Stellen Sie das Thema vor und erklären Sie Inhalt und Struktur.\nFolie 2: Berichten Sie von Ihrer Situation oder einem Erlebnis.\nFolie 3: Berichten Sie von der Situation in Ihrem Heimatland (Online-Lernen) und geben Sie Beispiele.\nFolie 4: Nennen Sie Vor- und Nachteile und Ihre Meinung, mit Beispielen.\nFolie 5: Beenden Sie die Präsentation und bedanken Sie sich bei den Zuhörern.",
+   "title": "Sprechen Teil 2: Präsentation — Lieber keinen Alkohol trinken?",
+   "source": "book",
+   "metadata": {
+    "book_page": 335
+   },
+   "topic": "„Noch ein Bierchen?“",
+   "prompt": "Sie sollen Ihren Zuhörern ein aktuelles Thema präsentieren: Lieber keinen Alkohol trinken?\nFolie 1: Stellen Sie das Thema vor („Noch ein Bierchen?“) und erklären Sie Inhalt und Struktur.\nFolie 2: Berichten Sie von Ihrer Situation oder einem Erlebnis (Meine persönlichen Erfahrungen).\nFolie 3: Berichten Sie von der Situation in Ihrem Heimatland (das Alkohol-Problem) und geben Sie Beispiele.\nFolie 4: Nennen Sie Vor- und Nachteile und Ihre Meinung, mit Beispielen.\nFolie 5: Beenden Sie die Präsentation und bedanken Sie sich bei den Zuhörern.",
+   "questions": [
+    "Thema",
+    "Erfahrungen",
+    "Heimatland",
+    "Vor- und Nachteile",
+    "Abschluss"
+   ],
+   "response_type": "monolog",
+   "preparation_time": 300,
+   "min_duration": 120,
+   "max_duration": 180,
+   "speech_goal": "Präsentation mit fünf Folien."
+  },
+  {
+   "content_id": "vizu-b1-l17-sprechen-03",
+   "level": "B1",
+   "module": 1,
+   "lesson": 17,
+   "skill": "sprechen",
+   "title": "Sprechen Teil 2: Präsentation — Gemüse und Obst",
+   "source": "book",
+   "metadata": {
+    "book_page": 336
+   },
+   "topic": "„Obst ist gesund!“",
+   "prompt": "Sie sollen Ihren Zuhörern ein aktuelles Thema präsentieren: Gemüse und Obst: nicht bloß gesund\nFolie 1: Stellen Sie das Thema vor („Obst ist gesund!“) und erklären Sie Inhalt und Struktur.\nFolie 2: Berichten Sie von Ihrer Situation oder einem Erlebnis (Meine persönlichen Erfahrungen).\nFolie 3: Berichten Sie von der Situation in Ihrem Heimatland (die Beliebtheit von Gemüse und Obst) und geben Sie Beispiele.\nFolie 4: Nennen Sie Vor- und Nachteile und Ihre Meinung, mit Beispielen.\nFolie 5: Beenden Sie die Präsentation und bedanken Sie sich bei den Zuhörern.",
    "questions": [
     "Thema",
     "Erfahrungen",
@@ -590,112 +1343,123 @@
    "module": 1,
    "lesson": 17,
    "skill": "wortschatz",
-   "title": "Wortschatz: Schule und Studium",
-   "source": "vizu",
+   "title": "Wortschatz: Schule und Studium — 16 Wörter",
+   "source": "book",
    "metadata": {
-    "note": "Von VIZU nach dem Inhaltsverzeichnis erstellt (keine Buchseiten) — vor dem Veröffentlichen prüfen."
+    "book_page": 337,
+    "note": "Usbekische Übersetzungen von VIZU."
    },
    "words": [
     {
      "word": "Schule",
      "article": "die",
      "translation": "maktab",
-     "example": "Die Schule beginnt um acht Uhr.",
+     "example": "Ich gehe jeden Tag in die Schule.",
      "group": "Schule und Studium"
     },
     {
-     "word": "Universität",
+     "word": "Klasse",
      "article": "die",
-     "translation": "universitet",
-     "example": "Sie studiert an der Universität.",
+     "translation": "sinf",
+     "example": "Ich bin in der 10. Klasse.",
      "group": "Schule und Studium"
     },
     {
-     "word": "Studium",
-     "article": "das",
-     "translation": "oliy ta'lim, o'qish",
-     "example": "Das Studium dauert drei Jahre.",
-     "group": "Schule und Studium"
-    },
-    {
-     "word": "Prüfung",
-     "article": "die",
-     "translation": "imtihon",
-     "example": "Morgen habe ich eine Prüfung.",
-     "group": "Schule und Studium"
-    },
-    {
-     "word": "Vorlesung",
-     "article": "die",
-     "translation": "ma'ruza",
-     "example": "Die Vorlesung ist sehr interessant.",
-     "group": "Schule und Studium"
-    },
-    {
-     "word": "Seminar",
-     "article": "das",
-     "translation": "seminar",
-     "example": "Im Seminar diskutieren wir viel.",
-     "group": "Schule und Studium"
-    },
-    {
-     "word": "Semester",
-     "article": "das",
-     "translation": "semestr",
-     "example": "Das neue Semester beginnt im Oktober.",
-     "group": "Schule und Studium"
-    },
-    {
-     "word": "Stipendium",
-     "article": "das",
-     "translation": "stipendiya",
-     "example": "Er bekommt ein Stipendium.",
-     "group": "Schule und Studium"
-    },
-    {
-     "word": "Abschluss",
+     "word": "Lehrer",
      "article": "der",
-     "translation": "diplom, tugatish",
-     "example": "Nach dem Abschluss suche ich Arbeit.",
-     "group": "Schule und Studium"
-    },
-    {
-     "word": "Note",
-     "article": "die",
-     "translation": "baho",
-     "example": "Ich habe eine gute Note.",
+     "translation": "o'qituvchi (ayol: die Lehrerin)",
+     "example": "Unsere Lehrerin ist sehr freundlich.",
      "group": "Schule und Studium"
     },
     {
      "word": "Fach",
      "article": "das",
      "translation": "fan",
-     "example": "Mathe ist mein Lieblingsfach.",
+     "example": "Mein Lieblingsfach ist Deutsch.",
+     "group": "Schule und Studium"
+    },
+    {
+     "word": "Stundenplan",
+     "article": "der",
+     "translation": "dars jadvali",
+     "example": "Wir haben heute einen vollen Stundenplan.",
+     "group": "Schule und Studium"
+    },
+    {
+     "word": "Hausaufgabe",
+     "article": "die",
+     "translation": "uy vazifasi",
+     "example": "Ich muss noch meine Hausaufgaben machen.",
+     "group": "Schule und Studium"
+    },
+    {
+     "word": "Prüfung",
+     "article": "die",
+     "translation": "imtihon",
+     "example": "Nächste Woche habe ich eine wichtige Prüfung.",
+     "group": "Schule und Studium"
+    },
+    {
+     "word": "Zeugnis",
+     "article": "das",
+     "translation": "shahodatnoma, tabel",
+     "example": "Ich habe ein gutes Zeugnis bekommen.",
+     "group": "Schule und Studium"
+    },
+    {
+     "word": "Universität",
+     "article": "die",
+     "translation": "universitet (qisqa: die Uni)",
+     "example": "Ich studiere an der Universität in Berlin.",
+     "group": "Schule und Studium"
+    },
+    {
+     "word": "Studium",
+     "article": "das",
+     "translation": "oliy ta'lim, o'qish",
+     "example": "Mein Studium dauert vier Jahre.",
+     "group": "Schule und Studium"
+    },
+    {
+     "word": "Student",
+     "article": "der",
+     "translation": "talaba (ayol: die Studentin)",
+     "example": "Ich bin Student und studiere Informatik.",
+     "group": "Schule und Studium"
+    },
+    {
+     "word": "Vorlesung",
+     "article": "die",
+     "translation": "ma'ruza",
+     "example": "Die Vorlesung beginnt um 10 Uhr.",
+     "group": "Schule und Studium"
+    },
+    {
+     "word": "Seminar",
+     "article": "das",
+     "translation": "seminar",
+     "example": "Im Seminar diskutieren wir über aktuelle Themen.",
      "group": "Schule und Studium"
     },
     {
      "word": "Bibliothek",
      "article": "die",
      "translation": "kutubxona",
-     "example": "Wir lernen in der Bibliothek.",
+     "example": "Ich lerne oft in der Bibliothek.",
      "group": "Schule und Studium"
     },
     {
-     "word": "eine Prüfung bestehen",
-     "translation": "imtihondan o'tmoq",
-     "example": "Ich habe die Prüfung bestanden.",
+     "word": "Bewerbung",
+     "article": "die",
+     "translation": "ariza (hujjat topshirish)",
+     "example": "Ich schreibe eine Bewerbung für ein Stipendium.",
      "group": "Schule und Studium"
     },
     {
-     "word": "durchfallen",
-     "translation": "imtihondan yiqilmoq",
-     "example": "Niemand möchte durchfallen.",
-     "group": "Schule und Studium"
-    },
-    {
-     "word": "sich bewerben um",
-     "translation": "...ga ariza topshirmoq",
-     "example": "Ich bewerbe mich um einen Studienplatz.",
+     "word": "Stipendium",
+     "article": "das",
+     "translation": "stipendiya",
+     "example": "Ich möchte ein Stipendium bekommen.",
      "group": "Schule und Studium"
     }
    ],
@@ -709,20 +1473,20 @@
        "question": "Was passt zusammen? (Schule und Studium 1)",
        "items": [
         "die Schule",
-        "die Universität",
-        "das Studium",
-        "die Prüfung",
-        "die Vorlesung",
-        "das Seminar"
+        "die Klasse",
+        "der Lehrer",
+        "das Fach",
+        "der Stundenplan",
+        "die Hausaufgabe"
        ],
        "targets": [
         "maktab",
-        "universitet",
-        "oliy ta'lim, o'qish",
-        "imtihon",
-        "ma'ruza",
-        "seminar",
-        "semestr"
+        "sinf",
+        "o'qituvchi (ayol: die Lehrerin)",
+        "fan",
+        "dars jadvali",
+        "uy vazifasi",
+        "imtihon"
        ],
        "pairs": {
         "1": "A",
@@ -739,20 +1503,20 @@
        "type": "matching",
        "question": "Was passt zusammen? (Schule und Studium 2)",
        "items": [
-        "das Semester",
-        "das Stipendium",
-        "der Abschluss",
-        "die Note",
-        "das Fach",
-        "die Bibliothek"
+        "die Prüfung",
+        "das Zeugnis",
+        "die Universität",
+        "das Studium",
+        "der Student",
+        "die Vorlesung"
        ],
        "targets": [
-        "semestr",
-        "stipendiya",
-        "diplom, tugatish",
-        "baho",
-        "fan",
-        "kutubxona",
+        "imtihon",
+        "shahodatnoma, tabel",
+        "universitet (qisqa: die Uni)",
+        "oliy ta'lim, o'qish",
+        "talaba (ayol: die Studentin)",
+        "ma'ruza",
         "maktab"
        ],
        "pairs": {
@@ -770,22 +1534,25 @@
        "type": "matching",
        "question": "Was passt zusammen? (Schule und Studium 3)",
        "items": [
-        "eine Prüfung bestehen",
-        "durchfallen",
-        "sich bewerben um"
+        "das Seminar",
+        "die Bibliothek",
+        "die Bewerbung",
+        "das Stipendium"
        ],
        "targets": [
-        "imtihondan o'tmoq",
-        "imtihondan yiqilmoq",
-        "...ga ariza topshirmoq",
+        "seminar",
+        "kutubxona",
+        "ariza (hujjat topshirish)",
+        "stipendiya",
         "maktab"
        ],
        "pairs": {
         "1": "A",
         "2": "B",
-        "3": "C"
+        "3": "C",
+        "4": "D"
        },
-       "points": 3,
+       "points": 4,
        "passage": 1
       }
      ],
@@ -797,11 +1564,23 @@
      "questions": [
       {
        "type": "multiple_choice",
-       "question": "„maktab“ — nemischa qanday?",
+       "question": "„sinf“ — nemischa qanday?",
        "options": [
-        "das Studium",
-        "die Schule",
-        "die Prüfung"
+        "die Klasse",
+        "die Vorlesung",
+        "der Lehrer"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„o'qituvchi (ayol: die Lehrerin)“ — nemischa qanday?",
+       "options": [
+        "das Zeugnis",
+        "der Lehrer",
+        "das Stipendium"
        ],
        "correct_answer": "B",
        "points": 1,
@@ -809,10 +1588,70 @@
       },
       {
        "type": "multiple_choice",
-       "question": "„universitet“ — nemischa qanday?",
+       "question": "„fan“ — nemischa qanday?",
+       "options": [
+        "das Fach",
+        "die Bibliothek",
+        "die Klasse"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„dars jadvali“ — nemischa qanday?",
+       "options": [
+        "der Stundenplan",
+        "das Zeugnis",
+        "die Bibliothek"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„uy vazifasi“ — nemischa qanday?",
+       "options": [
+        "die Prüfung",
+        "die Schule",
+        "die Hausaufgabe"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„imtihon“ — nemischa qanday?",
+       "options": [
+        "die Bewerbung",
+        "das Stipendium",
+        "die Prüfung"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„shahodatnoma, tabel“ — nemischa qanday?",
+       "options": [
+        "die Klasse",
+        "das Zeugnis",
+        "die Vorlesung"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„universitet (qisqa: die Uni)“ — nemischa qanday?",
        "options": [
         "das Seminar",
-        "die Note",
+        "das Fach",
         "die Universität"
        ],
        "correct_answer": "C",
@@ -823,7 +1662,7 @@
        "type": "multiple_choice",
        "question": "„oliy ta'lim, o'qish“ — nemischa qanday?",
        "options": [
-        "die Note",
+        "die Bewerbung",
         "das Stipendium",
         "das Studium"
        ],
@@ -833,13 +1672,13 @@
       },
       {
        "type": "multiple_choice",
-       "question": "„imtihon“ — nemischa qanday?",
+       "question": "„talaba (ayol: die Studentin)“ — nemischa qanday?",
        "options": [
-        "das Stipendium",
-        "die Prüfung",
+        "der Student",
+        "die Schule",
         "die Vorlesung"
        ],
-       "correct_answer": "B",
+       "correct_answer": "A",
        "points": 1,
        "passage": 1
       },
@@ -847,11 +1686,11 @@
        "type": "multiple_choice",
        "question": "„ma'ruza“ — nemischa qanday?",
        "options": [
-        "das Studium",
-        "die Universität",
-        "die Vorlesung"
+        "das Zeugnis",
+        "die Vorlesung",
+        "die Bewerbung"
        ],
-       "correct_answer": "C",
+       "correct_answer": "B",
        "points": 1,
        "passage": 1
       },
@@ -869,11 +1708,23 @@
       },
       {
        "type": "multiple_choice",
-       "question": "„semestr“ — nemischa qanday?",
+       "question": "„kutubxona“ — nemischa qanday?",
        "options": [
-        "das Semester",
-        "die Universität",
-        "das Fach"
+        "das Seminar",
+        "die Bibliothek",
+        "der Student"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "„ariza (hujjat topshirish)“ — nemischa qanday?",
+       "options": [
+        "die Bewerbung",
+        "das Fach",
+        "die Prüfung"
        ],
        "correct_answer": "A",
        "points": 1,
@@ -883,95 +1734,11 @@
        "type": "multiple_choice",
        "question": "„stipendiya“ — nemischa qanday?",
        "options": [
-        "die Note",
         "das Stipendium",
-        "die Prüfung"
-       ],
-       "correct_answer": "B",
-       "points": 1,
-       "passage": 1
-      },
-      {
-       "type": "multiple_choice",
-       "question": "„diplom, tugatish“ — nemischa qanday?",
-       "options": [
-        "das Semester",
-        "das Studium",
-        "der Abschluss"
-       ],
-       "correct_answer": "C",
-       "points": 1,
-       "passage": 1
-      },
-      {
-       "type": "multiple_choice",
-       "question": "„baho“ — nemischa qanday?",
-       "options": [
-        "die Note",
-        "die Vorlesung",
+        "der Lehrer",
         "die Prüfung"
        ],
        "correct_answer": "A",
-       "points": 1,
-       "passage": 1
-      },
-      {
-       "type": "multiple_choice",
-       "question": "„fan“ — nemischa qanday?",
-       "options": [
-        "das Fach",
-        "das Semester",
-        "die Bibliothek"
-       ],
-       "correct_answer": "A",
-       "points": 1,
-       "passage": 1
-      },
-      {
-       "type": "multiple_choice",
-       "question": "„kutubxona“ — nemischa qanday?",
-       "options": [
-        "die Note",
-        "das Seminar",
-        "die Bibliothek"
-       ],
-       "correct_answer": "C",
-       "points": 1,
-       "passage": 1
-      },
-      {
-       "type": "multiple_choice",
-       "question": "„imtihondan o'tmoq“ — nemischa qanday?",
-       "options": [
-        "eine Prüfung bestehen",
-        "sich bewerben um",
-        "durchfallen"
-       ],
-       "correct_answer": "A",
-       "points": 1,
-       "passage": 1
-      },
-      {
-       "type": "multiple_choice",
-       "question": "„imtihondan yiqilmoq“ — nemischa qanday?",
-       "options": [
-        "eine Prüfung bestehen",
-        "sich bewerben um",
-        "durchfallen"
-       ],
-       "correct_answer": "C",
-       "points": 1,
-       "passage": 1
-      },
-      {
-       "type": "multiple_choice",
-       "question": "„...ga ariza topshirmoq“ — nemischa qanday?",
-       "options": [
-        "durchfallen",
-        "eine Prüfung bestehen",
-        "sich bewerben um"
-       ],
-       "correct_answer": "C",
        "points": 1,
        "passage": 1
       }
@@ -1005,7 +1772,147 @@
       {
        "type": "gap_fill",
        "question": "Wählen Sie das richtige Wort.",
-       "text": "[[1]] Universität (universitet)",
+       "text": "[[1]] Klasse (sinf)",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "die"
+         ],
+         "options": [
+          "der",
+          "die",
+          "das"
+         ]
+        }
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Wählen Sie das richtige Wort.",
+       "text": "[[1]] Lehrer (o'qituvchi (ayol: die Lehrerin))",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "der"
+         ],
+         "options": [
+          "der",
+          "die",
+          "das"
+         ]
+        }
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Wählen Sie das richtige Wort.",
+       "text": "[[1]] Fach (fan)",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "das"
+         ],
+         "options": [
+          "der",
+          "die",
+          "das"
+         ]
+        }
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Wählen Sie das richtige Wort.",
+       "text": "[[1]] Stundenplan (dars jadvali)",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "der"
+         ],
+         "options": [
+          "der",
+          "die",
+          "das"
+         ]
+        }
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Wählen Sie das richtige Wort.",
+       "text": "[[1]] Hausaufgabe (uy vazifasi)",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "die"
+         ],
+         "options": [
+          "der",
+          "die",
+          "das"
+         ]
+        }
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Wählen Sie das richtige Wort.",
+       "text": "[[1]] Prüfung (imtihon)",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "die"
+         ],
+         "options": [
+          "der",
+          "die",
+          "das"
+         ]
+        }
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Wählen Sie das richtige Wort.",
+       "text": "[[1]] Zeugnis (shahodatnoma, tabel)",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "das"
+         ],
+         "options": [
+          "der",
+          "die",
+          "das"
+         ]
+        }
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Wählen Sie das richtige Wort.",
+       "text": "[[1]] Universität (universitet (qisqa: die Uni))",
        "gaps": {
         "1": {
          "accepted": [
@@ -1045,11 +1952,11 @@
       {
        "type": "gap_fill",
        "question": "Wählen Sie das richtige Wort.",
-       "text": "[[1]] Prüfung (imtihon)",
+       "text": "[[1]] Student (talaba (ayol: die Studentin))",
        "gaps": {
         "1": {
          "accepted": [
-          "die"
+          "der"
          ],
          "options": [
           "der",
@@ -1105,67 +2012,7 @@
       {
        "type": "gap_fill",
        "question": "Wählen Sie das richtige Wort.",
-       "text": "[[1]] Semester (semestr)",
-       "gaps": {
-        "1": {
-         "accepted": [
-          "das"
-         ],
-         "options": [
-          "der",
-          "die",
-          "das"
-         ]
-        }
-       },
-       "points": 1,
-       "passage": 1,
-       "case_sensitive": false
-      },
-      {
-       "type": "gap_fill",
-       "question": "Wählen Sie das richtige Wort.",
-       "text": "[[1]] Stipendium (stipendiya)",
-       "gaps": {
-        "1": {
-         "accepted": [
-          "das"
-         ],
-         "options": [
-          "der",
-          "die",
-          "das"
-         ]
-        }
-       },
-       "points": 1,
-       "passage": 1,
-       "case_sensitive": false
-      },
-      {
-       "type": "gap_fill",
-       "question": "Wählen Sie das richtige Wort.",
-       "text": "[[1]] Abschluss (diplom, tugatish)",
-       "gaps": {
-        "1": {
-         "accepted": [
-          "der"
-         ],
-         "options": [
-          "der",
-          "die",
-          "das"
-         ]
-        }
-       },
-       "points": 1,
-       "passage": 1,
-       "case_sensitive": false
-      },
-      {
-       "type": "gap_fill",
-       "question": "Wählen Sie das richtige Wort.",
-       "text": "[[1]] Note (baho)",
+       "text": "[[1]] Bibliothek (kutubxona)",
        "gaps": {
         "1": {
          "accepted": [
@@ -1185,27 +2032,7 @@
       {
        "type": "gap_fill",
        "question": "Wählen Sie das richtige Wort.",
-       "text": "[[1]] Fach (fan)",
-       "gaps": {
-        "1": {
-         "accepted": [
-          "das"
-         ],
-         "options": [
-          "der",
-          "die",
-          "das"
-         ]
-        }
-       },
-       "points": 1,
-       "passage": 1,
-       "case_sensitive": false
-      },
-      {
-       "type": "gap_fill",
-       "question": "Wählen Sie das richtige Wort.",
-       "text": "[[1]] Bibliothek (kutubxona)",
+       "text": "[[1]] Bewerbung (ariza (hujjat topshirish))",
        "gaps": {
         "1": {
          "accepted": [
@@ -1235,9 +2062,12 @@
    "lesson": 17,
    "skill": "schreiben",
    "title": "Wortschatz-Aufgabe: 5 Wörter — eigene Sätze",
-   "source": "vizu",
+   "source": "book",
+   "metadata": {
+    "book_page": 337
+   },
    "task_type": "other",
-   "prompt": "Wählen Sie 5 Wörter oder Ausdrücke aus der Liste und schreiben Sie je einen eigenen Satz zum Thema „Schule und Studium“.\n\n1. die Schule\n2. die Universität\n3. das Studium\n4. die Prüfung\n5. die Vorlesung\n6. das Seminar\n7. das Semester\n8. das Stipendium\n9. der Abschluss\n10. die Note\n11. das Fach\n12. die Bibliothek\n13. eine Prüfung bestehen\n14. durchfallen\n15. sich bewerben um",
+   "prompt": "Wählen Sie 5 Wörter aus der Liste und schreiben Sie je einen eigenen Satz zum Thema „Schule und Studium“.\n\n1. die Schule\n2. die Klasse\n3. der Lehrer\n4. das Fach\n5. der Stundenplan\n6. die Hausaufgabe\n7. die Prüfung\n8. das Zeugnis\n9. die Universität\n10. das Studium\n11. der Student\n12. die Vorlesung\n13. das Seminar\n14. die Bibliothek\n15. die Bewerbung\n16. das Stipendium",
    "min_words": 30,
    "max_words": 200,
    "time_limit": 15,
@@ -1253,57 +2083,78 @@
    "source": "vizu",
    "exercises": [
     {
-     "title": "Schule und Studium im Zusammenhang",
+     "title": "Sätze im Plusquamperfekt bauen",
      "source": "vizu",
      "questions": [
       {
-       "type": "multiple_choice",
-       "question": "Wer an der Universität lernt, …",
-       "options": [
-        "studiert",
-        "prüft",
-        "unterrichtet"
-       ],
-       "correct_answer": "A",
-       "points": 1,
-       "passage": 1
-      },
-      {
-       "type": "multiple_choice",
-       "question": "Geld, das gute Studierende bekommen, heißt …",
-       "options": [
-        "die Note",
-        "das Semester",
-        "das Stipendium"
-       ],
-       "correct_answer": "C",
-       "points": 1,
-       "passage": 1
-      },
-      {
-       "type": "multiple_select",
-       "question": "Was passt zum Verb „bestehen“? (Mehrere Antworten.)",
-       "options": [
-        "einen Test",
-        "eine Bibliothek",
-        "eine Prüfung"
-       ],
-       "correct_answers": [
-        "A",
-        "C"
+       "type": "word_order",
+       "question": "Bilden Sie den Satz.",
+       "accepted": [
+        "Sie hatte das Geschenk vorher gekauft",
+        "Das Geschenk hatte sie vorher gekauft"
        ],
        "points": 1,
-       "passage": 1
+       "tokens": [
+        "Sie",
+        "hatte",
+        "das Geschenk",
+        "vorher",
+        "gekauft"
+       ]
       },
       {
        "type": "word_order",
        "question": "Bilden Sie den Satz.",
        "accepted": [
-        "Ich hatte lange für die Prüfung gelernt"
+        "Er hatte die Hausaufgaben nicht gemacht"
        ],
-       "points": 1
+       "points": 1,
+       "tokens": [
+        "Er",
+        "hatte",
+        "die Hausaufgaben",
+        "nicht",
+        "gemacht"
+       ]
+      },
+      {
+       "type": "word_order",
+       "question": "Bilden Sie den Satz.",
+       "accepted": [
+        "Sie war nach Hause gegangen, als es zu regnen begann"
+       ],
+       "points": 1,
+       "tokens": [
+        "Sie",
+        "war",
+        "nach Hause",
+        "gegangen,",
+        "als",
+        "es",
+        "zu regnen",
+        "begann"
+       ]
+      },
+      {
+       "type": "word_order",
+       "question": "Bilden Sie den Satz.",
+       "accepted": [
+        "Wir waren schon dort gewesen, als sie kamen"
+       ],
+       "points": 1,
+       "tokens": [
+        "Wir",
+        "waren",
+        "schon",
+        "dort",
+        "gewesen,",
+        "als",
+        "sie",
+        "kamen"
+       ]
       }
-     ]
+     ],
+     "instruction": "Bringen Sie die Satzteile in die richtige Reihenfolge (Beispiele aus dem Buch, S. 317)."
     }
    ]
   },
@@ -1315,27 +2166,15 @@
    "skill": "yakuniy",
    "title": "Abschlusstest: B1 17. Unterricht",
    "source": "vizu",
-   "instruction": "Abschlusstest: Plusquamperfekt, Lesen und Wortschatz.",
+   "instruction": "Abschlusstest zu Plusquamperfekt, Lesen und Wortschatz.",
    "questions": [
     {
      "type": "multiple_choice",
-     "question": "Womit bildet man das Plusquamperfekt?",
+     "question": "Wie bildet man das Plusquamperfekt?",
      "options": [
-      "hatte / war + Partizip II",
       "werde + Infinitiv",
-      "habe / bin + Partizip II"
-     ],
-     "correct_answer": "A",
-     "points": 1,
-     "passage": 1
-    },
-    {
-     "type": "multiple_choice",
-     "question": "Er ___ schon gegangen, als ich kam.",
-     "options": [
-      "hatte",
-      "ist",
-      "war"
+      "habe / bin + Partizip II",
+      "hatte / war + Partizip II"
      ],
      "correct_answer": "C",
      "points": 1,
@@ -1343,11 +2182,23 @@
     },
     {
      "type": "multiple_choice",
-     "question": "Nachdem ich gefrühstückt ___, ging ich zur Uni.",
+     "question": "Welche Verben bilden das Plusquamperfekt mit „sein“?",
      "options": [
-      "war",
+      "alle Verben",
+      "nur Modalverben",
+      "Verben der Bewegung und Zustandsänderung"
+     ],
+     "correct_answer": "C",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Als ich ankam, ___ der Zug schon abgefahren.",
+     "options": [
       "hatte",
-      "habe"
+      "war",
+      "ist"
      ],
      "correct_answer": "B",
      "points": 1,
@@ -1355,13 +2206,25 @@
     },
     {
      "type": "multiple_choice",
-     "question": "Welche Zeitform steht nach „nachdem“, wenn der Hauptsatz im Präteritum steht?",
+     "question": "Nachdem er die Prüfung bestanden ___, feierte er.",
      "options": [
-      "Präsens",
-      "Plusquamperfekt",
-      "Futur"
+      "hatte",
+      "hat",
+      "war"
      ],
-     "correct_answer": "B",
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Nachdem die Gäste angekommen ___, begann die Feier.",
+     "options": [
+      "waren",
+      "hatten",
+      "sind"
+     ],
+     "correct_answer": "A",
      "points": 1,
      "passage": 1
     },
@@ -1369,57 +2232,54 @@
      "type": "word_order",
      "question": "Bilden Sie den Satz.",
      "accepted": [
-      "Nachdem er die Schule beendet hatte, reiste er nach Deutschland"
+      "Ich hatte bereits gegessen, als er kam"
      ],
-     "points": 1
+     "points": 1,
+     "tokens": [
+      "Ich",
+      "hatte",
+      "bereits",
+      "gegessen,",
+      "als",
+      "er",
+      "kam"
+     ]
     },
     {
      "type": "multiple_choice",
-     "question": "Wo trifft sich Dilnozas Lerngruppe?",
+     "question": "Wie heißt Gregors neuer Arbeitgeber?",
      "options": [
-      "in der Bibliothek",
-      "im Wohnheim",
-      "im Café"
+      "Werkstatt Deutsch",
+      "Sprach-Studio",
+      "Linguarama"
      ],
-     "correct_answer": "A",
+     "correct_answer": "B",
      "points": 1,
      "passage": 1,
      "explanation": "Lesen Teil 1."
     },
     {
      "type": "multiple_choice",
-     "question": "Welche Anzeige hilft bei der Wahl des Studienfachs?",
+     "question": "Wie lange gilt eine Dauerkarte im Schwimmbad?",
      "options": [
-      "die Studienberatung",
-      "die Jobbörse",
-      "das Studentenwerk"
+      "ein halbes Jahr",
+      "ein Jahr",
+      "einen Monat"
      ],
      "correct_answer": "A",
      "points": 1,
      "passage": 1,
-     "explanation": "Lesen Teil 2."
+     "explanation": "Lesen Teil 5."
     },
     {
      "type": "multiple_choice",
-     "question": "„das Stipendium“ bedeutet auf Usbekisch …",
+     "question": "„das Zeugnis“ bedeutet auf Usbekisch …",
      "options": [
-      "baho",
-      "ma'ruza",
-      "stipendiya"
+      "ariza",
+      "shahodatnoma, tabel",
+      "dars jadvali"
      ],
-     "correct_answer": "C",
-     "points": 1,
-     "passage": 1
-    },
-    {
-     "type": "multiple_choice",
-     "question": "„durchfallen“ bedeutet …",
-     "options": [
-      "die Prüfung nicht bestehen",
-      "die Prüfung schreiben",
-      "sich anmelden"
-     ],
-     "correct_answer": "A",
+     "correct_answer": "B",
      "points": 1,
      "passage": 1
     },
@@ -1428,10 +2288,10 @@
      "question": "„die Vorlesung“ bedeutet …",
      "options": [
       "kutubxona",
-      "fan",
-      "ma'ruza"
+      "ma'ruza",
+      "uy vazifasi"
      ],
-     "correct_answer": "C",
+     "correct_answer": "B",
      "points": 1,
      "passage": 1
     }
@@ -1446,7 +2306,7 @@
    "title": "Zusammenfassung: B1 17. Unterricht",
    "source": "vizu",
    "competency": "ZUSAMMENFASSUNG",
-   "html": "<h3>B1 17. Unterricht — qisqacha</h3><ul><li><strong>Plusquamperfekt</strong> = hatte / war + Partizip II: Vorvergangenheit.</li><li><strong>nachdem</strong> + Plusquamperfekt, Hauptsatz im Präteritum / Perfekt.</li><li><strong>Schule und Studium:</strong> die Vorlesung, das Semester, das Stipendium, eine Prüfung bestehen.</li></ul><p>Natijalaringiz pastda — tugallanmagan bo'limlarni yakunlang, so'ng keyingi darsga o'ting.</p>"
+   "html": "<h3>B1 17. Unterricht — qisqacha</h3><ul><li><strong>Plusquamperfekt</strong> = hatte / war + Partizip II: „Ich hatte bereits gegessen, als er kam.“</li><li><strong>sein</strong> bei Verben der Bewegung und Zustandsänderung: Ich war gegangen.</li><li><strong>nachdem</strong>: Nebensatz im Plusquamperfekt, Hauptsatz im Präteritum.</li><li><strong>Schule und Studium:</strong> das Fach, der Stundenplan, das Zeugnis, die Vorlesung, die Bewerbung, das Stipendium.</li></ul><p>Natijalaringiz pastda — tugallanmagan bo'limlarni yakunlang, so'ng keyingi darsga o'ting.</p>"
   }
  ]
 }

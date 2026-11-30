@@ -7,13 +7,13 @@ Updated 2026-11-30. Only what is true NOW; older overlay rows, verifications and
 
 | Where | Revision | Note |
 | --- | --- | --- |
-| `origin/main` | `b6c13aab` (owner push 2026-11-30 00:05 +05:00, deploy documentation only) | The B1 course (overlay 40) is NOT in it: the owner pushes from GitHub Desktop |
-| Server checkout | `b6c13aab` + LF overlay 40 "B1 course" (58 files in `backend/`, `frontend/`, `e2e/`; `oc40_overlay.tar` + originals in the backup dir). 2 old stray untracked root files | After the next owner push: dirty files identical to `origin/main` → `git checkout` / `rm` → `git merge --ff-only` (`server-deploy.sh --check` first) |
+| `origin/main` | `767ba46b` (owner push 2026-11-30 03:03 +05:00: overlay 40 + book lessons 17–19; lesson 20 and the new documents are local only) | The owner pushes from GitHub Desktop |
+| Server checkout | `767ba46b` + LF overlay 41 "B1 lessons 17–20 from the book" (6 files in `backend/app/{scripts,data}/vizu_deutsch_b1/`; originals in the backup dir). 2 old stray untracked root files | After the next owner push: dirty files identical to `origin/main` → `git checkout` → `git merge --ff-only` (`server-deploy.sh --check` first) |
 | DB (production + local test) | Alembic `e1a7c4b9f2d6`, one head | Migration history with SQL previews: `deploy-history.md` |
 | Frontend production slot | `.next-a`, deployment `b6c13aab-20261129222556` | `.next-b` = previous (deploy 39; rollback: `docs/deploy-frontend.md`) |
 | Auto-deploy setup 2026-11-28 | Dirty-entry audit (read-only): 525 entries, 522 byte-identical to the local tree, 2 old stray root files (empty `package-lock.json` 2026-10-02, terminal capture `hlarni xavfsiz saqlash` 2026-10-13) left untouched, `current-state.md` newer locally. Installed `/usr/local/bin/vizu-deploy-gate` (root 0755) and one restricted key line in `/root/.ssh/authorized_keys` (5 → 6 lines; copy `pre-deploy-gate-20261128-152156/authorized_keys.before`); verified: arbitrary command / no command / unknown sha / commit without the script → refused. `server-deploy.sh --check` against GitHub `main` `b079aac2`: 501 paths already equal, 50 to update (`mobile/` project etc.), **20 server files newer than GitHub → STOP (exit 3), nothing touched**. Waiting for the owner: push the current tree, add secrets `PROD_SSH_KEY` / `PROD_SSH_HOST` / `PROD_SSH_KNOWN_HOSTS` (`docs/github-auto-deploy.md`). Overlay 31b = docs + deploy scripts, no restart. 2026-11-29: the owner pushed; no gate call was logged, so deploy 38 was run by hand |
-| Last backup | `/var/backups/vizu/pre-b1-course-20261129-222052` (overlay 40: DB dump + restore check 184 tables 0 differing, SHA256SUMS, lesson-listening / mock-exam / certificate / payment-proof tars, B1 lesson + competency rows before, overlay originals, import plan + apply logs `b1-*.txt`, frontend deploy log) | Older backups: `deploy-history.md` |
-| Overlay 40 | 2026-11-30 (owner: "to`liq 20-darsgacha yukla tayyorla"): B1 course — question types Mehrfachauswahl / Satzbildung, B1 Schreiben rubric, importer `--publish-lessons` / `--skip-kompetenz`, paywall sheet above the header; no migration. Ff to `b6c13aab` (docs) first. Server unittest 41 OK, health 200. Import: lessons 1–16 published, 17–20 drafts, 17 audio files uploaded, 0 errors. Smoke: 8 pages 200, 5 B1 APIs anonymous 401, no key in any student view, nothing created / updated outside B1, 7 services active. Not checked on production: anything behind a login |
+| Last backup | `/var/backups/vizu/pre-b1-book17-20-20261130-105531` (overlay 41: DB dump + restore check 184 tables 0 differing, SHA256SUMS, storage tars, B1 lesson + competency rows, files before the sync, replaced draft content `replaced/modul_17…20/content.jsonl`, import plan + log) | Older backups: `deploy-history.md` |
+| Overlay 41 | 2026-11-30 (owner: "shu kitobda 20 gacha bor kitobdan tuz"): server fast-forwarded to `767ba46b` (55 dirty files identical, 3 = own overlay 40 versions), then 6 files. Lessons 17–20: the VIZU drafts (34 rows each, unpublished, no history, no edits) removed with `--replace` and the book content imported and published; Lesen (23) and Hören (16) held. No restart, health 200, 0 errors, no key in student views |
 
 ## Packages (production, 2026-11-14)
 
@@ -30,7 +30,7 @@ bundle strike-through prices) are no longer read. 33 orders, 2 promo codes, 0 ap
 
 - Battle (2026-11-05): 89 published A1 picture words + 89 published pictures, 6 published themes; all stages playable (A2+ use A1 words).
 - A2: lessons 1–13 published (14 "Wiederholung" draft); Hören 22/27 published (L6 + L13 open, see known-issues).
-- B1 (2026-11-30): lessons 1–16 published with the book titles; Lesen 1 of 65 and Hören 0 of 41 published (keys wait for the owner); 17–20 imported as drafts (VIZU-written). `docs/b1-course-status.md`.
+- B1 (2026-11-30): all 20 lessons published from the book; Lesen 1 of 88 and Hören 0 of 57 published (keys wait for the owner; audio for lessons 1–10 only). `docs/b1-course-status.md`.
 - A2 written tasks: Schreiben 25 · Grammatik 5 · Wortschatz 9 · Lesen 1 (`writings.competency`).
 - A2 Wortschatz: 216 words, 32 published test sets. A2 readiness `NEEDS_CONTENT`; sales enabled.
 

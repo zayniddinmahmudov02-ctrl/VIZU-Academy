@@ -4,8 +4,8 @@ Updated 2026-11-30. Overwrite at the end of each substantial task (≤ 40 lines)
 
 ## Current task
 
-None open. **B1 course is on production** (2026-11-30, overlay 40; `docs/b1-course-status.md`): lessons 1–16 published, 17–20 drafts.
-The server has uncommitted overlay files until the owner pushes: then sync before the next deploy (`current-state.md`).
+None open. **B1 course: all 20 lessons from the book are on production** (2026-11-30, overlays 40 + 41; `docs/b1-course-status.md`).
+Server = `767ba46b` + 6 uncommitted files until the owner pushes: then sync before the next deploy (`current-state.md`).
 
 **Standing authorization (owner, 2026-11-29 "deploy qil doim"):** release finished, tested changes without asking (usual backup and
 checks). Still ask for a GitHub push, destructive / data steps and anything that failed tests.
@@ -16,7 +16,7 @@ checks). Still ask for a GitHub push, destructive / data steps and anything that
 
 ## Waiting for the owner
 
-0. B1: push the code; check Lesen keys; Hören audio / keys; review lessons 17–20.
+0. B1: push the code (lesson 20 is not on GitHub); check Lesen keys; Hören audio / keys.
 1. The A1 course is open until its enrollment deadline 2026-12-05 (extend in Admin → Online Kurslar if wanted).
 2. No auto-deploy call reached the server after the pushes of 23:03 and 23:55: check
    the GitHub Actions run and the secrets `PROD_SSH_KEY`, `PROD_SSH_HOST`, `PROD_SSH_KNOWN_HOSTS` (`docs/github-auto-deploy.md`).
@@ -33,6 +33,6 @@ checks). Still ask for a GitHub push, destructive / data steps and anything that
 
 ## Last test results (2026-11-30)
 
-Backend 1404 passed / 18 skipped / 1 known failure (#33). Unit 127, tsc, eslint (changed file), build. B1: 1 703 questions graded right /
-empty / wrong without a problem (local import of all 20 lessons); E2E `b1-course` + `lesson-gating` + a temporary all-lesson page check
-10 passed, 4 skipped. `frontend/.next-e2e/` (gitignored) could not be removed by Claude (access blocked).
+Backend 1404 passed / 18 skipped / 1 known failure (#33). Unit 127, tsc, build, E2E B1 + gating + all-lesson page check 10 passed
+(before overlay 40). Overlay 41 (content only): 20 documents build, local import of 17–20, 1 834 B1 questions graded right / empty /
+wrong without a problem; no E2E rerun. `frontend/.next-e2e/` (gitignored) could not be removed by Claude (access blocked).

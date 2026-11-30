@@ -70,9 +70,9 @@ API prefixes are listed without `/api/v1` (every router is mounted bare and unde
 - **Question types** (`services/lesson_skills/question_types.py`): option-based MULTIPLE_CHOICE / TRUE_FALSE; config-based MATCHING,
   GAP_FILL, SHORT_ANSWER, MULTI_SELECT, WORD_ORDER (2026-11-30). The importer shows content only with `--publish-lessons`
   (competency rows must be published).
-- **B1 documents** (`be/scripts/vizu_deutsch_b1/`): `build.finish` adds `grammar_extra.py` sets (lessons whose book grammar is written only),
-  Uzbek practice (`uz.py`) and mixes the options of VIZU-written choice questions; 17–20 = `vizu_lesson.py` (source `vizu`, import with
-  `--skip-kompetenz` and without `--publish` until the owner has checked them: competency texts have no draft state).
+- **B1 documents** (`be/scripts/vizu_deutsch_b1/`, `unterricht_01–20.py` = the book): `build.finish` adds `grammar_extra.py` sets (lessons whose
+  book grammar is written only), vocabulary practice (`uz.py`) and mixes the options of VIZU-written choice questions. `--skip-kompetenz` =
+  draft import (competency texts have no draft state).
 
 ## 4. Grammatik
 
