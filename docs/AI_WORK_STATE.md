@@ -4,8 +4,8 @@ Updated 2026-11-30. Overwrite at the end of each substantial task (≤ 40 lines)
 
 ## Current task
 
-None open. **B1 course: all 20 lessons from the book are on production** (2026-11-30, overlays 40 + 41; `docs/b1-course-status.md`).
-Server = `767ba46b` + 6 uncommitted files until the owner pushes: then sync before the next deploy (`current-state.md`).
+None open. **B1 course on production** (2026-11-30): 20 lessons from the book, all 88 Lesen tasks verified and published; Hören waits
+(`docs/b1-course-status.md`). Server = `767ba46b` + 7 uncommitted files until the owner pushes: then sync first (`current-state.md`).
 
 **Standing authorization (owner, 2026-11-29 "deploy qil doim"):** release finished, tested changes without asking (usual backup and
 checks). Still ask for a GitHub push, destructive / data steps and anything that failed tests.
@@ -16,7 +16,7 @@ checks). Still ask for a GitHub push, destructive / data steps and anything that
 
 ## Waiting for the owner
 
-0. B1: push the code (lesson 20 is not on GitHub); check Lesen keys; Hören audio / keys.
+0. B1: push the code; Hören audio / keys (lessons 11–20 have no audio).
 1. The A1 course is open until its enrollment deadline 2026-12-05 (extend in Admin → Online Kurslar if wanted).
 2. No auto-deploy call reached the server after the pushes of 23:03 and 23:55: check
    the GitHub Actions run and the secrets `PROD_SSH_KEY`, `PROD_SSH_HOST`, `PROD_SSH_KNOWN_HOSTS` (`docs/github-auto-deploy.md`).

@@ -9,20 +9,21 @@ Task (owner): finish B1 on the same system as A2, all 20 lessons from the book; 
 - `backend/app/scripts/vizu_deutsch_b1/`: `unterricht_01–20.py`, `grammar_extra.py` + `uz.py` = VIZU practice. Build →
   `app/data/vizu_deutsch_b1/*.json`. Book defects are listed in each file's docstring.
 
-## Production (overlay 41, backup `/var/backups/vizu/pre-b1-book17-20-20261130-105531`)
+## Production (overlay 41; Lesen keys: backup `/var/backups/vizu/pre-b1-lesen-keys-20261130-110739`)
 
 | Part | State (lessons 1–20) |
 | --- | --- |
 | Wortschatz, Grammatik, Schreiben, Sprechen, Übungen, Abschlusstest, texts | published (one exercise of lesson 7 held: sentence 1 cut off) |
-| Lesen | 1 of 88 published (lesson 1); the others held: VIZU derived the key from the text |
+| Lesen | all 88 tasks published, 387 keys verified (compared with the texts, `app/scripts/b1_lesen_keys.py`) |
 | Hören | 57 drafts: 17 with book audio (lessons 1–10), keys incomplete or held; lessons 11–20 without audio |
 
 ## Waiting for the owner
 
-1. Lesen: check the keys in Admin → Lösung and publish (or order a publish of all VIZU keys as they are).
+1. Book errors found: p.13 printed answers 2 and 7 are ungrammatical (corrected to weil / da); p.325 Ingo is judged from a cut-off letter.
 2. Hören: upload audio for lessons 11–20, set / verify the keys, publish.
 
 ## Re-import
 
 `python -m app.scripts.import_vizu_deutsch_a1 --level B1 --modules … [--dry-run]` skips existing content_ids. Never `--replace` once the
 owner has uploaded audio / keys or students have attempts in that lesson.
+After a fresh import of the B1 documents run `b1_lesen_keys plan` / `apply --confirm <id>` again (the corrections live in that script).

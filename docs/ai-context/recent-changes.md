@@ -4,6 +4,7 @@ Newest first, about 10 entries (one row, ≤ 600 characters); move older ones to
 
 | Date | Change | Modules | Key files / docs |
 |---|---|---|---|
+| 2026-11-30 | **B1 Lesen keys confirmed and published** (owner): 387 keys compared with the texts and marked verified, 87 tasks published; fixed two wrong printed answers of lesson 1 (p.13), word choice for the lesson 5 crossword, readable lesson 10 gaps | LMS, Lösung | `app/scripts/b1_lesen_keys.py` |
 | 2026-11-30 | **B1 lessons 17–20 rebuilt from the book (overlay 41)**: PDF pages 315–409 (missed before: only 314 pages had been extracted); VIZU drafts replaced, all 20 lessons published, Lesen / Hören held | LMS | `docs/b1-course-status.md` |
 | 2026-11-30 | **B1 course on production (overlay 40)**: lessons 1–16 from the book published, 17–20 VIZU drafts, Mehrfachauswahl + Satzbildung, B1 Schreiben rubric, 17 Hören audio files uploaded; VIZU-derived Lesen / Hören keys held until checked; paywall sheet above the header | LMS, Lesen / Hören, Schreiben | `docs/b1-course-status.md` |
 | 2026-11-29 | **Dashboard recomposed for 100 % / 50 % zoom (deployed 2026-11-30, deploy 39)**: one screen from 1366 × 768, full width, banner 150–190 px, 44 px coloured buttons, compact cards / tools / streak | Student dashboard | `module-registry.md` §18 |
