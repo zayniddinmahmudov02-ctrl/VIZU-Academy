@@ -1,4 +1,4 @@
-import { API_URL } from "@/constants/api";
+import { API_URL, REQUEST_URL } from "@/constants/api";
 import { getToken } from "@/src/lib/token";
 import { api } from "@/src/services/api";
 
@@ -136,7 +136,7 @@ export function saveProgressKeepalive(kind: Exclude<MediaKind, "SONG">, id: stri
   const token = getToken();
   if (!token) return;
   try {
-    void fetch(`${API_URL.replace(/\/$/, "")}${BASE}/progress/${kind}/${id}`, {
+    void fetch(`${REQUEST_URL.replace(/\/$/, "")}${BASE}/progress/${kind}/${id}`, {
       method: "PUT", keepalive: true,
       headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
       body: JSON.stringify({

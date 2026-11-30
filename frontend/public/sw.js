@@ -151,8 +151,8 @@ async function networkFirst(request, cacheName) {
     return response;
   } catch (err) {
     const cached = await caches.match(request);
-    if (cached) return cached;
-    throw err;
+    // the page sees an ordinary network error; throwing here only added an "uncaught (in promise)" to the console
+    return cached || Response.error();
   }
 }
 

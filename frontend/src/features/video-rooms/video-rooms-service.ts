@@ -1,4 +1,5 @@
 import { api } from "@/services/api";
+import { errorCodeOf } from "./video-room-utils";
 
 /** Group video lessons. Every rule is enforced by the backend (services/video_rooms); the UI only mirrors it. */
 
@@ -119,7 +120,15 @@ export const createRoom = (groupId: string, body: RoomCreate) => api.post<VideoR
 export const getRoom = (roomId: string) => api.get<RoomDetail>(`${ROOMS}/${roomId}`).then((r) => r.data);
 export const startRoom = (roomId: string) => api.post<VideoRoom>(`${ROOMS}/${roomId}/start`).then((r) => r.data);
 export const cancelRoom = (roomId: string) => api.post<VideoRoom>(`${ROOMS}/${roomId}/cancel`).then((r) => r.data);
-export const endRoom = (roomId: string) => api.post<{ room: VideoRoom; livekit_closed: boolean }>(`${ROOMS}/${roomId}/end`).then((r) => r.data);
+/** Ending twice changes nothing, so a lost request is sent again; "not live" means it is over already (an earlier try arrived, or the
+ * empty room closed itself) = done. */
+const ending = <T,>(url: string) =>
+  api.post<T>(url, undefined, { safeToRepeat: true, timeout: 15_000 }).then((r) => r.data).catch((e: unknown) => {
+    if (errorCodeOf(e) === "VIDEO_ROOM_NOT_LIVE") return null;
+    throw e;
+  });
+
+export const endRoom = (roomId: string) => ending<{ room: VideoRoom; livekit_closed: boolean }>(`${ROOMS}/${roomId}/end`);
 export const joinRoom = (roomId: string) => api.post<JoinInfo>(`${ROOMS}/${roomId}/join`).then((r) => r.data);
 export const leaveRoom = (roomId: string) => api.post<{ ok: boolean }>(`${ROOMS}/${roomId}/leave`).then((r) => r.data);
 export const getParticipants = (roomId: string) => api.get<ParticipantsOut>(`${ROOMS}/${roomId}/participants`).then((r) => r.data);
@@ -142,4 +151,4 @@ export const removeParticipant = (roomId: string, userId: string, block = false)
 
 // admin monitoring (SUPER_ADMIN)
 export const adminOverview = () => api.get<AdminOverview>("/api/v1/admin/video-rooms").then((r) => r.data);
-export const adminEndRoom = (roomId: string) => api.post(`/api/v1/admin/video-rooms/${roomId}/end`).then((r) => r.data);
+export const adminEndRoom = (roomId: string) => ending(`/api/v1/admin/video-rooms/${roomId}/end`);

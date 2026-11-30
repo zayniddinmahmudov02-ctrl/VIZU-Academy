@@ -548,7 +548,7 @@ student `fe/features/vorbereitung/components/multilevel/shared-audio-player.tsx`
 sessionStorage; audio length and exam time independent; tests `test_multilevel_shared_audio*`, E2E `multilevel-shared-audio.spec.ts`): `be/services/mock_exam/multilevel_audio.py`,
 `be/api/audio_files/router.py`, `fe/features/admin/components/mock-exam/multilevel-audio-client.tsx`, tests
 `test_multilevel_audio*`, E2E `multilevel-audio.spec.ts`; **Answer Key tool + exam times** (2026-11-16, migration `d4b9e2a7c3f1`: owner's Hören keys of Modelltest 1–6
-(`app/data/multilevel/hoeren-keys.json`: only Modelltest 1 since 2026-11-30), `be/services/mock_exam/multilevel_keys.py` = numbered table / text import ("1-b, 2-R …") /
+(`app/data/multilevel/hoeren-keys.json`: all ten, 2–10 from the owner's sheet of 2026-11-30), `be/services/mock_exam/multilevel_keys.py` = numbered table / text import ("1-b, 2-R …") /
 single edits, letters per question type (a–c, a–h, r / f / a / b for true-false), count checked against the test, token kept as typed in `mock_questions.answer_key`, scoring
 still reads `options.is_correct`; endpoints `/admin/multilevel-exam/model-tests/{id}/answer-keys` (GET, PUT, POST `/import`); script `app/scripts/multilevel_hoeren_keys.py`
 plan / apply --confirm (also sets the exam times Lesen 60, Hören 60, Schreiben 60, Sprechen 15 = 195 min on every Modelltest; `DEFAULT_MINUTES` / `TOTAL_MINUTES`);
@@ -556,7 +556,7 @@ plan / apply --confirm (also sets the exam times Lesen 60, Hören 60, Schreiben 
 `fe/features/admin/components/mock-exam/multilevel-answer-keys.tsx`; tests `test_multilevel_keys`, `test_multilevel_keys_migration`, E2E `multilevel-keys.spec.ts`);
 **Lesen keys of Modelltest 1–6** (2026-11-23, production): from the owner's `Antworten.pdf` (pages 1–5 tables, page 6 infographic = Variant 6;
 Variant N = Modelltest N) in `app/data/multilevel/lesen-keys.json` (6 × 35; the PDF wins where the owner's typed list differed: V1 Nr. 28–33,
-V6 Nr. 16–17 and Teil 4–5; 7–10 determined from the texts 2026-11-30, owner to check), script `app/scripts/multilevel_lesen_keys.py` (plan / apply --confirm; Teil 1 a permutation of a–e, Teil 3 seven
+V6 Nr. 16–17 and Teil 4–5; since 2026-11-30 all ten from the owner's answer sheet), script `app/scripts/multilevel_lesen_keys.py` (plan / apply --confirm; Teil 1 a permutation of a–e, Teil 3 seven
 different letters, conflicts refused). The key tool now also takes ORDERING (Teil 1, A1–A5 → a–e) and a third true / false option
 (Lesen Teil 4: a Richtig, b Falsch, c Der Text sagt nichts dazu; Hören true / false has two options and stays a / b / r / f). Scoring unchanged
 (`options.is_correct`). Lesen sections closed before the keys: `app/scripts/multilevel_lesen_regrade.py` (plan runs the real `_grade_auto` +

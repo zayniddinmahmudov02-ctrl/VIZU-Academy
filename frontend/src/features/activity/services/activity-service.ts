@@ -1,4 +1,4 @@
-import { API_URL } from "@/constants/api";
+import { REQUEST_URL } from "@/constants/api";
 import { getToken } from "@/lib/token";
 import { api } from "@/services/api";
 
@@ -20,7 +20,7 @@ export function sendFinalHeartbeat(body: HeartbeatBody): void {
   const token = getToken();
   if (!token) return;
   try {
-    void fetch(`${API_URL}/api/v1/activity/heartbeat`, {
+    void fetch(`${REQUEST_URL}/api/v1/activity/heartbeat`, {
       method: "POST",
       keepalive: true,
       headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },

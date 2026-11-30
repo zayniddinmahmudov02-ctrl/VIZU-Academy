@@ -1,11 +1,11 @@
-"""Multilevel Modelltest 1–6: the owner's Hören answer keys (app/data/multilevel/hoeren-keys.json) and the exam times of all Modelltests
+"""Multilevel Modelltest 1–10: the owner's Hören answer keys (app/data/multilevel/hoeren-keys.json) and the exam times of all Modelltests
 (Lesen 60, Hören 60, Schreiben 60, Sprechen 15 minutes = 195). Default is the read-only plan.
 
     python -m app.scripts.multilevel_hoeren_keys plan
     python -m app.scripts.multilevel_hoeren_keys apply --confirm <plan id> [--overwrite]
 
-What apply does (and nothing else): sets the Hören keys of Modelltest 1–6 through the same service the admin page uses (letters checked per question type,
-count checked against the test: 35 for Modelltest 1, 30 for 2–6; the tokens keep their case), and sets Kompetenz.duration_minutes of every non-empty
+What apply does (and nothing else): sets the Hören keys of the Modelltests in the file through the same service the admin page uses (letters checked per
+question type, count checked against the test: 35; the tokens keep their case; archived old versions are skipped), and sets Kompetenz.duration_minutes of every non-empty
 section of every Multilevel Modelltest. Lesen keys, Hören audio, Schreiben and Sprechen tasks, attempts and answers are never touched. A Hören key
 that already exists and differs is a CONFLICT: apply refuses unless --overwrite. Idempotent. Writes an audit entry. Take a DB backup before apply."""
 

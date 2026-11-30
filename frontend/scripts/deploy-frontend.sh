@@ -70,7 +70,8 @@ rm -rf "$slot"
 # type check. They are type-check only (the running server never reads
 # them), so dropping them leaves the live slot and the rollback intact.
 for d in .next .next-a .next-b; do rm -rf "$d/types" "$d/dev/types"; done
-NEXT_DIST_DIR="$slot" NEXT_DEPLOYMENT_ID="$deploy_id" npm run build
+# lowest priority: the running site (and a live video lesson) keeps the CPU while the new slot is built
+NEXT_DIST_DIR="$slot" NEXT_DEPLOYMENT_ID="$deploy_id" nice -n 15 npm run build
 
 missing=0
 for f in BUILD_ID required-server-files.json server/middleware-manifest.json server/app-paths-manifest.json server/pages/500.html; do

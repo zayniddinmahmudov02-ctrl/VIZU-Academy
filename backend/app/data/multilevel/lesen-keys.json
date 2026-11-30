@@ -1,6 +1,5 @@
 {
- "source": "Owner's PDF 'Antworten.pdf' (sha256 ad96cbbafcec6af3175901671d809ad772fa9d1dd5c1ebed6630790ce8287840), tables 'Variant N Lesen Antworten' on pages 1-5 and the LESEN half of the infographic on page 6 (Variant 6), read 2026-11-23 and checked letter by letter; the page-6 image was zoomed cell by cell (no unclear cell). Variant N = Modelltest N (the same PDF's Hören tables equal hoeren-keys.json). Variant 7-10 (2026-11-30): the PDF 'Multilevel Mock Test 2026 - Modelltest 1-10.pdf' has no answers; the keys were determined from the texts at the owner's request ('Matnga qarab belgilang') and should be checked by the owner.",
- "differences_from_owner_message": "The owner's typed lists of 2026-11-23 differ from the PDF in Variant 1 (Nr. 28-33: typed c b c b a c, PDF b c b c b a) and Variant 6 (Nr. 16-17 and Teil 4-5). The PDF values are used.",
+ "source": "Owner's answer sheet 'Loesungen - Lesen 1-10 und Hoeren 2-10.pdf' (sha256 411cb63fd551c33dc77adc7819ae5fbe89e9adb5147d71d9bbd5f49f3300ca85), read 2026-11-30 from the PDF text; all ten variants. It replaces the earlier values: 'Antworten.pdf' (2026-11-23) for 1-6 differed in Variant 2 (Nr. 1, 2, 26), 3 (2, 3, 26), 4 (4, 5), 5 (27), 6 (25, 34); the keys VIZU had determined for 7-10 are the same.",
  "section": "LESEN",
  "letters": "Teil 1 (1-5, order A-E): a-e; Teil 2 (6-10): a-c; Teil 3 (11-17, headings A-J): a-j; Teil 4 (true / false): a = Richtig, b = Falsch, c = Der Text sagt nichts dazu; Teil 5: a-c",
  "tests": {
@@ -12,21 +11,21 @@
    "27-b, 28-b, 29-c, 30-b, 31-c, 32-b, 33-a, 34-c, 35-c"
   ],
   "2": [
-   "1-b, 2-c, 3-a, 4-d, 5-e",
+   "1-c, 2-b, 3-a, 4-d, 5-e",
    "6-b, 7-b, 8-c, 9-a, 10-b",
    "11-a, 12-d, 13-c, 14-b, 15-f, 16-j, 17-h",
-   "18-b, 19-a, 20-b, 21-a, 22-b, 23-a, 24-b, 25-a, 26-c",
+   "18-b, 19-a, 20-b, 21-a, 22-b, 23-a, 24-b, 25-a, 26-b",
    "27-c, 28-b, 29-c, 30-a, 31-b, 32-c, 33-b, 34-c, 35-b"
   ],
   "3": [
-   "1-b, 2-c, 3-a, 4-d, 5-e",
+   "1-b, 2-a, 3-c, 4-d, 5-e",
    "6-b, 7-b, 8-b, 9-b, 10-c",
    "11-i, 12-a, 13-c, 14-b, 15-f, 16-j, 17-e",
-   "18-a, 19-b, 20-a, 21-b, 22-a, 23-b, 24-a, 25-a, 26-c",
+   "18-a, 19-b, 20-a, 21-b, 22-a, 23-b, 24-a, 25-a, 26-b",
    "27-c, 28-b, 29-c, 30-c, 31-b, 32-b, 33-b, 34-b, 35-c"
   ],
   "4": [
-   "1-b, 2-a, 3-c, 4-e, 5-d",
+   "1-b, 2-a, 3-c, 4-d, 5-e",
    "6-b, 7-b, 8-c, 9-b, 10-c",
    "11-b, 12-a, 13-c, 14-d, 15-e, 16-f, 17-i",
    "18-a, 19-b, 20-b, 21-b, 22-a, 23-b, 24-a, 25-b, 26-a",
@@ -36,15 +35,15 @@
    "1-a, 2-b, 3-c, 4-e, 5-d",
    "6-c, 7-b, 8-b, 9-b, 10-c",
    "11-h, 12-i, 13-j, 14-a, 15-f, 16-d, 17-e",
-   "18-b, 19-b, 20-a, 21-a, 22-b, 23-a, 24-b, 25-a, 26-c, 27-b",
-   "28-b, 29-b, 30-c, 31-b, 32-c, 33-b, 34-c, 35-c"
+   "18-b, 19-b, 20-a, 21-a, 22-b, 23-a, 24-b, 25-a, 26-c",
+   "27-c, 28-b, 29-b, 30-c, 31-b, 32-c, 33-b, 34-c, 35-c"
   ],
   "6": [
    "1-a, 2-b, 3-c, 4-d, 5-e",
    "6-b, 7-b, 8-b, 9-c, 10-c",
    "11-f, 12-a, 13-c, 14-e, 15-d, 16-i, 17-j",
-   "18-b, 19-a, 20-a, 21-b, 22-a, 23-b, 24-a, 25-b, 26-b, 27-a",
-   "28-b, 29-b, 30-b, 31-c, 32-b, 33-b, 34-c, 35-b"
+   "18-b, 19-a, 20-a, 21-b, 22-a, 23-b, 24-a, 25-c, 26-b",
+   "27-a, 28-b, 29-b, 30-b, 31-c, 32-b, 33-b, 34-a, 35-b"
   ],
   "7": [
    "1-b, 2-d, 3-e, 4-a, 5-c",
@@ -74,5 +73,16 @@
    "18-a, 19-b, 20-c, 21-a, 22-b, 23-a, 24-c, 25-b, 26-a",
    "27-b, 28-c, 29-a, 30-c, 31-b, 32-a, 33-b, 34-c, 35-a"
   ]
- }
+ },
+ "notes_of_the_sheet": [
+  "1 A22 b: concluded from the text.",
+  "2 A1-A5 c b a d e: b a d c e is also conceivable.",
+  "2 A26 b: c is also defensible.",
+  "3 A12 a: heading d fits equally well.",
+  "3 A26 b: c is also defensible.",
+  "4 A20 b: text error ('Die meisten Gäste hat sie zuvor gesehen', probably 'nie' is missing).",
+  "5 A27 c: b is also defensible.",
+  "6 A1-A5 a b c d e: the text parts are already in the right order (the sheet advises mixing them).",
+  "6 A25 c: b is also defensible."
+ ]
 }

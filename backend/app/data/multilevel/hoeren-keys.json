@@ -1,5 +1,5 @@
 {
- "source": "Owner message 2026-11-16 (Multilevel Modelltest 1-6, Hören answer keys). The tokens are stored exactly as the owner wrote them: letters keep their case (R / F / A / B / C / D, r / f / a / b / c). Only Modelltest 1 is kept since 2026-11-30: Modelltest 2-6 got a new Hören section (35 questions); their old 30-question keys stay with the archived versions in the database, the new keys are entered by the owner in the admin Answer Key page.",
+ "source": "Variant 1: owner message 2026-11-16, tokens exactly as written. Variant 2-10 (the 35-question Hören of the 2026 PDF): Owner's answer sheet 'Loesungen - Lesen 1-10 und Hoeren 2-10.pdf' (sha256 411cb63fd551c33dc77adc7819ae5fbe89e9adb5147d71d9bbd5f49f3300ca85), read 2026-11-30 from the PDF text; A = the first option (Teil 2 / 4: A = richtig, B = falsch).",
  "section": "HOEREN",
  "tests": {
   "1": [
@@ -10,6 +10,78 @@
    "21-a, 22-b, 23-a, 24-a, 25-a",
    "26-b, 27-b, 28-c, 29-c, 30-c",
    "31-a, 32-b, 33-a, 34-c, 35-b"
+  ],
+  "2": [
+   "1-b, 2-a, 3-c, 4-b, 5-a",
+   "6-a, 7-b, 8-b, 9-a, 10-b",
+   "11-d, 12-b, 13-f, 14-a, 15-e, 16-c",
+   "17-b, 18-a, 19-b, 20-a, 21-b, 22-b, 23-a",
+   "24-b, 25-a, 26-c, 27-b, 28-a, 29-c",
+   "30-a, 31-b, 32-c, 33-a, 34-c, 35-b"
+  ],
+  "3": [
+   "1-c, 2-a, 3-b, 4-c, 5-a",
+   "6-b, 7-a, 8-b, 9-a, 10-a",
+   "11-f, 12-a, 13-h, 14-c, 15-e, 16-b",
+   "17-a, 18-b, 19-a, 20-b, 21-b, 22-a, 23-b",
+   "24-c, 25-a, 26-b, 27-a, 28-c, 29-c",
+   "30-b, 31-c, 32-a, 33-b, 34-a, 35-c"
+  ],
+  "4": [
+   "1-a, 2-c, 3-b, 4-b, 5-c",
+   "6-a, 7-a, 8-b, 9-b, 10-a",
+   "11-c, 12-g, 13-a, 14-f, 15-b, 16-d",
+   "17-b, 18-b, 19-a, 20-a, 21-b, 22-a, 23-a",
+   "24-a, 25-c, 26-a, 27-b, 28-c, 29-b",
+   "30-c, 31-a, 32-b, 33-c, 34-b, 35-a"
+  ],
+  "5": [
+   "1-b, 2-c, 3-a, 4-c, 5-b",
+   "6-b, 7-b, 8-a, 9-a, 10-b",
+   "11-h, 12-d, 13-b, 14-g, 15-a, 16-f",
+   "17-a, 18-a, 19-b, 20-a, 21-b, 22-b, 23-a",
+   "24-b, 25-a, 26-c, 27-c, 28-a, 29-b",
+   "30-a, 31-c, 32-c, 33-b, 34-a, 35-b"
+  ],
+  "6": [
+   "1-c, 2-b, 3-c, 4-a, 5-b",
+   "6-a, 7-b, 8-a, 9-b, 10-b",
+   "11-b, 12-e, 13-g, 14-a, 15-d, 16-h",
+   "17-b, 18-a, 19-b, 20-a, 21-a, 22-b, 23-b",
+   "24-a, 25-b, 26-b, 27-c, 28-a, 29-c",
+   "30-b, 31-a, 32-c, 33-a, 34-c, 35-b"
+  ],
+  "7": [
+   "1-a, 2-b, 3-c, 4-a, 5-c",
+   "6-b, 7-a, 8-a, 9-a, 10-b",
+   "11-d, 12-f, 13-c, 14-h, 15-a, 16-g",
+   "17-a, 18-b, 19-b, 20-a, 21-b, 22-a, 23-a",
+   "24-c, 25-b, 26-a, 27-c, 28-b, 29-a",
+   "30-b, 31-c, 32-b, 33-a, 34-c, 35-a"
+  ],
+  "8": [
+   "1-b, 2-a, 3-a, 4-c, 5-b",
+   "6-a, 7-b, 8-b, 9-a, 10-b",
+   "11-e, 12-c, 13-f, 14-b, 15-h, 16-a",
+   "17-b, 18-a, 19-a, 20-b, 21-a, 22-b, 23-a",
+   "24-b, 25-c, 26-a, 27-b, 28-a, 29-a",
+   "30-c, 31-a, 32-b, 33-b, 34-c, 35-a"
+  ],
+  "9": [
+   "1-c, 2-c, 3-a, 4-b, 5-a",
+   "6-b, 7-b, 8-a, 9-b, 10-a",
+   "11-g, 12-h, 13-d, 14-a, 15-c, 16-e",
+   "17-a, 18-a, 19-b, 20-b, 21-a, 22-a, 23-b",
+   "24-a, 25-c, 26-b, 27-a, 28-b, 29-c",
+   "30-b, 31-a, 32-b, 33-c, 34-a, 35-c"
+  ],
+  "10": [
+   "1-a, 2-c, 3-b, 4-a, 5-c",
+   "6-a, 7-b, 8-a, 9-b, 10-b",
+   "11-c, 12-a, 13-f, 14-h, 15-b, 16-d",
+   "17-b, 18-a, 19-b, 20-a, 21-a, 22-b, 23-a",
+   "24-b, 25-a, 26-c, 27-a, 28-c, 29-b",
+   "30-c, 31-b, 32-a, 33-c, 34-a, 35-b"
   ]
  }
 }

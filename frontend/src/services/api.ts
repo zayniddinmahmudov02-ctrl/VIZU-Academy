@@ -1,7 +1,8 @@
 import axios, { AxiosError, InternalAxiosRequestConfig } from "axios";
 import { loginUrl } from "@/lib/auth-redirect";
 
-import { API_URL } from "@/src/constants/api";
+import { REQUEST_URL } from "@/src/constants/api";
+import { GET_TIMEOUT_MS, retryDelay } from "@/lib/network";
 import {
   getRefreshToken,
   getToken,
@@ -12,8 +13,16 @@ import {
   saveToken,
 } from "@/src/lib/token";
 
+declare module "axios" {
+  interface AxiosRequestConfig {
+    /** repeating this call changes nothing: send it again when no answer arrived */
+    safeToRepeat?: boolean;
+    networkAttempts?: number;
+  }
+}
+
 export const api = axios.create({
-  baseURL: API_URL,
+  baseURL: REQUEST_URL,
   headers: {
     "Content-Type": "application/json",
   },
@@ -32,6 +41,11 @@ api.interceptors.request.use((config) => {
   }
 
   config.headers["X-Language"] = language ?? "de";
+
+  // a GET never hangs forever on a dead connection (file downloads keep no limit)
+  if (!config.timeout && (config.method ?? "get") === "get" && config.responseType !== "blob" && config.responseType !== "arraybuffer") {
+    config.timeout = GET_TIMEOUT_MS;
+  }
 
   return config;
 });
@@ -87,7 +101,7 @@ export async function refreshAccessToken(): Promise<string | null> {
   if (!refreshPromise) {
     refreshPromise = axios
       .post<{ access_token: string; refresh_token: string }>(
-        `${API_URL}/api/v1/auth/refresh`,
+        `${REQUEST_URL}/api/v1/auth/refresh`,
         { refresh_token: refreshToken },
       )
       .then((response) => {
@@ -111,6 +125,13 @@ api.interceptors.response.use(
     const originalRequest = error.config as
       | (InternalAxiosRequestConfig & { _retried?: boolean })
       | undefined;
+
+    const wait = retryDelay(error);
+    if (originalRequest && wait !== null) {
+      originalRequest.networkAttempts = (originalRequest.networkAttempts ?? 0) + 1;
+      await new Promise((resolve) => setTimeout(resolve, wait));
+      return api(originalRequest);
+    }
 
     if (
       error.response?.status !== 401 ||

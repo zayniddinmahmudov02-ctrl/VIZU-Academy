@@ -1,5 +1,5 @@
-"""Multilevel Modelltest 1-10: the Lesen answer keys (app/data/multilevel/lesen-keys.json; 1-6 from the owner's answer PDF, 7-10 determined from
-the texts). Default is the read-only plan. Archived old versions of a Modelltest are never touched.
+"""Multilevel Modelltest 1-10: the Lesen answer keys (app/data/multilevel/lesen-keys.json, from the owner's answer sheet of 2026-11-30).
+Default is the read-only plan. Archived old versions of a Modelltest are never touched.
 
     python -m app.scripts.multilevel_lesen_keys plan
     python -m app.scripts.multilevel_lesen_keys apply --confirm <plan id> [--overwrite]

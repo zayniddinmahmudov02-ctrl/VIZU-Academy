@@ -4,6 +4,8 @@ Older entries moved out of `recent-changes.md` (newest first).
 
 | Date | Change | Modules | Key files / docs |
 |---|---|---|---|
+| 2026-11-29 | **Overlay 36**: dashboard quick buttons (Mein Lehrer/in, Online Kurslar, Lug'at) under the Werbung banner | Student dashboard | `module-registry.md` §18 |
+| 2026-11-29 | **Overlay 35**: "Kursga yozilish" under every open course → payment window (whole card, receipt, admin approval → course group); card masking removed (owner) | Online Kurslar, My Teacher, VIZU Pay | `module-registry.md` §13d |
 | 2026-11-29 | **Overlay 34 on production** (everything since overlay 33) + fixes: receiving card shows only the last four digits in every student checkout, forms no longer wiped by the page transition (`/angebote?offer=` reads the router), en / ru course checkout, review form course order | VIZU Pay, Frontend, Deploy | `current-state.md` |
 | 2026-11-29 | **Online Kurslar (deployed 2026-11-29, overlay 34)**: student button + catalog / course page, Draft / Published / Closed / Archived, purchase via the existing VIZU Pay card transfer (masked card), Super Admin management (students, payments, manual enroll / cancel), course materials, Werbung-Banner ↔ course link. Migration `e1a7c4b9f2d6` | My Teacher, VIZU Pay, Advertisements | `module-registry.md` §13d |
 | 2026-11-29 | **Course enrollment + video invitations + Uzbek sign-in (deployed 2026-11-29, overlay 34)**: "Kursga yozilish" + five payment states, student cancel, payment messages, admin enrollments (manual grant / revoke), provider-neutral webhooks (none configured); invitation links to one video room (teacher / admin, revoke); login / register Uzbek only. Migration `d8f3a2b6c4e1` | Payments, Video rooms, Auth | `module-registry.md` §1, §11, §14 |

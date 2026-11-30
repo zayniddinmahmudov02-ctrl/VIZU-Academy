@@ -7,13 +7,13 @@ Updated 2026-11-30. Only what is true NOW; older overlay rows, verifications and
 
 | Where | Revision | Note |
 | --- | --- | --- |
-| `origin/main` | `94957a3c` (owner push 2026-11-30 17:41 +05:00; it holds the Multilevel data files before the last text fix, not the code of overlay 42) | The owner pushes from GitHub Desktop |
-| Server checkout | `94957a3c` + LF overlay 42 "Multilevel Modelltests as new versions" (42 files in backend / frontend / e2e). 2 old stray untracked root files | After the next owner push: dirty files identical to `origin/main` → `git checkout` / `rm` → `git merge --ff-only` (`server-deploy.sh --check` first) |
+| `origin/main` | `7b8f9f97` (owner push 2026-11-30 21:32 +05:00: overlay 42 + its docs) | The owner pushes from GitHub Desktop |
+| Server checkout | `7b8f9f97` + LF overlays 43 (answer keys) and 44 (connection fixes), 17 uncommitted files. 2 old stray untracked root files | After the next owner push: dirty files identical to `origin/main` → `git checkout` / `rm` → `git merge --ff-only` (`server-deploy.sh --check` first) |
 | DB (production + local test) | Alembic `e1a7c4b9f2d6`, one head | Migration history with SQL previews: `deploy-history.md` |
-| Frontend production slot | `.next-b`, deployment `94957a3c-20261130162605` | `.next-a` = previous (deploy 39; rollback: `docs/deploy-frontend.md`) |
+| Frontend production slot | `.next-a`, deployment `7b8f9f97-20261130181627` | `.next-b` = previous (overlay 42; rollback: `docs/deploy-frontend.md`) |
 | Auto-deploy setup 2026-11-28 | Dirty-entry audit (read-only): 525 entries, 522 byte-identical to the local tree, 2 old stray root files (empty `package-lock.json` 2026-10-02, terminal capture `hlarni xavfsiz saqlash` 2026-10-13) left untouched, `current-state.md` newer locally. Installed `/usr/local/bin/vizu-deploy-gate` (root 0755) and one restricted key line in `/root/.ssh/authorized_keys` (5 → 6 lines; copy `pre-deploy-gate-20261128-152156/authorized_keys.before`); verified: arbitrary command / no command / unknown sha / commit without the script → refused. `server-deploy.sh --check` against GitHub `main` `b079aac2`: 501 paths already equal, 50 to update (`mobile/` project etc.), **20 server files newer than GitHub → STOP (exit 3), nothing touched**. Waiting for the owner: push the current tree, add secrets `PROD_SSH_KEY` / `PROD_SSH_HOST` / `PROD_SSH_KNOWN_HOSTS` (`docs/github-auto-deploy.md`). Overlay 31b = docs + deploy scripts, no restart. 2026-11-29: the owner pushed; no gate call was logged, so deploy 38 was run by hand |
-| Last backup | `/var/backups/vizu/pre-ml-new-versions-20261130-162028` (DB dump + restore check 184 tables 0 differing, SHA256SUMS, storage + mock-exam image tars, Multilevel rows before as JSON, overlay originals, source PDF, plan + apply report) | Older backups: `deploy-history.md` |
-| Overlay 42 | 2026-11-30 (owner: "1 dan 10 gacha barcha Multilevel Modelltestlarini kiritib chiq"): fast-forward to `94957a3c`, 42 files, no migration, backend restarted, frontend slot deploy. Script `multilevel_new_version` apply `b406ae28b76a`: Modelltest 2–10 new DRAFT versions, old ones ARCHIVED, 6 running attempts of MT2 / MT3 cancelled; 43 attempts / 125 sections none removed, only the cancelled ones changed, 8 old results readable, MT1 unchanged; health 200, 0 errors |
+| Last backup | `/var/backups/vizu/pre-perf-fix-20261130-181425` (DB dump + restore check 184 tables 0 differing, SHA256SUMS, storage tars, overlay originals, `fstab.before`, `sysctl.before`) | Older backups: `deploy-history.md` |
+| Overlay 44 | 2026-11-30 (owner: site hangs, lesson cannot be ended): www pages call their own origin (no preflight), unanswered GETs / lesson end resent, GET time limit 30 s, service worker, builds at low priority; server: 4 GB swap, UDP buffers 5 MB (`/etc/sysctl.d/90-vizu.conf`), LiveKit restarted (no live room). Frontend slot deploy, backend not restarted; both hosts 200, 0 errors. Open: Cloudflare HTTP/3 off (owner) |
 
 ## Packages (production, 2026-11-14)
 
@@ -24,9 +24,9 @@ bundle strike-through prices) are no longer read. 33 orders, 2 promo codes, 0 ap
 
 ## Content (production)
 
-- Vorbereitung Multilevel (2026-11-30): Modelltest 1 published (35 + 35 keys, shared audio); 2–10 are new DRAFT versions (35 Hören questions,
-  Lesen keys set, **Hören audio + keys wait for the owner**), old versions archived with their results; every test needs the Multilevel Premium
-  (or a linked group); owner's tables, AI grading of Schreiben / Sprechen, AVERAGE rule, B1–C1 certificate; Sprechen rescore waits (#39).
+- Vorbereitung Multilevel (2026-11-30): Modelltest 1 published (shared audio); 2–10 are new DRAFT versions with all 35 + 35 keys from the
+  owner's sheet, **Hören audio + publishing wait for the owner**, old versions archived with their results; every test needs the Multilevel
+  Premium (or a linked group); owner's tables, AI grading of Schreiben / Sprechen, AVERAGE rule, B1–C1 certificate; Sprechen rescore waits (#39).
 
 - Battle (2026-11-05): 89 published A1 picture words + 89 published pictures, 6 published themes; all stages playable (A2+ use A1 words).
 - A2: lessons 1–13 published (14 "Wiederholung" draft); Hören 22/27 published (L6 + L13 open, see known-issues).

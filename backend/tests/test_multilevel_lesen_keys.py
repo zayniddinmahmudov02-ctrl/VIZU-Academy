@@ -1,5 +1,5 @@
-"""Multilevel Modelltest 1-10: the Lesen answer keys (app/data/multilevel/lesen-keys.json, script multilevel_lesen_keys; 1-6 from the owner's answer
-PDF, 7-10 determined from the texts, 2026-11-30).
+"""Multilevel Modelltest 1-10: the Lesen answer keys (app/data/multilevel/lesen-keys.json, script multilevel_lesen_keys), as printed in the owner's
+answer sheet of 2026-11-30.
 
 Pure (no database): ten variants x 35 answers numbered 1-35, Teil 1 an order of a-e, Teil 3 seven different headings, every letter valid for its
 question in the real Modelltest data files (ORDERING a-e, matching a-j, Lesen true / false a-c), spot checks against the PDF, the variants differ from
@@ -60,21 +60,22 @@ class TestKeyFile(unittest.TestCase):
             check = k.validate(rows, entries, require_complete=True)
             self.assertEqual((len(rows), check["errors"]), (35, []), number)
 
-    def test_values_are_the_pdf_tables(self):
+    def test_values_are_the_answer_sheet(self):
         t = {int(n): _letters(lines) for n, lines in _keys_file()["tests"].items()}
-        pdf = {  # Nr. 1-35 as printed in Antworten.pdf (pages 1-5: tables, page 6: infographic)
-            1: "ceadbbacabifcdgjhb" + "aaababbbbbcbcbacc",
-            2: "bcadebbcabadcbfjhb" + "abababaccbcabcbcb",
-            3: "bcadebbbbciacbfjea" + "bababaaccbccbbbbc",
-            4: "bacedbbcbcbacdefia" + "bbbababab" + "bbcbcbbc",
-            5: "abcedcbbbchijafdeb" + "baababacbbbcbcbcc",
-            6: "abcde" + "bbbcc" + "facedij" + "baabababba" + "bbbcbbcb",
+        sheet = {  # Nr. 1-35 per Teil (1: 1-5, 2: 6-10, 3: 11-17, 4 and 5: 18-35)
+            1: "ceadb" + "bacab" + "ifcdgjh" + "baaababbb" + "bbcbcbacc",
+            2: "cbade" + "bbcab" + "adcbfjh" + "babababab" + "cbcabcbcb",
+            3: "bacde" + "bbbbc" + "iacbfje" + "abababaab" + "cbccbbbbc",
+            4: "bacde" + "bbcbc" + "bacdefi" + "abbbababa" + "bbbcbcbbc",
+            5: "abced" + "cbbbc" + "hijafde" + "bbaababacc" + "bbcbcbcc",
+            6: "abcde" + "bbbcc" + "facedij" + "baababacba" + "bbbcbbab",
+            7: "bdeac" + "abcab" + "bedjfcg" + "babacabcb" + "abcbacbac",
+            8: "ceadb" + "abcab" + "adhfije" + "abbacacba" + "bcacbacba",
+            9: "caebd" + "bacbc" + "gaecdbi" + "bacabacbb" + "cabacbcab",
+            10: "dcbea" + "cbaca" + "bafcgeh" + "abcabacba" + "bcacbabca",
         }
-        self.assertEqual({n: v for n, v in t.items() if n <= 6}, pdf)
-        self.assertTrue(all(len(v) == 35 for v in pdf.values()))
-        # where the owner's typed message differed from the PDF, the PDF wins
-        self.assertEqual(t[1][27:33], "bcbcba")  # Nr. 28-33 (typed: c b c b a c)
-        self.assertEqual((t[6][15], t[6][16]), ("i", "j"))  # Nr. 16, 17 (typed: j, i)
+        self.assertEqual(t, sheet)
+        self.assertTrue(all(len(v) == 35 for v in sheet.values()))
         self.assertEqual(len(set(t.values())), 10)  # no two variants share a key list
 
     def test_lesen_keys_are_not_the_hoeren_keys(self):
@@ -227,7 +228,9 @@ class TestLesenKeysAgainstDatabase(unittest.TestCase):
             # the letter names the right option: spot checks on the real texts
             t1, t2, t6 = (({i["number"]: i for i in self.table(db, n)["items"]}) for n in (1, 2, 6))
             self.assertEqual((t1[1]["answer"], t1[1]["option_text"], t1[1]["type"]), ("c", "C", "ORDERING"))
-            self.assertEqual((t2[26]["answer"], t2[26]["option_text"][:13].lower()), ("c", "der text sagt"))  # Teil 4: c = nicht im Text
+            self.assertEqual((t2[26]["answer"], t2[26]["option_text"]), ("b", "Falsch"))  # Teil 4: b = Falsch
+            third = next(i for i in t2.values() if i["type"] == "TRUE_FALSE" and i["answer"] == "b")
+            self.assertEqual(third["option_count"], 3)  # c = nicht im Text is the third option
             self.assertEqual((t6[16]["answer"], t6[16]["option_text"]), ("i", "Die Rolle von Freunden"))
             self.assertEqual((t6[17]["answer"], t6[17]["option_text"]), ("j", "Lernen in Gruppen oder allein"))
 

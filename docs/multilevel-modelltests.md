@@ -24,15 +24,17 @@ Provider `NATIONAL` (National-Multilevel Zertifikat) → yangi daraja **„Multi
   eski urinishlar, javoblar, yozuvlar va natijalar o'z testida qoladi. Davom etayotgan urinishlar `CANCELLED` (natijasiz, tarixda yo'q).
   Modelltest 1 o'zgarmadi (PDF dagi bilan bir xil).
 - 35 savolli Hören shkalasi: to'g'ri javoblar to'g'ridan-to'g'ri 0–35 → 0–75 jadvalidan; eski 30 savolli natijalar o'zgarmaydi.
-- Lesen kalitlari: 1–6 avvalgidek; **7–10 ni VIZU matnlardan aniqlagan** (PDF da javob yo'q) — Answer Key da tekshirib chiqing.
+- Javob kalitlari (2026-11-30, egasining „Loesungen - Lesen 1-10 und Hoeren 2-10.pdf“ fayli): Lesen 1–10 va Hören 2–10 productionda
+  (2–6 Lesen da 11 ta javob o'zgardi; 7–10 avvalgisi bilan bir xil). Hören 1 egasining 2026-11-16 kaliti.
+- Varaqdagi eslatmalar (kalit varaqdagidek, matnlar o'zgartirilmagan): 2 A1–A5, 2 A26, 3 A12, 3 A26, 5 A27, 6 A25 — ikkinchi javob ham
+  mumkin; 4 A20 — matnda xato („hat sie zuvor gesehen“, „nie“ tushib qolgan); 6 Teil 1 qismlari allaqachon to'g'ri tartibda (aralashtirish
+  tavsiya etiladi); 1 A22 matndan xulosa. Ro'yxat: `lesen-keys.json` → `notes_of_the_sheet`.
 
 ### Egasi nima qilishi kerak (har bir 2–10 test uchun)
 
 1. Admin → Multilevel Audio: 6 ta Hören Teil audiosini yuklash.
-2. Admin → Multilevel → Answer Key → Hören: 35 ta javobni kiritish (`1-a, 2-b, …`).
-3. 7–10: Lesen kalitlarini tekshirish.
-4. Modelltest sahifasida „Veröffentlichen“. 7–10 audio va kalitlarsiz nashr qilinmaydi; 2–6 ogohlantirish bilan nashr qilinishi mumkin —
-   shuning uchun avval 1–2 bandni bajaring.
+2. Modelltest sahifasida „Veröffentlichen“. 7–10 audiosiz nashr qilinmaydi; 2–6 ogohlantirish bilan nashr qilinishi mumkin —
+   shuning uchun avval audioni yuklang.
 
 ## Imtihon rejimi (2026-11-06)
 

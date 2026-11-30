@@ -1,4 +1,4 @@
-import { API_URL } from "@/constants/api";
+import { REQUEST_URL } from "@/constants/api";
 import { loginUrl } from "@/lib/auth-redirect";
 import {
   getRefreshToken,
@@ -30,7 +30,7 @@ async function refreshAccessToken(): Promise<string | null> {
   }
 
   if (!refreshPromise) {
-    refreshPromise = fetch(`${API_URL}/api/v1/auth/refresh`, {
+    refreshPromise = fetch(`${REQUEST_URL}/api/v1/auth/refresh`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ refresh_token: refreshToken }),
@@ -97,7 +97,7 @@ export async function api<T>(
   const token = getToken();
 
   const response = await fetch(
-    `${API_URL}${endpoint}`,
+    `${REQUEST_URL}${endpoint}`,
     {
       ...options,
       headers: {

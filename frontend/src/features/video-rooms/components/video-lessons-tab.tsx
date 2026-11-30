@@ -115,11 +115,15 @@ function RoomRow({ room, manager, groupId }: { room: VideoRoom; manager: boolean
   const act = useMutation({
     mutationFn: async (what: "start" | "cancel" | "end"): Promise<unknown> =>
       what === "start" ? startRoom(room.id) : what === "cancel" ? cancelRoom(room.id) : endRoom(room.id),
+    onMutate: () => setError(null),
     onSuccess: (_d, what) => {
       void qc.invalidateQueries({ queryKey: ["video-rooms", groupId] });
       if (what === "start") router.push(roomHref(room.id));
     },
-    onError: (e) => setError(t(errorKey(e))),
+    onError: (e) => {
+      setError(t(errorKey(e)));
+      void qc.invalidateQueries({ queryKey: ["video-rooms", groupId] }); // show what the server really holds
+    },
   });
   const when = room.status === "live" ? t("videoRoom.startedAt", { time: fmtDate(room.started_at, true) })
     : room.status === "scheduled" ? t("videoRoom.scheduledFor", { time: fmtDate(room.scheduled_at, true) })
