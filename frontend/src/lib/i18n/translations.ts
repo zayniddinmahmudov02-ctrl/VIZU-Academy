@@ -756,8 +756,8 @@ export const translations: Record<string, Namespace> = {
       uz: "Premium {total} ta Modelltestni ochadi; hozir ulardan {available} tasi tayyor, qolganlari tayyorlanmoqda va tayyor bo'lishi bilan avtomatik ochiladi.",
     },
     freeNote: {
-      de: "Modelltest 1–{free} sind für alle kostenlos. Der Premium öffnet die übrigen Modelltests.",
-      uz: "Modelltest 1–{free} hamma uchun bepul. Premium qolgan Modelltestlarni ochadi.",
+      de: "Modelltest 1 kann beim ersten Versuch kostenlos gestartet werden. Danach öffnet der Premium die übrigen Versuche und Modelltests.",
+      uz: "Modelltest 1 ni birinchi urinishda bepul boshlash mumkin. Keyin Premium qolgan urinish va Modelltestlarni ochadi.",
     },
     payTitle: { de: "Zahlung per Karte", uz: "Karta orqali to'lov" },
     cardLabel: { de: "Zahlungskarte", uz: "To'lov kartasi" },

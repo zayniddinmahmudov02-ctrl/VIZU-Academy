@@ -54,7 +54,7 @@ def _default(kind, label, levels, sale, original, discount, days, status, sort):
 
 # Code defaults = the seed of migration c7e1f3a9b2d5 (A1 / A2 there keep the admin's price in force).
 OFFERS: dict[str, dict] = {
-    OFFER_A1: _default(KIND_LEVEL, "A1", ["A1"], 50_000, 100_000, 50, 30, STATUS_ACTIVE, 10),
+    OFFER_A1: _default(KIND_LEVEL, "A1", ["A1"], 49_000, 100_000, 51, 30, STATUS_ACTIVE, 10),
     OFFER_A2: _default(KIND_LEVEL, "A2", ["A2"], 99_000, 200_000, 50, 30, STATUS_ACTIVE, 20),
     OFFER_B1: _default(KIND_LEVEL, "B1", ["B1"], 100_000, None, None, 60, STATUS_ACTIVE, 30),
     OFFER_B2: _default(KIND_LEVEL, "B2", ["B2"], None, None, None, 90, STATUS_COMING_SOON, 40),

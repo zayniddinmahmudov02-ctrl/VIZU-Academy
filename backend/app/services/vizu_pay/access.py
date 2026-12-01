@@ -32,8 +32,8 @@ def has_premium_bypass(user: User | None) -> bool:
 
 def is_free_model_test(model_test) -> bool:
     """Business rule (other providers): "Modelltest 1" (the lowest sort_order in its level)
-    is free; every other model test in that level requires Premium. Not for the
-    Multilevel level — there every Modelltest 1–10 needs the Multilevel Premium (since 2026-11-19)."""
+    is free; every other model test in that level requires Premium. Multilevel and Goethe
+    Modelltests have their own first-attempt rule handled by can_access_model_test."""
     return model_test.sort_order == 1
 
 
@@ -44,6 +44,37 @@ def is_multilevel_model_test(model_test) -> bool:
 
     level = getattr(model_test, "level", None)
     return bool(level is not None and level.title == LEVEL_TITLE)
+
+
+def is_goethe_a1_model_test(model_test) -> bool:
+    """A Modelltest of the Goethe A1 preparation level."""
+    level = getattr(model_test, "level", None)
+    provider = getattr(level, "provider", None) if level is not None else None
+    return bool(level is not None and level.level == "A1"
+                and getattr(provider, "code", None) == "GOETHE")
+
+
+def has_free_goethe_or_multilevel_attempt(model_test, user: User | None) -> bool:
+    """Modelltest 1 may be started once without payment. An already running first
+    attempt stays open, while a completed, submitted or second start is paid."""
+    if user is None or model_test is None or model_test.sort_order != 1:
+        return False
+    session = object_session(model_test)
+    if session is None:
+        return False
+    from sqlalchemy import select
+    from app.models.mock_test_attempt import MockTestAttempt, STATUS_CANCELLED
+
+    attempts = list(session.scalars(
+        select(MockTestAttempt).where(
+            MockTestAttempt.model_test_id == model_test.id,
+            MockTestAttempt.user_id == user.id,
+            MockTestAttempt.status != STATUS_CANCELLED,
+        ).order_by(MockTestAttempt.started_at)
+    ))
+    if not attempts:
+        return True
+    return len(attempts) == 1 and attempts[0].status == "IN_PROGRESS"
 
 
 def has_multilevel_premium(user: User | None) -> bool:
@@ -94,12 +125,19 @@ def multilevel_group_levels(user: User | None) -> set:
 def can_access_model_test(model_test, user: User | None) -> bool:
     if has_premium_bypass(user):
         return True
+    if is_goethe_a1_model_test(model_test):
+        return user is not None and (
+            has_free_goethe_or_multilevel_attempt(model_test, user)
+            or owns_level(user, "A1")
+        )
     if is_multilevel_model_test(model_test):
-        from app.services.mock_exam.multilevel_service import free_test
-
-        # every Modelltest 1–10 needs the Multilevel Premium (owner, 2026-11-19; FREE_TEST_NUMBERS is empty) — or a Multilevel group (2026-11-28)
-        return user is not None and (free_test(model_test) or has_multilevel_premium(user)
-                                     or model_test.level_id in multilevel_group_levels(user))
+        # Modelltest 1: only the student's first attempt is free.
+        # Modelltest 2–10: the Premium / linked active Multilevel group is required.
+        return user is not None and (
+            (model_test.sort_order == 1 and has_free_goethe_or_multilevel_attempt(model_test, user))
+            or has_multilevel_premium(user)
+            or model_test.level_id in multilevel_group_levels(user)
+        )
     return is_free_model_test(model_test) or is_user_premium(user)
 
 

@@ -306,17 +306,17 @@ def start_attempt(db: Session, user: User, model_test_id: UUID) -> MockTestAttem
     test = db.get(ModelTest, model_test_id)
     if test is None or test.status != STATUS_PUBLISHED or not is_exam_mode_test(db, test):
         raise _err(404, "EXAM_NOT_FOUND")
-    if not can_access_model_test(test, user):
-        raise _err(403, "PREMIUM_REQUIRED")
-    if exam_gaps(db, test.id):
-        raise _err(409, "EXAM_NOT_READY")
-    # one open attempt per (student, test), also under concurrent clicks
+    # Serialize repeated starts before counting the first free attempt.
     db.execute(text("SELECT pg_advisory_xact_lock(hashtext(:k))"), {"k": f"ml-attempt:{user.id}:{test.id}"})
     existing = db.scalar(select(MockTestAttempt).where(MockTestAttempt.model_test_id == test.id, MockTestAttempt.user_id == user.id,
                                                        MockTestAttempt.status == STATUS_IN_PROGRESS))
     if existing is not None:
         db.commit()
         return existing
+    if not can_access_model_test(test, user):
+        raise _err(403, "PREMIUM_REQUIRED")
+    if exam_gaps(db, test.id):
+        raise _err(409, "EXAM_NOT_READY")
     attempt = MockTestAttempt(model_test_id=test.id, user_id=user.id, status=STATUS_IN_PROGRESS,
                               max_score=goethe.TOTAL_MAX if goethe.is_goethe_test(db, test) else TOTAL_MAX)
     db.add(attempt)

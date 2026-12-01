@@ -1,12 +1,12 @@
 # AI work state (handoff)
 
-Updated 2026-11-30. Overwrite at the end of each substantial task (≤ 40 lines). Details live in the linked docs, not here.
+Updated 2026-12-01. Overwrite at the end of each substantial task (≤ 40 lines). Details live in the linked docs, not here.
 
 ## Current task
 
-**Goethe A1 Modelltests 1–10 are published** (overlays 46–48, 2026-11-30; `module-registry.md` §23). Open: who may take Modelltest 2–10
-(legacy Premium, no student has it) — asked the owner. Server = `ef6f21a8` + 73 overlay files until the owner pushes: then sync first
-(`current-state.md`). **Never restart / build during a live video lesson or a running exam.**
+**Modelltest access updated** (2026-12-01): Multilevel Modelltest 1 allows only the student's first attempt without payment; later attempts
+and Modelltests 2–10 require Multilevel Premium. Goethe A1 Modelltest 1 also allows only the first attempt free; 2–10 require an active
+purchased A1 course. A1 course/package price is 49 000 UZS via migration `f1d2e8a7c9b4_goethe_a1_course_price_49.py`.
 
 **Standing authorization (owner, 2026-11-29 "deploy qil doim"):** release finished, tested changes without asking (usual backup and
 checks). Still ask for a GitHub push, destructive / data steps and anything that failed tests.

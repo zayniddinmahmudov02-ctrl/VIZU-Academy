@@ -65,9 +65,9 @@ def shared_audio_test(test: ModelTest | None) -> bool:
 # This says nothing about access: see FREE_TEST_NUMBERS.
 OPEN_TEST_NUMBERS = frozenset(range(1, 7))
 
-# Modelltest numbers a student may take WITHOUT the Multilevel Premium. Empty since 2026-11-19 (owner): every Modelltest 1–10 needs the Premium
-# (1–6 were free from 2026-11-18 to 2026-11-19). Staff always get through (vizu_pay.access.has_premium_bypass).
-FREE_TEST_NUMBERS: frozenset[int] = frozenset()
+# Only Modelltest 1's first attempt is free. Attempts 2–3 and every attempt of
+# Modelltests 2–10 require the Multilevel Premium.
+FREE_TEST_NUMBERS: frozenset[int] = frozenset({1})
 
 
 def open_test(test: ModelTest | None) -> bool:
@@ -76,7 +76,7 @@ def open_test(test: ModelTest | None) -> bool:
 
 
 def free_test(test: ModelTest | None) -> bool:
-    """True for a Multilevel Modelltest a student may take without the Premium (none since 2026-11-19)."""
+    """True for the free Modelltest 1 access rule. Attempt count is checked by the exam service."""
     return test is not None and test.sort_order in FREE_TEST_NUMBERS
 
 

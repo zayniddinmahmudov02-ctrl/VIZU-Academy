@@ -163,13 +163,13 @@ class TestOpenModelltests(unittest.TestCase):
             self.assertIn("ohne Lösung", ctx.exception.detail)
             self.assertFalse(ml.readiness(db, self.tid[7])["warn_only"])
 
-            # access (owner, 2026-11-19): every Modelltest 1–10 needs the Multilevel Premium — the lenient publish rule does not open a test
+            # Modelltest 1's first attempt is free; Modelltests 2–10 need the Premium.
             student, staff = self.users(db)
             for n in range(1, 8):
-                self.assertFalse(can_access_model_test(db.get(ModelTest, self.tid[n]), student), n)
+                self.assertEqual(can_access_model_test(db.get(ModelTest, self.tid[n]), student), n == 1, n)
                 self.assertTrue(can_access_model_test(db.get(ModelTest, self.tid[n]), staff), n)
             self.assertFalse(can_access_model_test(db.get(ModelTest, self.tid[1]), None))
-            self.assertEqual(ml.FREE_TEST_NUMBERS, frozenset())
+            self.assertEqual(ml.FREE_TEST_NUMBERS, frozenset({1}))
 
             from app.models.user_entitlement import PRODUCT_MULTILEVEL_PREMIUM, UserEntitlement
             from app.services.vizu_pay import multilevel_premium
@@ -180,8 +180,8 @@ class TestOpenModelltests(unittest.TestCase):
             for n in range(1, 8):
                 self.assertTrue(can_access_model_test(db.get(ModelTest, self.tid[n]), student), n)
             overview = multilevel_premium.tests_overview(db)
-            self.assertEqual(overview["free"], 0)
-            self.assertEqual(overview["premium_total"], overview["total"])
+            self.assertEqual(overview["free"], 1)
+            self.assertEqual(overview["premium_total"], overview["total"] - 1)
             db.rollback()
 
     def test_2_script_plan_and_apply(self):

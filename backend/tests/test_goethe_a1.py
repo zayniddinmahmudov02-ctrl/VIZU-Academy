@@ -325,7 +325,7 @@ class TestGoetheFlow(unittest.TestCase):
             db.commit()
 
             cards = exam.list_exams(db, student, goethe.level_ids(db))
-            self.assertEqual([c["is_locked"] for c in cards[:2]], [False, True])  # Modelltest 1 free, the rest Premium
+            self.assertEqual([c["is_locked"] for c in cards[:2]], [False, True]) # Modelltest 1: only the first attempt; the rest require the A1 course
             with self.assertRaises(HTTPException) as locked:
                 exam.start_attempt(db, student, self.test_ids[1])
             self.assertEqual(locked.exception.status_code, 403)
@@ -345,6 +345,9 @@ class TestGoetheFlow(unittest.TestCase):
             result = exam.results(db, student, attempt.id)
             # Hören 8 × 1.5 = 12, Lesen 12, Schreiben (3 + 2) × 2 = 10, Sprechen (2 + 3 + 3 + 2) × 1.5 = 15
             self.assertEqual((result["status"], result["total_score"], result["result_level"], result["passed"]), ("GRADED", 49, "GUT", True))
+            with self.assertRaises(HTTPException) as second_free:
+                exam.start_attempt(db, student, first)
+            self.assertEqual((second_free.exception.status_code, second_free.exception.detail), (403, "PREMIUM_REQUIRED"))
             self.assertEqual({s["type"]: (s["score"], s["max"], s["points"], s["level"]) for s in result["sections"]},
                              {"LESEN": (12, 12, 12, None), "HOEREN": (8, 12, 12, None), "SCHREIBEN": (10, 12, 10, None), "SPRECHEN": (10, 12, 15, None)})
             self.assertEqual(result["sections"][2]["evaluation"]["max_converted_score"], 12)

@@ -21,7 +21,7 @@ def pkg(code, **changes):
 class TestPackageDefaults(unittest.TestCase):
     def test_prices_durations_and_status(self):
         expected = {
-            "A1": (50_000, 30, "ACTIVE", ["A1"]),
+            "A1": (49_000, 30, "ACTIVE", ["A1"]),
             "A2": (99_000, 30, "ACTIVE", ["A2"]),
             "B1": (100_000, 60, "ACTIVE", ["B1"]),
             "A1_B1": (200_000, 180, "ACTIVE", ["A1", "A2", "B1"]),
@@ -36,7 +36,7 @@ class TestPackageDefaults(unittest.TestCase):
                 self.assertEqual((cfg["sale_price"], cfg["duration_days"], cfg["status"], cfg["levels"]), (price, days, status, levels))
 
     def test_a1_a2_original_prices_unchanged(self):
-        self.assertEqual((offers.OFFERS["A1"]["original_price"], offers.OFFERS["A1"]["discount_percent"]), (100_000, 50))
+        self.assertEqual((offers.OFFERS["A1"]["original_price"], offers.OFFERS["A1"]["discount_percent"]), (100_000, 51))
         self.assertEqual((offers.OFFERS["A2"]["original_price"], offers.OFFERS["A2"]["discount_percent"]), (200_000, 50))
 
     def test_purchasable(self):
@@ -89,7 +89,7 @@ class TestPackageDefaults(unittest.TestCase):
         with config():
             listed = VizuPayService(MagicMock()).list_plans()
         self.assertEqual({p["plan"]: p["price"] for p in listed},
-                         {"A1": 50_000, "A2": 99_000, "B1": 100_000, "A1_B1": 200_000, "A1_C1": 400_000})
+                         {"A1": 49_000, "A2": 99_000, "B1": 100_000, "A1_B1": 200_000, "A1_C1": 400_000})
 
     def test_one_free_lesson(self):
         with config():

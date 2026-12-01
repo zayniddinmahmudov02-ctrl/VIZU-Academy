@@ -209,7 +209,7 @@ API prefixes are listed without `/api/v1` (every router is mounted bare and unde
   computes every price. Only lesson 1 of each course is free.
 - **Multilevel Modelltest Premium (2026-11-16, migration `a7c4e2f9b1d8`):** `be/services/vizu_pay/multilevel_premium.py` — one
   purchase (`plan = ML_PREMIUM`, default 99 000 = `offers.ML_PREMIUM_PRICE`, admin override `app_settings["multilevel_premium"]`)
-  opens **every** Multilevel Modelltest 1–10, unlimited (owner 2026-11-19: nothing is free; `multilevel_service.FREE_TEST_NUMBERS` is empty —
+  opens **every** Multilevel Modelltest 2–10, unlimited (owner 2026-12-01: Modelltest 1's first attempt is free;
   `OPEN_TEST_NUMBERS` 1–6 is only the lenient publish rule); access = active `user_entitlements` row (PAYMENT on approval, PROMO for a 100 %
   Multilevel code) or staff (`access.can_access_model_test` → `free_test` or `has_multilevel_premium`; legacy Premium does not open it); manual
   card payment with receipt or "Chek mavjud emas" + date/time, no auto-expiry, one open ML order, refund revokes. Student
@@ -581,7 +581,7 @@ notifications, support, advertisements ("Werbung-Banner"), achievements.
 - **Content:** `app/data/goethe_a1/mt01–10.json` + `images/` (Hören Teil 1 and Sprechen Teil 3 are pictures); scripts, each plan / apply
   --confirm: `goethe_a1_import` (fills only empty DRAFT tests), `goethe_a1_keys` (publisher's Lösungsschlüssel `loesungen.json`, Hören + Lesen),
   `goethe_a1_audio --dir <folder> [--publish]` (files "…Test<n>, Teil<1|2>.mp3", fills only empty Teile). All 10 published 2026-11-30.
-  Access: Modelltest 1 free, 2–10 legacy Premium (`vizu_pay/access.py`; not sold any more — owner decision open).
+  Access: Modelltest 1's first attempt is free, 2–10 require the purchased A1 course (49 000 UZS) (`vizu_pay/access.py`; owner 2026-12-01).
 - **UI:** student `fe/app/(dashboard)/vorbereitung/goethe-a1/` (the exam overview is the shared `exam-overview.tsx`), admin
   `/admin/mock-exams/goethe-a1` (publish, answer keys, audio `?exam=goethe-a1`, attempts + override 0–12).
 - **Tests:** `tests/test_goethe_a1.py`; E2E `goethe-a1.spec.ts` (local seed `D:\vz_tmp\work\ga_e2e_seed.py`).

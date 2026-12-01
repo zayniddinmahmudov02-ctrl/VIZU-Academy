@@ -21,7 +21,7 @@ from unittest.mock import patch
 from fastapi import HTTPException
 
 DB_URL = os.environ.get("VIZU_WB_TEST_DB_URL")
-ALL = list(range(1, 11))  # since 2026-11-19 every Multilevel Modelltest needs the Premium
+ALL = list(range(1, 11))
 PNG = b"\x89PNG\r\n\x1a\n" + b"\x00" * 64
 TASHKENT = timezone(timedelta(hours=5))
 
@@ -202,10 +202,10 @@ class TestMultilevelPremiumAgainstDatabase(unittest.TestCase):
             a, b, c, d, admin = self.users(db)
             cards = self.mine(db, a)
             self.assertEqual([e["number"] for e in cards], list(range(1, 11)))
-            # every Modelltest 1–10 needs the Premium (owner, 2026-11-19; 1–6 were free 2026-11-18 … 19)
-            self.assertEqual([e["number"] for e in cards if e["is_locked"]], ALL)
+            # Modelltest 1: first attempt free; Modelltest 2–10 need the Premium.
+            self.assertEqual([e["number"] for e in cards if e["is_locked"]], list(range(2, 11)))
             self.assertEqual([e["number"] for e in cards if e["available"]], [1, 7])  # the others: "Tayyorlanmoqda", no fake content
-            for i in (0, 6):  # Modelltest 1 (lenient publish rule) and 7: both behind the Premium
+            for i in (6,):  # Modelltest 7 remains behind the Premium
                 with self.assertRaises(HTTPException) as ctx:
                     exam.start_attempt(db, a, self.test_ids[i])
                 self.assertEqual((ctx.exception.status_code, ctx.exception.detail), (403, "PREMIUM_REQUIRED"))
@@ -213,8 +213,8 @@ class TestMultilevelPremiumAgainstDatabase(unittest.TestCase):
             status = ml.status(db, a)
             self.assertEqual((status["product"]["price"], status["product"]["currency"], status["entitled"]), (99_000, "UZS", False))
             mine = {k: status["tests"][k] for k in ("free", "premium_total", "premium_available")}
-            self.assertEqual(mine["free"], 0)
-            self.assertGreaterEqual(mine["premium_total"], 10)
+            self.assertEqual(mine["free"], 1)
+            self.assertGreaterEqual(mine["premium_total"], 9)
             self.assertEqual(status["cards"][0]["number"], "9860040114063742")
             self.assertEqual(ml.quote(db, a, None)["final_amount"], 99_000)
 
