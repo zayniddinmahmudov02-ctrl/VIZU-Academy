@@ -7,6 +7,7 @@
   data; the model returns {"in_scope": bool, "answer": text}. When it says false — or a known prompt-injection phrase is found before the
   call — the student gets the fixed refusal text (written here, never by the model). A reply that is not that JSON is an error, never shown.
 * Rate: at most `MAX_PER_MINUTE` messages per student and minute; message length 1..`MAX_MESSAGE`; only the owner reads / clears the conversation.
+* History: every answered or refused question is saved (the screen shows the last `HISTORY_LIMIT` messages); only a failed request (the AI was not reached) is not.
 * AI: Gemini like the other features (`GEMINI_API_KEY`), or an OpenAI-compatible gateway (OmniRoute) when `AI_TEACHER_BASE_URL` is set.
   No key is ever returned or logged, nor is the text of a question."""
 
@@ -165,9 +166,28 @@ def parse_answer(raw: str) -> tuple[bool, str]:
 
 
 def _recent_turns(db: Session, user_id) -> list[dict]:
-    rows = db.scalars(select(AiTeacherMessage).where(AiTeacherMessage.user_id == user_id)
-                      .order_by(AiTeacherMessage.created_at.desc()).limit(CONTEXT_MESSAGES)).all()
-    return [{"role": m.role, "content": m.content} for m in reversed(rows)]
+    """The last conversation turns for the model. Refused exchanges (injection / out of scope: the fixed refusal as the answer) stay in the history
+    but are never sent back to the model; earlier student text is wrapped as untrusted data like the new one."""
+    rows = list(reversed(db.scalars(select(AiTeacherMessage).where(AiTeacherMessage.user_id == user_id)
+                                    .order_by(AiTeacherMessage.created_at.desc()).limit(CONTEXT_MESSAGES * 3)).all()))
+    turns: list[dict] = []
+    for i, m in enumerate(rows):
+        if m.role == ROLE_USER:
+            if i + 1 < len(rows) and rows[i + 1].role == ROLE_ASSISTANT and rows[i + 1].content == REFUSAL:
+                continue
+            turns.append({"role": m.role, "content": f"<student_message>\n{m.content}\n</student_message>"})
+        elif m.content != REFUSAL:
+            turns.append({"role": m.role, "content": m.content})
+    while turns and turns[0]["role"] != ROLE_USER:  # a context never starts with the teacher's answer
+        turns.pop(0)
+    return turns[-CONTEXT_MESSAGES:]
+
+
+def _save_exchange(db: Session, user_id, question: str, answer: str, level: str) -> None:
+    now = datetime.now(timezone.utc)  # explicit times: both rows are written in one transaction, now() would be equal and the order undefined
+    db.add(AiTeacherMessage(user_id=user_id, role=ROLE_USER, content=question, level=level, created_at=now))
+    db.add(AiTeacherMessage(user_id=user_id, role=ROLE_ASSISTANT, content=answer, level=level, created_at=now + timedelta(milliseconds=1)))
+    db.commit()
 
 
 def chat(db: Session, user: User, message: str, level: str) -> dict:
@@ -183,7 +203,8 @@ def chat(db: Session, user: User, message: str, level: str) -> dict:
     if recent >= MAX_PER_MINUTE:
         raise _err(429, "AI_TEACHER_RATE: Bitte warte kurz, bevor du die nächste Frage stellst.")
 
-    if _INJECTION.search(text):  # no AI call, no quota, nothing stored
+    if _INJECTION.search(text):  # no AI call, no quota; the question and the refusal are kept in the history like every other question
+        _save_exchange(db, user.id, text, REFUSAL, level)
         return {"answer": REFUSAL, "in_scope": False, "usage": usage(db, user)}
 
     day = today()
@@ -199,8 +220,5 @@ def chat(db: Session, user: User, message: str, level: str) -> dict:
         raise _err(503, "AI_TEACHER_UNAVAILABLE: Der KI-Lehrer ist gerade nicht erreichbar. Deine Frage wurde nicht gezählt.") from None
 
     shown = answer if in_scope else REFUSAL
-    now = datetime.now(timezone.utc)  # explicit times: both rows are written in one transaction, now() would be equal and the order undefined
-    db.add(AiTeacherMessage(user_id=user.id, role=ROLE_USER, content=text, level=level, created_at=now))
-    db.add(AiTeacherMessage(user_id=user.id, role=ROLE_ASSISTANT, content=shown, level=level, created_at=now + timedelta(milliseconds=1)))
-    db.commit()
+    _save_exchange(db, user.id, text, shown, level)
     return {"answer": shown, "in_scope": in_scope, "usage": usage(db, user)}

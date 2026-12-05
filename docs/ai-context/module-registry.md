@@ -53,7 +53,7 @@ API prefixes are listed without `/api/v1` (every router is mounted bare and unde
   (`free_lessons`, card `free` → "Bepul"); lesson 2+ → 403 `PREMIUM_REQUIRED` unless an APPROVED, unexpired order covers
   the level (A1–C1 snapshot opens B2/C1 when released); `LEVEL_SALES_CLOSED` only when no ACTIVE package opens the level
   (`offers.level_purchasable`). `is_preview` opens only videos without a lesson. UI: closed card / direct URL opens
-  `lms-purchase-modal` ("Kursni davom ettirish uchun xarid qiling!", Xarid qilish → `/angebote`, Ortga qaytish).
+  `lms-purchase-modal` ("Kursni davom ettirish uchun xarid qiling!", Xarid qilish → `/purchases/video-courses` (was `/angebote`), Ortga qaytish).
 - **Depends on:** Payments (access), Progress, every skill module.
 
 ## 3. A1–C1 courses (content)
@@ -197,7 +197,7 @@ API prefixes are listed without `/api/v1` (every router is mounted bare and unde
   description per language), `subscription_orders` (+ `included_levels` / `duration_days` snapshot), `promo_codes`
   (+ `requires_approval`), `promo_code_requests`, `promo_code_redemptions`, `app_settings` (key `angebote`: levels,
   lesson-access gate "sales", free lessons).
-- **Frontend:** `fe/app/(dashboard)/{vizu-pay,angebote}` (sidebar "Xarid qilish"), `fe/features/vizu-pay/` (offer card,
+- **Frontend:** `fe/app/(dashboard)/{vizu-pay,angebote}` (redirects to `/purchases/video-courses` since 2026-12-06; the content lives in `fe/features/purchases/`), `fe/features/vizu-pay/` (offer card,
   A1–C1 warning modal, checkout with promo approval); admin `fe/app/admin/angebote` (packages + levels),
   `fe/app/admin/payments` (management, history, package purchases, promo codes, promo approvals, discount stats — no
   Telegram tab), `premium-users`.
@@ -442,7 +442,7 @@ filtered in the browser), so access rules stay server-side. Server results show 
 `global-search.spec.ts` (needs a published song and book in the E2E database).
 
 **Student navigation (since 2026-11-15, frontend only):** the dashboard `fe/components/dashboard/home/dashboard-hub.tsx` has five cards
-(`data-card` courses → `/kurse`, media → `/medien`, prep → `/vorbereitung`, certificates → `/certificates`, purchase → `/angebote`); quick buttons
+(`data-card` courses → `/kurse`, media → `/medien`, prep → `/vorbereitung`, certificates → `/certificates`, purchase → `/purchases` since 2026-12-06 (was `/angebote`)); quick buttons
 directly under the Werbung banner (`dashboard-quick-links.tsx`, since 2026-11-29, `data-testid="quick-link"`): my-teacher → `/my-teacher`
 "Mein Lehrer/in", online-courses → `/online-kurse`, dictionary → `/woerterbuch` "Lug'at / Wörterbuch"; the level
 buttons A1–C1 live only on `/kurse` (`components/lms/lms-level-card.tsx`, `data-status` from `features/lms/level-status.ts`: ACTIVE if owned
@@ -624,7 +624,10 @@ notifications, support, advertisements ("Werbung-Banner"), achievements.
   OR `owns_level(user, "A1")` (A1 course ⇒ free, 409 `INCLUDED_WITH_A1` on an order) OR active entitlement. Admin order filter `kind=goethe`, category `GOETHE_A1`.
 - **Xarid qilish** (`/purchases` → `/purchases/video-courses` | `/mock-tests` | `/online-courses`; `fe/features/purchases/`): Video-Kurslar = `/vizu-pay/offers` + `/status` + LMS levels
   (existing `CheckoutModal`); Mock-Testlar = `/vizu-pay/multilevel` (existing modal) + `/vizu-pay/goethe-a1` (`goethe-a1-modal.tsx`); Online-Kurslar = `/online-courses`
-  (existing `PaymentModal`). Sidebar entry "Kauf-Center / Xarid markazi" is NEW and separate from "Angebote" (uz label "Xarid qilish", `/angebote`, unchanged — e2e specs rely on it).
+  (existing `PaymentModal`). **2026-12-06 (owner): the old "Angebote / Xarid qilish" section is gone** — `/angebote` + `/vizu-pay` redirect to `/purchases/video-courses` (query kept), the
+  Video-Kurslar tab holds what the old page held (status + promo code, price request, request list, order history, `?offer=` checkout), `vizu-pay-page.tsx` deleted, in-app links point to
+  `/purchases/video-courses`; admin `/admin/angebote` (prices) stays. No sidebar entry: Xarid markazi = the dashboard hub tile (`/purchases`); sidebar "Medallar" (`/achievements`) took the old slot.
+  AI Teacher history: every question is saved, injection refusals too; refused pairs are not sent to the model again (`_recent_turns`).
 - **Dashboard** (`components/dashboard/home/`): `dashboard-quick-links.tsx` now has 5 buttons (AI Ustoz, Ustozga savol with the server's used/limit + remaining as a second line inside
   the same 44 px button); `medals-strip.tsx` inside `learning-streak-card.tsx` (earned first, newest first, locked greyed, count = progress) links to `/achievements`
   (existing `AchievementsCard`, was unused since 2026-11-15). No card was resized or removed.

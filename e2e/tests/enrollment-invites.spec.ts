@@ -38,7 +38,7 @@ test.describe("course enrollment", () => {
     const a2 = page.locator('[data-testid="lms-level-card"][data-level="A2"]');
     await expect(a2.getByTestId("lms-level-price")).toBeVisible();
     await a2.getByTestId("lms-level-enroll").click();
-    await expect(page).toHaveURL(/\/angebote\?offer=A2/);
+    await expect(page).toHaveURL(/\/purchases\/video-courses\?offer=A2/);
     await expect(page.getByRole("button", { name: "Buyurtmani yuborish" })).toBeVisible();  // checkout opened
 
     const form = new FormData();
@@ -51,7 +51,7 @@ test.describe("course enrollment", () => {
     await expect(a2.getByTestId("lms-level-payment")).toHaveAttribute("data-payment", "PENDING");
     await expect(a2.getByTestId("lms-level-enroll")).toHaveCount(0);
 
-    await page.goto("/angebote");
+    await page.goto("/purchases/video-courses");
     const row = page.getByTestId("order-row").first();
     await expect(row).toHaveAttribute("data-state", "PENDING");
     page.once("dialog", (d) => d.accept());

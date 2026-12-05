@@ -56,7 +56,7 @@ export default function LmsLevelClient({ level }: { level: string }) {
                   </Link>
                 )}
                 {sale?.payment && !sale.owned && (
-                  <Link href="/angebote" data-testid="lms-level-payment" data-payment={paymentState(sale.payment.status)}
+                  <Link href="/purchases/video-courses" data-testid="lms-level-payment" data-payment={paymentState(sale.payment.status)}
                         className="inline-flex items-center gap-2 rounded-xl bg-white/15 px-4 py-2.5 text-sm font-semibold text-white ring-1 ring-white/30">
                     {t(`lms.pay${paymentState(sale.payment.status)}`)}
                   </Link>

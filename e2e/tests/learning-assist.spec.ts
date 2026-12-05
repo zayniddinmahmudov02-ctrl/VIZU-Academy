@@ -57,13 +57,14 @@ test.describe("dashboard additions", () => {
     }
   });
 
-  test("sidebar has the new entries and the medals section once each; the old Angebote entry is gone (the page itself stays)", async ({ page, isMobile }) => {
+  test("sidebar: AI Teacher, Ustozga Savol and Medallar once each; no purchase entry (Xarid markazi is a dashboard tile); /angebote redirects", async ({ page, isMobile }) => {
     test.skip(isMobile, "the sidebar is a drawer on a phone");
     await loginStudent(page);
-    for (const href of ["/purchases", "/ai-teacher", "/ustozga-savol", "/achievements"]) await expect(page.locator(`aside a[href="${href}"]`)).toHaveCount(1);
-    await expect(page.locator('aside a[href="/angebote"]')).toHaveCount(0);
-    await page.goto("/angebote");
-    await expect(page).toHaveURL(/\/angebote$/);
+    for (const href of ["/ai-teacher", "/ustozga-savol", "/achievements"]) await expect(page.locator(`aside a[href="${href}"]`)).toHaveCount(1);
+    for (const href of ["/angebote", "/purchases"]) await expect(page.locator(`aside a[href="${href}"]`)).toHaveCount(0);
+    await expect(page.locator('[data-testid="dashboard-hub"] [data-card="purchase"]')).toHaveAttribute("href", "/purchases");
+    await page.goto("/angebote?offer=A2");
+    await expect(page).toHaveURL(/\/purchases\/video-courses\?offer=A2$/);
   });
 });
 

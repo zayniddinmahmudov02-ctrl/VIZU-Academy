@@ -240,7 +240,7 @@ test.describe.serial("multilevel modelltest premium", () => {
 
   test("course promo request: student asks, admin creates a personal code, the student sees it (nothing is opened by it)", async ({ page }) => {
     await studentLogin(page, b);
-    await page.goto("/angebote");
+    await page.goto("/purchases/video-courses");
     const box = page.getByTestId("course-promo-request");
     await expect(box).toContainText("Promo so'rovi");
     await box.getByTestId("course-request-plan").selectOption("A1_B1");
@@ -265,7 +265,7 @@ test.describe.serial("multilevel modelltest premium", () => {
 
     await signOut(page);
     await studentLogin(page, b);
-    await page.goto("/angebote");
+    await page.goto("/purchases/video-courses");
     const approved = page.locator('[data-testid="promo-request-row"][data-kind="COURSE_REQUEST"][data-status="APPROVED"]').first();
     await expect(approved.getByTestId("promo-request-code")).toContainText("REQ-");
     await expect(approved.getByTestId("promo-request-code")).toContainText("50% chegirma");

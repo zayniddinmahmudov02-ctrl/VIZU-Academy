@@ -35,9 +35,9 @@ test("access dates are shown on the Tashkent calendar", () => {
 
 test("renew leads to the level's own offer when it is on sale", () => {
   const offer = { code: "A1", kind: "LEVEL", purchasable: true };
-  assert.equal(renewHref(sale({ offer })), "/angebote?offer=A1");
-  assert.equal(renewHref(sale({ offer: { ...offer, code: "A1 B1" } })), "/angebote?offer=A1%20B1");
-  assert.equal(renewHref(sale({ offer: { ...offer, purchasable: false } })), "/angebote");
-  assert.equal(renewHref(sale()), "/angebote");
-  assert.equal(renewHref(undefined), "/angebote");
+  assert.equal(renewHref(sale({ offer })), "/purchases/video-courses?offer=A1");
+  assert.equal(renewHref(sale({ offer: { ...offer, code: "A1 B1" } })), "/purchases/video-courses?offer=A1%20B1");
+  assert.equal(renewHref(sale({ offer: { ...offer, purchasable: false } })), "/purchases/video-courses");
+  assert.equal(renewHref(sale()), "/purchases/video-courses");
+  assert.equal(renewHref(undefined), "/purchases/video-courses");
 });

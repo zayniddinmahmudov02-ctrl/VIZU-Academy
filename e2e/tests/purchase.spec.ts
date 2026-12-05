@@ -30,8 +30,8 @@ test.describe.serial("purchase", () => {
     await loginViaForm(page, student, PASSWORD);
     await expect(page).toHaveURL(/\/dashboard/);
     await setLang(page, "uz");
-    await page.goto("/angebote");
-    await expect(page.getByRole("heading", { name: "Xarid qilish" })).toBeVisible();
+    await page.goto("/purchases/video-courses");
+    await expect(page.getByRole("heading", { name: "Xarid markazi" })).toBeVisible();
 
     for (const code of ["B2", "C1", "B2_C1"]) {
       const card = page.locator(`[data-offer="${code}"]`);
@@ -62,7 +62,7 @@ test.describe.serial("purchase", () => {
     await loginViaForm(page, student, PASSWORD);
     await expect(page).toHaveURL(/\/dashboard/);
     await setLang(page, "uz");
-    await page.goto("/angebote");
+    await page.goto("/purchases/video-courses");
     await page.locator('[data-offer="A1_B1"]').getByTestId("offer-buy").click();
     const dialog = page.getByRole("dialog");
     await dialog.getByLabel("Chegirma kodi (ixtiyoriy)").fill("E2EAPPROVE");
@@ -105,7 +105,7 @@ test.describe.serial("purchase", () => {
     await loginViaForm(page, student, PASSWORD);
     await expect(page).toHaveURL(/\/dashboard/);
     await setLang(page, "uz");
-    await page.goto("/angebote");
+    await page.goto("/purchases/video-courses");
     await page.locator('[data-offer="A1_B1"]').getByTestId("offer-buy").click();
     const dialog = page.getByRole("dialog");
     await dialog.getByLabel("Chegirma kodi (ixtiyoriy)").fill("E2EAPPROVE");
@@ -120,13 +120,16 @@ test.describe.serial("purchase", () => {
     await expect(page).toHaveURL(/\/dashboard/);
     await setLang(page, "uz");
     const nav = page.locator("aside");
-    await expect(nav.getByRole("link", { name: "Xarid qilish" })).toBeVisible();
-    for (const [code, label] of [["en", "Purchase"], ["ru", "Покупка"], ["de", "Angebote"]] as const) {
+    // the purchase center is a dashboard tile (no sidebar entry any more); "Xarid qilish" / "Angebote" no longer exist in the menu
+    await expect(nav.getByRole("link", { name: "Xarid qilish" })).toHaveCount(0);
+    const tile = page.locator('[data-testid="dashboard-hub"] [data-card="purchase"] h3');
+    await expect(tile).toHaveText("Xarid markazi");
+    for (const [code, label] of [["en", "Purchase center"], ["ru", "Центр покупок"], ["de", "Kauf-Center"]] as const) {
       await nav.locator(`button[data-lang="${code}"]`).click();
-      await expect(nav.getByRole("link", { name: label })).toBeVisible();
+      await expect(tile).toHaveText(label);
     }
     await nav.locator('button[data-lang="ru"]').click();
-    await page.goto("/angebote");
+    await page.goto("/purchases/video-courses");
     await expect(page.locator('[data-offer="B2"]')).toContainText("Скоро");
     await page.screenshot({ path: "test-results/purchase-ru.png", fullPage: true });
   });

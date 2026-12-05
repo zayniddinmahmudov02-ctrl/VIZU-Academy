@@ -13,7 +13,7 @@ function price(t: (k: string, v?: Record<string, string | number>) => string, n:
   return n == null ? "—" : t("lms.som", { n: n.toLocaleString("ru-RU").replace(/ /g, " ") });
 }
 
-const buyHref = (code?: string) => (code ? `/angebote?offer=${encodeURIComponent(code)}` : "/angebote");
+const buyHref = (code?: string) => (code ? `/purchases/video-courses?offer=${encodeURIComponent(code)}` : "/purchases/video-courses");
 
 /** "Buy to continue" sheet for a closed lesson of a level. Every price /
  * package / free-lesson number comes from the backend (GET /lms/levels/{level}

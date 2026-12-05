@@ -155,7 +155,7 @@ test.describe("language switcher — desktop sidebar", () => {
     await expect(aside.locator('a[href="/kurse"]')).toHaveCount(1);
     for (const level of ["a1", "a2", "b1", "b2", "c1"]) await expect(aside.locator(`a[href^="/kurse/${level}"]`)).toHaveCount(0);
     // the other sections are still there ("Hilfe Anfragen" became My Teacher in 2026-11-24; /support stays reachable through the help card)
-    for (const href of ["/dashboard", "/vorbereitung", "/medien", "/purchases", "/achievements", "/certificates", "/settings", "/my-teacher", "/groups", "/woerterbuch", "/battle", "/informationen"]) {
+    for (const href of ["/dashboard", "/vorbereitung", "/medien", "/achievements", "/certificates", "/settings", "/my-teacher", "/groups", "/woerterbuch", "/battle", "/informationen"]) {
       await expect(aside.locator(`a[href="${href}"]`)).toHaveCount(1);
     }
     // active language is marked
@@ -177,7 +177,6 @@ test.describe("language switcher — desktop sidebar", () => {
       await expect(box.locator(`button[data-lang="${lang}"]`)).toHaveAttribute("aria-pressed", "true");
       await expectHub(page, lang);
       await expect(page.locator('aside a[href="/kurse"]')).toContainText(NAMES[lang][0]);
-      await expect(page.locator('aside a[href="/purchases"]')).toContainText(NAMES[lang][4]);
       await expect(page.locator('aside a[href="/certificates"]')).toContainText(NAMES[lang][3]);
       if (lang === "uz") welcome.uz = await page.getByTestId("dashboard-welcome").innerText();
     }

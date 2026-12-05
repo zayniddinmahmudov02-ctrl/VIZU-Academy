@@ -65,7 +65,7 @@ export default function BookCard({ book, isPremium, onOpen }: Props) {
     <motion.div whileHover={{ y: -3 }} transition={{ duration: 0.2 }}>
       {locked ? (
         <Link
-          href="/angebote"
+          href="/purchases/video-courses"
           className="block rounded-2xl border border-slate-200 bg-slate-100 p-3 transition-all duration-300 dark:border-slate-700 dark:bg-slate-800"
         >
           {content}

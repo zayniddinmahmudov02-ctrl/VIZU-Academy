@@ -24,7 +24,7 @@ export default function ModuleCard({
   href,
 }: Props) {
   const { t } = useTranslation();
-  const target = locked ? "/angebote" : href;
+  const target = locked ? "/purchases/video-courses" : href;
   // Cosmetic only — only the course's first lesson is free; anything else
   // shown unlocked here was bought (Angebote). Actual access is enforced
   // server-side regardless of this label.

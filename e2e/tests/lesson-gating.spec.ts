@@ -81,7 +81,7 @@ test.describe.serial("lesson gating", () => {
     // "Xarid qilish" -> the purchase page
     await page.goto(`/lektion/${lessons[2].id}`);
     await page.getByTestId("lms-purchase-buy").click();
-    await expect(page).toHaveURL(/\/angebote\?offer=A2/);
+    await expect(page).toHaveURL(/\/purchases\/video-courses\?offer=A2/);
   });
 
   test("no purchase: the API refuses lesson 2+ and hides paid quizzes", async () => {
@@ -107,7 +107,7 @@ test.describe.serial("lesson gating", () => {
     await loginViaForm(page, student, PASSWORD);
     await expect(page).toHaveURL(/\/dashboard/);
     await setLang(page, "uz");
-    await page.goto("/angebote");
+    await page.goto("/purchases/video-courses");
     await page.locator('[data-offer="A2"]').getByTestId("offer-buy").click();
     const dialog = page.getByRole("dialog");
     await dialog.locator('input[type="file"]').setInputFiles({ name: "chek.png", mimeType: "image/png",

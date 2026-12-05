@@ -62,5 +62,5 @@ export function accessDate(iso: string | null | undefined): string {
 
 /** Where "renew" leads: the level's own offer when it is on sale, else the purchase page (the student picks a package there). */
 export function renewHref(sale: Pick<LmsLevelSale, "offer"> | undefined): string {
-  return sale?.offer?.purchasable ? `/angebote?offer=${encodeURIComponent(sale.offer.code)}` : "/angebote";
+  return sale?.offer?.purchasable ? `/purchases/video-courses?offer=${encodeURIComponent(sale.offer.code)}` : "/purchases/video-courses";
 }

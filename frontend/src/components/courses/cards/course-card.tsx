@@ -98,7 +98,7 @@ function CoursePriceFooter({ offer, status }: { offer: Offer; status?: Subscript
       </div>
       {state === "available" ? (
         <Link
-          href={`/angebote?offer=${encodeURIComponent(offer.code)}`}
+          href={`/purchases/video-courses?offer=${encodeURIComponent(offer.code)}`}
           className="mt-4 flex w-full items-center justify-center gap-2 rounded-button bg-accent-blue py-2.5 text-sm font-bold text-white shadow-md transition-all hover:bg-orange-500 active:scale-[0.98] motion-reduce:transition-none"
         >
           {t("angebote.buy")}

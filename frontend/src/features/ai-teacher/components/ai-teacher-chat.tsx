@@ -40,7 +40,7 @@ export default function AiTeacherChat() {
   const [level, setLevel] = useState<Level>("A1");
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState<string | null>(null);
-  // a refused message (prompt injection) is answered with the fixed text but not stored by the server: kept here until the next question
+  // the answer of the last question is shown at once, before the history refetch has it (the server saves every question, refused ones too)
   const [local, setLocal] = useState<{ question: string; answer: string } | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const endRef = useRef<HTMLDivElement>(null);

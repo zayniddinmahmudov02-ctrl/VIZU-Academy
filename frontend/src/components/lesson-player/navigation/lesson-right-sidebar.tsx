@@ -149,7 +149,7 @@ function LessonAccordionItem({
   onNavigate?: () => void;
 }) {
   const { t } = useTranslation();
-  const href = lesson.isLocked ? "/angebote" : `/lessons/${lesson.id}`;
+  const href = lesson.isLocked ? "/purchases/video-courses" : `/lessons/${lesson.id}`;
   const completed = lesson.progress >= 100;
 
   return (

@@ -40,7 +40,7 @@ test.describe("course access expiry", () => {
     await expect(card.getByTestId("lms-level-status")).toHaveText("Muddati tugagan");
     await expect(card.getByTestId("lms-level-expired")).toContainText("Kursga kirish muddatingiz");
     await expect(card.getByTestId("lms-level-expired")).toContainText(DATE);
-    await expect(card.getByTestId("lms-level-renew")).toHaveAttribute("href", /\/angebote/);
+    await expect(card.getByTestId("lms-level-renew")).toHaveAttribute("href", /\/purchases\/video-courses/);
     await expect(card.getByTestId("lms-level-renew")).toHaveText(/Uzaytirish/);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1);
     await page.screenshot({ path: `test-results/expiry-card-${info.project.name}.png`, fullPage: false });

@@ -121,7 +121,7 @@ export const medalStripTranslations: T = {
 };
 
 export const purchaseTranslations: T = {
-  title: { de: "Kaufen", uz: "Xarid qilish" },
+  title: { de: "Kauf-Center", uz: "Xarid markazi" },
   subtitle: { de: "Videokurse, Modelltests und Online-Kurse an einem Ort.", uz: "Video kurslar, mock testlar va online kurslar bir joyda." },
   navLabel: { de: "Kaufbereiche", uz: "Xarid bo'limlari" },
   tabVideo: { de: "Video-Kurse", uz: "Video-Kurslar" },
