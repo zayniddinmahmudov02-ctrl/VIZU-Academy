@@ -472,7 +472,7 @@ See `deployment-map.md`, skill `vizu-deploy`, `docs/deploy-frontend.md`, `docs/l
 - **Tests:** `test_battle`, `test_battle_migration`, `test_battle_questions` (data files, validator, choice, round view, seed, admin),
   `test_battle_questions_migration`, unit `battle-utils.test.mjs`, E2E `battle.spec.ts`, `battle-dashboard.spec.ts`, `battle-questions.spec.ts`.
 - **Details / decisions:** `docs/ai-context/battle-overview.md`, `docs/battle-questions.md`.
-- **2026-12-06 (local, not deployed):** 500-point levels (`config.LEVEL_STEP`, A1 Anfänger … C1 Fortgeschritten, 2500+ = `C1+`; stored points unchanged),
+- **2026-12-06 (deployed, overlay 57):** 500-point levels (`config.LEVEL_STEP`, A1 Anfänger … C1 Fortgeschritten, 2500+ = `C1+`; stored points unchanged),
   server bonuses (streak / perfect / daily win) as unique ledger rows, daily anti-farming caps, weekly / monthly / Top-100 boards (`period_points`),
   `features/battle/components/level-panel.tsx`. The sidebar entry is now the Spiele hub (§26); `/battle` URL unchanged.
 
@@ -637,7 +637,7 @@ notifications, support, advertisements ("Werbung-Banner"), achievements.
 - **Tests:** `test_ai_teacher`, `test_teacher_questions`, `test_goethe_a1_product`, `test_ai_teacher_questions_migration`; E2E `learning-assist.spec.ts`
   (local seed `D:\vz_tmp\work\tm_e2e_seed.py`).
 
-## 26. Spiele hub + VIZU Dame (online International draughts, 2026-12-06, migration `d7a3c5e9b1f2`) — local only, NOT deployed
+## 26. Spiele hub + VIZU Dame (online International draughts, 2026-12-06, migration `d7a3c5e9b1f2`) — deployed (overlay 57)
 
 - **Backend:** `be/api/games/router.py` (`/games/checkers`, `/admin/games/checkers`, in `_ALL_ROUTERS`), `be/services/games/checkers/` (`rules` pure engine,
   `matches` server-authoritative moves / queue / rooms / clock / settle, `stats` Elo + boards + replay, `vocab`, `admin`, `config`, `settings_store`),

@@ -1,7 +1,7 @@
 # VIZU Spiele / O‘yinlar and VIZU Dame (online checkers)
 
-Status 2026-12-06: **implemented and tested locally, NOT deployed, NOT pushed** (owner decides). Migration `d7a3c5e9b1f2`
-(Alembic head, one head). Master task: Battle 500-point levels, games hub, professional online checkers.
+Status 2026-12-06: **implemented, tested locally and DEPLOYED to production as overlay 57** (owner: "deploy it full"; not pushed to GitHub yet). Migration
+`d7a3c5e9b1f2` (Alembic head, one head) applied; no match has been played on production by Claude (no test users). Master task: Battle 500-point levels, games hub, professional online checkers.
 
 ## 1. What exists
 
@@ -120,4 +120,4 @@ unique `(match_id, ply)`, unique `(user_id, match_id)` history, unique room code
   (load generator on the same machine); one poll = 6 SQL statements. A few hundred simultaneous players would justify WebSocket / more workers.
 - No computer opponent / practice mode, no spectators, no in-game chat.
 - Rate limiter is per process (fine for the single production worker).
-- Rank ranges are a first proposal. Nothing was deployed: no production migration, no production data touched.
+- Rank ranges are a first proposal. Deployed 2026-12-06 (backup `pre-spiele-dame-20261205-235619`); the E2E and load numbers above are from the local stack, not production.

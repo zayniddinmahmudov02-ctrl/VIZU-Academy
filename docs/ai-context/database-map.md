@@ -73,7 +73,7 @@ PostgreSQL; connection from settings `DATABASE_HOST/PORT/NAME/USER/PASSWORD` (na
   deadline, raw points, 0–75 score CHECK, level, grader), `mock_test_attempts.result_level/result_rule`, unique
   (attempt, question/task) on `mock_question_answers` / `mock_writing_submissions` / `mock_speaking_submissions`
   (`test_multilevel_exam_migration`).
-- **Local only, not on production (2026-12-06):** `d7a3c5e9b1f2` (head) — VIZU Dame: `checkers_players`, `checkers_matches` (board string, ply, clock, `rating_applied`,
+- **Production since 2026-12-06 (overlay 57):** `d7a3c5e9b1f2` (head) — VIZU Dame: `checkers_players`, `checkers_matches` (board string, ply, clock, `rating_applied`,
   unique room code), `checkers_moves` (unique `(match_id, ply)`, `word_id`), `checkers_rating_history` (unique `(user_id, match_id)`), `checkers_queue`,
   `checkers_reports`, `checkers_words` (60 seeded), `checkers_settings`; plus index `ix_battle_points_ledger_created_at`. Additive; downgrade drops exactly these
   (`test_checkers_migration`). Battle levels need no migration (mapping only).
