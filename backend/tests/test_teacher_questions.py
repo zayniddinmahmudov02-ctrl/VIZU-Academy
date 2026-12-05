@@ -248,6 +248,23 @@ class TestTeacherQuestions(unittest.TestCase):
             with self.assertRaises(HTTPException):
                 service.set_status(db, t, qid, "PENDING")
 
+    def test_a_thread_is_capped(self):
+        from fastapi import HTTPException
+
+        from app.models.teacher_question import TeacherQuestion
+        from app.services.teacher_questions import service
+
+        with self.Session() as db:
+            s = self._user(db)
+            qid = uuid.UUID(self._ask(db, s, 1)["id"])
+            db.get(TeacherQuestion, qid).reply_count = service.THREAD_MAX - 1
+            db.commit()
+            service.follow_up(db, s, qid, "Die letzte Nachricht")
+            with self.assertRaises(HTTPException) as cm:
+                service.follow_up(db, s, qid, "Eine zu viel")
+            self.assertEqual(cm.exception.status_code, 409)
+            self.assertTrue(str(cm.exception.detail).startswith("THREAD_FULL"))
+
     def test_filters(self):
         from app.services.teacher_questions import service
 

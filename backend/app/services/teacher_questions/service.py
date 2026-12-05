@@ -43,6 +43,7 @@ DAILY_LIMIT = 5
 TITLE_MIN, TITLE_MAX = 3, 160
 BODY_MIN, BODY_MAX = 10, 4000
 REPLY_MAX = 4000
+THREAD_MAX = 100  # messages per question: a student cannot grow one thread (and notify the teacher) without end
 ATTACHMENT_MAX = 5 * 1024 * 1024
 STORAGE_PREFIX = "teacher-questions"
 TZ = ZoneInfo("Asia/Tashkent")
@@ -224,6 +225,8 @@ def follow_up(db: Session, student: User, question_id: UUID, body: str) -> dict:
     q = _own(db, student, question_id)
     if q.status == STATUS_CLOSED:
         raise _err(409, "CLOSED: Diese Frage ist abgeschlossen.")
+    if q.reply_count >= THREAD_MAX:
+        raise _err(409, "THREAD_FULL: Diese Unterhaltung ist voll. Bitte stelle eine neue Frage.")
     db.add(TeacherQuestionReply(question_id=q.id, author_id=student.id, author_role=AUTHOR_STUDENT, body=body))
     q.reply_count += 1
     if q.status == STATUS_ANSWERED:

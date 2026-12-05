@@ -262,7 +262,7 @@ def _unreferenced_audio_files(db: Session) -> list[dict]:
     return [
         {"file_name": f.name, "size_bytes": f.stat().st_size}
         for f in sorted(root.rglob("*"))
-        if f.is_file() and str(f.resolve()) not in referenced
+        if f.is_file() and str(f.resolve()) not in referenced and f.parent.name != "teacher-questions"  # student attachments (Ustozga Savol) are not audio
     ]
 
 
