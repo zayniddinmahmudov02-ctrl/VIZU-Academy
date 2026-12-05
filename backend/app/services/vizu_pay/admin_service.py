@@ -129,6 +129,8 @@ class AdminVizuPayService:
             query = query.filter(SubscriptionOrder.plan.in_(list(offer_config.offer_codes())))
         elif kind == "multilevel":
             query = query.filter(SubscriptionOrder.plan == offer_config.ML_PREMIUM_PLAN)
+        elif kind == "goethe":
+            query = query.filter(SubscriptionOrder.plan == offer_config.GA1_PLAN)
         if user_id:
             query = query.filter(SubscriptionOrder.user_id == UUID(user_id))
         if search:
@@ -226,6 +228,8 @@ class AdminVizuPayService:
             details=(
                 f"{order.plan} Multilevel Modelltest 1-10 (unlimited), {order.final_amount} {order.currency}"
                 if order.plan == offer_config.ML_PREMIUM_PLAN
+                else f"{order.plan} Goethe A1 Modelltest 2-10 (unlimited), {order.final_amount} {order.currency}"
+                if order.plan == offer_config.GA1_PLAN
                 else f"{order.plan} course={order.teacher_course_id}, {order.final_amount} {order.currency}"
                 if order.plan == offer_config.TEACHER_COURSE_PLAN
                 else f"{order.plan} levels={','.join(offer_config.offer_levels(order.plan))}, {order.final_amount} {order.currency}"

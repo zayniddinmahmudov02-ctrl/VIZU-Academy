@@ -24,7 +24,8 @@ def _add(db: Session, order: SubscriptionOrder, title: str, message: str, link: 
 def paid(db: Session, order: SubscriptionOrder) -> None:
     if order.plan == offer_config.TEACHER_COURSE_PLAN:
         return
-    link = "/vorbereitung/multilevel" if order.plan == offer_config.ML_PREMIUM_PLAN else "/kurse"
+    link = ("/vorbereitung/multilevel" if order.plan == offer_config.ML_PREMIUM_PLAN
+            else "/vorbereitung/goethe-a1" if order.plan == offer_config.GA1_PLAN else "/kurse")
     until = f" {order.access_end_date:%d.%m.%Y}" if order.access_end_date else ""
     _add(db, order, "To'lov tasdiqlandi / Zahlung bestätigt",
          f"«{_product(order)}» — {order.final_amount} {order.currency}. Kurs ochildi{(' ·' + until + ' gacha') if until else ''}. "

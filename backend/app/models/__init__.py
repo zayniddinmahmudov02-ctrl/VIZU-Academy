@@ -145,6 +145,8 @@ from .medien import (BookPaymentRequest, Film, FilmRendition, FilmSubtitle, Film
 from .subscription_order import SubscriptionOrder
 from .payment_transaction import PaymentTransaction
 from .user_entitlement import UserEntitlement
+from .ai_teacher import AiTeacherMessage, AiTeacherUsage
+from .teacher_question import TeacherQuestion, TeacherQuestionReply
 
 # Media Library
 from .media_asset import MediaAsset

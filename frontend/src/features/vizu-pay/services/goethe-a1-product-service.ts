@@ -1,0 +1,76 @@
+import { api } from "@/services/api";
+
+import type { MlOrder } from "./multilevel-premium-service";
+
+export { apiCode } from "./multilevel-premium-service";
+
+/** Goethe A1 Modelltest product (backend services/vizu_pay/goethe_a1_product.py). The price, the free first test, the A1-course
+ * entitlement and the unlock after approval are decided by the server; nothing here is a payment amount. */
+
+export interface GoetheProduct {
+  code: string;
+  label: string;
+  price: number;
+  currency: string;
+  status: "ACTIVE" | "DISABLED";
+  purchasable: boolean;
+}
+
+export interface GoetheStatus {
+  product: GoetheProduct;
+  cards: { label: string; number: string }[];
+  entitled: boolean;
+  staff: boolean;
+  /** the A1 course owner gets the Modelltests free */
+  included_with_a1: boolean;
+  has_access: boolean;
+  pending_order: MlOrder | null;
+  last_rejected: { reason: string | null; reviewed_at: string | null } | null;
+  blocked: boolean;
+  tests: { total: number; available: number; free: number; locked: number };
+}
+
+export const goetheKeys = { status: ["vizu-pay", "goethe-a1"] as const };
+
+export async function getGoetheStatus(): Promise<GoetheStatus> {
+  return (await api.get<GoetheStatus>("/api/v1/vizu-pay/goethe-a1")).data;
+}
+
+export interface GoetheOrderInput {
+  noReceipt: boolean;
+  receipt?: File | null;
+  paidDate?: string;
+  paidTime?: string;
+  note?: string;
+}
+
+/** Multipart: no amount is ever sent — the server computes it. */
+export async function createGoetheOrder(input: GoetheOrderInput): Promise<MlOrder> {
+  const form = new FormData();
+  form.append("no_receipt", input.noReceipt ? "true" : "false");
+  if (!input.noReceipt && input.receipt) form.append("proof", input.receipt);
+  if (input.paidDate) form.append("paid_date", input.paidDate);
+  if (input.paidTime) form.append("paid_time", input.paidTime);
+  if (input.note?.trim()) form.append("note", input.note.trim());
+  return (await api.post<MlOrder>("/api/v1/vizu-pay/goethe-a1/orders", form, { headers: { "Content-Type": "multipart/form-data" } })).data;
+}
+
+/** The server's error code as a `buy.gErr*` translation key. */
+export function goetheErrorKey(message: string | null | undefined): string {
+  const code = (message ?? "").split(":")[0].trim();
+  switch (code) {
+    case "RECEIPT_REQUIRED": return "buy.gErrReceipt";
+    case "PAID_AT_REQUIRED": case "PAID_AT_INCOMPLETE": case "PAID_AT_INVALID": return "buy.gErrPaidAt";
+    case "PAYMENT_REQUEST_ALREADY_PENDING": return "buy.gErrPending";
+    case "ALREADY_ENTITLED": return "buy.gErrEntitled";
+    case "INCLUDED_WITH_A1": return "buy.gErrIncluded";
+    case "PRODUCT_NOT_AVAILABLE": return "buy.gErrUnavailable";
+    case "PAYMENT_REQUEST_BLOCKED": return "buy.gErrBlocked";
+    default: {
+      const text = (message ?? "").toLowerCase();
+      if (text.includes("too large")) return "buy.gErrFileSize";
+      if (text.includes("doesn't match") || text.includes("unsupported proof")) return "buy.gErrFileType";
+      return "buy.gErrGeneric";
+    }
+  }
+}

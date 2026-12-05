@@ -1,13 +1,16 @@
 import {
   Award,
+  Bot,
   BookOpen,
   BookText,
   GraduationCap,
   Info,
   LayoutDashboard,
   Library,
+  MessageCircleQuestion,
   MonitorPlay,
   Settings,
+  ShoppingBag,
   Tag,
   UserRoundSearch,
   Users,
@@ -73,6 +76,21 @@ export const sidebarItems = [
   },
   // "Hilfe Anfragen" (/support) left the menu on 2026-11-24 (owner): My Teacher takes its place. The /support pages and every
   // existing ticket stay reachable by their links (notifications) — nothing was deleted.
+  {
+    titleKey: "sidebar.purchases",
+    href: "/purchases",
+    icon: ShoppingBag,
+  },
+  {
+    titleKey: "sidebar.aiTeacher",
+    href: "/ai-teacher",
+    icon: Bot,
+  },
+  {
+    titleKey: "sidebar.askTeacher",
+    href: "/ustozga-savol",
+    icon: MessageCircleQuestion,
+  },
   {
     titleKey: "sidebar.myTeacher",
     href: "/my-teacher",

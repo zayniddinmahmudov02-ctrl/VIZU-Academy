@@ -101,6 +101,30 @@ def has_multilevel_premium(user: User | None) -> bool:
     return cache[key]
 
 
+def has_goethe_a1_entitlement(user: User | None) -> bool:
+    """An active "Goethe A1 Modelltest" purchase (approved by the Super Admin) — see vizu_pay/goethe_a1_product.py. An owned A1 course opens the tests too
+    (can_access_model_test)."""
+    if user is None:
+        return False
+    cache = _session_cache(user, "ga1_entitlement")
+    key = str(user.id)
+    if key not in cache:
+        session = object_session(user)
+        if session is None:
+            return False
+        from app.models.user_entitlement import PRODUCT_GOETHE_A1, UserEntitlement
+
+        now = datetime.now(timezone.utc)
+        row = session.execute(
+            select(UserEntitlement.id).where(
+                UserEntitlement.user_id == user.id, UserEntitlement.product == PRODUCT_GOETHE_A1, UserEntitlement.revoked_at.is_(None),
+                (UserEntitlement.expires_at.is_(None)) | (UserEntitlement.expires_at > now),
+            ).limit(1)
+        ).first()
+        cache[key] = row is not None
+    return cache[key]
+
+
 def multilevel_group_levels(user: User | None) -> set:
     """Vorbereitung levels (mock_exam_levels.id) opened by the user's groups: an ACTIVE student membership in an ACTIVE group linked to the level
     (study_groups.mock_exam_level_id, set by a SUPER_ADMIN). Owner 2026-11-28: a Multilevel group opens all its Modelltests without the Premium;
@@ -128,7 +152,8 @@ def can_access_model_test(model_test, user: User | None) -> bool:
     if is_goethe_a1_model_test(model_test):
         return user is not None and (
             has_free_goethe_or_multilevel_attempt(model_test, user)
-            or owns_level(user, "A1")
+            or owns_level(user, "A1")  # the A1 course includes the preparation for free
+            or has_goethe_a1_entitlement(user)  # or the separate Goethe A1 Modelltest purchase (29 000 UZS)
         )
     if is_multilevel_model_test(model_test):
         # Modelltest 1: only the student's first attempt is free.

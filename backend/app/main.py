@@ -204,6 +204,9 @@ from app.api.teacher.panel_router import router as teacher_panel_router
 from app.api.admin.team_router import router as admin_team_router
 from app.api.activity import router as activity_router
 from app.api.site_stats.router import router as site_stats_router
+from app.api.ai_teacher.router import router as ai_teacher_router
+from app.api.teacher_questions.router import router as teacher_questions_router
+from app.api.teacher_questions.router import staff_router as teacher_questions_staff_router
 
 # VIZU Pay
 from app.api.vizu_pay import (
@@ -397,6 +400,9 @@ _ALL_ROUTERS = [
     admin_team_router,
     activity_router,
     site_stats_router,
+    ai_teacher_router,
+    teacher_questions_router,
+    teacher_questions_staff_router,
     vizu_pay_router,
     assessment_engine_router,
     lesson_skills_router,

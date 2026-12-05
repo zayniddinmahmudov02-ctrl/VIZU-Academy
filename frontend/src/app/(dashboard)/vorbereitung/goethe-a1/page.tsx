@@ -106,7 +106,7 @@ export default function GoetheA1Page() {
                     <Clock3 size={14} /> {t("goetheA1.preparing")}
                   </p>
                 ) : exam.is_locked ? (
-                  <Link href="/vizu-pay" data-testid="unlock-exam"
+                  <Link href="/purchases/mock-tests" data-testid="unlock-exam"
                     className="flex items-center justify-center gap-1.5 rounded-xl border border-amber-500/40 px-4 py-2.5 text-sm font-bold text-amber-600 transition hover:bg-amber-500/10 dark:text-amber-400">
                     <Lock size={14} /> {t("goetheA1.unlock")}
                   </Link>

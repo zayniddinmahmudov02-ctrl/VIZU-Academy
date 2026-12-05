@@ -6,6 +6,7 @@ import { localeFor } from "@/constants/languages";
 
 import { getLearningActivity } from "@/features/dashboard/services/learning-activity-service";
 import { useTranslation } from "@/lib/i18n/use-translation";
+import MedalsStrip from "./medals-strip";
 
 type T = (key: string, vars?: Record<string, string | number>) => string;
 
@@ -68,6 +69,7 @@ export default function LearningStreakCard() {
             </div>
           </div>
         )}
+        <MedalsStrip />
       </div>
     </section>
   );

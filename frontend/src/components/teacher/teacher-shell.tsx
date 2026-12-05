@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
 import {
-  BookMarked, BookOpen, ClipboardCheck, ClipboardList, FileCheck2, GraduationCap, LayoutDashboard, LogOut, Menu, MessagesSquare, MonitorPlay,
+  BookMarked, BookOpen, ClipboardCheck, ClipboardList, FileCheck2, GraduationCap, LayoutDashboard, LogOut, Menu, MessageCircleQuestion, MessagesSquare, MonitorPlay,
   Presentation, Radio, Settings, ShieldCheck, Star, UserPlus, UserRound, UsersRound, Users, X,
 } from "lucide-react";
 
@@ -48,6 +48,7 @@ export const TEACHER_NAV: NavItem[] = [
   { href: "/teacher/pruefungen", labelKey: "tpanel.navExams", icon: FileCheck2, also: ["/teacher/schreiben", "/teacher/sprechen"] },
   { href: "/teacher/materialien", labelKey: "tpanel.navMaterials", icon: BookMarked },
   { href: "/teacher/nachrichten", labelKey: "tpanel.navMessages", icon: MessagesSquare },
+  { href: "/teacher/fragen", labelKey: "askTeacher.navQuestions", icon: MessageCircleQuestion },
   { href: "/teacher/kontroll", labelKey: "tpanel.navKontroll", icon: ShieldCheck, kontroll: true },
   { href: "/teacher/einstellungen", labelKey: "tpanel.navSettings", icon: Settings },
 ];

@@ -1,4 +1,5 @@
 import { medienStatsTranslations, passwordGateTranslations, teacherPanelTranslations } from "./activity-translations";
+import { aiTeacherTranslations, askTeacherTranslations, medalStripTranslations, purchaseTranslations } from "./learning-assist-translations";
 import { teacherExamTranslations } from "./exam-translations";
 import { marketTranslations } from "./market-translations";
 import { onlineTranslations } from "./online-translations";
@@ -326,6 +327,9 @@ export const translations: Record<string, Namespace> = {
     support: { de: "Hilfe & Support", uz: "Yordam" },
     myTeacher: { de: "My Teacher", uz: "My Teacher" },
     onlineCourses: { de: "Online-Kurse", uz: "Online Kurslar" },
+    aiTeacher: { de: "KI-Lehrer", uz: "AI Ustoz" },
+    askTeacher: { de: "Frag deinen Lehrer", uz: "Ustozga savol" },
+    purchases: { de: "Kauf-Center", uz: "Xarid markazi" },
     expand: { de: "Sidebar erweitern", uz: "Yon panelni kengaytirish" },
     collapse: { de: "Sidebar einklappen", uz: "Yon panelni yig'ish" },
     closeMenu: { de: "Menü schließen", uz: "Menyuni yopish" },
@@ -2956,4 +2960,8 @@ export const translations: Record<string, Namespace> = {
   pwgate: passwordGateTranslations,
   market: marketTranslations,
   online: onlineTranslations,
+  aiTeacher: aiTeacherTranslations,
+  askTeacher: askTeacherTranslations,
+  buy: purchaseTranslations,
+  medalStrip: medalStripTranslations,
 };

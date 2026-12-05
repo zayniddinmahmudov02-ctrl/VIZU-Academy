@@ -5,7 +5,8 @@ PostgreSQL; connection from settings `DATABASE_HOST/PORT/NAME/USER/PASSWORD` (na
 
 ## Migrations
 
-- Linear history, one head. **Head = `b9d3e6a2f8c4`** (production since 2026-12-05, overlay 49)
+- Linear history, one head. **Head = `c4e8f1a6d2b9`** (local only, not deployed); production head = `b9d3e6a2f8c4` (since 2026-12-05, overlay 49)
+- `c4e8f1a6d2b9` (2026-12-05): AI Teacher + Ustozga Savol — 4 new tables, no existing table touched: `ai_teacher_usage` (user, Tashkent `day`, `used`; unique `uq_ai_teacher_usage_user_day`, CHECK used ≥ 0), `ai_teacher_messages` (user, role, content, level; index user + created_at), `teacher_questions` (student, assigned teacher, title, body, level, category, status, content_hash, attachment_*, first_answered_at, closed_at, reply_count; indexes on student/day, status, teacher) and `teacher_question_replies` (question CASCADE, author, author_role, body). Downgrade drops the four tables (`test_ai_teacher_questions_migration`: up / down / up). The Goethe A1 product needs no table (`user_entitlements` row, `app_settings` key).
 - `b9d3e6a2f8c4` (2026-12-05): teacher reviews from groups / colleagues — additive on `teacher_reviews`: `course_id` nullable, `source` (COURSE / GROUP / PEER, CHECKs: COURSE ⇔ a course, reviewer ≠ teacher), partial unique `uq_teacher_reviews_reviewer_teacher_direct` (reviewer, teacher) WHERE course_id IS NULL, index `ix_teacher_reviews_reviewer`. Downgrade refuses while course-free reviews exist (`test_teacher_review_sources_migration`).
 - `a8c2d5f1e7b3` (2026-12-05): table `mock_speaking_teil_scores` (section, Teil 1.1 / 1.2 / 2 / 3, points, max, feedback, evaluator, role; unique per section + Teil; CHECK 0 ≤ points ≤ max); historical sections get no rows (`scripts/multilevel_speaking_teile`).
 - `f1d2e8a7c9b4` (2026-12-01): A1 package price row (49 000; original 100 000, discount 51 %).

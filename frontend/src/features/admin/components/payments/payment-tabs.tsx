@@ -13,7 +13,7 @@ import {
 } from "@/features/admin/services/vizu-pay-service";
 import type { AdminOrderItem, PromoRequestItem } from "@/features/admin/types/vizu-pay.types";
 
-const CATEGORY_LABEL: Record<string, string> = { MULTILEVEL: "Multilevel Premium", COURSES: "Kurs", PACKAGES: "Paket", LEGACY: "Premium (alt)", TEACHER_COURSES: "My Teacher Kurs" };
+const CATEGORY_LABEL: Record<string, string> = { MULTILEVEL: "Multilevel Premium", GOETHE_A1: "Goethe A1 Modelltest", COURSES: "Kurs", PACKAGES: "Paket", LEGACY: "Premium (alt)", TEACHER_COURSES: "My Teacher Kurs" };
 
 const money = (v: number) => `${new Intl.NumberFormat("de-DE").format(v)} UZS`;
 const date = (v: string | null) => (v ? new Date(v).toLocaleString("de-DE", { dateStyle: "short", timeStyle: "short" }) : "—");
@@ -51,7 +51,7 @@ export function OrdersHistoryTab({ courseOnly = false, dateFilter }: { courseOnl
   const [status, setStatus] = useState(courseOnly ? "APPROVED" : "");
   const [plan, setPlan] = useState("");
   const [search, setSearch] = useState("");
-  const [kind, setKind] = useState<"" | "course" | "multilevel">(courseOnly ? "course" : "");
+  const [kind, setKind] = useState<"" | "course" | "multilevel" | "goethe">(courseOnly ? "course" : "");
   const [page, setPage] = useState(1);
   const [level, setLevel] = useState("");
   const { data, isLoading } = useQuery({
@@ -73,10 +73,11 @@ export function OrdersHistoryTab({ courseOnly = false, dateFilter }: { courseOnl
       <div className="mb-4 grid gap-2 sm:grid-cols-4">
         <AdminInput placeholder="E-Mail / Benutzername" value={search} onChange={(e) => { setSearch(e.target.value); setPage(1); }} />
         {!courseOnly && (
-          <AdminSelect value={kind} onChange={(e) => { setKind(e.target.value as "" | "course" | "multilevel"); setPage(1); }} aria-label="Produkt" data-testid="history-kind">
+          <AdminSelect value={kind} onChange={(e) => { setKind(e.target.value as "" | "course" | "multilevel" | "goethe"); setPage(1); }} aria-label="Produkt" data-testid="history-kind">
             <option value="">Alle Produkte</option>
             <option value="course">Kurse und Pakete</option>
             <option value="multilevel">Multilevel Modelltest Premium</option>
+            <option value="goethe">Goethe A1 Modelltest</option>
           </AdminSelect>
         )}
         <AdminSelect value={status} onChange={(e) => { setStatus(e.target.value); setPage(1); }} aria-label="Status">

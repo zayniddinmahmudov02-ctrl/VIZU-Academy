@@ -75,6 +75,15 @@ ML_PREMIUM_PRODUCT = "MULTILEVEL_MODELLTEST_PREMIUM"
 ML_PREMIUM_LABEL = "VIZU Multilevel Modelltest Premium"
 ML_PREMIUM_PRICE = 99_000
 
+# Goethe A1 Modelltest (owner, 2026-12-06): ONE purchase opens Goethe A1 Modelltests 2-10 (Modelltest 1 stays free as a first-attempt preview), 29 000 UZS.
+# The same shape as the Multilevel Premium (user_entitlements row, manual card payment + receipt, Super Admin approval; services/vizu_pay/goethe_a1_product.py).
+# Owners of the A1 course already have the tests (access.owns_level), so they are never asked to pay. app_settings["goethe_a1_modelltest"] may change the price.
+GA1_PLAN = "GA1_MODELLTEST"
+GA1_PRODUCT = "GOETHE_A1_MODELLTEST"
+GA1_LABEL = "Goethe A1 Modelltest"
+GA1_PRICE = 29_000
+ENTITLEMENT_PLANS = frozenset({ML_PREMIUM_PLAN, GA1_PLAN})  # orders that open an entitlement, not a course level: they never block / count as a course order
+
 # My Teacher courses (2026-11-24): the price is the one the teacher set and a SUPER_ADMIN approved (teacher_courses.price), stored on the
 # order at checkout (services/teacher_market/enrollments.py); the same manual card transfer + receipt + Super Admin approval as every
 # order. SubscriptionOrder.plan = TEACHER_COURSE_PLAN, teacher_course_id = the course; approval activates the enrollment.
@@ -218,6 +227,8 @@ def offer_levels(code: str) -> list[str]:
 def offer_label(code: str) -> str | None:
     if code == ML_PREMIUM_PLAN:
         return ML_PREMIUM_LABEL
+    if code == GA1_PLAN:
+        return GA1_LABEL
     if code == TEACHER_COURSE_PLAN:
         return TEACHER_COURSE_LABEL
     cfg = offer(code) or OFFERS.get(code)

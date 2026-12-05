@@ -7,6 +7,7 @@ import type { AdminOrderItem } from "@/features/admin/types/vizu-pay.types";
 
 const CATEGORY_LABEL: Record<string, string> = {
   MULTILEVEL: "Multilevel Modelltest Premium",
+  GOETHE_A1: "Goethe A1 Modelltest",
   COURSES: "Kurs",
   PACKAGES: "Paket",
   LEGACY: "Premium (alt)",

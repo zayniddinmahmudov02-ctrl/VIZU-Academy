@@ -34,8 +34,8 @@ export async function listOrders(params: {
   year?: number;
   month?: number;
   day?: number;
-  /** "course" = Angebote course orders only, "multilevel" = Multilevel Modelltest Premium */
-  kind?: "course" | "multilevel";
+  /** "course" = Angebote course orders only, "multilevel" = Multilevel Modelltest Premium, "goethe" = Goethe A1 Modelltest */
+  kind?: "course" | "multilevel" | "goethe";
   /** course orders that open this CEFR level */
   level?: string;
   /** course enrollment records: approved course orders whose access runs / has ended */
@@ -160,7 +160,9 @@ export async function getPaymentSettings(): Promise<PaymentSettings> {
   return (await api.get<PaymentSettings>(`${ADMIN_ENDPOINTS.adminVizuPay}/payment-settings`)).data;
 }
 
-export async function updatePaymentSettings(body: { multilevel_price?: number; multilevel_status?: "ACTIVE" | "DISABLED" }): Promise<PaymentSettings> {
+export async function updatePaymentSettings(body: {
+  multilevel_price?: number; multilevel_status?: "ACTIVE" | "DISABLED"; goethe_price?: number; goethe_status?: "ACTIVE" | "DISABLED";
+}): Promise<PaymentSettings> {
   return (await api.put<PaymentSettings>(`${ADMIN_ENDPOINTS.adminVizuPay}/payment-settings`, body)).data;
 }
 

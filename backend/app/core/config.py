@@ -161,6 +161,12 @@ class Settings(BaseSettings):
     ANTHROPIC_API_KEY: str = ""
     ANTHROPIC_MODEL: str = "claude-sonnet-5-5"
 
+    # AI Teacher (services/ai_teacher): by default it uses Gemini with GEMINI_API_KEY like the other AI features. When AI_TEACHER_BASE_URL is set
+    # (an OpenAI-compatible gateway such as OmniRoute, e.g. http://host:20128/v1) the chat goes there with AI_TEACHER_API_KEY / AI_TEACHER_MODEL.
+    AI_TEACHER_BASE_URL: str = ""
+    AI_TEACHER_API_KEY: str = ""
+    AI_TEACHER_MODEL: str = ""
+
     # Bulk vocabulary generator text enrichment (see
     # app/services/vocabulary/ai_enrichment.py) — word-type/article/
     # plural/translation/example sentence, reusing GEMINI_API_KEY.

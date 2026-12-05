@@ -79,6 +79,8 @@ def order_category(plan: str) -> str:
     """MULTILEVEL (Modelltest Premium), PACKAGES / COURSES (Angebote packages / single levels) or LEGACY (time-based Premium, promo days)."""
     if plan == offer_config.ML_PREMIUM_PLAN:
         return CATEGORY_MULTILEVEL
+    if plan == offer_config.GA1_PLAN:
+        return "GOETHE_A1"
     if plan == offer_config.TEACHER_COURSE_PLAN:
         return "TEACHER_COURSES"
     if offer_config.is_offer(plan):
@@ -172,7 +174,7 @@ class VizuPayService:
         latest_rejected = (
             self.db.query(SubscriptionOrder)
             .filter(SubscriptionOrder.user_id == user.id, SubscriptionOrder.status == plan_config.STATUS_REJECTED,
-                    SubscriptionOrder.plan != offer_config.ML_PREMIUM_PLAN)
+                    SubscriptionOrder.plan.notin_(offer_config.ENTITLEMENT_PLANS))
             .order_by(SubscriptionOrder.reviewed_at.desc())
             .first()
         )
@@ -701,7 +703,7 @@ class VizuPayService:
         return (
             self.db.query(SubscriptionOrder)
             .filter(SubscriptionOrder.user_id == user.id, SubscriptionOrder.status == plan_config.STATUS_PENDING,
-                    SubscriptionOrder.plan != offer_config.ML_PREMIUM_PLAN)
+                    SubscriptionOrder.plan.notin_(offer_config.ENTITLEMENT_PLANS))
             .first()
             is not None
         )

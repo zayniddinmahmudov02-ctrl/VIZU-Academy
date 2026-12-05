@@ -32,6 +32,10 @@ def activate(db: Session, order: SubscriptionOrder, actor: User | None) -> None:
         from . import multilevel_premium
 
         multilevel_premium.grant_for_order(db, order, actor)  # all 10 Multilevel Modelltests, unlimited
+    elif order.plan == offer_config.GA1_PLAN:
+        from . import goethe_a1_product
+
+        goethe_a1_product.grant_for_order(db, order, actor)  # Goethe A1 Modelltests 2-10, unlimited
     elif order.plan == offer_config.TEACHER_COURSE_PLAN:
         from app.services.teacher_market import enrollments
 
@@ -76,6 +80,10 @@ def refund(db: Session, order: SubscriptionOrder, actor: User | None, reason: st
         from . import multilevel_premium
 
         multilevel_premium.revoke_for_order(db, order, actor, reason)
+    elif order.plan == offer_config.GA1_PLAN:
+        from . import goethe_a1_product
+
+        goethe_a1_product.revoke_for_order(db, order, actor, reason)
     elif order.plan == offer_config.TEACHER_COURSE_PLAN:
         from app.services.teacher_market import enrollments
 

@@ -106,7 +106,7 @@ export function PaymentSettingsTab() {
   const queryClient = useQueryClient();
   const { data, isLoading } = useQuery({ queryKey: ["admin-payment-settings"], queryFn: getPaymentSettings });
   if (isLoading || !data) return <Loader2 className="animate-spin text-[var(--admin-text-muted)]" />;
-  return <SettingsForm key={`${data.multilevel.price}:${data.multilevel.status}`} data={data} onSaved={() => {
+  return <SettingsForm key={`${data.multilevel.price}:${data.multilevel.status}:${data.goethe_a1.price}:${data.goethe_a1.status}`} data={data} onSaved={() => {
     void queryClient.invalidateQueries({ queryKey: ["admin-payment-settings"] });
     void queryClient.invalidateQueries({ queryKey: ["promo-products"] });
     void queryClient.invalidateQueries({ queryKey: ["admin-payments-overview"] });
@@ -118,6 +118,10 @@ function SettingsForm({ data, onSaved }: { data: PaymentSettings; onSaved: () =>
   const [status, setStatus] = useState(data.multilevel.status);
   const save = useMutation({ mutationFn: () => updatePaymentSettings({ multilevel_price: price, multilevel_status: status }), onSuccess: onSaved });
   const changed = price !== data.multilevel.price || status !== data.multilevel.status;
+  const [gPrice, setGPrice] = useState(data.goethe_a1.price);
+  const [gStatus, setGStatus] = useState(data.goethe_a1.status);
+  const saveGoethe = useMutation({ mutationFn: () => updatePaymentSettings({ goethe_price: gPrice, goethe_status: gStatus }), onSuccess: onSaved });
+  const gChanged = gPrice !== data.goethe_a1.price || gStatus !== data.goethe_a1.status;
   return (
     <div className="grid gap-4 lg:grid-cols-2" data-testid="payment-settings">
       <section className="space-y-3 rounded-2xl bg-[var(--admin-card)] p-4 ring-1 ring-[var(--admin-border)]">
@@ -154,6 +158,29 @@ function SettingsForm({ data, onSaved }: { data: PaymentSettings; onSaved: () =>
         {save.isError && <p className="text-sm text-[var(--admin-danger)]" role="alert">{apiErrorMessage(save.error, "Speichern fehlgeschlagen.")}</p>}
         <AdminButton onClick={() => save.mutate()} disabled={!changed || save.isPending || !(price >= 1000 && price <= 10_000_000)} data-testid="settings-save">
           {save.isPending ? <Loader2 size={15} className="animate-spin" /> : <Save size={15} />} Speichern (Audit-Log)
+        </AdminButton>
+      </section>
+      <section className="space-y-3 rounded-2xl bg-[var(--admin-card)] p-4 ring-1 ring-[var(--admin-border)]" data-testid="goethe-settings">
+        <h3 className="text-sm font-semibold text-[var(--admin-text-primary)]">{data.goethe_a1.label}</h3>
+        <p className="text-xs text-[var(--admin-text-muted)]">Ein Kauf öffnet die Goethe-A1-Modelltests 2–10 (Modelltest 1 ist kostenlos). Wer den A1-Kurs besitzt, erhält sie kostenlos. Bestehende Anfragen behalten ihren Betrag.</p>
+        <div className="grid grid-cols-2 gap-3">
+          <div>
+            <AdminLabel htmlFor="ga1-price">Preis (UZS)</AdminLabel>
+            <AdminInput id="ga1-price" type="number" min={1000} max={10_000_000} step={1000} value={gPrice} data-testid="settings-ga1-price"
+              onChange={(e) => setGPrice(Number(e.target.value))} />
+            <p className="mt-1 text-[11px] text-[var(--admin-text-muted)]">Standard: {money(data.goethe_a1.default_price)}</p>
+          </div>
+          <div>
+            <AdminLabel htmlFor="ga1-status">Verkauf</AdminLabel>
+            <AdminSelect id="ga1-status" value={gStatus} onChange={(e) => setGStatus(e.target.value as "ACTIVE" | "DISABLED")} data-testid="settings-ga1-status">
+              <option value="ACTIVE">Aktiv (wird verkauft)</option>
+              <option value="DISABLED">Gestoppt</option>
+            </AdminSelect>
+          </div>
+        </div>
+        {saveGoethe.isError && <p className="text-sm text-[var(--admin-danger)]" role="alert">{apiErrorMessage(saveGoethe.error, "Speichern fehlgeschlagen.")}</p>}
+        <AdminButton onClick={() => saveGoethe.mutate()} disabled={!gChanged || saveGoethe.isPending || !(gPrice >= 1000 && gPrice <= 10_000_000)} data-testid="settings-ga1-save">
+          {saveGoethe.isPending ? <Loader2 size={15} className="animate-spin" /> : <Save size={15} />} Speichern (Audit-Log)
         </AdminButton>
       </section>
     </div>

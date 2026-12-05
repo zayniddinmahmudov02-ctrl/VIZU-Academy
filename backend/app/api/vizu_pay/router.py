@@ -21,7 +21,7 @@ from app.schemas.vizu_pay import (
     PromoValidateResponse,
 )
 from app.services.vizu_pay import VizuPayService
-from app.services.vizu_pay import multilevel_premium, webhooks
+from app.services.vizu_pay import goethe_a1_product, multilevel_premium, webhooks
 
 router = APIRouter(
     prefix="/vizu-pay",
@@ -159,6 +159,33 @@ def multilevel_redeem(data: MultilevelRedeemRequest, request: Request, db: Sessi
     """A 100 % Multilevel promo code (approved + ACTIVE): opens all Modelltests without a card payment."""
     multilevel_premium.redeem(db, current_user, data.code, _client_ip(request))
     return multilevel_premium.status(db, current_user)
+
+
+# ----------------------------------------------------------------------
+# Goethe A1 Modelltest (Modelltests 2-10, one purchase, 29 000 UZS; free with the A1 course) — services/vizu_pay/goethe_a1_product.py
+# ----------------------------------------------------------------------
+
+
+@router.get("/goethe-a1")
+def goethe_a1_status(db: Session = Depends(get_db), current_user: User = Depends(get_current_user)):
+    """Price (the server's), card, the caller's own access (purchase / A1 course) / pending request / last rejection."""
+    return goethe_a1_product.status(db, current_user)
+
+
+@router.post("/goethe-a1/orders", response_model=OrderItem)
+async def goethe_a1_create_order(
+    request: Request,
+    no_receipt: bool = Form(False),
+    paid_date: str | None = Form(None),
+    paid_time: str | None = Form(None),
+    note: str | None = Form(None),
+    proof: UploadFile | None = File(None),
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    """Manual card payment request (PENDING until the Super Admin approves). The amount is computed on the server — never sent."""
+    return await goethe_a1_product.create_order(db, current_user, no_receipt=no_receipt, paid_date=paid_date, paid_time=paid_time, note=note, proof=proof,
+                                                ip=_client_ip(request))
 
 
 @router.post("/promo/redeem", response_model=PromoRedeemResponse)

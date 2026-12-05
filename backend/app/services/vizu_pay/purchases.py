@@ -99,7 +99,7 @@ def revenue_conditions() -> tuple:
     return (
         _paid(),
         SubscriptionOrder.plan.in_(list(plan_config.PAID_PLANS | offer_config.offer_codes()
-                                        | {offer_config.ML_PREMIUM_PLAN, offer_config.TEACHER_COURSE_PLAN})),
+                                        | {offer_config.ML_PREMIUM_PLAN, offer_config.GA1_PLAN, offer_config.TEACHER_COURSE_PLAN})),
     )
 
 

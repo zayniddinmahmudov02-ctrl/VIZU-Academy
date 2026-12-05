@@ -606,6 +606,31 @@ notifications, support, advertisements ("Werbung-Banner"), achievements.
 - **Tests:** `test_teacher_exams`, `test_multilevel_speaking_eval`, `test_multilevel_speaking_teile_script`, `test_speaking_teil_scores_migration`,
   `test_teacher_market` (sources), `test_teacher_review_sources_migration`, `test_site_stats`, unit `teacher-exams.test.mjs`, E2E `site-stats.spec.ts`.
 
+## 25. AI Teacher, Ustozga Savol, Xarid qilish, Goethe A1 product, dashboard medals (2026-12-05, migration `c4e8f1a6d2b9`) — local only, not deployed
+
+- **AI Teacher** (`/ai-teacher`; `api/ai_teacher/router.py` → `services/ai_teacher/service.py`, `models/ai_teacher.py`, `fe/features/ai-teacher/`): German-only tutor.
+  `chat()` order: validate (≤ 1000 chars) → per-minute limit (429 `AI_TEACHER_RATE`) → prompt-injection regex → fixed German refusal (no AI call, no quota, not stored) →
+  atomic daily reservation (`ai_teacher_usage`, `INSERT … ON CONFLICT … WHERE used < 50`, Asia/Tashkent day, 429 `AI_TEACHER_LIMIT`) → model → on any failure the
+  reservation is released (503 `AI_TEACHER_UNAVAILABLE`). The model answers JSON `{in_scope, answer}`; out of scope → the same fixed refusal. Provider = Gemini
+  (existing key) or an OpenAI-compatible gateway (OmniRoute) via `AI_TEACHER_BASE_URL` / `AI_TEACHER_API_KEY` / `AI_TEACHER_MODEL` (setting names only; empty = Gemini).
+- **Ustozga Savol** (student `/ustozga-savol`, `/ustozga-savol/[id]`; teacher panel `/teacher/fragen`, `/teacher/fragen/[id]`; `api/teacher_questions/router.py` →
+  `services/teacher_questions/service.py`, `models/teacher_question.py`, `fe/features/teacher-questions/`): 5 questions per student and Tashkent day (advisory lock + count,
+  429 `TEACHER_QUESTION_LIMIT`), duplicate guard 24 h (409), statuses PENDING / IN_REVIEW / ANSWERED / CLOSED, follow-ups (reopen ANSWERED → IN_REVIEW), attachment
+  PNG / JPEG / PDF ≤ 5 MB (extension + MIME + magic bytes, random name under `protected_storage/…/teacher-questions`, served only through the two attachment endpoints).
+  Visibility: a teacher sees unassigned + own questions (others = 404), the Super Admin all + `assign` + `statistics`. Notifications: answer → student, assignment / follow-up → teacher.
+- **Goethe A1 Modelltest product** (`services/vizu_pay/goethe_a1_product.py`, plan `GA1_MODELLTEST`, `user_entitlements.product = GOETHE_A1_MODELLTEST`, 29 000 UZS default,
+  price / sale status in `app_settings` key `goethe_a1_modelltest`, Admin → Payments → Zahlungs-Einstellungen): same manual flow as Multilevel Premium (card, receipt or
+  date + time, PENDING → Super Admin approve / reject / refund, `lifecycle` grants / revokes the entitlement). `access.can_access_model_test` Goethe branch = first attempt free
+  OR `owns_level(user, "A1")` (A1 course ⇒ free, 409 `INCLUDED_WITH_A1` on an order) OR active entitlement. Admin order filter `kind=goethe`, category `GOETHE_A1`.
+- **Xarid qilish** (`/purchases` → `/purchases/video-courses` | `/mock-tests` | `/online-courses`; `fe/features/purchases/`): Video-Kurslar = `/vizu-pay/offers` + `/status` + LMS levels
+  (existing `CheckoutModal`); Mock-Testlar = `/vizu-pay/multilevel` (existing modal) + `/vizu-pay/goethe-a1` (`goethe-a1-modal.tsx`); Online-Kurslar = `/online-courses`
+  (existing `PaymentModal`). Sidebar entry "Kauf-Center / Xarid markazi" is NEW and separate from "Angebote" (uz label "Xarid qilish", `/angebote`, unchanged — e2e specs rely on it).
+- **Dashboard** (`components/dashboard/home/`): `dashboard-quick-links.tsx` now has 5 buttons (AI Ustoz, Ustozga savol with the server's used/limit + remaining as a second line inside
+  the same 44 px button); `medals-strip.tsx` inside `learning-streak-card.tsx` (earned first, newest first, locked greyed, count = progress) links to `/achievements`
+  (existing `AchievementsCard`, was unused since 2026-11-15). No card was resized or removed.
+- **Tests:** `test_ai_teacher`, `test_teacher_questions`, `test_goethe_a1_product`, `test_ai_teacher_questions_migration`; E2E `learning-assist.spec.ts`
+  (local seed `D:\vz_tmp\work\tm_e2e_seed.py`).
+
 ## 22. VIZU Medienwelt (Bibliothek · Musik · Filme)
 
 - **Purpose:** student media centre (`/medien`) + admin management (`/admin/medien`). Content: books (PDF), songs, films

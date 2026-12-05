@@ -25,7 +25,7 @@ from app.schemas.vizu_pay import (
     RevenueOverview,
 )
 from app.services.vizu_pay import AdminVizuPayService
-from app.services.vizu_pay import multilevel_premium, webhooks
+from app.services.vizu_pay import goethe_a1_product, multilevel_premium, webhooks
 
 router = APIRouter(
     prefix="/admin/vizu-pay",
@@ -174,7 +174,7 @@ def payments_overview(db: Session = Depends(get_db), current_user: User = Depend
 def get_payment_settings(db: Session = Depends(get_db), current_user: User = Depends(require_super_admin)):
     from app.services.vizu_pay import plans as plan_config
 
-    return {"cards": plan_config.PAYMENT_CARDS, "multilevel": multilevel_premium.product(db),
+    return {"cards": plan_config.PAYMENT_CARDS, "multilevel": multilevel_premium.product(db), "goethe_a1": goethe_a1_product.product(db),
             "review_window_days": plan_config.ORDER_REVIEW_WINDOW_DAYS, "max_rejections": plan_config.MAX_REJECTIONS}
 
 
@@ -182,6 +182,8 @@ def get_payment_settings(db: Session = Depends(get_db), current_user: User = Dep
 def put_payment_settings(data: PaymentSettingsUpdate, request: Request, db: Session = Depends(get_db),
                          current_user: User = Depends(require_super_admin)):
     multilevel_premium.update_settings(db, current_user, {"price": data.multilevel_price, "status": data.multilevel_status}, _client_ip(request))
+    if data.goethe_price is not None or data.goethe_status is not None:
+        goethe_a1_product.update_settings(db, current_user, {"price": data.goethe_price, "status": data.goethe_status}, _client_ip(request))
     return get_payment_settings(db, current_user)
 
 
