@@ -12,6 +12,8 @@ import type { MatchState, Theme } from "@/features/battle/services/battle-servic
 import { useTranslation } from "@/lib/i18n/use-translation";
 import { cn } from "@/lib/utils";
 
+const BONUS_KEYS: Record<string, string> = { streak: "battle.bonusStreak", perfect: "battle.bonusPerfect", daily_win: "battle.bonusDaily" };
+
 function useCountUp(target: number, ms = 1200) {
   const [v, setV] = useState(0);
   useEffect(() => {
@@ -67,6 +69,16 @@ export function MatchResult({ match, onAgain, busy }: { match: MatchState; onAga
                 {t("battle.resultWinBonus", { n: r.win_bonus })}
               </span>
             </p>
+            {(r.parts ?? []).some((p) => BONUS_KEYS[p.reason]) && (
+              <ul className="mt-2 flex flex-wrap items-center justify-center gap-2 text-xs font-bold" data-testid="result-bonuses">
+                {(r.parts ?? []).filter((p) => BONUS_KEYS[p.reason]).map((p) => (
+                  <li key={p.reason} data-reason={p.reason} className="rounded-full bg-[var(--bt-gold)]/15 px-3 py-1 text-[var(--bt-gold)] ring-1 ring-[var(--bt-gold)]/40">
+                    +{p.points} {t(BONUS_KEYS[p.reason])}
+                  </li>
+                ))}
+              </ul>
+            )}
+            {r.capped && <p className="mt-2 text-xs font-semibold text-amber-300" data-testid="result-capped">{t("battle.capNote")}</p>}
             <p className="mt-1 text-3xl font-black text-[var(--bt-gold)]" data-testid="result-points">
               {r.points_delta >= 0 ? "+" : "−"}{delta} BP
             </p>
@@ -126,6 +138,9 @@ export function RankUpOverlay({ match, theme, onClose }: { match: MatchState; th
           <>
             <p className="bt-display bt-gold-text mt-6 text-4xl sm:text-6xl">{legend ? t("battle.legendTitle") : t("battle.rankUpDone")}</p>
             <p className="bt-display mt-3 text-lg text-white sm:text-2xl">{t("battle.stageComplete", { stage: r.rank_before.stage })}</p>
+            <p className="mt-2 text-sm font-bold text-white/80" data-testid="level-up-label">
+              {t("battle.levelUpNow", { code: r.rank_after.level.completed_all ? "A1–C1" : r.rank_after.level.code, label: r.rank_after.level.label })}
+            </p>
             <p className="mt-4 rounded-full bg-white/10 px-5 py-2 text-base font-black tracking-wider ring-1 ring-[var(--bt-gold)]/50 sm:text-lg">
               {r.rank_after.stage} — {r.rank_after.stage_subtitle.toUpperCase()}
             </p>

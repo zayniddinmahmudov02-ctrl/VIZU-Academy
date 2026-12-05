@@ -172,7 +172,10 @@ class BattleAnswer(BaseModel):
 
 class BattlePointsLedger(BaseModel):
     __tablename__ = "battle_points_ledger"
-    __table_args__ = (UniqueConstraint("user_id", "match_id", "reason", name="uq_battle_points_ledger_event"),)
+    __table_args__ = (
+        UniqueConstraint("user_id", "match_id", "reason", name="uq_battle_points_ledger_event"),
+        Index("ix_battle_points_ledger_created_at", "created_at"),  # weekly / monthly boards (migration d7a3c5e9b1f2)
+    )
 
     user_id: Mapped[UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
     match_id: Mapped[UUID | None] = mapped_column(UUID(as_uuid=True), ForeignKey("battle_matches.id", ondelete="SET NULL"), nullable=True)

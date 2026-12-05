@@ -26,7 +26,7 @@ def home(db: Session, user: User) -> dict:
         "player": profiles.player_card(user, p), "rank": rank, "stats": profiles.stats(p), "achievements": profiles.achievements(p),
         "avatars": profiles.avatars(p), "recent": profiles.recent_matches(db, user, 6),
         "leaderboard": {"items": board["items"], "me": board["me"]},
-        "ladder": [{"index": i, "title": config.rank_title(i), "stage": config.STAGES[i // 3], "at": i * config.RANK_STEP}
+        "ladder": [{"index": i, "title": config.rank_title(i), "stage": config.STAGES[i // 3], "at": config.rank_floor(i)}
                    for i in range(len(config.STAGES) * 3)],
         "theme": themes.for_stage(db, rank["stage"]), "themes": themes.public_list(db),
         "open_match_id": str(open_match.id) if open_match else None,

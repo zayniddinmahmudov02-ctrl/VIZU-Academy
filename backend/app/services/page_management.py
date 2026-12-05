@@ -89,6 +89,7 @@ _ROUTES = (
     ("/admin/groups", "Gruppen / Guruhlar", "Community", "ADMIN_PAGE", "groups", True, False),
     ("/admin/video-rooms", "Videounterricht", "Community", "ADMIN_PAGE", "video_rooms", True, False),
     ("/admin/battle", "Battle (Game Management)", "Games", "ADMIN_PAGE", "battle", True, False),
+    ("/admin/games/checkers", "Dame / Checkers (Game Management)", "Games", "ADMIN_PAGE", "checkers", True, False),
     ("/admin/app-management", "App Management", "Mobile App", "SYSTEM_PAGE", "app", True, True),
 )
 
@@ -144,6 +145,10 @@ _DOMAIN_TABLES: dict[str, tuple[tuple[str, str], ...]] = {
     "battle": (
         ("Battle words", "battle_words"), ("Battle images", "battle_images"), ("Battle matches", "battle_matches"),
         ("Battle profiles", "battle_profiles"), ("Battle themes", "battle_themes"),
+    ),
+    "checkers": (
+        ("Checkers players", "checkers_players"), ("Checkers matches", "checkers_matches"), ("Checkers moves", "checkers_moves"),
+        ("Checkers rating history", "checkers_rating_history"), ("Checkers motivation words", "checkers_words"), ("Checkers reports", "checkers_reports"),
     ),
     "app": (("App releases", "app_releases"),),
     "teacher_market": (

@@ -1,7 +1,8 @@
 """Battle rules in one place: CEFR stages, ranks, timing, scoring, Battle Points, avatars, achievements.
 
-Ranks: every stage (A1 … C1, C1+) has three ranks of RANK_STEP points each, so the rank (and with it the
-arena stage) follows from Battle Points alone. Questions come from the stage's words and every stage below
+Levels (2026-12-06, owner): the cumulative Battle Points decide the level — 0–499 A1, 500–999 A2, 1000–1499 B1, 1500–1999 B2, 2000–2499 C1,
+2500+ all five levels completed (stage C1+). Every stage keeps three ranks (TIER_FLOORS inside the stage's LEVEL_STEP points), so the rank (and with
+it the arena stage) still follows from Battle Points alone; stored points were not converted. Questions come from the stage's words and every stage below
 it; a stage without enough published picture words plays with the stages below (A2 players get A1 words
 until A2 words are published). C1+ has no source words of its own."""
 
@@ -9,9 +10,22 @@ STAGES = ("A1", "A2", "B1", "B2", "C1", "C1+")
 WORD_LEVELS = ("A1", "A2", "B1", "B2", "C1")
 RANK_TITLES = ("Einsteiger", "Kämpfer", "Meister")
 LEGEND_TITLES = ("Herausforderer", "Elite", "Legende")
-# 2026-11-05: points now come in +1 per correct word (+3 win bonus) ≈ 4–13 per match, so a rank is 50 BP
-# (was 150 with ±25 per match). Stored Battle Points are unchanged; ranks follow from them.
-RANK_STEP = 50
+# cumulative Battle Points needed to finish a level: A1 500, A2 1000, B1 1500, B2 2000, C1 2500
+LEVEL_STEP = 500
+# first Battle Point of each of the three ranks inside a stage (500 / 3 → 0, 167, 334)
+TIER_FLOORS = (0, 167, 334)
+# German level names shown next to the CEFR code; C1+ = every level completed
+LEVEL_LABELS = {"A1": "Anfänger", "A2": "Grundstufe", "B1": "Mittelstufe", "B2": "Obere Mittelstufe", "C1": "Fortgeschritten", "C1+": "Abgeschlossen"}
+# Anti-farming limits (server side, per user and calendar day in UTC): total Battle Points, points from bot matches, rewarded ranked matches
+# against the same opponent. A match over a limit still counts for wins / losses, only the points stop.
+DAILY_POINT_CAP = 150
+DAILY_BOT_POINT_CAP = 40
+DAILY_SAME_OPPONENT_MATCHES = 5
+# bonus rows in the ledger next to the match row (own reason, unique per user + match): a run of consecutive correct answers and the first win of the day
+STREAK_BONUS_RUN = 5
+STREAK_BONUS = 2
+PERFECT_BONUS = 2
+DAILY_WIN_BONUS = 5
 STAGE_SUBTITLES = {
     "A1": "Der Anfang", "A2": "Der Aufstieg", "B1": "Die Freiheit", "B2": "Die Stärke", "C1": "Die Meisterschaft",
     "C1+": "Die Legende",
@@ -81,22 +95,47 @@ ACHIEVEMENTS = (
 )
 
 
+def stage_index(points: int) -> int:
+    return max(0, min(len(STAGES) - 1, points // LEVEL_STEP))
+
+
 def rank_index(points: int) -> int:
-    return max(0, min(len(STAGES) * 3 - 1, points // RANK_STEP))
+    s = stage_index(points)
+    off = max(0, points) - s * LEVEL_STEP
+    tier = 2 if off >= TIER_FLOORS[2] else (1 if off >= TIER_FLOORS[1] else 0)
+    return s * 3 + tier
+
+
+def rank_floor(i: int) -> int:
+    """First Battle Point of rank index i."""
+    return (i // 3) * LEVEL_STEP + TIER_FLOORS[i % 3]
 
 
 def rank_info(points: int) -> dict:
+    points = max(0, points)
     i = rank_index(points)
-    stage = STAGES[i // 3]
+    s = i // 3
+    stage = STAGES[s]
     titles = LEGEND_TITLES if stage == "C1+" else RANK_TITLES
-    floor = i * RANK_STEP
+    floor = rank_floor(i)
     last = i == len(STAGES) * 3 - 1
     nxt = None if last else rank_title(i + 1)
+    next_at = None if last else rank_floor(i + 1)
+    # the level (CEFR stage) view the owner asked for: points inside the level, to the next level, next level preview
+    level_floor = s * LEVEL_STEP
+    done = stage == "C1+"
     return {
         "index": i, "stage": stage, "tier": i % 3, "title": f"{stage}-{titles[i % 3]}", "stage_subtitle": STAGE_SUBTITLES[stage],
-        "floor": floor, "next_at": None if last else floor + RANK_STEP, "next_title": nxt,
-        "remaining": None if last else floor + RANK_STEP - points,
-        "progress": 1.0 if last else round((points - floor) / RANK_STEP, 3),
+        "floor": floor, "next_at": next_at, "next_title": nxt,
+        "remaining": None if last else next_at - points,
+        "progress": 1.0 if last else round((points - floor) / (next_at - floor), 3),
+        "level": {
+            "code": stage, "label": LEVEL_LABELS[stage], "floor": level_floor, "next_at": None if done else level_floor + LEVEL_STEP,
+            "in_level": points - level_floor if not done else None, "remaining": None if done else level_floor + LEVEL_STEP - points,
+            "progress": 1.0 if done else round((points - level_floor) / LEVEL_STEP, 3), "completed_all": done,
+            "next_code": None if done else STAGES[s + 1], "next_label": None if done else LEVEL_LABELS[STAGES[s + 1]],
+            "next_subtitle": None if done else STAGE_SUBTITLES[STAGES[s + 1]],
+        },
     }
 
 

@@ -2,12 +2,14 @@
 the display name (first name, else username), the uploaded profile photo (`users.profile_image`, else the
 chosen game avatar), rank and Battle Points — never e-mail or phone."""
 
+from datetime import datetime, timedelta, timezone
+
 from fastapi import HTTPException
 from sqlalchemy import func, or_, select
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.orm import Session
 
-from app.models.battle import BattleMatch, BattleProfile
+from app.models.battle import BattleMatch, BattlePointsLedger, BattleProfile
 from app.models.user import User
 from app.services.battle import config
 
@@ -73,32 +75,65 @@ def set_avatar(db: Session, user: User, key: str) -> dict:
     return {"avatar": key, "avatars": avatars(profile)}
 
 
-def leaderboard(db: Session, user: User, stage: str | None = None, page: int = 1, size: int = LEADERBOARD_PAGE) -> dict:
+TOP_LIMIT = 100  # the public leaderboard shows the Top 100 only (the own rank is always shown)
+PERIODS = ("all", "week", "month")
+
+
+def period_start(period: str, now: datetime | None = None) -> datetime | None:
+    """UTC start of the current week (Monday) or month; None = all time."""
+    now = now or datetime.now(timezone.utc)
+    midnight = now.replace(hour=0, minute=0, second=0, microsecond=0)
+    if period == "week":
+        return midnight - timedelta(days=midnight.weekday())
+    if period == "month":
+        return midnight.replace(day=1)
+    return None
+
+
+def leaderboard(db: Session, user: User, stage: str | None = None, page: int = 1, size: int = LEADERBOARD_PAGE, period: str = "all") -> dict:
+    """Top 100 by total Battle Points (`all`) or by the points earned this week / month (`week` / `month`, from the ledger). Public fields only."""
+    if period not in PERIODS:
+        raise HTTPException(422, "PERIOD_UNKNOWN")
+    since = period_start(period)
+    gain = None
+    if since is not None:
+        gain = (select(BattlePointsLedger.user_id.label("uid"), func.sum(BattlePointsLedger.delta).label("gain"))
+                .where(BattlePointsLedger.created_at >= since).group_by(BattlePointsLedger.user_id).having(func.sum(BattlePointsLedger.delta) > 0).subquery())
     q = select(BattleProfile, User).join(User, User.id == BattleProfile.user_id).where(
         User.is_active.is_(True), User.is_banned.is_(False), or_(BattleProfile.wins + BattleProfile.losses + BattleProfile.draws > 0, BattleProfile.user_id == user.id)
     )
+    if gain is not None:
+        q = q.add_columns(gain.c.gain).join(gain, gain.c.uid == BattleProfile.user_id)
     if stage:
         if stage not in config.STAGES:
             raise HTTPException(422, "STAGE_UNKNOWN")
         i = config.STAGES.index(stage)
-        lo, hi = i * 3 * config.RANK_STEP, (i + 1) * 3 * config.RANK_STEP
-        q = q.where(BattleProfile.points >= lo)
+        q = q.where(BattleProfile.points >= i * config.LEVEL_STEP)
         if stage != "C1+":
-            q = q.where(BattleProfile.points < hi)
-    total = db.execute(select(func.count()).select_from(q.subquery())).scalar_one()
-    rows = db.execute(
-        q.order_by(BattleProfile.points.desc(), BattleProfile.wins.desc(), BattleProfile.created_at).offset((page - 1) * size).limit(size)
-    ).all()
-    items = [
-        {"position": (page - 1) * size + n + 1, **player_card(u, p), "wins": p.wins, "matches": p.wins + p.losses + p.draws, "me": u.id == user.id}
-        for n, (p, u) in enumerate(rows)
-    ]
+            q = q.where(BattleProfile.points < (i + 1) * config.LEVEL_STEP)
+    total = min(TOP_LIMIT, db.execute(select(func.count()).select_from(q.subquery())).scalar_one())
+    order = ([gain.c.gain.desc()] if gain is not None else []) + [BattleProfile.points.desc(), BattleProfile.wins.desc(), BattleProfile.created_at]
+    offset = (page - 1) * size
+    rows = db.execute(q.order_by(*order).offset(offset).limit(max(0, min(size, TOP_LIMIT - offset)))).all()
+    items = []
+    for n, row in enumerate(rows):
+        p, u = row[0], row[1]
+        items.append({"position": offset + n + 1, **player_card(u, p), "wins": p.wins, "matches": p.wins + p.losses + p.draws, "me": u.id == user.id,
+                      "period_points": int(row[2]) if gain is not None else None})
     me = get_profile(db, user.id)
-    my_pos = db.execute(
-        select(func.count()).select_from(BattleProfile).join(User, User.id == BattleProfile.user_id)
-        .where(User.is_active.is_(True), User.is_banned.is_(False), BattleProfile.points > me.points)
-    ).scalar_one() + 1
-    return {"items": items, "total": total, "page": page, "page_size": size, "me": {"position": my_pos, **player_card(user, me)}}
+    if gain is None:
+        my_pos = db.execute(
+            select(func.count()).select_from(BattleProfile).join(User, User.id == BattleProfile.user_id)
+            .where(User.is_active.is_(True), User.is_banned.is_(False), BattleProfile.points > me.points)
+        ).scalar_one() + 1
+        my_gain = None
+    else:
+        my_gain = db.execute(select(gain.c.gain).where(gain.c.uid == user.id)).scalar_one_or_none()
+        my_pos = None if my_gain is None else db.execute(
+            select(func.count()).select_from(gain).join(User, User.id == gain.c.uid).where(User.is_active.is_(True), User.is_banned.is_(False), gain.c.gain > my_gain)
+        ).scalar_one() + 1
+    return {"items": items, "total": total, "page": page, "page_size": size, "period": period, "top_limit": TOP_LIMIT,
+            "me": {"position": my_pos, **player_card(user, me), "period_points": int(my_gain) if my_gain is not None else (0 if gain is not None else None)}}
 
 
 def recent_matches(db: Session, user: User, limit: int = 8) -> list[dict]:

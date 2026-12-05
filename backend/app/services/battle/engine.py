@@ -19,13 +19,12 @@ from datetime import datetime, timedelta, timezone
 
 from fastapi import HTTPException
 from sqlalchemy import or_, select, text
-from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.orm import Session
 
 from app.models.battle import BattleAnswer, BattleMatch, BattlePointsLedger, BattleWord
 from app.models.notification import TYPE_BATTLE, Notification
 from app.models.user import User
-from app.services.battle import config, media, profiles, question_bank, questions
+from app.services.battle import config, media, profiles, question_bank, questions, scoring
 
 ROOM_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
 OPEN = ("waiting", "active")
@@ -281,19 +280,12 @@ def _finish(db: Session, m: BattleMatch, now: datetime, reason: str, winner_slot
         p.last_match_at = now
         if m.mode not in config.POINT_MODES:
             continue
-        # own score (+1 per correct word, computed on the server) + 3 for the winner; never negative
-        delta = config.points_delta(result, getattr(m, f"p{slot}_score"))
-        target = p.points + delta
-        inserted = db.execute(
-            pg_insert(BattlePointsLedger).values(user_id=user_id, match_id=m.id, delta=delta, balance_after=target, reason="match")
-            .on_conflict_do_nothing(constraint="uq_battle_points_ledger_event").returning(BattlePointsLedger.id)
-        ).first()
-        if inserted is not None:
-            before = config.rank_index(p.points)
-            p.points = target
-            setattr(m, f"p{slot}_delta", delta)
-            if config.rank_index(target) > before:
-                _notify_rank_up(db, user_id, before, config.rank_index(target))
+        # own score (+1 per correct word, computed on the server) + 3 for the winner + streak / perfect / daily-win bonuses, inside the daily limits
+        # (scoring.award: one ledger row per reason, unique per user + match = idempotent; never negative)
+        before = config.rank_index(p.points)
+        scoring.award(db, m, slot, user_id, p, result, now)
+        if config.rank_index(p.points) > before:
+            _notify_rank_up(db, user_id, before, config.rank_index(p.points))
 
 
 def _notify_rank_up(db: Session, user_id, before: int, after: int) -> None:
@@ -414,7 +406,7 @@ def _view(db: Session, m: BattleMatch, slot: int, user: User, now: datetime) -> 
         if m.status == "active":
             out["round"] = _round_view(db, m, slot, other, by_round.get(m.current_round, {}), now)
     if m.status == "finished":
-        out["result"] = _result_view(m, slot)
+        out["result"] = _result_view(db, m, slot, user.id)
     return out
 
 
@@ -468,16 +460,24 @@ def _text_round_view(m: BattleMatch, q: dict, r: int, slot: int, other: int, ans
     }
 
 
-def _result_view(m: BattleMatch, slot: int) -> dict:
+def _result_view(db: Session, m: BattleMatch, slot: int, user_id) -> dict:
     start = m.p1_points_start if slot == 1 else m.p2_points_start
     delta = m.p1_delta if slot == 1 else m.p2_delta
     before, after = config.rank_info(start), config.rank_info(start + delta)
     outcome = "draw" if m.winner_slot == 0 else ("win" if m.winner_slot == slot else "loss")
     earns = m.mode in config.POINT_MODES
+    order = ("match", "match_capped", "streak", "perfect", "daily_win")
+    parts = sorted(({"reason": r, "points": d} for r, d in db.execute(
+        select(BattlePointsLedger.reason, BattlePointsLedger.delta).where(BattlePointsLedger.user_id == user_id, BattlePointsLedger.match_id == m.id)
+    ).all()), key=lambda p: order.index(p["reason"]) if p["reason"] in order else len(order)) if earns else []
     return {
         "outcome": outcome, "reason": m.finish_reason,
         "ranked": earns,  # "earns Battle Points" (ranked or bot); private rooms do not
         "match_score": getattr(m, f"p{slot}_score"), "win_bonus": config.win_bonus(outcome) if earns else 0,
+        # points_delta = everything granted for this match (match row + streak / perfect / daily bonuses, after the daily limits);
+        # `bonus` = the bonus rows only, `capped` = a daily limit cut the points of this match
+        "bonus": sum(p["points"] for p in parts if p["reason"] not in ("match", "match_capped")), "parts": parts,
+        "capped": any(p["reason"] == "match_capped" for p in parts) or (earns and delta == 0 and getattr(m, f"p{slot}_score") + config.win_bonus(outcome) > 0),
         "points_delta": delta, "points_after": start + delta,
         "rank_before": before, "rank_after": after, "rank_up": after["index"] > before["index"], "stage_up": after["stage"] != before["stage"] and after["index"] > before["index"],
     }

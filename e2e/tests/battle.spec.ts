@@ -79,7 +79,8 @@ test.describe("Battle — student", () => {
     const result = page.getByTestId("battle-result");
     await expect(result).toBeVisible({ timeout: 10_000 });
     await expect(result).toHaveAttribute("data-outcome", "loss");
-    await expect(result).toContainText("keine Battle Points");
+    // a bot match earns Battle Points like a ranked one (daily bot cap 40): the breakdown is shown, not the private-room note
+    await expect(result.getByTestId("result-breakdown")).toBeVisible();
   });
 });
 
@@ -107,7 +108,9 @@ test.describe("Battle — two players", () => {
     await b.getByTestId("arena-surrender").click();
     await expect(b.getByTestId("battle-result")).toHaveAttribute("data-outcome", "loss", { timeout: 10_000 });
     await expect(a.getByTestId("battle-result")).toHaveAttribute("data-outcome", "win", { timeout: 10_000 });
-    await expect(a.getByTestId("result-points")).toContainText("+25 BP", { timeout: 5_000 });
+    // +1 per correct answer, +3 winner bonus (+ streak / perfect / first-win-of-the-day bonuses) — scoring of 2026-11-05 / 2026-12-06
+    await expect(a.getByTestId("result-points")).toContainText(/\+\d+ BP/, { timeout: 5_000 });
+    await expect(a.getByTestId("result-win-bonus")).toBeVisible();
     await a.context().close();
     await b.context().close();
   });

@@ -10,6 +10,7 @@ import BattleIcon from "@/components/icons/battle-icon";
 
 import { API_URL } from "@/constants/api";
 import AvatarPicker from "@/features/battle/components/avatar-picker";
+import LevelPanel from "@/features/battle/components/level-panel";
 import PlayerAvatar from "@/features/battle/components/player-avatar";
 import BattleScene from "@/features/battle/components/battle-scene";
 import { useBattleLowFx } from "@/features/battle/components/battle-shell";
@@ -133,6 +134,8 @@ export default function BattleHome() {
             </button>
           </div>
         </section>
+
+        <LevelPanel rank={rank} points={player.points} />
 
         {/* PROGRESS + STATS */}
         <div className="grid gap-5 lg:grid-cols-[1.1fr_0.9fr]">

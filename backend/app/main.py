@@ -226,6 +226,10 @@ from app.api.lms import router as lms_router
 from app.api.battle import admin_router as admin_battle_router
 from app.api.battle import router as battle_router
 
+# VIZU Dame (online checkers) + admin
+from app.api.games import admin_router as admin_games_router
+from app.api.games import router as games_router
+
 # VIZU DEUTSCH mobile app (Android APK releases, download page data) + App Management admin
 from app.api.app_releases import admin_router as admin_app_releases_router
 from app.api.app_releases import router as app_releases_router
@@ -408,6 +412,8 @@ _ALL_ROUTERS = [
     admin_lms_router,
     battle_router,
     admin_battle_router,
+    games_router,
+    admin_games_router,
     app_releases_router,
     admin_app_releases_router,
     my_teacher_router,

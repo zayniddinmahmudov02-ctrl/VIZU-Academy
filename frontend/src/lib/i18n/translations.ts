@@ -4,6 +4,7 @@ import { teacherExamTranslations } from "./exam-translations";
 import { marketTranslations } from "./market-translations";
 import { onlineTranslations } from "./online-translations";
 import { battleTranslations } from "./battle-translations";
+import { gamesTranslations } from "./games-translations";
 import { mobileAppTranslations } from "./mobile-app-translations";
 import { videoRoomTranslations } from "./video-room-translations";
 import { videoInviteTranslations } from "./video-invite-translations";
@@ -2901,6 +2902,7 @@ export const translations: Record<string, Namespace> = {
     errorNetworkHint: { de: "Prüfe deine Internetverbindung und versuche es erneut.", uz: "Internet aloqasini tekshirib, qayta urinib ko'ring." },
   },
   battle: battleTranslations,
+  games: gamesTranslations,
   mobileApp: mobileAppTranslations,
   videoRoom: videoRoomTranslations,
   videoInvite: videoInviteTranslations,

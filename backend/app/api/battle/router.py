@@ -62,8 +62,10 @@ def battle_themes(db: Session = Depends(get_db), user: User = Depends(get_curren
 
 
 @router.get("/leaderboard")
-def leaderboard(stage: Stage | None = None, page: int = Query(1, ge=1, le=500), db: Session = Depends(get_db), user: User = Depends(get_current_user)):
-    return profiles.leaderboard(db, user, stage, page)
+def leaderboard(stage: Stage | None = None, page: int = Query(1, ge=1, le=5), period: Literal["all", "week", "month"] = "all",
+                db: Session = Depends(get_db), user: User = Depends(get_current_user)):
+    """Top 100 (5 pages of 20): all time, this week or this month (points earned in the period), optionally one level."""
+    return profiles.leaderboard(db, user, stage, page, period=period)
 
 
 @router.put("/profile/avatar")

@@ -3,6 +3,7 @@ import {
   Bot,
   BookOpen,
   BookText,
+  Gamepad2,
   GraduationCap,
   Info,
   LayoutDashboard,
@@ -14,8 +15,6 @@ import {
   UserRoundSearch,
   Users,
 } from "lucide-react";
-
-import BattleIcon from "@/components/icons/battle-icon";
 
 export const sidebarItems = [
   {
@@ -53,10 +52,11 @@ export const sidebarItems = [
     href: "/woerterbuch",
     icon: BookText,
   },
+  // "Spiele / O‘yinlar" (2026-12-06): the games hub; Battle moved into it (hub card → /battle), next to VIZU Dame.
   {
-    titleKey: "sidebar.battle",
-    href: "/battle",
-    icon: BattleIcon,
+    titleKey: "games.sidebar",
+    href: "/spiele",
+    icon: Gamepad2,
   },
   {
     titleKey: "sidebar.medien",

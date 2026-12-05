@@ -155,7 +155,7 @@ test.describe("language switcher — desktop sidebar", () => {
     await expect(aside.locator('a[href="/kurse"]')).toHaveCount(1);
     for (const level of ["a1", "a2", "b1", "b2", "c1"]) await expect(aside.locator(`a[href^="/kurse/${level}"]`)).toHaveCount(0);
     // the other sections are still there ("Hilfe Anfragen" became My Teacher in 2026-11-24 and was removed in 2026-12-06; the help card leads to Ustozga Savol)
-    for (const href of ["/dashboard", "/vorbereitung", "/medien", "/achievements", "/certificates", "/settings", "/my-teacher", "/groups", "/woerterbuch", "/battle", "/informationen"]) {
+    for (const href of ["/dashboard", "/vorbereitung", "/medien", "/achievements", "/certificates", "/settings", "/my-teacher", "/groups", "/woerterbuch", "/spiele", "/informationen"]) {
       await expect(aside.locator(`a[href="${href}"]`)).toHaveCount(1);
     }
     // active language is marked

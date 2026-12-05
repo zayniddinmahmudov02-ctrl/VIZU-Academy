@@ -472,6 +472,9 @@ See `deployment-map.md`, skill `vizu-deploy`, `docs/deploy-frontend.md`, `docs/l
 - **Tests:** `test_battle`, `test_battle_migration`, `test_battle_questions` (data files, validator, choice, round view, seed, admin),
   `test_battle_questions_migration`, unit `battle-utils.test.mjs`, E2E `battle.spec.ts`, `battle-dashboard.spec.ts`, `battle-questions.spec.ts`.
 - **Details / decisions:** `docs/ai-context/battle-overview.md`, `docs/battle-questions.md`.
+- **2026-12-06 (local, not deployed):** 500-point levels (`config.LEVEL_STEP`, A1 Anfänger … C1 Fortgeschritten, 2500+ = `C1+`; stored points unchanged),
+  server bonuses (streak / perfect / daily win) as unique ledger rows, daily anti-farming caps, weekly / monthly / Top-100 boards (`period_points`),
+  `features/battle/components/level-panel.tsx`. The sidebar entry is now the Spiele hub (§26); `/battle` URL unchanged.
 
 ## 21. Mobile App (Android APK + iOS PWA)
 
@@ -633,6 +636,17 @@ notifications, support, advertisements ("Werbung-Banner"), achievements.
   (existing `AchievementsCard`, was unused since 2026-11-15). No card was resized or removed.
 - **Tests:** `test_ai_teacher`, `test_teacher_questions`, `test_goethe_a1_product`, `test_ai_teacher_questions_migration`; E2E `learning-assist.spec.ts`
   (local seed `D:\vz_tmp\work\tm_e2e_seed.py`).
+
+## 26. Spiele hub + VIZU Dame (online International draughts, 2026-12-06, migration `d7a3c5e9b1f2`) — local only, NOT deployed
+
+- **Backend:** `be/api/games/router.py` (`/games/checkers`, `/admin/games/checkers`, in `_ALL_ROUTERS`), `be/services/games/checkers/` (`rules` pure engine,
+  `matches` server-authoritative moves / queue / rooms / clock / settle, `stats` Elo + boards + replay, `vocab`, `admin`, `config`, `settings_store`),
+  models `be/models/checkers.py` (8 tables), seed words `be/data/checkers/motivation_words.json`. Polling (no WebSocket), one row lock per match,
+  unique `(match_id, ply)`, Elo exactly once (`rating_applied` + unique history).
+- **Frontend:** route group `fe/app/(games)/` (`/spiele`, `/spiele/dame`, `…/match/[id]`, `…/rangliste`, `…/verlauf/[id]`), `fe/features/games/` (hub, checkers
+  board / lobby / match / leaderboard / replay / profile card, admin), `lib/i18n/games-translations.ts`, `app/admin/games/checkers`; sidebar "Spiele".
+- **Tests:** `test_checkers_rules`, `test_checkers`, `test_checkers_migration`; unit `checkers-board.test.mjs`; E2E `checkers.spec.ts` (two contexts, desktop + Pixel 7).
+- **Details / decisions / limitations:** `docs/GAMES_CHECKERS.md`.
 
 ## 22. VIZU Medienwelt (Bibliothek · Musik · Filme)
 

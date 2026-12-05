@@ -101,6 +101,16 @@ from .global_chat import (
     GlobalChatRead,
     GlobalChatRestriction,
 )
+from .checkers import (
+    CheckersMatch,
+    CheckersMove,
+    CheckersPlayer,
+    CheckersQueue,
+    CheckersRatingHistory,
+    CheckersReport,
+    CheckersSetting,
+    CheckersWord,
+)
 from .battle import (
     BattleAnswer,
     BattleImage,

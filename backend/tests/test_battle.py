@@ -39,12 +39,40 @@ class TestConfig(unittest.TestCase):
         from app.services.battle import config
 
         self.assertEqual(config.rank_info(0)["title"], "A1-Einsteiger")
-        self.assertEqual(config.rank_info(100)["title"], "A1-Meister")
-        self.assertEqual(config.rank_info(150)["stage"], "A2")
+        self.assertEqual(config.rank_info(166)["title"], "A1-Einsteiger")
+        self.assertEqual(config.rank_info(167)["title"], "A1-Kämpfer")
+        self.assertEqual(config.rank_info(334)["title"], "A1-Meister")
+        self.assertEqual((config.rank_info(499)["stage"], config.rank_info(500)["stage"]), ("A1", "A2"))
         top = config.rank_info(10_000)
         self.assertEqual((top["stage"], top["title"], top["next_at"]), ("C1+", "C1+-Legende", None))
         info = config.rank_info(60)
-        self.assertEqual((info["remaining"], info["next_title"]), (40, "A1-Meister"))
+        self.assertEqual((info["remaining"], info["next_title"]), (107, "A1-Kämpfer"))
+        self.assertEqual(config.rank_info(-5)["index"], 0)
+
+    def test_cumulative_level_thresholds(self):
+        """Owner 2026-12-06: A1 500, A2 1000, B1 1500, B2 2000, C1 2500 cumulative points; 2500+ = all five levels completed."""
+        from app.services.battle import config
+
+        for points, code, label in ((0, "A1", "Anfänger"), (499, "A1", "Anfänger"), (500, "A2", "Grundstufe"), (999, "A2", "Grundstufe"), (1000, "B1", "Mittelstufe"),
+                                    (1499, "B1", "Mittelstufe"), (1500, "B2", "Obere Mittelstufe"), (1999, "B2", "Obere Mittelstufe"), (2000, "C1", "Fortgeschritten"),
+                                    (2499, "C1", "Fortgeschritten"), (2500, "C1+", "Abgeschlossen"), (9999, "C1+", "Abgeschlossen")):
+            with self.subTest(points=points):
+                level = config.rank_info(points)["level"]
+                self.assertEqual((level["code"], level["label"]), (code, label))
+        lv = config.rank_info(730)["level"]
+        self.assertEqual((lv["floor"], lv["next_at"], lv["in_level"], lv["remaining"], lv["progress"]), (500, 1000, 230, 270, 0.46))
+        self.assertEqual((lv["next_code"], lv["next_label"], lv["completed_all"]), ("B1", "Mittelstufe", False))
+        done = config.rank_info(2500)["level"]
+        self.assertEqual((done["completed_all"], done["next_at"], done["remaining"], done["next_code"]), (True, None, None, None))
+        self.assertEqual([config.rank_floor(i) for i in (0, 1, 2, 3, 15, 17)], [0, 167, 334, 500, 2500, 2834])
+        self.assertEqual(config.rank_index(config.rank_floor(7)), 7)
+
+    def test_longest_run(self):
+        from app.services.battle import scoring
+
+        self.assertEqual(scoring.longest_run([]), 0)
+        self.assertEqual(scoring.longest_run([True, True, False, True, True, True, False]), 3)
+        self.assertEqual(scoring.longest_run([True] * 10), 10)
 
     def test_word_levels_never_above_c1(self):
         from app.services.battle import config
@@ -371,7 +399,9 @@ class TestBattleDb(unittest.TestCase):
         self.assertEqual(s["status"], "finished")
         self.assertEqual((s["result"]["outcome"], sb["result"]["outcome"]), ("win", "loss"))
         self.assertEqual(s["me"]["score"], config.ROUNDS)  # +1 per correct word
-        self.assertEqual((s["result"]["match_score"], s["result"]["win_bonus"], s["result"]["points_delta"]), (10, 3, 13))
+        # 10 correct words + 3 win + streak 2 + perfect 2 + first win of the day 5
+        self.assertEqual((s["result"]["match_score"], s["result"]["win_bonus"], s["result"]["bonus"], s["result"]["points_delta"]), (10, 3, 9, 22))
+        self.assertEqual([p["reason"] for p in s["result"]["parts"]], ["match", "streak", "perfect", "daily_win"])
         self.assertEqual((sb["result"]["match_score"], sb["result"]["win_bonus"], sb["result"]["points_delta"]), (0, 0, 0))
         # reload / repeated finish never adds points twice (ledger unique per user + match)
         with self._at(t + 5):
@@ -380,9 +410,9 @@ class TestBattleDb(unittest.TestCase):
             self.db.commit()
         self.db.expire_all()
         ledger = self.db.query(BattlePointsLedger).all()
-        self.assertEqual(sorted(l.delta for l in ledger), [0, 13])
+        self.assertEqual(sorted(l.delta for l in ledger), [0, 2, 2, 5, 13])
         anna = self.db.query(BattleProfile).filter_by(user_id=self.ids["anna"]).one()
-        self.assertEqual(anna.points, 13)
+        self.assertEqual(anna.points, 22)
 
     def test_double_answer_and_late_answer(self):
         from app.services.battle import config, engine
@@ -475,11 +505,11 @@ class TestBattleDb(unittest.TestCase):
         with self._at(t + 1):
             s = engine.state(self.db, mid, self.user["anna"])
         self.assertEqual((s["status"], s["result"]["outcome"]), ("finished", "win"))
-        self.assertEqual((s["result"]["match_score"], s["result"]["win_bonus"], s["result"]["points_delta"]), (10, 3, 13))
+        self.assertEqual((s["result"]["match_score"], s["result"]["win_bonus"], s["result"]["points_delta"]), (10, 3, 22))
         self.db.expire_all()
         anna = self.db.query(BattleProfile).filter_by(user_id=self.ids["anna"]).one()
-        self.assertEqual((anna.points, anna.wins), (13, 1))  # bot results count for rating and stats
-        self.assertEqual(self.db.query(BattlePointsLedger).count(), 1)
+        self.assertEqual((anna.points, anna.wins), (22, 1))  # bot results count for rating and stats (13 + streak 2 + perfect 2 + daily win 5)
+        self.assertEqual(self.db.query(BattlePointsLedger).count(), 4)
         with self._at(t + 60):
             room = engine.create_room(self.db, self.user["anna"])
             self.assertEqual(len(room["room_code"]), 6)
@@ -487,7 +517,7 @@ class TestBattleDb(unittest.TestCase):
             joined = engine.join_room(self.db, self.user["bek"], room["room_code"].lower())
             self.assertEqual(joined["status"], "active")
             engine.leave(self.db, self.user["bek"], uuid.UUID(joined["id"]))
-        self.assertEqual(self.db.query(BattlePointsLedger).count(), 1)  # the private room added nothing
+        self.assertEqual(self.db.query(BattlePointsLedger).count(), 4)  # the private room added nothing
 
     def test_not_enough_words(self):
         from sqlalchemy import update
@@ -562,7 +592,7 @@ class TestBattleDb(unittest.TestCase):
         anna = self.user["anna"]
         anna.profile_image = "/uploads/avatars/" + "a" * 32 + ".webp"
         for who in ("anna", "bek"):
-            profiles.get_profile(self.db, self.ids[who]).points = 148  # forfeit win before any answer = 0 + 3 → 151 = A2
+            profiles.get_profile(self.db, self.ids[who]).points = 492  # forfeit win before any answer = 0 + 3 + 5 (first win of the day) → 500 = A2
         self.db.commit()
         mid = self._pair()
         with self._at(6):
@@ -597,3 +627,91 @@ class TestBattleDb(unittest.TestCase):
         self.assertEqual(board["me"]["position"], 2)
         self.assertEqual(self._status(profiles.set_avatar, self.db, self.user["anna"], "legend"), (403, "AVATAR_LOCKED"))
         self.assertEqual(profiles.set_avatar(self.db, self.user["bek"], "scholar")["avatar"], "scholar")
+
+    # ── 2026-12-06: scoring limits, ledger history, weekly / monthly boards ──
+
+    def _finished(self, mode, a="anna", b=None, score=10, winner=1, delta=0, age_days=0):
+        from app.models.battle import BattleMatch
+
+        m = BattleMatch(mode=mode, status="finished", level="A1", player1_id=self.ids[a], player2_id=self.ids[b] if b else None, rounds=10,
+                        p1_score=score, p2_score=0, winner_slot=winner, finish_reason="normal", p1_delta=delta,
+                        finished_at=self.clock - timedelta(days=age_days))
+        self.db.add(m)
+        self.db.flush()
+        return m
+
+    def test_award_is_idempotent_and_writes_one_row_per_reason(self):
+        from app.models.battle import BattlePointsLedger
+        from app.services.battle import profiles, scoring
+
+        m = self._finished("bot")
+        p = profiles.get_profile(self.db, self.ids["anna"], lock=True)
+        self.assertEqual(scoring.award(self.db, m, 1, self.ids["anna"], p, "win", self.clock), 18)  # 10 + 3 + first win of the day 5
+        self.assertEqual(scoring.award(self.db, m, 1, self.ids["anna"], p, "win", self.clock), 0)
+        self.db.commit()
+        rows = self.db.query(BattlePointsLedger).order_by(BattlePointsLedger.balance_after).all()
+        self.assertEqual([(r.reason, r.delta, r.balance_after) for r in rows], [("match", 13, 13), ("daily_win", 5, 18)])
+        self.assertEqual(p.points, 18)
+
+    def test_daily_bot_limit_stops_the_points_but_not_the_ledger_row(self):
+        from app.models.battle import BattlePointsLedger
+        from app.services.battle import config, profiles, scoring
+
+        p = profiles.get_profile(self.db, self.ids["anna"], lock=True)
+        granted = []
+        for _ in range(4):
+            granted.append(scoring.award(self.db, self._finished("bot"), 1, self.ids["anna"], p, "win", self.clock))
+        self.db.commit()
+        self.assertEqual(granted, [18, 13, 9, 0])  # bot limit 40 per day: 18 + 13 + 9, then nothing
+        self.assertEqual(p.points, config.DAILY_BOT_POINT_CAP)
+        reasons = [r.reason for r in self.db.query(BattlePointsLedger).order_by(BattlePointsLedger.created_at, BattlePointsLedger.balance_after).all()]
+        self.assertEqual(reasons.count("match_capped"), 2)
+
+    def test_same_opponent_limit_and_total_daily_cap(self):
+        from app.models.battle import BattlePointsLedger
+        from app.services.battle import config, profiles, scoring
+
+        for _ in range(config.DAILY_SAME_OPPONENT_MATCHES):
+            self._finished("ranked", "anna", "bek", delta=5)
+        old = self._finished("ranked", "anna", "bek", delta=5, age_days=3)  # yesterday's rewards do not count
+        self.assertIsNotNone(old.id)
+        m = self._finished("ranked", "anna", "bek")
+        p = profiles.get_profile(self.db, self.ids["anna"], lock=True)
+        self.assertEqual(scoring.award(self.db, m, 1, self.ids["anna"], p, "win", self.clock), 0)
+        # another opponent is fine, until the daily total is reached
+        m2 = self._finished("ranked", "anna", "carl", score=7, delta=0)
+        self.assertEqual(scoring.award(self.db, m2, 1, self.ids["anna"], p, "win", self.clock), 15)  # 7 + 3 + 5
+        self.db.add(BattlePointsLedger(user_id=self.ids["anna"], match_id=None, delta=config.DAILY_POINT_CAP, balance_after=p.points + config.DAILY_POINT_CAP, reason="test"))
+        self.db.flush()
+        m3 = self._finished("ranked", "anna", "carl", score=9)
+        self.assertEqual(scoring.award(self.db, m3, 1, self.ids["anna"], p, "win", self.clock), 0)
+        self.db.commit()
+
+    def test_weekly_and_monthly_boards_come_from_the_ledger(self):
+        from app.models.battle import BattlePointsLedger
+        from sqlalchemy import update
+
+        from app.services.battle import profiles
+
+        for who, wins in (("anna", 2), ("bek", 1), ("carl", 1)):
+            profiles.get_profile(self.db, self.ids[who]).wins = wins
+        self.db.commit()
+        rows = [("anna", 30, 0), ("bek", 10, 0), ("bek", 25, 3), ("carl", 99, 45)]  # (user, points, age in days)
+        for who, pts, age in rows:
+            row = BattlePointsLedger(user_id=self.ids[who], match_id=None, delta=pts, balance_after=pts, reason=f"t{age}{pts}")
+            self.db.add(row)
+            self.db.flush()
+            self.db.execute(update(BattlePointsLedger).where(BattlePointsLedger.id == row.id).values(created_at=datetime.now(timezone.utc) - timedelta(days=age)))
+        self.db.commit()
+        month = profiles.leaderboard(self.db, self.user["bek"], period="month")
+        self.assertEqual([(i["name"], i["period_points"]) for i in month["items"]], [("Bek", 35), ("Anna", 30)])  # carl's 99 is 45 days old
+        self.assertEqual((month["me"]["position"], month["me"]["period_points"], month["period"]), (1, 35, "month"))
+        allboard = profiles.leaderboard(self.db, self.user["carl"])
+        self.assertEqual((allboard["period"], allboard["top_limit"]), ("all", 100))
+        self.assertIsNone(allboard["items"][0]["period_points"])
+        quiet = profiles.leaderboard(self.db, self.user["carl"], period="week")
+        self.assertIsNone(quiet["me"]["position"])  # no points this week → no position
+        self.assertEqual(quiet["me"]["period_points"], 0)
+        self.assertEqual(self._status(profiles.leaderboard, self.db, self.user["anna"], period="year"), (422, "PERIOD_UNKNOWN"))
+        for item in month["items"]:
+            self.assertFalse({"email", "phone", "username"} & set(item))

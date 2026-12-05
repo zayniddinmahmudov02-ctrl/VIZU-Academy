@@ -46,6 +46,10 @@ planned `battle-*` set (paths and decisions only).
   never negative), once per user + match via `battle_points_ledger`. Private rooms: no Battle Points. Rank = 50 BP
   (was 150; stored points unchanged). Bot strength per stage `BOT_LEVELS` (accuracy + answer time, A1 ≈ 6/10 … C1 ≈ 8.7/10,
   always beatable); bot results count for wins / streak / rank.
+- **Update 2026-12-06 (local, not deployed):** the rank step above is replaced by 500-point **levels** (`config.LEVEL_STEP`: A1 Anfänger 0–499 … C1
+  Fortgeschritten 2000–2499, 2500+ = `C1+` completed; three ranks per level at offsets 0 / 167 / 334; stored points unchanged), plus server bonuses
+  (streak +2, perfect +2, first win of the day +5, ledger unique per user + match + reason) and daily caps (150 total / 40 bot / 5 per same opponent).
+  Details: `docs/GAMES_CHECKERS.md` §2. Sidebar entry is now "Spiele" (`/spiele`); `/battle` URL is unchanged.
 - A theme / picture is published only with author + licence; the photo credit is shown on every Battle page.
 - Open to every logged-in user (student routes depend only on `get_current_user`; no course / premium / LMS check).
 - Player picture = uploaded profile photo (`users.profile_image`), else the game avatar; ranked rank-ups create a

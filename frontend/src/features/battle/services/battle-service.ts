@@ -5,6 +5,22 @@ const BASE = "/api/v1/battle";
 export type Stage = "A1" | "A2" | "B1" | "B2" | "C1" | "C1+";
 export const STAGES: Stage[] = ["A1", "A2", "B1", "B2", "C1", "C1+"];
 
+/** The level (CEFR stage) view: 500 Battle Points per level, A1 → C1; `completed_all` = 2500+ points (stage "C1+"). */
+export interface LevelInfo {
+  code: Stage;
+  /** German name: Anfänger / Grundstufe / Mittelstufe / Obere Mittelstufe / Fortgeschritten (C1+: Abgeschlossen) */
+  label: string;
+  floor: number;
+  next_at: number | null;
+  in_level: number | null;
+  remaining: number | null;
+  progress: number;
+  completed_all: boolean;
+  next_code: Stage | null;
+  next_label: string | null;
+  next_subtitle: string | null;
+}
+
 export interface RankInfo {
   index: number;
   stage: Stage;
@@ -16,6 +32,7 @@ export interface RankInfo {
   next_title: string | null;
   remaining: number | null;
   progress: number;
+  level: LevelInfo;
 }
 
 export interface PlayerCard {
@@ -97,14 +114,20 @@ export interface LeaderRow extends PlayerCard {
   wins: number;
   matches: number;
   me: boolean;
+  /** weekly / monthly boards: points earned inside the period (null on the all-time board) */
+  period_points?: number | null;
 }
+
+export type BoardPeriod = "all" | "week" | "month";
 
 export interface Leaderboard {
   items: LeaderRow[];
   total: number;
   page: number;
   page_size: number;
-  me: PlayerCard & { position: number };
+  period: BoardPeriod;
+  top_limit: number;
+  me: PlayerCard & { position: number; period_points?: number | null };
 }
 
 export interface BattleHome {
@@ -166,6 +189,12 @@ export interface MatchResult {
   /** own match score (+1 per correct word) and the +3 winner bonus — points_delta = match_score + win_bonus */
   match_score: number;
   win_bonus: number;
+  /** extra points of this match (streak / perfect round / first win of the day), after the daily limits */
+  bonus?: number;
+  /** every granted ledger row: reason = match | match_capped | streak | perfect | daily_win */
+  parts?: { reason: string; points: number }[];
+  /** a daily limit cut the points of this match (the result still counts) */
+  capped?: boolean;
   points_delta: number;
   points_after: number;
   rank_before: RankInfo;
@@ -205,8 +234,8 @@ export interface BattleSummary {
 
 export const getBattleSummary = async () => (await api.get<BattleSummary>(`${BASE}/summary`)).data;
 
-export const getLeaderboard = async (stage: Stage | "", page = 1) =>
-  (await api.get<Leaderboard>(`${BASE}/leaderboard`, { params: { ...(stage ? { stage } : {}), page } })).data;
+export const getLeaderboard = async (stage: Stage | "", page = 1, period: BoardPeriod = "all") =>
+  (await api.get<Leaderboard>(`${BASE}/leaderboard`, { params: { ...(stage ? { stage } : {}), page, period } })).data;
 
 export const setAvatar = async (avatar: string) =>
   (await api.put<{ avatar: string; avatars: AvatarOption[] }>(`${BASE}/profile/avatar`, { avatar })).data;

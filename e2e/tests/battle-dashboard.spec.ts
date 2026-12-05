@@ -101,7 +101,11 @@ test("dashboard: Battle banner on top for a new student without any course, icon
   if (!isMobile) expect(bannerBox!.y).toBeLessThan(page.viewportSize()!.height);
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   expect(overflow).toBeLessThanOrEqual(1);
-  if (!isMobile) await expect(page.locator('aside a[href="/battle"] svg[data-icon="battle"]')).toHaveCount(1);
+  // since 2026-12-06 Battle lives inside the games hub: the sidebar has one "Spiele" entry (/spiele), Battle itself is a card there
+  if (!isMobile) {
+    await expect(page.locator('aside a[href="/spiele"]')).toHaveCount(1);
+    await expect(page.locator('aside a[href="/battle"]')).toHaveCount(0);
+  }
 
   await page.getByTestId("battle-banner-cta").click();
   await expect(page).toHaveURL(/\/battle$/);

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Bell, BookOpen, LayoutDashboard, Medal, Trophy } from "lucide-react";
+import { Bell, BookOpen, Gamepad2, LayoutDashboard, Medal, Trophy } from "lucide-react";
 
 import BattleIcon from "@/components/icons/battle-icon";
 import AudioSettingsButton from "@/features/battle/components/audio-settings";
@@ -15,6 +15,7 @@ import { cn } from "@/lib/utils";
 const ITEMS = [
   { href: "/dashboard", key: "navDashboard", icon: LayoutDashboard, exact: true },
   { href: "/kurse", key: "navLearn", icon: BookOpen, exact: false },
+  { href: "/spiele", key: "navGames", icon: Gamepad2, exact: true },
   { href: "/battle", key: "navBattle", icon: BattleIcon, exact: true },
   { href: "/battle/rangliste", key: "navLeaderboard", icon: Trophy, exact: false },
   { href: "/battle/erfolge", key: "navAchievements", icon: Medal, exact: false },
@@ -81,7 +82,7 @@ export default function BattleNav() {
       </header>
 
       {!inMatch && (
-        <nav className="bt-glass-strong fixed inset-x-2 bottom-2 z-40 grid grid-cols-5 rounded-2xl px-1 py-1.5 md:hidden" aria-label="Battle mobil" data-testid="battle-tabbar"
+        <nav className="bt-glass-strong fixed inset-x-2 bottom-2 z-40 grid grid-cols-6 rounded-2xl px-1 py-1.5 md:hidden" aria-label="Battle mobil" data-testid="battle-tabbar"
              style={{ paddingBottom: "max(0.375rem, env(safe-area-inset-bottom))" }}>
           {ITEMS.map(({ href, key, icon: Icon, exact }) => {
             const active = isActive(pathname, href, exact);

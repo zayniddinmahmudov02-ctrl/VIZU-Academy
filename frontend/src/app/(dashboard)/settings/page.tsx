@@ -8,6 +8,7 @@ import Skeleton from "@/components/ui/skeleton";
 import { languages } from "@/constants/languages";
 import PanelSwitcher from "@/features/auth/components/panel-switcher";
 import { useCurrentUser } from "@/features/auth/hooks/use-current-user";
+import CheckersProfileCard from "@/features/games/checkers/components/profile-card";
 import AccountInfoCard from "@/features/profile/components/account-info-card";
 import LanguageCard from "@/features/profile/components/language-card";
 import PersonalInfoCard from "@/features/profile/components/personal-info-card";
@@ -192,6 +193,7 @@ export default function SettingsPage() {
       </section>
 
       <MultilevelProfileResultsCard />
+      <CheckersProfileCard />
     </div>
   );
 }
