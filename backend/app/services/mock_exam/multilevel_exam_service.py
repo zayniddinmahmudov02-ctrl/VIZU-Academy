@@ -845,7 +845,7 @@ def results(db: Session, user: User, attempt_id: UUID) -> dict:
     return _result_detail(db, attempt, include_review=True)
 
 
-def _result_detail(db: Session, attempt: MockTestAttempt, include_review: bool) -> dict:
+def _result_detail(db: Session, attempt: MockTestAttempt, include_review: bool, audience: str = "student") -> dict:
     secs = _sections(db, attempt)
     test = db.get(ModelTest, attempt.model_test_id)
     komps = _kompetenzen(db, attempt.model_test_id)
@@ -865,7 +865,7 @@ def _result_detail(db: Session, attempt: MockTestAttempt, include_review: bool) 
                 # where the score comes from (AUTO table / AI / MANUAL Super Admin) and the AI's state + its explanation (Schreiben / Sprechen)
                 "score_source": s.score_source if s else None, "ai_status": s.ai_status if s else None,
                 "ai_raw": s.ai_raw if s else None, "ai_raw_max": s.ai_raw_max if s else None,
-                "evaluation": public_evaluation(_latest_ai(db, s.id)) if s and t in GRADED_SECTIONS else None}
+                "evaluation": evaluation_of(db, s, t, audience) if s and t in GRADED_SECTIONS else None}
         if include_review and s and t in AUTO_SECTIONS and t in komps:
             answers = {a.question_id: a for a in db.scalars(select(MockQuestionAnswer).where(MockQuestionAnswer.attempt_id == attempt.id))}
             item["review"] = [{"question_id": q.id, "question_text": q.question_text,
@@ -929,7 +929,7 @@ def admin_attempt_detail(db: Session, attempt_id: UUID) -> dict:
         raise _err(404, "ATTEMPT_NOT_FOUND")
     _expire_overdue(db, attempt)
     db.commit()
-    detail = _result_detail(db, attempt, include_review=True)
+    detail = _result_detail(db, attempt, include_review=True, audience="staff")
     user = db.get(User, attempt.user_id)
     detail["username"] = user.username if user else None
     detail["email"] = user.email if user else None
@@ -986,11 +986,24 @@ def public_evaluation(latest: dict | None) -> dict | None:
         return None
     r = latest["result"]
     keep = ("raw", "raw_max", "converted", "teile", "summary", "strengths", "mistakes", "recommendations", "limitations", "conversion_missing",
-            "scale_version", "max_converted", "needs_admin", "normalization")
+            "scale_version", "max_converted", "needs_admin", "normalization", "scheme")  # scheme: TEIL_V2 (Sprechen 1.1 / 1.2 / 2 / 3), none = older
     out = {k: r.get(k) for k in keep} | {"evaluated_at": latest.get("created_at"), "score_source": "AI"}
     # the field names of the scoring spec (2026-11-28 #2) next to the short ones the UI uses
     return out | {"raw_score": out["raw"], "max_raw_score": out["raw_max"], "converted_score": out["converted"],
                   "max_converted_score": out.get("max_converted") or SECTION_MAX, "scoring_scale_version": out.get("scale_version")}
+
+
+def evaluation_of(db: Session, s: MockAttemptSection, section_type: str, audience: str = "student") -> dict | None:
+    """The explanation shown for a Schreiben / Sprechen section: a person's Teil-by-Teil Sprechen evaluation (teacher / Super Admin, scheme
+    TEIL_V2, multilevel_speaking_eval) when there is one — it is what counts, an AI run never replaces it — else the latest AI result.
+    audience "staff" (teacher / Super Admin views) also gets the evaluator's id, "student" does not."""
+    if section_type == "SPRECHEN":
+        from app.services.mock_exam import multilevel_speaking_eval as speaking_eval
+
+        manual = speaking_eval.evaluation_view(db, s, audience)
+        if manual is not None:
+            return manual
+    return public_evaluation(_latest_ai(db, s.id))
 
 
 def _history(db: Session, section_id: UUID) -> list[dict]:
@@ -1241,4 +1254,5 @@ def settings_view(settings: dict) -> dict:
                                     "schreiben_table": scoring.DEFAULT_SCHREIBEN_TABLE, "sprechen_table": scoring.DEFAULT_SPRECHEN_TABLE},
                        "schreiben_teil_max": scoring.SCHREIBEN_TEIL_MAX, "sprechen_criteria": [n for _, n in scoring.SPRECHEN_CRITERIA],
                        "sprechen_task_max": scoring.SPRECHEN_TASK_MAX, "raw_max": scoring.RAW_MAX,
+                       "sprechen_teil_max": scoring.SPRECHEN_TEIL_MAX, "sprechen_scheme": scoring.SPRECHEN_SCHEME,
                        "scale_version": scoring.get_scoring_scale_version(settings)}

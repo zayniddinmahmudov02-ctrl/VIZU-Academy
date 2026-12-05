@@ -1,16 +1,26 @@
 "use client";
 
+import { formatDateTime } from "@/features/activity/lib/format";
 import type { AiEvaluationView, AiTeil } from "@/features/vorbereitung/types/multilevel-exam.types";
 import { useTranslation } from "@/lib/i18n/use-translation";
 
-/** The AI explanation of a Schreiben / Sprechen section (raw → converted, per Teil score, criteria, transcript, mistakes, strengths,
- *  recommendations) — the same view for the student's result page and the teacher's group drill-down. Server data only. */
+/** The evaluation of a Schreiben / Sprechen section (raw → converted, per Teil score, criteria, transcript, mistakes, strengths,
+ *  recommendations) — the same view for the student's result page and the teacher's group drill-down. Server data only. A Sprechen result a
+ *  teacher or administrator scored Teil by Teil (score_source MANUAL) names its evaluator and date instead of "KI". */
 export default function AiEvaluationDetails({ evaluation, open = true }: { evaluation: AiEvaluationView; open?: boolean }) {
-  const { t } = useTranslation();
+  const { t, language } = useTranslation();
+  const person = evaluation.score_source === "MANUAL" && !!evaluation.evaluator;
   return (
     <details className="mt-3 rounded-xl bg-surface-hover/50 p-3 ring-1 ring-surface-border" open={open} data-testid="ai-evaluation">
-      <summary className="cursor-pointer text-sm font-semibold text-text-primary">{t("multilevelExam.aiEvaluation")}</summary>
+      <summary className="cursor-pointer text-sm font-semibold text-text-primary">{person ? t("multilevelExam.personEvaluation") : t("multilevelExam.aiEvaluation")}</summary>
       <div className="mt-3 space-y-4 text-sm">
+        {person && (
+          <p className="text-xs font-medium text-text-secondary" data-testid="evaluation-evaluator">
+            {t("multilevelExam.evaluatedBy", { name: evaluation.evaluator?.name ?? "—" })}
+            {evaluation.evaluated_at ? ` · ${formatDateTime(evaluation.evaluated_at, language)}` : ""}
+          </p>
+        )}
+        {evaluation.superseded && <p className="rounded-lg bg-warning/10 p-2 text-xs text-text-secondary" data-testid="evaluation-superseded">{t("multilevelExam.supersededNote")}</p>}
         <p className="text-xs text-text-secondary" data-testid="ai-evaluation-scores">
           {t("multilevelExam.rawScore")}: {evaluation.raw} / {evaluation.raw_max}
           {" · "}{t("multilevelExam.convertedScore")}: {evaluation.converted ?? "—"} / {evaluation.max_converted_score ?? evaluation.max_converted ?? 75}

@@ -12,12 +12,13 @@ A Super Admin override is never replaced by an AI result (it only updates auto_s
   Argumentation, Struktur und Kohärenz, Grammatik, Wortschatz, Sprachliche Angemessenheit), strengths, mistakes (quoted literally from the
   student's text, else dropped) and recommendations. An empty Teil is 0 without asking the AI. Raw 0–36 → the official table; a raw score
   the table does not cover leaves the section NEEDS_ADMIN (the Super Admin scores it or completes the table).
-* Sprechen (official scale, owner 2026-11-28 #2): every recording is transcribed by a model that LISTENS to the audio
-  (speech.speech_to_text_service, Gemini) and reports what it heard about pronunciation / fluency. Three tasks — Teil 1 (1.1 + 1.2 together),
-  Teil 2, Teil 3 — each 0–7 in steps of 0.5 with comments on Aufgabenbewältigung, Flüssigkeit, Wortschatz, Grammatik, Aussprache, Kohärenz;
-  the server adds them up (raw 0–21) and converts with the official Speaking table (multilevel_scoring.speaking_raw_to_rating). A task without
-  a recording is 0. If a recording could not be heard (no audio observations), Aussprache / Flüssigkeit cannot be judged — the raw score is kept
-  but the section waits for the Super Admin (NEEDS_ADMIN), nothing is guessed from the transcript.
+* Sprechen (official scale, owner 2026-11-28 #2; Teil scheme owner 2026-12-05): every recording is transcribed by a model that LISTENS to the
+  audio (speech.speech_to_text_service, Gemini) and reports what it heard about pronunciation / fluency. Four Teile — 1.1 (0–5), 1.2 (0–5),
+  Teil 2 (0–5), Teil 3 (0–6), steps of 0.5, with comments on Aufgabenbewältigung, Flüssigkeit, Wortschatz, Grammatik, Aussprache, Kohärenz;
+  the server adds them up (raw 0–21) and converts with the official Speaking table (multilevel_scoring.speaking_raw_to_rating) — the same
+  scheme a teacher / Super Admin uses (multilevel_speaking_eval); the result carries scheme TEIL_V2 (an older result has the three tasks × 0–7
+  and no scheme). A Teil without a recording is 0. If a recording could not be heard (no audio observations), Aussprache / Flüssigkeit cannot
+  be judged — the raw score is kept but the section waits for the Super Admin (NEEDS_ADMIN), nothing is guessed from the transcript.
 * A score that is not a step of 0.5 is normalized half up; every normalization is listed in the result and written to the audit log.
 * Goethe A1 attempts (Vorbereitung → Goethe A1) run through the same worker with their own prompts and raw 0–12 rules (goethe_a1).
 * Failures (no key, network, malformed answer) → FAILED, retried automatically up to MAX_AUTO_RUNS times (RETRY_AFTER apart); the text /
@@ -206,14 +207,21 @@ def _transcribe(parts: list[dict]) -> None:
 
 
 def _task_groups(parts: list[dict]) -> list[dict]:
-    """The three official tasks: Teil 1 (1.1 + 1.2), Teil 2, Teil 3 — each with its recorded parts."""
-    groups = {k: {"task": k, "title": "Teil 1 (1.1 + 1.2)" if k == "1" else f"Teil {k}", "parts": []} for k in scoring.SPRECHEN_TASKS}
+    """The four official Teile — 1.1, 1.2, 2, 3 — each with its recorded parts and its own maximum (5 / 5 / 5 / 6). Before 2026-12-05 these
+    were three tasks (Teil 1 = 1.1 + 1.2, each 0–7); a Teil that is none of the four stops the run (never guessed)."""
+    groups = {k: {"task": k, "title": f"Teil {k}", "max": m, "parts": []} for k, m in scoring.SPRECHEN_TEILE}
     for p in parts:
-        key = scoring.sprechen_task_key(p["title"])
+        key = scoring.sprechen_teil_key(p["title"])
         if key is None:
             raise InvalidAIResult(f"unknown Sprechen Teil {p['title']!r}")
         groups[key]["parts"].append(p)
-    return [groups[k] for k in scoring.SPRECHEN_TASKS]
+    return [groups[k] for k, _ in scoring.SPRECHEN_TEILE]
+
+
+def _teil_of(value) -> str | None:
+    """The Teil key the AI named: "1.1", "Teil 1.2", "2" … → "1.1" / "1.2" / "2"; anything else (also a bare "1") → None."""
+    named = str(value).strip()
+    return scoring.sprechen_teil_key(named if named.lower().startswith("teil") else f"Teil {named}")
 
 
 def sprechen_prompt(parts: list[dict]) -> str:
@@ -230,10 +238,11 @@ def sprechen_prompt(parts: list[dict]) -> str:
                         f"{heard.get('pronunciation', '')}; ravonlik: {heard.get('fluency', '')}") if heard else \
                 "Audio kuzatuvi yo'q: Aussprache va Flüssigkeit haqida hukm chiqarma."
             lines.append(f"--- {p['title']}\nTOPSHIRIQ:\n\"\"\"{p['task']}\"\"\"\nTRANSKRIPT (so'zma-so'z):\n\"\"\"{p['transcript']}\"\"\"\n{listened}")
-        blocks.append(f"=== TOPSHIRIQ {g['task']} — {g['title']} (0–7 ball)\n" + "\n".join(lines))
+        blocks.append(f"=== TOPSHIRIQ {g['task']} — {g['title']} (0–{g['max']:g} ball)\n" + "\n".join(lines))
     return f"""Sen nemis tili og'zaki imtihoni (Multilevel / Zertifikat, B1–C1) bo'yicha tajribali baholovchisan. O'quvchining Sprechen javoblarini bahola.
 
-Uchta topshiriq bor: 1 (Teil 1.1 + 1.2 birga), 2 (Teil 2), 3 (Teil 3). Har bir topshiriqqa bitta "score" ber: 0 dan 7 gacha, 0.5 qadam bilan.
+To'rtta topshiriq bor: 1.1 (Teil 1.1, 0–5 ball), 1.2 (Teil 1.2, 0–5 ball), 2 (Teil 2, 0–5 ball), 3 (Teil 3, 0–6 ball). Har bir topshiriqqa bitta "score" ber:
+0 dan o'sha topshiriqning maksimal balligacha, 0.5 qadam bilan. "task" maydoniga topshiriq raqamini aynan yoz: "1.1", "1.2", "2" yoki "3".
 Mezonlar (har topshiriqda izoh bilan): {names}.
 Qoidalar:
 - Aussprache va Flüssigkeitni faqat audio kuzatuvlari berilgan qismda bahola; transkriptdan taxmin qilma.
@@ -246,20 +255,22 @@ Qoidalar:
 {chr(10).join(blocks)}
 
 Faqat JSON qaytar:
-{{"tasks": [{{"task": "1", "score": 0, "explanation": "...", "criteria": [{{"key": "aufgabe", "comment": "..."}}], "strengths": ["..."], "mistakes": [{{"original": "...", "correction": "...", "explanation": "..."}}], "recommendations": ["..."]}}], "summary": "...", "strengths": ["..."], "mistakes": ["..."], "recommendations": ["..."]}}"""
+{{"tasks": [{{"task": "1.1", "score": 0, "explanation": "...", "criteria": [{{"key": "aufgabe", "comment": "..."}}], "strengths": ["..."], "mistakes": [{{"original": "...", "correction": "...", "explanation": "..."}}], "recommendations": ["..."]}}], "summary": "...", "strengths": ["..."], "mistakes": ["..."], "recommendations": ["..."]}}"""
 
 
 def validate_sprechen(raw, parts: list[dict]) -> dict:
-    """Three tasks × 0–7 (steps of 0.5) → raw 0–21 (server sum). A task with no recording / no speech is 0 without asking the AI. A recording
-    without audio observations → Aussprache / Flüssigkeit "not assessed" and needs_admin (the section waits for the Super Admin)."""
+    """Four Teile — 1.1 0–5, 1.2 0–5, 2 0–5, 3 0–6 (steps of 0.5) → raw 0–21 (server sum). A Teil with no recording / no speech is 0 without
+    asking the AI. A recording without audio observations → Aussprache / Flüssigkeit "not assessed" and needs_admin (the section waits for
+    the Super Admin)."""
     from app.services.lesson_skills.ai_evaluation import verify_errors
 
     if not isinstance(raw, dict):
         raise InvalidAIResult("not an object")
     by_task = {}
     for item in raw.get("tasks") or []:
-        if isinstance(item, dict) and item.get("task") is not None:
-            by_task[str(item["task"]).lower().replace("teil", "").strip().split(".")[0].split(" ")[0]] = item
+        key = _teil_of(item["task"]) if isinstance(item, dict) and item.get("task") is not None else None
+        if key:
+            by_task[key] = item
     names = dict(scoring.SPRECHEN_CRITERIA)
     tasks, total, notes, needs_admin = [], 0.0, [], False
     for g in _task_groups(parts):
@@ -268,7 +279,7 @@ def validate_sprechen(raw, parts: list[dict]) -> dict:
         transcript = "\n".join(f"{p['title']}: {p.get('transcript', '')}" for p in recorded)
         if not spoken:
             note = "Javob yozib olinmagan — 0 ball." if not recorded else "Yozuvda nemischa nutq aniqlanmadi — 0 ball."
-            tasks.append({"teil": g["task"], "title": g["title"], "score": 0.0, "max": scoring.SPRECHEN_TASK_MAX, "criteria": [],
+            tasks.append({"teil": g["task"], "title": g["title"], "score": 0.0, "max": g["max"], "criteria": [],
                           "transcript": transcript, "explanation": note, "strengths": [], "mistakes": [], "recommendations": [],
                           "answered": bool(recorded)})
             continue
@@ -276,10 +287,10 @@ def validate_sprechen(raw, parts: list[dict]) -> dict:
         needs_admin |= not heard
         item = by_task.get(g["task"])
         if item is None:
-            raise InvalidAIResult(f"task {g['task']} missing")
+            raise InvalidAIResult(f"Teil {g['task']} missing")
         score = _half(item.get("score"), notes, f"Sprechen {g['title']}")
-        if not 0 <= score <= scoring.SPRECHEN_TASK_MAX:
-            raise InvalidAIResult(f"task {g['task']} score {score} outside 0–7")
+        if not 0 <= score <= g["max"]:
+            raise InvalidAIResult(f"Teil {g['task']} score {score} outside 0–{g['max']:g}")
         total += score
         crit_in = {str(c.get("key", "")).strip().lower(): c for c in (item.get("criteria") or []) if isinstance(c, dict)}
         criteria = []
@@ -288,12 +299,13 @@ def validate_sprechen(raw, parts: list[dict]) -> dict:
                 criteria.append({"key": key, "name": name, "status": "not_assessed", "comment": "Audio tahlili yo'q — transkriptdan baholanmaydi."})
             else:
                 criteria.append({"key": key, "name": name, "status": "assessed", "comment": str((crit_in.get(key) or {}).get("comment", "")).strip()[:500]})
-        tasks.append({"teil": g["task"], "title": g["title"], "score": score, "max": scoring.SPRECHEN_TASK_MAX, "criteria": criteria,
+        tasks.append({"teil": g["task"], "title": g["title"], "score": score, "max": g["max"], "criteria": criteria,
                       "transcript": transcript, "heard": [p.get("observations") for p in spoken], "explanation": str(item.get("explanation", "")).strip()[:1200],
                       "strengths": _texts(item.get("strengths")), "mistakes": verify_errors(" ".join(p["transcript"] for p in spoken), item.get("mistakes")),
                       "recommendations": _texts(item.get("recommendations")), "answered": True})
     raw21, _ = scoring.validate_raw_score("SPRECHEN", total)
-    return {"kind": "SPRECHEN", "raw": raw21, "raw_max": scoring.SPRECHEN_RAW_MAX, "teile": tasks, "criteria_names": names,
+    return {"kind": "SPRECHEN", "scheme": scoring.SPRECHEN_SCHEME, "raw": raw21, "raw_max": scoring.SPRECHEN_RAW_MAX, "teile": tasks,
+            "criteria_names": names,
             "summary": str(raw.get("summary", "")).strip()[:1500], "strengths": _texts(raw.get("strengths")),
             "mistakes": _texts(raw.get("mistakes")), "recommendations": _texts(raw.get("recommendations")),
             "limitations": ["Bir yoki bir nechta yozuv eshitilmadi: Aussprache / Flüssigkeit baholanmadi, yakuniy ballni Super Admin qo'yadi."] if needs_admin else [],

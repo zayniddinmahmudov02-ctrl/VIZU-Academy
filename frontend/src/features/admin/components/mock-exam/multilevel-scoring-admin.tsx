@@ -17,7 +17,9 @@ const RULES: Record<string, string> = {
   AVERAGE: "Durchschnitt der vier Teile (gleiche Punktbereiche)",
   LOWEST: "Niedrigstes Teilniveau",
 };
-const SOURCE_DE: Record<string, string> = { AUTO: "Tabelle", AI: "KI", MANUAL: "Super Admin" };
+const SOURCE_DE: Record<string, string> = { AUTO: "Tabelle", AI: "KI", MANUAL: "Manuell (Lehrkraft / Super Admin)" };
+/** Who set a manual score: a teacher's Sprechen evaluation Teil by Teil names its evaluator's role; every other manual score is the Super Admin's. */
+const manualBy = (ev?: AiEvaluationView | null) => (ev?.evaluator?.role === "TEACHER" ? "Lehrkraft" : "Super Admin");
 const AI_DE: Record<string, string> = {
   PENDING: "KI-Bewertung wartet", RUNNING: "KI bewertet gerade", DONE: "KI-Bewertung fertig", FAILED: "KI-Bewertung fehlgeschlagen",
   NEEDS_ADMIN: "Rohpunkte außerhalb der Tabelle — bitte von Hand bewerten oder Tabelle ergänzen",
@@ -149,7 +151,7 @@ function ScoreFacts({ s }: { s: AdminResultSection }) {
   const ev = s.evaluation_full;
   const manualRaw = s.history?.find((h) => h.source === "MANUAL_OVERRIDE" && !h.cleared && h.raw != null);
   const rows: [string, string][] = [
-    ["Rohpunkte", manualRaw ? `${manualRaw.raw} (Super Admin)` : ev ? String(ev.raw) : s.ai_raw != null ? String(s.ai_raw) : "—"],
+    ["Rohpunkte", manualRaw ? `${manualRaw.raw} (${manualBy(ev)})` : ev ? String(ev.raw) : s.ai_raw != null ? String(s.ai_raw) : "—"],
     ["Max. Rohpunkte", String(manualRaw?.raw_max ?? ev?.raw_max ?? s.ai_raw_max ?? "—")],
     ["Bewertung", s.score != null ? String(s.score) : "—"],
     ["Max. Bewertung", String(s.max ?? 75)],
@@ -177,7 +179,7 @@ function EvaluationView({ ev }: { ev: AiEvaluationView }) {
   return (
     <div className="mt-2 space-y-2 rounded-md bg-white/[0.02] p-2 text-xs" data-testid="ml-ai-evaluation">
       <p className="font-semibold text-[var(--admin-text-primary)]">
-        KI: {ev.raw} / {ev.raw_max} Rohpunkte → {ev.converted ?? (ev.needs_admin ? "Super Admin entscheidet" : "keine Umrechnung")}{ev.converted != null ? ` / ${ev.max_converted_score ?? ev.max_converted ?? 75}` : ""}
+        {ev.score_source === "MANUAL" && ev.evaluator ? `${ev.evaluator.name ?? manualBy(ev)}${ev.evaluated_at ? ` (${new Date(ev.evaluated_at).toLocaleString("de-DE")})` : ""}` : "KI"}: {ev.raw} / {ev.raw_max} Rohpunkte → {ev.converted ?? (ev.needs_admin ? "Super Admin entscheidet" : "keine Umrechnung")}{ev.converted != null ? ` / ${ev.max_converted_score ?? ev.max_converted ?? 75}` : ""}
       </p>
       {notes.length > 0 && <p className="text-amber-500">Normalisiert: {notes.join("; ")}</p>}
       {ev.summary && <p className="text-[var(--admin-text-primary)]">{ev.summary}</p>}
@@ -246,7 +248,7 @@ export function SectionScoring({ attemptId, s, onChanged }: { attemptId: string;
       <p className={muted} data-testid={`ml-source-${s.type}`}>
         Quelle: {s.score_source ? SOURCE_DE[s.score_source] : "—"}
         {s.auto_score != null && ` · Tabelle/KI: ${s.auto_score}`}
-        {s.override_score != null && ` · Super Admin: ${s.override_score}`}
+        {s.override_score != null && ` · ${manualBy(s.evaluation_full)}: ${s.override_score}`}
         {s.auto_score != null && s.override_score != null && ` (Abweichung ${s.override_score - s.auto_score > 0 ? "+" : ""}${s.override_score - s.auto_score})`}
       </p>
       {ai && s.ai_status && (

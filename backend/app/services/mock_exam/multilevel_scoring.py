@@ -11,6 +11,9 @@
 * Sprechen (official scale, owner 2026-11-28 #2): three tasks — Teil 1 (1.1 + 1.2 together), Teil 2, Teil 3 — each 0–7 in steps of 0.5
   (owner's choice "3 topshiriq × 0–7"), raw 0–21 → the official Speaking table (43 values, 21 → 75, 0 → 0). Aussprache / Flüssigkeit are judged
   only from what a model heard in the audio; a recording nobody could hear leaves the section for the Super Admin (never guessed).
+* Sprechen scheme "Teil" (owner 2026-12-05): four Teile with their own maxima — Teil 1.1 = 5, Teil 1.2 = 5, Teil 2 = 5, Teil 3 = 6 — whose sum is
+  the same raw 21, so the SAME official Speaking table converts it (no second scale, no proportional formula). Teacher, admin and AI all score
+  these four Teile; results of the former 3-task / 6-criteria schemes stay as they are (their per-Teil split cannot be mapped — never multiplied).
 * Raw scores are validated centrally (validate_raw_score): a number, 0 … max, steps of 0.5; any other step is normalized half up to 0.5 and
   the normalization is recorded (never silently). The AI never computes the converted score — speaking_raw_to_rating / writing_raw_to_rating do.
 * Every converted score carries get_scoring_scale_version(): the official tables = OFFICIAL_SCALE, an edited table = OFFICIAL_SCALE+custom-<hash>.
@@ -52,7 +55,12 @@ SPRECHEN_CRITERIA = (
 AUDIO_ONLY = {"aussprache", "fluessigkeit"}  # never from the transcript alone
 SPRECHEN_RAW_MAX = 21.0
 SPRECHEN_TASK_MAX = 7.0
-SPRECHEN_TASKS = ("1", "2", "3")  # Teil 1 = Teil 1.1 + Teil 1.2
+SPRECHEN_TASKS = ("1", "2", "3")  # Teil 1 = Teil 1.1 + Teil 1.2 — the HISTORICAL 3-task scheme (kept to read old results)
+# the current scheme (owner 2026-12-05): (Teil, maximum) — the maxima add up to SPRECHEN_RAW_MAX, so the official table below is unchanged
+SPRECHEN_TEILE = (("1.1", 5.0), ("1.2", 5.0), ("2", 5.0), ("3", 6.0))
+SPRECHEN_TEIL_MAX = dict(SPRECHEN_TEILE)
+SPRECHEN_SCHEME = "TEIL_V2"  # `scheme` of an AI / teacher result of the 4-Teil scheme; a result without it is a historical one
+assert sum(SPRECHEN_TEIL_MAX.values()) == SPRECHEN_RAW_MAX
 # the official Speaking raw → rating table (owner 2026-11-28 #2): index = raw × 2 (0, 0.5, … 21)
 DEFAULT_SPRECHEN_TABLE = [0, 10, 11, 13, 15, 17, 19, 21, 23, 24, 26, 27, 29, 30, 32, 33, 35, 37, 38, 39, 40, 42, 43, 45, 46, 47, 49, 50, 51, 52, 54,
                           56, 57, 59, 61, 63, 64, 65, 67, 69, 71, 73, 75]
@@ -172,6 +180,44 @@ def sprechen_task_key(title: str | None) -> str | None:
     """"Teil 1.1" / "Teil 1.2" → "1", "Teil 2" → "2", "Teil 3" → "3"."""
     m = re.search(r"teil\s*(\d+)", title or "", re.IGNORECASE)
     return m.group(1) if m and m.group(1) in SPRECHEN_TASKS else None
+
+
+def sprechen_teil_key(title: str | None) -> str | None:
+    """"Teil 1.1" → "1.1", "Teil 1.2" → "1.2", "Teil 2" → "2", "Teil 3" → "3"; anything else (also a bare "Teil 1") → None."""
+    m = re.search(r"teil\s*(\d+)(?:\s*\.\s*(\d+))?", title or "", re.IGNORECASE)
+    if not m:
+        return None
+    key = m.group(1) + (f".{m.group(2)}" if m.group(2) else "")
+    return key if key in SPRECHEN_TEIL_MAX else None
+
+
+def validate_teil_points(points) -> tuple[dict[str, float], float]:
+    """A teacher's / admin's Sprechen input: ALL four Teile, each a number from 0 to its maximum (5 / 5 / 5 / 6) in steps of 0.5 →
+    ({Teil: points}, raw sum 0–21). Nothing is rounded or clipped — a value that does not fit is refused. Raises ValueError("CODE:Teil") with
+    TEIL_MISSING / TEIL_UNKNOWN / TEIL_INVALID / TEIL_NEGATIVE / TEIL_ABOVE_MAX / TEIL_STEP."""
+    if not isinstance(points, dict):
+        raise ValueError("TEIL_INVALID:points")
+    for key in points:
+        if str(key) not in SPRECHEN_TEIL_MAX:
+            raise ValueError(f"TEIL_UNKNOWN:{key}")
+    step = RAW_STEP["SPRECHEN"]
+    out: dict[str, float] = {}
+    for key, maximum in SPRECHEN_TEILE:
+        value = points.get(key)
+        if value is None:
+            raise ValueError(f"TEIL_MISSING:{key}")
+        if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(float(value)):
+            raise ValueError(f"TEIL_INVALID:{key}")
+        value = float(value)
+        if value < 0:
+            raise ValueError(f"TEIL_NEGATIVE:{key}")
+        if value > maximum + EPS:
+            raise ValueError(f"TEIL_ABOVE_MAX:{key}")
+        units = value / step
+        if abs(units - round(units)) > 1e-6:
+            raise ValueError(f"TEIL_STEP:{key}")
+        out[key] = round(round(units) * step, 1)
+    return out, round(sum(out.values()), 1)
 
 
 def validate_sprechen_table(table) -> list[int]:

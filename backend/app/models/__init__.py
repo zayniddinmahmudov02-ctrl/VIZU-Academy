@@ -163,6 +163,7 @@ from .mock_question import MockQuestion
 from .mock_question_option import MockQuestionOption
 from .mock_test_attempt import MockTestAttempt
 from .mock_attempt_section import MockAttemptSection
+from .mock_speaking_teil_score import MockSpeakingTeilScore
 from .mock_question_answer import MockQuestionAnswer
 from .mock_writing_submission import MockWritingSubmission
 from .mock_speaking_submission import MockSpeakingSubmission
@@ -282,6 +283,7 @@ __all__ = [
     "MockQuestionOption",
     "MockTestAttempt",
     "MockAttemptSection",
+    "MockSpeakingTeilScore",
     "MockQuestionAnswer",
     "MockWritingSubmission",
     "MockSpeakingSubmission",

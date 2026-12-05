@@ -279,6 +279,10 @@ export interface AiEvaluationView {
   converted_score?: number | null;
   max_converted_score?: number | null;
   scoring_scale_version?: string | null;
+  /** a person's Teil evaluation (2026-12-05): the scheme ("TEIL_V2"), who scored it, and whether a Super Admin changed the section score afterwards */
+  scheme?: string | null;
+  evaluator?: { name: string | null; role?: string | null; id?: string } | null;
+  superseded?: boolean | null;
 }
 
 export interface ScoreHistoryEntry {

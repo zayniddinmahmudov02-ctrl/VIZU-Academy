@@ -1,4 +1,5 @@
 import { medienStatsTranslations, passwordGateTranslations, teacherPanelTranslations } from "./activity-translations";
+import { teacherExamTranslations } from "./exam-translations";
 import { marketTranslations } from "./market-translations";
 import { onlineTranslations } from "./online-translations";
 import { battleTranslations } from "./battle-translations";
@@ -636,6 +637,9 @@ export const translations: Record<string, Namespace> = {
     historyUnavailable: { de: "Der Versuchsverlauf konnte nicht geladen werden.", uz: "Urinishlar tarixini yuklab bo'lmadi." },
     currentAttempt: { de: "Dieser Versuch", uz: "Joriy urinish" },
     aiEvaluation: { de: "KI-Auswertung", uz: "AI baholashi" },
+    personEvaluation: { de: "Bewertung der Lehrkraft", uz: "O'qituvchi bahosi" },
+    evaluatedBy: { de: "Bewertet von {name}", uz: "Baholagan: {name}" },
+    supersededNote: { de: "Ein Administrator hat die Punktzahl danach geändert; angezeigt sind die ursprünglichen Teil-Punkte.", uz: "Keyin administrator ballni o'zgartirgan; qismlar ballari dastlabki holida ko'rsatilgan." },
     rawScore: { de: "Rohpunktzahl", uz: "Xom ball" },
     convertedScore: { de: "Umgerechnete Punktzahl", uz: "O'tkazilgan ball" },
     conversionMissing: {
@@ -2939,6 +2943,7 @@ export const translations: Record<string, Namespace> = {
   videoInvite: videoInviteTranslations,
   mstats: medienStatsTranslations,
   tpanel: teacherPanelTranslations,
+  texam: teacherExamTranslations,
   pwgate: passwordGateTranslations,
   market: marketTranslations,
   online: onlineTranslations,

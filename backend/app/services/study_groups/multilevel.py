@@ -74,8 +74,9 @@ def _work(db: Session, a: MockTestAttempt) -> dict:
     return out
 
 
-def _view(a: MockTestAttempt, test: ModelTest | None, secs: dict, settings: dict, db: Session | None = None) -> dict:
-    """`db` given (drill-down): also the AI explanation of Schreiben / Sprechen and the student's texts / recordings."""
+def _view(a: MockTestAttempt, test: ModelTest | None, secs: dict, settings: dict, db: Session | None = None, audience: str = "student") -> dict:
+    """`db` given (drill-down): also the explanation of Schreiben / Sprechen (AI, or the teacher's Teil evaluation of Sprechen) and the
+    student's texts / recordings. `audience`: "staff" (the group's teacher) or "student" (the student's own view)."""
     finished = a.status != STATUS_IN_PROGRESS
     sections = {}
     for t in exam.SECTIONS:
@@ -88,7 +89,7 @@ def _view(a: MockTestAttempt, test: ModelTest | None, secs: dict, settings: dict
                        "awaiting_grading": t in exam.GRADED_SECTIONS and s.status != SECTION_OPEN and s.score is None,
                        "score_source": s.score_source, "ai_status": s.ai_status, "ai_raw": s.ai_raw, "ai_raw_max": s.ai_raw_max}
         if db is not None and t in exam.GRADED_SECTIONS:
-            sections[t]["evaluation"] = exam.public_evaluation(exam._latest_ai(db, s.id))
+            sections[t]["evaluation"] = exam.evaluation_of(db, s, t, audience)
     counted = ([sections[t]["score"] if sections[t] else None for t in exam.SECTIONS if not (sections[t] and sections[t]["no_key"])]
                if finished else [])
     view = {"attempt_id": a.id, "model_test_id": a.model_test_id, "title": test.title if test else "", "status": a.status,
@@ -139,13 +140,13 @@ def overview(db: Session, group: StudyGroup) -> dict:
             "tests": test_rows, "students": rows}
 
 
-def _per_test(db: Session, level: MockExamLevel, user_id: UUID) -> list[dict]:
+def _per_test(db: Session, level: MockExamLevel, user_id: UUID, audience: str = "student") -> list[dict]:
     tests = _tests(db, level.id)
     attempts = _attempts(db, [t.id for t in tests], [user_id])
     secs, settings = _sections(db, attempts), exam.get_settings(db)
     out = []
     for t in tests:
-        mine = [_view(a, t, secs.get(a.id, {}), settings, db) for a in attempts if a.model_test_id == t.id]
+        mine = [_view(a, t, secs.get(a.id, {}), settings, db, audience) for a in attempts if a.model_test_id == t.id]
         if t.status == STATUS_ARCHIVED and not mine:
             continue
         totals = [v["total_score"] for v in mine if v["total_score"] is not None]
@@ -159,7 +160,7 @@ def student_detail(db: Session, group: StudyGroup, student_id: UUID) -> dict:
     if user is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Student not found")
     return {"level": {"id": level.id, "title": level.title}, "student": {"user_id": user.id, "name": display_name(user), "email": user.email},
-            "section_max": exam.SECTION_MAX, "total_max": exam.TOTAL_MAX, "tests": _per_test(db, level, user.id)}
+            "section_max": exam.SECTION_MAX, "total_max": exam.TOTAL_MAX, "tests": _per_test(db, level, user.id, "staff")}
 
 
 def recording(db: Session, viewer: User, group: StudyGroup, submission_id: UUID):

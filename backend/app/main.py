@@ -198,6 +198,7 @@ from app.api.admin.page_management_router import (
 
 # Teacher Panel
 from app.api.teacher import router as teacher_router
+from app.api.teacher.exams_router import router as teacher_exams_router
 from app.api.teacher.panel_router import kontroll_router as teacher_kontroll_router
 from app.api.teacher.panel_router import router as teacher_panel_router
 from app.api.admin.team_router import router as admin_team_router
@@ -391,6 +392,7 @@ _ALL_ROUTERS = [
     teacher_router,
     teacher_panel_router,
     teacher_kontroll_router,
+    teacher_exams_router,
     admin_team_router,
     activity_router,
     vizu_pay_router,

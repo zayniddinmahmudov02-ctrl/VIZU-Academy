@@ -1,6 +1,6 @@
 """Multilevel AI grading + Super Admin overrides (multilevel_ai.py, multilevel_exam_service.py; owner 2026-11-28). The AI is mocked — no
-network. Pure: Schreiben Teil scores (0.5 steps, ranges, literal mistakes, empty Teil = 0), Sprechen criteria (integers 0–5, Aussprache /
-Flüssigkeit only when the audio was heard, an unrecorded Teil counts its full maximum). Against PostgreSQL (VIZU_WB_TEST_DB_URL): close →
+network. Pure: Schreiben Teil scores (0.5 steps, ranges, literal mistakes, empty Teil = 0), Sprechen Teile 1.1 / 1.2 / 2 / 3 (0–5 / 0–5 / 0–5 /
+0–6 in steps of 0.5, Aussprache / Flüssigkeit only when the audio was heard, an unrecorded Teil is 0). Against PostgreSQL (VIZU_WB_TEST_DB_URL): close →
 PENDING → worker → table conversion + ai_evaluations row + GRADED + notification; override wins and survives a re-run; clear; failure is
 kept and retried; a raw score in the unreadable table range waits for the admin until the table is completed; rescore script for old rows."""
 
@@ -47,35 +47,63 @@ class TestValidation(unittest.TestCase):
             with self.subTest(bad=str(bad)[:60]), self.assertRaises(ai.InvalidAIResult):
                 ai.validate_schreiben(bad, W_PARTS)
 
-    def test_sprechen_three_tasks_official_raw(self):
+    def test_sprechen_four_teile_official_raw(self):
         heard = {"pronunciation": "klar", "fluency": "flüssig"}
         parts = [{"title": "Teil 1.1", "submission": object(), "transcript": "Ich wohne in Taschkent.", "observations": heard},
                  {"title": "Teil 1.2", "submission": object(), "transcript": "Auf dem Bild sehe ich zwei Kinder.", "observations": heard},
                  {"title": "Teil 2", "submission": object(), "transcript": "Ich mag Sport sehr.", "observations": heard},
                  {"title": "Teil 3", "submission": None, "transcript": "", "observations": None}]
-        raw = {"tasks": [{"task": "1", "score": 6.5, "explanation": "gut", "criteria": [{"key": "aussprache", "comment": "deutlich"}]},
-                         {"task": "Teil 2", "score": 5.2, "mistakes": [{"original": "mag Sport", "correction": "mag den Sport"}]}]}
+        raw = {"tasks": [{"task": "1.1", "score": 4.5, "explanation": "gut", "criteria": [{"key": "aussprache", "comment": "deutlich"}]},
+                         {"task": "Teil 1.2", "score": 3.2},
+                         {"task": "2", "score": 4.2, "mistakes": [{"original": "mag Sport", "correction": "mag den Sport"}]}]}
         out = ai.validate_sprechen(raw, parts)
-        t1, t2, t3 = out["teile"]
-        self.assertEqual((t1["teil"], t1["score"], t1["max"]), ("1", 6.5, 7.0))  # Teil 1.1 + 1.2 together
-        self.assertIn("Teil 1.2:", t1["transcript"])
-        self.assertEqual((t2["score"], t2["max"]), (5.0, 7.0))  # 5.2 → 5.0 (steps of 0.5), recorded
+        t11, t12, t2, t3 = out["teile"]
+        self.assertEqual(out["scheme"], "TEIL_V2")
+        self.assertEqual([(t["teil"], t["max"]) for t in out["teile"]], [("1.1", 5.0), ("1.2", 5.0), ("2", 5.0), ("3", 6.0)])
+        self.assertEqual((t11["score"], t12["score"], t2["score"]), (4.5, 3.0, 4.0))  # 3.2 → 3.0, 4.2 → 4.0 (steps of 0.5)
         self.assertEqual((t3["score"], t3["answered"]), (0.0, False))  # no recording: 0, the AI is not asked
         self.assertEqual((out["raw"], out["raw_max"], out["needs_admin"]), (11.5, 21.0, False))
-        self.assertEqual(len(out["normalization"]), 1)
-        self.assertIn("5.2 → 5", out["normalization"][0])
+        self.assertEqual(len(out["normalization"]), 2)
+        self.assertIn("3.2 → 3", out["normalization"][0])
         self.assertEqual(ai.scoring.speaking_raw_to_rating(out["raw"]), 45)  # 11.5 → 45 in the official table
         self.assertEqual([m["original"] for m in t2["mistakes"]], ["mag Sport"])
-        for bad in ({"tasks": [{"task": "1", "score": 7.5}, {"task": "2", "score": 3}]}, {"tasks": [{"task": "1", "score": 3}]},
-                    {"tasks": [{"task": "1", "score": "6"}, {"task": "2", "score": 3}]}):
+        for bad in ({"tasks": [{"task": "1.1", "score": 5.5}, {"task": "1.2", "score": 3}, {"task": "2", "score": 3}]},  # above the Teil maximum
+                    {"tasks": [{"task": "1.1", "score": 3}]},  # Teil 1.2 / 2 were recorded and are missing
+                    {"tasks": [{"task": "1", "score": 3}, {"task": "2", "score": 3}]},  # the former "Teil 1" of the 3-task scheme is not a Teil
+                    {"tasks": [{"task": "1.1", "score": "4"}, {"task": "1.2", "score": 3}, {"task": "2", "score": 3}]}):
             with self.subTest(bad=str(bad)[:50]), self.assertRaises(ai.InvalidAIResult):
                 ai.validate_sprechen(bad, parts)
+        with self.assertRaises(ai.InvalidAIResult):  # a Teil that is none of the four stops the run
+            ai.validate_sprechen({"tasks": []}, parts + [{"title": "Teil 4", "submission": None, "transcript": "", "observations": None}])
+
+    def test_sprechen_teil_3_allows_six_the_others_five(self):
+        heard = {"pronunciation": "klar", "fluency": "flüssig"}
+        parts = [{"title": t, "submission": object(), "transcript": "Ich spreche.", "observations": heard} for t in ("Teil 1.1", "Teil 1.2", "Teil 2", "Teil 3")]
+        full = ai.validate_sprechen({"tasks": [{"task": k, "score": m} for k, m in (("1.1", 5), ("1.2", 5), ("2", 5), ("3", 6))]}, parts)
+        self.assertEqual((full["raw"], full["raw_max"]), (21.0, 21.0))
+        self.assertEqual(ai.scoring.speaking_raw_to_rating(full["raw"]), 75)
+        for key in ("1.1", "1.2", "2"):  # 6 is only allowed in Teil 3
+            tasks = [{"task": k, "score": 6 if k == key else 3} for k in ("1.1", "1.2", "2", "3")]
+            with self.subTest(teil=key), self.assertRaises(ai.InvalidAIResult):
+                ai.validate_sprechen({"tasks": tasks}, parts)
+        with self.assertRaises(ai.InvalidAIResult):
+            ai.validate_sprechen({"tasks": [{"task": k, "score": 6.5 if k == "3" else 3} for k in ("1.1", "1.2", "2", "3")]}, parts)
+
+    def test_sprechen_prompt_names_the_four_teile_with_their_maxima(self):
+        heard = {"pronunciation": "klar", "fluency": "flüssig", "intelligibility": "gut"}
+        parts = [{"title": t, "task": "Aufgabe", "submission": object(), "transcript": "Ich spreche.", "observations": heard}
+                 for t in ("Teil 1.1", "Teil 1.2", "Teil 2", "Teil 3")]
+        prompt = ai.sprechen_prompt(parts)
+        for header in ("TOPSHIRIQ 1.1 — Teil 1.1 (0–5 ball)", "TOPSHIRIQ 1.2 — Teil 1.2 (0–5 ball)", "TOPSHIRIQ 2 — Teil 2 (0–5 ball)",
+                       "TOPSHIRIQ 3 — Teil 3 (0–6 ball)"):
+            self.assertIn(header, prompt)
+        self.assertNotIn("0–7", prompt)
 
     def test_sprechen_unheard_recording_waits_for_the_admin(self):
         parts = [{"title": "Teil 1.1", "submission": object(), "transcript": "Ich heiße Ali.", "observations": None},
                  {"title": "Teil 2", "submission": None, "transcript": "", "observations": None},
                  {"title": "Teil 3", "submission": None, "transcript": "", "observations": None}]
-        out = ai.validate_sprechen({"tasks": [{"task": "1", "score": 4}]}, parts)
+        out = ai.validate_sprechen({"tasks": [{"task": "1.1", "score": 4}]}, parts)
         self.assertTrue(out["needs_admin"])
         self.assertEqual({c["key"] for c in out["teile"][0]["criteria"] if c["status"] == "not_assessed"}, {"aussprache", "fluessigkeit"})
         self.assertTrue(out["limitations"])
@@ -127,12 +155,13 @@ class TestAiFlow(unittest.TestCase):
         test = ModelTest(level_id=level.id, title="Modelltest AI", status="PUBLISHED", sort_order=1)
         db.add(test)
         db.flush()
-        cls.ids = {"writing": {}, "speaking": None, "q": {}}
+        cls.ids = {"writing": {}, "speaking": None, "speaking_tasks": {}, "q": {}}
         for i, kind in enumerate(["LESEN", "HOEREN", "SCHREIBEN", "SPRECHEN"], start=1):
             k = Kompetenz(model_test_id=test.id, type=kind, title=kind.title(), total_points=0, duration_minutes=10, sort_order=i)
             db.add(k)
             db.flush()
-            titles = ["Teil 1.1", "Teil 1.2", "Teil 2"] if kind == "SCHREIBEN" else ["Teil 1"]
+            titles = (["Teil 1.1", "Teil 1.2", "Teil 2"] if kind == "SCHREIBEN" else ["Teil 1.1", "Teil 1.2", "Teil 2", "Teil 3"] if kind == "SPRECHEN"
+                      else ["Teil 1"])
             for n, title in enumerate(titles, start=1):
                 teil = Teil(kompetenz_id=k.id, title=title, points=0, sort_order=n)
                 db.add(teil)
@@ -159,7 +188,9 @@ class TestAiFlow(unittest.TestCase):
                     sp = SpeakingTask(teil_id=teil.id, task_text="Stellen Sie sich vor.")
                     db.add(sp)
                     db.flush()
-                    cls.ids["speaking"] = sp.id
+                    cls.ids["speaking_tasks"][title] = sp.id
+                    if title == "Teil 1.1":
+                        cls.ids["speaking"] = sp.id  # the one recording the flow tests make
         db.commit()
         cls.test_id, cls.provider_id = test.id, provider.id
         cls.user_ids = {k: u.id for k, u in users.items()}
@@ -232,12 +263,12 @@ class TestAiFlow(unittest.TestCase):
         return att.id
 
     @staticmethod
-    def fake_ai(schreiben: dict, sprechen_score: float = 6):
+    def fake_ai(schreiben: dict, sprechen_score: float = 5, teil: str = "1.1"):
         def call(prompt):
             if "Schreiben" in prompt:
                 return schreiben, "test-model"
             crit = [{"key": k, "comment": "c"} for k, _ in ai.scoring.SPRECHEN_CRITERIA]
-            return {"tasks": [{"task": "1", "score": sprechen_score, "criteria": crit, "strengths": ["s"]}], "summary": "gut"}, "test-model"
+            return {"tasks": [{"task": teil, "score": sprechen_score, "criteria": crit, "strengths": ["s"]}], "summary": "gut"}, "test-model"
         return call
 
     @staticmethod
@@ -257,18 +288,20 @@ class TestAiFlow(unittest.TestCase):
             aid = self.exam_until_ai(db)
             self.assertEqual((self.section(db, aid, "SCHREIBEN").ai_status, self.section(db, aid, "SPRECHEN").ai_status), ("PENDING", "PENDING"))
             # Teil 1.1 4.5 + 1.2 0 (empty, not asked) + Teil 2 20 = 24.5 → 58 in the official table (24.1–24.5);
-            # Sprechen: task 1 = 6, tasks 2 / 3 not recorded = 0 → raw 6 / 21 → 29 in the official Speaking table
+            # Sprechen: Teil 1.1 = 5 (its maximum), Teile 1.2 / 2 / 3 not recorded = 0 → raw 5 / 21 → 26 in the official Speaking table
             with patch.object(ai, "_call", self.fake_ai({"teile": [{"teil": "1.1", "score": 4.5}, {"teil": "2", "score": 20}]})), \
                     patch.object(ai, "_transcribe", self.fake_stt):
                 self.assertGreaterEqual(ai.tick(db), 2)
             w, sp = self.section(db, aid, "SCHREIBEN"), self.section(db, aid, "SPRECHEN")
             self.assertEqual((w.ai_raw, w.auto_score, w.score, w.score_source, w.ai_status, w.ai_runs), (24.5, 58, 58, "AI", "DONE", 1))
-            self.assertEqual((sp.ai_raw, sp.ai_raw_max, sp.score, sp.score_source), (6.0, 21.0, 29, "AI"))
+            self.assertEqual((sp.ai_raw, sp.ai_raw_max, sp.score, sp.score_source), (5.0, 21.0, 26, "AI"))
             attempt = db.get(MockTestAttempt, aid)
-            self.assertEqual((attempt.status, attempt.total_score), ("GRADED", 75 + 75 + 58 + 29))
+            self.assertEqual((attempt.status, attempt.total_score), ("GRADED", 75 + 75 + 58 + 26))
             sev = {s["type"]: s for s in svc.results(db, self.user(db, "st"), aid)["sections"]}["SPRECHEN"]["evaluation"]
             self.assertEqual((sev["raw_score"], sev["max_raw_score"], sev["converted_score"], sev["max_converted_score"], sev["scoring_scale_version"]),
-                             (6.0, 21.0, 29, 75, ai.scoring.OFFICIAL_SCALE))
+                             (5.0, 21.0, 26, 75, ai.scoring.OFFICIAL_SCALE))
+            self.assertEqual((sev["scheme"], [t["teil"] for t in sev["teile"]], [t["max"] for t in sev["teile"]]),
+                             ("TEIL_V2", ["1.1", "1.2", "2", "3"], [5.0, 5.0, 5.0, 6.0]))
             self.assertTrue(db.scalar(select(Notification).where(Notification.user_id == self.user_ids["st"],
                                                                  Notification.link_path == f"/vorbereitung/multilevel/ergebnis/{aid}")))
             res = svc.results(db, self.user(db, "st"), aid)
@@ -402,7 +435,7 @@ class TestAiFlow(unittest.TestCase):
                     patch.object(ai, "_transcribe", self.fake_stt):
                 ai.tick(db)
             sp = self.section(db, aid, "SPRECHEN")
-            self.assertEqual((sp.score, sp.auto_score, sp.score_source), (42, 29, "MANUAL"))
+            self.assertEqual((sp.score, sp.auto_score, sp.score_source), (42, 26, "MANUAL"))  # the AI's Teil 1.1 = 5 → raw 5 → 26 only fills auto_score
 
     def test_speaking_rescore_dry_run_then_apply(self):
         from sqlalchemy import select
@@ -426,12 +459,12 @@ class TestAiFlow(unittest.TestCase):
             mp.override_score, mp.score, mp.score_source, mp.ai_status = 50, 50, "MANUAL", "DONE"
             db.commit()
             sp_id, mp_id = str(sp.id), str(mp.id)
-            with tempfile.TemporaryDirectory() as tmp, patch.object(ai, "_call", self.fake_ai({}, sprechen_score=6.5)), \
+            with tempfile.TemporaryDirectory() as tmp, patch.object(ai, "_call", self.fake_ai({}, sprechen_score=4.5)), \
                     patch.object(ai, "_transcribe", self.fake_stt):
                 report = Path(tmp) / "report.json"
                 plan = rescore.build_plan(db, report)
                 item = next(i for i in plan["items"] if i["section_id"] == sp_id)
-                self.assertEqual((item["old"]["score"], item["new"]["raw"], item["new"]["converted"]), (15, 6.5, 30))  # 6.5 → 30
+                self.assertEqual((item["old"]["score"], item["new"]["raw"], item["new"]["converted"]), (15, 4.5, 24))  # 4.5 → 24
                 self.assertIn(mp_id, [p["section_id"] for p in plan["protected"]])  # manual: never evaluated
                 self.assertNotIn(mp_id, [i["section_id"] for i in plan["items"]])
                 self.assertEqual(self.section(db, old_id, "SPRECHEN").score, 15)  # dry run: nothing written
@@ -442,10 +475,10 @@ class TestAiFlow(unittest.TestCase):
                 self.assertGreaterEqual(done["changed"], 1)
                 self.assertTrue(Path(done["backup"]).exists())
                 sp = self.section(db, old_id, "SPRECHEN")
-                self.assertEqual((sp.ai_raw, sp.ai_raw_max, sp.score, sp.score_source), (6.5, 21.0, 30, "AI"))
+                self.assertEqual((sp.ai_raw, sp.ai_raw_max, sp.score, sp.score_source), (4.5, 21.0, 24, "AI"))
                 self.assertEqual(self.section(db, manual_id, "SPRECHEN").score, 50)  # protected
                 latest = db.scalar(select(AiEvaluation).where(AiEvaluation.submission_id == sp.id).order_by(AiEvaluation.created_at.desc()).limit(1))
-                self.assertEqual((latest.result["scale_version"], latest.result["converted"]), (ai.scoring.OFFICIAL_SCALE, 30))
+                self.assertEqual((latest.result["scale_version"], latest.result["converted"]), (ai.scoring.OFFICIAL_SCALE, 24))
                 self.assertIn("historical rescore", latest.result["source_note"])
                 again = rescore.build_plan(db, Path(tmp) / "again.json")
                 self.assertNotIn(sp_id, [i["section_id"] for i in again["items"]])  # already on the new scale
