@@ -1,4 +1,4 @@
-﻿# Module registry
+# Module registry
 
 Updated 2026-11-24 (§ 13c My Teacher) · checked against the repo (Wortschatz / Lesen / Schreiben: A2 module separation; see `current-state.md`).
 Sources: directory listings of `backend/app/{api,services,models}`, `frontend/src/{app,features,components}`,
@@ -606,7 +606,7 @@ notifications, support, advertisements ("Werbung-Banner"), achievements.
 - **Tests:** `test_teacher_exams`, `test_multilevel_speaking_eval`, `test_multilevel_speaking_teile_script`, `test_speaking_teil_scores_migration`,
   `test_teacher_market` (sources), `test_teacher_review_sources_migration`, `test_site_stats`, unit `teacher-exams.test.mjs`, E2E `site-stats.spec.ts`.
 
-## 25. AI Teacher, Ustozga Savol, Xarid qilish, Goethe A1 product, dashboard medals (2026-12-05, migration `c4e8f1a6d2b9`) — local only, not deployed
+## 25. AI Teacher, Ustozga Savol, Xarid qilish, Goethe A1 product, dashboard medals (2026-12-05, migration `c4e8f1a6d2b9`) — deployed (overlays 52 + 54)
 
 - **AI Teacher** (`/ai-teacher`; `api/ai_teacher/router.py` → `services/ai_teacher/service.py`, `models/ai_teacher.py`, `fe/features/ai-teacher/`): German-only tutor.
   `chat()` order: validate (≤ 1000 chars) → per-minute limit (429 `AI_TEACHER_RATE`) → prompt-injection regex → fixed German refusal (no AI call, no quota, not stored) →
