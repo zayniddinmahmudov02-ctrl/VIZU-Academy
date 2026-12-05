@@ -51,8 +51,8 @@ test("order, compact banner, five hub cards (no level buttons), quick buttons, l
   await expect(card("prep")).toContainText("Vorbereitung");
   await expect(card("certificates")).toContainText("Zertifikate");
   await expect(card("certificates")).toContainText("Erfolge und Zertifikate ansehen");
-  await expect(card("purchase")).toContainText("Angebote");
-  for (const [id, href] of [["courses", "/kurse"], ["media", "/medien"], ["prep", "/vorbereitung"], ["certificates", "/certificates"], ["purchase", "/angebote"]]) {
+  await expect(card("purchase")).toContainText("Kauf-Center");
+  for (const [id, href] of [["courses", "/kurse"], ["media", "/medien"], ["prep", "/vorbereitung"], ["certificates", "/certificates"], ["purchase", "/purchases"]]) {
     await expect(card(id)).toHaveAttribute("href", href);
   }
   if (!isMobile && page.viewportSize()!.width >= 1280) {

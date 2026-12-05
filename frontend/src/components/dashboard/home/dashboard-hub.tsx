@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, Award, GraduationCap, Layers, Library, Tag } from "lucide-react";
+import { ArrowRight, Award, GraduationCap, Layers, Library, ShoppingBag } from "lucide-react";
 
 import { dashboardTile, tileCta, tileHead, tileIcon, tileText, tileTitle } from "@/components/dashboard/home/tile";
 import { buttonVariants } from "@/components/ui/button";
@@ -26,7 +26,7 @@ const CARDS = [
     tone: "bg-slate-900/[0.07] text-slate-900 dark:bg-white/10 dark:text-white", ink: "group-hover:bg-[#1b2a52] dark:group-hover:bg-[#2c437a]" },
   { id: "certificates", href: "/certificates", icon: Award, title: "hub.certTitle", desc: "hub.certDesc", variant: "gold",
     tone: "bg-accent-gold-soft text-gold-700 dark:text-accent-gold", ink: "group-hover:bg-[#e2c35a]" },
-  { id: "purchase", href: "/angebote", icon: Tag, title: "hub.buyTitle", desc: "hub.buyDesc", variant: "success",
+  { id: "purchase", href: "/purchases", icon: ShoppingBag, title: "hub.buyTitle", desc: "hub.buyDesc", variant: "success",
     tone: "bg-success/10 text-emerald-700 dark:text-success", ink: "group-hover:bg-emerald-400" },
 ] as const;
 

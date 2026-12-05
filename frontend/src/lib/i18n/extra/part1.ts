@@ -12,6 +12,8 @@ export const part1: Record<string, Record<string, [string, string]>> = {
     groups: ["Groups", "Группы"],
     informationen: ["Information", "Информация"],
     angebote: ["Purchase", "Покупка"],
+    purchases: ["Purchase center", "Центр покупок"],
+    medals: ["Medals", "Медали"],
     profile: ["Profile", "Профиль"],
     settings: ["Settings", "Настройки"],
     support: ["Help & support", "Помощь и поддержка"],

@@ -57,10 +57,13 @@ test.describe("dashboard additions", () => {
     }
   });
 
-  test("sidebar has the three new entries, once each, and Angebote is still there", async ({ page, isMobile }) => {
+  test("sidebar has the new entries and the medals section once each; the old Angebote entry is gone (the page itself stays)", async ({ page, isMobile }) => {
     test.skip(isMobile, "the sidebar is a drawer on a phone");
     await loginStudent(page);
-    for (const href of ["/purchases", "/ai-teacher", "/ustozga-savol", "/angebote"]) await expect(page.locator(`aside a[href="${href}"]`)).toHaveCount(1);
+    for (const href of ["/purchases", "/ai-teacher", "/ustozga-savol", "/achievements"]) await expect(page.locator(`aside a[href="${href}"]`)).toHaveCount(1);
+    await expect(page.locator('aside a[href="/angebote"]')).toHaveCount(0);
+    await page.goto("/angebote");
+    await expect(page).toHaveURL(/\/angebote$/);
   });
 });
 

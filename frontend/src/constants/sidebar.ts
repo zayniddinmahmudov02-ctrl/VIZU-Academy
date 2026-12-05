@@ -7,11 +7,11 @@ import {
   Info,
   LayoutDashboard,
   Library,
+  Medal,
   MessageCircleQuestion,
   MonitorPlay,
   Settings,
   ShoppingBag,
-  Tag,
   UserRoundSearch,
   Users,
 } from "lucide-react";
@@ -50,6 +50,11 @@ export const sidebarItems = [
     icon: Award,
   },
   {
+    titleKey: "sidebar.medals",
+    href: "/achievements",
+    icon: Medal,
+  },
+  {
     titleKey: "sidebar.dictionary",
     href: "/woerterbuch",
     icon: BookText,
@@ -69,11 +74,8 @@ export const sidebarItems = [
     href: "/informationen",
     icon: Info,
   },
-  {
-    titleKey: "sidebar.angebote",
-    href: "/angebote",
-    icon: Tag,
-  },
+  // "Angebote / Xarid qilish" (/angebote) left the menu on 2026-12-05 (owner): "Kauf-Center / Xarid markazi" (/purchases) is the one purchase entry.
+  // The /angebote page and the checkout links to it (?offer=…) stay.
   // "Hilfe Anfragen" (/support) left the menu on 2026-11-24 (owner): My Teacher takes its place. The /support pages and every
   // existing ticket stay reachable by their links (notifications) — nothing was deleted.
   {

@@ -20,10 +20,10 @@ function sql(q: string) {
 }
 
 const NAMES: Record<string, string[]> = {
-  uz: ["A1–C1 Kurslar", "Medien", "Vorbereitung", "Sertifikatlar", "Xarid qilish"],
-  de: ["A1–C1 Kurse", "Medien", "Vorbereitung", "Zertifikate", "Angebote"],
-  en: ["A1–C1 Courses", "Media", "Preparation", "Certificates", "Purchase"],
-  ru: ["A1–C1 Курсы", "Медиа", "Подготовка", "Сертификаты", "Покупка"],
+  uz: ["A1–C1 Kurslar", "Medien", "Vorbereitung", "Sertifikatlar", "Xarid markazi"],
+  de: ["A1–C1 Kurse", "Medien", "Vorbereitung", "Zertifikate", "Kauf-Center"],
+  en: ["A1–C1 Courses", "Media", "Preparation", "Certificates", "Purchase center"],
+  ru: ["A1–C1 Курсы", "Медиа", "Подготовка", "Сертификаты", "Центр покупок"],
 };
 const CARDS = ["courses", "media", "prep", "certificates", "purchase"];
 
@@ -48,7 +48,7 @@ test.describe("hub and course overview", () => {
   test.use({ serviceWorkers: "block" });
   test("five cards, each opens its page", async ({ page }) => {
     await login(page);
-    for (const [id, url] of [["courses", /\/kurse$/], ["media", /\/medien$/], ["prep", /\/vorbereitung$/], ["certificates", /\/certificates$/], ["purchase", /\/angebote$/]] as const) {
+    for (const [id, url] of [["courses", /\/kurse$/], ["media", /\/medien$/], ["prep", /\/vorbereitung$/], ["certificates", /\/certificates$/], ["purchase", /\/purchases\/video-courses$/]] as const) {
       await page.goto("/dashboard");
       await page.locator(`[data-testid="dashboard-hub"] [data-card="${id}"]`).click();
       await expect(page).toHaveURL(url, { timeout: 15_000 });
@@ -155,7 +155,7 @@ test.describe("language switcher — desktop sidebar", () => {
     await expect(aside.locator('a[href="/kurse"]')).toHaveCount(1);
     for (const level of ["a1", "a2", "b1", "b2", "c1"]) await expect(aside.locator(`a[href^="/kurse/${level}"]`)).toHaveCount(0);
     // the other sections are still there ("Hilfe Anfragen" became My Teacher in 2026-11-24; /support stays reachable through the help card)
-    for (const href of ["/dashboard", "/vorbereitung", "/medien", "/angebote", "/certificates", "/settings", "/my-teacher", "/groups", "/woerterbuch", "/battle", "/informationen"]) {
+    for (const href of ["/dashboard", "/vorbereitung", "/medien", "/purchases", "/achievements", "/certificates", "/settings", "/my-teacher", "/groups", "/woerterbuch", "/battle", "/informationen"]) {
       await expect(aside.locator(`a[href="${href}"]`)).toHaveCount(1);
     }
     // active language is marked
@@ -177,7 +177,7 @@ test.describe("language switcher — desktop sidebar", () => {
       await expect(box.locator(`button[data-lang="${lang}"]`)).toHaveAttribute("aria-pressed", "true");
       await expectHub(page, lang);
       await expect(page.locator('aside a[href="/kurse"]')).toContainText(NAMES[lang][0]);
-      await expect(page.locator('aside a[href="/angebote"]')).toContainText(NAMES[lang][4]);
+      await expect(page.locator('aside a[href="/purchases"]')).toContainText(NAMES[lang][4]);
       await expect(page.locator('aside a[href="/certificates"]')).toContainText(NAMES[lang][3]);
       if (lang === "uz") welcome.uz = await page.getByTestId("dashboard-welcome").innerText();
     }

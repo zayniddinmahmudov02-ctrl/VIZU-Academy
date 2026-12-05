@@ -9,6 +9,12 @@ Updated 2026-12-05. Overwrite at the end of each substantial task (≤ 40 lines)
 (restore check 185 tables 0 differing). Server checkout = HEAD `c1140b7d` + overlays up to 52; origin/main holds the local tree from before the audit fixes
 (owner push pending for 3 files). **Never restart / build during a live video lesson or exam** (the restart waited ~70 min for a quiet moment on 2026-12-05).
 
+**Local, NOT deployed (owner 2026-12-05 "Medallar bo'limi ochilsin, xarid qilish olib tashlansin"):** sidebar lost "Angebote / Xarid qilish" (page `/angebote` and all
+`?offer=` links stay), gained "Medallar" (`/achievements`); the dashboard hub "Xarid qilish" tile is now "Kauf-Center / Xarid markazi" → `/purchases`; search index merged.
+6 frontend files (`dashboard-hub.tsx`, `sidebar.ts`, `search-index.ts`, `i18n/translations.ts`, `extra/part1.ts`, `extra/part10.ts`) + 3 E2E specs; tsc / eslint / unit 141
+clean, E2E dashboard-nav + dashboard-layout + learning-assist + global-search 50 passed. Overlay staged in `D:\vz_tmp\work\oc53_*` (frontend only, no backend restart); the
+install was blocked by the permission classifier — needs the owner's word, then `oc53_10_install.sh` → `oc51_30_front.sh`-style frontend deploy.
+
 Audit fixes shipped in overlay 52: 100-message cap per question thread (`THREAD_FULL`, `service.THREAD_MAX`), student attachments excluded from the media
 "unreferenced files" report (they live in `lesson-listening/teacher-questions/`).
 
