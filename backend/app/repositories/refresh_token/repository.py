@@ -1,3 +1,4 @@
+import hashlib
 from datetime import datetime
 from uuid import UUID
 
@@ -6,6 +7,11 @@ from sqlalchemy.orm import Session
 
 from app.models.refresh_token import RefreshToken
 from app.repositories.base import BaseRepository
+
+
+def token_digest(token: str) -> str:
+    """What is stored for a refresh token (a leaked table must not be a set of working logins)."""
+    return "sha256:" + hashlib.sha256(token.encode("utf-8")).hexdigest()
 
 
 class RefreshTokenRepository(BaseRepository[RefreshToken]):
@@ -24,9 +30,14 @@ class RefreshTokenRepository(BaseRepository[RefreshToken]):
         token: str,
     ) -> RefreshToken | None:
 
+        # new rows hold only the SHA-256 digest of the token; rows issued before
+        # that hold the raw value and keep working until they rotate or expire
+        candidates = [token_digest(token)]
+        if ":" not in token:  # a presented digest must never match a stored digest; real tokens are urlsafe base64
+            candidates.append(token)
         result = self.db.execute(
             select(RefreshToken).where(
-                RefreshToken.token == token,
+                RefreshToken.token.in_(candidates),
             )
         )
 
@@ -42,7 +53,7 @@ class RefreshTokenRepository(BaseRepository[RefreshToken]):
 
         refresh_token = RefreshToken(
             user_id=user_id,
-            token=token,
+            token=token_digest(token),
             expires_at=expires_at,
             session_id=session_id,
         )

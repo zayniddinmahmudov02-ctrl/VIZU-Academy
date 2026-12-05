@@ -1,4 +1,4 @@
-"""Broadcast notification rules + support validation (pure parts; DB paths
+"""Broadcast notification rules (pure parts; DB paths
 are covered by the API integration check)."""
 
 import unittest
@@ -7,7 +7,6 @@ from types import SimpleNamespace
 
 from fastapi import HTTPException
 
-from app.services import support
 from app.services.notification import admin, feed
 
 BASE = {"title_de": "Hallo", "title_uz": "Salom", "message_de": "Text", "message_uz": "Matn", "type": "INFO", "audience_type": "ALL"}
@@ -84,30 +83,9 @@ class TestFeedHelpers(unittest.TestCase):
             self.assertIsNone(feed._parse_id(bad))
 
     def test_personal_link_only_same_site_paths(self):
-        self.assertEqual(feed._personal_link(SimpleNamespace(link_path="/support/1")), {"type": "INTERNAL", "path": "/support/1"})
+        self.assertEqual(feed._personal_link(SimpleNamespace(link_path="/ustozga-savol/1")), {"type": "INTERNAL", "path": "/ustozga-savol/1"})
         for bad in ("//evil.com", "https://evil.com", "javascript:alert(1)", None):
             self.assertIsNone(feed._personal_link(SimpleNamespace(link_path=bad)))
-
-
-class TestSupportValidation(unittest.TestCase):
-    def test_text_limits(self):
-        self.assertEqual(support._clean("  Hallo  ", "subject", 3, 160), "Hallo")
-        with self.assertRaises(HTTPException) as ctx:
-            support._clean("ab", "subject", 3, 160)
-        self.assertEqual(ctx.exception.detail, "SUBJECT_TOO_SHORT")
-        with self.assertRaises(HTTPException) as ctx:
-            support._clean("x" * 5001, "message", 10, 5000)
-        self.assertEqual(ctx.exception.detail, "MESSAGE_TOO_LONG")
-
-    def test_request_id(self):
-        self.assertIsNone(support._request_id("  "))
-        self.assertEqual(len(support._request_id("x" * 100)), 64)
-
-    def test_roles(self):
-        self.assertIn("SUPPORT", support.SUPPORT_ROLES)
-        self.assertNotIn("TEACHER", support.SUPPORT_ROLES)
-        with self.assertRaises(HTTPException):
-            support.require_support_staff(SimpleNamespace(role="CONTENT_MANAGER"))
 
 
 if __name__ == "__main__":

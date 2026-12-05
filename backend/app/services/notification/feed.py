@@ -1,5 +1,5 @@
 """Student notification feed = personal notifications (notifications table:
-grading feedback, support replies ...) + admin broadcasts
+grading feedback, teacher answers ...) + admin broadcasts
 (broadcast_notifications), merged newest first.
 
 Broadcasts are never copied per student: visibility is a WHERE clause on

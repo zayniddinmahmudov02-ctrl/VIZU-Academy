@@ -75,8 +75,8 @@ export const sidebarItems = [
     href: "/achievements",
     icon: Medal,
   },
-  // "Hilfe Anfragen" (/support) left the menu on 2026-11-24 (owner): My Teacher takes its place. The /support pages and every
-  // existing ticket stay reachable by their links (notifications) — nothing was deleted.
+  // "Hilfe Anfragen" (/support) left the menu on 2026-11-24 (owner) and the feature was removed on 2026-12-06: /support redirects to
+  // "Ustozga Savol" (next.config.ts). The tables `support_tickets` / `support_messages` stay in the database (archive).
   {
     titleKey: "sidebar.aiTeacher",
     href: "/ai-teacher",

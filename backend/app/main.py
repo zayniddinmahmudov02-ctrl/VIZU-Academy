@@ -131,11 +131,9 @@ from app.api.advertisements.router import router as advertisements_router
 from app.api.achievements.router import admin_router as admin_achievements_router
 from app.api.achievements.router import router as achievements_router
 
-# Admin notifications (broadcasts) + Hilfe benötigt / Support
+# Admin notifications (broadcasts)
 from app.api.admin.notifications_router import router as admin_notifications_router
 from app.api.admin.stats_router import router as admin_stats_router
-from app.api.support.router import admin_router as admin_support_router
-from app.api.support.router import router as support_router
 from app.api.dictionary import router as dictionary_router
 from app.api.study_groups import router as study_groups_router
 from app.api.video_rooms import router as video_rooms_router
@@ -371,8 +369,6 @@ _ALL_ROUTERS = [
     achievements_router,
     admin_achievements_router,
     admin_notifications_router,
-    support_router,
-    admin_support_router,
     dictionary_router,
     study_groups_router,
     video_rooms_router,

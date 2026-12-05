@@ -67,7 +67,6 @@ from .a2_audio_transcript import A2AudioTranscript
 from .learning_activity import LearningActivity
 from .achievement import Achievement, AchievementCategory, UserAchievement
 from .broadcast_notification import BroadcastNotification, BroadcastNotificationRead
-from .support import SupportMessage, SupportTicket
 from .lms import LearningResource, LessonCompetency, StudentCompetencyProgress
 from .dictionary import DictionaryEntry, DictionaryUserWord
 from .study_group import (

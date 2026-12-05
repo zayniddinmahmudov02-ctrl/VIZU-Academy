@@ -1,8 +1,9 @@
 from datetime import datetime
 from uuid import UUID
 
-from pydantic import ConfigDict
+from pydantic import ConfigDict, field_validator
 
+from app.core.utils.safe_html import sanitize_rich_if_html
 from app.schemas.base import BaseSchema
 
 # ============================================================
@@ -153,6 +154,8 @@ class TeilBase(BaseSchema):
     time_limit_minutes: int | None = None
     sort_order: int = 1
 
+    _safe_description = field_validator("description")(classmethod(lambda cls, v: sanitize_rich_if_html(v)))
+
 
 class TeilCreate(TeilBase):
     kompetenz_id: UUID
@@ -165,6 +168,8 @@ class TeilUpdate(BaseSchema):
     points: int | None = None
     time_limit_minutes: int | None = None
     sort_order: int | None = None
+
+    _safe_description = field_validator("description")(classmethod(lambda cls, v: sanitize_rich_if_html(v)))
 
 
 class TeilResponse(TeilBase):
@@ -183,6 +188,8 @@ class ReadingContentBase(BaseSchema):
     text: str | None = None
     image_url: str | None = None
 
+    _safe_text = field_validator("text")(classmethod(lambda cls, v: sanitize_rich_if_html(v)))
+
 
 class ReadingContentCreate(ReadingContentBase):
     teil_id: UUID
@@ -192,6 +199,8 @@ class ReadingContentUpdate(BaseSchema):
     content_type: str | None = None
     text: str | None = None
     image_url: str | None = None
+
+    _safe_text = field_validator("text")(classmethod(lambda cls, v: sanitize_rich_if_html(v)))
 
 
 class ReadingContentResponse(ReadingContentBase):
@@ -244,6 +253,8 @@ class WritingTaskBase(BaseSchema):
     evaluation_rubric: str | None = None
     passing_score: int = 60
 
+    _safe_task_text = field_validator("task_text")(classmethod(lambda cls, v: sanitize_rich_if_html(v)))
+
 
 class WritingTaskCreate(WritingTaskBase):
     teil_id: UUID
@@ -260,6 +271,8 @@ class WritingTaskUpdate(BaseSchema):
     max_points: int | None = None
     evaluation_rubric: str | None = None
     passing_score: int | None = None
+
+    _safe_task_text = field_validator("task_text")(classmethod(lambda cls, v: sanitize_rich_if_html(v)))
 
 
 class WritingTaskResponse(WritingTaskBase):
@@ -280,6 +293,8 @@ class SpeakingTaskBase(BaseSchema):
     speaking_time_seconds: int = 90
     max_recording_duration_seconds: int = 120
 
+    _safe_task_text = field_validator("task_text")(classmethod(lambda cls, v: sanitize_rich_if_html(v)))
+
 
 class SpeakingTaskCreate(SpeakingTaskBase):
     teil_id: UUID
@@ -291,6 +306,8 @@ class SpeakingTaskUpdate(BaseSchema):
     preparation_time_seconds: int | None = None
     speaking_time_seconds: int | None = None
     max_recording_duration_seconds: int | None = None
+
+    _safe_task_text = field_validator("task_text")(classmethod(lambda cls, v: sanitize_rich_if_html(v)))
 
 
 class SpeakingTaskResponse(SpeakingTaskBase):
@@ -622,6 +639,8 @@ class PublicTeilContent(BaseSchema):
     title: str
     description: str | None
     instructions: str | None
+
+    _safe_description = field_validator("description")(classmethod(lambda cls, v: sanitize_rich_if_html(v)))
     reading_content: ReadingContentResponse | None = None
     listening_content: ListeningContentResponse | None = None
     writing_task: WritingTaskResponse | None = None

@@ -27,7 +27,6 @@ STUDENT_ROUTES: dict[str, dict] = {
     # banners linking to "profile" keep opening the profile data
     "profile": {"group": "Allgemein", "label": "Profil (in Einstellungen)", "path": "/settings"},
     "settings": {"group": "Allgemein", "label": "Einstellungen", "path": "/settings"},
-    "support": {"group": "Allgemein", "label": "Hilfe & Support", "path": "/support"},
     "kurse": {"group": "Kurse", "label": "Alle Kurse (A1–C1)", "path": "/kurse"},
     "kurse_level": {
         "group": "Kurse",

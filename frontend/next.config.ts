@@ -61,6 +61,10 @@ const nextConfig: NextConfig = {
       { source: "/admin/videos", destination: "/admin/kurse", permanent: false },
       // The student Profile page was merged into Settings.
       { source: "/profile", destination: "/settings", permanent: false },
+      // Hilfsfragen / Support was removed (2026-12-06): old links (notifications, bookmarks) land on "Ustozga Savol" / the admin start page.
+      { source: "/support", destination: "/ustozga-savol", permanent: false },
+      { source: "/support/:path*", destination: "/ustozga-savol", permanent: false },
+      { source: "/admin/support", destination: "/admin", permanent: false },
       // Legacy A2 Audio bookmarks now open the A2 controls in Media Management.
       { source: "/admin/media-management/a2-audio", destination: "/admin/media-management?level=A2", permanent: false },
       // Short, shareable APK link → the API stream of the latest published release (404 until one exists).

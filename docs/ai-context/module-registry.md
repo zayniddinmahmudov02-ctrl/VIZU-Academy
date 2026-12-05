@@ -246,7 +246,7 @@ API prefixes are listed without `/api/v1` (every router is mounted bare and unde
 ## 12. Admin CMS
 
 - **Backend:** `be/api/admin/router.py` (`/admin`), page registry `be/api/admin/page_management_router.py`
-  + `be/services/page_management.py`, notifications `/admin/notifications`, support `/admin/support`,
+  + `be/services/page_management.py`, notifications `/admin/notifications`,
   advertisements `/admin/advertisements`, achievements `/admin/achievements`, books `/admin/books`,
   certificates `/admin/zertifikate`, dashboard `be/services/admin/enterprise_dashboard_service.py`.
 - **Student statistics (2026-11-21):** ONE rule for every student number — `be/services/admin/student_stats.py` (docstring = the business
@@ -311,7 +311,7 @@ API prefixes are listed without `/api/v1` (every router is mounted bare and unde
 - **What:** student catalog of teachers (9:16 cards), public teacher profile (experience, real student numbers, verified certificates,
   server-computed rating + reviews), teachers' own courses (PAID / FREE / UPCOMING, Super Admin approval), enrollment (free at once; paid = VIZU Pay
   card transfer approved by the Super Admin), reviews, free special lessons (≤ 90 min) in a VIZU video room announced in the Global Chat.
-  Replaces the student menu item "Hilfe Anfragen" (support stays at `/support`). Runbook + rules: `docs/teacher-marketplace.md`.
+  Replaces the student menu item "Hilfe Anfragen" (the support feature itself was removed 2026-12-06, `/support` redirects to Ustozga Savol). Runbook + rules: `docs/teacher-marketplace.md`.
   Student numbers on the profile (2026-11-25): "Hozirga qadar jami o'quvchilari" = the teacher's own `students_taught_total` (career, labelled as
   teacher-reported, never below the VIZU total; VIZU total when not entered) + "Loyihadagi (VIZU) o'quvchilari" (computed, with "hozir faol");
   the same panel on the teacher's own Mein Profil page (`StudentStats`).

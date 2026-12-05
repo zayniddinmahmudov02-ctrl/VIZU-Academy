@@ -194,10 +194,12 @@ test.describe("teacher marketplace", () => {
     test.setTimeout(150_000);
     await login(page, STUDENT);
     await page.goto("/dashboard");
-    // "Hilfe Anfragen" is replaced by My Teacher in the menu; the old support page still works
+    // "Hilfe Anfragen" is gone (2026-12-06): the help card leads to Ustozga Savol and the old /support link redirects there
     await expect(page.locator('aside nav a[href="/my-teacher"]')).toBeVisible({ timeout: 20_000 });
-    await expect(page.locator('aside nav a[href="/support"]')).toHaveCount(0);
+    await expect(page.locator('aside a[href="/support"]')).toHaveCount(0);
+    await expect(page.locator('[data-testid="sidebar-help"] a[href="/ustozga-savol"]')).toHaveCount(1);
     expect((await page.goto("/support"))?.status()).toBeLessThan(400);
+    await expect(page).toHaveURL(/\/ustozga-savol$/);
 
     await page.goto("/my-teacher");
     await expect(page.getByTestId("my-teacher-catalog")).toBeVisible({ timeout: 20_000 });

@@ -29,7 +29,6 @@ class PageDefinition:
 _ROUTES = (
     ("/admin", "Dashboard", "System", "SYSTEM_PAGE", "dashboard", True, True),
     ("/admin/werbung-banner", "Werbung-Banner", "Marketing", "ADMIN_PAGE", "advertisements", True, False),
-    ("/admin/support", "Support / Hilfeanfragen", "Support", "ADMIN_PAGE", "support", True, False),
     ("/admin/languages", "Languages", "Languages", "ADMIN_PAGE", "languages", True, False),
     ("/admin/languages/new", "Create language", "Languages", "ADMIN_PAGE", "languages", False, False),
     ("/admin/languages/[id]/dashboard", "Language dashboard", "Languages", "ADMIN_PAGE", "languages", False, False),
@@ -100,7 +99,6 @@ _DOMAIN_TABLES: dict[str, tuple[tuple[str, str], ...]] = {
     ),
     "advertisements": (("Advertisements", "advertisements"), ("Advertisement events", "advertisement_events")),
     "notifications": (("Broadcast notifications", "broadcast_notifications"), ("Notifications", "notifications")),
-    "support": (("Support tickets", "support_tickets"), ("Support messages", "support_messages")),
     "global_chat": (
         ("Global chat messages", "global_chat_messages"), ("Mutes / bans", "global_chat_restrictions"),
         ("Moderation log", "global_chat_moderation_actions"),

@@ -1,7 +1,6 @@
 import {
   Bell,
   BookOpenCheck,
-  LifeBuoy,
   Award,
   BookOpen,
   Contact,
@@ -62,7 +61,6 @@ export const ADMIN_NAV_GROUPS: AdminNavGroup[] = [
       { label: "Dashboard", href: "/admin", icon: LayoutDashboard },
       { label: "Werbung-Banner", href: "/admin/werbung-banner", icon: Megaphone },
       { label: "Notifications", href: "/admin/notifications", icon: Bell },
-      { label: "Support / Hilfeanfragen", href: "/admin/support", icon: LifeBuoy },
       { label: "Global Chat", href: "/admin/global-chat", icon: MessagesSquare },
       { label: "Languages", href: "/admin/languages", icon: Globe },
       { label: "Kurse (LMS)", href: "/admin/kurse", icon: BookOpenCheck },

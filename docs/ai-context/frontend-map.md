@@ -8,7 +8,7 @@ Scripts: `dev`, `build`, `start`, `lint`, `test:unit` (node --test `tests/unit/*
 - `(auth)/`: login, register, forgot-password, reset-password
 - `(dashboard)/` (student): dashboard, kurse (`/kurse/[level]`), lektion (`/lektion/[lessonId]/[kompetenz]`),
   courses/lessons (old player), angebote, vizu-pay, vizu-multilevel, vorbereitung, woerterbuch, groups,
-  calendar, certificates, notifications, informationen, support (no longer in the menu, still reachable), settings,
+  calendar, certificates, notifications, informationen, settings (`/support` was removed 2026-12-06: redirect to `/ustozga-savol`),
   my-teacher (catalog, `[teacherId]` profile, `meine-kurse`, `live` special lessons)
 - `admin/`: achievements, analytics, angebote, books, certificates, global-chat, groups, kurse, languages, lehrer-marktplatz, lessons,
   levels, listening, lms, media, media-management (`hoeren-a1`, `a2/lesson-4/hoeren`), mock-exams, modules,

@@ -118,7 +118,7 @@ PostgreSQL; connection from settings `DATABASE_HOST/PORT/NAME/USER/PASSWORD` (na
 - **My Teacher (teacher_market):** teacher_certificates, teacher_courses, teacher_course_enrollments, teacher_course_interests, teacher_reviews,
   teacher_review_reports, special_lessons, special_lesson_signups, teacher_course_materials; paid course orders = subscription_orders `plan = TEACHER_COURSE` +
   `teacher_course_id`; admin setting `app_settings["teacher_market"]`
-- **Engagement/ops:** notifications, broadcast_notifications, broadcast_notification_reads, support_tickets, support_messages,
+- **Engagement/ops:** notifications, broadcast_notifications, broadcast_notification_reads, support_tickets + support_messages (**orphans since 2026-12-06**: no model / code, rows kept, see `docs/HILFSFRAGEN_REMOVAL_REPORT.md`),
   advertisements, advertisement_events, achievement_categories, achievements, user_achievements, dictionary_entries,
   dictionary_user_words
 

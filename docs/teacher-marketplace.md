@@ -4,8 +4,8 @@ Sana: 2026-11-24 · Migratsiya `d9e4a1c7b3f5` (oldingi `c8d3f5a1e7b2`). Barcha q
 
 ## 1. Nima qilindi
 
-- Talaba menyusida **"Hilfe Anfragen" o‘rniga "My Teacher"** (`/my-teacher`). Eski yordam so‘rovlari o‘chirilmagan: `/support` ishlaydi,
-  sidebar'dagi "Hilfe benötigt?" kartasi va admin `/admin/support` joyida.
+- Talaba menyusida **"Hilfe Anfragen" o‘rniga "My Teacher"** (`/my-teacher`). Eski yordam so‘rovlari bo‘limi 2026-12-06 da olib tashlandi (jadvallar saqlangan): `/support` → `/ustozga-savol`,
+  sidebar'dagi "Hilfe benötigt?" kartasi Ustozga Savol'ga olib boradi.
 - Katalog: 9:16 portret kartalar (faqat rasm + ism), qidiruv (ism / familiya), filtrlar (til, daraja, kurs bor, hozir dars beradi), sahifalash.
 - O‘qituvchi profili: rasm, ism, mutaxassislik, tillar, darajalar, Verified Teacher, Berufserfahrung, o‘quvchilar soni (hozirgi / jami, har biri bir marta),
   tasdiqlangan sertifikatlar, reyting (★ 4.8/5, N baho), sharhlar, kurslar.

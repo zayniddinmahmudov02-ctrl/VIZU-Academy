@@ -41,6 +41,7 @@ from sqlalchemy.orm import Session
 
 from app.core.audit import write_audit
 from app.core.storage.protected_local import ProtectedMockExamSpeakingStorage
+from app.core.utils.safe_html import sanitize_rich_if_html as _safe
 from app.models.app_setting import AppSetting
 from app.models.kompetenz import Kompetenz
 from app.models.listening_content import ListeningContent
@@ -454,12 +455,12 @@ def _paper(db: Session, kompetenz: Kompetenz, with_keys: bool = False, user_id: 
                               "options": [{"id": o.id, "option_text": o.option_text, **({"is_correct": o.is_correct} if with_keys else {})}
                                           for o in q.options]})
         kind = "reading" if rc else "listening" if lc else "writing" if wt else "speaking" if st else "empty"
-        out.append({"id": teil.id, "kind": kind, "title": teil.title, "instructions": teil.instructions, "description": teil.description,
-                    "text": rc.text if rc else None, "image_url": (rc.image_url if rc else None) or (lc.image_url if lc else None),
+        out.append({"id": teil.id, "kind": kind, "title": teil.title, "instructions": teil.instructions, "description": _safe(teil.description),
+                    "text": _safe(rc.text) if rc else None,"image_url": (rc.image_url if rc else None) or (lc.image_url if lc else None),
                     "audio_url": None if shared else _audio_src(lc, user_id), "audio_shared": bool(shared and lc),
-                    "writing_task": {"id": wt.id, "task_text": wt.task_text, "word_limit": wt.word_limit, "image_url": wt.image_url,
+                    "writing_task": {"id": wt.id, "task_text": _safe(wt.task_text), "word_limit": wt.word_limit, "image_url": wt.image_url,
                                      **({"evaluation_rubric": wt.evaluation_rubric} if with_keys else {})} if wt else None,
-                    "speaking_task": {"id": st.id, "task_text": st.task_text, "image_url": st.image_url,
+                    "speaking_task": {"id": st.id, "task_text": _safe(st.task_text), "image_url": st.image_url,
                                       "preparation_time_seconds": st.preparation_time_seconds, "speaking_time_seconds": st.speaking_time_seconds,
                                       "max_recording_duration_seconds": st.max_recording_duration_seconds} if st else None,
                     "questions": questions})
