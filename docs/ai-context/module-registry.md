@@ -442,7 +442,7 @@ filtered in the browser), so access rules stay server-side. Server results show 
 `global-search.spec.ts` (needs a published song and book in the E2E database).
 
 **Student navigation (since 2026-11-15, frontend only):** the dashboard `fe/components/dashboard/home/dashboard-hub.tsx` has five cards
-(`data-card` courses → `/kurse`, media → `/medien`, prep → `/vorbereitung`, certificates → `/certificates`, purchase → `/purchases` since 2026-12-06 (was `/angebote`)); quick buttons
+(`data-card` courses → `/kurse`, media → `/medien`, prep → `/vorbereitung`, medals → `/achievements` (since 2026-12-06, replaced certificates; certificates stay a sidebar entry), purchase → `/purchases` since 2026-12-06 (was `/angebote`)); quick buttons
 directly under the Werbung banner (`dashboard-quick-links.tsx`, since 2026-11-29, `data-testid="quick-link"`): my-teacher → `/my-teacher`
 "Mein Lehrer/in", online-courses → `/online-kurse`, dictionary → `/woerterbuch` "Lug'at / Wörterbuch"; the level
 buttons A1–C1 live only on `/kurse` (`components/lms/lms-level-card.tsx`, `data-status` from `features/lms/level-status.ts`: ACTIVE if owned

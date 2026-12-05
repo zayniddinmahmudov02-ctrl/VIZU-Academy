@@ -61,7 +61,7 @@ test.describe("dashboard additions", () => {
     test.skip(isMobile, "the sidebar is a drawer on a phone");
     await loginStudent(page);
     for (const href of ["/ai-teacher", "/ustozga-savol", "/achievements"]) await expect(page.locator(`aside nav a[href="${href}"]`)).toHaveCount(1);
-    await expect(page.locator('[data-testid="sidebar-help"] a[href="/ustozga-savol"]')).toHaveCount(1); // the help card (replaced "Hilfe & Support")
+    await expect(page.getByTestId("sidebar-help")).toHaveCount(0); // no help card in the sidebar any more ("Hilfe & Support" is gone)
     for (const href of ["/angebote", "/purchases"]) await expect(page.locator(`aside a[href="${href}"]`)).toHaveCount(0);
     await expect(page.locator('[data-testid="dashboard-hub"] [data-card="purchase"]')).toHaveAttribute("href", "/purchases");
     await page.goto("/angebote?offer=A2");

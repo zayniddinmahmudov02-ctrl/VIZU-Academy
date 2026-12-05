@@ -1,4 +1,4 @@
-﻿import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
 import { createStudent, loginViaForm, PASSWORD, useLanguage } from "./helpers";
 
@@ -16,7 +16,7 @@ async function login(page: Page) {
 }
 
 const top = async (page: Page, id: string) => (await page.getByTestId(id).first().boundingBox())!.y;
-const CARDS = ["courses", "media", "prep", "certificates", "purchase"];
+const CARDS = ["courses", "media", "prep", "medals", "purchase"];
 
 test("order, compact banner, five hub cards (no level buttons), quick buttons, links, stats", async ({ page, isMobile }) => {
   await login(page);
@@ -49,10 +49,10 @@ test("order, compact banner, five hub cards (no level buttons), quick buttons, l
   await expect(card("media")).toContainText("Medien");
   await expect(card("media")).toContainText("Bibliothek, Musik und Filme entdecken");
   await expect(card("prep")).toContainText("Vorbereitung");
-  await expect(card("certificates")).toContainText("Zertifikate");
-  await expect(card("certificates")).toContainText("Erfolge und Zertifikate ansehen");
+  await expect(card("medals")).toContainText("Medaillen");
+  await expect(card("medals")).toContainText("Deine Medaillen und Erfolge ansehen");
   await expect(card("purchase")).toContainText("Kauf-Center");
-  for (const [id, href] of [["courses", "/kurse"], ["media", "/medien"], ["prep", "/vorbereitung"], ["certificates", "/certificates"], ["purchase", "/purchases"]]) {
+  for (const [id, href] of [["courses", "/kurse"], ["media", "/medien"], ["prep", "/vorbereitung"], ["medals", "/achievements"], ["purchase", "/purchases"]]) {
     await expect(card(id)).toHaveAttribute("href", href);
   }
   if (!isMobile && page.viewportSize()!.width >= 1280) {

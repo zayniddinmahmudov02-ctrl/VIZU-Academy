@@ -148,11 +148,6 @@ export const part3: Record<string, Record<string, [string, string]>> = {
     cancelError: ["The request could not be cancelled.", "Не удалось отменить заявку."],
     retry: ["Try again", "Попробовать снова"],
   },
-  helpCard: {
-    title: ["Need help?", "Нужна помощь?"],
-    body: ["Ask your teacher a question", "Задайте вопрос своему учителю"],
-    write: ["Ask a question", "Задать вопрос"],
-  },
   profile: {
     title: ["Your profile", "Ваш профиль"],
     pageSubtitle: ["Manage your personal details", "Управляйте личными данными"],

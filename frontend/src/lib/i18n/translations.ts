@@ -293,8 +293,8 @@ export const translations: Record<string, Namespace> = {
     onlineDesc: { de: "Kurse mit Lehrkraft zum Buchen", uz: "O'qituvchi bilan sotuvdagi online kurslar" },
     dictTitle: { de: "Wörterbuch", uz: "Lug'at" },
     dictDesc: { de: "Wörter suchen, speichern und wiederholen", uz: "So'zlarni qidiring, saqlang va takrorlang" },
-    certTitle: { de: "Zertifikate", uz: "Sertifikatlar" },
-    certDesc: { de: "Erfolge und Zertifikate ansehen", uz: "Yutuqlar va sertifikatlarni ko'ring" },
+    medalsTitle: { de: "Medaillen", uz: "Medallar" },
+    medalsDesc: { de: "Deine Medaillen und Erfolge ansehen", uz: "Medallaringiz va yutuqlaringizni ko'ring" },
     buyTitle: { de: "Kauf-Center", uz: "Xarid markazi" },
     buyDesc: { de: "Videokurse, Prüfungen und Online-Kurse kaufen", uz: "Video-kurslar, imtihonlar va online kurslarni sotib oling" },
     open: { de: "Öffnen", uz: "Ochish" },
@@ -2320,12 +2320,6 @@ export const translations: Record<string, Namespace> = {
     retry: { de: "Erneut versuchen", uz: "Qayta urinish" },
     bellAria: { de: "Benachrichtigungen, {n} ungelesen", uz: "Bildirishnomalar, {n} ta o'qilmagan" },
     unread: { de: "Ungelesen", uz: "O'qilmagan" },
-  },
-
-  helpCard: {
-    title: { de: "Hilfe benötigt?", uz: "Yordam kerakmi?" },
-    body: { de: "Stell deinem Lehrer eine Frage", uz: "Ustozingizga savol bering" },
-    write: { de: "Frage stellen", uz: "Savol yozish" },
   },
 
   calendar: {

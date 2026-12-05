@@ -17,9 +17,9 @@ rows were **kept** (historical questions, answers). AI Teacher, Ustozga Savol, n
 - Deleted: the backend module, service, router, model, the three pages, the two feature services, the status badge, the old test class.
 - `main.py`, `models/__init__.py`, `page_management.py` (`/admin/support` row and the `support` table group), `student_routes.py` (banner key `support`): references removed. A stored banner that used the key falls back to `/dashboard` (documented behaviour of `student_routes.resolve`).
 - `next.config.ts` redirects (307): `/support`, `/support/*` → `/ustozga-savol`; `/admin/support` → `/admin`. Stored notification links keep working.
-- Sidebar help card kept, now leads to `/ustozga-savol` (translation namespace `helpCard`: title / body / write, de uz en ru).
+- Sidebar help card ("Savol yozish") **removed** (first redirected to `/ustozga-savol` in overlay 55, removed entirely on the owner's request in overlay 56 together with the `helpCard` translations); Ustozga Savol stays a normal sidebar entry.
 - `test_notifications_support.py` → `test_notifications.py` (broadcast / feed tests only; the feed link test uses `/ustozga-savol/1`).
-- E2E: help card points to Ustozga Savol, `/support` redirects there.
+- E2E: no `sidebar-help` element, `/support` redirects to Ustozga Savol.
 - Comments / docstrings that named the feature updated. No dangling reference left (search for model, service, router, service file, paths and translation keys: 0 hits).
 
 ## Database

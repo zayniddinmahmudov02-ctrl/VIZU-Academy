@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, Award, GraduationCap, Layers, Library, ShoppingBag } from "lucide-react";
+import { ArrowRight, GraduationCap, Layers, Library, Medal, ShoppingBag } from "lucide-react";
 
 import { dashboardTile, tileCta, tileHead, tileIcon, tileText, tileTitle } from "@/components/dashboard/home/tile";
 import { buttonVariants } from "@/components/ui/button";
@@ -15,7 +15,7 @@ import { cn } from "@/lib/utils";
 // The five main entries of the student panel. One card each — the A1–C1 levels are no longer five separate buttons here:
 // "A1–C1 Kurse" opens the course overview (/kurse) where every level has its own card and status. Mein Lehrer/in, Online Kurslar and
 // Lug'at are quick buttons under the Werbung banner (dashboard-quick-links.tsx).
-// The cards stay white; colour sits on the icon and the button: blue = courses, purple = media, navy = exams, gold = certificates,
+// The cards stay white; colour sits on the icon and the button: blue = courses, purple = media, navy = exams, gold = medals,
 // green = buying. `ink` repeats the button hover for the whole card (the button is a part of the card link).
 const CARDS = [
   { id: "courses", href: "/kurse", icon: Layers, title: "hub.coursesTitle", desc: "hub.coursesDesc", variant: "primary",
@@ -24,7 +24,7 @@ const CARDS = [
     tone: "bg-violet-500/10 text-violet-700 dark:text-violet-300", ink: "group-hover:bg-violet-700" },
   { id: "prep", href: "/vorbereitung", icon: GraduationCap, title: "hub.prepTitle", desc: "hub.prepDesc", variant: "navy",
     tone: "bg-slate-900/[0.07] text-slate-900 dark:bg-white/10 dark:text-white", ink: "group-hover:bg-[#1b2a52] dark:group-hover:bg-[#2c437a]" },
-  { id: "certificates", href: "/certificates", icon: Award, title: "hub.certTitle", desc: "hub.certDesc", variant: "gold",
+  { id: "medals", href: "/achievements", icon: Medal, title: "hub.medalsTitle", desc: "hub.medalsDesc", variant: "gold",
     tone: "bg-accent-gold-soft text-gold-700 dark:text-accent-gold", ink: "group-hover:bg-[#e2c35a]" },
   { id: "purchase", href: "/purchases", icon: ShoppingBag, title: "hub.buyTitle", desc: "hub.buyDesc", variant: "success",
     tone: "bg-success/10 text-emerald-700 dark:text-success", ink: "group-hover:bg-emerald-400" },

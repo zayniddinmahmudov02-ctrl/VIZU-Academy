@@ -194,10 +194,10 @@ test.describe("teacher marketplace", () => {
     test.setTimeout(150_000);
     await login(page, STUDENT);
     await page.goto("/dashboard");
-    // "Hilfe Anfragen" is gone (2026-12-06): the help card leads to Ustozga Savol and the old /support link redirects there
+    // "Hilfe Anfragen" is gone (2026-12-06): no help card in the sidebar, the old /support link redirects to Ustozga Savol
     await expect(page.locator('aside nav a[href="/my-teacher"]')).toBeVisible({ timeout: 20_000 });
     await expect(page.locator('aside a[href="/support"]')).toHaveCount(0);
-    await expect(page.locator('[data-testid="sidebar-help"] a[href="/ustozga-savol"]')).toHaveCount(1);
+    await expect(page.getByTestId("sidebar-help")).toHaveCount(0);
     expect((await page.goto("/support"))?.status()).toBeLessThan(400);
     await expect(page).toHaveURL(/\/ustozga-savol$/);
 

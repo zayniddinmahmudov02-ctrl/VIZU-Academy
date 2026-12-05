@@ -20,12 +20,12 @@ function sql(q: string) {
 }
 
 const NAMES: Record<string, string[]> = {
-  uz: ["A1–C1 Kurslar", "Medien", "Vorbereitung", "Sertifikatlar", "Xarid markazi"],
-  de: ["A1–C1 Kurse", "Medien", "Vorbereitung", "Zertifikate", "Kauf-Center"],
-  en: ["A1–C1 Courses", "Media", "Preparation", "Certificates", "Purchase center"],
-  ru: ["A1–C1 Курсы", "Медиа", "Подготовка", "Сертификаты", "Центр покупок"],
+  uz: ["A1–C1 Kurslar", "Medien", "Vorbereitung", "Medallar", "Xarid markazi"],
+  de: ["A1–C1 Kurse", "Medien", "Vorbereitung", "Medaillen", "Kauf-Center"],
+  en: ["A1–C1 Courses", "Media", "Preparation", "Medals", "Purchase center"],
+  ru: ["A1–C1 Курсы", "Медиа", "Подготовка", "Медали", "Центр покупок"],
 };
-const CARDS = ["courses", "media", "prep", "certificates", "purchase"];
+const CARDS = ["courses", "media", "prep", "medals", "purchase"];
 
 /** Default language (German) — no init script, so a chosen language survives reloads like for a real user. */
 async function login(page: Page) {
@@ -48,7 +48,7 @@ test.describe("hub and course overview", () => {
   test.use({ serviceWorkers: "block" });
   test("five cards, each opens its page", async ({ page }) => {
     await login(page);
-    for (const [id, url] of [["courses", /\/kurse$/], ["media", /\/medien$/], ["prep", /\/vorbereitung$/], ["certificates", /\/certificates$/], ["purchase", /\/purchases\/video-courses$/]] as const) {
+    for (const [id, url] of [["courses", /\/kurse$/], ["media", /\/medien$/], ["prep", /\/vorbereitung$/], ["medals", /\/achievements$/], ["purchase", /\/purchases\/video-courses$/]] as const) {
       await page.goto("/dashboard");
       await page.locator(`[data-testid="dashboard-hub"] [data-card="${id}"]`).click();
       await expect(page).toHaveURL(url, { timeout: 15_000 });
@@ -177,7 +177,8 @@ test.describe("language switcher — desktop sidebar", () => {
       await expect(box.locator(`button[data-lang="${lang}"]`)).toHaveAttribute("aria-pressed", "true");
       await expectHub(page, lang);
       await expect(page.locator('aside a[href="/kurse"]')).toContainText(NAMES[lang][0]);
-      await expect(page.locator('aside a[href="/certificates"]')).toContainText(NAMES[lang][3]);
+      await expect(page.locator('aside a[href="/certificates"]')).toBeVisible(); // the certificates entry stays in the sidebar only
+      await expect(page.locator('aside a[href="/achievements"]')).toBeVisible();
       if (lang === "uz") welcome.uz = await page.getByTestId("dashboard-welcome").innerText();
     }
     expect(welcome.uz).not.toEqual(welcome.de);

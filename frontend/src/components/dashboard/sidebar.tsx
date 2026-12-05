@@ -1,13 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import { motion } from "framer-motion";
-import { ChevronLeft, ChevronRight, LifeBuoy, MessageSquare } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
 import Logo from "@/components/common/logo";
-import { buttonInk, buttonVariants } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 import LanguageSwitcher from "./languages/language-switcher";
 import { sidebarItems } from "@/constants/sidebar";
 import { useHasMounted, useStoredBoolean } from "@/hooks/use-mounted";
@@ -75,21 +72,6 @@ export default function Sidebar() {
               <NavItem key={item.href} {...item} collapsed={collapsed} />
             ))}
           </nav>
-
-          {/* Hilfe benötigt? — leads to "Ustozga Savol" (questions to the own teacher) */}
-          {!collapsed && (
-            // on lower screens only the button stays (the way to the support form is never lost)
-            <div className="relative z-10 mx-2.5 mb-2.5 mt-1 shrink-0 rounded-2xl bg-white/[0.06] p-3 ring-1 ring-white/10 [@media(max-height:960px)]:bg-transparent [@media(max-height:960px)]:p-0 [@media(max-height:960px)]:ring-0" data-testid="sidebar-help">
-              <p className="flex items-center gap-1.5 text-sm font-bold text-white [@media(max-height:960px)]:hidden"><LifeBuoy size={15} className="text-accent-gold" aria-hidden="true" /> {t("helpCard.title")}</p>
-              <p className="mt-1 text-xs text-sidebar-muted [@media(max-height:960px)]:hidden">{t("helpCard.body")}</p>
-              <Link href="/ustozga-savol" prefetch={false}
-                    className={cn(buttonVariants({ variant: "gold", fullWidth: true }), "mt-2.5 [@media(max-height:960px)]:mt-0")}>
-                <span className={`inline-flex items-center gap-1.5 text-xs font-bold ${buttonInk.gold}`}>
-                  <MessageSquare size={13} aria-hidden="true" /> {t("helpCard.write")}
-                </span>
-              </Link>
-            </div>
-          )}
 
           {/* Brand card — mini replica of the header lockup, sits directly below the nav (tall screens only) */}
           <div
