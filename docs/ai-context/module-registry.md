@@ -615,7 +615,7 @@ notifications, support, advertisements ("Werbung-Banner"), achievements.
   (existing key) or an OpenAI-compatible gateway (OmniRoute) via `AI_TEACHER_BASE_URL` / `AI_TEACHER_API_KEY` / `AI_TEACHER_MODEL` (setting names only; empty = Gemini).
 - **Ustozga Savol** (student `/ustozga-savol`, `/ustozga-savol/[id]`; teacher panel `/teacher/fragen`, `/teacher/fragen/[id]`; `api/teacher_questions/router.py` →
   `services/teacher_questions/service.py`, `models/teacher_question.py`, `fe/features/teacher-questions/`): 5 questions per student and Tashkent day (advisory lock + count,
-  429 `TEACHER_QUESTION_LIMIT`), duplicate guard 24 h (409), statuses PENDING / IN_REVIEW / ANSWERED / CLOSED, follow-ups (reopen ANSWERED → IN_REVIEW), attachment
+  429 `TEACHER_QUESTION_LIMIT`), duplicate guard 24 h (409), statuses PENDING / IN_REVIEW / ANSWERED / CLOSED, follow-ups (reopen ANSWERED → IN_REVIEW; max 100 messages per question, 409 `THREAD_FULL`), attachment
   PNG / JPEG / PDF ≤ 5 MB (extension + MIME + magic bytes, random name under `protected_storage/…/teacher-questions`, served only through the two attachment endpoints).
   Visibility: a teacher sees unassigned + own questions (others = 404), the Super Admin all + `assign` + `statistics`. Notifications: answer → student, assignment / follow-up → teacher.
 - **Goethe A1 Modelltest product** (`services/vizu_pay/goethe_a1_product.py`, plan `GA1_MODELLTEST`, `user_entitlements.product = GOETHE_A1_MODELLTEST`, 29 000 UZS default,
