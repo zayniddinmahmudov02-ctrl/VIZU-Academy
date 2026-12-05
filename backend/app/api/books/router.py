@@ -5,7 +5,7 @@ from fastapi.responses import FileResponse
 from sqlalchemy.orm import Session
 
 from app.api.dependencies.auth import get_current_user
-from app.db.session import get_db
+from app.db.session import get_db, release_db
 
 from app.models.user import User
 
@@ -52,4 +52,6 @@ def get_book_file(
     path = service.resolve_pdf_path(book)
     if not path.exists():
         raise HTTPException(status_code=404, detail="Book file missing on disk.")
-    return FileResponse(path=path, media_type="application/pdf", filename=book.original_filename or "book.pdf")
+    file_response = FileResponse(path=path, media_type="application/pdf", filename=book.original_filename or "book.pdf")
+    release_db(db)  # the pooled DB connection goes back now; get_db would hold it until the whole download has finished
+    return file_response

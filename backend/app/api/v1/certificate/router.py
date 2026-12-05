@@ -10,7 +10,7 @@ from sqlalchemy.orm import Session
 
 from app.api.dependencies.auth import require_super_admin
 
-from app.db.session import get_db
+from app.db.session import get_db, release_db
 
 from app.models.user import User
 
@@ -317,8 +317,10 @@ def download_certificate(
             detail="Certificate PDF not found",
         )
 
-    return FileResponse(
+    file_response = FileResponse(
         path=certificate.pdf_url,
         media_type="application/pdf",
         filename=f"{certificate.certificate_number}.pdf",
     )
+    release_db(db)  # the pooled DB connection goes back now; get_db would hold it until the whole download has finished
+    return file_response

@@ -16,7 +16,7 @@ from sqlalchemy.orm import Session
 
 from app.api.dependencies.auth import get_current_user
 from app.core.client_ip import client_ip
-from app.db.session import get_db
+from app.db.session import get_db, release_db
 from app.models.study_group import CHAT_MODES, MODES
 from app.models.user import User
 from app.services.study_groups import chat, groups, multilevel, progress
@@ -344,7 +344,9 @@ def multilevel_recording(group_id: UUID, submission_id: UUID, db: Session = Depe
 
     group = require_manage(db, user, group_id, write=False)
     path, media_type = multilevel.recording(db, user, group, submission_id)
-    return FileResponse(path, media_type=media_type, headers={"Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff"})
+    file_response = FileResponse(path, media_type=media_type, headers={"Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff"})
+    release_db(db)  # the pooled DB connection goes back now; get_db would hold it until the whole download has finished
+    return file_response
 
 
 @router.get("/{group_id}/multilevel/me")

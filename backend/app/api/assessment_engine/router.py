@@ -7,7 +7,7 @@ from sqlalchemy.orm import Session
 from app.api.dependencies.auth import get_current_user, require_admin_panel_access, require_super_admin
 from app.api.dependencies.progress import require_lesson_access
 from app.api.dependencies.section_gate import require_lesen_unlocked
-from app.db.session import get_db
+from app.db.session import get_db, release_db
 from app.models.user import User
 from app.services.teacher.scope import teacher_course_ids_or_none
 
@@ -168,7 +168,9 @@ def get_task_audio(
     path = audio_service.resolve_audio_path(audio)
     if not path.exists():
         raise HTTPException(status_code=404, detail="Audio file missing on disk.")
-    return FileResponse(path=path, media_type=audio.content_type, filename=audio.filename)
+    file_response = FileResponse(path=path, media_type=audio.content_type, filename=audio.filename)
+    release_db(db)  # the pooled DB connection goes back now; get_db would hold it until the whole download has finished
+    return file_response
 
 
 @router.get("/tasks/{task_id}/audio-status", response_model=AudioPlayStatusResponse)
@@ -424,7 +426,9 @@ def get_speaking_submission_audio(
     path = speaking_service.resolve_submission_audio_path(submission)
     if not path.exists():
         raise HTTPException(status_code=404, detail="Audio file missing on disk.")
-    return FileResponse(path=path, media_type=submission.content_type, filename=submission.filename)
+    file_response = FileResponse(path=path, media_type=submission.content_type, filename=submission.filename)
+    release_db(db)  # the pooled DB connection goes back now; get_db would hold it until the whole download has finished
+    return file_response
 
 
 @router.get("/attempts/{attempt_id}/speaking/{task_id}/result", response_model=SpeakingResultResponse)
@@ -515,6 +519,8 @@ def get_speaking_feedback_audio(
     path = speaking_service.resolve_feedback_audio_path(evaluation)
     if not path.exists():
         raise HTTPException(status_code=404, detail="Audio file missing on disk.")
-    return FileResponse(
+    file_response = FileResponse(
         path=path, media_type=evaluation.feedback_audio_content_type, filename=evaluation.feedback_audio_filename
     )
+    release_db(db)  # the pooled DB connection goes back now; get_db would hold it until the whole download has finished
+    return file_response

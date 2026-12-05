@@ -16,7 +16,7 @@ from sqlalchemy.orm import Session
 from app.api.dependencies.auth import require_admin_panel_access, require_content_editor
 from app.core.audit import write_audit
 from app.core.utils.safe_html import sanitize_html
-from app.db.session import get_db
+from app.db.session import get_db, release_db
 from app.models.lesson import Lesson
 from app.models.lesson_skill import SkillExercise
 from app.models.listening import Listening
@@ -402,7 +402,9 @@ def preview_resource_file(resource_id: UUID, db: Session = Depends(get_db), _: U
     path = resources.file_path(resource)
     if path is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="RESOURCE_FILE_MISSING")
-    return FileResponse(path, media_type=resource.mime_type or "application/octet-stream", headers={"Cache-Control": "private, no-store"})
+    file_response = FileResponse(path, media_type=resource.mime_type or "application/octet-stream", headers={"Cache-Control": "private, no-store"})
+    release_db(db)  # the pooled DB connection goes back now; get_db would hold it until the whole download has finished
+    return file_response
 
 
 # ============================================================

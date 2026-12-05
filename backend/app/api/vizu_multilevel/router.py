@@ -5,7 +5,7 @@ from fastapi.responses import FileResponse
 from sqlalchemy.orm import Session
 
 from app.api.dependencies.auth import get_current_user
-from app.db.session import get_db
+from app.db.session import get_db, release_db
 from app.models.user import User
 from app.schemas.vizu_multilevel import (
     VizuMultilevelAttemptResponse,
@@ -325,7 +325,9 @@ def stream_hoeren_audio(
     path = hoeren_audio_service.resolve_path(audio)
     if not path.exists():
         raise HTTPException(status_code=404, detail="Audio not found.")
-    return FileResponse(path=path, media_type=audio.content_type, headers={"Cache-Control": "private, no-store"})
+    file_response = FileResponse(path=path, media_type=audio.content_type, headers={"Cache-Control": "private, no-store"})
+    release_db(db)  # the pooled DB connection goes back now; get_db would hold it until the whole download has finished
+    return file_response
 
 
 @router.post("/attempts/{attempt_id}/hoeren/submit", response_model=VizuMultilevelHoerenResult)
@@ -525,7 +527,9 @@ def get_sprechen_audio(
     path = sprechen_service.resolve_audio_path(submission)
     if not path.exists():
         raise HTTPException(status_code=404, detail="Audio file missing on disk.")
-    return FileResponse(path=path, media_type=submission.content_type)
+    file_response = FileResponse(path=path, media_type=submission.content_type)
+    release_db(db)  # the pooled DB connection goes back now; get_db would hold it until the whole download has finished
+    return file_response
 
 
 @router.post("/attempts/{attempt_id}/sprechen/submit", response_model=VizuMultilevelSpeakingSubmitAllResponse)

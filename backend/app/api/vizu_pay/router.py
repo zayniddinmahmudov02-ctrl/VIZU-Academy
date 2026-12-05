@@ -4,7 +4,7 @@ from fastapi.responses import FileResponse
 from sqlalchemy.orm import Session
 
 from app.api.dependencies.auth import get_current_user
-from app.db.session import get_db
+from app.db.session import get_db, release_db
 from app.models.user import User
 from app.schemas.vizu_pay import (
     CourseRequestCreate,
@@ -216,4 +216,6 @@ def get_order_proof(
     """Receipt image/PDF — never a public URL. Order owner or staff only
     (VizuPayService.get_order_proof enforces this)."""
     path, content_type, filename = VizuPayService(db).get_order_proof(order_id, current_user)
-    return FileResponse(path=path, media_type=content_type, filename=filename)
+    file_response = FileResponse(path=path, media_type=content_type, filename=filename)
+    release_db(db)  # the pooled DB connection goes back now; get_db would hold it until the whole download has finished
+    return file_response

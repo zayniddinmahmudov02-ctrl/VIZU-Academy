@@ -15,7 +15,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy.orm import Session
 
 from app.api.dependencies.auth import require_super_admin
-from app.db.session import get_db
+from app.db.session import get_db, release_db
 from app.models.user import User
 from app.services.app_releases import service
 
@@ -37,9 +37,11 @@ def latest_release(db: Session = Depends(get_db)):
 def latest_apk(db: Session = Depends(get_db)):
     release = service.latest_or_404(db)
     path = service.register_download(db, release)
-    return FileResponse(path, media_type=service.APK_MEDIA_TYPE, filename=service.download_filename(release),
+    file_response = FileResponse(path, media_type=service.APK_MEDIA_TYPE, filename=service.download_filename(release),
                         headers={"Cache-Control": "no-cache", "X-Content-Type-Options": "nosniff",
                                  "X-APK-SHA256": release.sha256, "X-APK-Version": release.version_name})
+    release_db(db)  # the pooled DB connection goes back now; get_db would hold it until the whole download has finished
+    return file_response
 
 
 @router.get("/download-qr.svg")
@@ -85,5 +87,7 @@ def delete_release(release_id: UUID, db: Session = Depends(get_db), user: User =
 @admin_router.get("/{release_id}/file")
 def release_file(release_id: UUID, db: Session = Depends(get_db), _: User = Depends(require_super_admin)):
     path, release = service.admin_file(db, release_id)
-    return FileResponse(path, media_type=service.APK_MEDIA_TYPE, filename=service.download_filename(release),
+    file_response = FileResponse(path, media_type=service.APK_MEDIA_TYPE, filename=service.download_filename(release),
                         headers={"Cache-Control": "private, no-store"})
+    release_db(db)  # the pooled DB connection goes back now; get_db would hold it until the whole download has finished
+    return file_response

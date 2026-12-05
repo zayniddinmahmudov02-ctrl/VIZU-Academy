@@ -17,7 +17,7 @@ from sqlalchemy.orm import Session
 
 from app.api.dependencies.auth import require_admin_panel_access, require_content_editor
 from app.core.audit import write_audit
-from app.db.session import get_db
+from app.db.session import get_db, release_db
 from app.models.user import User
 from app.services.audio_files import service as audio_service
 from app.services.mock_exam import multilevel_audio as ml_audio
@@ -73,7 +73,9 @@ def file_stream(audio_id: UUID, db: Session = Depends(get_db), _: User = Depends
         from fastapi import HTTPException
 
         raise HTTPException(status_code=404, detail="AUDIO_FILE_MISSING")
-    return FileResponse(path, media_type=audio.content_type, headers=PRIVATE)
+    file_response = FileResponse(path, media_type=audio.content_type, headers=PRIVATE)
+    release_db(db)  # the pooled DB connection goes back now; get_db would hold it until the whole download has finished
+    return file_response
 
 
 # ---------------- /admin/multilevel-audio ----------------
@@ -134,7 +136,9 @@ def shared_file(model_test_id: UUID, db: Session = Depends(get_db), _: User = De
     path, content_type = ml_audio.shared_file_path(db, model_test_id)
     if path is None:
         raise HTTPException(status_code=404, detail="AUDIO_NOT_FOUND")
-    return FileResponse(path, media_type=content_type, headers=PRIVATE)
+    file_response = FileResponse(path, media_type=content_type, headers=PRIVATE)
+    release_db(db)  # the pooled DB connection goes back now; get_db would hold it until the whole download has finished
+    return file_response
 
 
 @slots_router.get("/slots/{content_id}/file")
@@ -144,7 +148,9 @@ def slot_file(content_id: UUID, db: Session = Depends(get_db), _: User = Depends
     path, content_type = ml_audio.file_path(db, content_id)
     if path is None:
         raise HTTPException(status_code=404, detail="AUDIO_NOT_FOUND")
-    return FileResponse(path, media_type=content_type, headers=PRIVATE)
+    file_response = FileResponse(path, media_type=content_type, headers=PRIVATE)
+    release_db(db)  # the pooled DB connection goes back now; get_db would hold it until the whole download has finished
+    return file_response
 
 
 # ---------------- students ----------------
@@ -154,11 +160,15 @@ def slot_file(content_id: UUID, db: Session = Depends(get_db), _: User = Depends
 def exam_audio(content_id: UUID, token: str, db: Session = Depends(get_db)):
     """The only place Multilevel Hören bytes are served from; the signed token comes with the exam paper."""
     path, content_type = ml_audio.stream_target(db, content_id, token)
-    return FileResponse(path, media_type=content_type, headers=PRIVATE)
+    file_response = FileResponse(path, media_type=content_type, headers=PRIVATE)
+    release_db(db)  # the pooled DB connection goes back now; get_db would hold it until the whole download has finished
+    return file_response
 
 
 @stream_router.get("/audio-shared/{kompetenz_id}")
 def exam_audio_shared(kompetenz_id: UUID, token: str, db: Session = Depends(get_db)):
     """The one audio of a shared-audio Hören section (Modelltest 1); HTTP Range works, so seeking and a resumed position cost nothing."""
     path, content_type = ml_audio.stream_target_shared(db, kompetenz_id, token)
-    return FileResponse(path, media_type=content_type, headers=PRIVATE)
+    file_response = FileResponse(path, media_type=content_type, headers=PRIVATE)
+    release_db(db)  # the pooled DB connection goes back now; get_db would hold it until the whole download has finished
+    return file_response

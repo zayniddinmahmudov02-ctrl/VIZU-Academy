@@ -1,6 +1,7 @@
 from uuid import UUID
 
 from fastapi import Depends, HTTPException, status
+from fastapi.concurrency import run_in_threadpool
 from sqlalchemy.orm import Session
 
 from app.api.dependencies.auth import get_current_user
@@ -17,6 +18,12 @@ async def require_lesson_access(
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ) -> User:
+    """The single gate every lesson-content endpoint (see _require_lesson_access). Its blocking DB lookups run in the
+    threadpool - they used to run on the event loop."""
+    return await run_in_threadpool(_require_lesson_access, lesson_id, current_user, db)
+
+
+def _require_lesson_access(lesson_id: UUID, current_user: User, db: Session) -> User:
     """The single gate every lesson-content endpoint (video, grammar,
     vocabulary, readings, the assessment engine's lesson endpoints) goes
     through: the course's first lesson free (`offers.free_lessons()`), else an

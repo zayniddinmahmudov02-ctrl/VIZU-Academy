@@ -5,7 +5,7 @@ from fastapi.responses import FileResponse
 from sqlalchemy.orm import Session
 
 from app.api.dependencies.auth import require_teacher_panel_access
-from app.db.session import get_db
+from app.db.session import get_db, release_db
 from app.models.user import User
 from app.schemas.homework_submission import HomeworkGradeRequest, TeacherHomeworkSubmission
 from app.schemas.mock_exam import (
@@ -388,7 +388,9 @@ def get_vizu_multilevel_speaking_audio(
     if found is None or not found[0].exists():
         raise HTTPException(status_code=404, detail="Recording not found.")
     path, content_type = found
-    return FileResponse(path=path, media_type=content_type)
+    file_response = FileResponse(path=path, media_type=content_type)
+    release_db(db)  # the pooled DB connection goes back now; get_db would hold it until the whole download has finished
+    return file_response
 
 
 @router.put(

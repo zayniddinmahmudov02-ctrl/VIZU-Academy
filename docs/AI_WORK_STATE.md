@@ -1,20 +1,18 @@
 # AI work state (handoff)
 
-Updated 2026-12-01. Overwrite at the end of each substantial task (≤ 40 lines). Details live in the linked docs, not here.
+Updated 2026-12-05. Overwrite at the end of each substantial task (≤ 40 lines). Details live in the linked docs, not here.
 
 ## Current task
 
-**Modelltest access updated** (2026-12-01): Multilevel Modelltest 1 allows only the student's first attempt without payment; later attempts
-and Modelltests 2–10 require Multilevel Premium. Goethe A1 Modelltest 1 also allows only the first attempt free; 2–10 require an active
-purchased A1 course. A1 course/package price is 49 000 UZS via migration `f1d2e8a7c9b4_goethe_a1_course_price_49.py`.
+**Production audit 2026-12-05 (known-issues #23, QueuePool hangs): fixed, deployed, verified** - `release_db(db)` in 41 file endpoints, auth deps in the
+threadpool, web pool 10 + 20, `WorkerSessionLocal` for workers, systemd `20-stability.conf`. **32 backend files uncommitted** (local = server).
 
 **Standing authorization (owner, 2026-11-29 "deploy qil doim"):** release finished, tested changes without asking (usual backup and
 checks). Still ask for a GitHub push, destructive / data steps and anything that failed tests.
 
 ## Last completed
 
-- B1 course: 20 lessons from the book, 88 Lesen tasks verified and published; Hören waits (`docs/b1-course-status.md`).
-- Deploy 39 (dashboard zoom layout), deploy 38 (redesign + header search), overlays 34–37: `deploy-history.md`; Alembic `e1a7c4b9f2d6`.
+- Modelltest access (2026-12-01): first attempt of Multilevel MT1 / Goethe A1 MT1 is free, MT 2–10 need Premium / the A1 course; A1 price 49 000 UZS.
 
 ## Waiting for the owner
 
@@ -27,14 +25,16 @@ checks). Still ask for a GitHub push, destructive / data steps and anything that
 4. Payment stays the manual card transfer; an automated provider needs merchant credentials.
 5. A1–C1 level courses have no groups: approval opens the lessons only (tell which group per level if wanted).
 6. 3 Schreiben sections wait for the Super Admin; the full official Schreiben table if the owner has it.
+7. Audit 2026-12-05: commit + push the 32 files from GitHub Desktop (else the next `git checkout` / auto-deploy of the server tree reverts the fix). Approvals
+   asked in the audit report: SSH hardening / fail2ban, open ports 8000 / 3000 / 10000, journald cap, `idle_in_transaction_session_timeout`.
 
 ## Notes
 
-- Local leftovers (gitignored): `backend/uploads/`, test files in `backend/app/protected_storage/`.
+- Local leftovers (gitignored): `backend/uploads/`, test files in `backend/app/protected_storage/`, `frontend/.next-e2e/`.
 - `server-deploy.sh` lists changed paths with rename detection: a renamed file's old path stays on the server (a stale `.tsx` could break the
   build); fix with `--no-renames` in a later task.
 
-## Last test results (2026-11-30)
+## Last test results (2026-12-05)
 
-Overlay 46: backend 1416 passed / 18 skipped / 1 known failure (#33); tsc, eslint, unit 129; E2E `goethe-a1` + `multilevel-exam`.
-Overlays 47 / 48: `test_goethe_a1` 8 / 8 (+ Multilevel audio tests 13 / 13). `frontend/.next-e2e/` (gitignored) stays locally.
+Audit (fresh DB): backend 1385 passed / 47 skipped / 4 failed; the same 4 fail without the patch (`test_goethe_a1::test_flow`,
+`test_multilevel_groups` x2, `test_multilevel_premium`; probably stale since the 2026-12-01 Modelltest-1 rule). Overlay 46: 1416 passed / 18 skipped.

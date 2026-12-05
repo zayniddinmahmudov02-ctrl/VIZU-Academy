@@ -7,6 +7,7 @@ from fastapi import (
     status,
 )
 
+from fastapi.concurrency import run_in_threadpool
 from fastapi.security import OAuth2PasswordBearer
 
 from jose import ExpiredSignatureError, JWTError
@@ -44,6 +45,18 @@ oauth2_scheme_optional = OAuth2PasswordBearer(
 async def get_current_user(
     token: str = Depends(oauth2_scheme),
     db: Session = Depends(get_db),
+) -> User:
+    """Resolves the authenticated User from the bearer token (the work is in _resolve_current_user).
+
+    It runs blocking DB queries (session check, user lookup) on EVERY authenticated request, so they run in FastAPI's threadpool:
+    executed directly in this coroutine they stalled the whole event loop - every request of the backend - for as long as they
+    waited for a pooled connection."""
+    return await run_in_threadpool(_resolve_current_user, token, db)
+
+
+def _resolve_current_user(
+    token: str,
+    db: Session,
 ) -> User:
     """Resolves the authenticated User from the bearer token.
 

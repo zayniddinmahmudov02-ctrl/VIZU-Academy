@@ -32,8 +32,8 @@ def _jobs():
 
 def _round() -> bool:
     """One round; False when another process holds the lock (nothing done)."""
-    from app.db.database import engine
-    from app.db.session import SessionLocal
+    from app.db.database import worker_engine as engine
+    from app.db.session import WorkerSessionLocal as SessionLocal
 
     with engine.connect() as lock:  # session-level lock: keep this one connection until the unlock
         got = bool(lock.execute(text("SELECT pg_try_advisory_lock(:k)"), {"k": LOCK_KEY}).scalar())

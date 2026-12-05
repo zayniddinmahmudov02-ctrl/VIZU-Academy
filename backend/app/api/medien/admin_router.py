@@ -12,7 +12,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.api.dependencies.auth import require_admin_panel_access, require_content_editor, require_super_admin
-from app.db.session import get_db
+from app.db.session import get_db, release_db
 from app.models.medien import KIND_BOOK, KIND_FILM, KIND_SONG, MediaCategory
 from app.models.user import User
 from app.core.client_ip import client_ip
@@ -264,7 +264,9 @@ def book_payment_detail(request_id: UUID, db: Session = Depends(get_db), _: User
 @router.get("/book-payments/{request_id}/receipt")
 def book_payment_receipt(request_id: UUID, db: Session = Depends(get_db), user: User = Depends(require_super_admin)):
     path, media_type = book_payments.receipt_target(db, user, request_id)
-    return FileResponse(path, media_type=media_type, headers={**PRIVATE, "Content-Security-Policy": "default-src 'none'; img-src 'self' data:; sandbox"})
+    file_response = FileResponse(path, media_type=media_type, headers={**PRIVATE, "Content-Security-Policy": "default-src 'none'; img-src 'self' data:; sandbox"})
+    release_db(db)  # the pooled DB connection goes back now; get_db would hold it until the whole download has finished
+    return file_response
 
 
 @router.post("/book-payments/{request_id}/decision")

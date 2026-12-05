@@ -22,7 +22,7 @@ from sqlalchemy.orm import Session
 
 from app.api.dependencies.auth import get_current_user, require_admin_panel_access, require_super_admin, require_teacher_panel_access
 from app.core.client_ip import client_ip
-from app.db.session import get_db
+from app.db.session import get_db, release_db
 from app.models.teacher_market import TeacherReview
 from app.models.user import User
 from app.services.teacher_market import certificates, common, courses, enrollments, materials, profiles, reviews, special_lessons
@@ -208,8 +208,10 @@ def report_review(review_id: UUID, data: ReasonIn, db: Session = Depends(get_db)
 @router.get("/certificates/{cert_id}/file")
 def certificate_file(cert_id: UUID, db: Session = Depends(get_db), user: User = Depends(get_current_user)):
     path, media_type, name = certificates.file_for(db, user, cert_id)
-    return FileResponse(path, media_type=media_type, filename=name, content_disposition_type="inline",
+    file_response = FileResponse(path, media_type=media_type, filename=name, content_disposition_type="inline",
                         headers={"Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff"})
+    release_db(db)  # the pooled DB connection goes back now; get_db would hold it until the whole download has finished
+    return file_response
 
 
 # ================= special lessons (everyone) =================

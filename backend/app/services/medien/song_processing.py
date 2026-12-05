@@ -69,7 +69,7 @@ def kick() -> None:
 
 def _loop() -> None:
     global _running
-    from app.db.session import SessionLocal
+    from app.db.session import WorkerSessionLocal as SessionLocal
 
     try:
         while True:
@@ -93,7 +93,7 @@ def on_startup() -> None:
     if not settings.SONG_PROCESSING_WORKER_ENABLED or settings.APP_ENV == "test":
         return
     try:
-        from app.db.session import SessionLocal
+        from app.db.session import WorkerSessionLocal as SessionLocal
 
         with SessionLocal() as db:
             for song in db.scalars(select(Song).where(Song.metadata_status == PROCESSING)).all():

@@ -450,7 +450,7 @@ def _notify_result(db: Session, attempt: MockTestAttempt, area: str = "multileve
 
 def run_section(section_id: UUID) -> None:
     """Background entry (own session): grade this section now if it may run (BackgroundTasks after a Super Admin re-run)."""
-    from app.db.session import SessionLocal
+    from app.db.session import WorkerSessionLocal as SessionLocal
 
     db = SessionLocal()
     try:
@@ -481,8 +481,8 @@ def tick(db: Session, limit: int = PER_ROUND) -> int:
 
 
 def _round() -> bool:
-    from app.db.database import engine
-    from app.db.session import SessionLocal
+    from app.db.database import worker_engine as engine
+    from app.db.session import WorkerSessionLocal as SessionLocal
 
     with engine.connect() as lock:
         got = bool(lock.execute(text("SELECT pg_try_advisory_lock(:k)"), {"k": LOCK_KEY}).scalar())

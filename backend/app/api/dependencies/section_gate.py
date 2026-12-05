@@ -23,7 +23,7 @@ from sqlalchemy.orm import Session
 
 
 def _require_section_unlocked(section: str):
-    async def _dependency(
+    def _dependency(  # plain def: FastAPI runs it in the threadpool, its DB lookups must not block the event loop
         lesson_id: UUID,
         db: Session = Depends(get_db),
         current_user: User = Depends(get_current_user),

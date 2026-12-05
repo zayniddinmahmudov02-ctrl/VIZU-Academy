@@ -13,7 +13,7 @@ from sqlalchemy.orm import Session
 
 from app.api.dependencies.auth import get_current_user
 from app.core.client_ip import client_ip
-from app.db.session import get_db
+from app.db.session import get_db, release_db
 from app.models.user import User
 from app.services.medien import book_payments, catalog, lookup, player
 from app.services.medien import common as medien_common
@@ -88,7 +88,9 @@ class PurchaseIn(BaseModel):
 def cover(kind: str = Path(pattern="^(BOOK|SONG|FILM|PLAYLIST)$"), item_id: UUID = Path(), db: Session = Depends(get_db)):
     """Cover / poster image: the only public Medienwelt file; cacheable (the URL carries a version)."""
     path, media_type = catalog.cover_target(db, kind, item_id)
-    return FileResponse(path, media_type=media_type, headers={"Cache-Control": "public, max-age=86400"})
+    file_response = FileResponse(path, media_type=media_type, headers={"Cache-Control": "public, max-age=86400"})
+    release_db(db)  # the pooled DB connection goes back now; get_db would hold it until the whole download has finished
+    return file_response
 
 
 @router.get("/stream/{kind}/{item_id}")
@@ -96,19 +98,25 @@ def stream(item_id: UUID, token: str, kind: str = Kind, db: Session = Depends(ge
     """PDF / audio / video bytes (HTTP Range supported by FileResponse: seeking works) for a valid signed token whose user
     still has access to the item. A book "preview" token reaches only the preview PDF (first N pages)."""
     path, media_type = catalog.stream_target(db, kind, item_id, token)
-    return FileResponse(path, media_type=media_type, headers=PRIVATE)
+    file_response = FileResponse(path, media_type=media_type, headers=PRIVATE)
+    release_db(db)  # the pooled DB connection goes back now; get_db would hold it until the whole download has finished
+    return file_response
 
 
 @router.get("/download/book/{book_id}")
 def download_book(book_id: UUID, token: str, db: Session = Depends(get_db)):
     """The original PDF as a download (attachment) for a "download" token issued to someone who may read the whole book."""
     path, filename = catalog.download_target(db, book_id, token)
-    return FileResponse(path, media_type="application/pdf", filename=filename, content_disposition_type="attachment", headers=PRIVATE)
+    file_response = FileResponse(path, media_type="application/pdf", filename=filename, content_disposition_type="attachment", headers=PRIVATE)
+    release_db(db)  # the pooled DB connection goes back now; get_db would hold it until the whole download has finished
+    return file_response
 
 
 @router.get("/subtitles/{subtitle_id}")
 def subtitle(subtitle_id: UUID, token: str, db: Session = Depends(get_db)):
-    return FileResponse(catalog.subtitle_target(db, subtitle_id, token), media_type="text/vtt", headers=PRIVATE)
+    file_response = FileResponse(catalog.subtitle_target(db, subtitle_id, token), media_type="text/vtt", headers=PRIVATE)
+    release_db(db)  # the pooled DB connection goes back now; get_db would hold it until the whole download has finished
+    return file_response
 
 
 @router.get("/subtitles/{subtitle_id}/cues")
@@ -122,7 +130,9 @@ def subtitle_cues(subtitle_id: UUID, token: str, response: Response, db: Session
 def rendition(rendition_id: UUID, token: str, db: Session = Depends(get_db)):
     """An additional video quality (HTTP Range supported): signed token, access checked again."""
     path, media_type = catalog.rendition_target(db, rendition_id, token)
-    return FileResponse(path, media_type=media_type, headers=PRIVATE)
+    file_response = FileResponse(path, media_type=media_type, headers=PRIVATE)
+    release_db(db)  # the pooled DB connection goes back now; get_db would hold it until the whole download has finished
+    return file_response
 
 
 # ---------------- catalog ----------------
@@ -202,7 +212,9 @@ def cancel_book_payment(request_id: UUID, db: Session = Depends(get_db), user: U
 def my_book_payment_receipt(request_id: UUID, db: Session = Depends(get_db), user: User = Depends(get_current_user)):
     """The student's own receipt (never a public URL)."""
     path, media_type = book_payments.receipt_target(db, user, request_id)
-    return FileResponse(path, media_type=media_type, headers={**PRIVATE, "Content-Security-Policy": "default-src 'none'; img-src 'self' data:; sandbox"})
+    file_response = FileResponse(path, media_type=media_type, headers={**PRIVATE, "Content-Security-Policy": "default-src 'none'; img-src 'self' data:; sandbox"})
+    release_db(db)  # the pooled DB connection goes back now; get_db would hold it until the whole download has finished
+    return file_response
 
 
 @router.get("/songs")

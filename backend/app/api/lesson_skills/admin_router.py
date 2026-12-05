@@ -11,7 +11,7 @@ from sqlalchemy.orm import Session
 
 from app.api.dependencies.auth import require_admin_panel_access, require_content_editor
 from app.core.audit import write_audit
-from app.db.session import get_db
+from app.db.session import get_db, release_db
 from app.models.lesson import Lesson
 from app.models.grammar import Grammar
 from app.models.lesson_skill import EVAL_KIND_SPEAKING, EVAL_KIND_WRITING, TASK_KIND_FRAGE, TASK_KIND_SPRECHEN
@@ -187,7 +187,9 @@ def preview_listening_audio(listening_id: UUID, db: Session = Depends(get_db), _
     path = skill_admin.listening_audio_path(listening) if listening else None
     if path is None:
         raise HTTPException(status_code=404, detail="Audio not found.")
-    return FileResponse(path, media_type=listening.audio_content_type or "audio/mpeg", headers={"Cache-Control": "private, no-store"})
+    file_response = FileResponse(path, media_type=listening.audio_content_type or "audio/mpeg", headers={"Cache-Control": "private, no-store"})
+    release_db(db)  # the pooled DB connection goes back now; get_db would hold it until the whole download has finished
+    return file_response
 
 
 # ---- several labelled audio files per Hören task (main audio + extra tracks) ----
@@ -276,7 +278,9 @@ def preview_audio_track(listening_id: UUID, track_id: UUID, db: Session = Depend
     path = skill_admin.track_audio_path(track)
     if path is None:
         raise HTTPException(status_code=404, detail="Audio not found.")
-    return FileResponse(path, media_type=track.content_type or "audio/mpeg", headers={"Cache-Control": "private, no-store"})
+    file_response = FileResponse(path, media_type=track.content_type or "audio/mpeg", headers={"Cache-Control": "private, no-store"})
+    release_db(db)  # the pooled DB connection goes back now; get_db would hold it until the whole download has finished
+    return file_response
 
 
 # ============================================================

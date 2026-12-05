@@ -20,7 +20,7 @@ from sqlalchemy.orm import Session
 from app.api.dependencies.auth import get_current_user, require_super_admin
 from app.api.teacher_market.router import _crop
 from app.core.client_ip import client_ip
-from app.db.session import get_db
+from app.db.session import get_db, release_db
 from app.models.user import User
 from app.services.teacher_market import materials, online
 
@@ -84,8 +84,10 @@ def catalog(db: Session = Depends(get_db), user: User = Depends(get_current_user
 @router.get("/materials/{material_id}/file")
 def material_file(material_id: UUID, db: Session = Depends(get_db), user: User = Depends(get_current_user)):
     path, media_type, name = materials.file_for(db, user, material_id)
-    return FileResponse(path, media_type=media_type, filename=name, content_disposition_type="inline",
+    file_response = FileResponse(path, media_type=media_type, filename=name, content_disposition_type="inline",
                         headers={"Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff"})
+    release_db(db)  # the pooled DB connection goes back now; get_db would hold it until the whole download has finished
+    return file_response
 
 
 @router.get("/{course_id}")

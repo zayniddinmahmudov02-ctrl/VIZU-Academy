@@ -15,7 +15,7 @@ from sqlalchemy.orm import Session
 from app.api.dependencies.auth import get_current_user
 from app.api.dependencies.progress import require_lesson_access
 from app.core.security.jwt import create_resource_token, create_video_stream_token, decode_resource_token_claims
-from app.db.session import get_db
+from app.db.session import get_db, release_db
 from app.models.lesson import Lesson
 from app.models.lms import COMPETENCY_ORDER, LearningResource
 from app.models.user import User
@@ -187,10 +187,12 @@ def resource_file(resource_id: UUID, token: str = Query(..., min_length=10), db:
     if path is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="RESOURCE_FILE_MISSING")
     disposition = "inline" if resource.resource_type in ("AUDIO", "PDF", "IMAGE") else "attachment"
-    return FileResponse(
+    file_response = FileResponse(
         path,
         media_type=resource.mime_type or "application/octet-stream",
         filename=resource.original_filename or path.name,
         content_disposition_type=disposition,
         headers={"Cache-Control": "private, no-store"},
     )
+    release_db(db)  # the pooled DB connection goes back now; get_db would hold it until the whole download has finished
+    return file_response

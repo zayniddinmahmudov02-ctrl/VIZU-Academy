@@ -49,7 +49,7 @@ async def get_me(
 
 
 @router.put("/me", response_model=UserResponse)
-async def update_me(
+def update_me(
     data: ProfileUpdateRequest,
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
@@ -58,7 +58,7 @@ async def update_me(
 
 
 @router.put("/me/password")
-async def change_my_password(
+def change_my_password(
     data: ChangePasswordRequest,
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
@@ -83,7 +83,7 @@ async def change_my_password(
 
 
 @router.put("/me/language", response_model=UserResponse)
-async def update_my_language(
+def update_my_language(
     data: LanguageUpdateRequest,
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),

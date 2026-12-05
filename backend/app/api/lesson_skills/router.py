@@ -15,7 +15,7 @@ from sqlalchemy.orm import Session
 
 from app.api.dependencies.auth import get_current_user
 from app.api.dependencies.progress import require_lesson_access
-from app.db.session import get_db
+from app.db.session import get_db, release_db
 from app.models.lesson import Lesson
 from app.models.lesson_skill import SKILL_HOEREN, SKILL_LESEN, LessonSkillAttempt
 from app.models.user import User
@@ -179,7 +179,9 @@ def stream_hoeren_audio(lesson_id: UUID, listening_id: UUID, db: Session = Depen
     path = skill_admin.listening_audio_path(listening)
     if path is None:
         raise HTTPException(status_code=404, detail="Audio not found.")
-    return FileResponse(path, media_type=listening.audio_content_type or "audio/mpeg", headers={"Cache-Control": "private, no-store"})
+    file_response = FileResponse(path, media_type=listening.audio_content_type or "audio/mpeg", headers={"Cache-Control": "private, no-store"})
+    release_db(db)  # the pooled DB connection goes back now; get_db would hold it until the whole download has finished
+    return file_response
 
 
 @router.get("/{lesson_id}/hoeren/{listening_id}/audio-tracks/{track_id}")
@@ -191,7 +193,9 @@ def stream_hoeren_audio_track(lesson_id: UUID, listening_id: UUID, track_id: UUI
     path = skill_admin.track_audio_path(track) if track else None
     if path is None:
         raise HTTPException(status_code=404, detail="Audio not found.")
-    return FileResponse(path, media_type=track.content_type or "audio/mpeg", headers={"Cache-Control": "private, no-store"})
+    file_response = FileResponse(path, media_type=track.content_type or "audio/mpeg", headers={"Cache-Control": "private, no-store"})
+    release_db(db)  # the pooled DB connection goes back now; get_db would hold it until the whole download has finished
+    return file_response
 
 
 @router.post("/{lesson_id}/hoeren/{listening_id}/start", response_model=AttemptOut)

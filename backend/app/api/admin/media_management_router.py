@@ -30,7 +30,7 @@ from sqlalchemy.orm import Session
 from app.api.dependencies.auth import require_admin_panel_access, require_content_editor, require_super_admin
 from app.core.audit import write_audit
 from app.core.security.jwt import create_admin_video_preview_token, decode_admin_video_preview_token
-from app.db.session import get_db
+from app.db.session import get_db, release_db
 from app.models.a2_audio_asset import A2AudioAsset
 from app.models.course import Course
 from app.models.language import Language
@@ -162,7 +162,9 @@ def video_preview_stream(video_id: UUID, token: str, db: Session = Depends(get_d
     path = stored_file_path(video.storage_key) if video else None
     if path is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="VIDEO_FILE_MISSING")
-    return FileResponse(path=path, media_type=video_media_type(path), headers={"Cache-Control": "private, no-store"})
+    file_response = FileResponse(path=path, media_type=video_media_type(path), headers={"Cache-Control": "private, no-store"})
+    release_db(db)  # the pooled DB connection goes back now; get_db would hold it until the whole download has finished
+    return file_response
 
 
 
@@ -387,7 +389,9 @@ def a2_audio_preview(asset_id: UUID, db: Session = Depends(get_db), _: User = De
     path = a2_assets.stored_path(asset)
     if path is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Audio not found.")
-    return FileResponse(path, media_type=asset.content_type, headers={"Cache-Control": "private, no-store"})
+    file_response = FileResponse(path, media_type=asset.content_type, headers={"Cache-Control": "private, no-store"})
+    release_db(db)  # the pooled DB connection goes back now; get_db would hold it until the whole download has finished
+    return file_response
 
 
 # ============================================================
@@ -439,7 +443,9 @@ def a2_l04_hoeren_active(slot: int, data: A2SlotActive, db: Session = Depends(ge
 def a2_l04_hoeren_preview(slot: int, db: Session = Depends(get_db), _: User = Depends(require_admin_panel_access)):
     """Admin preview player (Bearer auth, fetched as a blob — never a public URL)."""
     path, media_type = a2_l04.audio_path(db, slot)
-    return FileResponse(path, media_type=media_type, headers={"Cache-Control": "private, no-store"})
+    file_response = FileResponse(path, media_type=media_type, headers={"Cache-Control": "private, no-store"})
+    release_db(db)  # the pooled DB connection goes back now; get_db would hold it until the whole download has finished
+    return file_response
 
 
 @router.get("/a2-readiness")

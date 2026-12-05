@@ -6,7 +6,7 @@ from sqlalchemy.orm import Session
 
 from app.api.dependencies.auth import get_current_user, require_admin_panel_access
 from app.api.dependencies.progress import require_lesson_access
-from app.db.session import get_db
+from app.db.session import get_db, release_db
 from app.models.lesson import Lesson
 from app.models.user import User
 from app.schemas.speaking import (
@@ -190,4 +190,6 @@ def get_speaking_submission_audio(
     path = service.resolve_audio_path(item)
     if not path.exists():
         raise HTTPException(status_code=404, detail="Audio file missing on disk.")
-    return FileResponse(path=path, media_type=item.content_type, filename=item.filename)
+    file_response = FileResponse(path=path, media_type=item.content_type, filename=item.filename)
+    release_db(db)  # the pooled DB connection goes back now; get_db would hold it until the whole download has finished
+    return file_response

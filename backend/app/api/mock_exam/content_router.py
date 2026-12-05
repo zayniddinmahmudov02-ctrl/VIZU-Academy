@@ -6,7 +6,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy.orm import Session
 
 from app.api.dependencies.auth import require_super_admin
-from app.db.session import get_db
+from app.db.session import get_db, release_db
 from app.schemas.mock_exam import (
     ListeningContentCreate,
     ListeningContentResponse,
@@ -201,6 +201,8 @@ def model_test_review(model_test_id: UUID, db: Session = Depends(get_db)):
 @router.get("/model-tests/{model_test_id}/source-pdf")
 def model_test_source_pdf(model_test_id: UUID, db: Session = Depends(get_db)):
     path = multilevel_service.source_pdf_path(db, model_test_id)
-    return FileResponse(path, media_type="application/pdf", headers={
+    file_response = FileResponse(path, media_type="application/pdf", headers={
         "Cache-Control": "private, no-store", "Content-Disposition": f'inline; filename="modelltest-{model_test_id}.pdf"',
         "X-Content-Type-Options": "nosniff"})
+    release_db(db)  # the pooled DB connection goes back now; get_db would hold it until the whole download has finished
+    return file_response

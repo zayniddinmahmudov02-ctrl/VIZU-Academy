@@ -11,7 +11,7 @@ from app.api.dependencies.auth import (
 )
 from app.core.audit import write_audit
 from app.core.security.jwt import decode_video_stream_claims
-from app.db.session import get_db
+from app.db.session import get_db, release_db
 
 from app.models.user import User
 
@@ -125,7 +125,9 @@ def stream_video(
         log_missing_file(video)
         raise HTTPException(status_code=404, detail="VIDEO_FILE_MISSING")
 
-    return FileResponse(path=path, media_type=video_media_type(path), headers={"Cache-Control": "private, no-store"})
+    file_response = FileResponse(path=path, media_type=video_media_type(path), headers={"Cache-Control": "private, no-store"})
+    release_db(db)  # the pooled DB connection goes back now; get_db would hold it until the whole download has finished
+    return file_response
 
 
 @router.get(
@@ -355,4 +357,6 @@ def stream_subtitles(video_id: UUID, token: str, db: Session = Depends(get_db)):
     path = stored_file_path(video.subtitle_key)
     if path is None:
         raise HTTPException(status_code=404, detail="Subtitles file missing on disk")
-    return FileResponse(path=path, media_type="text/vtt", headers={"Cache-Control": "private, no-store"})
+    file_response = FileResponse(path=path, media_type="text/vtt", headers={"Cache-Control": "private, no-store"})
+    release_db(db)  # the pooled DB connection goes back now; get_db would hold it until the whole download has finished
+    return file_response
