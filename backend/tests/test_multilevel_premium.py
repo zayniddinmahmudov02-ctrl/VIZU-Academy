@@ -21,7 +21,7 @@ from unittest.mock import patch
 from fastapi import HTTPException
 
 DB_URL = os.environ.get("VIZU_WB_TEST_DB_URL")
-ALL = list(range(1, 11))
+ALL = list(range(2, 11))  # locked without the Premium: Modelltest 1's first attempt is free (2026-12-01)
 PNG = b"\x89PNG\r\n\x1a\n" + b"\x00" * 64
 TASHKENT = timezone(timedelta(hours=5))
 

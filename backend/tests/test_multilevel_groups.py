@@ -172,35 +172,37 @@ class TestMultilevelGroups(unittest.TestCase):
         from app.services.vizu_pay import multilevel_premium
         from app.services.vizu_pay.access import can_access_model_test
 
-        self.assertFalse(can_access_model_test(self.mt(0), self.u("a")))
+        # Modelltest 1 (mt 0): the first attempt is free for everybody since 2026-12-01; Modelltest 2 (mt 1) is what the group opens
+        self.assertTrue(can_access_model_test(self.mt(0), self.u("a")))
+        self.assertFalse(can_access_model_test(self.mt(1), self.u("a")))
         g = self.group(name="Multilevel 1.Gruppe ")
         self.assertTrue(can_access_model_test(self.mt(0), self.u("a")))
         self.assertTrue(can_access_model_test(self.mt(1), self.u("a")))
         self.assertFalse(can_access_model_test(self.mt(2), self.u("a")))  # another level: never
-        self.assertFalse(can_access_model_test(self.mt(0), self.u("out")))  # not a member
+        self.assertFalse(can_access_model_test(self.mt(1), self.u("out")))  # not a member
         st = multilevel_premium.status(self.db, self.u("a"))
         self.assertEqual((st["entitled"], st["group_access"], st["groups"]), (False, True, ["Multilevel 1.Gruppe"]))
         self.assertFalse(multilevel_premium.status(self.db, self.u("out"))["group_access"])
         # paused group, removed member, unlinked group: closed again
         g.status = "paused"
         self.db.commit()
-        self.assertFalse(can_access_model_test(self.mt(0), self.u("a")))
+        self.assertFalse(can_access_model_test(self.mt(1), self.u("a")))
         g.status = "active"
         m = self.db.query(StudyGroupMember).filter_by(group_id=g.id, user_id=self.user_ids["a"]).one()
         m.status = "removed"
         self.db.commit()
-        self.assertFalse(can_access_model_test(self.mt(0), self.u("a")))
-        self.assertTrue(can_access_model_test(self.mt(0), self.u("b")))
+        self.assertFalse(can_access_model_test(self.mt(1), self.u("a")))
+        self.assertTrue(can_access_model_test(self.mt(1), self.u("b")))
         g.mock_exam_level_id = None
         self.db.commit()
-        self.assertFalse(can_access_model_test(self.mt(0), self.u("b")))
+        self.assertFalse(can_access_model_test(self.mt(1), self.u("b")))
 
     def test_exam_list_and_start_follow_the_group(self):
         from app.services.mock_exam import multilevel_exam_service as svc
 
         self.group(linked=False)
-        with self.assertRaises(HTTPException) as c:
-            svc.start_attempt(self.db, self.u("a"), self.tests[0])
+        with self.assertRaises(HTTPException) as c:  # Modelltest 2: paid (Modelltest 1's first attempt is free for everybody)
+            svc.start_attempt(self.db, self.u("a"), self.tests[1])
         self.assertEqual(c.exception.status_code, 403)
         self.group(linked=True, members=("a",))
         exams = {e["model_test_id"]: e for e in svc.list_exams(self.db, self.u("a"))}
@@ -209,7 +211,7 @@ class TestMultilevelGroups(unittest.TestCase):
         with self.assertRaises(HTTPException) as c:  # past the access gate: the fixture test has no questions
             svc.start_attempt(self.db, self.u("a"), self.tests[0])
         self.assertEqual((c.exception.status_code, c.exception.detail), (409, "EXAM_NOT_READY"))
-        self.assertTrue(all(e["is_locked"] for e in svc.list_exams(self.db, self.u("out"))))
+        self.assertTrue(all(e["is_locked"] for e in svc.list_exams(self.db, self.u("out")) if e["number"] != 1))  # not a member: only the free first attempt
 
     # link permissions ----------------------------------------------------------
     def test_only_super_admin_links(self):

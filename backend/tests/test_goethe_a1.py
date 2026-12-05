@@ -383,12 +383,18 @@ class TestGoetheFlow(unittest.TestCase):
             self.assertEqual(len(exam.admin_attempts(db, level_ids=goethe.level_ids(db))), 1)
             self.assertEqual(exam.admin_tests(db, goethe.level_ids(db))[0]["attempts"], 1)
 
-            # 30 points but two parts never taken: not passed
-            second = exam.start_attempt(db, student, first)
-            self._run_section(db, student, second.id, "HOEREN", correct=12)
-            self._run_section(db, student, second.id, "LESEN", correct=12)
-            exam.finish_attempt(db, student, second.id)
-            result = exam.results(db, student, second.id)
+            # Modelltest 1 is free once: a second start of the same student is paid (A1 course / Premium)
+            with self.assertRaises(HTTPException) as again:
+                exam.start_attempt(db, student, first)
+            self.assertEqual((again.exception.status_code, again.exception.detail), (403, "PREMIUM_REQUIRED"))
+            self.assertTrue(exam.list_exams(db, student, goethe.level_ids(db))[0]["is_locked"])
+
+            # 30 points but two parts never taken: not passed (the other student's free first attempt)
+            second = exam.start_attempt(db, other, first)
+            self._run_section(db, other, second.id, "HOEREN", correct=12)
+            self._run_section(db, other, second.id, "LESEN", correct=12)
+            exam.finish_attempt(db, other, second.id)
+            result = exam.results(db, other, second.id)
             self.assertEqual((result["total_score"], result["result_level"], result["passed"], result["certificate"]["available"]),
                              (30, "NICHT_BESTANDEN", False, False))
 

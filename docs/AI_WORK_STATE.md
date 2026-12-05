@@ -16,7 +16,7 @@ checks). Still ask for a GitHub push, destructive / data steps and anything that
 
 ## Waiting for the owner
 
-0. Goethe A1: access for Modelltest 2–10; try one real AI grading; push from GitHub Desktop. Check the 58 VIZU-written A2 translations
+0. Goethe A1: try one real AI grading (Schreiben / Sprechen) and the Hören audio of Modelltest 1; push from GitHub Desktop. Check the 58 VIZU-written A2 translations
    (`data_sources.translation = vizu`). Cloudflare: switch HTTP/3 (QUIC) off. B1: Hören audio / keys (lessons 11–20 have no audio).
 1. The A1 course is open until its enrollment deadline 2026-12-05 (extend in Admin → Online Kurslar if wanted).
 2. No auto-deploy call reached the server after the pushes of 23:03 and 23:55: check
@@ -36,5 +36,6 @@ checks). Still ask for a GitHub push, destructive / data steps and anything that
 
 ## Last test results (2026-12-05)
 
-Audit (fresh DB): backend 1385 passed / 47 skipped / 4 failed; the same 4 fail without the patch (`test_goethe_a1::test_flow`,
-`test_multilevel_groups` x2, `test_multilevel_premium`; probably stale since the 2026-12-01 Modelltest-1 rule). Overlay 46: 1416 passed / 18 skipped.
+Backend full run after the fixes: 1457 passed / 18 skipped / 3 known failures (#33: `test_a2_audio_manager`, 2 × `test_teacher_exams`, local DB state).
+The 4 audit failures were stale tests (new first-attempt rule; fixed in `test_goethe_a1`, `test_multilevel_groups`, `test_multilevel_premium`) plus a local
+DB that needed `alembic upgrade head` (`a8c2d5f1e7b3`). Overlay 46: 1416 passed / 18 skipped.

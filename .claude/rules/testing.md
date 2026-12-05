@@ -23,7 +23,7 @@ previous run before reporting.
   through `DATABASE_*` — a mismatch gives ~57 FK failures (audit_logs actor not in users). Migration tests need `VIZU_MIGRATION_TEST_DB_URL` (`vizu_gcr_mig`).
 - `vizu_gcr_mig` fills up: every upgrade → downgrade → upgrade cycle adds columns and dropped columns still count, so after many runs migration tests
   fail with `TooManyColumns: tables can have at most 1600 columns` → drop + create `vizu_gcr_mig` and `alembic upgrade head` (2026-11-28).
-- Last full run 2026-11-29: 1397 passed, 18 skipped, 1 known failure (known-issues #33). Migration tests need
+- Last full run 2026-12-05: 1457 passed, 18 skipped, 3 known failures (known-issues #33: `test_a2_audio_manager` + 2 × `test_teacher_exams` on the long-lived `vizu_gcr_test`). After a new migration run `alembic upgrade head` on `vizu_gcr_test` / `vizu_gcr_e2e` first (else `UndefinedTable`). Migration tests need
   `VIZU_MIGRATION_TEST_DB_URL` = the `VIZU_WB_TEST_DB_URL` with `vizu_gcr_mig` (the env helper does not set it).
 - Multilevel E2E seeds (`mlg_e2e_seed.py`, then `mla_e2e_seed.py`) store results the way the server computes them now (AVERAGE rule);
   re-run both before every run of `multilevel-ai-results` (its admin test changes s3's attempt).
