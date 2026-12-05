@@ -480,6 +480,55 @@ class TestIntegration(unittest.TestCase):
         self.assertEqual((rating["avg"], rating["count"]), (5.0, 1))
         self.assertEqual(reviews.public_list(self.db, outsider, t.id, 1, 10)["total"], 1)
 
+    def test_reviews_from_groups_and_colleagues(self):
+        """One shared review table: a group student and a colleague teacher may rate; nobody rates themselves, administrators or strangers do not,
+        one rating per reviewer and teacher, editing, the per-hour write limit, and the average stays the server's."""
+        from datetime import datetime as dt
+
+        from app.models.study_group import StudyGroup, StudyGroupMember
+        from app.services.teacher_market import profiles, reviews
+
+        admin, t, colleague = self._user("SUPER_ADMIN"), self._teacher(), self._teacher()
+        member, stranger, removed = self._user(first="Dilnoza", last="Yusupova"), self._user(), self._user()
+        g = StudyGroup(name=f"G {self.tag}", level="A1", teacher_id=t.id, status="active")
+        self.db.add(g)
+        self.db.flush()
+        for u, status in ((member, "active"), (removed, "removed")):
+            self.db.add(StudyGroupMember(group_id=g.id, user_id=u.id, role="student", status=status, joined_at=dt.now(timezone.utc)))
+        self.db.commit()
+        body = lambda **kw: {"teacher_id": t.id, "rating": 5} | kw  # noqa: E731
+        self.assertEqual(self._err(reviews.create, self.db, t, body()).detail, "SELF_REVIEW")
+        self.assertEqual(self._err(reviews.create, self.db, admin, body()).detail, "REVIEW_NOT_ALLOWED")  # administrators moderate, they do not rate
+        self.assertEqual(self._err(reviews.create, self.db, stranger, body()).detail, "REVIEW_NOT_ALLOWED")  # not in a group of this teacher
+        self.assertEqual(self._err(reviews.create, self.db, removed, body()).detail, "REVIEW_NOT_ALLOWED")  # left the group
+        self.assertEqual(self._err(reviews.create, self.db, member, body(rating=0)).detail, "RATING_INVALID")
+        self.assertEqual(self._err(reviews.create, self.db, member, body(source="PEER")).detail, "REVIEW_NOT_ALLOWED")  # the kind is not the caller's choice
+        self.assertEqual(reviews.viewer_options(self.db, member, t.id)["can_review_direct"], "GROUP")
+        self.assertIsNone(reviews.viewer_options(self.db, t, t.id))
+        self.assertIsNone(reviews.viewer_options(self.db, admin, t.id))
+        r1 = reviews.create(self.db, member, body(rating=4, body="Klar erklärt"))
+        self.assertEqual((r1["source"], r1["reviewer_type"], r1["author"], r1["verified_enrollment"], r1["course"]), ("GROUP", "STUDENT", "Dilnoza Y.", False, None))
+        self.assertEqual(self._err(reviews.create, self.db, member, body(rating=1)).detail, "ALREADY_REVIEWED")  # one per reviewer and teacher
+        self.assertIsNone(reviews.viewer_options(self.db, member, t.id)["can_review_direct"])
+        r2 = reviews.create(self.db, colleague, body(rating=2))
+        self.assertEqual((r2["source"], r2["reviewer_type"]), ("PEER", "TEACHER"))
+        rating = profiles.public_profile(self.db, stranger, t.id)["rating"]
+        self.assertEqual((rating["avg"], rating["count"], rating["distribution"]["4"], rating["distribution"]["2"]), (3.0, 2, 1, 1))
+        reviews.update_own(self.db, colleague, r2["id"], {"rating": 5, "body": "Gute Kollegin"})
+        self.assertEqual(profiles.public_profile(self.db, stranger, t.id)["rating"]["avg"], 4.5)
+        self.assertEqual(self._err(reviews.update_own, self.db, t, r1["id"], {"rating": 5}).status_code, 404)  # the teacher can never change a rating
+        self.assertEqual(self._err(reviews.update_own, self.db, stranger, r1["id"], {"rating": 1}).status_code, 404)
+        items = reviews.public_list(self.db, stranger, t.id, 1, 10)["items"]
+        self.assertEqual(sorted(i["source"] for i in items), ["GROUP", "PEER"])
+        reviews.admin_moderate(self.db, admin, r1["id"], "hide", "Regelverstoß", None)
+        self.assertEqual(profiles.public_profile(self.db, stranger, t.id)["rating"]["count"], 1)
+        # the write limit: reviews written (or edited) in the last hour per reviewer
+        rater = self._teacher()
+        others = [self._teacher() for _ in range(reviews.WRITE_LIMIT + 1)]
+        for o in others[:reviews.WRITE_LIMIT]:
+            reviews.create(self.db, rater, {"teacher_id": o.id, "rating": 5})
+        self.assertEqual(self._err(reviews.create, self.db, rater, {"teacher_id": others[-1].id, "rating": 5}).status_code, 429)
+
     # ---------- special lessons ----------
 
     def _lesson(self, teacher, admin, start_in=timedelta(hours=3), **data):

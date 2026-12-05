@@ -4,6 +4,9 @@ Older entries moved out of `recent-changes.md` (newest first).
 
 | Date | Change | Modules | Key files / docs |
 |---|---|---|---|
+| 2026-11-30 | **B1 course on production (overlay 40)**: lessons 1–16 from the book published, 17–20 VIZU drafts, Mehrfachauswahl + Satzbildung, B1 Schreiben rubric, 17 Hören audio files uploaded; VIZU-derived Lesen / Hören keys held until checked; paywall sheet above the header | LMS, Lesen / Hören, Schreiben | `docs/b1-course-status.md` |
+| 2026-11-29 | **Dashboard recomposed for 100 % / 50 % zoom (deployed 2026-11-30, deploy 39)**: one screen from 1366 × 768, full width, banner 150–190 px, 44 px coloured buttons, compact cards / tools / streak | Student dashboard | `module-registry.md` §18 |
+| 2026-11-29 | **Header search works (deployed 2026-11-29, deploy 38)**: pages, lessons, online courses, dictionary, books, films, songs, teachers through the existing student endpoints; keyboard + phone | Frontend & UI, Wörterbuch, Medien | `fe/features/search/`, `module-registry.md` §18 |
 | 2026-11-29 | **Premium UI redesign of the student dashboard (deployed 2026-11-29, deploy 38)**: new colour / radius / shadow tokens, button system, sidebar, compact header (real user name instead of a hard-coded one, Ctrl + K), equal white cards, Next image banner, focus rings, reduced motion. Frontend only | Frontend & UI, Student dashboard | `module-registry.md` §18 |
 | 2026-11-29 | **Overlay 37**: responsive Werbung banner picture (never cropped, bigger on bigger screens) | Student dashboard, Advertisements | `advertisement-banner-view.tsx` |
 | 2026-11-29 | **Overlay 36**: dashboard quick buttons (Mein Lehrer/in, Online Kurslar, Lug'at) under the Werbung banner | Student dashboard | `module-registry.md` §18 |

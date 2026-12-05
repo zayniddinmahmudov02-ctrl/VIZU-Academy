@@ -17,6 +17,7 @@ import { useLogout } from "@/features/auth/hooks/use-logout";
 import { usePanelSwitcher } from "@/features/auth/hooks/use-panel-switcher";
 import NotificationDropdown from "@/features/notifications/components/notification-dropdown";
 import GlobalSearch from "@/features/search/global-search";
+import SiteStatsPanel from "@/features/site-stats/site-stats-panel";
 import { useTranslation } from "@/lib/i18n/use-translation";
 import { resolveMediaUrl } from "@/lib/media";
 
@@ -40,6 +41,7 @@ export default function Header({ onMenuClick }: Props) {
   const role = user?.role === "SUPER_ADMIN" ? t("settings.panelAdmin") : user?.role === "TEACHER" ? t("settings.panelTeacher") : t("header.learner");
 
   return (
+    <>
     <header className="glass sticky top-3 z-20 mx-3 mt-3 flex h-[62px] shrink-0 items-center justify-between gap-2 rounded-card px-2.5 shadow-sm ring-1 ring-surface-border sm:mx-4 sm:gap-3 sm:px-3">
       {/* Left */}
       <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-3">
@@ -57,6 +59,8 @@ export default function Header({ onMenuClick }: Props) {
 
       {/* Right */}
       <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+        <SiteStatsPanel className="hidden lg:flex" />
+
         <div className="hidden sm:block">
           <CalendarDropdown />
         </div>
@@ -96,5 +100,8 @@ export default function Header({ onMenuClick }: Props) {
         />
       </div>
     </header>
+    {/* phones and tablets: the same panel as a slim line under the header (the header itself has no room) */}
+    <SiteStatsPanel className="mx-3 mt-2 w-fit lg:hidden sm:mx-4" />
+    </>
   );
 }

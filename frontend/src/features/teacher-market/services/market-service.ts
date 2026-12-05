@@ -72,7 +72,8 @@ export async function getMyCourses() {
   return (await api.get<MyCourse[]>(`${MT}/my-courses`)).data;
 }
 
-export async function createReview(input: { course_id: string; rating: number; body?: string }) {
+/** A course review (`course_id`) or a course-free one (`teacher_id`: a student of one of the teacher's groups, or a colleague teacher). */
+export async function createReview(input: { course_id?: string; teacher_id?: string; rating: number; body?: string }) {
   return (await api.post<Review>(`${MT}/reviews`, input)).data;
 }
 

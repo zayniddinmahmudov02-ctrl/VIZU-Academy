@@ -85,7 +85,11 @@ class LessonIn(_In):
 
 
 class ReviewIn(_In):
-    course_id: UUID
+    """A course review (`course_id`) or a course-free one (`teacher_id`: a student of one of the teacher's groups, or a colleague teacher)."""
+
+    course_id: UUID | None = None
+    teacher_id: UUID | None = None
+    source: Literal["GROUP", "PEER"] | None = None
     rating: int
     body: str | None = Field(None, max_length=2100)
 

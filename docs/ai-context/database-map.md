@@ -5,7 +5,10 @@ PostgreSQL; connection from settings `DATABASE_HOST/PORT/NAME/USER/PASSWORD` (na
 
 ## Migrations
 
-- Linear history, one head. **Head = `e1a7c4b9f2d6`** (production since 2026-11-29, overlay 34)
+- Linear history, one head. **Head = `b9d3e6a2f8c4`** (production since 2026-12-05, overlay 49)
+- `b9d3e6a2f8c4` (2026-12-05): teacher reviews from groups / colleagues — additive on `teacher_reviews`: `course_id` nullable, `source` (COURSE / GROUP / PEER, CHECKs: COURSE ⇔ a course, reviewer ≠ teacher), partial unique `uq_teacher_reviews_reviewer_teacher_direct` (reviewer, teacher) WHERE course_id IS NULL, index `ix_teacher_reviews_reviewer`. Downgrade refuses while course-free reviews exist (`test_teacher_review_sources_migration`).
+- `a8c2d5f1e7b3` (2026-12-05): table `mock_speaking_teil_scores` (section, Teil 1.1 / 1.2 / 2 / 3, points, max, feedback, evaluator, role; unique per section + Teil; CHECK 0 ≤ points ≤ max); historical sections get no rows (`scripts/multilevel_speaking_teile`).
+- `f1d2e8a7c9b4` (2026-12-01): A1 package price row (49 000; original 100 000, discount 51 %).
 - `e1a7c4b9f2d6` (2026-11-29): Online Kurslar — additive: `teacher_courses.lesson_count` (CHECK 1–500), `sales_closed_at`,
   `archived_at`, `teacher_materials_allowed` (default true); `advertisements.course_id` (FK `teacher_courses` SET NULL, indexed); new table
   `teacher_course_materials` (CASCADE with the course; files in `protected_storage/course-materials`). Downgrade drops exactly these

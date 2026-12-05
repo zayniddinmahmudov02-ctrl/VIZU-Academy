@@ -33,12 +33,14 @@ function ReviewItem({ review, canReport, onReport }: { review: Review; canReport
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-sm font-semibold text-text-primary" data-testid="review-author">{review.author}</span>
           {review.verified_enrollment && <Pill tone="APPROVED">{t("market.verifiedEnrollment")}</Pill>}
+          {review.source === "GROUP" && <Pill tone="PENDING">{t("market.reviewerGroup")}</Pill>}
+          {review.source === "PEER" && <Pill tone="PENDING">{t("market.reviewerPeer")}</Pill>}
         </div>
         <Stars value={review.rating} />
       </div>
       {review.body && <p className="mt-2 whitespace-pre-line text-sm text-text-secondary">{review.body}</p>}
       <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-text-muted">
-        <span>{review.course.title} · {formatDate(review.created_at, language)}{review.edited_at ? ` · ${t("market.edited")}` : ""}</span>
+        <span>{review.course?.title ? `${review.course.title} · ` : ""}{formatDate(review.created_at, language)}{review.edited_at ? ` · ${t("market.edited")}` : ""}</span>
         {canReport && (
           <button type="button" className="inline-flex items-center gap-1 hover:text-danger" onClick={() => onReport(review)} data-testid="review-report">
             <Flag size={12} /> {t("market.report")}
@@ -61,7 +63,9 @@ function ReviewForm({ profile }: { profile: TeacherProfileView }) {
   const [editing, setEditing] = useState<Review | null>(null);
   const [done, setDone] = useState(false);
   const save = useMutation({
-    mutationFn: () => (editing ? updateReview(editing.id, { rating, body }) : createReview({ course_id: courseId, rating, body: body || undefined })),
+    mutationFn: () => (editing ? updateReview(editing.id, { rating, body })
+      : courseId ? createReview({ course_id: courseId, rating, body: body || undefined })
+        : createReview({ teacher_id: profile.id, rating, body: body || undefined })),
     onSuccess: () => {
       setDone(true);
       setEditing(null);
@@ -70,15 +74,16 @@ function ReviewForm({ profile }: { profile: TeacherProfileView }) {
     },
   });
   if (!options) return null;
-  if (!options.can_review.length && !options.my_reviews.length) {
+  const direct = options.can_review_direct ?? null;
+  if (!options.can_review.length && !options.my_reviews.length && !direct) {
     return <p className="text-xs text-text-muted" data-testid="review-hint">{t("market.reviewHint")}</p>;
   }
-  const showForm = editing || options.can_review.length > 0;
+  const showForm = editing || options.can_review.length > 0 || !!direct;
   return (
     <div className="space-y-3 rounded-2xl bg-accent-blue/5 p-4 ring-1 ring-accent-blue/15" data-testid="review-form">
       {options.my_reviews.map((r) => (
         <div key={r.id} className="flex flex-wrap items-center justify-between gap-2 text-sm">
-          <span className="text-text-secondary">{r.course.title}: <Stars value={r.rating} size={14} /></span>
+          <span className="text-text-secondary">{r.course?.title ? `${r.course.title}: ` : ""}<Stars value={r.rating} size={14} /></span>
           {r.status !== "hidden" && (
             <button type="button" className="text-xs font-semibold text-accent-blue" data-testid="review-edit"
                     onClick={() => { setEditing(r); setRating(r.rating); setBody(r.body ?? ""); setDone(false); }}>{t("market.editReview")}</button>
@@ -87,10 +92,11 @@ function ReviewForm({ profile }: { profile: TeacherProfileView }) {
       ))}
       {showForm && (
         <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); save.mutate(); }}>
-          <p className="text-sm font-semibold text-text-primary">{editing ? t("market.editReview") : t("market.writeReview")}</p>
+          <p className="text-sm font-semibold text-text-primary">{editing ? t("market.editReview") : direct === "PEER" ? t("market.writeReviewPeer") : direct === "GROUP" && !options.can_review.length ? t("market.writeReviewGroup") : t("market.writeReview")}</p>
           {!editing && options.can_review.length > 1 && (
             <select className={inputClass} value={courseId} onChange={(e) => setCourseId(e.target.value)} aria-label={t("market.reviewCourse")}>
               {options.can_review.map((c) => <option key={c.course_id} value={c.course_id}>{c.title}</option>)}
+              {direct && <option value="">{t("market.reviewNoCourse")}</option>}
             </select>
           )}
           <StarInput value={rating} onChange={setRating} />
@@ -180,6 +186,20 @@ export default function TeacherProfileView({ profile, preview = false }: { profi
               </>
             ) : <span className="text-sm text-text-muted">{t("market.noRating")}</span>}
           </div>
+          {profile.rating.count > 0 && (
+            <ul className="max-w-xs space-y-1" data-testid="rating-distribution" aria-label={t("market.ratingDistribution")}>
+              {[5, 4, 3, 2, 1].map((star) => {
+                const n = profile.rating.distribution[String(star)] ?? 0;
+                return (
+                  <li key={star} className="flex items-center gap-2 text-xs text-text-secondary" data-testid={`distribution-${star}`}>
+                    <span className="w-6 shrink-0 text-right font-semibold">{star}★</span>
+                    <span className="h-2 flex-1 overflow-hidden rounded-full bg-surface-hover"><span className="block h-full rounded-full bg-amber-400" style={{ width: `${(n * 100) / profile.rating.count}%` }} /></span>
+                    <span className="w-8 shrink-0 tabular-nums">{n}</span>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
           <div className="grid gap-3 sm:grid-cols-2">
             <Fact icon={Languages} label={t("market.languages")} value={profile.languages.join(", ")} />
             <Fact icon={GraduationCap} label={t("market.levels")} value={profile.levels.join(", ")} />
@@ -230,7 +250,7 @@ export default function TeacherProfileView({ profile, preview = false }: { profi
       </Panel>
 
       <Panel title={t("market.reviewsTitle")} testId="profile-reviews">
-        <div className="space-y-4">
+        <div className="space-y-4" id="reviews">
           {!preview && <ReviewForm profile={profile} />}
           {preview ? null : items.length === 0 ? <p className="text-sm text-text-muted">{t("market.noReviews")}</p> : (
             <ul className="space-y-3">

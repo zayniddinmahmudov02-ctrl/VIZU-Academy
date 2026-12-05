@@ -47,7 +47,11 @@ export interface Review {
   edited_at: string | null;
   author: string;
   verified_enrollment: boolean;
-  course: { id: string; title: string | null };
+  /** where the review comes from: a course, a group of the teacher, a colleague teacher */
+  source?: "COURSE" | "GROUP" | "PEER";
+  reviewer_type?: "STUDENT" | "TEACHER";
+  /** null for a GROUP / PEER review (no course) */
+  course: { id: string; title: string | null } | null;
   status?: "visible" | "hidden";
   reported_by_me?: boolean;
 }
@@ -117,7 +121,8 @@ export interface TeacherProfileView {
   certificates: Certificate[];
   rating: RatingSummary;
   courses: CourseItem[];
-  review: { can_review: { course_id: string; title: string }[]; my_reviews: Review[] } | null;
+  /** null: the own profile, or an account that never rates (administrators) */
+  review: { can_review: { course_id: string; title: string }[]; can_review_direct?: "GROUP" | "PEER" | null; my_reviews: Review[] } | null;
 }
 
 export interface OwnProfile extends TeacherProfileView {

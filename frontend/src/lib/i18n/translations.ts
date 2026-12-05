@@ -708,6 +708,15 @@ export const translations: Record<string, Namespace> = {
     noKeyQuestion: { de: "Für diese Frage gibt es noch keine Lösung — nicht bewertet.", uz: "Bu savol uchun hali javob kaliti yo'q — baholanmadi." },
   },
 
+  // Compact statistics panel at the top of the site (subscribers, online now).
+  siteStats: {
+    label: { de: "Statistik der Plattform", uz: "Platforma statistikasi" },
+    subscribers: { de: "Abonnenten", uz: "Obunachilar" },
+    online: { de: "online", uz: "onlayn" },
+    subscribersHint: { de: "Registrierte, aktive Lernkonten", uz: "Ro'yxatdan o'tgan faol o'quvchilar" },
+    onlineHint: { de: "Aktive Lernende in den letzten 2 Minuten", uz: "So'nggi 2 daqiqada faol o'quvchilar" },
+  },
+
   // Goethe A1 Modelltests (Vorbereitung → Goethe A1: Fit in Deutsch 1, 60 points).
   goetheA1: {
     title: { de: "Goethe-Zertifikat A1: Fit in Deutsch 1", uz: "Goethe-Zertifikat A1: Fit in Deutsch 1" },

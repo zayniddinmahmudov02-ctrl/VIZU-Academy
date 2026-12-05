@@ -4,8 +4,9 @@ Updated 2026-12-05. Overwrite at the end of each substantial task (≤ 40 lines)
 
 ## Current task
 
-**Production audit 2026-12-05 (known-issues #23, QueuePool hangs): fixed, deployed, verified** - `release_db(db)` in 41 file endpoints, auth deps in the
-threadpool, web pool 10 + 20, `WorkerSessionLocal` for workers, systemd `20-stability.conf`. **32 backend files uncommitted** (local = server).
+None open. **Overlay 49 live (2026-12-05)**: teacher panel exams, Sprechen 5/5/5/6, review sources, header statistics (`module-registry.md` §24). Server = HEAD `c1140b7d`
++ overlays, origin `df45d7fb` (3 commits ahead): after the owner's next push run `server-deploy.sh --check` and sync. **Never restart / build during a live video
+lesson or a running exam** (the 14:44 restart was done on the owner's word with one section open).
 
 **Standing authorization (owner, 2026-11-29 "deploy qil doim"):** release finished, tested changes without asking (usual backup and
 checks). Still ask for a GitHub push, destructive / data steps and anything that failed tests.
@@ -36,6 +37,7 @@ checks). Still ask for a GitHub push, destructive / data steps and anything that
 
 ## Last test results (2026-12-05)
 
-Backend full run after the fixes: 1457 passed / 18 skipped / 3 known failures (#33: `test_a2_audio_manager`, 2 × `test_teacher_exams`, local DB state).
-The 4 audit failures were stale tests (new first-attempt rule; fixed in `test_goethe_a1`, `test_multilevel_groups`, `test_multilevel_premium`) plus a local
-DB that needed `alembic upgrade head` (`a8c2d5f1e7b3`). Overlay 46: 1416 passed / 18 skipped.
+Backend full run: 1465 passed / 18 skipped / 3 known failures (#33, local DB state; the two `test_teacher_exams` tests and `test_a2_audio_manager` pass on a fresh DB: 34 / 34).
+tsc, eslint, unit 141, build `.next-e2e`, E2E `site-stats`, `goethe-a1`, `dashboard-*`, `global-search`, `teacher-marketplace` (all pass except the stateful
+Team test "admin + teacher": `team-admin-badge` missing after Escape on desktop — Team page, not touched; reseed `tm_e2e_seed.py` before each run). A scratch spec
+`e2e/tests/zz-scratch-teacher-exams.spec.ts` from an earlier session is still in the tree.

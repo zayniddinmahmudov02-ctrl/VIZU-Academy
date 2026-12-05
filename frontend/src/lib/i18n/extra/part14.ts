@@ -1,5 +1,12 @@
 /** [en, ru] — Goethe A1 Modelltests (namespace goetheA1; uz / de in ../translations.ts). */
 export const part14: Record<string, Record<string, [string, string]>> = {
+  siteStats: {
+    label: ["Platform statistics", "Статистика платформы"],
+    subscribers: ["Subscribers", "Подписчики"],
+    online: ["online", "онлайн"],
+    subscribersHint: ["Registered, active learner accounts", "Зарегистрированные активные ученики"],
+    onlineHint: ["Learners active in the last 2 minutes", "Ученики, активные за последние 2 минуты"],
+  },
   goetheA1: {
     title: ["Goethe-Zertifikat A1: Fit in Deutsch 1", "Goethe-Zertifikat A1: Fit in Deutsch 1"],
     kicker: ["VIZU-Academy Vorbereitung zum Goethe", "VIZU-Academy Vorbereitung zum Goethe"],

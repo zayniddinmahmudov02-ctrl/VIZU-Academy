@@ -285,7 +285,7 @@ function Reviews() {
           {list.data.map((r) => (
             <li key={r.id} className="rounded-xl bg-white/5 p-3 text-sm text-[var(--admin-text-primary)]" data-testid="admin-review-row">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span>{"★".repeat(r.rating)}{"☆".repeat(5 - r.rating)} · {r.student.name} → {r.teacher.name} · {r.course.title}</span>
+                <span>{"★".repeat(r.rating)}{"☆".repeat(5 - r.rating)} · {r.student.name} → {r.teacher.name} · {r.course?.title ?? (r.source === "PEER" ? "Kollege" : "Gruppe")}</span>
                 <span className="flex gap-2">{r.open_reports > 0 && <Badge tone="warn">{r.open_reports} Meldung(en)</Badge>}<Badge tone={r.status === "hidden" ? "bad" : "ok"}>{r.status}</Badge></span>
               </div>
               {r.body && <p className="mt-1 whitespace-pre-line text-xs text-[var(--admin-text-secondary)]">{r.body}</p>}

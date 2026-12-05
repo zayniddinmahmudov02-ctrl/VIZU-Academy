@@ -324,7 +324,7 @@ export function TeacherReviews() {
               {q.data.items.map((r) => (
                 <li key={r.id} className="rounded-2xl bg-surface-card p-4 ring-1 ring-surface-border" data-testid="teacher-review">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-sm font-semibold text-text-primary">{r.author} · {r.course.title}</span><Stars value={r.rating} />
+                    <span className="text-sm font-semibold text-text-primary">{r.author} · {r.course?.title ?? (r.source === "PEER" ? t("market.reviewerPeer") : t("market.reviewerGroup"))}</span><Stars value={r.rating} />
                   </div>
                   {r.body && <p className="mt-2 whitespace-pre-line text-sm text-text-secondary">{r.body}</p>}
                   <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-text-muted">

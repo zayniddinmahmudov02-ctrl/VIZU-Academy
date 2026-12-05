@@ -6,6 +6,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { ArrowLeft, LogOut } from "lucide-react";
 
+import GroupTeacherRating from "@/features/teacher-market/components/group-teacher-rating";
 import { useTranslation } from "@/lib/i18n/use-translation";
 import { cn } from "@/lib/utils";
 import { getGroup, getMembers, getMyProgress, leaveGroup } from "../groups-service";
@@ -55,6 +56,7 @@ export default function StudentGroupView({ groupId }: { groupId: string }) {
         <div className="min-w-0">
           <h1 className="text-xl font-bold text-text-primary">{g.name}</h1>
           <p className="text-sm text-text-secondary">{t("groups.teacher")}: {g.teacher.name} · {g.student_count} {t("groups.members")}</p>
+          <GroupTeacherRating teacherId={g.teacher.id} />
           {g.description && <p className="mt-1 whitespace-pre-wrap text-sm text-text-muted">{g.description}</p>}
         </div>
         <LevelPill level={g.level} />

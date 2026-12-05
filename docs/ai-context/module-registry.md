@@ -586,6 +586,26 @@ notifications, support, advertisements ("Werbung-Banner"), achievements.
   `/admin/mock-exams/goethe-a1` (publish, answer keys, audio `?exam=goethe-a1`, attempts + override 0–12).
 - **Tests:** `tests/test_goethe_a1.py`; E2E `goethe-a1.spec.ts` (local seed `D:\vz_tmp\work\ga_e2e_seed.py`).
 
+## 24. Teacher exams, Sprechen Teil scoring, teacher review sources, site statistics (2026-12-05)
+
+- **Teacher panel → Prüfungen** (`/teacher/pruefungen`, `/teacher/pruefungen/[attemptId]`; `api/teacher/exams_router.py`, `services/teacher/exams.py`, `fe/features/teacher/exams/`):
+  every exam type that exists (Multilevel, Goethe A1, the VIZU level check) with students / attempts / awaiting / evaluated / average, filtered + paginated attempt
+  lists, one profile per attempt with the four sections, answers, points, status (not started / in progress / submitted / awaiting evaluation / evaluated) and evaluator.
+  A teacher sees only their students (outside the scope = 404), the Super Admin everything; recordings through an access-checked stream.
+- **Sprechen Teil scheme** (`multilevel_scoring.SPRECHEN_TEILE`): Teil 1.1 / 1.2 / 2 / 3 = 5 / 5 / 5 / 6 = raw 21; a teacher / Super Admin scores each Teil
+  (`multilevel_speaking_eval.evaluate`, table `mock_speaking_teil_scores`), the server validates and sums; 0–75 = the ONE official Speaking table
+  (`convert_raw`, no proportional formula). Historical results: `scripts/multilevel_speaking_teile plan | apply` (read-only classification: 22 nothing recorded,
+  23 already on the 21 scale, 8 old six-criteria results + 1 waiting → manual review, 0 recalculated; nothing was invented or changed).
+- **Teacher reviews** (`teacher_market/reviews.py`, one table + API): sources COURSE (enrolled student, per course), GROUP (student in an active group of the
+  teacher), PEER (colleague teacher); one GROUP / PEER review per reviewer and teacher, edit own, no self-rating (403 + CHECK), administrators moderate
+  but do not rate, 8 writes per hour (429). Profile shows average, 5…1 distribution, list; the group page shows the teacher's rating with a link to the form
+  (`fe/features/teacher-market/components/group-teacher-rating.tsx`).
+- **Site statistics** (`services/site_stats.py`, `GET /site-stats`, `fe/features/site-stats/`): "Abonnenten" = registered learner accounts in good standing
+  (role STUDENT, active, not banned / suspended); "online" = distinct students with a heartbeat in the last 2 minutes (reads `student_sessions`, no new write);
+  10 s process cache, refetch every 30 s; panel in the student header (desktop) / slim line (phones).
+- **Tests:** `test_teacher_exams`, `test_multilevel_speaking_eval`, `test_multilevel_speaking_teile_script`, `test_speaking_teil_scores_migration`,
+  `test_teacher_market` (sources), `test_teacher_review_sources_migration`, `test_site_stats`, unit `teacher-exams.test.mjs`, E2E `site-stats.spec.ts`.
+
 ## 22. VIZU Medienwelt (Bibliothek · Musik · Filme)
 
 - **Purpose:** student media centre (`/medien`) + admin management (`/admin/medien`). Content: books (PDF), songs, films

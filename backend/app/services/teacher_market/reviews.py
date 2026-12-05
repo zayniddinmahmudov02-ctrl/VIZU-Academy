@@ -1,15 +1,22 @@
-"""Teacher reviews ("Bewertungen und Erfahrungen") and the 5-star rating.
+"""Teacher reviews ("Bewertungen und Erfahrungen") and the 5-star rating — ONE table (teacher_reviews) and ONE API for My Teacher, the
+teacher's profile, the groups and the teacher panel. Three sources (owner 2026-12-05):
 
-* Only a STUDENT with an ACTIVE / COMPLETED enrollment in one of the teacher's courses writes a review, and only once the course
-  has started (start date reached, or LAUFEND / ABGESCHLOSSEN) — a real lesson, not a sign-up. One review per student and course
-  (unique); the student may change own rating / text later (edited_at). 1–5 stars, text ≤ 2000 characters.
+* COURSE — a STUDENT with an ACTIVE / COMPLETED enrollment in one of the teacher's courses, once the course has started (start date reached,
+  or LAUFEND / ABGESCHLOSSEN) — a real lesson, not a sign-up. One review per student and course (unique).
+* GROUP — a STUDENT who is an active member of an active study group of the teacher. One per student and teacher (partial unique index).
+* PEER — another TEACHER account (a colleague). One per colleague and teacher.
+  Administrators do not rate: they moderate. Nobody rates themselves (403 SELF_REVIEW, also a CHECK in the database). The reviewer may change
+  own rating / text later (edited_at); 1–5 stars, text ≤ 2000 characters; at most WRITE_LIMIT writes per hour and reviewer (429).
 * Nobody else writes, changes or deletes a review: the teacher can only read and report one; a SUPER_ADMIN moderates (hide /
   show again / close reports) — the row and its text always stay, every step is in audit_logs.
 * The rating is computed by the server from VISIBLE reviews after every change and stored on teacher_profiles
   (rating_avg, rating_count); no request can set it.
-* Under a review only the student's first name + initial of the last name and "Verified Enrollment" are shown."""
+* Under a review only the reviewer's first name + initial of the last name and the kind ("Verified Enrollment" / group student / colleague)
+  are shown."""
 
-from sqlalchemy import func, select
+from datetime import timedelta
+
+from sqlalchemy import func, or_, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
@@ -20,7 +27,10 @@ from app.models.teacher_market import (
     EN_COMPLETED,
     REPORT_OPEN,
     REPORT_RESOLVED,
+    REVIEW_COURSE,
+    REVIEW_GROUP,
     REVIEW_HIDDEN,
+    REVIEW_PEER,
     REVIEW_VISIBLE,
     ST_ABGESCHLOSSEN,
     ST_LAUFEND,
@@ -29,11 +39,14 @@ from app.models.teacher_market import (
     TeacherReview,
     TeacherReviewReport,
 )
+from app.models.study_group import GROUP_ACTIVE, MEMBER_ACTIVE, MEMBER_STUDENT, StudyGroup, StudyGroupMember
 from app.models.teacher_profile import TeacherProfile
 from app.models.user import User
 from app.services.teacher_market import common as c
 
 MAX_BODY = 2000
+WRITE_LIMIT, WRITE_WINDOW = 8, timedelta(hours=1)  # new reviews + edits per reviewer: spam / flooding protection
+REVIEWER_TYPE = {REVIEW_COURSE: "STUDENT", REVIEW_GROUP: "STUDENT", REVIEW_PEER: "TEACHER"}
 
 
 def recompute(db: Session, teacher_id) -> None:
@@ -63,21 +76,49 @@ def _eligible_courses(db: Session, student: User, teacher_id) -> list[TeacherCou
     return [r for r in rows if _started(r)]  # a fixed order: the review form preselects the first one
 
 
+def direct_source(db: Session, viewer: User, teacher_id) -> str | None:
+    """The course-free kind of review the viewer may write for this teacher: GROUP (a student in an active group of the teacher), PEER (a colleague
+    teacher), else None — never for oneself, never for administrators."""
+    if viewer.id == teacher_id:
+        return None
+    if viewer.role == UserRole.TEACHER:
+        return REVIEW_PEER
+    if viewer.role == UserRole.STUDENT and db.scalar(select(StudyGroupMember.id).join(StudyGroup, StudyGroup.id == StudyGroupMember.group_id).where(
+            StudyGroup.teacher_id == teacher_id, StudyGroup.status == GROUP_ACTIVE, StudyGroupMember.user_id == viewer.id,
+            StudyGroupMember.role == MEMBER_STUDENT, StudyGroupMember.status == MEMBER_ACTIVE).limit(1)):
+        return REVIEW_GROUP
+    return None
+
+
+def _throttle(db: Session, user: User) -> None:
+    since = c.now() - WRITE_WINDOW
+    n = db.scalar(select(func.count()).select_from(TeacherReview).where(TeacherReview.student_id == user.id, or_(TeacherReview.created_at >= since,
+                                                                                                               TeacherReview.edited_at >= since)))
+    if int(n or 0) >= WRITE_LIMIT:
+        raise c.err(429, "REVIEW_RATE_LIMITED")
+
+
 def _out(r: TeacherReview, course_title: str | None = None, mine: bool = False) -> dict:
     item = {"id": r.id, "rating": r.rating, "body": r.body, "created_at": r.created_at, "edited_at": r.edited_at, "author": c.short_name(r.student),
-            "verified_enrollment": True, "course": {"id": r.course_id, "title": course_title}}
+            "verified_enrollment": r.source == REVIEW_COURSE, "source": r.source, "reviewer_type": REVIEWER_TYPE.get(r.source, "STUDENT"),
+            "course": {"id": r.course_id, "title": course_title} if r.course_id else None}
     if mine:
         item["status"] = r.status
     return item
 
 
 def viewer_options(db: Session, viewer: User, teacher_id) -> dict | None:
-    if viewer.role != UserRole.STUDENT:
+    """What the viewer may do on a teacher's profile: the courses they may still review, the course-free kind (GROUP / PEER) if open to them, and their
+    own reviews. None for the teacher's own profile and for accounts that can never rate (administrators)."""
+    if viewer.id == teacher_id or viewer.role not in (UserRole.STUDENT, UserRole.TEACHER):
         return None
     mine = list(db.scalars(select(TeacherReview).where(TeacherReview.teacher_id == teacher_id, TeacherReview.student_id == viewer.id)))
     done = {r.course_id for r in mine}
     titles = dict(db.execute(select(TeacherCourse.id, TeacherCourse.title).where(TeacherCourse.teacher_id == teacher_id)).all())
-    return {"can_review": [{"course_id": x.id, "title": x.title} for x in _eligible_courses(db, viewer, teacher_id) if x.id not in done],
+    courses = _eligible_courses(db, viewer, teacher_id) if viewer.role == UserRole.STUDENT else []
+    direct = direct_source(db, viewer, teacher_id)
+    return {"can_review": [{"course_id": x.id, "title": x.title} for x in courses if x.id not in done],
+            "can_review_direct": direct if direct and not any(r.course_id is None for r in mine) else None,
             "my_reviews": [_out(r, titles.get(r.course_id), mine=True) for r in mine]}
 
 
@@ -107,11 +148,41 @@ def _rating(value) -> int:
     return value
 
 
+def create_direct(db: Session, reviewer: User, data: dict) -> dict:
+    """A GROUP / PEER review (no course): `teacher_id`, `rating`, optional `body`; the kind follows from who the reviewer is."""
+    teacher_id = c.parse_uuid(data.get("teacher_id"))
+    if reviewer.id == teacher_id:
+        raise c.err(403, "SELF_REVIEW")
+    source = direct_source(db, reviewer, teacher_id)
+    if source is None or data.get("source") not in (None, source):
+        raise c.err(403, "REVIEW_NOT_ALLOWED")
+    from app.services.teacher_market import profiles
+
+    profiles.public_profile(db, reviewer, teacher_id)  # a hidden / unknown teacher is a 404
+    _throttle(db, reviewer)
+    review = TeacherReview(teacher_id=teacher_id, student_id=reviewer.id, course_id=None, source=source, rating=_rating(data.get("rating")),
+                           body=_body(data.get("body")), status=REVIEW_VISIBLE)
+    review.student = reviewer
+    db.add(review)
+    try:
+        db.flush()
+    except IntegrityError:
+        db.rollback()
+        raise c.err(409, "ALREADY_REVIEWED") from None
+    recompute(db, teacher_id)
+    c.notify(db, teacher_id, "Yangi baho / Neue Bewertung", f"{review.rating}★", "/teacher/bewertungen")
+    db.commit()
+    return _out(review, None, mine=True)
+
+
 def create(db: Session, student: User, data: dict) -> dict:
+    if data.get("course_id") is None and data.get("teacher_id") is not None:
+        return create_direct(db, student, data)
     c.require_student(student)
     course = db.get(TeacherCourse, c.parse_uuid(data.get("course_id")))
     if course is None or course.id not in {x.id for x in _eligible_courses(db, student, course.teacher_id)}:
         raise c.err(403, "REVIEW_NOT_ALLOWED")
+    _throttle(db, student)
     review = TeacherReview(teacher_id=course.teacher_id, student_id=student.id, course_id=course.id, rating=_rating(data.get("rating")),
                            body=_body(data.get("body")), status=REVIEW_VISIBLE)
     review.student = student
@@ -128,12 +199,12 @@ def create(db: Session, student: User, data: dict) -> dict:
 
 
 def update_own(db: Session, student: User, review_id, data: dict) -> dict:
-    c.require_student(student)
     review = db.scalar(select(TeacherReview).where(TeacherReview.id == c.parse_uuid(review_id)).with_for_update(of=TeacherReview))
     if review is None or review.student_id != student.id:
-        raise c.err(404, "REVIEW_NOT_FOUND")
+        raise c.err(404, "REVIEW_NOT_FOUND")  # only the author edits; nobody else (the teacher included) can touch a rating
     if review.status == REVIEW_HIDDEN:
         raise c.err(409, "REVIEW_HIDDEN")
+    _throttle(db, student)
     if "rating" in data:
         review.rating = _rating(data["rating"])
     if "body" in data:
@@ -141,7 +212,7 @@ def update_own(db: Session, student: User, review_id, data: dict) -> dict:
     review.edited_at = c.now()
     recompute(db, review.teacher_id)
     db.commit()
-    course = db.get(TeacherCourse, review.course_id)
+    course = db.get(TeacherCourse, review.course_id) if review.course_id else None
     return _out(review, course.title if course else None, mine=True)
 
 

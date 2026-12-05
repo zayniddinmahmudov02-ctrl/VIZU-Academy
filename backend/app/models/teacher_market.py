@@ -63,6 +63,10 @@ MATERIAL_FILE, MATERIAL_LINK, MATERIAL_TEXT = "file", "link", "text"
 MATERIAL_KINDS = (MATERIAL_FILE, MATERIAL_LINK, MATERIAL_TEXT)
 
 REVIEW_VISIBLE, REVIEW_HIDDEN = "visible", "hidden"
+# where a review comes from: a course the student is enrolled in (one per course), a group of the teacher the student is in, or a colleague teacher
+# (GROUP / PEER: one per reviewer and teacher — partial unique index)
+REVIEW_COURSE, REVIEW_GROUP, REVIEW_PEER = "COURSE", "GROUP", "PEER"
+REVIEW_SOURCES = (REVIEW_COURSE, REVIEW_GROUP, REVIEW_PEER)
 REPORT_OPEN, REPORT_RESOLVED = "open", "resolved"
 
 SL_PENDING, SL_APPROVED, SL_REJECTED, SL_CANCELLED, SL_ENDED = "PENDING", "APPROVED", "REJECTED", "CANCELLED", "ENDED"
@@ -198,12 +202,19 @@ class TeacherReview(BaseModel):
         UniqueConstraint("student_id", "course_id", name="uq_teacher_reviews_student_course"),
         CheckConstraint("rating BETWEEN 1 AND 5", name="ck_teacher_reviews_rating"),
         CheckConstraint(f"status IN ({_ids(REVIEW_VISIBLE, REVIEW_HIDDEN)})", name="ck_teacher_reviews_status"),
+        CheckConstraint(f"source IN ({_ids(*REVIEW_SOURCES)})", name="ck_teacher_reviews_source"),
+        CheckConstraint("(source = 'COURSE') = (course_id IS NOT NULL)", name="ck_teacher_reviews_source_course"),
+        CheckConstraint("student_id <> teacher_id", name="ck_teacher_reviews_not_self"),
         Index("ix_teacher_reviews_teacher_status", "teacher_id", "status", "created_at"),
+        Index("ix_teacher_reviews_reviewer", "student_id", "created_at"),
+        Index("uq_teacher_reviews_reviewer_teacher_direct", "student_id", "teacher_id", unique=True, postgresql_where=text("course_id IS NULL")),
     )
 
     teacher_id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
+    # the reviewer (a student, or a colleague teacher for source PEER) — the column keeps its original name
     student_id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
-    course_id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), ForeignKey("teacher_courses.id", ondelete="CASCADE"), nullable=False)
+    course_id: Mapped[UUID | None] = mapped_column(PGUUID(as_uuid=True), ForeignKey("teacher_courses.id", ondelete="CASCADE"), nullable=True)
+    source: Mapped[str] = mapped_column(String(8), nullable=False, default=REVIEW_COURSE, server_default=REVIEW_COURSE)
     rating: Mapped[int] = mapped_column(SmallInteger, nullable=False)
     body: Mapped[str | None] = mapped_column(Text, nullable=True)
     status: Mapped[str] = mapped_column(String(10), nullable=False, default=REVIEW_VISIBLE, server_default=REVIEW_VISIBLE)
