@@ -23,7 +23,8 @@ export default function OnlineCoursesList() {
 
   if (q.isLoading) return <ListSkeleton />;
   if (q.isError) return <ErrorBox onRetry={() => void q.refetch()} />;
-  const courses: OnlineCard[] = q.data ?? [];
+  // finished / cancelled courses are not part of the sales section (they stay reachable from the student's own courses)
+  const courses: OnlineCard[] = (q.data ?? []).filter((c) => c.status !== "ABGESCHLOSSEN" && c.status !== "ABGESAGT");
 
   return (
     <div className="mx-auto w-full max-w-5xl space-y-3" data-testid="purchase-online-list">

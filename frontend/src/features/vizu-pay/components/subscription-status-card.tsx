@@ -91,6 +91,10 @@ export default function SubscriptionStatusCard({ status, onRedeemPromo }: Props)
     return () => window.clearInterval(timer);
   }, []);
 
+  const activeAccesses = status.courseAccesses.filter(
+    (access) => access.status === "ACTIVE" && access.accessEndDate !== null && new Date(access.accessEndDate).getTime() > now,
+  );
+
   return (
     <div className="space-y-4">
       {status.isPremium && (
@@ -134,11 +138,12 @@ export default function SubscriptionStatusCard({ status, onRedeemPromo }: Props)
           )
         )}
 
-        {status.courseAccesses.length > 0 && (
+        {/* an access whose period is over is no longer listed (owner 2026-12-06); it can be bought again below */}
+        {activeAccesses.length > 0 && (
           <section className="mt-4 border-t border-surface-border pt-4">
             <h3 className="mb-3 text-sm font-bold text-text-primary">{t("angebote.accessTitle")}</h3>
             <ul className="space-y-3">
-              {status.courseAccesses.map((access) => {
+              {activeAccesses.map((access) => {
                 const end = access.accessEndDate ? new Date(access.accessEndDate).getTime() : 0;
                 const seconds = access.status === "ACTIVE"
                   ? Math.max(0, Math.floor((end - now) / 1000))
