@@ -20,6 +20,7 @@ from app.models.achievement import Achievement, AchievementCategory, UserAchieve
 from app.models.subscription_order import SubscriptionOrder
 from app.models.user import User
 from app.services import achievements as service
+from app.services import mock_rewards
 
 router = APIRouter(prefix="/achievements", tags=["Achievements"])
 
@@ -29,6 +30,12 @@ def my_achievements(db: Session = Depends(get_db), current_user: User = Depends(
     """The caller's medals (earned + still open, with conditions and rewards).
     Newly met conditions are awarded here too (idempotent)."""
     return service.student_view(db, current_user.id)
+
+
+@router.get("/mock-rewards")
+def my_mock_rewards(db: Session = Depends(get_db), current_user: User = Depends(get_current_user)):
+    """The caller's free Mock Modelltest rewards for completed course levels (own rows only; a missed grant is caught up here, idempotent)."""
+    return mock_rewards.my_rewards(db, current_user)
 
 
 admin_router = APIRouter(prefix="/admin/achievements", tags=["Admin - Achievements"])
@@ -162,6 +169,85 @@ def update_achievement(achievement_id: UUID, payload: dict, request: Request, db
     write_audit(db, str(user.id), "achievement_updated", ip_address=_ip(request),
                 details=json.dumps({"before": before, "after": after, "unused_rewards_updated": synced}, default=str)[:4000])
     return after
+
+
+# ---- free Mock Modelltest rewards (Super Admin only; manual operations need a reason and are audited) ----
+
+class RuleIn(BaseModel):
+    model_config = {"extra": "forbid"}
+    is_enabled: bool | None = None
+    achievement_id: str | None = None
+    product: str | None = None
+    grant_existing: bool | None = None
+    valid_days: int | None = Field(default=None, ge=1, le=3650)
+
+
+class GrantIn(BaseModel):
+    model_config = {"extra": "forbid"}
+    user_id: UUID
+    course_level: str = Field(max_length=2)
+    reason: str = Field(max_length=500)
+    expires_in_days: int | None = Field(default=None, ge=1, le=3650)
+
+
+class ReasonIn(BaseModel):
+    model_config = {"extra": "forbid"}
+    reason: str = Field(max_length=500)
+
+
+class BackfillIn(BaseModel):
+    model_config = {"extra": "forbid"}
+    plan_id: str = Field(max_length=40)
+    reason: str = Field(max_length=500)
+
+
+@admin_router.get("/mock-rewards/rules")
+def mock_reward_rules(db: Session = Depends(get_db), _: User = Depends(require_super_admin)):
+    return mock_rewards.admin_rules(db)
+
+
+@admin_router.put("/mock-rewards/rules/{level}")
+def update_mock_reward_rule(level: str, data: RuleIn, request: Request, db: Session = Depends(get_db), user: User = Depends(require_super_admin)):
+    # the payload keeps only the fields that were sent: `valid_days: null` (permanent) and an omitted field differ
+    return mock_rewards.update_rule(db, level, data.model_dump(exclude_unset=True), user, _ip(request))
+
+
+@admin_router.get("/mock-rewards/entitlements")
+def mock_reward_entitlements(q: str | None = None, level: str | None = None, status: str | None = None, page: int = 1, size: int = 25,
+                             db: Session = Depends(get_db), _: User = Depends(require_super_admin)):
+    return mock_rewards.admin_list(db, q, level, status, page, size)
+
+
+@admin_router.get("/mock-rewards/users/{user_id}")
+def mock_reward_user(user_id: UUID, db: Session = Depends(get_db), _: User = Depends(require_super_admin)):
+    return mock_rewards.admin_user(db, user_id)
+
+
+@admin_router.post("/mock-rewards/grant", status_code=201)
+def mock_reward_grant(data: GrantIn, request: Request, db: Session = Depends(get_db), user: User = Depends(require_super_admin)):
+    return mock_rewards.manual_grant(db, user, data.user_id, data.course_level, data.reason, data.expires_in_days, _ip(request))
+
+
+@admin_router.post("/mock-rewards/entitlements/{entitlement_id}/revoke")
+def mock_reward_revoke(entitlement_id: UUID, data: ReasonIn, request: Request, db: Session = Depends(get_db), user: User = Depends(require_super_admin)):
+    return mock_rewards.revoke(db, user, entitlement_id, data.reason, _ip(request))
+
+
+@admin_router.get("/mock-rewards/entitlements/{entitlement_id}/history")
+def mock_reward_history(entitlement_id: UUID, db: Session = Depends(get_db), _: User = Depends(require_super_admin)):
+    return mock_rewards.history(db, entitlement_id)
+
+
+@admin_router.get("/mock-rewards/backfill/plan")
+def mock_reward_backfill_plan(db: Session = Depends(get_db), _: User = Depends(require_super_admin)):
+    """Dry run: counts per level and the plan id; nothing is written."""
+    plan = mock_rewards.backfill_plan(db)
+    return {k: v for k, v in plan.items() if k != "pairs"}
+
+
+@admin_router.post("/mock-rewards/backfill/apply")
+def mock_reward_backfill_apply(data: BackfillIn, request: Request, db: Session = Depends(get_db), user: User = Depends(require_super_admin)):
+    return mock_rewards.backfill_apply(db, data.plan_id, user, data.reason, _ip(request))
 
 
 @admin_router.get("/{achievement_id}/awards")

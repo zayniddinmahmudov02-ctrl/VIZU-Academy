@@ -7,6 +7,7 @@ import { Eye, EyeOff, Loader2, Pencil, Plus, Users, X } from "lucide-react";
 import { AdminButton, AdminCard, AdminCheckbox, AdminInput, AdminLabel, AdminPageHeader, AdminSelect, AdminTextarea } from "@/components/admin/admin-ui";
 import FileUploadField from "@/components/admin/file-upload-field";
 import MedalIcon from "@/components/achievements/medal-icon";
+import MockRewardsPanel from "@/components/admin/mock-rewards-panel";
 import { apiErrorMessage } from "@/features/admin/services/lesson-skills-admin-service";
 import {
   createAchievement,
@@ -48,7 +49,7 @@ function toForm(a: AdminAchievement): Form {
 function toPayload(f: Form, creating: boolean): AchievementPayload {
   const params: Record<string, string | number> = { level: f.level };
   if (f.condition_type === "LESSON_COMPLETED") params.lesson_number = Number(f.lesson_number);
-  else params.count = Number(f.count);
+  else if (f.condition_type !== "LEVEL_COURSE_COMPLETED") params.count = Number(f.count);
   const payload: AchievementPayload = {
     category_id: f.category_id, name_de: f.name_de, name_uz: f.name_uz, description_de: f.description_de || null, description_uz: f.description_uz || null,
     icon_preset: f.icon_preset, icon_color: f.icon_color, image_url: f.image_url, condition_type: f.condition_type, condition_params: params,
@@ -199,6 +200,8 @@ export default function AchievementsAdminPage() {
                 </div>
                 {form.condition_type === "LESSON_COMPLETED" ? (
                   <div><AdminLabel>Lektion Nr.</AdminLabel><AdminInput type="number" min={1} max={100} value={form.lesson_number} onChange={(e) => set({ lesson_number: e.target.value })} /></div>
+                ) : form.condition_type === "LEVEL_COURSE_COMPLETED" ? (
+                  <p className="self-end text-xs text-[var(--admin-text-secondary)]">Alle veröffentlichten Lektionen des Niveaus abgeschlossen.</p>
                 ) : (
                   <div><AdminLabel>Anzahl Lektionen</AdminLabel><AdminInput type="number" min={1} max={100} value={form.count} onChange={(e) => set({ count: e.target.value })} /></div>
                 )}
@@ -311,6 +314,8 @@ export default function AchievementsAdminPage() {
           )}
         </AdminCard>
       )}
+
+      <MockRewardsPanel />
     </div>
   );
 }

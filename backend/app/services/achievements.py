@@ -77,6 +77,17 @@ def _cond_level_lessons_completed(db: Session, user_id, params: dict) -> bool:
     return len(_completed_ids(db, user_id, ids)) >= params["count"]
 
 
+def level_course_completed(db: Session, user_id, level: str) -> bool:
+    """The whole course of a level is finished: it has published lessons and every one of them is completed by the LMS rule (never "opened" or
+    "reached the last lesson"). Used by the medal condition and re-checked by the Mock Modelltest reward (services/mock_rewards.py)."""
+    ids = [x.id for x in _level_lessons(db, level)]
+    return bool(ids) and len(_completed_ids(db, user_id, ids)) == len(ids)
+
+
+def _cond_level_course_completed(db: Session, user_id, params: dict) -> bool:
+    return level_course_completed(db, user_id, params["level"])
+
+
 def _int_param(name: str, low: int, high: int):
     def check(value):
         if not isinstance(value, int) or isinstance(value, bool) or not low <= value <= high:
@@ -106,6 +117,13 @@ CONDITION_TYPES: dict[str, dict] = {
         "label_de": "Lektionen eines Niveaus abgeschlossen", "label_uz": "Daraja darslari yakunlandi",
         "text_de": "Schließe {count} Lektionen im Kurs {level} erfolgreich ab.",
         "text_uz": "{level} kursida {count} ta darsni muvaffaqiyatli yakunla.",
+    },
+    "LEVEL_COURSE_COMPLETED": {
+        "params": {"level": _level_param},
+        "check": _cond_level_course_completed,
+        "label_de": "Kurs vollständig abgeschlossen", "label_uz": "Kurs to‘liq yakunlandi",
+        "text_de": "Schließe alle Lektionen des Kurses {level} erfolgreich ab.",
+        "text_uz": "{level} kursining barcha darslarini muvaffaqiyatli yakunla.",
     },
 }
 
@@ -167,7 +185,20 @@ def award(db: Session, user_id, a: Achievement) -> bool:
         db.commit()
         write_audit(db, None, "achievement_awarded", target_user_id=user_id,
                     details=f"{a.key} reward={a.reward_type}:{a.reward_value} {','.join(a.reward_offers or [])}")
+        _mock_reward_after_award(db, user_id, a)
     return inserted
+
+
+def _mock_reward_after_award(db: Session, user_id, a: Achievement) -> None:
+    """A medal linked to a Mock Modelltest reward rule: the server re-verifies medal + course and grants once (services/mock_rewards.py). A problem
+    here never takes the medal back or breaks the lesson flow — the next evaluation / dashboard visit reconciles it."""
+    try:
+        from app.services import mock_rewards
+
+        mock_rewards.grant_for_medal(db, user_id, a)
+    except Exception:  # noqa: BLE001
+        db.rollback()
+        logger.exception("mock reward after medal %s failed for user %s", a.key, user_id)
 
 
 def evaluate_user(db: Session, user_id) -> list[str]:
@@ -179,6 +210,13 @@ def evaluate_user(db: Session, user_id) -> list[str]:
         if a.id not in owned and condition_met(db, user_id, a) and award(db, user_id, a):
             new.append(a.key)
     db.commit()
+    try:
+        from app.services import mock_rewards
+
+        mock_rewards.reconcile_user(db, user_id)  # a rule enabled later / an earlier failure: idempotent
+    except Exception:  # noqa: BLE001
+        db.rollback()
+        logger.exception("mock reward reconcile failed for user %s", user_id)
     return new
 
 

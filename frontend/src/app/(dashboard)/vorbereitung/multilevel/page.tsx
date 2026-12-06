@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { ArrowLeft, Clock3, Crown, History, Lock, LockOpen, PlayCircle, Ticket } from "lucide-react";
+import { ArrowLeft, Clock3, Crown, Gift, History, Lock, LockOpen, PlayCircle, Ticket } from "lucide-react";
 
 import Button from "@/components/ui/button";
 import MultilevelPremiumModal, { som, StatusNotice } from "@/features/vizu-pay/components/multilevel-premium-modal";
@@ -119,6 +119,11 @@ export default function MultilevelPage() {
                   {t(access === "LOCKED" ? "mlPremium.cardLocked" : access === "OPEN" ? "mlPremium.cardOpen" : "mlPremium.cardPreparing")}
                 </span>
               </div>
+              {exam.reward_unlocked && !exam.is_locked && (
+                <p className="inline-flex w-fit items-center gap-1 rounded-full bg-success/10 px-2.5 py-0.5 text-xs font-bold text-success" title={t("mockRewards.badgeTitle")} data-testid="exam-reward-badge">
+                  <Gift size={12} aria-hidden="true" /> {t("mockRewards.badge")}
+                </p>
+              )}
               {/* ModelTest.description is the import's source note (PDF name) for the admin, not student text */}
               <p className="text-sm text-text-secondary" data-testid="exam-description">{t("mlPremium.cardDesc")}</p>
               <ul className="space-y-1.5 text-sm" data-testid="exam-sections">

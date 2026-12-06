@@ -648,6 +648,18 @@ notifications, support, advertisements ("Werbung-Banner"), achievements.
 - **Tests:** `test_checkers_rules`, `test_checkers`, `test_checkers_migration`; unit `checkers-board.test.mjs`; E2E `checkers.spec.ts` (two contexts, desktop + Pixel 7).
 - **Details / decisions / limitations:** `docs/GAMES_CHECKERS.md`.
 
+## 27. Medal -> free Mock Modelltest rewards (2026-12-06, migration `e1f6b3a9c8d4`) — LOCAL ONLY, not pushed / deployed
+
+- **Backend:** models `be/models/mock_reward.py` (`mock_reward_rules` / `_entitlements` / `_events`), service `be/services/mock_rewards.py` (grant / reconcile / revoke / backfill / admin),
+  new medal condition `LEVEL_COURSE_COMPLETED` in `be/services/achievements.py` (`level_course_completed`; `evaluate_user` ends with `reconcile_user`), access in
+  `vizu_pay/access.py` (`has_mock_reward_access` = one extra `or` in the Goethe A1 and Multilevel branch of `can_access_model_test`), `reward_unlocked` on both exam lists,
+  endpoints in `be/api/achievements/router.py` (student `GET /achievements/mock-rewards`; admin `/admin/achievements/mock-rewards/*`, Super Admin), CLI `be/scripts/mock_rewards_backfill.py` (`plan` / `apply --confirm`).
+- **Mapping (owner decision):** A1 -> Goethe A1 tests, B1 / B2 / C1 -> the Multilevel B1-C1 tests, A2 stored but opens nothing until a product is mapped. Rules seeded **disabled**, medals seeded **inactive**.
+- **Frontend:** `fe/components/dashboard/home/mock-rewards-card.tsx` on `/achievements`, badge `exam-reward-badge` on the Multilevel / Goethe A1 cards, admin panel `fe/components/admin/mock-rewards-panel.tsx` on
+  `/admin/achievements`, i18n `lib/i18n/mock-rewards-translations.ts` (`mockRewards`), medal form supports the new condition.
+- **Tests:** `test_mock_rewards` (23), `test_mock_rewards_migration`; E2E `mock-rewards.spec.ts` (desktop + Pixel 7).
+- **Details / rules / backfill / limits:** `docs/MEDAL_MOCK_REWARDS.md`.
+
 ## 22. VIZU Medienwelt (Bibliothek · Musik · Filme)
 
 - **Purpose:** student media centre (`/medien`) + admin management (`/admin/medien`). Content: books (PDF), songs, films

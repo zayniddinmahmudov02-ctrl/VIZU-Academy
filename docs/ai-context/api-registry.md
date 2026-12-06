@@ -68,5 +68,6 @@ Endpoint details: open the router file. Auth deps: `backend/app/api/dependencies
 | `/admin/lesson-skills` | `lesson_skills/admin_router.py` (questions, Hören audio + tracks, results, overrides, words + CSV `GET /lessons/{id}/words.csv`, `POST /lessons/{id}/words/import`) | staff; words write + CSV import `require_content_editor` |
 | `/admin/lms` `/admin/content-import` | `lms/admin_router.py`, `content_import/router.py` | staff |
 | `/admin/global-chat` `/admin/advertisements` `/admin/achievements` | in their module router | moderators / staff |
+| `GET /achievements/mock-rewards` (own free Mock Modelltest rewards) · `/admin/achievements/mock-rewards/{rules, rules/{level} PUT, entitlements, entitlements/{id}/revoke, entitlements/{id}/history, users/{id}, grant, backfill/plan, backfill/apply}` | `achievements/router.py` | student: `get_current_user`; admin: `require_super_admin` (reasons mandatory, audited). `reward_unlocked` added to `GET /multilevel-exam/exams` + `/goethe-a1/exams` |
 
 Error shape: `{"message": <detail>}`; validation errors 422. Anonymous calls to protected routes → 401, wrong role → 403.

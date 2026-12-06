@@ -5,7 +5,7 @@ PostgreSQL; connection from settings `DATABASE_HOST/PORT/NAME/USER/PASSWORD` (na
 
 ## Migrations
 
-- Linear history, one head. **Head = `c4e8f1a6d2b9`** (local only, not deployed); production head = `b9d3e6a2f8c4` (since 2026-12-05, overlay 49)
+- Linear history, one head. **Head = `e1f6b3a9c8d4`** (local only, not deployed); production head = `d7a3c5e9b1f2` (since 2026-12-06, overlay 57)
 - `c4e8f1a6d2b9` (2026-12-05): AI Teacher + Ustozga Savol — 4 new tables, no existing table touched: `ai_teacher_usage` (user, Tashkent `day`, `used`; unique `uq_ai_teacher_usage_user_day`, CHECK used ≥ 0), `ai_teacher_messages` (user, role, content, level; index user + created_at), `teacher_questions` (student, assigned teacher, title, body, level, category, status, content_hash, attachment_*, first_answered_at, closed_at, reply_count; indexes on student/day, status, teacher) and `teacher_question_replies` (question CASCADE, author, author_role, body). Downgrade drops the four tables (`test_ai_teacher_questions_migration`: up / down / up). The Goethe A1 product needs no table (`user_entitlements` row, `app_settings` key).
 - `b9d3e6a2f8c4` (2026-12-05): teacher reviews from groups / colleagues — additive on `teacher_reviews`: `course_id` nullable, `source` (COURSE / GROUP / PEER, CHECKs: COURSE ⇔ a course, reviewer ≠ teacher), partial unique `uq_teacher_reviews_reviewer_teacher_direct` (reviewer, teacher) WHERE course_id IS NULL, index `ix_teacher_reviews_reviewer`. Downgrade refuses while course-free reviews exist (`test_teacher_review_sources_migration`).
 - `a8c2d5f1e7b3` (2026-12-05): table `mock_speaking_teil_scores` (section, Teil 1.1 / 1.2 / 2 / 3, points, max, feedback, evaluator, role; unique per section + Teil; CHECK 0 ≤ points ≤ max); historical sections get no rows (`scripts/multilevel_speaking_teile`).
@@ -77,6 +77,8 @@ PostgreSQL; connection from settings `DATABASE_HOST/PORT/NAME/USER/PASSWORD` (na
   unique room code), `checkers_moves` (unique `(match_id, ply)`, `word_id`), `checkers_rating_history` (unique `(user_id, match_id)`), `checkers_queue`,
   `checkers_reports`, `checkers_words` (60 seeded), `checkers_settings`; plus index `ix_battle_points_ledger_created_at`. Additive; downgrade drops exactly these
   (`test_checkers_migration`). Battle levels need no migration (mapping only).
+- **Local only (2026-12-06):** `e1f6b3a9c8d4` (head, revises `d7a3c5e9b1f2`) — medal rewards: `mock_reward_rules` (`course_level` unique, `achievement_id` SET NULL, `product`, `is_enabled`, `grant_existing`, `enabled_at`, `valid_days`),
+  `mock_reward_entitlements` (unique `uq_mock_reward_user_level`, status ACTIVE|REVOKED, source AUTO|BACKFILL|ADMIN, `expires_at`, `details` JSONB), `mock_reward_events` (append-only); seeds 5 inactive medals `level-a1..c1` + 5 disabled rules. Additive; downgrade drops the tables and the seeded medals nobody earned (`test_mock_rewards_migration`). See `docs/MEDAL_MOCK_REWARDS.md`.
 - Status strings without a migration (2026-11-30): `mock_test_attempts.status` also `CANCELLED` (replaced Modelltest, no result);
   replaced versions are `model_tests` rows with status ARCHIVED and title ending "(alte Version)" (`multilevel_new_version`).
 - Migration tests (upgrade → downgrade → upgrade): `test_global_chat_reply_migration`,

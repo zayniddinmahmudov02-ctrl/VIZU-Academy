@@ -74,7 +74,7 @@ from app.services.mock_exam import goethe_a1_certificate
 from app.services.mock_exam import multilevel_certificate
 from app.services.mock_exam import multilevel_scoring as scoring
 from app.services.mock_exam.multilevel_service import LEVEL_TITLE
-from app.services.vizu_pay.access import can_access_model_test
+from app.services.vizu_pay.access import can_access_model_test, has_mock_reward_access
 
 SECTIONS = ["LESEN", "HOEREN", "SCHREIBEN", "SPRECHEN"]
 AUTO_SECTIONS = {"LESEN", "HOEREN"}
@@ -283,7 +283,7 @@ def list_exams(db: Session, user: User, level_ids: list[UUID] | None = None) -> 
             komps = _kompetenzen(db, t.id)
             sections = [{"type": s, "title": komps[s].title, "duration_minutes": _duration(komps[s])} for s in SECTIONS if s in komps]
             out.append({"model_test_id": t.id, "title": t.title, "number": t.sort_order, "description": t.description,
-                        "is_locked": not can_access_model_test(t, user), "available": False, "attempts": 0, "open_attempt_id": None,
+                        "is_locked": not can_access_model_test(t, user), "reward_unlocked": has_mock_reward_access(t, user), "available": False, "attempts": 0, "open_attempt_id": None,
                         "sections": sections, "total_minutes": sum(s["duration_minutes"] for s in sections), "state": "PREPARING",
                         "last_result": None})
             continue
@@ -295,7 +295,7 @@ def list_exams(db: Session, user: User, level_ids: list[UUID] | None = None) -> 
         komps = _kompetenzen(db, t.id)
         sections = [{"type": s, "title": komps[s].title, "duration_minutes": _duration(komps[s])} for s in SECTIONS if s in komps]
         out.append({"model_test_id": t.id, "title": t.title, "number": t.sort_order, "description": t.description,
-                    "is_locked": not can_access_model_test(t, user), "available": True, "attempts": len(attempts),
+                    "is_locked": not can_access_model_test(t, user), "reward_unlocked": has_mock_reward_access(t, user), "available": True, "attempts": len(attempts),
                     "open_attempt_id": open_attempt.id if open_attempt else None,
                     "sections": sections, "total_minutes": sum(s["duration_minutes"] for s in sections),
                     "state": "IN_PROGRESS" if open_attempt else "DONE" if attempts else "NEW",

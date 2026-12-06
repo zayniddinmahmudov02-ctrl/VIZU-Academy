@@ -64,6 +64,8 @@ export interface ExamListItem {
   description: string | null;
   /** no Multilevel Premium (all 10 are locked until the purchase / promo is approved) */
   is_locked: boolean;
+  /** opened for free by the student's completed course + medal ("Free Course Completion Reward"); the server decides */
+  reward_unlocked?: boolean;
   /** PUBLISHED; false = "Tayyorlanmoqda" (shown, never startable) */
   available: boolean;
   attempts: number;

@@ -42,6 +42,33 @@ export async function getMyAchievements(): Promise<MyAchievements> {
   return { earned: data?.earned ?? 0, total: data?.total ?? 0, items: Array.isArray(data?.items) ? data.items : [] };
 }
 
+/** One "Free Course Completion Reward" card (GET /achievements/mock-rewards): the Mock Modelltests a finished course opens for free. */
+export interface MockReward {
+  course_level: string;
+  state: "ACTIVE" | "EXPIRED" | "REVOKED" | "LOCKED";
+  reward_type: string;
+  product: string | null;
+  product_label: string | null;
+  /** in-app page of the unlocked tests */
+  link: string | null;
+  unlocked_tests: number;
+  free: boolean;
+  granted_at: string | null;
+  expires_at: string | null;
+  medal: { key: string; name_de: string; name_uz: string; icon_preset: string; icon_color: string; image_url: string | null; earned: boolean; awarded_at: string | null } | null;
+}
+
+export interface MyMockRewards {
+  items: MockReward[];
+  active_count: number;
+  unlocked_tests: number;
+}
+
+export async function getMyMockRewards(): Promise<MyMockRewards> {
+  const data = (await api.get<MyMockRewards>("/api/v1/achievements/mock-rewards")).data;
+  return { items: Array.isArray(data?.items) ? data.items : [], active_count: data?.active_count ?? 0, unlocked_tests: data?.unlocked_tests ?? 0 };
+}
+
 /** Picks the text of the active UI language (de / uz). */
 export function localized<T extends object>(item: T, field: string, language: string): string {
   const record = item as Record<string, unknown>;

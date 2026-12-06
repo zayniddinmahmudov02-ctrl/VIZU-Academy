@@ -125,6 +125,42 @@ def has_goethe_a1_entitlement(user: User | None) -> bool:
     return cache[key]
 
 
+def mock_reward_products(user: User | None) -> set:
+    """Mock Modelltest products opened for free by the student's completed courses ("Free Course Completion Reward", services/mock_rewards.py):
+    an ACTIVE, unexpired reward row whose medal the student still owns (a manual Super-Admin grant has no medal). Never a payment. Cached per session."""
+    if user is None:
+        return set()
+    cache = _session_cache(user, "mock_reward")
+    key = str(user.id)
+    if key not in cache:
+        session = object_session(user)
+        if session is None:
+            return set()
+        from app.models.achievement import UserAchievement
+        from app.models.mock_reward import STATUS_ACTIVE, MockRewardEntitlement
+
+        now = datetime.now(timezone.utc)
+        owned = select(UserAchievement.id).where(UserAchievement.user_id == user.id, UserAchievement.achievement_id == MockRewardEntitlement.achievement_id).exists()
+        cache[key] = set(session.scalars(
+            select(MockRewardEntitlement.product).where(
+                MockRewardEntitlement.user_id == user.id, MockRewardEntitlement.status == STATUS_ACTIVE, MockRewardEntitlement.product.is_not(None),
+                (MockRewardEntitlement.expires_at.is_(None)) | (MockRewardEntitlement.expires_at > now),
+                (MockRewardEntitlement.achievement_id.is_(None)) | owned,
+            ).distinct()))
+    return set(cache[key])
+
+
+def has_mock_reward_access(model_test, user: User | None) -> bool:
+    """The test belongs to a product the student's completion rewards open (Goethe A1 or Multilevel); the level is matched by the product, so a reward
+    never opens another one."""
+    if user is None:
+        return False
+    from app.models.mock_reward import PRODUCT_GOETHE_A1, PRODUCT_MULTILEVEL
+
+    product = PRODUCT_GOETHE_A1 if is_goethe_a1_model_test(model_test) else PRODUCT_MULTILEVEL if is_multilevel_model_test(model_test) else None
+    return product is not None and product in mock_reward_products(user)
+
+
 def multilevel_group_levels(user: User | None) -> set:
     """Vorbereitung levels (mock_exam_levels.id) opened by the user's groups: an ACTIVE student membership in an ACTIVE group linked to the level
     (study_groups.mock_exam_level_id, set by a SUPER_ADMIN). Owner 2026-11-28: a Multilevel group opens all its Modelltests without the Premium;
@@ -154,6 +190,7 @@ def can_access_model_test(model_test, user: User | None) -> bool:
             has_free_goethe_or_multilevel_attempt(model_test, user)
             or owns_level(user, "A1")  # the A1 course includes the preparation for free
             or has_goethe_a1_entitlement(user)  # or the separate Goethe A1 Modelltest purchase (29 000 UZS)
+            or has_mock_reward_access(model_test, user)  # or the free A1 course-completion reward
         )
     if is_multilevel_model_test(model_test):
         # Modelltest 1: only the student's first attempt is free.
@@ -162,6 +199,7 @@ def can_access_model_test(model_test, user: User | None) -> bool:
             (model_test.sort_order == 1 and has_free_goethe_or_multilevel_attempt(model_test, user))
             or has_multilevel_premium(user)
             or model_test.level_id in multilevel_group_levels(user)
+            or has_mock_reward_access(model_test, user)  # or a free B1 / B2 / C1 course-completion reward
         )
     return is_free_model_test(model_test) or is_user_premium(user)
 
