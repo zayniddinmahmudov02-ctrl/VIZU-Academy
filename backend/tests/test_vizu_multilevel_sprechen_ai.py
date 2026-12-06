@@ -151,12 +151,13 @@ class TestSpeechToTextService(unittest.TestCase):
             stt.SpeechToTextService(provider="nope")
 
     def test_missing_keys_raise_clear_error(self):
-        with patch.object(stt.settings, "OPENAI_API_KEY", ""):
-            with self.assertRaises(stt.SpeechToTextError):
-                stt.SpeechToTextService(provider="openai")
-        with patch.object(stt.settings, "GEMINI_API_KEY", ""):
-            with self.assertRaises(stt.SpeechToTextError):
-                stt.SpeechToTextService(provider="gemini")
+        with patch.object(stt.settings, "GROQ_API_KEY", ""):  # a Groq key would take over as the fallback provider
+            with patch.object(stt.settings, "OPENAI_API_KEY", ""):
+                with self.assertRaises(stt.SpeechToTextError):
+                    stt.SpeechToTextService(provider="openai")
+            with patch.object(stt.settings, "GEMINI_API_KEY", ""):
+                with self.assertRaises(stt.SpeechToTextError):
+                    stt.SpeechToTextService(provider="gemini")
 
     def test_mime_and_confidence_helpers(self):
         from pathlib import Path

@@ -35,6 +35,7 @@ from app.core.config import settings
 from app.core.logging.logger import logger
 from app.models.ai_teacher import ROLE_ASSISTANT, ROLE_USER, AiTeacherMessage, AiTeacherUsage
 from app.models.user import User
+from app.services.ai_failover import FREE_PROVIDERS
 from app.services.mock_exam.ai_service import GEMINI_ENDPOINT, AIServiceError, _extract_json, _require_api_key
 
 DAILY_LIMIT = 50
@@ -162,15 +163,7 @@ def _gateway(system: str, turns: list[dict]) -> str:
     return _openai_compatible(settings.AI_TEACHER_BASE_URL, settings.AI_TEACHER_API_KEY, settings.AI_TEACHER_MODEL, system, turns)
 
 
-# free-tier OpenAI-compatible providers, tried in this order after Gemini: (label, base URL, key setting, model setting)
-FREE_PROVIDERS = (
-    ("groq", "https://api.groq.com/openai/v1", "GROQ_API_KEY", "GROQ_MODEL"),
-    ("cerebras", "https://api.cerebras.ai/v1", "CEREBRAS_API_KEY", "CEREBRAS_MODEL"),
-    ("openrouter", "https://openrouter.ai/api/v1", "OPENROUTER_API_KEY", "OPENROUTER_MODEL"),
-    ("mistral", "https://api.mistral.ai/v1", "MISTRAL_API_KEY", "MISTRAL_MODEL"),
-    ("github-models", "https://models.github.ai/inference", "GITHUB_MODELS_TOKEN", "GITHUB_MODELS_MODEL"),
-    ("nvidia", "https://integrate.api.nvidia.com/v1", "NVIDIA_API_KEY", "NVIDIA_MODEL"),
-)
+# free-tier OpenAI-compatible providers (tried in this order after Gemini) are shared by all site AI jobs: `FREE_PROVIDERS` in `services/ai_failover.py`
 
 
 def _providers() -> list[tuple[str, object]]:

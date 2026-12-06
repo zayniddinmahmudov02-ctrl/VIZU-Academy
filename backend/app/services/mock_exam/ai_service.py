@@ -40,6 +40,24 @@ def _require_api_key() -> str:
 
 
 def _call_gemini(parts: list[dict]) -> str:
+    """Gemini first; text-only prompts fall back to the configured free providers (services/ai_failover.py) when Gemini fails.
+    Prompts with audio / image parts have no free alternative and keep the Gemini error."""
+    try:
+        return _call_gemini_only(parts)
+    except AIServiceError as exc:
+        if not all(set(p) == {"text"} for p in parts):
+            raise
+        from app.services import ai_failover
+
+        if not ai_failover.configured():
+            raise
+        try:
+            return ai_failover.chat_text("\n\n".join(p["text"] for p in parts))[0]
+        except AIServiceError as fallback:
+            raise AIServiceError(f"{exc} | {fallback}") from None
+
+
+def _call_gemini_only(parts: list[dict]) -> str:
     """Synchronous — call from a thread (see `asyncio.to_thread` in the
     async wrappers below), never directly from an async endpoint."""
     api_key = _require_api_key()

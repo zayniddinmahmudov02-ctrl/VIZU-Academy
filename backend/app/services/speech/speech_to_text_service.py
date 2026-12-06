@@ -3,9 +3,10 @@
     SpeechToTextService().transcribe(audio_path, content_type, language="de")
     -> TranscriptionResult(text, language, duration_seconds, confidence, provider, observations)
 
-Provider = settings.SPEECH_TO_TEXT_PROVIDER ("gemini" | "openai"), model =
+Provider = settings.SPEECH_TO_TEXT_PROVIDER ("gemini" | "openai" | "groq"), model =
 settings.SPEECH_TO_TEXT_MODEL (empty = provider default). API keys are read
-server-side only.
+server-side only. When the provider fails and GROQ_API_KEY is set, Groq Whisper
+(GROQ_STT_MODEL) transcribes instead (no pronunciation `observations`).
 
 The transcript is VERBATIM: learner errors are kept (never corrected) —
 the evaluation must judge what the student actually said. The Gemini
@@ -149,11 +150,14 @@ class _GeminiProvider:
 class _OpenAIProvider:
     name = "openai"
     ENDPOINT = "https://api.openai.com/v1/audio/transcriptions"
+    KEY_SETTING = "OPENAI_API_KEY"
+    DEFAULT_MODEL = "whisper-1"
 
     def __init__(self, model: str):
-        if not settings.OPENAI_API_KEY:
-            raise SpeechToTextError("OPENAI_API_KEY is not configured.")
-        self.model = model or "whisper-1"
+        self.api_key = getattr(settings, self.KEY_SETTING, "")
+        if not self.api_key:
+            raise SpeechToTextError(f"{self.KEY_SETTING} is not configured.")
+        self.model = model or self.DEFAULT_MODEL
 
     def transcribe(self, data: bytes, mime: str, language: str, duration: float | None) -> TranscriptionResult:
         boundary = "----vizu" + uuid.uuid4().hex
@@ -169,14 +173,14 @@ class _OpenAIProvider:
         request = urllib.request.Request(
             self.ENDPOINT,
             data=body,
-            headers={"Authorization": f"Bearer {settings.OPENAI_API_KEY}", "Content-Type": f"multipart/form-data; boundary={boundary}"},
+            headers={"Authorization": f"Bearer {self.api_key}", "Content-Type": f"multipart/form-data; boundary={boundary}", "User-Agent": "vizu-stt/1.0"},
             method="POST",
         )
         try:
             with urllib.request.urlopen(request, timeout=120) as response:
                 raw = json.loads(response.read().decode("utf-8"))
         except Exception as exc:
-            raise SpeechToTextError(f"OpenAI transcription failed: {exc}") from exc
+            raise SpeechToTextError(f"{self.name} transcription failed: {type(exc).__name__} {getattr(exc, 'code', '')}".strip()) from None
         segments = raw.get("segments") or []
         logprobs = [s.get("avg_logprob") for s in segments if isinstance(s.get("avg_logprob"), (int, float))]
         confidence = round(math.exp(sum(logprobs) / len(logprobs)), 3) if logprobs else None
@@ -185,12 +189,24 @@ class _OpenAIProvider:
             language=str(raw.get("language") or language)[:10],
             duration_seconds=raw.get("duration") or duration,
             confidence=_clamp_confidence(confidence),
-            provider=f"openai:{self.model}",
+            provider=f"{self.name}:{self.model}",
             observations=None,
         )
 
 
-_PROVIDERS = {"gemini": _GeminiProvider, "openai": _OpenAIProvider}
+class _GroqProvider(_OpenAIProvider):
+    """Free Whisper on Groq (same request format as OpenAI); the automatic fallback when the main provider fails. No `observations`."""
+
+    name = "groq"
+    ENDPOINT = "https://api.groq.com/openai/v1/audio/transcriptions"
+    KEY_SETTING = "GROQ_API_KEY"
+    DEFAULT_MODEL = "whisper-large-v3-turbo"
+
+    def __init__(self, model: str):
+        super().__init__(settings.GROQ_STT_MODEL or model)
+
+
+_PROVIDERS = {"gemini": _GeminiProvider, "openai": _OpenAIProvider, "groq": _GroqProvider}
 
 
 class SpeechToTextService:
@@ -198,7 +214,14 @@ class SpeechToTextService:
         name = (provider or settings.SPEECH_TO_TEXT_PROVIDER or "gemini").strip().lower()
         if name not in _PROVIDERS:
             raise SpeechToTextError(f"Unknown SPEECH_TO_TEXT_PROVIDER '{name}'.")
-        self.provider = _PROVIDERS[name](model if model is not None else settings.SPEECH_TO_TEXT_MODEL)
+        # when the main provider fails (or is not configured) the Groq Whisper key, if set, transcribes instead
+        self.fallback = _GroqProvider("") if name != "groq" and settings.GROQ_API_KEY else None
+        try:
+            self.provider = _PROVIDERS[name](model if model is not None else settings.SPEECH_TO_TEXT_MODEL)
+        except SpeechToTextError:
+            if self.fallback is None:
+                raise
+            self.provider, self.fallback = self.fallback, None
 
     def transcribe(
         self,
@@ -214,4 +237,13 @@ class SpeechToTextService:
             raise SpeechToTextError(f"Audio file not readable: {exc}") from exc
         if not data:
             raise SpeechToTextError("Audio file is empty.")
-        return self.provider.transcribe(data, _clean_mime(content_type, path), language, duration_seconds)
+        mime = _clean_mime(content_type, path)
+        try:
+            return self.provider.transcribe(data, mime, language, duration_seconds)
+        except SpeechToTextError as exc:
+            if self.fallback is None:
+                raise
+            try:
+                return self.fallback.transcribe(data, mime, language, duration_seconds)
+            except SpeechToTextError as fallback_exc:
+                raise SpeechToTextError(f"{exc} | {fallback_exc}") from None

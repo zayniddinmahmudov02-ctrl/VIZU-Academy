@@ -124,6 +124,16 @@ Antworte NUR mit JSON in genau dieser Form:
 
 
 def _call_json(prompt: str) -> dict:
+    """Gemini first; when it fails the configured free providers answer the same prompt (services/ai_failover.py)."""
+    try:
+        return _call_gemini_json(prompt)
+    except AIServiceError as exc:
+        from app.services.ai_failover import fallback_json
+
+        return fallback_json(prompt, exc)[0]
+
+
+def _call_gemini_json(prompt: str) -> dict:
     api_key = _require_api_key()
     payload = json.dumps(
         {

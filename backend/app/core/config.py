@@ -172,6 +172,7 @@ class Settings(BaseSettings):
     # this order (empty key = skipped). Free-tier keys are created by the owner; model names can be changed here when a provider retires one.
     GROQ_API_KEY: str = ""
     GROQ_MODEL: str = "openai/gpt-oss-120b"
+    GROQ_STT_MODEL: str = "whisper-large-v3-turbo"  # speech-to-text fallback when the main provider fails (same GROQ_API_KEY)
     CEREBRAS_API_KEY: str = ""
     CEREBRAS_MODEL: str = "gpt-oss-120b"
     OPENROUTER_API_KEY: str = ""

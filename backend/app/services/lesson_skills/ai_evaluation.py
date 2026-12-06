@@ -348,6 +348,16 @@ Faqat JSON qaytar:
 
 
 def call_gemini_json(prompt: str) -> tuple[dict, str]:
+    """Gemini first; when it fails the configured free providers answer the same prompt (model name "label:model"), see services/ai_failover.py."""
+    try:
+        return _call_gemini_only(prompt)
+    except AIServiceError as exc:
+        from app.services.ai_failover import fallback_json
+
+        return fallback_json(prompt, exc)
+
+
+def _call_gemini_only(prompt: str) -> tuple[dict, str]:
     api_key = _require_api_key()
     payload = json.dumps(
         {"contents": [{"parts": [{"text": prompt}]}], "generationConfig": {"temperature": 0, "responseMimeType": "application/json"}}
