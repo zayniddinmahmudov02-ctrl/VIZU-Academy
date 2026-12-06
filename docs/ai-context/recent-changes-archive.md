@@ -1,9 +1,10 @@
-﻿# Recent changes — archive
+# Recent changes — archive
 
 Older entries moved out of `recent-changes.md` (newest first).
 
 | Date | Change | Modules | Key files / docs |
 |---|---|---|---|
+| 2026-12-06 | **Hilfsfragen / Support removed, security audit, cache cleanup (overlay 55, deployed 2026-12-06)**: ticket feature gone from code, routes and UI (tables + 2 tickets kept, no migration; `/support` redirects to Ustozga Savol, the help card leads there); Modelltest HTML (Teil / Lesen / Schreiben / Sprechen texts) sanitized on write and read; refresh tokens stored as SHA-256 digests (legacy rows still work); local caches ~5.6 GB freed; four reports in `docs/` | Support, Auth, Vorbereitung, Docs | `docs/HILFSFRAGEN_REMOVAL_REPORT.md`, `SECURITY_AUDIT_REPORT.md`, `PERFORMANCE_OPTIMIZATION_REPORT.md`, `CACHE_CLEANUP_REPORT.md` |
 | 2026-12-06 | **"Xarid qilish / Angebote" removed (owner)**: `/angebote` redirects to the Xarid markazi (video-courses tab holds its content), sidebar has no purchase entry (dashboard tile instead), "Medallar" in the old slot, AI Teacher saves refused questions too — **deployed 2026-12-06 (overlay 54)** | Purchase center, Sidebar, AI Teacher | `features/purchases/components/video-courses-list.tsx`, `constants/sidebar.ts`, `ai_teacher/service.py` |
 | 2026-12-05 | **AI Teacher, Ustozga Savol, Xarid qilish, Goethe A1 Modelltest product (29 000 UZS), dashboard medals strip** — **deployed 2026-12-05 (overlay 52)**: German-only AI tutor (50 / day), teacher questions (5 / day, teacher panel, assignment), purchase center with three sub-pages, Goethe A1 payment flow on the Multilevel pattern (free with the A1 course), medals back on the dashboard | AI, Teacher panel, VIZU Pay, Dashboard, Sidebar | `module-registry.md` §25, migration `c4e8f1a6d2b9` |
 | 2026-12-05 | **Teacher panel exams, Sprechen 5/5/5/6 scoring, teacher reviews from groups / colleagues, header statistics (overlay 49)**: all exam types with attempt profiles, Teil-by-Teil Sprechen evaluation on the one official 0–75 table, historical results classified (9 for manual review, none changed), one review table for course / group / colleague ratings, "Abonnenten / online" panel | Teacher panel, Vorbereitung, My Teacher, Groups | `module-registry.md` §24 |
