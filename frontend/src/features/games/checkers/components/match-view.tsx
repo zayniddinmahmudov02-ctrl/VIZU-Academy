@@ -8,7 +8,7 @@ import { Check, Copy, Flag, Handshake, Home, Loader2, RotateCcw, ShieldAlert, Sw
 
 import { useNow } from "@/features/battle/hooks/use-match";
 import CheckersBoard from "@/features/games/checkers/components/checkers-board";
-import { MoveList, PlayerBar, VocabCardLayer } from "@/features/games/checkers/components/checkers-parts";
+import { DailyLine, MoveList, PlayerBar } from "@/features/games/checkers/components/checkers-parts";
 import { useCheckersMatch, type LiveMatch } from "@/features/games/checkers/hooks/use-checkers-match";
 import { clockMs, mustCapture, signed } from "@/features/games/checkers/lib/board";
 import { cancelRoom, checkersError, reportMatch } from "@/features/games/checkers/services/checkers-service";
@@ -29,14 +29,14 @@ export default function MatchView({ id }: { id: string }) {
   const active = m?.status === "active";
   const now = useNow(active, 250);
   const [confirmResign, setConfirmResign] = useState(false);
-  const cancel = useMutation({ mutationFn: () => cancelRoom(id), onSuccess: () => router.replace("/spiele/dame") });
+  const cancel = useMutation({ mutationFn: () => cancelRoom(id), onSuccess: () => router.replace("/spiele/shashka") });
 
   if (live.isLoading) return <Centered><Loader2 className="animate-spin text-[var(--bt-gold)]" size={32} aria-hidden="true" /><p>{t("games.loading")}</p></Centered>;
   if (live.isError || !m) {
     return (
       <Centered testid="match-error">
         <p className="font-bold">{t("games.loadError")}</p>
-        <Link href="/spiele/dame" className="bt-glass mt-3 inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-bold hover:bg-white/10"><Home size={15} aria-hidden="true" /> {t("games.toLobby")}</Link>
+        <Link href="/spiele/shashka" className="bt-glass mt-3 inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-bold hover:bg-white/10"><Home size={15} aria-hidden="true" /> {t("games.toLobby")}</Link>
       </Centered>
     );
   }
@@ -56,12 +56,10 @@ export default function MatchView({ id }: { id: string }) {
 
   return (
     <div className="mx-auto grid w-full max-w-6xl gap-4 lg:grid-cols-[minmax(0,1fr)_21rem] lg:items-start" data-testid="checkers-match" data-status={m.status} data-ply={m.ply} data-turn={m.turn}>
-      <VocabCardLayer card={live.card} ms={m.settings.vocab_card_ms} onDone={live.nextCard} />
-
-      <div className="mx-auto w-full max-w-[min(100%,calc(100dvh-14rem))] space-y-2 lg:max-w-[min(100%,calc(100dvh-9rem))]">
+      <div className="mx-auto w-full max-w-[min(100%,calc(100dvh-16rem))] space-y-2 lg:max-w-[min(100%,calc(100dvh-12rem))]">
         <PlayerBar player={m.opponent} ms={clock(theirs)} running={active && m.turn === theirs} isMe={false} connected={active ? m.opponent_connected : null} testid="opponent-bar" />
         <CheckersBoard board={m.board} ply={m.ply} myColor={mine} legal={m.legal} lastMove={m.last_move} interactive={myTurn} busy={busy}
-                       onMove={(path) => live.move.mutate({ ply: m.ply, path })} label={t("games.dameTitle")} />
+                       onMove={(path) => live.move.mutate({ ply: m.ply, path })} label={t("games.shashkaTitle")} />
         <PlayerBar player={m.me} ms={clock(mine)} running={active && m.turn === mine} isMe connected={null} testid="my-bar" />
       </div>
 
@@ -69,8 +67,9 @@ export default function MatchView({ id }: { id: string }) {
         <div className="bt-glass space-y-2 rounded-2xl p-4" data-testid="match-status">
           <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
             <span className={cn("rounded-full px-2.5 py-1 ring-1", m.rated ? "bg-[var(--bt-gold)]/15 text-[var(--bt-gold)] ring-[var(--bt-gold)]/40" : "bg-white/10 text-white/80 ring-white/20")} data-testid="match-mode">
-              {m.rated ? t("games.ratedBadge") : t("games.friendlyBadge")}
+              {m.mode === "bot" ? t("games.botBadge") : m.rated ? t("games.ratedBadge") : t("games.friendlyBadge")}
             </span>
+            {m.time_minutes && <span className="rounded-full bg-white/10 px-2.5 py-1 text-white/80 ring-1 ring-white/20" data-testid="match-minutes">{t("games.minutesBadge", { n: m.time_minutes })}</span>}
             <span className="text-white/65">{t("games.youPlay", { color: mine === "w" ? t("games.white") : t("games.black") })}</span>
           </div>
           {active && (
@@ -83,6 +82,7 @@ export default function MatchView({ id }: { id: string }) {
           {offline && <p className="rounded-lg bg-[var(--bt-red)]/15 px-3 py-1.5 text-xs font-bold text-red-200" data-testid="opponent-offline">{t("games.opponentOffline", { seconds: m.settings.reconnect_seconds })}</p>}
           {live.isRefetchError && <p className="text-xs font-bold text-amber-300" data-testid="connection-lost">{t("games.reconnecting")}</p>}
           {errKey && <p className="text-xs font-bold text-amber-300" role="alert" data-testid="move-error">{t(errKey)}</p>}
+          <DailyLine daily={m.daily} notice={over} />
         </div>
 
         {over && m.result && <ResultPanel m={m} />}
@@ -102,12 +102,14 @@ export default function MatchView({ id }: { id: string }) {
                 </div>
               </div>
             )}
-            <button type="button" onClick={() => live.draw.mutate("offer")} data-testid="draw-offer"
-                    disabled={busy || m.draw_offer !== null || m.ply < m.settings.draw_min_ply}
-                    title={m.ply < m.settings.draw_min_ply ? t("games.drawTooEarly", { n: m.settings.draw_min_ply }) : undefined}
-                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-white/10 px-4 py-2.5 text-sm font-bold ring-1 ring-white/15 hover:bg-white/15 disabled:opacity-45">
-              <Handshake size={16} aria-hidden="true" /> {m.draw_offer === "me" ? t("games.drawOffered") : t("games.offerDraw")}
-            </button>
+            {m.mode !== "bot" && (
+              <button type="button" onClick={() => live.draw.mutate("offer")} data-testid="draw-offer"
+                      disabled={busy || m.draw_offer !== null || m.ply < m.settings.draw_min_ply}
+                      title={m.ply < m.settings.draw_min_ply ? t("games.drawTooEarly", { n: m.settings.draw_min_ply }) : undefined}
+                      className="flex w-full items-center justify-center gap-2 rounded-xl bg-white/10 px-4 py-2.5 text-sm font-bold ring-1 ring-white/15 hover:bg-white/15 disabled:opacity-45">
+                <Handshake size={16} aria-hidden="true" /> {m.draw_offer === "me" ? t("games.drawOffered") : t("games.offerDraw")}
+              </button>
+            )}
             {confirmResign ? (
               <div className="flex gap-2">
                 <button type="button" disabled={busy} onClick={() => { setConfirmResign(false); live.giveUp.mutate(); }} data-testid="resign-confirm"
@@ -128,7 +130,7 @@ export default function MatchView({ id }: { id: string }) {
           <MoveList moves={m.moves} />
         </div>
 
-        {over && <ReportBox id={id} />}
+        {over && m.mode !== "bot" && <ReportBox id={id} />}
       </aside>
     </div>
   );
@@ -173,11 +175,13 @@ function ResultPanel({ m }: { m: LiveMatch }) {
         </p>
       ) : <p className="text-sm text-white/65" data-testid="unrated-note">{t("games.unrated")}</p>)}
       <div className="flex flex-col gap-2 sm:flex-row">
-        <Link href="/spiele/dame" prefetch={false} data-testid="result-again" className="bt-btn-start inline-flex flex-1 items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-black">
-          <RotateCcw size={15} aria-hidden="true" /> {t("games.playAgain")}
-        </Link>
-        {m.status === "finished" && (
-          <Link href={`/spiele/dame/verlauf/${m.id}`} prefetch={false} data-testid="result-replay" className="inline-flex flex-1 items-center justify-center rounded-xl bg-white/10 px-4 py-2.5 text-sm font-bold ring-1 ring-white/15 hover:bg-white/15">
+        {!m.daily.reached && (
+          <Link href="/spiele/shashka" prefetch={false} data-testid="result-again" className="bt-btn-start inline-flex flex-1 items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-black">
+            <RotateCcw size={15} aria-hidden="true" /> {t("games.playAgain")}
+          </Link>
+        )}
+        {m.status === "finished" && m.mode !== "bot" && (
+          <Link href={`/spiele/shashka/verlauf/${m.id}`} prefetch={false} data-testid="result-replay" className="inline-flex flex-1 items-center justify-center rounded-xl bg-white/10 px-4 py-2.5 text-sm font-bold ring-1 ring-white/15 hover:bg-white/15">
             {t("games.watchReplay")}
           </Link>
         )}

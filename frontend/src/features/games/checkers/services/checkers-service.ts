@@ -13,6 +13,21 @@ export interface RankInfo {
   floor: number;
   next_at: number | null;
   next_name: string | null;
+  next_name_uz?: string | null;
+}
+
+export type GameMinutes = 3 | 5 | 7;
+export type BotLevel = 1 | 2 | 3;
+export const MINUTE_OPTIONS: GameMinutes[] = [3, 5, 7];
+export const BOT_LEVELS: BotLevel[] = [1, 2, 3];
+
+/** The student's Shashka time today (own thinking time, Asia/Tashkent day) against the daily limit. */
+export interface DailyUsage {
+  used_s: number;
+  limit_s: number;
+  remaining_s: number;
+  limit_minutes: number;
+  reached: boolean;
 }
 
 export interface VocabCard {
@@ -45,6 +60,9 @@ export interface PlayerView {
   ms: number;
   rating: number | null;
   rank: string | null;
+  rank_uz?: string | null;
+  is_bot?: boolean;
+  bot_level?: number | null;
 }
 
 export interface MatchResult {
@@ -59,7 +77,12 @@ export interface MatchResult {
 export interface MatchState {
   status: MatchStatus | "queued" | "none";
   id: string;
-  mode: "rated" | "friendly";
+  mode: "rated" | "friendly" | "bot";
+  /** 8 = Shashka (32 squares), 10 = a game of the first edition */
+  size: 8 | 10;
+  time_minutes: number | null;
+  bot_level: number | null;
+  daily: DailyUsage;
   server_time: string;
   room_code: string | null;
   my_color: Color;
@@ -85,6 +108,7 @@ export interface QueuedState {
   waited_s: number;
   queue_size?: number;
   rating: number;
+  minutes?: number;
   window?: number | null;
 }
 
@@ -128,6 +152,7 @@ export interface LeaderRow {
   photo: string | null;
   rating: number;
   rank: string;
+  rank_uz?: string;
   games: number;
   wins: number;
   win_rate: number;
@@ -150,7 +175,8 @@ export interface CheckersHome {
   open_match_id: string | null;
   leaderboard: { items: LeaderRow[]; me: Leaderboard["me"] };
   ranks: { floor: number; name: string; name_uz: string }[];
-  rules: { board: string; match_minutes: number; increment_seconds: number; start_rating: number };
+  daily: DailyUsage;
+  rules: { board: string; match_minutes: number; minutes_options: number[]; bot_levels: number[]; increment_seconds: number; start_rating: number };
 }
 
 export interface Replay {
@@ -161,6 +187,8 @@ export interface Replay {
   reason: string | null;
   rated: boolean;
   plies: number;
+  size?: 8 | 10;
+  time_minutes?: number | null;
   white: { name: string | null; photo: string | null; color: Color; rating_before: number | null; rating_after: number | null };
   black: { name: string | null; photo: string | null; color: Color; rating_before: number | null; rating_after: number | null };
   started_at: string | null;
@@ -177,9 +205,10 @@ export const getHistory = async (page = 1) =>
   (await api.get<{ items: HistoryItem[]; total: number; page: number; page_size: number }>(`${BASE}/me/history`, { params: { page } })).data;
 export const getLeaderboard = async (period: Period, page = 1) => (await api.get<Leaderboard>(`${BASE}/leaderboard`, { params: { period, page } })).data;
 
-export const joinQueue = async () => (await api.post<QueueResponse>(`${BASE}/queue`)).data;
+export const joinQueue = async (minutes?: number) => (await api.post<QueueResponse>(`${BASE}/queue`, minutes ? { minutes } : {})).data;
 export const leaveQueue = async () => (await api.delete(`${BASE}/queue`)).data;
-export const createRoom = async () => (await api.post<MatchState>(`${BASE}/rooms`)).data;
+export const createRoom = async (minutes?: number) => (await api.post<MatchState>(`${BASE}/rooms`, minutes ? { minutes } : {})).data;
+export const startBotMatch = async (level: number, minutes?: number) => (await api.post<MatchState>(`${BASE}/bot`, { level, ...(minutes ? { minutes } : {}) })).data;
 export const joinRoom = async (code: string) => (await api.post<MatchState>(`${BASE}/rooms/join`, { code })).data;
 export const cancelRoom = async (matchId: string) => (await api.delete(`${BASE}/rooms/${id(matchId)}`)).data;
 export const getCurrent = async () => (await api.get<MatchState | { status: "none" } | QueuedState>(`${BASE}/matches/current`)).data;

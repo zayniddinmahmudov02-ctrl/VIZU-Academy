@@ -52,7 +52,7 @@ export const sidebarItems = [
     href: "/woerterbuch",
     icon: BookText,
   },
-  // "Spiele / O‘yinlar" (2026-12-06): the games hub; Battle moved into it (hub card → /battle), next to VIZU Dame.
+  // "Spiele / O‘yinlar" (2026-12-06): the games hub; Battle moved into it (hub card → /battle), next to Shashka.
   {
     titleKey: "games.sidebar",
     href: "/spiele",

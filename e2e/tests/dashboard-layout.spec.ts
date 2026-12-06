@@ -117,7 +117,7 @@ for (const [width, height] of [[1920, 1080], [1919, 868], [1366, 768], [3838, 17
       expect((await page.getByTestId(id).boundingBox())!.width, `${id} uses the width`).toBeGreaterThan(main.width - 40);
     }
     expect((await page.locator("header").first().boundingBox())!.height).toBeLessThanOrEqual(68);
-    const heights = await page.locator('main [data-ui="button"], main [data-testid="quick-link"], [data-testid="battle-banner-cta"], header button')
+    const heights = await page.locator('main [data-ui="button"], main [data-testid="quick-link"], header button')
       .evaluateAll((els) => [...new Set(els.map((e) => (e as HTMLElement).offsetHeight).filter(Boolean))]);
     expect(heights).toEqual([44]);
   });
@@ -191,9 +191,9 @@ for (const vp of [
       expect(box.h).toBeGreaterThanOrEqual(44);
       expect(box.clipped).toBe(false);
     }
-    // no clipped button text (Battle CTA, banner CTA)
-    for (const id of ["battle-banner-cta"]) {
-      const clipped = await page.getByTestId(id).evaluate((el) => el.scrollWidth > el.clientWidth + 1);
+    // no clipped button text on the O'yinlar / Stufe Bestimmung tiles (2026-12-06: the Battle banner is gone)
+    for (const id of ["dashboard-games-tile", "dashboard-multilevel-tile"]) {
+      const clipped = await page.getByTestId(id).locator('[data-ui="button"]').evaluate((el) => el.scrollWidth > el.clientWidth + 1);
       expect(clipped, `${id} text clipped`).toBe(false);
     }
     const adBox = (await page.getByTestId("dashboard-ad").boundingBox())!;

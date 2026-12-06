@@ -45,7 +45,7 @@ export const SEARCH_SECTIONS: SearchSection[] = [
   { href: "/woerterbuch", titleKey: "sidebar.dictionary", keywords: "lugat sozlar wörterbuch woerterbuch dictionary words словарь слова" },
   { href: "/spiele", titleKey: "games.sidebar", keywords: "oyinlar o'yinlar spiele games oyin spiel game игры игра" },
   { href: "/battle", titleKey: "sidebar.battle", keywords: "battle oyin spiel game игра" },
-  { href: "/spiele/dame", titleKey: "games.navDame", keywords: "dame checkers shashka shashka oyini draughts шашки онлайн" },
+  { href: "/spiele/shashka", titleKey: "games.navShashka", keywords: "shashka dame checkers draughts bot shashka oyini шашки онлайн" },
   { href: "/medien", titleKey: "sidebar.medien", keywords: "medien media медиа" },
   { href: "/medien/bibliothek", titleKey: "medien.library", keywords: "kutubxona kitoblar bibliothek bücher library books библиотека книги" },
   { href: "/medien/filme", titleKey: "medien.films", keywords: "filmlar kino filme movies films фильмы кино" },

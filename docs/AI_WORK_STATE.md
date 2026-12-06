@@ -1,26 +1,32 @@
 # AI work state (handoff)
 
-Updated 2026-12-06. Overwrite at the end of each substantial task (<= 40 lines). Details live in the linked docs, not here.
+Updated 2026-12-06 (overlay 59). Overwrite at the end of each substantial task (<= 40 lines). Details live in the linked docs, not here.
 
 ## Current task
 
-**Medal -> free Mock Modelltest rewards: BUILT AND TESTED LOCALLY, NOT pushed, NOT deployed** (owner restriction: no push / deploy / production migration / restart /
-production grants until the owner explicitly authorizes). Everything before it (overlays 52-57) is deployed. Main doc: `docs/MEDAL_MOCK_REWARDS.md`; module-registry §27.
-
-- Finished course (all published lessons) + level medal -> free entitlement, no payment. A1 -> Goethe A1 tests, B1 / B2 / C1 -> Multilevel tests, A2 stored only (no A2 tests).
-- Migration `e1f6b3a9c8d4` (3 tables, 5 seeded INACTIVE medals `level-a1..c1`, 5 DISABLED rules) applied to the local DBs only. Production head is still `d7a3c5e9b1f2`.
-- Student card on `/achievements` + badge on the exam cards; Super Admin panel on `/admin/achievements` (rules, grant / revoke with reason, history, backfill dry run).
-- Deploy checklist (only after the owner says so): backup + restore check, migration SQL preview, restart + health, frontend slot deploy, smoke. Then the Super Admin
-  decides medals (seeded vs existing production medals — production medals were NOT inspected), enables rules, runs backfill plan -> review -> apply.
+**Everything is DEPLOYED (overlays 52, 54-59).** Last: overlay 59 (2026-12-06, owner: "shashka deb nomlansin ... va oxirida deploy qil"): **Shashka**.
+- VIZU Dame -> Shashka, Russian draughts 8x8 (3 rows = 12 pieces each, a1-h8), student texts Uzbek / German by language, board fits phones (width capped by free height).
+- Game length 3 / 5 / 7 min (queue pairs equal lengths). Daily limit 30 min per player (setting `daily_limit_minutes`): new game refused with 403 `DAILY_LIMIT_REACHED`,
+  UI says "go back to the main lessons" + link `/kurse`; a running game may be finished.
+- Bot (`POST /games/checkers/bot`, levels 1-3, unrated, no history / Elo / Battle points). `/spiele/dame/*` redirects to `/spiele/shashka/*`; the 10x10 engine stays for old replays.
+- 37 files (30 changed + 7 new) + 4 deleted, migration `f2a8c4d6e1b9` (additive + mode CHECK re-created) applied 03:21, backend restarted 03:21 (health 200, 0 tracebacks),
+  frontend slot `.next-b` (`.next-a` kept for rollback). Backup `/var/backups/vizu/pre-shashka-20261206-031732` (restore check 200 tables, 0 differing).
+  Docs: `docs/GAMES_CHECKERS.md` section 0, module-registry 26, api / database maps, `deploy-history.md`.
+- Follow-up 2026-12-06 (owner: stop the words in Shashka): word-card layer removed from the match screen, frontend-only deploy, slot `.next-a` (`.next-b` for rollback), backup `pre-shashka-nowords-20261206-102953`; smoke 200 on both hosts, 0 tracebacks.
+- Rollback: frontend `cp frontend/.deploy/active.env.prev frontend/.deploy/active.env && systemctl restart vizu-frontend`; code = `overlay-originals.tar` in the backup dir
+  (new files can stay). The migration is never rolled back automatically (downgrade deletes bot matches).
 
 ## Waiting for the owner
 
-1. Approve deployment of the reward feature (or changes), and decide: seeded medals vs existing ones, which rules to enable, whether to run the backfill.
-2. Push the local tree from GitHub Desktop (overlays 55-57 + this feature are not in origin yet).
-3. Known open items: known-issues #43 / #44 / #33 / #39 / #42, stale E2E specs `multilevel-premium` + `multilevel-open-tests` (expect Modelltest 1 locked, but it is free for the first attempt since 2026-12-01).
+1. **Push the local tree from GitHub Desktop** (git is not available to Claude): overlays 58 (dashboard tile) + 59 are not in origin yet; then `server-deploy.sh --check`.
+2. Reward activation (medals, rules, backfill) from overlay 58 is still the owner's decision (production: 0 entitlements, medals inactive, rules disabled).
+3. Open: known-issues #43 / #44 / #33 / #39 / #42; stale E2E specs `multilevel-premium` + `multilevel-open-tests`; `battle-dashboard` "profile photo rejected / replace /
+   remove" fails locally (battle leaderboard player photo, not touched by overlay 59, not investigated); GitHub Actions auto-deploy secrets.
+4. Optional: tune bot strength / the 30 min limit in Admin -> Spiele -> Einstellungen after real use; a real two-player game on production was NOT played (no test users).
 
-## Last test results (2026-12-06, local)
+## Last test results (2026-12-06)
 
-Backend full run 1591 passed, 18 skipped, 3 failed (the known #33); `test_mock_rewards` 23 + migration tests green; tsc + eslint clean on changed files; unit 149 / 149;
-E2E `mock-rewards.spec.ts` 8 passed (desktop + Pixel 7); related E2E `goethe-a1`, `student-panel`, `dashboard-nav` green, the 3 stale-spec failures above are unrelated.
-Local servers stopped, `tsconfig.json` restored, `.next-e2e` kept for the next local E2E.
+Local: backend full run 1612 passed, 18 skipped, 3 failed (the known #33); frontend unit 151 / 151; tsc + eslint clean; E2E `checkers` 15 passed / 5 skipped (desktop + Pixel 7,
+incl. Uzbek names, 3 / 5 / 7 length, bot, daily limit), `dashboard-layout`, `dashboard-nav`, `global-search` green. Server after install: drift check passed, 62 offline tests OK,
+`import app.main` ok, migration preview = ALTER TABLE only (the mode CHECK is dropped and re-added). Production smoke: pages 200 on both hosts, `/spiele/dame` redirects, anonymous
+games endpoints 401, new UI text in the build, `nano_bot` / `telegram-cours2026` active, no test users or games created on production.

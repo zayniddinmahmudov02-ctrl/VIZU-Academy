@@ -1,10 +1,11 @@
-/** VIZU Spiele / O‘yinlar: the games hub and VIZU Dame (online checkers) — namespace "games". Game terms stay German on purpose; en / ru fall back to German. */
+/** VIZU Spiele / O‘yinlar: the games hub and Shashka (online Russian draughts 8×8, also against a bot) — namespace "games". Every uz text is Uzbek
+ * (students see the language they chose); en / ru fall back to German. */
 export const gamesTranslations: Record<string, { de: string; uz: string }> = {
   sidebar: { de: "Spiele", uz: "O‘yinlar" },
-  navDashboard: { de: "Dashboard", uz: "Dashboard" },
+  navDashboard: { de: "Dashboard", uz: "Bosh sahifa" },
   navHub: { de: "Spiele", uz: "O‘yinlar" },
   navBattle: { de: "Battle", uz: "Battle" },
-  navDame: { de: "Dame", uz: "Dame" },
+  navShashka: { de: "Shashka", uz: "Shashka" },
   navLeaderboard: { de: "Rangliste", uz: "Reyting" },
   loading: { de: "Wird geladen …", uz: "Yuklanmoqda …" },
   loadError: { de: "Konnte nicht geladen werden.", uz: "Yuklab bo‘lmadi." },
@@ -31,17 +32,42 @@ export const gamesTranslations: Record<string, { de: string; uz: string }> = {
   },
   battleModes: { de: "Ranked · Privat · Bot", uz: "Reytingli · Shaxsiy · Bot" },
   battleBest: { de: "{points} Battle Points", uz: "{points} Battle Points" },
-  dameDesc: {
-    de: "Internationale Dame auf dem 10×10-Brett. Echtzeit-Duell mit Elo-Wertung, Freundesraum und Wort-Karte nach jedem Zug.",
-    uz: "10×10 taxtada xalqaro shashka. Elo reytingli real vaqt jangi, do‘st xonasi va har yurishdan keyin yangi so‘z kartasi.",
+  shashkaName: { de: "Shashka", uz: "Shashka" },
+  shashkaDesc: {
+    de: "Shashka auf dem 8×8-Brett, 3 Reihen pro Spieler. Spielzeit 3 / 5 / 7 Minuten, Duell mit Elo-Wertung, Freundesraum oder Bot – mit Wort-Karte nach jedem Zug.",
+    uz: "8×8 taxtada shashka, har tomonda 3 qator tosh. 3 / 5 / 7 daqiqa, Elo reytingli jang, do‘st xonasi yoki bot bilan – har yurishdan keyin yangi so‘z kartasi.",
   },
-  dameModes: { de: "Schnelles Spiel · Freundesraum", uz: "Tezkor o‘yin · Do‘st xonasi" },
-  dameBest: { de: "Elo {rating} · {rank}", uz: "Elo {rating} · {rank}" },
+  shashkaModes: { de: "Schnelles Spiel · Freundesraum · Bot", uz: "Tezkor o‘yin · Do‘st xonasi · Bot" },
+  shashkaBest: { de: "Elo {rating} · {rank}", uz: "Elo {rating} · {rank}" },
   hubMore: { de: "Weitere Spiele folgen.", uz: "Yangi o‘yinlar tez orada." },
 
   // lobby
-  dameTitle: { de: "VIZU Dame", uz: "VIZU Dame" },
-  dameLead: { de: "Internationale Dame · 10×10 · Zugzwang beim Schlagen · fliegende Damen", uz: "Xalqaro shashka · 10×10 · majburiy urish · uchuvchi damkalar" },
+  shashkaTitle: { de: "Shashka", uz: "Shashka" },
+  shashkaLead: { de: "Russisches Dame · 8×8 · 3 Reihen · Schlagzwang · fliegende Damen", uz: "8×8 taxta · 3 qator tosh · majburiy urish · uchuvchi damkalar" },
+  timeTitle: { de: "Spielzeit", uz: "O‘yin vaqti" },
+  minutesOption: { de: "{n} Min", uz: "{n} daqiqa" },
+  botTitle: { de: "Gegen den Bot", uz: "Bot bilan o‘ynash" },
+  botDesc: { de: "Übe allein gegen den Computer. Ohne Wertung.", uz: "Kompyuterga qarshi yolg‘iz mashq qiling. Reytingsiz." },
+  botLevelTitle: { de: "Stufe des Bots", uz: "Bot darajasi" },
+  botLevel1: { de: "Leicht", uz: "Oson" },
+  botLevel2: { de: "Mittel", uz: "O‘rta" },
+  botLevel3: { de: "Schwer", uz: "Qiyin" },
+  botPlay: { de: "Gegen Bot spielen", uz: "Botga qarshi o‘ynash" },
+  botName: { de: "Bot · {level}", uz: "Bot · {level}" },
+  botBadge: { de: "Gegen Bot", uz: "Bot bilan" },
+  botUnrated: { de: "Bot-Spiele zählen nicht für Wertung und Statistik.", uz: "Bot bilan o‘yin reytingga va statistikaga ta’sir qilmaydi." },
+  dailyTitle: { de: "Heute gespielt", uz: "Bugun o‘ynalgan" },
+  dailyUsed: { de: "{used} von {limit} Min", uz: "{limit} daqiqadan {used}" },
+  dailyLeft: { de: "Noch {left} Min heute", uz: "Bugun yana {left} qoldi" },
+  dailyLimitReached: {
+    de: "Das tägliche Shashka-Limit von {limit} Minuten ist erreicht. Geh jetzt zurück zu den Hauptlektionen und lerne Deutsch!",
+    uz: "Bugungi {limit} daqiqalik shashka limiti tugadi. Endi asosiy darslarga qayting va nemis tilini o‘rganing!",
+  },
+  toCourses: { de: "Zu den Kursen", uz: "Darslarga o‘tish" },
+  errMinutes: { de: "Wähle 3, 5 oder 7 Minuten.", uz: "3, 5 yoki 7 daqiqani tanlang." },
+  errRoomOwnerLimit: { de: "Der Raumbesitzer hat sein Tageslimit erreicht.", uz: "Xona egasining bugungi limiti tugagan." },
+  botNoDraw: { de: "Der Bot nimmt kein Remis an.", uz: "Bot durangga rozi bo‘lmaydi." },
+  minutesBadge: { de: "{n} Min", uz: "{n} daq" },
   quickMatch: { de: "Schnelles Spiel", uz: "Tezkor o‘yin" },
   quickMatchDesc: { de: "Wir suchen einen Gegner mit ähnlicher Wertung. Elo wird gewertet.", uz: "Reytingi yaqin raqib qidiramiz. Elo hisoblanadi." },
   findMatch: { de: "Gegner suchen", uz: "Raqib qidirish" },
@@ -84,8 +110,8 @@ export const gamesTranslations: Record<string, { de: string; uz: string }> = {
   ranksTitle: { de: "Ränge", uz: "Darajalar" },
   rulesTitle: { de: "Regeln", uz: "Qoidalar" },
   rulesList: {
-    de: "Schlagen ist Pflicht und es gilt die Mehrheitsregel. Damen ziehen und schlagen über die ganze Diagonale. Remis: dreifache Stellungswiederholung, 25 Damenzüge ohne Schlag oder Einigung.",
-    uz: "Urish majburiy, ko‘p urish qoidasi amal qiladi. Damkalar butun diagonal bo‘ylab yuradi va uradi. Durang: uch marta takror pozitsiya, urishsiz 25 ta damka yurishi yoki kelishuv.",
+    de: "Schlagen ist Pflicht (die Schlagfolge darfst du wählen, aber sie muss zu Ende gespielt werden). Steine schlagen auch rückwärts, Damen ziehen und schlagen über die ganze Diagonale. Remis: dreifache Stellungswiederholung, 15 Damenzüge je Seite ohne Schlag oder Einigung.",
+    uz: "Urish majburiy (urish yo‘lini o‘zingiz tanlaysiz, lekin oxirigacha urish kerak). Oddiy toshlar orqaga ham uradi, damkalar butun diagonal bo‘ylab yuradi va uradi. Durang: uch marta takror pozitsiya, urishsiz har tomondan 15 tadan damka yurishi yoki kelishuv.",
   },
   clockRule: { de: "{minutes} Min + {inc} s pro Zug", uz: "{minutes} daq + har yurishga {inc} s" },
 
@@ -135,7 +161,7 @@ export const gamesTranslations: Record<string, { de: string; uz: string }> = {
   reasonTimeout: { de: "Zeit abgelaufen", uz: "Vaqt tugadi" },
   reasonAbandon: { de: "Verbindung verloren", uz: "Aloqa uzildi" },
   reasonRepetition: { de: "Dreifache Wiederholung", uz: "Uch marta takror" },
-  reasonKingsRule: { de: "25 Damenzüge ohne Schlag", uz: "Urishsiz 25 ta damka yurishi" },
+  reasonKingsRule: { de: "15 Damenzüge je Seite ohne Schlag", uz: "Urishsiz 15 tadan damka yurishi" },
   reasonAgreement: { de: "Einigung", uz: "Kelishuv" },
   ratingChange: { de: "Wertung", uz: "Reyting" },
   unrated: { de: "Ohne Wertung", uz: "Reytingsiz" },
@@ -144,7 +170,7 @@ export const gamesTranslations: Record<string, { de: string; uz: string }> = {
   toLobby: { de: "Zur Lobby", uz: "Lobbiga" },
 
   // leaderboard
-  lbTitle: { de: "Dame-Rangliste", uz: "Dame reytingi" },
+  lbTitle: { de: "Shashka-Rangliste", uz: "Shashka reytingi" },
   lbAll: { de: "Gesamt", uz: "Umumiy" },
   lbWeek: { de: "Diese Woche", uz: "Shu hafta" },
   lbMonth: { de: "Dieser Monat", uz: "Shu oy" },
@@ -171,6 +197,6 @@ export const gamesTranslations: Record<string, { de: string; uz: string }> = {
   loadMore: { de: "Mehr laden", uz: "Yana yuklash" },
 
   // profile
-  profileTitle: { de: "VIZU Dame", uz: "VIZU Dame" },
+  profileTitle: { de: "Shashka", uz: "Shashka" },
   profileOpen: { de: "Zu den Spielen", uz: "O‘yinlarga o‘tish" },
 };

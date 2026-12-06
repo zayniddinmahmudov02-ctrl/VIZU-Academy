@@ -65,6 +65,9 @@ const nextConfig: NextConfig = {
       { source: "/support", destination: "/ustozga-savol", permanent: false },
       { source: "/support/:path*", destination: "/ustozga-savol", permanent: false },
       { source: "/admin/support", destination: "/admin", permanent: false },
+      // "VIZU Dame" (10×10) became "Shashka" (2026-12-06): old links land on the same pages under /spiele/shashka.
+      { source: "/spiele/dame", destination: "/spiele/shashka", permanent: false },
+      { source: "/spiele/dame/:path*", destination: "/spiele/shashka/:path*", permanent: false },
       // Legacy A2 Audio bookmarks now open the A2 controls in Media Management.
       { source: "/admin/media-management/a2-audio", destination: "/admin/media-management?level=A2", permanent: false },
       // Short, shareable APK link → the API stream of the latest published release (404 until one exists).

@@ -1,40 +1,47 @@
-/** Pure helpers for the Dame board UI (unit-tested in tests/unit/checkers-board.test.mjs). The server is the judge: these only draw and collect input. */
+/** Pure helpers for the Shashka board UI (unit-tested in tests/unit/checkers-board.test.mjs). The server is the judge: these only draw and collect input.
+ * Every geometry helper takes the board size (8 = Shashka, 32 characters; 10 = the first edition's 10×10, 50 characters; default 10 for old callers). */
 
 import type { Color, LegalMove, MoveRow } from "../services/checkers-service";
 
-/** Board = 50 chars, index 0..49 (notation number = index + 1): `.` empty, `w`/`W` white man/king, `b`/`B` black man/king. */
+/** Board = 32 chars (8×8, Shashka) or 50 chars (10×10, first edition), one per dark square: `.` empty, `w`/`W` white man/king, `b`/`B` black man/king. */
 export const SQUARES = 50;
 
-export function squareRow(n: number): number {
-  return Math.floor(n / 5);
+/** Squares per side of a board string (32 characters → 8, otherwise 10). */
+export function sizeOf(board: string | number): number {
+  const len = typeof board === "number" ? board : board.length;
+  return len === 32 ? 8 : 10;
 }
 
-/** Column 0..9 of dark square n (row 0 is Black's back row; even rows start on column 1). */
-export function squareCol(n: number): number {
-  return 2 * (n % 5) + (squareRow(n) % 2 === 0 ? 1 : 0);
+export function squareRow(n: number, size = 10): number {
+  return Math.floor(n / (size / 2));
+}
+
+/** Column of dark square n (row 0 is Black's back row; even rows start on column 1). */
+export function squareCol(n: number, size = 10): number {
+  return 2 * (n % (size / 2)) + (squareRow(n, size) % 2 === 0 ? 1 : 0);
 }
 
 /** Dark square at (row, col), or null for a light square / outside the board. */
-export function squareAt(row: number, col: number): number | null {
-  if (row < 0 || row > 9 || col < 0 || col > 9 || (row + col) % 2 === 0) return null;
-  return row * 5 + Math.floor(col / 2);
+export function squareAt(row: number, col: number, size = 10): number | null {
+  if (row < 0 || row >= size || col < 0 || col >= size || (row + col) % 2 === 0) return null;
+  return row * (size / 2) + Math.floor(col / 2);
 }
 
-/** Where a square is drawn: White sees row 9 at the bottom, Black sees the board turned by 180°. */
-export function displayPos(n: number, mine: Color): { x: number; y: number } {
-  const row = squareRow(n);
-  const col = squareCol(n);
-  return mine === "w" ? { x: col, y: row } : { x: 9 - col, y: 9 - row };
+/** Where a square is drawn: White sees the last row at the bottom, Black sees the board turned by 180°. */
+export function displayPos(n: number, mine: Color, size = 10): { x: number; y: number } {
+  const row = squareRow(n, size);
+  const col = squareCol(n, size);
+  return mine === "w" ? { x: col, y: row } : { x: size - 1 - col, y: size - 1 - row };
 }
 
-/** The 10x10 grid in drawing order (top-left first): the square index of every dark cell, null for light ones. */
-export function gridCells(mine: Color): (number | null)[] {
+/** The grid in drawing order (top-left first): the square index of every dark cell, null for light ones. */
+export function gridCells(mine: Color, size = 10): (number | null)[] {
   const cells: (number | null)[] = [];
-  for (let y = 0; y < 10; y++) {
-    for (let x = 0; x < 10; x++) {
-      const row = mine === "w" ? y : 9 - y;
-      const col = mine === "w" ? x : 9 - x;
-      cells.push(squareAt(row, col));
+  for (let y = 0; y < size; y++) {
+    for (let x = 0; x < size; x++) {
+      const row = mine === "w" ? y : size - 1 - y;
+      const col = mine === "w" ? x : size - 1 - x;
+      cells.push(squareAt(row, col, size));
     }
   }
   return cells;
@@ -42,14 +49,21 @@ export function gridCells(mine: Color): (number | null)[] {
 
 export const FILES = "abcdefghij";
 
-/** Frame labels in drawing order: files a–j along the bottom, ranks 10..1 along the side (from the viewer's side). */
-export function fileLabels(mine: Color): string[] {
-  return (mine === "w" ? [...FILES] : [...FILES].reverse()).map((c) => c);
+/** Frame labels in drawing order: files a–h (a–j) along the bottom, ranks along the side (from the viewer's side). */
+export function fileLabels(mine: Color, size = 10): string[] {
+  const files = [...FILES.slice(0, size)];
+  return mine === "w" ? files : files.reverse();
 }
 
-export function rankLabels(mine: Color): number[] {
-  const top = mine === "w" ? [10, 9, 8, 7, 6, 5, 4, 3, 2, 1] : [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
-  return top;
+export function rankLabels(mine: Color, size = 10): number[] {
+  const top = Array.from({ length: size }, (_, i) => size - i);
+  return mine === "w" ? top : [...top].reverse();
+}
+
+/** Shashka name of a square (`a1` bottom-left … `h8`), or the FMJD number for the 10×10 board. */
+export function squareName(n: number, size = 10): string {
+  if (size === 8) return `${FILES[squareCol(n, 8)]}${8 - squareRow(n, 8)}`;
+  return String(n + 1);
 }
 
 export function pieceAt(board: string, n: number): { color: Color; king: boolean } | null {
@@ -103,9 +117,9 @@ export function tap(legal: LegalMove[], prefix: number[], square: number): TapRe
   return prefix.length > 0 ? { kind: "select", prefix: [] } : { kind: "none" };
 }
 
-/** `32-28` / `28x19x10` for display of a path (numbers 1..50). */
-export function notationOf(path: number[], captured: number[]): string {
-  return path.map((s) => s + 1).join(captured.length ? "x" : "-");
+/** `c3-d4` / `a1xc3` (Shashka, size 8) or `32-28` / `28x19x10` (10×10) for display of a path. */
+export function notationOf(path: number[], captured: number[], size = 10): string {
+  return path.map((s) => squareName(s, size)).join(captured.length ? "x" : "-");
 }
 
 export function formatClock(ms: number): string {
@@ -172,4 +186,9 @@ export function winRatePct(rate: number): string {
 export function signed(n: number | null | undefined): string {
   if (n === null || n === undefined) return "–";
   return n > 0 ? `+${n}` : String(n);
+}
+
+/** Daily-limit display: `12:05` of 30 min used. Seconds → `m:ss`. */
+export function formatDaily(seconds: number): string {
+  return formatClock(Math.max(0, seconds) * 1000);
 }

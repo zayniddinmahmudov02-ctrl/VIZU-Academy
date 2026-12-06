@@ -75,7 +75,7 @@ export default function ReplayView({ id }: { id: string }) {
           </div>
         </GlassPanel>
         <GlassPanel className="p-4"><MoveList moves={r.moves.slice(0, at)} /></GlassPanel>
-        <Link href="/spiele/dame" prefetch={false} className="block rounded-xl bg-white/10 px-4 py-2.5 text-center text-sm font-bold ring-1 ring-white/15 hover:bg-white/15">{t("games.toLobby")}</Link>
+        <Link href="/spiele/shashka" prefetch={false} className="block rounded-xl bg-white/10 px-4 py-2.5 text-center text-sm font-bold ring-1 ring-white/15 hover:bg-white/15">{t("games.toLobby")}</Link>
       </aside>
     </div>
   );

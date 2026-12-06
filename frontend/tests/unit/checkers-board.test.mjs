@@ -3,7 +3,7 @@ import { test } from "node:test";
 
 import {
   cardQueue, clockMs, completedMove, displayPos, formatClock, freshMoves, gridCells, mergeMoves, movePairs, mustCapture, nextSquares, notationOf, pendingCaptures,
-  pieceAt, pollMs, squareAt, squareCol, squareRow, tap,
+  fileLabels, formatDaily, pieceAt, pollMs, rankLabels, sizeOf, squareAt, squareCol, squareName, squareRow, tap,
 } from "../../src/features/games/checkers/lib/board.ts";
 
 const move = (ply, card = true) => ({ ply, color: ply % 2 ? "w" : "b", path: [ply, ply + 5], captured: [], notation: `${ply}`, card: card ? { id: null, german: `W${ply}`, uzbek: "x" } : null });
@@ -28,6 +28,43 @@ test("the board is turned for Black and covers all 50 dark squares once", () => 
   assert.deepEqual(displayPos(45, "b"), { x: 9, y: 0 });
   assert.equal(gridCells("w")[90], 45); // bottom-left cell of White's view
   assert.equal(gridCells("b")[90], 4); // bottom-left cell of Black's view is the top-right corner of the board (square 5)
+});
+
+test("Shashka 8x8 geometry: 32 dark squares, bottom-left a1, files a-h, ranks 8..1", () => {
+  assert.equal(sizeOf("b".repeat(12) + ".".repeat(8) + "w".repeat(12)), 8);
+  assert.equal(sizeOf("b".repeat(20) + ".".repeat(10) + "w".repeat(20)), 10);
+  assert.equal(sizeOf(32), 8);
+  assert.equal(squareRow(28, 8), 7);
+  assert.equal(squareCol(28, 8), 0); // a1
+  assert.equal(squareCol(0, 8), 1); // b8
+  assert.equal(squareAt(7, 0, 8), 28);
+  assert.equal(squareAt(0, 0, 8), null);
+  assert.equal(squareAt(8, 1, 8), null); // outside the 8x8 board
+  for (let n = 0; n < 32; n++) assert.equal(squareAt(squareRow(n, 8), squareCol(n, 8), 8), n);
+  for (const color of ["w", "b"]) {
+    const cells = gridCells(color, 8);
+    assert.equal(cells.length, 64);
+    assert.equal(new Set(cells.filter((c) => c !== null)).size, 32);
+  }
+  assert.deepEqual(displayPos(28, "w", 8), { x: 0, y: 7 });
+  assert.deepEqual(displayPos(28, "b", 8), { x: 7, y: 0 });
+  assert.equal(gridCells("w", 8)[56], 28); // bottom-left cell of White's view
+  assert.deepEqual(fileLabels("w", 8), ["a", "b", "c", "d", "e", "f", "g", "h"]);
+  assert.deepEqual(fileLabels("b", 8)[0], "h");
+  assert.deepEqual(rankLabels("w", 8), [8, 7, 6, 5, 4, 3, 2, 1]);
+  assert.equal(squareName(28, 8), "a1");
+  assert.equal(squareName(3, 8), "h8");
+  assert.equal(squareName(31, 8), "g1");
+  assert.equal(notationOf([21, 14], [], 8), "c3-d4".replace("d4", squareName(14, 8)));
+  assert.equal(notationOf([28, 21], [24], 8), "a1xc3");
+  assert.equal(notationOf([31, 27], []), "32-28"); // first edition: unchanged
+});
+
+test("the daily time is shown as m:ss", () => {
+  assert.equal(formatDaily(0), "0:00");
+  assert.equal(formatDaily(125), "2:05");
+  assert.equal(formatDaily(1800), "30:00");
+  assert.equal(formatDaily(-5), "0:00");
 });
 
 test("pieceAt reads men and kings", () => {

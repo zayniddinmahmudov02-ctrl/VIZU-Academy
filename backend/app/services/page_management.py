@@ -89,7 +89,7 @@ _ROUTES = (
     ("/admin/groups", "Gruppen / Guruhlar", "Community", "ADMIN_PAGE", "groups", True, False),
     ("/admin/video-rooms", "Videounterricht", "Community", "ADMIN_PAGE", "video_rooms", True, False),
     ("/admin/battle", "Battle (Game Management)", "Games", "ADMIN_PAGE", "battle", True, False),
-    ("/admin/games/checkers", "Dame / Checkers (Game Management)", "Games", "ADMIN_PAGE", "checkers", True, False),
+    ("/admin/games/checkers", "Shashka (Game Management)", "Games", "ADMIN_PAGE", "checkers", True, False),
     ("/admin/app-management", "App Management", "Mobile App", "SYSTEM_PAGE", "app", True, True),
 )
 

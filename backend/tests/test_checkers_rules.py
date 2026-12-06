@@ -211,5 +211,158 @@ class TestRandomGames(unittest.TestCase):
         self.assertGreater(finished, 0)
 
 
+def sq8(r, c):
+    n = rules._square(r, c, 8)
+    assert n is not None, (r, c)
+    return n
+
+
+def put8(**pieces) -> str:
+    cells = ["."] * 32
+    for key, piece in pieces.items():
+        r, c = key[1:].split("c")
+        cells[sq8(int(r), int(c))] = piece
+    return "".join(cells)
+
+
+class TestShashka(unittest.TestCase):
+    """Russian draughts 8x8 (the 32 character board): 3 rows of pieces, no majority rule, a man that reaches the last row during a capture continues as a king."""
+
+    def test_geometry_and_start_position(self):
+        self.assertEqual(len(rules.START_BOARD_8), 32)
+        self.assertEqual(rules.count(rules.START_BOARD_8), {"w": 12, "W": 0, "b": 12, "B": 0})
+        self.assertEqual(rules.START_BOARD_8, "b" * 12 + "." * 8 + "w" * 12)
+        self.assertEqual((rules.size_of(rules.START_BOARD_8), rules.size_of(rules.START_BOARD)), (8, 10))
+        self.assertEqual((rules._row(31, 8), rules._col(31, 8), rules._row(0, 8), rules._col(0, 8)), (7, 6, 0, 1))
+        self.assertEqual((sq8(7, 0), sq8(0, 1)), (28, 0))  # bottom-left a1 is a dark square
+        self.assertTrue(rules.validate_board(rules.START_BOARD_8) and rules.validate_board(START_BOARD) and not rules.validate_board("w" * 31))
+        for color in ("w", "b"):
+            self.assertEqual(len(legal_moves(rules.START_BOARD_8, color)), 7)
+        for n in range(32):
+            for d, ray in enumerate(rules.RAYS_8[n]):
+                dr, dc = rules._DIRS[d]
+                for k, s in enumerate(ray, start=1):
+                    self.assertEqual((rules._row(s, 8), rules._col(s, 8)), (rules._row(n, 8) + dr * k, rules._col(n, 8) + dc * k))
+
+    def test_notation_uses_algebraic_squares(self):
+        self.assertEqual(rules.square_name(28, 8), "a1")
+        self.assertEqual(rules.square_name(3, 8), "h8")
+        self.assertEqual(rules.notation(rules.Move((sq8(5, 2), sq8(4, 3)), ()), 8), "c3-d4")
+        self.assertEqual(rules.notation(rules.Move((sq8(7, 0), sq8(5, 2)), (sq8(6, 1),)), 8), "a1xc3")
+        self.assertEqual(rules.notation(rules.Move((31, 27), ())), "32-28")  # the first edition keeps its numbers
+
+    def test_man_captures_backwards_and_capture_is_mandatory(self):
+        board = put8(r5c2="w", r6c3="b", r7c0="w")
+        self.assertEqual(paths(board, "w"), [(sq8(5, 2), sq8(7, 4))])
+
+    def test_there_is_no_majority_rule_the_player_may_choose_a_shorter_capture(self):
+        # the white man at r5c2 can take one piece (b at r4c1 -> r3c0) or two (r4c3 -> r3c4 then r2c3.. -> r1c2)
+        board = put8(r5c2="w", r4c1="b", r4c3="b", r2c3="b")
+        moves = legal_moves(board, "w")
+        self.assertEqual(sorted(len(m.captured) for m in moves), [1, 2])
+
+    def test_a_capture_must_be_played_to_the_end(self):
+        board = put8(r7c2="w", r6c3="b", r4c5="b")
+        self.assertEqual(paths(board, "w"), [(sq8(7, 2), sq8(5, 4), sq8(3, 6))])
+        self.assertIsNone(find_move(board, "w", [sq8(7, 2), sq8(5, 4)]))
+
+    def test_man_reaching_the_last_row_during_a_capture_becomes_a_king_and_continues(self):
+        board = put8(r2c1="w", r1c2="b", r2c5="b")
+        moves = legal_moves(board, "w")
+        self.assertEqual([m.path for m in moves], [(sq8(2, 1), sq8(0, 3), sq8(3, 6)), (sq8(2, 1), sq8(0, 3), sq8(4, 7))])  # the king may land behind the piece
+        self.assertEqual(apply_move(board, moves[0])[sq8(3, 6)], "W")  # international rules would keep a man here (tested above)
+        # a man that just walks onto the last row is promoted too
+        walk = find_move(put8(r1c2="w"), "w", [sq8(1, 2), sq8(0, 3)])
+        self.assertEqual(apply_move(put8(r1c2="w"), walk)[sq8(0, 3)], "W")
+
+    def test_flying_king_must_choose_a_landing_square_that_allows_the_next_capture(self):
+        board = put8(r7c0="W", r5c2="b", r3c2="b")
+        moves = legal_moves(board, "w")
+        self.assertTrue(moves)
+        self.assertTrue(all(len(m.captured) == 2 for m in moves))
+        self.assertEqual({m.path[1] for m in moves}, {sq8(4, 3)})
+
+    def test_king_moves_along_whole_diagonals(self):
+        self.assertEqual(len(legal_moves(put8(r7c0="W"), "w")), 7)
+
+    def test_kings_only_draw_after_30_plies_and_threefold_repetition(self):
+        board = put8(r7c0="W", r0c1="B")
+        self.assertEqual(outcome(board, "w", 29, 1), (None, None))
+        self.assertEqual(outcome(board, "w", rules.KINGS_ONLY_DRAW_PLIES_8, 1), ("draw", "kings_rule"))
+        self.assertEqual(outcome(board, "w", 0, 3), ("draw", "repetition"))
+        self.assertEqual(outcome(put8(r7c0="w"), "b", 0, 1), ("w", "no_moves"))
+
+    def test_random_playouts_keep_the_board_consistent(self):
+        rng = random.Random(8)
+        finished = 0
+        for _ in range(25):
+            board, color, quiet = rules.START_BOARD_8, "w", 0
+            seen = {rules.position_key(board, color): 1}
+            for _ply in range(300):
+                moves = legal_moves(board, color)
+                if not moves:
+                    finished += 1
+                    break
+                self.assertEqual(len({m.path for m in moves}), len(moves))
+                if any(m.is_capture for m in moves):
+                    self.assertTrue(all(m.is_capture for m in moves))
+                move = rng.choice(moves)
+                after = apply_move(board, move)
+                self.assertTrue(rules.validate_board(after))
+                self.assertEqual(sum(rules.count(board).values()) - sum(rules.count(after).values()), len(move.captured))
+                self.assertEqual(len(set(move.captured)), len(move.captured))
+                quiet = rules.next_quiet_count(quiet, board, move)
+                board, color = after, rules.other(color)
+                key = rules.position_key(board, color)
+                seen[key] = seen.get(key, 0) + 1
+                if outcome(board, color, quiet, seen[key])[0]:
+                    finished += 1
+                    break
+        self.assertGreater(finished, 0)
+
+
+class TestBot(unittest.TestCase):
+    def test_every_level_returns_a_legal_move_and_none_without_moves(self):
+        from app.services.games.checkers import bot
+
+        board = rules.START_BOARD_8
+        for level in (1, 2, 3):
+            move = bot.choose(board, "w", level, random.Random(level))
+            self.assertIn(move.path, [m.path for m in legal_moves(board, "w")])
+        self.assertIsNone(bot.choose(put8(r7c0="w"), "b", 3))
+
+    def test_the_bot_plays_the_mandatory_capture_at_every_level(self):
+        from app.services.games.checkers import bot
+
+        # white to move must capture (b at r4c3); only one capture: the bot plays it
+        board = put8(r5c2="w", r4c3="b", r7c6="w", r0c1="b")
+        for level in (1, 2, 3):
+            self.assertEqual(bot.choose(board, "w", level, random.Random(1)).captured, (sq8(4, 3),))
+
+    def test_hard_bot_beats_the_easy_bot(self):
+        from app.services.games.checkers import bot
+
+        wins = {"hard": 0, "easy": 0}
+        for g in range(2):  # the hard bot plays white once and black once
+            board, color, quiet, rng = rules.START_BOARD_8, "w", 0, random.Random(g)
+            hard_color = "b" if g % 2 else "w"
+            seen = {}
+            for _ in range(250):
+                move = bot.choose(board, color, 3 if color == hard_color else 1, rng)
+                if move is None:
+                    wins["hard" if color != hard_color else "easy"] += 1
+                    break
+                quiet = rules.next_quiet_count(quiet, board, move)
+                board, color = rules.apply_move(board, move), rules.other(color)
+                key = rules.position_key(board, color)
+                seen[key] = seen.get(key, 0) + 1
+                result, _ = outcome(board, color, quiet, seen[key])
+                if result:
+                    if result != "draw":
+                        wins["hard" if result == hard_color else "easy"] += 1
+                    break
+        self.assertGreater(wins["hard"], wins["easy"])
+
+
 if __name__ == "__main__":
     unittest.main()

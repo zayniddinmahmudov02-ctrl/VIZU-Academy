@@ -9,7 +9,7 @@ import { getMyStats } from "@/features/games/checkers/services/checkers-service"
 import { useTranslation } from "@/lib/i18n/use-translation";
 import { cn } from "@/lib/utils";
 
-/** "VIZU Dame" block on the profile (settings) page: own rating, rank, counters and the last games with a replay link. Own data only —
+/** "Shashka" block on the profile (settings) page: own rating, rank, counters and the last games with a replay link. Own data only —
  * opponents appear with their public display name, never with private details. */
 export default function CheckersProfileCard() {
   const { t, language } = useTranslation();
@@ -26,7 +26,7 @@ export default function CheckersProfileCard() {
           <h2 className="text-lg font-bold text-text-primary">{t("games.profileTitle")}</h2>
           <p className="text-sm text-text-secondary"><b className="text-text-primary" data-testid="profile-checkers-rating">{t("games.elo")} {me.rating}</b> · {rank}{me.position ? ` · ${t("games.position")} #${me.position}` : ""}</p>
         </div>
-        <Link href="/spiele/dame" prefetch={false} className="ml-auto rounded-xl bg-accent-blue px-4 py-2 text-sm font-semibold text-white hover:opacity-90">{t("games.profileOpen")}</Link>
+        <Link href="/spiele/shashka" prefetch={false} className="ml-auto rounded-xl bg-accent-blue px-4 py-2 text-sm font-semibold text-white hover:opacity-90">{t("games.profileOpen")}</Link>
       </div>
 
       <dl className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-5">
@@ -48,7 +48,7 @@ export default function CheckersProfileCard() {
               </span>
               <span className="min-w-0 flex-1 truncate text-text-primary">{t("games.against", { name: g.opponent ?? "…" })}</span>
               {g.rating_delta !== null && <span className="text-xs text-text-secondary">{signed(g.rating_delta)}</span>}
-              <Link href={`/spiele/dame/verlauf/${g.id}`} prefetch={false} className="text-xs font-semibold text-accent-blue hover:underline">{t("games.watchReplay")}</Link>
+              <Link href={`/spiele/shashka/verlauf/${g.id}`} prefetch={false} className="text-xs font-semibold text-accent-blue hover:underline">{t("games.watchReplay")}</Link>
             </li>
           ))}
         </ul>

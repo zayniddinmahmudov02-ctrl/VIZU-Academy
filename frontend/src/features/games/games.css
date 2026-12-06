@@ -1,4 +1,4 @@
-/* VIZU Spiele / VIZU Dame — board and piece look. Uses the Battle tokens (.battle-root: --bt-navy / --bt-gold / --bt-blue). */
+/* VIZU Spiele / Shashka — board and piece look. Uses the Battle tokens (.battle-root: --bt-navy / --bt-gold / --bt-blue). */
 
 .ck-board {
   --ck-light: #e9dcc0;
@@ -11,10 +11,21 @@
   box-shadow: 0 0 0 2px rgba(242, 196, 91, 0.55), 0 30px 70px -28px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 
+/* The 8×8 board is drawn with the a–h / 1–8 frame labels; the square numbers of the first edition's 10×10 board are hidden. The pages cap the board
+   width by the free height (dvh), so it always fits a phone screen without scrolling sideways. */
+.ck-board[data-size="8"] .ck-num {
+  display: none;
+}
+
+.ck-board[data-size="8"] .ck-piece {
+  width: 80%;
+  height: 80%;
+}
+
 .ck-grid {
   display: grid;
-  grid-template-columns: repeat(10, minmax(0, 1fr));
-  grid-template-rows: repeat(10, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--ck-n, 10), minmax(0, 1fr));
+  grid-template-rows: repeat(var(--ck-n, 10), minmax(0, 1fr));
   aspect-ratio: 1 / 1;
   border-radius: 0.5rem;
   overflow: hidden;

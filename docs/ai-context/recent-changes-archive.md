@@ -4,6 +4,7 @@ Older entries moved out of `recent-changes.md` (newest first).
 
 | Date | Change | Modules | Key files / docs |
 |---|---|---|---|
+| 2026-11-30 | **Goethe A1 Modelltests 1–10 (overlay 46)**: the owner's book entered, timed exam with 4 parts, official 60-point scoring, AI Schreiben / Sprechen, certificate "VIZU-Academy Vorbereitung zum Goethe"; **published the same day** with the publisher's answer key and the book audio (overlays 47 / 48) | Vorbereitung Goethe A1 | `services/mock_exam/goethe_a1*.py`, `module-registry.md` §23 |
 | 2026-11-30 | **A2: completion by the four skills + book word lists (overlay 45)**: videos do not count, Wortschatz / Frage des Themas optional; words of lessons 5–13 German–Uzbek, linked to the Wörterbuch, spoken by the browser like A1 | LMS, Wortschatz | `lms/progress.py`, `app/data/a2_wortliste.json` |
 | 2026-11-30 | **Hangs and "lesson cannot be ended" (overlay 44)**: cause = HTTP/3 errors between browser and Cloudflare + www pages calling the bare domain (preflight on every request) + a deploy during a live lesson; resend, same-origin on www, swap + UDP buffers, low-priority build | Frontend, server, video lessons | `fe/lib/network.ts` |
 | 2026-11-30 | **Multilevel answer keys from the owner's sheet (overlay 43)**: Hören 2–10 entered, Lesen 1–10 matched (11 answers of 2–6 corrected, 7–10 identical); finished results and MT1 untouched; ambiguous items listed in the key file | Vorbereitung Multilevel | `app/data/multilevel/{lesen,hoeren}-keys.json` |

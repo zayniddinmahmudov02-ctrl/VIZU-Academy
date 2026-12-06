@@ -34,12 +34,12 @@ const td = "py-1.5 pr-3 align-top text-sm text-[var(--admin-text-primary)]";
 const muted = "text-sm text-[var(--admin-text-secondary)]";
 const fmt = (iso: string | null) => (iso ? new Date(iso).toLocaleString("de-DE", { dateStyle: "short", timeStyle: "short" }) : "–");
 
-/** Game Management → Dame (online checkers): live and finished games, players, suspicious results, reports, motivation cards, clock / Elo settings. */
+/** Game Management → Shashka (online draughts): live and finished games, players, suspicious results, reports, motivation cards, clock / Elo settings. */
 export default function CheckersAdmin() {
   const [tab, setTab] = useState<Tab>("overview");
   return (
     <div data-testid="admin-checkers">
-      <AdminPageHeader title="Game Management · Dame" description="VIZU Dame (Online-Dame 10×10): Partien, Spieler, Auffälligkeiten, Meldungen, Wort-Karten und Spiel-Einstellungen." />
+      <AdminPageHeader title="Game Management · Shashka" description="Shashka (Online-Dame 8×8, auch gegen Bot; frühere 10×10-Partien bleiben sichtbar): Partien, Spieler, Auffälligkeiten, Meldungen, Wort-Karten und Spiel-Einstellungen." />
       <div className="mb-5 flex gap-1 overflow-x-auto rounded-xl bg-[var(--admin-card)] p-1 ring-1 ring-[var(--admin-border)]" role="tablist">
         {TABS.map((t) => (
           <button key={t.key} type="button" role="tab" aria-selected={tab === t.key} onClick={() => setTab(t.key)} data-testid={`admin-checkers-tab-${t.key}`}

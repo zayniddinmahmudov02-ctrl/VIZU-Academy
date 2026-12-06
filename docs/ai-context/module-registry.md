@@ -637,18 +637,18 @@ notifications, support, advertisements ("Werbung-Banner"), achievements.
 - **Tests:** `test_ai_teacher`, `test_teacher_questions`, `test_goethe_a1_product`, `test_ai_teacher_questions_migration`; E2E `learning-assist.spec.ts`
   (local seed `D:\vz_tmp\work\tm_e2e_seed.py`).
 
-## 26. Spiele hub + VIZU Dame (online International draughts, 2026-12-06, migration `d7a3c5e9b1f2`) — deployed (overlay 57)
+## 26. Spiele hub + Shashka (online Russian draughts 8x8, first edition "VIZU Dame" 10x10; 2026-12-06, migrations `d7a3c5e9b1f2`, `f2a8c4d6e1b9`) — deployed (overlays 57 + 59; overlay 59 = Shashka: 8x8 / 3 rows, 3 / 5 / 7 min, 30 min daily limit, bot with 3 levels, Uzbek student names, `/spiele/dame` -> `/spiele/shashka` redirect; details `docs/GAMES_CHECKERS.md` section 0)
 
 - **Backend:** `be/api/games/router.py` (`/games/checkers`, `/admin/games/checkers`, in `_ALL_ROUTERS`), `be/services/games/checkers/` (`rules` pure engine,
-  `matches` server-authoritative moves / queue / rooms / clock / settle, `stats` Elo + boards + replay, `vocab`, `admin`, `config`, `settings_store`),
+  `matches` server-authoritative moves / queue / rooms / bot / clock / daily limit / settle, `bot` (alpha-beta, levels 1-3), `stats` Elo + boards + replay, `vocab`, `admin`, `config`, `settings_store`),
   models `be/models/checkers.py` (8 tables), seed words `be/data/checkers/motivation_words.json`. Polling (no WebSocket), one row lock per match,
   unique `(match_id, ply)`, Elo exactly once (`rating_applied` + unique history).
-- **Frontend:** route group `fe/app/(games)/` (`/spiele`, `/spiele/dame`, `…/match/[id]`, `…/rangliste`, `…/verlauf/[id]`), `fe/features/games/` (hub, checkers
+- **Frontend:** route group `fe/app/(games)/` (`/spiele`, `/spiele/shashka`, `…/match/[id]`, `…/rangliste`, `…/verlauf/[id]`), `fe/features/games/` (hub, checkers
   board / lobby / match / leaderboard / replay / profile card, admin), `lib/i18n/games-translations.ts`, `app/admin/games/checkers`; sidebar "Spiele".
 - **Tests:** `test_checkers_rules`, `test_checkers`, `test_checkers_migration`; unit `checkers-board.test.mjs`; E2E `checkers.spec.ts` (two contexts, desktop + Pixel 7).
 - **Details / decisions / limitations:** `docs/GAMES_CHECKERS.md`.
 
-## 27. Medal -> free Mock Modelltest rewards (2026-12-06, migration `e1f6b3a9c8d4`) — LOCAL ONLY, not pushed / deployed
+## 27. Medal -> free Mock Modelltest rewards (2026-12-06, migration `e1f6b3a9c8d4`) — deployed (overlay 58, 2026-12-06; production: all medals inactive, all rules disabled, 0 entitlements)
 
 - **Backend:** models `be/models/mock_reward.py` (`mock_reward_rules` / `_entitlements` / `_events`), service `be/services/mock_rewards.py` (grant / reconcile / revoke / backfill / admin),
   new medal condition `LEVEL_COURSE_COMPLETED` in `be/services/achievements.py` (`level_course_completed`; `evaluate_user` ends with `reconcile_user`), access in
@@ -659,6 +659,7 @@ notifications, support, advertisements ("Werbung-Banner"), achievements.
   `/admin/achievements`, i18n `lib/i18n/mock-rewards-translations.ts` (`mockRewards`), medal form supports the new condition.
 - **Tests:** `test_mock_rewards` (23), `test_mock_rewards_migration`; E2E `mock-rewards.spec.ts` (desktop + Pixel 7).
 - **Details / rules / backfill / limits:** `docs/MEDAL_MOCK_REWARDS.md`.
+- **Dashboard (overlay 58, owner):** the Battle banner and the "O'quv vositalari" heading are gone from `/dashboard`; `learning-tools.tsx` now shows an O'yinlar tile (`dashboard-games-tile`, `/spiele`, Battle lives inside the hub) next to Stufe Bestimmung. `battle-banner.tsx` is unused.
 
 ## 22. VIZU Medienwelt (Bibliothek · Musik · Filme)
 

@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { Gamepad2, LayoutDashboard, Trophy } from "lucide-react";
 
 import BattleIcon from "@/components/icons/battle-icon";
-import { DameIcon } from "@/features/games/components/game-icons";
+import { ShashkaIcon } from "@/features/games/components/game-icons";
 import { useTranslation } from "@/lib/i18n/use-translation";
 import { cn } from "@/lib/utils";
 
@@ -14,13 +14,13 @@ const ITEMS = [
   { href: "/dashboard", key: "navDashboard", icon: LayoutDashboard },
   { href: "/spiele", key: "navHub", icon: Gamepad2 },
   { href: "/battle", key: "navBattle", icon: BattleIcon },
-  { href: "/spiele/dame", key: "navDame", icon: DameIcon },
-  { href: "/spiele/dame/rangliste", key: "navLeaderboard", icon: Trophy },
+  { href: "/spiele/shashka", key: "navShashka", icon: ShashkaIcon },
+  { href: "/spiele/shashka/rangliste", key: "navLeaderboard", icon: Trophy },
 ] as const;
 
 function isActive(pathname: string, href: string) {
   if (href === "/spiele") return pathname === "/spiele";
-  if (href === "/spiele/dame") return pathname === "/spiele/dame" || pathname.startsWith("/spiele/dame/match") || pathname.startsWith("/spiele/dame/verlauf");
+  if (href === "/spiele/shashka") return pathname === "/spiele/shashka" || pathname.startsWith("/spiele/shashka/match") || pathname.startsWith("/spiele/shashka/verlauf");
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
@@ -29,7 +29,7 @@ function isActive(pathname: string, href: string) {
 export default function GamesShell({ children }: { children: ReactNode }) {
   const { t } = useTranslation();
   const pathname = usePathname() ?? "";
-  const inMatch = pathname.startsWith("/spiele/dame/match");
+  const inMatch = pathname.startsWith("/spiele/shashka/match");
 
   return (
     <div className="battle-root games-root relative isolate" data-testid="games-root">

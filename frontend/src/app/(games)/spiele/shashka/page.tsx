@@ -2,6 +2,6 @@
 
 import Lobby from "@/features/games/checkers/components/lobby";
 
-export default function DamePage() {
+export default function ShashkaPage() {
   return <Lobby />;
 }

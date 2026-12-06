@@ -7,7 +7,7 @@ import { ArrowRight, Star, Swords, Trophy, Users } from "lucide-react";
 import BattleIcon from "@/components/icons/battle-icon";
 import { GlassPanel } from "@/features/battle/components/battle-ui";
 import { getBattleSummary } from "@/features/battle/services/battle-service";
-import { DameIcon } from "@/features/games/components/game-icons";
+import { ShashkaIcon } from "@/features/games/components/game-icons";
 import { getMyStats } from "@/features/games/checkers/services/checkers-service";
 import { useTranslation } from "@/lib/i18n/use-translation";
 import { cn } from "@/lib/utils";
@@ -26,14 +26,14 @@ interface GameCard {
   rating: string;
 }
 
-/** "O‘YINLAR / SPIELE": every real game of the platform in one place. A game appears here only when it exists in the product (Battle, Dame). */
+/** "O‘YINLAR / SPIELE": every real game of the platform in one place. A game appears here only when it exists in the product (Battle, Shashka). */
 export default function GamesHub() {
   const { t, language } = useTranslation();
   const battle = useQuery({ queryKey: ["battle-summary"], queryFn: getBattleSummary, staleTime: 30_000, retry: 1 });
-  const dame = useQuery({ queryKey: ["checkers-me"], queryFn: getMyStats, staleTime: 30_000, retry: 1 });
+  const shashka = useQuery({ queryKey: ["checkers-me"], queryFn: getMyStats, staleTime: 30_000, retry: 1 });
 
   const b = battle.data;
-  const d = dame.data;
+  const d = shashka.data;
   const cards: GameCard[] = [
     {
       id: "battle", href: "/battle", icon: <BattleIcon size={44} />, name: "VIZU Battle", desc: t("games.battleDesc"), difficulty: 2, difficultyKey: "games.diffMedium",
@@ -42,9 +42,9 @@ export default function GamesHub() {
       rating: b ? `${b.rank.title}` : "–",
     },
     {
-      id: "dame", href: "/spiele/dame", icon: <DameIcon size={44} />, name: "VIZU Dame", desc: t("games.dameDesc"), difficulty: 3, difficultyKey: "games.diffHard",
-      modes: t("games.dameModes"), players: t("games.twoPlayers"),
-      best: d && d.games > 0 ? t("games.dameBest", { rating: d.peak_rating, rank: language === "uz" ? d.rank.name_uz : d.rank.name }) : t("games.noBest"),
+      id: "shashka", href: "/spiele/shashka", icon: <ShashkaIcon size={44} />, name: t("games.shashkaName"), desc: t("games.shashkaDesc"), difficulty: 3, difficultyKey: "games.diffHard",
+      modes: t("games.shashkaModes"), players: t("games.twoPlayers"),
+      best: d && d.games > 0 ? t("games.shashkaBest", { rating: d.peak_rating, rank: language === "uz" ? d.rank.name_uz : d.rank.name }) : t("games.noBest"),
       rating: d ? `${t("games.elo")} ${d.rating}` : "–",
     },
   ];

@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { Clock3, Wifi, WifiOff } from "lucide-react";
+import Link from "next/link";
+import { Bot, BookOpen, Clock3, Wifi, WifiOff } from "lucide-react";
 
 import { API_URL } from "@/constants/api";
 import { apiAsset } from "@/features/battle/lib/battle-utils";
-import { formatClock, movePairs } from "@/features/games/checkers/lib/board";
-import type { MoveRow, PlayerView, VocabCard } from "@/features/games/checkers/services/checkers-service";
+import { formatClock, formatDaily, movePairs } from "@/features/games/checkers/lib/board";
+import type { DailyUsage, MoveRow, PlayerView, VocabCard } from "@/features/games/checkers/services/checkers-service";
 import { useTranslation } from "@/lib/i18n/use-translation";
 import { cn } from "@/lib/utils";
 
@@ -35,18 +36,25 @@ export function PlayerBar({ player, ms, running, isMe, connected, testid }: {
   connected: boolean | null;
   testid: string;
 }) {
-  const { t } = useTranslation();
+  const { t, language } = useTranslation();
   const low = ms < 30_000;
+  const bot = player?.is_bot === true;
+  const rank = language === "uz" ? player?.rank_uz ?? player?.rank : player?.rank;
+  const botLevel = player?.bot_level ? t(`games.botLevel${player.bot_level}`) : "";
   return (
     <div className={cn("bt-glass flex items-center gap-3 rounded-2xl px-3 py-2", running && "ring-2 ring-[var(--bt-gold)]/70 shadow-[var(--bt-glow-gold)]")} data-testid={testid} data-turn={running ? "1" : "0"}>
-      <CheckersAvatar name={player?.name} photo={player?.photo} size={44} />
+      {bot ? (
+        <span className="grid shrink-0 place-items-center rounded-full bg-[var(--bt-dark)] text-[var(--bt-gold)] ring-2 ring-[var(--bt-blue)]" style={{ width: 44, height: 44 }} data-testid="bot-avatar">
+          <Bot size={22} aria-hidden="true" />
+        </span>
+      ) : <CheckersAvatar name={player?.name} photo={player?.photo} size={44} />}
       <div className="min-w-0 flex-1">
         <p className="flex items-center gap-1.5 truncate text-sm font-black">
           <span className={cn("inline-block h-3 w-3 shrink-0 rounded-full ring-1 ring-white/40", player?.color === "w" ? "bg-[#f1ead8]" : "bg-[#262d3d]")} aria-hidden="true" />
-          <span className="truncate" data-testid={`${testid}-name`}>{isMe ? t("games.you") : (player?.name ?? "…")}</span>
+          <span className="truncate" data-testid={`${testid}-name`}>{isMe ? t("games.you") : bot ? t("games.botName", { level: botLevel }) : (player?.name ?? "…")}</span>
         </p>
         <p className="truncate text-[11px] font-semibold text-white/65">
-          {player?.rating != null ? `${t("games.elo")} ${player.rating}` : ""}{player?.rank ? ` · ${player.rank}` : ""}
+          {player?.rating != null ? `${t("games.elo")} ${player.rating}` : ""}{rank ? ` · ${rank}` : ""}
         </p>
       </div>
       {!isMe && connected !== null && (
@@ -95,7 +103,33 @@ export function VocabCardLayer({ card, ms, onDone }: { card: MoveRow | null; ms:
   );
 }
 
-/** Numbered move list in FMJD notation; the newest move is highlighted and scrolled into view. */
+/** Today's Shashka time against the daily limit; at the limit (and once the game is over) the student is sent back to the main lessons. */
+export function DailyLine({ daily, notice }: { daily: DailyUsage; notice: boolean }) {
+  const { t } = useTranslation();
+  return (
+    <div className="space-y-1.5 border-t border-white/10 pt-2" data-testid="daily-line" data-reached={daily.reached ? "1" : "0"}>
+      <p className="text-[11px] font-semibold text-white/65">
+        {t("games.dailyTitle")}: {t("games.dailyUsed", { used: formatDaily(daily.used_s), limit: daily.limit_minutes })}
+      </p>
+      {daily.reached && notice && <DailyLimitNotice daily={daily} />}
+    </div>
+  );
+}
+
+/** "Today's limit is used up — go back to the main lessons and learn German" with a link to the courses. */
+export function DailyLimitNotice({ daily }: { daily: DailyUsage }) {
+  const { t } = useTranslation();
+  return (
+    <div className="rounded-xl bg-[var(--bt-gold)]/15 p-3 ring-1 ring-[var(--bt-gold)]/40" role="status" data-testid="daily-limit-message">
+      <p className="text-sm font-bold text-[var(--bt-gold)]">{t("games.dailyLimitReached", { limit: daily.limit_minutes })}</p>
+      <Link href="/kurse" prefetch={false} data-testid="daily-limit-courses" className="bt-btn-start mt-2 inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-black">
+        <BookOpen size={15} aria-hidden="true" /> {t("games.toCourses")}
+      </Link>
+    </div>
+  );
+}
+
+/** Numbered move list (Shashka: a1–h8 squares; first-edition games: FMJD numbers); the newest move is highlighted and scrolled into view. */
 export function MoveList({ moves }: { moves: MoveRow[] }) {
   const { t } = useTranslation();
   const end = useRef<HTMLLIElement | null>(null);

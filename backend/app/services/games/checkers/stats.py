@@ -1,4 +1,4 @@
-"""VIZU Dame statistics: the player card, leaderboards (all time / week / month), personal rating history, match history and replay.
+"""Shashka statistics: the player card, leaderboards (all time / week / month), personal rating history, match history and replay.
 Public fields only: display name, profile photo, rating, rank, counters — never e-mail, phone or user ids of other players."""
 
 from datetime import datetime, timedelta, timezone
@@ -85,13 +85,13 @@ def leaderboard(db: Session, user: User, period: str = "all", page: int = 1) -> 
 
 def _row(position: int, u: User, p: CheckersPlayer, gain: int | None, viewer: User) -> dict:
     return {"position": position, "name": display_name(u), "photo": u.profile_image, "rating": p.rating, "rank": config.rank_for(p.rating)["name"],
-            "games": p.games, "wins": p.wins, "win_rate": _rate(p.wins, p.games), "period_gain": gain, "me": u.id == viewer.id}
+            "rank_uz": config.rank_for(p.rating)["name_uz"], "games": p.games, "wins": p.wins, "win_rate": _rate(p.wins, p.games), "period_gain": gain, "me": u.id == viewer.id}
 
 
 def history_page(db: Session, user: User, page: int = 1, size: int = config.HISTORY_PAGE) -> dict:
     """Finished games of the caller, newest first (indexed on white_id / black_id + finished_at)."""
     mine = or_(CheckersMatch.white_id == user.id, CheckersMatch.black_id == user.id)
-    base = select(CheckersMatch).where(mine, CheckersMatch.status == "finished")
+    base = select(CheckersMatch).where(mine, CheckersMatch.status == "finished", CheckersMatch.mode != "bot")  # games against the bot are practice, not history
     total = db.execute(select(func.count()).select_from(base.subquery())).scalar_one()
     rows = db.execute(base.order_by(CheckersMatch.finished_at.desc()).offset((page - 1) * size).limit(size)).scalars().all()
     ids = {m.black_id if m.white_id == user.id else m.white_id for m in rows}
@@ -113,12 +113,13 @@ def history_page(db: Session, user: User, page: int = 1, size: int = config.HIST
 def replay(db: Session, user: User, match_id) -> dict:
     """The caller's own finished game: players, result and every move with the board after it (computed here by replaying the stored moves)."""
     m = db.get(CheckersMatch, match_id)
-    if m is None or user.id not in (m.white_id, m.black_id):
+    if m is None or m.mode == "bot" or user.id not in (m.white_id, m.black_id):
         raise HTTPException(404, "MATCH_NOT_FOUND")
     if m.status != "finished":
         raise HTTPException(409, "MATCH_NOT_FINISHED")
     color = "w" if m.white_id == user.id else "b"
-    boards, board = [rules.START_BOARD], rules.START_BOARD
+    start = rules.start_board(rules.size_of(m.board))
+    boards, board = [start], start
     moves = matches.moves_view(db, m.id, 0)
     for mv in moves:
         board = rules.apply_move(board, rules.Move(tuple(mv["path"]), tuple(mv["captured"])))
@@ -128,6 +129,7 @@ def replay(db: Session, user: User, match_id) -> dict:
     view = lambda uid, c, b, a: {"name": display_name(users.get(uid)), "photo": users[uid].profile_image if uid in users else None, "color": c, "rating_before": b, "rating_after": a}  # noqa: E731
     return {
         "id": str(m.id), "mode": m.mode, "my_color": color, "result": m.result, "reason": m.finish_reason, "rated": m.rated, "plies": m.ply,
+        "size": rules.size_of(m.board), "time_minutes": m.time_minutes,
         "white": view(m.white_id, "w", m.white_rating_before, m.white_rating_after), "black": view(m.black_id, "b", m.black_rating_before, m.black_rating_after),
         "started_at": m.started_at.isoformat() if m.started_at else None, "finished_at": m.finished_at.isoformat() if m.finished_at else None,
         "moves": moves, "boards": boards,

@@ -61,17 +61,16 @@ test("anonymous visitors are sent to the login page", async ({ page }) => {
   await expect(page).toHaveURL(/\/login/, { timeout: 15_000 });
 });
 
-test("dashboard: Battle banner on top for a new student without any course, icon in the navigation", async ({ page, isMobile }) => {
+test("dashboard: O'yinlar tile instead of the Battle banner, no 'Lernwerkzeuge' heading, Battle inside the games hub", async ({ page, isMobile }) => {
   await login(page);
-  const banner = page.getByTestId("dashboard-battle-banner");
+  const games = page.getByTestId("dashboard-games-tile");
   const tools = page.getByTestId("dashboard-learning-tools");
-  await expect(banner).toBeVisible();
-  await expect(banner).toContainText("VIZU DEUTSCH BATTLE");
-  await expect(banner).toContainText("Fordere andere Spieler heraus und verbessere dein Deutsch!");
-  await expect(page.getByTestId("battle-banner-first")).toHaveText("Starte deine erste Battle!");
-  await expect(page.getByTestId("battle-banner-rank")).toHaveText("A1-Einsteiger");
-  await expect(banner.locator('svg[data-icon="battle"]')).toHaveCount(1);
-  await expect(tools.getByRole("heading", { name: "Lernwerkzeuge" })).toBeVisible();
+  await expect(games).toBeVisible();
+  await expect(games).toHaveAttribute("href", "/spiele");
+  await expect(games).toContainText("Spiele");
+  // 2026-12-06 (owner): the Battle banner and the "Lernwerkzeuge / O'quv vositalari" heading are gone from the dashboard
+  await expect(page.getByTestId("dashboard-battle-banner")).toHaveCount(0);
+  await expect(page.getByText("Lernwerkzeuge")).toHaveCount(0);
   await expect(tools.getByRole("link", { name: "Stufe Bestimmung öffnen" })).toBeVisible();
   // the Wörterbuch is a quick button under the Werbung banner (no second link in the tools row)
   await expect(tools.locator('a[href="/woerterbuch"]')).toHaveCount(0);
@@ -94,11 +93,11 @@ test("dashboard: Battle banner on top for a new student without any course, icon
   await expect(page).toHaveURL(/\/woerterbuch$/);
   await page.goto("/dashboard");
 
-  const bannerBox = await banner.boundingBox();
+  const gamesBox = await games.boundingBox();
   const hubBox = await page.getByTestId("dashboard-hub").boundingBox();
-  expect(hubBox!.y).toBeLessThan(bannerBox!.y); // the five main cards come first, the Battle banner follows directly below
+  expect(hubBox!.y).toBeLessThan(gamesBox!.y); // the five main cards come first, the O'yinlar tile follows directly below
   // starts on the first screen (above it: the compact Werbung banner and, since 2026-11-29, the quick buttons under it)
-  if (!isMobile) expect(bannerBox!.y).toBeLessThan(page.viewportSize()!.height);
+  if (!isMobile) expect(gamesBox!.y).toBeLessThan(page.viewportSize()!.height);
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   expect(overflow).toBeLessThanOrEqual(1);
   // since 2026-12-06 Battle lives inside the games hub: the sidebar has one "Spiele" entry (/spiele), Battle itself is a card there
@@ -107,7 +106,9 @@ test("dashboard: Battle banner on top for a new student without any course, icon
     await expect(page.locator('aside a[href="/battle"]')).toHaveCount(0);
   }
 
-  await page.getByTestId("battle-banner-cta").click();
+  await games.click();
+  await expect(page).toHaveURL(/\/spiele$/);
+  await page.goto("/battle");
   await expect(page).toHaveURL(/\/battle$/);
   await expect(page.getByTestId("battle-home")).toBeVisible({ timeout: 15_000 });
   await expect(page.getByTestId("battle-nav").locator('svg[data-icon="battle"]').first()).toBeVisible();

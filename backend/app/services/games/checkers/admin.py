@@ -1,4 +1,4 @@
-"""VIZU Dame admin: live and finished games, player search, suspicious results, reports, usage numbers, vocabulary cards.
+"""Shashka admin: live and finished games, player search, suspicious results, reports, usage numbers, vocabulary cards.
 Reads: any admin panel role; writes: content editors (cards, report decisions); the clock / Elo settings are Super Admin only (see the router)."""
 
 import json
@@ -48,7 +48,8 @@ def overview(db: Session) -> dict:
 def _match_row(m: CheckersMatch, users: dict) -> dict:
     return {
         "id": str(m.id), "mode": m.mode, "status": m.status, "ply": m.ply, "result": m.result, "reason": m.finish_reason, "rated": m.rated,
-        "white": display_name(users.get(m.white_id)), "black": display_name(users.get(m.black_id)) if m.black_id else None,
+        "white": display_name(users.get(m.white_id)), "black": display_name(users.get(m.black_id)) if m.black_id else ("Bot" if m.mode == "bot" else None),
+        "time_minutes": m.time_minutes, "bot_level": m.bot_level,
         "white_rating": [m.white_rating_before, m.white_rating_after], "black_rating": [m.black_rating_before, m.black_rating_after],
         "created_at": m.created_at.isoformat(), "finished_at": m.finished_at.isoformat() if m.finished_at else None,
     }
@@ -77,7 +78,8 @@ def match_detail(db: Session, match_id) -> dict:
         raise HTTPException(404, "MATCH_NOT_FOUND")
     users = _names(db, {i for i in (m.white_id, m.black_id) if i})
     moves = matches.moves_view(db, m.id, 0)
-    boards, board = [rules.START_BOARD], rules.START_BOARD
+    start = rules.start_board(rules.size_of(m.board))
+    boards, board = [start], start
     for mv in moves:
         board = rules.apply_move(board, rules.Move(tuple(mv["path"]), tuple(mv["captured"])))
         boards.append(board)

@@ -1,4 +1,4 @@
-"""VIZU Dame settings, Elo rating and rank names — pure functions plus the admin-tunable defaults.
+"""Shashka settings, Elo rating and rank names — pure functions plus the admin-tunable defaults.
 
 Elo: expected = 1 / (1 + 10 ** ((opponent - own) / 400)); new = own + K * (score - expected), score 1 / 0.5 / 0. K = K_NEW for a player with fewer than
 NEW_PLAYER_GAMES rated games (ratings settle quickly), else K. Ratings never go below RATING_FLOOR. The winner's gain and the loser's loss are
@@ -10,8 +10,9 @@ RATING_FLOOR = 100
 
 # key -> (default, min, max, description) — stored in checkers_settings, changed by the Super Admin
 SETTINGS: dict[str, tuple[int, int, int, str]] = {
-    "match_minutes": (10, 1, 60, "Minutes on each player's clock"),
-    "increment_seconds": (5, 0, 30, "Seconds added to the clock after each move"),
+    "match_minutes": (5, 1, 60, "Default minutes on each player's clock (students choose 3, 5 or 7)"),
+    "increment_seconds": (2, 0, 30, "Seconds added to the clock after each move"),
+    "daily_limit_minutes": (30, 1, 600, "Minutes of Shashka per student and day (own thinking time, Asia/Tashkent day); then: back to the main lessons"),
     "reconnect_seconds": (60, 15, 600, "A player who has not polled for this long (a lost connection) forfeits"),
     "k_factor": (24, 4, 64, "Elo K factor"),
     "k_factor_new": (40, 4, 64, "Elo K factor for players with fewer than new_player_games rated games"),
@@ -22,6 +23,12 @@ SETTINGS: dict[str, tuple[int, int, int, str]] = {
     "queue_stale_seconds": (15, 5, 120, "A waiting player who has not polled for this long leaves the queue"),
 }
 DEFAULTS = {k: v[0] for k, v in SETTINGS.items()}
+
+# the game lengths a student can choose (minutes on each clock) and the bot levels (1 easy, 2 medium, 3 hard)
+ALLOWED_MINUTES = (3, 5, 7)
+BOT_LEVELS = (1, 2, 3)
+# the learning day of the daily limit: Uzbekistan has no daylight saving time (UTC+5)
+DAY_OFFSET_HOURS = 5
 
 # matchmaking: the rating window widens with the waiting time (seconds -> max rating difference)
 MATCH_WINDOWS = ((10, 100), (25, 250), (None, None))
@@ -52,7 +59,8 @@ def rank_for(rating: int) -> dict:
             i = n
     floor, de, uz = RANKS[i]
     nxt = RANKS[i + 1] if i + 1 < len(RANKS) else None
-    return {"index": i, "name": de, "name_uz": uz, "floor": floor, "next_at": nxt[0] if nxt else None, "next_name": nxt[1] if nxt else None}
+    return {"index": i, "name": de, "name_uz": uz, "floor": floor, "next_at": nxt[0] if nxt else None, "next_name": nxt[1] if nxt else None,
+            "next_name_uz": nxt[2] if nxt else None}
 
 
 def expected_score(own: int, opponent: int) -> float:

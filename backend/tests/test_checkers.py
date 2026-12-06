@@ -1,6 +1,6 @@
-"""VIZU Dame (online checkers): Elo and ranks, the motivation words, the API contract, and — against PostgreSQL (VIZU_WB_TEST_DB_URL = a migrated test
+"""Shashka (online Russian draughts 8x8): Elo and ranks, the motivation words, the API contract, and — against PostgreSQL (VIZU_WB_TEST_DB_URL = a migrated test
 database) — matchmaking, private rooms, server-side move validation, one stored card per valid move, clocks, resign / draw / timeout / abandon, the
-rating update (exactly once), leaderboards and the admin rules. The rules engine itself is covered by test_checkers_rules."""
+rating update (exactly once), leaderboards and the admin rules, game lengths 3 / 5 / 7, the daily limit and bot games. The rules engine itself is covered by test_checkers_rules."""
 
 import os
 import threading
@@ -99,7 +99,7 @@ class TestApiContract(unittest.TestCase):
             for prefix in ("", "/api/v1"):
                 with self.subTest(path=prefix + path):
                     self.assertEqual(client.get(prefix + path).status_code, 401)
-        for path, body in (("/games/checkers/queue", None), ("/games/checkers/rooms", None), ("/games/checkers/rooms/join", {"code": "ABCDEF"}),
+        for path, body in (("/games/checkers/queue", None), ("/games/checkers/rooms", None), ("/games/checkers/bot", {"level": 1}), ("/games/checkers/rooms/join", {"code": "ABCDEF"}),
                            (f"/games/checkers/matches/{mid}/move", {"ply": 0, "path": [31, 27]}), (f"/games/checkers/matches/{mid}/resign", None),
                            (f"/games/checkers/matches/{mid}/draw/offer", None), (f"/games/checkers/matches/{mid}/report", {"reason": "other"})):
             with self.subTest(path=path):
@@ -122,6 +122,19 @@ class TestApiContract(unittest.TestCase):
             ReportIn(reason="cheating", user_id="x")
         with self.assertRaises(ValidationError):
             RoomJoinIn(code="ABCDEF", rating=1)
+
+    def test_start_bodies_accept_only_the_offered_lengths_and_levels(self):
+        from pydantic import ValidationError
+
+        from app.api.games.router import BotIn, StartIn
+
+        self.assertEqual((StartIn().minutes, StartIn(minutes=7).minutes, BotIn(level=3, minutes=3).level), (None, 7, 3))
+        for bad in ({"minutes": 4}, {"minutes": 60}, {"minutes": 5, "rated": True}):
+            with self.subTest(bad=bad), self.assertRaises(ValidationError):
+                StartIn(**bad)
+        for bad in ({"level": 0}, {"level": 4}, {"minutes": 5}, {"level": 1, "board": "w" * 32}):
+            with self.subTest(bad=bad), self.assertRaises(ValidationError):
+                BotIn(**bad)
 
 
 @unittest.skipUnless(DB_URL, "integration test: set VIZU_WB_TEST_DB_URL to a migrated test database")
@@ -334,7 +347,7 @@ class TestCheckersDb(unittest.TestCase):
         white, black = self._colors(mid)
         with self._at(0):
             s = matches.state(self.db, uuid.UUID(mid), self.user[white])
-            self.assertEqual(len(s["legal"]), 9)
+            self.assertEqual(len(s["legal"]), 7)  # Shashka 8x8: 7 first moves
             self.assertEqual(matches.state(self.db, uuid.UUID(mid), self.user[black])["legal"], [])  # the opponent gets no hints
             path = s["legal"][0]["path"]
             self.assertEqual(self._status(matches.move, self.db, self.user[black], uuid.UUID(mid), 0, path), (409, "NOT_YOUR_TURN"))
@@ -514,10 +527,10 @@ class TestCheckersDb(unittest.TestCase):
         mid = self._pair()
         self._play(mid, 8)
         white, black = self._colors(mid)
-        for t in range(50, 600, 50):  # both players keep polling (alive), only the clock of the player to move (white: 600 s + 4 × 5 s) runs out
+        for t in range(50, 300, 50):  # both players keep polling (alive), only the clock of the player to move (white: 300 s + 4 × 2 s) runs out
             for who in (white, black):
                 self.assertEqual(self._poll(mid, who, t)["status"], "active")
-        s = self._poll(mid, "anna", 650)
+        s = self._poll(mid, "anna", 350)
         self.assertEqual((s["status"], s["result"]["reason"]), ("finished", "timeout"))
         self.assertEqual(s["result"]["outcome"], "win" if s["my_color"] == "b" else "loss")  # white was to move and ran out of time
         self.assertEqual(self.db.query(CheckersRatingHistory).count(), 2)
@@ -641,23 +654,134 @@ class TestCheckersDb(unittest.TestCase):
         self.db.commit()
         vocab.invalidate()
         # settings
-        self.assertEqual(settings_store.get_all(self.db)["match_minutes"], 10)
-        items = settings_store.update(self.db, boss, {"match_minutes": 15, "reconnect_seconds": 90})
-        self.assertEqual({i["key"]: i["value"] for i in items}["match_minutes"], 15)
+        self.assertEqual(settings_store.get_all(self.db)["match_minutes"], 5)
+        items = settings_store.update(self.db, boss, {"match_minutes": 7, "reconnect_seconds": 90})
+        self.assertEqual({i["key"]: i["value"] for i in items}["match_minutes"], 7)
         for bad in ({"nope": 1}, {"k_factor": 500}, {"k_factor": True}):
             self.assertEqual(self._status(settings_store.update, self.db, boss, bad)[0], 422)
         self.assertEqual(settings_store.get_all(self.db)["reconnect_seconds"], 90)
         mid = self._pair()
-        self.assertEqual(self.db.get(__import__("app.models.checkers", fromlist=["x"]).CheckersMatch, uuid.UUID(mid)).white_ms, 15 * 60 * 1000)
-        settings_store.update(self.db, boss, {"match_minutes": 10, "reconnect_seconds": 60})
+        self.assertEqual(self.db.get(__import__("app.models.checkers", fromlist=["x"]).CheckersMatch, uuid.UUID(mid)).white_ms, 7 * 60 * 1000)  # no length chosen: the admin default (7 is one of 3 / 5 / 7)
+        settings_store.update(self.db, boss, {"match_minutes": 5, "reconnect_seconds": 60})
         ov = admin.overview(self.db)
         self.assertEqual((ov["active"], ov["queue"]), (1, 0))
         listing = admin.match_list(self.db, "active", "rated", "anna", 1)
         self.assertEqual(listing["total"], 1)
-        self.assertEqual(admin.match_detail(self.db, uuid.UUID(mid))["boards"], [__import__("app.services.games.checkers.rules", fromlist=["x"]).START_BOARD])
+        self.assertEqual(admin.match_detail(self.db, uuid.UUID(mid))["boards"], [__import__("app.services.games.checkers.rules", fromlist=["x"]).start_board(8)])
         self.assertEqual(admin.match_list(self.db, None, None, "nobody-has-this-name", 1)["total"], 0)
         self.assertEqual(admin.players(self.db, "anna", 1)["total"], 1)
         self.assertIn("short_rated", admin.suspicious(self.db))
+
+    # Shashka: game length, daily limit, bot
+
+    def test_quick_match_pairs_only_the_same_game_length(self):
+        from app.models.checkers import CheckersQueue
+        from app.services.games.checkers import matches
+
+        with self._at(0):
+            self.assertEqual(matches.queue(self.db, self.user["anna"], 3)["status"], "queued")
+            self.assertEqual(matches.queue(self.db, self.user["bek"], 7)["status"], "queued")  # another length: no match
+            self.assertEqual(self.db.query(CheckersQueue).count(), 2)
+            m = matches.queue(self.db, self.user["carl"], 3)
+        self.assertEqual((m["status"], m["time_minutes"], m["size"]), ("active", 3, 8))
+        self.assertEqual(m["clock"]["white_ms"], 3 * 60 * 1000)
+        self.assertEqual(len(m["board"]), 32)
+        with self._at(1):
+            self.assertEqual(self._status(matches.queue, self.db, self.user["anna"], 4), (422, "MINUTES_INVALID"))
+
+    def test_private_room_uses_the_chosen_length(self):
+        from app.services.games.checkers import matches
+
+        with self._at(0):
+            room = matches.create_room(self.db, self.user["anna"], 7)
+            self.assertEqual(room["time_minutes"], 7)
+            joined = matches.join_room(self.db, self.user["bek"], room["room_code"])
+        self.assertEqual((joined["status"], joined["clock"]["white_ms"], joined["mode"]), ("active", 7 * 60 * 1000, "friendly"))
+
+    def test_bot_match_is_unrated_and_the_bot_answers_every_move(self):
+        from app.models.checkers import CheckersMove, CheckersRatingHistory
+        from app.services.games.checkers import matches
+
+        with self._at(0):
+            s = matches.start_bot(self.db, self.user["anna"], 2, 3)
+            self.assertEqual((s["mode"], s["my_color"], s["turn"], s["bot_level"], s["time_minutes"], s["size"]), ("bot", "w", "w", 2, 3, 8))
+            self.assertTrue(s["opponent"]["is_bot"])
+            self.assertEqual(self._status(matches.start_bot, self.db, self.user["anna"], 1), (409, "MATCH_ALREADY_OPEN"))
+            self.assertEqual(self._status(matches.start_bot, self.db, self.user["bek"], 7), (422, "BOT_LEVEL_INVALID"))
+        mid = uuid.UUID(s["id"])
+        for i in range(6):
+            with self._at(1 + i):
+                view = matches.state(self.db, mid, self.user["anna"])
+                self.assertEqual(view["turn"], "w")
+                view = matches.move(self.db, self.user["anna"], mid, view["ply"], view["legal"][0]["path"])
+            self.assertEqual((view["turn"], view["ply"] % 2), ("w", 0))  # the bot has replied: white to move again
+            self.assertEqual(view["clock"]["black_ms"], 3 * 60 * 1000)  # the bot's clock never runs
+        self.assertEqual(self.db.query(CheckersMove).filter_by(match_id=mid, color="b").count(), 6)
+        with self._at(20):
+            self.assertEqual(self._status(matches.draw_action, self.db, self.user["anna"], mid, "offer"), (409, "DRAW_NOT_AVAILABLE"))
+            res = matches.resign(self.db, self.user["anna"], mid)
+        self.assertEqual((res["status"], res["result"]["outcome"], res["result"]["rated"]), ("finished", "loss", False))
+        player = matches.get_player(self.db, self.ids["anna"])
+        self.assertEqual((player.rating, player.games, player.rated_games), (1000, 0, 0))
+        self.assertEqual(self.db.query(CheckersRatingHistory).count(), 0)
+        with self._at(21):
+            self.assertIsNone(matches.current(self.db, self.user["anna"]))  # nothing is open any more
+            self.assertEqual(self._status(matches.report_match, self.db, self.user["anna"], mid, "other", None), (404, "MATCH_NOT_FOUND"))
+
+    def test_bot_match_stranger_cannot_read_and_history_hides_it(self):
+        from app.services.games.checkers import matches, stats
+
+        with self._at(0):
+            s = matches.start_bot(self.db, self.user["anna"], 1, 5)
+            self.assertEqual(self._status(matches.state, self.db, uuid.UUID(s["id"]), self.user["bek"]), (403, "NOT_A_PLAYER"))
+            matches.resign(self.db, self.user["anna"], uuid.UUID(s["id"]))
+            self.assertEqual(stats.history_page(self.db, self.user["anna"])["total"], 0)
+            self.assertEqual(self._status(stats.replay, self.db, self.user["anna"], uuid.UUID(s["id"])), (404, "MATCH_NOT_FOUND"))
+
+    def test_daily_limit_counts_own_thinking_time_and_blocks_new_games(self):
+        from app.models.checkers import CheckersMove
+        from app.services.games.checkers import matches, settings_store
+
+        settings_store.update(self.db, self.user["boss"], {"daily_limit_minutes": 2})
+        with self._at(0):
+            s = matches.start_bot(self.db, self.user["anna"], 1, 7)
+            self.assertEqual((s["daily"]["used_s"], s["daily"]["limit_s"], s["daily"]["reached"]), (0, 120, False))
+        mid = uuid.UUID(s["id"])
+        with self._at(100):  # 100 s of thinking before the first move
+            view = matches.state(self.db, mid, self.user["anna"])
+            self.assertEqual(view["daily"]["used_s"], 100)  # the running turn counts
+            view = matches.move(self.db, self.user["anna"], mid, 0, view["legal"][0]["path"])
+        self.assertEqual(self.db.query(CheckersMove).filter_by(match_id=mid, color="w").one().spent_ms, 100_000)
+        with self._at(130):  # 100 s stored + 30 s running = 130 s >= 120 s
+            view = matches.state(self.db, mid, self.user["anna"])
+            self.assertEqual((view["daily"]["reached"], view["daily"]["remaining_s"], view["status"]), (True, 0, "active"))  # the running game may be finished
+            matches.resign(self.db, self.user["anna"], mid)
+            for call in (lambda: matches.start_bot(self.db, self.user["anna"], 1, 3), lambda: matches.queue(self.db, self.user["anna"], 3),
+                         lambda: matches.create_room(self.db, self.user["anna"], 3)):
+                with self.assertRaises(HTTPException) as ctx:
+                    call()
+                self.assertEqual((ctx.exception.status_code, ctx.exception.detail), (403, "DAILY_LIMIT_REACHED"))
+            matches.start_bot(self.db, self.user["bek"], 1, 3)  # other students are not affected
+        with self._at(24 * 3600 + 3600):  # the next day the limit is fresh again
+            self.assertFalse(matches.daily_usage(self.db, self.ids["anna"])["reached"])
+        settings_store.update(self.db, self.user["boss"], {"daily_limit_minutes": 30})
+
+    def test_daily_limit_blocks_joining_a_room_without_time(self):
+        from app.services.games.checkers import matches, settings_store
+
+        settings_store.update(self.db, self.user["boss"], {"daily_limit_minutes": 1})
+        with self._at(0):
+            s = matches.start_bot(self.db, self.user["bek"], 1, 3)
+        with self._at(70):  # bek thinks for 70 s: the 1 minute limit is used up
+            view = matches.state(self.db, uuid.UUID(s["id"]), self.user["bek"])
+            matches.move(self.db, self.user["bek"], uuid.UUID(s["id"]), 0, view["legal"][0]["path"])
+            matches.resign(self.db, self.user["bek"], uuid.UUID(s["id"]))
+            room = matches.create_room(self.db, self.user["carl"], 5)
+            self.assertEqual(self._status(matches.join_room, self.db, self.user["bek"], room["room_code"]), (403, "DAILY_LIMIT_REACHED"))
+            # with a bigger limit (the admin changes it) the same student can join
+            settings_store.update(self.db, self.user["boss"], {"daily_limit_minutes": 30})
+            matches.join_room(self.db, self.user["bek"], room["room_code"])
+        settings_store.update(self.db, self.user["boss"], {"daily_limit_minutes": 30})
 
 
 if __name__ == "__main__":

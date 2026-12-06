@@ -1,8 +1,27 @@
-# VIZU Spiele / O‘yinlar and VIZU Dame (online checkers)
+# VIZU Spiele / O‘yinlar and Shashka (online checkers; first edition: VIZU Dame)
 
 Status 2026-12-06: **implemented, tested locally and DEPLOYED to production as overlay 57** (owner: "deploy it full"; not pushed to GitHub yet). Migration
 `d7a3c5e9b1f2` (Alembic head, one head) applied; no match has been played on production by Claude (no test users). Master task: Battle 500-point levels, games hub, professional online checkers.
 
+## 0. Shashka (overlay 59, 2026-12-06, migration `f2a8c4d6e1b9`) — supersedes the VIZU Dame ruleset of section 3
+
+Owner request: rename to **Shashka**, student names in Uzbek (language-aware: `uz` / `de` via namespace `games`), phone-fit board, 3 rows of pieces, game
+length 3 / 5 / 7 min, 30 min per day per participant, bot with a selectable level, deploy.
+
+- **Rules = Russian draughts 8×8** (`rules.py`): 32 dark squares, 12 pieces per side (3 rows), bottom-left `a1` is dark, notation `a1`–`h8`. Men move forward, capture
+  forwards and backwards; kings are flying; capture is mandatory but there is **no majority rule** (any capture sequence); a man reaching the last row mid-capture becomes a king and
+  keeps capturing as a king; a king must pick a landing square that allows the next capture. Draws: threefold repetition, kings-only 30 plies, agreement.
+  The 10×10 engine stays for old games / replays (board length 50 selects it); `/home` returns the active `rules`.
+- **Game length:** `time_minutes` 3 / 5 / 7 (Pydantic `Literal` + `_minutes`), no increment. The queue pairs only players with the same length (`checkers_queue.minutes`); rooms carry their length.
+- **Daily limit:** setting `daily_limit_minutes` (30). Usage per user = own `spent_ms` of today's matches (UTC+5 day) + the last turn of a finished game + the running turn. At the limit a new
+  game (queue / room / join / bot) is refused with 403 `DAILY_LIMIT_REACHED`; a running game can be finished. The match view and `/home` carry `daily` `{used_s, limit_s, remaining_s, limit_minutes, reached}`;
+  the UI then says "endi asosiy darslarga qayting, nemis tili o'rganing" with a link to `/kurse`.
+- **Bot:** `POST /games/checkers/bot {level 1-3, minutes}` → match `mode='bot'`, human = white, `black_id` NULL, unrated, no Elo, no Battle points, not in history / replay / reports. The bot answers
+  synchronously inside `move()` (`bot.py`: alpha-beta, level 1 = shallow + 50 % random move, level 2 = depth 3 with tolerance, level 3 = depth ≤ 8, time-boxed). Its clock never runs; no draw offers.
+- **UI:** `/spiele/shashka` (+ `match/{id}`, `rangliste`, `verlauf/{id}`; `/spiele/dame/*` redirect in `next.config.ts`), board width capped by free height so it fits a phone without sideways scrolling.
+- **Database:** `checkers_matches.time_minutes`, `bot_level` (+ `ck_checkers_matches_bot_level`), `checkers_queue.minutes` (default 5); `ck_checkers_matches_mode` now `rated|friendly|bot`. Downgrade deletes bot matches first (`test_shashka_migration`).
+- **Word cards off (2026-12-06, owner: stop the words in Shashka):** the match screen no longer renders `VocabCardLayer` (frontend only; server still sends `card` per move, admin Wort-Karten unchanged; to bring them back re-add the layer in `match-view.tsx`). Deployed frontend-only, slot `.next-a`, backup `pre-shashka-nowords-20261206-102953`.
+- **Tests:** `test_checkers_rules` (Shashka engine), `test_checkers` (bot, lengths, daily limit), `test_shashka_migration`; unit `checkers-board.test.mjs`; E2E `checkers.spec.ts` (+ describe "Shashka — Uzbek names, game length, bot, daily limit").
 ## 1. What exists
 
 | Part | Where |
@@ -33,7 +52,7 @@ other game. Battle and Dame are the two real games.
 - UI: level panel on the Battle home (current level, total points, in-level progress, points needed, progress bar, next-level preview), result
   screen with the bonus lines, level-up overlay with the new level name.
 
-## 3. VIZU Dame — ruleset (International draughts, FMJD, 10×10)
+## 3. VIZU Dame — first-edition ruleset (International draughts, FMJD, 10×10; replaced by Shashka, see section 0)
 
 Implemented in `rules.py` (pure engine, 24 unit tests):
 
@@ -118,6 +137,6 @@ unique `(match_id, ply)`, unique `(user_id, match_id)` history, unique room code
 
 - Polling instead of WebSocket (see 4). Capacity measured locally: 20 players polling at 0.8 s = 24 requests / s, p50 84 ms, p95 137 ms, 0 errors
   (load generator on the same machine); one poll = 6 SQL statements. A few hundred simultaneous players would justify WebSocket / more workers.
-- No computer opponent / practice mode, no spectators, no in-game chat.
+- Computer opponent exists since overlay 59 (Shashka bot, unrated); no spectators, no in-game chat.
 - Rate limiter is per process (fine for the single production worker).
 - Rank ranges are a first proposal. Deployed 2026-12-06 (backup `pre-spiele-dame-20261205-235619`); the E2E and load numbers above are from the local stack, not production.

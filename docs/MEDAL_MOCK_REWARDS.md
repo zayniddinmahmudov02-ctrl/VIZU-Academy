@@ -1,7 +1,7 @@
 # Medal → free Mock Modelltest rewards ("Free Course Completion Reward")
 
-Status 2026-12-06: **built and tested locally only** — not pushed, not deployed, migration `e1f6b3a9c8d4` not run on production,
-no production medal activated, no reward granted. Activation on production is an explicit Super Admin action after the owner approves a deploy.
+Status 2026-12-06: **DEPLOYED (overlay 58, owner approval)**; first built and tested locally — migration `e1f6b3a9c8d4` applied on production, backend + frontend live,
+the five seeded medals are inactive, all rules disabled, 0 entitlements, nothing granted. Activation is an explicit Super Admin action (Admin → Achievements → Mock-Belohnungen: activate the medal, enable the rule, review the backfill plan).
 
 ## 1. Business rules
 

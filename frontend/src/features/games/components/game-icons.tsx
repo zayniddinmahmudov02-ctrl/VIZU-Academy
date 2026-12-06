@@ -2,11 +2,11 @@ import { useId } from "react";
 
 import { cn } from "@/lib/utils";
 
-/** VIZU Dame game icon (a game icon, not the VIZU logo): a crowned gold draughts king on a navy disc. Same props as a lucide icon. */
-export function DameIcon({ size = 24, className }: { size?: number; className?: string; strokeWidth?: number }) {
+/** Shashka game icon (a game icon, not the VIZU logo): a crowned gold draughts king on a navy disc. Same props as a lucide icon. */
+export function ShashkaIcon({ size = 24, className }: { size?: number; className?: string; strokeWidth?: number }) {
   const id = useId().replace(/:/g, "");
   return (
-    <svg width={size} height={size} viewBox="0 0 64 64" className={cn("shrink-0", className)} aria-hidden="true" data-icon="dame">
+    <svg width={size} height={size} viewBox="0 0 64 64" className={cn("shrink-0", className)} aria-hidden="true" data-icon="shashka">
       <defs>
         <linearGradient id={`dg${id}`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor="#FFF2C4" />

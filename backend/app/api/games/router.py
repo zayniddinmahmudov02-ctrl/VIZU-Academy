@@ -1,4 +1,4 @@
-"""VIZU Dame API (online international draughts).
+"""Shashka API (online Russian draughts 8x8, with a bot; the first edition was "VIZU Dame" 10x10 and its path stays /games/checkers).
 
 Student routes (/games/checkers) need a logged-in user (`get_current_user`); the caller is always the token's user. Bodies never carry a user id, board,
 winner, rating or time (extra fields are rejected): a move is `{ply, path}` and the server decides whether it is legal and whose turn it is.
@@ -33,7 +33,7 @@ class MoveIn(_In):
     path: list[int] = Field(min_length=2, max_length=40)
 
     def squares(self) -> list[int]:
-        if any(not 0 <= s < 50 for s in self.path):
+        if any(not 0 <= s < 50 for s in self.path):  # (the service checks the move against the board of the match: 32 squares in Shashka)
             from fastapi import HTTPException
 
             raise HTTPException(422, "ILLEGAL_MOVE")
@@ -42,6 +42,17 @@ class MoveIn(_In):
 
 class RoomJoinIn(_In):
     code: str = Field(min_length=4, max_length=8)
+
+
+class StartIn(_In):
+    """Game length for a quick match / private room (3, 5 or 7 minutes; omitted = the default)."""
+
+    minutes: Literal[3, 5, 7] | None = None
+
+
+class BotIn(_In):
+    level: Literal[1, 2, 3]
+    minutes: Literal[3, 5, 7] | None = None
 
 
 class ReportIn(_In):
@@ -62,14 +73,15 @@ def home(db: Session = Depends(get_db), user: User = Depends(get_current_user)):
     board = stats.leaderboard(db, user, "all", 1)
     cfg = settings_store.get_all(db)
     return {"me": mine, "open_match_id": str(open_match.id) if open_match else None, "leaderboard": {"items": board["items"][:5], "me": board["me"]},
-            "ranks": [{"floor": f, "name": de, "name_uz": uz} for f, de, uz in config.RANKS],
-            "rules": {"board": "10x10", "match_minutes": cfg["match_minutes"], "increment_seconds": cfg["increment_seconds"], "start_rating": config.START_RATING}}
+            "ranks": [{"floor": f, "name": de, "name_uz": uz} for f, de, uz in config.RANKS], "daily": matches.daily_usage(db, user.id, cfg=cfg),
+            "rules": {"board": "8x8", "match_minutes": matches._minutes(None, cfg), "minutes_options": list(config.ALLOWED_MINUTES), "bot_levels": list(config.BOT_LEVELS),
+                      "increment_seconds": cfg["increment_seconds"], "start_rating": config.START_RATING}}
 
 
 @router.post("/queue")
-def join_queue(db: Session = Depends(get_db), user: User = Depends(get_current_user)):
+def join_queue(data: StartIn | None = None, db: Session = Depends(get_db), user: User = Depends(get_current_user)):
     matches.throttle(user.id, "queue")
-    return matches.queue(db, user)
+    return matches.queue(db, user, data.minutes if data else None)
 
 
 @router.delete("/queue")
@@ -78,9 +90,16 @@ def leave_queue(db: Session = Depends(get_db), user: User = Depends(get_current_
 
 
 @router.post("/rooms")
-def create_room(db: Session = Depends(get_db), user: User = Depends(get_current_user)):
+def create_room(data: StartIn | None = None, db: Session = Depends(get_db), user: User = Depends(get_current_user)):
     matches.throttle(user.id, "queue")
-    return matches.create_room(db, user)
+    return matches.create_room(db, user, data.minutes if data else None)
+
+
+@router.post("/bot")
+def start_bot(data: BotIn, db: Session = Depends(get_db), user: User = Depends(get_current_user)):
+    """A game against the computer (level 1 oson / 2 o'rta / 3 qiyin): unrated, the student plays white."""
+    matches.throttle(user.id, "queue")
+    return matches.start_bot(db, user, data.level, data.minutes)
 
 
 @router.post("/rooms/join")
@@ -190,7 +209,7 @@ def admin_overview(db: Session = Depends(get_db), user: User = Depends(require_a
 
 
 @admin_router.get("/matches")
-def admin_matches(status: Literal["waiting", "active", "finished", "cancelled"] | None = None, mode: Literal["rated", "friendly"] | None = None,
+def admin_matches(status: Literal["waiting", "active", "finished", "cancelled"] | None = None, mode: Literal["rated", "friendly", "bot"] | None = None,
                   q: str | None = Query(None, max_length=60), page: int = Query(1, ge=1, le=2000), db: Session = Depends(get_db),
                   user: User = Depends(require_admin_panel_access)):
     return admin.match_list(db, status, mode, q, page)

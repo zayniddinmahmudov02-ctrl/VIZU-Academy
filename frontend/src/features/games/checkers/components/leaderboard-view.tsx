@@ -17,9 +17,9 @@ const PERIODS: { id: Period; key: string }[] = [
   { id: "month", key: "games.lbMonth" },
 ];
 
-/** Dame leaderboard: all time (Elo), this week / this month (Elo gained in the period). Public fields only; Top 100. */
+/** Shashka leaderboard: all time (Elo), this week / this month (Elo gained in the period). Public fields only; Top 100. */
 export default function CheckersLeaderboard() {
-  const { t } = useTranslation();
+  const { t, language } = useTranslation();
   const [period, setPeriod] = useState<Period>("all");
   const [page, setPage] = useState(1);
   const q = useQuery({ queryKey: ["checkers-leaderboard", period, page], queryFn: () => getLeaderboard(period, page), placeholderData: keepPreviousData });
@@ -67,7 +67,7 @@ export default function CheckersLeaderboard() {
                     <CheckersAvatar name={row.name} photo={row.photo} size={40} />
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-sm font-black">{row.name}</span>
-                      <span className="text-[11px] font-semibold text-white/60">{row.rank} · {row.wins} {t("games.winsShort")} · {row.games} {t("games.gamesShort")} · {winRatePct(row.win_rate)}</span>
+                      <span className="text-[11px] font-semibold text-white/60">{language === "uz" ? row.rank_uz ?? row.rank : row.rank} · {row.wins} {t("games.winsShort")} · {row.games} {t("games.gamesShort")} · {winRatePct(row.win_rate)}</span>
                     </span>
                     {row.period_gain !== null && (
                       <span className={cn("text-xs font-black tabular-nums", row.period_gain >= 0 ? "text-emerald-300" : "text-red-300")}>{signed(row.period_gain)}</span>

@@ -1,7 +1,8 @@
-"""VIZU Dame (international draughts, 10x10) — online two-player games with an Elo rating. Separate from VIZU-Battle (own tables, own rating).
+"""Shashka (Russian draughts 8x8; the first edition "VIZU Dame" was 10x10 and its old games keep working) — online games with an Elo rating, also
+against a bot. Separate from VIZU-Battle (own tables, own rating).
 
 * checkers_players: one row per user (created on first use): Elo rating (start 1000), peak, game counters. Changed only by `elo` after a verified result.
-* checkers_matches: the canonical game. `board` (50 chars, see services/games/checkers/rules.py) and `turn` are the server's truth; `positions` counts the
+* checkers_matches: the canonical game. `board` (32 chars Shashka / 50 chars first edition, see services/games/checkers/rules.py) and `turn` are the server's truth; `positions` counts the
   positions seen (threefold repetition); clocks run on the server (`*_ms` left + `turn_started_at`); `rated` is the final decision whether the result moves
   the rating; `rating_applied` + the unique rows of checkers_rating_history make a second rating update impossible.
 * checkers_moves: every valid move (unique per match + ply). `word_id` is the German motivation card of that move — one stored card per move, so both
@@ -65,7 +66,8 @@ class CheckersMatch(BaseModel):
     __tablename__ = "checkers_matches"
     __table_args__ = (
         UniqueConstraint("room_code", name="uq_checkers_matches_room_code"),
-        CheckConstraint("mode IN ('rated','friendly')", name="ck_checkers_matches_mode"),
+        CheckConstraint("mode IN ('rated','friendly','bot')", name="ck_checkers_matches_mode"),
+        CheckConstraint("bot_level IS NULL OR bot_level IN (1,2,3)", name="ck_checkers_matches_bot_level"),
         CheckConstraint("status IN ('waiting','active','finished','cancelled')", name="ck_checkers_matches_status"),
         CheckConstraint("turn IN ('w','b')", name="ck_checkers_matches_turn"),
         CheckConstraint("ply >= 0", name="ck_checkers_matches_ply"),
@@ -75,8 +77,11 @@ class CheckersMatch(BaseModel):
         Index("ix_checkers_matches_finished", "finished_at"),
     )
 
-    # rated (quick match) | friendly (private room, never changes the rating)
+    # rated (quick match) | friendly (private room, never changes the rating) | bot (against the computer: black_id NULL, never rated)
     mode: Mapped[str] = mapped_column(String(10), nullable=False)
+    # minutes on each clock (3 / 5 / 7 for Shashka; NULL = a game of the first edition) and the bot's level 1..3 (bot matches only)
+    time_minutes: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    bot_level: Mapped[int | None] = mapped_column(Integer, nullable=True)
     # waiting (private room without guest) | active | finished | cancelled
     status: Mapped[str] = mapped_column(String(12), nullable=False)
     room_code: Mapped[str | None] = mapped_column(String(8), nullable=True)
@@ -153,6 +158,8 @@ class CheckersQueue(BaseModel):
 
     user_id: Mapped[UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
     rating: Mapped[int] = mapped_column(Integer, nullable=False)
+    # the game length this player waits for (only players with the same minutes are paired)
+    minutes: Mapped[int] = mapped_column(Integer, nullable=False, default=5, server_default="5")
     joined_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
     last_seen_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
 
