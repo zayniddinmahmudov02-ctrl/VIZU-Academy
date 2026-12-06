@@ -1,4 +1,4 @@
-# Module registry
+﻿# Module registry
 
 Updated 2026-11-24 (§ 13c My Teacher) · checked against the repo (Wortschatz / Lesen / Schreiben: A2 module separation; see `current-state.md`).
 Sources: directory listings of `backend/app/{api,services,models}`, `frontend/src/{app,features,components}`,
@@ -604,18 +604,18 @@ notifications, support, advertisements ("Werbung-Banner"), achievements.
   but do not rate, 8 writes per hour (429). Profile shows average, 5…1 distribution, list; the group page shows the teacher's rating with a link to the form
   (`fe/features/teacher-market/components/group-teacher-rating.tsx`).
 - **Site statistics** (`services/site_stats.py`, `GET /site-stats`, `fe/features/site-stats/`): "Abonnenten" = registered learner accounts in good standing
-  (role STUDENT, active, not banned / suspended); "online" = distinct students with a heartbeat in the last 2 minutes (reads `student_sessions`, no new write);
+  (role STUDENT, active, not banned / suspended); "online" = distinct students with a heartbeat in the last 2 minutes (reads `student_sessions`, no new write), shown as that real count + `SITE_STATS_ONLINE_BASE` (50, owner 2026-12-06, motivation: the panel always shows 50+; `site_stats.online()` stays the real count, 0 = real number only);
   10 s process cache, refetch every 30 s; panel in the student header (desktop) / slim line (phones).
 - **Tests:** `test_teacher_exams`, `test_multilevel_speaking_eval`, `test_multilevel_speaking_teile_script`, `test_speaking_teil_scores_migration`,
   `test_teacher_market` (sources), `test_teacher_review_sources_migration`, `test_site_stats`, unit `teacher-exams.test.mjs`, E2E `site-stats.spec.ts`.
 
 ## 25. AI Teacher, Ustozga Savol, Xarid qilish, Goethe A1 product, dashboard medals (2026-12-05, migration `c4e8f1a6d2b9`) — deployed (overlays 52 + 54)
 
-- **AI Teacher** (`/ai-teacher`; `api/ai_teacher/router.py` → `services/ai_teacher/service.py`, `models/ai_teacher.py`, `fe/features/ai-teacher/`): German-only tutor.
-  `chat()` order: validate (≤ 1000 chars) → per-minute limit (429 `AI_TEACHER_RATE`) → prompt-injection regex → fixed German refusal (no AI call, no quota, not stored) →
+- **AI Teacher** (`/ai-teacher`; `api/ai_teacher/router.py` → `services/ai_teacher/service.py`, `models/ai_teacher.py`, `fe/features/ai-teacher/`): general AI chat with a German-teacher specialty (since 2026-12-06 no scope limit; before: German-only).
+  `chat()` order: validate (≤ 1000 chars) → per-minute limit (429 `AI_TEACHER_RATE`) → (the prompt-injection regex was removed 2026-12-06) →
   atomic daily reservation (`ai_teacher_usage`, `INSERT … ON CONFLICT … WHERE used < 50`, Asia/Tashkent day, 429 `AI_TEACHER_LIMIT`) → model → on any failure the
-  reservation is released (503 `AI_TEACHER_UNAVAILABLE`). The model answers JSON `{in_scope, answer}`; out of scope → the same fixed refusal. Provider = Gemini
-  (existing key) or an OpenAI-compatible gateway (OmniRoute) via `AI_TEACHER_BASE_URL` / `AI_TEACHER_API_KEY` / `AI_TEACHER_MODEL` (setting names only; empty = Gemini).
+  reservation is released (503 `AI_TEACHER_UNAVAILABLE`). The model answers JSON `{in_scope, answer}`; `in_scope=false` only for harmful / illegal requests → the fixed bilingual (uz/de) refusal. Provider chain (`call_model`, 2026-12-06): gateway (`AI_TEACHER_BASE_URL` / `AI_TEACHER_API_KEY` / `AI_TEACHER_MODEL`, when set) -> Gemini (`GEMINI_API_KEY`) -> free
+  OpenAI-compatible providers whose key is set: `GROQ_API_KEY`, `CEREBRAS_API_KEY`, `OPENROUTER_API_KEY`, `MISTRAL_API_KEY`, `GITHUB_MODELS_TOKEN`, `NVIDIA_API_KEY` (+ `<NAME>_MODEL`); first answer wins, all failing = 503. Production: Gemini + Groq (GROQ_MODEL default openai/gpt-oss-120b, set 2026-12-06) are set so far.
 - **Ustozga Savol** (student `/ustozga-savol`, `/ustozga-savol/[id]`; teacher panel `/teacher/fragen`, `/teacher/fragen/[id]`; `api/teacher_questions/router.py` →
   `services/teacher_questions/service.py`, `models/teacher_question.py`, `fe/features/teacher-questions/`): 5 questions per student and Tashkent day (advisory lock + count,
   429 `TEACHER_QUESTION_LIMIT`), duplicate guard 24 h (409), statuses PENDING / IN_REVIEW / ANSWERED / CLOSED, follow-ups (reopen ANSWERED → IN_REVIEW; max 100 messages per question, 409 `THREAD_FULL`), attachment
@@ -630,7 +630,7 @@ notifications, support, advertisements ("Werbung-Banner"), achievements.
   (existing `PaymentModal`). **2026-12-06 (owner): the old "Angebote / Xarid qilish" section is gone** — `/angebote` + `/vizu-pay` redirect to `/purchases/video-courses` (query kept), the
   Video-Kurslar tab holds what the old page held (status + promo code, price request, request list, order history, `?offer=` checkout), `vizu-pay-page.tsx` deleted, in-app links point to
   `/purchases/video-courses`; admin `/admin/angebote` (prices) stays. No sidebar entry: Xarid markazi = the dashboard hub tile (`/purchases`); sidebar "Medallar" (`/achievements`) took the old slot.
-  AI Teacher history: every question is saved, injection refusals too; refused pairs are not sent to the model again (`_recent_turns`).
+  AI Teacher history: every question is saved, refusals too; refused pairs are not sent to the model again (`_recent_turns`).
 - **Dashboard** (`components/dashboard/home/`): `dashboard-quick-links.tsx` now has 5 buttons (AI Ustoz, Ustozga savol with the server's used/limit + remaining as a second line inside
   the same 44 px button); `medals-strip.tsx` inside `learning-streak-card.tsx` (earned first, newest first, locked greyed, count = progress) links to `/achievements`
   (existing `AchievementsCard`, was unused since 2026-11-15). No card was resized or removed.

@@ -95,6 +95,7 @@ class TestSiteStats(unittest.TestCase):
             first = site_stats.snapshot(db)
             self.assertEqual(set(first), {"subscribers", "online", "online_window_seconds", "as_of"})
             self.assertEqual(first["online_window_seconds"], 120)
+            self.assertEqual(first["online"], site_stats.online(db) + 50)  # the real count plus the base of 50 (never below 50)
             self._user(db)
             db.commit()
             self.assertEqual(site_stats.snapshot(db), first)  # inside the cache window

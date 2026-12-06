@@ -7,6 +7,8 @@
   tracker.py: a visible, really used tab sends one every ~30 s; every tab of a student shares ONE open session, so tabs never count twice) — this
   module only READS `student_sessions`, it adds no write per request and needs no second tracker. Anonymous visitors and bots have no account and
   no heartbeat, so they are never counted; an idle or hidden tab stops sending and drops out after the window.
+* Shown number (owner 2026-12-06, motivation): `snapshot()["online"]` = the real count + `settings.SITE_STATS_ONLINE_BASE` (50), so the site always shows 50+ and
+  grows with every real student; `online()` stays the real count.
 * The numbers are aggregates only (no names, no ids). One query pair is cached in the process for CACHE_SECONDS, so many open tabs polling every
   30 s cost the database one read every few seconds at most."""
 
@@ -17,6 +19,7 @@ from datetime import datetime, timedelta, timezone
 from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session
 
+from app.core.config import settings
 from app.core.security.roles import UserRole
 from app.models.student_activity import StudentSession
 from app.models.user import User
@@ -49,7 +52,7 @@ def snapshot(db: Session) -> dict:
     with _lock:
         if _cache["value"] is not None and time.monotonic() - _cache["at"] < CACHE_SECONDS:
             return _cache["value"]
-    value = {"subscribers": subscribers(db), "online": online(db), "online_window_seconds": int(ONLINE_WINDOW.total_seconds()),
+    value = {"subscribers": subscribers(db), "online": online(db) + max(int(settings.SITE_STATS_ONLINE_BASE), 0), "online_window_seconds": int(ONLINE_WINDOW.total_seconds()),
              "as_of": datetime.now(timezone.utc).isoformat()}
     with _lock:
         _cache["value"], _cache["at"] = value, time.monotonic()

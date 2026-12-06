@@ -720,7 +720,7 @@ export const translations: Record<string, Namespace> = {
     subscribers: { de: "Abonnenten", uz: "Obunachilar" },
     online: { de: "online", uz: "onlayn" },
     subscribersHint: { de: "Registrierte, aktive Lernkonten", uz: "Ro'yxatdan o'tgan faol o'quvchilar" },
-    onlineHint: { de: "Aktive Lernende in den letzten 2 Minuten", uz: "So'nggi 2 daqiqada faol o'quvchilar" },
+    onlineHint: { de: "Lernende gerade auf der Plattform", uz: "Hozir platformada o'quvchilar" },
   },
 
   // Goethe A1 Modelltests (Vorbereitung → Goethe A1: Fit in Deutsch 1, 60 points).

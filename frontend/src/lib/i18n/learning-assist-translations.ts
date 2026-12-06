@@ -5,20 +5,20 @@ type T = Record<string, { de: string; uz: string }>;
 
 export const aiTeacherTranslations: T = {
   title: { de: "KI-Lehrer", uz: "AI Ustoz" },
-  subtitle: { de: "Dein KI-Deutschlehrer beantwortet Fragen zu Grammatik, Wortschatz und Prüfungen.", uz: "AI nemis tili ustozi grammatika, lug'at va imtihonlar bo'yicha savollaringizga javob beradi." },
+  subtitle: { de: "Dein KI-Assistent beantwortet Fragen zu jedem Thema – besonders stark in Deutsch (Grammatik, Wortschatz, Prüfungen).", uz: "AI Ustoz har qanday mavzudagi savollaringizga javob beradi – ayniqsa nemis tili (grammatika, lug'at, imtihonlar) bo'yicha kuchli." },
   cardTitle: { de: "KI-Lehrer", uz: "AI Ustoz" },
   usage: { de: "{used}/{limit} Fragen heute", uz: "Bugun {used}/{limit} savol" },
   remaining: { de: "{n} übrig", uz: "{n} ta qoldi" },
   open: { de: "Öffnen", uz: "Ochish" },
   level: { de: "Niveau", uz: "Daraja" },
-  placeholder: { de: "Stelle eine Frage zur deutschen Sprache …", uz: "Nemis tiliga oid savol bering …" },
+  placeholder: { de: "Stelle eine beliebige Frage …", uz: "Istalgan savolni bering …" },
   send: { de: "Senden", uz: "Yuborish" },
   thinking: { de: "Der KI-Lehrer denkt nach …", uz: "AI Ustoz o'ylamoqda …" },
   clear: { de: "Gespräch löschen", uz: "Suhbatni tozalash" },
   clearConfirm: { de: "Das gesamte Gespräch wirklich löschen?", uz: "Butun suhbat o'chirilsinmi?" },
   copy: { de: "Antwort kopieren", uz: "Javobni nusxalash" },
   copied: { de: "Kopiert", uz: "Nusxalandi" },
-  empty: { de: "Noch keine Fragen. Stelle deine erste Frage zu Grammatik, Wortschatz oder Deutschprüfungen.", uz: "Hali savol yo'q. Grammatika, lug'at yoki nemis tili imtihonlari haqida birinchi savolingizni bering." },
+  empty: { de: "Noch keine Fragen. Stelle deine erste Frage – zu Deutsch oder jedem anderen Thema.", uz: "Hali savol yo'q. Birinchi savolingizni bering – nemis tili yoki istalgan boshqa mavzu bo'yicha." },
   loadError: { de: "Der Verlauf konnte nicht geladen werden.", uz: "Tarixni yuklab bo'lmadi." },
   limitReached: { de: "Du hast dein tägliches Limit von 50 Fragen erreicht. Morgen kannst du wieder Fragen stellen.", uz: "Kunlik 50 ta savol limitingiz tugadi. Ertaga yana savol berishingiz mumkin." },
   unavailable: { de: "Der KI-Lehrer ist gerade nicht erreichbar. Deine Frage wurde nicht gezählt – bitte versuche es später erneut.", uz: "AI Ustoz hozir mavjud emas. Savolingiz hisobga olinmadi – keyinroq qayta urinib ko'ring." },
@@ -27,7 +27,7 @@ export const aiTeacherTranslations: T = {
   generic: { de: "Etwas ist schiefgelaufen. Bitte versuche es erneut.", uz: "Xatolik yuz berdi. Qayta urinib ko'ring." },
   you: { de: "Du", uz: "Siz" },
   teacher: { de: "KI-Lehrer", uz: "AI Ustoz" },
-  scopeNote: { de: "Der KI-Lehrer beantwortet nur Fragen zur deutschen Sprache.", uz: "AI Ustoz faqat nemis tiliga oid savollarga javob beradi." },
+  scopeNote: { de: "Der KI-Lehrer kann Fehler machen – prüfe wichtige Antworten.", uz: "AI Ustoz xato qilishi mumkin – muhim javoblarni tekshirib ko'ring." },
 };
 
 export const askTeacherTranslations: T = {

@@ -5,7 +5,7 @@ export const part14: Record<string, Record<string, [string, string]>> = {
     subscribers: ["Subscribers", "Подписчики"],
     online: ["online", "онлайн"],
     subscribersHint: ["Registered, active learner accounts", "Зарегистрированные активные ученики"],
-    onlineHint: ["Learners active in the last 2 minutes", "Ученики, активные за последние 2 минуты"],
+    onlineHint: ["Learners on the platform right now", "Ученики на платформе прямо сейчас"],
   },
   goetheA1: {
     title: ["Goethe-Zertifikat A1: Fit in Deutsch 1", "Goethe-Zertifikat A1: Fit in Deutsch 1"],

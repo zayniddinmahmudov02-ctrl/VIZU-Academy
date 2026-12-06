@@ -1,4 +1,4 @@
-from pydantic import Field
+﻿from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -69,6 +69,8 @@ class Settings(BaseSettings):
     API_V1_PREFIX: str = "/api/v1"
     # Public site address used in generated links (download-page QR code).
     PUBLIC_SITE_URL: str = "https://vizu-deutsch.com"
+    # Header statistics (services/site_stats): this many are added to the real number of students online (owner 2026-12-06, 0 = show the real number)
+    SITE_STATS_ONLINE_BASE: int = 50
 
     # ==================================================
     # CORS
@@ -166,6 +168,20 @@ class Settings(BaseSettings):
     AI_TEACHER_BASE_URL: str = ""
     AI_TEACHER_API_KEY: str = ""
     AI_TEACHER_MODEL: str = ""
+    # AI Teacher fallback chain: after Gemini (and the gateway above) the chat tries every free OpenAI-compatible provider whose key is set, in
+    # this order (empty key = skipped). Free-tier keys are created by the owner; model names can be changed here when a provider retires one.
+    GROQ_API_KEY: str = ""
+    GROQ_MODEL: str = "openai/gpt-oss-120b"
+    CEREBRAS_API_KEY: str = ""
+    CEREBRAS_MODEL: str = "gpt-oss-120b"
+    OPENROUTER_API_KEY: str = ""
+    OPENROUTER_MODEL: str = "meta-llama/llama-3.3-70b-instruct:free"
+    MISTRAL_API_KEY: str = ""
+    MISTRAL_MODEL: str = "mistral-small-latest"
+    GITHUB_MODELS_TOKEN: str = ""
+    GITHUB_MODELS_MODEL: str = "openai/gpt-4o-mini"
+    NVIDIA_API_KEY: str = ""
+    NVIDIA_MODEL: str = "meta/llama-3.3-70b-instruct"
 
     # Bulk vocabulary generator text enrichment (see
     # app/services/vocabulary/ai_enrichment.py) — word-type/article/
