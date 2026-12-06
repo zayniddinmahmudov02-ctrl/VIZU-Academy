@@ -22,6 +22,8 @@ export const aiTeacherTranslations: T = {
   loadError: { de: "Der Verlauf konnte nicht geladen werden.", uz: "Tarixni yuklab bo'lmadi." },
   limitReached: { de: "Du hast dein tägliches Limit von 50 Fragen erreicht. Morgen kannst du wieder Fragen stellen.", uz: "Kunlik 50 ta savol limitingiz tugadi. Ertaga yana savol berishingiz mumkin." },
   unavailable: { de: "Der KI-Lehrer ist gerade nicht erreichbar. Deine Frage wurde nicht gezählt – bitte versuche es später erneut.", uz: "AI Ustoz hozir mavjud emas. Savolingiz hisobga olinmadi – keyinroq qayta urinib ko'ring." },
+  busy: { de: "Der KI-Lehrer ist gerade ausgelastet oder beantwortet noch deine vorherige Frage. Deine Frage wurde nicht gezählt – bitte versuche es gleich noch einmal.", uz: "AI Ustoz hozir band yoki oldingi savolingizga javob yozmoqda. Savolingiz hisobga olinmadi – biroz kutib qayta urinib ko'ring." },
+  loadOlder: { de: "Ältere Nachrichten laden", uz: "Eski xabarlarni ko'rsatish" },
   rate: { de: "Bitte warte einen Moment, bevor du die nächste Frage stellst.", uz: "Keyingi savoldan oldin biroz kuting." },
   tooLong: { de: "Die Frage ist zu lang (höchstens 1000 Zeichen).", uz: "Savol juda uzun (ko'pi bilan 1000 belgi)." },
   generic: { de: "Etwas ist schiefgelaufen. Bitte versuche es erneut.", uz: "Xatolik yuz berdi. Qayta urinib ko'ring." },
@@ -121,7 +123,7 @@ export const medalStripTranslations: T = {
 };
 
 export const purchaseTranslations: T = {
-  title: { de: "Kauf-Center", uz: "Xarid markazi" },
+  title: { de: "Kauf-Center", uz: "Sotuv bo'limi" },
   subtitle: { de: "Videokurse, Modelltests und Online-Kurse an einem Ort.", uz: "Video kurslar, mock testlar va online kurslar bir joyda." },
   navLabel: { de: "Kaufbereiche", uz: "Xarid bo'limlari" },
   tabVideo: { de: "Video-Kurse", uz: "Video-Kurslar" },

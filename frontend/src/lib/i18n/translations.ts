@@ -286,7 +286,7 @@ export const translations: Record<string, Namespace> = {
     coursesProgress: { de: "{done} von {total} Lektionen abgeschlossen", uz: "{done} / {total} ta dars yakunlangan" },
     mediaTitle: { de: "Medien", uz: "Medien" },
     mediaDesc: { de: "Bibliothek, Musik und Filme entdecken", uz: "Bibliothek, Musik va Filme'larni kashf qiling" },
-    prepTitle: { de: "Vorbereitung", uz: "Vorbereitung" },
+    prepTitle: { de: "Vorbereitung", uz: "Tayyorlov" },
     prepDesc: { de: "Modelltests und Prüfungsvorbereitung", uz: "Modelltestlar va imtihonga tayyorgarlik" },
     quickNav: { de: "Schnellzugriff", uz: "Tezkor o'tish" },
     teacherTitle: { de: "Mein Lehrer/in", uz: "Mein Lehrer/in" },
@@ -297,7 +297,7 @@ export const translations: Record<string, Namespace> = {
     dictDesc: { de: "Wörter suchen, speichern und wiederholen", uz: "So'zlarni qidiring, saqlang va takrorlang" },
     medalsTitle: { de: "Medaillen", uz: "Medallar" },
     medalsDesc: { de: "Deine Medaillen und Erfolge ansehen", uz: "Medallaringiz va yutuqlaringizni ko'ring" },
-    buyTitle: { de: "Kauf-Center", uz: "Xarid markazi" },
+    buyTitle: { de: "Kauf-Center", uz: "Sotuv bo'limi" },
     buyDesc: { de: "Videokurse, Prüfungen und Online-Kurse kaufen", uz: "Video-kurslar, imtihonlar va online kurslarni sotib oling" },
     open: { de: "Öffnen", uz: "Ochish" },
     "status.ACTIVE": { de: "Aktiv", uz: "Faol" },
@@ -316,7 +316,7 @@ export const translations: Record<string, Namespace> = {
   sidebar: {
     dashboard: { de: "Dashboard", uz: "Boshqaruv paneli" },
     courses: { de: "A1–C1 Kurse", uz: "A1–C1 Kurslar" },
-    vorbereitung: { de: "Vorbereitung", uz: "Vorbereitung" },
+    vorbereitung: { de: "Vorbereitung", uz: "Tayyorlov" },
     certificates: { de: "Zertifikate", uz: "Sertifikatlar" },
     dictionary: { de: "Wörterbuch", uz: "Lug'at" },
     battle: { de: "Battle", uz: "Battle" },
@@ -330,7 +330,7 @@ export const translations: Record<string, Namespace> = {
     onlineCourses: { de: "Online-Kurse", uz: "Online Kurslar" },
     aiTeacher: { de: "KI-Lehrer", uz: "AI Ustoz" },
     askTeacher: { de: "Frag deinen Lehrer", uz: "Ustozga savol" },
-    purchases: { de: "Kauf-Center", uz: "Xarid markazi" },
+    purchases: { de: "Kauf-Center", uz: "Sotuv bo'limi" },
     medals: { de: "Medaillen", uz: "Medallar" },
     expand: { de: "Sidebar erweitern", uz: "Yon panelni kengaytirish" },
     collapse: { de: "Sidebar einklappen", uz: "Yon panelni yig'ish" },
@@ -340,6 +340,7 @@ export const translations: Record<string, Namespace> = {
 
   header: {
     menuOpen: { de: "Menü öffnen", uz: "Menyuni ochish" },
+    menu: { de: "Menü", uz: "Menyu" },
     themeToggle: { de: "Helles / dunkles Design", uz: "Yorug' / tungi rejim" },
     profileMenu: { de: "Profilmenü", uz: "Profil menyusi" },
     searchPlaceholder: { de: "Suchen…", uz: "Qidirish…" },
@@ -474,6 +475,13 @@ export const translations: Record<string, Namespace> = {
     noActivity: { de: "Noch keine Aktivität", uz: "Hali faollik yo'q" },
     weekActive: { de: "{n} von 7 Tagen aktiv", uz: "7 kundan {n} kun faol" },
     weekChart: { de: "Lernzeit der letzten 7 Tage", uz: "Oxirgi 7 kunlik o'qish vaqti" },
+    lbTitle: { de: "Top 15 – Nutzungszeit", uz: "Eng ko'p foydalanganlar – Top 15" },
+    lbHint: { de: "Gezählt wird die aktive Zeit auf der Plattform.", uz: "Saytda faol o'tkazilgan vaqt hisoblanadi." },
+    lbWeek: { de: "Diese Woche", uz: "Shu hafta" },
+    lbAll: { de: "Gesamt", uz: "Barchasi" },
+    lbYou: { de: "du", uz: "siz" },
+    lbEmpty: { de: "Noch keine Lernzeit in diesem Zeitraum.", uz: "Bu davrda hali o'qish vaqti yo'q." },
+    lbNoPlace: { de: "Noch kein Platz", uz: "Hali o'rin yo'q" },
     streakHint: {
       de: "Es zählt nur echte Lernzeit: Videos ansehen und Aufgaben abgeben.",
       uz: "Faqat haqiqiy o'qish vaqti hisoblanadi: video ko'rish va topshiriqlarni topshirish.",
@@ -523,7 +531,7 @@ export const translations: Record<string, Namespace> = {
 
   vorbereitung: {
     kicker: { de: "Vorbereitung zum Zertifikat", uz: "Sertifikatga tayyorgarlik" },
-    title: { de: "Prüfungsvorbereitung", uz: "Imtihonga tayyorgarlik" },
+    title: { de: "Prüfungsvorbereitung", uz: "Tayyorlov" },
     heroSubtitle: {
       de: "Wähle dein Niveau und dein Zertifikat. Danach findest du {count} Mock-Tests mit KI-Auswertung für Schreiben und Sprechen.",
       uz: "Darajangizni va sertifikatingizni tanlang. Shundan so'ng yozish va gapirish uchun sun'iy intellekt bahosi bilan {count} ta sinov testini topasiz.",

@@ -311,6 +311,41 @@ def timeline(db: Session, user_id, day: date | None = None) -> dict:
     return {"day": day.isoformat(), "days": [d.isoformat() for d in days], "items": items}
 
 
+# ---------------- dashboard Top 15 (same numbers as the Kontroll "usage time") ----------------
+
+LEADERBOARD_SIZE = 15
+LEADERBOARD_PERIODS = ("week", "all")
+
+
+def usage_leaderboard(db: Session, user: User, period: str = "week", limit: int = LEADERBOARD_SIZE, now: datetime | None = None) -> dict:
+    """Top students by platform usage time = sum of student_sessions.active_seconds, exactly what Kontroll shows as "usage". `week` =
+    the current Tashkent week from Monday, `all` = everything tracked. Students only (no staff / test accounts), blocked accounts left
+    out. Public fields: first name (else username), profile photo, seconds, position — never e-mail or phone. `me` is always returned."""
+    from app.services.admin.student_stats import is_blocked
+
+    if period not in LEADERBOARD_PERIODS:
+        raise HTTPException(status_code=422, detail="PERIOD_UNKNOWN")
+    now = _aware(now or _now())
+    q = select(StudentSession.user_id.label("uid"), func.sum(StudentSession.active_seconds).label("total")).where(StudentSession.active_seconds > 0)
+    if period == "week":
+        today = local_day(now)
+        q = q.where(StudentSession.day >= today - timedelta(days=today.weekday()))
+    sub = q.group_by(StudentSession.user_id).subquery()
+    eligible = (is_student(), ~is_blocked(now))
+
+    def card(u: User, seconds) -> dict:
+        return {"name": (u.first_name or "").strip() or u.username, "photo": u.profile_image, "seconds": int(seconds or 0), "me": u.id == user.id}
+
+    rows = db.execute(select(User, sub.c.total).join(sub, sub.c.uid == User.id).where(*eligible)
+                      .order_by(sub.c.total.desc(), User.created_at, User.id).limit(max(1, min(int(limit), 50)))).all()
+    items = [{"position": n + 1, **card(u, total)} for n, (u, total) in enumerate(rows)]
+    mine = db.execute(select(sub.c.total).where(sub.c.uid == user.id)).scalar_one_or_none()
+    own = next((i["position"] for i in items if i["me"]), None)
+    if own is None and mine is not None:
+        own = db.execute(select(func.count()).select_from(sub).join(User, User.id == sub.c.uid).where(*eligible, sub.c.total > mine)).scalar_one() + 1
+    return {"period": period, "items": items, "me": {"position": own, **card(user, mine)}}
+
+
 # ---------------- Kontroll ----------------
 
 SORTS = ("registered", "name", "usage", "last_activity")

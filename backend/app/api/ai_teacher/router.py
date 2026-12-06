@@ -1,7 +1,9 @@
 """AI Teacher API (students). Every route needs a login (`get_current_user`) and only touches the caller's own usage and conversation; the rules
-(50 / day in Asia/Tashkent, German-only scope, rate limit) live in app/services/ai_teacher/service.py."""
+(50 / day in Asia/Tashkent, general AI chat, rate limit, resource budget, saved history) live in app/services/ai_teacher/service.py."""
 
-from fastapi import APIRouter, Depends, Response
+from datetime import datetime
+
+from fastapi import APIRouter, Depends, Query, Response
 from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy.orm import Session
 
@@ -32,9 +34,11 @@ def post_chat(payload: ChatIn, response: Response, db: Session = Depends(get_db)
 
 
 @router.get("/history")
-def get_history(response: Response, db: Session = Depends(get_db), user: User = Depends(get_current_user)):
+def get_history(response: Response, before: datetime | None = Query(default=None), limit: int = Query(default=service.HISTORY_LIMIT, ge=1, le=service.HISTORY_LIMIT),
+                db: Session = Depends(get_db), user: User = Depends(get_current_user)):
+    """The newest `limit` messages (older than `before` for the next page), oldest first, and `has_more`."""
     response.headers["Cache-Control"] = "private, no-store"
-    return {"items": service.history(db, user)}
+    return service.history_page(db, user, before, limit)
 
 
 @router.delete("/history")

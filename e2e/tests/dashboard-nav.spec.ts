@@ -20,7 +20,7 @@ function sql(q: string) {
 }
 
 const NAMES: Record<string, string[]> = {
-  uz: ["A1–C1 Kurslar", "Medien", "Vorbereitung", "Medallar", "Xarid markazi"],
+  uz: ["A1–C1 Kurslar", "Medien", "Tayyorlov", "Medallar", "Sotuv bo'limi"],
   de: ["A1–C1 Kurse", "Medien", "Vorbereitung", "Medaillen", "Kauf-Center"],
   en: ["A1–C1 Courses", "Media", "Preparation", "Medals", "Purchase center"],
   ru: ["A1–C1 Курсы", "Медиа", "Подготовка", "Медали", "Центр покупок"],

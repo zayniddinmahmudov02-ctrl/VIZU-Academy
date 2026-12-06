@@ -183,8 +183,104 @@ class TestAiTeacher(unittest.TestCase):
                     service.chat(db, u, "Was ist der Genitiv?", "B1")
                 self.assertEqual(cm.exception.status_code, 503)
                 self.assertEqual(service.usage(db, u)["used"], 0)
-            self.assertEqual(service.history(db, u), [])  # nothing stored either
+            # the question is kept (once: the three tries have the same text), without an answer
+            self.assertEqual([(m["role"], m["content"]) for m in service.history(db, u)], [("user", "Was ist der Genitiv?")])
 
+    def test_unanswered_question_is_kept_and_the_retry_reuses_it(self):
+        from fastapi import HTTPException
+
+        from app.services.ai_teacher import service
+        from app.services.mock_exam.ai_service import AIServiceError
+
+        def boom(system, turns):
+            raise AIServiceError("HTTP 500")
+
+        seen = []
+        with self.Session() as db:
+            u = self._user(db)
+            with patch.object(service, "call_model", boom), self.assertRaises(HTTPException):
+                service.chat(db, u, "Was ist der Dativ?", "A1")
+            with patch.object(service, "call_model", lambda s, t: seen.append(t) or json.dumps({"in_scope": True, "answer": "Der Dativ ist ..."})):
+                service.chat(db, u, "Was ist der Dativ?", "A1")
+            self.assertEqual([(m["role"], m["content"]) for m in service.history(db, u)], [("user", "Was ist der Dativ?"), ("assistant", "Der Dativ ist ...")])
+            self.assertEqual(len(seen[0]), 1)  # the unanswered row never reached the model as context
+            self.assertEqual(service.usage(db, u)["used"], 1)
+
+    def test_history_pages_back_and_reports_has_more(self):
+        from datetime import datetime
+
+        from app.services.ai_teacher import service
+
+        with self.Session() as db, patch.object(service, "call_model", _ok()), patch.object(service, "MAX_PER_MINUTE", 1000):
+            u = self._user(db)
+            for i in range(4):
+                service.chat(db, u, f"Frage {i}", "A1")  # 8 messages
+            first = service.history_page(db, u, None, 3)
+            self.assertEqual(len(first["items"]), 3)
+            self.assertTrue(first["has_more"])
+            second = service.history_page(db, u, datetime.fromisoformat(first["items"][0]["created_at"]), 3)
+            third = service.history_page(db, u, datetime.fromisoformat(second["items"][0]["created_at"]), 3)
+            self.assertEqual((len(second["items"]), second["has_more"], len(third["items"]), third["has_more"]), (3, True, 2, False))
+            ids = [m["id"] for p in (third, second, first) for m in p["items"]]
+            self.assertEqual(len(ids), len(set(ids)))  # no message twice
+            self.assertEqual(ids, [m["id"] for m in service.history_page(db, u, None, 100)["items"]])  # same order as the full list
+
+    def test_storage_budget_keeps_the_newest_messages(self):
+        from app.services.ai_teacher import service
+
+        with self.Session() as db, patch.object(service, "call_model", _ok("Antwort")), patch.object(service, "MAX_PER_MINUTE", 1000), patch.object(service, "MAX_STORED", 6):
+            u = self._user(db)
+            for i in range(5):
+                service.chat(db, u, f"Frage {i}", "A1")
+            texts = [m["content"] for m in service.history(db, u)]
+            self.assertEqual(len(texts), 6)
+            self.assertEqual(texts[-2:], ["Frage 4", "Antwort"])
+            self.assertNotIn("Frage 0", texts)
+
+    def test_one_question_at_a_time_and_a_bounded_queue(self):
+        import threading
+
+        from fastapi import HTTPException
+
+        from app.services.ai_teacher import service
+
+        with self.Session() as db:
+            u = self._user(db)
+            with service._gate(u.id):
+                with self.assertRaises(HTTPException) as cm, service._gate(u.id):  # the same student again
+                    pass
+                self.assertEqual((cm.exception.status_code, cm.exception.detail.split(":")[0]), (429, "AI_TEACHER_BUSY"))
+            with service._gate(u.id):  # released afterwards
+                pass
+        # every call slot taken: one waiter may queue and times out, the next one is turned away at once
+        with patch.object(service, "AI_WAIT_SECONDS", 0.2), patch.object(service, "AI_MAX_WAITING", 1):
+            taken = [service._slots.acquire(blocking=False) for _ in range(service.AI_MAX_CONCURRENT)]
+            try:
+                self.assertTrue(all(taken))
+                results = []
+
+                def waiter():
+                    try:
+                        with service._gate("waiter-a"):
+                            results.append("ran")
+                    except HTTPException as exc:
+                        results.append(exc.status_code)
+
+                th = threading.Thread(target=waiter)
+                th.start()
+                import time as _t
+                _t.sleep(0.05)
+                with self.assertRaises(HTTPException) as cm, service._gate("waiter-b"):  # the queue (1) is full
+                    pass
+                self.assertEqual(cm.exception.status_code, 503)
+                th.join(2)
+                self.assertEqual(results, [503])  # the queued one timed out without running
+            finally:
+                for ok in taken:
+                    if ok:
+                        service._slots.release()
+        self.assertEqual(service._waiting, 0)
+        self.assertEqual(service._busy_users, set())
     def test_harmful_request_gets_the_fixed_refusal(self):
         from app.services.ai_teacher import service
 

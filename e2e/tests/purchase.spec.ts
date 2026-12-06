@@ -31,7 +31,7 @@ test.describe.serial("purchase", () => {
     await expect(page).toHaveURL(/\/dashboard/);
     await setLang(page, "uz");
     await page.goto("/purchases/video-courses");
-    await expect(page.getByRole("heading", { name: "Xarid markazi" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Sotuv bo'limi" })).toBeVisible();
 
     for (const code of ["B2", "C1", "B2_C1"]) {
       const card = page.locator(`[data-offer="${code}"]`);
@@ -123,7 +123,7 @@ test.describe.serial("purchase", () => {
     // the purchase center is a dashboard tile (no sidebar entry any more); "Xarid qilish" / "Angebote" no longer exist in the menu
     await expect(nav.getByRole("link", { name: "Xarid qilish" })).toHaveCount(0);
     const tile = page.locator('[data-testid="dashboard-hub"] [data-card="purchase"] h3');
-    await expect(tile).toHaveText("Xarid markazi");
+    await expect(tile).toHaveText("Sotuv bo'limi");
     for (const [code, label] of [["en", "Purchase center"], ["ru", "Центр покупок"], ["de", "Kauf-Center"]] as const) {
       await nav.locator(`button[data-lang="${code}"]`).click();
       await expect(tile).toHaveText(label);

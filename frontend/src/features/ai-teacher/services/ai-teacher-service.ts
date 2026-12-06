@@ -24,6 +24,11 @@ export interface AiMessage {
   created_at: string;
 }
 
+export interface AiHistoryPage {
+  items: AiMessage[];
+  has_more: boolean;
+}
+
 export interface AiAnswer {
   answer: string;
   in_scope: boolean;
@@ -36,9 +41,10 @@ export async function getAiUsage(): Promise<AiUsage> {
   return (await api.get<AiUsage>("/api/v1/ai-teacher/usage")).data;
 }
 
-export async function getAiHistory(): Promise<AiMessage[]> {
-  const data = (await api.get<AiMessage[]>("/api/v1/ai-teacher/history")).data;
-  return Array.isArray(data) ? data : [];
+/** One page of the saved conversation (newest first page; `before` = created_at of the oldest message already shown, for the next older page). */
+export async function getAiHistory(before?: string): Promise<AiHistoryPage> {
+  const data = (await api.get<Partial<AiHistoryPage>>("/api/v1/ai-teacher/history", { params: before ? { before } : undefined })).data;
+  return { items: Array.isArray(data?.items) ? data.items : [], has_more: !!data?.has_more };
 }
 
 export async function askAiTeacher(message: string, level: Level): Promise<AiAnswer> {
@@ -57,6 +63,7 @@ export function aiErrorKey(err: unknown): string {
   if (code === "AI_TEACHER_LIMIT") return "aiTeacher.limitReached";
   if (code === "AI_TEACHER_UNAVAILABLE") return "aiTeacher.unavailable";
   if (code === "AI_TEACHER_RATE") return "aiTeacher.rate";
+  if (code === "AI_TEACHER_BUSY") return "aiTeacher.busy";
   if (code === "AI_TEACHER_MESSAGE") return "aiTeacher.tooLong";
   return "aiTeacher.generic";
 }

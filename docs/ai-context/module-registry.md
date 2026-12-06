@@ -1,4 +1,4 @@
-﻿# Module registry
+# Module registry
 
 Updated 2026-11-24 (§ 13c My Teacher) · checked against the repo (Wortschatz / Lesen / Schreiben: A2 module separation; see `current-state.md`).
 Sources: directory listings of `backend/app/{api,services,models}`, `frontend/src/{app,features,components}`,
@@ -466,7 +466,10 @@ See `deployment-map.md`, skill `vizu-deploy`, `docs/deploy-frontend.md`, `docs/l
 - **Frontend:** `fe/app/(battle)/battle/*`, `fe/features/battle/*`, admin `fe/app/admin/battle` (Übersicht, Wörter & Bilder,
   Design & Themes); entry points: dashboard tile `fe/components/dashboard/home/battle-banner.tsx` (`GET /battle/summary`), first card of
   "Lernwerkzeuge" (`learning-tools.tsx`, with Stufe Bestimmung; the Wörterbuch became a quick button 2026-11-25; dashboard order:
-  welcome → compact Werbung banner + quick buttons → hub of five cards (`dashboard-hub.tsx`) → Lernwerkzeuge → compact Lernserie;
+  welcome → compact Werbung banner + quick buttons → hub of five cards (`dashboard-hub.tsx`) → Lernwerkzeuge → compact Lernserie →
+  collapsible "Top 15" learning-time panel (`learning-leaderboard.tsx`, `GET /dashboard/learning-leaderboard?period=week|all`,
+  `activity.stats.usage_leaderboard` = the Kontroll usage numbers (`student_sessions.active_seconds`, week = Tashkent Monday on): students only, no blocked / test accounts, name + photo + seconds, own card always; 2026-12-06);
+  uz names since 2026-12-06: Vorbereitung = "Tayyorlov", Kauf-Center = "Sotuv bo'limi"; phone header button shows "Menyu" beside the bars;
   Erfolge/Zertifikate cards not on the dashboard; E2E `dashboard-layout.spec.ts`, `dashboard-nav.spec.ts`),
   sidebar + mobile nav with the custom icon `fe/components/icons/battle-icon.tsx` (favicon `fe/public/battle/battle-icon.svg`).
 - **Tests:** `test_battle`, `test_battle_migration`, `test_battle_questions` (data files, validator, choice, round view, seed, admin),
@@ -630,7 +633,7 @@ notifications, support, advertisements ("Werbung-Banner"), achievements.
   (existing `PaymentModal`). **2026-12-06 (owner): the old "Angebote / Xarid qilish" section is gone** — `/angebote` + `/vizu-pay` redirect to `/purchases/video-courses` (query kept), the
   Video-Kurslar tab holds what the old page held (status + promo code, price request, request list, order history, `?offer=` checkout), `vizu-pay-page.tsx` deleted, in-app links point to
   `/purchases/video-courses`; admin `/admin/angebote` (prices) stays. No sidebar entry: Xarid markazi = the dashboard hub tile (`/purchases`); sidebar "Medallar" (`/achievements`) took the old slot.
-  AI Teacher history: every question is saved, refusals too; refused pairs are not sent to the model again (`_recent_turns`).
+  AI Teacher history (2026-12-06): EVERY question is saved - answered, refused and unanswered (AI down: stored without an answer, a retry of the same text reuses the row); refused / unanswered rows are not sent to the model (`_recent_turns`). `GET /history?before=&limit=` returns `{items, has_more}` (100 per page, "Eski xabarlarni ko'rsatish" button); the screen used to show nothing after a reload because the frontend expected a bare array (fixed). Storage budget `MAX_STORED` = 3000 messages per student (oldest pruned). Resource budget (`_gate`): 1 question per student at a time (429 `AI_TEACHER_BUSY`), 8 model calls at once + 8 queued for 12 s, else 503 `AI_TEACHER_BUSY` (nothing counted), 75 s total per question; no DB connection is held during the AI call.
 - **Dashboard** (`components/dashboard/home/`): `dashboard-quick-links.tsx` now has 5 buttons (AI Ustoz, Ustozga savol with the server's used/limit + remaining as a second line inside
   the same 44 px button); `medals-strip.tsx` inside `learning-streak-card.tsx` (earned first, newest first, locked greyed, count = progress) links to `/achievements`
   (existing `AchievementsCard`, was unused since 2026-11-15). No card was resized or removed.

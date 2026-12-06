@@ -45,7 +45,7 @@ export default function GoetheA1Page() {
     <div className="mx-auto max-w-3xl space-y-8" data-testid="goethe-a1">
       <Link href="/vorbereitung" className="inline-flex items-center gap-1.5 text-sm font-medium text-text-secondary transition-colors hover:text-accent-blue">
         <ArrowLeft size={16} />
-        Vorbereitung
+        {t("sidebar.vorbereitung")}
       </Link>
 
       <header>

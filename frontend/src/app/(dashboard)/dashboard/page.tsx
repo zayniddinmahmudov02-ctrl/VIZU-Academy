@@ -4,6 +4,7 @@ import DashboardHub from "@/components/dashboard/home/dashboard-hub";
 import DashboardMotion from "@/components/dashboard/home/dashboard-motion";
 import DashboardQuickLinks from "@/components/dashboard/home/dashboard-quick-links";
 import DashboardWelcome from "@/components/dashboard/home/dashboard-welcome";
+import LearningLeaderboard from "@/components/dashboard/home/learning-leaderboard";
 import LearningTools from "@/components/dashboard/home/learning-tools";
 import LearningStreakCard from "@/components/dashboard/home/learning-streak-card";
 
@@ -40,6 +41,9 @@ export default function DashboardPage() {
           <div data-testid="dashboard-stats">
             <LearningStreakCard />
           </div>
+
+          {/* small collapsible Top 15 by learning time */}
+          <LearningLeaderboard />
 
           {/* Footer */}
           <footer className="mt-1 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 border-t border-surface-border pt-3 text-center">

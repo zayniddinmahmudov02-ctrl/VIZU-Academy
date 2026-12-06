@@ -45,8 +45,10 @@ export default function Header({ onMenuClick }: Props) {
     <header className="glass sticky top-3 z-20 mx-3 mt-3 flex h-[62px] shrink-0 items-center justify-between gap-2 rounded-card px-2.5 shadow-sm ring-1 ring-surface-border sm:mx-4 sm:gap-3 sm:px-3">
       {/* Left */}
       <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-3">
-        <button type="button" onClick={onMenuClick} aria-label={t("header.menuOpen")} data-testid="header-menu" className={`${iconChip} lg:hidden`}>
-          <Menu size={18} />
+        {/* phones / tablets: the three bars with the word "Menyu" beside them */}
+        <button type="button" onClick={onMenuClick} aria-label={t("header.menuOpen")} data-testid="header-menu" className={`${iconChip} w-auto! gap-1.5 px-3 lg:hidden`}>
+          <Menu size={18} aria-hidden="true" />
+          <span className="text-sm font-bold max-[340px]:sr-only">{t("header.menu")}</span>
         </button>
 
         {/* Official logo in the header where there is no sidebar (phones / tablets) */}

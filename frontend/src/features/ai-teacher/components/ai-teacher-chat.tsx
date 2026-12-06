@@ -6,7 +6,7 @@ import { Bot, Check, Copy, Loader2, Send, Trash2, User } from "lucide-react";
 
 import { useTranslation } from "@/lib/i18n/use-translation";
 import { aiErrorKey, aiTeacherKeys, askAiTeacher, clearAiHistory, getAiHistory, getAiUsage, LEVELS } from "../services/ai-teacher-service";
-import type { AiMessage, AiUsage, Level } from "../services/ai-teacher-service";
+import type { AiHistoryPage, AiMessage, AiUsage, Level } from "../services/ai-teacher-service";
 
 const MAX_LENGTH = 1000;
 
@@ -43,9 +43,12 @@ export default function AiTeacherChat() {
   // the answer of the last question is shown at once, before the history refetch has it (the server saves every question, refused ones too)
   const [local, setLocal] = useState<{ question: string; answer: string } | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  // older pages of the saved conversation, loaded on demand (the first page comes from the query)
+  const [older, setOlder] = useState<AiMessage[]>([]);
+  const [olderMore, setOlderMore] = useState<boolean | null>(null);
   const endRef = useRef<HTMLDivElement>(null);
 
-  const history = useQuery({ queryKey: aiTeacherKeys.history, queryFn: getAiHistory });
+  const history = useQuery({ queryKey: aiTeacherKeys.history, queryFn: () => getAiHistory() });
   const usage = useQuery({ queryKey: aiTeacherKeys.usage, queryFn: getAiUsage });
 
   const ask = useMutation({
@@ -58,23 +61,31 @@ export default function AiTeacherChat() {
     onError: (err) => {
       setError(t(aiErrorKey(err)));
       void qc.invalidateQueries({ queryKey: aiTeacherKeys.usage });
+      void qc.invalidateQueries({ queryKey: aiTeacherKeys.history }); // the server keeps a question the AI could not answer
     },
     onSettled: () => setPending(null),
   });
 
   const clear = useMutation({
     mutationFn: clearAiHistory,
-    onSuccess: () => { setLocal(null); qc.setQueryData<AiMessage[]>(aiTeacherKeys.history, []); },
+    onSuccess: () => { setLocal(null); setOlder([]); setOlderMore(null); qc.setQueryData<AiHistoryPage>(aiTeacherKeys.history, { items: [], has_more: false }); },
   });
 
-  const messages = history.data ?? [];
+  const loadOlder = useMutation({
+    mutationFn: (before: string) => getAiHistory(before),
+    onSuccess: (page) => { setOlder((prev) => [...page.items, ...prev]); setOlderMore(page.has_more); },
+  });
+
+  const newest = history.data?.items ?? [];
+  const messages = [...older, ...newest];
+  const hasMore = olderMore ?? !!history.data?.has_more;
   const lastStored = messages[messages.length - 1];
   const showLocal = !!local && !(lastStored?.role === "assistant" && lastStored.content === local.answer);
   const limitReached = !!usage.data && usage.data.remaining <= 0;
 
   useEffect(() => {
     endRef.current?.scrollIntoView({ block: "end" });
-  }, [messages.length, pending]);
+  }, [newest.length, pending]); // not on "older messages": the view stays where it is
 
   function send() {
     const message = text.trim();
@@ -126,6 +137,12 @@ export default function AiTeacherChat() {
         {history.isError && <p className="m-auto text-sm text-danger">{t("aiTeacher.loadError")}</p>}
         {!history.isLoading && !history.isError && messages.length === 0 && !pending && !showLocal && (
           <p className="m-auto max-w-sm text-center text-sm text-text-muted" data-testid="ai-empty">{t("aiTeacher.empty")}</p>
+        )}
+        {hasMore && messages.length > 0 && (
+          <button type="button" onClick={() => loadOlder.mutate(messages[0].created_at)} disabled={loadOlder.isPending} data-testid="ai-older"
+            className="mx-auto inline-flex items-center gap-1.5 rounded-lg border border-surface-border px-3 py-1.5 text-xs font-semibold text-text-secondary transition-colors hover:bg-surface-hover disabled:opacity-50">
+            {loadOlder.isPending && <Loader2 size={12} className="animate-spin" />}{t("aiTeacher.loadOlder")}
+          </button>
         )}
         {messages.map((m) => <Bubble key={m.id} message={m} copied={copiedId === m.id} onCopy={() => void copy(m)} />)}
         {showLocal && local && (

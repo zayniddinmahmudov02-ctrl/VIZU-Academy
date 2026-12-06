@@ -46,6 +46,19 @@ def my_learning_activity(
     return learning_activity.summary(db, current_user.id, tz)
 
 
+@router.get("/learning-leaderboard")
+def learning_leaderboard(
+    period: str = "week",
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    """Top 15 students by platform usage time - the Kontroll "usage" numbers (`period` = week | all), plus the caller's own place.
+    Public fields only: display name, photo, seconds. Declared before `/{user_id}`."""
+    from app.services.activity import stats
+
+    return stats.usage_leaderboard(db, current_user, period)
+
+
 # ==================================================
 # Dashboard Overview
 # ==================================================
