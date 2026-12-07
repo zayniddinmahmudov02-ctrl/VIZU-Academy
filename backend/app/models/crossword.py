@@ -46,10 +46,13 @@ class CrosswordRoom(BaseModel):
         UniqueConstraint("slug", name="uq_crossword_rooms_slug"),
         CheckConstraint("number >= 1", name="ck_crossword_rooms_number"),
         CheckConstraint("status IN ('draft','published')", name="ck_crossword_rooms_status"),
+        CheckConstraint("part >= 1", name="ck_crossword_rooms_part"),
         Index("ix_crossword_rooms_status", "status", "number"),
     )
 
     number: Mapped[int] = mapped_column(Integer, nullable=False)
+    # which part of the game the room belongs to: 1 = Deutschland Reise (A1, 6 words per room), 2 = Frankreich Reise (A2, 7 words per room); see services/games/crossword/config.py:PARTS
+    part: Mapped[int] = mapped_column(Integer, nullable=False, default=1, server_default="1")
     slug: Mapped[str] = mapped_column(String(40), nullable=False)
     city: Mapped[str] = mapped_column(String(60), nullable=False)
     title: Mapped[str] = mapped_column(String(80), nullable=False)

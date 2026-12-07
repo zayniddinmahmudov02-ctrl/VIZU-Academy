@@ -2,7 +2,7 @@
 
 Rules:
 * Reading needs the admin panel (router dependency), every write needs a content editor, global settings a Super Admin; each write adds an audit log entry.
-* A word change rebuilds the room's grid. A PUBLISHED room must stay publishable: a change that would make it invalid (not six active words, a missing clue ...) is refused
+* A word change rebuilds the room's grid. A PUBLISHED room must stay publishable: a change that would make it invalid (not the part's word count - 6 for part 1, 7 for part 2 -, a missing clue ...) is refused
   with 409 ROOM_WOULD_BE_INVALID - unpublish first, edit, publish again. A draft may be incomplete.
 * `answer` is never typed by the admin: it is derived from the German spelling (upper case, ß -> SS, umlauts stay), so the grid and the display spelling cannot drift.
 * A room with learner history (attempts / progress) cannot be deleted - unpublish it instead."""
@@ -41,7 +41,7 @@ def _slug(text: str) -> str:
 def _room_row(db: Session, room: CrosswordRoom, check: dict | None = None) -> dict:
     words = puzzle.all_words(db, room.id)
     check = check or puzzle.validate_room(db, room)
-    return {"id": str(room.id), "number": room.number, "slug": room.slug, "city": room.city, "title": room.title, "theme": room.theme, "intro_de": room.intro_de,
+    return {"id": str(room.id), "number": room.number, "part": room.part, "words_needed": config.words_for(room), "slug": room.slug, "city": room.city, "title": room.title, "theme": room.theme, "intro_de": room.intro_de,
             "intro_uz": room.intro_uz, "background_key": room.background_key, "background": play.background_url(room), "music_track_id": str(room.music_track_id) if room.music_track_id else None,
             "unlock_after": room.unlock_after, "status": room.status, "is_enabled": room.is_enabled, "published_at": room.published_at.isoformat() if room.published_at else None,
             "words_active": sum(1 for w in words if w.is_active), "words_total": len(words), "errors": check["errors"], "warnings": check["warnings"],
@@ -65,7 +65,8 @@ def overview(db: Session) -> dict:
     done = db.scalar(select(func.count()).select_from(CrosswordProgress).where(CrosswordProgress.status == "completed")) or 0
     tracks = db.scalar(select(func.count()).select_from(CrosswordAudioTrack)) or 0
     return {"rooms": [_room_row(db, r) for r in rooms], "players": players, "room_completions": done, "tracks": tracks, "settings": settings_store.describe(db),
-            "scenes": list(config.BUILTIN_SCENES), "limits": {"words_per_room": config.WORDS_PER_ROOM, "max_rooms": config.MAX_ROOMS}}
+            "scenes": list(config.BUILTIN_SCENES), "limits": {"words_per_room": config.WORDS_PER_ROOM, "max_rooms": config.MAX_ROOMS},
+            "parts": [{"part": k, "country": v["country"], "level": v["level"], "words_per_room": v["words"]} for k, v in config.PARTS.items()]}
 
 
 def _get_room(db: Session, room_id) -> CrosswordRoom:
@@ -117,7 +118,10 @@ def create_room(db: Session, actor, data: dict) -> dict:
         raise _err(422, "ROOM_SLUG_INVALID")
     if db.scalar(select(CrosswordRoom.id).where(CrosswordRoom.slug == slug)):
         raise _err(409, "ROOM_SLUG_TAKEN")
-    room = CrosswordRoom(number=data["number"], slug=slug, city=data["city"].strip(), title=(data.get("title") or data["city"]).strip(), theme=data.get("theme"),
+    part = data.get("part") or 1
+    if part not in config.PARTS:
+        raise _err(422, "PART_INVALID")
+    room = CrosswordRoom(number=data["number"], part=part, slug=slug, city=data["city"].strip(), title=(data.get("title") or data["city"]).strip(), theme=data.get("theme"),
                          intro_de=data.get("intro_de"), intro_uz=data.get("intro_uz"), background_key=data.get("background_key"),
                          unlock_after=data.get("unlock_after", data["number"] - 1 if data["number"] > 1 else None), status="draft", is_enabled=True)
     _check_background_key(room.background_key)
@@ -253,6 +257,7 @@ def _after_word_change(db: Session, room: CrosswordRoom) -> None:
 def add_word(db: Session, actor, room_id, data: dict) -> dict:
     room = _get_room(db, room_id)
     values = _word_values(data)
+    values["level"] = values.get("level") or config.part_info(room.part)["level"]
     existing = puzzle.all_words(db, room.id)
     if len(existing) >= 12:
         raise _err(409, "WORD_LIMIT")

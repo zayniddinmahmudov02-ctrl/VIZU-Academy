@@ -110,6 +110,7 @@ class SettingsIn(_In):
 
 class RoomIn(_In):
     number: int = Field(ge=1, le=99)
+    part: int = Field(1, ge=1, le=9)  # the journey the room belongs to (config.PARTS); fixed after creation
     city: str = Field(min_length=1, max_length=60)
     title: str | None = Field(None, max_length=80)
     slug: str | None = Field(None, max_length=40)
@@ -136,7 +137,7 @@ class RoomPatchIn(_In):
 class WordIn(_In):
     german: str = Field(min_length=2, max_length=40)
     uz: str = Field(min_length=1, max_length=120)
-    level: str = Field("A1", pattern="^A1$")
+    level: str | None = Field(None, pattern="^A[12]$")  # default: the level of the room's part
     kind: str = Field("noun", pattern="^(noun|verb|adjective|phrase|adverb)$")
     clue_type: str = Field("definition", pattern="^(definition|gap)$")
     clue: str | None = Field(None, max_length=300)

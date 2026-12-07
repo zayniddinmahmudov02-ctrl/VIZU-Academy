@@ -11,7 +11,7 @@ import {
 import SettingsForm from "@/features/games/crossword/admin/crossword-settings-form";
 
 const muted = "text-sm text-[var(--admin-text-secondary)]";
-const EXTS = [".mp3", ".ogg", ".wav"];
+const EXTS = [".mp3", ".ogg", ".wav", ".m4a"];
 const mb = (bytes: number) => `${(bytes / 1048576).toFixed(2)} MB`;
 
 /** Audio Management: background music for the map and the rooms (upload, preview, activate, default, per-room / all-rooms, replace, delete) + playback settings. */
@@ -34,7 +34,7 @@ export default function AudioAdmin({ settings }: { settings: AdminSetting[] }) {
 
   function precheck(f: File): string | null {
     const name = f.name.toLowerCase();
-    if (!EXTS.some((e) => name.endsWith(e))) return "Erlaubt sind nur MP3, OGG und WAV.";
+    if (!EXTS.some((e) => name.endsWith(e))) return "Erlaubt sind nur MP3, M4A, OGG und WAV.";
     if (f.size === 0) return "Die Datei ist leer.";
     if (f.size > maxMb * 1048576) return `Die Datei ist größer als ${maxMb} MB.`;
     return null;
@@ -55,11 +55,11 @@ export default function AudioAdmin({ settings }: { settings: AdminSetting[] }) {
     <div className="space-y-5" data-testid="admin-crossword-audio">
       <AdminCard>
         <h2 className="mb-1 text-base font-semibold text-[var(--admin-text-primary)]">Hintergrundmusik hochladen</h2>
-        <p className={`${muted} mb-3`}>Formate: MP3, OGG, WAV · höchstens {maxMb} MB. Die Datei wird anhand ihres Inhalts geprüft, nicht nur anhand der Endung.</p>
+        <p className={`${muted} mb-3`}>Formate: MP3, M4A, OGG, WAV · höchstens {maxMb} MB. Die Datei wird anhand ihres Inhalts geprüft, nicht nur anhand der Endung.</p>
         <div className="grid gap-3 sm:grid-cols-2">
           <AdminInput placeholder="Titel" maxLength={120} value={title} onChange={(e) => setTitle(e.target.value)} data-testid="cw-track-title" />
           <AdminInput placeholder="Beschreibung (optional)" maxLength={300} value={description} onChange={(e) => setDescription(e.target.value)} />
-          <input ref={picker} type="file" accept=".mp3,.ogg,.wav,audio/mpeg,audio/ogg,audio/wav,audio/x-wav" data-testid="cw-track-file"
+          <input ref={picker} type="file" accept=".mp3,.m4a,.ogg,.wav,audio/mpeg,audio/mp4,audio/x-m4a,audio/ogg,audio/wav,audio/x-wav" data-testid="cw-track-file"
                  className="block w-full text-sm text-[var(--admin-text-secondary)] file:mr-3 file:rounded-lg file:border-0 file:bg-[var(--admin-hover)] file:px-3 file:py-2 file:text-sm file:font-semibold"
                  onChange={(e) => {
                    const f = e.target.files?.[0] ?? null;
@@ -128,7 +128,7 @@ function TrackRow({ track, busy, onPatch, onDelete, onAssign, onReplace }: {
         <AdminButton size="sm" variant="secondary" disabled={busy} onClick={onAssign} data-testid="cw-assign-all">Allen Städten zuweisen</AdminButton>
         <AdminButton size="sm" variant="secondary" disabled={busy} onClick={() => setEdit((v) => !v)}><Pencil size={14} /> Bearbeiten</AdminButton>
         <AdminButton size="sm" variant="secondary" disabled={busy} onClick={() => replacer.current?.click()}><Replace size={14} /> Datei ersetzen</AdminButton>
-        <input ref={replacer} type="file" accept=".mp3,.ogg,.wav" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) onReplace(f); e.target.value = ""; }} />
+        <input ref={replacer} type="file" accept=".mp3,.m4a,.ogg,.wav"className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) onReplace(f); e.target.value = ""; }} />
         {!confirm ? (
           <AdminButton size="sm" variant="ghost" disabled={busy} onClick={() => setConfirm(true)} data-testid="cw-track-delete"><Trash2 size={14} /> Löschen</AdminButton>
         ) : (

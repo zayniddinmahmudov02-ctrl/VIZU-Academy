@@ -20,11 +20,28 @@ SETTINGS: dict[str, tuple] = {
 }
 DEFAULTS = {k: v[0] for k, v in SETTINGS.items()}
 
-WORDS_PER_ROOM = 6
+# The game has parts (journeys): part -> country, CEFR level and the exact number of active words a room of that part needs.
+PARTS: dict[int, dict] = {
+    1: {"country": "Deutschland", "level": "A1", "words": 6, "map": "map"},
+    2: {"country": "Frankreich", "level": "A2", "words": 7, "map": "map-frankreich"},
+}
+WORDS_PER_ROOM = PARTS[1]["words"]  # part 1 (kept for existing imports)
 MAX_ROOMS = 30
-LEVELS = ("A1",)
+
+
+def part_info(part: int | None) -> dict:
+    """The part's settings; an unknown number falls back to part 1."""
+    return PARTS.get(part or 1, PARTS[1])
+
+
+def words_for(room) -> int:
+    return part_info(getattr(room, "part", 1))["words"]
+
+
+LEVELS = ("A1", "A2")
 KINDS = ("noun", "verb", "adjective", "phrase", "adverb")
 CLUE_TYPES = ("definition", "gap")
 ATTEMPT_MAX_CELLS = 400  # cells one check request may carry (a room has < 100)
-BUILTIN_SCENES = ("berlin", "muenchen", "hamburg", "koeln", "frankfurt", "dresden", "leipzig", "stuttgart", "nuernberg", "heidelberg")
+BUILTIN_SCENES = ("berlin", "muenchen", "hamburg", "koeln", "frankfurt", "dresden", "leipzig", "stuttgart", "nuernberg", "heidelberg",
+                  "paris", "lyon", "marseille", "nizza", "strassburg", "bordeaux", "toulouse", "lille", "nantes", "cannes")
 THROTTLE = {"start": (12, 10.0), "check": (30, 10.0), "hint": (10, 10.0), "read": (40, 10.0)}

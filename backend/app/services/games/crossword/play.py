@@ -74,7 +74,7 @@ def room_states(db: Session, user, settings: dict | None = None) -> list[dict]:
     everything = {r.number: r for r in db.execute(select(CrosswordRoom)).scalars()}
     by_number = {r.number: r for r in rooms}
     progress = _progress_map(db, user.id)
-    out, current_taken = [], False
+    out, current_taken = [], set()  # one "current" room per part (each journey has its own next stop)
     for room in rooms:
         pg = progress.get(room.id)
         completed = bool(pg and pg.status == "completed")
@@ -84,12 +84,13 @@ def room_states(db: Session, user, settings: dict | None = None) -> list[dict]:
             state = "completed"
         elif not unlocked:
             state = "locked"
-        elif not current_taken:
-            state, current_taken = "current", True
+        elif room.part not in current_taken:
+            state = "current"
+            current_taken.add(room.part)
         else:
             state = "available"
-        out.append({"number": room.number, "slug": room.slug, "city": room.city, "title": room.title, "theme": room.theme, "state": state,
-                    "background": background_url(room), "words_total": config.WORDS_PER_ROOM,
+        out.append({"number": room.number, "slug": room.slug, "part": room.part, "level": config.part_info(room.part)["level"], "city": room.city, "title": room.title,
+                    "theme": room.theme, "state": state, "background": background_url(room), "words_total": config.words_for(room),
                     "best_score": pg.best_score if pg else 0, "completions": pg.completions if pg else 0,
                     "unlock_after": {"number": pre.number, "city": pre.city} if pre is not None and not unlocked else None})
     return out
@@ -109,7 +110,16 @@ def home(db: Session, user) -> dict:
     summary = {"rooms_total": len(rooms), "rooms_completed": len(done), "total_score": sum(r["best_score"] for r in done),
                "best_score": max((r["best_score"] for r in done), default=0), "completion_percent": round(100 * len(done) / len(rooms)) if rooms else 0,
                "current_room": current["number"] if current else None}
-    return {"enabled": True, "settings": public_settings(settings), "rooms": rooms, "summary": summary, "music": music_for(db, None, settings)}
+    parts = []
+    for number in sorted({r["part"] for r in rooms}):
+        mine = [r for r in rooms if r["part"] == number]
+        finished = [r for r in mine if r["state"] == "completed"]
+        info = config.PARTS.get(number, config.PARTS[1])
+        parts.append({"part": number, "country": info["country"], "level": info["level"], "words_per_room": info["words"], "map": info["map"], "rooms_total": len(mine),
+                      "rooms_completed": len(finished), "total_score": sum(r["best_score"] for r in finished), "best_score": max((r["best_score"] for r in finished), default=0),
+                      "completion_percent": round(100 * len(finished) / len(mine)) if mine else 0,
+                      "current_room": next((r["number"] for r in mine if r["state"] == "current"), None)})
+    return {"enabled": True, "settings": public_settings(settings), "rooms": rooms, "summary": summary, "parts": parts, "music": music_for(db, None, settings)}
 
 
 def _empty_summary() -> dict:
@@ -265,7 +275,7 @@ def _settle(db: Session, user, attempt: CrosswordAttempt, room: CrosswordRoom, l
             progress.first_completed_at = now
         db.flush()
         states = room_states(db, user, settings)
-        nxt = next((r for r in states if r["number"] > room.number and r["state"] in ("current", "available")), None)
+        nxt = next((r for r in states if r["number"] > room.number and r["part"] == room.part and r["state"] in ("current", "available")), None)
         if first:  # VIZU Coin: only the first completion of a room can pay (replays never farm); no rule is active by default
             from app.services.coin import hooks as coin_hooks
 
@@ -339,7 +349,7 @@ def hint(db: Session, user, attempt_id, row: int, col: int) -> dict:
 
 
 def review(db: Session, user, number: int) -> dict:
-    """The six words with translations and examples - only for a room the student has completed."""
+    """The room's words with translations and examples - only for a room the student has completed."""
     settings_store.throttle(user.id, "read")
     room, settings = _room_for_student(db, user, number)
     progress = db.execute(select(CrosswordProgress).where(CrosswordProgress.user_id == user.id, CrosswordProgress.room_id == room.id)).scalar_one_or_none()

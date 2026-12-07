@@ -1,0 +1,147 @@
+{
+  "_comment": "Kreuzwortraetsel part 2 - Frankreich Reise (A2): 10 French cities, 7 words each (70 words). Loaded by migration e7c2a5d9b1f4. Same word format as rooms.json.",
+  "part": 2,
+  "level": "A2",
+  "rooms": [
+    {
+      "number": 11, "slug": "paris", "city": "Paris", "title": "Paris", "theme": "Stadt und Sehenswürdigkeiten",
+      "intro_de": "Willkommen in Paris! Das ist die Hauptstadt von Frankreich. Hier lernst du Wörter für Stadt und Sehenswürdigkeiten.",
+      "intro_uz": "Parijga xush kelibsiz! Bu Fransiyaning poytaxti. Bu yerda shahar va diqqatga sazovor joylarga oid so'zlarni o'rganasiz.",
+      "words": [
+        {"answer": "TURM", "display": "Turm", "uz": "Minora", "kind": "noun", "clue_type": "definition", "clue": "Baland va tor bino. Parijdagi Eyfel shunday.", "gap": "Der Eiffel___ ist in Paris.", "example_de": "Wir steigen auf den Turm.", "example_uz": "Biz minoraga chiqamiz.", "hint": "Birinchi harfi T, 4 ta harf."},
+        {"answer": "MUSEUM", "display": "Museum", "uz": "Muzey", "kind": "noun", "clue_type": "gap", "clue": "Bu yerda mashhur rasmlar va qadimiy buyumlarni ko'rasiz. Luvr shunday.", "gap": "Im ___ sehen wir viele Bilder.", "example_de": "Das Museum ist heute offen.", "example_uz": "Muzey bugun ochiq.", "hint": "Birinchi harfi M, 6 ta harf."},
+        {"answer": "BRÜCKE", "display": "Brücke", "uz": "Ko'prik", "kind": "noun", "clue_type": "definition", "clue": "Daryoning ustidan o'tish uchun qurilgan yo'l.", "gap": "Wir gehen über die ___.", "example_de": "Die Brücke über die Seine ist alt.", "example_uz": "Sena ustidagi ko'prik eski.", "hint": "Birinchi harfi B, 6 ta harf."},
+        {"answer": "EINTRITT", "display": "Eintritt", "uz": "Kirish (chipta narxi)", "kind": "noun", "clue_type": "gap", "clue": "Muzey yoki saroyga kirish uchun to'lanadigan pul.", "gap": "Der ___ kostet zwölf Euro.", "example_de": "Kinder zahlen keinen Eintritt.", "example_uz": "Bolalar kirish uchun to'lamaydi.", "hint": "Birinchi harfi E, 8 ta harf."},
+        {"answer": "AUSSICHT", "display": "Aussicht", "uz": "Manzara", "kind": "noun", "clue_type": "definition", "clue": "Baland joydan ko'rinadigan chiroyli manzara.", "gap": "Von hier haben wir eine schöne ___.", "example_de": "Die Aussicht vom Turm ist toll.", "example_uz": "Minoradan manzara ajoyib.", "hint": "Birinchi harfi A, 8 ta harf."},
+        {"answer": "TOURIST", "display": "Tourist", "uz": "Sayyoh", "kind": "noun", "clue_type": "gap", "clue": "Boshqa shaharga dam olish va ko'rish uchun kelgan odam.", "gap": "Viele ___ besuchen Paris.", "example_de": "Der Tourist macht ein Foto.", "example_uz": "Sayyoh rasmga oladi.", "hint": "Birinchi harfi T, 7 ta harf."},
+        {"answer": "PLATZ", "display": "Platz", "uz": "Maydon", "kind": "noun", "clue_type": "definition", "clue": "Shahar markazidagi katta ochiq joy.", "gap": "Wir treffen uns auf dem ___.", "example_de": "Der Platz ist sehr groß.", "example_uz": "Maydon juda katta.", "hint": "Birinchi harfi P, 5 ta harf."}
+      ]
+    },
+    {
+      "number": 12, "slug": "lyon", "city": "Lyon", "title": "Lyon", "theme": "Essen und Restaurant",
+      "intro_de": "Willkommen in Lyon! Die Stadt ist berühmt für gutes Essen. Hier lernst du Wörter für Essen und Restaurant.",
+      "intro_uz": "Lionga xush kelibsiz! Shahar mazali taomlari bilan mashhur. Bu yerda ovqat va restoranga oid so'zlarni o'rganasiz.",
+      "words": [
+        {"answer": "KELLNER", "display": "Kellner", "uz": "Ofitsiant", "kind": "noun", "clue_type": "gap", "clue": "Restoranda taom olib keladigan odam.", "gap": "Der ___ bringt das Essen.", "example_de": "Der Kellner ist freundlich.", "example_uz": "Ofitsiant xushmuomala.", "hint": "Birinchi harfi K, 7 ta harf."},
+        {"answer": "RECHNUNG", "display": "Rechnung", "uz": "Hisob-kitob (chek)", "kind": "noun", "clue_type": "definition", "clue": "Ovqatdan keyin to'lash uchun beriladigan qog'oz.", "gap": "Die ___ bitte!", "example_de": "Die Rechnung ist zu hoch.", "example_uz": "Hisob juda baland.", "hint": "Birinchi harfi R, 8 ta harf."},
+        {"answer": "SPEISEKARTE", "display": "Speisekarte", "uz": "Menyu", "kind": "noun", "clue_type": "gap", "clue": "Restoranda taomlar ro'yxati yozilgan daftar.", "gap": "Kann ich bitte die ___ sehen?", "example_de": "Die Speisekarte hat viele Gerichte.", "example_uz": "Menyuda ko'p taomlar bor.", "hint": "Birinchi harfi S, 11 ta harf."},
+        {"answer": "SUPPE", "display": "Suppe", "uz": "Sho'rva", "kind": "noun", "clue_type": "definition", "clue": "Issiq suyuq taom, qoshiq bilan ichiladi.", "gap": "Die ___ ist noch heiß.", "example_de": "Die Suppe schmeckt gut.", "example_uz": "Sho'rva mazali.", "hint": "Birinchi harfi S, 5 ta harf."},
+        {"answer": "NACHTISCH", "display": "Nachtisch", "uz": "Shirinlik (desert)", "kind": "noun", "clue_type": "gap", "clue": "Asosiy taomdan keyin yeyiladigan shirin ovqat.", "gap": "Zum ___ gibt es Eis.", "example_de": "Als Nachtisch nehme ich Kuchen.", "example_uz": "Shirinlikka tort olaman.", "hint": "Birinchi harfi N, 9 ta harf."},
+        {"answer": "GABEL", "display": "Gabel", "uz": "Vilka", "kind": "noun", "clue_type": "definition", "clue": "Ovqat yeyish uchun uchli asbob, pichoqning yonida turadi.", "gap": "Ich esse mit Messer und ___.", "example_de": "Die Gabel liegt links.", "example_uz": "Vilka chap tomonda.", "hint": "Birinchi harfi G, 5 ta harf."},
+        {"answer": "TISCH", "display": "Tisch", "uz": "Stol", "kind": "noun", "clue_type": "gap", "clue": "Ovqatlanish uchun uning atrofiga o'tirasiz.", "gap": "Wir haben einen ___ am Fenster.", "example_de": "Der Tisch ist frei.", "example_uz": "Stol bo'sh.", "hint": "Birinchi harfi T, 5 ta harf."}
+      ]
+    },
+    {
+      "number": 13, "slug": "marseille", "city": "Marseille", "title": "Marseille", "theme": "Hafen und Meer",
+      "intro_de": "Willkommen in Marseille! Die Stadt liegt am Mittelmeer und hat einen großen Hafen. Hier lernst du Wörter für Hafen und Meer.",
+      "intro_uz": "Marselga xush kelibsiz! Shahar O'rta dengiz bo'yida joylashgan va katta portga ega. Bu yerda port va dengizga oid so'zlarni o'rganasiz.",
+      "words": [
+        {"answer": "HAFEN", "display": "Hafen", "uz": "Port", "kind": "noun", "clue_type": "definition", "clue": "Kemalar to'xtaydigan joy.", "gap": "Die Boote liegen im ___.", "example_de": "Der Hafen ist sehr groß.", "example_uz": "Port juda katta.", "hint": "Birinchi harfi H, 5 ta harf."},
+        {"answer": "SCHIFF", "display": "Schiff", "uz": "Kema", "kind": "noun", "clue_type": "gap", "clue": "Suvda yuradigan katta transport vositasi.", "gap": "Wir fahren mit dem ___ nach Korsika.", "example_de": "Das Schiff fährt um zehn Uhr.", "example_uz": "Kema soat o'nda jo'naydi.", "hint": "Birinchi harfi S, 6 ta harf."},
+        {"answer": "STRAND", "display": "Strand", "uz": "Plyaj", "kind": "noun", "clue_type": "definition", "clue": "Dengiz bo'yidagi qumli joy, yozda u yerda yotib dam olinadi.", "gap": "Die Kinder spielen am ___.", "example_de": "Der Strand ist heute voll.", "example_uz": "Plyaj bugun gavjum.", "hint": "Qum bilan bog'liq. Birinchi harfi S."},
+        {"answer": "FISCH", "display": "Fisch", "uz": "Baliq", "kind": "noun", "clue_type": "gap", "clue": "Suvda yashaydi, uni yeyish mumkin.", "gap": "Zum Mittagessen gibt es ___ mit Reis.", "example_de": "Der Fisch ist frisch.", "example_uz": "Baliq yangi.", "hint": "Birinchi harfi F, 5 ta harf."},
+        {"answer": "MEER", "display": "Meer", "uz": "Dengiz", "kind": "noun", "clue_type": "definition", "clue": "Juda katta sho'r suv, ustida kemalar suzadi.", "gap": "Im Sommer fahren wir ans ___.", "example_de": "Das Meer ist heute ruhig.", "example_uz": "Dengiz bugun tinch.", "hint": "Birinchi harfi M, 4 ta harf."},
+        {"answer": "WELLE", "display": "Welle", "uz": "To'lqin", "kind": "noun", "clue_type": "gap", "clue": "Dengiz suvida ko'tarilib-pasayib turadigan harakat.", "gap": "Die ___ ist heute hoch.", "example_de": "Die Welle kommt zum Strand.", "example_uz": "To'lqin plyajga keladi.", "hint": "Birinchi harfi W, 5 ta harf."},
+        {"answer": "INSEL", "display": "Insel", "uz": "Orol", "kind": "noun", "clue_type": "definition", "clue": "Hamma tomoni suv bilan o'ralgan quruqlik.", "gap": "Korsika ist eine große ___.", "example_de": "Auf der Insel gibt es ein Hotel.", "example_uz": "Orolda mehmonxona bor.", "hint": "Birinchi harfi I, 5 ta harf."}
+      ]
+    },
+    {
+      "number": 14, "slug": "nizza", "city": "Nizza", "title": "Nizza", "theme": "Urlaub und Wetter",
+      "intro_de": "Willkommen in Nizza! Hier ist es oft warm und sonnig. Hier lernst du Wörter für Urlaub und Wetter.",
+      "intro_uz": "Nitssaga xush kelibsiz! Bu yerda ko'pincha iliq va quyoshli. Bu yerda ta'til va ob-havoga oid so'zlarni o'rganasiz.",
+      "words": [
+        {"answer": "URLAUB", "display": "Urlaub", "uz": "Ta'til", "kind": "noun", "clue_type": "definition", "clue": "Ishdan yoki o'qishdan bo'sh vaqt, odam dam olgani sayohatga chiqadi.", "gap": "Wir machen zwei Wochen ___ am Meer.", "example_de": "Der Urlaub war wunderbar.", "example_uz": "Ta'til ajoyib o'tdi.", "hint": "Birinchi harfi U, 6 ta harf."},
+        {"answer": "HOTEL", "display": "Hotel", "uz": "Mehmonxona", "kind": "noun", "clue_type": "gap", "clue": "Sayohatchilar tunash uchun xona oladigan bino.", "gap": "Unser ___ liegt direkt am Strand.", "example_de": "Das Hotel hat einen Pool.", "example_uz": "Mehmonxonada basseyn bor.", "hint": "Birinchi harfi H, 5 ta harf."},
+        {"answer": "KOFFER", "display": "Koffer", "uz": "Chamadon", "kind": "noun", "clue_type": "definition", "clue": "Sayohatda kiyimlaringizni solib yuradigan katta sumka.", "gap": "Mein ___ ist sehr schwer.", "example_de": "Ich packe den Koffer.", "example_uz": "Chamadonni yig'aman.", "hint": "Birinchi harfi K, 6 ta harf."},
+        {"answer": "SONNE", "display": "Sonne", "uz": "Quyosh", "kind": "noun", "clue_type": "gap", "clue": "Osmonda yorug'lik va issiqlik beradi.", "gap": "Heute scheint die ___.", "example_de": "Die Sonne ist heiß.", "example_uz": "Quyosh issiq.", "hint": "Birinchi harfi S, 5 ta harf."},
+        {"answer": "SOMMER", "display": "Sommer", "uz": "Yoz", "kind": "noun", "clue_type": "definition", "clue": "Eng issiq fasl: iyun, iyul va avgust.", "gap": "Im ___ ist es in Nizza sehr warm.", "example_de": "Im Sommer fahren wir ans Meer.", "example_uz": "Yozda dengizga boramiz.", "hint": "Birinchi harfi S, 6 ta harf. Oxirgi harfi R."},
+        {"answer": "WETTER", "display": "Wetter", "uz": "Ob-havo", "kind": "noun", "clue_type": "gap", "clue": "Bugun yomg'ir yog'adimi yoki quyosh chiqadimi, shu haqida gap.", "gap": "Wie ist das ___ heute?", "example_de": "Das Wetter ist schön.", "example_uz": "Ob-havo chiroyli.", "hint": "Birinchi harfi W, 6 ta harf."},
+        {"answer": "SCHATTEN", "display": "Schatten", "uz": "Soya", "kind": "noun", "clue_type": "definition", "clue": "Daraxt ostida quyoshdan saqlaydigan salqin joy.", "gap": "Im ___ ist es kühl.", "example_de": "Wir sitzen im Schatten.", "example_uz": "Biz soyada o'tiramiz.", "hint": "Birinchi harfi S, 8 ta harf."}
+      ]
+    },
+    {
+      "number": 15, "slug": "strassburg", "city": "Straßburg", "title": "Straßburg", "theme": "Reisen und Verkehr",
+      "intro_de": "Willkommen in Straßburg! Die Stadt liegt an der Grenze zu Deutschland. Hier lernst du Wörter für Reisen und Verkehr.",
+      "intro_uz": "Strasburgga xush kelibsiz! Shahar Germaniya chegarasida joylashgan. Bu yerda sayohat va transportga oid so'zlarni o'rganasiz.",
+      "words": [
+        {"answer": "FAHRKARTE", "display": "Fahrkarte", "uz": "Chipta (transport)", "kind": "noun", "clue_type": "definition", "clue": "Poyezd yoki avtobusga chiqish uchun olinadigan chipta.", "gap": "Ich kaufe eine ___ nach Kehl.", "example_de": "Die Fahrkarte kostet fünf Euro.", "example_uz": "Chipta besh yevro turadi.", "hint": "Birinchi harfi F, 9 ta harf."},
+        {"answer": "GLEIS", "display": "Gleis", "uz": "Yo'l (platforma)", "kind": "noun", "clue_type": "gap", "clue": "Poyezd to'xtaydigan platforma raqami.", "gap": "Der ICE fährt von ___ drei ab.", "example_de": "Auf welchem Gleis kommt der Zug an?", "example_uz": "Poyezd qaysi yo'lga keladi?", "hint": "Birinchi harfi G, 5 ta harf."},
+        {"answer": "ZUG", "display": "Zug", "uz": "Poyezd", "kind": "noun", "clue_type": "definition", "clue": "Relslar ustida yuradigan uzun transport vositasi.", "gap": "Der ___ hat Verspätung.", "example_de": "Der Zug fährt nach Paris.", "example_uz": "Poyezd Parijga ketadi.", "hint": "Birinchi harfi Z, 3 ta harf."},
+        {"answer": "FLUGZEUG", "display": "Flugzeug", "uz": "Samolyot", "kind": "noun", "clue_type": "gap", "clue": "Havoda uchib yuradigan transport vositasi.", "gap": "Das ___ landet in zehn Minuten.", "example_de": "Das Flugzeug ist sehr schnell.", "example_uz": "Samolyot juda tez.", "hint": "Birinchi harfi F, 8 ta harf."},
+        {"answer": "GEPÄCK", "display": "Gepäck", "uz": "Yuk (bagaj)", "kind": "noun", "clue_type": "definition", "clue": "Sayohatda o'zingiz bilan olib yuradigan sumka va chamadonlar.", "gap": "Wo ist mein ___?", "example_de": "Das Gepäck ist schwer.", "example_uz": "Yuk og'ir.", "hint": "Birinchi harfi G, 6 ta harf."},
+        {"answer": "ABFAHRT", "display": "Abfahrt", "uz": "Jo'nash", "kind": "noun", "clue_type": "gap", "clue": "Poyezd yoki avtobusning jo'nab ketishi.", "gap": "Die ___ ist um acht Uhr.", "example_de": "Die Abfahrt ist pünktlich.", "example_uz": "Jo'nash aniq vaqtda.", "hint": "Birinchi harfi A, 7 ta harf."},
+        {"answer": "ANKUNFT", "display": "Ankunft", "uz": "Kelish", "kind": "noun", "clue_type": "definition", "clue": "Poyezd yoki samolyotning manzilga yetib kelishi.", "gap": "Die ___ in Straßburg ist um zehn Uhr.", "example_de": "Wir warten auf die Ankunft.", "example_uz": "Biz kelishni kutyapmiz.", "hint": "Jo'nash so'zining ziddi, 7 ta harf."}
+      ]
+    },
+    {
+      "number": 16, "slug": "bordeaux", "city": "Bordeaux", "title": "Bordeaux", "theme": "Wein und Einkaufen",
+      "intro_de": "Willkommen in Bordeaux! Die Stadt ist berühmt für Wein. Hier lernst du Wörter für Wein und Einkaufen.",
+      "intro_uz": "Bordoga xush kelibsiz! Shahar vinosi bilan mashhur. Bu yerda vino va xarid qilishga oid so'zlarni o'rganasiz.",
+      "words": [
+        {"answer": "WEIN", "display": "Wein", "uz": "Vino", "kind": "noun", "clue_type": "definition", "clue": "Uzumdan tayyorlanadigan ichimlik.", "gap": "Bordeaux ist berühmt für seinen ___.", "example_de": "Der Wein ist rot.", "example_uz": "Vino qizil.", "hint": "Birinchi harfi W, 4 ta harf."},
+        {"answer": "TRAUBE", "display": "Traube", "uz": "Uzum", "kind": "noun", "clue_type": "gap", "clue": "Vino shu mevadan qilinadi.", "gap": "Die ___ wächst am Berg.", "example_de": "Die Trauben sind süß.", "example_uz": "Uzumlar shirin.", "hint": "Birinchi harfi T, 6 ta harf."},
+        {"answer": "FLASCHE", "display": "Flasche", "uz": "Shisha", "kind": "noun", "clue_type": "definition", "clue": "Ichimlik quyiladigan, bo'yni ingichka idish.", "gap": "Eine ___ Wasser, bitte.", "example_de": "Die Flasche ist leer.", "example_uz": "Shisha bo'sh.", "hint": "Birinchi harfi F, 7 ta harf."},
+        {"answer": "MARKT", "display": "Markt", "uz": "Bozor", "kind": "noun", "clue_type": "gap", "clue": "Sabzavot, meva va pishloq sotiladigan ochiq joy.", "gap": "Am Samstag gehen wir auf den ___.", "example_de": "Der Markt öffnet um sieben Uhr.", "example_uz": "Bozor soat yettida ochiladi.", "hint": "Birinchi harfi M, 5 ta harf."},
+        {"answer": "KÄSE", "display": "Käse", "uz": "Pishloq", "kind": "noun", "clue_type": "definition", "clue": "Sutdan tayyorlanadi, ko'pincha vino bilan yeyiladi.", "gap": "Frankreich hat viele Sorten ___.", "example_de": "Ich möchte Käse und Brot.", "example_uz": "Menga pishloq va non kerak.", "hint": "Birinchi harfi K, 4 ta harf."},
+        {"answer": "GLAS", "display": "Glas", "uz": "Stakan", "kind": "noun", "clue_type": "gap", "clue": "Ichimlik ichiladigan shaffof idish.", "gap": "Ich trinke ein ___ Wasser.", "example_de": "Das Glas ist voll.", "example_uz": "Stakan to'la.", "hint": "Birinchi harfi G, 4 ta harf."},
+        {"answer": "PREIS", "display": "Preis", "uz": "Narx", "kind": "noun", "clue_type": "definition", "clue": "Biror narsa necha pul turishi.", "gap": "Der ___ ist zu hoch.", "example_de": "Was ist der Preis?", "example_uz": "Narxi qancha?", "hint": "Birinchi harfi P, 5 ta harf."}
+      ]
+    },
+    {
+      "number": 17, "slug": "toulouse", "city": "Toulouse", "title": "Toulouse", "theme": "Arbeit und Beruf",
+      "intro_de": "Willkommen in Toulouse! Hier werden Flugzeuge gebaut. Hier lernst du Wörter für Arbeit und Beruf.",
+      "intro_uz": "Tuluzaga xush kelibsiz! Bu yerda samolyotlar quriladi. Bu yerda ish va kasbga oid so'zlarni o'rganasiz.",
+      "words": [
+        {"answer": "ARBEIT", "display": "Arbeit", "uz": "Ish", "kind": "noun", "clue_type": "definition", "clue": "Har kuni pul topish uchun qiladigan mashg'ulotingiz.", "gap": "Meine ___ beginnt um acht Uhr.", "example_de": "Die Arbeit macht Spaß.", "example_uz": "Ish yoqimli.", "hint": "Birinchi harfi A, 6 ta harf."},
+        {"answer": "BERUF", "display": "Beruf", "uz": "Kasb", "kind": "noun", "clue_type": "gap", "clue": "Masalan, o'qituvchi, shifokor yoki haydovchi.", "gap": "Was ist Ihr ___?", "example_de": "Mein Beruf ist Lehrer.", "example_uz": "Mening kasbim o'qituvchi.", "hint": "Birinchi harfi B, 5 ta harf."},
+        {"answer": "INGENIEUR", "display": "Ingenieur", "uz": "Muhandis", "kind": "noun", "clue_type": "definition", "clue": "Mashinalar va samolyotlarni loyihalaydigan mutaxassis.", "gap": "Mein Bruder arbeitet als ___ bei Airbus.", "example_de": "Der Ingenieur baut Flugzeuge.", "example_uz": "Muhandis samolyot quradi.", "hint": "Birinchi harfi I, 9 ta harf."},
+        {"answer": "FIRMA", "display": "Firma", "uz": "Kompaniya", "kind": "noun", "clue_type": "gap", "clue": "Ko'p xodimlar ishlaydigan tashkilot.", "gap": "Er arbeitet in einer großen ___.", "example_de": "Die Firma sucht neue Mitarbeiter.", "example_uz": "Kompaniya yangi xodimlar qidiryapti.", "hint": "Birinchi harfi F, 5 ta harf."},
+        {"answer": "BÜRO", "display": "Büro", "uz": "Ofis", "kind": "noun", "clue_type": "definition", "clue": "Xodimlar kompyuter bilan ishlaydigan xona.", "gap": "Ich bin heute im ___.", "example_de": "Das Büro ist im dritten Stock.", "example_uz": "Ofis uchinchi qavatda.", "hint": "Birinchi harfi B, 4 ta harf."},
+        {"answer": "KOLLEGE", "display": "Kollege", "uz": "Hamkasb", "kind": "noun", "clue_type": "gap", "clue": "Siz bilan bir joyda ishlaydigan odam.", "gap": "Mein ___ heißt Pierre.", "example_de": "Die Kollegen essen zusammen.", "example_uz": "Hamkasblar birga ovqatlanadi.", "hint": "Birinchi harfi K, 7 ta harf."},
+        {"answer": "PILOT", "display": "Pilot", "uz": "Uchuvchi", "kind": "noun", "clue_type": "definition", "clue": "Samolyotni boshqaradigan odam.", "gap": "Der ___ spricht mit den Passagieren.", "example_de": "Der Pilot fliegt nach Berlin.", "example_uz": "Uchuvchi Berlinga uchadi.", "hint": "Birinchi harfi P, 5 ta harf."}
+      ]
+    },
+    {
+      "number": 18, "slug": "lille", "city": "Lille", "title": "Lille", "theme": "Wohnen und Zuhause",
+      "intro_de": "Willkommen in Lille! Die Stadt liegt im Norden von Frankreich. Hier lernst du Wörter für Wohnen und Zuhause.",
+      "intro_uz": "Lilga xush kelibsiz! Shahar Fransiyaning shimolida joylashgan. Bu yerda yashash va uyga oid so'zlarni o'rganasiz.",
+      "words": [
+        {"answer": "WOHNUNG", "display": "Wohnung", "uz": "Kvartira", "kind": "noun", "clue_type": "definition", "clue": "Ko'p qavatli uydagi yashash joyi.", "gap": "Wir suchen eine neue ___.", "example_de": "Die Wohnung hat drei Zimmer.", "example_uz": "Kvartirada uchta xona bor.", "hint": "Birinchi harfi W, 7 ta harf."},
+        {"answer": "NACHBAR", "display": "Nachbar", "uz": "Qo'shni", "kind": "noun", "clue_type": "gap", "clue": "Sizning yoningizdagi uyda yashaydigan odam.", "gap": "Unser ___ ist sehr nett.", "example_de": "Der Nachbar grüßt freundlich.", "example_uz": "Qo'shni mehr bilan salom beradi.", "hint": "Birinchi harfi N, 7 ta harf."},
+        {"answer": "MIETE", "display": "Miete", "uz": "Ijara haqi", "kind": "noun", "clue_type": "definition", "clue": "Kvartira egasiga har oy to'lanadigan pul.", "gap": "Die ___ ist 600 Euro im Monat.", "example_de": "Ich bezahle die Miete pünktlich.", "example_uz": "Ijara haqini o'z vaqtida to'layman.", "hint": "Birinchi harfi M, 5 ta harf."},
+        {"answer": "ZIMMER", "display": "Zimmer", "uz": "Xona", "kind": "noun", "clue_type": "gap", "clue": "Uyning bir qismi, masalan yotoqxona.", "gap": "Mein ___ ist klein, aber hell.", "example_de": "Das Zimmer hat ein Fenster.", "example_uz": "Xonada deraza bor.", "hint": "Birinchi harfi Z, 6 ta harf."},
+        {"answer": "KÜCHE", "display": "Küche", "uz": "Oshxona", "kind": "noun", "clue_type": "definition", "clue": "Ovqat pishiriladigan xona.", "gap": "Mama kocht in der ___.", "example_de": "Die Küche ist sauber.", "example_uz": "Oshxona toza.", "hint": "Birinchi harfi K, 5 ta harf."},
+        {"answer": "BALKON", "display": "Balkon", "uz": "Balkon", "kind": "noun", "clue_type": "gap", "clue": "Uydan tashqariga chiqqan, havo olish uchun kichik maydoncha.", "gap": "Wir frühstücken auf dem ___.", "example_de": "Der Balkon hat viele Blumen.", "example_uz": "Balkonda ko'p gul bor.", "hint": "Birinchi harfi B, 6 ta harf."},
+        {"answer": "UMZUG", "display": "Umzug", "uz": "Ko'chish", "kind": "noun", "clue_type": "definition", "clue": "Boshqa uyga yoki shaharga ko'chib o'tish.", "gap": "Morgen ist unser ___.", "example_de": "Der Umzug dauert einen Tag.", "example_uz": "Ko'chish bir kun davom etadi.", "hint": "Birinchi harfi U, 5 ta harf."}
+      ]
+    },
+    {
+      "number": 19, "slug": "nantes", "city": "Nantes", "title": "Nantes", "theme": "Freizeit und Hobby",
+      "intro_de": "Willkommen in Nantes! Die Stadt hat viele Parks und Kunst. Hier lernst du Wörter für Freizeit und Hobby.",
+      "intro_uz": "Nantga xush kelibsiz! Shaharda ko'p parklar va san'at bor. Bu yerda bo'sh vaqt va sevimli mashg'ulotlarga oid so'zlarni o'rganasiz.",
+      "words": [
+        {"answer": "HOBBY", "display": "Hobby", "uz": "Sevimli mashg'ulot", "kind": "noun", "clue_type": "definition", "clue": "Bo'sh vaqtda xursandchilik uchun qiladigan ishingiz.", "gap": "Mein ___ ist Fotografieren.", "example_de": "Ich habe viele Hobbys.", "example_uz": "Mening ko'p hobbilarim bor.", "hint": "Birinchi harfi H, 5 ta harf."},
+        {"answer": "FAHRRAD", "display": "Fahrrad", "uz": "Velosiped", "kind": "noun", "clue_type": "gap", "clue": "Ikki g'ildirakli, pedal bilan yuradigan transport.", "gap": "Ich fahre mit dem ___ zur Arbeit.", "example_de": "Das Fahrrad ist neu.", "example_uz": "Velosiped yangi.", "hint": "Birinchi harfi F, 7 ta harf."},
+        {"answer": "KONZERT", "display": "Konzert", "uz": "Konsert", "kind": "noun", "clue_type": "definition", "clue": "Sahnada musiqachilar ijro etadigan tadbir.", "gap": "Heute Abend gehen wir ins ___.", "example_de": "Das Konzert beginnt um acht.", "example_uz": "Konsert soat sakkizda boshlanadi.", "hint": "Birinchi harfi K, 7 ta harf."},
+        {"answer": "KINO", "display": "Kino", "uz": "Kinoteatr", "kind": "noun", "clue_type": "gap", "clue": "Katta ekranda film ko'rsatiladigan joy.", "gap": "Am Wochenende gehen wir ins ___.", "example_de": "Das Kino ist neben dem Park.", "example_uz": "Kinoteatr parkning yonida.", "hint": "Birinchi harfi K, 4 ta harf."},
+        {"answer": "PARK", "display": "Park", "uz": "Park", "kind": "noun", "clue_type": "definition", "clue": "Shahardagi daraxtlar va o'tloqli dam olish joyi.", "gap": "Die Kinder spielen im ___.", "example_de": "Wir gehen im Park spazieren.", "example_uz": "Biz parkda sayr qilamiz.", "hint": "Birinchi harfi P, 4 ta harf."},
+        {"answer": "GARTEN", "display": "Garten", "uz": "Bog'", "kind": "noun", "clue_type": "gap", "clue": "Uy yonidagi gul va sabzavot ekiladigan yer.", "gap": "Im ___ blühen die Rosen.", "example_de": "Unser Garten ist groß.", "example_uz": "Bizning bog'imiz katta.", "hint": "Birinchi harfi G, 6 ta harf."},
+        {"answer": "SPIEL", "display": "Spiel", "uz": "O'yin", "kind": "noun", "clue_type": "definition", "clue": "Bolalar va kattalar xursandchilik uchun o'ynaydigan narsa.", "gap": "Das ___ dauert eine Stunde.", "example_de": "Das Spiel macht Spaß.", "example_uz": "O'yin zavq beradi.", "hint": "Birinchi harfi S, 5 ta harf."}
+      ]
+    },
+    {
+      "number": 20, "slug": "cannes", "city": "Cannes", "title": "Cannes", "theme": "Feste und Feiern",
+      "intro_de": "Willkommen in Cannes! Hier ist jedes Jahr ein berühmtes Filmfestival. Hier lernst du Wörter für Feste und Feiern.",
+      "intro_uz": "Kanga xush kelibsiz! Bu yerda har yili mashhur kinofestival bo'ladi. Bu yerda bayram va tantanalarga oid so'zlarni o'rganasiz.",
+      "words": [
+        {"answer": "FESTIVAL", "display": "Festival", "uz": "Festival", "kind": "noun", "clue_type": "definition", "clue": "Bir necha kun davom etadigan katta madaniy tadbir.", "gap": "Das ___ in Cannes ist weltberühmt.", "example_de": "Das Festival dauert zwölf Tage.", "example_uz": "Festival o'n ikki kun davom etadi.", "hint": "Birinchi harfi F, 8 ta harf."},
+        {"answer": "SCHAUSPIELER", "display": "Schauspieler", "uz": "Aktyor", "kind": "noun", "clue_type": "gap", "clue": "Filmda yoki teatrda rol o'ynaydigan odam.", "gap": "Der ___ bekommt einen Preis.", "example_de": "Der Schauspieler ist sehr berühmt.", "example_uz": "Aktyor juda mashhur.", "hint": "Birinchi harfi S, 12 ta harf."},
+        {"answer": "EINLADUNG", "display": "Einladung", "uz": "Taklifnoma", "kind": "noun", "clue_type": "definition", "clue": "Biror tadbirga kelishingizni so'raydigan xat.", "gap": "Danke für die ___ zum Fest!", "example_de": "Ich schreibe eine Einladung.", "example_uz": "Men taklifnoma yozaman.", "hint": "Birinchi harfi E, 9 ta harf."},
+        {"answer": "GESCHENK", "display": "Geschenk", "uz": "Sovg'a", "kind": "noun", "clue_type": "gap", "clue": "Tug'ilgan kunda yaqinlaringizga beriladigan narsa.", "gap": "Ich kaufe ein ___ für Anna.", "example_de": "Das Geschenk ist für dich.", "example_uz": "Sovg'a sen uchun.", "hint": "Birinchi harfi G, 8 ta harf."},
+        {"answer": "KAMERA", "display": "Kamera", "uz": "Kamera", "kind": "noun", "clue_type": "definition", "clue": "Rasm yoki video olish uchun asbob.", "gap": "Meine ___ ist neu.", "example_de": "Die Kamera filmt den roten Teppich.", "example_uz": "Kamera qizil gilamni suratga oladi.", "hint": "Birinchi harfi K, 6 ta harf."},
+        {"answer": "FOTO", "display": "Foto", "uz": "Rasm (surat)", "kind": "noun", "clue_type": "gap", "clue": "Suratga olingan tasvir.", "gap": "Kann ich ein ___ machen?", "example_de": "Das Foto ist schön.", "example_uz": "Rasm chiroyli.", "hint": "Birinchi harfi F, 4 ta harf."},
+        {"answer": "PARTY", "display": "Party", "uz": "Ziyofat", "kind": "noun", "clue_type": "definition", "clue": "Do'stlar musiqa bilan birga bayram qiladigan kecha.", "gap": "Die ___ beginnt um neun Uhr.", "example_de": "Wir feiern eine Party.", "example_uz": "Biz ziyofat o'tkazamiz.", "hint": "Birinchi harfi P, 5 ta harf."}
+      ]
+    }
+  ]
+}

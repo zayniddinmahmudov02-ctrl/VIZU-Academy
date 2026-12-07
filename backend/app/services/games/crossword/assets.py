@@ -2,8 +2,9 @@
 
 Every file lives under app/protected_storage (not under the public /uploads mount) with a random name and is reached only through the asset endpoints,
 which look the name up in the database (a file nobody references is never served). Images are decoded with Pillow and re-encoded as WebP (services/battle/media);
-audio is checked by extension, declared MIME type and the real bytes (MP3 / OGG / WAV), never trusted by name."""
+audio is checked by extension, declared MIME type and the real bytes (MP3 / OGG / WAV / M4A = MP4 container without a video track), never trusted by name."""
 
+import re
 import uuid
 from pathlib import Path
 
@@ -23,16 +24,27 @@ AUDIO_TYPES = {
     "mp3": ("audio/mpeg", {"audio/mpeg", "audio/mp3"}),
     "ogg": ("audio/ogg", {"audio/ogg", "application/ogg", "audio/x-ogg"}),
     "wav": ("audio/wav", {"audio/wav", "audio/x-wav", "audio/wave", "audio/vnd.wave"}),
+    "m4a": ("audio/mp4", {"audio/mp4", "audio/x-m4a", "audio/m4a", "audio/mpeg4-generic"}),
 }
+# ISO base media "ftyp" brands that audio-only AAC files carry (iPhone / Android recorders, iTunes, ffmpeg)
+M4A_BRANDS = {b"M4A ", b"M4B ", b"mp42", b"isom", b"iso2", b"mp41", b"3gp4", b"3gp5"}
+_VIDEO_TRACK = re.compile(rb"hdlr.{8}vide", re.DOTALL)
 
 
 def detect_audio(head: bytes) -> str | None:
-    """'mp3' | 'ogg' | 'wav' from the first bytes, None for anything else (executables, images, renamed files)."""
+    """'mp3' | 'ogg' | 'wav' | 'm4a' from the first bytes, None for anything else (executables, images, renamed files)."""
     if head[:4] == b"OggS":
         return "ogg"
     if head[:4] == b"RIFF" and head[8:12] == b"WAVE":
         return "wav"
+    if head[4:8] == b"ftyp" and head[8:12] in M4A_BRANDS:
+        return "m4a"
     return "mp3" if detect_mp3(head) == "mp3" else None
+
+
+def has_video_track(data: bytes) -> bool:
+    """True when an MP4 container carries a video track (a movie renamed to .m4a): the handler box of a video track says 'vide'."""
+    return _VIDEO_TRACK.search(data) is not None
 
 
 def check_audio(data: bytes, filename: str | None, declared: str | None, max_bytes: int) -> tuple[str, str]:
@@ -42,7 +54,7 @@ def check_audio(data: bytes, filename: str | None, declared: str | None, max_byt
     if len(data) > max_bytes:
         raise HTTPException(413, "AUDIO_TOO_LARGE")
     kind = detect_audio(data[:16])
-    if kind is None:
+    if kind is None or (kind == "m4a" and has_video_track(data)):
         raise HTTPException(422, "AUDIO_INVALID")
     name = (filename or "").lower()
     if name and not name.endswith(f".{kind}"):

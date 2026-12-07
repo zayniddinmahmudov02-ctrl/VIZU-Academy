@@ -77,8 +77,9 @@ def validate_room(db: Session, room: CrosswordRoom) -> dict:
     errors: list[str] = []
     warnings: list[str] = []
     words = active_words(db, room.id)
-    if len(words) != config.WORDS_PER_ROOM:
+    if len(words) != config.words_for(room):
         errors.append(f"WORD_COUNT:{len(words)}")
+    level = config.part_info(room.part)["level"]
     seen: set[str] = set()
     for w in words:
         tag = f"{w.position}:{w.display}"
@@ -94,8 +95,8 @@ def validate_room(db: Session, room: CrosswordRoom) -> dict:
             errors.append(f"TRANSLATION_MISSING:{tag}")
         if not (w.example_de or "").strip():
             errors.append(f"EXAMPLE_MISSING:{tag}")
-        if w.level != "A1":
-            warnings.append(f"LEVEL_NOT_A1:{tag}")
+        if w.level != level:
+            warnings.append(f"LEVEL_NOT_{level}:{tag}")
     if not (room.city or "").strip() or not (room.title or "").strip():
         errors.append("TITLE_MISSING")
     if not background_ok(room):

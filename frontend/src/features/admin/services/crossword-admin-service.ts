@@ -189,7 +189,7 @@ const ERROR_TEXT: Record<string, string> = {
   BACKGROUND_INVALID: "Ungültiges Hintergrundbild.",
   TRACK_NOT_FOUND: "Dieser Musiktitel existiert nicht mehr.",
   UNLOCK_SELF: "Eine Stadt kann sich nicht selbst freischalten.",
-  AUDIO_INVALID: "Das ist keine gültige MP3-, OGG- oder WAV-Datei.",
+  AUDIO_INVALID: "Das ist keine gültige MP3-, M4A-, OGG- oder WAV-Datei.",
   AUDIO_EMPTY: "Die Datei ist leer.",
   AUDIO_TOO_LARGE: "Die Datei ist zu groß.",
   AUDIO_EXTENSION: "Die Dateiendung passt nicht zum Inhalt.",

@@ -280,7 +280,7 @@ function WordRow({ word, onChange, onError }: { word: AdminWord; onChange: (d: u
           <WordForm word={word} onDone={(d) => { setOpen(false); onChange(d, "Gespeichert."); }} onError={onError} />
           <div className="flex flex-wrap gap-2">
             <AdminButton size="sm" variant="secondary" disabled={up.isPending} onClick={() => audio.current?.click()}><Volume2 size={14} /> {word.audio ? "Aussprache ersetzen" : "Aussprache hochladen"}</AdminButton>
-            <input ref={audio} type="file" accept=".mp3,.ogg,.wav" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) up.mutate(f); e.target.value = ""; }} />
+            <input ref={audio} type="file" accept=".mp3,.m4a,.ogg,.wav" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) up.mutate(f); e.target.value = ""; }} />
             {word.audio && <AdminButton size="sm" variant="ghost" disabled={unaudio.isPending} onClick={() => unaudio.mutate()}>Aussprache entfernen</AdminButton>}
             {!confirm ? <AdminButton size="sm" variant="ghost" onClick={() => setConfirm(true)} data-testid="cw-word-delete"><Trash2 size={14} /> Löschen</AdminButton> : (
               <span className="flex items-center gap-2 text-sm text-[var(--admin-danger)]">Wort wirklich löschen?
