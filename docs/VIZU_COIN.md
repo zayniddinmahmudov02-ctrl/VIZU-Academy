@@ -94,7 +94,7 @@ Economy extension: `tests/test_wallet_economy.py`, `test_wallet_economy_migratio
 
 ## Known gaps / not done
 
-- Economy extension is deployed (overlay 81, not pushed); official rules stay inactive until staff switch them on (nobody has received VC yet). Lesson-video, Modelltest, Shashka / Battle rewards are tested at hook level only (no full game / exam run);
+- Economy extension is deployed (overlay 81, not pushed); the 14 official rules were switched on in production on 2026-12-07 12:08 (owner's request; audited, one-click off in Belohnungen); the 4 older example rules stay off. VC courses and cash-out stay closed. Lesson-video, Modelltest, Shashka / Battle rewards are tested at hook level only (no full game / exam run);
   the music heartbeat and film / book / video client flows have no browser E2E (ffmpeg missing locally); the search index still points to `/coin-shop` (redirect).
 - Unwired reward events (above, minus `daily_login`, `streak_7`, game and purchase events now wired); no automatic provider (manual gateway only); no real payout provider; no expiration job (type exists, nothing schedules it).
 - Notifications use the existing notification table for confirmed backend events only; no e-mail / SMS.
