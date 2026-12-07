@@ -669,7 +669,7 @@ notifications, support, advertisements ("Werbung-Banner"), achievements.
 - **Tests:** `test_crossword`, `test_crossword_migration`, `test_route_protection` (asset allow-list); unit `crossword-grid.test.mjs`, `crossword-sound.test.mjs`; E2E `crossword.spec.ts` (desktop + Pixel 7).
 - **Details / decisions / limitations:** `docs/GAMES_CROSSWORD.md`.
 
-## 29. VIZU Coin (VC) – wallet, ledger, rewards, packages, Coin Shop, closed cash-out (2026-12-07, migration `b5e1c8a2d7f3`) — **local only: not deployed, not pushed**
+## 29. VIZU Coin (VC) – wallet, ledger, rewards, packages, Coin Shop, closed cash-out (2026-12-07, migration `b5e1c8a2d7f3`) — **deployed 2026-12-07 (overlay 79), not pushed; cash-out CLOSED, no VC issued**
 
 - **Backend:** `be/models/coin.py` (22 `coin_*` tables), `be/services/coin/` (`ledger` double entry, `wallet`, `rewards` + `hooks`, `purchases`, `shop`, `settings` cash-out gate + readiness, `redemption`, `payout` provider interface,
   `fraud`, `reconcile`, `reports`, `audit`, `notify`, `admin`), `be/api/coin/student.py` (`/wallet`, `/coin`, `/coin-shop`), `be/api/coin/admin.py` (`/admin/economy`), CLI `be/scripts/coin_permissions.py`;

@@ -1,7 +1,7 @@
 # VIZU Coin (VC) – virtual economy
 
-Status 2026-12-07: **built and tested locally only.** Not deployed, not pushed, no production access, no real payment, no real payout.
-Migration `b5e1c8a2d7f3` (22 `coin_*` tables, 7 inactive reward rules) exists only in local test databases. Production head is still `a9d4e7c1b3f6`.
+Status 2026-12-07: **deployed to production (overlay 79, owner: "deploy it full"), not pushed to GitHub.** Migration `b5e1c8a2d7f3` (22 `coin_*` tables, 7 inactive reward rules) is applied; backup `pre-vizucoin-20261207-042210`.
+Production holds 0 ledger transactions and no packages / products; staff create those (inactive until activated). No real payment, no real payout, no provider contacted.
 
 **Cash-out is closed.** `CASHOUT_ENABLED` / `CASHOUT_LIVE_PAYOUT_ENABLED` are the DB flags `cashout_enabled` / `cashout_live_payout_enabled` (default `false`) and the server locks
 `COIN_CASHOUT_ALLOWED` / `COIN_LIVE_PAYOUT_ALLOWED` (`core/config.py`, default `false`). **User-to-user transfers do not exist** (no route, no ledger type, tested).
