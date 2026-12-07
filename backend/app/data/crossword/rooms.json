@@ -1,0 +1,135 @@
+{
+  "_comment": "Kreuzwortraetsel - Deutschland Reise: the 10 A1 city rooms with 6 words each (60 entries). `answer` = the spelling used in the grid (upper case; umlauts stay one cell, a sharp s is written SS and the input accepts S for it); `display` = the correct German spelling shown to the student. Every word has a definition clue (Uzbek) AND a gap sentence; `clue_type` chooses which one the student sees.",
+  "rooms": [
+    {
+      "number": 1, "slug": "berlin", "city": "Berlin", "title": "Berlin", "theme": "Begrüßung und Menschen",
+      "intro_de": "Willkommen in Berlin! Das ist die Hauptstadt von Deutschland. Hier lernst du Wörter für Begrüßung und Menschen.",
+      "intro_uz": "Berlinga xush kelibsiz! Bu Germaniyaning poytaxti. Bu yerda salomlashish va odamlarga oid so'zlarni o'rganasiz.",
+      "words": [
+        {"answer": "HALLO", "display": "Hallo", "uz": "Salom", "kind": "phrase", "clue_type": "definition", "clue": "Odamni ko'rganda aytiladigan salomlashish so'zi.", "gap": "___, ich heiße Anna.", "example_de": "Hallo, wie geht's?", "example_uz": "Salom, ishlaring qalay?", "hint": "Birinchi harfi H."},
+        {"answer": "NAME", "display": "Name", "uz": "Ism", "kind": "noun", "clue_type": "gap", "clue": "Sizni boshqalar shu so'z bilan chaqiradi.", "gap": "Mein ___ ist Anna.", "example_de": "Wie ist dein Name?", "example_uz": "Isming nima?", "hint": "Birinchi harfi N."},
+        {"answer": "FRAU", "display": "Frau", "uz": "Ayol", "kind": "noun", "clue_type": "definition", "clue": "Katta yoshdagi ayol kishi.", "gap": "Meine Mutter ist eine ___.", "example_de": "Die Frau heißt Maria.", "example_uz": "Ayolning ismi Mariya.", "hint": "Herr — erkak, ... — ayol."},
+        {"answer": "MANN", "display": "Mann", "uz": "Erkak", "kind": "noun", "clue_type": "gap", "clue": "Katta yoshdagi erkak kishi.", "gap": "Mein Vater ist ein ___.", "example_de": "Der Mann ist groß.", "example_uz": "Erkak baland bo'yli.", "hint": "Birinchi harfi M."},
+        {"answer": "KIND", "display": "Kind", "uz": "Bola", "kind": "noun", "clue_type": "definition", "clue": "Kichkina odam, hali katta bo'lmagan.", "gap": "Mein ___ ist fünf Jahre alt.", "example_de": "Das Kind spielt im Park.", "example_uz": "Bola parkda o'ynayapti.", "hint": "Birinchi harfi K."},
+        {"answer": "FREUND", "display": "Freund", "uz": "Do'st", "kind": "noun", "clue_type": "gap", "clue": "Sizga yaqin, sizni yaxshi ko'radigan odam.", "gap": "Tom ist mein bester ___.", "example_de": "Mein Freund wohnt in Berlin.", "example_uz": "Do'stim Berlinda yashaydi.", "hint": "Birinchi harfi F."}
+      ]
+    },
+    {
+      "number": 2, "slug": "muenchen", "city": "München", "title": "München", "theme": "Haus und Wohnung",
+      "intro_de": "Das ist München. Die Stadt liegt im Süden von Deutschland. Hier lernst du Wörter für Haus und Wohnung.",
+      "intro_uz": "Bu Myunxen. Shahar Germaniyaning janubida. Bu yerda uy va xonadonga oid so'zlarni o'rganasiz.",
+      "words": [
+        {"answer": "HAUS", "display": "Haus", "uz": "Uy", "kind": "noun", "clue_type": "definition", "clue": "Odamlar yashaydigan bino.", "gap": "Ich wohne in einem ___.", "example_de": "Das Haus ist groß.", "example_uz": "Uy katta.", "hint": "Man wohnt hier."},
+        {"answer": "TÜR", "display": "Tür", "uz": "Eshik", "kind": "noun", "clue_type": "gap", "clue": "Xonaga kirish va chiqish uchun ochiladigan joy.", "gap": "Bitte mach die ___ zu!", "example_de": "Die Tür ist offen.", "example_uz": "Eshik ochiq.", "hint": "Man macht sie auf und zu."},
+        {"answer": "ZIMMER", "display": "Zimmer", "uz": "Xona", "kind": "noun", "clue_type": "definition", "clue": "Uyning ichidagi bo'lma, masalan yotoqxona.", "gap": "Mein ___ ist klein, aber schön.", "example_de": "Das Zimmer hat ein Fenster.", "example_uz": "Xonada bitta deraza bor.", "hint": "Ein Raum in der Wohnung."},
+        {"answer": "BETT", "display": "Bett", "uz": "Karavot", "kind": "noun", "clue_type": "gap", "clue": "Kechasi uxlash uchun mebel.", "gap": "Ich schlafe im ___.", "example_de": "Das Bett ist weich.", "example_uz": "Karavot yumshoq.", "hint": "Man schläft darin."},
+        {"answer": "TISCH", "display": "Tisch", "uz": "Stol", "kind": "noun", "clue_type": "definition", "clue": "Ustida ovqat yeyiladigan yoki yoziladigan mebel.", "gap": "Das Buch liegt auf dem ___.", "example_de": "Der Tisch ist braun.", "example_uz": "Stol jigarrang.", "hint": "Man isst oder schreibt daran."},
+        {"answer": "STUHL", "display": "Stuhl", "uz": "Stul", "kind": "noun", "clue_type": "gap", "clue": "To'rt oyoqli mebel, ustida o'tiriladi.", "gap": "Ich sitze auf dem ___.", "example_de": "Der Stuhl steht am Tisch.", "example_uz": "Stul stolning yonida turibdi.", "hint": "Man sitzt darauf."}
+      ]
+    },
+    {
+      "number": 3, "slug": "hamburg", "city": "Hamburg", "title": "Hamburg", "theme": "Essen und Trinken",
+      "intro_de": "Hamburg hat einen großen Hafen und viele Brücken. Hier lernst du Wörter für Essen und Trinken.",
+      "intro_uz": "Gamburgda katta port va ko'plab ko'priklar bor. Bu yerda ovqat va ichimliklarga oid so'zlarni o'rganasiz.",
+      "words": [
+        {"answer": "WASSER", "display": "Wasser", "uz": "Suv", "kind": "noun", "clue_type": "definition", "clue": "Ichiladigan rangsiz suyuqlik.", "gap": "Ich trinke ein Glas ___.", "example_de": "Das Wasser ist kalt.", "example_uz": "Suv sovuq.", "hint": "Man trinkt es, wenn man Durst hat."},
+        {"answer": "MILCH", "display": "Milch", "uz": "Sut", "kind": "noun", "clue_type": "gap", "clue": "Sigir beradigan oq ichimlik.", "gap": "Das Kind trinkt ___ am Morgen.", "example_de": "Ich trinke Milch mit Kaffee.", "example_uz": "Men qahva bilan sut ichaman.", "hint": "Sie ist weiß."},
+        {"answer": "BROT", "display": "Brot", "uz": "Non", "kind": "noun", "clue_type": "definition", "clue": "Undan pishiriladigan, har kuni yeyiladigan ovqat.", "gap": "Zum Frühstück esse ich ___ mit Butter.", "example_de": "Das Brot ist frisch.", "example_uz": "Non yangi.", "hint": "Man kauft es beim Bäcker."},
+        {"answer": "APFEL", "display": "Apfel", "uz": "Olma", "kind": "noun", "clue_type": "gap", "clue": "Qizil yoki yashil meva, daraxtda o'sadi.", "gap": "Ich esse einen ___.", "example_de": "Der Apfel ist rot.", "example_uz": "Olma qizil.", "hint": "Eine Frucht vom Baum."},
+        {"answer": "BANANE", "display": "Banane", "uz": "Banan", "kind": "noun", "clue_type": "definition", "clue": "Sariq va uzun meva.", "gap": "Der Affe isst eine ___.", "example_de": "Die Banane ist gelb.", "example_uz": "Banan sariq.", "hint": "Eine gelbe Frucht."},
+        {"answer": "KAFFEE", "display": "Kaffee", "uz": "Qahva", "kind": "noun", "clue_type": "gap", "clue": "Issiq va qora ichimlik, ko'pincha ertalab ichiladi.", "gap": "Ich trinke gern ___.", "example_de": "Der Kaffee ist heiß.", "example_uz": "Qahva issiq.", "hint": "Ein heißes Getränk am Morgen."}
+      ]
+    },
+    {
+      "number": 4, "slug": "koeln", "city": "Köln", "title": "Köln", "theme": "Familie",
+      "intro_de": "In Köln steht der große Dom am Rhein. Hier lernst du Wörter für die Familie.",
+      "intro_uz": "Kyolnda Reyn daryosi bo'yida katta sobor bor. Bu yerda oilaga oid so'zlarni o'rganasiz.",
+      "words": [
+        {"answer": "MUTTER", "display": "Mutter", "uz": "Ona", "kind": "noun", "clue_type": "definition", "clue": "Sizni dunyoga keltirgan ayol.", "gap": "Meine ___ kocht heute Abend.", "example_de": "Meine Mutter heißt Anna.", "example_uz": "Onamning ismi Anna.", "hint": "Mama sagt man auch."},
+        {"answer": "VATER", "display": "Vater", "uz": "Ota", "kind": "noun", "clue_type": "gap", "clue": "Sizning otangiz.", "gap": "Mein ___ arbeitet in einer Firma.", "example_de": "Mein Vater ist Lehrer.", "example_uz": "Otam o'qituvchi.", "hint": "Papa sagt man auch."},
+        {"answer": "BRUDER", "display": "Bruder", "uz": "Aka / uka", "kind": "noun", "clue_type": "definition", "clue": "Sizning erkak aka yoki ukangiz.", "gap": "Mein ___ spielt Fußball.", "example_de": "Mein Bruder ist zehn Jahre alt.", "example_uz": "Ukam o'n yoshda.", "hint": "Ein Junge in der Familie."},
+        {"answer": "SCHWESTER", "display": "Schwester", "uz": "Opa / singil", "kind": "noun", "clue_type": "gap", "clue": "Ota-onangizning qizi, ya'ni sizning qiz tug'ishganingiz.", "gap": "Meine ___ geht in die Schule.", "example_de": "Meine Schwester wohnt in Köln.", "example_uz": "Singlim Kyolnda yashaydi.", "hint": "Ein Mädchen in der Familie."},
+        {"answer": "OMA", "display": "Oma", "uz": "Buvi", "kind": "noun", "clue_type": "definition", "clue": "Ota yoki onangizning onasi.", "gap": "Meine ___ backt einen Kuchen.", "example_de": "Meine Oma ist sehr nett.", "example_uz": "Buvim juda yaxshi.", "hint": "Die Mama von Mama oder Papa."},
+        {"answer": "OPA", "display": "Opa", "uz": "Buva", "kind": "noun", "clue_type": "gap", "clue": "Ota yoki onangizning otasi.", "gap": "Mein ___ liest die Zeitung.", "example_de": "Mein Opa ist alt.", "example_uz": "Buvam keksa.", "hint": "Der Papa von Mama oder Papa."}
+      ]
+    },
+    {
+      "number": 5, "slug": "frankfurt", "city": "Frankfurt", "title": "Frankfurt", "theme": "Schule",
+      "intro_de": "Frankfurt hat hohe Häuser und liegt am Main. Hier lernst du Wörter für die Schule.",
+      "intro_uz": "Frankfurtda baland binolar bor va u Mayn daryosi bo'yida joylashgan. Bu yerda maktabga oid so'zlarni o'rganasiz.",
+      "words": [
+        {"answer": "BUCH", "display": "Buch", "uz": "Kitob", "kind": "noun", "clue_type": "definition", "clue": "O'qish uchun sahifalar to'plami.", "gap": "Ich lese ein ___.", "example_de": "Das Buch ist interessant.", "example_uz": "Kitob qiziqarli.", "hint": "Man liest es."},
+        {"answer": "STIFT", "display": "Stift", "uz": "Ruchka", "kind": "noun", "clue_type": "gap", "clue": "Yozish uchun asbob.", "gap": "Ich schreibe mit einem ___.", "example_de": "Der Stift ist blau.", "example_uz": "Ruchka ko'k.", "hint": "Damit schreibt man."},
+        {"answer": "SCHULE", "display": "Schule", "uz": "Maktab", "kind": "noun", "clue_type": "definition", "clue": "Bolalar o'qiydigan joy.", "gap": "Die Kinder gehen in die ___.", "example_de": "Die Schule beginnt um acht Uhr.", "example_uz": "Maktab soat sakkizda boshlanadi.", "hint": "Hier lernen Kinder."},
+        {"answer": "LEHRER", "display": "Lehrer", "uz": "O'qituvchi", "kind": "noun", "clue_type": "gap", "clue": "Maktabda yoki kursda dars beradigan odam.", "gap": "Der ___ erklärt die Grammatik.", "example_de": "Der Lehrer ist freundlich.", "example_uz": "O'qituvchi xushmuomala.", "hint": "Er unterrichtet."},
+        {"answer": "KLASSE", "display": "Klasse", "uz": "Sinf", "kind": "noun", "clue_type": "definition", "clue": "Birga o'qiydigan bolalar guruhi yoki ularning xonasi.", "gap": "Wir sind zwanzig Kinder in der ___.", "example_de": "Meine Klasse ist nett.", "example_uz": "Sinfim yaxshi.", "hint": "Die Schüler sitzen hier."},
+        {"answer": "TASCHE", "display": "Tasche", "uz": "Sumka", "kind": "noun", "clue_type": "gap", "clue": "Unga kitob va daftarlarni solib yuramiz.", "gap": "Das Heft ist in meiner ___.", "example_de": "Meine Tasche ist schwer.", "example_uz": "Sumkam og'ir.", "hint": "Man trägt sie auf dem Rücken oder in der Hand."}
+      ]
+    },
+    {
+      "number": 6, "slug": "dresden", "city": "Dresden", "title": "Dresden", "theme": "Farben und Dinge",
+      "intro_de": "Dresden liegt an der Elbe und ist sehr schön. Hier lernst du Farben.",
+      "intro_uz": "Drezden Elba daryosi bo'yida va juda go'zal. Bu yerda ranglarni o'rganasiz.",
+      "words": [
+        {"answer": "ROT", "display": "rot", "uz": "Qizil", "kind": "adjective", "clue_type": "definition", "clue": "Pomidor va qon rangi.", "gap": "Die Tomate ist ___.", "example_de": "Das Auto ist rot.", "example_uz": "Mashina qizil.", "hint": "Die Farbe von Feuer."},
+        {"answer": "BLAU", "display": "blau", "uz": "Ko'k", "kind": "adjective", "clue_type": "gap", "clue": "Osmon va dengiz rangi.", "gap": "Der Himmel ist ___.", "example_de": "Das Meer ist blau.", "example_uz": "Dengiz ko'k.", "hint": "Die Farbe vom Wasser."},
+        {"answer": "GRÜN", "display": "grün", "uz": "Yashil", "kind": "adjective", "clue_type": "definition", "clue": "Maysa va barglar rangi.", "gap": "Das Gras ist ___.", "example_de": "Der Baum ist grün.", "example_uz": "Daraxt yashil.", "hint": "Die Farbe von Blättern."},
+        {"answer": "GELB", "display": "gelb", "uz": "Sariq", "kind": "adjective", "clue_type": "gap", "clue": "Limon va quyosh rangi.", "gap": "Die Zitrone ist ___.", "example_de": "Die Sonne ist gelb.", "example_uz": "Quyosh sariq.", "hint": "Die Farbe von der Sonne."},
+        {"answer": "WEISS", "display": "weiß", "uz": "Oq", "kind": "adjective", "clue_type": "definition", "clue": "Qor va sut rangi.", "gap": "Schnee ist ___.", "example_de": "Die Wand ist weiß.", "example_uz": "Devor oq.", "hint": "Die Farbe von Schnee. (ß = SS)"},
+        {"answer": "SCHWARZ", "display": "schwarz", "uz": "Qora", "kind": "adjective", "clue_type": "gap", "clue": "Ko'mir va tun rangi.", "gap": "Die Katze ist ___.", "example_de": "Der Kaffee ist schwarz.", "example_uz": "Qahva qora.", "hint": "Die Farbe von Kohle."}
+      ]
+    },
+    {
+      "number": 7, "slug": "leipzig", "city": "Leipzig", "title": "Leipzig", "theme": "Alltag und Zeit",
+      "intro_de": "Leipzig ist eine grüne Stadt mit vielen Plätzen. Hier lernst du Wörter für Alltag und Zeit.",
+      "intro_uz": "Leypsig yashil shahar, ko'plab maydonlari bor. Bu yerda kundalik hayot va vaqtga oid so'zlarni o'rganasiz.",
+      "words": [
+        {"answer": "MORGEN", "display": "Morgen", "uz": "Ertalab", "kind": "noun", "clue_type": "definition", "clue": "Kunning boshlanishi, tongdan tushgacha.", "gap": "Am ___ trinke ich Tee.", "example_de": "Guten Morgen!", "example_uz": "Xayrli tong!", "hint": "Man sagt: Guten ..."},
+        {"answer": "ABEND", "display": "Abend", "uz": "Kechqurun", "kind": "noun", "clue_type": "gap", "clue": "Kunning oxiri, quyosh botgandan keyin.", "gap": "Am ___ sehe ich fern.", "example_de": "Guten Abend!", "example_uz": "Xayrli kech!", "hint": "Nach dem Nachmittag."},
+        {"answer": "HEUTE", "display": "heute", "uz": "Bugun", "kind": "adverb", "clue_type": "definition", "clue": "Hozirgi kun, aynan shu kun.", "gap": "___ ist Montag.", "example_de": "Heute scheint die Sonne.", "example_uz": "Bugun quyosh charaqlayapti.", "hint": "Nicht gestern und nicht später."},
+        {"answer": "TAG", "display": "Tag", "uz": "Kun", "kind": "noun", "clue_type": "gap", "clue": "Yigirma to'rt soatlik vaqt.", "gap": "Ein ___ hat vierundzwanzig Stunden.", "example_de": "Ich lerne jeden Tag Deutsch.", "example_uz": "Men har kuni nemis tilini o'rganaman.", "hint": "Montag ist ein ..."},
+        {"answer": "NACHT", "display": "Nacht", "uz": "Tun", "kind": "noun", "clue_type": "definition", "clue": "Qorong'i vaqt, odamlar uxlaydigan payt.", "gap": "In der ___ schlafe ich.", "example_de": "Gute Nacht!", "example_uz": "Xayrli tun!", "hint": "Es ist dunkel."},
+        {"answer": "WOCHE", "display": "Woche", "uz": "Hafta", "kind": "noun", "clue_type": "gap", "clue": "Yetti kun: dushanbadan yakshanbagacha.", "gap": "Eine ___ hat sieben Tage.", "example_de": "Diese Woche habe ich Zeit.", "example_uz": "Bu hafta vaqtim bor.", "hint": "Sieben Tage."}
+      ]
+    },
+    {
+      "number": 8, "slug": "stuttgart", "city": "Stuttgart", "title": "Stuttgart", "theme": "Tiere",
+      "intro_de": "Stuttgart hat Hügel, Gärten und einen Zoo. Hier lernst du Tiere.",
+      "intro_uz": "Shtutgartda tepaliklar, bog'lar va hayvonot bog'i bor. Bu yerda hayvonlarni o'rganasiz.",
+      "words": [
+        {"answer": "HUND", "display": "Hund", "uz": "It", "kind": "noun", "clue_type": "definition", "clue": "Uy hayvoni, vov-vov qiladi.", "gap": "Der ___ bellt laut.", "example_de": "Der Hund spielt im Garten.", "example_uz": "It bog'da o'ynayapti.", "hint": "Er bellt."},
+        {"answer": "KATZE", "display": "Katze", "uz": "Mushuk", "kind": "noun", "clue_type": "gap", "clue": "Uy hayvoni, miyov-miyov qiladi.", "gap": "Die ___ trinkt Milch.", "example_de": "Die Katze schläft auf dem Sofa.", "example_uz": "Mushuk divanda uxlayapti.", "hint": "Sie macht miau."},
+        {"answer": "PFERD", "display": "Pferd", "uz": "Ot", "kind": "noun", "clue_type": "definition", "clue": "Minib yuriladigan katta hayvon.", "gap": "Ich reite auf einem ___.", "example_de": "Das Pferd ist schnell.", "example_uz": "Ot tez.", "hint": "Man kann darauf reiten."},
+        {"answer": "VOGEL", "display": "Vogel", "uz": "Qush", "kind": "noun", "clue_type": "gap", "clue": "Qanotli, uchadigan hayvon.", "gap": "Der ___ singt im Baum.", "example_de": "Der Vogel fliegt.", "example_uz": "Qush uchyapti.", "hint": "Er kann fliegen."},
+        {"answer": "FISCH", "display": "Fisch", "uz": "Baliq", "kind": "noun", "clue_type": "definition", "clue": "Suvda yashaydigan hayvon.", "gap": "Der ___ schwimmt im Wasser.", "example_de": "Ich esse gern Fisch.", "example_uz": "Men baliqni yaxshi ko'raman.", "hint": "Er lebt im Wasser."},
+        {"answer": "MAUS", "display": "Maus", "uz": "Sichqon", "kind": "noun", "clue_type": "gap", "clue": "Kichkina kemiruvchi hayvon, mushuk uni tutadi.", "gap": "Die ___ frisst gern Käse.", "example_de": "Die Maus ist klein.", "example_uz": "Sichqon kichkina.", "hint": "Ein kleines graues Tier."}
+      ]
+    },
+    {
+      "number": 9, "slug": "nuernberg", "city": "Nürnberg", "title": "Nürnberg", "theme": "Körper",
+      "intro_de": "In Nürnberg gibt es eine alte Burg. Hier lernst du Wörter für den Körper.",
+      "intro_uz": "Nyurnbergda qadimiy qal'a bor. Bu yerda tana a'zolariga oid so'zlarni o'rganasiz.",
+      "words": [
+        {"answer": "KOPF", "display": "Kopf", "uz": "Bosh", "kind": "noun", "clue_type": "definition", "clue": "Tananing yuqori qismi, bo'yin ustida.", "gap": "Ich trage einen Hut auf dem ___.", "example_de": "Mein Kopf tut weh.", "example_uz": "Boshim og'riyapti.", "hint": "Hier sind Haare und das Gesicht."},
+        {"answer": "HAND", "display": "Hand", "uz": "Qo'l", "kind": "noun", "clue_type": "gap", "clue": "Besh barmoqli tana a'zosi.", "gap": "Ich gebe dir die ___.", "example_de": "Die Hand ist kalt.", "example_uz": "Qo'l sovuq.", "hint": "Sie hat fünf Finger."},
+        {"answer": "AUGE", "display": "Auge", "uz": "Ko'z", "kind": "noun", "clue_type": "definition", "clue": "Ko'rish uchun a'zo.", "gap": "Mein rechtes ___ ist blau.", "example_de": "Sie hat grüne Augen.", "example_uz": "Uning ko'zlari yashil.", "hint": "Damit sieht man."},
+        {"answer": "NASE", "display": "Nase", "uz": "Burun", "kind": "noun", "clue_type": "gap", "clue": "Hidlash uchun a'zo, yuzning o'rtasida.", "gap": "Ich rieche mit der ___.", "example_de": "Meine Nase ist rot.", "example_uz": "Burnim qizil.", "hint": "Damit riecht man."},
+        {"answer": "MUND", "display": "Mund", "uz": "Og'iz", "kind": "noun", "clue_type": "definition", "clue": "Gapirish va ovqat yeyish uchun a'zo.", "gap": "Ich esse mit dem ___.", "example_de": "Mach den Mund auf!", "example_uz": "Og'zingni och!", "hint": "Damit spricht und isst man."},
+        {"answer": "FUSS", "display": "Fuß", "uz": "Oyoq", "kind": "noun", "clue_type": "gap", "clue": "Yurish uchun oyoqning pastki qismi.", "gap": "Ich gehe zu ___ zur Schule.", "example_de": "Mein Fuß tut weh.", "example_uz": "Oyog'im og'riyapti.", "hint": "Damit geht man. (ß = SS)"}
+      ]
+    },
+    {
+      "number": 10, "slug": "heidelberg", "city": "Heidelberg", "title": "Heidelberg", "theme": "Stadt und Verkehr",
+      "intro_de": "Heidelberg hat ein Schloss und eine alte Brücke am Neckar. Hier lernst du Wörter für Stadt und Verkehr.",
+      "intro_uz": "Gaydelbergda qal'a va Neckar daryosi ustida qadimiy ko'prik bor. Bu yerda shahar va transportga oid so'zlarni o'rganasiz.",
+      "words": [
+        {"answer": "AUTO", "display": "Auto", "uz": "Mashina", "kind": "noun", "clue_type": "definition", "clue": "To'rt g'ildirakli transport vositasi.", "gap": "Mein Vater fährt ein ___.", "example_de": "Das Auto ist neu.", "example_uz": "Mashina yangi.", "hint": "Es hat vier Räder."},
+        {"answer": "BUS", "display": "Bus", "uz": "Avtobus", "kind": "noun", "clue_type": "gap", "clue": "Shaharda ko'p yo'lovchini tashiydigan katta transport.", "gap": "Ich fahre mit dem ___ zur Schule.", "example_de": "Der Bus kommt gleich.", "example_uz": "Avtobus hozir keladi.", "hint": "Er hält an der Haltestelle."},
+        {"answer": "ZUG", "display": "Zug", "uz": "Poyezd", "kind": "noun", "clue_type": "definition", "clue": "Relslarda yuradigan uzun transport.", "gap": "Der ___ fährt nach Berlin.", "example_de": "Der Zug ist pünktlich.", "example_uz": "Poyezd o'z vaqtida.", "hint": "Er fährt auf Schienen."},
+        {"answer": "STRASSE", "display": "Straße", "uz": "Ko'cha", "kind": "noun", "clue_type": "gap", "clue": "Mashinalar yuradigan yo'l.", "gap": "Wir gehen über die ___.", "example_de": "Die Straße ist lang.", "example_uz": "Ko'cha uzun.", "hint": "Man geht oder fährt darauf. (ß = SS)"},
+        {"answer": "BAHNHOF", "display": "Bahnhof", "uz": "Vokzal", "kind": "noun", "clue_type": "definition", "clue": "Poyezdlar to'xtaydigan joy.", "gap": "Am ___ kaufe ich eine Fahrkarte.", "example_de": "Der Bahnhof ist groß.", "example_uz": "Vokzal katta.", "hint": "Hier beginnt eine Reise."},
+        {"answer": "STADT", "display": "Stadt", "uz": "Shahar", "kind": "noun", "clue_type": "gap", "clue": "Ko'p odam yashaydigan katta joy.", "gap": "Berlin ist eine große ___.", "example_de": "Heidelberg ist eine schöne Stadt.", "example_uz": "Gaydelberg go'zal shahar.", "hint": "Berlin und München sind ..."}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,277 @@
+/* VIZU Spiele / Kreuzworträtsel — Deutschland Reise. Uses the Battle tokens (.battle-root: --bt-gold / --bt-navy). Classes are prefixed cw-. */
+
+/* ── scene (city background behind a room) ─────────────────────────────── */
+.cw-scene {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  background: #0d1730;
+}
+
+.cw-scene-img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* readable text over any picture: a soft navy veil that is strongest where the text sits */
+.cw-scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(8, 15, 33, 0.55) 0%, rgba(8, 15, 33, 0.35) 40%, rgba(8, 15, 33, 0.7) 100%);
+}
+
+/* ── grid ──────────────────────────────────────────────────────────────── */
+.cw-grid-wrap {
+  position: relative;
+  width: 100%;
+  max-width: calc(var(--cw-cols, 8) * 3.6rem);
+  margin-inline: auto;
+  container-type: inline-size;
+}
+
+.cw-grid {
+  display: grid;
+  gap: 3px;
+  aspect-ratio: var(--cw-cols, 8) / var(--cw-rows, 8);
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.cw-gap {
+  display: block;
+  min-width: 0;
+  min-height: 0;
+}
+
+.cw-cell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border-radius: 0.4rem;
+  border: 1px solid rgba(60, 40, 10, 0.35);
+  background: #fbf3de;
+  color: #14213d;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background-color 0.12s, transform 0.12s, box-shadow 0.12s;
+}
+
+.cw-cell[data-active="1"] {
+  background: #ffe9a8;
+}
+
+.cw-cell[data-selected="1"] {
+  background: #ffd25e;
+  box-shadow: 0 0 0 2.5px #f2a900, 0 4px 14px -4px rgba(242, 169, 0, 0.8);
+  z-index: 1;
+}
+
+.cw-cell[data-state="ok"] {
+  background: #d3f2d8;
+  color: #0b5d2a;
+}
+
+.cw-cell[data-state="hint"] {
+  background: #fde6b8;
+  color: #8a5300;
+}
+
+.cw-cell[data-state="wrong"] {
+  background: #ffd4d4;
+  color: #a31515;
+  animation: cw-shake 0.35s;
+}
+
+.cw-cell[data-state="ok"][data-selected="1"],
+.cw-cell[data-state="hint"][data-selected="1"] {
+  box-shadow: 0 0 0 2.5px #f2a900;
+}
+
+.cw-num {
+  position: absolute;
+  top: 6%;
+  left: 9%;
+  font-size: clamp(0.5rem, calc(100cqw / var(--cw-cols, 8) * 0.22), 0.7rem);
+  font-weight: 700;
+  line-height: 1;
+  color: rgba(20, 33, 61, 0.7);
+}
+
+.cw-letter {
+  font-size: clamp(0.9rem, calc(100cqw / var(--cw-cols, 8) * 0.55), 1.9rem);
+  line-height: 1;
+}
+
+/* the hidden typing field: inside the viewport (no scroll jump), 16px font (no iOS zoom), invisible */
+.cw-input {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  font-size: 16px;
+  caret-color: transparent;
+  pointer-events: none;
+}
+
+@keyframes cw-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-3px); }
+  75% { transform: translateX(3px); }
+}
+
+/* ── keypad (umlauts for phones without a German keyboard) ─────────────── */
+.cw-key {
+  display: grid;
+  place-items: center;
+  min-width: 2.6rem;
+  height: 2.6rem;
+  padding: 0 0.6rem;
+  border-radius: 0.7rem;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-weight: 800;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+  touch-action: manipulation;
+}
+
+.cw-key:active {
+  background: rgba(242, 196, 91, 0.3);
+}
+
+/* ── map ───────────────────────────────────────────────────────────────── */
+.cw-map {
+  position: relative;
+  width: 100%;
+  max-width: 44rem;
+  margin-inline: auto;
+  aspect-ratio: 1000 / 1250;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  background: #cfe4f2;
+  box-shadow: 0 0 0 2px rgba(242, 196, 91, 0.45), 0 30px 70px -30px rgba(0, 0, 0, 0.85);
+}
+
+.cw-map-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cw-route {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.cw-pin {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  transform: translate(-50%, -50%);
+  border-radius: 9999px;
+  border: 2px solid #fff;
+  background: #1f4e9a;
+  color: #fff;
+  font-weight: 900;
+  font-size: 0.8rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+  transition: transform 0.15s;
+  touch-action: manipulation;
+}
+
+@media (min-width: 640px) {
+  .cw-pin {
+    width: 2.6rem;
+    height: 2.6rem;
+  }
+}
+
+.cw-pin:hover,
+.cw-pin[aria-pressed="true"] {
+  transform: translate(-50%, -50%) scale(1.12);
+  z-index: 3;
+}
+
+.cw-pin[data-state="locked"] {
+  background: #5a6475;
+  border-color: rgba(255, 255, 255, 0.6);
+  filter: saturate(0.5);
+}
+
+.cw-pin[data-state="available"] {
+  background: #2f7bd9;
+}
+
+.cw-pin[data-state="current"] {
+  background: #f2a900;
+  color: #1c1300;
+  animation: cw-pulse 1.8s ease-in-out infinite;
+}
+
+.cw-pin[data-state="completed"] {
+  background: #1f9d55;
+}
+
+.cw-pin-label {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-top: 0.15rem;
+  padding: 0.05rem 0.4rem;
+  border-radius: 0.5rem;
+  background: rgba(8, 15, 33, 0.78);
+  color: #fff;
+  font-size: 0.62rem;
+  font-weight: 800;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+@keyframes cw-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(242, 169, 0, 0.7), 0 4px 12px rgba(0, 0, 0, 0.45); }
+  50% { box-shadow: 0 0 0 12px rgba(242, 169, 0, 0), 0 4px 12px rgba(0, 0, 0, 0.45); }
+}
+
+@keyframes cw-pop {
+  0% { transform: scale(0.85); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.cw-pop {
+  animation: cw-pop 0.25s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cw-cell,
+  .cw-pin {
+    transition: none;
+  }
+
+  .cw-cell[data-state="wrong"],
+  .cw-pin[data-state="current"],
+  .cw-pop {
+    animation: none;
+  }
+}

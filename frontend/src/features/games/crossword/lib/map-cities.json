@@ -1,0 +1,74 @@
+{
+  "berlin": {
+    "lon": 13.405,
+    "lat": 52.52,
+    "x": 77.8,
+    "y": 34.2
+  },
+  "muenchen": {
+    "lon": 11.582,
+    "lat": 48.135,
+    "x": 60.6,
+    "y": 86.8
+  },
+  "hamburg": {
+    "lon": 9.994,
+    "lat": 53.551,
+    "x": 45.7,
+    "y": 21.8
+  },
+  "koeln": {
+    "lon": 6.96,
+    "lat": 50.938,
+    "x": 17.2,
+    "y": 53.1
+  },
+  "frankfurt": {
+    "lon": 8.682,
+    "lat": 50.11,
+    "x": 33.4,
+    "y": 63.1
+  },
+  "dresden": {
+    "lon": 13.738,
+    "lat": 51.05,
+    "x": 80.9,
+    "y": 51.8
+  },
+  "leipzig": {
+    "lon": 12.373,
+    "lat": 51.34,
+    "x": 68.1,
+    "y": 48.3
+  },
+  "stuttgart": {
+    "lon": 9.18,
+    "lat": 48.775,
+    "x": 38.1,
+    "y": 79.1
+  },
+  "nuernberg": {
+    "lon": 11.077,
+    "lat": 49.452,
+    "x": 55.9,
+    "y": 71.0
+  },
+  "heidelberg": {
+    "lon": 8.694,
+    "lat": 49.399,
+    "x": 33.5,
+    "y": 71.6
+  },
+  "route": [
+    "berlin",
+    "muenchen",
+    "hamburg",
+    "koeln",
+    "frankfurt",
+    "dresden",
+    "leipzig",
+    "stuttgart",
+    "nuernberg",
+    "heidelberg"
+  ]
+}

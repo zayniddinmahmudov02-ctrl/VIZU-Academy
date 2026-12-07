@@ -112,6 +112,14 @@ from .checkers import (
     CheckersSetting,
     CheckersWord,
 )
+from .crossword import (
+    CrosswordAttempt,
+    CrosswordAudioTrack,
+    CrosswordProgress,
+    CrosswordRoom,
+    CrosswordSetting,
+    CrosswordWord,
+)
 from .battle import (
     BattleAnswer,
     BattleImage,

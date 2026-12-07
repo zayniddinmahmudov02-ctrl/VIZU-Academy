@@ -53,6 +53,11 @@ PUBLIC_ALLOWLIST = {
     # Bearer header; the URL names no word), and admin-uploaded arena backgrounds (not secret)
     ("GET", "/battle/media/{token}"),
     ("GET", "/battle/themes/assets/{name}"),
+    # Kreuzwortraetsel: admin-uploaded city backgrounds, background music and word audio (an <img>/<audio> can't send a Bearer header;
+    # random 32-hex names looked up in the database, never a path; no answer or user data in them; reviewed 2026-12-07)
+    ("GET", "/games/crossword/assets/background/{name}"),
+    ("GET", "/games/crossword/assets/music/{name}"),
+    ("GET", "/games/crossword/assets/word/{name}"),
     # Mobile app download page (public by design, no user data): latest Android release metadata,
     # the APK itself and the QR code of /download (reviewed 2026-11-05)
     ("GET", "/app/releases/latest"),

@@ -7,7 +7,8 @@ import { ArrowRight, Star, Swords, Trophy, Users } from "lucide-react";
 import BattleIcon from "@/components/icons/battle-icon";
 import { GlassPanel } from "@/features/battle/components/battle-ui";
 import { getBattleSummary } from "@/features/battle/services/battle-service";
-import { ShashkaIcon } from "@/features/games/components/game-icons";
+import { CrosswordIcon, ShashkaIcon } from "@/features/games/components/game-icons";
+import { getHome as getCrosswordHome } from "@/features/games/crossword/services/crossword-service";
 import { getMyStats } from "@/features/games/checkers/services/checkers-service";
 import { useTranslation } from "@/lib/i18n/use-translation";
 import { cn } from "@/lib/utils";
@@ -32,8 +33,11 @@ export default function GamesHub() {
   const battle = useQuery({ queryKey: ["battle-summary"], queryFn: getBattleSummary, staleTime: 30_000, retry: 1 });
   const shashka = useQuery({ queryKey: ["checkers-me"], queryFn: getMyStats, staleTime: 30_000, retry: 1 });
 
+  const crossword = useQuery({ queryKey: ["crossword-home"], queryFn: getCrosswordHome, staleTime: 30_000, retry: 1 });
+
   const b = battle.data;
   const d = shashka.data;
+  const cw = crossword.data;
   const cards: GameCard[] = [
     {
       id: "battle", href: "/battle", icon: <BattleIcon size={44} />, name: "VIZU Battle", desc: t("games.battleDesc"), difficulty: 2, difficultyKey: "games.diffMedium",
@@ -47,6 +51,13 @@ export default function GamesHub() {
       best: d && d.games > 0 ? t("games.shashkaBest", { rating: d.peak_rating, rank: language === "uz" ? d.rank.name_uz : d.rank.name }) : t("games.noBest"),
       rating: d ? `${t("games.elo")} ${d.rating}` : "–",
     },
+    // the admin can switch the crossword off: then its card disappears for students
+    ...(cw?.enabled === false ? [] : [{
+      id: "crossword", href: "/spiele/kreuzwortraetsel", icon: <CrosswordIcon size={44} />, name: cw?.settings.title || t("games.cwHubName"), desc: t("games.cwHubDesc"), difficulty: 1 as const,
+      difficultyKey: "games.diffEasy", modes: t("games.cwHubModes"), players: t("games.cwHubSolo"),
+      best: cw && cw.summary.rooms_completed > 0 ? t("games.cwHubBest", { done: cw.summary.rooms_completed, points: cw.summary.total_score }) : t("games.noBest"),
+      rating: cw ? t("games.cwHubRating", { percent: cw.summary.completion_percent }) : "–",
+    }]),
   ];
 
   return (

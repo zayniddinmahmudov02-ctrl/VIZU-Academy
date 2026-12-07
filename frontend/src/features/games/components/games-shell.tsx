@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { Gamepad2, LayoutDashboard, Trophy } from "lucide-react";
 
 import BattleIcon from "@/components/icons/battle-icon";
-import { ShashkaIcon } from "@/features/games/components/game-icons";
+import { CrosswordIcon, ShashkaIcon } from "@/features/games/components/game-icons";
 import { useTranslation } from "@/lib/i18n/use-translation";
 import { cn } from "@/lib/utils";
 
@@ -15,6 +15,7 @@ const ITEMS = [
   { href: "/spiele", key: "navHub", icon: Gamepad2 },
   { href: "/battle", key: "navBattle", icon: BattleIcon },
   { href: "/spiele/shashka", key: "navShashka", icon: ShashkaIcon },
+  { href: "/spiele/kreuzwortraetsel", key: "navCrossword", icon: CrosswordIcon },
   { href: "/spiele/shashka/rangliste", key: "navLeaderboard", icon: Trophy },
 ] as const;
 
@@ -59,7 +60,7 @@ export default function GamesShell({ children }: { children: ReactNode }) {
       <main className="relative mx-auto w-full max-w-[1440px] px-3 pb-28 pt-4 sm:px-5 md:pb-10">{children}</main>
 
       {!inMatch && (
-        <nav className="bt-glass-strong fixed inset-x-2 bottom-2 z-40 grid grid-cols-5 rounded-2xl px-1 py-1.5 md:hidden" aria-label="Spiele mobil" data-testid="games-tabbar"
+        <nav className="bt-glass-strong fixed inset-x-2 bottom-2 z-40 grid grid-cols-6 rounded-2xl px-1 py-1.5 md:hidden" aria-label="Spiele mobil" data-testid="games-tabbar"
              style={{ paddingBottom: "max(0.375rem, env(safe-area-inset-bottom))" }}>
           {ITEMS.map(({ href, key, icon: Icon }) => {
             const active = isActive(pathname, href);

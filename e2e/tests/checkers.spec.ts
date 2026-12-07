@@ -73,8 +73,8 @@ test.describe("Spiele — student pages", () => {
     await page.goto("/spiele");
     await expect(page.getByTestId("games-hub")).toBeVisible({ timeout: 20_000 });
     await expect(page.getByTestId("games-title")).toHaveText("Spiele");
-    await expect(page.getByTestId("game-card")).toHaveCount(2);
-    for (const game of ["battle", "shashka"]) {
+    await expect(page.getByTestId("game-card")).toHaveCount(3); // Battle, Shashka, Kreuzworträtsel
+    for (const game of ["battle", "shashka", "crossword"]) {
       const card = page.locator(`[data-testid="game-card"][data-game="${game}"]`);
       await expect(card.getByTestId("game-difficulty")).toBeVisible();
       await expect(card.getByTestId("game-best")).toBeVisible();

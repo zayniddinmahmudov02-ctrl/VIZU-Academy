@@ -2,6 +2,27 @@ import { useId } from "react";
 
 import { cn } from "@/lib/utils";
 
+/** Kreuzwortraetsel game icon (a game icon, not the VIZU logo): a small gold crossword grid with letters on a navy tile. Same props as a lucide icon. */
+export function CrosswordIcon({ size = 24, className }: { size?: number; className?: string; strokeWidth?: number }) {
+  const id = useId().replace(/:/g, "");
+  const filled = [[0, 0], [1, 0], [2, 0], [3, 0], [3, 1], [3, 2], [1, 1], [1, 2], [1, 3], [2, 3]];
+  return (
+    <svg width={size} height={size} viewBox="0 0 64 64" className={cn("shrink-0", className)} aria-hidden="true" data-icon="crossword">
+      <defs>
+        <linearGradient id={`cg${id}`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#FFF2C4" />
+          <stop offset="100%" stopColor="#E0A93A" />
+        </linearGradient>
+      </defs>
+      <rect x="6" y="6" width="52" height="52" rx="9" fill="#0E1B38" stroke="#F2C45B" strokeWidth="2.2" />
+      {filled.map(([r, c]) => (
+        <rect key={`${r}${c}`} x={11 + c * 11} y={11 + r * 11} width="9.6" height="9.6" rx="2" fill={`url(#cg${id})`} />
+      ))}
+      <path d="m14.5 18.6 2.4-5.4 2.4 5.4M15.4 16.6h3" fill="none" stroke="#0E1B38" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
 /** Shashka game icon (a game icon, not the VIZU logo): a crowned gold draughts king on a navy disc. Same props as a lucide icon. */
 export function ShashkaIcon({ size = 24, className }: { size?: number; className?: string; strokeWidth?: number }) {
   const id = useId().replace(/:/g, "");

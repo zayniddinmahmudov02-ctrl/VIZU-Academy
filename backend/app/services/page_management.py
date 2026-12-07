@@ -90,6 +90,7 @@ _ROUTES = (
     ("/admin/video-rooms", "Videounterricht", "Community", "ADMIN_PAGE", "video_rooms", True, False),
     ("/admin/battle", "Battle (Game Management)", "Games", "ADMIN_PAGE", "battle", True, False),
     ("/admin/games/checkers", "Shashka (Game Management)", "Games", "ADMIN_PAGE", "checkers", True, False),
+    ("/admin/games/crossword", "Kreuzworträtsel (Game Management)", "Games", "ADMIN_PAGE", "crossword", True, False),
     ("/admin/app-management", "App Management", "Mobile App", "SYSTEM_PAGE", "app", True, True),
 )
 
@@ -149,6 +150,10 @@ _DOMAIN_TABLES: dict[str, tuple[tuple[str, str], ...]] = {
     "checkers": (
         ("Checkers players", "checkers_players"), ("Checkers matches", "checkers_matches"), ("Checkers moves", "checkers_moves"),
         ("Checkers rating history", "checkers_rating_history"), ("Checkers motivation words", "checkers_words"), ("Checkers reports", "checkers_reports"),
+    ),
+    "crossword": (
+        ("Crossword rooms", "crossword_rooms"), ("Crossword words", "crossword_words"), ("Crossword progress", "crossword_progress"),
+        ("Crossword attempts", "crossword_attempts"), ("Crossword music", "crossword_audio_tracks"), ("Crossword settings", "crossword_settings"),
     ),
     "app": (("App releases", "app_releases"),),
     "teacher_market": (
