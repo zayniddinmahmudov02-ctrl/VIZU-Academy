@@ -17,6 +17,25 @@ PERM_WALLET_ADJUST = "ECONOMY_WALLET_ADJUST"
 PERM_KYC_VERIFY = "ECONOMY_KYC_VERIFY"
 PERMISSIONS = (PERM_CASHOUT_ACTIVATE, PERM_CASHOUT_REVIEW, PERM_WALLET_ADJUST, PERM_KYC_VERIFY)
 
+VC_TO_UZS = 100  # fixed display valuation: 1 VC = 100 so'm (an internal valuation, NOT a cash-redemption promise)
+
+
+def uzs(vc: int) -> int:
+    """UZS display value of an integer VC amount (exact integer arithmetic)."""
+    return int(vc) * VC_TO_UZS
+
+
+def vc_for_uzs(amount_uzs: int) -> int:
+    """VC needed to cover a UZS price (rounded up: the student never pays less than the price)."""
+    return -(-int(amount_uzs) // VC_TO_UZS)
+
+
+# the reward table as the owner published it (order of the "Qanday ishlaydi?" tab); event types of the table, then everything else
+OFFICIAL_REWARD_ORDER = (
+    "lesson_completed", "daily_login", "streak_7", "crossword_room_completed", "dictionary_words", "music_listening", "movie_completed", "modelltest_completed", "book_read",
+    "checkers_match_completed", "battle_match_completed", "video_lesson_watched", "course_purchased", "mock_purchased",
+)
+
 CONFIRM_CASHOUT = "ENABLE CASHOUT"
 CONFIRM_LIVE_PAYOUT = "ENABLE LIVE PAYOUT"
 
@@ -37,6 +56,12 @@ SETTINGS: dict[str, tuple] = {
     "purchases_enabled": (True, "bool", 0, 0, "Students can order VC packages"),
     "shop_enabled": (True, "bool", 0, 0, "Students can buy shop products with VC"),
     "purchase_instructions": ("", "str", 0, 1000, "How to pay for a VC package (card / account details and the note to write), shown to students on the packages list"),
+    "course_vc_enabled": (True, "bool", 0, 0, "Students can pay the course packages an administrator marked for VC with their VC"),
+    "course_spend_categories": (list(CATEGORIES), "strlist", 0, 12, "VC origins that may pay for a course (EARNED / PURCHASED / PROMO)"),
+    "shop_spend_categories": (list(CATEGORIES), "strlist", 0, 12, "VC origins that may pay in the Shop (EARNED / PURCHASED / PROMO)"),
+    "refund_reverses_purchase_reward": (True, "bool", 0, 0, "A refunded course / Mock Test order takes its purchase reward back (a reversal transaction, when the VC are still there)"),
+    "book_page_min_seconds": (6, "int", 1, 300, "Seconds a page must stay open before it counts as read (book reward)"),
+    "dictionary_words_per_minute": (20, "int", 1, 600, "Most distinct dictionary words per minute that count toward the reward"),
     "cashout_enabled": (False, "bool", 0, 0, "Cash-out is open (set only by the activation endpoint)"),
     "cashout_live_payout_enabled": (False, "bool", 0, 0, "Payouts are really executed (set only by the activation endpoint)"),
     "cashout_manual_review_enabled": (False, "bool", 0, 0, "Every request waits in UNDER_REVIEW for an administrator"),
@@ -84,6 +109,19 @@ LABELS_UZ = {
     "reward.challenge_completed": "Vazifa yakunlandi — mukofot",
     "reward.medal_earned": "Medal uchun mukofot",
     "reward.campaign": "Aksiya mukofoti",
+    "reward.dictionary_words": "Lug'at: 10 ta so'z qidirildi",
+    "reward.music_listening": "Musiqa tinglash: 10 daqiqa",
+    "reward.movie_completed": "Film yakunlandi",
+    "reward.modelltest_completed": "Modelltest yakunlandi",
+    "reward.book_read": "Kitob o'qildi",
+    "reward.checkers_match_completed": "Shashka reytingli o'yini",
+    "reward.battle_match_completed": "VIZU Battle reytingli o'yini",
+    "reward.video_lesson_watched": "Video dars to'liq ko'rildi",
+    "reward.course_purchased": "Kurs xaridi mukofoti",
+    "reward.mock_purchased": "Mock Test xaridi mukofoti",
+    "course_purchase": "Kurs xaridi (VC bilan)",
+    "course_refund": "Kurs xaridi qaytarildi",
+    "reward_reversal": "Mukofot qaytarildi (xarid bekor qilindi)",
     "purchase": "VIZU Coin xaridi",
     "purchase_bonus": "VIZU Coin xaridi — bonus",
     "purchase_refund": "VIZU Coin xaridi bekor qilindi",

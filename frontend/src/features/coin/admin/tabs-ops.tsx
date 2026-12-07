@@ -51,6 +51,13 @@ export function RulesTab() {
   const events = rules.data?.event_types ?? ["lesson_completed"];
   return (
     <div className="space-y-4" data-testid="eco-rules">
+      <Section title="Offizielle Belohnungstabelle (14 Regeln)">
+        <p className="mb-2 text-xs text-[var(--admin-text-muted)]">Lektion 10 · Tageslogin 2 · 7-Tage-Serie 20 · Kreuzworträtsel 5 · je 10 Wörter 1 · je 10 Min. Musik 5 · Film (95 %) 20 · Modelltest 10 · Buch (10 Seiten) 4 · Dame 3 · Battle 3 · Videolektion (90 %) 3 · Kurskauf 20 · Mock-Test-Kauf 20 VC. Die Regeln sind nach der Installation INAKTIV: Erst dieser Schalter startet die Auszahlung. Beträge und Limits bleiben einzeln änderbar.</p>
+        <div className="flex flex-wrap gap-2">
+          <AdminButton data-testid="eco-official-on" disabled={busy} onClick={() => run(() => api.setOfficialRules(true), "Offizielle Regeln eingeschaltet.")}>Alle offiziellen Regeln einschalten</AdminButton>
+          <AdminButton variant="danger" data-testid="eco-official-off" disabled={busy} onClick={() => run(() => api.setOfficialRules(false), "Offizielle Regeln ausgeschaltet.")}>Alle ausschalten</AdminButton>
+        </div>
+      </Section>
       <Section title="Belohnungsregeln (niemand erhält automatisch VC; neue Regeln sind zunächst inaktiv)">
         <p className="mb-2 text-xs text-[var(--admin-text-muted)]">Pro Nutzer und Ereignis wird höchstens einmal belohnt. Wiederholbare Tests / Multilevel-Versuche: bitte ein Tageslimit setzen.</p>
         <MsgLine msg={msg} />
@@ -98,7 +105,29 @@ export function RulesTab() {
         </div>
         <div className="mt-2"><MsgLine msg={preview.msg} /></div>
       </Section>
+      <RewardHistory events={events} />
     </div>
+  );
+}
+
+function RewardHistory({ events }: { events: string[] }) {
+  const [type, setType] = useState("");
+  const [page, setPage] = useState(1);
+  const list = useQuery({ queryKey: ["eco-reward-events", type, page], queryFn: () => api.getRewardEvents(type, page) });
+  const cols: Col<api.RewardEventRow>[] = [
+    { head: "Datum", cell: (e) => fmtDate(e.created_at) }, { head: "Ereignis", cell: (e) => e.event_type }, { head: "Regel", cell: (e) => e.rule },
+    { head: "Nutzer", cell: (e) => <span className="break-all font-mono text-xs">{e.user_id}</span> },
+    { head: "VC", cell: (e) => fmt(e.amount), className: "text-right" }, { head: "UZS", cell: (e) => fmt(e.amount_uzs), className: "text-right" },
+    { head: "Referenz", cell: (e) => <span className="break-all font-mono text-xs">{e.event_ref}</span> },
+  ];
+  const size = list.data?.page_size ?? 50;
+  return (
+    <Section title="Belohnungsverlauf (wer hat was für welches Ereignis erhalten)">
+      <div className="mb-3 max-w-xs"><Field label="Ereignis"><AdminSelect data-testid="eco-events-filter" value={type} onChange={(e) => { setType(e.target.value); setPage(1); }}><option value="">alle</option>{events.map((x) => <option key={x}>{x}</option>)}</AdminSelect></Field></div>
+      <ErrorBox error={list.error} />
+      <div data-testid="eco-reward-events"><DataTable cols={cols} rows={list.data?.items ?? []} /></div>
+      <Pager page={page} total={list.data?.total ?? 0} size={size} onPage={setPage} />
+    </Section>
   );
 }
 
@@ -399,6 +428,7 @@ export function ReportsTab() {
       <p className="mb-3 text-sm text-[var(--admin-text-secondary)]">Die Dateien werden direkt aus dem Hauptbuch erzeugt. Zellen, die als Formel gelesen werden könnten, sind entschärft.</p>
       <div className="flex flex-wrap gap-2">
         <AdminButton variant="secondary" data-testid="eco-csv-transactions" disabled={busy} onClick={() => run(() => api.downloadCsv("transactions"), "Transaktionen exportiert.")}>Transaktionen (CSV)</AdminButton>
+        <AdminButton variant="secondary" data-testid="eco-csv-rewards" disabled={busy} onClick={() => run(() => api.downloadCsv("rewards"), "Belohnungen exportiert.")}>Belohnungen (CSV)</AdminButton>
         <AdminButton variant="secondary" data-testid="eco-csv-withdrawals" disabled={busy} onClick={() => run(() => api.downloadCsv("withdrawals"), "Auszahlungen exportiert.")}>Auszahlungen (CSV, Super-Admin)</AdminButton>
       </div>
       <div className="mt-3"><MsgLine msg={msg} /></div>

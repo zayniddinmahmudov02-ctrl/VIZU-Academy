@@ -61,7 +61,7 @@ class CoinWallet(BaseModel):
 # ---- ledger -----------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 USER_ACCOUNT_CODES = ("EARNED", "PURCHASED", "PROMO", "RES_EARNED", "RES_PURCHASED", "RES_PROMO")
-SYSTEM_ACCOUNT_CODES = ("ISSUE_EARNED", "ISSUE_PURCHASED", "ISSUE_PROMO", "SHOP", "REDEEMED", "FEES", "EXPIRED")
+SYSTEM_ACCOUNT_CODES = ("ISSUE_EARNED", "ISSUE_PURCHASED", "ISSUE_PROMO", "SHOP", "COURSES", "REDEEMED", "FEES", "EXPIRED")
 TX_TYPES = (
     "EARN_REWARD", "PURCHASE", "PURCHASE_BONUS", "PROMOTIONAL_CREDIT", "ADMIN_CREDIT", "SPEND", "REFUND", "ADMIN_DEBIT", "REDEMPTION_REQUEST", "REDEMPTION_RESERVE",
     "REDEMPTION_RELEASE", "REDEMPTION_PAID", "REDEMPTION_FEE", "REVERSAL", "EXPIRATION",
@@ -135,6 +135,9 @@ REWARD_EVENT_TYPES = (
     "lesson_completed", "module_completed", "learning_path_completed", "course_completed", "test_completed", "test_score", "test_perfect", "test_first_attempt_pass",
     "crossword_room_completed", "crossword_completed", "battle_victory", "game_achievement", "tournament_achievement", "daily_login", "streak_7", "streak_30",
     "challenge_completed", "medal_earned", "campaign",
+    # official economy (2026-12-07): activity events with their own server-side trackers (services/coin/activity.py)
+    "dictionary_words", "music_listening", "movie_completed", "modelltest_completed", "book_read", "checkers_match_completed", "battle_match_completed",
+    "video_lesson_watched", "course_purchased", "mock_purchased",
 )
 
 
@@ -270,7 +273,7 @@ class CoinPaymentEvent(BaseModel):
 
 # ---- shop -------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-SHOP_CATEGORIES = ("AVATAR", "FRAME", "THEME", "BADGE", "HINT", "CROSSWORD_HINT", "GAME_FEATURE", "COLLECTIBLE", "SEASONAL", "ACCESS")
+SHOP_CATEGORIES = ("AVATAR", "FRAME", "THEME", "BADGE", "HINT", "CROSSWORD_HINT", "GAME_FEATURE", "COLLECTIBLE", "SEASONAL", "ACCESS", "BACKGROUND")
 DELIVERY_METHODS = ("INVENTORY", "MANUAL")
 
 
@@ -337,6 +340,40 @@ class CoinUserItem(BaseModel):
     product_id: Mapped[UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("coin_shop_products.id", ondelete="RESTRICT"), nullable=False)
     quantity: Mapped[int] = mapped_column(Integer, nullable=False, default=1, server_default="1")
     equipped: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False, server_default="false")
+
+
+# ---- activity trackers + VC course payment (official economy, 2026-12-07) ----------------------------------------------------------------------------------------------------
+
+class CoinActivityProgress(BaseModel):
+    """Server-side progress that turns raw activity into rewards: distinct dictionary words, trusted listening / watching seconds, read pages, the daily-login streak.
+    One row per (user, kind, item). `value` is the credited amount (words, seconds, pages, streak days), `units_paid` the reward units already booked from it,
+    `last_position` / `last_report_at` the previous report (a position can only advance as fast as real time passes)."""
+
+    __tablename__ = "coin_activity_progress"
+    __table_args__ = (
+        UniqueConstraint("user_id", "kind", "item_key", name="uq_coin_activity_progress_item"),
+        CheckConstraint("value >= 0 AND units_paid >= 0", name="ck_coin_activity_progress_values"),
+    )
+
+    user_id: Mapped[UUID] = mapped_column(UUID(as_uuid=True), nullable=False, index=True)
+    kind: Mapped[str] = mapped_column(String(24), nullable=False)
+    item_key: Mapped[str] = mapped_column(String(100), nullable=False)
+    value: Mapped[int] = mapped_column(BigInteger, nullable=False, default=0, server_default="0")
+    units_paid: Mapped[int] = mapped_column(Integer, nullable=False, default=0, server_default="0")
+    last_position: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    last_report_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    data: Mapped[dict | None] = mapped_column(JSONB, nullable=True)
+
+
+class CoinVcOffer(BaseModel):
+    """An Angebote course package (`course_packages.code`) an administrator allows to be paid with VC. No row = not payable with VC."""
+
+    __tablename__ = "coin_vc_offers"
+    __table_args__ = (UniqueConstraint("offer_code", name="uq_coin_vc_offers_code"),)
+
+    offer_code: Mapped[str] = mapped_column(String(40), nullable=False)
+    enabled: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False, server_default="false")
+    updated_by: Mapped[UUID | None] = mapped_column(UUID(as_uuid=True), nullable=True)
 
 
 # ---- cash-out (fully built, closed by default) ------------------------------------------------------------------------------------------------------------------------------

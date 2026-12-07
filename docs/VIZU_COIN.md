@@ -31,6 +31,17 @@ so a reward failure never breaks a lesson, test or game. Wired events: `lesson_c
 `challenge_completed`, `campaign` (the types exist for rules and previews; no code fires them yet).
 Tests and Multilevel attempts can be repeated, so staff should set a daily limit on those rules.
 
+### Official reward table (migration `d4b7f1a9c6e2`, local only until deployed)
+
+Display rate: 1 VC = 100 UZS (`config.VC_TO_UZS`, shown only as a reference value, **not** a cash-out promise). Eleven official rules are seeded **inactive** (rule code = event type);
+staff switch them on in one click (Admin → VIZU Economy → Belohnungen → "Alle offiziellen Regeln einschalten", `POST /admin/economy/reward-rules/official`) and can edit every amount.
+`GET /coin/rewards` feeds the "Qanday ishlaydi?" tab. Every reward is decided on the server; the client only reports positions.
+Server-side trackers (`services/coin/activity.py`, table `coin_activity_progress`): `trusted_seconds` credits min(advance, elapsed) only when the gap is within the limit
+(song 45 s, film / video 90 s), so seeking or a forged position earns nothing; one music progress row per user; daily login and the 7-day streak use the Tashkent day (`POST /wallet/daily-visit`);
+dictionary = distinct words (10 words = 1 unit, 20 / min throttle); a book page counts after `book_page_min_seconds`; films pay at ≥ 95 %, lesson videos at ≥ 90 %.
+Also wired: games (checkers rated and not abandoned, Battle ranked normal), Modelltest section close, purchase rewards (reversed on refund through `rewards.reverse_event`).
+No VC for online lessons, live lessons, private tutoring, teacher payments or Mock Tests. Nobody starts with VC.
+
 ## Purchases (`purchases.py`)
 
 Packages (`coin_packages`) are priced only on the server. Manual gateway: the student creates an order, sends a payment note (`AWAITING_REVIEW`), a **super admin** approves → PURCHASED VC for the package amount
@@ -42,6 +53,14 @@ Payment instructions shown to students come from the setting `purchase_instructi
 
 Products (`coin_shop_products`) with stock, per-user limit, date window, delivery `INVENTORY` (automatic, equip later) or `MANUAL` (admin fulfils). The purchase locks the product row, checks stock / limits,
 books the spend and delivers in one transaction; a delivery failure rolls the debit back and records a `FAILED` order. Idempotency key `user.id:client_key`.
+Cosmetics: 7 BACKGROUND products (30 VC) and 8 FRAME products (10 VC), `per_user_limit` 1, seeded by the migration. `delivery_payload.style` holds validated tokens only (hex colours, bounded numbers, never raw CSS);
+`frontend/src/features/coin/lib/cosmetics.ts` re-validates. Equipped items: `GET /coin-shop/my/equipped` (header avatar, profile). Product images: `POST /admin/economy/shop/image`
+(extension + MIME + real content, re-encoded to WebP, random name, `app/protected_storage/coin-shop`), public `GET /coin-shop/image/{name}`.
+
+### VC for courses (`course_vc.py`, table `coin_vc_offers`)
+
+Only Angebote offers that staff enabled (Admin → Shop → VC-Kurse, `PUT /admin/economy/vc-courses/{code}`) can be bought with VC; price = ceil(sale price / 100) VC. `POST /coin/vc-courses/{code}/purchase`
+needs `confirm: true` and an idempotency key. The order is APPROVED with gateway `vizu_coin` and amount 0, the SPEND goes to the system account `COURSES`; debit and order are atomic. A refund returns the VC.
 
 ## Cash-out (`settings.py`, `redemption.py`, `payout.py`) – closed by default
 
@@ -62,7 +81,7 @@ one open payout attempt per request (partial unique index), `PAID` books `REDEMP
 
 ## Endpoints and UI
 
-Student: `/wallet`, `/wallet/withdraw` (closed notice only while disabled), `/coin-shop`; APIs `/wallet/*`, `/coin/*`, `/coin-shop/*`. Admin: `/admin/economy` (13 tabs: Übersicht, Wallets, Transaktionen,
+Student: `/wallet` (3 tabs `?tab=balance|how|shop`: Balans, Qanday ishlaydi?, Shop; header chip + dashboard widget), `/wallet/withdraw` (closed notice only while disabled), `/coin-shop` (redirects to `/wallet?tab=shop`); APIs `/wallet/*`, `/coin/*`, `/coin-shop/*`. Admin: `/admin/economy` (13 tabs: Übersicht, Wallets, Transaktionen,
 Belohnungen, VC-Pakete, Zahlungen, Shop, Auszahlungen, Cash-out-Konfiguration, Betrugssignale, Abstimmung, Berichte, Audit-Log), API `/admin/economy/*` (`docs/ai-context/api-registry.md`).
 Roles: read = SUPER_ADMIN / ADMIN / PAYMENT_MANAGER; manage (rules, packages, products, promo, wallet status, flags) = SUPER_ADMIN / ADMIN; everything involving money movement, KYC, settings,
 cash-out and audit = SUPER_ADMIN (plus the explicit permission for the high-risk ones).
@@ -71,10 +90,13 @@ cash-out and audit = SUPER_ADMIN (plus the explicit permission for the high-risk
 
 Backend `tests/test_coin_{ledger,rewards,purchases,shop,cashout,security,migration,integration}.py` (mocked providers, no real payment / payout), `test_route_protection`, `test_page_management`.
 E2E `e2e/tests/vizu-coin.spec.ts` (desktop + Pixel 7: empty wallet, shop, closed cash-out page, API refusal, no transfer route, admin page, guarded flag).
+Economy extension: `tests/test_wallet_economy.py`, `test_wallet_economy_migration.py`, E2E `e2e/tests/wallet-economy.spec.ts`, unit `tests/unit/coin-cosmetics.test.mjs`.
 
 ## Known gaps / not done
 
-- Unwired reward events (above); no automatic provider (manual gateway only); no real payout provider; no expiration job (type exists, nothing schedules it).
+- Economy extension is local only (not deployed, not pushed); official rules stay inactive until staff switch them on. Lesson-video, Modelltest, Shashka / Battle rewards are tested at hook level only (no full game / exam run);
+  the music heartbeat and film / book / video client flows have no browser E2E (ffmpeg missing locally); the search index still points to `/coin-shop` (redirect).
+- Unwired reward events (above, minus `daily_login`, `streak_7`, game and purchase events now wired); no automatic provider (manual gateway only); no real payout provider; no expiration job (type exists, nothing schedules it).
 - Notifications use the existing notification table for confirmed backend events only; no e-mail / SMS.
 - Legal, tax, KYC and AML questions are open: `docs/VIZU_COIN_COMPLIANCE_READINESS.md`.
 - Before any deploy: backup, offline migration SQL review, owner decision on rules / packages / products (all start inactive), decision whether to ever activate cash-out.

@@ -112,6 +112,15 @@ def grant(db: Session, user_id, event_type: str, event_ref: str, *, score: int |
     return None
 
 
+def reverse_event(db: Session, user_id, event_type: str, event_ref: str, reason: str) -> dict | None:
+    """Takes a paid reward back with a REVERSAL transaction (the ledger refuses it when the VC are no longer there). One reversal per reward; None when nothing was paid."""
+    event = db.scalar(select(CoinRewardEvent).where(CoinRewardEvent.user_id == user_id, CoinRewardEvent.event_type == event_type, CoinRewardEvent.event_ref == str(event_ref)[:120]))
+    if event is None or event.ledger_transaction_id is None:
+        return None
+    _, applied = ledger.reverse(db, event.ledger_transaction_id, reason=reason, idempotency_key=f"reward-reversal:{event.id}", description_key="reward_reversal")
+    return {"reversed": applied, "amount": int(event.amount)}
+
+
 def config_event_types() -> tuple:
     from app.models.coin import REWARD_EVENT_TYPES
 

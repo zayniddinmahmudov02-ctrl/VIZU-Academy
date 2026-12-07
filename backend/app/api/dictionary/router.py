@@ -41,7 +41,12 @@ def search(
 
 @router.get("/entries/{word_id}")
 def entry(word_id: str, db: Session = Depends(get_db), user: User = Depends(get_current_user)):
-    return service.entry_card(db, user, word_id)
+    card = service.entry_card(db, user, word_id)  # raises 404 for a word that does not exist: only real vocabulary words reach the reward tracker
+    from app.services.coin import activity
+
+    activity.guard(db, "dictionary", activity.dictionary_word, user.id, f"w:{word_id}")  # VIZU Coin: 10 distinct words = 1 reward unit (server-side, throttled)
+    db.commit()
+    return card
 
 
 @router.post("/random")

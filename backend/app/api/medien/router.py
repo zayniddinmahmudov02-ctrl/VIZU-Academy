@@ -36,6 +36,11 @@ class PlayerStateIn(BaseModel):
     audio: str | None = Field(default=None, max_length=20)
 
 
+class ListenIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    position: int = Field(ge=0, le=100_000)  # seconds into the song
+
+
 class ProgressIn(BaseModel):
     model_config = ConfigDict(extra="forbid")
     position: int = Field(ge=0, le=10_000_000)
@@ -231,6 +236,12 @@ def play_song(song_id: UUID, count: bool = True, db: Session = Depends(get_db), 
     return catalog.play_song(db, user, song_id, count=count)
 
 
+@router.post("/songs/{song_id}/listen")
+def listen_song(song_id: UUID, data: ListenIn, db: Session = Depends(get_db), user: User = Depends(get_current_user)):
+    """Play-position heartbeat while a song really plays; the server credits listening time (VIZU Coin reward progress), the browser never reports an amount."""
+    return catalog.listen_beat(db, user, song_id, data.position)
+
+
 @router.put("/songs/{song_id}/favorite")
 def favorite(song_id: UUID, db: Session = Depends(get_db), user: User = Depends(get_current_user)):
     return catalog.set_favorite(db, user, song_id, True)
@@ -313,7 +324,13 @@ def put_player_prefs(data: PrefsIn, db: Session = Depends(get_db), user: User = 
 @router.get("/lookup")
 def lookup_word(word: str = Query(min_length=1, max_length=80), db: Session = Depends(get_db), user: User = Depends(get_current_user)):
     """A clicked subtitle word answered from the Wörterbuch (exact / inflected form / similar entries / nothing) — no translation is made up."""
-    return lookup.lookup(db, user, word)
+    result = lookup.lookup(db, user, word)
+    if result.get("status") in ("exact", "form") and result.get("entries"):  # a real vocabulary word (not a suggestion): counts toward the VIZU Coin dictionary reward
+        from app.services.coin import activity
+
+        activity.guard(db, "dictionary", activity.dictionary_word, user.id, f"w:{result['entries'][0].get('id')}")
+        db.commit()
+    return result
 
 
 # ---------------- playlists ----------------

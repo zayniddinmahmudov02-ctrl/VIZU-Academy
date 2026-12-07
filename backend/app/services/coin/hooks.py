@@ -78,16 +78,61 @@ def streak(db: Session, user_id, streak_days: int, today: date) -> None:
 
 
 def learning_streak(db: Session, user_id) -> None:
-    """After a learning activity was credited: if the Lernserie reached a reward milestone (7 / 30 days, multiples), pay it. Never raises."""
-    try:
-        from app.services import learning_activity as la
+    """Kept for the existing call sites. Since the official economy (2026-12-07) the 7-day streak bonus belongs to the DAILY LOGIN streak (services/coin/activity.py:daily_visit),
+    so a learning-streak milestone no longer pays - otherwise one week would be rewarded twice."""
+    return None
 
-        tz = la.resolve_tz(None)
-        days = la.summary(db, user_id)["streak_days"]
-        if days >= 7:
-            streak(db, user_id, days, datetime.now(tz).date())
+
+def checkers_match(db: Session, user_id, match_id) -> None:
+    """A finished RATED Shashka match (the caller checked rated + a normal finish): paid to both players for completing it, win or lose."""
+    fire(db, user_id, "checkers_match_completed", f"checkers:{match_id}")
+
+
+def battle_match(db: Session, user_id, match_id, mode: str) -> None:
+    """A finished VIZU Battle match against a human opponent (the caller checked it was officially completed), win, loss or draw."""
+    fire(db, user_id, "battle_match_completed", f"battlematch:{match_id}", context={"mode": mode})
+
+
+def modelltest_completed(db: Session, user_id, ref: str, score: int | None = None) -> None:
+    """A submitted Modelltest attempt whose required sections are done (the caller verified that on the server)."""
+    fire(db, user_id, "modelltest_completed", ref, score=score)
+
+
+def order_reward_event(order) -> str | None:
+    """Which purchase reward an APPROVED order earns: Mock Test products -> `mock_purchased`; courses (Angebote packages, My Teacher courses) -> `course_purchased`.
+    Nothing for manual grants (0 UZS), VC-paid orders (no real money came in) or anything else."""
+    from app.services.vizu_pay import offers
+    from app.services.vizu_pay import plans as plan_config
+
+    if (order.gateway or "") in (plan_config.GATEWAY_ADMIN_GRANT, "vizu_coin") or int(order.final_amount or 0) <= 0:
+        return None
+    if order.plan in (offers.ML_PREMIUM_PLAN, offers.GA1_PLAN):
+        return "mock_purchased"
+    if order.plan == offers.TEACHER_COURSE_PLAN or offers.is_offer(order.plan):
+        return "course_purchased"
+    return None
+
+
+def order_approved(db: Session, order) -> None:
+    """Called when an order became APPROVED through the existing payment flow (lifecycle.activate). Once per order (event reference = the order id)."""
+    event = order_reward_event(order)
+    if event:
+        fire(db, order.user_id, event, f"order:{order.id}", context={"plan": order.plan})
+
+
+def order_refunded(db: Session, order, reason: str | None) -> None:
+    """A refunded order takes its purchase reward back by a REVERSAL transaction (setting `refund_reverses_purchase_reward`); when the VC were already spent the reversal is
+    refused by the ledger (never a negative balance), logged, and staff can correct it with an admin debit."""
+    from app.services.coin import rewards, settings
+
+    event = order_reward_event(order)
+    if not event or not settings.get_all(db)["refund_reverses_purchase_reward"]:
+        return
+    try:
+        with db.begin_nested():
+            rewards.reverse_event(db, order.user_id, event, f"order:{order.id}", (reason or "Xarid qaytarildi")[:250])
     except Exception:  # noqa: BLE001
-        logger.exception("coin streak check failed for user %s", user_id)
+        logger.warning("coin: purchase reward of order %s could not be reversed (VC already spent?)", order.id, exc_info=True)
 
 
 def now() -> datetime:  # tiny seam for tests

@@ -7,7 +7,9 @@ a retry returns the first order. A paid order that must be undone later is a REF
 
 Existing paid products (courses, Goethe A1 / Multilevel Modelltests) are NOT in the shop; they could only be added by an administrator as a product, which needs explicit owner approval."""
 
+import re
 from datetime import datetime, timezone
+from pathlib import Path
 from uuid import uuid4
 
 from fastapi import HTTPException
@@ -16,6 +18,44 @@ from sqlalchemy.orm import Session
 
 from app.models.coin import SHOP_CATEGORIES, CoinShopOrder, CoinShopProduct, CoinUserItem
 from app.services.coin import audit, config, fraud, ledger, notify, settings, wallet
+
+
+IMAGE_ROOT = Path("app/protected_storage/coin-shop")  # product pictures: decoded + re-encoded WebP with random names (services/battle/media.py), served by GET /coin-shop/image/{name}
+IMAGE_MAX_SIDE = 640
+COSMETIC_CATEGORIES = ("BACKGROUND", "FRAME")  # profile customisation: `delivery_payload.style` carries the CSS-safe style tokens the profile page draws
+_HEX = re.compile(r"^#[0-9a-fA-F]{6}$")
+
+
+def valid_style(category: str, style) -> bool:
+    """Style tokens, never raw CSS: BACKGROUND {kind: solid|gradient, colors: 1-3 hex, angle 0..360, tone: light|dark}; FRAME {kind: ring, colors: 2-3 hex, width 2..8, glow: bool}."""
+    if not isinstance(style, dict):
+        return False
+    colors = style.get("colors")
+    if not isinstance(colors, list) or not 1 <= len(colors) <= 3 or not all(isinstance(c, str) and _HEX.match(c) for c in colors):
+        return False
+    if category == "BACKGROUND":
+        angle = style.get("angle", 135)
+        return (style.get("kind") in ("solid", "gradient") and isinstance(angle, int) and not isinstance(angle, bool) and 0 <= angle <= 360
+                and style.get("tone", "dark") in ("light", "dark") and set(style) <= {"kind", "colors", "angle", "tone"})
+    if category == "FRAME":
+        width = style.get("width", 4)
+        return (style.get("kind") == "ring" and len(colors) >= 2 and isinstance(width, int) and not isinstance(width, bool) and 2 <= width <= 8
+                and isinstance(style.get("glow", False), bool) and set(style) <= {"kind", "colors", "width", "glow"})
+    return False
+
+
+def save_image(data: bytes, filename: str | None, content_type: str | None) -> str:
+    """An admin uploaded a product picture: extension + declared MIME + real content are checked, the picture is re-encoded (metadata stripped, size capped) under a random name."""
+    from app.services.battle import media
+
+    webp, _, _ = media.normalise(data, filename, content_type, IMAGE_MAX_SIDE, min_side=64)
+    return f"/api/v1/coin-shop/image/{media.store(IMAGE_ROOT, webp)}"
+
+
+def image_file(name: str):
+    from app.services.battle import media
+
+    return media.serve(media.safe_path(IMAGE_ROOT, name), private=False)
 
 
 def _err(status: int, code: str) -> HTTPException:
@@ -28,7 +68,7 @@ def _on_sale(p: CoinShopProduct, now: datetime) -> bool:
 
 def product_view(p: CoinShopProduct, owned: int = 0, admin: bool = False) -> dict:
     item = {"id": str(p.id), "code": p.code, "name": p.name, "description": p.description, "image_url": p.image_url, "category": p.category, "price_vc": int(p.price_vc),
-            "stock": p.stock, "per_user_limit": p.per_user_limit, "owned": owned, "sold_out": p.stock is not None and p.stock <= 0, "ends_at": p.ends_at}
+            "price_uzs": config.uzs(int(p.price_vc)), "style": (p.delivery_payload or {}).get("style") if p.category in COSMETIC_CATEGORIES else None, "stock": p.stock, "per_user_limit": p.per_user_limit, "owned": owned, "sold_out": p.stock is not None and p.stock <= 0, "ends_at": p.ends_at}
     if admin:
         item.update(is_active=p.is_active, starts_at=p.starts_at, delivery_method=p.delivery_method, delivery_payload=p.delivery_payload, sort_order=p.sort_order)
     return item
@@ -63,9 +103,11 @@ def order_view(o: CoinShopOrder, admin: bool = False) -> dict:
     return item
 
 
-def _spend_legs(user_id, accounts, price: int) -> list[ledger.Leg]:
+def _spend_legs(user_id, accounts, price: int, categories: list[str] | None = None) -> list[ledger.Leg]:
     legs, left = [], price
     for category in config.SPEND_ORDER:
+        if categories is not None and category not in categories:
+            continue
         take = min(left, accounts[category].balance)
         if take > 0:
             legs.append(ledger.debit(category, take, user_id))
@@ -114,10 +156,11 @@ def purchase(db: Session, user, product_id, client_key: str, quantity: int = 1) 
         if bought + quantity > product.per_user_limit:
             raise _err(409, "PURCHASE_LIMIT_REACHED")
     price = int(product.price_vc) * quantity
+    categories = [c for c in settings.get_all(db)["shop_spend_categories"] if c in config.CATEGORIES]  # which VC origins may pay here (owner setting)
     try:
         with db.begin_nested():
             accounts = ledger.lock_user_accounts(db, user.id)
-            tx, _ = ledger.post(db, tx_type="SPEND", legs=_spend_legs(user.id, accounts, price), idempotency_key=f"shop:{key}", user_id=user.id, related_type="coin_shop_product",
+            tx, _ = ledger.post(db, tx_type="SPEND", legs=_spend_legs(user.id, accounts, price, categories), idempotency_key=f"shop:{key}", user_id=user.id, related_type="coin_shop_product",
                                 related_id=product.id, description_key="shop_purchase", meta={"product": product.code, "quantity": quantity})
             order = CoinShopOrder(user_id=user.id, product_id=product.id, product_name=product.name, quantity=quantity, price_vc=price, status="COMPLETED", idempotency_key=key,
                                   spend_tx_id=tx.id)
@@ -151,7 +194,8 @@ def my_orders(db: Session, user, page: int = 1, page_size: int = 20) -> dict:
 def inventory(db: Session, user) -> list[dict]:
     rows = db.execute(select(CoinUserItem, CoinShopProduct).join(CoinShopProduct, CoinShopProduct.id == CoinUserItem.product_id)
                       .where(CoinUserItem.user_id == user.id, CoinUserItem.quantity > 0).order_by(CoinShopProduct.category, CoinShopProduct.name)).all()
-    return [{"product_id": str(p.id), "name": p.name, "category": p.category, "image_url": p.image_url, "quantity": it.quantity, "equipped": it.equipped} for it, p in rows]
+    return [{"product_id": str(p.id), "name": p.name, "category": p.category, "image_url": p.image_url, "quantity": it.quantity, "equipped": it.equipped,
+             "style": (p.delivery_payload or {}).get("style") if p.category in COSMETIC_CATEGORIES else None} for it, p in rows]
 
 
 def set_equipped(db: Session, user, product_id, equipped: bool) -> dict:
@@ -159,13 +203,24 @@ def set_equipped(db: Session, user, product_id, equipped: bool) -> dict:
     if item is None or item.quantity <= 0:
         raise _err(404, "ITEM_NOT_OWNED")
     product = db.get(CoinShopProduct, product_id)
-    if equipped and product is not None and product.category in ("AVATAR", "FRAME", "THEME", "BADGE"):  # one equipped item per category
+    if equipped and product is not None and product.category in ("AVATAR", "FRAME", "THEME", "BADGE", "BACKGROUND"):  # one equipped item per category
         for other in db.scalars(select(CoinUserItem).join(CoinShopProduct, CoinShopProduct.id == CoinUserItem.product_id).where(
                 CoinUserItem.user_id == user.id, CoinUserItem.equipped.is_(True), CoinShopProduct.category == product.category)):
             other.equipped = False
     item.equipped = bool(equipped)
     db.commit()
     return {"product_id": str(product_id), "equipped": item.equipped}
+
+
+def equipped_cosmetics(db: Session, user_id) -> dict:
+    """The profile background and frame the student has switched on (what the profile page draws). Only items the student still owns; styles come from the product row."""
+    rows = db.execute(select(CoinShopProduct, CoinUserItem).join(CoinUserItem, CoinUserItem.product_id == CoinShopProduct.id).where(
+        CoinUserItem.user_id == user_id, CoinUserItem.equipped.is_(True), CoinUserItem.quantity > 0, CoinShopProduct.category.in_(COSMETIC_CATEGORIES))).all()
+    out: dict = {"background": None, "frame": None}
+    for product, _ in rows:
+        slot = "background" if product.category == "BACKGROUND" else "frame"
+        out[slot] = {"product_id": str(product.id), "name": product.name, "style": (product.delivery_payload or {}).get("style")}
+    return out
 
 
 def refund_order(db: Session, admin, order_id, reason: str, ip: str | None = None) -> CoinShopOrder:

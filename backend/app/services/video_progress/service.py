@@ -92,6 +92,19 @@ class VideoProgressService:
 
         position = max(0, position)
 
+        # VIZU Coin: the lesson video pays only for real playback (credited seconds, not the reported position), see services/coin/activity.py
+        from app.services.coin import activity
+
+        activity.guard(
+            self.db,
+            "lesson_video",
+            activity.video_lesson_report,
+            user.id,
+            video_id,
+            self._clamp_to_duration(position, video.duration_seconds),
+            video.duration_seconds,
+        )
+
         progress = self.repository.get_by_user_and_video(
             user.id,
             video_id,

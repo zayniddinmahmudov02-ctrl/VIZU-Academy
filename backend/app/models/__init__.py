@@ -121,6 +121,8 @@ from .crossword import (
     CrosswordWord,
 )
 from .coin import (
+    CoinActivityProgress,
+    CoinVcOffer,
     CoinAdminPermission,
     CoinAuditLog,
     CoinExchangeRate,

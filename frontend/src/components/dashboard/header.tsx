@@ -18,6 +18,8 @@ import { usePanelSwitcher } from "@/features/auth/hooks/use-panel-switcher";
 import NotificationDropdown from "@/features/notifications/components/notification-dropdown";
 import GlobalSearch from "@/features/search/global-search";
 import SiteStatsPanel from "@/features/site-stats/site-stats-panel";
+import { FramedAvatar, useEquipped } from "@/features/coin/components/cosmetics";
+import WalletChip from "@/features/coin/components/wallet-chip";
 import { useTranslation } from "@/lib/i18n/use-translation";
 import { resolveMediaUrl } from "@/lib/media";
 
@@ -36,6 +38,7 @@ export default function Header({ onMenuClick }: Props) {
     usePanelSwitcher();
 
   const handleLogout = useLogout();
+  const { frame: equippedFrame } = useEquipped(); // the profile frame the student bought in the wallet shop
 
   const name = [user?.firstName, user?.lastName].filter(Boolean).join(" ").trim() || user?.username || "";
   const role = user?.role === "SUPER_ADMIN" ? t("settings.panelAdmin") : user?.role === "TEACHER" ? t("settings.panelTeacher") : t("header.learner");
@@ -67,6 +70,8 @@ export default function Header({ onMenuClick }: Props) {
           <CalendarDropdown />
         </div>
 
+        <WalletChip />
+
         <NotificationDropdown />
 
         <InstallAppButton />
@@ -77,7 +82,7 @@ export default function Header({ onMenuClick }: Props) {
           align="end"
           trigger={
             <span className="flex h-[44px] items-center gap-2.5 rounded-xl px-0.5 transition-colors duration-200 hover:bg-surface-hover lg:pl-1.5 lg:pr-2.5">
-              <Avatar src={resolveMediaUrl(user?.profileImage) ?? undefined} name={name || BRAND_NAME} size={36} />
+              <FramedAvatar frame={equippedFrame} maxWidth={3}><Avatar src={resolveMediaUrl(user?.profileImage) ?? undefined} name={name || BRAND_NAME} size={36} /></FramedAvatar>
               <span className="sr-only lg:hidden">{t("header.profileMenu")}: {name}</span>
               <span className="hidden max-w-[160px] text-left lg:block">
                 <span className="block truncate text-xs font-semibold text-text-primary" data-testid="header-user-name">{name}</span>

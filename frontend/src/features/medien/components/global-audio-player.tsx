@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 
 import { useNativeMediaControls } from "../hooks/use-native-media";
 import { isMusicPath } from "../lib/player-view";
-import { errorCode, mediaUrl, playSong } from "../services/medien-service";
+import { errorCode, listenSong, mediaUrl, playSong } from "../services/medien-service";
 import { loadPlayer, savePlayer } from "../store/persist";
 import { currentSong, usePlayerStore, viewOf } from "../store/player-store";
 import FloatingVinyl from "./floating-vinyl";
@@ -209,6 +209,16 @@ export default function GlobalAudioPlayer() {
   }, [playing, song]);
   // Android app: the same controls on the lock screen / in the notification (native MediaSession)
   useNativeMediaControls(song, playing, audioRef);
+  // VIZU Coin: while a song really plays the server gets the play position every 15 s and credits the listening time itself (every full 10 minutes = a reward)
+  const songId = song?.id;
+  useEffect(() => {
+    if (!songId || !playing) return;
+    const id = window.setInterval(() => {
+      const el = audioRef.current;
+      if (el && loadedFor.current && !el.paused && !el.ended && !el.src.startsWith("data:")) listenSong(songId, el.currentTime);
+    }, 15_000);
+    return () => window.clearInterval(id);
+  }, [songId, playing]);
 
   const onTime = () => {
     const el = audioRef.current;

@@ -3,7 +3,7 @@
 Balances come from the ledger accounts (cached running balance per account, reconciled against the entries); the wallet row only carries the status and the KYC state.
 Users never change a balance directly: every VC movement is `ledger.post()`. User-to-user transfers do not exist anywhere in this module or in the API."""
 
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 from fastapi import HTTPException
 from sqlalchemy import func, select
@@ -48,7 +48,14 @@ def summary(db: Session, user_id) -> dict:
     b = ledger.balances(db, user_id)
     available = b["EARNED"] + b["PURCHASED"] + b["PROMO"]
     reserved = b["RES_EARNED"] + b["RES_PURCHASED"] + b["RES_PROMO"]
+    week = datetime.now(timezone.utc) - timedelta(days=7)
+    last = db.scalar(select(CoinLedgerTransaction).where(CoinLedgerTransaction.user_id == user_id, CoinLedgerTransaction.type == "EARN_REWARD").order_by(
+        CoinLedgerTransaction.created_at.desc()).limit(1))
     return {
+        "rate_uzs": config.VC_TO_UZS, "total_uzs": config.uzs(available + reserved), "available_uzs": config.uzs(available),
+        "rewards_7d": int(db.scalar(select(func.coalesce(func.sum(CoinLedgerTransaction.amount), 0)).where(
+            CoinLedgerTransaction.user_id == user_id, CoinLedgerTransaction.type == "EARN_REWARD", CoinLedgerTransaction.created_at >= week)) or 0),
+        "last_reward": {"amount": int(last.amount), "label": label(last), "at": last.created_at} if last is not None else None,
         "status": wallet.status, "status_reason": wallet.status_reason if wallet.status != "ACTIVE" else None, "kyc_status": wallet.kyc_status,
         "total": available + reserved, "available": available, "earned": b["EARNED"], "purchased": b["PURCHASED"], "promotional": b["PROMO"], "reserved": reserved,
         "reserved_by_category": {"EARNED": b["RES_EARNED"], "PURCHASED": b["RES_PURCHASED"], "PROMO": b["RES_PROMO"]},
@@ -109,6 +116,7 @@ def label(tx: CoinLedgerTransaction) -> str:
 def serialize(tx: CoinLedgerTransaction, effect: list, admin: bool = False) -> dict:
     item = {
         "id": str(tx.id), "reference": tx.reference, "type": tx.type, "status": tx.status, "amount": int(tx.amount), "effect": effect[0], "reserved_effect": effect[1],
+        "effect_uzs": config.uzs(effect[0]),
         "category": tx.source_category, "description": label(tx), "created_at": tx.created_at, "related_type": tx.related_type,
     }
     if admin:
@@ -117,9 +125,13 @@ def serialize(tx: CoinLedgerTransaction, effect: list, admin: bool = False) -> d
     return item
 
 
-def transactions(db: Session, user_id, page: int = 1, page_size: int = 20, kind: str | None = None) -> dict:
+def transactions(db: Session, user_id, page: int = 1, page_size: int = 20, kind: str | None = None, date_from: datetime | None = None, date_to: datetime | None = None) -> dict:
     page, page_size = max(1, page), min(max(1, page_size), 100)
     query = select(CoinLedgerTransaction).where(CoinLedgerTransaction.user_id == user_id)
+    if date_from is not None:
+        query = query.where(CoinLedgerTransaction.created_at >= date_from)
+    if date_to is not None:
+        query = query.where(CoinLedgerTransaction.created_at < date_to)
     if kind:
         if kind not in KINDS:
             raise HTTPException(422, "KIND_INVALID")

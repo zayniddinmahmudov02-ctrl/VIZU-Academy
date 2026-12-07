@@ -8,7 +8,7 @@ No route edits a balance: wallets change only through ledger transactions; cash-
 from datetime import datetime
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, HTTPException, Query, Request
+from fastapi import APIRouter, Depends, File, HTTPException, Query, Request, UploadFile
 from fastapi.responses import Response
 from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy import select
@@ -21,7 +21,7 @@ from app.db.session import get_db
 from app.models.coin import REWARD_EVENT_TYPES, SHOP_CATEGORIES, CoinAuditLog, CoinExchangeRate, CoinPayoutAccount
 from app.models.user import User
 from app.services.coin import admin as svc
-from app.services.coin import fraud, purchases, reconcile, redemption, reports, rewards, settings, shop, wallet
+from app.services.coin import course_vc, fraud, purchases, reconcile, redemption, reports, rewards, settings, shop, wallet
 
 router = APIRouter(prefix="/admin/economy", tags=["Admin · VIZU Economy"])
 
@@ -112,6 +112,14 @@ class PreviewIn(_In):
     context: dict | None = None
 
 
+class VcCourseIn(_In):
+    enabled: bool
+
+
+class OfficialRulesIn(_In):
+    active: bool
+
+
 class FlagResolveIn(_In):
     status: str = Field(max_length=10)
     note: str = Field(min_length=3, max_length=300)
@@ -130,6 +138,11 @@ def dashboard(period: str = Query("30d", pattern="^(today|7d|30d|month|custom|al
 @router.get("/reports/transactions.csv")
 def transactions_csv(start: datetime | None = None, end: datetime | None = None, db: Session = Depends(get_db), _: User = Depends(require_economy_read)):
     return Response(reports.transactions_csv(db, start, end), media_type="text/csv; charset=utf-8", headers={"Content-Disposition": 'attachment; filename="vc-transactions.csv"'})
+
+
+@router.get("/reports/rewards.csv")
+def rewards_csv(start: datetime | None = None, end: datetime | None = None, db: Session = Depends(get_db), _: User = Depends(require_economy_read)):
+    return Response(reports.rewards_csv(db, start, end), media_type="text/csv; charset=utf-8", headers={"Content-Disposition": 'attachment; filename="vc-rewards.csv"'})
 
 
 @router.get("/reports/withdrawals.csv")
@@ -217,6 +230,29 @@ def update_rule(rule_id: UUID, body: FreeBody, request: Request, db: Session = D
     return svc.update_rule(db, admin, rule_id, body.model_dump(), client_ip(request))
 
 
+@router.post("/reward-rules/official")
+def official_rules(body: OfficialRulesIn, request: Request, db: Session = Depends(get_db), admin: User = Depends(require_economy_manager)):
+    """Switch all rules of the official reward table on or off in one step (audited)."""
+    return svc.set_official_rules(db, admin, body.active, client_ip(request))
+
+
+@router.get("/reward-events")
+def reward_events(event_type: str | None = Query(None, max_length=40), page: int = Query(1, ge=1, le=100000), page_size: int = Query(50, ge=1, le=200),
+                  db: Session = Depends(get_db), _: User = Depends(require_economy_read)):
+    return svc.reward_events(db, event_type, page, page_size)
+
+
+@router.get("/vc-courses")
+def vc_courses(db: Session = Depends(get_db), _: User = Depends(require_economy_read)):
+    """Course packages (Angebote) with their UZS / VC price and whether an administrator allows VC payment for them."""
+    return {"items": course_vc.admin_list(db)}
+
+
+@router.put("/vc-courses/{code}")
+def set_vc_course(code: str, body: VcCourseIn, request: Request, db: Session = Depends(get_db), admin: User = Depends(require_economy_manager)):
+    return course_vc.admin_set(db, admin, code[:40], body.enabled, client_ip(request))
+
+
 @router.post("/reward-rules/preview")
 def preview_rule(body: PreviewIn, db: Session = Depends(get_db), _: User = Depends(require_economy_read)):
     if body.event_type not in rewards.config_event_types():
@@ -268,6 +304,15 @@ def refund_purchase(order_id: UUID, body: ReasonIn, request: Request, db: Sessio
 @router.get("/shop")
 def shop_products(db: Session = Depends(get_db), _: User = Depends(require_economy_read)):
     return {"items": svc.list_products(db), "categories": list(SHOP_CATEGORIES)}
+
+
+@router.post("/shop/image")
+async def upload_shop_image(request: Request, file: UploadFile = File(...), db: Session = Depends(get_db), admin: User = Depends(require_economy_manager)):
+    """A product picture (jpg / png / webp, max 12 MB, re-encoded as WebP under a random name). Returns the `image_url` to put on the product."""
+    url = shop.save_image(await file.read(), file.filename, file.content_type)
+    svc.audit.record(db, actor_id=admin.id, action="shop_image_uploaded", entity="shop_product", after={"image_url": url}, ip=client_ip(request))
+    db.commit()
+    return {"image_url": url}
 
 
 @router.post("/shop")

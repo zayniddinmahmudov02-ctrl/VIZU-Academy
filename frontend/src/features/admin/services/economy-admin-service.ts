@@ -120,6 +120,8 @@ export interface ProductRow {
   per_user_limit: number | null;
   is_active: boolean;
   delivery_method: string;
+  delivery_payload: { style?: unknown } | null;
+  image_url: string | null;
   sort_order: number;
 }
 
@@ -238,6 +240,19 @@ export const reverseTransaction = (id: string, reason: string) => post(`/transac
 export const getRules = () => get<{ items: RewardRule[]; event_types: string[] }>("/reward-rules");
 export const createRule = (data: Partial<RewardRule>) => post<RewardRule>("/reward-rules", data);
 export const updateRule = (id: string, data: Partial<RewardRule>) => put<RewardRule>(`/reward-rules/${id}`, data);
+/** One switch for the 14 rules of the official reward table (audited on the server). */
+/** Uploads a product picture (jpg / png / webp); the server re-encodes it and returns the `image_url` to save on the product. */
+export const uploadShopImage = (file: File) => {
+  const form = new FormData();
+  form.append("file", file);
+  return api.post<{ image_url: string }>(`${BASE}/shop/image`, form, { headers: { "Content-Type": "multipart/form-data" } }).then((r) => r.data);
+};
+export const setOfficialRules = (active: boolean) => post<{ active: boolean; rules: number; changed: string[] }>("/reward-rules/official", { active });
+export interface RewardEventRow { id: string; created_at: string; event_type: string; rule: string; user_id: string; amount: number; amount_uzs: number; event_ref: string }
+export const getRewardEvents = (event_type: string, page: number) => get<Page<RewardEventRow>>("/reward-events", { event_type: event_type || undefined, page });
+export interface VcCourseRow { code: string; label: string | null; price_uzs: number | null; price_vc: number | null; vc_enabled: boolean; status: string | null }
+export const getVcCourses = () => get<{ items: VcCourseRow[] }>("/vc-courses");
+export const setVcCourse = (code: string, enabled: boolean) => put<{ code: string; vc_enabled: boolean }>(`/vc-courses/${encodeURIComponent(code)}`, { enabled });
 export const previewRule = (event_type: string, score?: number, level?: string) => post<{ would_pay: number; rule: string | null; candidates: string[] }>("/reward-rules/preview", { event_type, score: score ?? null, level: level || null });
 
 export const getPackages = () => get<{ items: PackageRow[] }>("/packages");
@@ -277,7 +292,7 @@ export const runReconciliation = () => post<Reconciliation>("/reconciliation/run
 export const getAuditLogs = (entity: string, page: number) => get<{ items: AuditRow[]; page: number; page_size: number }>("/audit-logs", { entity: entity || undefined, page });
 
 /** CSV export through the authenticated client (a plain link cannot carry the Bearer token); the browser saves the file. */
-export async function downloadCsv(kind: "transactions" | "withdrawals"): Promise<void> {
+export async function downloadCsv(kind: "transactions" | "withdrawals" | "rewards"): Promise<void> {
   const res = await api.get<Blob>(`${BASE}/reports/${kind}.csv`, { responseType: "blob" });
   const url = URL.createObjectURL(res.data);
   const a = document.createElement("a");

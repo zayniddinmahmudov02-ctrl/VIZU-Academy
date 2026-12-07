@@ -89,6 +89,10 @@ def award(db: Session, m: BattleMatch, slot: int, user_id, profile: BattleProfil
         ).on_conflict_do_nothing(constraint="uq_battle_points_ledger_event"))
     profile.points += total
     setattr(m, f"p{slot}_delta", total)
+    if m.mode == "ranked" and m.finish_reason == "normal":  # VIZU Coin: a RATED match played to its end (not bot / private, not an afk or forfeit result) pays both players, win or lose
+        from app.services.coin import hooks as coin_hooks
+
+        coin_hooks.battle_match(db, user_id, m.id, m.mode)
     if result == "win" and total > 0:  # VIZU Coin: only a win that Battle itself rewarded (daily / bot / same-opponent caps) may pay; no rule is active by default
         from app.services.coin import hooks as coin_hooks
 

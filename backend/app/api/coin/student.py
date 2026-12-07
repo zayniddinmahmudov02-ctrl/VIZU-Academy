@@ -4,9 +4,10 @@ Authorization: every route needs `get_current_user`; the wallet is always the to
 fields and never carry an amount of VC that the server does not re-derive (purchase price, rewards, balances come from the server). There is NO route for sending or receiving VC
 between users. Cash-out routes answer 403 CASHOUT_DISABLED while cash-out is closed (the default); the only public routes are the signed provider callbacks."""
 
+from datetime import date, datetime, time, timedelta
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, HTTPException, Query, Request
+from fastapi import APIRouter, Depends, HTTPException, Path, Query, Request
 from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy.orm import Session
 
@@ -14,7 +15,7 @@ from app.api.dependencies.auth import get_current_user
 from app.core.client_ip import client_ip
 from app.db.session import get_db
 from app.models.user import User
-from app.services.coin import purchases, redemption, settings, shop, wallet
+from app.services.coin import activity, config, course_vc, fraud, purchases, redemption, settings, shop, wallet
 
 wallet_router = APIRouter(prefix="/wallet", tags=["VIZU Coin · Wallet"])
 coin_router = APIRouter(prefix="/coin", tags=["VIZU Coin · Purchases"])
@@ -62,6 +63,11 @@ class EquipIn(_In):
     equipped: bool
 
 
+class CourseBuyIn(_In):
+    idempotency_key: str = Field(min_length=8, max_length=80)
+    confirm: bool
+
+
 def _enabled(db: Session) -> None:
     if not settings.get_all(db)["wallet_enabled"]:
         raise HTTPException(status_code=403, detail="WALLET_DISABLED")
@@ -89,9 +95,29 @@ def wallet_summary(db: Session = Depends(get_db), user: User = Depends(get_curre
 
 @wallet_router.get("/transactions")
 def wallet_transactions(page: int = Query(1, ge=1, le=100000), page_size: int = Query(20, ge=1, le=100), kind: str | None = Query(None, max_length=20),
-                        db: Session = Depends(get_db), user: User = Depends(get_current_user)):
+                        date_from: date | None = Query(None), date_to: date | None = Query(None), db: Session = Depends(get_db), user: User = Depends(get_current_user)):
+    """History of the token's user; `date_from` / `date_to` are Tashkent calendar days (inclusive)."""
     _enabled(db)
-    return wallet.transactions(db, user.id, page, page_size, kind)
+    start = datetime.combine(date_from, time.min, tzinfo=activity.TASHKENT) if date_from else None
+    end = datetime.combine(date_to + timedelta(days=1), time.min, tzinfo=activity.TASHKENT) if date_to else None
+    return wallet.transactions(db, user.id, page, page_size, kind, start, end)
+
+
+@wallet_router.post("/daily-visit")
+def wallet_daily_visit(db: Session = Depends(get_db), user: User = Depends(get_current_user)):
+    """The student's first visit of the Tashkent day (called by the header once a day). The day, the streak and the reward are decided by the server; a repeat changes nothing."""
+    if not settings.get_all(db)["wallet_enabled"]:
+        return {"enabled": False}
+    fraud.throttle(user.id, "daily_visit", 30, 3600)
+    result = activity.guard(db, "daily_visit", activity.daily_visit, user.id) or {"new_day": False}
+    db.commit()
+    return {"enabled": True, **result}
+
+
+@wallet_router.get("/progress")
+def wallet_progress(db: Session = Depends(get_db), user: User = Depends(get_current_user)):
+    _enabled(db)
+    return activity.progress_summary(db, user.id)
 
 
 @wallet_router.get("/withdrawal-eligibility")
@@ -166,6 +192,27 @@ def cancel_purchase_order(order_id: UUID, db: Session = Depends(get_db), user: U
     return purchases.order_view(purchases.cancel_order(db, user, order_id))
 
 
+@coin_router.get("/rewards")
+def rewards_table(db: Session = Depends(get_db), user: User = Depends(get_current_user)):
+    """The reward table from the admin-managed rules (nothing hard-coded in the browser) + the fixed display rate."""
+    _enabled(db)
+    return {"rate_uzs": config.VC_TO_UZS, "items": activity.reward_table(db)}
+
+
+@coin_router.get("/vc-courses")
+def vc_courses(db: Session = Depends(get_db), user: User = Depends(get_current_user)):
+    """Course packages the student could pay with VC (enabled by an administrator): UZS price, VC price, the balance and the balance after the purchase."""
+    _enabled(db)
+    return course_vc.list_offers(db, user)
+
+
+@coin_router.post("/vc-courses/{code}/purchase")
+def vc_course_purchase(code: str, body: CourseBuyIn, db: Session = Depends(get_db), user: User = Depends(get_current_user)):
+    """Pays a VC-enabled course package with VC in one step (debit + course access). The server decides what is allowed; the price is never sent by the browser."""
+    _enabled(db)
+    return course_vc.purchase(db, user, code[:40], body.idempotency_key, body.confirm)
+
+
 @coin_router.post("/webhooks/{provider}")
 async def purchase_webhook(provider: str, request: Request, db: Session = Depends(get_db)):
     """Signed server callback of an automated payment provider (public by design: the signature is the authorization). 404 until a provider is registered."""
@@ -195,6 +242,12 @@ def _shop_enabled(db: Session) -> None:
         raise HTTPException(status_code=403, detail="SHOP_DISABLED")
 
 
+@shop_router.get("/image/{name}")
+def shop_image(name: str = Path(max_length=80, pattern=r"^[0-9a-f]{32}\.webp$")):
+    """A product picture (public like the Medien covers: random 32-hex name, re-encoded WebP, nothing personal)."""
+    return shop.image_file(name)
+
+
 @shop_router.get("")
 def shop_list(category: str | None = Query(None, max_length=20), db: Session = Depends(get_db), user: User = Depends(get_current_user)):
     _shop_enabled(db)
@@ -209,6 +262,12 @@ def shop_my_orders(page: int = Query(1, ge=1, le=100000), page_size: int = Query
 @shop_router.get("/my/inventory")
 def shop_inventory(db: Session = Depends(get_db), user: User = Depends(get_current_user)):
     return {"items": shop.inventory(db, user)}
+
+
+@shop_router.get("/my/equipped")
+def shop_equipped(db: Session = Depends(get_db), user: User = Depends(get_current_user)):
+    """The profile background and frame the student switched on (empty when the shop is off or nothing is equipped)."""
+    return shop.equipped_cosmetics(db, user.id)
 
 
 @shop_router.post("/my/inventory/{product_id}/equip")

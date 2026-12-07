@@ -744,6 +744,10 @@ def _close_section(db: Session, attempt: MockTestAttempt, s: MockAttemptSection,
         attempt.status = STATUS_SUBMITTED
         attempt.submitted_at = _now()
         attempt.time_spent_seconds = int(sum((x.submitted_at - x.started_at).total_seconds() for x in secs.values()))
+        if all(_taken(x) for x in secs.values()):  # VIZU Coin: a Modelltest counts only when every section was really opened (not closed with "Prüfung beenden"); once per attempt
+            from app.services.coin import hooks as coin_hooks
+
+            coin_hooks.modelltest_completed(db, attempt.user_id, f"modelltest:{attempt.id}")
     _recompute(db, attempt, settings, secs)
 
 

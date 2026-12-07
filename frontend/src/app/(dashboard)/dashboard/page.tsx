@@ -7,6 +7,7 @@ import DashboardWelcome from "@/components/dashboard/home/dashboard-welcome";
 import LearningLeaderboard from "@/components/dashboard/home/learning-leaderboard";
 import LearningTools from "@/components/dashboard/home/learning-tools";
 import LearningStreakCard from "@/components/dashboard/home/learning-streak-card";
+import WalletWidget from "@/components/dashboard/home/wallet-widget";
 
 // This page's content is 100% client-fetched (React Query) — forcing
 // dynamic rendering just drops the default 1-year static-shell cache
@@ -37,6 +38,9 @@ export default function DashboardPage() {
 
           {/* Battle and Stufe Bestimmung (Vorbereitung is a main card above, the Wörterbuch a quick button) */}
           <LearningTools />
+
+          {/* VIZU Wallet: balance, latest reward, one button (hidden while the wallet is off); below the first screen so the main part still fits it */}
+          <WalletWidget />
 
           <div data-testid="dashboard-stats">
             <LearningStreakCard />

@@ -67,7 +67,7 @@ def dashboard(db: Session, start: datetime | None = None, end: datetime | None =
 
     return {
         "issued": {**issued, "total": sum(issued.values())},
-        "spent": _net_credit(db, "SHOP"), "redeemed": _net_credit(db, "REDEEMED"), "fees": _net_credit(db, "FEES"),
+        "spent": _net_credit(db, "SHOP") + _net_credit(db, "COURSES"), "redeemed": _net_credit(db, "REDEEMED"), "fees": _net_credit(db, "FEES"),
         "outstanding": {"earned": outstanding["EARNED"], "purchased": outstanding["PURCHASED"], "promotional": outstanding["PROMO"],
                         "total": outstanding["EARNED"] + outstanding["PURCHASED"] + outstanding["PROMO"]},
         "reserved": outstanding["RES_EARNED"] + outstanding["RES_PURCHASED"] + outstanding["RES_PROMO"],
@@ -88,6 +88,20 @@ def transactions_csv(db: Session, start: datetime | None = None, end: datetime |
     w.writerow(["reference", "created_at", "type", "user_id", "amount_vc", "category", "related_type", "related_id", "description_key"])
     for r in rows:
         w.writerow([r.reference, r.created_at.isoformat(), r.type, r.user_id or "", int(r.amount), r.source_category or "", r.related_type or "", r.related_id or "", r.description_key or ""])
+    return out.getvalue()
+
+
+def rewards_csv(db: Session, start: datetime | None = None, end: datetime | None = None, limit: int = 20000) -> str:
+    """Reward history for the Reward Rules report: one line per paid reward (user ids only - no names, e-mails or other personal data)."""
+    from app.models.coin import CoinRewardEvent, CoinRewardRule
+
+    rows = db.execute(select(CoinRewardEvent, CoinRewardRule.code).join(CoinRewardRule, CoinRewardRule.id == CoinRewardEvent.rule_id).where(
+        *_between(CoinRewardEvent.created_at, start, end)).order_by(CoinRewardEvent.created_at).limit(limit)).all()
+    out = io.StringIO()
+    w = csv.writer(out)
+    w.writerow(["created_at", "event_type", "rule", "user_id", "amount_vc", "event_ref"])
+    for ev, code in rows:
+        w.writerow([ev.created_at.isoformat(), ev.event_type, code, ev.user_id, int(ev.amount), ev.event_ref])
     return out.getvalue()
 
 

@@ -124,6 +124,10 @@ export async function watchFilm(id: string) {
 export async function getContinue(completed = false) {
   return (await api.get<ContinueItem[]>(`${BASE}/continue`, { params: completed ? { completed: true } : {} })).data;
 }
+/** VIZU Coin: a play-position heartbeat while a song really plays (seconds). The server credits listening time from real elapsed time; the browser never reports an amount. */
+export function listenSong(id: string, position: number): void {
+  void api.post(`${BASE}/songs/${id}/listen`, { position: Math.max(0, Math.round(position)) }).catch(() => undefined);
+}
 export async function saveProgress(kind: Exclude<MediaKind, "SONG">, id: string, position: number, total?: number | null, state?: PlayerState | null, scroll?: number | null) {
   return (await api.put<Progress>(`${BASE}/progress/${kind}/${id}`, {
     position: Math.max(0, Math.round(position)), total: total ? Math.round(total) : null, ...(state ? { state } : {}), ...(scroll != null ? { scroll: Math.min(1, Math.max(0, scroll)) } : {}),

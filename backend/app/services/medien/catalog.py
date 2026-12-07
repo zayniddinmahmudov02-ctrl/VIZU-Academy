@@ -343,6 +343,18 @@ def play_song(db: Session, user: User, song_id: UUID, *, count: bool = True) -> 
     return {"url": c.signed_url(f"/api/v1/medien/stream/{KIND_SONG}/{song.id}", song.id, user), "id": song.id}
 
 
+def listen_beat(db: Session, user: User, song_id: UUID, position: int) -> dict:
+    """A play-position report of a song the student can open (the player sends one every ~15 s while it really plays). The server credits only real listening time:
+    VIZU Coin pays 5 VC per full 10 minutes (rule, daily limit, no simultaneous streams). Nothing is credited for a song the student has no access to."""
+    from app.services.coin import activity
+
+    song = c.item_or_404(db, KIND_SONG, song_id, user)
+    c.require_access(db, user, KIND_SONG, song)
+    result = activity.guard(db, "music", activity.listen_beat, user.id, song.id, max(0, min(int(position), 24 * 3600))) or {}
+    db.commit()
+    return result
+
+
 def renditions_of(db: Session, film_id: UUID) -> list[FilmRendition]:
     rows = list(db.scalars(select(FilmRendition).where(FilmRendition.film_id == film_id)))
     return sorted(rows, key=lambda r: (-(r.height or 0), r.label))
@@ -484,6 +496,14 @@ def save_progress(db: Session, user: User, kind: str, item_id: UUID, position: i
     if state and kind == KIND_FILM:  # subtitle language, dual subtitles, speed, quality of this film (restored on the next visit)
         row.player_state = {**player.clean_state(row.player_state), **player.clean_state(state)}
     row.updated_at = datetime.now(timezone.utc)
+    if free_pages is None:  # VIZU Coin: server-verified watching / reading (a preview never pays); position is a reported number, the credit is derived from real time
+        from app.services.coin import activity
+
+        if kind == KIND_FILM:
+            seconds = (item.video_duration_ms // 1000) if item.video_duration_ms else ((item.duration_minutes or 0) * 60 or None)
+            activity.guard(db, "film", activity.film_report, user.id, item.id, position, seconds)
+        else:
+            activity.guard(db, "book", activity.book_report, user.id, item.id, position, item.page_count)
     db.commit()
     return progress(db, user, kind, item_id)
 

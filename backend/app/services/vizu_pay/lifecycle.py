@@ -25,6 +25,24 @@ def _now() -> datetime:
     return datetime.now(timezone.utc).replace(tzinfo=None)
 
 
+def _coin(event: str, db: Session, order: SubscriptionOrder, reason: str | None) -> None:
+    """VIZU Coin follows a confirmed order: approved -> purchase reward (once per order), refunded -> the reward is taken back / a VC-paid order returns its VC. Never raises."""
+    import logging
+
+    try:
+        with db.begin_nested():
+            from app.services.coin import course_vc, hooks
+
+            if event == "approved":
+                hooks.order_approved(db, order)
+            elif order.gateway == course_vc.GATEWAY:
+                course_vc.refund_order(db, order, reason)
+            else:
+                hooks.order_refunded(db, order, reason)
+    except Exception:  # noqa: BLE001
+        logging.getLogger(__name__).exception("coin follow-up of order %s (%s) failed", order.id, event)
+
+
 def activate(db: Session, order: SubscriptionOrder, actor: User | None) -> None:
     now = _now()
     user = order.user
@@ -50,6 +68,7 @@ def activate(db: Session, order: SubscriptionOrder, actor: User | None) -> None:
     order.reviewed_at = now
     achievements.on_order_status(db, order)  # a reserved medal reward is now used
     notices.paid(db, order)
+    _coin("approved", db, order, None)
 
 
 def close(db: Session, order: SubscriptionOrder, status: str, reason: str | None, actor: User | None) -> None:
@@ -97,3 +116,4 @@ def refund(db: Session, order: SubscriptionOrder, actor: User | None, reason: st
     achievements.on_order_status(db, order)  # refunded purchase: the reward can be used again
     VizuPayService(db).release_promo_reservation(order)
     notices.refunded(db, order, reason)
+    _coin("refunded", db, order, reason)

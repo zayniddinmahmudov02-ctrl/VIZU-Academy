@@ -126,6 +126,30 @@ def _rule_values(data: dict, partial: bool) -> dict:
     return out
 
 
+def set_official_rules(db: Session, admin, active: bool, ip: str | None = None) -> dict:
+    """One switch for the 14 rules of the owner's official reward table (their codes equal their event types). One audit entry; per-rule limits and amounts stay as they are."""
+    rows = db.scalars(select(CoinRewardRule).where(CoinRewardRule.code.in_(config.OFFICIAL_REWARD_ORDER)).with_for_update()).all()
+    changed = [r.code for r in rows if r.is_active != bool(active)]
+    for r in rows:
+        r.is_active, r.updated_by = bool(active), admin.id
+    audit.record(db, actor_id=admin.id, action="official_rules_switched", entity="reward_rule", after={"active": bool(active), "changed": changed}, ip=ip)
+    db.commit()
+    return {"active": bool(active), "rules": len(rows), "changed": changed}
+
+
+def reward_events(db: Session, event_type: str | None = None, page: int = 1, page_size: int = 50) -> dict:
+    """Reward history (who got what for which event), newest first."""
+    from app.models.coin import CoinRewardEvent
+
+    page, page_size = max(1, page), min(max(1, page_size), 200)
+    where = [CoinRewardEvent.event_type == event_type] if event_type else []
+    total = db.scalar(select(func.count()).select_from(CoinRewardEvent).where(*where)) or 0
+    rows = db.execute(select(CoinRewardEvent, CoinRewardRule.code).join(CoinRewardRule, CoinRewardRule.id == CoinRewardEvent.rule_id).where(*where).order_by(
+        CoinRewardEvent.created_at.desc()).offset((page - 1) * page_size).limit(page_size)).all()
+    return {"items": [{"id": str(ev.id), "created_at": ev.created_at, "event_type": ev.event_type, "rule": code, "user_id": str(ev.user_id), "amount": int(ev.amount),
+                       "amount_uzs": config.uzs(int(ev.amount)), "event_ref": ev.event_ref} for ev, code in rows], "page": page, "page_size": page_size, "total": int(total)}
+
+
 def list_rules(db: Session) -> list[dict]:
     return [rule_view(r) for r in db.scalars(select(CoinRewardRule).order_by(CoinRewardRule.event_type, CoinRewardRule.priority.desc(), CoinRewardRule.code))]
 
@@ -273,6 +297,11 @@ def _product_values(data: dict, partial: bool) -> dict:
     for key in ("starts_at", "ends_at"):
         if key in data:
             out[key] = _date(data, key)
+    category = out.get("category") or data.get("category")
+    if category in shop.COSMETIC_CATEGORIES and ("delivery_payload" in data or not partial):  # profile backgrounds / frames carry validated style tokens, never raw CSS
+        payload = out.get("delivery_payload") or {}
+        if not shop.valid_style(category, payload.get("style")):
+            raise _err(422, "FIELD_INVALID: delivery_payload.style")
     return out
 
 

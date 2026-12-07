@@ -405,6 +405,11 @@ def _settle(db: Session, m: CheckersMatch, cfg: dict, now: datetime) -> None:
         else:  # a history row already existed: never change the rating twice
             m.rated = False
             _audit(db, "checkers_duplicate_rating_blocked", {"match": str(m.id)})
+    if m.rated and m.finish_reason != "abandon":  # VIZU Coin: a finished RATED match pays both players for completing it (event reference = the match, so a retry never pays twice)
+        from app.services.coin import hooks as coin_hooks
+
+        for uid in (m.white_id, m.black_id):
+            coin_hooks.checkers_match(db, uid, m.id)
     m.rating_applied = True
 
 

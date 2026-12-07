@@ -56,10 +56,12 @@ class TestCoinMigration(unittest.TestCase):
         import app.models  # noqa: F401
         from app.models import Base
 
-        expected = {t for t in Base.metadata.tables if t.startswith("coin_")}
+        # tables of the later wallet-economy migration (d4b7f1a9c6e2, own test: test_wallet_economy_migration) are not part of this revision
+        expected = {t for t in Base.metadata.tables if t.startswith("coin_")} - {"coin_activity_progress", "coin_vc_offers"}
         self.assertEqual(len(expected), 22)
 
         self._alembic("upgrade", "head")
+        self._alembic("downgrade", REV)
         self.assertEqual(self._coin_tables(), expected)
         # the economy starts empty: nothing is given to anybody
         for table in ("coin_wallets", "coin_ledger_accounts", "coin_ledger_transactions", "coin_ledger_entries", "coin_reward_events", "coin_packages", "coin_shop_products",

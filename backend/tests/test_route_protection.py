@@ -73,6 +73,8 @@ PUBLIC_ALLOWLIST = {
     # answer 404; with one they accept only a valid signature (tests/test_coin_purchases.py, tests/test_coin_cashout.py, 2026-12-07)
     ("POST", "/coin/webhooks/{provider}"),
     ("POST", "/coin/payout-webhooks/{provider}"),
+    # VIZU Coin Shop product pictures: random 32-hex names, re-encoded WebP, nothing personal (like the Medien covers; tests/test_wallet_economy.py)
+    ("GET", "/coin-shop/image/{name}"),
     # catalogue metadata (titles / levels / covers) — content itself is gated
     ("GET", "/courses/"),
     ("GET", "/courses/{course_id}"),

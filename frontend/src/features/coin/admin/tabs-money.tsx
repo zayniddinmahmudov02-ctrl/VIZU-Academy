@@ -356,12 +356,53 @@ export function PurchasesTab() {
 
 // ───────────────────────────── Shop ─────────────────────────────
 
-interface ProductForm { code: string; name: string; description: string; category: string; price_vc: string; stock: string; per_user_limit: string; delivery_method: string; sort_order: string; is_active: boolean }
-const EMPTY_PRODUCT: ProductForm = { code: "", name: "", description: "", category: "AVATAR", price_vc: "", stock: "", per_user_limit: "", delivery_method: "INVENTORY", sort_order: "0", is_active: false };
+interface ProductForm { code: string; name: string; description: string; category: string; price_vc: string; stock: string; per_user_limit: string; delivery_method: string; sort_order: string; is_active: boolean;
+  image_url: string; styleKind: string; styleColors: string; styleAngle: string; styleTone: string; styleWidth: string; styleGlow: boolean }
+const EMPTY_PRODUCT: ProductForm = { code: "", name: "", description: "", category: "AVATAR", price_vc: "", stock: "", per_user_limit: "", delivery_method: "INVENTORY", sort_order: "0", is_active: false,
+  image_url: "", styleKind: "gradient", styleColors: "#0b1f4d, #1e3a8a", styleAngle: "135", styleTone: "dark", styleWidth: "4", styleGlow: false };
+const COSMETIC = ["BACKGROUND", "FRAME"];
+
+/** Profile backgrounds / frames carry STYLE TOKENS (no raw CSS): the server validates them again (hex colours, bounded numbers). */
+function stylePayload(f: ProductForm): Record<string, unknown> {
+  const colors = f.styleColors.split(",").map((c) => c.trim()).filter(Boolean);
+  if (f.category === "FRAME") return { kind: "ring", colors, width: toInt(f.styleWidth) ?? 4, glow: f.styleGlow };
+  return { kind: f.styleKind === "solid" ? "solid" : "gradient", colors, angle: toInt(f.styleAngle) ?? 135, tone: f.styleTone };
+}
+
+function productToForm(p: api.ProductRow): ProductForm {
+  const st = (p.delivery_payload?.style ?? {}) as { kind?: string; colors?: string[]; angle?: number; tone?: string; width?: number; glow?: boolean };
+  return { code: p.code, name: p.name, description: p.description ?? "", category: p.category, price_vc: String(p.price_vc), stock: p.stock == null ? "" : String(p.stock),
+    per_user_limit: p.per_user_limit == null ? "" : String(p.per_user_limit), delivery_method: p.delivery_method, sort_order: String(p.sort_order), is_active: p.is_active, image_url: p.image_url ?? "",
+    styleKind: st.kind === "solid" ? "solid" : "gradient", styleColors: (st.colors ?? []).join(", "), styleAngle: String(st.angle ?? 135), styleTone: st.tone === "light" ? "light" : "dark",
+    styleWidth: String(st.width ?? 4), styleGlow: !!st.glow };
+}
 
 function productPayload(f: ProductForm): Partial<api.ProductRow> {
   return { code: f.code.trim(), name: f.name.trim(), description: f.description.trim() || null, category: f.category, price_vc: toInt(f.price_vc) ?? 0, stock: toInt(f.stock), per_user_limit: toInt(f.per_user_limit),
-    delivery_method: f.delivery_method, sort_order: toInt(f.sort_order) ?? 0, is_active: f.is_active };
+    delivery_method: f.delivery_method, sort_order: toInt(f.sort_order) ?? 0, is_active: f.is_active, image_url: f.image_url.trim() || null,
+    ...(COSMETIC.includes(f.category) ? { delivery_payload: { style: stylePayload(f) } } : {}) };
+}
+
+/** Which course packages (Angebote) may be paid with VC. Everything else (online lessons, teacher courses, Mock tests) is refused by the server regardless of this list. */
+function VcCoursesSection() {
+  const qc = useQueryClient();
+  const courses = useQuery({ queryKey: ["eco-vc-courses"], queryFn: api.getVcCourses });
+  const { run, busy, msg } = useRun(() => qc.invalidateQueries({ queryKey: ["eco-vc-courses"] }));
+  const cols: Col<api.VcCourseRow>[] = [
+    { head: "Code", cell: (c) => c.code }, { head: "Kurs", cell: (c) => c.label ?? "" },
+    { head: "Preis (UZS)", cell: (c) => (c.price_uzs == null ? "–" : fmt(c.price_uzs)), className: "text-right" },
+    { head: "Preis (VC)", cell: (c) => (c.price_vc == null ? "–" : fmt(c.price_vc)), className: "text-right" },
+    { head: "Verkauf", cell: (c) => c.status ?? "" },
+    { head: "Mit VC zahlbar", cell: (c) => <Badge tone={c.vc_enabled ? "good" : "neutral"}>{c.vc_enabled ? "ja" : "nein"}</Badge> },
+    { head: "", cell: (c) => <AdminButton size="sm" variant="secondary" data-testid="eco-vc-course-toggle" disabled={busy} onClick={() => run(() => api.setVcCourse(c.code, !c.vc_enabled), c.vc_enabled ? "VC-Zahlung ausgeschaltet." : "VC-Zahlung eingeschaltet.")}>{c.vc_enabled ? "Ausschalten" : "Einschalten"}</AdminButton> },
+  ];
+  return (
+    <Section title="Kurse mit VC bezahlen (1 VC = 100 UZS; nur freigegebene Angebote)">
+      <MsgLine msg={msg} />
+      <ErrorBox error={courses.error} />
+      <div data-testid="eco-vc-courses"><DataTable cols={cols} rows={courses.data?.items ?? []} /></div>
+    </Section>
+  );
 }
 
 export function ShopTab() {
@@ -380,8 +421,7 @@ export function ShopTab() {
     { head: "Aktiv", cell: (p) => <Badge tone={p.is_active ? "good" : "neutral"}>{p.is_active ? "aktiv" : "inaktiv"}</Badge> },
     { head: "", cell: (p) => (
       <span className="flex gap-2">
-        <AdminButton size="sm" variant="secondary" data-testid="eco-product-edit" onClick={() => { setEditing(p.id); setForm({ code: p.code, name: p.name, description: p.description ?? "", category: p.category, price_vc: String(p.price_vc), stock: p.stock == null ? "" : String(p.stock),
-          per_user_limit: p.per_user_limit == null ? "" : String(p.per_user_limit), delivery_method: p.delivery_method, sort_order: String(p.sort_order), is_active: p.is_active }); }}>Bearbeiten</AdminButton>
+        <AdminButton size="sm" variant="secondary" data-testid="eco-product-edit" onClick={() => { setEditing(p.id); setForm(productToForm(p)); }}>Bearbeiten</AdminButton>
         <AdminButton size="sm" variant="ghost" disabled={busy} onClick={() => run(() => api.updateProduct(p.id, { is_active: !p.is_active }), p.is_active ? "Produkt deaktiviert." : "Produkt aktiviert.")}>{p.is_active ? "Deaktivieren" : "Aktivieren"}</AdminButton>
       </span>) },
   ];
@@ -400,6 +440,7 @@ export function ShopTab() {
   ];
   return (
     <div className="space-y-4" data-testid="eco-shop">
+      <VcCoursesSection />
       <Section title="Shop-Produkte (bezahlt wird nur mit VC; keine Kurse, kein Goethe A1, kein Multilevel)">
         <MsgLine msg={msg} />
         <ErrorBox error={products.error} />
@@ -416,6 +457,32 @@ export function ShopTab() {
           <Field label="Auslieferung"><AdminSelect value={form.delivery_method} onChange={(e) => set("delivery_method", e.target.value)}><option value="INVENTORY">INVENTORY (automatisch)</option><option value="MANUAL">MANUAL (Admin)</option></AdminSelect></Field>
           <Field label="Reihenfolge"><AdminInput type="number" value={form.sort_order} onChange={(e) => set("sort_order", e.target.value)} /></Field>
         </div>
+        <div className="mt-3 grid gap-3 sm:grid-cols-2">
+          <Field label="Bild-URL (optional)"><AdminInput data-testid="eco-product-image" value={form.image_url} onChange={(e) => set("image_url", e.target.value)} /></Field>
+          <Field label="Bild hochladen (JPG / PNG / WebP)">
+            <input type="file" accept="image/jpeg,image/png,image/webp" data-testid="eco-product-image-file" disabled={busy}
+              onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ""; if (f) void run(async () => { set("image_url", (await api.uploadShopImage(f)).image_url); }, "Bild hochgeladen. Mit „Speichern“ am Produkt sichern."); }}
+              className="block w-full text-sm text-[var(--admin-text-primary)] file:mr-3 file:rounded-lg file:border-0 file:bg-[var(--admin-primary)] file:px-3 file:py-1.5 file:text-sm file:font-semibold file:text-white" />
+          </Field>
+        </div>
+        {COSMETIC.includes(form.category) && (
+          <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4" data-testid="eco-product-style">
+            {form.category === "BACKGROUND" ? (
+              <>
+                <Field label="Art"><AdminSelect value={form.styleKind} onChange={(e) => set("styleKind", e.target.value)}><option value="solid">solid (einfarbig)</option><option value="gradient">gradient (Verlauf)</option></AdminSelect></Field>
+                <Field label="Farben (Hex, 1–3, Komma)"><AdminInput data-testid="eco-product-colors" value={form.styleColors} onChange={(e) => set("styleColors", e.target.value)} /></Field>
+                <Field label="Winkel (0–360)"><AdminInput type="number" value={form.styleAngle} onChange={(e) => set("styleAngle", e.target.value)} /></Field>
+                <Field label="Ton (Textfarbe)"><AdminSelect value={form.styleTone} onChange={(e) => set("styleTone", e.target.value)}><option value="dark">dunkel (weißer Text)</option><option value="light">hell (dunkler Text)</option></AdminSelect></Field>
+              </>
+            ) : (
+              <>
+                <Field label="Farben (Hex, 2–3, Komma)"><AdminInput data-testid="eco-product-colors" value={form.styleColors} onChange={(e) => set("styleColors", e.target.value)} /></Field>
+                <Field label="Breite (2–8 px)"><AdminInput type="number" value={form.styleWidth} onChange={(e) => set("styleWidth", e.target.value)} /></Field>
+                <label className="mt-6 flex items-center gap-2 text-sm text-[var(--admin-text-primary)]"><AdminCheckbox checked={form.styleGlow} onCheckedChange={(v) => set("styleGlow", v)} aria-label="Leuchten" /> Leuchten</label>
+              </>
+            )}
+          </div>
+        )}
         <div className="mt-3"><Field label="Beschreibung"><AdminTextarea rows={2} value={form.description} onChange={(e) => set("description", e.target.value)} /></Field></div>
         <label className="mt-3 flex items-center gap-2 text-sm text-[var(--admin-text-primary)]"><AdminCheckbox checked={form.is_active} onCheckedChange={(v) => set("is_active", v)} aria-label="Aktiv" /> Aktiv (im Shop sichtbar)</label>
         <div className="mt-3 flex gap-2">

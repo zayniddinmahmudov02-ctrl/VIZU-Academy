@@ -16,6 +16,13 @@ export interface WalletSummary {
   reserved: number;
   reserved_by_category: Record<VcCategory, number>;
   pending_cashout: number;
+  /** Fixed display rate: 1 VC = rate_uzs so'm (a display value, not a promise to pay out). */
+  rate_uzs: number;
+  total_uzs: number;
+  available_uzs: number;
+  /** VC earned in the last 7 days and the latest reward (for the dashboard widget). */
+  rewards_7d: number;
+  last_reward: { amount: number; label: string; at: string } | null;
 }
 
 export interface WalletTransaction {
@@ -83,11 +90,53 @@ export interface ShopProduct {
   image_url: string | null;
   category: string;
   price_vc: number;
+  price_uzs: number;
   stock: number | null;
   per_user_limit: number | null;
   owned: number;
   sold_out: boolean;
   ends_at: string | null;
+  /** Style tokens of a profile background / frame (BACKGROUND, FRAME); null for every other product. */
+  style: CosmeticStyle | null;
+}
+
+export type CosmeticStyle =
+  | { kind: "solid" | "gradient"; colors: string[]; angle?: number; tone?: "light" | "dark" }
+  | { kind: "ring"; colors: string[]; width?: number; glow?: boolean };
+
+export interface EquippedCosmetics {
+  background: { product_id: string; name: string; style: CosmeticStyle | null } | null;
+  frame: { product_id: string; name: string; style: CosmeticStyle | null } | null;
+}
+
+export interface RewardRow {
+  event_type: string;
+  label: string;
+  amount: number;
+  amount_uzs: number;
+  is_active: boolean;
+  daily_limit: number | null;
+  monthly_limit: number | null;
+  min_score: number | null;
+  repeatable: boolean;
+}
+
+export interface WalletProgress {
+  streak: { streak: number; today_counted: boolean; next_bonus_in: number };
+  dictionary: { words: number; next_in: number };
+  music: { seconds: number; next_in_seconds: number };
+}
+
+export interface VcCourse {
+  code: string;
+  label: string | null;
+  levels: string[];
+  duration_days: number;
+  price_uzs: number;
+  price_vc: number;
+  balance_after: number;
+  can_afford: boolean;
+  owned: boolean;
 }
 
 export interface ShopOrder {
@@ -108,6 +157,7 @@ export interface InventoryItem {
   image_url: string | null;
   quantity: number;
   equipped: boolean;
+  style: CosmeticStyle | null;
 }
 
 export type Eligibility =
@@ -174,8 +224,19 @@ export function newKey(): string {
 }
 
 export const getWalletHome = () => api.get<WalletHome>("/api/v1/wallet").then((r) => r.data);
-export const getTransactions = (page: number, kind?: string) =>
-  api.get<Page<WalletTransaction>>("/api/v1/wallet/transactions", { params: { page, page_size: 15, ...(kind ? { kind } : {}) } }).then((r) => r.data);
+export const getWalletSummary = () => api.get<WalletSummary>("/api/v1/wallet/summary").then((r) => r.data);
+export const getTransactions = (page: number, kind?: string, dateFrom?: string, dateTo?: string) =>
+  api.get<Page<WalletTransaction>>("/api/v1/wallet/transactions", {
+    params: { page, page_size: 15, ...(kind ? { kind } : {}), ...(dateFrom ? { date_from: dateFrom } : {}), ...(dateTo ? { date_to: dateTo } : {}) },
+  }).then((r) => r.data);
+/** Called by the header once a day: the server decides the day (Tashkent), the streak and the reward. */
+export const dailyVisit = () => api.post<{ enabled: boolean; new_day?: boolean; streak?: number }>("/api/v1/wallet/daily-visit").then((r) => r.data);
+export const getWalletProgress = () => api.get<WalletProgress>("/api/v1/wallet/progress").then((r) => r.data);
+export const getRewards = () => api.get<{ rate_uzs: number; items: RewardRow[] }>("/api/v1/coin/rewards").then((r) => r.data);
+export const getVcCourses = () => api.get<{ enabled: boolean; balance: number; rate_uzs: number; items: VcCourse[] }>("/api/v1/coin/vc-courses").then((r) => r.data);
+export const buyCourseWithVc = (code: string, idempotency_key: string) =>
+  api.post<{ order_id: string | null; plan: string; price_vc: number; repeated: boolean }>(`/api/v1/coin/vc-courses/${encodeURIComponent(code)}/purchase`, { idempotency_key, confirm: true }).then((r) => r.data);
+export const getEquipped = () => api.get<EquippedCosmetics>("/api/v1/coin-shop/my/equipped").then((r) => r.data);
 
 export const getPackages = () => api.get<{ items: CoinPackage[]; gateways: string[]; enabled: boolean; instructions: string }>("/api/v1/coin/packages").then((r) => r.data);
 export const createPurchaseOrder = (package_id: string) => api.post<PurchaseOrder>("/api/v1/coin/purchase-orders", { package_id, gateway: "manual" }).then((r) => r.data);
