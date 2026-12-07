@@ -13,7 +13,7 @@ import io
 import os
 import unittest
 import uuid
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 from unittest.mock import patch
 
 from fastapi import HTTPException
@@ -331,6 +331,39 @@ class TestIntegration(unittest.TestCase):
         self.assertNotEqual(member(), "active")
         self.assertEqual(self._err(online.admin_cancel, self.db, admin, item["id"], "yana", False, None).detail, "ENROLLMENT_NOT_LIVE")
         self.assertEqual((self._audit("online_course_enrollment_added"), self._audit("online_course_enrollment_cancelled")), (1, 1))
+
+    def test_free_places_come_from_the_classroom_group(self):
+        """Once the group exists the free places = admission number − the group's active students (+ payments waiting for approval):
+        a student added or removed in the Teacher panel changes the number the student pages show."""
+        from sqlalchemy import select
+
+        from app.models.study_group import MEMBER_REMOVED, MEMBER_STUDENT, StudyGroupMember
+        from app.services.teacher_market import online
+
+        admin, teacher = self._user("SUPER_ADMIN"), self._user("TEACHER")
+        a, b, waiting, viewer = self._user(), self._user(), self._user(), self._user()
+        course = self._course(admin, teacher, max_students=3)
+        cid = self._cid = str(course["id"])
+        seen = lambda: (lambda d: (d["enrolled"], d["seats_left"], d["max_students"]))(online.detail(self.db, viewer, cid))  # noqa: E731
+        self.assertEqual(seen(), (0, 3, 3))  # no group yet: the enrollments count
+
+        out = online.admin_assign(self.db, admin, cid, a.email, "sovg'a", None)  # creates the group and puts the student in
+        group_id = out["course"]["group_id"]
+        self.assertEqual(seen(), (1, 2, 3))
+
+        self.db.add(StudyGroupMember(group_id=group_id, user_id=b.id, role=MEMBER_STUDENT, status="active", joined_at=datetime.now(timezone.utc)))  # the teacher adds a student in the panel
+        self.db.commit()
+        self.assertEqual(seen(), (2, 1, 3))
+
+        self._order(waiting, cid)  # a payment waiting for approval holds the last place
+        self.assertEqual(seen(), (3, 0, 3))
+        self.assertEqual(self._err(self._order, viewer, cid).detail, "COURSE_FULL")
+
+        row = self.db.scalar(select(StudyGroupMember).where(StudyGroupMember.group_id == group_id, StudyGroupMember.user_id == b.id))
+        row.status = MEMBER_REMOVED  # the teacher removes him again
+        self.db.commit()
+        self.assertEqual(seen(), (2, 1, 3))
+        self.assertIn(course["id"], self._ids(viewer))  # a place is free again: the course is listed
 
     # ---------- teacher ----------
 

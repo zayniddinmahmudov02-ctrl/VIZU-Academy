@@ -15,6 +15,7 @@ import { resolveMediaUrl } from "@/lib/media";
 
 import { getOnlineCourses } from "../services/online-service";
 import type { OnlineCard } from "../types";
+import { SeatsBanner } from "./seats-banner";
 
 function Card({ course, onPay }: { course: OnlineCard; onPay: () => void }) {
   const { t } = useTranslation();
@@ -33,6 +34,7 @@ function Card({ course, onPay }: { course: OnlineCard; onPay: () => void }) {
           <p className="flex items-start gap-1.5 rounded-lg bg-amber-500/10 px-2.5 py-1.5 text-xs font-semibold text-amber-700 dark:text-amber-300" data-testid="online-card-announcement">
             <Megaphone size={14} className="mt-0.5 shrink-0" aria-hidden /> <span className="min-w-0 break-words">{t("online.announcement")}: {course.announcement.title}</span></p>
         )}
+        {course.on_sale && <SeatsBanner seatsLeft={course.seats_left} testId="online-card-seats" className="!py-1.5 !text-xs" />}
         <h2 className="break-words text-base font-bold text-text-primary"><Link href={href} className="hover:text-accent-blue" data-testid="online-card-title">{course.title}</Link></h2>
         <p className="text-sm text-text-secondary" data-testid="online-card-teacher">{t("online.teacher")}: {course.teacher.name}</p>
         {course.description && <p className="line-clamp-3 text-sm text-text-muted">{course.description}</p>}

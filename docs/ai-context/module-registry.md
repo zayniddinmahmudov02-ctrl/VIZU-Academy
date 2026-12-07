@@ -346,7 +346,11 @@ API prefixes are listed without `/api/v1` (every router is mounted bare and unde
   (`course-dialog.tsx`): join note, whole receiving card, receipt upload → Super Admin; approval adds the student to the course group
   (`enrollments._activate` creates a missing group). `enroll_open` = button shown to every account, `can_enroll` = may enroll; staff get the
   window as a preview (`checkout.student_only`). Texts namespace `online` + `market`.
-- **Tests:** `test_online_courses`, `test_online_courses_migration`, E2E `online-courses.spec.ts` (seed `tm_e2e_seed.py`).
+- **Free places (2026-12-07):** `courses.seats_taken` counts the course's classroom group (`course.group_id`: active `student` members, so a student added /
+  removed in the Teacher panel changes it) + payments waiting for approval (`PENDING_PAYMENT`, not group members yet); without a group the enrollments count.
+  `seats_left = max_students − taken` drives the full state, `COURSE_FULL` and the catalog. Student UI: red banner (`seats-banner.tsx`, only the free
+  number, "full" at 0) on the catalog card (`online-card-seats`) and the top of the course page (`online-seats-banner`).
+- **Tests:** `test_online_courses` (incl. `test_free_places_come_from_the_classroom_group`), `test_online_courses_migration`, E2E `online-courses.spec.ts` (seed `tm_e2e_seed.py`).
 
 ## 14. Groups & Classroom
 

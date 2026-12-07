@@ -1,28 +1,31 @@
 # AI work state (2026-12-07, overwrite each session)
 
-## Done: VIZU Coin (VC) is LIVE on production (overlay 79, 2026-12-07, owner: "deploy it full")
+## Done locally, NOT deployed: Online Kurslar free places (owner request 2026-12-07)
 
-Details `docs/VIZU_COIN.md`, legal / operational open items `docs/VIZU_COIN_COMPLIANCE_READINESS.md`, module-registry 29, `current-state.md` (overlay row, backup `pre-vizucoin-20261207-042210`).
-- Migration `b5e1c8a2d7f3` applied (22 `coin_*` tables, 7 reward rules **all inactive**); production alembic head = `b5e1c8a2d7f3`. Backend restarted 04:32, frontend slot `.next-a` (first build hit the known Turbopack font error, retry passed).
-- Smoke OK: health 200, 0 tracebacks, every new student / admin API answers 401 anonymously, no transfer routes (404), new pages 200 on both hosts, Telegram bots untouched.
-- Production money state: 0 ledger transactions, 0 VC issued, no packages, no shop products, 0 withdrawals, 0 high-risk permissions, users 543 (unchanged). One empty wallet was created lazily by a visitor.
-- **Cash-out is CLOSED**: `COIN_CASHOUT_ALLOWED` / `COIN_LIVE_PAYOUT_ALLOWED` unset (= false, `.env` untouched), DB flags unset, readiness items unconfirmed, no rate, no payout method. Not part of this deploy and needs the owner's legal / payout decisions first.
-- Before the deploy: full local backend suite 1792 passed / 3 known failures (known-issues #33), unit 166, E2E `vizu-coin.spec.ts` 18 passed, tsc + eslint clean. **Not pushed to GitHub** (owner pushes from GitHub Desktop).
+- Free places now come from the Teacher-panel group: `courses.seats_taken` = active `student` members of `course.group_id` + payments waiting for approval; no group yet = enrollments. `seats_left = max_students − taken` (admission number), so add / remove in the Teacher panel changes it and `COURSE_FULL` / catalog hiding follow.
+- Student UI: red banner with only the free number (`seats-banner.tsx`) on the catalog card (`online-card-seats`) and at the top of the course page (`online-seats-banner`); "full" text at 0. Module-registry 13d updated.
+- Tests: `test_online_courses` + `test_teacher_market` + `test_payment_enrollment` 37 passed (new `test_free_places_come_from_the_classroom_group`); tsc + eslint clean. No E2E run (no local stack up), no unit test change.
+- Deploy needs: backend code change (restart in a quiet window, no migration) + frontend slot deploy; follow `vizu-deploy`.
+
+## Done earlier: VIZU Coin (VC) is LIVE on production (overlay 79, 2026-12-07)
+
+Details `docs/VIZU_COIN.md`, `docs/VIZU_COIN_COMPLIANCE_READINESS.md`, module-registry 29, `current-state.md` (backup `pre-vizucoin-20261207-042210`). Production alembic head `b5e1c8a2d7f3`. Cash-out is CLOSED (server locks unset, DB flags unset, readiness unconfirmed). 0 VC issued, rules inactive.
 
 ## Open (needs the owner / staff)
 
-1. Push the local tree from GitHub Desktop (production is ahead of `origin/main`; server checkout = HEAD `c1140b7d` + LF overlays).
-2. Staff: nothing is visible to students until packages / shop products are created and reward rules are activated (Admin → VIZU Economy); set the setting `purchase_instructions` before packages go on sale. Purchases are manual: a super admin approves each payment.
-3. Cash-out: the eight readiness questions (legal classification, redemption rules, payout partner, KYC, AML, tax, terms, runbook) are unanswered; keep it closed.
-4. Reward events not wired yet (`module_completed`, `course_completed`, `daily_login`, `test_first_attempt_pass`, …); no automatic payment provider (`docs/VIZU_COIN.md` "Known gaps").
-5. Kreuzworträtsel items: background music upload, real-device check of sounds.
+1. Push the local tree from GitHub Desktop (production is ahead of `origin/main`).
+2. Staff: create VC packages / shop products and activate reward rules (Admin → VIZU Economy); set `purchase_instructions`.
+3. Cash-out: the eight readiness questions are unanswered; keep it closed.
+4. Unwired reward events and no automatic payment provider (`docs/VIZU_COIN.md` "Known gaps").
+5. Kreuzworträtsel: background music upload, real-device check of sounds.
+6. Optional: free places in the dashboard Werbung-Banner (untouched).
 
 ## Older open items
 
-- Mistral key stored on the server but the account answers 402; NVIDIA key optional; owner should revoke the pasted GitHub token.
+- Mistral key on the server answers 402; owner should revoke the pasted GitHub token.
 - 12 NEEDS_ADMIN Modelltest sections and 7 teacher-only Sprechen tasks wait for staff.
 - `battle-dashboard.spec.ts` "profile photo" fails locally (Battle code untouched).
 
 ## Local stack
 
-Backend / frontend servers and the test PG :54329 (`D:\vz_tmp\pgtest2`) are stopped; `.next-e2e` deleted. Start commands: `.claude/rules/testing.md`.
+Local test PG :54329 (`D:\vz_tmp\pgtest2`) may be running — stop it when done. No `.next-e2e` built this task.

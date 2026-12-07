@@ -150,8 +150,17 @@ def _apply(course: TeacherCourse, data: dict) -> list[str]:
 # ---------- state ----------
 
 def seats_taken(db: Session, course_id) -> int:
-    return int(db.scalar(select(func.count()).select_from(TeacherCourseEnrollment).where(
-        TeacherCourseEnrollment.course_id == course_id, TeacherCourseEnrollment.status.in_((EN_PENDING_PAYMENT, EN_ACTIVE)))) or 0)
+    """Occupied places of an online course. Once the classroom group exists the students come from the group itself (Teacher panel → Gruppen:
+    ACTIVE student members, so a teacher who adds or removes a student there changes the free places), plus the payments still waiting for
+    approval (they hold a place but are not in the group yet). Without a group yet: the enrollments, as before."""
+    group_id = db.scalar(select(TeacherCourse.group_id).where(TeacherCourse.id == course_id))
+    count = lambda *where: int(db.scalar(select(func.count()).select_from(TeacherCourseEnrollment).where(  # noqa: E731
+        TeacherCourseEnrollment.course_id == course_id, *where)) or 0)
+    if group_id is None:
+        return count(TeacherCourseEnrollment.status.in_((EN_PENDING_PAYMENT, EN_ACTIVE)))
+    members = int(db.scalar(select(func.count()).select_from(StudyGroupMember).where(
+        StudyGroupMember.group_id == group_id, StudyGroupMember.status == MEMBER_ACTIVE, StudyGroupMember.role == MEMBER_STUDENT)) or 0)
+    return members + count(TeacherCourseEnrollment.status == EN_PENDING_PAYMENT)
 
 
 def effective_status(course: TeacherCourse, taken: int, today: date | None = None) -> str:

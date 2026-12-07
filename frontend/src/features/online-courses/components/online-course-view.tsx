@@ -16,6 +16,7 @@ import { resolveMediaUrl } from "@/lib/media";
 import { getOnlineCourse } from "../services/online-service";
 import type { OnlineDetail } from "../types";
 import MaterialList from "./material-list";
+import { SeatsBanner } from "./seats-banner";
 
 const card = "rounded-2xl bg-surface-card p-5 shadow-[var(--shadow-md)] ring-1 ring-surface-border";
 
@@ -91,6 +92,7 @@ export default function OnlineCourseView({ courseId, startPaying }: { courseId: 
           <>
             {img && <img src={img} alt="" className="aspect-video w-full rounded-2xl object-cover" />}
             <h1 className="break-words text-2xl font-bold text-text-primary" data-testid="online-title">{c.title}</h1>
+            {c.on_sale && <SeatsBanner seatsLeft={c.seats_left} testId="online-seats-banner" />}
             {c.announcement && (
               <div className="flex items-start gap-2 rounded-2xl bg-amber-500/10 p-4 text-sm text-amber-800 dark:text-amber-200" data-testid="online-announcement">
                 <Megaphone size={18} className="mt-0.5 shrink-0" aria-hidden />
@@ -107,7 +109,6 @@ export default function OnlineCourseView({ courseId, startPaying }: { courseId: 
                   <div key={label}><dt className="inline text-text-muted">{label}: </dt><dd className="inline text-text-primary">{value}</dd></div>
                 ))}
               </dl>
-              {c.on_sale && <p className="mt-2 text-sm text-text-muted">{t("online.seatsLeft", { n: c.seats_left })}</p>}
               <Link href={`/my-teacher/${c.teacher.id}`} className="mt-3 inline-block text-sm font-semibold text-accent-blue hover:underline">
                 {t("online.teacher")}: {c.teacher.name} →</Link>
             </section>
