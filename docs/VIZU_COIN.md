@@ -31,7 +31,7 @@ so a reward failure never breaks a lesson, test or game. Wired events: `lesson_c
 `challenge_completed`, `campaign` (the types exist for rules and previews; no code fires them yet).
 Tests and Multilevel attempts can be repeated, so staff should set a daily limit on those rules.
 
-### Official reward table (migration `d4b7f1a9c6e2`, local only until deployed)
+### Official reward table (migration `d4b7f1a9c6e2`, deployed 2026-12-07 as overlay 81)
 
 Display rate: 1 VC = 100 UZS (`config.VC_TO_UZS`, shown only as a reference value, **not** a cash-out promise). Eleven official rules are seeded **inactive** (rule code = event type);
 staff switch them on in one click (Admin → VIZU Economy → Belohnungen → "Alle offiziellen Regeln einschalten", `POST /admin/economy/reward-rules/official`) and can edit every amount.
@@ -94,7 +94,7 @@ Economy extension: `tests/test_wallet_economy.py`, `test_wallet_economy_migratio
 
 ## Known gaps / not done
 
-- Economy extension is local only (not deployed, not pushed); official rules stay inactive until staff switch them on. Lesson-video, Modelltest, Shashka / Battle rewards are tested at hook level only (no full game / exam run);
+- Economy extension is deployed (overlay 81, not pushed); official rules stay inactive until staff switch them on (nobody has received VC yet). Lesson-video, Modelltest, Shashka / Battle rewards are tested at hook level only (no full game / exam run);
   the music heartbeat and film / book / video client flows have no browser E2E (ffmpeg missing locally); the search index still points to `/coin-shop` (redirect).
 - Unwired reward events (above, minus `daily_login`, `streak_7`, game and purchase events now wired); no automatic provider (manual gateway only); no real payout provider; no expiration job (type exists, nothing schedules it).
 - Notifications use the existing notification table for confirmed backend events only; no e-mail / SMS.

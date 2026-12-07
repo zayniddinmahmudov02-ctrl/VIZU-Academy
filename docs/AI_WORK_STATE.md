@@ -1,18 +1,17 @@
 # AI work state (2026-12-07, overwrite each session)
 
-## Done LOCALLY, NOT deployed, NOT pushed: VIZU Wallet & VC economy extension (owner spec, local-only rule)
+## DEPLOYED (overlay 81, 2026-12-07, owner: "deploy qil full"): VIZU Wallet & VC economy extension
 
-Details `docs/VIZU_COIN.md` ("Official reward table", "VC for courses", Shop), module-registry 29, migration `d4b7f1a9c6e2` (local DBs only; production head is still `b5e1c8a2d7f3`).
+Backup `pre-wallet-20261207-112119`, migration `d4b7f1a9c6e2` 11:31, backend restart 11:46 (health 200, 0 tracebacks), frontend slot `.next-a` (`c1140b7d-20261207114759`), pages 200 on both hosts, bots active. Not pushed to GitHub. Details `docs/VIZU_COIN.md`, module-registry 29, `current-state.md`.
 
-- Backend: official reward table (11 rules seeded INACTIVE), trackers in `services/coin/activity.py`, VC course purchase `course_vc.py`, cosmetics shop + image upload, new student / admin routes (api-registry).
-- Frontend: header wallet chip, dashboard widget, 3-tab `/wallet` (Balans / Qanday ishlaydi? / Shop), `/coin-shop` redirects to `/wallet?tab=shop`, admin: official-rules switch, reward history, VC courses, product style + image upload, rewards CSV.
-- Tests: `test_wallet_economy`, `test_wallet_economy_migration`, E2E `wallet-economy.spec.ts` (+ `vizu-coin`, `dashboard-layout`: 51 passed, 13 skipped), `coin-cosmetics` unit test; tsc + eslint clean.
-- Untested: lesson-video / Modelltest / Shashka / Battle rewards beyond hook level; music heartbeat and film / book client flows in a browser (no ffmpeg locally); no real payment provider.
+- Production state: 18 reward rules, **0 active**; 15 cosmetic products active; 0 ledger transactions (no VC issued); cash-out closed (locks False, 0 withdrawals). Wallet rows are created lazily when a student opens `/wallet` (7 so far, empty).
+- Lesson: the offline `alembic upgrade --sql` preview cannot render JSONB literals / `bind.execute` params; seed inserts use `op.execute(sa.text(...).bindparams(...))` + `CAST(:x AS jsonb)`.
+- Not covered by a full run: lesson-video / Modelltest / Shashka / Battle rewards beyond hook level; music heartbeat and film / book client flows in a browser; no real payment provider.
 
 ## Open (needs the owner / staff)
 
-1. Deploy the wallet extension only on the owner's word (backup, migration review); then staff switch the official rules on (Admin → VIZU Economy → Belohnungen) and enable VC courses.
-2. Push the local tree from GitHub Desktop (production is ahead of `origin/main`; overlays 79, 80 and this work).
+1. Staff: switch the official reward rules on (Admin → VIZU Economy → Belohnungen → "Alle offiziellen Regeln einschalten") and enable VC courses (Shop tab) when ready; until then nobody earns VC.
+2. Push the local tree from GitHub Desktop (production is ahead of `origin/main`; overlays 79, 80, 81).
 3. Cash-out: the eight readiness questions are unanswered; keep it closed.
 4. Kreuzworträtsel: background music upload, real-device check of sounds.
 
@@ -24,5 +23,4 @@ Details `docs/VIZU_COIN.md` ("Official reward table", "VC for courses", Shop), m
 
 ## Local stack
 
-Local test PG :54329 (`D:\vz_tmp\pgtest2`) stopped after the last run. No `.next-e2e` kept.
-Deployed earlier today: overlay 79 (VIZU Coin), overlay 80 (Online Kurslar free places) — see `current-state.md`.
+Local test PG :54329 (`D:\vz_tmp\pgtest2`) may be stopped; no `.next-e2e` kept. Deploy tooling for this overlay: `D:\vz_tmp\work\ww_*` (earlier today: overlay 79 `vc_*`, overlay 80 `os_*`).

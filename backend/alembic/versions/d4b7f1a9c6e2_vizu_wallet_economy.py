@@ -12,6 +12,7 @@ Revises: b5e1c8a2d7f3
 Create Date: 2026-12-07
 """
 
+import json
 import uuid
 
 import sqlalchemy as sa
@@ -95,9 +96,8 @@ def upgrade() -> None:
         sa.UniqueConstraint("offer_code", name="uq_coin_vc_offers_code"),
     )
 
-    bind = op.get_bind()
-    for code, amount in CORRECTED.items():  # inactive example rules that never paid anything
-        bind.execute(sa.text("UPDATE coin_reward_rules SET amount = :a WHERE code = :c AND is_active = false"), {"a": amount, "c": code})
+    for code, amount in CORRECTED.items():  # inactive example rules that never paid anything (op.execute: the offline --sql preview renders the values)
+        op.execute(sa.text("UPDATE coin_reward_rules SET amount = :a WHERE code = :c AND is_active = false").bindparams(a=amount, c=code))
 
     rules = sa.table(
         "coin_reward_rules", sa.column("id", postgresql.UUID(as_uuid=True)), sa.column("code", sa.String), sa.column("name", sa.String), sa.column("event_type", sa.String),
@@ -110,21 +110,18 @@ def upgrade() -> None:
         for r in NEW_RULES
     ])
 
-    products = sa.table(
-        "coin_shop_products", sa.column("id", postgresql.UUID(as_uuid=True)), sa.column("code", sa.String), sa.column("name", sa.String), sa.column("description", sa.String),
-        sa.column("category", sa.String), sa.column("price_vc", sa.BigInteger), sa.column("per_user_limit", sa.Integer), sa.column("is_active", sa.Boolean),
-        sa.column("delivery_method", sa.String), sa.column("delivery_payload", postgresql.JSONB), sa.column("sort_order", sa.Integer),
-    )
+    # explicit CAST(... AS jsonb) / uuid so that `alembic upgrade --sql` (offline preview) can render the statements
     rows = []
     for i, (code, name, kind, colors, angle, tone) in enumerate(BACKGROUNDS):
-        rows.append({"id": _uuid("product", code), "code": code, "name": f"Profil foni: {name}", "description": "Profilingiz uchun fon dizayni.", "category": "BACKGROUND",
-                     "price_vc": 30, "per_user_limit": 1, "is_active": True, "delivery_method": "INVENTORY",
-                     "delivery_payload": {"style": {"kind": kind, "colors": colors, "angle": angle, "tone": tone}}, "sort_order": 100 + i})
+        rows.append({"id": str(_uuid("product", code)), "code": code, "name": f"Profil foni: {name}", "description": "Profilingiz uchun fon dizayni.", "category": "BACKGROUND",
+                     "price_vc": 30, "payload": json.dumps({"style": {"kind": kind, "colors": colors, "angle": angle, "tone": tone}}), "sort_order": 100 + i})
     for i, (code, name, colors, width, glow) in enumerate(FRAMES):
-        rows.append({"id": _uuid("product", code), "code": code, "name": f"Profil ramkasi: {name}", "description": "Profil rasmingiz uchun ramka.", "category": "FRAME",
-                     "price_vc": 10, "per_user_limit": 1, "is_active": True, "delivery_method": "INVENTORY",
-                     "delivery_payload": {"style": {"kind": "ring", "colors": colors, "width": width, "glow": glow}}, "sort_order": 200 + i})
-    op.bulk_insert(products, rows)
+        rows.append({"id": str(_uuid("product", code)), "code": code, "name": f"Profil ramkasi: {name}", "description": "Profil rasmingiz uchun ramka.", "category": "FRAME",
+                     "price_vc": 10, "payload": json.dumps({"style": {"kind": "ring", "colors": colors, "width": width, "glow": glow}}), "sort_order": 200 + i})
+    for row in rows:
+        op.execute(sa.text(
+            "INSERT INTO coin_shop_products (id, code, name, description, category, price_vc, per_user_limit, is_active, delivery_method, delivery_payload, sort_order) "
+            "VALUES (CAST(:id AS uuid), :code, :name, :description, :category, :price_vc, 1, true, 'INVENTORY', CAST(:payload AS jsonb), :sort_order)").bindparams(**row))
 
 
 def downgrade() -> None:
