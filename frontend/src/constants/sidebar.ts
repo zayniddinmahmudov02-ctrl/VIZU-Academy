@@ -3,6 +3,7 @@ import {
   Bot,
   BookOpen,
   BookText,
+  Coins,
   Gamepad2,
   GraduationCap,
   Info,
@@ -57,6 +58,12 @@ export const sidebarItems = [
     titleKey: "games.sidebar",
     href: "/spiele",
     icon: Gamepad2,
+  },
+  // VIZU Coin (2026-12-07): wallet, VC packages, Coin Shop and the (closed) cash-out page live under one entry; /coin-shop and /wallet/withdraw are reached from its tabs.
+  {
+    titleKey: "coin.sidebar",
+    href: "/wallet",
+    icon: Coins,
   },
   {
     titleKey: "sidebar.medien",

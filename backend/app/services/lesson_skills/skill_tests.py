@@ -279,6 +279,11 @@ def submit_attempt(
     from app.services.learning_activity import credit_attempt
 
     credit_attempt(db, user_id, attempt.id, lesson_id, attempt.duration_seconds, now)
+    # VIZU Coin: the SERVER-graded score of this attempt may pay the configured reward (savepoint inside this transaction; a failure never touches grading)
+    from app.services.coin import hooks as coin_hooks
+
+    coin_hooks.test_completed(db, user_id, f"attempt:{attempt.id}", attempt.score, coin_hooks.lesson_level(db, lesson_id))
+    coin_hooks.learning_streak(db, user_id)
     db.commit()
     db.refresh(attempt)
     return attempt, result

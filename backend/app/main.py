@@ -232,6 +232,10 @@ from app.api.games import crossword_admin_router as crossword_admin_games_router
 from app.api.games import crossword_router as crossword_games_router
 from app.api.games import router as games_router
 
+# VIZU Coin (wallet, VC purchases, coin shop, cash-out gate) + VIZU Economy admin
+from app.api.coin.admin import router as admin_coin_router
+from app.api.coin.student import coin_router, shop_router as coin_shop_router, wallet_router
+
 # VIZU DEUTSCH mobile app (Android APK releases, download page data) + App Management admin
 from app.api.app_releases import admin_router as admin_app_releases_router
 from app.api.app_releases import router as app_releases_router
@@ -418,6 +422,10 @@ _ALL_ROUTERS = [
     admin_games_router,
     crossword_games_router,
     crossword_admin_games_router,
+    wallet_router,
+    coin_router,
+    coin_shop_router,
+    admin_coin_router,
     app_releases_router,
     admin_app_releases_router,
     my_teacher_router,

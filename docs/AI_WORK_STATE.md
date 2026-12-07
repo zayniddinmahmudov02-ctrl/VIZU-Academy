@@ -1,26 +1,29 @@
 # AI work state (2026-12-07, overwrite each session)
 
-## Done: Kreuzworträtsel – Deutschland Reise is LIVE (overlay 78, 2026-12-07)
+## Done locally (NOT deployed, NOT pushed): VIZU Coin (VC) economy
 
-Details `docs/GAMES_CROSSWORD.md`, module-registry 28, `current-state.md` (overlay row, backup `pre-crossword-20261207-024826`).
-- Migration `a9d4e7c1b3f6` applied on production (6 tables, 10 rooms / 60 words seeded, all published, 0 attempts), backend restarted, frontend slot `.next-b`.
-- Smoke OK: pages 200 on both hosts, anonymous 401 on the new APIs, 0 tracebacks, Telegram bots untouched.
-- Before the deploy: full local backend suite 1676 passed / 3 known failures (known-issues #33); crossword tests, unit 166, E2E crossword + checkers all green.
-- No test users, attempts or music uploads on production. **Not pushed to GitHub** (owner pushes from GitHub Desktop).
+Details `docs/VIZU_COIN.md`, readiness / legal open items `docs/VIZU_COIN_COMPLIANCE_READINESS.md`, module-registry 29.
+- Backend: `models/coin.py` (22 tables), migration `b5e1c8a2d7f3` (**local DBs only**; production head is still `a9d4e7c1b3f6`), `services/coin/*`, `api/coin/{student,admin}.py`, CLI `scripts/coin_permissions.py`.
+- Frontend: `/wallet`, `/wallet/withdraw`, `/coin-shop` (student), `/admin/economy` (13 tabs, German), `features/coin/`, `economy-admin-service.ts`.
+- Hard rules kept: nobody gets VC automatically (no backfill, reward rules seeded inactive); no user-to-user transfers; ledger immutable; prices / balances / rewards only server-side.
+- **Cash-out stays CLOSED**: server locks `COIN_CASHOUT_ALLOWED` / `COIN_LIVE_PAYOUT_ALLOWED` = false, DB flags false, 8 readiness items unconfirmed, no rate, no payout method. API answers 403 `CASHOUT_DISABLED`, nothing reserved.
+- No production access, no real payment, no real payout, no provider contacted (mocks in tests only).
+- Tests: backend `test_coin_*` (8 files) + `test_route_protection` + `test_page_management`; frontend tsc / eslint clean, unit 166 pass; E2E `vizu-coin.spec.ts` 18 pass (desktop + Pixel 7). Full backend suite: see the final report.
 
 ## Open (needs the owner / staff)
 
-1. Push the local tree from GitHub Desktop (production is ahead of `origin/main`; server checkout = HEAD `c1140b7d` + LF overlays).
-2. Admin → Spiele → Krossvord: upload background music (none yet), optionally real painted art per city (SVG scenes are the default), pronunciation audio.
-3. Dresden and Nürnberg are two-group crosswords (six A1 words cannot cross into one grid).
-4. Real-device check of music / sound effects on a phone (only recipes and UI were tested locally).
-5. `battle-dashboard.spec.ts` "profile photo" fails locally (Battle code untouched; not re-verified on a clean baseline).
+1. Decide whether VIZU Coin goes to production at all: then backup + offline migration SQL review + deploy (owner's call; this task was local-only).
+2. Staff: create reward rules / packages / shop products (all start inactive), set `purchase_instructions`, grant `ECONOMY_*` permissions via the CLI if ever needed.
+3. Cash-out: answer the eight readiness questions (legal, payout partner, KYC, AML, tax, terms, runbook) before any activation; nothing in the code decides them.
+4. Unwired reward events (`module_completed`, `course_completed`, `daily_login`, `test_first_attempt_pass`, …) and the missing automatic payment provider: `docs/VIZU_COIN.md` "Known gaps".
+5. Kreuzworträtsel items from the previous session are unchanged (music upload, real device check; owner still has to push the tree from GitHub Desktop).
 
 ## Older open items
 
-- Mistral key stored on the server but the account answers 402 (owner must activate the free plan); NVIDIA key optional; owner should revoke the pasted GitHub token.
+- Mistral key stored on the server but the account answers 402; NVIDIA key optional; owner should revoke the pasted GitHub token.
 - 12 NEEDS_ADMIN Modelltest sections and 7 teacher-only Sprechen tasks wait for staff.
+- `battle-dashboard.spec.ts` "profile photo" fails locally (Battle code untouched).
 
 ## Local stack
 
-Test PG :54329 (`D:\vz_tmp\pgtest2`) is stopped after the session; backend / frontend are not running. Start commands: `.claude/rules/testing.md`.
+Backend / frontend servers are stopped, `.next-e2e` deleted. Test PG :54329 (`D:\vz_tmp\pgtest2`) is stopped at the end of the session. Start commands: `.claude/rules/testing.md`.

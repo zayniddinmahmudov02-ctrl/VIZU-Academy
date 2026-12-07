@@ -69,6 +69,10 @@ PUBLIC_ALLOWLIST = {
     # payment provider -> backend callback: no user, accepted only with that provider's valid signature; no provider is configured today so
     # it answers 404 (tests/test_payment_webhooks.py, 2026-11-29)
     ("POST", "/vizu-pay/webhooks/{provider}"),
+    # VIZU Coin: the same kind of signed server callbacks (VC purchase confirmation / payout confirmation). No provider is registered today, so both
+    # answer 404; with one they accept only a valid signature (tests/test_coin_purchases.py, tests/test_coin_cashout.py, 2026-12-07)
+    ("POST", "/coin/webhooks/{provider}"),
+    ("POST", "/coin/payout-webhooks/{provider}"),
     # catalogue metadata (titles / levels / covers) — content itself is gated
     ("GET", "/courses/"),
     ("GET", "/courses/{course_id}"),

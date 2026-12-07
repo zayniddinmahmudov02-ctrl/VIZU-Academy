@@ -4,6 +4,7 @@ import { teacherExamTranslations } from "./exam-translations";
 import { marketTranslations } from "./market-translations";
 import { onlineTranslations } from "./online-translations";
 import { battleTranslations } from "./battle-translations";
+import { coinTranslations } from "./coin-translations";
 import { gamesTranslations } from "./games-translations";
 import { mockRewardsTranslations } from "./mock-rewards-translations";
 import { mobileAppTranslations } from "./mobile-app-translations";
@@ -2926,4 +2927,5 @@ export const translations: Record<string, Namespace> = {
   askTeacher: askTeacherTranslations,
   buy: purchaseTranslations,
   medalStrip: medalStripTranslations,
+  coin: coinTranslations,
 };

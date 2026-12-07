@@ -1,0 +1,80 @@
+# VIZU Coin (VC) – virtual economy
+
+Status 2026-12-07: **built and tested locally only.** Not deployed, not pushed, no production access, no real payment, no real payout.
+Migration `b5e1c8a2d7f3` (22 `coin_*` tables, 7 inactive reward rules) exists only in local test databases. Production head is still `a9d4e7c1b3f6`.
+
+**Cash-out is closed.** `CASHOUT_ENABLED` / `CASHOUT_LIVE_PAYOUT_ENABLED` are the DB flags `cashout_enabled` / `cashout_live_payout_enabled` (default `false`) and the server locks
+`COIN_CASHOUT_ALLOWED` / `COIN_LIVE_PAYOUT_ALLOWED` (`core/config.py`, default `false`). **User-to-user transfers do not exist** (no route, no ledger type, tested).
+
+## Concepts
+
+- VC is an integer unit of account; the fiat reference is UZS. A student starts with **0 VC**: nobody receives VC automatically, there is no backfill.
+- Every balance is split by origin: **EARNED** (rewards), **PURCHASED** (bought packages), **PROMO** (promotional / bonus). Reserved amounts (`RES_*`) are held for a cash-out request.
+- Spending order in the shop: PROMO → EARNED → PURCHASED.
+- Existing paid products (courses, Goethe A1, Multilevel) cannot be bought with VC.
+
+## Ledger (`services/coin/ledger.py`)
+
+Double entry: `coin_ledger_transactions` + `coin_ledger_entries` (debit / credit legs of equal sum). Checked in the service and by a deferred DB constraint trigger. Triggers make transactions,
+entries and `coin_audit_logs` immutable. A correction is a `REVERSAL` / `REFUND` transaction (`reversal_of`, unique). User accounts have a cached balance with `CHECK >= 0`, locked in id order;
+system accounts (`ISSUE_*`, `SHOP`, `REDEEMED`, `FEES`, `EXPIRED`) have none. `ledger.post()` is idempotent (unique key) and flushes only; the caller commits.
+Types: `EARN_REWARD, PURCHASE, PURCHASE_BONUS, PROMOTIONAL_CREDIT, ADMIN_CREDIT, SPEND, REFUND, ADMIN_DEBIT, REDEMPTION_REQUEST/RESERVE/RELEASE/PAID/FEE, REVERSAL, EXPIRATION`.
+User ids in coin tables are plain UUIDs without a foreign key (history survives user deletion).
+
+## Rewards (`rewards.py`, `hooks.py`)
+
+Admin-configured rules (`coin_reward_rules`): event type, amount, level, minimum score, daily / weekly / monthly / total limits (Tashkent UTC+5), date window, priority, repeatable.
+One reward per (user, event type, event reference) ever; the best matching rule wins. The seven seeded rules are **inactive**. Hooks run inside the caller's transaction in a savepoint and swallow errors,
+so a reward failure never breaks a lesson, test or game. Wired events: `lesson_completed`, `test_completed` (skill tests and Multilevel; carries the score and level, so a rule can require a minimum score) and `test_perfect`,
+`crossword_room_completed`, `crossword_completed`, `battle_victory`, `medal_earned`, `streak_7`, `streak_30`.
+**Not wired (documented gaps):** `module_completed`, `course_completed`, `learning_path_completed`, `test_score`, `test_first_attempt_pass`, `daily_login`, `game_achievement`, `tournament_achievement`,
+`challenge_completed`, `campaign` (the types exist for rules and previews; no code fires them yet).
+Tests and Multilevel attempts can be repeated, so staff should set a daily limit on those rules.
+
+## Purchases (`purchases.py`)
+
+Packages (`coin_packages`) are priced only on the server. Manual gateway: the student creates an order, sends a payment note (`AWAITING_REVIEW`), a **super admin** approves → PURCHASED VC for the package amount
+plus a PROMO bonus. Automated providers plug into `vizu_pay.gateways.GATEWAYS`; none is registered, so a provider request returns 404 `PAYMENT_PROVIDER_NOT_CONFIGURED`.
+Callbacks (`POST /coin/webhooks/{provider}`, `/coin/payout-webhooks/{provider}`) are public and signature-verified, deduplicated in `coin_payment_events`, and check amount, currency and gateway.
+Payment instructions shown to students come from the setting `purchase_instructions`. "Promotions" are promo grants in the wallet detail (no separate section).
+
+## Shop (`shop.py`)
+
+Products (`coin_shop_products`) with stock, per-user limit, date window, delivery `INVENTORY` (automatic, equip later) or `MANUAL` (admin fulfils). The purchase locks the product row, checks stock / limits,
+books the spend and delivers in one transaction; a delivery failure rolls the debit back and records a `FAILED` order. Idempotency key `user.id:client_key`.
+
+## Cash-out (`settings.py`, `redemption.py`, `payout.py`) – closed by default
+
+Open only when **all** hold: server lock `COIN_CASHOUT_ALLOWED`, DB flag `cashout_enabled`, no maintenance / outside window, complete configuration (rate, limits, methods, categories, terms, processing time)
+and all eight readiness items confirmed. Live payout additionally needs `COIN_LIVE_PAYOUT_ALLOWED` + `cashout_live_payout_enabled`.
+The two flags change only through `POST /admin/economy/cashout/activate` and `/cashout/live/activate` (SUPER_ADMIN **and** an explicit `coin_admin_permissions` row `ECONOMY_CASHOUT_ACTIVATE`,
+typed phrase `ENABLE CASHOUT` / `ENABLE LIVE PAYOUT`, written reason); the settings endpoint refuses them (403 `USE_ACTIVATION_ENDPOINT`). Switching off is always allowed.
+High-risk permissions (`ECONOMY_CASHOUT_ACTIVATE`, `_REVIEW`, `ECONOMY_WALLET_ADJUST`, `ECONOMY_KYC_VERIFY`) are granted only by the CLI `python -m app.scripts.coin_permissions`.
+While closed the withdrawal API answers 403 `CASHOUT_DISABLED` before reading anything, so **no VC is ever reserved**.
+When open: eligibility by VC origin (earned / purchased / promotional switches), reserve by origin, fee in VC (basis points rounded up + fixed), net × rate → UZS rounded down to 2 decimals, throttle 3 requests / 10 min,
+lifecycle `PENDING → UNDER_REVIEW → APPROVED → PROCESSING → PAID` (or `REJECTED / CANCELLED / FAILED`, reserve released), payout through the `PayoutProvider` interface (`ManualBankProvider` by default; a mock exists only in tests),
+one open payout attempt per request (partial unique index), `PAID` books `REDEMPTION_FEE` + `REDEMPTION_PAID` consuming the reserve.
+
+## Fraud, reconciliation, audit
+
+`fraud.py` writes **signals only** (`coin_risk_flags`), never blocks automatically. `reconcile.run` checks that every transaction balances and every cached balance equals its entries
+(`coin_reconciliation_runs`). Every admin action writes `coin_audit_logs` (immutable).
+
+## Endpoints and UI
+
+Student: `/wallet`, `/wallet/withdraw` (closed notice only while disabled), `/coin-shop`; APIs `/wallet/*`, `/coin/*`, `/coin-shop/*`. Admin: `/admin/economy` (13 tabs: Übersicht, Wallets, Transaktionen,
+Belohnungen, VC-Pakete, Zahlungen, Shop, Auszahlungen, Cash-out-Konfiguration, Betrugssignale, Abstimmung, Berichte, Audit-Log), API `/admin/economy/*` (`docs/ai-context/api-registry.md`).
+Roles: read = SUPER_ADMIN / ADMIN / PAYMENT_MANAGER; manage (rules, packages, products, promo, wallet status, flags) = SUPER_ADMIN / ADMIN; everything involving money movement, KYC, settings,
+cash-out and audit = SUPER_ADMIN (plus the explicit permission for the high-risk ones).
+
+## Tests
+
+Backend `tests/test_coin_{ledger,rewards,purchases,shop,cashout,security,migration,integration}.py` (mocked providers, no real payment / payout), `test_route_protection`, `test_page_management`.
+E2E `e2e/tests/vizu-coin.spec.ts` (desktop + Pixel 7: empty wallet, shop, closed cash-out page, API refusal, no transfer route, admin page, guarded flag).
+
+## Known gaps / not done
+
+- Unwired reward events (above); no automatic provider (manual gateway only); no real payout provider; no expiration job (type exists, nothing schedules it).
+- Notifications use the existing notification table for confirmed backend events only; no e-mail / SMS.
+- Legal, tax, KYC and AML questions are open: `docs/VIZU_COIN_COMPLIANCE_READINESS.md`.
+- Before any deploy: backup, offline migration SQL review, owner decision on rules / packages / products (all start inactive), decision whether to ever activate cash-out.

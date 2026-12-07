@@ -27,6 +27,7 @@ sync_lesson(), which runs on every event that can change them (see
 app.services.learning.lesson_progress.refresh_lesson_completion) and when the
 student opens the lesson. Level lists read the snapshot."""
 
+import logging
 from datetime import datetime, timezone
 from uuid import UUID
 
@@ -56,6 +57,8 @@ from app.services.lesson_skills import results as skill_results
 from app.services.lms import structure
 from app.services.lms.access import LessonAccess, lesson_access
 from app.services.vizu_pay.access import is_free_lesson
+
+logger = logging.getLogger(__name__)
 
 STATUS_LOCKED = "locked"
 STATUS_NOT_AVAILABLE = "not_available"
@@ -356,6 +359,17 @@ def _progress_row(db: Session, user_id, lesson_id) -> StudentProgress:
     return row
 
 
+def _coin_lesson_reward(db: Session, user_id, lesson_id) -> None:
+    """VIZU Coin: the first time a lesson becomes completed it may pay the configured reward (no rule is active by default; one reward per lesson ever; a failure is
+    logged and never touches the lesson flow). Runs in the caller's transaction."""
+    try:
+        from app.services.coin import hooks
+
+        hooks.lesson_completed(db, user_id, lesson_id, hooks.lesson_level(db, lesson_id))
+    except Exception:  # noqa: BLE001
+        logger.exception("coin lesson reward failed for user %s lesson %s", user_id, lesson_id)
+
+
 def persist(db: Session, user_id, lesson_id, state: dict) -> None:
     """Write the snapshot of a compute() result."""
     now = _now()
@@ -385,9 +399,12 @@ def persist(db: Session, user_id, lesson_id, state: dict) -> None:
     if state["progress_status"] != PROGRESS_NOT_STARTED or changed:
         progress = _progress_row(db, user_id, lesson_id)
         if progress.lesson_completed != state["completed"]:
+            newly_completed = bool(state["completed"]) and not progress.lesson_completed
             progress.lesson_completed = state["completed"]
             progress.completed_at = now if state["completed"] else None
             changed = True
+            if newly_completed:
+                _coin_lesson_reward(db, user_id, lesson_id)
         if changed or progress.last_activity_at is None:
             progress.last_activity_at = now
     else:

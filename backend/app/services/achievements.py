@@ -186,7 +186,20 @@ def award(db: Session, user_id, a: Achievement) -> bool:
         write_audit(db, None, "achievement_awarded", target_user_id=user_id,
                     details=f"{a.key} reward={a.reward_type}:{a.reward_value} {','.join(a.reward_offers or [])}")
         _mock_reward_after_award(db, user_id, a)
+        _coin_reward_after_award(db, user_id, a)
     return inserted
+
+
+def _coin_reward_after_award(db: Session, user_id, a: Achievement) -> None:
+    """VIZU Coin: a newly awarded medal may pay the configured reward (no rule is active by default; one reward per medal ever). A problem here never takes the medal back."""
+    try:
+        from app.services.coin import hooks
+
+        hooks.medal_earned(db, user_id, a.key)
+        db.commit()
+    except Exception:  # noqa: BLE001
+        db.rollback()
+        logger.exception("coin reward after medal %s failed for user %s", a.key, user_id)
 
 
 def _mock_reward_after_award(db: Session, user_id, a: Achievement) -> None:

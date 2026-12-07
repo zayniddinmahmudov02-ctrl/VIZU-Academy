@@ -91,6 +91,7 @@ _ROUTES = (
     ("/admin/battle", "Battle (Game Management)", "Games", "ADMIN_PAGE", "battle", True, False),
     ("/admin/games/checkers", "Shashka (Game Management)", "Games", "ADMIN_PAGE", "checkers", True, False),
     ("/admin/games/crossword", "Kreuzworträtsel (Game Management)", "Games", "ADMIN_PAGE", "crossword", True, False),
+    ("/admin/economy", "VIZU Economy (Coin, Wallet, Shop, Cash-out)", "Economy", "ADMIN_PAGE", "economy", True, False),
     ("/admin/app-management", "App Management", "Mobile App", "SYSTEM_PAGE", "app", True, True),
 )
 
@@ -154,6 +155,11 @@ _DOMAIN_TABLES: dict[str, tuple[tuple[str, str], ...]] = {
     "crossword": (
         ("Crossword rooms", "crossword_rooms"), ("Crossword words", "crossword_words"), ("Crossword progress", "crossword_progress"),
         ("Crossword attempts", "crossword_attempts"), ("Crossword music", "crossword_audio_tracks"), ("Crossword settings", "crossword_settings"),
+    ),
+    "economy": (
+        ("VC wallets", "coin_wallets"), ("VC ledger transactions", "coin_ledger_transactions"), ("VC reward rules", "coin_reward_rules"), ("VC packages", "coin_packages"),
+        ("VC purchase orders", "coin_purchase_orders"), ("Coin shop products", "coin_shop_products"), ("Coin shop orders", "coin_shop_orders"),
+        ("Cash-out requests", "coin_redemption_requests"), ("Economy audit log", "coin_audit_logs"),
     ),
     "app": (("App releases", "app_releases"),),
     "teacher_market": (

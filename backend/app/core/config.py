@@ -73,6 +73,13 @@ class Settings(BaseSettings):
     SITE_STATS_ONLINE_BASE: int = 50
 
     # ==================================================
+    # VIZU Coin (services/coin). Server-level master locks: the Admin Panel can only switch cash-out on while these are true, so opening it
+    # needs a deliberate server configuration change by the owner (legal / payout-partner approval). Both default to false.
+    # ==================================================
+    COIN_CASHOUT_ALLOWED: bool = False
+    COIN_LIVE_PAYOUT_ALLOWED: bool = False
+
+    # ==================================================
     # CORS
     # ==================================================
     # Comma-separated list of extra allowed origins, e.g. the deployed

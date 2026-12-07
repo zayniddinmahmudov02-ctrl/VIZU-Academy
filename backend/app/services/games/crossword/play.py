@@ -264,7 +264,12 @@ def _settle(db: Session, user, attempt: CrosswordAttempt, room: CrosswordRoom, l
         if progress.first_completed_at is None:
             progress.first_completed_at = now
         db.flush()
-        nxt = next((r for r in room_states(db, user, settings) if r["number"] > room.number and r["state"] in ("current", "available")), None)
+        states = room_states(db, user, settings)
+        nxt = next((r for r in states if r["number"] > room.number and r["state"] in ("current", "available")), None)
+        if first:  # VIZU Coin: only the first completion of a room can pay (replays never farm); no rule is active by default
+            from app.services.coin import hooks as coin_hooks
+
+            coin_hooks.crossword_room_completed(db, user.id, attempt.id, room.number, bool(states) and all(r["state"] == "completed" for r in states))
         extra.update(completed=True, review=review_words(words), best_score=progress.best_score, new_best=attempt.score >= progress.best_score,
                      reward={"first_time": first, "stamp": room.slug, "city": room.city, "points": attempt.score},
                      next_room={"number": nxt["number"], "city": nxt["city"]} if nxt else None)

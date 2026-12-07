@@ -669,6 +669,18 @@ notifications, support, advertisements ("Werbung-Banner"), achievements.
 - **Tests:** `test_crossword`, `test_crossword_migration`, `test_route_protection` (asset allow-list); unit `crossword-grid.test.mjs`, `crossword-sound.test.mjs`; E2E `crossword.spec.ts` (desktop + Pixel 7).
 - **Details / decisions / limitations:** `docs/GAMES_CROSSWORD.md`.
 
+## 29. VIZU Coin (VC) – wallet, ledger, rewards, packages, Coin Shop, closed cash-out (2026-12-07, migration `b5e1c8a2d7f3`) — **local only: not deployed, not pushed**
+
+- **Backend:** `be/models/coin.py` (22 `coin_*` tables), `be/services/coin/` (`ledger` double entry, `wallet`, `rewards` + `hooks`, `purchases`, `shop`, `settings` cash-out gate + readiness, `redemption`, `payout` provider interface,
+  `fraud`, `reconcile`, `reports`, `audit`, `notify`, `admin`), `be/api/coin/student.py` (`/wallet`, `/coin`, `/coin-shop`), `be/api/coin/admin.py` (`/admin/economy`), CLI `be/scripts/coin_permissions.py`;
+  reward hooks in `services/lms/progress.py`, `achievements.py`, `lesson_skills/skill_tests.py`, `vizu_multilevel/service.py`, `battle/scoring.py`, `games/crossword/play.py` (savepoint, errors swallowed).
+- **Frontend:** `fe/features/coin/` (`components/` wallet / shop / withdraw views, `admin/` economy-admin + tabs-money + tabs-ops + ui), `features/admin/services/economy-admin-service.ts`, `services/coin-service.ts`,
+  routes `(dashboard)/wallet`, `wallet/withdraw`, `coin-shop`, `app/admin/economy`, i18n `lib/i18n/coin-translations.ts`, sidebar + search entries, admin nav "VIZU Economy".
+- **Rules:** nobody receives VC automatically (no backfill); no user-to-user transfers; cash-out CLOSED (server locks `COIN_CASHOUT_ALLOWED` / `COIN_LIVE_PAYOUT_ALLOWED` + DB flags + readiness + high-risk permission);
+  prices and amounts only from the server; ledger immutable, corrections by counter-booking; existing paid products cannot be bought with VC.
+- **Tests:** `test_coin_{ledger,rewards,purchases,shop,cashout,security,migration,integration}`, `test_route_protection`, `test_page_management`; E2E `e2e/tests/vizu-coin.spec.ts`.
+- **Details / gaps:** `docs/VIZU_COIN.md`; legal / operational prerequisites for cash-out: `docs/VIZU_COIN_COMPLIANCE_READINESS.md`.
+
 ## 27. Medal -> free Mock Modelltest rewards (2026-12-06, migration `e1f6b3a9c8d4`) — deployed (overlay 58, 2026-12-06; production: all medals inactive, all rules disabled, 0 entitlements)
 
 - **Backend:** models `be/models/mock_reward.py` (`mock_reward_rules` / `_entitlements` / `_events`), service `be/services/mock_rewards.py` (grant / reconcile / revoke / backfill / admin),

@@ -510,7 +510,12 @@ def sync_result_score(db: Session, attempt: VizuMultilevelAttempt, result: dict 
         if is_result_final(result):
             score = gesamtergebnis(result["competencies"])
     if attempt.result_score != score:
+        became_final = attempt.result_score is None and score is not None
         attempt.result_score = score
+        if became_final:  # VIZU Coin: the final server-computed Gesamtergebnis may pay the configured reward, once per attempt (no rule is active by default)
+            from app.services.coin import hooks as coin_hooks
+
+            coin_hooks.test_completed(db, attempt.user_id, f"multilevel:{attempt.id}", score)
         db.commit()
         db.refresh(attempt)
 
