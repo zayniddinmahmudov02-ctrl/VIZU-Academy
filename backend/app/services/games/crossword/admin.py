@@ -144,6 +144,8 @@ def _check_background_key(key: str | None) -> None:
 
 def patch_room(db: Session, actor, room_id, data: dict) -> dict:
     room = _get_room(db, room_id)
+    if "part" in data and data["part"] != room.part:
+        raise _err(422, "PART_LOCKED")  # a room never moves to another country: its words, level and progress belong to the part
     if "number" in data and data["number"] != room.number:
         if db.scalar(select(CrosswordRoom.id).where(CrosswordRoom.number == data["number"], CrosswordRoom.id != room.id)):
             raise _err(409, "ROOM_NUMBER_TAKEN")

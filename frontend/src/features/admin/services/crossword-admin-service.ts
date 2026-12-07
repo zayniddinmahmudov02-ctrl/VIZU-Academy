@@ -19,6 +19,7 @@ export interface AdminSetting {
 export interface AdminRoom {
   id: string;
   number: number;
+  part: number;
   slug: string;
   city: string;
   title: string;
@@ -34,6 +35,7 @@ export interface AdminRoom {
   published_at: string | null;
   words_active: number;
   words_total: number;
+  words_needed: number;
   errors: string[];
   warnings: string[];
   publishable: boolean;
@@ -94,6 +96,7 @@ export interface AdminOverview {
   tracks: number;
   settings: AdminSetting[];
   scenes: string[];
+  parts?: { part: number; country: string; level: string; words_per_room: number }[];
   limits: { words_per_room: number; max_rooms: number };
 }
 
@@ -115,7 +118,7 @@ export type RoomInput = Partial<Pick<AdminRoom, "city" | "title" | "theme" | "in
 export const getOverview = () => api.get<AdminOverview>(`${BASE}/overview`).then((r) => r.data);
 export const saveSettings = (values: Record<string, SettingValue>) => api.put<{ items: AdminSetting[] }>(`${BASE}/settings`, { values }).then((r) => r.data);
 export const getRoomDetail = (id: string) => api.get<AdminRoomDetail>(`${BASE}/rooms/${id}`).then((r) => r.data);
-export const createRoom = (data: RoomInput & { number: number; city: string }) => api.post<AdminRoomDetail>(`${BASE}/rooms`, data).then((r) => r.data);
+export const createRoom = (data: RoomInput & { number: number; city: string; part?: number }) => api.post<AdminRoomDetail>(`${BASE}/rooms`, data).then((r) => r.data);
 export const patchRoom = (id: string, data: RoomInput) => api.patch<AdminRoomDetail>(`${BASE}/rooms/${id}`, data).then((r) => r.data);
 export const deleteRoom = (id: string) => api.delete<{ deleted: boolean }>(`${BASE}/rooms/${id}`).then((r) => r.data);
 export const regenerateLayout = (id: string) => api.post<AdminRoomDetail>(`${BASE}/rooms/${id}/layout`).then((r) => r.data);

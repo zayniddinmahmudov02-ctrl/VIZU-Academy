@@ -74,8 +74,9 @@ def room_states(db: Session, user, settings: dict | None = None) -> list[dict]:
     everything = {r.number: r for r in db.execute(select(CrosswordRoom)).scalars()}
     by_number = {r.number: r for r in rooms}
     progress = _progress_map(db, user.id)
-    out, current_taken = [], set()  # one "current" room per part (each journey has its own next stop)
+    out, current_taken, seen = [], set(), {}  # one "current" room per part (each journey has its own next stop); `index` = position inside the part
     for room in rooms:
+        seen[room.part] = seen.get(room.part, 0) + 1
         pg = progress.get(room.id)
         completed = bool(pg and pg.status == "completed")
         pre = None if settings["unlock_mode"] == "open" else _prerequisite(room, by_number, everything)
@@ -89,10 +90,12 @@ def room_states(db: Session, user, settings: dict | None = None) -> list[dict]:
             current_taken.add(room.part)
         else:
             state = "available"
-        out.append({"number": room.number, "slug": room.slug, "part": room.part, "level": config.part_info(room.part)["level"], "city": room.city, "title": room.title,
+        out.append({"number": room.number, "slug": room.slug, "part": room.part, "index": seen[room.part], "level": config.part_info(room.part)["level"], "city": room.city, "title": room.title,
                     "theme": room.theme, "state": state, "background": background_url(room), "words_total": config.words_for(room),
                     "best_score": pg.best_score if pg else 0, "completions": pg.completions if pg else 0,
                     "unlock_after": {"number": pre.number, "city": pre.city} if pre is not None and not unlocked else None})
+    for card in out:
+        card["part_total"] = seen[card["part"]]
     return out
 
 

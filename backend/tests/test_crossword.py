@@ -16,10 +16,16 @@ from fastapi import HTTPException
 DB_URL = os.environ.get("VIZU_WB_TEST_DB_URL")
 SEED = Path(__file__).resolve().parents[1] / "app" / "data" / "crossword" / "rooms.json"
 CITIES = ["Berlin", "München", "Hamburg", "Köln", "Frankfurt", "Dresden", "Leipzig", "Stuttgart", "Nürnberg", "Heidelberg"]
+SEED_FR = SEED.with_name("rooms_fr.json")
+CITIES_FR = ["Paris", "Lyon", "Marseille", "Nizza", "Straßburg", "Bordeaux", "Toulouse", "Lille", "Nantes", "Cannes"]
 
 
 def seed_rooms():
     return json.loads(SEED.read_text(encoding="utf-8"))["rooms"]
+
+
+def seed_rooms_fr():
+    return json.loads(SEED_FR.read_text(encoding="utf-8"))["rooms"]
 
 
 def pairs_of(room):
@@ -173,6 +179,63 @@ class TestShippedContent(unittest.TestCase):
                 self.assertIsNone(re.search(rf"\b{w['answer']}\b", gap), f"{w['answer']} is in its own gap sentence")
 
 
+class TestShippedContentFrance(unittest.TestCase):
+    """Part 2 - Frankreich Reise: 10 French cities, A2, exactly seven words per room."""
+
+    def test_ten_rooms_with_seven_words_each(self):
+        rooms = seed_rooms_fr()
+        self.assertEqual([r["city"] for r in rooms], CITIES_FR)
+        self.assertEqual([r["number"] for r in rooms], list(range(11, 21)))
+        self.assertEqual(sum(len(r["words"]) for r in rooms), 70)
+        self.assertEqual(len({r["slug"] for r in rooms}), 10)
+        self.assertTrue({r["slug"] for r in rooms}.isdisjoint({r["slug"] for r in seed_rooms()}))
+        answers = [w["answer"] for r in rooms for w in r["words"]]
+        self.assertEqual(len(answers), len(set(answers)))
+
+    def test_every_word_is_complete_and_every_room_builds_a_valid_grid(self):
+        from app.services.games.crossword import layout as L
+
+        for room in seed_rooms_fr():
+            self.assertEqual(len(room["words"]), 7, room["city"])
+            self.assertTrue(room["intro_de"].strip() and room["intro_uz"].strip() and room["theme"].strip())
+            for w in room["words"]:
+                with self.subTest(word=w["answer"]):
+                    self.assertEqual(w["answer"], L.normalize_answer(w["display"]))
+                    for key in ("uz", "clue", "gap", "example_de", "example_uz", "hint"):
+                        self.assertTrue(w[key].strip(), key)
+                    self.assertIn("___", w["gap"])
+                    self.assertIn(w["clue_type"], ("definition", "gap"))
+                    self.assertTrue(w["display"][0].isupper() or w["kind"] in ("adjective", "adverb"))
+            pairs = pairs_of(room)
+            layout = L.build(pairs)
+            self.assertEqual(L.validate(layout, pairs), [], room["city"])
+            self.assertEqual(len(layout["entries"]), 7)
+
+    def test_stored_layouts_match_the_words(self):
+        """rooms_fr_layouts.json is seeded by the migration: it must be exactly what the grid search builds for rooms_fr.json (python -m app.scripts.crossword_fr_layouts)."""
+        from app.scripts import crossword_fr_layouts as gen
+        from app.services.games.crossword import layout as L
+
+        stored = json.loads(SEED_FR.with_name("rooms_fr_layouts.json").read_text(encoding="utf-8"))
+        self.assertEqual(list(stored), [r["slug"] for r in seed_rooms_fr()])
+        for room in seed_rooms_fr():
+            pairs = [(gen.word_id(room["slug"], w["answer"]), w["answer"]) for w in room["words"]]
+            layout = stored[room["slug"]]
+            self.assertEqual(layout["hash"], L.answers_hash(pairs), f"{room['city']}: run python -m app.scripts.crossword_fr_layouts")
+            self.assertEqual(L.validate(layout, pairs), [])
+            self.assertEqual((len(layout["entries"]), layout["components"]), (7, 1))
+
+    def test_no_clue_or_hint_gives_another_answer_away(self):
+        for room in seed_rooms_fr():
+            answers = [w["answer"] for w in room["words"]]
+            for w in room["words"]:
+                shown = " ".join([w["clue"], w["gap"], w.get("hint") or ""]).upper().replace("ß", "SS")
+                for other in answers:
+                    if other != w["answer"]:
+                        self.assertIsNone(re.search(rf"\b{other}\b", shown), f"{room['city']}: {w['answer']} shows {other}")
+                self.assertIsNone(re.search(rf"\b{w['answer']}\b", w["gap"].upper()), f"{w['answer']} is in its own gap sentence")
+
+
 class TestApiGuards(unittest.TestCase):
     def test_every_route_needs_a_login_and_admin_routes_a_role(self):
         try:
@@ -265,6 +328,30 @@ class TestAudioChecks(unittest.TestCase):
                 assets.check_audio(data, name, mime, 10_000)
             self.assertIn(code, str(cm.exception.detail))
 
+    def test_m4a_is_accepted_as_audio_but_a_video_in_an_m4a_is_not(self):
+        from app.services.games.crossword import assets
+
+        def mp4(brand: bytes, handler: bytes) -> bytes:
+            return b"\x00\x00\x00\x18ftyp" + brand + b"\x00\x00\x00\x00" + brand + b"\x00" * 16 + b"\x00\x00\x00\x2ahdlr\x00\x00\x00\x00\x00\x00\x00\x00" + handler + b"\x00" * 40
+
+        m4a = mp4(b"M4A ", b"soun")
+        self.assertEqual(assets.detect_audio(m4a[:16]), "m4a")
+        self.assertEqual(assets.check_audio(m4a, "musik.m4a", "audio/mp4", 10_000), ("m4a", "audio/mp4"))
+        self.assertEqual(assets.check_audio(m4a, "Musik.M4A", "audio/x-m4a", 10_000)[0], "m4a")
+        self.assertEqual(assets.check_audio(m4a, None, "application/octet-stream", 10_000)[0], "m4a")
+        self.assertEqual(assets.check_audio(mp4(b"isom", b"soun"), "a.m4a", None, 10_000)[0], "m4a")
+        for data, name, mime, code in ((mp4(b"M4A ", b"vide"), "film.m4a", "audio/mp4", "AUDIO_INVALID"),  # a movie renamed to .m4a
+                                       (mp4(b"qt  ", b"soun"), "a.m4a", "audio/mp4", "AUDIO_INVALID"),  # QuickTime, not in the brand list
+                                       (m4a, "a.mp3", "audio/mp4", "AUDIO_EXTENSION"), (m4a, "a.m4a", "audio/mpeg", "AUDIO_TYPE"),
+                                       (m4a, "a.m4a", "video/mp4", "AUDIO_TYPE"), (m4a * 1000, "a.m4a", None, "AUDIO_TOO_LARGE")):
+            with self.subTest(code=code, name=name), self.assertRaises(HTTPException) as cm:
+                assets.check_audio(data, name, mime, 10_000)
+            self.assertIn(code, str(cm.exception.detail))
+        with tempfile.TemporaryDirectory() as tmp:  # a stored m4a is served with its own type
+            name = assets.store_audio(Path(tmp), m4a, "m4a")
+            self.assertRegex(name, r"^[0-9a-f]{32}\.m4a$")
+            self.assertEqual(assets.serve_audio(assets.audio_path(Path(tmp), name)).media_type, "audio/mp4")
+
     def test_stored_names_are_random_and_traversal_is_refused(self):
         from app.services.games.crossword import assets
 
@@ -339,9 +426,16 @@ class TestPlayAndAdmin(unittest.TestCase):
         with self.Session() as db:
             out = play.home(db, self._user(db))
             states = [r["state"] for r in out["rooms"]]
-        self.assertEqual(states, ["current"] + ["locked"] * 9)
-        self.assertEqual([r["city"] for r in out["rooms"]], CITIES)
-        self.assertEqual(out["summary"], {"rooms_total": 10, "rooms_completed": 0, "total_score": 0, "best_score": 0, "completion_percent": 0, "current_room": 1})
+        # each part has its own start: Berlin (part 1) and Paris (part 2) are open, everything else is locked
+        self.assertEqual(states, ["current"] + ["locked"] * 9 + ["current"] + ["locked"] * 9)
+        self.assertEqual([r["city"] for r in out["rooms"]], CITIES + CITIES_FR)
+        self.assertEqual([r["part"] for r in out["rooms"]], [1] * 10 + [2] * 10)
+        self.assertEqual({r["words_total"] for r in out["rooms"][:10]}, {6})
+        self.assertEqual({r["words_total"] for r in out["rooms"][10:]}, {7})
+        self.assertEqual({r["level"] for r in out["rooms"][10:]}, {"A2"})
+        self.assertEqual(out["summary"], {"rooms_total": 20, "rooms_completed": 0, "total_score": 0, "best_score": 0, "completion_percent": 0, "current_room": 1})
+        self.assertEqual([(p["part"], p["country"], p["level"], p["words_per_room"], p["rooms_total"], p["current_room"]) for p in out["parts"]],
+                         [(1, "Deutschland", "A1", 6, 10, 1), (2, "Frankreich", "A2", 7, 10, 11)])
         self.assertEqual(out["rooms"][1]["unlock_after"], {"number": 1, "city": "Berlin"})
         self.assertNotIn("answer", json.dumps(out))
 
@@ -593,6 +687,31 @@ class TestPlayAndAdmin(unittest.TestCase):
             admin.patch_word(db, actor, one, {"clue": "Neuer Hinweis"})
             self.assertEqual(admin.unpublish(db, actor, room_id)["room"]["status"], "draft")
             self.assertEqual(admin.delete_word(db, actor, one)["room"]["words_active"], 5)
+
+    def test_part_two_rooms_need_seven_a2_words(self):
+        from app.models.crossword import CrosswordWord
+        from app.services.games.crossword import admin
+
+        with self.Session() as db:
+            actor = self._user(db, "ADMIN")
+            with self.assertRaises(HTTPException) as cm:
+                admin.create_room(db, actor, {"number": 96, "city": "Testville 96", "part": 7})
+            self.assertEqual(cm.exception.detail, "PART_INVALID")
+            room = admin.create_room(db, actor, {"number": 96, "city": "Testville 96", "background_key": "builtin:paris", "part": 2})["room"]
+            self.room_ids.append(uuid.UUID(room["id"]))
+            self.assertEqual((room["part"], room["words_needed"]), (2, 7))
+            for german, uz in (("Hund", "It"), ("Maus", "Sichqon"), ("Dach", "Tom"), ("Stadt", "Shahar"), ("Tisch", "Stol"), ("Buch", "Kitob")):
+                admin.add_word(db, actor, room["id"], {"german": german, "uz": uz, "clue_type": "definition", "clue": f"Clue {german}", "gap_sentence": f"Das ist ein ___ ({german[0]}).",
+                                                        "example_de": f"Das ist ein {german}.", "example_uz": uz})
+            self.assertEqual({w.level for w in db.query(CrosswordWord).filter(CrosswordWord.room_id == uuid.UUID(room["id"]))}, {"A2"})  # the word level follows the part
+            with self.assertRaises(HTTPException) as cm:  # six words are enough for part 1 only
+                admin.publish(db, actor, room["id"])
+            self.assertIn("WORD_COUNT:6", cm.exception.detail)
+            admin.add_word(db, actor, room["id"], {"german": "Haus", "uz": "Uy", "clue_type": "definition", "clue": "Clue Haus", "gap_sentence": "Das ist ein ___ (H).",
+                                                    "example_de": "Das ist ein Haus.", "example_uz": "Uy"})
+            self.assertEqual(admin.publish(db, actor, room["id"])["room"]["status"], "published")
+            with self.assertRaises(HTTPException):  # the part cannot be moved afterwards: progress would change meaning
+                admin.patch_room(db, actor, room["id"], {"part": 1})
 
     def test_answers_come_from_the_german_spelling(self):
         from app.services.games.crossword import admin

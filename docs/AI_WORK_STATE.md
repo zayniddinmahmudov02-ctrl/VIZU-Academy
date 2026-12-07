@@ -1,20 +1,21 @@
 # AI work state (2026-12-07, overwrite each session)
 
-## DEPLOYED (overlay 81, 2026-12-07, owner: "deploy qil full"): VIZU Wallet & VC economy extension
+## READY, NOT DEPLOYED (overlay 82): Kreuzworträtsel part 2 "Frankreich Reise" + M4A music
 
-Backup `pre-wallet-20261207-112119`, migration `d4b7f1a9c6e2` 11:31, backend restart 11:46 (health 200, 0 tracebacks), frontend slot `.next-a` (`c1140b7d-20261207114759`), pages 200 on both hosts, bots active. Not pushed to GitHub. Details `docs/VIZU_COIN.md`, module-registry 29, `current-state.md`.
+Owner request: accept M4A for crossword background music; second part = France map, 10 cities, A2, 7 words per room.
+Built and tested locally; the production deploy was NOT run (the auto-mode classifier blocked the first SSH step, the owner has not asked for a deploy in this task). Nothing was changed on the server.
 
-- **VC earning ON since 2026-12-07 12:08 (owner: "vc ishlash faol bo'lsin ... to'liq tizim"):** the 14 official rules were switched on through `set_official_rules` (script `D:\vz_tmp\work\ww_50_activate.py`, plan id `d355bf5b0cd4`, 1 audit entry, old rows in `pre-wallet-20261207-112119/reward-rules-before-activation.json`). The 4 older example rules (`battle_victory`, `course_completed`, `medal_earned`, `test_score_90`) stay off (no double pay). First real reward seen: `daily_login` +2 VC, ledger balanced, 0 errors. Switch off again in one click: Admin -> VIZU Economy -> Belohnungen.
-- Still closed on purpose: cash-out (locks False, 0 withdrawals), VC course purchase (no course enabled in `coin_vc_offers`; staff enable per course in the Shop tab), VC packages (0). 15 cosmetic products active.
-- Lesson: the offline `alembic upgrade --sql` preview cannot render JSONB literals / `bind.execute` params; seed inserts use `op.execute(sa.text(...).bindparams(...))` + `CAST(:x AS jsonb)`.
-- Not covered by a full run: lesson-video / Modelltest / Shashka / Battle rewards beyond hook level; music heartbeat and film / book client flows in a browser; no real payment provider.
+- Code: migration `e7c2a5d9b1f4` (down `d4b7f1a9c6e2`: `crossword_rooms.part` + 10 rooms / 70 words + 10 stored layouts), `config.PARTS`, play / admin / puzzle / assets (M4A), frontend part tabs + France map + 11 SVG, i18n, tests. Details `docs/GAMES_CROSSWORD.md`, module-registry 28, `recent-changes.md`.
+- Local tests: `test_crossword*` pass, tsc / eslint clean, unit 169, E2E `crossword.spec.ts` 15 passed / 1 skipped (desktop-only on mobile project).
+- Staged for deploy (`D:\vz_tmp\work`): `fr_stage.py` -> `fr_overlay.tar` (34 files, LF, sha `17e9eab10b5da1b8…`) + `fr_10_install.sh` (backup + restore check + drift check + install + offline preview). Fresh server inventory taken 13:42 CET (`vc_inv.tsv`, server HEAD `c1140b7d`); the change set equals exactly the 17 changed + 17 new files. Next: `fr_10_install.sh` -> migrate + quiet-window restart (copy `ww_20_migrate_restart.sh`, new backup dir, `alembic upgrade head`, head must be `e7c2a5d9b1f4`) -> `deploy-frontend.sh` -> probes (20 rooms / 130 words, `part` column, 10 layouts, pages 200, anonymous 401, bots active).
+- Heads-up: a 7-word grid takes up to 3.5 s to search, so the France layouts are stored by the migration (`rooms_fr_layouts.json`, regenerate with `python -m app.scripts.crossword_fr_layouts` if the word lists change).
 
 ## Open (needs the owner / staff)
 
-1. Staff: enable VC courses per course (Admin -> VIZU Economy -> Shop -> VC-Kurse) when ready; watch the first days of rewards (Belohnungen -> history) and the reconciliation tab.
-2. Push the local tree from GitHub Desktop (production is ahead of `origin/main`; overlays 79, 80, 81).
-3. Cash-out: the eight readiness questions are unanswered; keep it closed.
-4. Kreuzworträtsel: background music upload, real-device check of sounds.
+1. Say "deploy" (or allow the SSH step) to release overlay 82.
+2. Push the local tree from GitHub Desktop (production is ahead of `origin/main`; overlays 78-81 and now 82 locally).
+3. Staff: enable VC courses per course when ready; watch the first days of rewards. Cash-out stays closed.
+4. Kreuzworträtsel: background music upload (M4A now accepted), real-device check of sounds.
 
 ## Older open items
 
@@ -24,4 +25,4 @@ Backup `pre-wallet-20261207-112119`, migration `d4b7f1a9c6e2` 11:31, backend res
 
 ## Local stack
 
-Local test PG :54329 (`D:\vz_tmp\pgtest2`) may be stopped; no `.next-e2e` kept. Deploy tooling for this overlay: `D:\vz_tmp\work\ww_*` (earlier today: overlay 79 `vc_*`, overlay 80 `os_*`).
+Local test PG :54329 (`D:\vz_tmp\pgtest2`) may still run; empty `backend/uploads` was created for HTTP tests (safe to delete); no `.next-e2e` kept.

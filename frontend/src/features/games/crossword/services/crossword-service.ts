@@ -13,6 +13,10 @@ export interface RoomCard {
   title: string;
   theme: string | null;
   state: RoomState;
+  part: number;
+  index: number;
+  part_total: number;
+  level: string;
   background: string | null;
   words_total: number;
   best_score: number;
@@ -41,11 +45,21 @@ export interface Summary {
   current_room: number | null;
 }
 
+/** One country of the journey: part 1 = Deutschland (A1, 6 words per city), part 2 = Frankreich (A2, 7 words per city). */
+export interface PartSummary extends Summary {
+  part: number;
+  country: string;
+  level: string;
+  words_per_room: number;
+  map: string;
+}
+
 export interface CrosswordHome {
   enabled: boolean;
   settings: PublicSettings;
   rooms: RoomCard[];
   summary: Summary;
+  parts?: PartSummary[];
   music?: MusicConfig;
 }
 

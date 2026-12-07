@@ -9,26 +9,30 @@ import { GlassPanel } from "@/features/battle/components/battle-ui";
 import SoundControls from "@/features/games/crossword/components/sound-controls";
 import { useCrosswordSound } from "@/features/games/crossword/hooks/use-crossword-sound";
 import cities from "@/features/games/crossword/lib/map-cities.json";
-import { getHome, type RoomCard } from "@/features/games/crossword/services/crossword-service";
+import citiesFr from "@/features/games/crossword/lib/map-cities-fr.json";
+import { getHome, type PartSummary, type RoomCard } from "@/features/games/crossword/services/crossword-service";
 import { useTranslation } from "@/lib/i18n/use-translation";
 import { cn } from "@/lib/utils";
 
 import "@/features/games/crossword/crossword.css";
 
 type Spot = { x: number; y: number };
-const SPOTS = cities as unknown as Record<string, Spot | string[]>;
-const spotOf = (slug: string): Spot | null => {
-  const s = SPOTS[slug];
+type SpotMap = Record<string, Spot | string[]>;
+/** Pin positions (percent of the map picture) per part: part 1 = Deutschland, part 2 = Frankreich. */
+const SPOT_MAPS: Record<number, SpotMap> = { 1: cities as unknown as SpotMap, 2: citiesFr as unknown as SpotMap };
+const spotIn = (part: number, slug: string): Spot | null => {
+  const s = (SPOT_MAPS[part] ?? SPOT_MAPS[1])[slug];
   return s && !Array.isArray(s) ? s : null;
 };
 
-/** "Deutschland Reise": the illustrated map with the ten cities (locked / open / current / completed), the player's progress and the room list. */
+/** "Deutschland Reise" + "Frankreich Reise": the illustrated map of the chosen part with its ten cities (locked / open / current / completed), the player's progress and the room list. */
 export default function MapView() {
   const { t } = useTranslation();
   const home = useQuery({ queryKey: ["crossword-home"], queryFn: getHome, staleTime: 15_000, retry: 1 });
   const data = home.data;
   const sound = useCrosswordSound(data?.music, data?.settings.sfx_volume ?? 70);
   const [picked, setPicked] = useState<number | null>(null);
+  const [partPick, setPartPick] = useState<number | null>(null);
 
   if (home.isLoading) return <p className="py-16 text-center text-white/70" data-testid="cw-loading">{t("games.loading")}</p>;
   if (home.isError || !data) {
@@ -43,20 +47,42 @@ export default function MapView() {
     return <GlassPanel strong className="mx-auto max-w-md p-6 text-center font-bold" data-testid="cw-disabled">{t("games.cwErr_GAME_DISABLED")}</GlassPanel>;
   }
 
-  const { rooms, summary, settings } = data;
+  const { settings } = data;
+  // the journeys (parts): an older API answer without `parts` is one journey made of all rooms
+  const parts: PartSummary[] = data.parts?.length ? data.parts : [{ ...data.summary, part: 1, country: "Deutschland", level: "A1", words_per_room: 6, map: "map" }];
+  const activePart = parts.find((p) => p.part === partPick) ?? parts.find((p) => p.rooms_completed < p.rooms_total) ?? parts[parts.length - 1];
+  const part = activePart.part;
+  const summary = activePart;
+  const rooms = data.rooms.filter((r) => r.part === part);
   const selected = rooms.find((r) => r.number === (picked ?? summary.current_room ?? rooms[0]?.number)) ?? null;
-  const placed = rooms.filter((r) => spotOf(r.slug));
+  const placed = rooms.filter((r) => spotIn(part, r.slug));
   const stateLabel = (r: RoomCard) => t(`games.cwState_${r.state}`);
+  const subtitle = part === 1 ? settings.subtitle : t(`games.cwSubtitle_${part}`) || settings.subtitle;
 
   return (
     <div className="mx-auto max-w-5xl space-y-5" data-testid="cw-map-page">
       <div className="flex flex-wrap items-start gap-3">
         <div className="min-w-0 flex-1">
           <h1 className="bt-display text-3xl sm:text-5xl" data-testid="cw-title">{settings.title}</h1>
-          <p className="mt-1 max-w-xl text-sm text-white/75 sm:text-base">{settings.subtitle}</p>
+          <p className="mt-1 max-w-xl text-sm text-white/75 sm:text-base" data-testid="cw-subtitle">{subtitle}</p>
         </div>
         <SoundControls prefs={sound.prefs} onToggleSfx={sound.toggleSfx} onToggleMusic={sound.toggleMusic} musicAvailable={(data.music?.tracks.length ?? 0) > 0} />
       </div>
+
+      {parts.length > 1 && (
+        <div role="tablist" aria-label={t("games.cwPartTabs")} className="grid grid-cols-2 gap-2" data-testid="cw-part-tabs">
+          {parts.map((p) => (
+            <button key={p.part} type="button" role="tab" aria-selected={p.part === part} data-testid={`cw-part-tab-${p.part}`}
+                    onClick={() => { setPartPick(p.part); setPicked(null); sound.play("click"); }}
+                    className={cn("min-w-0 rounded-2xl px-3 py-2.5 text-left ring-1 transition-colors",
+                      p.part === part ? "bg-[var(--bt-gold)]/15 ring-[var(--bt-gold)]/60" : "bg-white/5 ring-white/10 hover:bg-white/10")}>
+              <span className="block text-[10px] font-black uppercase tracking-[0.16em] text-[var(--bt-gold)]">{t("games.cwPart", { n: p.part })} · {p.level}</span>
+              <span className="block truncate text-base font-black sm:text-lg">{t(`games.cwCountry_${p.country}`)}</span>
+              <span className="block truncate text-[11px] font-bold text-white/65">{p.rooms_completed}/{p.rooms_total} · {t("games.cwLevelWords", { level: p.level, n: p.words_per_room })}</span>
+            </button>
+          ))}
+        </div>
+      )}
 
       <GlassPanel strong className="grid grid-cols-2 gap-2 p-3 sm:grid-cols-4 sm:p-4" data-testid="cw-progress">
         <Fact label={t("games.cwRoomsDone")} value={`${summary.rooms_completed}/${summary.rooms_total}`} testid="cw-p-rooms" />
@@ -72,33 +98,33 @@ export default function MapView() {
       </GlassPanel>
 
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] lg:items-start">
-        <div className="cw-map" data-testid="cw-map">
+        <div className="cw-map" data-testid="cw-map" data-part={part} key={part}>
           {/* eslint-disable-next-line @next/next/no-img-element -- static illustrated SVG, decoration only */}
-          <img src="/crossword/scenes/map.svg" alt="" className="cw-map-img" fetchPriority="high" decoding="async" />
+          <img src={`/crossword/scenes/${/^[a-z-]+$/.test(activePart.map) ? activePart.map : "map"}.svg`} alt="" className="cw-map-img" fetchPriority="high" decoding="async" />
           <svg className="cw-route" viewBox="0 0 100 125" preserveAspectRatio="none" aria-hidden="true">
             {/* only the journey so far: solid green between completed cities, one dashed leg to the city that is open next (the room order zigzags across Germany) */}
             {placed.slice(0, -1).map((r, i) => {
               const next = placed[i + 1];
               const travelled = r.state === "completed" && next.state !== "locked";
               if (!travelled) return null;
-              const a = spotOf(r.slug)!;
-              const b = spotOf(next.slug)!;
+              const a = spotIn(part, r.slug)!;
+              const b = spotIn(part, next.slug)!;
               const reached = next.state === "completed";
               return <line key={r.slug} x1={a.x} y1={a.y * 1.25} x2={b.x} y2={b.y * 1.25} stroke={reached ? "#1f9d55" : "#f2a900"} strokeOpacity={0.95}
                            strokeWidth="3" strokeDasharray={reached ? undefined : "6 6"} strokeLinecap="round" vectorEffect="non-scaling-stroke" data-testid={`cw-leg-${r.number}`} />;
             })}
           </svg>
           {placed.map((r) => {
-            const spot = spotOf(r.slug)!;
+            const spot = spotIn(part, r.slug)!;
             return (
               <button key={r.slug} type="button" className="cw-pin" data-state={r.state} data-testid={`cw-pin-${r.number}`} aria-pressed={selected?.number === r.number}
-                      aria-label={`${r.number}. ${r.city} — ${stateLabel(r)}`}
+                      aria-label={`${r.index}. ${r.city} — ${stateLabel(r)}`}
                       style={{ left: `${spot.x}%`, top: `${spot.y}%` }}
                       onClick={() => {
                         setPicked(r.number);
                         sound.play(r.state === "locked" ? "wrong" : "select");
                       }}>
-                {r.state === "locked" ? <Lock size={16} aria-hidden="true" /> : r.state === "completed" ? <Check size={18} aria-hidden="true" /> : r.number}
+                {r.state === "locked" ? <Lock size={16} aria-hidden="true" /> : r.state === "completed" ? <Check size={18} aria-hidden="true" /> : r.index}
                 <span className="cw-pin-label hidden sm:block">{r.city}</span>
               </button>
             );
@@ -111,7 +137,7 @@ export default function MapView() {
               // eslint-disable-next-line @next/next/no-img-element -- decoration
               <img src={selected.background} alt="" loading="lazy" decoding="async" width={1600} height={900} className="aspect-video w-full rounded-xl object-cover" />
             )}
-            <p className="text-xs font-black uppercase tracking-[0.18em] text-[var(--bt-gold)]">{t("games.cwRoomNo", { n: selected.number })} · {stateLabel(selected)}</p>
+            <p className="text-xs font-black uppercase tracking-[0.18em] text-[var(--bt-gold)]">{t("games.cwRoomNo", { n: selected.index, total: selected.part_total })} · {stateLabel(selected)}</p>
             <h2 className="text-2xl font-black leading-tight" data-testid="cw-selected-city">{selected.city}</h2>
             <p className="text-sm text-white/75">{selected.title}{selected.theme ? ` · ${selected.theme}` : ""}</p>
             {selected.completions > 0 && <p className="flex items-center gap-1 text-sm font-bold text-emerald-300"><Trophy size={14} aria-hidden="true" /> {t("games.cwBestLine", { n: selected.best_score })}</p>}
@@ -140,7 +166,7 @@ export default function MapView() {
                         selected?.number === r.number ? "bg-[var(--bt-gold)]/15 ring-[var(--bt-gold)]/50" : "bg-white/5 ring-white/10 hover:bg-white/10", r.state === "locked" && "opacity-70")}>
                 <span className={cn("grid h-9 w-9 shrink-0 place-items-center rounded-full text-sm font-black",
                   r.state === "completed" ? "bg-emerald-500 text-white" : r.state === "current" ? "bg-[var(--bt-gold)] text-[#1c1300]" : r.state === "locked" ? "bg-slate-600 text-white" : "bg-blue-500 text-white")}>
-                  {r.state === "locked" ? <Lock size={14} aria-hidden="true" /> : r.state === "completed" ? <Check size={16} aria-hidden="true" /> : r.number}
+                  {r.state === "locked" ? <Lock size={14} aria-hidden="true" /> : r.state === "completed" ? <Check size={16} aria-hidden="true" /> : r.index}
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block truncate font-bold">{r.city}</span>

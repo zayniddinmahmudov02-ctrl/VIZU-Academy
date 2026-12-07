@@ -660,16 +660,18 @@ notifications, support, advertisements ("Werbung-Banner"), achievements.
 - **Tests:** `test_checkers_rules`, `test_checkers`, `test_checkers_migration`; unit `checkers-board.test.mjs`; E2E `checkers.spec.ts` (two contexts, desktop + Pixel 7).
 - **Details / decisions / limitations:** `docs/GAMES_CHECKERS.md`.
 
-## 28. Kreuzworträtsel – Deutschland Reise (A1 crossword adventure; 2026-12-07, migration `a9d4e7c1b3f6`) — **deployed 2026-12-07 (overlay 78), not pushed**
+## 28. Kreuzworträtsel – Deutschland Reise (A1) + Frankreich Reise (A2) (2026-12-07, migrations `a9d4e7c1b3f6`, `e7c2a5d9b1f4`) — **part 1 deployed (overlay 78), part 2 + M4A: overlay 82; not pushed**
 
 - **Backend:** `be/api/games/crossword.py` (`router` `/games/crossword`, `admin_router` `/admin/games/crossword`, both in `_ALL_ROUTERS`), `be/services/games/crossword/` (`layout` pure generator / validator,
   `play` student logic + scoring + unlock, `admin`, `puzzle` publish checks, `assets` image / audio storage + magic-byte checks, `settings_store`, `config`), models `be/models/crossword.py` (6 tables),
-  seed `be/data/crossword/rooms.json` (10 rooms × 6 words), page-management entry `/admin/games/crossword`.
+  seed `be/data/crossword/rooms.json` (10 rooms × 6 words) and part 2 `rooms_fr.json` + `rooms_fr_layouts.json` (10 rooms × 7 A2 words, pre-computed grids; `be/scripts/crossword_fr_layouts.py`),
+  `config.PARTS` (part → country / level / words / map), `crossword_rooms.part`, page-management entry `/admin/games/crossword`. Audio checks accept MP3 / M4A / OGG / WAV (`assets.detect_audio`, `has_video_track`).
 - **Frontend:** `fe/app/(games)/spiele/kreuzwortraetsel/` (map, `[number]` room), `fe/features/games/crossword/` (`lib/grid.ts` pure helpers, `lib/sound.ts` Web Audio effects + saved switches,
-  `lib/music.ts` shared player, `map-cities.json` pin positions, `components/` map / room / play / grid / completion / sound controls, `admin/` tabs overview / cities / audio / settings),
+  `lib/music.ts` shared player, `map-cities.json` + `map-cities-fr.json` pin positions, `components/` map (part tabs) / room / play / grid / completion / sound controls, `admin/` tabs overview / cities / audio / settings),
   `features/admin/services/crossword-admin-service.ts`, hub card in `games-hub.tsx`, nav item in `games-shell.tsx`, i18n keys `games.cw*`; scenes `public/crossword/scenes/*.svg`
-  from `frontend/scripts/generate-crossword-scenes.py`.
-- **Rules:** server-authoritative answers, best score per room only, hint −2, exactly 6 words per room, publish blockers, sequential unlock; answers never in a student response except hint / after completion.
+  from `frontend/scripts/generate-crossword-scenes.py` (Germany) and `generate-crossword-france.py` (France scenes + `map-frankreich.svg`).
+- **Rules:** server-authoritative answers, best score per room only, hint −2, exactly 6 words per room in part 1 / 7 in part 2, publish blockers, sequential unlock per part (`/home` has `parts[]`, each room card `part`, `index`, `part_total`, `level`);
+  answers never in a student response except hint / after completion.
 - **Tests:** `test_crossword`, `test_crossword_migration`, `test_route_protection` (asset allow-list); unit `crossword-grid.test.mjs`, `crossword-sound.test.mjs`; E2E `crossword.spec.ts` (desktop + Pixel 7).
 - **Details / decisions / limitations:** `docs/GAMES_CROSSWORD.md`.
 

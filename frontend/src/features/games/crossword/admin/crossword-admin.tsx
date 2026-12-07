@@ -61,9 +61,9 @@ export default function CrosswordAdmin() {
                 <tbody>
                   {data.rooms.map((r) => (
                     <tr key={r.id} className="border-t border-[var(--admin-border)] text-sm text-[var(--admin-text-primary)]">
-                      <td className="py-1.5 pr-3">{r.number}</td><td className="pr-3 font-medium">{r.city}</td>
+                      <td className="py-1.5 pr-3">{r.number}</td><td className="pr-3 font-medium">{r.city}{r.part > 1 ? <span className="ml-1.5 text-xs font-normal text-[var(--admin-text-muted)]">Teil {r.part}</span> : null}</td>
                       <td className="pr-3">{r.status === "published" ? (r.is_enabled ? "Veröffentlicht" : "Veröffentlicht (aus)") : "Entwurf"}</td>
-                      <td className="pr-3">{r.words_active}/6</td>
+                      <td className="pr-3">{r.words_active}/{r.words_needed}</td>
                       <td className={r.errors.length ? "text-[var(--admin-danger)]" : "text-emerald-500"}>{r.errors.length ? `${r.errors.length} Problem(e)` : "OK"}{r.warnings.length ? ` · ${r.warnings.length} Hinweis(e)` : ""}</td>
                     </tr>
                   ))}

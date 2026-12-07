@@ -54,11 +54,11 @@ class TestCrosswordMigration(unittest.TestCase):
 
         self._alembic("upgrade", "head")
         self.assertEqual(self._tables(), TABLES)
-        self.assertEqual(self._q("SELECT count(*) FROM crossword_rooms")[0][0], 10)
-        self.assertEqual(self._q("SELECT count(*) FROM crossword_words")[0][0], 60)
+        self.assertEqual(self._q("SELECT count(*) FROM crossword_rooms")[0][0], 20)
+        self.assertEqual(self._q("SELECT count(*) FROM crossword_words")[0][0], 130)
         self.assertEqual([r[0] for r in self._q("SELECT city FROM crossword_rooms ORDER BY number")][:3], ["Berlin", "München", "Hamburg"])
-        self.assertEqual(self._q("SELECT count(*) FROM crossword_rooms WHERE status = 'published' AND layout IS NULL")[0][0], 10)
-        self.assertEqual(set(r[0] for r in self._q("SELECT count(*) FROM crossword_words GROUP BY room_id")), {6})
+        self.assertEqual(self._q("SELECT count(*) FROM crossword_rooms WHERE status = 'published' AND layout IS NULL")[0][0], 10)  # part 1 grids are built on first use, part 2 ships its grids
+        self.assertEqual(set(r[0] for r in self._q("SELECT count(*) FROM crossword_words GROUP BY room_id")), {6, 7})
         # the one-active-attempt rule is a database constraint
         index = self._q("SELECT indexdef FROM pg_indexes WHERE indexname = 'uq_crossword_attempts_one_active'")
         self.assertIn("UNIQUE", index[0][0])
@@ -74,6 +74,33 @@ class TestCrosswordMigration(unittest.TestCase):
         self._alembic("upgrade", REV)
         self.assertEqual(self._tables(), TABLES)
         self.assertEqual(self._q("SELECT count(*) FROM crossword_words")[0][0], 60)
+
+    def test_part2_frankreich(self):
+        """e7c2a5d9b1f4: crossword_rooms.part + 10 French rooms (7 A2 words each); downgrade removes exactly those and the column."""
+        self._alembic("upgrade", "head")
+        self.assertEqual(self._q("SELECT count(*) FROM crossword_rooms")[0][0], 20)
+        self.assertEqual(self._q("SELECT count(*) FROM crossword_words")[0][0], 130)
+        self.assertEqual(self._q("SELECT count(*) FROM crossword_rooms WHERE part = 1")[0][0], 10)
+        rooms = self._q("SELECT number, city, unlock_after, status FROM crossword_rooms WHERE part = 2 ORDER BY number")
+        self.assertEqual([r[0] for r in rooms], list(range(11, 21)))
+        self.assertEqual(rooms[0][1], "Paris")
+        self.assertIsNone(rooms[0][2])
+        self.assertEqual([r[2] for r in rooms[1:]], list(range(11, 20)))
+        self.assertEqual({r[3] for r in rooms}, {"published"})
+        self.assertEqual(set(r[0] for r in self._q("SELECT count(*) FROM crossword_words w JOIN crossword_rooms r ON r.id = w.room_id WHERE r.part = 2 GROUP BY w.room_id")), {7})
+        self.assertEqual({r[0] for r in self._q("SELECT DISTINCT w.level FROM crossword_words w JOIN crossword_rooms r ON r.id = w.room_id WHERE r.part = 2")}, {"A2"})
+        self.assertEqual({r[0] for r in self._q("SELECT DISTINCT w.level FROM crossword_words w JOIN crossword_rooms r ON r.id = w.room_id WHERE r.part = 1")}, {"A1"})
+        self.assertEqual(self._q("SELECT count(*) FROM crossword_rooms WHERE part = 2 AND jsonb_array_length(layout->'entries') = 7")[0][0], 10)
+        with self.assertRaises(Exception):
+            self._q("UPDATE crossword_rooms SET part = 0 WHERE number = 1")
+
+        self._alembic("downgrade", REV)
+        self.assertEqual(self._q("SELECT count(*) FROM crossword_rooms")[0][0], 10)
+        self.assertEqual(self._q("SELECT count(*) FROM crossword_words")[0][0], 60)
+        self.assertEqual(self._q("SELECT count(*) FROM information_schema.columns WHERE table_name = 'crossword_rooms' AND column_name = 'part'")[0][0], 0)
+
+        self._alembic("upgrade", "head")
+        self.assertEqual(self._q("SELECT count(*) FROM crossword_rooms WHERE part = 2")[0][0], 10)
 
 
 if __name__ == "__main__":

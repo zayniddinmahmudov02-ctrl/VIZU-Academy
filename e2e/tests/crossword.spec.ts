@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 
 import { ADMIN, API_URL, apiToken, createStudent, loginViaForm, PASSWORD, useLanguage } from "./helpers";
 
-// Kreuzwortraetsel - Deutschland Reise on the local stack (backend needs migration a9d4e7c1b3f6 on the E2E database). The server is the only judge: the specs read the
+// Kreuzwortraetsel - Deutschland Reise + Frankreich Reise on the local stack (backend needs migrations a9d4e7c1b3f6 and e7c2a5d9b1f4 on the E2E database). The server is the only judge: the specs read the
 // answers over the STAFF API (admin token) and type them like a student would.
 
 const ADMIN_API = `${API_URL}/api/v1/admin/games/crossword`;
@@ -83,6 +83,39 @@ test.describe("Kreuzworträtsel — student", () => {
     await expect(page.getByTestId("cw-title")).toBeVisible({ timeout: 20_000 });
     await expect(page.getByTestId("cw-progress")).toContainText("Yakunlangan shaharlar");
     await expect(page.getByTestId("cw-selected")).toContainText("Hozirgi");
+  });
+
+  test("Frankreich Reise: part tabs, French map with ten cities, only Paris open, A2 room with seven words", async ({ page }) => {
+    const errors = watchConsole(page);
+    await student(page);
+    await page.goto("/spiele/kreuzwortraetsel");
+    await expect(page.getByTestId("cw-part-tabs")).toBeVisible({ timeout: 20_000 });
+    await expect(page.getByTestId("cw-part-tab-1")).toHaveAttribute("aria-selected", "true");
+    await expect(page.getByTestId("cw-map").locator("img")).toHaveAttribute("src", "/crossword/scenes/map.svg");
+    await page.getByTestId("cw-part-tab-2").click();
+    await expect(page.getByTestId("cw-part-tab-2")).toHaveAttribute("aria-selected", "true");
+    await expect(page.getByTestId("cw-map").locator("img")).toHaveAttribute("src", "/crossword/scenes/map-frankreich.svg");
+    await expect(page.getByTestId("cw-p-rooms")).toHaveText("0/10");
+    await expect(page.getByTestId("cw-pin-11")).toHaveAttribute("data-state", "current");
+    for (let n = 12; n <= 20; n += 1) await expect(page.getByTestId(`cw-pin-${n}`)).toHaveAttribute("data-state", "locked");
+    await expect(page.getByTestId("cw-pin-1")).toHaveCount(0);
+    await expect(page.getByTestId("cw-room-list").locator("li")).toHaveCount(10);
+    await expect(page.getByTestId("cw-selected-city")).toHaveText("Paris");
+    await page.getByTestId("cw-pin-12").click();
+    await expect(page.getByTestId("cw-lock-note")).toContainText("Paris");
+    await noHorizontalScroll(page);
+    await page.getByTestId("cw-pin-11").click();
+    await page.getByTestId("cw-enter").click();
+    await expect(page).toHaveURL(/\/spiele\/kreuzwortraetsel\/11$/);
+    await expect(page.getByTestId("cw-room-intro")).toBeVisible({ timeout: 20_000 });
+    await page.getByTestId("cw-start").click();
+    await expect(page.getByTestId("cw-grid")).toBeVisible({ timeout: 20_000 });
+    await expect(page.getByTestId("cw-words")).toHaveText("0/7");
+    await expect(page.getByTestId("cw-scene")).toBeVisible();
+    await noHorizontalScroll(page);
+    await page.goto("/spiele/kreuzwortraetsel/12");
+    await expect(page.getByTestId("cw-locked")).toBeVisible({ timeout: 20_000 });
+    expect(errors, errors.join("\n")).toEqual([]);
   });
 
   test("play Berlin: wrong word, correct word, hint, reset with confirmation, full solve, completion, next city", async ({ page }) => {
@@ -269,7 +302,7 @@ test.describe("Kreuzworträtsel — admin", () => {
     await expect(page).toHaveURL(/\/admin/);
     await page.goto("/admin/games/crossword");
     await expect(page.getByTestId("admin-crossword-overview")).toBeVisible({ timeout: 20_000 });
-    await expect(page.getByTestId("admin-crossword-table").locator("tbody tr")).toHaveCount(10);
+    await expect(page.getByTestId("admin-crossword-table").locator("tbody tr")).toHaveCount(20);
 
     // city editor: Berlin is valid and previewed with letters
     await page.getByTestId("admin-crossword-tab-rooms").click();
@@ -340,6 +373,22 @@ test.describe("Kreuzworträtsel — admin", () => {
     await track.getByTestId("cw-track-delete").click();
     await track.getByTestId("cw-track-delete-confirm").click();
     await expect(page.getByTestId("cw-track").filter({ hasText: title })).toHaveCount(0, { timeout: 15_000 });
+
+    // M4A is accepted as background music; a movie renamed to .m4a (video track) is refused
+    const mp4 = (handler: string) => Buffer.concat([Buffer.from("\0\0\0\x18ftypM4A \0\0\0\0M4A "), Buffer.alloc(16), Buffer.from("\0\0\0\x2ahdlr\0\0\0\0\0\0\0\0" + handler), Buffer.alloc(120, 1)]);
+    await page.getByTestId("cw-track-title").fill("Film");
+    await page.getByTestId("cw-track-file").setInputFiles({ name: "film.m4a", mimeType: "audio/mp4", buffer: mp4("vide") });
+    await page.getByTestId("cw-track-upload").click();
+    await expect(page.getByTestId("cw-audio-msg")).toContainText("keine gültige");
+    const m4aTitle = `E2E M4A ${Date.now().toString(36)}`;
+    await page.getByTestId("cw-track-title").fill(m4aTitle);
+    await page.getByTestId("cw-track-file").setInputFiles({ name: "e2e.m4a", mimeType: "audio/mp4", buffer: mp4("soun") });
+    await page.getByTestId("cw-track-upload").click();
+    const m4a = page.getByTestId("cw-track").filter({ hasText: m4aTitle });
+    await expect(m4a).toBeVisible({ timeout: 15_000 });
+    await m4a.getByTestId("cw-track-delete").click();
+    await m4a.getByTestId("cw-track-delete-confirm").click();
+    await expect(page.getByTestId("cw-track").filter({ hasText: m4aTitle })).toHaveCount(0, { timeout: 15_000 });
 
     // settings: validated, saved, restored
     await page.getByTestId("admin-crossword-tab-settings").click();

@@ -63,7 +63,7 @@ export default function RoomView({ number }: { number: number }) {
       <div className="cw-scene flex min-h-[22rem] flex-col justify-end p-5 sm:min-h-[26rem] sm:p-8">
         {/* eslint-disable-next-line @next/next/no-img-element -- admin uploads and SVG scenes: decoration, served as is */}
         {info.background && <img src={info.background} alt="" className="cw-scene-img" fetchPriority="high" decoding="async" data-testid="cw-scene" />}
-        <p className="text-xs font-black uppercase tracking-[0.2em] text-[var(--bt-gold)]">{t("games.cwRoomNo", { n: info.number })}</p>
+        <p className="text-xs font-black uppercase tracking-[0.2em] text-[var(--bt-gold)]">{t("games.cwRoomNo", { n: info.index, total: info.part_total })}</p>
         <h1 className="bt-display text-4xl sm:text-6xl" data-testid="cw-room-title">{info.city}</h1>
         <p className="text-sm font-bold text-white/85">{info.title}{info.theme ? ` · ${info.theme}` : ""}</p>
         {intro && <p className="mt-3 max-w-xl text-sm leading-relaxed text-white/90 sm:text-base" data-testid="cw-intro">{intro}</p>}

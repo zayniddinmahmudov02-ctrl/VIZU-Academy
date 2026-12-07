@@ -14,7 +14,8 @@ import { cn } from "@/lib/utils";
 const muted = "text-sm text-[var(--admin-text-secondary)]";
 const label = "mb-1 block text-xs font-medium text-[var(--admin-text-secondary)]";
 const KINDS: AdminWord["kind"][] = ["noun", "verb", "adjective", "phrase", "adverb"];
-const SCENE_NAMES: Record<string, string> = { berlin: "Berlin", muenchen: "München", hamburg: "Hamburg", koeln: "Köln", frankfurt: "Frankfurt", dresden: "Dresden", leipzig: "Leipzig", stuttgart: "Stuttgart", nuernberg: "Nürnberg", heidelberg: "Heidelberg" };
+const SCENE_NAMES: Record<string, string> = { berlin: "Berlin", muenchen: "München", hamburg: "Hamburg", koeln: "Köln", frankfurt: "Frankfurt", dresden: "Dresden", leipzig: "Leipzig", stuttgart: "Stuttgart", nuernberg: "Nürnberg", heidelberg: "Heidelberg",
+  paris: "Paris", lyon: "Lyon", marseille: "Marseille", nizza: "Nizza", strassburg: "Straßburg", bordeaux: "Bordeaux", toulouse: "Toulouse", lille: "Lille", nantes: "Nantes", cannes: "Cannes" };
 
 /** Städte: list, editor (data, background, music), vocabulary, crossword preview / regeneration / validation and the draft → published workflow. */
 export default function RoomsAdmin({ overview }: { overview: AdminOverview }) {
@@ -22,11 +23,13 @@ export default function RoomsAdmin({ overview }: { overview: AdminOverview }) {
   const [openId, setOpenId] = useState<string | null>(null);
   const [number, setNumber] = useState("");
   const [city, setCity] = useState("");
+  const [part, setPart] = useState(1);
   const [msg, setMsg] = useState<string | null>(null);
   const refresh = () => qc.invalidateQueries({ queryKey: ["admin-crossword"] });
+  const parts = overview.parts ?? [{ part: 1, country: "Deutschland", level: "A1", words_per_room: 6 }];
 
   const create = useMutation({
-    mutationFn: () => createRoom({ number: Number(number), city: city.trim(), title: city.trim() }),
+    mutationFn: () => createRoom({ number: Number(number), city: city.trim(), title: city.trim(), part }),
     onSuccess: (d) => { setNumber(""); setCity(""); setMsg(null); setOpenId(d.room.id); void refresh(); },
     onError: (e) => setMsg(cwErrorMessage(e, "Stadt konnte nicht angelegt werden.")),
   });
@@ -41,6 +44,11 @@ export default function RoomsAdmin({ overview }: { overview: AdminOverview }) {
             <AdminInput type="number" min={1} max={99} placeholder={String(nextNumber)} value={number} onChange={(e) => setNumber(e.target.value)} aria-label="Nummer" data-testid="cw-new-number" />
             <AdminInput placeholder="Stadtname" maxLength={60} value={city} onChange={(e) => setCity(e.target.value)} aria-label="Stadt" data-testid="cw-new-city" />
           </div>
+          {parts.length > 1 && (
+            <AdminSelect value={String(part)} onChange={(e) => setPart(Number(e.target.value))} aria-label="Teil" data-testid="cw-new-part">
+              {parts.map((p) => <option key={p.part} value={p.part}>Teil {p.part}: {p.country} ({p.level}, {p.words_per_room} Wörter)</option>)}
+            </AdminSelect>
+          )}
           <AdminButton size="sm" disabled={!city.trim() || !Number(number) || create.isPending || overview.rooms.length >= overview.limits.max_rooms} onClick={() => create.mutate()} data-testid="cw-new-create">
             <Plus size={14} /> Anlegen
           </AdminButton>
@@ -54,7 +62,7 @@ export default function RoomsAdmin({ overview }: { overview: AdminOverview }) {
                         openId === r.id ? "bg-[var(--admin-primary)]/10 ring-[var(--admin-primary)]" : "bg-[var(--admin-card)] ring-[var(--admin-border)] hover:bg-[var(--admin-hover)]")}>
                 <span className="w-6 shrink-0 font-bold text-[var(--admin-text-muted)]">{r.number}</span>
                 <span className="min-w-0 flex-1 truncate font-medium text-[var(--admin-text-primary)]">{r.city}</span>
-                <span className="text-xs text-[var(--admin-text-muted)]">{r.words_active}/6</span>
+                <span className="text-xs text-[var(--admin-text-muted)]">{r.words_active}/{r.words_needed}</span>
                 {r.status === "published" ? <Eye size={15} className="text-emerald-500" aria-label="veröffentlicht" /> : <EyeOff size={15} className="text-[var(--admin-text-muted)]" aria-label="Entwurf" />}
                 {r.errors.length > 0 && <AlertTriangle size={15} className="text-[var(--admin-warning)]" aria-label="Probleme" />}
               </button>
@@ -100,6 +108,7 @@ function RoomEditor({ id, overview, onGone }: { id: string; overview: AdminOverv
       <AdminCard className="space-y-3">
         <div className="flex flex-wrap items-center gap-2">
           <h2 className="text-lg font-bold text-[var(--admin-text-primary)]">{room.number}. {room.city}</h2>
+          <span className="rounded bg-[var(--admin-hover)] px-2 py-0.5 text-xs font-semibold text-[var(--admin-text-secondary)]" data-testid="cw-room-part">Teil {room.part} · {room.words_needed} Wörter</span>
           <span className={cn("rounded px-2 py-0.5 text-xs font-semibold", room.status === "published" ? "bg-emerald-500/15 text-emerald-500" : "bg-[var(--admin-hover)] text-[var(--admin-text-secondary)]")} data-testid="cw-room-status">
             {room.status === "published" ? "Veröffentlicht" : "Entwurf"}
           </span>
