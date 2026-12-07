@@ -1,6 +1,6 @@
 # Kreuzworträtsel – Deutschland Reise (A1 crossword adventure)
 
-Status 2026-12-07: **built and tested locally only** – not deployed, not pushed, no production migration (owner's restriction for this task). Migration `a9d4e7c1b3f6`
+Status 2026-12-07: **deployed to production the same day** (overlay 78, backup `pre-crossword-20261207-024826`, frontend slot `.next-b`); not pushed to GitHub (owner). Migration `a9d4e7c1b3f6`
 (head after `f2a8c4d6e1b9`). Student route `/spiele/kreuzwortraetsel`, admin `/admin/games/crossword`, API `/api/v1/games/crossword` + `/api/v1/admin/games/crossword`.
 
 ## 1. What it is

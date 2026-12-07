@@ -656,7 +656,7 @@ notifications, support, advertisements ("Werbung-Banner"), achievements.
 - **Tests:** `test_checkers_rules`, `test_checkers`, `test_checkers_migration`; unit `checkers-board.test.mjs`; E2E `checkers.spec.ts` (two contexts, desktop + Pixel 7).
 - **Details / decisions / limitations:** `docs/GAMES_CHECKERS.md`.
 
-## 28. Kreuzworträtsel – Deutschland Reise (A1 crossword adventure; 2026-12-07, migration `a9d4e7c1b3f6`) — **local only, not deployed, not pushed**
+## 28. Kreuzworträtsel – Deutschland Reise (A1 crossword adventure; 2026-12-07, migration `a9d4e7c1b3f6`) — **deployed 2026-12-07 (overlay 78), not pushed**
 
 - **Backend:** `be/api/games/crossword.py` (`router` `/games/crossword`, `admin_router` `/admin/games/crossword`, both in `_ALL_ROUTERS`), `be/services/games/crossword/` (`layout` pure generator / validator,
   `play` student logic + scoring + unlock, `admin`, `puzzle` publish checks, `assets` image / audio storage + magic-byte checks, `settings_store`, `config`), models `be/models/crossword.py` (6 tables),

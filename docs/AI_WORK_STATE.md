@@ -1,27 +1,26 @@
 # AI work state (2026-12-07, overwrite each session)
 
-## Open now: Kreuzworträtsel – Deutschland Reise (LOCAL ONLY)
-Owner restriction for this task: local work only – no production access, no deploy, no GitHub push, no production migration / env change. Nothing of it is on the server.
+## Done: Kreuzworträtsel – Deutschland Reise is LIVE (overlay 78, 2026-12-07)
 
-**Done and tested locally** (details `docs/GAMES_CROSSWORD.md`, module-registry 28):
-- Backend `services/games/crossword/*`, `api/games/crossword.py`, models + migration `a9d4e7c1b3f6` (6 tables + seed 10 rooms / 60 words), page-management entry.
-- Frontend map, rooms, grid, completion, sound + music, admin (cities, words, preview, publish, audio, settings), hub card, nav item, i18n uz/de, SVG scenes + map.
-- Tests: `test_crossword` 34, `test_crossword_migration`, route-protection + page-management pass; unit 166 pass; E2E `crossword.spec.ts` 13 pass + 1 skipped (admin test on mobile, by design); `checkers.spec.ts` updated for 3 hub cards, all pass.
+Details `docs/GAMES_CROSSWORD.md`, module-registry 28, `current-state.md` (overlay row, backup `pre-crossword-20261207-024826`).
+- Migration `a9d4e7c1b3f6` applied on production (6 tables, 10 rooms / 60 words seeded, all published, 0 attempts), backend restarted, frontend slot `.next-b`.
+- Smoke OK: pages 200 on both hosts, anonymous 401 on the new APIs, 0 tracebacks, Telegram bots untouched.
+- Before the deploy: full local backend suite 1676 passed / 3 known failures (known-issues #33); crossword tests, unit 166, E2E crossword + checkers all green.
+- No test users, attempts or music uploads on production. **Not pushed to GitHub** (owner pushes from GitHub Desktop).
 
-**Next (needs the owner):**
-1. Review the game in the browser (local stack below), then push the tree from GitHub Desktop.
-2. Deploy later via `vizu-deploy`: backup, migration `a9d4e7c1b3f6` SQL preview, backend restart (quiet moment), frontend slot deploy. Production still at head `f2a8c4d6e1b9`.
-3. Optional: real painted art per city (admin upload per city), pronunciation audio, background music files (none uploaded yet).
+## Open (needs the owner / staff)
 
-## Known / not mine
-- `battle-dashboard.spec.ts` "profile photo" fails in the leaderboard step (Battle code untouched by this task; not re-verified on a clean baseline).
-- Dresden and Nürnberg are two-group crosswords (the six A1 words cannot cross into one grid).
-
-## Local stack (all stopped at the end of the session)
-To review: start test PG :54329 (`pg_ctl start -D D:\vz_tmp\pgtest2`), backend uvicorn :8000 on `vizu_gcr_e2e`, frontend `next start` :3000 from `.next-e2e` (`NEXT_DIST_DIR=.next-e2e` must be set for `next start`).
-DBs `vizu_gcr_e2e` and `vizu_gcr_test` are at head `a9d4e7c1b3f6`; `vizu_gcr_mig` is used by the migration test.
+1. Push the local tree from GitHub Desktop (production is ahead of `origin/main`; server checkout = HEAD `c1140b7d` + LF overlays).
+2. Admin → Spiele → Krossvord: upload background music (none yet), optionally real painted art per city (SVG scenes are the default), pronunciation audio.
+3. Dresden and Nürnberg are two-group crosswords (six A1 words cannot cross into one grid).
+4. Real-device check of music / sound effects on a phone (only recipes and UI were tested locally).
+5. `battle-dashboard.spec.ts` "profile photo" fails locally (Battle code untouched; not re-verified on a clean baseline).
 
 ## Older open items
+
 - Mistral key stored on the server but the account answers 402 (owner must activate the free plan); NVIDIA key optional; owner should revoke the pasted GitHub token.
 - 12 NEEDS_ADMIN Modelltest sections and 7 teacher-only Sprechen tasks wait for staff.
-- Owner must push earlier overlays too (production tree is ahead of GitHub).
+
+## Local stack
+
+Test PG :54329 (`D:\vz_tmp\pgtest2`) is stopped after the session; backend / frontend are not running. Start commands: `.claude/rules/testing.md`.
