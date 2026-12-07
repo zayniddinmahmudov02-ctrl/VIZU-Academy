@@ -8,6 +8,7 @@ a retry returns the first order. A paid order that must be undone later is a REF
 Existing paid products (courses, Goethe A1 / Multilevel Modelltests) are NOT in the shop; they could only be added by an administrator as a product, which needs explicit owner approval."""
 
 import re
+import secrets
 from datetime import datetime, timezone
 from pathlib import Path
 from uuid import uuid4
@@ -17,9 +18,13 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.models.coin import SHOP_CATEGORIES, CoinShopOrder, CoinShopProduct, CoinUserItem
+from app.models.promo_code import APPROVAL_ACTIVE, APPROVAL_DISABLED, CATEGORY_COURSES, PromoCode
 from app.services.coin import audit, config, fraud, ledger, notify, settings, wallet
 
 
+PROMO_CATEGORY = "PROMO"  # a discount promo code for the video courses: the purchase issues the student a personal, single-use code (promo_codes), nothing goes to the inventory
+PROMO_CAMPAIGN = "VIZU Coin Shop"
+PROMO_ORDER_NOTE = "coin_shop_order:"  # promo_codes.review_note = this + the order id (ties a code to its order for a refund)
 IMAGE_ROOT = Path("app/protected_storage/coin-shop")  # product pictures: decoded + re-encoded WebP with random names (services/battle/media.py), served by GET /coin-shop/image/{name}
 IMAGE_MAX_SIDE = 640
 COSMETIC_CATEGORIES = ("BACKGROUND", "FRAME")  # profile customisation: `delivery_payload.style` carries the CSS-safe style tokens the profile page draws
@@ -69,6 +74,8 @@ def _on_sale(p: CoinShopProduct, now: datetime) -> bool:
 def product_view(p: CoinShopProduct, owned: int = 0, admin: bool = False) -> dict:
     item = {"id": str(p.id), "code": p.code, "name": p.name, "description": p.description, "image_url": p.image_url, "category": p.category, "price_vc": int(p.price_vc),
             "price_uzs": config.uzs(int(p.price_vc)), "style": (p.delivery_payload or {}).get("style") if p.category in COSMETIC_CATEGORIES else None, "stock": p.stock, "per_user_limit": p.per_user_limit, "owned": owned, "sold_out": p.stock is not None and p.stock <= 0, "ends_at": p.ends_at}
+    if p.category == PROMO_CATEGORY:
+        item["discount_percent"] = promo_percent(p)
     if admin:
         item.update(is_active=p.is_active, starts_at=p.starts_at, delivery_method=p.delivery_method, delivery_payload=p.delivery_payload, sort_order=p.sort_order)
     return item
@@ -118,9 +125,40 @@ def _spend_legs(user_id, accounts, price: int, categories: list[str] | None = No
     return legs
 
 
+def promo_percent(product: CoinShopProduct) -> int | None:
+    """The percentage a PROMO product gives (delivery_payload.discount_percent, 1..90) or None when the payload is not valid."""
+    value = (product.delivery_payload or {}).get("discount_percent")
+    return value if isinstance(value, int) and not isinstance(value, bool) and 1 <= value <= 90 else None
+
+
+def _issue_promo_codes(db: Session, user_id, product: CoinShopProduct, order: CoinShopOrder) -> None:
+    """One personal code per unit bought: PERCENT, used once, only by this student, for the single course levels (COURSES, no level list = every level). Approved and active at once -
+    the VC payment is the approval. Codes are never reused by another account (assigned_user_id). The percentage is applied by the checkout to the price that is already reduced."""
+    percent = promo_percent(product)
+    if percent is None:
+        raise ValueError("promo product without a valid discount_percent")
+    now = datetime.now(timezone.utc)
+    for _ in range(order.quantity):
+        code = None
+        for _attempt in range(8):
+            candidate = f"VC{percent}-" + "".join(secrets.choice("ABCDEFGHJKLMNPQRSTUVWXYZ23456789") for _ in range(8))
+            if db.scalar(select(PromoCode.id).where(PromoCode.code == candidate)) is None:
+                code = candidate
+                break
+        if code is None:
+            raise ValueError("could not generate a unique promo code")
+        db.add(PromoCode(code=code, campaign=f"{PROMO_CAMPAIGN} -{percent}%", discount_type="PERCENT", discount_value=percent, max_uses=1, max_uses_per_user=1,
+                         product_category=CATEGORY_COURSES, applicable_course_ids=[], applicable_package_codes=[], assigned_user_id=user_id, approval_status=APPROVAL_ACTIVE,
+                         is_active=True, approved_at=now, review_note=f"{PROMO_ORDER_NOTE}{order.id}"))
+    order.status, order.delivered_at = "COMPLETED", now
+
+
 def _deliver(db: Session, user_id, product: CoinShopProduct, order: CoinShopOrder) -> None:
     if product.delivery_method == "MANUAL":
         order.status = "AWAITING_FULFILLMENT"
+        return
+    if product.category == PROMO_CATEGORY:
+        _issue_promo_codes(db, user_id, product, order)
         return
     item = db.scalar(select(CoinUserItem).where(CoinUserItem.user_id == user_id, CoinUserItem.product_id == product.id).with_for_update())
     if item is None:
@@ -198,6 +236,14 @@ def inventory(db: Session, user) -> list[dict]:
              "style": (p.delivery_payload or {}).get("style") if p.category in COSMETIC_CATEGORIES else None} for it, p in rows]
 
 
+def my_promo_codes(db: Session, user) -> list[dict]:
+    """The student's own promo codes bought in the shop, newest first (never someone else's: assigned_user_id). status: available / used / disabled (refunded)."""
+    rows = db.scalars(select(PromoCode).where(PromoCode.assigned_user_id == user.id, PromoCode.campaign.like(f"{PROMO_CAMPAIGN}%"))
+                      .order_by(PromoCode.created_at.desc()).limit(200)).all()
+    return [{"code": p.code, "discount_percent": p.discount_value, "created_at": p.created_at,
+             "status": "used" if p.used_count >= 1 else "available" if p.is_active and p.approval_status == APPROVAL_ACTIVE else "disabled"} for p in rows]
+
+
 def set_equipped(db: Session, user, product_id, equipped: bool) -> dict:
     item = db.scalar(select(CoinUserItem).where(CoinUserItem.user_id == user.id, CoinUserItem.product_id == product_id).with_for_update())
     if item is None or item.quantity <= 0:
@@ -231,7 +277,12 @@ def refund_order(db: Session, admin, order_id, reason: str, ip: str | None = Non
         raise _err(404, "ORDER_NOT_FOUND")
     if order.status not in ("COMPLETED", "AWAITING_FULFILLMENT") or order.spend_tx_id is None:
         raise _err(409, "ORDER_NOT_REFUNDABLE")
+    codes = list(db.scalars(select(PromoCode).where(PromoCode.review_note == f"{PROMO_ORDER_NOTE}{order.id}").with_for_update()))
+    if any(c.used_count >= 1 for c in codes):  # a code that already paid for a course cannot be taken back
+        raise _err(409, "PROMO_ALREADY_USED")
     with db.begin_nested():
+        for c in codes:
+            c.is_active, c.approval_status = False, APPROVAL_DISABLED
         tx, _ = ledger.reverse(db, order.spend_tx_id, reason=reason.strip(), idempotency_key=f"shop-refund:{order.id}", description_key="shop_refund", tx_type="REFUND")
         if order.product_id is not None:
             product = db.scalar(select(CoinShopProduct).where(CoinShopProduct.id == order.product_id).with_for_update())

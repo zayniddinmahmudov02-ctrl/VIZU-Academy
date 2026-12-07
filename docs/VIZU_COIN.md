@@ -57,6 +57,14 @@ Cosmetics: 7 BACKGROUND products (30 VC) and 8 FRAME products (10 VC), `per_user
 `frontend/src/features/coin/lib/cosmetics.ts` re-validates. Equipped items: `GET /coin-shop/my/equipped` (header avatar, profile). Product images: `POST /admin/economy/shop/image`
 (extension + MIME + real content, re-encoded to WebP, random name, `app/protected_storage/coin-shop`), public `GET /coin-shop/image/{name}`.
 
+### Discount promo codes for video courses (category PROMO, migration 2c9a4e7d1b6)
+
+Five shop products (owner prices): 10 % = 250 VC, 20 % = 500 VC, 30 % = 650 VC, 40 % = 800 VC, 50 % = 1000 VC (delivery_payload.discount_percent, validated 1..90; admin cannot save another value). Buying one (quantity = number of codes) issues
+a personal PromoCode of the existing promo system: PERCENT, max_uses 1 / max_uses_per_user 1, category COURSES with no level list (= every single course level A1-C1), ssigned_user_id = the buyer (nobody else can use it), ACTIVE at once
+(code = VC<percent>-XXXXXXXX, no expiry, eview_note = coin_shop_order:<order id>). The checkout (izu_pay) takes the percentage from the offer's current sale price, i.e. on top of the already reduced price. Nothing goes to the inventory.
+GET /coin-shop/my/promo-codes lists the student's own codes (available / used / disabled); the UI shows them in the Shop tab with a copy button. Refund of the order disables an unused code and is refused (409 PROMO_ALREADY_USED)
+once the code paid for a course. A delivery failure (invalid percentage, no unique code) rolls the VC back. **Not covered:** course packages (A1->B1, A1->C1) - the promo system keeps one product category per code; the Multilevel Premium and Modelltests.
+
 ### VC for courses (`course_vc.py`, table `coin_vc_offers`)
 
 Only Angebote offers that staff enabled (Admin → Shop → VC-Kurse, `PUT /admin/economy/vc-courses/{code}`) can be bought with VC; price = ceil(sale price / 100) VC. `POST /coin/vc-courses/{code}/purchase`

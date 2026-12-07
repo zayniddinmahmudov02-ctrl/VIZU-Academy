@@ -302,6 +302,10 @@ def _product_values(data: dict, partial: bool) -> dict:
         payload = out.get("delivery_payload") or {}
         if not shop.valid_style(category, payload.get("style")):
             raise _err(422, "FIELD_INVALID: delivery_payload.style")
+    if category == shop.PROMO_CATEGORY and ("delivery_payload" in data or not partial):  # discount promo codes: the percentage is validated, never free text
+        percent = (out.get("delivery_payload") or {}).get("discount_percent")
+        if not isinstance(percent, int) or isinstance(percent, bool) or not 1 <= percent <= 90 or out.get("delivery_method", data.get("delivery_method", "INVENTORY")) != "INVENTORY":
+            raise _err(422, "FIELD_INVALID: delivery_payload.discount_percent")
     return out
 
 

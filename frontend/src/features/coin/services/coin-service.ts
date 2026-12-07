@@ -98,6 +98,15 @@ export interface ShopProduct {
   ends_at: string | null;
   /** Style tokens of a profile background / frame (BACKGROUND, FRAME); null for every other product. */
   style: CosmeticStyle | null;
+  /** PROMO products only: the percentage of the discount code the purchase issues. */
+  discount_percent?: number | null;
+}
+
+export interface ShopPromoCode {
+  code: string;
+  discount_percent: number;
+  created_at: string;
+  status: "available" | "used" | "disabled";
 }
 
 export type CosmeticStyle =
@@ -249,6 +258,7 @@ export const getShop = (category?: string) =>
 export const buyProduct = (product_id: string, idempotency_key: string, quantity = 1) =>
   api.post<{ order: ShopOrder; wallet: WalletSummary }>("/api/v1/coin-shop/purchase", { product_id, idempotency_key, quantity }).then((r) => r.data);
 export const getShopOrders = () => api.get<Page<ShopOrder>>("/api/v1/coin-shop/my/orders", { params: { page: 1, page_size: 20 } }).then((r) => r.data);
+export const getMyPromoCodes = () => api.get<{ items: ShopPromoCode[] }>("/api/v1/coin-shop/my/promo-codes").then((r) => r.data);
 export const getInventory = () => api.get<{ items: InventoryItem[] }>("/api/v1/coin-shop/my/inventory").then((r) => r.data);
 export const setEquipped = (product_id: string, equipped: boolean) => api.post(`/api/v1/coin-shop/my/inventory/${product_id}/equip`, { equipped }).then((r) => r.data);
 

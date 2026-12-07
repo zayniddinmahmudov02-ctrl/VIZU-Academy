@@ -9,7 +9,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { CosmeticPreview } from "@/features/coin/components/cosmetics";
 import { coinMessage, fmt, fmtDate } from "@/features/coin/lib/format";
 import {
-  buyCourseWithVc, buyProduct, getInventory, getShop, getShopOrders, getVcCourses, getWalletHome, newKey, setEquipped, type ShopProduct, type VcCourse,
+  buyCourseWithVc, buyProduct, getInventory, getMyPromoCodes, getShop, getShopOrders, getVcCourses, getWalletHome, newKey, setEquipped, type ShopProduct, type VcCourse,
 } from "@/features/coin/services/coin-service";
 import { useTranslation } from "@/lib/i18n/use-translation";
 import { cn } from "@/lib/utils";
@@ -17,7 +17,7 @@ import { cn } from "@/lib/utils";
 const card = "rounded-card bg-surface-card p-5 shadow-[var(--shadow-card)] ring-1 ring-surface-border";
 const primary = "rounded-lg bg-accent-blue px-4 py-2 text-sm font-semibold text-white hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50";
 const secondary = "rounded-lg px-4 py-2 text-sm font-semibold text-text-secondary ring-1 ring-surface-border hover:bg-surface-hover disabled:opacity-50";
-const WALLET_KEYS = ["coin-shop", "coin-wallet", "coin-inventory", "coin-shop-orders", "coin-history", "coin-equipped", "coin-vc-courses"];
+const WALLET_KEYS = ["coin-shop", "coin-wallet", "coin-inventory", "coin-shop-orders", "coin-history", "coin-equipped", "coin-vc-courses", "coin-promo-codes"];
 
 function ProductCard({ p, balance, onBought }: { p: ShopProduct; balance: number; onBought: (name: string) => void }) {
   const { t } = useTranslation();
@@ -44,7 +44,12 @@ function ProductCard({ p, balance, onBought }: { p: ShopProduct; balance: number
       {cosmetic && preview && <div className="mb-3"><CosmeticPreview category={p.category} style={p.style} name={p.name} /></div>}
       {p.image_url && !cosmetic && <img src={p.image_url} alt={p.name} loading="lazy" className="mb-3 h-32 w-full rounded-lg object-cover" data-testid="shop-product-image" />}
       <p className="font-semibold text-text-primary">{p.name}</p>
-      {p.description && <p className="mt-0.5 text-xs text-text-muted">{p.description}</p>}
+      {p.category === "PROMO" && p.discount_percent ? (
+        <>
+          <p className="mt-1 inline-block self-start rounded-full bg-accent-gold/20 px-2 py-0.5 text-xs font-bold text-text-primary" data-testid="shop-promo-badge">{t("coin.promoBadge", { n: p.discount_percent })}</p>
+          <p className="mt-1 text-xs text-text-muted">{t("coin.promoNote", { n: p.discount_percent })}</p>
+        </>
+      ) : p.description && <p className="mt-0.5 text-xs text-text-muted">{p.description}</p>}
       <p className="mt-2 text-xl font-extrabold text-text-primary">{fmt(p.price_vc)} <span className="text-sm text-accent-gold">VC</span></p>
       <p className="text-xs text-text-muted" data-testid="shop-price-uzs">{t("coin.inUzs", { uzs: fmt(p.price_uzs) })}</p>
       <p className="text-xs text-text-muted">
@@ -142,6 +147,32 @@ function VcCourses({ onBought }: { onBought: (name: string) => void }) {
   );
 }
 
+/** The student's own discount codes bought with VC: copy one and enter it at the VIZU Pay checkout of a course. Hidden until the first code exists. */
+function PromoCodes() {
+  const { t } = useTranslation();
+  const [copied, setCopied] = useState("");
+  const codes = useQuery({ queryKey: ["coin-promo-codes"], queryFn: getMyPromoCodes, retry: false });
+  if (!codes.data || codes.data.items.length === 0) return null;
+  const copy = (code: string) => { navigator.clipboard?.writeText(code).then(() => { setCopied(code); setTimeout(() => setCopied(""), 2000); }).catch(() => undefined); };
+  return (
+    <section className={card} data-testid="shop-promo-codes">
+      <h2 className="text-lg font-bold text-text-primary">{t("coin.promoTitle")}</h2>
+      <p className="text-sm text-text-secondary">{t("coin.promoLead")}</p>
+      <ul className="mt-2 divide-y divide-surface-border">
+        {codes.data.items.map((c) => (
+          <li key={c.code} className="flex flex-wrap items-center justify-between gap-2 py-2" data-testid="shop-promo-code" data-status={c.status}>
+            <div className="min-w-0">
+              <p className="font-mono text-sm font-bold tracking-wide text-text-primary">{c.code}</p>
+              <p className="text-xs text-text-muted">−{c.discount_percent}% · {t(`coin.promoStatus_${c.status}`)} · {fmtDate(c.created_at)}</p>
+            </div>
+            {c.status === "available" && <button type="button" className={secondary} onClick={() => copy(c.code)} data-testid="shop-promo-copy">{copied === c.code ? t("coin.promoCopied") : t("coin.promoCopy")}</button>}
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 function Inventory() {
   const { t } = useTranslation();
   const qc = useQueryClient();
@@ -220,6 +251,7 @@ export default function ShopPanel() {
           )}
         </>
       )}
+      {shop.data && <PromoCodes />}
       {shop.data && <Inventory />}
     </div>
   );

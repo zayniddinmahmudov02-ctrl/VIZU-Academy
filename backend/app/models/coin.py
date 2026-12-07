@@ -273,7 +273,7 @@ class CoinPaymentEvent(BaseModel):
 
 # ---- shop -------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-SHOP_CATEGORIES = ("AVATAR", "FRAME", "THEME", "BADGE", "HINT", "CROSSWORD_HINT", "GAME_FEATURE", "COLLECTIBLE", "SEASONAL", "ACCESS", "BACKGROUND")
+SHOP_CATEGORIES = ("AVATAR", "FRAME", "THEME", "BADGE", "HINT", "CROSSWORD_HINT", "GAME_FEATURE", "COLLECTIBLE", "SEASONAL", "ACCESS", "BACKGROUND", "PROMO")
 DELIVERY_METHODS = ("INVENTORY", "MANUAL")
 
 

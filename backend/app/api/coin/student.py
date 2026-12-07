@@ -259,6 +259,12 @@ def shop_my_orders(page: int = Query(1, ge=1, le=100000), page_size: int = Query
     return shop.my_orders(db, user, page, page_size)
 
 
+@shop_router.get("/my/promo-codes")
+def shop_my_promo_codes(db: Session = Depends(get_db), user: User = Depends(get_current_user)):
+    """The student's own discount codes bought with VC (used at the checkout of a course level)."""
+    return {"items": shop.my_promo_codes(db, user)}
+
+
 @shop_router.get("/my/inventory")
 def shop_inventory(db: Session = Depends(get_db), user: User = Depends(get_current_user)):
     return {"items": shop.inventory(db, user)}
