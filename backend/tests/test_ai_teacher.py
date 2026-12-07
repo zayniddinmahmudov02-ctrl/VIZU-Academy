@@ -306,6 +306,39 @@ class TestAiTeacher(unittest.TestCase):
                 self.assertEqual(out["answer"], "Brazil won in 2002.")
             self.assertEqual(len(seen), 3)  # nothing is filtered before the model
             self.assertNotIn("ONLY", seen[0])
+
+    def test_the_model_knows_the_platform_and_the_student_but_no_contact_data(self):
+        from app.services.ai_teacher import service
+
+        seen = []
+        with self.Session() as db, patch.object(service, "call_model", lambda s, t: seen.append(s) or json.dumps({"in_scope": True, "answer": "Salom"})):
+            u = self._user(db)
+            u.first_name, u.last_name, u.phone_number = "Dilnoza<b>", "Karimova", "+998901234567"
+            db.commit()
+            service.chat(db, u, "Men haqimda nimalarni bilasan?", "B1")
+            email = u.email
+        system = seen[0]
+        self.assertIn("ABOUT VIZU ACADEMY", system)
+        self.assertIn("A1 14, A2 14, B1 20, B2 30, C1 22", system)
+        self.assertIn("- First name: Dilnoza", system)
+        self.assertIn("- Level chosen in the chat: B1", system)
+        self.assertIn("- Completed lessons: none yet", system)
+        self.assertIn("AI Ustoz questions today: 1 of 50", system)
+        self.assertIn('"in_scope"', system.splitlines()[-1])
+        for private in (email, "Karimova", "+998901234567", "<b>"):
+            self.assertNotIn(private, system)
+
+    def test_a_failing_profile_never_breaks_the_answer(self):
+        from app.services.ai_teacher import service
+
+        seen = []
+        with self.Session() as db, patch.object(service, "call_model", lambda s, t: seen.append(s) or json.dumps({"in_scope": True, "answer": "ok"})), \
+                patch.object(service, "student_profile", side_effect=RuntimeError("boom")):
+            u = self._user(db)
+            self.assertEqual(service.chat(db, u, "Hallo?", "A1")["answer"], "ok")
+        self.assertIn("ABOUT VIZU ACADEMY", seen[0])
+        self.assertNotIn("ABOUT THE STUDENT", seen[0])
+
     def test_refused_exchanges_stay_in_the_history_but_never_reach_the_model_again(self):
         from app.services.ai_teacher import service
 

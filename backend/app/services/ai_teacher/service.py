@@ -36,6 +36,7 @@ from app.core.logging.logger import logger
 from app.models.ai_teacher import ROLE_ASSISTANT, ROLE_USER, AiTeacherMessage, AiTeacherUsage
 from app.models.user import User
 from app.services.ai_failover import FREE_PROVIDERS
+from app.services.ai_teacher.context import PROJECT_INFO, student_profile
 from app.services.mock_exam.ai_service import GEMINI_ENDPOINT, AIServiceError, _extract_json, _require_api_key
 
 DAILY_LIMIT = 50
@@ -317,6 +318,21 @@ def _gate(user_id):
             _busy_users.discard(user_id)
 
 
+OUTPUT_REMINDER = 'OUTPUT reminder: reply with the single JSON object {"in_scope": true|false, "answer": "<text>"} and nothing else.'
+
+
+def _system_prompt(db: Session, user: User, level: str) -> str:
+    """Instructions + platform facts + the asking student's own profile (services/ai_teacher/context.py). The profile is optional: when it cannot be built the
+    question is still answered with the platform facts."""
+    try:
+        profile = student_profile(db, user, level, usage(db, user)["used"], DAILY_LIMIT)
+    except Exception as exc:
+        db.rollback()
+        logger.warning("ai_teacher profile failed: %s", type(exc).__name__)
+        profile = ""
+    return "\n\n".join(part for part in (SYSTEM_PROMPT, PROJECT_INFO, profile, OUTPUT_REMINDER) if part)
+
+
 def chat(db: Session, user: User, message: str, level: str) -> dict:
     text = re.sub(r"[ \t]+", " ", (message or "").replace("\r", "")).strip()
     if not text or len(text) > MAX_MESSAGE:
@@ -337,8 +353,9 @@ def chat(db: Session, user: User, message: str, level: str) -> dict:
             raise _err(429, f"AI_TEACHER_LIMIT: {LIMIT_TEXT}")
         try:
             turns = _recent_turns(db, user_id) + [{"role": ROLE_USER, "content": f"Level: {level}\n<student_message>\n{text}\n</student_message>"}]
+            system = _system_prompt(db, user, level)
             db.rollback()  # end the read transaction: the connection goes back to the pool while the AI works
-            in_scope, answer = parse_answer(call_model(SYSTEM_PROMPT, turns))
+            in_scope, answer = parse_answer(call_model(system, turns))
         except Exception as exc:  # AIServiceError, network, anything: the slot goes back, the question is kept, the student sees a neutral message
             release(db, user_id, day)
             logger.warning("ai_teacher failed: %s %s", type(exc).__name__, str(exc)[:200] if isinstance(exc, AIServiceError) else "")  # provider + HTTP code only, never a key or a question
