@@ -29,7 +29,19 @@ Not installed on the server: `httpx`/`httpx2` (no TestClient), `openpyxl`.
 
 ## Host facts (2026-11-21)
 
-- Ubuntu 24.04.4 LTS, 2 vCPU, 3.8 GiB RAM, ~212 GiB free. UFW inactive, `iptables` INPUT ACCEPT (no host firewall); from outside TCP 7881 and
+- Ubuntu 24.04.4 LTS, 3 vCPU, 7.9 GiB RAM since 2026-12-08 (before: 2 vCPU, 3.8 GiB), ~212 GiB free. UFW active since 2026-12-08 (see "Server configuration" below; before: inactive); from outside TCP 7881 and
   UDP 3478 answer, TCP 7880 does not (loopback only). `vizu-deutsch.com` is Cloudflare-proxied (WebSockets pass); media goes to the origin IP.
 - TLS certificate (Let's Encrypt, apex + `www`) expires 2027-02-18. No `meet.` / `turn.` DNS records exist (not needed for signaling).
 - Backend venv got `livekit-api==2.0.1` (+ aiohttp, protobuf, PyJWT, livekit-protocol …; `pip check` clean); `pip-freeze-before.txt` is in the backup.
+
+## Server configuration (2026-12-08, after the upgrade to 3 vCPU / 7.9 GiB)
+
+Backup and rollback: `/var/backups/vizu/pre-serverupg-20261208-183234/` (`etc-before.tar`, stage logs per area, `overlay86/overlay-originals.tar`). Every change is a drop-in file, so removing the file and `daemon-reload` / reload undoes it.
+
+- **Backend**: `/etc/systemd/system/vizu-backend.service.d/40-performance.conf` (resets `ExecStart`): `uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 3 --timeout-graceful-shutdown 20 --timeout-keep-alive 30`, `MemoryHigh=4G`, `MemoryMax=6G`, systemd sandbox options. venv has `uvloop` + `httptools` (uvicorn picks them up). Background jobs are multi-process safe (advisory locks, `SKIP LOCKED`); per-process state: AI Teacher gate semaphores (8 + 8 per worker), site_stats TTL cache. DB pools per worker: engine 10 + 20, worker engine 4 + 4. Every router is mounted twice and Starlette tries the ~2 470 routes in order, so `main.py` mounts `/api/v1` first.
+- **Frontend**: `vizu-frontend.service.d/40-performance.conf`: `npm run start -- -H 127.0.0.1`, `MemoryHigh=2G`, `MemoryMax=3G`, sandbox options. Ports 8000 and 3000 are loopback only.
+- **PostgreSQL 16**: `/etc/postgresql/16/main/conf.d/90-vizu-tuning.conf` (`max_connections` 300, shared buffers, slow-query log > 1 s, `log_lock_waits`, `idle_in_transaction_session_timeout`). `postgres -C shared_buffers` prints 8 kB blocks, not "2GB".
+- **nginx**: `/api` is a plain `proxy_pass http://127.0.0.1:8000` (an upstream keepalive made `/api` ~35 ms slower and was reverted); only `location /` uses the `vizu_web` keepalive upstream. TLS 1.2 / 1.3 only, `server_tokens off`, access log carries `rt=` / `urt=` timings. `sites-enabled/vizu-deutsch.com` is a symlink.
+- **Firewall / SSH**: ufw allows 22, 80, 443, 7881/tcp, 7882/udp, 3478/udp, 30000:40000/udp and 10000/tcp (Telegram bot, untouched). When changing rules arm a safety timer first (`systemd-run --on-active=15min ufw --force disable`). fail2ban `sshd` jail (`jail.d/60-vizu.local`, `ignoreip` = the owner's login IPs). `sshd_config.d/60-vizu-hardening.conf`: MaxAuthTries 3, LoginGraceTime 30, X11 off (first match wins in `sshd_config.d`). Password login and root login are still allowed (owner decision pending).
+- **System**: `/etc/sysctl.d/99-vizu-performance.conf` (BBR + network / kernel hardening), `/etc/modules-load.d/vizu-bbr.conf`, journald cap `journald.conf.d/50-vizu.conf`. New kernel is installed but active only after a reboot. Run apt with `NEEDRESTART_MODE=l NEEDRESTART_SUSPEND=1` so the bots are not restarted by needrestart.
+- **Not done (owner)**: SSH keys only / no root password, 443 only from Cloudflare, non-root service user, CSP / X-Frame-Options headers.

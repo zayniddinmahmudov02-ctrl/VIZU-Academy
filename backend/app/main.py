@@ -437,17 +437,21 @@ _ALL_ROUTERS = [
     health_router,
 ]
 
-# 1. Legacy bare mounts — preserved exactly as before.
-for _router in _ALL_ROUTERS:
-    app.include_router(_router)
+# Order matters for speed: Starlette tries the routes one after the other and ~99 % of the traffic uses /api/v1, so those mounts come first
+# (2026-12-08: with the ~1 200 bare routes in front, every /api/v1 request spent ~6 ms of CPU just on route matching). No path of the bare
+# mounts can match a /api/v1 path or the other way round, so the order changes no behaviour.
 
+# 1. Standardized /api/v1 mounts — the official API surface going forward.
 # certificate_router has never had a bare mount — /api/v1/certificates was
-# always its only address, already compliant with the standard below.
+# always its only address, already compliant with the standard.
 app.include_router(certificate_router, prefix=settings.API_V1_PREFIX)
 
-# 2. Standardized /api/v1 mounts — the official API surface going forward.
 for _router in _ALL_ROUTERS:
     app.include_router(_router, prefix=settings.API_V1_PREFIX)
+
+# 2. Legacy bare mounts — preserved exactly as before.
+for _router in _ALL_ROUTERS:
+    app.include_router(_router)
 
 # Startup guard: the attempt API must be reachable at both the current and the
 # legacy (pre-rename) address, otherwise fail fast instead of 404ing in prod.
