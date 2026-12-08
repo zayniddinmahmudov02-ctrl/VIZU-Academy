@@ -6,6 +6,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
+import CatalogView from "@/features/coin/components/catalog-view";
 import { CosmeticPreview } from "@/features/coin/components/cosmetics";
 import { coinMessage, fmt, fmtDate } from "@/features/coin/lib/format";
 import {
@@ -182,11 +183,11 @@ function Inventory() {
     mutationFn: (v: { id: string; on: boolean }) => setEquipped(v.id, v.on),
     onSuccess: () => { qc.invalidateQueries({ queryKey: ["coin-inventory"] }); qc.invalidateQueries({ queryKey: ["coin-equipped"] }); },
   });
+  const hasItems = (inventory.data?.items.length ?? 0) > 0; // the Shop sells no profile decorations any more: the inventory card only shows for items bought earlier
   return (
-    <div className="grid gap-5 md:grid-cols-2">
-      <section className={card} data-testid="shop-inventory">
+    <div className={cn("grid gap-5", hasItems && "md:grid-cols-2")}>
+      {hasItems && <section className={card} data-testid="shop-inventory">
         <h2 className="text-lg font-bold text-text-primary">{t("coin.inventoryTitle")}</h2>
-        {inventory.data && inventory.data.items.length === 0 && <p className="mt-2 text-sm text-text-secondary">{t("coin.inventoryEmpty")}</p>}
         <ul className="mt-2 divide-y divide-surface-border">
           {inventory.data?.items.map((i) => (
             <li key={i.product_id} className="flex items-center justify-between gap-2 py-2" data-testid="shop-item" data-equipped={i.equipped ? "1" : "0"}>
@@ -195,7 +196,7 @@ function Inventory() {
             </li>
           ))}
         </ul>
-      </section>
+      </section>}
       <section className={card} data-testid="shop-orders">
         <h2 className="text-lg font-bold text-text-primary">{t("coin.shopOrdersTitle")}</h2>
         {orders.data && orders.data.items.length === 0 && <p className="mt-2 text-sm text-text-secondary">{t("coin.inventoryEmpty")}</p>}
@@ -230,6 +231,7 @@ export default function ShopPanel() {
         {wallet.data && <p className="mt-2 inline-block rounded-full bg-surface-card px-4 py-1 text-sm font-bold text-text-primary ring-1 ring-surface-border" data-testid="shop-balance">{fmt(balance)} VC</p>}
       </div>
       {notice && <p className="rounded-xl bg-success/15 p-3 text-center text-sm font-semibold text-text-primary" role="status" data-testid="shop-notice">{t("coin.bought")} {notice}</p>}
+      <CatalogView />
       <VcCourses onBought={setNotice} />
       {off && <p className={cn(card, "text-sm text-text-secondary")} data-testid="shop-disabled">{t("coin.shopOff")}</p>}
       {shop.isLoading && <div className="h-32 animate-pulse rounded-card bg-surface-hover" aria-busy="true" />}

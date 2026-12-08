@@ -1,3 +1,4 @@
+import type { CheckoutVc } from "@/features/coin/lib/checkout-vc";
 import { api } from "@/services/api";
 
 import type { MlOrder } from "./multilevel-premium-service";
@@ -36,7 +37,21 @@ export async function getGoetheStatus(): Promise<GoetheStatus> {
   return (await api.get<GoetheStatus>("/api/v1/vizu-pay/goethe-a1")).data;
 }
 
+export interface GoetheQuote {
+  base_amount: number;
+  final_amount: number;
+  /** VIZU Coin part payment (at most 50 % of the price) and the UZS still to pay after it */
+  vc: CheckoutVc;
+  payable_amount: number;
+}
+
+export async function getGoetheQuote(vcAmount?: number): Promise<GoetheQuote> {
+  return (await api.get<GoetheQuote>("/api/v1/vizu-pay/goethe-a1/quote", { params: vcAmount && vcAmount > 0 ? { vc_amount: vcAmount } : {} })).data;
+}
+
 export interface GoetheOrderInput {
+  /** VC the student wants to pay with (the server limits it to half of the price) */
+  vcAmount?: number;
   noReceipt: boolean;
   receipt?: File | null;
   paidDate?: string;
@@ -47,6 +62,7 @@ export interface GoetheOrderInput {
 /** Multipart: no amount is ever sent — the server computes it. */
 export async function createGoetheOrder(input: GoetheOrderInput): Promise<MlOrder> {
   const form = new FormData();
+  if (input.vcAmount && input.vcAmount > 0) form.append("vc_amount", String(Math.floor(input.vcAmount)));
   form.append("no_receipt", input.noReceipt ? "true" : "false");
   if (!input.noReceipt && input.receipt) form.append("proof", input.receipt);
   if (input.paidDate) form.append("paid_date", input.paidDate);

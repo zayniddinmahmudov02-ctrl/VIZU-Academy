@@ -1,6 +1,12 @@
-# AI work state (2026-12-08, overwrite each session)
+# AI work state (2026-12-09, overwrite each session)
 
-## DEPLOYED today (owner asked each; none pushed to GitHub)
+## LOCAL ONLY, NOT deployed (owner spec: VC part payment max 50 %, educational Shop catalog, My Products)
+
+- Built and tested locally, spec §19 = no deploy / push: `checkout.py` (VC part payment <= 50 % of the amount due, server-enforced, atomic with the order, given back on reject / fail / cancel / expire / refund), migration `a3d8f5b2c7e1` (`subscription_orders.vc_amount` / `vc_discount_amount`), `/coin-shop/catalog`, `/coin-shop/my/products`, UI `VcPartPay` in 3 checkout modals, `/my-products`, cosmetics hidden, full-VC course purchase closed. Details: module-registry §29, `VIZU_COIN.md`.
+- Tests: `test_checkout_vc` 16 + migration, coin / wallet / route 99, 58 payment files 287, unit 172, tsc clean, E2E wallet-economy + vizu-coin 38/38 (desktop + Pixel 7). Not tested: real phone, real payment provider (manual gateway only). Stale local E2E: `multilevel-premium` (known-issues #42), `goethe-a1` (local exam image missing).
+- To release: owner says "deploy qil" -> backup, offline SQL review of `a3d8f5b2c7e1`, restart, frontend slot. Owner decisions open: PROMO discount-code products (VC-only) vs "no full VC"; 50 % is taken from the amount still due after promo / medal; books / online / teacher courses not in the catalog; the 20 VC purchase reward still pays on part-paid orders; last sentence of the spec was cut off ("Do not enable full VC purchases in ...").
+
+## DEPLOYED 2026-12-08 (owner asked each; none pushed to GitHub)
 
 - **Server upgrade work + overlay 86** (owner: "Server darajasini oshirdim endi optimallashtir ... xafsizlikni kuchaytir ... hisobot ber"): server is now 3 vCPU / 7.9 GB. Backend `--workers 3` on 127.0.0.1 with uvloop + httptools, `/api/v1` routers mounted before the bare ones (`main.py`), PostgreSQL tuning + slow-query / lock-wait log, nginx (TLS 1.2+, `rt=` log, keepalive only for Next.js), sysctl / BBR, journald cap, ufw + fail2ban, SSH MaxAuthTries 3, ports 8000 / 3000 loopback only, systemd sandbox + memory limits. Details and rollback: `deployment-map.md` "Server configuration", backup `/var/backups/vizu/pre-serverupg-20261208-183234`.
 - Measured on the server (ab): health 57 -> 250-294 req/s, releases/latest 32 -> 96-105 req/s, 0 failed, sequential health 17 ms direct / 28 ms via nginx + TLS. Final state: all services active, 0 backend errors since the 19:17:41 restart, 0 slow queries, fail2ban 1 IP banned so far, load ~1.1 on 3 cores, 5.7 GB RAM free.
@@ -23,4 +29,4 @@
 
 ## Local stack
 
-Local test PG :54329 (`D:\vz_tmp\pgtest2`) stopped; no `.next-e2e`; `backend/uploads` removed. Deploy tooling of today: `D:\vz_tmp\work\fr_*` / `pr_*` / `pg_*` / `pg2_*` / `up_*` (server upgrade).
+Local test PG :54329 (`D:\vz_tmp\pgtest2`) stopped; no `.next-e2e`; `backend/uploads` removed; `frontend/tsconfig.json` restored. Deploy tooling of today: `D:\vz_tmp\work\fr_*` / `pr_*` / `pg_*` / `pg2_*` / `up_*` (server upgrade).

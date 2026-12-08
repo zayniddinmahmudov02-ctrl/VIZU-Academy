@@ -257,6 +257,65 @@ export const getShop = (category?: string) =>
   api.get<{ items: ShopProduct[]; categories: string[] }>("/api/v1/coin-shop", { params: category ? { category } : {} }).then((r) => r.data);
 export const buyProduct = (product_id: string, idempotency_key: string, quantity = 1) =>
   api.post<{ order: ShopOrder; wallet: WalletSummary }>("/api/v1/coin-shop/purchase", { product_id, idempotency_key, quantity }).then((r) => r.data);
+export type CatalogStatus = "AVAILABLE" | "OWNED" | "PENDING" | "COMING_SOON" | "UNAVAILABLE";
+export type CatalogCategory = "VIDEO_COURSES" | "GOETHE" | "MULTILEVEL";
+
+/** One existing paid product of the educational Shop (server data: price, the 50 % VC limit and the caller's own status). */
+export interface CatalogItem {
+  key: string;
+  category: CatalogCategory;
+  name: string;
+  description: string | null;
+  level: string | null;
+  price_uzs: number | null;
+  price_vc: number | null;
+  /** most VC payable on this product (half of the price, whole VC); the rest is paid in UZS */
+  max_vc: number;
+  max_vc_uzs: number;
+  status: CatalogStatus;
+  href: string;
+}
+
+export interface ShopCatalog {
+  items: CatalogItem[];
+  categories: CatalogCategory[];
+  rate_uzs: number;
+  vc_percent: number;
+  vc_enabled: boolean;
+  full_vc_payment: false;
+}
+
+export interface OwnedProduct {
+  order_id: string;
+  plan: string;
+  name: string;
+  category: CatalogCategory;
+  href: string;
+  purchased_at: string | null;
+  method: "UZS" | "VC_PART" | "VC_ONLY" | "GRANT";
+  vc_spent: number;
+  uzs_paid: number;
+  original_price_uzs: number;
+  discount_uzs: number;
+  status: "ACTIVE" | "EXPIRED" | "INACTIVE";
+  access_start: string | null;
+  access_end: string | null;
+}
+
+export interface ActiveProduct {
+  key: string;
+  name: string;
+  category: CatalogCategory;
+  href: string;
+  source: string;
+  access_start: string | null;
+  access_end: string | null;
+  levels: string[];
+}
+
+export const getShopCatalog = () => api.get<ShopCatalog>("/api/v1/coin-shop/catalog").then((r) => r.data);
+export const getMyProducts = () => api.get<{ owned: OwnedProduct[]; active: ActiveProduct[] }>("/api/v1/coin-shop/my/products").then((r) => r.data);
+
 export const getShopOrders = () => api.get<Page<ShopOrder>>("/api/v1/coin-shop/my/orders", { params: { page: 1, page_size: 20 } }).then((r) => r.data);
 export const getMyPromoCodes = () => api.get<{ items: ShopPromoCode[] }>("/api/v1/coin-shop/my/promo-codes").then((r) => r.data);
 export const getInventory = () => api.get<{ items: InventoryItem[] }>("/api/v1/coin-shop/my/inventory").then((r) => r.data);

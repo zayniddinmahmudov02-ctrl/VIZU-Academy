@@ -67,8 +67,14 @@ def _err(status: int, code: str) -> HTTPException:
     return HTTPException(status_code=status, detail=code)
 
 
+def _visible(p: CoinShopProduct) -> bool:
+    """Profile backgrounds / frames are not sold any more (owner 2026-12-08: the Shop holds educational products only); the rows and the code stay, `config.PROFILE_COSMETICS_IN_SHOP`
+    brings them back."""
+    return config.PROFILE_COSMETICS_IN_SHOP or p.category not in COSMETIC_CATEGORIES
+
+
 def _on_sale(p: CoinShopProduct, now: datetime) -> bool:
-    return p.is_active and not (p.starts_at and now < p.starts_at) and not (p.ends_at and now > p.ends_at) and (p.stock is None or p.stock > 0)
+    return p.is_active and _visible(p) and not (p.starts_at and now < p.starts_at) and not (p.ends_at and now > p.ends_at) and (p.stock is None or p.stock > 0)
 
 
 def product_view(p: CoinShopProduct, owned: int = 0, admin: bool = False) -> dict:
@@ -87,14 +93,14 @@ def list_products(db: Session, user=None, category: str | None = None) -> list[d
     owned = {}
     if user is not None:
         owned = {pid: int(q) for pid, q in db.execute(select(CoinUserItem.product_id, CoinUserItem.quantity).where(CoinUserItem.user_id == user.id))}
-    return [product_view(p, owned.get(p.id, 0)) for p in rows if (p.is_active and not (p.starts_at and now < p.starts_at) and not (p.ends_at and now > p.ends_at))
+    return [product_view(p, owned.get(p.id, 0)) for p in rows if (p.is_active and _visible(p) and not (p.starts_at and now < p.starts_at) and not (p.ends_at and now > p.ends_at))
             and (category is None or p.category == category)]
 
 
 def get_product(db: Session, product_id, user=None) -> dict:
     p = db.get(CoinShopProduct, product_id)
     now = datetime.now(timezone.utc)
-    if p is None or not p.is_active or (p.starts_at and now < p.starts_at) or (p.ends_at and now > p.ends_at):
+    if p is None or not p.is_active or not _visible(p) or (p.starts_at and now < p.starts_at) or (p.ends_at and now > p.ends_at):
         raise _err(404, "PRODUCT_NOT_FOUND")
     owned = 0
     if user is not None:

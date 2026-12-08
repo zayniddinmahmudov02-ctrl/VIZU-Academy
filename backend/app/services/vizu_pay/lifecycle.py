@@ -43,6 +43,14 @@ def _coin(event: str, db: Session, order: SubscriptionOrder, reason: str | None)
         logging.getLogger(__name__).exception("coin follow-up of order %s (%s) failed", order.id, event)
 
 
+def _vc_back(db: Session, order: SubscriptionOrder, reason: str | None) -> None:
+    """The VIZU Coin paid on this order return to the student's wallet (once). NOT swallowed like the reward follow-ups: if it fails the whole status change rolls back, so a student
+    never loses VC for an order that no longer exists."""
+    from app.services.coin import checkout
+
+    checkout.give_back(db, order, reason)
+
+
 def activate(db: Session, order: SubscriptionOrder, actor: User | None) -> None:
     now = _now()
     user = order.user
@@ -85,6 +93,7 @@ def close(db: Session, order: SubscriptionOrder, status: str, reason: str | None
         enrollments.release_for_order(db, order, reason, cancelled=status == plan_config.STATUS_CANCELLED)
     if order.promo_code_id:
         VizuPayService(db).release_promo_reservation(order)
+    _vc_back(db, order, reason)
     if status != plan_config.STATUS_CANCELLED:
         notices.failed(db, order, reason)
 
@@ -115,5 +124,6 @@ def refund(db: Session, order: SubscriptionOrder, actor: User | None, reason: st
     order.reviewed_at = _now()
     achievements.on_order_status(db, order)  # refunded purchase: the reward can be used again
     VizuPayService(db).release_promo_reservation(order)
+    _vc_back(db, order, reason)
     notices.refunded(db, order, reason)
     _coin("refunded", db, order, reason)

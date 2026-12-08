@@ -3,7 +3,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { ADMIN, API_URL, PASSWORD, apiToken, createStudent, loginViaForm, useLanguage } from "./helpers";
 
 // VIZU Wallet economy on the local stack (never production): header chip, dashboard widget, the three wallet tabs, the reward table from the server,
-// the shop with profile backgrounds / frames, paying a course with VC and the daily-login reward. Mobile (Pixel 7) and desktop run the same checks.
+// the educational Shop catalogue (no profile decorations), VC part payment (at most 50 %) at checkout, Olingan / Aktiv and the daily-login reward. Mobile (Pixel 7) and desktop run the same checks.
 
 const OFFICIAL = { lesson_completed: 10, daily_login: 2, streak_7: 20, crossword_room_completed: 5, dictionary_words: 1, music_listening: 5, movie_completed: 20, modelltest_completed: 10,
   book_read: 4, checkers_match_completed: 3, battle_match_completed: 3, video_lesson_watched: 3, course_purchased: 20, mock_purchased: 20 };
@@ -92,22 +92,25 @@ test.describe("VIZU Wallet student", () => {
     await noHorizontalScroll(page);
   });
 
-  test("/coin-shop leads to the Shop tab; backgrounds cost 30 VC, frames 10 VC; no VC means no purchase", async ({ page }) => {
+  test("/coin-shop leads to the Shop tab: educational products with the 50 % VC limit, no profile frames or backgrounds", async ({ page }) => {
     await page.goto("/coin-shop");
     await expect(page).toHaveURL(/\/wallet\?tab=shop/);
     await expect(page.getByTestId("shop-page")).toBeVisible();
-    await page.getByTestId("shop-cat-BACKGROUND").click();
-    await expect(page.getByTestId("shop-product")).toHaveCount(7);
-    await expect(page.getByTestId("shop-product").first()).toContainText("30 VC");
-    await expect(page.getByTestId("shop-price-uzs").first()).toContainText("3 000");
-    await expect(page.getByTestId("shop-buy").first()).toBeDisabled();
-    await expect(page.getByTestId("shop-insufficient").first()).toBeVisible();
-    await page.getByTestId("shop-preview-toggle").first().click();
-    await expect(page.getByTestId("cosmetic-preview").first()).toBeVisible();
+    await expect(page.getByTestId("shop-catalog")).toBeVisible();
+    const goethe = page.locator('[data-testid="catalog-item"][data-key="product:goethe_a1"]');
+    await expect(goethe).toBeVisible();
+    await expect(goethe.getByTestId("catalog-price-uzs")).toContainText("29 000");
+    await expect(goethe.getByTestId("catalog-vc-limit")).toContainText("145");  // half of 29 000 so'm = 145 VC, never the full price
+    await expect(page.locator('[data-testid="catalog-item"][data-key="product:multilevel"]')).toBeVisible();
+    await expect(page.getByTestId("shop-cat-BACKGROUND")).toHaveCount(0);
+    await expect(page.getByTestId("shop-cat-FRAME")).toHaveCount(0);
+    await expect(page.getByTestId("shop-preview-toggle")).toHaveCount(0);
     await noHorizontalScroll(page);
-    await page.getByTestId("shop-cat-FRAME").click();
-    await expect(page.getByTestId("shop-product")).toHaveCount(8);
-    await expect(page.getByTestId("shop-product").first()).toContainText("10 VC");
+    await page.getByTestId("catalog-my-products").click();
+    await expect(page).toHaveURL(/\/my-products/);
+    await expect(page.getByTestId("my-products-owned-empty")).toBeVisible();
+    await page.getByTestId("my-products-tab-active").click();
+    await expect(page.getByTestId("my-products-active-empty")).toBeVisible();
     await noHorizontalScroll(page);
   });
 });
@@ -130,49 +133,64 @@ test.describe("VIZU Wallet purchases and rewards", () => {
     await expect(page.getByTestId("dashboard-wallet-total")).not.toContainText("4");
   });
 
-  test("a course is paid with VC after an explicit confirmation; a shop frame is bought and switched on", async ({ page }) => {
+  test("a Goethe A1 order is part-paid with VC: at most half the price, the server refuses more, nothing is bought until approval", async ({ page }) => {
     expect((await admin("POST", "/reward-rules/official", { active: false })).status).toBe(200);  // exact numbers: no daily-login reward on top
-    expect((await admin("PUT", "/vc-courses/A1", { enabled: true })).status).toBe(200);
     const email = await createStudent();
     if (!(await grantVc(email, 600))) test.skip(true, "this admin has no economy permission row on the local DB");
     await useLanguage(page, "uz");
     await loginViaForm(page, email, PASSWORD);
     await expect(page).toHaveURL(/\/dashboard/);
-    await page.goto("/wallet?tab=shop");
-    const course = page.locator('[data-testid="vc-course"][data-code="A1"]');
-    await expect(course).toBeVisible();
-    await expect(course.getByTestId("vc-course-price")).toContainText("490");
-    await expect(course.getByTestId("vc-course-after")).toContainText("110");
-    await course.getByTestId("vc-course-buy").click();
-    await expect(course.getByTestId("vc-course-confirm")).toContainText("49 000");
-    await course.getByTestId("vc-course-confirm-yes").click();
-    await expect(page.getByTestId("shop-notice")).toBeVisible();
-    await expect(page.getByTestId("shop-balance")).toContainText("110");
-    await expect(course.getByTestId("vc-course-buy")).toHaveCount(0);
+    await page.goto("/purchases/mock-tests");
+    await page.getByTestId("goethe-a1-buy").click();
+    const modal = page.getByTestId("goethe-modal");
+    await expect(modal.getByTestId("vc-part-pay")).toBeVisible();
+    await expect(modal.getByTestId("vc-part-pay-balance")).toContainText("600");
+    await modal.getByTestId("vc-part-pay-toggle").check();
+    await expect(modal.getByTestId("vc-part-pay-amount")).toHaveValue("145");  // the maximum = half of 29 000 so'm
+    await expect(modal.getByTestId("vc-part-pay-payable")).toContainText("14 500");
+    await modal.getByTestId("vc-part-pay-amount").fill("300");  // more than half: the box keeps it at the limit
+    await expect(modal.getByTestId("vc-part-pay-amount")).toHaveValue("145");
     await noHorizontalScroll(page);
+    await modal.getByTestId("goethe-no-receipt").check();
+    const yesterday = new Date(Date.now() - 24 * 3600 * 1000).toISOString().slice(0, 10);
+    await modal.getByTestId("goethe-date").fill(yesterday);
+    await modal.getByTestId("goethe-time").fill("10:00");
+    await modal.getByTestId("goethe-submit").click();
+    await expect(page.getByTestId("goethe-sent")).toBeVisible();
 
-    await page.getByTestId("shop-cat-FRAME").click();
-    const gold = page.getByTestId("shop-product").filter({ hasText: "Gold" }).first();
-    await gold.getByTestId("shop-buy").click();
-    await gold.getByTestId("shop-confirm-yes").click();
-    await expect(page.getByTestId("shop-balance")).toContainText("100");
-    await expect(gold.getByTestId("shop-buy")).toBeDisabled();  // one per student
-    await page.getByTestId("shop-equip").first().click();
-    await expect(page.locator('[data-testid="shop-item"][data-equipped="1"]')).toHaveCount(1);
-    await page.goto("/profile");
-    await expect(page.getByTestId("framed-avatar").first()).toBeVisible();
+    await page.goto("/wallet");
+    await expect(page.getByTestId("wallet-total")).toContainText("455");  // 600 - 145: debited at once, given back if the request is rejected / cancelled
+    await page.goto("/my-products");
+    await expect(page.getByTestId("my-products-owned-empty")).toBeVisible();  // a pending request is not bought yet
     await noHorizontalScroll(page);
   });
 
-  test("a course that is not VC-enabled cannot be bought with VC (server refusal)", async () => {
+  test("the server refuses more than half the price in VC whatever the browser sends", async () => {
+    const email = await createStudent();
+    if (!(await grantVc(email, 600))) test.skip(true, "this admin has no economy permission row on the local DB");
+    const token = await apiToken(email, PASSWORD);
+    const yesterday = new Date(Date.now() - 24 * 3600 * 1000).toISOString().slice(0, 10);
+    for (const vc of ["146", "290", "-5"]) {
+      const form = new FormData();
+      form.append("no_receipt", "true"); form.append("paid_date", yesterday); form.append("paid_time", "10:00"); form.append("vc_amount", vc);
+      const res = await fetch(`${API_URL}/api/v1/vizu-pay/goethe-a1/orders`, { method: "POST", headers: { Authorization: `Bearer ${token}` }, body: form });
+      expect(res.status).toBe(422);
+    }
+    const quote = await (await fetch(`${API_URL}/api/v1/vizu-pay/goethe-a1/quote?vc_amount=290`, { headers: { Authorization: `Bearer ${token}` } })).json();
+    expect(quote.vc.max_vc).toBe(145);
+    expect(quote.payable_amount).toBe(14500);
+    expect(quote.vc.full_payment_allowed).toBe(false);
+  });
+
+  test("no course can be paid completely with VC (server refusal)", async () => {
     const email = await createStudent();
     const token = await apiToken(email, PASSWORD);
-    for (const code of ["B1", "ML_PREMIUM", "TEACHER_COURSE"]) {
+    for (const code of ["A1", "B1", "ML_PREMIUM", "TEACHER_COURSE"]) {
       const res = await fetch(`${API_URL}/api/v1/coin/vc-courses/${code}/purchase`, {
         method: "POST", headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" }, body: JSON.stringify({ idempotency_key: "e2e-key-12345", confirm: true }),
       });
       expect(res.status).toBe(403);
-      expect(JSON.stringify(await res.json())).toContain("VC_NOT_ALLOWED");
+      expect(JSON.stringify(await res.json())).toContain("FULL_VC_PAYMENT_NOT_ALLOWED");
     }
   });
 });

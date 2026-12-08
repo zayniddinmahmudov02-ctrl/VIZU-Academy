@@ -1,3 +1,4 @@
+import type { CheckoutVc } from "@/features/coin/lib/checkout-vc";
 import { api } from "@/services/api";
 
 interface OrderPayload {
@@ -144,11 +145,15 @@ export interface CheckoutQuote {
   reward_discount: number;
   reward_name: { de: string; uz: string } | null;
   final_amount: number;
+  /** VIZU Coin part payment (at most 50 % of final_amount) for the requested vc_amount, and the UZS still to pay after it */
+  vc?: CheckoutVc;
+  payable_amount?: number;
 }
 
-export async function getCheckoutQuote(plan: string, promoCode?: string): Promise<CheckoutQuote> {
-  const params: Record<string, string> = { plan };
+export async function getCheckoutQuote(plan: string, promoCode?: string, vcAmount?: number): Promise<CheckoutQuote> {
+  const params: Record<string, string | number> = { plan };
   if (promoCode) params.promo_code = promoCode;
+  if (vcAmount && vcAmount > 0) params.vc_amount = vcAmount;
   return (await api.get<CheckoutQuote>("/api/v1/vizu-pay/quote", { params })).data;
 }
 
@@ -252,6 +257,8 @@ export interface CreateOrderInput {
   plan: string;
   paymentMethod: string;
   promoCode?: string;
+  /** VC the student wants to pay with (the server limits it to half of the price and recomputes everything) */
+  vcAmount?: number;
   proofFile: File;
 }
 
@@ -260,6 +267,7 @@ export async function createOrder(input: CreateOrderInput): Promise<OrderItem> {
   formData.append("plan", input.plan);
   formData.append("payment_method", input.paymentMethod);
   if (input.promoCode) formData.append("promo_code", input.promoCode);
+  if (input.vcAmount && input.vcAmount > 0) formData.append("vc_amount", String(Math.floor(input.vcAmount)));
   formData.append("proof", input.proofFile);
 
   const response = await api.post("/api/v1/vizu-pay/orders", formData, {

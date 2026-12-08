@@ -86,6 +86,9 @@ class OrderItem(BaseSchema):
     discount_amount: int
     # part of discount_amount from a medal reward (Starter: 5 000 on A1)
     reward_discount_amount: int = 0
+    # VIZU Coin paid on the order (part of discount_amount; vc_discount_amount = the same value in UZS)
+    vc_amount: int = 0
+    vc_discount_amount: int = 0
     final_amount: int
     currency: str
     payment_method: str

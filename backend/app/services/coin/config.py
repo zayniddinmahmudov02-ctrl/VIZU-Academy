@@ -17,6 +17,12 @@ PERM_WALLET_ADJUST = "ECONOMY_WALLET_ADJUST"
 PERM_KYC_VERIFY = "ECONOMY_KYC_VERIFY"
 PERMISSIONS = (PERM_CASHOUT_ACTIVATE, PERM_CASHOUT_REVIEW, PERM_WALLET_ADJUST, PERM_KYC_VERIFY)
 
+CHECKOUT_VC_MAX_PERCENT = 50  # Shop rule (owner 2026-12-08): at most 50 % of a price in VC, at least 50 % in UZS; the admin setting can only go lower, never higher
+
+FULL_VC_PAYMENT_ALLOWED = False  # Shop rule (owner 2026-12-08): no product is paid completely with VC; `course_vc` (100 % VC for an Angebote package) stays built but closed behind this switch
+
+PROFILE_COSMETICS_IN_SHOP = False  # Shop rule (owner 2026-12-08): no profile backgrounds / frames in the Shop (rows and code stay; True shows and sells them again)
+
 VC_TO_UZS = 100  # fixed display valuation: 1 VC = 100 so'm (an internal valuation, NOT a cash-redemption promise)
 
 
@@ -59,6 +65,8 @@ SETTINGS: dict[str, tuple] = {
     "course_vc_enabled": (True, "bool", 0, 0, "Students can pay the course packages an administrator marked for VC with their VC"),
     "course_spend_categories": (list(CATEGORIES), "strlist", 0, 12, "VC origins that may pay for a course (EARNED / PURCHASED / PROMO)"),
     "shop_spend_categories": (list(CATEGORIES), "strlist", 0, 12, "VC origins that may pay in the Shop (EARNED / PURCHASED / PROMO)"),
+    "checkout_vc_enabled": (True, "bool", 0, 0, "Students can pay PART of a course / package / Mock Test order with VC (the rest is paid in UZS as before)"),
+    "checkout_vc_max_percent": (CHECKOUT_VC_MAX_PERCENT, "int", 0, CHECKOUT_VC_MAX_PERCENT, "Highest share of an order price payable in VC (hard ceiling 50 %: a full VC payment is not possible)"),
     "refund_reverses_purchase_reward": (True, "bool", 0, 0, "A refunded course / Mock Test order takes its purchase reward back (a reversal transaction, when the VC are still there)"),
     "book_page_min_seconds": (6, "int", 1, 300, "Seconds a page must stay open before it counts as read (book reward)"),
     "dictionary_words_per_minute": (20, "int", 1, 600, "Most distinct dictionary words per minute that count toward the reward"),
@@ -121,6 +129,8 @@ LABELS_UZ = {
     "reward.mock_purchased": "Mock Test xaridi mukofoti",
     "course_purchase": "Kurs xaridi (VC bilan)",
     "course_refund": "Kurs xaridi qaytarildi",
+    "order_vc_payment": "Buyurtma qisman VC bilan to'landi",
+    "order_vc_release": "Buyurtma bekor bo'ldi: VC qaytarildi",
     "reward_reversal": "Mukofot qaytarildi (xarid bekor qilindi)",
     "purchase": "VIZU Coin xaridi",
     "purchase_bonus": "VIZU Coin xaridi — bonus",

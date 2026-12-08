@@ -422,6 +422,13 @@ class TestCourseWithVc(CoinDbCase):
     def setUp(self):
         super().setUp()
         self.addCleanup(self._cleanup_flags)
+        from unittest import mock
+
+        from app.services.coin import config
+
+        patch = mock.patch.object(config, "FULL_VC_PAYMENT_ALLOWED", True)  # the code path stays tested; by default the 50 % rule keeps it closed (test_checkout_vc)
+        patch.start()
+        self.addCleanup(patch.stop)
 
     def _cleanup_flags(self):
         from sqlalchemy import delete
@@ -729,9 +736,14 @@ class TestClosedCashoutAndRoutes(CoinDbCase):
         except Exception:  # pragma: no cover
             self.skipTest("httpx missing")
         from app.api.dependencies.auth import get_current_user
-        from app.main import app
-        from app.services.coin import course_vc
+        from unittest import mock
 
+        from app.main import app
+        from app.services.coin import config, course_vc
+
+        patch = mock.patch.object(config, "FULL_VC_PAYMENT_ALLOWED", True)
+        patch.start()
+        self.addCleanup(patch.stop)
         with self.Session() as db:
             u = self.user(db)
             course_vc.admin_set(db, self.user(db, "SUPER_ADMIN"), "A1", True)

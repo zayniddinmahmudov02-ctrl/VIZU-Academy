@@ -147,6 +147,9 @@ class VizuPayService:
             order.status = plan_config.STATUS_EXPIRED
             achievements.on_order_status(self.db, order)  # a reserved medal reward becomes usable again
             self.release_promo_reservation(order)
+            from app.services.coin import checkout as coin_checkout
+
+            coin_checkout.give_back(self.db, order, "Buyurtma muddati tugadi")  # the VC paid on it return to the wallet
         if expired:
             self.db.commit()
 
@@ -673,7 +676,7 @@ class VizuPayService:
         # payment-proofs/payment-proofs/ nesting on disk.
         return filename, proof_type
 
-    def quote(self, user: User, plan: str, promo_code: str | None) -> dict:
+    def quote(self, user: User, plan: str, promo_code: str | None, vc_amount: int | None = None) -> dict:
         """What the checkout will charge — the SAME computation create_order
         uses (sale price in force, promo, medal reward). Read only; the
         order itself recomputes everything, nothing here is trusted later."""
@@ -691,10 +694,14 @@ class VizuPayService:
             if promo_error is None:
                 promo_discount = self._apply_discount(base_amount, promo)
         priced = achievements.quote(self.db, user.id, plan, base_amount, promo_discount)
+        from app.services.coin import checkout as coin_checkout
+
+        vc = coin_checkout.preview(self.db, user, priced["final_amount"], vc_amount)
         return {
             "plan": plan, "currency": "UZS", "original_price": offer_config.offer(plan)["original_price"],
             "base_amount": base_amount, "promo_discount": promo_discount, "promo_error": promo_error,
             "reward_discount": priced["reward_discount"], "reward_name": priced["reward_name"], "final_amount": priced["final_amount"],
+            "vc": vc, "payable_amount": vc["payable_uzs"],
         }
 
     def _has_open_order(self, user: User) -> bool:
@@ -716,6 +723,7 @@ class VizuPayService:
         promo_code: str | None,
         proof_file: UploadFile,
         ip: str | None,
+        vc_amount: int = 0,
     ) -> dict:
         if not offer_config.is_offer(plan):
             raise VizuPayError("Invalid plan.")
@@ -782,6 +790,11 @@ class VizuPayService:
         final_amount = priced["final_amount"]
 
         order_id = uuid4()
+        # VIZU Coin part payment: at most 50 % of what is due, validated and booked by the server (the browser only sends the wanted VC amount)
+        from app.services.coin import checkout as coin_checkout
+
+        vc_discount = coin_checkout.settle(self.db, user, order_id, final_amount, vc_amount, plan)
+        final_amount -= vc_discount
         proof_path, proof_type = self._build_proof_path(order_id, proof_file, contents)
 
         await self.proof_storage.upload(proof_file, proof_path)
@@ -794,9 +807,11 @@ class VizuPayService:
             duration_days=offer_config.duration_days(plan),
             included_levels=offer_config.offer_levels(plan),
             base_amount=base_amount,
-            discount_amount=discount_amount + reward_discount,
+            discount_amount=discount_amount + reward_discount + vc_discount,
             promo_discount_amount=discount_amount,
             reward_discount_amount=reward_discount,
+            vc_amount=coin_checkout.vc_of(vc_discount),
+            vc_discount_amount=vc_discount,
             final_amount=final_amount,
             currency="UZS",
             payment_method=payment_method,
@@ -827,7 +842,7 @@ class VizuPayService:
             actor_id=user.id,
             action="order_created",
             target_user_id=user.id,
-            details=f"{plan} via {payment_method}, final={final_amount} UZS"
+            details=f"{plan} via {payment_method}, final={final_amount} UZS" + (f", VC {coin_checkout.vc_of(vc_discount)}" if vc_discount else "")
                     + (f", medal reward -{reward_discount} ({reward.achievement.key})" if reward is not None and reward_discount else ""),
             ip_address=ip,
         )
@@ -876,6 +891,8 @@ class VizuPayService:
             "base_amount": order.base_amount,
             "discount_amount": order.discount_amount,
             "reward_discount_amount": order.reward_discount_amount or 0,
+            "vc_amount": order.vc_amount or 0,
+            "vc_discount_amount": order.vc_discount_amount or 0,
             "final_amount": order.final_amount,
             "currency": order.currency,
             "payment_method": order.payment_method,

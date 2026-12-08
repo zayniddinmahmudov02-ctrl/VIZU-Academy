@@ -1,11 +1,14 @@
 "use client";
 
 import { useState } from "react";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { Dialog } from "@base-ui/react/dialog";
 import { Check, Clock3, Copy, Loader2, UploadCloud, X } from "lucide-react";
 
+import VcPartPay from "@/features/coin/components/vc-part-pay";
+import { clampVc } from "@/features/coin/lib/checkout-vc";
 import { useTranslation } from "@/lib/i18n/use-translation";
-import { apiCode, createGoetheOrder, goetheErrorKey } from "../services/goethe-a1-product-service";
+import { apiCode, createGoetheOrder, getGoetheQuote, goetheErrorKey } from "../services/goethe-a1-product-service";
 import type { GoetheStatus } from "../services/goethe-a1-product-service";
 import { som } from "./multilevel-premium-modal";
 import { CardCopyFallback, useCardCopy } from "./receiving-card";
@@ -41,7 +44,16 @@ function GoetheDialog({ status, onClose, onChanged }: Props) {
 
   const card = status?.cards?.[0];
   const cardCopy = useCardCopy(card?.number ?? "");
-  const price = status?.product.price ?? 0;
+  // VIZU Coin part payment (at most half of the price): the server limits the wanted amount and answers with the preview
+  const [vcWanted, setVcWanted] = useState(0);
+  const { data: quote } = useQuery({
+    queryKey: ["vizu-pay", "goethe-quote", vcWanted],
+    queryFn: () => getGoetheQuote(vcWanted),
+    staleTime: 0,
+    placeholderData: keepPreviousData,
+  });
+  const vcUsed = clampVc(vcWanted, quote?.vc);
+  const price = quote && vcUsed > 0 ? quote.payable_amount : status?.product.price ?? 0;
 
   function pickFile(next: File | null) {
     setError(null);
@@ -59,7 +71,7 @@ function GoetheDialog({ status, onClose, onChanged }: Props) {
     if ((paidDate && !paidTime) || (!paidDate && paidTime)) return setError(t("buy.gErrPaidAt"));
     setBusy(true);
     try {
-      await createGoetheOrder({ noReceipt, receipt: noReceipt ? null : file, paidDate, paidTime, note });
+      await createGoetheOrder({ vcAmount: vcUsed, noReceipt, receipt: noReceipt ? null : file, paidDate, paidTime, note });
       setSent(true);
       onChanged();
     } catch (err) {
@@ -110,6 +122,7 @@ function GoetheDialog({ status, onClose, onChanged }: Props) {
                 {/* shown, never sent: the server sets the amount */}
                 <input id="goethe-amount" readOnly value={t("buy.price", { price: som(price) })} data-testid="goethe-amount" className={`${INPUT} font-bold`} />
               </div>
+              <VcPartPay vc={quote?.vc} value={vcWanted} onChange={setVcWanted} disabled={busy} />
 
               {!noReceipt && (
                 <div>

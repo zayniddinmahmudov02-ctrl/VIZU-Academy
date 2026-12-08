@@ -1,9 +1,12 @@
 "use client";
 
 import { useState } from "react";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { Dialog } from "@base-ui/react/dialog";
 import { Check, CheckCircle2, Clock3, Copy, Crown, Infinity as InfinityIcon, Loader2, Ticket, UploadCloud, X } from "lucide-react";
 
+import VcPartPay from "@/features/coin/components/vc-part-pay";
+import { clampVc } from "@/features/coin/lib/checkout-vc";
 import { useTranslation } from "@/lib/i18n/use-translation";
 import { apiCode, createMlOrder, getMlQuote, mlErrorKey, redeemMlPromo } from "../services/multilevel-premium-service";
 import type { MlQuote, MlStatus } from "../services/multilevel-premium-service";
@@ -49,7 +52,17 @@ function PremiumDialog({ status, initialStep = "intro", onClose, onChanged }: Pr
 
   const product = status?.product;
   const price = product?.price ?? 0;
-  const amount = appliedPromo && quote ? quote.final_amount : price;
+  // VIZU Coin part payment (at most half of the price): the server limits the wanted amount and answers with the preview
+  const [vcWanted, setVcWanted] = useState(0);
+  const { data: payQuote } = useQuery({
+    queryKey: ["vizu-pay", "ml-quote", appliedPromo, vcWanted],
+    queryFn: () => getMlQuote(appliedPromo ?? undefined, vcWanted),
+    enabled: step === "pay",
+    staleTime: 0,
+    placeholderData: keepPreviousData,
+  });
+  const vcUsed = clampVc(vcWanted, payQuote?.vc);
+  const amount = payQuote && vcUsed > 0 ? payQuote.payable_amount ?? payQuote.final_amount : appliedPromo && quote ? quote.final_amount : price;
   const card = status?.cards?.[0];
   const cardCopy = useCardCopy(card?.number ?? "");
   const canBuy = !!status && !status.entitled && !status.staff && !status.pending_order && !status.blocked && !!product?.purchasable;
@@ -106,7 +119,7 @@ function PremiumDialog({ status, initialStep = "intro", onClose, onChanged }: Pr
     if ((paidDate && !paidTime) || (!paidDate && paidTime)) return setError(t("mlPremium.errPAID_AT_REQUIRED"));
     setBusy(true);
     try {
-      await createMlOrder({ promoCode: appliedPromo ?? undefined, noReceipt, receipt: noReceipt ? null : file, paidDate, paidTime, note });
+      await createMlOrder({ promoCode: appliedPromo ?? undefined, vcAmount: vcUsed, noReceipt, receipt: noReceipt ? null : file, paidDate, paidTime, note });
       setStep("sent");
       onChanged();
     } catch (err) {
@@ -226,6 +239,7 @@ function PremiumDialog({ status, initialStep = "intro", onClose, onChanged }: Pr
                 <input id="ml-amount" readOnly value={t("mlPremium.price", { price: som(amount) })} data-testid="ml-amount" className={`${INPUT} font-bold`} />
                 {appliedPromo && <p className="mt-1 text-xs text-success">{t("mlPremium.promoApplied", { code: appliedPromo })}</p>}
               </div>
+              <VcPartPay vc={payQuote?.vc} value={vcWanted} onChange={setVcWanted} disabled={busy} />
               <p className="rounded-xl bg-accent-blue/10 p-3 text-xs leading-relaxed text-text-secondary" data-testid="ml-instruction">
                 {t("mlPremium.instruction", { price: som(amount) })}
               </p>

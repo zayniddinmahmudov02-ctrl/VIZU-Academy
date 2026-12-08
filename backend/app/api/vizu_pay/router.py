@@ -61,12 +61,14 @@ def list_offers(db: Session = Depends(get_db)):
 def get_quote(
     plan: str,
     promo_code: str | None = None,
+    vc_amount: int | None = None,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ):
     """The caller's checkout price for one offer (sale price, promo, medal
-    reward) — computed exactly like POST /orders, which recomputes it again."""
-    return VizuPayService(db).quote(current_user, plan, promo_code)
+    reward) — computed exactly like POST /orders, which recomputes it again.
+    `vc` shows the VIZU Coin part payment (at most 50 % of the price) for the wanted `vc_amount`."""
+    return VizuPayService(db).quote(current_user, plan, promo_code, vc_amount)
 
 
 @router.get("/payment-cards", response_model=list[PaymentCardItem])
@@ -132,14 +134,15 @@ def multilevel_status(db: Session = Depends(get_db), current_user: User = Depend
 
 
 @router.get("/multilevel/quote")
-def multilevel_quote(promo_code: str | None = None, db: Session = Depends(get_db), current_user: User = Depends(get_current_user)):
-    return multilevel_premium.quote(db, current_user, promo_code)
+def multilevel_quote(promo_code: str | None = None, vc_amount: int | None = None, db: Session = Depends(get_db), current_user: User = Depends(get_current_user)):
+    return multilevel_premium.quote(db, current_user, promo_code, vc_amount)
 
 
 @router.post("/multilevel/orders", response_model=OrderItem)
 async def multilevel_create_order(
     request: Request,
     promo_code: str | None = Form(None),
+    vc_amount: int = Form(0),
     no_receipt: bool = Form(False),
     paid_date: str | None = Form(None),
     paid_time: str | None = Form(None),
@@ -150,7 +153,7 @@ async def multilevel_create_order(
 ):
     """Manual card payment request (PENDING until the Super Admin approves). The amount is computed on the server — never sent."""
     return await multilevel_premium.create_order(db, current_user, promo_code=promo_code or None, no_receipt=no_receipt, paid_date=paid_date,
-                                                 paid_time=paid_time, note=note, proof=proof, ip=_client_ip(request))
+                                                 paid_time=paid_time, note=note, proof=proof, ip=_client_ip(request), vc_amount=vc_amount)
 
 
 @router.post("/multilevel/redeem")
@@ -172,9 +175,16 @@ def goethe_a1_status(db: Session = Depends(get_db), current_user: User = Depends
     return goethe_a1_product.status(db, current_user)
 
 
+@router.get("/goethe-a1/quote")
+def goethe_a1_quote(vc_amount: int | None = None, db: Session = Depends(get_db), current_user: User = Depends(get_current_user)):
+    """The Goethe A1 price with the VIZU Coin part payment (at most 50 %) for the wanted `vc_amount`."""
+    return goethe_a1_product.quote(db, current_user, vc_amount)
+
+
 @router.post("/goethe-a1/orders", response_model=OrderItem)
 async def goethe_a1_create_order(
     request: Request,
+    vc_amount: int = Form(0),
     no_receipt: bool = Form(False),
     paid_date: str | None = Form(None),
     paid_time: str | None = Form(None),
@@ -185,7 +195,7 @@ async def goethe_a1_create_order(
 ):
     """Manual card payment request (PENDING until the Super Admin approves). The amount is computed on the server — never sent."""
     return await goethe_a1_product.create_order(db, current_user, no_receipt=no_receipt, paid_date=paid_date, paid_time=paid_time, note=note, proof=proof,
-                                                ip=_client_ip(request))
+                                                ip=_client_ip(request), vc_amount=vc_amount)
 
 
 @router.post("/promo/redeem", response_model=PromoRedeemResponse)
@@ -204,6 +214,7 @@ async def create_order(
     plan: str = Form(...),
     payment_method: str = Form(...),
     promo_code: str | None = Form(None),
+    vc_amount: int = Form(0),
     proof: UploadFile = File(...),
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
@@ -215,6 +226,7 @@ async def create_order(
         promo_code=promo_code or None,
         proof_file=proof,
         ip=_client_ip(request),
+        vc_amount=vc_amount,
     )
 
 

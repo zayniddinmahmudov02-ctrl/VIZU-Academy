@@ -240,8 +240,10 @@ def _discount(base: int, promo: PromoCode) -> int:
     return min(base * promo.discount_value // 100, base)
 
 
-def quote(db: Session, user: User, promo_code: str | None) -> dict:
-    """What the Multilevel checkout charges (read only — create_order computes it again)."""
+def quote(db: Session, user: User, promo_code: str | None, vc_amount: int | None = None) -> dict:
+    """What the Multilevel checkout charges (read only — create_order computes it again). `vc` = the VIZU Coin part payment (at most 50 %)."""
+    from app.services.coin import checkout as coin_checkout
+
     base = product(db)["price"]
     discount, error = 0, None
     if promo_code and promo_code.strip():
@@ -249,8 +251,9 @@ def quote(db: Session, user: User, promo_code: str | None) -> dict:
         if error is None:
             discount = _discount(base, promo)
     final = max(base - discount, 0)
+    vc = coin_checkout.preview(db, user, final, vc_amount)
     return {"plan": PLAN, "currency": "UZS", "base_amount": base, "promo_discount": discount, "promo_error": error, "final_amount": final,
-            "free": error is None and bool(promo_code) and final == 0}
+            "free": error is None and bool(promo_code) and final == 0, "vc": vc, "payable_amount": vc["payable_uzs"]}
 
 
 def _paid_at(paid_date: str | None, paid_time: str | None) -> datetime | None:
@@ -269,9 +272,11 @@ def _paid_at(paid_date: str | None, paid_time: str | None) -> datetime | None:
 
 
 async def create_order(db: Session, user: User, *, promo_code: str | None, no_receipt: bool, paid_date: str | None, paid_time: str | None,
-                       note: str | None, proof: UploadFile | None, ip: str | None) -> dict:
-    """A PENDING Multilevel Premium request: the amount is the server's (price − approved promo), never the client's. A receipt (JPG / PNG /
-    PDF, checked by content) is required unless the student ticks "Chek mavjud emas" — then date and time of the transfer are required."""
+                       note: str | None, proof: UploadFile | None, ip: str | None, vc_amount: int = 0) -> dict:
+    """A PENDING Multilevel Premium request: the amount is the server's (price − approved promo − VIZU Coin part payment of at most 50 %), never the client's. A
+    receipt (JPG / PNG / PDF, checked by content) is required unless the student ticks "Chek mavjud emas" — then date and time of the transfer are required."""
+    from app.services.coin import checkout as coin_checkout
+
     from .service import MAX_PROOF_SIZE_BYTES, VizuPayError, VizuPayService
 
     pay = VizuPayService(db)
@@ -319,13 +324,15 @@ async def create_order(db: Session, user: User, *, promo_code: str | None, no_re
             raise _err(409, "PROMO_FREE_USE_REDEEM")
 
     order_id = uuid4()
+    vc_discount = coin_checkout.settle(db, user, order_id, base - discount, vc_amount, PLAN)  # <= 50 % of what is due, booked here
     proof_path = proof_type = None
     if has_file:
         proof_path, proof_type = pay._build_proof_path(order_id, proof, contents)
         await pay.proof_storage.upload(proof, proof_path)
     order = SubscriptionOrder(
-        id=order_id, user_id=user.id, plan=PLAN, duration_days=0, included_levels=None, base_amount=base, discount_amount=discount,
-        promo_discount_amount=discount, reward_discount_amount=0, final_amount=base - discount, currency="UZS", payment_method=PAYMENT_METHOD,
+        id=order_id, user_id=user.id, plan=PLAN, duration_days=0, included_levels=None, base_amount=base, discount_amount=discount + vc_discount,
+        promo_discount_amount=discount, reward_discount_amount=0, vc_amount=coin_checkout.vc_of(vc_discount), vc_discount_amount=vc_discount,
+        final_amount=base - discount - vc_discount, currency="UZS", payment_method=PAYMENT_METHOD,
         status=plan_config.STATUS_PENDING, proof_url=proof_path, proof_type=proof_type, promo_code_id=promo.id if promo else None,
         promo_code_snapshot=promo.code if promo else None, gateway="manual", expires_at=None,  # waits for the admin, never expires by itself
         paid_at=paid_at, no_receipt=bool(no_receipt), student_note=text_ or None,

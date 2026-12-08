@@ -15,7 +15,7 @@ from app.api.dependencies.auth import get_current_user
 from app.core.client_ip import client_ip
 from app.db.session import get_db
 from app.models.user import User
-from app.services.coin import activity, config, course_vc, fraud, purchases, redemption, settings, shop, wallet
+from app.services.coin import activity, catalog, config, course_vc, fraud, purchases, redemption, settings, shop, wallet
 
 wallet_router = APIRouter(prefix="/wallet", tags=["VIZU Coin · Wallet"])
 coin_router = APIRouter(prefix="/coin", tags=["VIZU Coin · Purchases"])
@@ -251,7 +251,21 @@ def shop_image(name: str = Path(max_length=80, pattern=r"^[0-9a-f]{32}\.webp$"))
 @shop_router.get("")
 def shop_list(category: str | None = Query(None, max_length=20), db: Session = Depends(get_db), user: User = Depends(get_current_user)):
     _shop_enabled(db)
-    return {"items": shop.list_products(db, user, category), "categories": list(shop.SHOP_CATEGORIES)}
+    hidden = () if config.PROFILE_COSMETICS_IN_SHOP else shop.COSMETIC_CATEGORIES  # no profile frames / backgrounds tabs while they are not sold
+    return {"items": shop.list_products(db, user, category), "categories": [c for c in shop.SHOP_CATEGORIES if c not in hidden]}
+
+
+@shop_router.get("/catalog")
+def shop_catalog(db: Session = Depends(get_db), user: User = Depends(get_current_user)):
+    """The educational Shop: the existing paid products (course packages, Multilevel Premium, Goethe A1) with the server's UZS price, the VC part-payment limit (at most 50 %) and the caller's own status."""
+    _shop_enabled(db)
+    return catalog.catalog(db, user)
+
+
+@shop_router.get("/my/products")
+def shop_my_products(db: Session = Depends(get_db), user: User = Depends(get_current_user)):
+    """Olingan (what the caller bought or was given, with the amounts paid) and Aktiv (what opens right now, from the existing access rules). Only the caller's own data."""
+    return catalog.my_products(db, user)
 
 
 @shop_router.get("/my/orders")

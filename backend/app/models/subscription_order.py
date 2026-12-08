@@ -55,6 +55,21 @@ class SubscriptionOrder(BaseModel):
         nullable=False,
     )
 
+    # VIZU Coin paid on this order (integer VC, never more than half of the price); vc_discount_amount = the same value in UZS and is part of discount_amount
+    vc_amount: Mapped[int] = mapped_column(
+        Integer,
+        default=0,
+        server_default="0",
+        nullable=False,
+    )
+
+    vc_discount_amount: Mapped[int] = mapped_column(
+        Integer,
+        default=0,
+        server_default="0",
+        nullable=False,
+    )
+
     currency: Mapped[str] = mapped_column(
         String(10),
         default="UZS",

@@ -65,8 +65,8 @@ def list_offers(db: Session, user: User) -> dict:
     cats = [c for c in cfg["course_spend_categories"] if c in config.CATEGORIES]
     balance = spendable(db, user.id, cats)
     owned = owned_levels(user)
-    items = [v for v in (_view(db, code, balance, owned) for code in sorted(_eligible_codes(db))) if v]
-    return {"enabled": bool(cfg["course_vc_enabled"]), "balance": balance, "rate_uzs": config.VC_TO_UZS, "items": items}
+    items = [v for v in (_view(db, code, balance, owned) for code in sorted(_eligible_codes(db))) if v] if config.FULL_VC_PAYMENT_ALLOWED else []
+    return {"enabled": bool(cfg["course_vc_enabled"]) and config.FULL_VC_PAYMENT_ALLOWED, "balance": balance, "rate_uzs": config.VC_TO_UZS, "items": items}
 
 
 def _spend_legs(user_id, accounts, price: int, categories: list[str]) -> list[ledger.Leg]:
@@ -100,6 +100,8 @@ def purchase(db: Session, user: User, code: str, client_key: str, confirm: bool)
     if previous is not None:
         order = db.get(SubscriptionOrder, previous.related_id) if previous.related_id else None
         return {"order_id": str(order.id) if order else None, "plan": order.plan if order else None, "price_vc": int(previous.amount), "repeated": True}
+    if not config.FULL_VC_PAYMENT_ALLOWED:  # the 50 % rule: a course is never paid completely with VC (part payment: services/coin/checkout.py)
+        raise _err(403, "FULL_VC_PAYMENT_NOT_ALLOWED")
     cfg = settings.get_all(db)
     if not cfg["course_vc_enabled"]:
         raise _err(403, "COURSE_VC_DISABLED")

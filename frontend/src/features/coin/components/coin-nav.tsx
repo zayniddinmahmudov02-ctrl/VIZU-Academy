@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Store, Wallet, Landmark } from "lucide-react";
+import { PackageCheck, Store, Wallet, Landmark } from "lucide-react";
 
 import { useTranslation } from "@/lib/i18n/use-translation";
 import { cn } from "@/lib/utils";
@@ -10,6 +10,7 @@ import { cn } from "@/lib/utils";
 const TABS = [
   { href: "/wallet", key: "coin.navWallet", icon: Wallet, exact: true },
   { href: "/wallet?tab=shop", key: "coin.navShop", icon: Store, exact: true }, // the Shop is a tab of the wallet since 2026-12-07
+  { href: "/my-products", key: "coin.myProductsTitle", icon: PackageCheck, exact: true },
   { href: "/wallet/withdraw", key: "coin.navWithdraw", icon: Landmark, exact: false },
 ] as const;
 

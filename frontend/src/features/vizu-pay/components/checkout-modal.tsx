@@ -2,11 +2,13 @@
 
 import { useState } from "react";
 import { isAxiosError } from "axios";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { keepPreviousData, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Dialog } from "@base-ui/react/dialog";
 import { Check, Copy, Loader2, UploadCloud, X } from "lucide-react";
 
 import { useCurrentUser } from "@/features/auth/hooks/use-current-user";
+import VcPartPay from "@/features/coin/components/vc-part-pay";
+import { clampVc } from "@/features/coin/lib/checkout-vc";
 import { updateProfile } from "@/features/profile/services/profile-service";
 import { useTranslation } from "@/lib/i18n/use-translation";
 import { getCheckoutQuote, requestPromo, validatePromo } from "../services/vizu-pay-service";
@@ -18,7 +20,7 @@ interface Props {
   plan: PlanOption | null;
   paymentCards: PaymentCard[];
   onClose: () => void;
-  onSubmit: (paymentMethod: string, promoCode: string | undefined, proofFile: File) => Promise<void>;
+  onSubmit: (paymentMethod: string, promoCode: string | undefined, proofFile: File, vcAmount: number) => Promise<void>;
 }
 
 // Mirrors the backend's MAX_PROOF_SIZE_BYTES (vizu_pay/service.py) — checked
@@ -86,11 +88,14 @@ function CheckoutModalContent({ plan, paymentCards, onClose, onSubmit, user }: P
   // the price is the server's (sale price, promo, medal reward) — the order recomputes it again
   const promoIsForSelectedPlan = promoResult?.plan === plan?.plan;
   const appliedPromo = promoResult?.valid && promoIsForSelectedPlan ? promoCode.trim() : "";
+  // VIZU Coin part payment (at most half of the price): the wanted amount goes to the server, which limits it and answers with the preview
+  const [vcWanted, setVcWanted] = useState(0);
   const { data: quote, isFetching: quoteLoading, isError: quoteError } = useQuery({
-    queryKey: ["vizu-pay", "quote", plan?.plan, appliedPromo],
-    queryFn: () => getCheckoutQuote(plan!.plan, appliedPromo || undefined),
+    queryKey: ["vizu-pay", "quote", plan?.plan, appliedPromo, vcWanted],
+    queryFn: () => getCheckoutQuote(plan!.plan, appliedPromo || undefined, vcWanted),
     enabled: !!plan,
     staleTime: 0,
+    placeholderData: keepPreviousData,
   });
 
   if (!plan) return null;
@@ -99,7 +104,9 @@ function CheckoutModalContent({ plan, paymentCards, onClose, onSubmit, user }: P
   const discount = quote?.promo_discount ?? 0;
   const rewardDiscount = quote?.reward_discount ?? 0;
   const rewardName = quote?.reward_name ? (language === "uz" ? quote.reward_name.uz : quote.reward_name.de) : "";
-  const finalPrice = quote?.final_amount ?? plan.price;
+  const vcUsed = clampVc(vcWanted, quote?.vc);
+  const vcDiscount = vcUsed > 0 ? quote?.vc?.discount_uzs ?? 0 : 0;
+  const finalPrice = quote ? (vcUsed > 0 ? quote.payable_amount ?? quote.final_amount : quote.final_amount) : plan.price;
 
   // codes that need an admin's approval: the server answers with a state, never with a discount before approval
   const APPROVAL_TEXT: Record<string, string> = {
@@ -166,6 +173,7 @@ function CheckoutModalContent({ plan, paymentCards, onClose, onSubmit, user }: P
         paymentMethod,
         promoResult?.valid && promoIsForSelectedPlan ? promoCode.trim() : undefined,
         file,
+        vcUsed,
       );
       onClose();
     } catch (err: unknown) {
@@ -310,6 +318,8 @@ function CheckoutModalContent({ plan, paymentCards, onClose, onSubmit, user }: P
               )}
             </div>
 
+            <VcPartPay vc={quote?.vc} value={vcWanted} onChange={setVcWanted} disabled={submitting} />
+
             <div>
               <label className="mb-1.5 block text-xs font-semibold text-text-secondary">{t("vizuPay.checkoutProof")}</label>
               <label className="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-surface-border bg-surface-hover p-4 text-sm text-text-secondary transition-colors hover:border-accent-blue/50">
@@ -360,6 +370,12 @@ function CheckoutModalContent({ plan, paymentCards, onClose, onSubmit, user }: P
                 <div className="mt-1 flex items-center justify-between text-sm text-success" data-testid="checkout-reward">
                   <span>{t("vizuPay.checkoutRewardDiscount", { name: rewardName })}</span>
                   <span>-{new Intl.NumberFormat("de-DE").format(rewardDiscount)} UZS</span>
+                </div>
+              )}
+              {vcDiscount > 0 && (
+                <div className="mt-1 flex items-center justify-between text-sm text-success" data-testid="checkout-vc-discount">
+                  <span>{t("coin.vcPayDiscount")} ({vcUsed} VC)</span>
+                  <span>-{new Intl.NumberFormat("de-DE").format(vcDiscount)} UZS</span>
                 </div>
               )}
               <div className="mt-2 flex items-center justify-between border-t border-surface-border pt-2 text-base font-bold text-text-primary">

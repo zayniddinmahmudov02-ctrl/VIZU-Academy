@@ -47,9 +47,15 @@ class CoinDbCase(unittest.TestCase):
                 db.rollback()
 
     def setUp(self):
-        from app.services.coin import fraud
+        from unittest import mock
+
+        from app.services.coin import config, fraud
 
         fraud.reset_throttles()
+        # the Shop no longer sells profile backgrounds / frames by default (test_checkout_vc checks that); the older tests exercise the cosmetics code, so they switch it back on
+        patch = mock.patch.object(config, "PROFILE_COSMETICS_IN_SHOP", True)
+        patch.start()
+        self.addCleanup(patch.stop)
         with self.Session() as db:
             from sqlalchemy import delete
 

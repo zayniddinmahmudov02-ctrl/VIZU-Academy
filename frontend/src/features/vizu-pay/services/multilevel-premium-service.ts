@@ -1,5 +1,6 @@
 import { isAxiosError } from "axios";
 
+import type { CheckoutVc } from "@/features/coin/lib/checkout-vc";
 import { api } from "@/services/api";
 
 /** Multilevel Modelltest Premium (backend services/vizu_pay/multilevel_premium.py). Prices and amounts always come from the server. */
@@ -49,18 +50,26 @@ export interface MlQuote {
   final_amount: number;
   promo_error: string | null;
   free: boolean;
+  /** VIZU Coin part payment (at most 50 % of final_amount) and the UZS still to pay after it */
+  vc?: CheckoutVc;
+  payable_amount?: number;
 }
 
 export async function getMlStatus(): Promise<MlStatus> {
   return (await api.get<MlStatus>("/api/v1/vizu-pay/multilevel")).data;
 }
 
-export async function getMlQuote(promoCode?: string): Promise<MlQuote> {
-  return (await api.get<MlQuote>("/api/v1/vizu-pay/multilevel/quote", { params: promoCode ? { promo_code: promoCode } : {} })).data;
+export async function getMlQuote(promoCode?: string, vcAmount?: number): Promise<MlQuote> {
+  const params: Record<string, string | number> = {};
+  if (promoCode) params.promo_code = promoCode;
+  if (vcAmount && vcAmount > 0) params.vc_amount = vcAmount;
+  return (await api.get<MlQuote>("/api/v1/vizu-pay/multilevel/quote", { params })).data;
 }
 
 export interface MlOrderInput {
   promoCode?: string;
+  /** VC the student wants to pay with (the server limits it to half of the price) */
+  vcAmount?: number;
   noReceipt: boolean;
   receipt?: File | null;
   paidDate?: string;
@@ -72,6 +81,7 @@ export interface MlOrderInput {
 export async function createMlOrder(input: MlOrderInput): Promise<MlOrder> {
   const form = new FormData();
   if (input.promoCode) form.append("promo_code", input.promoCode);
+  if (input.vcAmount && input.vcAmount > 0) form.append("vc_amount", String(Math.floor(input.vcAmount)));
   form.append("no_receipt", input.noReceipt ? "true" : "false");
   if (!input.noReceipt && input.receipt) form.append("proof", input.receipt);
   if (input.paidDate) form.append("paid_date", input.paidDate);

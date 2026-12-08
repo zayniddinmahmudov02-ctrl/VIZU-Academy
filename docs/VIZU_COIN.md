@@ -68,7 +68,15 @@ once the code paid for a course. A delivery failure (invalid percentage, no uniq
 ### VC for courses (`course_vc.py`, table `coin_vc_offers`)
 
 Only Angebote offers that staff enabled (Admin → Shop → VC-Kurse, `PUT /admin/economy/vc-courses/{code}`) can be bought with VC; price = ceil(sale price / 100) VC. `POST /coin/vc-courses/{code}/purchase`
-needs `confirm: true` and an idempotency key. The order is APPROVED with gateway `vizu_coin` and amount 0, the SPEND goes to the system account `COURSES`; debit and order are atomic. A refund returns the VC.
+needs `confirm: true` and an idempotency key. The order is APPROVED with gateway `vizu_coin` and amount 0, the SPEND goes to the system account `COURSES`; debit and order are atomic. A refund returns the VC. **Closed since 2026-12-09** (`FULL_VC_PAYMENT_ALLOWED = False`: `purchase` answers `FULL_VC_PAYMENT_NOT_ALLOWED`, `list_offers` is empty); the old code stays behind the constant.
+
+### Part payment at checkout (`checkout.py`, 2026-12-09, local only, migration `a3d8f5b2c7e1`)
+
+Every paid checkout (course offers, Multilevel Premium, Goethe A1) accepts `vc_amount`. Limit = floor(amount due after promo / medal x 50 %) / 100 VC; the server refuses more (422 `VC_LIMIT_EXCEEDED`), so at least 50 % is always paid in UZS.
+The VC debit lives in the order's transaction (key `order-vc:<order id>`) and is returned (REFUND reversal, idempotent) when the order is rejected / failed / cancelled / expired / refunded. Settings `checkout_vc_enabled`
+and `checkout_vc_max_percent` (0..50) in the economy admin; constants `CHECKOUT_VC_MAX_PERCENT`, `FULL_VC_PAYMENT_ALLOWED`, `PROFILE_COSMETICS_IN_SHOP` (config.py) are not admin-changeable.
+`GET /coin-shop/catalog` lists the educational products (UZS price, VC price, 50 % limit, status), `GET /coin-shop/my/products` the bought / active ones (UI `/my-products`). Profile frames / backgrounds are no longer sold (rows kept).
+Not covered: books (Medien), online / teacher courses, Wortschatz; PROMO discount-code products still exist (owner decision open); the 20 VC purchase reward still pays on part-paid orders (reversed on refund).
 
 ## Cash-out (`settings.py`, `redemption.py`, `payout.py`) – closed by default
 

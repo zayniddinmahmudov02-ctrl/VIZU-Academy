@@ -155,10 +155,21 @@ def status(db: Session, user: User) -> dict:
     }
 
 
+def quote(db: Session, user: User, vc_amount: int | None = None) -> dict:
+    """The Goethe A1 checkout price with the VIZU Coin part payment (at most 50 %, read only — create_order computes it again)."""
+    from app.services.coin import checkout as coin_checkout
+
+    base = product(db)["price"]
+    vc = coin_checkout.preview(db, user, base, vc_amount)
+    return {"plan": PLAN, "currency": "UZS", "base_amount": base, "final_amount": base, "vc": vc, "payable_amount": vc["payable_uzs"]}
+
+
 async def create_order(db: Session, user: User, *, no_receipt: bool, paid_date: str | None, paid_time: str | None, note: str | None, proof: UploadFile | None,
-                       ip: str | None) -> dict:
-    """A PENDING Goethe A1 request: the amount is the server's. A receipt (JPG / PNG / PDF, checked by content) is required unless the student ticks
-    "Chek mavjud emas" — then date and time of the transfer are required."""
+                       ip: str | None, vc_amount: int = 0) -> dict:
+    """A PENDING Goethe A1 request: the amount is the server's (price − VIZU Coin part payment of at most 50 %). A receipt (JPG / PNG / PDF, checked by content) is
+    required unless the student ticks "Chek mavjud emas" — then date and time of the transfer are required."""
+    from app.services.coin import checkout as coin_checkout
+
     from .service import MAX_PROOF_SIZE_BYTES, VizuPayError, VizuPayService
 
     pay = VizuPayService(db)
@@ -199,13 +210,14 @@ async def create_order(db: Session, user: User, *, no_receipt: bool, paid_date: 
 
     base = prod["price"]
     order_id = uuid4()
+    vc_discount = coin_checkout.settle(db, user, order_id, base, vc_amount, PLAN)  # <= 50 % of the price, booked here
     proof_path = proof_type = None
     if has_file:
         proof_path, proof_type = pay._build_proof_path(order_id, proof, contents)
         await pay.proof_storage.upload(proof, proof_path)
     order = SubscriptionOrder(
-        id=order_id, user_id=user.id, plan=PLAN, duration_days=0, included_levels=None, base_amount=base, discount_amount=0, promo_discount_amount=0,
-        reward_discount_amount=0, final_amount=base, currency="UZS", payment_method=PAYMENT_METHOD, status=plan_config.STATUS_PENDING, proof_url=proof_path,
+        id=order_id, user_id=user.id, plan=PLAN, duration_days=0, included_levels=None, base_amount=base, discount_amount=vc_discount, promo_discount_amount=0,
+        reward_discount_amount=0, vc_amount=coin_checkout.vc_of(vc_discount), vc_discount_amount=vc_discount, final_amount=base - vc_discount, currency="UZS", payment_method=PAYMENT_METHOD, status=plan_config.STATUS_PENDING, proof_url=proof_path,
         proof_type=proof_type, gateway="manual", expires_at=None, paid_at=paid_at, no_receipt=bool(no_receipt), student_note=text_ or None,
     )
     db.add(order)

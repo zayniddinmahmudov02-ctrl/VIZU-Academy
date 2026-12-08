@@ -137,7 +137,7 @@ export default function VideoCoursesList() {
 
       <PackageWarningModal offer={warnFor} onCancel={() => setWarnFor(null)} onConfirm={() => { setPicked(warnFor); setWarnFor(null); }} />
       <CheckoutModal plan={checkoutPlan} paymentCards={paymentCards} onClose={closeCheckout}
-        onSubmit={async (paymentMethod, promoCode, proofFile) => { await submitOrder({ plan: selected!.code, paymentMethod, promoCode, proofFile }); }} />
+        onSubmit={async (paymentMethod, promoCode, proofFile, vcAmount) => { await submitOrder({ plan: selected!.code, paymentMethod, promoCode, proofFile, vcAmount }); }} />
     </div>
   );
 }
