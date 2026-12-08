@@ -15,20 +15,9 @@ export default function NewYearPenguin() {
   const { t } = useTranslation();
   const rootRef = useRef<HTMLDivElement>(null);
   const [ready, setReady] = useState(false);
-  const [wide, setWide] = useState(false);
-
-  // tablets and desktops only (>= 640 px): on a phone the welcome text has no room beside the banner
-  useEffect(() => {
-    const mq = window.matchMedia("(min-width: 640px)");
-    const sync = () => setWide(mq.matches);
-    sync();
-    mq.addEventListener("change", sync);
-    return () => mq.removeEventListener("change", sync);
-  }, []);
 
   // do not compete with the first paint: start after idle
   useEffect(() => {
-    if (!wide) return;
     const w = window as Window & {
       requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number;
       cancelIdleCallback?: (id: number) => void;
@@ -39,11 +28,11 @@ export default function NewYearPenguin() {
     }
     const id = window.setTimeout(() => setReady(true), 1200);
     return () => window.clearTimeout(id);
-  }, [wide]);
+  }, []);
 
   useEffect(() => {
     const root = rootRef.current;
-    if (!ready || !wide || !root) return;
+    if (!ready || !root) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     // pause when the tab is hidden or the overlay scrolled out of view
@@ -83,9 +72,7 @@ export default function NewYearPenguin() {
       window.removeEventListener("pointermove", onMove);
       if (frame) cancelAnimationFrame(frame);
     };
-  }, [ready, wide]);
-
-  if (!wide) return null;
+  }, [ready]);
   if (!ready) return <div ref={rootRef} className={styles.root} aria-hidden="true" />;
 
   return (

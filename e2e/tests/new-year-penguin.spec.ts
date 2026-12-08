@@ -17,13 +17,6 @@ test.describe("New Year penguin", () => {
     await openDashboard(page);
     const penguin = page.getByTestId("new-year-penguin");
     const text = page.getByTestId("new-year-penguin-text");
-    if (info.project.name === "mobile") {
-      // phones (< 640 px): switched off, nothing mounted, no headroom, no horizontal scroll
-      await page.waitForTimeout(4000);
-      await expect(penguin).toHaveCount(0);
-      expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
-      return;
-    }
     await expect(penguin).toBeAttached({ timeout: 8000 });
 
     // fully transparent: no layer of the overlay paints a background
@@ -53,6 +46,20 @@ test.describe("New Year penguin", () => {
     expect(geo.svgTop).toBeLessThan(geo.adTop - 40); // clearly above the banner edge (risen)
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
 
+    // nothing of the overlay covers the welcome text, and the promo line stays beside the penguin inside the viewport
+    const overlap = await page.evaluate(() => {
+      const hit = (a: DOMRect, b: DOMRect) => a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+      const welcome = Array.from(document.querySelectorAll('[data-testid="dashboard-welcome"] h1, [data-testid="dashboard-welcome"] p')).map((e) => e.getBoundingClientRect());
+      const pill = document.querySelector('[data-testid="new-year-penguin-text"]')!.getBoundingClientRect();
+      const svg = document.querySelector('[data-testid="new-year-penguin"] svg')!.getBoundingClientRect();
+      return {
+        covers: welcome.some((w) => hit(w, pill) || hit(w, svg)),
+        pillInside: pill.left >= 0 && svg.right <= window.innerWidth,
+        pillBesidePenguin: pill.right <= svg.left + svg.width * 0.2,
+      };
+    });
+    expect(overlap).toEqual({ covers: false, pillInside: true, pillBesidePenguin: true });
+
     // the point just inside the banner's top edge belongs to the banner, never to the penguin
     const hit = await page.evaluate(() => {
       const ad = document.querySelector('[data-testid="dashboard-ad"]')!.getBoundingClientRect();
@@ -80,7 +87,6 @@ test.describe("New Year penguin", () => {
   test("prefers-reduced-motion: still penguin, no animation", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await openDashboard(page);
-    test.skip(test.info().project.name === "mobile", "no penguin on phones");
     await expect(page.getByTestId("new-year-penguin")).toBeAttached({ timeout: 8000 });
     const names = await page.evaluate(() => {
       const root = document.querySelector('[data-testid="new-year-penguin"]')!;
