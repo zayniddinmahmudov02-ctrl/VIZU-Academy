@@ -83,6 +83,37 @@ def _half(value, notes: list | None = None, where: str = "") -> float:
     return out
 
 
+GRAMMAR_PENALTY = 0.25  # owner 2026-12-09: every grammar error costs 0.25 points; spelling never costs anything
+MAX_GRAMMAR_ERRORS = 40
+
+LENIENT_RULES = """Baholash yumshoq bo'lsin (egasining qarori): asosiy e'tibor Aufgabenerfüllung (topshiriq talablari to'liq bajarilganmi: barcha bandlar, shakl, hajm)
+va mavzu doirasida qolishga qaratiladi — ball asosan shu ikkisiga beriladi. Kichik til kamchiliklari uchun ball tushirma.
+- "task_score": shu Teil uchun ball (0.5 qadam), grammatik xatolar uchun AYIRMASDAN: topshiriq bajarilishi, mavzuga mosligi, mazmun, so'z boyligi, uyg'unlik.
+  Topshiriq bajarilmagan yoki mavzudan butunlay chetda bo'lsa — past ball.
+- "grammar_errors": haqiqiy grammatik xatolar soni (artikel, kelishik, tuslanish, zamon, so'z tartibi, bog'lovchilar va h.k.; bir xil xato bir marta sanaladi).
+  Server har bir xato uchun 0.25 ball ayiradi — o'zing ayirma.
+- Imlo (Rechtschreibung), tinish belgilari, bosh / kichik harf va umlautlarning yozilishi uchun ball AYIRMA va ularni "grammar_errors"ga qo'shma."""
+
+
+def _teil_score(item: dict, maximum: float, notes: list, where: str) -> tuple[float, dict]:
+    """The score of one Teil: the AI's "task_score" (task fulfilment, topic, content — no grammar deduction) minus GRAMMAR_PENALTY per counted
+    grammar error, never below 0. An answer in the old format (only "score") is taken as it is."""
+    if item.get("task_score") is None:
+        score = _half(item.get("score"), notes, where)
+        if not 0 <= score <= maximum:
+            raise InvalidAIResult(f"{where} score {score} outside 0–{maximum:g}")
+        return score, {}
+    task_score = _half(item.get("task_score"), notes, where)
+    if not 0 <= task_score <= maximum:
+        raise InvalidAIResult(f"{where} score {task_score} outside 0–{maximum:g}")
+    errors = item.get("grammar_errors", 0)
+    if isinstance(errors, bool) or not isinstance(errors, (int, float)) or errors < 0:
+        raise InvalidAIResult(f"{where}: grammar_errors is not a count")
+    errors = min(int(errors), MAX_GRAMMAR_ERRORS)
+    score = max(0.0, task_score - GRAMMAR_PENALTY * errors)
+    return score, {"task_score": task_score, "grammar_errors": errors, "grammar_deduction": round(task_score - score, 2)}
+
+
 # ============================================================
 # Schreiben
 # ============================================================
@@ -121,9 +152,11 @@ O'QUVCHI JAVOBI:
 \"\"\"{p['answer']}\"\"\"""")
     return f"""Sen nemis tili imtihoni (Multilevel / Zertifikat, B1–C1) bo'yicha tajribali baholovchisan. O'quvchining Schreiben ishini bahola.
 
+{LENIENT_RULES}
+
 Qoidalar:
-- Har bir Teil uchun bitta "score" ber: 0 dan shu Teil maksimumigacha, 0.5 qadam bilan (Teil 1.1: 0–5, Teil 1.2: 0–7, Teil 2: 0–24).
-- "explanation": nima uchun aynan shu ball (topshiriq bajarilgani, til sifati) — 2–4 gap.
+- Har bir Teil uchun "task_score" va "grammar_errors" ber: "task_score" 0 dan shu Teil maksimumigacha, 0.5 qadam bilan (Teil 1.1: 0–5, Teil 1.2: 0–7, Teil 2: 0–24).
+- "explanation": nima uchun aynan shu ball (topshiriq bajarilgani, mavzuga moslik, grammatik xatolar soni) — 2–4 gap.
 - "criteria": har bir mezon uchun {{"name": ..., "comment": ...}} — qisqa, aniq.
 - "mistakes": {{"original": o'quvchi matnidan AYNAN ko'chirilgan qism, "correction": to'g'ri nemischa, "explanation": qisqa izoh}} — faqat haqiqiy xatolar.
 - "strengths", "recommendations": qisqa ro'yxatlar.
@@ -133,7 +166,7 @@ Qoidalar:
 {chr(10).join(blocks)}
 
 Faqat JSON qaytar:
-{{"teile": [{{"teil": "1.1", "score": 0, "explanation": "...", "criteria": [{{"name": "...", "comment": "..."}}], "strengths": ["..."], "mistakes": [{{"original": "...", "correction": "...", "explanation": "..."}}], "recommendations": ["..."]}}], "summary": "...", "strengths": ["..."], "mistakes": ["..."], "recommendations": ["..."]}}"""
+{{"teile": [{{"teil": "1.1", "task_score": 0, "grammar_errors": 0, "explanation": "...", "criteria": [{{"name": "...", "comment": "..."}}], "strengths": ["..."], "mistakes": [{{"original": "...", "correction": "...", "explanation": "..."}}], "recommendations": ["..."]}}], "summary": "...", "strengths": ["..."], "mistakes": ["..."], "recommendations": ["..."]}}"""
 
 
 def validate_schreiben(raw, parts: list[dict]) -> dict:
@@ -155,11 +188,9 @@ def validate_schreiben(raw, parts: list[dict]) -> dict:
         item = by_key.get(p["key"])
         if item is None:
             raise InvalidAIResult(f"Teil {p['key']} missing")
-        score = _half(item.get("score"), notes, f"Teil {p['key']}")
-        if not 0 <= score <= p["max"]:
-            raise InvalidAIResult(f"Teil {p['key']} score {score} outside 0–{p['max']:g}")
+        score, grammar = _teil_score(item, p["max"], notes, f"Teil {p['key']}")
         total += score
-        teile.append({"teil": p["key"], "title": p["title"], "score": score, "max": p["max"],
+        teile.append({"teil": p["key"], "title": p["title"], "score": score, "max": p["max"], **grammar,
                       "explanation": str(item.get("explanation", "")).strip()[:1200],
                       "criteria": [{"name": str(c.get("name", "")).strip()[:80], "comment": str(c.get("comment", "")).strip()[:500]}
                                    for c in (item.get("criteria") or []) if isinstance(c, dict)][:8],
@@ -167,7 +198,7 @@ def validate_schreiben(raw, parts: list[dict]) -> dict:
                       "recommendations": _texts(item.get("recommendations")), "answered": True})
     if maximum <= 0:
         raise InvalidAIResult("no Teil")
-    raw36 = total if maximum == scoring.SCHREIBEN_RAW_MAX else _half(total * scoring.SCHREIBEN_RAW_MAX / maximum, notes, "36 scale")
+    raw36 = _half(total if maximum == scoring.SCHREIBEN_RAW_MAX else total * scoring.SCHREIBEN_RAW_MAX / maximum, notes, "Schreiben total")  # 0.25 steps → 0.5, half up
     raw36, _ = scoring.validate_raw_score("SCHREIBEN", raw36)
     return {"kind": "SCHREIBEN", "raw": raw36, "raw_max": scoring.SCHREIBEN_RAW_MAX, "teile": teile,
             "summary": str(raw.get("summary", "")).strip()[:1500], "strengths": _texts(raw.get("strengths")),
@@ -241,9 +272,13 @@ def sprechen_prompt(parts: list[dict]) -> str:
         blocks.append(f"=== TOPSHIRIQ {g['task']} — {g['title']} (0–{g['max']:g} ball)\n" + "\n".join(lines))
     return f"""Sen nemis tili og'zaki imtihoni (Multilevel / Zertifikat, B1–C1) bo'yicha tajribali baholovchisan. O'quvchining Sprechen javoblarini bahola.
 
-To'rtta topshiriq bor: 1.1 (Teil 1.1, 0–5 ball), 1.2 (Teil 1.2, 0–5 ball), 2 (Teil 2, 0–5 ball), 3 (Teil 3, 0–6 ball). Har bir topshiriqqa bitta "score" ber:
-0 dan o'sha topshiriqning maksimal balligacha, 0.5 qadam bilan. "task" maydoniga topshiriq raqamini aynan yoz: "1.1", "1.2", "2" yoki "3".
+To'rtta topshiriq bor: 1.1 (Teil 1.1, 0–5 ball), 1.2 (Teil 1.2, 0–5 ball), 2 (Teil 2, 0–5 ball), 3 (Teil 3, 0–6 ball). Har bir topshiriqqa "task_score" va "grammar_errors" ber:
+"task_score" 0 dan o'sha topshiriqning maksimal balligacha, 0.5 qadam bilan. "task" maydoniga topshiriq raqamini aynan yoz: "1.1", "1.2", "2" yoki "3".
 Mezonlar (har topshiriqda izoh bilan): {names}.
+
+{LENIENT_RULES}
+Transkript nutqdan avtomatik olingan: yozilishdagi (imlo) farqlar o'quvchining xatosi emas.
+
 Qoidalar:
 - Aussprache va Flüssigkeitni faqat audio kuzatuvlari berilgan qismda bahola; transkriptdan taxmin qilma.
 - Faqat transkriptda bor narsani bahola. Javob topshiriqqa mos kelmasa yoki juda qisqa bo'lsa, past ball ber.
@@ -255,7 +290,7 @@ Qoidalar:
 {chr(10).join(blocks)}
 
 Faqat JSON qaytar:
-{{"tasks": [{{"task": "1.1", "score": 0, "explanation": "...", "criteria": [{{"key": "aufgabe", "comment": "..."}}], "strengths": ["..."], "mistakes": [{{"original": "...", "correction": "...", "explanation": "..."}}], "recommendations": ["..."]}}], "summary": "...", "strengths": ["..."], "mistakes": ["..."], "recommendations": ["..."]}}"""
+{{"tasks": [{{"task": "1.1", "task_score": 0, "grammar_errors": 0, "explanation": "...", "criteria": [{{"key": "aufgabe", "comment": "..."}}], "strengths": ["..."], "mistakes": [{{"original": "...", "correction": "...", "explanation": "..."}}], "recommendations": ["..."]}}], "summary": "...", "strengths": ["..."], "mistakes": ["..."], "recommendations": ["..."]}}"""
 
 
 def validate_sprechen(raw, parts: list[dict]) -> dict:
@@ -288,9 +323,7 @@ def validate_sprechen(raw, parts: list[dict]) -> dict:
         item = by_task.get(g["task"])
         if item is None:
             raise InvalidAIResult(f"Teil {g['task']} missing")
-        score = _half(item.get("score"), notes, f"Sprechen {g['title']}")
-        if not 0 <= score <= g["max"]:
-            raise InvalidAIResult(f"Teil {g['task']} score {score} outside 0–{g['max']:g}")
+        score, grammar = _teil_score(item, g["max"], notes, f"Sprechen {g['title']}")
         total += score
         crit_in = {str(c.get("key", "")).strip().lower(): c for c in (item.get("criteria") or []) if isinstance(c, dict)}
         criteria = []
@@ -299,11 +332,11 @@ def validate_sprechen(raw, parts: list[dict]) -> dict:
                 criteria.append({"key": key, "name": name, "status": "not_assessed", "comment": "Audio tahlili yo'q — transkriptdan baholanmaydi."})
             else:
                 criteria.append({"key": key, "name": name, "status": "assessed", "comment": str((crit_in.get(key) or {}).get("comment", "")).strip()[:500]})
-        tasks.append({"teil": g["task"], "title": g["title"], "score": score, "max": g["max"], "criteria": criteria,
+        tasks.append({"teil": g["task"], "title": g["title"], "score": score, "max": g["max"], **grammar, "criteria": criteria,
                       "transcript": transcript, "heard": [p.get("observations") for p in spoken], "explanation": str(item.get("explanation", "")).strip()[:1200],
                       "strengths": _texts(item.get("strengths")), "mistakes": verify_errors(" ".join(p["transcript"] for p in spoken), item.get("mistakes")),
                       "recommendations": _texts(item.get("recommendations")), "answered": True})
-    raw21, _ = scoring.validate_raw_score("SPRECHEN", total)
+    raw21, _ = scoring.validate_raw_score("SPRECHEN", _half(total, notes, "Sprechen total"))  # 0.25 steps → 0.5, half up
     return {"kind": "SPRECHEN", "scheme": scoring.SPRECHEN_SCHEME, "raw": raw21, "raw_max": scoring.SPRECHEN_RAW_MAX, "teile": tasks,
             "criteria_names": names,
             "summary": str(raw.get("summary", "")).strip()[:1500], "strengths": _texts(raw.get("strengths")),

@@ -787,7 +787,7 @@ def _recompute_goethe(attempt: MockTestAttempt, secs: dict[str, MockAttemptSecti
         attempt.total_score, attempt.result_level, attempt.status = None, PENDING, STATUS_SUBMITTED
         return
     attempt.total_score = goethe.total(scores)
-    attempt.result_level = goethe.grade(attempt.total_score, all(_taken(secs[t]) for t in SECTIONS))
+    attempt.result_level = goethe.grade(attempt.total_score, all(_taken(secs[t]) and goethe.section_passed(t, scores[t]) for t in SECTIONS))  # every part taken AND passed (15 of 25)
     attempt.status = STATUS_GRADED
 
 
@@ -797,10 +797,11 @@ def _goethe_summary(attempt: MockTestAttempt, secs: dict[str, MockAttemptSection
             "total_score": attempt.total_score, "max_score": goethe.TOTAL_MAX, "result_level": attempt.result_level, "exam": "GOETHE_A1",
             "pass_points": goethe.PASS_POINTS, "passed": graded and attempt.result_level not in (goethe.NICHT_BESTANDEN, PENDING, None),
             "sections": {t: ({"score": secs[t].score, "level": None, "status": secs[t].status, "no_key": _unscorable(secs[t]),
-                              "points": goethe.points(t, secs[t].score), "points_max": goethe.POINTS_MAX[t], "taken": _taken(secs[t])}
+                              "points": goethe.points(t, secs[t].score), "points_max": goethe.POINTS_MAX[t], "taken": _taken(secs[t]),
+                              "passed": _taken(secs[t]) and goethe.section_passed(t, secs[t].score)}
                              if t in secs else None) for t in SECTIONS},
             "final_score": attempt.total_score if graded else None, "final_max": goethe.TOTAL_MAX, "cefr_level": None,
-            "certificate": goethe_a1_certificate.view(attempt)}
+            "certificate": goethe_a1_certificate.view(attempt, secs)}
 
 
 def submit_section(db: Session, user: User, attempt_id: UUID, section_type: str) -> dict:
@@ -863,6 +864,7 @@ def _result_detail(db: Session, attempt: MockTestAttempt, include_review: bool, 
         item = {"type": t, "section_id": s.id if s else None, "title": komps[t].title if t in komps else t, "score": s.score if s else None,
                 "max": goethe.RAW_MAX if is_goethe else SECTION_MAX,
                 "points": goethe.points(t, s.score) if is_goethe and s else None, "points_max": goethe.POINTS_MAX[t] if is_goethe else None,
+                "passed": goethe.section_passed(t, s.score) if is_goethe and s else None,  # Goethe: 15 of 25 points
                 "level": s.level if s else None, "status": s.status if s else "NOT_STARTED",
                 "raw_points": s.raw_points if s else None, "raw_max": s.raw_max if s else None,
                 "no_key": _unscorable(s),  # Lesen / Hören without any answer key: not scored, not in the total

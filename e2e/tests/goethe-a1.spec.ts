@@ -90,12 +90,15 @@ test("a student takes Modelltest 1, passes and gets the certificate; the admin s
   const graded = await api(`/admin/multilevel-exam/attempts/${attemptId}/sections/SCHREIBEN/grade`, admin, "PUT", { score: 12, reason: "E2E" });
   expect(graded.status, await graded.clone().text()).toBe(200);
   await page.reload();
-  // Hören 12 × 1,5 = 18 + Lesen 12 + Schreiben 12 + Sprechen 0 (nothing recorded) = 42 → gut
-  await expect(page.getByTestId("total-score")).toContainText("42");
-  await expect(page.getByTestId("overall-level")).toContainText("gut");
+  // every part counts 25 points: Hören 25 + Lesen 25 + Schreiben 25 + Sprechen 0 (nothing recorded) = 75; three parts passed, Sprechen not → the exam is
+  // "nicht bestanden", but the certificate lists the three passed parts
+  await expect(page.getByTestId("total-score")).toContainText("75");
+  await expect(page.getByTestId("overall-level")).toContainText("o'tmadi");
+  await expect(page.getByTestId("result-HOEREN").getByTestId("section-passed")).toHaveAttribute("data-passed", "1");
+  await expect(page.getByTestId("result-SPRECHEN").getByTestId("section-passed")).toHaveAttribute("data-passed", "0");
   await expect(page.getByTestId("goethe-certificate")).toHaveAttribute("data-available", "1");
   await expect(page.getByTestId("goethe-certificate-number")).toContainText("VIZU-GA1-");
-  await expect(page.getByTestId("result-HOEREN").getByTestId("section-points")).toContainText("18");
+  await expect(page.getByTestId("result-HOEREN").getByTestId("section-points")).toContainText("25");
   await noHorizontalScroll(page);
   const pdf = page.waitForResponse((r) => r.url().includes("/pdf"));
   await page.getByTestId("goethe-certificate-download").click();
@@ -108,7 +111,7 @@ test("a student takes Modelltest 1, passes and gets the certificate; the admin s
 
   await page.goto("/certificates");
   await expect(page.getByText("VIZU-Academy Vorbereitung zum Goethe").first()).toBeVisible();
-  await expect(page.getByText("42 / 60").first()).toBeVisible();
+  await expect(page.getByText("75 / 100").first()).toBeVisible();
 
   const context = await browser.newContext();
   const staff = await context.newPage();
@@ -123,7 +126,7 @@ test("a student takes Modelltest 1, passes and gets the certificate; the admin s
   await expect(staff.getByTestId("goethe-admin-test-2").getByTestId("goethe-admin-publish")).toBeDisabled();
   await expect(staff.getByTestId("keys-card")).toBeVisible();
   await expect(staff.getByTestId("ml-audio-summary")).toContainText("/ 20");
-  await staff.getByRole("row").filter({ hasText: "42 / 60" }).first().click();
+  await staff.getByRole("row").filter({ hasText: "75 / 100" }).first().click();
   await expect(staff.getByTestId("override-score-SPRECHEN")).toHaveAttribute("max", "12");
   await expect(staff.getByTestId("override-raw-SPRECHEN")).toHaveCount(0);
   await context.close();

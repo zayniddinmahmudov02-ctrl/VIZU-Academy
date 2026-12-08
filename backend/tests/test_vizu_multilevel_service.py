@@ -162,8 +162,8 @@ class TestFlowOrder(unittest.TestCase):
         self.assertEqual(statuses, [service.SUBMITTED, service.AVAILABLE, service.LOCKED, service.LOCKED])
 
 
-def _comp(skill, status, level=None):
-    return {"skill": skill, "status": status, "raw_score": None, "max_score": None, "percentage": None, "level": level}
+def _comp(skill, status, pct=None):
+    return {"skill": skill, "status": status, "raw_score": pct, "max_score": 100.0 if pct is not None else None, "percentage": pct, "level": service.level_for_total(pct)}
 
 
 class TestOverallResult(unittest.TestCase):
@@ -171,40 +171,49 @@ class TestOverallResult(unittest.TestCase):
         comps = [_comp(s, service.R_NO_CONTENT) for s in service.SKILLS]
         self.assertEqual(service.overall_result(comps), {"status": service.O_NO_CONTENT, "level": None})
 
-    def test_overall_is_the_lowest_competency_level(self):
+    def test_overall_level_follows_the_gesamtergebnis_not_the_weakest_competency(self):
         comps = [
-            _comp("lesen", service.R_GRADED, "C1"),
-            _comp("hoeren", service.R_GRADED, "B1"),
-            _comp("schreiben", service.R_GRADED, "B2"),
-            _comp("sprechen", service.R_GRADED, "A2"),
-        ]
-        self.assertEqual(service.overall_result(comps), {"status": service.O_FINAL, "level": "A2"})
+            _comp("lesen", service.R_GRADED, 95.0),
+            _comp("hoeren", service.R_GRADED, 70.0),
+            _comp("schreiben", service.R_GRADED, 80.0),
+            _comp("sprechen", service.R_GRADED, 30.0),
+        ]  # (95 + 70 + 80 + 30) / 4 = 68.75 -> 69 = B2 (the weakest one, A2, no longer caps it)
+        self.assertEqual(service.overall_result(comps), {"status": service.O_FINAL, "level": "B2"})
 
-    def test_a_graded_competency_without_a_level_means_below_a1(self):
-        comps = [
-            _comp("lesen", service.R_GRADED, "B2"),
-            _comp("hoeren", service.R_GRADED, None),
-            _comp("schreiben", service.R_PENDING_REVIEW),
-            _comp("sprechen", service.R_NOT_SUBMITTED),
-        ]
+    def test_score_bands_of_the_owner(self):
+        cases = {0: None, 1: "A1", 20: "A1", 21: "A2", 40: "A2", 41: "B1", 60: "B1", 61: "B2", 80: "B2", 81: "C1", 100: "C1"}
+        for score, level in cases.items():
+            with self.subTest(score=score):
+                self.assertEqual(service.level_for_total(score), level)
+        self.assertIsNone(service.level_for_total(None))
+        self.assertEqual(service.level_for_total(20.4), "A1")  # rounded half up first
+        self.assertEqual(service.level_for_total(20.5), "A2")
+
+    def test_a_zero_gesamtergebnis_means_below_a1(self):
+        comps = [_comp(s, service.R_GRADED, 0.0) for s in service.SKILLS]
         self.assertEqual(service.overall_result(comps), {"status": service.O_BELOW_A1, "level": None})
 
     def test_pending_teacher_review_does_not_fabricate_a_level(self):
         comps = [
-            _comp("lesen", service.R_GRADED, "B2"),
-            _comp("hoeren", service.R_GRADED, "B1"),
+            _comp("lesen", service.R_GRADED, 80.0),
+            _comp("hoeren", service.R_GRADED, 60.0),
             _comp("schreiben", service.R_PENDING_REVIEW),
             _comp("sprechen", service.R_NO_CONTENT),
         ]
         self.assertEqual(service.overall_result(comps), {"status": service.O_PENDING_REVIEW, "level": None})
 
     def test_unsubmitted_competency_keeps_the_result_in_progress(self):
-        comps = [_comp("lesen", service.R_GRADED, "B2"), _comp("hoeren", service.R_NOT_SUBMITTED)]
+        comps = [_comp("lesen", service.R_GRADED, 80.0), _comp("hoeren", service.R_NOT_SUBMITTED)]
         self.assertEqual(service.overall_result(comps)["status"], service.O_IN_PROGRESS)
 
     def test_competencies_without_content_are_ignored(self):
-        comps = [_comp("lesen", service.R_GRADED, "B1"), _comp("hoeren", service.R_NO_CONTENT)]
+        comps = [_comp("lesen", service.R_GRADED, 50.0), _comp("hoeren", service.R_NO_CONTENT)]
         self.assertEqual(service.overall_result(comps), {"status": service.O_FINAL, "level": "B1"})
+
+    def test_a_graded_competency_gets_its_level_from_the_current_table(self):
+        comp = service._competency("lesen", service.R_GRADED, 18.0, 100.0, "A1")  # stored under the old table
+        self.assertEqual(comp["level"], "A1")
+        self.assertEqual(service._competency("lesen", service.R_GRADED, 30.0, 100.0, "A1")["level"], "A2")
 
 
 class TestPercentage(unittest.TestCase):

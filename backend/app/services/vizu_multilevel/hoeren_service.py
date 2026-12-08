@@ -114,8 +114,8 @@ def get_hoeren_result(db: Session, attempt: VizuMultilevelAttempt) -> dict:
         "correct": attempt.hoeren_correct or 0,
         "wrong": attempt.hoeren_wrong or 0,
         "unanswered": attempt.hoeren_unanswered or 0,
-        # Stored at submit time via level_for_score (0-19 % below A1,
-        # 20-39 A1, 40-59 A2, 60-74 B1, 75-89 B2, 90-100 C1).
+        # Stored at submit time via level_for_score (0 below A1,
+        # 1-20 A1, 21-40 A2, 41-60 B1, 61-80 B2, 81-100 C1; bands since 2026-12-09).
         "hoeren_level": attempt.hoeren_level,
         "below_a1": service.is_submitted(attempt, "hoeren") and attempt.hoeren_level is None and max_points > 0,
     }

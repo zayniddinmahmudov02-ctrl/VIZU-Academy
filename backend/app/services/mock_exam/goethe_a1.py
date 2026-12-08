@@ -5,8 +5,10 @@ engine of multilevel_exam_service, which dispatches here for these tests.
 Scoring (Goethe-Institut, Durchführungsbestimmungen A1–A2 Fit in Deutsch 1, Stand 1 September 2025, and Übungssatz 01):
 * Every part is marked in raw points 0–12 (stored in mock_attempt_sections.score): Hören 12 questions, Lesen 12 questions, Schreiben 12,
   Sprechen 12 (Teil 1 0–2, Teil 2 0–4, Teil 3 0–4, Aussprache 0–2).
-* Result points: Hören × 1.5 (18), Lesen × 1 (12), Schreiben × 1 (12), Sprechen × 1.5 (18). Total = the sum rounded half up to whole points, max 60.
-* Passed with at least 30 points AND all four parts taken. Prädikate: 50–60 sehr gut, 40–49 gut, 30–39 befriedigend, below that nicht bestanden.
+* Result points (owner 2026-12-09): every part counts 25 points = raw × 25 / 12 (one decimal); total = the sum rounded half up to whole points, max 100.
+* A part is passed with at least 15 of its 25 points (60 %, raw 8 of 12 and up). The exam is passed when ALL four parts are taken and passed; the certificate
+  lists the parts that were passed (one passed part is enough for a certificate). Prädikate of a fully passed exam: 84–100 sehr gut, 67–83 gut, 60–66 befriedigend
+  (the official 60-point scale × 5/3), otherwise nicht bestanden.
 * Schreiben: two criteria — Kommunikative Gestaltung / Inhalt / Umfang 0–3 (3 = fits and at least 30 words, 2 = largely fits, 20–30 words,
   1 = partly fits / too short / copied, 0 = does not fit) and Formale Richtigkeit 0–3 (0 = unintelligible). Either 0 → the whole Schreiben is 0.
   Two raters score both and are added: raw = (A + B) × 2. The word limits are enforced here, not by the AI.
@@ -29,11 +31,13 @@ LEVEL_CODE = "A1"
 RULE = "FIT1"  # mock_test_attempts.result_rule of these attempts
 EXAM_NAME = "Goethe-Zertifikat A1: Fit in Deutsch 1"
 RAW_MAX = 12
-FACTORS = {"LESEN": 1.0, "HOEREN": 1.5, "SCHREIBEN": 1.0, "SPRECHEN": 1.5}
-POINTS_MAX = {t: int(RAW_MAX * f) for t, f in FACTORS.items()}
-TOTAL_MAX = sum(POINTS_MAX.values())  # 60
-PASS_POINTS = 30
-BANDS = ((50, "SEHR_GUT"), (40, "GUT"), (30, "BEFRIEDIGEND"))
+SECTION_POINTS = 25  # every part is worth 25 points (owner 2026-12-09; before: Hören / Sprechen 18, Lesen / Schreiben 12)
+FACTORS = {t: SECTION_POINTS / RAW_MAX for t in ("LESEN", "HOEREN", "SCHREIBEN", "SPRECHEN")}
+POINTS_MAX = {t: SECTION_POINTS for t in FACTORS}
+TOTAL_MAX = sum(POINTS_MAX.values())  # 100
+SECTION_PASS = 15  # a part is passed from 15 of its 25 points
+PASS_POINTS = SECTION_PASS
+BANDS = ((84, "SEHR_GUT"), (67, "GUT"), (60, "BEFRIEDIGEND"))
 NICHT_BESTANDEN = "NICHT_BESTANDEN"
 DEFAULT_MINUTES = {"LESEN": 20, "HOEREN": 20, "SCHREIBEN": 20, "SPRECHEN": 15}
 SCHREIBEN_CRITERIA = (("inhalt", "Kommunikative Gestaltung, Inhalt, Umfang"), ("form", "Formale Richtigkeit"))
@@ -58,17 +62,24 @@ def is_goethe_test(db: Session, test: ModelTest | None) -> bool:
 
 
 def points(section_type: str, raw: int | None) -> float | None:
-    """The result points of one part (Hören / Sprechen × 1.5)."""
-    return None if raw is None else raw * FACTORS[section_type]
+    """The result points of one part: raw 0–12 → 0–25, one decimal."""
+    return None if raw is None else math.floor(raw * FACTORS[section_type] * 10 + 0.5) / 10
+
+
+def section_passed(section_type: str, raw: int | None) -> bool:
+    """A part is passed with at least SECTION_PASS of its 25 points."""
+    value = points(section_type, raw)
+    return value is not None and value >= SECTION_PASS
 
 
 def total(raws: dict[str, int]) -> int:
-    """Sum of the four weighted parts, rounded half up to whole points (0–60)."""
+    """Sum of the four parts, rounded half up to whole points (0–100)."""
     return math.floor(sum(points(t, raws[t]) for t in FACTORS) + 0.5)
 
 
-def grade(total_points: int, all_taken: bool = True) -> str:
-    if all_taken:
+def grade(total_points: int, all_passed: bool = True) -> str:
+    """Prädikat of the exam; `all_passed` = every part taken AND passed (else nicht bestanden)."""
+    if all_passed:
         for bound, name in BANDS:
             if total_points >= bound:
                 return name

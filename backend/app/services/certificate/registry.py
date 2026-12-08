@@ -106,7 +106,7 @@ def _from_goethe(item: dict, user: User | None) -> dict:
     a = item["attempt"]
     return {
         "id": f"ga1:{a.id}", "source": SOURCE_VORBEREITUNG, "type_label": GOETHE_LABEL, "level": "A1", "level_label": "A1",
-        "certificate_number": item["number"], "issued_at": _aware(a.submitted_at), "status": ISSUED, "score": item["total"], "score_max": 60,
+        "certificate_number": item["number"], "issued_at": _aware(a.submitted_at), "status": ISSUED, "score": item["total"], "score_max": goethe_certificates.goethe.TOTAL_MAX,
         "course": None, "exam_title": item["title"], "user": _user_ref(user), "pdf_available": True, "attempt_id": str(a.id),
     }
 

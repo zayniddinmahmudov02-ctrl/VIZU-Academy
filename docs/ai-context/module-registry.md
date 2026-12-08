@@ -583,8 +583,11 @@ notifications, support, advertisements ("Werbung-Banner"), achievements.
 - **What:** Modelltest 1–10 of provider `GOETHE`, level `A1` = the youth exam "Goethe-Zertifikat A1: Fit in Deutsch 1" (owner's book "Arena
   A1"). Runs on the Multilevel exam engine (`multilevel_exam_service` dispatches by level): same attempts, timers (Hören / Lesen / Schreiben
   20, Sprechen 15 min), saving, AI worker, override, untimed endpoints blocked. No migration.
-- **Scoring** (`services/mock_exam/goethe_a1.py`, official Durchführungsbestimmungen): section score = raw 0–12; result points Hören / Sprechen
-  × 1.5 → total 0–60 (half up), passed ≥ 30 **and** all four parts opened; sehr gut 50, gut 40, befriedigend 30. `result_rule` `FIT1`.
+- **Scoring** (`services/mock_exam/goethe_a1.py`; **100-point scale since 2026-12-09, overlay 87, owner**): section score = raw 0–12 → every part 25 points
+  (raw × 25 / 12, one decimal) → total 0–100 (half up); a part is passed from 15 points (raw 8+), the exam is passed (`passed`) when ALL four parts are taken and passed
+  (84+ sehr gut, 67+ gut, 60+ befriedigend, else nicht bestanden); the certificate (`goethe_a1_certificate`) is issued for at least ONE passed part and lists only the passed
+  parts (all four = "Modelltest bestanden" + total + Prädikat); sections carry `passed`; script `app/scripts/goethe_a1_scale_100.py` plan / apply --confirm
+  recomputes stored totals (raw scores untouched). Before: Hören / Sprechen × 1.5 → 0–60, passed ≥ 30. `result_rule` `FIT1`.
   AI: Schreiben Inhalt + Form (0–3 each, word caps, a 0 zeroes the part, ×2), Sprechen 2 + 4 + 4 + Aussprache 2 (unheard → Super Admin).
 - **Certificate** (`goethe_a1_certificate.py`): passed attempts only, "VIZU-Academy Vorbereitung zum Goethe" with a "no official Goethe
   certificate" line, number `VIZU-GA1-…`, registry id `ga1:<attempt>`.
@@ -592,6 +595,12 @@ notifications, support, advertisements ("Werbung-Banner"), achievements.
   --confirm: `goethe_a1_import` (fills only empty DRAFT tests), `goethe_a1_keys` (publisher's Lösungsschlüssel `loesungen.json`, Hören + Lesen),
   `goethe_a1_audio --dir <folder> [--publish]` (files "…Test<n>, Teil<1|2>.mp3", fills only empty Teile). All 10 published 2026-11-30.
   Access: Modelltest 1's first attempt is free, 2–10 require the purchased A1 course (49 000 UZS) (`vizu_pay/access.py`; owner 2026-12-01).
+- **VIZU-Multilevel level test score bands + lenient Multilevel AI (2026-12-09, overlay 87, owner):** the level (certificate, `overall_level`) follows the Gesamtergebnis:
+  1–20 A1, 21–40 A2, 41–60 B1, 61–80 B2, 81–100 C1, 0 = unter A1 (`vizu_multilevel/service.py:LEVEL_BANDS` / `level_for_total`, also each competency's own level; it used to be
+  the weakest competency + A1 from 20); script `app/scripts/vizu_multilevel_level_bands.py` plan / apply --confirm rewrites stored `overall_level` / `discarded_reason`. Multilevel
+  Modelltest Schreiben / Sprechen AI (`mock_exam/multilevel_ai.py`): the AI gives `task_score` (Aufgabenerfüllung + topic, no grammar deduction) and `grammar_errors`, the server
+  deducts 0.25 per error (never below 0, capped 40), spelling never costs a point, totals round to 0.5 steps half up; old `score` answers still valid. Tests
+  `test_multilevel_ai_lenient`, `test_vizu_multilevel_level_bands_script`, `test_goethe_a1`.
 - **UI:** student `fe/app/(dashboard)/vorbereitung/goethe-a1/` (the exam overview is the shared `exam-overview.tsx`), admin
   `/admin/mock-exams/goethe-a1` (publish, answer keys, audio `?exam=goethe-a1`, attempts + override 0–12).
 - **Tests:** `tests/test_goethe_a1.py`; E2E `goethe-a1.spec.ts` (local seed `D:\vz_tmp\work\ga_e2e_seed.py`).

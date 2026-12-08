@@ -1,5 +1,12 @@
 # AI work state (2026-12-09, overwrite each session)
 
+## DEPLOYED 2026-12-09, overlay 87 (owner: level bands, Goethe A1 100-point scale, lenient Multilevel AI; not pushed)
+
+- VIZU-Multilevel level = Gesamtergebnis 1-20 A1 / 21-40 A2 / 41-60 B1 / 61-80 B2 / 81-100 C1 (`vizu_multilevel/service.py:LEVEL_BANDS`). Goethe A1: 4 x 25 points, part passed from 15, certificate for >= 1 passed part listing only passed parts (`goethe_a1.py`, `goethe_a1_certificate.py`). Multilevel Schreiben / Sprechen AI: `task_score` - 0.25 x `grammar_errors`, no spelling deduction (`multilevel_ai.py`).
+- Server: backup `/var/backups/vizu/pre-levelbands-20261208-212638`, server tests green, backend restart 21:33 (health 200, 0 errors), frontend slot `.next-b` 21:38, 16 pages 200, bots active.
+- **OPEN: data scripts not applied** (the auto-mode classifier blocked rewriting stored student results; waiting for the owner): `app/scripts/goethe_a1_scale_100.py` (plan `53a082491f45`, 8 old Goethe attempts still show a 0-60 total against max 100) and `app/scripts/vizu_multilevel_level_bands.py` (33 attempts, all upward; re-run `plan` for the id). Result / certificate pages already compute the new rule live. Apply = `apply --confirm <id> --backup-dir <dir>`.
+- Tests: level / Goethe / AI unit + integration green locally; E2E `goethe-a1.spec.ts` updated but local exam image missing; known stale: `multilevel-premium` (#42), 2 x `test_teacher_exams` (#33).
+
 ## LOCAL ONLY, NOT deployed (owner spec: VC part payment max 50 %, educational Shop catalog, My Products)
 
 - Built and tested locally, spec §19 = no deploy / push: `checkout.py` (VC part payment <= 50 % of the amount due, server-enforced, atomic with the order, given back on reject / fail / cancel / expire / refund), migration `a3d8f5b2c7e1` (`subscription_orders.vc_amount` / `vc_discount_amount`), `/coin-shop/catalog`, `/coin-shop/my/products`, UI `VcPartPay` in 3 checkout modals, `/my-products`, cosmetics hidden, full-VC course purchase closed. Details: module-registry §29, `VIZU_COIN.md`.

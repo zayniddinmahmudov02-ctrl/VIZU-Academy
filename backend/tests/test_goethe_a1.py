@@ -21,17 +21,20 @@ DB_URL = os.environ.get("VIZU_WB_TEST_DB_URL")
 
 class TestScoring(unittest.TestCase):
     def test_points_and_total(self):
-        self.assertEqual((goethe.TOTAL_MAX, goethe.POINTS_MAX), (60, {"LESEN": 12, "HOEREN": 18, "SCHREIBEN": 12, "SPRECHEN": 18}))
+        self.assertEqual((goethe.TOTAL_MAX, goethe.POINTS_MAX), (100, {"LESEN": 25, "HOEREN": 25, "SCHREIBEN": 25, "SPRECHEN": 25}))
         full = {t: 12 for t in goethe.FACTORS}
-        self.assertEqual(goethe.total(full), 60)
+        self.assertEqual(goethe.total(full), 100)
         self.assertEqual(goethe.total({t: 0 for t in full}), 0)
-        self.assertEqual(goethe.total({"HOEREN": 7, "LESEN": 9, "SCHREIBEN": 8, "SPRECHEN": 8}), 40)  # 10.5 + 9 + 8 + 12 = 39.5 → 40
+        self.assertEqual(goethe.total({"HOEREN": 7, "LESEN": 9, "SCHREIBEN": 8, "SPRECHEN": 8}), 67)  # 14.6 + 18.8 + 16.7 + 16.7 = 66.8 → 67
+        self.assertEqual(goethe.points("HOEREN", 8), 16.7)
+
+    def test_a_part_is_passed_from_15_of_25_points(self):
+        self.assertEqual([goethe.section_passed("LESEN", r) for r in (None, 0, 6, 7, 8, 12)], [False, False, False, False, True, True])  # raw 7 = 14.6, raw 8 = 16.7
 
     def test_grades(self):
-        for points, name in ((60, "SEHR_GUT"), (50, "SEHR_GUT"), (49, "GUT"), (40, "GUT"), (39, "BEFRIEDIGEND"), (30, "BEFRIEDIGEND"),
-                             (29, "NICHT_BESTANDEN"), (0, "NICHT_BESTANDEN")):
+        for points, name in ((100, "SEHR_GUT"), (84, "SEHR_GUT"), (83, "GUT"), (67, "GUT"), (66, "BEFRIEDIGEND"), (60, "BEFRIEDIGEND")):
             self.assertEqual(goethe.grade(points), name, points)
-        self.assertEqual(goethe.grade(45, all_taken=False), "NICHT_BESTANDEN")
+        self.assertEqual(goethe.grade(90, all_passed=False), "NICHT_BESTANDEN")  # one part below 15 of 25: the exam is not passed
 
     def test_schreiben_rules(self):
         long = "Hallo Anna, " + "ich spiele gern Fußball mit meinen Freunden. " * 5
@@ -270,7 +273,9 @@ class TestGoetheFlow(unittest.TestCase):
         from app.models.model_test import ModelTest
         from app.models.notification import Notification
         from app.models.teil import Teil
+        from app.models.mock_test_attempt import MockTestAttempt
         from app.services.certificate import pdf_access, registry
+        from app.services.mock_exam import goethe_a1_certificate as goethe_certificates
         from app.services.mock_exam import multilevel_audio, multilevel_keys, multilevel_service
         from app.services.mock_exam import multilevel_exam_service as exam
 
@@ -285,7 +290,7 @@ class TestGoetheFlow(unittest.TestCase):
             self.assertEqual(importer.apply(db, plan["plan_id"])["filled"], list(range(1, 11)))
             self.assertEqual([i["action"] for i in importer.plan(db)["items"]], ["skip"] * 10)
             lesen = db.scalar(select(Kompetenz).where(Kompetenz.model_test_id == first, Kompetenz.type == "LESEN"))
-            self.assertEqual((lesen.id, lesen.duration_minutes, lesen.total_points), (self.empty_ids[0], 20, 12))
+            self.assertEqual((lesen.id, lesen.duration_minutes, lesen.total_points), (self.empty_ids[0], 20, 25))
             self.assertIn(self.empty_ids[1], [t.id for t in db.scalars(select(Teil).where(Teil.kompetenz_id == lesen.id))])
 
             ready = multilevel_service.readiness(db, first)
@@ -331,7 +336,7 @@ class TestGoetheFlow(unittest.TestCase):
             self.assertEqual(locked.exception.status_code, 403)
 
             attempt = exam.start_attempt(db, student, first)
-            self.assertEqual(attempt.max_score, 60)
+            self.assertEqual(attempt.max_score, 100)
             paper = self._run_section(db, student, attempt.id, "HOEREN", correct=8)
             self.assertTrue(paper["teile"][0]["image_url"].endswith("ga01-h1.jpg"))
             self._run_section(db, student, attempt.id, "LESEN", correct=12)
@@ -343,17 +348,18 @@ class TestGoetheFlow(unittest.TestCase):
             self.assertEqual(self._grade_open_parts(db, attempt.id), 2)
 
             result = exam.results(db, student, attempt.id)
-            # Hören 8 × 1.5 = 12, Lesen 12, Schreiben (3 + 2) × 2 = 10, Sprechen (2 + 3 + 3 + 2) × 1.5 = 15
-            self.assertEqual((result["status"], result["total_score"], result["result_level"], result["passed"]), ("GRADED", 49, "GUT", True))
+            # raw Hören 8, Lesen 12, Schreiben (3 + 2) × 2 = 10, Sprechen 2 + 3 + 3 + 2 = 10 → 16.7 + 25 + 20.8 + 20.8 = 83.3 → 83, all four parts passed
+            self.assertEqual((result["status"], result["total_score"], result["result_level"], result["passed"]), ("GRADED", 83, "GUT", True))
             with self.assertRaises(HTTPException) as second_free:
                 exam.start_attempt(db, student, first)
             self.assertEqual((second_free.exception.status_code, second_free.exception.detail), (403, "PREMIUM_REQUIRED"))
             self.assertEqual({s["type"]: (s["score"], s["max"], s["points"], s["level"]) for s in result["sections"]},
-                             {"LESEN": (12, 12, 12, None), "HOEREN": (8, 12, 12, None), "SCHREIBEN": (10, 12, 10, None), "SPRECHEN": (10, 12, 15, None)})
+                             {"LESEN": (12, 12, 25, None), "HOEREN": (8, 12, 16.7, None), "SCHREIBEN": (10, 12, 20.8, None), "SPRECHEN": (10, 12, 20.8, None)})
+            self.assertEqual([s["passed"] for s in result["sections"]], [True, True, True, True])
             self.assertEqual(result["sections"][2]["evaluation"]["max_converted_score"], 12)
             note = db.scalar(select(Notification).where(Notification.user_id == student.id).order_by(Notification.created_at.desc()))
             self.assertEqual(note.link_path, f"/vorbereitung/goethe-a1/ergebnis/{attempt.id}")
-            self.assertIn("49 / 60", note.message)
+            self.assertIn("83 / 100", note.message)
             self.assertEqual([h["attempt_id"] for h in exam.history(db, student, goethe.level_ids(db))], [attempt.id])
             self.assertEqual(exam.history(db, student), [])
             with self.assertRaises(HTTPException) as foreign:
@@ -364,7 +370,7 @@ class TestGoetheFlow(unittest.TestCase):
             self.assertTrue(result["certificate"]["number"].startswith("VIZU-GA1-"))
             mine = registry.for_student(db, student)["items"]
             self.assertEqual([(i["id"], i["score"], i["score_max"], i["type_label"]) for i in mine],
-                             [(item, 49, 60, "VIZU-Academy Vorbereitung zum Goethe")])
+                             [(item, 83, 100, "VIZU-Academy Vorbereitung zum Goethe")])
             self.assertTrue(pdf_access.certificate_pdf(db, item, student).body.startswith(b"%PDF"))
             with self.assertRaises(HTTPException):
                 pdf_access.certificate_pdf(db, item, other)
@@ -373,10 +379,15 @@ class TestGoetheFlow(unittest.TestCase):
                 exam.override_section(db, admin, attempt.id, "HOEREN", 13, "Test")
             self.assertEqual(too_high.exception.status_code, 422)
             detail = exam.override_section(db, admin, attempt.id, "HOEREN", 0, "Test override")
-            self.assertEqual((detail["total_score"], detail["result_level"]), (37, "BEFRIEDIGEND"))
+            # Hören 0: the exam is no longer passed (a part below 15), but three parts are, so the certificate stays and lists those three
+            self.assertEqual((detail["total_score"], detail["result_level"], detail["passed"], detail["certificate"]["available"]), (67, "NICHT_BESTANDEN", False, True))
+            self.assertEqual(len(goethe_certificates.build(db, db.get(MockTestAttempt, attempt.id)).parts), 3)
             exam.override_section(db, admin, attempt.id, "SPRECHEN", 0, "Test override")
             detail = exam.override_section(db, admin, attempt.id, "SCHREIBEN", 0, "Test override")
-            self.assertEqual((detail["total_score"], detail["result_level"], detail["certificate"]["reason"]), (12, "NICHT_BESTANDEN", "NOT_PASSED"))
+            self.assertEqual((detail["total_score"], detail["certificate"]["available"]), (25, True))  # only Lesen is left
+            self.assertEqual([p[0] for p in goethe_certificates.build(db, db.get(MockTestAttempt, attempt.id)).parts], ["Lesen"])
+            detail = exam.override_section(db, admin, attempt.id, "LESEN", 0, "Test override")
+            self.assertEqual((detail["total_score"], detail["result_level"], detail["certificate"]["reason"]), (0, "NICHT_BESTANDEN", "NOT_PASSED"))
             with self.assertRaises(HTTPException):
                 pdf_access.certificate_pdf(db, item, student)
             self.assertEqual(registry.for_student(db, student)["items"], [])
@@ -389,14 +400,14 @@ class TestGoetheFlow(unittest.TestCase):
             self.assertEqual((again.exception.status_code, again.exception.detail), (403, "PREMIUM_REQUIRED"))
             self.assertTrue(exam.list_exams(db, student, goethe.level_ids(db))[0]["is_locked"])
 
-            # 30 points but two parts never taken: not passed (the other student's free first attempt)
+            # two parts passed, two never taken: the exam is not passed, but the certificate lists the two passed parts (the other student's free first attempt)
             second = exam.start_attempt(db, other, first)
             self._run_section(db, other, second.id, "HOEREN", correct=12)
             self._run_section(db, other, second.id, "LESEN", correct=12)
             exam.finish_attempt(db, other, second.id)
             result = exam.results(db, other, second.id)
             self.assertEqual((result["total_score"], result["result_level"], result["passed"], result["certificate"]["available"]),
-                             (30, "NICHT_BESTANDEN", False, False))
+                             (50, "NICHT_BESTANDEN", False, True))
 
             # the untimed generic endpoints are closed for these tests too
             from app.api.mock_exam.attempt_router import _ensure_not_multilevel

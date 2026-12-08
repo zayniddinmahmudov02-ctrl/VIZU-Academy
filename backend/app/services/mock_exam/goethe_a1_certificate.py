@@ -1,7 +1,8 @@
 """Certificate of a Goethe A1 Modelltest ("VIZU-Academy Vorbereitung zum Goethe", owner 2026-11-30) — derived from the attempt, nothing is stored.
 
-One certificate per PASSED attempt (goethe_a1: at least 30 of 60 points and all four parts taken). It always shows the attempt's current result (a
-Super Admin override or a new AI run changes it; below 30 there is none any more). Number "VIZU-GA1-<year of the exam>-<first 10 hex digits of the
+One certificate per attempt with at least ONE PASSED part (owner 2026-12-09: every part is worth 25 points, passed from 15; the certificate lists only the parts that
+were passed, and says so when all four were - then it carries the total and the Prädikat). It always shows the attempt's current result (a Super Admin override
+or a new AI run changes it; with no passed part there is none any more). Number "VIZU-GA1-<year of the exam>-<first 10 hex digits of the
 attempt id>"; registry item "ga1:<attempt id>" (source VORBEREITUNG). It is a practice certificate of VIZU Academy and says so on its face — not a
 certificate of the Goethe-Institut, no Goethe branding. The PDF uses the VIZU certificate family (vizu_multilevel/certificate_pdf, unchanged).
 The exam service imports this module; this module imports the exam service only inside functions (no import cycle)."""
@@ -33,7 +34,7 @@ GRADE_LABELS = {"SEHR_GUT": "sehr gut", "GUT": "gut", "BEFRIEDIGEND": "befriedig
 PARTS = (("HOEREN", "Hören"), ("LESEN", "Lesen"), ("SCHREIBEN", "Schreiben"), ("SPRECHEN", "Sprechen"))
 
 NOT_GRADED = "NOT_GRADED"  # the exam is not finished or a Schreiben / Sprechen score is still missing
-NOT_PASSED = "NOT_PASSED"  # below 30 points, or a part was not taken
+NOT_PASSED = "NOT_PASSED"  # no part reached 15 of 25 points
 NOT_GOETHE = "NOT_GOETHE_A1"
 
 
@@ -48,11 +49,12 @@ class CertificateData:
     student_name: str
     test_title: str
     total: int
-    grade: str  # German Prädikat
-    parts: tuple[tuple[str, float, int], ...]  # (label, result points, maximum)
+    grade: str  # German Prädikat (only meaningful when all_passed)
+    parts: tuple[tuple[str, float, int], ...]  # the PASSED parts: (label, result points, maximum)
     exam_date: datetime
     certificate_number: str
     level: str = goethe.LEVEL_CODE
+    all_passed: bool = True  # the exam itself was passed (all four parts)
 
 
 def certificate_number(attempt: MockTestAttempt) -> str:
@@ -60,15 +62,20 @@ def certificate_number(attempt: MockTestAttempt) -> str:
     return f"VIZU-GA1-{_local(attempt.submitted_at or attempt.started_at).year}-{attempt_id.hex[:10].upper()}"
 
 
-def unavailable_reason(attempt: MockTestAttempt) -> str | None:
+def passed_types(secs: dict[str, MockAttemptSection]) -> list[str]:
+    """The parts (in certificate order) that reached the pass mark."""
+    return [t for t, _ in PARTS if t in secs and goethe.section_passed(t, secs[t].score)]
+
+
+def unavailable_reason(attempt: MockTestAttempt, secs: dict[str, MockAttemptSection]) -> str | None:
     if attempt.status != STATUS_GRADED or attempt.result_rule != goethe.RULE or attempt.total_score is None:
         return NOT_GRADED
-    return None if attempt.result_level in GRADE_LABELS else NOT_PASSED
+    return None if passed_types(secs) else NOT_PASSED
 
 
-def view(attempt: MockTestAttempt) -> dict:
+def view(attempt: MockTestAttempt, secs: dict[str, MockAttemptSection]) -> dict:
     """The certificate part of a result summary (student, history, admin) — same shape as the Multilevel one."""
-    reason = unavailable_reason(attempt)
+    reason = unavailable_reason(attempt, secs)
     ok = reason is None
     return {"available": ok, "reason": reason, "level": goethe.LEVEL_CODE if ok else None, "number": certificate_number(attempt) if ok else None,
             "item_id": f"{ITEM_PREFIX}:{attempt.id}" if ok else None}
@@ -79,27 +86,32 @@ def build(db: Session, attempt: MockTestAttempt, user: User | None = None) -> Ce
     test = db.get(ModelTest, attempt.model_test_id)
     if not goethe.is_goethe_test(db, test):
         raise CertificateUnavailable(NOT_GOETHE)
-    reason = unavailable_reason(attempt)
+    secs = {s.section_type: s for s in db.scalars(select(MockAttemptSection).where(MockAttemptSection.attempt_id == attempt.id))}
+    reason = unavailable_reason(attempt, secs)
     if reason:
         raise CertificateUnavailable(reason)
-    secs = {s.section_type: s for s in db.scalars(select(MockAttemptSection).where(MockAttemptSection.attempt_id == attempt.id))}
+    passed = passed_types(secs)
     return CertificateData(student_name=student_name(user or db.get(User, attempt.user_id)), test_title=test.title,
-                           total=attempt.total_score, grade=GRADE_LABELS[attempt.result_level],
-                           parts=tuple((label, goethe.points(t, secs[t].score), goethe.POINTS_MAX[t]) for t, label in PARTS),
+                           total=attempt.total_score, grade=GRADE_LABELS.get(attempt.result_level, ""),
+                           parts=tuple((label, goethe.points(t, secs[t].score), goethe.POINTS_MAX[t]) for t, label in PARTS if t in passed),
+                           all_passed=len(passed) == len(PARTS) and attempt.result_level in GRADE_LABELS,
                            exam_date=attempt.submitted_at, certificate_number=certificate_number(attempt))
 
 
 def collect(db: Session, user_id: UUID | None = None) -> list[dict]:
-    """Every passed attempt (or only one student's) — for the certificate registry."""
+    """Every attempt with a passed part (or only one student's) — for the certificate registry."""
     ids = goethe.level_ids(db)
     if not ids:
         return []
     query = (select(MockTestAttempt, ModelTest.title).join(ModelTest, MockTestAttempt.model_test_id == ModelTest.id)
-             .where(ModelTest.level_id.in_(ids), MockTestAttempt.status == STATUS_GRADED, MockTestAttempt.result_rule == goethe.RULE,
-                    MockTestAttempt.result_level.in_(list(GRADE_LABELS))))
+             .where(ModelTest.level_id.in_(ids), MockTestAttempt.status == STATUS_GRADED, MockTestAttempt.result_rule == goethe.RULE))
     if user_id is not None:
         query = query.where(MockTestAttempt.user_id == user_id)
-    return [{"attempt": a, "title": title, "total": a.total_score, "number": certificate_number(a)} for a, title in db.execute(query).all()]
+    rows = db.execute(query).all()
+    secs: dict = {}
+    for s in db.scalars(select(MockAttemptSection).where(MockAttemptSection.attempt_id.in_([a.id for a, _ in rows]))):
+        secs.setdefault(s.attempt_id, {})[s.section_type] = s
+    return [{"attempt": a, "title": title, "total": a.total_score, "number": certificate_number(a)} for a, title in rows if passed_types(secs.get(a.id, {}))]
 
 
 # ============================================================
@@ -127,9 +139,10 @@ def _body(c: Canvas, theme, data: CertificateData) -> None:
     c.setStrokeColor(base.RULE)
     c.setLineWidth(0.7)
     c.line(cx - 210, 320, cx + 210, 320)
-    base._centered(c, "diesen Modelltest der VIZU-Academy bestanden hat.", 298, base.SERIF, 13, base.INK)
+    base._centered(c, "diesen Modelltest der VIZU-Academy bestanden hat." if data.all_passed else "die folgenden Teile des Modelltests der VIZU-Academy bestanden hat:",
+                   298, base.SERIF, 13, base.INK)
 
-    label = f"{data.total} / {goethe.TOTAL_MAX} Punkte  ·  {data.grade}"
+    label = f"{data.total} / {goethe.TOTAL_MAX} Punkte  ·  {data.grade}" if data.all_passed else f"{len(data.parts)} von {len(PARTS)} Teilen bestanden"
     width = base._text_width(label, base.SERIF_BOLD, 20, 0.8) + 48
     c.saveState()
     c.setFillColor(theme.accent)
@@ -138,7 +151,7 @@ def _body(c: Canvas, theme, data: CertificateData) -> None:
     base._centered(c, label, 261, base.SERIF_BOLD, 20, white, char_space=0.8)
 
     cell_w, cell_h, gap = 112, 40, 12
-    x = cx - (4 * cell_w + 3 * gap) / 2
+    x = cx - (len(data.parts) * cell_w + (len(data.parts) - 1) * gap) / 2  # only the passed parts, centred
     y = 194
     for name, got, maximum in data.parts:
         c.saveState()
@@ -150,7 +163,7 @@ def _body(c: Canvas, theme, data: CertificateData) -> None:
         base._centered(c, name.upper(), y + 26, base.SANS_BOLD, 7.5, base.MUTED, char_space=1.2, x=x + cell_w / 2)
         base._centered(c, f"{_points(got)} / {maximum}", y + 9, base.SANS_BOLD, 13, base.INK, x=x + cell_w / 2)
         x += cell_w + gap
-    base._centered(c, f"Bestanden ab {goethe.PASS_POINTS} von {goethe.TOTAL_MAX} Punkten, alle vier Teile abgelegt.", 176, base.SANS, 9, base.MUTED)
+    base._centered(c, f"Jeder Teil zählt {goethe.SECTION_POINTS} Punkte; bestanden ab {goethe.SECTION_PASS} Punkten je Teil.", 176, base.SANS, 9, base.MUTED)
     base._centered(c, DISCLAIMER, 160, base.SANS_BOLD, 9, base.INK)
 
 

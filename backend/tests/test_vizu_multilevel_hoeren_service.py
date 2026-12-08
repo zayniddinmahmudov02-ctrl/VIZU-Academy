@@ -60,7 +60,7 @@ class TestHoerenJson(unittest.TestCase):
 
 class TestHoerenScoreToLevel(unittest.TestCase):
     def test_hundred_point_scale_uses_the_percentage_thresholds(self):
-        cases = {0: None, 15: None, 20: "A1", 35: "A1", 40: "A2", 55: "A2", 60: "B1", 70: "B1", 75: "B2", 85: "B2", 90: "C1", 100: "C1"}
+        cases = {0: None, 15: "A1", 20: "A1", 35: "A2", 40: "A2", 55: "B1", 60: "B1", 70: "B2", 80: "B2", 85: "C1", 100: "C1"}
         for score, level in cases.items():
             with self.subTest(score=score):
                 self.assertEqual(level_for_score(score, 100), level)

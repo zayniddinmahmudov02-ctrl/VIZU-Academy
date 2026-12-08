@@ -17,6 +17,8 @@ export interface SectionSummary {
   points?: number | null;
   points_max?: number | null;
   taken?: boolean;
+  /** Goethe A1: the part reached 15 of its 25 points */
+  passed?: boolean;
 }
 
 /** Why a finished attempt has no certificate (backend multilevel_certificate.py) */
@@ -223,6 +225,8 @@ export interface ResultSection {
   /** Goethe A1: result points of the part and their maximum */
   points?: number | null;
   points_max?: number | null;
+  /** Goethe A1: the part reached 15 of its 25 points */
+  passed?: boolean | null;
   level: ResultLevel | null;
   status: SectionStatus;
   raw_points: number | null;

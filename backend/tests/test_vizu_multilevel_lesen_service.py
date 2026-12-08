@@ -12,16 +12,15 @@ class TestLevelThresholds(unittest.TestCase):
     def test_boundaries(self):
         cases = {
             0: None,
-            19: None,
+            1: "A1",
             20: "A1",
-            39: "A1",
+            21: "A2",
             40: "A2",
-            59: "A2",
+            41: "B1",
             60: "B1",
-            74: "B1",
-            75: "B2",
-            89: "B2",
-            90: "C1",
+            61: "B2",
+            80: "B2",
+            81: "C1",
             100: "C1",
         }
         for score, expected in cases.items():
@@ -29,12 +28,12 @@ class TestLevelThresholds(unittest.TestCase):
                 self.assertEqual(level_for_score(score, 100), expected)
 
     def test_score_is_five_points_per_correct_answer(self):
-        # 20 correct = 100, 18 = 90, 16 = 80, 14 = 70, 12 = 60, 10 = 50
+        # 20 correct = 100, 18 = 90, 16 = 80, 14 = 70, 12 = 60, 10 = 50 (owner bands 2026-12-09: 81-100 C1, 61-80 B2, 41-60 B1, 21-40 A2, 1-20 A1)
         self.assertEqual([n * 5 for n in (20, 18, 16, 14, 12, 10)], [100, 90, 80, 70, 60, 50])
         self.assertEqual(level_for_score(18 * 5, 100), "C1")
-        self.assertEqual(level_for_score(16 * 5, 100), "B2")
-        self.assertEqual(level_for_score(14 * 5, 100), "B1")
-        self.assertEqual(level_for_score(10 * 5, 100), "A2")
+        self.assertEqual(level_for_score(16 * 5, 100), "B2")  # 80 = still B2
+        self.assertEqual(level_for_score(14 * 5, 100), "B2")
+        self.assertEqual(level_for_score(10 * 5, 100), "B1")
 
     def test_no_content_never_yields_a_level(self):
         self.assertIsNone(level_for_score(0, 0))

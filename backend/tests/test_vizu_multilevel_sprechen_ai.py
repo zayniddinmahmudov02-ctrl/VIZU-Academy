@@ -32,7 +32,7 @@ def _task(order, level, active=True):
 
 class TestLadder(unittest.TestCase):
     def test_level_table(self):
-        cases = {0: None, 19: None, 20: "A1", 39: "A1", 40: "A2", 59: "A2", 60: "B1", 74: "B1", 75: "B2", 89: "B2", 90: "C1", 100: "C1"}
+        cases = {0: None, 1: "A1", 20: "A1", 21: "A2", 40: "A2", 41: "B1", 60: "B1", 61: "B2", 80: "B2", 81: "C1", 100: "C1"}
         for total, level in cases.items():
             with self.subTest(total=total):
                 self.assertEqual(svc.level_for_score(total), level)

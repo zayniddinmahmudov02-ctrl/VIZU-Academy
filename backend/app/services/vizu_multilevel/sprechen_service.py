@@ -42,8 +42,7 @@ EVALUATING = "EVALUATING"
 EVALUATED = "EVALUATED"
 FAILED = "FAILED"
 
-# Sprechen total (0-100) -> CEFR level. None = below A1.
-LEVEL_THRESHOLDS = [(90, "C1"), (75, "B2"), (60, "B1"), (40, "A2"), (20, "A1")]
+# Sprechen total (0-100) -> CEFR level by service.LEVEL_BANDS. None = below A1.
 
 storage = ProtectedVizuMultilevelSpeakingStorage()
 
@@ -53,12 +52,7 @@ class SectionTimeUpError(Exception):
 
 
 def level_for_score(total: int | None) -> str | None:
-    if total is None:
-        return None
-    for minimum, level in LEVEL_THRESHOLDS:
-        if total >= minimum:
-            return level
-    return None
+    return service.level_for_total(total)
 
 
 # ============================================================

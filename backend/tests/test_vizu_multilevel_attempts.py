@@ -236,11 +236,15 @@ class TestCertificates(unittest.TestCase):
     def test_score_bands_give_the_matching_certificate(self):
         for score, level, label in (
             (0, "BELOW_A1", "Niveau unter A1"),
-            (19, "BELOW_A1", "Niveau unter A1"),
+            (1, "A1", "Niveau A1"),
             (20, "A1", "Niveau A1"),
+            (21, "A2", "Niveau A2"),
             (40, "A2", "Niveau A2"),
+            (41, "B1", "Niveau B1"),
             (60, "B1", "Niveau B1"),
-            (75, "B2", "Niveau B2"),
+            (61, "B2", "Niveau B2"),
+            (80, "B2", "Niveau B2"),
+            (81, "C1", "Niveau C1"),
             (90, "C1", "Niveau C1"),
         ):
             with self.subTest(score=score):
@@ -251,9 +255,9 @@ class TestCertificates(unittest.TestCase):
                 self.assertIn(f"Gesamtergebnis: {score} / 100 Punkte", text)
 
     def test_below_a1_certificate_content_and_wording(self):
-        _, _, text = self._certify(12)
+        _, _, text = self._certify(0)
         for expected in ("ZERTIFIKAT", "VIZU-AKADEMIE", "VIZU-Multilevel-Prüfung", "Erika Muster", "Niveau unter A1",
-                         "Gesamtergebnis: 12 / 100 Punkte", "https://vizu-deutsch.com", "Director of VIZU-Academy",
+                         "Gesamtergebnis: 0 / 100 Punkte", "https://vizu-deutsch.com", "Director of VIZU-Academy",
                          "Zayniddinkhuja Makhmudov"):
             self.assertIn(expected, text)
         self.assertNotIn("nicht bestanden", text.lower())

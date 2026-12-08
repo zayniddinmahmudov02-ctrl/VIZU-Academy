@@ -1,6 +1,6 @@
 """VIZU-Multilevel Lesen — task list, server-side grading and the final
 level. 20 questions x 5 points = 100 points. The level is derived from the
-TOTAL score only (see LEVEL_THRESHOLDS); the CEFR level stored on each
+TOTAL score only (see service.LEVEL_BANDS); the CEFR level stored on each
 task is internal data and is never sent to the student."""
 
 from sqlalchemy import select
@@ -17,29 +17,14 @@ from app.services.vizu_multilevel import service
 
 POINTS_PER_QUESTION = 5
 
-# (minimum score out of 100, level) — highest first. Below the lowest
-# threshold the result is "below A1" (level None).
-LEVEL_THRESHOLDS: list[tuple[float, str]] = [
-    (90, "C1"),
-    (75, "B2"),
-    (60, "B1"),
-    (40, "A2"),
-    (20, "A1"),
-]
-
-
 def level_for_score(total_points: float, max_points: float) -> str | None:
-    """Maps the Lesen score to a CEFR level. The thresholds are defined on
-    a 0-100 scale, so the score is normalised to a percentage of the max
-    (identical to the raw score while the max is 100). No questions at all
-    (max 0) never yields a level."""
+    """Maps the Lesen score to a CEFR level (service.LEVEL_BANDS: 1-20 A1 ...
+    81-100 C1, 0 = below A1). The bands are defined on a 0-100 scale, so the
+    score is normalised to a percentage of the max (identical to the raw score
+    while the max is 100). No questions at all (max 0) never yields a level."""
     if max_points <= 0:
         return None
-    percent = total_points / max_points * 100
-    for minimum, level in LEVEL_THRESHOLDS:
-        if percent >= minimum:
-            return level
-    return None
+    return service.level_for_total(total_points / max_points * 100)
 
 
 def list_lesen_tasks(db: Session) -> list[dict]:

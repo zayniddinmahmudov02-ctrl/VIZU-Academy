@@ -57,6 +57,9 @@ LEVEL_BELOW_A1 = "BELOW_A1"
 # Ordering for "best level" / sorting: below A1 < A1 < ... < C1.
 RESULT_LEVEL_ORDER = [LEVEL_BELOW_A1, *CEFR_LEVELS]
 REASON_NO_CONTENT = "NO_CONTENT"
+# Score -> level (owner 2026-12-09): 1-20 A1, 21-40 A2, 41-60 B1, 61-80 B2, 81-100 C1; 0 = below A1. One table for the Gesamtergebnis (certificate,
+# overall level) and for every competency's own level.
+LEVEL_BANDS: list[tuple[int, str]] = [(81, "C1"), (61, "B2"), (41, "B1"), (21, "A2"), (1, "A1")]
 
 
 class SectionFlowError(Exception):
@@ -428,35 +431,49 @@ def competency_results(db: Session, attempt: VizuMultilevelAttempt) -> list[dict
     return out
 
 
+def level_for_total(total: float | None) -> str | None:
+    """The level of a 0-100 score (rounded half up first); None = below A1 / no score."""
+    if total is None:
+        return None
+    whole = round_half_up(total)
+    for minimum, level in LEVEL_BANDS:
+        if whole >= minimum:
+            return level
+    return None
+
+
 def _competency(skill: str, status: str, raw: float | None, maximum: float | None, level: str | None) -> dict:
+    percentage = _percentage(raw, maximum)
+    if status == R_GRADED and percentage is not None:
+        level = level_for_total(percentage)  # always from the current table, also for results stored under the old one
     return {
         "skill": skill,
         "status": status,
         "raw_score": raw,
         "max_score": maximum,
-        "percentage": _percentage(raw, maximum),
+        "percentage": percentage,
         "level": level,
     }
 
 
 def overall_result(competencies: list[dict]) -> dict:
-    """Overall level = the LOWEST level among the competencies that have
-    content (the weakest competency caps the overall result). A graded
-    competency that did not confirm even A1 makes the whole result
-    "below A1". Never invents a level while required data is missing."""
+    """Overall level = the level of the Gesamtergebnis (average of the graded
+    competency percentages, LEVEL_BANDS; owner 2026-12-09 — it used to be the
+    weakest competency). Score 0 = "below A1". Never invents a level while
+    required data is missing (a competency not submitted / waiting for its grade)."""
     considered = [c for c in competencies if c["status"] != R_NO_CONTENT]
     if not considered:
         return {"status": O_NO_CONTENT, "level": None}
 
-    if any(c["status"] == R_GRADED and c["level"] is None for c in considered):
-        return {"status": O_BELOW_A1, "level": None}
     if any(c["status"] == R_NOT_SUBMITTED for c in considered):
         return {"status": O_IN_PROGRESS, "level": None}
     if any(c["status"] == R_PENDING_REVIEW for c in considered):
         return {"status": O_PENDING_REVIEW, "level": None}
 
-    lowest = min(CEFR_LEVELS.index(c["level"]) for c in considered)
-    return {"status": O_FINAL, "level": CEFR_LEVELS[lowest]}
+    level = level_for_total(gesamtergebnis(competencies))
+    if level is None:
+        return {"status": O_BELOW_A1, "level": None}
+    return {"status": O_FINAL, "level": level}
 
 
 def build_result(db: Session, attempt: VizuMultilevelAttempt) -> dict:

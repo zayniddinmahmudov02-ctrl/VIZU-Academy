@@ -55,7 +55,7 @@ export default function GoetheA1ResultPage() {
                 <p>{t("multilevelExam.duration")}: {formatDuration(result.duration_seconds)}</p>
               </div>
             </div>
-            <p className="mt-3 text-xs text-text-muted">{t("goetheA1.passRule", { pass: result.pass_points ?? 30, max: result.max_score })}</p>
+            <p className="mt-3 text-xs text-text-muted">{t("goetheA1.passRule", { pass: result.pass_points ?? 15, max: result.sections[0]?.points_max ?? 25 })}</p>
             {result.total_score === null && <p className="mt-1 text-xs text-text-muted" data-testid="final-pending">{t("goetheA1.totalPending")}</p>}
           </header>
 
@@ -130,6 +130,11 @@ function SectionCard({ s }: { s: ResultSection }) {
         <>
           <p className="mt-2 text-2xl font-bold text-text-primary" data-testid="section-points">
             {points(s.points)} <span className="text-sm font-medium text-text-muted">/ {s.points_max}</span>
+            {s.passed != null && (
+              <span className={`ml-2 rounded-full px-2 py-0.5 align-middle text-xs font-semibold ${s.passed ? "bg-success/15 text-success" : "bg-danger/15 text-danger"}`} data-testid="section-passed" data-passed={s.passed ? "1" : "0"}>
+                {t(s.passed ? "goetheA1.sectionPassed" : "goetheA1.sectionFailed")}
+              </span>
+            )}
           </p>
           <p className="mt-1 text-xs text-text-muted">{t("goetheA1.rawPoints", { raw: s.score, max: s.max })}</p>
         </>
