@@ -7,12 +7,9 @@
 - Promo code = personal, single-use COURSES `PromoCode` (assigned to the buyer, no expiry), applied by the VIZU Pay checkout on the already reduced offer price; refund disables an unused code (used = `PROMO_ALREADY_USED`). **Not covered:** course packages A1->B1 / A1->C1 (one product category per code; a "VIDEO" category would also touch the admin promo UI) and the Multilevel Premium.
 - Lessons: (1) the restore check treats a shrinking `auth_rate_limit_events` (expired rows pruned live) as OK when the restored count equals the pre-dump count; (2) PowerShell variables are case-insensitive: `$B` (backup dir) and `$b` (an index) clashed and wrote `/var/backups/vizu/1391` into a script - the frontend step exited early without building.
 
-## Built locally, NOT deployed (2026-12-08)
+## DEPLOYED 2026-12-08 (owner: "deploy qil"; not pushed)
 
-- **New Year penguin** behind the dashboard Werbung banner (owner spec): 
-ew-year-penguin.tsx + .module.css, wrapper in dvertisement-banner.tsx, headroom sm:mt-16 in dashboard/page.tsx, i18n dashboard.newYearPromo*, E2E 
-ew-year-penguin.spec.ts. SVG + CSS (no generator available), phones < 640 px: off. Tests: tsc / eslint clean, unit 169 pass, local build, E2E desktop + mobile + dashboard-layout / nav pass. Needs the owner's deploy (frontend only, no migration). Decide: end date for the promo, keep or drop the 64 px headroom.
-
+- **Overlay 84 New Year penguin** behind the dashboard Werbung banner (owner spec, frontend only, no migration / backend restart): `new-year-penguin.tsx` + `.module.css`, wrapper in `advertisement-banner.tsx`, headroom `sm:mt-16` in `dashboard/page.tsx`, i18n `dashboard.newYearPromo*`, E2E `new-year-penguin.spec.ts`. SVG + CSS (no image / video generator was available), phones < 640 px: off. Backup `pre-penguin-20261208-150238`, frontend slot `.next-b` (`c1140b7d-20261208150734`, 15:13), pages 200 on both hosts, health 200, 0 tracebacks, bots active. Tests: tsc / eslint clean, unit 169 pass, local build, E2E desktop + mobile + dashboard-layout / nav pass. Open decisions: end date for the promo, keep or drop the 64 px headroom.
 ## Open (needs the owner / staff)
 
 1. Push the local tree from GitHub Desktop (production is ahead of `origin/main`; overlays 78-83).
