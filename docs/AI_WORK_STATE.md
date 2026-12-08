@@ -1,4 +1,4 @@
-# AI work state (2026-12-07, overwrite each session)
+# AI work state (2026-12-08, overwrite each session)
 
 ## DEPLOYED today (owner asked each; none pushed to GitHub)
 
@@ -6,6 +6,12 @@
 - **Overlay 83** Coin Shop discount promo codes (owner: "deploy qil to'liq"): migration `f2c9a4e7d1b6` 15:06 (data only: 5 `PROMO` products 10 / 20 / 30 / 40 / 50 % = 250 / 500 / 650 / 800 / 1000 VC; the 30 / 40 % prices were chosen by the owner), backup `pre-promo-20261207-150057`, backend restart 15:06 (health 200, 0 tracebacks, new routes anonymous 401), frontend `.next-a` (`c1140b7d-20261207151346`, 15:19), pages 200 on both hosts, bots active. 0 shop orders, no code issued yet. Details `docs/VIZU_COIN.md`, module-registry 29, `current-state.md`.
 - Promo code = personal, single-use COURSES `PromoCode` (assigned to the buyer, no expiry), applied by the VIZU Pay checkout on the already reduced offer price; refund disables an unused code (used = `PROMO_ALREADY_USED`). **Not covered:** course packages A1->B1 / A1->C1 (one product category per code; a "VIDEO" category would also touch the admin promo UI) and the Multilevel Premium.
 - Lessons: (1) the restore check treats a shrinking `auth_rate_limit_events` (expired rows pruned live) as OK when the restored count equals the pre-dump count; (2) PowerShell variables are case-insensitive: `$B` (backup dir) and `$b` (an index) clashed and wrote `/var/backups/vizu/1391` into a script - the frontend step exited early without building.
+
+## Built locally, NOT deployed (2026-12-08)
+
+- **New Year penguin** behind the dashboard Werbung banner (owner spec): 
+ew-year-penguin.tsx + .module.css, wrapper in dvertisement-banner.tsx, headroom sm:mt-16 in dashboard/page.tsx, i18n dashboard.newYearPromo*, E2E 
+ew-year-penguin.spec.ts. SVG + CSS (no generator available), phones < 640 px: off. Tests: tsc / eslint clean, unit 169 pass, local build, E2E desktop + mobile + dashboard-layout / nav pass. Needs the owner's deploy (frontend only, no migration). Decide: end date for the promo, keep or drop the 64 px headroom.
 
 ## Open (needs the owner / staff)
 

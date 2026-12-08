@@ -1,0 +1,171 @@
+/* New Year penguin behind the dashboard Werbung banner.
+   One timeline (--pg-cycle): rise from behind the banner -> 3.6 s presentation -> sink behind it -> ~5 s pause.
+   Only transform / opacity are animated (compositor only). */
+
+.root {
+  --pg-cycle: 10.7s;
+  --pg-w: 100px;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+@media (min-width: 1024px) {
+  .root { --pg-w: 112px; }
+}
+@media (min-width: 1536px) {
+  .root { --pg-w: 118px; }
+}
+
+/* the box is the artwork cropped at the banner edge (viewBox 210 x 204): its lowest 3 % overlap the banner, so no seam shows */
+.stage {
+  position: absolute;
+  right: 5%;
+  top: 0;
+  width: var(--pg-w);
+  aspect-ratio: 210 / 204;
+  transform: translateY(-97%);
+}
+
+.rise {
+  width: 100%;
+  height: 100%;
+  transform: translate(-8%, 86%); /* hidden: only the tip of the hat shows above the banner */
+  animation: pg-rise var(--pg-cycle) infinite;
+  will-change: transform;
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* ---- parts (SVG user units) ---- */
+.sway {
+  transform-origin: 105px 200px;
+  animation: pg-breathe 3.2s ease-in-out infinite;
+}
+.head {
+  transform-origin: 105px 132px;
+  animation: pg-head var(--pg-cycle) infinite;
+}
+.pupils {
+  transform: translate(calc(var(--pg-x, 0) * 1px), calc(var(--pg-y, 0) * 1px));
+  transition: transform 0.18s ease-out;
+}
+.lids {
+  transform-origin: 0 80px;
+  transform: scaleY(0);
+  animation: pg-blink 3.1s infinite;
+}
+.wave {
+  transform: rotate(-18deg);
+  animation: pg-wave var(--pg-cycle) infinite;
+}
+.cert {
+  transform-origin: 105px 160px;
+  animation: pg-cert var(--pg-cycle) ease-in-out infinite;
+}
+
+/* ---- promo line (HTML text, not part of the animation asset) ---- */
+.text {
+  position: absolute;
+  right: calc(5% + var(--pg-w) - 4px);
+  bottom: 100%;
+  margin-bottom: 8px;
+  width: max-content;
+  white-space: nowrap;
+  padding: 7px 16px 8px;
+  border-radius: 16px 16px 4px 16px;
+  background: linear-gradient(180deg, #fffdf6 0%, #fbf1d6 100%);
+  border: 1.5px solid #d9a521;
+  box-shadow: 0 6px 16px rgba(10, 25, 66, 0.18);
+  color: #0a1f52;
+  font-size: 0.875rem;
+  font-weight: 800;
+  line-height: 1.25;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(6px);
+  animation: pg-text var(--pg-cycle) infinite;
+}
+.gold {
+  color: #b27a00;
+  font-weight: 900;
+}
+@media (min-width: 1024px) {
+  .text { font-size: 1rem; }
+}
+
+/* ---- timeline: 0-10 % rise (1.1 s), 10-44 % presentation (3.6 s), 44-53 % sink, 53-100 % pause (5 s) ---- */
+@keyframes pg-rise {
+  0% { transform: translate(-8%, 86%); animation-timing-function: cubic-bezier(0.22, 0.9, 0.3, 1.1); }
+  10% { transform: translate(0, 0); }
+  44% { transform: translate(0, 0); animation-timing-function: cubic-bezier(0.55, 0, 0.7, 0.4); }
+  53% { transform: translate(6%, 86%); }
+  100% { transform: translate(-8%, 86%); }
+}
+
+@keyframes pg-text {
+  0%, 11% { opacity: 0; transform: translateY(6px); }
+  17% { opacity: 1; transform: translateY(0); }
+  39% { opacity: 1; transform: translateY(0); }
+  45%, 100% { opacity: 0; transform: translateY(6px); }
+}
+
+@keyframes pg-wave {
+  0%, 11% { transform: rotate(-18deg); }
+  14% { transform: rotate(-132deg); }
+  17% { transform: rotate(-108deg); }
+  20% { transform: rotate(-136deg); }
+  23% { transform: rotate(-106deg); }
+  26% { transform: rotate(-136deg); }
+  29% { transform: rotate(-106deg); }
+  32% { transform: rotate(-136deg); }
+  35% { transform: rotate(-110deg); }
+  38% { transform: rotate(-132deg); }
+  42%, 100% { transform: rotate(-18deg); }
+}
+
+@keyframes pg-head {
+  0%, 11% { transform: rotate(0deg) translateX(0); }
+  16% { transform: rotate(-4deg) translateX(-1px); }
+  24% { transform: rotate(3.5deg) translateX(1px); }
+  32% { transform: rotate(-3deg) translateX(-1px); }
+  40% { transform: rotate(2deg) translateX(0); }
+  46%, 100% { transform: rotate(0deg) translateX(0); }
+}
+
+@keyframes pg-cert {
+  0%, 11%, 46%, 100% { transform: rotate(-4deg) scale(1); }
+  20% { transform: rotate(-2deg) scale(1.03); }
+  34% { transform: rotate(-5deg) scale(1.03); }
+}
+
+@keyframes pg-breathe {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(1.012); }
+}
+
+@keyframes pg-blink {
+  0%, 90%, 100% { transform: scaleY(0); }
+  94% { transform: scaleY(1); }
+}
+
+/* reduced motion: a still penguin, risen, with the line visible; nothing moves */
+@media (prefers-reduced-motion: reduce) {
+  .rise { animation: none; transform: none; will-change: auto; }
+  .sway, .head, .lids, .wave, .cert { animation: none; }
+  .wave { transform: rotate(-60deg); }
+  .cert { transform: rotate(-4deg); }
+  .text { animation: none; opacity: 1; transform: none; }
+}
+
+/* tab hidden / banner out of view: freeze the timeline */
+.root[data-paused="true"] * { animation-play-state: paused; }

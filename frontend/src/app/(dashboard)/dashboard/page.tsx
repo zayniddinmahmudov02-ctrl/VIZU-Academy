@@ -24,8 +24,9 @@ export default function DashboardPage() {
           <DashboardWelcome />
 
           {/* Werbung-Banner (admin-managed): low, right under the welcome; the quick buttons sit directly under it
-              (beside it on very wide screens, where a row of its own would leave the width unused) */}
-          <div className="grid grid-cols-[minmax(0,1fr)] gap-3 desk-short:gap-2 3xl:grid-cols-[minmax(0,4fr)_minmax(0,1fr)] 3xl:gap-5">
+              (beside it on very wide screens, where a row of its own would leave the width unused).
+              sm:mt-16 = stage for the New Year penguin that rises from behind the banner (advertisement-banner.tsx) */}
+          <div className="grid grid-cols-[minmax(0,1fr)] gap-3 desk-short:gap-2 sm:mt-16 3xl:grid-cols-[minmax(0,4fr)_minmax(0,1fr)] 3xl:gap-5">
             <div data-testid="dashboard-ad" className="min-w-0">
               <AdvertisementBanner />
             </div>

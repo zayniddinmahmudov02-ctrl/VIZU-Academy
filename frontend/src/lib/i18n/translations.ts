@@ -420,6 +420,10 @@ export const translations: Record<string, Namespace> = {
       uz: "O'qish yo'lingizni davom ettiring va yangi imkoniyatlarni kashf eting.",
     },
     adFallbackCta: { de: "Zu den Kursen", uz: "Kurslarga o'tish" },
+    // New Year penguin promo line (three parts: the middle one is shown in gold)
+    newYearPromoA: { de: "Hol dir auch im neuen Jahr dein", uz: "Sen ham yangi yilda" },
+    newYearPromoGold: { de: "neues Sprachzertifikat", uz: "yangi til" },
+    newYearPromoB: { de: "ab!", uz: "sertifikatingni ol!" },
     adCarouselLabel: { de: "Werbung", uz: "Reklama" },
     adSlide: { de: "Werbung {n} von {total}", uz: "{total} tadan {n}-reklama" },
     adPause: { de: "Automatischen Wechsel anhalten", uz: "Avtomatik almashishni to'xtatish" },
