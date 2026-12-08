@@ -17,7 +17,7 @@
 ## Older open items
 
 - Mistral key on the server answers 402; owner should revoke the pasted GitHub token.
-- 12 NEEDS_ADMIN Modelltest sections and 7 teacher-only Sprechen tasks wait for staff.
+- Grading queue check 2026-12-08 (`regrade_pending plan`, read-only, plan id `20b0bbb4463f`): nothing the AI may grade is waiting. 16 Modelltest sections are NEEDS_ADMIN (Super Admin decides, never AI) and 7 lesson Sprechen answers (4 tasks, 5 students, 21-49 days old) belong to tasks with AI evaluation OFF, so `request_reevaluation` answers 409 `AI_EVALUATION_DISABLED`: a teacher grades them (or the owner switches AI on for those tasks). Homework / teacher-exam / Schreiben queues are empty. Nothing was applied or deployed.
 - `battle-dashboard.spec.ts` "profile photo" fails locally (Battle code untouched); `medien-vinyl-player` needs ffmpeg.
 
 ## Local stack
