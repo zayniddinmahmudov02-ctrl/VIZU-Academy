@@ -120,6 +120,15 @@ from .crossword import (
     CrosswordSetting,
     CrosswordWord,
 )
+from .dialog import (
+    DialogAttempt,
+    DialogPronunciationAssessment,
+    DialogProgress,
+    DialogSession,
+    DialogSetting,
+    DialogTopic,
+    DialogTurn,
+)
 from .coin import (
     CoinActivityProgress,
     CoinVcOffer,

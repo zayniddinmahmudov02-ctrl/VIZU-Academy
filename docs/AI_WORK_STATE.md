@@ -1,38 +1,33 @@
 # AI work state (2026-12-09, overwrite each session)
 
-## DEPLOYED 2026-12-09, overlay 87 (owner: level bands, Goethe A1 100-point scale, lenient Multilevel AI; not pushed)
+## LOCAL ONLY, 2026-12-09: VIZU Dialog (AI voice conversations with VIZU-Bot) — NOT deployed, NOT pushed (owner spec forbids deploy / push / production migration)
 
-- VIZU-Multilevel level = Gesamtergebnis 1-20 A1 / 21-40 A2 / 41-60 B1 / 61-80 B2 / 81-100 C1 (`vizu_multilevel/service.py:LEVEL_BANDS`). Goethe A1: 4 x 25 points, part passed from 15, certificate for >= 1 passed part listing only passed parts (`goethe_a1.py`, `goethe_a1_certificate.py`). Multilevel Schreiben / Sprechen AI: `task_score` - 0.25 x `grammar_errors`, no spelling deduction (`multilevel_ai.py`).
-- Server: backup `/var/backups/vizu/pre-levelbands-20261208-212638`, server tests green, backend restart 21:33 (health 200, 0 errors), frontend slot `.next-b` 21:38, 16 pages 200, bots active.
-- **OPEN: data scripts still not applied after the full deploy** (plans `53a082491f45` / `491410438abe`; the auto-mode classifier blocked, twice, rewriting stored student results; waiting for the owner): `app/scripts/goethe_a1_scale_100.py` (plan `53a082491f45`, 8 old Goethe attempts still show a 0-60 total against max 100) and `app/scripts/vizu_multilevel_level_bands.py` (33 attempts, all upward; re-run `plan` for the id). Result / certificate pages already compute the new rule live. Apply = `apply --confirm <id> --backup-dir <dir>`.
-- Tests: level / Goethe / AI unit + integration green locally; E2E `goethe-a1.spec.ts` updated but local exam image missing; known stale: `multilevel-premium` (#42), 2 x `test_teacher_exams` (#33).
+- Built and tested locally: models + migration `c4f2a8d6e913` (applied only to the local test / e2e DBs), `services/dialog/` (engine, providers, pronunciation, answers, report, admin), five A1 dialogues, `/dialog` + `/dialog/[slug]` (SVG scenes + characters, recorder with VAD, auto-mic after the bot audio, retry flow, report), `/admin/dialog`. Docs: `docs/VIZU_DIALOG.md` (providers, credential NAMES, local setup, limitations), module-registry §30.
+- Tests green: `test_dialog_core` 34, `test_dialog_engine` 30, `test_dialog_migration`, route protection + page management; unit 185; E2E `dialog.spec.ts` 12 (desktop + Pixel 7; fake microphone, mocked providers, real backend with typed answers). Full backend run: 1906 passed, only the 3 known failures (#33) after re-creating `vizu_gcr_mig` (TooManyColumns).
+- NOT verified: any real TTS / STT / Azure call (no keys, no paid calls), real phone / iOS, Android WebView microphone grant. Pronunciation = text comparison unless Azure is configured.
+- Pre-production validation done 2026-12-09 (local, docs + code only): provider adapters fixed (keys in headers not URLs, voice whitelists, Gemini 3.x model guard, Azure scripted-only + flat/nested parsing, Google voices `de-DE-Neural2-G/H`), +8 mocked provider tests (core 40, engine/migration unchanged; 72 passed), thin animation polish (CSS only; E2E NOT re-run). Section "Pre-production validation" in `docs/VIZU_DIALOG.md` = compatibility matrix, manual live-test procedure, cost estimate (prices unverified), device checklist, security review, migration rollback, overlay-87 script analysis (nothing executed).
+- To ship later (owner decision): real-key test of Gemini TTS + chosen STT (+ Azure), then overlay with migration `c4f2a8d6e913`, `dialog_seed plan / apply`, frontend slot (the site sets no Permissions-Policy, so the microphone already works for Sprechen).
 
-## DEPLOYED 2026-12-09, overlay 88 (owner: "to'liq deploy qil hozirgacha bo'lgan barcha yangilanishlarni"; not pushed)
+## OPEN from before: overlay 87 data scripts NOT applied on production (owner must allow)
 
-- VC part payment at checkout (<= 50 % of the amount due), Shop catalog, My Products, migration `a3d8f5b2c7e1` applied (115 orders, columns 0). Backup `/var/backups/vizu/pre-checkoutvc-20261208-221815`; backend restart 22:22; frontend `.next-a` 22:26; 20 URLs 200; 0 errors; bots active. Details: module-registry 29, `VIZU_COIN.md`.
-- Not tested: real phone, real payment provider (manual gateway only); no real order was created on production. Open owner decisions from the spec: PROMO products vs "no full VC", 50 % basis, books / online / teacher courses not in the catalog, 20 VC reward on part-paid orders.
+- `goethe_a1_scale_100` (plan `53a082491f45`, 8 attempts) and `vizu_multilevel_level_bands` (plan `491410438abe`, 33 attempts, all upward): the auto-mode classifier blocked `apply` twice. Apply = `apply --confirm <id> --backup-dir <dir>`; result / certificate pages already use the new rules live.
 
-## DEPLOYED 2026-12-08 (owner asked each; none pushed to GitHub)
+## Deployed (not pushed to GitHub)
 
-- **Server upgrade work + overlay 86** (owner: "Server darajasini oshirdim endi optimallashtir ... xafsizlikni kuchaytir ... hisobot ber"): server is now 3 vCPU / 7.9 GB. Backend `--workers 3` on 127.0.0.1 with uvloop + httptools, `/api/v1` routers mounted before the bare ones (`main.py`), PostgreSQL tuning + slow-query / lock-wait log, nginx (TLS 1.2+, `rt=` log, keepalive only for Next.js), sysctl / BBR, journald cap, ufw + fail2ban, SSH MaxAuthTries 3, ports 8000 / 3000 loopback only, systemd sandbox + memory limits. Details and rollback: `deployment-map.md` "Server configuration", backup `/var/backups/vizu/pre-serverupg-20261208-183234`.
-- Measured on the server (ab): health 57 -> 250-294 req/s, releases/latest 32 -> 96-105 req/s, 0 failed, sequential health 17 ms direct / 28 ms via nginx + TLS. Final state: all services active, 0 backend errors since the 19:17:41 restart, 0 slow queries, fail2ban 1 IP banned so far, load ~1.1 on 3 cores, 5.7 GB RAM free.
-- Honest side effects: PostgreSQL package restart ~17 s (1 exam-section save + 1 heartbeat failed), backend / frontend restarts gave brief 502s (nginx 502 today 29, 500 x 2, all at restart moments). Not verified on real phones / external UDP / LiveKit media.
-- **Overlays 82 / 83 / 84 / 85** (earlier today): Kreuzworträtsel part 2, Coin Shop promo codes, New Year penguin (desktop, then phones). Details: `current-state.md`, `deploy-history.md`.
+- Overlay 87 (level bands, Goethe A1 100 points, lenient Multilevel AI) and overlay 88 (VC part payment max 50 %, Shop catalog, My Products; migration `a3d8f5b2c7e1`), both 2026-12-09; overlays 82-86 on 2026-12-07/08 (Kreuzworträtsel part 2, Coin Shop promo codes, penguin, server upgrade). Details: `current-state.md`, `deploy-history.md`.
 
 ## Open (needs the owner / staff)
 
-1. Push the local tree from GitHub Desktop (production is ahead of `origin/main`; overlays 78-86).
-2. Server decisions: SSH keys only + no root password login (8 owner password logins in 7 days, so not forced), restrict 443 to Cloudflare, non-root service user, reboot for the new kernel (restarts all services + bots), CSP / X-Frame-Options.
-3. Packages (A1->B1, A1->C1) do not accept the shop promo codes yet (needs a "VIDEO" promo category + admin UI check).
-4. Staff: enable VC courses per course when ready; watch rewards and the reconciliation tab. Cash-out stays closed. Kreuzworträtsel: upload M4A music, check on a real phone.
-5. Penguin: promo end date? keep or drop the 64-68 px headroom?
+1. Push the local tree from GitHub Desktop (production is ahead of `origin/main`; overlays 78-88).
+2. Server decisions: SSH keys only, restrict 443 to Cloudflare, non-root service user, reboot for the new kernel, CSP / X-Frame-Options.
+3. Packages (A1->B1, A1->C1) do not accept the shop promo codes yet. Staff: VC courses per course, rewards / reconciliation tab; cash-out stays closed.
+4. Checkout VC open decisions: PROMO products vs "no full VC", 50 % basis, books / online / teacher courses not in the catalog, 20 VC reward on part-paid orders.
 
 ## Older open items
 
-- Mistral key on the server answers 402; owner should revoke the pasted GitHub token.
-- 7 lesson Sprechen answers whose tasks have AI evaluation OFF (teacher grades them or the owner switches AI on). The Schreiben table gaps were filled with the table's own pattern (not official rows): replace in Admin -> Multilevel settings when the official numbers are known.
+- Mistral key on the server answers 402; owner should revoke the pasted GitHub token. 7 lesson Sprechen answers with AI evaluation OFF. Schreiben table gaps filled with the table's own pattern (replace when official numbers are known).
 - Known failing local tests (unchanged): `test_a2_audio_manager` readiness, 2x `test_teacher_exams`; `battle-dashboard.spec.ts` "profile photo"; `medien-vinyl-player` needs ffmpeg.
 
 ## Local stack
 
-Local test PG :54329 (`D:\vz_tmp\pgtest2`) stopped; no `.next-e2e`; `backend/uploads` removed; `frontend/tsconfig.json` restored. Deploy tooling of today: `D:\vz_tmp\work\fr_*` / `pr_*` / `pg_*` / `pg2_*` / `up_*` (server upgrade).
+At the end of the Dialog task: local PG :54329 stopped, `.next-e2e`, `backend/uploads`, `e2e/test-results` removed, :8000 / :3000 stopped, `frontend/tsconfig.json` restored.

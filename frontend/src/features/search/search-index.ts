@@ -44,6 +44,7 @@ export const SEARCH_SECTIONS: SearchSection[] = [
   { href: "/certificates", titleKey: "sidebar.certificates", keywords: "sertifikatlar zertifikate certificates сертификаты" },
   { href: "/woerterbuch", titleKey: "sidebar.dictionary", keywords: "lugat sozlar wörterbuch woerterbuch dictionary words словарь слова" },
   { href: "/spiele", titleKey: "games.sidebar", keywords: "oyinlar o'yinlar spiele games oyin spiel game игры игра" },
+  { href: "/dialog", titleKey: "dialog.sidebar", keywords: "dialog suhbat gespräch dialogue vizu bot mikrofon gapirish speaking sprechen диалог разговор" },
   { href: "/wallet", titleKey: "coin.sidebar", keywords: "vizu coin vc hamyon coin wallet geldbörse münzen кошелек монеты balans balance" },
   { href: "/coin-shop", titleKey: "coin.navShop", keywords: "coin dokon shop do'kon magazin магазин avatar ramka frame vc" },
   { href: "/battle", titleKey: "sidebar.battle", keywords: "battle oyin spiel game игра" },

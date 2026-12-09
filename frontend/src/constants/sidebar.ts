@@ -11,6 +11,7 @@ import {
   Library,
   Medal,
   MessageCircleQuestion,
+  Mic,
   MonitorPlay,
   Settings,
   UserRoundSearch,
@@ -58,6 +59,12 @@ export const sidebarItems = [
     titleKey: "games.sidebar",
     href: "/spiele",
     icon: Gamepad2,
+  },
+  // VIZU Dialog (2026-12-09): AI voice conversations with VIZU-Bot (A1 topics first).
+  {
+    titleKey: "dialog.sidebar",
+    href: "/dialog",
+    icon: Mic,
   },
   // VIZU Coin (2026-12-07): wallet, VC packages, Coin Shop and the (closed) cash-out page live under one entry; /coin-shop and /wallet/withdraw are reached from its tabs.
   {

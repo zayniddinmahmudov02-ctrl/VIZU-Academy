@@ -180,6 +180,17 @@ class Settings(BaseSettings):
     GROQ_API_KEY: str = ""
     GROQ_MODEL: str = "openai/gpt-oss-120b"
     GROQ_STT_MODEL: str = "whisper-large-v3-turbo"  # speech-to-text fallback when the main provider fails (same GROQ_API_KEY)
+    # VIZU Dialog (services/dialog): voice conversation with VIZU-Bot. Provider NAMES live here, keys stay server-side; the admin page can switch between the configured ones.
+    # TTS: "gemini" (GEMINI_API_KEY) | "openai" (OPENAI_API_KEY) | "google" (GOOGLE_TTS_API_KEY, Cloud Text-to-Speech) | "browser" (no server audio: the student's browser speaks).
+    # STT: empty = SPEECH_TO_TEXT_PROVIDER. Pronunciation: "none" (word comparison only) or "azure" (AZURE_SPEECH_KEY + AZURE_SPEECH_REGION, phoneme-level scores).
+    DIALOG_TTS_PROVIDER: str = "gemini"
+    DIALOG_STT_PROVIDER: str = ""
+    DIALOG_PRONUNCIATION_PROVIDER: str = "none"
+    DIALOG_GEMINI_TTS_MODEL: str = "gemini-2.5-flash-preview-tts"
+    DIALOG_OPENAI_TTS_MODEL: str = "gpt-4o-mini-tts"
+    GOOGLE_TTS_API_KEY: str = ""
+    AZURE_SPEECH_KEY: str = ""
+    AZURE_SPEECH_REGION: str = ""
     CEREBRAS_API_KEY: str = ""
     CEREBRAS_MODEL: str = "gpt-oss-120b"
     OPENROUTER_API_KEY: str = ""

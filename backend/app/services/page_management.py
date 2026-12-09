@@ -92,6 +92,7 @@ _ROUTES = (
     ("/admin/games/checkers", "Shashka (Game Management)", "Games", "ADMIN_PAGE", "checkers", True, False),
     ("/admin/games/crossword", "Kreuzworträtsel (Game Management)", "Games", "ADMIN_PAGE", "crossword", True, False),
     ("/admin/economy", "VIZU Economy (Coin, Wallet, Shop, Cash-out)", "Economy", "ADMIN_PAGE", "economy", True, False),
+    ("/admin/dialog", "VIZU Dialog (AI voice conversations)", "Dialog", "ADMIN_PAGE", "dialog", True, False),
     ("/admin/app-management", "App Management", "Mobile App", "SYSTEM_PAGE", "app", True, True),
 )
 
@@ -161,6 +162,7 @@ _DOMAIN_TABLES: dict[str, tuple[tuple[str, str], ...]] = {
         ("VC purchase orders", "coin_purchase_orders"), ("Coin shop products", "coin_shop_products"), ("Coin shop orders", "coin_shop_orders"),
         ("Cash-out requests", "coin_redemption_requests"), ("Economy audit log", "coin_audit_logs"),
     ),
+    "dialog": (("Dialog topics", "dialog_topics"), ("Dialog turns", "dialog_turns"), ("Dialog sessions", "dialog_sessions"), ("Dialog attempts", "dialog_attempts"), ("Pronunciation assessments", "dialog_pronunciation_assessments"), ("Dialog progress", "dialog_progress"), ("Dialog settings", "dialog_settings")),
     "app": (("App releases", "app_releases"),),
     "teacher_market": (
         ("Teacher profiles", "teacher_profiles"), ("Teacher certificates", "teacher_certificates"), ("Teacher courses", "teacher_courses"),

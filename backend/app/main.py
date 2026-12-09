@@ -228,6 +228,8 @@ from app.api.battle import router as battle_router
 
 # VIZU Dame (online checkers) + admin
 from app.api.games import admin_router as admin_games_router
+from app.api.dialog import admin_router as dialog_admin_router
+from app.api.dialog import router as dialog_router
 from app.api.games import crossword_admin_router as crossword_admin_games_router
 from app.api.games import crossword_router as crossword_games_router
 from app.api.games import router as games_router
@@ -422,6 +424,8 @@ _ALL_ROUTERS = [
     admin_games_router,
     crossword_games_router,
     crossword_admin_games_router,
+    dialog_router,
+    dialog_admin_router,
     wallet_router,
     coin_router,
     coin_shop_router,
