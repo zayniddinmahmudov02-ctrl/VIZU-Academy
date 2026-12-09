@@ -188,7 +188,7 @@ API prefixes are listed without `/api/v1` (every router is mounted bare and unde
 
 ## 11. Payments & Promotions (VIZU Pay)
 
-- **Reject an approved payment (2026-12-09, local only):** `POST /admin/vizu-pay/orders/{id}/reject` (SUPER_ADMIN) takes PENDING (as before) **or APPROVED** orders
+- **Reject an approved payment (2026-12-09, deployed as overlay 91):** `POST /admin/vizu-pay/orders/{id}/reject` (SUPER_ADMIN) takes PENDING (as before) **or APPROVED** orders
   (`admin_service._reject_approved`, `lifecycle.reject_approved`): reason >= 3 characters, manual grants refused (use revoke), row-locked so a repeat is refused,
   only this order's entitlement / access ends (progress stays), promo + medal reservation freed, VIZU Coin paid on it return via the idempotent ledger
   (`checkout.give_back`), student notice `notices.approval_rejected`, audit `order_approval_rejected` (ids, amounts, approver, `review_flags`). It is an internal

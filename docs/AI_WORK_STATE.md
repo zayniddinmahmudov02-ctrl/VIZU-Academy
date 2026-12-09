@@ -1,11 +1,12 @@
 # AI work state (2026-12-09, overwrite each session)
 
-## LOCAL ONLY, NOT deployed / pushed (owner spec "critical bug fixes"): Dialog 422, reject APPROVED payments, "Daraja Aniqlash"
+## DEPLOYED 2026-12-09: overlay 91 (Dialog 422 fix, reject APPROVED payments, "Daraja Aniqlash") — not pushed to GitHub
 
-- Dialog 422 root cause: shared axios JSON default turned the FormData into JSON; fixed in `dialog-service.ts` (+ `rejected` notice). `/users/me` 401 unrelated.
-- Payments: APPROVED -> REJECTED (`lifecycle.reject_approved`, `previous_status`, audit `order_approval_rejected`, no bank refund). **New migration `e7b3d1a94c25` is NOT on production**: deploy needs backup + offline SQL review as usual.
-- uz "Stufe Bestimmung" -> "Daraja Aniqlash". Tests run: backend full suite (see report), unit 185 pass, tsc + eslint clean, E2E `payment-reject-approved` 6/6, `dialog*` and Daraja test pass. Known failures unchanged: `battle-dashboard` "profile photo"; stale `multilevel-premium` test 1 (Modelltest 1 is free since 2026-12-01).
-- Open: proposed (not applied) `.claude` subagent model settings, see the chat; deploy of this work needs the owner's "deploy".
+- Owner: "Dialog kamchiliklarini ham bartaraf qilib deploy qil". 18 files, migration `e7b3d1a94c25` (nullable `subscription_orders.previous_status`) applied, backend restart 09:27 (0 errors), slot `.next-b` (`c1140b7d-20261209092828`), 20 URLs 200, anon reject 401, bots active. Backup `/var/backups/vizu/pre-dialogfix-20261209-091820` (restore check 237 tables, 0 differing). Tooling `D:\vz_tmp\work\pd_*`.
+- Dialog 422 root cause: shared axios JSON default turned the FormData into JSON; fixed in `dialog-service.ts` (+ `rejected` notice). `/users/me` 401 unrelated. NOT verified on production: a real student recording (no test users on production), real speech / phones.
+- Payments: APPROVED -> REJECTED (`lifecycle.reject_approved`, audit `order_approval_rejected`, no bank refund, not counted toward the 3-rejection block). Not covered by a test: VC give-back and `review_flags` != [] on the reject path (shared refund code).
+- Tests before the deploy: backend full 1963 passed / 3 known failures, unit 185, tsc + eslint clean, E2E `payment-reject-approved` 6/6. Known failures unchanged: `battle-dashboard` "profile photo"; stale `multilevel-premium` test 1.
+- Open: proposed (not applied) `.claude` subagent model settings, see the chat.
 
 ## DEPLOYED 2026-12-09: VIZU Dialog (overlay 89) — not pushed to GitHub
 
