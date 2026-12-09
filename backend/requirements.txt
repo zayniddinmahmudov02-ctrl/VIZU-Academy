@@ -56,3 +56,8 @@ requests==2.34.2
 srt==3.5.3
 tqdm==4.70.1
 websockets==17.4
+piper-tts==1.9.0
+onnxruntime==1.32.0
+numpy==2.5.5
+flatbuffers==25.12.19
+pathvalidate==3.3.1

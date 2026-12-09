@@ -1,6 +1,6 @@
 """Provider adapters of VIZU Dialog: Text-to-Speech, Speech-to-Text and pronunciation assessment behind small, switchable interfaces.
 
-    TTS  : gemini | openai | google (Cloud Text-to-Speech) | browser (no server audio)      -> synthesize(text, voice, slow) -> (bytes, mime)
+    TTS  : gemini | openai | google (Cloud Text-to-Speech) | piper (offline voice inside this backend, local_tts.py) | browser (no server audio)      -> synthesize(text, voice, slow) -> (bytes, mime)
     STT  : gemini | openai | groq (the existing services/speech service, with its Groq fallback) -> transcribe(data, mime) -> TranscriptionResult
            vosk (offline German model inside this backend, vosk_stt.py: no key, no network, no cloud fallback)
     PRON : none | azure (Azure Pronunciation Assessment: accuracy / fluency / completeness / prosody / phonemes)
@@ -20,11 +20,11 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from app.core.config import settings
-from app.services.dialog import audio, config
+from app.services.dialog import audio, config, local_tts
 from app.services.dialog.pronunciation import ProviderPron
 
 log = logging.getLogger("vizu.dialog")
-TTS_ORDER = ("gemini", "openai", "google")
+TTS_ORDER = ("gemini", "openai", "google", "piper")
 
 
 class ProviderError(Exception):
@@ -46,7 +46,7 @@ def http_post(url: str, body: bytes, headers: dict, timeout: float = 30.0) -> by
 
 
 def tts_configured() -> dict[str, bool]:
-    return {"gemini": bool(settings.GEMINI_API_KEY), "openai": bool(settings.OPENAI_API_KEY), "google": bool(settings.GOOGLE_TTS_API_KEY)}
+    return {"gemini": bool(settings.GEMINI_API_KEY), "openai": bool(settings.OPENAI_API_KEY), "google": bool(settings.GOOGLE_TTS_API_KEY), "piper": local_tts.available()}
 
 
 def tts_chain(chosen: str = "") -> list[str]:
@@ -116,7 +116,14 @@ def _google_tts(text: str, voice: str, slow: bool) -> tuple[bytes, str]:
     return data, "audio/mpeg"
 
 
-_TTS = {"gemini": _gemini_tts, "openai": _openai_tts, "google": _google_tts}
+def _piper_tts(text: str, voice: str, slow: bool) -> tuple[bytes, str]:
+    try:
+        return local_tts.synthesize(text, slow), "audio/wav"
+    except local_tts.LocalTtsError as exc:
+        raise ProviderError(str(exc)[:200]) from None
+
+
+_TTS = {"gemini": _gemini_tts, "openai": _openai_tts, "google": _google_tts, "piper": _piper_tts}
 
 
 def synthesize(text: str, chain: list[str], voice: str = "", slow: bool = True) -> tuple[bytes, str, str]:

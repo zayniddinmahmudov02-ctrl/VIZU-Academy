@@ -57,7 +57,7 @@ class DialogDbCase(unittest.TestCase):
 
     def setUp(self):
         settings_store.reset_throttles()
-        for patcher in (mock.patch.object(providers.settings, "GEMINI_API_KEY", ""), mock.patch.object(providers.settings, "OPENAI_API_KEY", ""),
+        for patcher in (mock.patch.object(providers.local_tts, "available", return_value=False), mock.patch.object(providers.settings, "GEMINI_API_KEY", ""), mock.patch.object(providers.settings, "OPENAI_API_KEY", ""),
                         mock.patch.object(providers.settings, "GOOGLE_TTS_API_KEY", ""), mock.patch.object(providers.settings, "AZURE_SPEECH_KEY", ""),
                         mock.patch("app.services.dialog.tutor.settings.GEMINI_API_KEY", ""), mock.patch("app.services.dialog.tts.ROOT", Path(self.tmp.name) / "tts")):
             patcher.start()

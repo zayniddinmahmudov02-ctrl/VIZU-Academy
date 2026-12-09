@@ -267,12 +267,12 @@ class TestAudioChecks(unittest.TestCase):
 
 class TestProviders(unittest.TestCase):
     def test_tts_chain_prefers_the_chosen_configured_provider_then_the_others(self):
-        with mock.patch.object(providers.settings, "GEMINI_API_KEY", "g"), mock.patch.object(providers.settings, "OPENAI_API_KEY", "o"), mock.patch.object(providers.settings, "GOOGLE_TTS_API_KEY", ""):
+        with mock.patch.object(providers.local_tts, "available", return_value=False), mock.patch.object(providers.settings, "GEMINI_API_KEY", "g"), mock.patch.object(providers.settings, "OPENAI_API_KEY", "o"), mock.patch.object(providers.settings, "GOOGLE_TTS_API_KEY", ""):
             self.assertEqual(providers.tts_chain("openai"), ["openai", "gemini"])
             self.assertEqual(providers.tts_chain(""), ["gemini", "openai"])
             self.assertEqual(providers.tts_chain("google"), ["gemini", "openai"], "an unconfigured choice is skipped")
             self.assertEqual(providers.tts_chain("browser"), [], "browser = no server audio")
-        with mock.patch.object(providers.settings, "GEMINI_API_KEY", ""), mock.patch.object(providers.settings, "OPENAI_API_KEY", ""), mock.patch.object(providers.settings, "GOOGLE_TTS_API_KEY", ""):
+        with mock.patch.object(providers.local_tts, "available", return_value=False), mock.patch.object(providers.settings, "GEMINI_API_KEY", ""), mock.patch.object(providers.settings, "OPENAI_API_KEY", ""), mock.patch.object(providers.settings, "GOOGLE_TTS_API_KEY", ""):
             self.assertEqual(providers.tts_chain(""), [])
 
     def test_gemini_tts_wraps_pcm_in_wav_and_sends_the_key_only_to_google(self):

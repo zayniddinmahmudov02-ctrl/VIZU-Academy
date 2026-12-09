@@ -43,7 +43,7 @@ export async function submitTextAnswer(id: string, input: { text: string; positi
 
 /** VIZU-Bot's voice for a server key (turn-N / target-N / phrase-x) as an audio Blob; rejects when the server voice is unavailable (the player then uses the browser voice). */
 export async function fetchBotAudio(id: string, key: string): Promise<Blob> {
-  const { data } = await api.get(`${BASE}/sessions/${encodeURIComponent(id)}/audio/${encodeURIComponent(key)}`, { responseType: "blob", timeout: 40000 });
+  const { data } = await api.get(`${BASE}/sessions/${encodeURIComponent(id)}/audio/${encodeURIComponent(key)}`, { responseType: "blob", timeout: 15000 });
   return data as Blob;
 }
 

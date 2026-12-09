@@ -76,6 +76,7 @@ export const dialogTranslations: Record<string, { de: string; uz: string }> = {
   micStop: { de: "Fertig – senden", uz: "Tayyor – yuborish" },
   cancel: { de: "Abbrechen", uz: "Bekor qilish" },
   replay: { de: "Nochmal hören", uz: "Qayta eshitish" },
+  skipSpeech: { de: "Weiter zum Mikrofon", uz: "Mikrofonga o'tish" },
   useVoice: { de: "Mit Mikrofon sprechen", uz: "Mikrofon bilan gapirish" },
   typeAnswer: { de: "Antwort tippen", uz: "Javobni yozish" },
   typePlaceholder: { de: "Deine Antwort auf Deutsch …", uz: "Nemischa javobingiz …" },

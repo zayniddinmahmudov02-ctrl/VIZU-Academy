@@ -283,6 +283,16 @@ export function useDialogRoom(slug: string) {
     if (ok) await afterSpeech(flow, false);
   }, [afterSpeech, recorder, say]);
 
+  /** "Skip": the student does not wait for VIZU-Bot (slow or missing voice) and goes straight to answering; the bot's lines stay on screen. */
+  const skipSpeech = useCallback(async () => {
+    if (!turnRef.current) return;
+    run.current += 1;
+    const flow = run.current;
+    voice.cancel();
+    setNotice(null);
+    await afterSpeech(flow, false);
+  }, [afterSpeech, voice]);
+
   /** Reloads the session from the server (retry after an error, "restart"). */
   const reload = useCallback(
     (restart = false) => {
@@ -411,6 +421,7 @@ export function useDialogRoom(slug: string) {
     begin,
     load,
     replay,
+    skipSpeech,
     startListening,
     stopRecording,
     cancelRecording,

@@ -1,4 +1,4 @@
-﻿from pydantic import Field
+from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -190,6 +190,8 @@ class Settings(BaseSettings):
     # off, so with STT "vosk" no AI service is called at all (the decision is then the deterministic word comparison only).
     DIALOG_VOSK_MODEL_PATH: str = ""
     DIALOG_TUTOR_ENABLED: bool = True
+    # Offline TTS voice (services/dialog/local_tts.py, Piper `de_DE-thorsten-medium`); empty = /opt/vizu/models/piper. DIALOG_TTS_PROVIDER=piper makes it the first choice.
+    DIALOG_PIPER_MODEL_DIR: str = ""
     DIALOG_GEMINI_TTS_MODEL: str = "gemini-2.5-flash-preview-tts"
     DIALOG_OPENAI_TTS_MODEL: str = "gpt-4o-mini-tts"
     GOOGLE_TTS_API_KEY: str = ""

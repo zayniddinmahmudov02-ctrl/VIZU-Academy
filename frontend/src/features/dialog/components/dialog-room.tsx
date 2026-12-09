@@ -270,6 +270,13 @@ export default function DialogRoom({ slug }: { slug: string }) {
             </div>
           )}
 
+          {/* VIZU-Bot is still talking (or its voice is slow): the student can go on without waiting */}
+          {phase === "bot_speaking" && !room.typedMode && room.mic !== "unsupported" && (
+            <div className="flex justify-center">
+              <button type="button" className={secondary} onClick={() => void room.skipSpeech()} data-testid="dialog-skip-speech"><Mic size={16} aria-hidden="true" /> {t("dialog.skipSpeech")}</button>
+            </div>
+          )}
+
           {/* typed fallback */}
           {showTyping && !busy && !listening && (
             <form onSubmit={submitTyped} className="flex flex-col gap-2 sm:flex-row" data-testid="dialog-typed-form">
