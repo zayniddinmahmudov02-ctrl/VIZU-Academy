@@ -225,11 +225,11 @@ class TestTutorValidation(unittest.TestCase):
 
         with mock.patch.object(tutor.settings, "GEMINI_API_KEY", ""):
             self.assertIsNone(tutor.judge("Frage", "NAME", "Anna"))
-        with mock.patch.object(tutor.settings, "GEMINI_API_KEY", "x"), mock.patch.object(tutor, "_call", return_value={"answers_question": "yes"}):
+        with mock.patch.object(tutor.settings, "GEMINI_API_KEY", "x"), mock.patch.object(tutor.settings, "DIALOG_TUTOR_ENABLED", True), mock.patch.object(tutor, "_call", return_value={"answers_question": "yes"}):
             self.assertIsNone(tutor.judge("Frage", "NAME", "Anna"))
-        with mock.patch.object(tutor.settings, "GEMINI_API_KEY", "x"), mock.patch.object(tutor, "_call", side_effect=RuntimeError("boom")):
+        with mock.patch.object(tutor.settings, "GEMINI_API_KEY", "x"), mock.patch.object(tutor.settings, "DIALOG_TUTOR_ENABLED", True), mock.patch.object(tutor, "_call", side_effect=RuntimeError("boom")):
             self.assertIsNone(tutor.judge("Frage", "NAME", "Anna"))
-        with mock.patch.object(tutor.settings, "GEMINI_API_KEY", "x"), mock.patch.object(tutor, "_call", return_value={"answers_question": True, "grammar_ok": True, "slot_value": "x" * 99}):
+        with mock.patch.object(tutor.settings, "GEMINI_API_KEY", "x"), mock.patch.object(tutor.settings, "DIALOG_TUTOR_ENABLED", True), mock.patch.object(tutor, "_call", return_value={"answers_question": True, "grammar_ok": True, "slot_value": "x" * 99}):
             self.assertEqual(len(tutor.judge("Frage", "NAME", "Anna")["slot_value"]), 40)
 
 
@@ -429,8 +429,8 @@ class TestProviders(unittest.TestCase):
             def transcribe(self, *a, **k):
                 raise SpeechToTextError("GEMINI_API_KEY is not configured.")
 
-        with mock.patch("app.services.speech.speech_to_text_service.SpeechToTextService", Broken), self.assertRaises(providers.ProviderError):
-            providers.transcribe(wav(), "audio/wav")
+        with mock.patch("app.services.speech.speech_to_text_service.SpeechToTextService", Broken), mock.patch.object(providers.settings, "DIALOG_STT_PROVIDER", ""), self.assertRaises(providers.ProviderError):
+            providers.transcribe(wav(), "audio/wav", "gemini")
 
 
 class TestSettingsAndTts(unittest.TestCase):
