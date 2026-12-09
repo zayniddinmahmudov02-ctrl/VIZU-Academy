@@ -1,5 +1,10 @@
 # AI work state (2026-12-09, overwrite each session)
 
+## LOCAL, NOT DEPLOYED (2026-12-09): overlay 94 staged — small flaws accepted + 10 VC per dialog topic
+
+- Owner: "kichik kamchilik bo'lsa ham to'g'ri deb qabul qilsin, har bir dialog uchun 10 vc to'lansin". Code + tests done locally: Dialog setting `allowed_errors` (default 1: one wrong / missing word in a sentence of 3+ words, or one small word of an answer template, still counts, hint "Fast perfekt"), coin event `dialog_completed` (rule 10 VC, ACTIVE, once per student and topic, migration `d9a3f6b1c8e2`, hook in `engine._complete`, `reward_vc` in the result + "+10 VC" banner in the report).
+- Tests: full backend 1987 passed / 3 known failures, tsc + eslint clean. Not run: E2E. Production: `wallet_enabled` True, 14 of 18 reward rules already active, 89 wallets; no VC for dialogs finished earlier (no backfill).
+- Staged tooling `D:\vz_tmp\work\vl_*` (`vl_10_install.sh` = backup + install + migration SQL preview); the production deploy was blocked by the permission classifier: waiting for the owner's explicit "deploy qil".
 ## DEPLOYED 2026-12-09: overlay 93 (offline Piper bot voice, Dialog skip button) — not pushed to GitHub
 
 - Owner report: "mikrofon yo'qolib qolyabti, 2-5 mavzularda ovoz yo'q"; then "to'liq optimal deploy qil". Root cause: Gemini TTS free quota (HTTP 429 / timeouts, 9 of 19 audio requests 503, only 4 lines cached); the mic panel only shows after the bot finished and every failing line waited up to 40 s. Fix: provider `piper` (`local_tts.py`, voice `de_DE-thorsten-medium` in `/opt/vizu/models/piper`), `.env` `DIALOG_TTS_PROVIDER=piper` (Gemini = fallback), skip button `dialog-skip-speech`, audio wait 15 s.

@@ -98,6 +98,12 @@ def modelltest_completed(db: Session, user_id, ref: str, score: int | None = Non
     fire(db, user_id, "modelltest_completed", ref, score=score)
 
 
+def dialog_completed(db: Session, user_id, topic_id) -> dict | None:
+    """A finished VIZU Dialog topic (the engine completed the session on the server). One reward per student and topic: the event reference is the topic, so repeating
+    the same dialogue pays nothing more (the rule `dialog_completed` carries the amount, 10 VC). Returns {"rule", "amount", "transaction"} or None."""
+    return fire(db, user_id, "dialog_completed", f"dialog:{topic_id}")
+
+
 def order_reward_event(order) -> str | None:
     """Which purchase reward an APPROVED order earns: Mock Test products -> `mock_purchased`; courses (Angebote packages, My Teacher courses) -> `course_purchased`.
     Nothing for manual grants (0 UZS), VC-paid orders (no real money came in) or anything else."""

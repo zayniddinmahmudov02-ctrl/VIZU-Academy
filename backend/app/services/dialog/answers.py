@@ -9,7 +9,7 @@ from functools import lru_cache
 
 _FILLER = r"(?:(?:ja|also|hallo|hi|ähm|äh|okay|ok|gut|danke|bitte|entschuldigung|guten\s+(?:tag|morgen|abend)),?\s+)*"
 _TAIL = r"(?:\s*,?\s*(?:und\s+du|und\s+dir|danke|bitte|vielen\s+dank))?"
-_SLOT = re.compile(r"\{(\*|[a-z_]+)\}")
+_SLOT = re.compile(r"\{(\*|\?|[a-z_]+)\}")  # {*} any short phrase, {?} exactly one word (only built by match_lenient), {name} a captured value
 SLOT_MAX = 40
 TITLE_SLOTS = {"name", "city", "country", "nationality", "language", "company", "university"}
 
@@ -35,6 +35,9 @@ def compile_template(template: str) -> re.Pattern:
         if m.group(1) == "*":
             names += 1
             parts.append(f"(?P<_w{names}>[^.!?]{{1,60}}?)")
+        elif m.group(1) == "?":
+            names += 1
+            parts.append(f"(?P<_w{names}>[\\wäöüÄÖÜß'’-]+)")
         else:
             more = "{0,1}" if bare else "{0,2}"
             parts.append(f"(?P<{m.group(1)}>[\\wäöüÄÖÜß'’-]+(?:\\s+[\\wäöüÄÖÜß'’-]+){more}?)")
@@ -63,6 +66,25 @@ def match(transcript: str, templates: list[str]) -> dict | None:
         m = compile_template(template).match(text)
         if m:
             return {k: clean_slot(k, v) for k, v in m.groupdict().items() if not k.startswith("_w") and v}
+    return None
+
+
+def match_lenient(transcript: str, templates: list[str]) -> dict | None:
+    """Like `match`, but one small flaw is forgiven: ONE literal word of the template missing or replaced by another single word (a recogniser drops or mishears small words).
+    Only for templates with 3+ literal words, so the words that carry the meaning (and a slot) are never the flawed ones; None when nothing fits even so."""
+    text = _strip(transcript)
+    if not text:
+        return None
+    for template in templates or []:
+        tokens = template.split()
+        literal = [i for i, tok in enumerate(tokens) if not _SLOT.search(tok)]
+        if len(literal) < 3:
+            continue
+        for i in literal:
+            for variant in (tokens[:i] + tokens[i + 1 :], tokens[:i] + ["{?}"] + tokens[i + 1 :]):
+                m = compile_template(" ".join(variant)).match(text)
+                if m:
+                    return {k: clean_slot(k, v) for k, v in m.groupdict().items() if not k.startswith("_w") and v}
     return None
 
 

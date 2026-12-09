@@ -123,7 +123,7 @@ export default function DialogRoom({ slug }: { slug: string }) {
   if (phase === "completed") {
     return (
       <div className="vd-root">
-        <ReportView report={room.report} score={room.score} onAgain={() => room.reload(true)} />
+        <ReportView report={room.report} score={room.score} rewardVc={room.rewardVc} onAgain={() => room.reload(true)} />
       </div>
     );
   }

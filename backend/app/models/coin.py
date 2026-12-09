@@ -138,6 +138,8 @@ REWARD_EVENT_TYPES = (
     # official economy (2026-12-07): activity events with their own server-side trackers (services/coin/activity.py)
     "dictionary_words", "music_listening", "movie_completed", "modelltest_completed", "book_read", "checkers_match_completed", "battle_match_completed",
     "video_lesson_watched", "course_purchased", "mock_purchased",
+    # VIZU Dialog (2026-12-09): a finished dialogue topic, paid once per student and topic (services/coin/hooks.py:dialog_completed)
+    "dialog_completed",
 )
 
 

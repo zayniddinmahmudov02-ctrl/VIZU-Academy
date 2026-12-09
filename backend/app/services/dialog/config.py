@@ -40,12 +40,13 @@ SETTINGS: dict[str, tuple] = {
     "min_pronunciation": (60, "int", 0, 100, "Minimum provider pronunciation score (only used when a provider returns one)"),
     "min_confidence": (30, "int", 0, 100, "Below this recognition confidence (%) the student is asked to speak again"),
     "max_retries": (3, "int", 1, 6, "Attempts per turn before VIZU-Bot moves on (the turn counts as assisted)"),
+    "allowed_errors": (1, "int", 0, 3, "Small flaws accepted as correct: a repeated sentence of 3+ words (or an answer) with up to this many wrong / missing words still counts (0 = strict)"),
     "daily_attempt_limit": (400, "int", 20, 5000, "Voice / typed answers one student may send per day"),
 }
 DEFAULTS = {key: spec[0] for key, spec in SETTINGS.items()}
 
 # the two Azure-style thresholds can also be set per topic (`dialog_topics.pron_config`) and per turn (`dialog_turns.pron`)
-PRON_KEYS = ("accept_accuracy", "min_pronunciation", "min_confidence", "max_retries")
+PRON_KEYS = ("accept_accuracy", "min_pronunciation", "min_confidence", "max_retries", "allowed_errors")
 
 # outcomes of one attempt
 ACCEPT = "ACCEPT"

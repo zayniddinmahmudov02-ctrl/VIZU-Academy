@@ -127,6 +127,7 @@ LABELS_UZ = {
     "reward.video_lesson_watched": "Video dars to'liq ko'rildi",
     "reward.course_purchased": "Kurs xaridi mukofoti",
     "reward.mock_purchased": "Mock Test xaridi mukofoti",
+    "reward.dialog_completed": "VIZU-Dialog yakunlandi",
     "course_purchase": "Kurs xaridi (VC bilan)",
     "course_refund": "Kurs xaridi qaytarildi",
     "order_vc_payment": "Buyurtma qisman VC bilan to'landi",

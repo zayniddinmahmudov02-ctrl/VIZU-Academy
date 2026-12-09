@@ -70,10 +70,10 @@ class TestOfficialRewardTable(CoinDbCase):
             admin = self.user(db, "SUPER_ADMIN")
             self.addCleanup(self._switch_off)
             svc.set_official_rules(db, admin, True, "127.0.0.1")
-            on = {r.event_type for r in db.scalars(select(CoinRewardRule).where(CoinRewardRule.code == CoinRewardRule.event_type, CoinRewardRule.is_active.is_(True)))}
+            on = {r.event_type for r in db.scalars(select(CoinRewardRule).where(CoinRewardRule.code == CoinRewardRule.event_type, CoinRewardRule.code != "dialog_completed", CoinRewardRule.is_active.is_(True)))}
             self.assertEqual(on, set(OFFICIAL))
             svc.set_official_rules(db, admin, False, "127.0.0.1")
-            self.assertEqual(db.scalar(select(CoinRewardRule).where(CoinRewardRule.code == CoinRewardRule.event_type, CoinRewardRule.is_active.is_(True))), None)
+            self.assertEqual(db.scalar(select(CoinRewardRule).where(CoinRewardRule.code == CoinRewardRule.event_type, CoinRewardRule.code != "dialog_completed", CoinRewardRule.is_active.is_(True))), None)
             self.assertIsNotNone(db.scalar(select(CoinAuditLog).where(CoinAuditLog.actor_id == admin.id)))
 
     def _switch_off(self):

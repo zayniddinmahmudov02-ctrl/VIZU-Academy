@@ -57,12 +57,19 @@ def judge_repeat(transcript: str, confidence: float | None, targets: list[str], 
         return Verdict(config.RETRY_ANSWER, "Die Wörter sind richtig, aber die Reihenfolge nicht. Hör den Satz noch einmal.", "Soʻzlar toʻgʻri, lekin tartibi emas. Jumlani yana tinglang.", accuracy=acc), assessment
     if acc < 40:
         return Verdict(config.RETRY_ANSWER, "Das war nicht ganz der Satz. Hör noch einmal zu.", "Bu jumla toʻliq emas edi. Yana quloq soling.", accuracy=acc), assessment
-    exact_needed = len(pron.words(best)) < 8 and any(w.status in ("missing", "wrong") for w in comp.words)  # a short A1 sentence has no spare word
-    if acc < th["accept_accuracy"] or exact_needed or (not typed and _weak_provider(provider, th)):
+    errors = sum(1 for w in comp.words if w.status in ("missing", "wrong"))
+    exact_needed = len(pron.words(best)) < 8 and errors > 0  # a short A1 sentence has no spare word
+    # a small flaw (up to `allowed_errors` wrong / missing words in a sentence of 3+ words, still mostly right) counts as correct: the dialogue goes on, the flaw is only pointed out
+    small_flaw = th.get("allowed_errors", 0) >= 1 and len(pron.words(best)) >= 3 and 0 < errors <= th["allowed_errors"] and acc >= 50
+    if ((acc < th["accept_accuracy"] or exact_needed) and not small_flaw) or (not typed and _weak_provider(provider, th)):
         bad = [w.expected for w in comp.words if w.status in ("missing", "wrong") and w.expected][:3]
         tail_de = f" Übe: {', '.join(bad)}." if bad else ""
         tail_uz = f" Mashq qiling: {', '.join(bad)}." if bad else ""
         return Verdict(config.RETRY_PRONUNCIATION, "Fast richtig! Achte auf die Aussprache." + tail_de, "Deyarli toʻgʻri! Talaffuzga eʼtibor bering." + tail_uz, accuracy=acc), assessment
+    if small_flaw and (acc < th["accept_accuracy"] or exact_needed):
+        bad = ", ".join([w.expected for w in comp.words if w.status in ("missing", "wrong") and w.expected][:2])
+        tip_de, tip_uz = (f" Achte noch auf: {bad}.", f" Yana eʼtibor bering: {bad}.") if bad else ("", "")
+        return Verdict(config.ACCEPT, "Das ist richtig! Fast perfekt." + tip_de, "Bu toʻgʻri! Deyarli mukammal." + tip_uz, accuracy=acc), assessment
     return Verdict(config.ACCEPT, "Das ist richtig!", "Bu toʻgʻri!", accuracy=acc), assessment
 
 
@@ -76,6 +83,10 @@ def judge_answer(transcript: str, confidence: float | None, turn, question: str,
     found = answers.match(transcript, templates) if templates else None
     by = "rules"
     corrected = ""
+    flawed = False
+    if found is None and templates and th.get("allowed_errors", 0) >= 1:
+        found = answers.match_lenient(transcript, templates)  # one small flaw is forgiven
+        flawed = found is not None
     if found is None and not templates:
         if answers.is_free_answer(transcript):
             found = {}
@@ -92,6 +103,8 @@ def judge_answer(transcript: str, confidence: float | None, turn, question: str,
         return Verdict(config.RETRY_ANSWER, ("Das passt nicht ganz zur Frage. " + hint_de).strip(), ("Bu savolga toʻliq mos kelmadi. " + hint_uz).strip(), by=by), assessment
     if not typed and _weak_provider(provider, th):
         return Verdict(config.RETRY_PRONUNCIATION, "Die Antwort ist richtig, aber achte auf die Aussprache.", "Javob toʻgʻri, lekin talaffuzga eʼtibor bering.", slots=found, by=by), assessment
+    if flawed:
+        return Verdict(config.ACCEPT, "Das ist richtig! Fast perfekt.", "Bu toʻgʻri! Deyarli mukammal.", slots=found, by=by), assessment
     return Verdict(config.ACCEPT, "Das ist richtig!", "Bu toʻgʻri!", slots=found, by=by), assessment
 
 

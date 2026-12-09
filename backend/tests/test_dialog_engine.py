@@ -204,7 +204,7 @@ class TestTurnFlow(DialogDbCase):
         with self.Session() as db:
             user, topic, view = self.start(db)
             sid, pos = view["session"]["id"], view["student_turn"]["position"]
-            first = self.say(db, user, view, "Halo VIZU Bot wie gehts")
+            first = self.say(db, user, view, "Halo VIZU Bot")  # two words missing: more than the one small flaw that is forgiven (allowed_errors = 1)
             self.assertEqual((first["outcome"], first["accepted"], first["advance"]), (config.RETRY_PRONUNCIATION, False, False))
             self.assertEqual(first["say"], ["phrase-retry", f"target-{pos}"])
             self.assertEqual((first["retry"]["used"], first["retry"]["max"], first["retry"]["remaining"]), (1, 3, 2))

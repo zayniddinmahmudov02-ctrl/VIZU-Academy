@@ -120,6 +120,7 @@ export interface AnswerResult {
   progress: Progress;
   report?: Report | null;
   score?: number;
+  reward_vc?: number; // VIZU Coin paid for finishing the topic (first completion of a topic only)
   replayed?: boolean;
 }
 

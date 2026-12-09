@@ -37,6 +37,7 @@ const SETTING_LABEL: Record<string, string> = {
   min_pronunciation: "Mindest-Aussprachewert (%)",
   min_confidence: "Mindest-Erkennungssicherheit (%)",
   max_retries: "Wiederholungen pro Satz",
+  allowed_errors: "Tolerierte kleine Fehler pro Satz",
   daily_attempt_limit: "Antworten pro Tag und Lernenden",
 };
 

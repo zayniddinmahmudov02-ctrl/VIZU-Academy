@@ -33,6 +33,7 @@ export function useDialogRoom(slug: string) {
   const [result, setResult] = useState<AnswerResult | null>(null);
   const [report, setReport] = useState<Report | null>(null);
   const [score, setScore] = useState<number | null>(null);
+  const [rewardVc, setRewardVc] = useState<number | null>(null);
   const [log, setLog] = useState<LogEntry[]>([]);
   const [caption, setCaption] = useState<{ de: string; uz?: string } | null>(null);
   const [notice, setNotice] = useState<Notice>(null);
@@ -188,6 +189,7 @@ export function useDialogRoom(slug: string) {
       if (res.completed) {
         setReport(res.report ?? null);
         setScore(res.score ?? null);
+        setRewardVc(res.reward_vc ?? null);
       }
       if (res.advance) setTurn(res.next.student_turn);
       const clips = clipsAfterAnswer(res);
@@ -407,6 +409,7 @@ export function useDialogRoom(slug: string) {
     result,
     report,
     score,
+    rewardVc,
     log,
     caption,
     notice,

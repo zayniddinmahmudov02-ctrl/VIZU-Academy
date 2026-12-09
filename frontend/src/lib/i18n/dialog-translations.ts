@@ -127,6 +127,7 @@ export const dialogTranslations: Record<string, { de: string; uz: string }> = {
   // report
   reportTitle: { de: "Dein Ergebnis", uz: "Natijangiz" },
   reportLead: { de: "Du hast diesen Dialog geschafft!", uz: "Siz bu dialogni tugatdingiz!" },
+  rewardVc: { de: "+{n} VIZU Coin für diesen Dialog", uz: "Dialog uchun +{n} VC" },
   rScore: { de: "Punkte", uz: "Ball" },
   rCompletion: { de: "Abschluss", uz: "Yakunlanish" },
   rFirstTry: { de: "Beim ersten Versuch richtig", uz: "Birinchi urinishda to‘g‘ri" },

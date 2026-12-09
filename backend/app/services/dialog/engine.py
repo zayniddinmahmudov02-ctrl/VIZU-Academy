@@ -356,8 +356,7 @@ def _finish(db: Session, user, session_id, topic, turns, turn, request_id, typed
     completed = finished and nxt is None
     if finished and nxt is not None:
         session.position = nxt
-    if completed:
-        _complete(db, session, topic, turns, state)
+    reward = _complete(db, session, topic, turns, state) if completed else None
 
     attempt = DialogAttempt(
         session_id=session.id, turn_id=turn.id, user_id=user.id, position=turn.position, attempt_no=attempt_no, request_id=request_id, input_mode="text" if typed else "voice",
@@ -371,6 +370,8 @@ def _finish(db: Session, user, session_id, topic, turns, turn, request_id, typed
         fluency=assessment.fluency, completeness=assessment.completeness, prosody=assessment.prosody, words=assessment.words[:60], issues=assessment.issues,
     ))
     result = _result(db, session, turn, by_pos, verdict, outcome, assessment, heard_text, typed, fails.get(key, 0), th, bots, nxt, completed, finished, slots)
+    if reward:
+        result["reward_vc"] = int(reward["amount"])  # VIZU Coin paid for this finished topic (first completion of the topic only)
     attempt.result = result
     try:
         db.commit()
@@ -426,7 +427,8 @@ def _result(db, session, turn, by_pos, verdict, outcome, assessment, heard_text,
     return out
 
 
-def _complete(db: Session, session: DialogSession, topic: DialogTopic, turns: list[DialogTurn], state: dict) -> None:
+def _complete(db: Session, session: DialogSession, topic: DialogTopic, turns: list[DialogTurn], state: dict) -> dict | None:
+    """Finishes the session on the server (score, report, progress) and pays the VIZU Coin reward of the topic; returns the reward ({"amount", ...}) or None."""
     done = state.get("done", {})
     scores = [v.get("score", 0) for v in done.values()]
     session.score = round(sum(scores) / len(scores)) if scores else 0
@@ -451,3 +453,6 @@ def _complete(db: Session, session: DialogSession, topic: DialogTopic, turns: li
     progress.last_position = max((t.position for t in turns), default=0)
     progress.last_completed_at = session.completed_at
     progress.last_session_id = session.id
+    from app.services.coin import hooks  # lazy: the Dialog engine must stay importable on its own
+
+    return hooks.dialog_completed(db, session.user_id, topic.id)  # savepoint inside: a failing reward never breaks the dialogue

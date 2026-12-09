@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { PartyPopper, RotateCcw } from "lucide-react";
+import { Coins, PartyPopper, RotateCcw } from "lucide-react";
 
 import type { Report } from "@/features/dialog/lib/types";
 import { useTranslation } from "@/lib/i18n/use-translation";
@@ -18,7 +18,7 @@ function Stat({ label, value, testid }: { label: string; value: string | number;
 }
 
 /** The final report of a completed dialogue. Every number comes from the server (the session is only `completed` there). */
-export default function ReportView({ report, score, onAgain }: { report: Report | null; score: number | null; onAgain: () => void }) {
+export default function ReportView({ report, score, rewardVc = null, onAgain }: { report: Report | null; score: number | null; rewardVc?: number | null; onAgain: () => void }) {
   const { t, language } = useTranslation();
   const uz = language !== "de";
   const finalScore = report?.score ?? score;
@@ -30,6 +30,11 @@ export default function ReportView({ report, score, onAgain }: { report: Report 
         <PartyPopper className="mx-auto text-accent-gold" size={36} aria-hidden="true" />
         <h2 className="text-xl font-extrabold text-text-primary">{t("dialog.reportTitle")}</h2>
         <p className="text-sm text-text-secondary">{t("dialog.reportLead")}</p>
+        {rewardVc ? (
+          <p className="mx-auto inline-flex items-center gap-2 rounded-full bg-accent-gold/15 px-4 py-1.5 text-sm font-bold text-text-primary ring-1 ring-accent-gold/40" data-testid="dialog-reward">
+            <Coins size={16} className="text-accent-gold" aria-hidden="true" /> {t("dialog.rewardVc", { n: rewardVc })}
+          </p>
+        ) : null}
       </div>
 
       {report && (
