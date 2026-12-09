@@ -1,6 +1,6 @@
 import { api } from "@/services/api";
 
-const BASE = "/admin/public-statistics";
+const BASE = "/api/v1/admin/public-statistics";
 
 export interface PublicStatisticsDefinition {
   label: string;

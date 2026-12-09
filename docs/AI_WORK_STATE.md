@@ -10,6 +10,8 @@
 
 - Overlay 97 (frontend only): Ma'lumot author photo 240 KB -> 8 KB (uthor-240.jpg), slot .next-b, backup pre-infoopt-20261209-194630.
 
+- Overlay 98: results / admin statistics 404 on the live site fixed (missing `/api/v1` in 2 frontend services), slot `.next-a`, backup `pre-infofix-20261209-195244`. LESSON: new frontend services must use `/api/v1/...`; an E2E against the backend host cannot catch it, check one call through the www origin after deploy.
+
 ## Earlier today (all deployed, not pushed): overlays 92-94, Dialog
 
 - 94: Dialog small flaws + 10 VC per finished topic (`d9a3f6b1c8e2`). 93: Piper bot voice. 92: offline Vosk STT. Details: `current-state.md`, `deploy-history.md`, `docs/VIZU_DIALOG.md`. NOT verified: a real student finishing a dialog / phones.
@@ -20,7 +22,7 @@
 
 ## Open (needs the owner / staff)
 
-1. Push the local tree from GitHub Desktop (production is ahead of `origin/main`; overlays 78-97).
+1. Push the local tree from GitHub Desktop (production is ahead of `origin/main`; overlays 78-98).
 2. Dialog: phone check, first students in `/admin/dialog`; Claude Haiku tutor judge key via a secure prompt.
 3. Server decisions: SSH keys only, restrict 443 to Cloudflare, non-root service user, reboot. Rotate the Gemini key pasted in chat; revoke the pasted GitHub token.
 4. Packages (A1->B1, A1->C1) do not accept shop promo codes; Checkout VC open decisions.
