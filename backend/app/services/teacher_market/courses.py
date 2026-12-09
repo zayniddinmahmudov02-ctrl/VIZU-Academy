@@ -424,6 +424,11 @@ def join_group(db: Session, course: TeacherCourse, student_id) -> None:
                                 last_read_at=c.now()))
     elif m.status != MEMBER_ACTIVE:
         m.status, m.left_at, m.joined_at = MEMBER_ACTIVE, None, c.now()
+    group = db.get(StudyGroup, course.group_id)
+    if group is not None:
+        from app.services.study_groups import level_access  # the group's level opens for the usual term (owner 2026-12-09)
+
+        level_access.grant_member(db, group, student_id)
 
 
 def leave_group(db: Session, course: TeacherCourse, student_id) -> None:

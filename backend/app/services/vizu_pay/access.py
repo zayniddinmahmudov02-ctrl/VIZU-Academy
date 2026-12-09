@@ -1,6 +1,6 @@
 from datetime import datetime, timezone
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import object_session
 
 from app.core.security.roles import UserRole
@@ -300,6 +300,39 @@ def owns_level(user: User | None, level: str | None) -> bool:
     return bool(level) and level in owned_levels(user)
 
 
+def group_level_windows(user: User | None) -> dict[str, datetime]:
+    """{level: end of the access} of the video courses opened by the user's groups right now (owner 2026-12-09): an ACTIVE student membership in an ACTIVE
+    group that is still set to that level, inside the window written by services/study_groups/level_access (the level's usual term, never extended).
+    No purchase is involved, so `owned_levels` / `owns_level` (checkout, VC discounts, "already owned") are NOT changed. Cached per session."""
+    if user is None or getattr(user, "id", None) is None:  # no user / a test double: nothing is opened by a group
+        return {}
+    cache = _session_cache(user, "group_level_windows")
+    key = str(user.id)
+    if key not in cache:
+        session = object_session(user)
+        if session is None:
+            return {}
+        from app.models.group_level_access import StudyGroupLevelAccess as Window
+        from app.models.study_group import GROUP_ACTIVE, MEMBER_ACTIVE, MEMBER_STUDENT, StudyGroup, StudyGroupMember
+
+        now = datetime.now(timezone.utc)
+        rows = session.execute(
+            select(Window.level, func.max(Window.ends_at))
+            .join(StudyGroupMember, (StudyGroupMember.group_id == Window.group_id) & (StudyGroupMember.user_id == Window.user_id))
+            .join(StudyGroup, StudyGroup.id == Window.group_id)
+            .where(Window.user_id == user.id, StudyGroupMember.role == MEMBER_STUDENT, StudyGroupMember.status == MEMBER_ACTIVE,
+                   StudyGroup.status == GROUP_ACTIVE, StudyGroup.mock_exam_level_id.is_(None), StudyGroup.level == Window.level,
+                   Window.starts_at <= now, Window.ends_at > now)
+            .group_by(Window.level)
+        ).all()
+        cache[key] = {level: end for level, end in rows}
+    return dict(cache[key])
+
+
+def group_levels(user: User | None) -> set[str]:
+    return set(group_level_windows(user))
+
+
 def _course_order_windows(user: User) -> list[tuple[set[str], datetime | None, datetime | None]]:
     """(levels, access_start, access_end) of every APPROVED course / package order of the user (active or not), cached per session."""
     cache = _session_cache(user, "order_windows")
@@ -336,6 +369,9 @@ def level_access_window(user: User | None, level: str | None) -> dict:
             active_ends.append(end)
         elif end <= now:
             expired_ends.append(end)
+    group_end = group_level_windows(user).get(level)
+    if group_end is not None:
+        active_ends.append(group_end)
     if active_ends:
         out["access_until"] = max(active_ends)
     elif expired_ends:
@@ -405,6 +441,9 @@ def can_access_lesson(user: User | None, lesson) -> bool:
     if is_free_lesson(lesson):
         return True
     _, level = _course_of(lesson)
+    # the video course of the level a group is set to: open for its active students for the usual term (owner 2026-12-09)
+    if level in group_levels(user):
+        return True
     # a level not approved for sale: its paid lessons open only for an APPROVED
     # order that names the level (bought before the freeze) — legacy Premium
     # (all-access subscription) does not open them; re-approving the level

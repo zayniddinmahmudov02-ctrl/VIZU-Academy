@@ -33,7 +33,7 @@ from app.models.study_group import (
     StudyGroupTask,
 )
 from app.models.user import User
-from app.services.study_groups import codes, notify
+from app.services.study_groups import codes, level_access, notify
 from app.services.study_groups.access import (
     TEACHER_ROLES,
     audit,
@@ -223,6 +223,9 @@ def update(db: Session, actor: User, group_id: UUID, data: dict) -> dict:
             changed[key] = str(value)
             setattr(group, key, value)
     extra = {k: changed[k] for k in ("status", "mock_exam_level_id") if k in changed}
+    opened = level_access.grant_group(db, group)  # members without a window yet (new level, group active again, first save after this feature)
+    if opened:
+        extra["level_access_granted"] = opened
     audit(db, group.id, actor.id, "group.update", "group", group.id, {"changed": sorted(changed), **extra})
     db.commit()
     db.refresh(group)
@@ -395,6 +398,7 @@ def join(db: Session, user: User, code: str, ip: str | None) -> dict:
     else:
         m.status, m.left_at, m.joined_at, m.role = MEMBER_ACTIVE, None, now(), MEMBER_STUDENT
     jc.use_count += 1
+    level_access.grant_member(db, group, user.id)  # the group's level opens for the usual term (owner 2026-12-09)
     group.last_activity_at = now()
     db.add(StudyGroupMessage(group_id=group.id, sender_id=None, kind=MESSAGE_SYSTEM, body=f"{display_name(user)} guruhga qo‘shildi."))
     audit(db, group.id, user.id, "member.join", "user", user.id)

@@ -77,6 +77,7 @@ _ROUTES = (
     ("/admin/payments", "Payments", "Payments", "ADMIN_PAGE", "payments", True, False),
     ("/admin/angebote", "Angebote & Preise", "Payments", "ADMIN_PAGE", "payments", True, False),
     ("/admin/analytics", "Analytics", "Analytics", "ADMIN_PAGE", "analytics", True, False),
+    ("/admin/analytics/public-statistics", "Public Statistics", "Analytics", "ADMIN_PAGE", "analytics", False, False),
     ("/admin/settings", "Settings", "System", "SYSTEM_PAGE", "settings", True, True),
     ("/admin/page-management", "Page Management", "System", "SYSTEM_PAGE", "settings", True, True),
     ("/admin/levels", "Levels", "LMS content", "LMS_PAGE", "lms", False, False),

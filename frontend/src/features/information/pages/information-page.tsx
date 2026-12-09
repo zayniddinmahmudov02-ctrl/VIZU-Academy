@@ -5,6 +5,7 @@ import { Info } from "lucide-react";
 import Avatar from "@/components/ui/avatar";
 import PageHeader from "@/components/dashboard/page-header";
 import { InstagramIcon, TelegramIcon, YoutubeIcon } from "@/components/common/social-icons";
+import ResultsSection from "../components/results-section";
 import { useInformation } from "../hooks/use-information";
 import { useTranslation } from "@/lib/i18n/use-translation";
 
@@ -60,6 +61,9 @@ export default function InformationPage() {
           <p className="mt-2 text-text-secondary">{t("informationen.missionText")}</p>
         </div>
       </section>
+
+      {/* Results (real numbers from /public/statistics/about) */}
+      <ResultsSection />
 
       {/* Author */}
       <section className="rounded-card bg-surface-card p-7 shadow-[var(--shadow-md)] ring-1 ring-surface-border">

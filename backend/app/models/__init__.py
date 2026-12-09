@@ -80,6 +80,7 @@ from .study_group import (
     StudyGroupMessage,
     StudyGroupTask,
 )
+from .group_level_access import StudyGroupLevelAccess
 from .video_room import VideoRoom, VideoRoomEvent, VideoRoomParticipant
 from .video_invitation import VideoRoomInvitation, VideoRoomInvitee
 from .teacher_profile import TeacherProfile

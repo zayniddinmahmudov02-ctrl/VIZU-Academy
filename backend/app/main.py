@@ -133,6 +133,7 @@ from app.api.achievements.router import router as achievements_router
 
 # Admin notifications (broadcasts)
 from app.api.admin.notifications_router import router as admin_notifications_router
+from app.api.admin.public_statistics_router import router as admin_public_statistics_router
 from app.api.admin.stats_router import router as admin_stats_router
 from app.api.dictionary import router as dictionary_router
 from app.api.study_groups import router as study_groups_router
@@ -201,6 +202,7 @@ from app.api.teacher.panel_router import kontroll_router as teacher_kontroll_rou
 from app.api.teacher.panel_router import router as teacher_panel_router
 from app.api.admin.team_router import router as admin_team_router
 from app.api.activity import router as activity_router
+from app.api.public_statistics.router import router as public_statistics_router
 from app.api.site_stats.router import router as site_stats_router
 from app.api.ai_teacher.router import router as ai_teacher_router
 from app.api.teacher_questions.router import router as teacher_questions_router
@@ -390,6 +392,7 @@ _ALL_ROUTERS = [
     admin_router,
     admin_users_router,
     admin_stats_router,
+    admin_public_statistics_router,
     admin_vizu_pay_router,
     admin_videos_router,
     admin_media_management_router,
@@ -408,6 +411,7 @@ _ALL_ROUTERS = [
     admin_team_router,
     activity_router,
     site_stats_router,
+    public_statistics_router,
     ai_teacher_router,
     teacher_questions_router,
     teacher_questions_staff_router,

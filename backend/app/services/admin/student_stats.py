@@ -87,8 +87,8 @@ def is_blocked(now: datetime):
                and_(User.suspended_until.isnot(None), User.suspended_until > _naive_utc(now)))
 
 
-def is_active(now: datetime):
-    since = now - timedelta(days=ACTIVE_DAYS)
+def is_active(now: datetime, days: int = ACTIVE_DAYS):
+    since = now - timedelta(days=days)
     recent_progress = exists().where(StudentProgress.user_id == User.id, StudentProgress.updated_at >= since)
     # NULL-safe on purpose: "last_login >= x" is NULL for a never-logged-in student, and NOT(NULL) would drop them from "inactive"
     recent_login = and_(User.last_login.isnot(None), User.last_login >= _naive_utc(since))

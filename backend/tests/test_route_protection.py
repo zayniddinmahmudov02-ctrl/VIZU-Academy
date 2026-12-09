@@ -87,6 +87,7 @@ PUBLIC_ALLOWLIST = {
     ("GET", "/mock-exam/public/levels"),
     ("GET", "/mock-exam/public/providers"),
     ("GET", "/public/model-tests/{model_test_id}/assessment"),
+    ("GET", "/public/statistics/about"),  # aggregate counts only, no personal data (services/about_statistics.py)
     ("GET", "/vizu-pay/offers"),
     ("GET", "/vizu-pay/plans"),
     ("GET", "/vizu-pay/payment-cards"),

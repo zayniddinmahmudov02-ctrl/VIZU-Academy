@@ -72,6 +72,9 @@ class Settings(BaseSettings):
     # Header statistics (services/site_stats): this many are added to the real number of students online (owner 2026-12-06, 0 = show the real number)
     SITE_STATS_ONLINE_BASE: int = 50
 
+    # Public results on the Ma'lumot page (services/about_statistics): how long one computed snapshot is reused (seconds)
+    ABOUT_STATISTICS_CACHE_SECONDS: int = 300
+
     # ==================================================
     # VIZU Coin (services/coin). Server-level master locks: the Admin Panel can only switch cash-out on while these are true, so opening it
     # needs a deliberate server configuration change by the owner (legal / payout-partner approval). Both default to false.

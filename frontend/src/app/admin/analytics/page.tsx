@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
@@ -158,6 +159,11 @@ export default function AnalyticsPage() {
       <AdminPageHeader
         title="Analytics"
         description="Umsatz, Kurskäufe und zahlende Nutzer — nur bestätigte Zahlungen zählen."
+        action={
+          <Link href="/admin/analytics/public-statistics" data-testid="open-public-statistics" className="text-sm font-medium text-[var(--admin-primary)] hover:underline">
+            Public Statistics →
+          </Link>
+        }
       />
 
       {isLoading && (
