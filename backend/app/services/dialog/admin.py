@@ -14,7 +14,7 @@ from sqlalchemy.orm import Session
 from app.core.config import settings
 from app.models.audit_log import AuditLog
 from app.models.dialog import DialogAttempt, DialogPronunciationAssessment, DialogProgress, DialogSession, DialogTopic, DialogTurn
-from app.services.dialog import answers, config, providers, settings_store, tts
+from app.services.dialog import answers, config, providers, settings_store, tts, vosk_stt
 
 SLUG = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 SLOT_NAME = re.compile(r"^[a-z_]{1,30}$")
@@ -235,10 +235,10 @@ def providers_status(db: Session) -> dict:
     ready = providers.tts_configured()
     return {
         "tts": {"selected": cfg["tts_provider"] or settings.DIALOG_TTS_PROVIDER, "configured": ready, "chain": providers.tts_chain(cfg["tts_provider"]), "browser_fallback": True},
-        "stt": {"selected": providers.stt_provider_name(cfg["stt_provider"]), "configured": {"gemini": bool(settings.GEMINI_API_KEY), "openai": bool(settings.OPENAI_API_KEY), "groq": bool(settings.GROQ_API_KEY)}},
+        "stt": {"selected": providers.stt_provider_name(cfg["stt_provider"]), "configured": {"gemini": bool(settings.GEMINI_API_KEY), "openai": bool(settings.OPENAI_API_KEY), "groq": bool(settings.GROQ_API_KEY), "vosk": vosk_stt.available()}},
         "pronunciation": {"selected": providers.pron_provider_name(cfg["pron_provider"]), "azure_configured": bool(settings.AZURE_SPEECH_KEY and settings.AZURE_SPEECH_REGION),
                           "phoneme_level": providers.pron_provider_name(cfg["pron_provider"]) == "azure"},
-        "tutor": {"configured": bool(settings.GEMINI_API_KEY)},
+        "tutor": {"configured": bool(settings.GEMINI_API_KEY) and settings.DIALOG_TUTOR_ENABLED},
         "voice": tts.status(db),
     }
 

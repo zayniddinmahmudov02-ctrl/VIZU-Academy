@@ -31,7 +31,7 @@ Antworte NUR mit JSON: {{"answers_question": true, "grammar_ok": true, "correcte
 
 
 def available() -> bool:
-    return bool(settings.GEMINI_API_KEY)
+    return bool(settings.GEMINI_API_KEY) and settings.DIALOG_TUTOR_ENABLED
 
 
 def _call(prompt: str) -> dict:

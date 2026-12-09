@@ -74,6 +74,21 @@ python -m app.scripts.dialog_seed apply --confirm <plan id> # create-only; add -
 - E2E `e2e/tests/dialog.spec.ts` (desktop + Pixel 7): real Chrome with a **fake microphone**, dialog API mocked in the test — auto-listening after the bot audio, WAV upload, retry sentence + mic again, accept, completion report, Escape / Space,
   same request id after a failed upload, microphone denied (explanation, recovery, typed fallback), no horizontal scroll; real backend with typed answers through all of `sich-vorstellen`; 401 / 403; admin page.
 
+## Offline recognition (Vosk, overlay 92, 2026-12-09)
+
+Owner request: recognise and judge speech with no AI service. `DIALOG_STT_PROVIDER=vosk` (or the admin setting `stt_provider = vosk`) runs the Kaldi model `vosk-model-small-de-0.15` (Apache-2.0, 46 MB zip, ~92 MB on disk) inside the backend: no key, no cost, nothing leaves the server, no cloud fallback (if the model is missing the answer is `STT_UNAVAILABLE`, nothing is stored). `DIALOG_TUTOR_ENABLED=false` switches the optional Gemini answer judge off, so the decision is only `evaluate.py` / `pronunciation.py` (word comparison, default `accept_accuracy` 75, sentences under 8 words must match exactly). The bot's voice (TTS) is still Gemini + the disk cache.
+
+- Code: `services/dialog/vosk_stt.py` (lazy model singleton per worker, 16 kHz mono WAV used directly, other formats through ffmpeg), `providers.transcribe`, settings `DIALOG_VOSK_MODEL_PATH` (default `/opt/vizu/models/vosk-model-small-de-0.15`), `DIALOG_TUTOR_ENABLED`. Server: `vosk==0.3.45` + deps in `requirements.txt`, model in `/opt/vizu/models/` (zip sha256 `b7e53c90…5e43`), `.env` has `DIALOG_STT_PROVIDER=vosk`, `DIALOG_TUTOR_ENABLED=false`. Rollback: set both back (or empty) in `.env` + restart; the admin setting can also be changed live.
+- Measure it yourself (read-only): `python -m app.scripts.dialog_stt_eval --manifest M.tsv --audio-dir DIR [--limit N] [--show-misses N] [--out report.json]` (TSV: file, spoken text). It uses the same word normalisation and the same acceptance rule as the live Dialog.
+
+Measured 2026-12-09 (identical numbers locally and on the production server; seed 1; the recordings are external test data, never stored in the repo):
+
+| Test set | Recordings | Word accuracy | Exact sentence | Dialog accepts at once | Wrong sentence accepted | Decode time (server) |
+|---|---|---|---|---|---|---|
+| Tatoeba short sentences (2-8 words, 12 native volunteers, mp3) | 167 | 91.5 % | 73.1 % | 83.2 % | 0 % | 0.7 s per 2 s clip |
+| FLEURS de_de read news sentences (long, ~13 s, hard vocabulary) | 120 | 79.2 % | 9.2 % | 93.3 % | 0 % | 2.1 s per 13 s clip |
+
+"Word accuracy" = 1 - word error rate. "Accepts at once" = outcome ACCEPT for the correct sentence with the default thresholds (the rest got RETRY_PRONUNCIATION and may retry). "Wrong sentence accepted" = each recording judged against a different sentence. Typical misses are real recognition errors on short words and names ("Tom ist berühmt" -> "tom ist beruhigend") and spelling variants (`zuhause` / `zu hause`). **These numbers describe only those recordings (native adults, decent microphones). Real learner speech (Uzbek accent, phone microphones, noise) is not measured and will score lower: measure it on real, consented recordings before promising a percentage to students.**
 ## Limitations (do not claim more than this)
 
 - Live-verified on 2026-12-09 (local + the production server, new Gemini key): Gemini TTS (`gemini-2.5-flash-preview-tts`, voice Kore, the German style prefix is NOT spoken) -> 24 kHz WAV -> Gemini STT returned the exact sentence. **Not live-verified:** OpenAI / Google TTS, Groq / OpenAI STT for dialogs, Azure, real learner speech, phones. Costs in this file are list prices from memory.

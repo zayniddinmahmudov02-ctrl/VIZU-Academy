@@ -186,6 +186,10 @@ class Settings(BaseSettings):
     DIALOG_TTS_PROVIDER: str = "gemini"
     DIALOG_STT_PROVIDER: str = ""
     DIALOG_PRONUNCIATION_PROVIDER: str = "none"
+    # "vosk" STT = offline German model (services/dialog/vosk_stt.py); empty path = /opt/vizu/models/vosk-model-small-de-0.15. DIALOG_TUTOR_ENABLED=false turns the optional Gemini answer judge
+    # off, so with STT "vosk" no AI service is called at all (the decision is then the deterministic word comparison only).
+    DIALOG_VOSK_MODEL_PATH: str = ""
+    DIALOG_TUTOR_ENABLED: bool = True
     DIALOG_GEMINI_TTS_MODEL: str = "gemini-2.5-flash-preview-tts"
     DIALOG_OPENAI_TTS_MODEL: str = "gpt-4o-mini-tts"
     GOOGLE_TTS_API_KEY: str = ""

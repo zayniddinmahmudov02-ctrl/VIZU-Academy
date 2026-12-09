@@ -32,7 +32,7 @@ PRAISE = ("good", "correct", "great")
 # admin-tunable values: key -> (default, kind, lo, hi, description). kind: int | choice (allowed values in `lo`)
 SETTINGS: dict[str, tuple] = {
     "tts_provider": ("", "choice", ("", "gemini", "openai", "google", "browser"), None, "Text-to-Speech provider ('' = the backend default DIALOG_TTS_PROVIDER)"),
-    "stt_provider": ("", "choice", ("", "gemini", "openai", "groq"), None, "Speech-to-Text provider ('' = DIALOG_STT_PROVIDER, then SPEECH_TO_TEXT_PROVIDER)"),
+    "stt_provider": ("", "choice", ("", "gemini", "openai", "groq", "vosk"), None, "Speech-to-Text provider ('' = DIALOG_STT_PROVIDER, then SPEECH_TO_TEXT_PROVIDER; vosk = offline model on this server, no cloud)"),
     "pron_provider": ("", "choice", ("", "none", "azure"), None, "Pronunciation provider ('' = DIALOG_PRONUNCIATION_PROVIDER). azure = phoneme scores"),
     "tts_voice": ("", "choice", ("", "Kore", "Puck", "Charon", "Aoede", "Zephyr", "nova", "alloy", "shimmer", "de-DE-Neural2-G", "de-DE-Neural2-H"), None, "Voice name ('' = provider default)"),
     "tts_speed": ("slow", "choice", ("slow", "normal"), None, "Speaking speed of VIZU-Bot (A1: slow)"),

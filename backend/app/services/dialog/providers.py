@@ -2,6 +2,7 @@
 
     TTS  : gemini | openai | google (Cloud Text-to-Speech) | browser (no server audio)      -> synthesize(text, voice, slow) -> (bytes, mime)
     STT  : gemini | openai | groq (the existing services/speech service, with its Groq fallback) -> transcribe(data, mime) -> TranscriptionResult
+           vosk (offline German model inside this backend, vosk_stt.py: no key, no network, no cloud fallback)
     PRON : none | azure (Azure Pronunciation Assessment: accuracy / fluency / completeness / prosody / phonemes)
 
 Capabilities differ and are never pretended: only Azure returns pronunciation scores and phonemes; Gemini STT returns qualitative observations; Whisper only text + a
@@ -147,6 +148,14 @@ def stt_provider_name(chosen: str = "") -> str:
 
 
 def transcribe(data: bytes, mime: str, chosen: str = "") -> Heard:
+    if stt_provider_name(chosen) == "vosk":  # offline model on this server: nothing is sent anywhere, and there is no fallback to a cloud provider
+        from app.services.dialog import vosk_stt
+
+        try:
+            heard = vosk_stt.transcribe(data, mime)
+        except vosk_stt.VoskError as exc:
+            raise ProviderError(str(exc)[:200]) from None
+        return Heard(heard.text, heard.confidence, "vosk", None)
     from app.services.speech.speech_to_text_service import SpeechToTextError, SpeechToTextService
 
     suffix = {"audio/wav": ".wav", "audio/ogg": ".ogg", "audio/webm": ".webm", "audio/mpeg": ".mp3", "audio/mp4": ".m4a"}.get(mime, ".bin")
