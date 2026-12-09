@@ -278,3 +278,7 @@ latest-overlay row here after each deploy. Read only when you need this history.
   11 pages 200, anonymous APIs 401 (battle/summary, lms/levels, learning-activity, users/me/photo), new strings in
   `.next-a`, users/certificates/achievements/dictionary/lessons/battle counts equal to backup, errors 0, bots active.
 - Earlier (Battle deploy): local backend 980 passed / 17 skipped; E2E `battle`, `admin`, `auth`, `student-panel` passed.
+
+## Overlay 88 (moved from current-state.md 2026-12-09)
+
+| Overlay 88 (VC checkout) | 2026-12-09 (owner: "to'liq deploy qil hozirgacha bo'lgan barcha yangilanishlarni"): 35 files. VIZU Coin part payment at checkout (max 50 % of the amount due, server-enforced, refunded on reject / fail / cancel / expire), educational Shop catalog `/coin-shop/catalog`, My Products `/my-products`, cosmetics hidden, full-VC course purchase closed. Migration `a3d8f5b2c7e1` applied 22:2x (2 additive columns on `subscription_orders`, 115 orders, all 0). Backend restart 22:22 (health 200, 0 errors), frontend slot `.next-a` (`c1140b7d-20261208222306`) 22:26, 20 URLs 200, bots active. Backup `/var/backups/vizu/pre-checkoutvc-20261208-221815` (restore check 230 tables, 0 differing). **Overlay 87 data scripts still NOT applied** (classifier blocked it twice): `goethe_a1_scale_100` plan `53a082491f45` (8 attempts, 1 BEFRIEDIGEND -> NICHT_BESTANDEN) and `vizu_multilevel_level_bands` plan `491410438abe` (33 attempts, all upward). Not pushed. |

@@ -1,6 +1,6 @@
 # VIZU Dialog — AI voice conversations with VIZU-Bot (A1 first)
 
-Status 2026-12-09: **built and tested locally, NOT deployed, NOT pushed.** Migration `c4f2a8d6e913` (down_revision `a3d8f5b2c7e1`) is applied only to the local test / e2e databases.
+Status 2026-12-09: **DEPLOYED to production as overlay 89** (owner: "kalit kiritib keyin deploy qil"), **NOT pushed to GitHub.** Migration `c4f2a8d6e913` applied, 5 A1 topics seeded and published, `GEMINI_API_KEY` replaced by the owner's new key. Verified live on the server: Gemini TTS -> WAV -> Gemini STT round trip (a short sentence, nothing stored). **Not yet tested with a real student, a phone or Azure**; STT of real learner speech and the pronunciation thresholds still need tuning.
 Nothing in this feature has been tried against a real TTS / STT / pronunciation provider (no keys, no paid calls were made); see "Limitations".
 
 ## What a student does
@@ -76,7 +76,7 @@ python -m app.scripts.dialog_seed apply --confirm <plan id> # create-only; add -
 
 ## Limitations (do not claim more than this)
 
-- No real TTS / STT / Azure call was ever made. Gemini TTS prompt style, Azure request format and the Groq / OpenAI transcription of short German answers are written against the documented APIs but **unverified live**; test with real keys before a release.
+- Live-verified on 2026-12-09 (local + the production server, new Gemini key): Gemini TTS (`gemini-2.5-flash-preview-tts`, voice Kore, the German style prefix is NOT spoken) -> 24 kHz WAV -> Gemini STT returned the exact sentence. **Not live-verified:** OpenAI / Google TTS, Groq / OpenAI STT for dialogs, Azure, real learner speech, phones. Costs in this file are list prices from memory.
 - Pronunciation scoring is text-comparison based unless Azure is configured. Even with Azure the thresholds are defaults and need tuning on real learner audio.
 - The browser fake microphone produces beeps, not speech: the E2E proves recording / encoding / upload / flow, not speech recognition.
 - Characters and scenes are built-in SVG + CSS (no upload manager for custom characters / backgrounds; the scene key chooses one of five).
@@ -84,7 +84,7 @@ python -m app.scripts.dialog_seed apply --confirm <plan id> # create-only; add -
 - Only A1 content exists; A2-C1 are supported by the data model and the admin editor but have no scripts.
 - Session recovery is server-side (resume restarts the pending bot lines of the current turn); an interrupted recording is discarded.
 
-## Pre-production validation (2026-12-09, local only; nothing deployed, no real provider call made)
+## Pre-production validation (2026-12-09, done locally before the deploy; the live results are in the "Live check" section at the end)
 
 ### Provider compatibility matrix
 
@@ -185,3 +185,10 @@ Both are deployed as code (overlay 87) but have not been applied on production; 
 Impact: students see different totals / levels for attempts already finished (e.g. a Goethe A1 "36 / 60" becomes a 100-point total with the 15-point section rule; a VIZU-Multilevel result may move up or down a level: before, the weakest competency capped the level). Certificates already issued are not re-issued by the scripts; the level shown on an existing certificate page follows the stored `overall_level`, so it can change.
 Risks: (1) the Goethe `plan` selects rows `FOR UPDATE` (lock held until its rollback) - run it outside exam hours (evening traffic) so it cannot block a live submission; (2) a level that goes **down** for a student who already got a certificate may cause complaints - read the `counts` in the plan (`result X -> Y`, `A2 -> A1`) before applying; (3) a plan id mismatch aborts without a change (good); (4) the backup JSON contains student rows: keep it in `/var/backups/vizu/...`, never in the repo or chat.
 Recommended safe execution (needs the owner's explicit go-ahead, SSH, a production task of its own): verified `pg_dump` backup with restore check -> `plan` of both (off-peak) and read the counts with the owner -> `apply --confirm <id> --backup-dir /var/backups/vizu/<stamp>/` one script at a time -> second `plan` must say "0 to change" -> spot-check one attempt of each kind through the admin UI -> note the audit entries. Rollback = restore only the touched rows from the JSON backup (never a full DB restore while students write).
+### Live check (2026-12-09, authorised by the owner who supplied a new Gemini key)
+
+- Local: `providers.synthesize("Hallo! Ich heiße Anna.", ["gemini"], "Kore")` -> WAV 24 kHz, 3.9 s; `providers.transcribe` of that WAV -> "Hallo! Ich heiße Anna." (confidence 0.99, observations in German). The text shows the style prefix is not read aloud.
+- Production server after the deploy (overlay 89): the same round trip with "Guten Tag! Wie geht es dir?" -> 3.2 s WAV -> "Guten Tag. Wie geht es dir?" (confidence 1.0). TTS chain = `gemini`, STT = `gemini` (`gemini-flash-lite-latest`), pronunciation = `none`. Nothing was stored, no student data was used.
+- Model list of the key contains `gemini-2.5-flash-preview-tts` and newer `gemini-3.x-*-tts` models: the adapter deliberately only drives the 2.5 family (see matrix).
+- Still to do by a person: listen to all five dialogues once on a phone, answer with real speech (including mistakes), watch the first real students' retry rates in `/admin/dialog` statistics, tune `accept_accuracy` / `min_confidence`.
+- Rollback: code = restore the files from `/var/backups/vizu/pre-dialog-20261209-012700/overlay-originals.tar` and delete the new ones listed in `dg_files.py`' NEW list (the tables may stay); the previous frontend slot `.next-a` is kept (`frontend/.deploy/active.env.prev`); the old `.env` is `env.before-gemini-key` in the same folder.

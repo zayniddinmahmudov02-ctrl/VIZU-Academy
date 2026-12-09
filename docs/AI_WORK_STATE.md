@@ -1,33 +1,32 @@
 # AI work state (2026-12-09, overwrite each session)
 
-## LOCAL ONLY, 2026-12-09: VIZU Dialog (AI voice conversations with VIZU-Bot) — NOT deployed, NOT pushed (owner spec forbids deploy / push / production migration)
+## DEPLOYED 2026-12-09: VIZU Dialog (overlay 89) — not pushed to GitHub
 
-- Built and tested locally: models + migration `c4f2a8d6e913` (applied only to the local test / e2e DBs), `services/dialog/` (engine, providers, pronunciation, answers, report, admin), five A1 dialogues, `/dialog` + `/dialog/[slug]` (SVG scenes + characters, recorder with VAD, auto-mic after the bot audio, retry flow, report), `/admin/dialog`. Docs: `docs/VIZU_DIALOG.md` (providers, credential NAMES, local setup, limitations), module-registry §30.
-- Tests green: `test_dialog_core` 34, `test_dialog_engine` 30, `test_dialog_migration`, route protection + page management; unit 185; E2E `dialog.spec.ts` 12 (desktop + Pixel 7; fake microphone, mocked providers, real backend with typed answers). Full backend run: 1906 passed, only the 3 known failures (#33) after re-creating `vizu_gcr_mig` (TooManyColumns).
-- NOT verified: any real TTS / STT / Azure call (no keys, no paid calls), real phone / iOS, Android WebView microphone grant. Pronunciation = text comparison unless Azure is configured.
-- Pre-production validation done 2026-12-09 (local, docs + code only): provider adapters fixed (keys in headers not URLs, voice whitelists, Gemini 3.x model guard, Azure scripted-only + flat/nested parsing, Google voices `de-DE-Neural2-G/H`), +8 mocked provider tests (core 40, engine/migration unchanged; 72 passed), thin animation polish (CSS only; E2E NOT re-run). Section "Pre-production validation" in `docs/VIZU_DIALOG.md` = compatibility matrix, manual live-test procedure, cost estimate (prices unverified), device checklist, security review, migration rollback, overlay-87 script analysis (nothing executed).
-- To ship later (owner decision): real-key test of Gemini TTS + chosen STT (+ Azure), then overlay with migration `c4f2a8d6e913`, `dialog_seed plan / apply`, frontend slot (the site sets no Permissions-Policy, so the microphone already works for Sprechen).
+- Owner: "kalit kiritib keyin deploy qil". 58 files, migration `c4f2a8d6e913` (7 `dialog_*` tables) applied, 5 A1 topics seeded + published (`dialog_seed` plan `d01955cd3641`), backend restart 01:37 (health 200, 0 errors), frontend slot `.next-b` (`c1140b7d-20261209013304`), pages `/dialog`, `/admin/dialog` 200, anon API 401, bots active. Backup `/var/backups/vizu/pre-dialog-20261209-012700` (restore check 230 tables, 0 differing; also `env.before-gemini-key`). Tooling `D:\vz_tmp\work\dg_*`.
+- The owner's NEW Gemini key replaced `GEMINI_API_KEY` in the server `.env` (it is also the key of every other site AI job). Live check on the server: Gemini TTS -> WAV -> STT round trip OK (the style prefix is not spoken).
+- Provider adapters were corrected before the deploy (keys in headers, voice whitelists, Gemini 3.x model guard, Azure only with a reference text). Full validation notes, live-test procedure, cost estimate, device checklist, security + migration + overlay-87 script review: `docs/VIZU_DIALOG.md`.
+- NOT verified: a real student / phone / iOS / Android app microphone, OpenAI / Google TTS, Groq / OpenAI STT for dialogs, Azure (`DIALOG_PRONUNCIATION_PROVIDER=none`: pronunciation = text comparison). E2E not re-run after the CSS-only animation polish. The pasted key is in this chat's history: the owner may rotate it later.
 
-## OPEN from before: overlay 87 data scripts NOT applied on production (owner must allow)
+## OPEN: overlay 87 data scripts NOT applied on production (owner must allow)
 
-- `goethe_a1_scale_100` (plan `53a082491f45`, 8 attempts) and `vizu_multilevel_level_bands` (plan `491410438abe`, 33 attempts, all upward): the auto-mode classifier blocked `apply` twice. Apply = `apply --confirm <id> --backup-dir <dir>`; result / certificate pages already use the new rules live.
+- `goethe_a1_scale_100` (plan `53a082491f45`, 8 attempts) and `vizu_multilevel_level_bands` (plan `491410438abe`, 33 attempts, all upward): apply = `apply --confirm <id> --backup-dir <dir>`, re-plan first, run off-peak (the Goethe plan locks attempt rows `FOR UPDATE`). Safe order in `docs/VIZU_DIALOG.md` ("Overlay-87 data scripts").
 
 ## Deployed (not pushed to GitHub)
 
-- Overlay 87 (level bands, Goethe A1 100 points, lenient Multilevel AI) and overlay 88 (VC part payment max 50 %, Shop catalog, My Products; migration `a3d8f5b2c7e1`), both 2026-12-09; overlays 82-86 on 2026-12-07/08 (Kreuzworträtsel part 2, Coin Shop promo codes, penguin, server upgrade). Details: `current-state.md`, `deploy-history.md`.
+- Overlays 87 (level bands, Goethe 100), 88 (VC part payment max 50 %, Shop catalog, My Products), 89 (VIZU Dialog), all 2026-12-09; overlays 82-86 on 2026-12-07/08. Details: `current-state.md`, `deploy-history.md`.
 
 ## Open (needs the owner / staff)
 
-1. Push the local tree from GitHub Desktop (production is ahead of `origin/main`; overlays 78-88).
-2. Server decisions: SSH keys only, restrict 443 to Cloudflare, non-root service user, reboot for the new kernel, CSP / X-Frame-Options.
-3. Packages (A1->B1, A1->C1) do not accept the shop promo codes yet. Staff: VC courses per course, rewards / reconciliation tab; cash-out stays closed.
-4. Checkout VC open decisions: PROMO products vs "no full VC", 50 % basis, books / online / teacher courses not in the catalog, 20 VC reward on part-paid orders.
+1. Push the local tree from GitHub Desktop (production is ahead of `origin/main`; overlays 78-89).
+2. Dialog: listen to the five dialogues on a phone, watch the first students in `/admin/dialog` statistics, tune thresholds; decide on Azure / a second TTS provider.
+3. Server decisions: SSH keys only, restrict 443 to Cloudflare, non-root service user, reboot for the new kernel, CSP / X-Frame-Options.
+4. Packages (A1->B1, A1->C1) do not accept the shop promo codes yet. Checkout VC open decisions (PROMO products, 50 % basis, books / online / teacher courses, 20 VC reward on part-paid orders).
 
 ## Older open items
 
-- Mistral key on the server answers 402; owner should revoke the pasted GitHub token. 7 lesson Sprechen answers with AI evaluation OFF. Schreiben table gaps filled with the table's own pattern (replace when official numbers are known).
+- Mistral key on the server answers 402; owner should revoke the pasted GitHub token. 7 lesson Sprechen answers with AI evaluation OFF. Schreiben table gaps filled with the table's own pattern.
 - Known failing local tests (unchanged): `test_a2_audio_manager` readiness, 2x `test_teacher_exams`; `battle-dashboard.spec.ts` "profile photo"; `medien-vinyl-player` needs ffmpeg.
 
 ## Local stack
 
-At the end of the Dialog task: local PG :54329 stopped, `.next-e2e`, `backend/uploads`, `e2e/test-results` removed, :8000 / :3000 stopped, `frontend/tsconfig.json` restored.
+Local PG :54329 stopped, `backend/uploads` removed, no `.next-e2e` / `e2e/test-results` left from the Dialog work.
