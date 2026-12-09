@@ -71,7 +71,7 @@ export default function InformationPage() {
 
         <div className="mt-5 flex flex-col items-center gap-6 text-center sm:flex-row sm:text-left">
           <Avatar
-            src="/images/author.jpg"
+            src="/images/author-240.jpg"
             name={information.authorName}
             size={120}
             className="shrink-0 shadow-[var(--shadow-lg)] ring-4 ring-accent-blue/15"
