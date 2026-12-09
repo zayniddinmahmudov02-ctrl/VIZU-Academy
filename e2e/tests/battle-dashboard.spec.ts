@@ -72,6 +72,11 @@ test("dashboard: O'yinlar tile instead of the Battle banner, no 'Lernwerkzeuge' 
   await expect(page.getByTestId("dashboard-battle-banner")).toHaveCount(0);
   await expect(page.getByText("Lernwerkzeuge")).toHaveCount(0);
   await expect(tools.getByRole("link", { name: "Stufe Bestimmung öffnen" })).toBeVisible();
+  // 2026-12-09 (owner): VIZU-Dialogen tile next to them
+  const dialogen = page.getByTestId("dashboard-dialog-tile");
+  await expect(dialogen).toBeVisible();
+  await expect(dialogen).toHaveAttribute("href", "/dialog");
+  await expect(dialogen).toContainText("VIZU-Dialogen");
   // the Wörterbuch is a quick button under the Werbung banner (no second link in the tools row)
   await expect(tools.locator('a[href="/woerterbuch"]')).toHaveCount(0);
   await expect(page.locator('[data-testid="quick-link"][data-link="dictionary"]')).toHaveAttribute("href", "/woerterbuch");
@@ -160,4 +165,20 @@ test("profile photo: crop + upload, shown in Battle and leaderboard, wrong file 
   await expect(page.getByTestId("battle-photo-pick")).toHaveText(/Hochladen/, { timeout: 15_000 });
   await page.keyboard.press("Escape");
   await expect(page.getByTestId("battle-home").getByTestId("player-photo")).toHaveCount(0);
+});
+
+// 2026-12-09 (owner): "Stufe Bestimmung" is "Daraja Aniqlash" in Uzbek mode (German mode keeps the German name)
+test("dashboard tile: Daraja Aniqlash in Uzbek, Stufe Bestimmung in German", async ({ page }) => {
+  await login(page);
+  const tile = page.getByTestId("dashboard-multilevel-tile");
+  await expect(tile).toContainText("Stufe Bestimmung");
+  await expect(tile).toHaveAttribute("aria-label", "Stufe Bestimmung öffnen");
+  await page.addInitScript(() => localStorage.setItem("vizu-language", JSON.stringify({ state: { language: "uz" }, version: 0 }))); // runs after the helper's "de"
+  await page.reload();
+  await expect(page.getByTestId("dashboard-multilevel-tile")).toContainText("Daraja Aniqlash");
+  await expect(page.getByTestId("dashboard-multilevel-tile")).toHaveAttribute("aria-label", "Daraja Aniqlash sahifasini ochish");
+  await expect(page.getByTestId("dashboard-learning-tools")).not.toContainText("Stufe Bestimmung");
+  await page.getByTestId("dashboard-multilevel-tile").click();
+  await expect(page).toHaveURL(/\/vizu-multilevel$/);
+  await expect(page.getByRole("heading", { name: "Daraja Aniqlash" })).toBeVisible();
 });

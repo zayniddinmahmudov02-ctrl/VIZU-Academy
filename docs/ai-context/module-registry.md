@@ -188,6 +188,12 @@ API prefixes are listed without `/api/v1` (every router is mounted bare and unde
 
 ## 11. Payments & Promotions (VIZU Pay)
 
+- **Reject an approved payment (2026-12-09, local only):** `POST /admin/vizu-pay/orders/{id}/reject` (SUPER_ADMIN) takes PENDING (as before) **or APPROVED** orders
+  (`admin_service._reject_approved`, `lifecycle.reject_approved`): reason >= 3 characters, manual grants refused (use revoke), row-locked so a repeat is refused,
+  only this order's entitlement / access ends (progress stays), promo + medal reservation freed, VIZU Coin paid on it return via the idempotent ledger
+  (`checkout.give_back`), student notice `notices.approval_rejected`, audit `order_approval_rejected` (ids, amounts, approver, `review_flags`). It is an internal
+  reversal: **no bank / provider refund** is made or implied. Response carries `previous_status` and `review_flags` (signs of use: Multilevel attempts / lesson progress since purchase, VC paid)
+  for the admin to check by hand. A REJECTED order with `previous_status = APPROVED` is not counted toward the 3-rejection block. UI: `buyer-card.tsx` "Rad etish", `reject-dialog.tsx`.
 - **Backend:** `be/api/vizu_pay/router.py` (`/vizu-pay`), `be/api/admin/vizu_pay_router.py` (`/admin/vizu-pay`);
   services `be/services/vizu_pay/{offers,access,service,admin_service,gateways,plans,purchases}.py`.
   Legacy `/payments` (`be/api/payment`, `be/services/payment/`): no other backend module imports it; the
@@ -701,6 +707,7 @@ notifications, support, advertisements ("Werbung-Banner"), achievements.
 
 ## 30. VIZU Dialog – AI voice conversations with VIZU-Bot (A1 first; 2026-12-09, migration `c4f2a8d6e913`) — **DEPLOYED 2026-12-09 (overlay 89), NOT pushed; `GEMINI_API_KEY` = the owner's new key; real-student / phone / Azure tests still open**
 
+- **Answer upload (2026-12-09):** the shared axios instance defaults to `Content-Type: application/json`, which turns FormData into JSON (HTTP 422 "audio required"); `dialog-service.ts` therefore sets `multipart/form-data` on the request (the browser adds the boundary). Permanent errors (400/413/415/422, `REQUEST_ID_*`) show `dialog.answerRejected` and drop the recording; network errors keep the same request id.
 - **Backend:** `be/api/dialog/router.py` (`router` `/dialog`, `admin_router` `/admin/dialog`, both in `_ALL_ROUTERS`), `be/services/dialog/` (`engine` session state machine + idempotent `submit`, `evaluate` / `answers` / `pronunciation` pure decision code,
   `providers` TTS / STT / Azure adapters + fallback chain, `tts` disk cache, `audio` upload checks, `tutor` optional Gemini judge, `report`, `admin`, `settings_store` + throttle, `seed`, `content/*.py` five A1 dialogues), models `be/models/dialog.py` (7 tables),
   script `be/scripts/dialog_seed.py` (`plan` / `apply --confirm`), settings `DIALOG_*`, `GOOGLE_TTS_API_KEY`, `AZURE_SPEECH_*`, page-management entry `/admin/dialog`.

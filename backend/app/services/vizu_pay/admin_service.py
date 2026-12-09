@@ -13,8 +13,10 @@ from app.models.promo_code import (APPROVAL_ACTIVE, APPROVAL_APPROVED, APPROVAL_
                                    CATEGORY_COURSES, CATEGORY_MULTILEVEL, CATEGORY_PACKAGES, PromoCode)
 from app.models.promo_code_request import (KIND_CODE_APPROVAL, KIND_COURSE_REQUEST, REQUEST_APPROVED, REQUEST_PENDING, REQUEST_REJECTED,
                                            REQUEST_USED, PromoCodeRequest)
+from app.models.student_progress import StudentProgress
 from app.models.subscription_order import SubscriptionOrder
 from app.models.user import User
+from app.models.vizu_multilevel_attempt import VizuMultilevelAttempt
 from sqlalchemy.exc import IntegrityError
 
 from . import lifecycle, notices
@@ -27,6 +29,7 @@ PAYMENT_LOG_ACTIONS = [
     "order_created",
     "order_approved",
     "order_rejected",
+    "order_approval_rejected",
     "order_refunded",
     "order_cancelled",
     "order_provider_event",
@@ -86,6 +89,7 @@ class AdminVizuPayService:
                 "user_last_name": order.user.last_name if order.user else None,
                 "user_phone_number": order.user.phone_number if order.user else None,
                 "reviewed_by_email": order.reviewed_by.email if order.reviewed_by else None,
+                "previous_status": order.previous_status,
                 "rejection_count": self.pay.get_rejection_count(order.user_id),
                 "admin_note": order.admin_note,
             }
@@ -165,7 +169,7 @@ class AdminVizuPayService:
                 func.count(SubscriptionOrder.id),
                 func.max(SubscriptionOrder.reviewed_at),
             )
-            .filter(SubscriptionOrder.status == plan_config.STATUS_REJECTED)
+            .filter(SubscriptionOrder.status == plan_config.STATUS_REJECTED, VizuPayService.counts_as_rejection())
             .group_by(SubscriptionOrder.user_id)
             .having(func.count(SubscriptionOrder.id) >= plan_config.MAX_REJECTIONS)
             .all()
@@ -319,7 +323,11 @@ class AdminVizuPayService:
         return self._serialize_admin_order(order)
 
     def reject_order(self, order_id: str, reason: str, actor: User, ip: str | None) -> dict:
+        """PENDING -> REJECTED, or APPROVED -> REJECTED (a wrong approval: a reason is required, only this order's access ends, the wallet is
+        reversed through the idempotent ledger, no bank refund is made or implied). Row-locked: a repeat finds REJECTED and is refused."""
         order = self._get_order_for_review(order_id)
+        if order.status == plan_config.STATUS_APPROVED:
+            return self._reject_approved(order, reason, actor, ip)
         if order.status != plan_config.STATUS_PENDING:
             raise VizuPayError(f"This request was already reviewed (current status: {order.status}).")
 
@@ -337,6 +345,53 @@ class AdminVizuPayService:
 
         self.db.refresh(order)
         return self._serialize_admin_order(order)
+
+    def _consumption_flags(self, order: SubscriptionOrder) -> list[str]:
+        """Signs that the student already used what this approved order opened — the admin reviews those by hand (progress is never deleted)."""
+        flags: list[str] = []
+        since = order.purchase_date or order.access_start_date
+        if order.plan == offer_config.ML_PREMIUM_PLAN:
+            q = self.db.query(func.count(VizuMultilevelAttempt.id)).filter(VizuMultilevelAttempt.user_id == order.user_id)
+            if since is not None:
+                q = q.filter(VizuMultilevelAttempt.created_at >= since)
+            if q.scalar():
+                flags.append("MULTILEVEL_ATTEMPTS_AFTER_PURCHASE")
+        elif offer_config.is_offer(order.plan) and order.plan != offer_config.TEACHER_COURSE_PLAN:
+            q = self.db.query(func.count(StudentProgress.id)).filter(StudentProgress.user_id == order.user_id)
+            if since is not None:
+                q = q.filter(StudentProgress.created_at >= since)
+            if q.scalar():
+                flags.append("LESSON_PROGRESS_AFTER_PURCHASE")
+        if order.vc_amount:
+            flags.append("VIZU_COIN_PAID")
+        return flags
+
+    def _reject_approved(self, order: SubscriptionOrder, reason: str, actor: User, ip: str | None) -> dict:
+        reason = (reason or "").strip()
+        if len(reason) < 3:
+            raise VizuPayError("A reason (at least 3 characters) is required to reject an approved payment.")
+        if order.gateway == plan_config.GATEWAY_ADMIN_GRANT:
+            raise VizuPayError("A manual access grant is not a payment: use 'revoke access' instead.")
+        flags = self._consumption_flags(order)
+        reviewed_at, reviewed_by = order.reviewed_at, order.reviewed_by_id
+        lifecycle.reject_approved(self.db, order, actor, reason)
+        self.db.commit()
+
+        write_audit(
+            self.db,
+            actor_id=actor.id,
+            action="order_approval_rejected",
+            target_user_id=order.user_id,
+            details=(f"order={order.id}, {plan_config.STATUS_APPROVED}->{plan_config.STATUS_REJECTED}, plan={order.plan}, "
+                     f"amount={order.final_amount} {order.currency}, vc={order.vc_amount}, approved_by={reviewed_by}, "
+                     f"approved_at={reviewed_at}, internal reversal only (no bank refund), review_flags={','.join(flags) or '-'}, reason={reason}"),
+            ip_address=ip,
+        )
+
+        self.db.refresh(order)
+        data = self._serialize_admin_order(order)
+        data["review_flags"] = flags
+        return data
 
     def refund_order(self, order_id: str, reason: str | None, actor: User, ip: str | None) -> dict:
         # row-locked like approve/reject: a double click must not refund twice

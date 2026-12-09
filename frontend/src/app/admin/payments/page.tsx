@@ -160,6 +160,7 @@ function NewBuyersSection({ dateFilter, kind }: { dateFilter: DateFilter; kind?:
   const [rejectingOrder, setRejectingOrder] = useState<AdminOrderItem | null>(null);
   const [historyTarget, setHistoryTarget] = useState<{ userId: string; userName: string } | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
+  const [reviewNote, setReviewNote] = useState<string | null>(null);
 
   const ordersQuery = useQuery({
     queryKey: ["admin-orders", kind ?? "all", subTab, dateFilter],
@@ -195,11 +196,16 @@ function NewBuyersSection({ dateFilter, kind }: { dateFilter: DateFilter; kind?:
 
   const rejectMutation = useMutation({
     mutationFn: ({ id, reason }: { id: string; reason: string }) => rejectOrder(id, reason),
-    onSuccess: () => {
+    onSuccess: (order) => {
       invalidate();
       setRejectingOrder(null);
+      // an approved payment the student may already have used: the access ended, progress stays, the admin checks the rest by hand
+      setReviewNote(order.review_flags?.length ? `Bitte manuell prüfen — der Student hat das Produkt bereits genutzt (${order.review_flags.join(", ")}). Lernfortschritt wurde nicht gelöscht; eine Rückzahlung bei Bank/Anbieter ist nicht erfolgt.` : null);
     },
-    onError: (err: unknown) => setActionError(actionErrorMessage(err, "Ablehnung fehlgeschlagen.")),
+    onError: (err: unknown) => {
+      setRejectingOrder(null);
+      setActionError(actionErrorMessage(err, "Ablehnung fehlgeschlagen."));
+    },
   });
 
   const extendMutation = useMutation({
@@ -237,6 +243,12 @@ function NewBuyersSection({ dateFilter, kind }: { dateFilter: DateFilter; kind?:
         </div>
       )}
 
+      {reviewNote && (
+        <div className="mb-4 rounded-xl bg-[var(--admin-warning)]/10 px-4 py-2.5 text-sm text-[var(--admin-warning)]" data-testid="reject-review-note">
+          {reviewNote}
+        </div>
+      )}
+
       {subTab !== "BLOCKED" && (
         <>
           {ordersQuery.isLoading && (
@@ -263,6 +275,7 @@ function NewBuyersSection({ dateFilter, kind }: { dateFilter: DateFilter; kind?:
                 }}
                 onReject={(o) => {
                   setActionError(null);
+                  setReviewNote(null);
                   setRejectingOrder(o);
                 }}
                 onViewHistory={(o) => setHistoryTarget({ userId: o.user_id, userName: buyerNameFor(o) })}

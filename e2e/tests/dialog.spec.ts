@@ -40,7 +40,7 @@ const REPORT = {
 
 interface Mock {
   audioKeys: string[];
-  answers: { requestId: string; position: string; isWav: boolean; contentType: string }[];
+  answers: { requestId: string; position: string; isWav: boolean; contentType: string; requestContentType: string }[];
   texts: { text: string; position: number; request_id: string }[];
 }
 
@@ -99,7 +99,7 @@ async function mockDialog(page: Page, script: (n: number, kind: "voice" | "text"
     if (/\/answer$/.test(path)) {
       // Chromium does not expose file parts of a multipart body to page.route: the page hook below (window.__dialogUploads) recorded the form fields and the RIFF/WAVE header
       const seen = await page.evaluate(() => (window as unknown as { __dialogUploads: { requestId: string; position: string; head: string; type: string; size: number }[] }).__dialogUploads.at(-1));
-      mock.answers.push({ requestId: seen?.requestId ?? "", position: seen?.position ?? "", isWav: seen?.head === "RIFF....WAVE" && (seen?.size ?? 0) > 1000, contentType: seen?.type ?? "" });
+      mock.answers.push({ requestId: seen?.requestId ?? "", position: seen?.position ?? "", isWav: seen?.head === "RIFF....WAVE" && (seen?.size ?? 0) > 1000, contentType: seen?.type ?? "", requestContentType: req.headers()["content-type"] ?? "" });
       n += 1;
       const r = script(n, "voice");
       return json(r.body, r.status ?? 200);
@@ -178,6 +178,8 @@ test.describe("VIZU Dialog — browser behaviour (mocked providers, fake microph
     await expect(page.getByTestId("dialog-attempt")).toContainText("2 von 3"); // one failed attempt used: the next one is no. 2 of 3
     expect(mock.answers).toHaveLength(1);
     expect(mock.answers[0].isWav, `the upload is a WAV file (${JSON.stringify(mock.answers[0])})`).toBe(true);
+    // 2026-12-09: the shared axios instance defaults to JSON and turned the FormData into `{"audio":{}}` (HTTP 422 on production): the request must really be multipart
+    expect(mock.answers[0].requestContentType).toMatch(/^multipart\/form-data; boundary=/);
     expect(mock.answers[0].position).toBe("2");
     expect(mock.answers[0].requestId.length).toBeGreaterThanOrEqual(8);
     // the bot says "Bitte wiederhole den Satz." + the sentence, then listens again by itself

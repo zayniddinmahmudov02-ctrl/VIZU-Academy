@@ -29,7 +29,9 @@ export async function submitVoiceAnswer(id: string, input: { wav: Blob; position
   form.append("position", String(input.position));
   form.append("request_id", input.requestId);
   form.append("duration_ms", String(Math.max(0, Math.round(input.durationMs))));
-  const { data } = await api.post(`${BASE}/sessions/${encodeURIComponent(id)}/answer`, form, { timeout: 60000 });
+  // the shared axios instance defaults to `Content-Type: application/json`, and axios then turns a FormData body into JSON (`{"audio":{},...}`, HTTP 422 "audio required"):
+  // the explicit multipart header makes axios send the real file (the browser adds the boundary)
+  const { data } = await api.post(`${BASE}/sessions/${encodeURIComponent(id)}/answer`, form, { timeout: 60000, headers: { "Content-Type": "multipart/form-data" } });
   return data;
 }
 

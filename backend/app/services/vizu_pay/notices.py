@@ -43,6 +43,11 @@ def refunded(db: Session, order: SubscriptionOrder, reason: str | None) -> None:
     _add(db, order, "To'lov qaytarildi / Zahlung erstattet", f"«{_product(order)}»: {reason or '—'}. Kurs yopildi. / Zugang beendet.")
 
 
+def approval_rejected(db: Session, order: SubscriptionOrder, reason: str | None) -> None:
+    """An admin rejected a payment that was approved before: access to this product ends (no bank refund is implied)."""
+    _add(db, order, "To'lov rad etildi / Zahlung abgelehnt", f"«{_product(order)}»: {reason or '—'}. Kirish yopildi. / Zugang beendet.")
+
+
 def revoked(db: Session, order: SubscriptionOrder, reason: str) -> None:
     _add(db, order, "Kursga kirish yopildi / Zugang beendet", f"«{_product(order)}»: {reason}")
 

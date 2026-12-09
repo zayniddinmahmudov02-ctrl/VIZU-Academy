@@ -192,7 +192,7 @@ for (const vp of [
       expect(box.clipped).toBe(false);
     }
     // no clipped button text on the O'yinlar / Stufe Bestimmung tiles (2026-12-06: the Battle banner is gone)
-    for (const id of ["dashboard-games-tile", "dashboard-multilevel-tile"]) {
+    for (const id of ["dashboard-games-tile", "dashboard-multilevel-tile", "dashboard-dialog-tile"]) {
       const clipped = await page.getByTestId(id).locator('[data-ui="button"]').evaluate((el) => el.scrollWidth > el.clientWidth + 1);
       expect(clipped, `${id} text clipped`).toBe(false);
     }

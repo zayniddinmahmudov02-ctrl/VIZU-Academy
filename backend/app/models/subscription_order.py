@@ -158,6 +158,9 @@ class SubscriptionOrder(BaseModel):
         nullable=True,
     )
 
+    # the status before the last review changed it (an APPROVED order an admin rejected keeps "APPROVED" here)
+    previous_status: Mapped[str | None] = mapped_column(String(20), nullable=True)
+
     expires_at: Mapped[datetime | None] = mapped_column(
         DateTime,
         nullable=True,

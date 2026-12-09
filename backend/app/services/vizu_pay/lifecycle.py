@@ -5,7 +5,8 @@
   order IS the student's course enrollment), Multilevel Premium grants its entitlement, a My Teacher course activates the enrollment,
   legacy plans extend premium_until. Sends the student a confirmation.
 * close: PENDING -> REJECTED / FAILED / CANCELLED: no access, the promo use and medal reward are free again, a teacher-course seat released.
-* refund: APPROVED -> REFUNDED: access ends."""
+* refund: APPROVED -> REFUNDED: access ends.
+* reject_approved: APPROVED -> REJECTED (previous_status APPROVED): the same internal reversal, ends REJECTED. No bank refund."""
 
 from datetime import datetime, timedelta, timezone
 
@@ -82,6 +83,7 @@ def activate(db: Session, order: SubscriptionOrder, actor: User | None) -> None:
 def close(db: Session, order: SubscriptionOrder, status: str, reason: str | None, actor: User | None) -> None:
     from .service import VizuPayService
 
+    order.previous_status = order.status
     order.status = status
     order.rejection_reason = reason
     order.reviewed_by_id = actor.id if actor else None
@@ -99,6 +101,21 @@ def close(db: Session, order: SubscriptionOrder, status: str, reason: str | None
 
 
 def refund(db: Session, order: SubscriptionOrder, actor: User | None, reason: str | None) -> None:
+    _reverse_approval(db, order, actor, reason, plan_config.STATUS_REFUNDED)
+    notices.refunded(db, order, reason)
+    _coin("refunded", db, order, reason)
+
+
+def reject_approved(db: Session, order: SubscriptionOrder, actor: User | None, reason: str) -> None:
+    """APPROVED -> REJECTED (the admin finds the payment was wrong): the same internal reversal as a refund — only this order's access ends,
+    learning progress stays, VIZU Coin paid on it return through the idempotent wallet ledger — but the order ends REJECTED with previous_status
+    APPROVED. It does NOT refund any money at the bank / provider; that is a separate, manual step."""
+    _reverse_approval(db, order, actor, reason, plan_config.STATUS_REJECTED)
+    notices.approval_rejected(db, order, reason)
+    _coin("refunded", db, order, reason)
+
+
+def _reverse_approval(db: Session, order: SubscriptionOrder, actor: User | None, reason: str | None, new_status: str) -> None:
     from .service import VizuPayService
 
     user = order.user
@@ -118,12 +135,11 @@ def refund(db: Session, order: SubscriptionOrder, actor: User | None, reason: st
         enrollments.revoke_for_order(db, order)  # enrollment REFUNDED, the student leaves the course group
     elif user.premium_until and not offer_config.is_offer(order.plan):
         user.premium_until = max(_now(), user.premium_until - timedelta(days=order.duration_days))
-    order.status = plan_config.STATUS_REFUNDED
+    order.previous_status = order.status
+    order.status = new_status
     order.rejection_reason = reason
     order.reviewed_by_id = actor.id if actor else None
     order.reviewed_at = _now()
-    achievements.on_order_status(db, order)  # refunded purchase: the reward can be used again
+    achievements.on_order_status(db, order)  # reversed purchase: the reward can be used again
     VizuPayService(db).release_promo_reservation(order)
     _vc_back(db, order, reason)
-    notices.refunded(db, order, reason)
-    _coin("refunded", db, order, reason)

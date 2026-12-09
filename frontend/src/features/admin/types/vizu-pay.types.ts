@@ -35,6 +35,10 @@ export interface AdminOrderItem {
   student_note?: string | null;
   /** the Super Admin's own note, never shown to the student */
   admin_note?: string | null;
+  /** the status before the last review (APPROVED on an approval an admin rejected later) */
+  previous_status?: string | null;
+  /** only on the response of rejecting an approved order: signs the student already used it (review by hand) */
+  review_flags?: string[];
 }
 
 export type ProductCategory = "COURSES" | "PACKAGES" | "MULTILEVEL";

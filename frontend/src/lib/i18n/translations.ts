@@ -441,12 +441,12 @@ export const translations: Record<string, Namespace> = {
     },
     woerterbuchAria: { de: "Wortschatz öffnen", uz: "Wortschatzni ochish" },
     woerterbuchCta: { de: "Wörter entdecken", uz: "So'zlarni o'rganish" },
-    vizuMultilevelTitle: { de: "Stufe Bestimmung", uz: "Stufe Bestimmung" },
+    vizuMultilevelTitle: { de: "Stufe Bestimmung", uz: "Daraja Aniqlash" },
     vizuMultilevelSubtitle: {
       de: "Bestimme dein aktuelles Deutschniveau.",
       uz: "Nemis tili darajangizni aniqlang.",
     },
-    vizuMultilevelAria: { de: "Stufe Bestimmung öffnen", uz: "Stufe Bestimmung sahifasini ochish" },
+    vizuMultilevelAria: { de: "Stufe Bestimmung öffnen", uz: "Daraja Aniqlash sahifasini ochish" },
     vizuMultilevelCta: { de: "Jetzt testen", uz: "Hozir sinab ko'rish" },
     loading: { de: "Wird geladen …", uz: "Yuklanmoqda …" },
     loadError: { de: "Konnte nicht geladen werden.", uz: "Yuklab bo'lmadi." },
@@ -894,7 +894,7 @@ export const translations: Record<string, Namespace> = {
   // VIZU-Multilevel — standalone free level check (A1–C1): Lesen, Hören,
   // Schreiben, Sprechen. Reuses the same i18n system, no new mechanism.
   vizuMultilevel: {
-    title: { de: "Stufe Bestimmung", uz: "Stufe Bestimmung" },
+    title: { de: "Stufe Bestimmung", uz: "Daraja Aniqlash" },
     subtitle: {
       de: "Bestimme dein aktuelles Deutschniveau.",
       uz: "Nemis tili darajangizni aniqlang.",
@@ -1072,7 +1072,7 @@ export const translations: Record<string, Namespace> = {
       uz: "Mikrofon mavjud emas. Iltimos, mikrofonga ruxsat bering.",
     },
     // Results (Ergebnis)
-    resultsTitle: { de: "Stufe Bestimmung – Ergebnisse", uz: "Stufe Bestimmung natijalari" },
+    resultsTitle: { de: "Stufe Bestimmung – Ergebnisse", uz: "Daraja Aniqlash natijalari" },
     resultsOverall: { de: "Dein Niveau", uz: "Sizning darajangiz" },
     resultsPending: { de: "Noch nicht abgeschlossen", uz: "Hali yakunlanmagan" },
     resultsPendingNote: {
@@ -1092,7 +1092,7 @@ export const translations: Record<string, Namespace> = {
     belowA1: { de: "unter A1", uz: "A1 dan past" },
     certDownload: { de: "Zertifikat herunterladen", uz: "Sertifikatni yuklab olish" },
     certGenerating: { de: "Zertifikat wird erstellt...", uz: "Sertifikat tayyorlanmoqda..." },
-    certSubtitle: { de: "Offizielles Zertifikat zur Stufe Bestimmung als PDF", uz: "Stufe Bestimmung natijalari bo'yicha rasmiy sertifikat (PDF)" },
+    certSubtitle: { de: "Offizielles Zertifikat zur Stufe Bestimmung als PDF", uz: "Daraja Aniqlash natijalari bo'yicha rasmiy sertifikat (PDF)" },
     certLevel: { de: "Niveau {level}", uz: "Niveau {level}" },
     certError: {
       de: "Das Zertifikat konnte nicht erstellt werden. Bitte versuchen Sie es erneut.",
@@ -1340,7 +1340,7 @@ export const translations: Record<string, Namespace> = {
     overallGood: { de: "Stärken", uz: "Kuchli tomonlar" },
     overallImprove: { de: "Entwicklungsmöglichkeiten", uz: "Rivojlanish imkoniyatlari" },
     overallNext: { de: "Konkrete nächste Schritte", uz: "Aniq keyingi qadamlar" },
-    backToHub: { de: "Zurück zu Stufe Bestimmung", uz: "Stufe Bestimmung sahifasiga qaytish" },
+    backToHub: { de: "Zurück zu Stufe Bestimmung", uz: "Daraja Aniqlash sahifasiga qaytish" },
     historyTitle: { de: "Frühere Versuche", uz: "Oldingi urinishlar" },
     historyEmpty: { de: "Du hast noch keinen Versuch gestartet.", uz: "Siz hali birorta urinish boshlamadingiz." },
     statusInProgress: { de: "Läuft", uz: "Davom etmoqda" },

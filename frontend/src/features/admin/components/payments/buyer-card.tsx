@@ -114,10 +114,19 @@ export default function BuyerCard({ order, onOpenReceipt, onApprove, onReject, o
         </p>
       )}
 
-      {order.status === "REJECTED" && order.rejection_reason && (
-        <p className="rounded-lg bg-[var(--admin-danger)]/10 px-3 py-2 text-xs text-[var(--admin-danger)]">
-          Grund: {order.rejection_reason}
-        </p>
+      {order.status === "REJECTED" && (order.rejection_reason || order.previous_status === "APPROVED") && (
+        <div className="grid gap-0.5 rounded-lg bg-[var(--admin-danger)]/10 px-3 py-2 text-xs text-[var(--admin-danger)]" data-testid="buyer-rejected-info">
+          {order.rejection_reason && <p>Grund: {order.rejection_reason}</p>}
+          {order.previous_status === "APPROVED" && (
+            <>
+              <p data-testid="buyer-previous-status">Vorheriger Status: APPROVED (nachträglich abgelehnt, Zugang beendet)</p>
+              <p>
+                Abgelehnt von: {order.reviewed_by_email ?? "—"}
+                {order.reviewed_at ? ` · ${new Date(/(Z|[+-]\d\d:\d\d)$/.test(order.reviewed_at) ? order.reviewed_at : `${order.reviewed_at}Z`).toLocaleString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" })}` : ""}
+              </p>
+            </>
+          )}
+        </div>
       )}
 
       <div className="flex flex-wrap items-center gap-2 border-t border-[var(--admin-border)] pt-3">
@@ -177,6 +186,17 @@ export default function BuyerCard({ order, onOpenReceipt, onApprove, onReject, o
             className="rounded-lg bg-[var(--admin-primary)]/10 px-3 py-1.5 text-xs font-semibold text-[var(--admin-primary)]"
           >
             Zugang verlängern
+          </button>
+        )}
+        {order.status === "APPROVED" && (
+          <button
+            type="button"
+            onClick={() => onReject(order)}
+            data-testid="buyer-reject-approved"
+            className="ml-auto flex items-center gap-1.5 rounded-lg bg-[var(--admin-danger)]/15 px-3 py-1.5 text-xs font-semibold text-[var(--admin-danger)] transition hover:brightness-110"
+          >
+            <X size={13} />
+            Rad etish
           </button>
         )}
       </div>

@@ -16,7 +16,7 @@ export interface LogEntry {
   tone?: "ok" | "bad";
 }
 
-export type Notice = "no_speech" | "mic_denied" | "mic_unsupported" | "upload_failed" | "stt_unavailable" | "daily_limit" | "audio_error" | "stale" | null;
+export type Notice = "no_speech" | "mic_denied" | "mic_unsupported" | "upload_failed" | "stt_unavailable" | "daily_limit" | "audio_error" | "rejected" | "stale" | null;
 
 const botClips = (lines: BotLine[]): Clip[] => lines.map((b) => ({ key: b.audio, text: b.text_de, uz: b.text_uz }));
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -84,7 +84,11 @@ export function useDialogRoom(slug: string) {
     else if (code === "STT_UNAVAILABLE") setNotice("stt_unavailable");
     else if (code === "NOT_CURRENT_TURN" || code === "SESSION_NOT_ACTIVE") setNotice("stale");
     else if (code.startsWith("AUDIO_")) setNotice("audio_error");
-    else setNotice("upload_failed");
+    else if (/^HTTP_(400|413|415|422)$/.test(code) || code.startsWith("REQUEST_ID_") || code === "TEXT_REQUIRED") {
+      // a permanent validation error: sending the same recording again can only fail again -> drop it, the student records a new answer (new request id)
+      pendingUpload.current = null;
+      setNotice("rejected");
+    } else setNotice("upload_failed");
     setPhase("ready");
   }, []);
 

@@ -1,7 +1,15 @@
 # AI work state (2026-12-09, overwrite each session)
 
+## LOCAL ONLY, NOT deployed / pushed (owner spec "critical bug fixes"): Dialog 422, reject APPROVED payments, "Daraja Aniqlash"
+
+- Dialog 422 root cause: shared axios JSON default turned the FormData into JSON; fixed in `dialog-service.ts` (+ `rejected` notice). `/users/me` 401 unrelated.
+- Payments: APPROVED -> REJECTED (`lifecycle.reject_approved`, `previous_status`, audit `order_approval_rejected`, no bank refund). **New migration `e7b3d1a94c25` is NOT on production**: deploy needs backup + offline SQL review as usual.
+- uz "Stufe Bestimmung" -> "Daraja Aniqlash". Tests run: backend full suite (see report), unit 185 pass, tsc + eslint clean, E2E `payment-reject-approved` 6/6, `dialog*` and Daraja test pass. Known failures unchanged: `battle-dashboard` "profile photo"; stale `multilevel-premium` test 1 (Modelltest 1 is free since 2026-12-01).
+- Open: proposed (not applied) `.claude` subagent model settings, see the chat; deploy of this work needs the owner's "deploy".
+
 ## DEPLOYED 2026-12-09: VIZU Dialog (overlay 89) — not pushed to GitHub
 
+- Overlay 90 (frontend only, same day): dashboard tile "VIZU-Dialogen" -> `/dialog` (`learning-tools.tsx`), slot `.next-a`, backup `pre-dialogen-tile-20261209-101810`.
 - Owner: "kalit kiritib keyin deploy qil". 58 files, migration `c4f2a8d6e913` (7 `dialog_*` tables) applied, 5 A1 topics seeded + published (`dialog_seed` plan `d01955cd3641`), backend restart 01:37 (health 200, 0 errors), frontend slot `.next-b` (`c1140b7d-20261209013304`), pages `/dialog`, `/admin/dialog` 200, anon API 401, bots active. Backup `/var/backups/vizu/pre-dialog-20261209-012700` (restore check 230 tables, 0 differing; also `env.before-gemini-key`). Tooling `D:\vz_tmp\work\dg_*`.
 - The owner's NEW Gemini key replaced `GEMINI_API_KEY` in the server `.env` (it is also the key of every other site AI job). Live check on the server: Gemini TTS -> WAV -> STT round trip OK (the style prefix is not spoken).
 - Provider adapters were corrected before the deploy (keys in headers, voice whitelists, Gemini 3.x model guard, Azure only with a reference text). Full validation notes, live-test procedure, cost estimate, device checklist, security + migration + overlay-87 script review: `docs/VIZU_DIALOG.md`.

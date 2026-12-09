@@ -141,6 +141,10 @@ class AdminOrderItem(OrderItem):
     # glance without opening the user's full history.
     rejection_count: int
     admin_note: str | None = None
+    # the status before the last review (APPROVED on an approval an admin rejected later)
+    previous_status: str | None = None
+    # set only on the response of "reject an approved order": signs the student already used it (admin review by hand)
+    review_flags: list[str] = []
 
 
 class AdminOrderListResponse(BaseSchema):

@@ -39,6 +39,7 @@ const NOTICE_TEXT: Record<Exclude<Notice, null>, string> = {
   stt_unavailable: "dialog.sttUnavailable",
   daily_limit: "dialog.dailyLimit",
   audio_error: "dialog.audioError",
+  rejected: "dialog.answerRejected",
   stale: "dialog.stale",
 };
 

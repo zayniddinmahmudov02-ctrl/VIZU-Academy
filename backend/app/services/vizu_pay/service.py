@@ -3,6 +3,7 @@ from pathlib import Path
 from uuid import UUID, uuid4
 
 from fastapi import HTTPException, UploadFile
+from sqlalchemy import or_
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
@@ -153,10 +154,16 @@ class VizuPayService:
         if expired:
             self.db.commit()
 
+    @staticmethod
+    def counts_as_rejection():
+        """A rejected request counts toward the MAX_REJECTIONS block — an approval an admin reversed later (previous_status APPROVED) does not:
+        the student did nothing wrong, the admin corrected a payment."""
+        return or_(SubscriptionOrder.previous_status.is_(None), SubscriptionOrder.previous_status != plan_config.STATUS_APPROVED)
+
     def get_rejection_count(self, user_id) -> int:
         return (
             self.db.query(SubscriptionOrder)
-            .filter(SubscriptionOrder.user_id == user_id, SubscriptionOrder.status == plan_config.STATUS_REJECTED)
+            .filter(SubscriptionOrder.user_id == user_id, SubscriptionOrder.status == plan_config.STATUS_REJECTED, self.counts_as_rejection())
             .count()
         )
 

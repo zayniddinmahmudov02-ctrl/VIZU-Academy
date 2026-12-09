@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, Gamepad2, Gauge } from "lucide-react";
+import { ArrowRight, Gamepad2, Gauge, MessagesSquare } from "lucide-react";
 
 import { dashboardTile, tileCta, tileHead, tileIcon, tileText, tileTitle } from "@/components/dashboard/home/tile";
 import { buttonVariants } from "@/components/ui/button";
@@ -32,6 +32,17 @@ const tools = [
     tone: "bg-violet-500/10 text-violet-700 dark:text-violet-300",
     testId: "dashboard-multilevel-tile",
   },
+  // 2026-12-09 (owner): VIZU-Dialogen = the AI voice conversations (/dialog)
+  {
+    titleKey: "dialog.hubTitle",
+    subtitleKey: "dialog.hubLead",
+    ariaKey: "dialog.hubAria",
+    ctaKey: "dialog.open",
+    href: "/dialog",
+    icon: MessagesSquare,
+    tone: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
+    testId: "dashboard-dialog-tile",
+  },
   // Wörterbuch (Lug'at) is a quick button under the Werbung banner — one link, no duplicate here
 ];
 
@@ -45,13 +56,13 @@ export default function LearningTools() {
         variants={staggerContainer}
         initial="hidden"
         animate="show"
-        className="grid grid-cols-1 gap-3 @min-[640px]:grid-cols-2 3xl:gap-5 wide-tall:min-h-[22vh]"
+        className="grid grid-cols-1 gap-3 @min-[640px]:grid-cols-2 @min-[900px]:grid-cols-3 3xl:gap-5 wide-tall:min-h-[22vh]"
       >
         {tools.map((tool) => {
           const Icon = tool.icon;
 
           return (
-            <motion.div key={tool.href} variants={cardEntrance} className="h-full min-w-0">
+            <motion.div key={tool.href} variants={cardEntrance} className="h-full min-w-0 @min-[640px]:last:odd:col-span-2 @min-[900px]:last:odd:col-span-1">
               <Link href={tool.href} prefetch={false} aria-label={t(tool.ariaKey)} className={dashboardTile} data-testid={tool.testId}>
                 <div className={tileHead}>
                   <span className={`${tileIcon} ${tool.tone}`}>

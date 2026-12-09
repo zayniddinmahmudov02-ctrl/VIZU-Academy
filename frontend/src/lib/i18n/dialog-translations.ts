@@ -2,6 +2,13 @@
 export const dialogTranslations: Record<string, { de: string; uz: string }> = {
   sidebar: { de: "VIZU Dialog", uz: "VIZU Dialog" },
   title: { de: "VIZU Dialog", uz: "VIZU Dialog" },
+  // dashboard tile (2026-12-09, owner: "VIZU-Dialogen")
+  hubTitle: { de: "VIZU-Dialogen", uz: "VIZU-Dialogen" },
+  hubLead: {
+    de: "Sprich Deutsch mit VIZU-Bot und bekomme sofort Feedback zur Aussprache.",
+    uz: "VIZU-Bot bilan nemischa gaplashing va talaffuz bo‘yicha darhol fikr oling.",
+  },
+  hubAria: { de: "VIZU-Dialogen öffnen", uz: "VIZU-Dialogen bo‘limini ochish" },
   lead: {
     de: "Sprich Deutsch mit VIZU-Bot: Er spricht, du antwortest laut – und bekommst sofort Feedback zur Aussprache.",
     uz: "VIZU-Bot bilan nemischa gaplashing: u gapiradi, siz ovoz chiqarib javob berasiz – va talaffuz bo‘yicha darhol fikr olasiz.",
@@ -89,6 +96,7 @@ export const dialogTranslations: Record<string, { de: string; uz: string }> = {
   micRetry: { de: "Mikrofon erneut erlauben", uz: "Mikrofonga qayta ruxsat berish" },
   uploadFailed: { de: "Die Antwort konnte nicht gesendet werden. Prüfe die Verbindung und sende sie erneut.", uz: "Javob yuborilmadi. Ulanishni tekshiring va qayta yuboring." },
   sttUnavailable: { de: "Die Spracherkennung ist gerade nicht erreichbar. Sende es gleich noch einmal oder tippe deine Antwort.", uz: "Nutqni aniqlash hozir ishlamayapti. Birozdan so‘ng qayta yuboring yoki javobni yozing." },
+  answerRejected: { de: "Die Antwort wurde vom Server nicht angenommen. Drücke das Mikrofon und sprich sie noch einmal.", uz: "Javob serverga qabul qilinmadi. Mikrofonni bosing va qaytadan gapiring." },
   dailyLimit: { de: "Du hast das Tageslimit erreicht. Morgen geht es weiter!", uz: "Kunlik limitga yetdingiz. Ertaga davom etamiz!" },
   audioError: { de: "Die Aufnahme war zu kurz oder ungültig. Sprich bitte noch einmal.", uz: "Yozuv juda qisqa yoki yaroqsiz. Iltimos, yana gapiring." },
   stale: { de: "Der Dialog war auf einem anderen Stand. Er wird neu geladen.", uz: "Dialog boshqa holatda edi. Qayta yuklanmoqda." },
