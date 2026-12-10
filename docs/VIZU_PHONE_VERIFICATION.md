@@ -3,8 +3,9 @@
 Status 2026-12-10:
 
 - Part 1 (verification flows, dormant) is **deployed as overlay 99** (migration `c4e8b2a7d915`, no provider settings, banner hidden).
-- Part 2 (**mandatory for all users**, migration `d5a1f7c3e9b2`, admin page, new login / registration behaviour) is **local only**: not deployed,
-  not pushed, no production access, no real SMS or Telegram message sent. Audit and decisions: `VIZU_ACCOUNT_VERIFICATION_AUDIT.md`.
+- Part 2 (**mandatory for all users**, migration `d5a1f7c3e9b2`, admin page, new login / registration behaviour) is **deployed as overlay 100 with the
+  switch OFF** (`PHONE_VERIFICATION_REQUIRED=false` in the server `.env`, because the code default is ON and no provider credentials exist). Enforcement is not
+  active on production. Not pushed; no real SMS or Telegram message sent. Checklist steps 1-4 below are done (backup `pre-phonemand-20261210-162305`). Audit and decisions: `VIZU_ACCOUNT_VERIFICATION_AUDIT.md`.
 
 ## The rule
 
