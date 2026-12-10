@@ -1,6 +1,7 @@
 # VIZU phone verification (Telegram + SMS)
 
-Status 2026-12-10: implemented and tested **locally only** (mock SMS, simulated Telegram updates). Not deployed, not pushed. No real SMS or
+Status 2026-12-10: implemented, tested with mock SMS and simulated Telegram updates, and **deployed to production as overlay 99 in a dormant state**
+(migration applied, no provider settings set, so no channel is available and the dashboard banner stays hidden). Not pushed. No real SMS or
 Telegram message has been sent. Audit and decisions: `VIZU_ACCOUNT_VERIFICATION_AUDIT.md`.
 
 ## Flow

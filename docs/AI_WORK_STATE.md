@@ -1,16 +1,16 @@
 # AI work state (2026-12-10, overwrite each session)
 
-## 2026-12-10 LOCAL ONLY: phone verification, Telegram + SMS (nothing deployed / pushed, no real SMS / Telegram sent)
+## DEPLOYED 2026-12-10 (overlay 99, not pushed): phone verification, Telegram + SMS (dormant) + Play web gate
 
 - Docs: `docs/VIZU_PHONE_VERIFICATION.md` (flow, config names, Telegram / SMS setup, before-production list), `VIZU_ACCOUNT_VERIFICATION_AUDIT.md`.
 - Code: `backend/app/services/verification/`, routers `auth/phone_verification.py`, `auth/telegram_webhook.py`, `admin/phone_verification_router.py`; migration `c4e8b2a7d915` (local head); frontend `features/verification/`, `/verify-phone`, admin `/admin/authentication/verification`.
 - Tests: 90 new / related pass, full backend 2050 passed + 3 known failures; tsc, eslint, 194 unit tests clean. Run `alembic upgrade head` on `vizu_gcr_test` / `vizu_gcr_e2e` first.
-- Open: owner picks provider (Eskiz adapter NOT live-tested, template approval) + bot with no other webhook consumer, registers the webhook, one authorised live test per channel; `ensure_verified_for` not wired into payments / wallet / recovery; no E2E spec yet.
+- Production: migration `c4e8b2a7d915` applied, backend restarted 14:31, slot `.next-b`, backup `pre-phoneverif-20261210-142759`; no provider settings on the server, so the banner is hidden and the webhook answers 404. No real SMS / Telegram sent. (Eskiz adapter NOT live-tested, template approval) + bot with no other webhook consumer, registers the webhook, one authorised live test per channel; `ensure_verified_for` not wired into payments / wallet / recovery; no E2E spec yet.
 
-## 2026-12-10 LOCAL ONLY: Google Play preparation (Capacitor app, owner decision; nothing deployed / pushed / uploaded)
+## 2026-12-10 Google Play preparation (Capacitor app; web gate deployed with overlay 99; APK / AAB local, nothing uploaded / pushed)
 
 - Docs: `docs/VIZU_ANDROID_AUDIT.md`, `VIZU_GOOGLE_PLAY_PAYMENT_COMPLIANCE.md`, `VIZU_PLAY_PRIVACY_AND_DATA_SAFETY.md`, `VIZU_PLAY_STORE_LISTING.md`, `VIZU_PLAY_STORE_RELEASE_CHECKLIST.md` (start there).
-- Code: Play channel flag in `mobile/android/app/build.gradle` + `MainActivity.markPlayBuild()`; web `isPlayStoreApp()` gate in `native-app-update.tsx` (tsc + eslint clean; needs a web deploy BEFORE a Play submission).
+- Code: Play channel flag in `mobile/android/app/build.gradle` + `MainActivity.markPlayBuild()`; web `isPlayStoreApp()` gate in `native-app-update.tsx` (tsc + eslint clean; deployed with overlay 99, so the web side is ready for a Play submission).
 - Artifacts (unsigned, 1.0.2 / code 3): `D:\vz_tmp\work\play-release\` (+ store-assets, 1 real emulator screenshot).
 - Open: privacy / terms pages + account deletion (build), payment policy choice P1 / P2, owner signs the AAB + Play App Signing choice (existing key keeps APK-user updates), real-device tests, Play account.
 
@@ -32,7 +32,7 @@
 
 ## Open (needs the owner / staff)
 
-1. Push the local tree from GitHub Desktop (production is ahead of `origin/main`; overlays 78-98).
+1. Push the local tree from GitHub Desktop (production is ahead of `origin/main`; overlays 78-99).
 2. Dialog: phone check, first students in `/admin/dialog`; Claude Haiku tutor judge key via a secure prompt.
 3. Server decisions: SSH keys only, restrict 443 to Cloudflare, non-root service user, reboot. Rotate the Gemini key pasted in chat; revoke the pasted GitHub token.
 4. Packages (A1->B1, A1->C1) do not accept shop promo codes; Checkout VC open decisions.
