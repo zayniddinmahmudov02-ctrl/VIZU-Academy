@@ -254,6 +254,24 @@ class Settings(BaseSettings):
     TELEGRAM_BOT_TOKEN: str = ""
 
     # ==================================================
+    # PHONE VERIFICATION (services/verification, docs/VIZU_PHONE_VERIFICATION.md)
+    # ==================================================
+    # Telegram channel: the bot's public username (no "@") for the deep link, and the secret Telegram sends back in the
+    # X-Telegram-Bot-Api-Secret-Token header of every webhook call (empty = the webhook endpoint answers 404). The bot token itself is
+    # TELEGRAM_BOT_TOKEN above. This backend never calls setWebhook by itself.
+    TELEGRAM_BOT_USERNAME: str = ""
+    TELEGRAM_WEBHOOK_SECRET: str = ""
+    # SMS channel: provider name ("" = SMS off, "eskiz", "mock" = tests / local only, refused in production). Credentials and sender
+    # are provider specific (Eskiz: account e-mail + password, an approved sender / template). Never sent to the frontend.
+    SMS_PROVIDER: str = ""
+    SMS_API_LOGIN: str = ""
+    SMS_API_SECRET: str = ""
+    SMS_SENDER_ID: str = ""
+    SMS_BASE_URL: str = ""
+    # Text of the OTP message; Uzbek providers usually accept only pre-approved templates, so it must match the approved one.
+    SMS_OTP_TEMPLATE: str = "VIZU-DEUTSCH tasdiqlash kodi: {code}. Kodni hech kimga bermang."
+
+    # ==================================================
     # GROUP VIDEO LESSONS (LiveKit SFU)
     # ==================================================
     # LIVEKIT_URL: the wss:// address browsers connect to (sent with a join

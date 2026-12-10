@@ -9,6 +9,7 @@ import { gamesTranslations } from "./games-translations";
 import { dialogTranslations } from "./dialog-translations";
 import { mockRewardsTranslations } from "./mock-rewards-translations";
 import { mobileAppTranslations } from "./mobile-app-translations";
+import { verificationTranslations } from "./verification-translations";
 import { videoRoomTranslations } from "./video-room-translations";
 import { videoInviteTranslations } from "./video-invite-translations";
 
@@ -2944,6 +2945,7 @@ export const translations: Record<string, Namespace> = {
   dialog: dialogTranslations,
   mockRewards: mockRewardsTranslations,
   mobileApp: mobileAppTranslations,
+  verify: verificationTranslations,
   videoRoom: videoRoomTranslations,
   videoInvite: videoInviteTranslations,
   mstats: medienStatsTranslations,

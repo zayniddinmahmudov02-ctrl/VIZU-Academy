@@ -7,6 +7,7 @@ Endpoint details: open the router file. Auth deps: `backend/app/api/dependencies
 | Prefix | Router file (`backend/app/api/…`) | Typical dependency |
 |---|---|---|
 | `/auth` | `auth/router.py` | public / `get_current_user` |
+| `/auth/phone-verification` (start, telegram/start, sms/start, verify, resend, status), `/telegram/verification-webhook` (secret header), `/admin/phone-verification` (overview, settings, challenges, audit, users/{id}/override) | `auth/phone_verification.py`, `auth/telegram_webhook.py`, `admin/phone_verification_router.py` | `get_current_user` / public + secret / `require_admin_panel_access` + `require_super_admin` |
 | `/users` (me, password, language, `POST/DELETE /me/photo` with optional `crop_x/crop_y/crop_size`) | `users/router.py` | `get_current_user` |
 | `/lms` | `lms/router.py` | `require_lesson_access` for lesson content |
 | `/lesson-skills` | `lesson_skills/router.py` (Lesen, Hören, exercises, results, level progress, `/{lesson}/wortschatz/words` (+`?scope=level`) and `…/words/{id}/state` saved/learned) | `require_lesson_access` |

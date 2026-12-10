@@ -25,6 +25,8 @@ PUBLIC_ALLOWLIST = {
     ("POST", "/auth/refresh"),
     ("POST", "/auth/logout"),
     ("POST", "/auth/telegram"),
+    # Telegram calls this itself: guarded by the shared webhook secret header (no secret configured -> 404, wrong -> 403)
+    ("POST", "/telegram/verification-webhook"),
     # public certificate verification (QR / link on the certificate)
     ("GET", "/certificates/verify/{verification_code}"),
     # tracking redirect opened by the browser (no Authorization header possible)

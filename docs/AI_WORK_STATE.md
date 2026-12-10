@@ -1,5 +1,12 @@
 # AI work state (2026-12-10, overwrite each session)
 
+## 2026-12-10 LOCAL ONLY: phone verification, Telegram + SMS (nothing deployed / pushed, no real SMS / Telegram sent)
+
+- Docs: `docs/VIZU_PHONE_VERIFICATION.md` (flow, config names, Telegram / SMS setup, before-production list), `VIZU_ACCOUNT_VERIFICATION_AUDIT.md`.
+- Code: `backend/app/services/verification/`, routers `auth/phone_verification.py`, `auth/telegram_webhook.py`, `admin/phone_verification_router.py`; migration `c4e8b2a7d915` (local head); frontend `features/verification/`, `/verify-phone`, admin `/admin/authentication/verification`.
+- Tests: 90 new / related pass, full backend 2050 passed + 3 known failures; tsc, eslint, 194 unit tests clean. Run `alembic upgrade head` on `vizu_gcr_test` / `vizu_gcr_e2e` first.
+- Open: owner picks provider (Eskiz adapter NOT live-tested, template approval) + bot with no other webhook consumer, registers the webhook, one authorised live test per channel; `ensure_verified_for` not wired into payments / wallet / recovery; no E2E spec yet.
+
 ## 2026-12-10 LOCAL ONLY: Google Play preparation (Capacitor app, owner decision; nothing deployed / pushed / uploaded)
 
 - Docs: `docs/VIZU_ANDROID_AUDIT.md`, `VIZU_GOOGLE_PLAY_PAYMENT_COMPLIANCE.md`, `VIZU_PLAY_PRIVACY_AND_DATA_SAFETY.md`, `VIZU_PLAY_STORE_LISTING.md`, `VIZU_PLAY_STORE_RELEASE_CHECKLIST.md` (start there).
@@ -18,10 +25,6 @@
 - Overlay 97 (frontend only): Ma'lumot author photo 240 KB -> 8 KB (uthor-240.jpg), slot .next-b, backup pre-infoopt-20261209-194630.
 
 - Overlay 98: results / admin statistics 404 on the live site fixed (missing `/api/v1` in 2 frontend services), slot `.next-a`, backup `pre-infofix-20261209-195244`. LESSON: new frontend services must use `/api/v1/...`; an E2E against the backend host cannot catch it, check one call through the www origin after deploy.
-
-## Earlier today (all deployed, not pushed): overlays 92-94, Dialog
-
-- 94: Dialog small flaws + 10 VC per finished topic (`d9a3f6b1c8e2`). 93: Piper bot voice. 92: offline Vosk STT. Details: `current-state.md`, `deploy-history.md`, `docs/VIZU_DIALOG.md`. NOT verified: a real student finishing a dialog / phones.
 
 ## OPEN: overlay 87 data scripts NOT applied on production (owner must allow)
 

@@ -80,6 +80,7 @@ export const ADMIN_NAV_GROUPS: AdminNavGroup[] = [
       { label: "Goethe A1 Modelltest", href: "/admin/mock-exams/goethe-a1", icon: GraduationCap, child: true },
       { label: "Stufe Bestimmung", href: "/admin/vizu-multilevel", icon: FlaskConical },
       { label: "Users", href: "/admin/users", icon: Users },
+      { label: "Verifizierung", href: "/admin/authentication/verification", icon: ShieldCheck, child: true },
       { label: "Team", href: "/admin/team", icon: Contact },
       { label: "Lehrer-Zuweisungen", href: "/admin/teacher-assignments", icon: School },
       { label: "Lehrer-Marktplatz", href: "/admin/lehrer-marktplatz", icon: Store },

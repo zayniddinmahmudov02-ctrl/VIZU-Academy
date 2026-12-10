@@ -76,6 +76,9 @@ class UserResponse(BaseModel):
     phone_number: str | None = None
     # set for accounts that log in with a phone number
     login_phone: str | None = None
+    # phone verification (Telegram / SMS): NULL = not verified; existing accounts are never auto-verified
+    phone_verified_at: datetime | None = None
+    phone_verification_method: str | None = None
     country: str | None = None
     profile_image: str | None = None
     preferred_language: str

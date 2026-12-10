@@ -16,4 +16,6 @@ export interface CurrentUser {
   createdAt: string;
   /** admin-created teacher account: an own password must be set first (Admin → Team) */
   mustChangePassword: boolean;
+  /** phone verification (Telegram / SMS): null = not verified */
+  phoneVerifiedAt: string | null;
 }

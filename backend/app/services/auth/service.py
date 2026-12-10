@@ -371,7 +371,13 @@ def update_profile(
     data: ProfileUpdateRequest,
 ) -> User:
 
-    for field, value in data.model_dump(exclude_unset=True).items():
+    changes = data.model_dump(exclude_unset=True)
+    if "phone_number" in changes:
+        # a different number is not the one that was proven: verification starts over (services/verification)
+        from app.services.verification.service import reset_if_phone_changed
+
+        reset_if_phone_changed(user, changes["phone_number"])
+    for field, value in changes.items():
         setattr(user, field, value)
 
     db.commit()

@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from sqlalchemy import BigInteger, Boolean, DateTime, String
+from sqlalchemy import BigInteger, Boolean, DateTime, Index, String
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.models.base import BaseModel
@@ -8,6 +8,10 @@ from app.models.base import BaseModel
 
 class User(BaseModel):
     __tablename__ = "users"
+    __table_args__ = (
+        # one verified owner per phone number (partial: NULL = never verified)
+        Index("uq_users_phone_verified_number", "phone_verified_number", unique=True, postgresql_where="phone_verified_number IS NOT NULL"),
+    )
 
     email: Mapped[str] = mapped_column(
         String(255),
@@ -151,6 +155,23 @@ class User(BaseModel):
         unique=True,
         nullable=True,
         index=True,
+    )
+
+    # Phone verification (services/verification). `phone_verified_number` = the E.164 number whose ownership was proven (Telegram
+    # contact share or SMS code); unique across users (partial index, NULL for everybody who never verified). Existing users stay
+    # NULL: nothing is auto-verified. Changing `phone_number` to another number clears all three (services/auth/service.py).
+    phone_verified_number: Mapped[str | None] = mapped_column(
+        String(20),
+        nullable=True,
+    )
+    phone_verified_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True),
+        nullable=True,
+    )
+    # "sms" | "telegram" | "admin_override"
+    phone_verification_method: Mapped[str | None] = mapped_column(
+        String(20),
+        nullable=True,
     )
 
     # An admin-created teacher account (Team) must set its own password at the

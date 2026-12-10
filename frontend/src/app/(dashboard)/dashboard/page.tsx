@@ -8,6 +8,7 @@ import LearningLeaderboard from "@/components/dashboard/home/learning-leaderboar
 import LearningTools from "@/components/dashboard/home/learning-tools";
 import LearningStreakCard from "@/components/dashboard/home/learning-streak-card";
 import WalletWidget from "@/components/dashboard/home/wallet-widget";
+import PhoneVerificationBanner from "@/features/verification/components/phone-verification-banner";
 
 // This page's content is 100% client-fetched (React Query) — forcing
 // dynamic rendering just drops the default 1-year static-shell cache
@@ -22,6 +23,9 @@ export default function DashboardPage() {
         {/* one spacing step between all blocks, so that the main part fits one desktop screen */}
         <div className="flex flex-col gap-3 desk-short:gap-2 3xl:gap-5 wide-tall:gap-8">
           <DashboardWelcome />
+
+          {/* reminder to verify the phone number (hidden when verified, unavailable or dismissed) */}
+          <PhoneVerificationBanner />
 
           {/* Werbung-Banner (admin-managed): low, right under the welcome; the quick buttons sit directly under it
               (beside it on very wide screens, where a row of its own would leave the width unused).

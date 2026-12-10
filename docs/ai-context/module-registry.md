@@ -27,6 +27,7 @@ API prefixes are listed without `/api/v1` (every router is mounted bare and unde
   switcher there, stored choice untouched; register form has Ism + Familiya (sent as `full_name`, API unchanged); login / register keep `?next=`
   (`auth-links.tsx`); server errors always map to a translation key (no "user not found" vs "wrong password" split: one safe message). E2E login
   helper uses the Uzbek labels (also the admin step "Admin paroli" / "Tasdiqlash").
+- **Phone verification (2026-12-10, LOCAL ONLY, not deployed):** Telegram contact share + SMS OTP, migration `c4e8b2a7d915`. Backend `be/services/verification/` (`service`, `otp`, `rate_limiter`, `telegram_bot`, `settings`, `admin`, `providers/{mock,eskiz}`), routers `api/auth/phone_verification.py` (`/auth/phone-verification`), `api/auth/telegram_webhook.py` (`/telegram/verification-webhook`, secret header), `api/admin/phone_verification_router.py`; table `phone_verification_challenges` + `users.phone_verified_*`. Frontend `fe/features/verification/`, `/verify-phone`, dashboard banner, admin `/admin/authentication/verification`. Tests `test_phone_verification_*`. Docs `docs/VIZU_PHONE_VERIFICATION.md`. `ensure_verified_for` is not wired into any flow yet; Eskiz adapter not live-tested.
 - **Issues:** `SUPER_ADMIN_VERIFICATION_PASSWORD` not set on production (see known-issues).
 
 ## 2. LMS & Digital Courses
