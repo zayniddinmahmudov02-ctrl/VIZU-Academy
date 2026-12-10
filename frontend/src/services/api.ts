@@ -78,6 +78,25 @@ function isSilentRedirectEndpoint(url?: string): boolean {
   return SILENT_REDIRECT_ENDPOINTS.some((endpoint) => url.includes(endpoint));
 }
 
+// Mandatory phone verification: the backend answers every non-exempt call of an
+// unverified account with 403 PHONE_VERIFICATION_REQUIRED. Send the browser to the
+// verification page once; on that page (and the auth pages) nothing is redirected,
+// so there is no loop. The guards do the same from the /users/me flag.
+const VERIFY_PATH = "/verify-phone";
+
+function isVerificationRequired(error: AxiosError): boolean {
+  if (error.response?.status !== 403) return false;
+  const data = error.response.data as { code?: string; message?: string } | undefined;
+  return data?.code === "PHONE_VERIFICATION_REQUIRED" || data?.message === "PHONE_VERIFICATION_REQUIRED";
+}
+
+function redirectToVerification() {
+  if (typeof window === "undefined") return;
+  const path = window.location.pathname;
+  if (path === VERIFY_PATH || path === "/login" || path === "/register") return;
+  window.location.href = VERIFY_PATH;
+}
+
 function redirectToLogin() {
   removeToken();
   removeRefreshToken();
@@ -125,6 +144,11 @@ api.interceptors.response.use(
     const originalRequest = error.config as
       | (InternalAxiosRequestConfig & { _retried?: boolean })
       | undefined;
+
+    if (isVerificationRequired(error)) {
+      redirectToVerification();
+      return Promise.reject(error);
+    }
 
     const wait = retryDelay(error);
     if (originalRequest && wait !== null) {

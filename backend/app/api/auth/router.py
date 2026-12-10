@@ -35,6 +35,7 @@ from app.schemas.auth.user import (
     UserResponse,
 )
 
+from app.services.verification import enforcement
 from app.services.auth import rate_limit
 from app.services.auth.identifier import InvalidIdentifier, parse_identifier
 from app.services.auth.rate_limit import RateLimited
@@ -89,7 +90,7 @@ def register(
     except RateLimited as exc:
         raise _rate_limited(exc)
 
-    user = create_user(db, data)
+    user = create_user(db, data, require_phone=enforcement.enforcement_enabled())
     logger.info("User registered: user_id=%s via=%s", user.id, "phone" if user.login_phone else "email")
     return user
 

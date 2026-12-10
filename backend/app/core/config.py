@@ -270,6 +270,13 @@ class Settings(BaseSettings):
     SMS_BASE_URL: str = ""
     # Text of the OTP message; Uzbek providers usually accept only pre-approved templates, so it must match the approved one.
     SMS_OTP_TEMPLATE: str = "VIZU-DEUTSCH tasdiqlash kodi: {code}. Kodni hech kimga bermang."
+    # Optional DEDICATED verification bot: when set, the verification replies use this token instead of TELEGRAM_BOT_TOKEN (which stays the
+    # Mini App login bot). Leave empty only when one bot serves both. Never nano_bot / telegram-cours2026.
+    TELEGRAM_VERIFICATION_BOT_TOKEN: str = ""
+    # Mandatory verification (services/verification, api/dependencies/auth.py): every account needs a verified phone number before any API
+    # except the verification / session endpoints answers. A server-side rollout switch only - no role, setting or request can turn it off.
+    # Tests that are not about verification set it to False (tests/conftest.py); production must have working channels BEFORE it is deployed.
+    PHONE_VERIFICATION_REQUIRED: bool = True
 
     # ==================================================
     # GROUP VIDEO LESSONS (LiveKit SFU)

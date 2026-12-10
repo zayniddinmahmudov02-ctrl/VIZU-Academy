@@ -1,7 +1,7 @@
 from datetime import datetime
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, computed_field, model_validator
 
 from uuid import UUID
 # Same password rule as the existing frontend forms and ChangePasswordRequest
@@ -19,6 +19,9 @@ class UserRegister(BaseModel):
     email: str | None = Field(default=None, max_length=255)
     password: str = Field(min_length=PASSWORD_MIN_LENGTH, max_length=PASSWORD_MAX_LENGTH)
     password_confirm: str | None = Field(default=None, max_length=PASSWORD_MAX_LENGTH)
+    # Contact number to verify after registration. Required (422 PHONE_REQUIRED / PHONE_INVALID) while phone verification is mandatory and the
+    # login identifier is an e-mail; for a phone identifier the login number itself is the one to verify.
+    phone_number: str | None = Field(default=None, max_length=32)
     full_name: str | None = Field(default=None, min_length=2, max_length=120)
     # older clients may still send a username instead of a name
     username: str | None = Field(default=None, min_length=3, max_length=50, pattern=r"^[a-zA-Z0-9_]+$")
@@ -91,10 +94,21 @@ class UserResponse(BaseModel):
     # admin-created teacher accounts: a new own password is required first (Team)
     must_change_password: bool = False
 
+    @computed_field
+    @property
+    def phone_verification_required(self) -> bool:
+        """True while mandatory phone verification applies to this account (server switch on, no verified number): the client sends it to /verify-phone."""
+        from app.core.config import settings
+
+        return bool(settings.PHONE_VERIFICATION_REQUIRED) and self.phone_verified_at is None
+
 class Token(BaseModel):
     access_token: str
     refresh_token: str
     token_type: str
+    # mandatory phone verification: the client sends an unverified account to /verify-phone right after login / refresh
+    phone_verified: bool = False
+    phone_verification_required: bool = False
 
 
 class ProfileUpdateRequest(BaseModel):

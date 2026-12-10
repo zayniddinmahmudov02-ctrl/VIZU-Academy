@@ -33,18 +33,23 @@ export default function AuthGuard({ children, requiredRole }: Props) {
   const isSuperAdminOnStudentSurface =
     !loading && !!user && user.role === "SUPER_ADMIN" && getActivePanel() !== "student";
 
+  // mandatory phone verification: every role, every page, until the number is confirmed
+  const unverified = !loading && !!user && user.phoneVerificationRequired;
+
   useEffect(() => {
     if (unauthenticated) {
       // keep the requested page: /login?next=<it> (back here after login)
       router.replace(loginUrl());
+    } else if (unverified) {
+      router.replace("/verify-phone");
     } else if (isSuperAdminOnStudentSurface) {
       router.replace("/admin");
     } else if (forbidden) {
       router.replace("/dashboard");
     }
-  }, [unauthenticated, isSuperAdminOnStudentSurface, forbidden, router]);
+  }, [unauthenticated, unverified, isSuperAdminOnStudentSurface, forbidden, router]);
 
-  if (loading || unauthenticated || isSuperAdminOnStudentSurface || forbidden) {
+  if (loading || unauthenticated || unverified || isSuperAdminOnStudentSurface || forbidden) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-surface-bg">
         <Loading />

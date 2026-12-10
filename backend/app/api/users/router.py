@@ -9,7 +9,7 @@ from fastapi import (
 
 from sqlalchemy.orm import Session
 
-from app.api.dependencies.auth import get_current_user
+from app.api.dependencies.auth import get_current_user, get_current_user_unverified_ok
 from app.db.session import get_db
 from app.models.user import User
 
@@ -43,7 +43,8 @@ MAX_IMAGE_SIZE_BYTES = profile_photo.MAX_BYTES
 
 @router.get("/me", response_model=UserResponse)
 async def get_me(
-    current_user: User = Depends(get_current_user),
+    # unverified accounts must be able to read themselves: the client learns `phone_verified_at` here and redirects to /verify-phone
+    current_user: User = Depends(get_current_user_unverified_ok),
 ):
     return current_user
 
@@ -85,7 +86,7 @@ def change_my_password(
 @router.put("/me/language", response_model=UserResponse)
 def update_my_language(
     data: LanguageUpdateRequest,
-    current_user: User = Depends(get_current_user),
+    current_user: User = Depends(get_current_user_unverified_ok),
     db: Session = Depends(get_db),
 ):
     return update_preferred_language(db, current_user, data.language)

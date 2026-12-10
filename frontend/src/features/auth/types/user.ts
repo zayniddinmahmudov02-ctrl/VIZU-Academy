@@ -18,4 +18,6 @@ export interface CurrentUser {
   mustChangePassword: boolean;
   /** phone verification (Telegram / SMS): null = not verified */
   phoneVerifiedAt: string | null;
+  /** server switch on and this account not verified: only /verify-phone works until it is */
+  phoneVerificationRequired: boolean;
 }

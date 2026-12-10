@@ -1,12 +1,17 @@
 """Eskiz.uz SMS adapter (notify.eskiz.uz).
 
-NOT live-tested: no account or credit was available. It is written from the public request shapes used by the community SDKs
-(POST /api/auth/login with `email` + `password` -> `data.token`; POST /api/message/sms/send with Bearer token and form fields
-`mobile_phone` (digits only), `message`, `from`). The official documentation could not be opened while writing it, so verify the field
-names, the sender ("from") and the approved message template with an authorised test account before enabling it
-(docs/VIZU_PHONE_VERIFICATION.md). Settings: SMS_BASE_URL (default https://notify.eskiz.uz), SMS_API_LOGIN, SMS_API_SECRET, SMS_SENDER_ID.
+NOT live-tested: no account or credit was available, and no official Eskiz documentation could be opened. Every path and field below comes
+from third-party client libraries (the `eskiz-pkg` SDK source and community wrappers), so treat it as UNVERIFIED until one authorised test
+account has run each call (docs/VIZU_PHONE_VERIFICATION.md, "Activation checklist"):
+  * POST /api/auth/login            form `email` + `password`                -> JSON `data.token`
+  * POST /api/message/sms/send      Bearer token, form `mobile_phone` (digits only), `message`, `from` -> JSON `id`, `status`
+  * GET  /api/message/sms/status_by_id/{id}   Bearer token                    -> JSON `data.status` (documented values unknown: mapped below)
+  * GET  /api/user/get-limit        Bearer token (health check only)         -> JSON `data.balance`
+Settings: SMS_BASE_URL (default https://notify.eskiz.uz), SMS_API_LOGIN, SMS_API_SECRET, SMS_SENDER_ID. Uzbek operators accept only messages
+that match a template approved by Eskiz: SMS_OTP_TEMPLATE must be that text.
 
-Nothing sensitive is logged: not the password, the token, the phone number or the message text."""
+Nothing sensitive is logged: not the password, the token, the phone number or the message text. Failures become short codes
+(PROVIDER_TIMEOUT / PROVIDER_AUTH / PROVIDER_REJECTED / PROVIDER_ERROR)."""
 
 import threading
 
@@ -17,6 +22,20 @@ from app.core.logging.logger import logger
 from app.services.verification.providers.base import SmsDeliveryError, SmsResult
 
 _TIMEOUT = (5, 8)  # connect, read seconds
+
+
+def map_delivery_status(raw: object) -> str:
+    """Provider status text -> pending | delivered | failed | unknown. Order matters: "UNDELIV" contains "DELIV"."""
+    text = str(raw or "").strip().lower()
+    if not text:
+        return "unknown"
+    if any(w in text for w in ("undeliv", "reject", "expire", "delete", "fail", "error", "block")):
+        return "failed"
+    if "deliv" in text:
+        return "delivered"
+    if any(w in text for w in ("wait", "transmtd", "transmit", "accept", "pend", "sent", "process", "queue", "new")):
+        return "pending"
+    return "unknown"
 
 
 class EskizProvider:
@@ -53,32 +72,37 @@ class EskizProvider:
             raise SmsDeliveryError("PROVIDER_ERROR")
         return token
 
-    def _post_sms(self, token: str, phone_e164: str, text: str) -> requests.Response:
-        return requests.post(
-            f"{self._base()}/api/message/sms/send",
-            headers={"Authorization": f"Bearer {token}"},
-            data={"mobile_phone": phone_e164.lstrip("+"), "message": text, "from": settings.SMS_SENDER_ID},
-            timeout=_TIMEOUT,
-        )
-
-    def send(self, phone_e164: str, text: str) -> SmsResult:
+    def _token_value(self) -> str:
         with self._lock:
             token = self._token
         if token is None:
             token = self._login()
             with self._lock:
                 self._token = token
+        return token
+
+    def _call(self, method: str, path: str, **kwargs) -> requests.Response:
+        """Authenticated request; on 401 (token expired) log in once more and retry once. Network problems become SmsDeliveryError."""
         try:
-            response = self._post_sms(token, phone_e164, text)
-            if response.status_code == 401:  # token expired: log in once more, then retry once
-                token = self._login()
+            response = getattr(requests, method.lower())(
+                f"{self._base()}{path}", headers={"Authorization": f"Bearer {self._token_value()}"}, timeout=_TIMEOUT, **kwargs
+            )
+            if response.status_code == 401:
                 with self._lock:
-                    self._token = token
-                response = self._post_sms(token, phone_e164, text)
+                    self._token = None
+                response = getattr(requests, method.lower())(
+                    f"{self._base()}{path}", headers={"Authorization": f"Bearer {self._token_value()}"}, timeout=_TIMEOUT, **kwargs
+                )
         except requests.Timeout:
             raise SmsDeliveryError("PROVIDER_TIMEOUT")
         except requests.RequestException:
             raise SmsDeliveryError("PROVIDER_ERROR")
+        return response
+
+    def send(self, phone_e164: str, text: str) -> SmsResult:
+        response = self._call(
+            "POST", "/api/message/sms/send", data={"mobile_phone": phone_e164.lstrip("+"), "message": text, "from": settings.SMS_SENDER_ID}
+        )
         if response.status_code in (400, 422):
             raise SmsDeliveryError("PROVIDER_REJECTED")
         if response.status_code in (401, 403):
@@ -91,3 +115,40 @@ class EskizProvider:
         except (ValueError, AttributeError):
             reference = None
         return SmsResult(reference=reference)
+
+    def delivery_status(self, reference: str) -> str:
+        if not reference or not str(reference).replace("-", "").isalnum():
+            return "unknown"  # never put an unchecked string into a URL path
+        response = self._call("GET", f"/api/message/sms/status_by_id/{reference}")
+        if response.status_code in (401, 403):
+            raise SmsDeliveryError("PROVIDER_AUTH")
+        if response.status_code != 200:
+            raise SmsDeliveryError("PROVIDER_ERROR")
+        try:
+            data = response.json().get("data")
+            raw = data.get("status") if isinstance(data, dict) else None
+        except (ValueError, AttributeError):
+            return "unknown"
+        return map_delivery_status(raw)
+
+    def health(self) -> dict:
+        """Login + account limit; sends nothing."""
+        try:
+            with self._lock:
+                self._token = None  # a real login every time: the check must prove the credentials, not a cached token
+            response = self._call("GET", "/api/user/get-limit")
+        except SmsDeliveryError as exc:
+            return {"ok": False, "error": exc.code, "balance": None}
+        if response.status_code in (401, 403):
+            return {"ok": False, "error": "PROVIDER_AUTH", "balance": None}
+        if response.status_code != 200:
+            return {"ok": False, "error": "PROVIDER_ERROR", "balance": None}
+        balance = None
+        try:
+            data = response.json().get("data")
+            raw = data.get("balance") if isinstance(data, dict) else None
+            if isinstance(raw, (int, float)) and not isinstance(raw, bool):
+                balance = raw
+        except (ValueError, AttributeError):
+            pass
+        return {"ok": True, "error": None, "balance": balance}

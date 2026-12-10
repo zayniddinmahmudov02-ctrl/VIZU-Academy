@@ -27,7 +27,11 @@ from app.services.verification import settings as vsettings
 from app.services.verification.phone import mask_phone, normalize_e164
 from app.services.verification.providers.base import SmsDeliveryError
 
-MAX_ATTEMPTS = 5
+MAX_ATTEMPTS = 5  # default; the effective value is settings.max_attempts (max_attempts(db))
+
+
+def max_attempts(db: Session) -> int:
+    return vsettings.load(db).max_attempts
 
 
 def _audit(db: Session, user: User, action: str, details: str, ip: str | None = None) -> None:
@@ -58,7 +62,7 @@ def start(db: Session, user: User, channel: str, raw_phone: str, ip: str | None)
     rate_limiter.lock_user(db, user.id)
     rate_limiter.lock_phone(db, phone)
     try:
-        rate_limiter.check_start_limits(db, user.id, phone, channel, cfg.resend_cooldown_seconds, ip)
+        rate_limiter.check_start_limits(db, user.id, phone, channel, cfg.resend_cooldown_seconds, ip, cfg)
     except rate_limiter.StartLimited as exc:
         db.rollback()  # releases the advisory locks
         rate_limiter.record_limited(db, ip)
@@ -147,7 +151,7 @@ def verify_code(db: Session, user: User, code: str) -> dict:
         raise HTTPException(status_code=400, detail="CODE_EXPIRED")
     if not otp.code_matches(challenge.code_hash, challenge.id, challenge.phone, (code or "").strip()):
         challenge.attempts += 1
-        exhausted = challenge.attempts >= MAX_ATTEMPTS
+        exhausted = challenge.attempts >= max_attempts(db)
         phone = challenge.phone
         if exhausted:
             challenge.status = "failed"
@@ -198,7 +202,7 @@ def status(db: Session, user: User) -> dict:
             "channel": challenge.channel,
             "phone_masked": mask_phone(challenge.phone),
             "expires_at": challenge.expires_at,
-            "attempts_left": max(0, MAX_ATTEMPTS - challenge.attempts),
+            "attempts_left": max(0, cfg.max_attempts - challenge.attempts),
             "resend_available_at": challenge.created_at + timedelta(seconds=cfg.resend_cooldown_seconds) if challenge.channel == "sms" else None,
             "telegram_state": (("waiting_contact" if challenge.telegram_user_id else "waiting_start") if challenge.channel == "telegram" else None),
         }

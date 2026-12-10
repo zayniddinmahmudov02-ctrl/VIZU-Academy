@@ -11,12 +11,17 @@ export interface RegisterRequest {
   identifier: string;
   password: string;
   password_confirm: string;
+  /** required by the server for an e-mail account while phone verification is mandatory */
+  phone_number?: string;
 }
 
 export interface TokenResponse {
   access_token: string;
   refresh_token: string;
   token_type: string;
+  /** mandatory phone verification: false = only /verify-phone works until the number is confirmed */
+  phone_verified?: boolean;
+  phone_verification_required?: boolean;
 }
 
 export interface UserResponse {

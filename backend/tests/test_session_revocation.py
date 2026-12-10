@@ -27,7 +27,8 @@ def _now():
 
 def _user(**kw):
     base = dict(id=uuid.uuid4(), email="a@b.de", role=UserRole.STUDENT, tokens_valid_after=None,
-                is_banned=False, is_active=True, suspended_until=None)
+                is_banned=False, is_active=True, suspended_until=None,
+                phone_verified_number="+998901234567", phone_verified_at=_now())
     base.update(kw)
     return SimpleNamespace(**base)
 

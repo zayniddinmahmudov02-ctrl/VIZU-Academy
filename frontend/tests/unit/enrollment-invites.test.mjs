@@ -23,7 +23,7 @@ test("an invitation page survives the login redirect (?next=)", () => {
 
 test("sign-in pages have no language switcher and carry the next page to registration", () => {
   for (const f of ["login-card", "register-card", "forgot-password-card"]) assert.doesNotMatch(read(`features/auth/components/${f}.tsx`), /LanguageSwitcher/);
-  assert.match(read("features/auth/components/register-form.tsx"), /readNextParam\(\) \?\? "\/dashboard"/);
+  assert.match(read("features/auth/components/register-form.tsx"), /next \?\? "\/dashboard"/);
   assert.match(read("features/auth/components/login-form.tsx"), /RegisterLink/);
 });
 

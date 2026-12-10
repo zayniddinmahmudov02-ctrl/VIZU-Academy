@@ -12,10 +12,11 @@ import { part11 } from "./extra/part11";
 import { part12 } from "./extra/part12";
 import { part13 } from "./extra/part13";
 import { part14 } from "./extra/part14";
+import { part15 } from "./extra/part15";
 
 /** English and Russian interface texts: namespace -> key -> [en, ru]. Keys mirror translations.ts (uz / de);
  * a missing entry falls back to German (use-translation.ts). Coverage is checked by tests/unit/i18n-coverage.test.mjs. */
 export const extraTranslations: Record<string, Record<string, [string, string]>> = Object.assign(
   {},
-  ...[part1, part2, part3, part4, part5, part6, part7, part8, part9, part10, part11, part12, part13, part14].map((part) => part),
+  ...[part1, part2, part3, part4, part5, part6, part7, part8, part9, part10, part11, part12, part13, part14, part15].map((part) => part),
 );

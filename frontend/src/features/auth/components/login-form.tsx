@@ -12,7 +12,7 @@ import Button from "@/components/ui/button";
 import Checkbox from "@/components/ui/checkbox";
 import Input from "@/components/ui/input";
 import { useTranslation } from "@/lib/i18n/use-translation";
-import { readNextParam } from "@/lib/auth-redirect";
+import { readNextParam, verifyPhoneUrl } from "@/lib/auth-redirect";
 import { decodeJwtPayload } from "@/lib/jwt";
 import { saveRefreshToken, saveToken } from "@/lib/token";
 
@@ -66,6 +66,13 @@ export default function LoginForm() {
       saveRefreshToken(response.refresh_token, rememberMe);
 
       const payload = decodeJwtPayload<JwtPayload>(response.access_token);
+
+      // Mandatory phone verification: every role (the Super Admin too) confirms the number first. The admin-password step
+      // follows at the next sign-in (the verify page signs a Super Admin out once the number is confirmed).
+      if (response.phone_verification_required) {
+        router.replace(verifyPhoneUrl(readNextParam()));
+        return;
+      }
 
       if (payload?.role === "SUPER_ADMIN") {
         setStep("admin-verify");

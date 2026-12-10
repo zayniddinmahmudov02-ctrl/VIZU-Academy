@@ -64,6 +64,7 @@ def _find_by_identifier(db: Session, ident: LoginIdentifier) -> User | None:
 def create_user(
     db: Session,
     data: UserRegister,
+    require_phone: bool = False,
 ) -> User:
     """Self-registration with an e-mail address OR a phone number. The
     account is active and verified immediately — there is no confirmation
@@ -84,6 +85,14 @@ def create_user(
     if ident.kind == KIND_EMAIL:
         email, login_phone, phone_number = ident.value, None, None
         username_base = ident.value.split("@", 1)[0]
+        if (data.phone_number or "").strip():
+            from app.services.verification.phone import normalize_e164
+
+            phone_number = normalize_e164(data.phone_number)
+            if phone_number is None:
+                raise HTTPException(status_code=422, detail="PHONE_INVALID")
+        elif require_phone:
+            raise HTTPException(status_code=422, detail="PHONE_REQUIRED")
     else:
         email, login_phone, phone_number = phone_placeholder_email(ident.value), ident.value, ident.value
         username_base = f"u{ident.value.lstrip('+')}"
@@ -293,11 +302,15 @@ def issue_token_pair(
     access tokens issued before the rotation stay valid (no race between
     parallel requests) until the session is logged out."""
 
+    from app.services.verification import enforcement
+
     session_id = session_id or uuid4()
     return Token(
         access_token=create_user_token(user, extra_claims={"sid": str(session_id)}),
         refresh_token=issue_refresh_token(db, user, remember, expires_at, session_id),
         token_type="bearer",
+        phone_verified=enforcement.is_verified(user),
+        phone_verification_required=enforcement.requires_verification(user),
     )
 
 

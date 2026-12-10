@@ -55,8 +55,12 @@ def _retry(oldest: datetime | None, window: timedelta) -> int:
     return max(1, int((oldest + window - now()).total_seconds()))
 
 
-def check_start_limits(db: Session, user_id, phone: str, channel: str, cooldown_seconds: int, ip: str | None) -> None:
-    """Raises RateLimited (the router answers 429 with Retry-After). Call after lock_user + lock_phone."""
+def check_start_limits(db: Session, user_id, phone: str, channel: str, cooldown_seconds: int, ip: str | None, limits=None) -> None:
+    """Raises RateLimited (the router answers 429 with Retry-After). Call after lock_user + lock_phone. `limits` = the VerificationSettings
+    (admin-tuned, inside fixed ranges); the module constants are the defaults."""
+    max_sms = getattr(limits, "max_sms_per_phone_per_hour", MAX_SMS_PER_PHONE)
+    max_user = getattr(limits, "max_starts_per_user_per_hour", MAX_STARTS_PER_USER)
+    max_ip = getattr(limits, "max_starts_per_ip_per_hour", MAX_STARTS_PER_IP)
     since = now() - WINDOW
     if channel == "sms":
         last = db.scalar(
@@ -71,12 +75,12 @@ def check_start_limits(db: Session, user_id, phone: str, channel: str, cooldown_
                 Challenge.phone == phone, Challenge.channel == "sms", Challenge.created_at > since
             )
         ).one()
-        if count >= MAX_SMS_PER_PHONE:
+        if count >= max_sms:
             raise StartLimited(_retry(oldest, WINDOW), "RATE_LIMITED")
     count, oldest = db.execute(
         select(func.count(Challenge.id), func.min(Challenge.created_at)).where(Challenge.user_id == user_id, Challenge.created_at > since)
     ).one()
-    if count >= MAX_STARTS_PER_USER:
+    if count >= max_user:
         raise StartLimited(_retry(oldest, WINDOW), "RATE_LIMITED")
     ip_hash = rate_limit.ip_key(ip)
     if ip_hash:
@@ -85,7 +89,7 @@ def check_start_limits(db: Session, user_id, phone: str, channel: str, cooldown_
                 AuthRateLimitEvent.action == ACTION_START, AuthRateLimitEvent.ip_hash == ip_hash, AuthRateLimitEvent.created_at > since
             )
         ).one()
-        if count >= MAX_STARTS_PER_IP:
+        if count >= max_ip:
             raise StartLimited(_retry(oldest, WINDOW), "RATE_LIMITED")
 
 

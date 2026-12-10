@@ -59,4 +59,32 @@ export const verificationTranslations: Record<string, { de: string; uz: string }
   bannerText: { de: "Bestätige deine Telefonnummer, um dein Konto zu schützen.", uz: "Akkauntingizni himoyalash uchun telefon raqamingizni tasdiqlang." },
   bannerCta: { de: "Bestätigen", uz: "Tasdiqlash" },
   bannerLater: { de: "Später", uz: "Keyinroq" },
+  logout: { de: "Abmelden", uz: "Chiqish" },
+  successAdmin: {
+    de: "Telefonnummer bestätigt. Bitte melde dich erneut an, um den Admin-Zugang zu öffnen.",
+    uz: "Telefon raqami tasdiqlandi. Admin kirishini ochish uchun qayta tizimga kiring.",
+  },
+  requiredNotice: {
+    de: "Die Bestätigung der Telefonnummer ist für alle Konten Pflicht. Bis dahin sind keine anderen Bereiche verfügbar. Deine Fortschritte, Käufe und Zahlungen bleiben unverändert erhalten.",
+    uz: "Telefon raqamini tasdiqlash barcha akkauntlar uchun majburiy. Shu paytgacha boshqa bo‘limlar ochilmaydi. Natijalaringiz, xaridlaringiz va to‘lovlaringiz o‘zgarishsiz saqlanadi.",
+  },
+  supportInfo: {
+    de: "Wenn die Bestätigung weiter nicht möglich ist, wende dich an den VIZU-Support (Telegram oder die auf der Website genannte Telefonnummer). Dein Konto und deine Daten bleiben erhalten.",
+    uz: "Tasdiqlash uzoq vaqt ishlamasa, VIZU qo‘llab-quvvatlash xizmatiga murojaat qiling (Telegram yoki saytdagi telefon raqami). Akkauntingiz va ma’lumotlaringiz saqlanib qoladi.",
+  },
+  onlySms: {
+    de: "Die Bestätigung per Telegram ist im Moment nicht verfügbar. Nutze die SMS.",
+    uz: "Telegram orqali tasdiqlash hozircha mavjud emas. SMS orqali tasdiqlang.",
+  },
+  onlyTelegram: {
+    de: "Die Bestätigung per SMS ist im Moment nicht verfügbar. Nutze Telegram.",
+    uz: "SMS orqali tasdiqlash hozircha mavjud emas. Telegram orqali tasdiqlang.",
+  },
+  regPhoneLabel: { de: "Telefonnummer", uz: "Telefon raqami" },
+  regPhoneHint: {
+    de: "Pflichtfeld. Du bestätigst die Nummer direkt nach der Registrierung per SMS oder Telegram.",
+    uz: "Majburiy maydon. Raqamni ro‘yxatdan o‘tgach SMS yoki Telegram orqali tasdiqlaysiz.",
+  },
+  errPhoneRequired: { de: "Bitte gib deine Telefonnummer ein.", uz: "Telefon raqamingizni kiriting." },
+  errVerificationRequired: { de: "Bitte bestätige zuerst deine Telefonnummer.", uz: "Avval telefon raqamingizni tasdiqlang." },
 };

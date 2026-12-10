@@ -66,7 +66,8 @@ export default function TelegramAutoLogin() {
           // saveToken/saveRefreshToken already use for that case.
           saveToken(response.access_token, false);
           saveRefreshToken(response.refresh_token, false);
-          router.replace(readNextParam() ?? "/dashboard");
+          // mandatory phone verification applies to a Mini App launch as well
+          router.replace(response.phone_verification_required ? "/verify-phone" : (readNextParam() ?? "/dashboard"));
         });
       })
       .catch(() => {

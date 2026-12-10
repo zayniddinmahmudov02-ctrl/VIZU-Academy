@@ -29,6 +29,9 @@ const AUTH_ERROR_KEYS: Record<string, string> = {
   "Incorrect administrator password.": "auth.errAdminPassword",
   ADMIN_VERIFICATION_NOT_CONFIGURED: "auth.errAdminNotConfigured",
   RATE_LIMITED: "auth.errRateLimited",
+  PHONE_REQUIRED: "verify.errPhoneRequired",
+  PHONE_INVALID: "verify.errPhoneInvalid",
+  PHONE_VERIFICATION_REQUIRED: "verify.errVerificationRequired",
 };
 
 /** A translation key for a known auth error, "no connection" when no answer arrived, else the fallback key — a server text in another

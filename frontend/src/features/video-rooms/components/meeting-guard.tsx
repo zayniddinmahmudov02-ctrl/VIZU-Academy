@@ -14,11 +14,14 @@ export default function MeetingGuard({ children }: { children: React.ReactNode }
   const { user, loading, error } = useCurrentUser();
   const unauthenticated = !loading && (error || !user);
 
+  const unverified = !loading && !!user && user.phoneVerificationRequired;
+
   useEffect(() => {
     if (unauthenticated) router.replace(loginUrl());
-  }, [unauthenticated, router]);
+    else if (unverified) router.replace("/verify-phone");
+  }, [unauthenticated, unverified, router]);
 
-  if (loading || unauthenticated) {
+  if (loading || unauthenticated || unverified) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-neutral-950">
         <Loading />

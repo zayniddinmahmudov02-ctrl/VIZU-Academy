@@ -20,6 +20,7 @@ export interface CurrentUserPayload {
   created_at: string;
   must_change_password?: boolean;
   phone_verified_at?: string | null;
+  phone_verification_required?: boolean;
 }
 
 export function mapCurrentUser(data: CurrentUserPayload): CurrentUser {
@@ -41,6 +42,7 @@ export function mapCurrentUser(data: CurrentUserPayload): CurrentUser {
     createdAt: data.created_at,
     mustChangePassword: data.must_change_password === true,
     phoneVerifiedAt: data.phone_verified_at ?? null,
+    phoneVerificationRequired: data.phone_verification_required === true,
   };
 }
 

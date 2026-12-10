@@ -2,12 +2,15 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { AlertCircle, CheckCircle2, ExternalLink, MessageSquareText, Send, ShieldCheck } from "lucide-react";
 
 import Button from "@/components/ui/button";
 import Input from "@/components/ui/input";
-import { CURRENT_USER_QUERY_KEY } from "@/features/auth/hooks/use-current-user";
+import { CURRENT_USER_QUERY_KEY, useCurrentUser } from "@/features/auth/hooks/use-current-user";
+import { useLogout } from "@/features/auth/hooks/use-logout";
+import { readNextParam } from "@/lib/auth-redirect";
 import { useTranslation } from "@/lib/i18n/use-translation";
 
 import {
@@ -44,7 +47,10 @@ function Notice({ kind, children }: { kind: "error" | "info" | "success"; childr
 
 export default function VerifyPhoneView() {
   const { t } = useTranslation();
+  const router = useRouter();
   const queryClient = useQueryClient();
+  const { user } = useCurrentUser();
+  const logout = useLogout();
 
   const status = useQuery({
     queryKey: VERIFICATION_STATUS_KEY,
@@ -124,6 +130,19 @@ export default function VerifyPhoneView() {
     }
   }, [data?.verified, deepLink, queryClient]);
 
+  // verified just now (code accepted or confirmed in the bot): refresh the account so the guards let it through, then continue
+  const verifiedNow = Boolean(data?.verified) && (justVerified || Boolean(deepLink));
+  const home = readNextParam() ?? (user?.role === "TEACHER" ? "/teacher" : "/dashboard");
+  const adminRelogin = verifiedNow && user?.role === "SUPER_ADMIN";
+  useEffect(() => {
+    if (!verifiedNow) return;
+    queryClient.invalidateQueries({ queryKey: CURRENT_USER_QUERY_KEY });
+    // a Super Admin signs in again: the sign-in flow then asks for the admin password, as always
+    const id = window.setTimeout(() => (adminRelogin ? void logout() : router.replace(home)), 2500);
+    return () => window.clearTimeout(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- logout is a fresh closure every render; only the flags matter
+  }, [verifiedNow, adminRelogin, home, queryClient, router]);
+
   if (status.isLoading) return <p className="py-10 text-center text-sm text-text-secondary">{t("verify.loading")}</p>;
   if (status.isError || !data) return <Notice kind="error">{t("verify.errGeneric")}</Notice>;
 
@@ -136,12 +155,12 @@ export default function VerifyPhoneView() {
           <ShieldCheck size={26} className="text-success" />
         </div>
         <h1 className="text-xl font-bold text-text-primary">{t("verify.verifiedTitle")}</h1>
-        {(justVerified || deepLink) && <Notice kind="success">{t("verify.success")}</Notice>}
+        {(justVerified || deepLink) && <Notice kind="success">{adminRelogin ? t("verify.successAdmin") : t("verify.success")}</Notice>}
         <p className="text-sm text-text-secondary">
           {data.phone_masked} · {t("verify.verifiedVia", { method: methodLabel(data.method) })}
         </p>
         {/* colour on the child: globals.css `a { color: inherit }` beats utilities on the <a> */}
-        <Link href="/dashboard" className="inline-flex min-h-11 items-center justify-center rounded-button bg-accent-blue px-5">
+        <Link href={home} className="inline-flex min-h-11 items-center justify-center rounded-button bg-accent-blue px-5">
           <span className="text-sm font-semibold text-white">{t("verify.backToDashboard")}</span>
         </Link>
       </div>
@@ -153,6 +172,7 @@ export default function VerifyPhoneView() {
       <div className="space-y-3 text-center">
         <h1 className="text-xl font-bold text-text-primary">{t("verify.title")}</h1>
         <Notice kind="info">{t("verify.unavailable")}</Notice>
+        <p className="text-sm text-text-secondary" data-testid="verify-support">{t("verify.supportInfo")}</p>
       </div>
     );
   }
@@ -241,12 +261,18 @@ export default function VerifyPhoneView() {
         </div>
       )}
 
+      {data.channels.length === 1 && (
+        <p className="text-center text-xs text-text-secondary" data-testid="verify-one-channel">
+          {data.channels[0] === "sms" ? t("verify.onlySms") : t("verify.onlyTelegram")}
+        </p>
+      )}
+
       {notice && <Notice kind="info">{notice}</Notice>}
       {errorKey && <Notice kind="error">{t(errorKey)}</Notice>}
 
       {active === "sms" && (
         <div className="space-y-4" data-testid="verify-sms">
-          {!smsPending ? (
+          {!smsPending || restarting ? (
             <>
               {phoneField}
               <Button
@@ -297,6 +323,20 @@ export default function VerifyPhoneView() {
                 className="min-h-11 w-full text-center text-sm font-medium text-accent-blue disabled:text-text-muted"
               >
                 {resendIn > 0 ? t("verify.resendIn", { time: formatCountdown(resendIn) }) : t("verify.resend")}
+              </button>
+              <button
+                type="button"
+                disabled={busy}
+                onClick={() => {
+                  setCode("");
+                  setErrorKey(null);
+                  setNotice(null);
+                  setRestarting(true);
+                }}
+                data-testid="verify-change-number"
+                className="min-h-11 w-full text-center text-sm font-medium text-text-secondary hover:text-text-primary"
+              >
+                {t("verify.changeNumber")}
               </button>
             </>
           )}

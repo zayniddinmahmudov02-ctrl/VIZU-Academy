@@ -40,12 +40,16 @@ def register_exception_handlers(app: FastAPI):
         exc: HTTPException,
     ):
 
+        content = {
+            "success": False,
+            "message": exc.detail,
+        }
+        if exc.detail == "PHONE_VERIFICATION_REQUIRED":
+            # structured form of the mandatory-verification refusal (the frontend redirects on `code`; `verify_url` avoids hard-coding it)
+            content.update({"code": "PHONE_VERIFICATION_REQUIRED", "action": "VERIFY_PHONE", "verify_url": "/verify-phone"})
         return JSONResponse(
             status_code=exc.status_code,
-            content={
-                "success": False,
-                "message": exc.detail,
-            },
+            content=content,
             # Keep the exception's own headers (e.g. Retry-After on 429,
             # WWW-Authenticate on 401) alongside the CORS headers.
             headers={**(exc.headers or {}), **cors_headers_for(request.headers.get("origin"))},

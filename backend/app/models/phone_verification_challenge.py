@@ -37,3 +37,6 @@ class PhoneVerificationChallenge(BaseModel):
     provider_reference: Mapped[str | None] = mapped_column(String(100), nullable=True)
     failure_reason: Mapped[str | None] = mapped_column(String(40), nullable=True)
     ip_hash: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    # what the SMS provider reported for the message (pending | delivered | failed | unknown), filled when an admin checks delivery
+    delivery_status: Mapped[str | None] = mapped_column(String(16), nullable=True)
+    delivery_checked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)

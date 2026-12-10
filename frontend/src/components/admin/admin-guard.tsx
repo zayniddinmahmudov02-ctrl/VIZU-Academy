@@ -25,15 +25,20 @@ export default function AdminGuard({ children }: { children: React.ReactNode }) 
   const unauthenticated = !loading && (error || !user);
   const notSuperAdmin = !loading && !!user && user.role !== "SUPER_ADMIN";
 
+  // mandatory phone verification applies to the Super Admin as well
+  const unverified = !loading && !!user && user.phoneVerificationRequired;
+
   useEffect(() => {
     if (unauthenticated) {
       router.replace(loginUrl());
+    } else if (unverified) {
+      router.replace("/verify-phone");
     } else if (notSuperAdmin) {
       router.replace("/dashboard");
     }
-  }, [unauthenticated, notSuperAdmin, router]);
+  }, [unauthenticated, unverified, notSuperAdmin, router]);
 
-  if (loading || unauthenticated || notSuperAdmin) {
+  if (loading || unauthenticated || unverified || notSuperAdmin) {
     return (
       <div className="admin-shell flex min-h-screen items-center justify-center">
         <div className="h-10 w-10 animate-spin rounded-full border-[3px] border-[var(--admin-border-strong)] border-t-[var(--admin-primary)]" />

@@ -23,6 +23,7 @@ from app.db.session import get_db
 
 from app.models.user import User
 from app.repositories.refresh_token import RefreshTokenRepository
+from app.services.verification import enforcement
 
 from app.services.auth.service import (
     get_user_by_id,
@@ -51,6 +52,17 @@ async def get_current_user(
     It runs blocking DB queries (session check, user lookup) on EVERY authenticated request, so they run in FastAPI's threadpool:
     executed directly in this coroutine they stalled the whole event loop - every request of the backend - for as long as they
     waited for a pooled connection."""
+    user = await run_in_threadpool(_resolve_current_user, token, db)
+    enforcement.raise_if_unverified(user)  # mandatory phone verification: the one central gate for every role and module
+    return user
+
+
+async def get_current_user_unverified_ok(
+    token: str = Depends(oauth2_scheme),
+    db: Session = Depends(get_db),
+) -> User:
+    """Same session / ban / revocation checks as get_current_user, but WITHOUT the phone-verification gate. Only for the endpoints an
+    unverified account needs: the verification flow itself, reading its own profile, language, and (via tokens) logout / refresh."""
     return await run_in_threadpool(_resolve_current_user, token, db)
 
 

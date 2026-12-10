@@ -48,6 +48,12 @@ export function loginUrl(next: string = currentPath()): string {
   return safe && safe !== "/" ? `/login?next=${encodeURIComponent(safe)}` : "/login";
 }
 
+/** /verify-phone (mandatory phone verification), carrying the page the visitor wanted as `next` so they continue there afterwards. */
+export function verifyPhoneUrl(next: string | null | undefined): string {
+  const safe = safeNextPath(next);
+  return safe && safe !== "/" ? `/verify-phone?next=${encodeURIComponent(safe)}` : "/verify-phone";
+}
+
 /** The validated `next` of the current URL, or null. */
 export function readNextParam(): string | null {
   if (typeof window === "undefined") return null;

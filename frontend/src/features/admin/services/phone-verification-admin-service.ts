@@ -8,11 +8,28 @@ export interface VerificationAdminSettings {
   default_channel: "telegram" | "sms";
   resend_cooldown_seconds: number;
   expiry_seconds: number;
+  max_attempts: number;
+  max_sms_per_phone_per_hour: number;
+  max_starts_per_user_per_hour: number;
+  max_starts_per_ip_per_hour: number;
   required_actions: string[];
 }
 
+export type VerificationIntSetting =
+  | "resend_cooldown_seconds"
+  | "expiry_seconds"
+  | "max_attempts"
+  | "max_sms_per_phone_per_hour"
+  | "max_starts_per_user_per_hour"
+  | "max_starts_per_ip_per_hour";
+
 export interface VerificationOverview {
   period_days: number;
+  /** server switch PHONE_VERIFICATION_REQUIRED: true = every account must verify */
+  enforcement_enabled: boolean;
+  users_total: number;
+  users_unverified: number;
+  users_without_phone: number;
   verified_total: number;
   verified_telegram: number;
   verified_sms: number;
@@ -26,10 +43,7 @@ export interface VerificationOverview {
   settings: VerificationAdminSettings;
   available_channels: string[];
   limits: {
-    max_attempts: number;
-    max_sms_per_phone_per_hour: number;
-    max_starts_per_user_per_hour: number;
-    max_starts_per_ip_per_hour: number;
+    ranges: Record<VerificationIntSetting, [number, number]>;
     cooldown_range: [number, number];
     expiry_range: [number, number];
   };
@@ -45,6 +59,7 @@ export interface VerificationChallengeRow {
   attempts: number;
   resend_count: number;
   failure_reason: string | null;
+  delivery_status: string | null;
   created_at: string;
   expires_at: string;
   verified_at: string | null;
@@ -59,6 +74,49 @@ export interface VerificationAuditRow {
   created_at: string;
 }
 
+export interface VerificationUserRow {
+  id: string;
+  username: string;
+  name: string | null;
+  role: string;
+  verified: boolean;
+  phone_masked: string | null;
+  method: string | null;
+  verified_at: string | null;
+  created_at: string;
+}
+
+export interface VerificationUsersPage {
+  total: number;
+  items: VerificationUserRow[];
+}
+
+export type VerificationUserFilter = "all" | "verified" | "unverified" | "no_phone";
+
+export interface VerificationOverrideRow {
+  id: string;
+  admin_id: string;
+  user_id: string;
+  phone_masked: string;
+  reason: string;
+  created_at: string;
+}
+
+export interface VerificationHealth {
+  sms: { configured: boolean; provider: string | null; ok: boolean; error: string | null; balance: number | string | null };
+  telegram: {
+    configured: boolean;
+    ok: boolean;
+    error: string | null;
+    bot_username: string | null;
+    webhook_set: boolean;
+    webhook_path_ok: boolean;
+    pending_updates: number | null;
+    last_error: string | null;
+  };
+  checked_at: string;
+}
+
 export async function getVerificationOverview(): Promise<VerificationOverview> {
   return (await api.get<VerificationOverview>(`${BASE}/overview`)).data;
 }
@@ -67,12 +125,29 @@ export async function updateVerificationSettings(values: Partial<VerificationAdm
   return (await api.put<VerificationAdminSettings>(`${BASE}/settings`, values)).data;
 }
 
-export async function getVerificationChallenges(limit = 50): Promise<VerificationChallengeRow[]> {
-  return (await api.get<VerificationChallengeRow[]>(`${BASE}/challenges`, { params: { limit } })).data;
+export async function getVerificationUsers(params: { status: VerificationUserFilter; q: string; limit: number; offset: number }): Promise<VerificationUsersPage> {
+  return (await api.get<VerificationUsersPage>(`${BASE}/users`, { params: { ...params, q: params.q || undefined } })).data;
+}
+
+export async function getVerificationChallenges(limit = 50, onlyProblems = false): Promise<VerificationChallengeRow[]> {
+  return (await api.get<VerificationChallengeRow[]>(`${BASE}/challenges`, { params: { limit, only_problems: onlyProblems } })).data;
 }
 
 export async function getVerificationAudit(limit = 100): Promise<VerificationAuditRow[]> {
   return (await api.get<VerificationAuditRow[]>(`${BASE}/audit`, { params: { limit } })).data;
+}
+
+export async function getVerificationOverrides(limit = 100): Promise<VerificationOverrideRow[]> {
+  return (await api.get<VerificationOverrideRow[]>(`${BASE}/overrides`, { params: { limit } })).data;
+}
+
+/** Read-only provider checks: sends no SMS and no Telegram message, changes no webhook. */
+export async function getVerificationHealth(): Promise<VerificationHealth> {
+  return (await api.get<VerificationHealth>(`${BASE}/health`)).data;
+}
+
+export async function refreshVerificationDelivery(): Promise<{ checked: number; provider_errors: number }> {
+  return (await api.post(`${BASE}/delivery/refresh`)).data;
 }
 
 export async function overrideVerification(userId: string, reason: string): Promise<{ status: string; phone_masked: string }> {

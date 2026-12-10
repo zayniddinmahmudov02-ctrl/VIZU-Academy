@@ -8,6 +8,7 @@ class MockSmsProvider:
     name = "mock"
     outbox: list[tuple[str, str]] = []  # (phone, text), class level so tests can read what "was sent"
     mode = "ok"  # "ok" | "fail" | "timeout" | "auth"
+    delivery = "delivered"  # what delivery_status() reports: "pending" | "delivered" | "failed" | "unknown"
 
     def configured(self) -> bool:
         return True
@@ -22,7 +23,18 @@ class MockSmsProvider:
         MockSmsProvider.outbox.append((phone_e164, text))
         return SmsResult(reference=f"mock-{len(MockSmsProvider.outbox)}")
 
+    def delivery_status(self, reference: str) -> str:
+        if self.mode in ("timeout", "auth"):
+            raise SmsDeliveryError("PROVIDER_TIMEOUT" if self.mode == "timeout" else "PROVIDER_AUTH")
+        return MockSmsProvider.delivery
+
+    def health(self) -> dict:
+        if self.mode in ("timeout", "auth", "fail"):
+            return {"ok": False, "error": {"timeout": "PROVIDER_TIMEOUT", "auth": "PROVIDER_AUTH", "fail": "PROVIDER_ERROR"}[self.mode], "balance": None}
+        return {"ok": True, "error": None, "balance": None}
+
     @classmethod
     def reset(cls) -> None:
         cls.outbox = []
         cls.mode = "ok"
+        cls.delivery = "delivered"

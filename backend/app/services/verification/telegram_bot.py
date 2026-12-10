@@ -23,6 +23,7 @@ from app.core.config import settings as env
 from app.core.logging.logger import logger
 from app.models.user import User
 from app.services.verification import challenges, otp
+from app.services.verification import settings as vsettings
 from app.services.verification import service as flows
 from app.services.verification.phone import normalize_e164
 
@@ -47,13 +48,14 @@ class BotApi:
     200 for the webhook call regardless."""
 
     def send_message(self, chat_id: int, text: str, reply_markup: dict | None = None) -> None:
-        if not env.TELEGRAM_BOT_TOKEN:
+        token = vsettings.telegram_token()  # the dedicated verification bot when TELEGRAM_VERIFICATION_BOT_TOKEN is set
+        if not token:
             return
         payload: dict = {"chat_id": chat_id, "text": text}
         if reply_markup is not None:
             payload["reply_markup"] = reply_markup
         try:
-            requests.post(f"https://api.telegram.org/bot{env.TELEGRAM_BOT_TOKEN}/sendMessage", json=payload, timeout=(3, 5))
+            requests.post(f"https://api.telegram.org/bot{token}/sendMessage", json=payload, timeout=(3, 5))
         except Exception as exc:  # the exception text can contain the URL, i.e. the token: log the class only
             logger.warning("telegram sendMessage failed: %s", type(exc).__name__)
 
@@ -115,7 +117,7 @@ def _on_start(db: Session, sender_id: int, token: str, api: TelegramApi) -> None
 def _fail_attempt(db: Session, challenge, reason: str) -> bool:
     """Counts a wrong contact; True when the challenge is used up."""
     challenge.attempts += 1
-    exhausted = challenge.attempts >= flows.MAX_ATTEMPTS
+    exhausted = challenge.attempts >= flows.max_attempts(db)
     if exhausted:
         challenge.status = "failed"
         challenge.failure_reason = reason

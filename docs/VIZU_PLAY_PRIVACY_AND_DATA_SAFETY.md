@@ -81,3 +81,25 @@ Children: the audience and any minimum age must be decided by the owner (Familie
 The app must not be submitted until: privacy page + terms page + deletion URL + in-app deletion entry exist and are public, the
 Data safety form matches this table, and the microphone / retention wording is approved. These are website changes (additive)
 and need owner approval to build and deploy.
+## 7. Phone number and verification – privacy policy draft text (owner and counsel to review; not a statement of legal compliance)
+
+Phone verification is mandatory for every account (`VIZU_PHONE_VERIFICATION.md`). Draft wording for the privacy page (uz / de / en versions to follow after approval):
+
+- **Why we collect your phone number.** To confirm that every account belongs to a real person who can be reached, to protect accounts against
+  misuse and duplicate or fake registrations, to recover access, and to contact you about your course or payments when needed.
+- **How verification works.** You enter your number and choose SMS or Telegram. By SMS we send a one-time 6-digit code that is valid for a few
+  minutes and can be tried only a few times. By Telegram you open our verification bot and share your own contact with the button Telegram
+  provides; we compare the shared number with the one you entered. A number can be verified for one account only.
+- **Who processes it.** Our SMS provider (named in the final policy once chosen) receives your number and the code message; Telegram processes
+  the contact you share with the bot. Hosting providers process data on our behalf. We do not sell phone numbers and do not use them for advertising.
+- **What we store.** The number, the time and method of verification, and technical records of each attempt (time, channel, result, a hashed
+  network address, masked number). One-time codes are never stored in readable form: only a keyed hash, which is useless after expiry. Staff see
+  masked numbers; a manual confirmation by an administrator needs a written reason and is recorded permanently.
+- **Protection.** Transport encryption (HTTPS), limits on attempts and requests, keyed hashing of codes, access restricted by role, audit log.
+- **Your choices and requests.** You can change your number in your profile (it must be verified again). To ask for access, correction or deletion
+  of your data, including the phone number, write to the support contact in section 1; deletion of the number means the account can no longer be used
+  because verification is mandatory, so deletion is handled together with account deletion (section 4, not built yet).
+- **Retention** (owner to decide): verification attempt records [e.g. 12 months], the verified number as long as the account exists.
+
+Data safety form: "Phone number" is collected (required, account management, security / fraud prevention), not shared with third parties except the
+processors named above, encrypted in transit. Update section 5 when the provider is chosen.
