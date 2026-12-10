@@ -27,6 +27,12 @@ export function isNativeAndroidApp(): boolean {
   return Boolean(cap?.isNativePlatform?.() && cap.getPlatform?.() === "android");
 }
 
+/** The Google Play build of the app (user agent marker added by MainActivity when built with -PvizuStore=play).
+ * Play builds are updated by Google Play only: no APK download prompt, no link to the website APK. */
+export function isPlayStoreApp(): boolean {
+  return typeof navigator !== "undefined" && navigator.userAgent.includes("VIZU-Play");
+}
+
 /** versionCode / versionName of the installed Android app, or null in a browser. */
 export async function nativeAppInfo(): Promise<CapacitorAppInfo | null> {
   if (!isNativeAndroidApp()) return null;

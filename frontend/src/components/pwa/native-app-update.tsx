@@ -5,7 +5,7 @@ import { Dialog } from "@base-ui/react/dialog";
 import { Download } from "lucide-react";
 
 import { apkUrl, getLatestRelease, type AppReleasePublic } from "@/features/mobile-app/services/app-release-service";
-import { nativeAppInfo } from "@/features/mobile-app/utils/native";
+import { isPlayStoreApp, nativeAppInfo } from "@/features/mobile-app/utils/native";
 import { isUpdateAvailable } from "@/features/mobile-app/utils/platform";
 import { useTranslation } from "@/lib/i18n/use-translation";
 
@@ -21,6 +21,7 @@ export default function NativeAppUpdate() {
   useEffect(() => {
     let cancelled = false;
     (async () => {
+      if (isPlayStoreApp()) return; // Google Play updates the app; never offer an APK download there
       const info = await nativeAppInfo();
       if (!info) return;
       let release: AppReleasePublic | null = null;

@@ -37,6 +37,18 @@
   (package + release certificate SHA-256).
 - Gradle wrapper must stay 8.14.x (AGP 8.13 breaks on Gradle ≥ 9.6).
 
+## Google Play channel (2026-12-10, local only, nothing uploaded)
+
+- Same package / key as the APK channel (owner decision: no TWA, no second package). `gradlew … "-PvizuStore=play"` sets
+  `R.string.vizu_store = "play"` (default `web`); `MainActivity.markPlayBuild()` appends `VIZU-Play` to the WebView user agent
+  (applied in onCreate / onStart / onResume because the bridge sets its own UA first). The website's `isPlayStoreApp()`
+  (`fe/features/mobile-app/utils/native.ts`) then hides the APK update prompt (`native-app-update.tsx`). Emulator-verified through DevTools.
+- Release artifacts are built **unsigned** by Claude (key password is DPAPI in `mobile/keys`); the owner signs. 1.0.2 / code 3 in
+  `D:\vz_tmp\work\play-release\`. Emulator pitfall: an older test-key install makes `adb install -r` fail with
+  `INSTALL_FAILED_UPDATE_INCOMPATIBLE` (uninstall first, else you test the old app).
+- Open items and blockers: `docs/VIZU_PLAY_STORE_RELEASE_CHECKLIST.md` (privacy / terms pages, account deletion, payment policy,
+  Play App Signing choice + assetlinks, real device).
+
 ## Build environment (Windows, all on D:)
 
 - JDK 21 `D:\Android\jdk-21`, SDK `D:\Android\Sdk` (platform-tools, platforms 35/36, build-tools 35/36, emulator, image

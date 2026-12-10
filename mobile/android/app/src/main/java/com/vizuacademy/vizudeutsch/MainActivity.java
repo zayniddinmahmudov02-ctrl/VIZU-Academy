@@ -24,6 +24,33 @@ import com.getcapacitor.BridgeActivity;
  * (never silently). Not ACTION_VIEW: the App Link filter would route vizu-deutsch.com URLs back into this app.
  */
 public class MainActivity extends BridgeActivity {
+    /**
+     * Google Play build (-PvizuStore=play): add the "VIZU-Play" user-agent marker the website checks to hide the APK
+     * update prompt. Idempotent; also called from onStart / onResume because the bridge may rewrite the user agent.
+     */
+    private void markPlayBuild() {
+        if (!"play".equals(getString(R.string.vizu_store)) || getBridge() == null || getBridge().getWebView() == null) {
+            return;
+        }
+        android.webkit.WebSettings settings = getBridge().getWebView().getSettings();
+        String ua = settings.getUserAgentString();
+        if (ua != null && !ua.contains("VIZU-Play")) {
+            settings.setUserAgentString(ua + " VIZU-Play");
+        }
+    }
+
+    @Override
+    public void onStart() {
+        super.onStart();
+        markPlayBuild();
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        markPlayBuild();
+    }
+
     @Override
     public void onCreate(Bundle savedInstanceState) {
         // app plugins (before super.onCreate, which creates the bridge and loads the site):
@@ -32,6 +59,7 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(MediaSessionPlugin.class);
         super.onCreate(savedInstanceState);
         WebView webView = getBridge().getWebView();
+        markPlayBuild();
         webView.setDownloadListener((url, userAgent, contentDisposition, mimeType, contentLength) -> {
             if (url == null || !url.startsWith("https://")) {
                 return; // blob:/data: downloads are handled by the page itself; no plain http

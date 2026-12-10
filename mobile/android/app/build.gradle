@@ -3,6 +3,9 @@ apply plugin: 'com.android.application'
 android {
     namespace = "com.vizuacademy.vizudeutsch"
     compileSdk = rootProject.ext.compileSdkVersion
+    buildFeatures {
+        resValues true
+    }
     defaultConfig {
         applicationId "com.vizuacademy.vizudeutsch"
         minSdkVersion rootProject.ext.minSdkVersion
@@ -11,6 +14,9 @@ android {
         // One-off override without editing: gradlew assembleRelease -PvizuVersionCode=2 -PvizuVersionName=1.0.1
         versionCode((project.findProperty("vizuVersionCode") ?: "1") as int)
         versionName((project.findProperty("vizuVersionName") ?: "1.0.0") as String)
+        // Distribution channel: "web" (APK download from the site, default) or "play" (-PvizuStore=play: Google Play build,
+        // no APK self-update prompt; MainActivity adds the "VIZU-Play" user-agent marker the website checks).
+        resValue "string", "vizu_store", (project.findProperty("vizuStore") ?: "web") as String
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.

@@ -1,4 +1,11 @@
-# AI work state (2026-12-09, overwrite each session)
+# AI work state (2026-12-10, overwrite each session)
+
+## 2026-12-10 LOCAL ONLY: Google Play preparation (Capacitor app, owner decision; nothing deployed / pushed / uploaded)
+
+- Docs: `docs/VIZU_ANDROID_AUDIT.md`, `VIZU_GOOGLE_PLAY_PAYMENT_COMPLIANCE.md`, `VIZU_PLAY_PRIVACY_AND_DATA_SAFETY.md`, `VIZU_PLAY_STORE_LISTING.md`, `VIZU_PLAY_STORE_RELEASE_CHECKLIST.md` (start there).
+- Code: Play channel flag in `mobile/android/app/build.gradle` + `MainActivity.markPlayBuild()`; web `isPlayStoreApp()` gate in `native-app-update.tsx` (tsc + eslint clean; needs a web deploy BEFORE a Play submission).
+- Artifacts (unsigned, 1.0.2 / code 3): `D:\vz_tmp\work\play-release\` (+ store-assets, 1 real emulator screenshot).
+- Open: privacy / terms pages + account deletion (build), payment policy choice P1 / P2, owner signs the AAB + Play App Signing choice (existing key keeps APK-user updates), real-device tests, Play account.
 
 ## DEPLOYED 2026-12-09 (not pushed to GitHub): overlays 95 + 96, group video-course access + "VIZU Academy natijalari"
 
