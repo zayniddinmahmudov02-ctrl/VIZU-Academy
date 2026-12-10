@@ -152,6 +152,21 @@ class TestEskizAdapter(unittest.TestCase):
                     self._provider().send("+998901234567", "x")
             self.assertEqual(ctx.exception.code, code)
 
+    def test_delivery_status_reads_top_level_and_nested_status(self):
+        get_path = "app.services.verification.providers.eskiz.requests.get"
+        for body, expected in (
+            ({"id": 7, "status": "DELIVERED"}, "delivered"),
+            ({"status": "success", "data": {"status": "UNDELIV"}}, "failed"),
+            ({"status": "ENROUTE"}, "pending"),
+            ({"status": "REJECTD"}, "failed"),
+            ({"status": "DELIVRD"}, "delivered"),
+            ({"status": "UNKNOWN"}, "unknown"),
+        ):
+            with patch.multiple(settings, **self.CFG), patch("app.services.verification.providers.eskiz.requests.post", return_value=_resp(200, {"data": {"token": "T"}})), patch(
+                get_path, return_value=_resp(200, body)
+            ):
+                self.assertEqual(self._provider().delivery_status("abc-123"), expected, body)
+
     def test_provider_error_never_contains_the_phone_text_or_credentials(self):
         with patch.multiple(settings, **self.CFG), patch(
             "app.services.verification.providers.eskiz.requests.post", side_effect=requests.ConnectionError("boom +998901234567 s3cret")

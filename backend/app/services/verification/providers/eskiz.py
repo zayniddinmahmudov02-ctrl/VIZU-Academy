@@ -1,8 +1,11 @@
 """Eskiz.uz SMS adapter (notify.eskiz.uz).
 
-NOT live-tested: no account or credit was available, and no official Eskiz documentation could be opened. Every path and field below comes
-from third-party client libraries (the `eskiz-pkg` SDK source and community wrappers), so treat it as UNVERIFIED until one authorised test
-account has run each call (docs/VIZU_PHONE_VERIFICATION.md, "Activation checklist"):
+NOT live-tested: no account or credit was available. Paths and fields were checked 2026-12-11 against the official Eskiz Postman collection
+(documenter.getpostman.com/view/663428/RzfmES4z: login/send/status_by_id/get-limit match; tokens live 30 days; PATCH /api/auth/refresh exists
+but a 401 re-login does the same job; documented status values NEW, ACCEPTED, PARTDELIVERED, DELIVERED, REJECTED, per part DELIVRD, UNDELIV,
+EXPIRED, REJECTD, DELETED, ENROUTE, UNKNOWN; a not yet activated account may send ONLY the texts "This is test from Eskiz" / "Bu Eskiz dan test" /
+"Это тест от Eskiz"; error bodies are not documented, so errors stay coarse codes). Still unverified until one authorised test account has
+run each call (docs/VIZU_PHONE_VERIFICATION.md, "Activation checklist"):
   * POST /api/auth/login            form `email` + `password`                -> JSON `data.token`
   * POST /api/message/sms/send      Bearer token, form `mobile_phone` (digits only), `message`, `from` -> JSON `id`, `status`
   * GET  /api/message/sms/status_by_id/{id}   Bearer token                    -> JSON `data.status` (documented values unknown: mapped below)
@@ -33,7 +36,7 @@ def map_delivery_status(raw: object) -> str:
         return "failed"
     if "deliv" in text:
         return "delivered"
-    if any(w in text for w in ("wait", "transmtd", "transmit", "accept", "pend", "sent", "process", "queue", "new")):
+    if any(w in text for w in ("wait", "transmtd", "transmit", "accept", "pend", "sent", "process", "queue", "new", "enroute", "stored")):
         return "pending"
     return "unknown"
 
@@ -125,8 +128,10 @@ class EskizProvider:
         if response.status_code != 200:
             raise SmsDeliveryError("PROVIDER_ERROR")
         try:
-            data = response.json().get("data")
-            raw = data.get("status") if isinstance(data, dict) else None
+            body = response.json()
+            data = body.get("data")
+            # official collection shows the fields (id, status, ...) directly; older wrappers nest them under `data`
+            raw = data.get("status") if isinstance(data, dict) and data.get("status") else body.get("status")
         except (ValueError, AttributeError):
             return "unknown"
         return map_delivery_status(raw)

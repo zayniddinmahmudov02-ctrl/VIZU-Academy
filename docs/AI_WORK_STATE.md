@@ -1,4 +1,11 @@
-# AI work state (2026-12-10, overwrite each session)
+# AI work state (2026-12-11, overwrite each session)
+
+## 2026-12-11 ACTIVATION of phone verification: BLOCKED on owner inputs (switch still OFF on production)
+- Re-inspected production (read-only): overlay 100 live, head `d5a1f7c3e9b2`, backup checksums OK, `SMS_*`, bot token, bot username and webhook secret are all EMPTY on the server, switch False. No fresh backup yet (nothing changed on production).
+- Fresh audit (counts): 613 accounts (612 STUDENT + 1 SUPER_ADMIN), 0 verified, 322 without a phone, 278 phone-login, 289 distinct numbers, 0 challenges / 0 overrides. ONE number is shared by 3 accounts: the SUPER_ADMIN, 1 student phone-login account, 1 student; only one can ever verify it; decide the owner account vs the students, no merge, no auto-verify.
+- Eskiz adapter checked against the official Postman collection (login / send / status_by_id / get-limit match; 30-day token; a not yet activated account may send ONLY "This is test from Eskiz" / "Bu Eskiz dan test"); status mapping widened (ENROUTE, STORED, top-level `status`) + test; LOCAL ONLY, not deployed. Error bodies / sender-approval errors are undocumented.
+- Bot name check: `VIZU_Verification_Bot` looks unclaimed on t.me (BotFather decides). Retention of challenge rows is not implemented (owner decision "12 months" pending): challenges cascade-delete with the user, overrides are append-only without FK.
+- Needs the owner: Eskiz account + login + password + approved sender + approved template; BotFather bot + token; one authorised phone number + Telegram account for live tests; decision for the shared number; retention period.
 
 ## DEPLOYED 2026-12-10 (overlay 100, not pushed) with the switch OFF: MANDATORY phone verification for ALL users
 - **Production state:** code + migration `d5a1f7c3e9b2` live, `PHONE_VERIFICATION_REQUIRED=false` in the server `.env` (code default is ON: never remove that line before credentials exist). Backup `pre-phonemand-20261210-162305`, slot `.next-a`. Audit (counts): 606 accounts, all unverified, 322 without a phone, 275 phone-login. No real SMS / Telegram sent.
