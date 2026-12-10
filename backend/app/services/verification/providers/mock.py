@@ -7,7 +7,7 @@ from app.services.verification.providers.base import SmsDeliveryError, SmsResult
 class MockSmsProvider:
     name = "mock"
     outbox: list[tuple[str, str]] = []  # (phone, text), class level so tests can read what "was sent"
-    mode = "ok"  # "ok" | "fail" | "timeout" | "auth"
+    mode = "ok"  # "ok" | "fail" | "timeout" | "auth" | "ambiguous" (the message IS queued but the answer is lost, like a read timeout)
     delivery = "delivered"  # what delivery_status() reports: "pending" | "delivered" | "failed" | "unknown"
 
     def configured(self) -> bool:
@@ -21,7 +21,12 @@ class MockSmsProvider:
         if self.mode == "fail":
             raise SmsDeliveryError("PROVIDER_REJECTED")
         MockSmsProvider.outbox.append((phone_e164, text))
+        if self.mode == "ambiguous":
+            raise SmsDeliveryError("PROVIDER_TIMEOUT", ambiguous=True, reference=f"mock-{len(MockSmsProvider.outbox)}")
         return SmsResult(reference=f"mock-{len(MockSmsProvider.outbox)}")
+
+    def delivery_reports(self) -> str:
+        return "query"
 
     def delivery_status(self, reference: str) -> str:
         if self.mode in ("timeout", "auth"):

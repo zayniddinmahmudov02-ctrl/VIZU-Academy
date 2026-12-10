@@ -31,6 +31,8 @@ export interface StartResult {
   phone_masked: string;
   expires_at: string;
   resend_available_at?: string;
+  /** SMS only: the provider did not confirm the hand-over (e.g. a timeout); the code may still arrive and stays valid. */
+  delivery_uncertain?: boolean;
   deep_link?: string;
   bot_username?: string;
 }

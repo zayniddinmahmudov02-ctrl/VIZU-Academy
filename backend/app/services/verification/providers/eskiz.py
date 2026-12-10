@@ -54,6 +54,9 @@ class EskizProvider:
     def configured(self) -> bool:
         return bool(settings.SMS_API_LOGIN and settings.SMS_API_SECRET and settings.SMS_SENDER_ID)
 
+    def delivery_reports(self) -> str:
+        return "query"  # GET /api/message/sms/status_by_id/{id}
+
     def _login(self) -> str:
         try:
             response = requests.post(

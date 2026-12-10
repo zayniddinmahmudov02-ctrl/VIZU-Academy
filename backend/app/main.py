@@ -13,6 +13,7 @@ from app.core.request_id import RequestIdMiddleware
 # Authentication
 from app.api.auth.router import router as auth_router
 from app.api.auth.phone_verification import router as phone_verification_router
+from app.api.auth.sms_callback import router as sms_callback_router
 from app.api.auth.telegram_webhook import router as telegram_verification_webhook_router
 from app.api.admin.phone_verification_router import router as admin_phone_verification_router
 
@@ -336,6 +337,7 @@ _ALL_ROUTERS = [
     auth_router,
     phone_verification_router,
     telegram_verification_webhook_router,
+    sms_callback_router,
     admin_phone_verification_router,
     users_router,
     languages_router,

@@ -269,7 +269,20 @@ class Settings(BaseSettings):
     SMS_SENDER_ID: str = ""
     SMS_BASE_URL: str = ""
     # Text of the OTP message; Uzbek providers usually accept only pre-approved templates, so it must match the approved one.
-    SMS_OTP_TEMPLATE: str = "VIZU-DEUTSCH tasdiqlash kodi: {code}. Kodni hech kimga bermang."
+    SMS_OTP_TEMPLATE: str = "VIZU Academy: Tasdiqlash kodingiz {code}. Kod 5 daqiqa amal qiladi. Uni hech kimga bermang."
+    # Play Mobile (SMS_PROVIDER=playmobile; services/verification/providers/playmobile.py, official HTTP API send.smsxabar.uz/broker-api/send, HTTP Basic).
+    # Credentials and the sender (originator, up to 11 characters) come from the provider; the OTP text above must be what the provider approved.
+    # TEMPLATE_ID only when Play Mobile asks for one (never invented). CALLBACK_SECRET switches the delivery-report endpoint on: the base URL given
+    # to Play Mobile is https://<site>/api/v1/sms/playmobile/<CALLBACK_SECRET> (they append /status); CALLBACK_IPS = optional comma separated allow-list.
+    PLAYMOBILE_BASE_URL: str = "https://send.smsxabar.uz"
+    PLAYMOBILE_API_LOGIN: str = ""
+    PLAYMOBILE_API_PASSWORD: str = ""
+    PLAYMOBILE_ORIGINATOR: str = ""
+    PLAYMOBILE_TTL: int = 300
+    PLAYMOBILE_TIMEOUT: int = 15
+    PLAYMOBILE_TEMPLATE_ID: str = ""
+    PLAYMOBILE_CALLBACK_SECRET: str = ""
+    PLAYMOBILE_CALLBACK_IPS: str = ""
     # Optional DEDICATED verification bot: when set, the verification replies use this token instead of TELEGRAM_BOT_TOKEN (which stays the
     # Mini App login bot). Leave empty only when one bot serves both. Never nano_bot / telegram-cours2026.
     TELEGRAM_VERIFICATION_BOT_TOKEN: str = ""

@@ -96,7 +96,8 @@ def start(db: Session, user: User, channel: str, raw_phone: str, ip: str | None)
 
     result = {"channel": channel, "phone_masked": mask_phone(phone), "expires_at": expires_at}
     if channel == "sms":
-        _send_sms(db, user, challenge_id, phone, code, ip)
+        if _send_sms(db, user, challenge_id, phone, code, ip):
+            result["delivery_uncertain"] = True  # the provider may or may not have queued the SMS: the code stays valid, resend only after the cooldown
         result["resend_available_at"] = started + timedelta(seconds=cfg.resend_cooldown_seconds)
     else:
         result["deep_link"] = deep_link(token)
@@ -105,16 +106,21 @@ def start(db: Session, user: User, channel: str, raw_phone: str, ip: str | None)
     return result
 
 
-def _send_sms(db: Session, user: User, challenge_id, phone: str, code: str, ip: str | None) -> None:
+def _send_sms(db: Session, user: User, challenge_id, phone: str, code: str, ip: str | None) -> bool:
+    """Sends the OTP. Returns True when the outcome is UNCERTAIN (the provider may have queued the message: the challenge stays pending so the
+    code that may arrive still works and the normal resend cooldown prevents a second SMS); raises 502 SMS_SEND_FAILED only for a known failure."""
     provider = providers.get_provider()
     failure = "PROVIDER_NOT_CONFIGURED"
     reference = None
+    uncertain = False
     if provider is not None:
         try:
             reference = provider.send(phone, env.SMS_OTP_TEMPLATE.replace("{code}", code)).reference
             failure = None
         except SmsDeliveryError as exc:
             failure = exc.code
+            if exc.ambiguous:
+                uncertain, reference = True, exc.reference
         except Exception:  # an adapter bug must not leak a stack trace with the phone or code to the client
             logger.exception("sms adapter crashed")
             failure = "PROVIDER_ERROR"
@@ -122,7 +128,13 @@ def _send_sms(db: Session, user: User, challenge_id, phone: str, code: str, ip: 
     if failure is None:
         challenge.provider_reference = reference
         db.commit()
-        return
+        return False
+    if uncertain:
+        challenge.provider_reference = reference
+        challenge.failure_reason = failure  # status stays "pending": the SMS may still arrive
+        db.commit()
+        _audit(db, user, "phone_verification_send_uncertain", f"channel=sms phone={mask_phone(phone)} reason={failure}", ip)
+        return True
     challenge.status = "send_failed"
     challenge.failure_reason = failure
     db.commit()

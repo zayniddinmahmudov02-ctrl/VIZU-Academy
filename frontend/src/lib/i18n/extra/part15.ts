@@ -11,6 +11,10 @@ export const part15: Record<string, Record<string, [string, string]>> = {
     countryCode: ["Country code", "Код страны"],
     phonePlaceholder: ["90 123 45 67", "90 123 45 67"],
     loginPhoneHint: ["Your account signs in with a phone number: verify exactly this number.", "Ваш аккаунт входит по номеру телефона: подтвердите именно этот номер."],
+    codeMaybeSent: [
+      "We could not confirm that the SMS was handed over, but the code may still arrive. Please wait a moment. If nothing arrives, send again when the timer ends.",
+      "Не удалось подтвердить отправку SMS, но код всё равно может прийти. Подождите немного. Если ничего не придёт, отправьте снова, когда закончится таймер.",
+    ],
     sendCode: ["Send code", "Отправить код"],
     sending: ["Sending...", "Отправка..."],
     codeSent: ["The verification code was sent.", "Код подтверждения отправлен."],

@@ -39,7 +39,13 @@ export interface VerificationOverview {
   wrong_attempts: number;
   sms_send_failures: number;
   rate_limit_events_24h: number;
-  provider: { sms_provider: string | null; sms_configured: boolean; telegram_configured: boolean; telegram_bot_username: string | null };
+  provider: {
+    sms_provider: string | null;
+    sms_configured: boolean;
+    sms_delivery_reports?: DeliveryReports | null;
+    telegram_configured: boolean;
+    telegram_bot_username: string | null;
+  };
   settings: VerificationAdminSettings;
   available_channels: string[];
   limits: {
@@ -102,8 +108,26 @@ export interface VerificationOverrideRow {
   created_at: string;
 }
 
+/** How delivery results reach us: "query" (we ask the provider), "callback" (the provider pushes, set up), "unavailable" (no way yet). */
+export type DeliveryReports = "query" | "callback" | "unavailable";
+
 export interface VerificationHealth {
-  sms: { configured: boolean; provider: string | null; ok: boolean; error: string | null; balance: number | string | null };
+  sms: {
+    configured: boolean;
+    provider: string | null;
+    ok: boolean;
+    error: string | null;
+    balance: number | string | null;
+    /** Play Mobile only: the check is configuration readiness; false = the credentials were not tried against the provider. */
+    credentials_checked?: boolean;
+    credentials_configured?: boolean;
+    originator_configured?: boolean;
+    template_id_configured?: boolean;
+    delivery_reports?: DeliveryReports | null;
+    last_accepted_at?: string | null;
+    last_error_at?: string | null;
+    last_error?: string | null;
+  };
   telegram: {
     configured: boolean;
     ok: boolean;
@@ -146,7 +170,7 @@ export async function getVerificationHealth(): Promise<VerificationHealth> {
   return (await api.get<VerificationHealth>(`${BASE}/health`)).data;
 }
 
-export async function refreshVerificationDelivery(): Promise<{ checked: number; provider_errors: number }> {
+export async function refreshVerificationDelivery(): Promise<{ checked: number; provider_errors: number; mode?: DeliveryReports }> {
   return (await api.post(`${BASE}/delivery/refresh`)).data;
 }
 

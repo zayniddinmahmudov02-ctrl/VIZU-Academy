@@ -89,7 +89,7 @@ export default function VerifyPhoneView() {
     setRestarting(false);
     queryClient.invalidateQueries({ queryKey: VERIFICATION_STATUS_KEY });
     if (result.channel === "sms") {
-      setNotice(t("verify.codeSent"));
+      setNotice(t(result.delivery_uncertain ? "verify.codeMaybeSent" : "verify.codeSent"));
     } else if (result.deep_link) {
       setDeepLink(result.deep_link);
       setNotice(t("verify.telegramStart"));

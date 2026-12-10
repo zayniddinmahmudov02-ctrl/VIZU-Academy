@@ -62,6 +62,17 @@ function fmt(value: string | null | undefined): string {
   return value ? new Date(value).toLocaleString("de-DE") : "—";
 }
 
+function providerLabel(name: string | null | undefined): string {
+  if (!name) return "nicht gesetzt";
+  return ({ playmobile: "Play Mobile", eskiz: "Eskiz", mock: "Mock (nur Test)" } as Record<string, string>)[name] ?? name;
+}
+
+function deliveryLabel(mode: string | null | undefined): string {
+  if (mode === "query") return "Zustellstatus: per Abfrage";
+  if (mode === "callback") return "Zustellstatus: per Callback des Anbieters";
+  return "Zustellstatus nicht verfügbar (Callback nicht eingerichtet)";
+}
+
 function Stat({ label, value, testId }: { label: string; value: number | string; testId: string }) {
   return (
     <div className="rounded-xl bg-white/[0.03] p-4 ring-1 ring-white/10">
@@ -96,7 +107,11 @@ function ProviderCard({ data }: { data: VerificationOverview }) {
   const delivery = useMutation({
     mutationFn: refreshVerificationDelivery,
     onSuccess: (res) => {
-      setMessage({ ok: res.provider_errors === 0, text: `${res.checked} Zustellstatus aktualisiert${res.provider_errors ? ", Anbieter nicht erreichbar" : ""}.` });
+      setMessage(
+        res.mode
+          ? { ok: res.mode === "callback", text: `${deliveryLabel(res.mode)}.` }
+          : { ok: res.provider_errors === 0, text: `${res.checked} Zustellstatus aktualisiert${res.provider_errors ? ", Anbieter nicht erreichbar" : ""}.` },
+      );
       queryClient.invalidateQueries({ queryKey: ["admin-phone-verification-challenges"] });
     },
     onError: (err) => setMessage({ ok: false, text: errorText(err, "Prüfung fehlgeschlagen.") }),
@@ -108,8 +123,13 @@ function ProviderCard({ data }: { data: VerificationOverview }) {
       <h2 className="text-base font-semibold text-[var(--admin-text-primary)]">Anbieter-Status</h2>
       <ul className="mt-3 space-y-2 text-sm text-[var(--admin-text-primary)]" data-testid="verification-provider">
         <li className="flex flex-wrap items-center gap-2">
-          SMS-Anbieter: <strong>{data.provider.sms_provider ?? "nicht gesetzt"}</strong>
+          SMS-Anbieter: <strong data-testid="verification-sms-provider">{providerLabel(data.provider.sms_provider)}</strong>
           <Badge ok={data.provider.sms_configured} yes="konfiguriert" no="nicht konfiguriert" />
+          {data.provider.sms_provider && (
+            <span className="text-xs text-[var(--admin-text-muted)]" data-testid="verification-delivery-capability">
+              {deliveryLabel(data.provider.sms_delivery_reports)}
+            </span>
+          )}
         </li>
         <li className="flex flex-wrap items-center gap-2">
           Telegram-Bot: <strong>{data.provider.telegram_bot_username ? `@${data.provider.telegram_bot_username}` : "—"}</strong>
@@ -124,7 +144,12 @@ function ProviderCard({ data }: { data: VerificationOverview }) {
         <AdminButton variant="secondary" onClick={() => (enabled ? health.refetch() : setEnabled(true))} disabled={health.isFetching} data-testid="verification-health-check">
           {health.isFetching ? "Wird geprüft…" : "Anbieter jetzt prüfen"}
         </AdminButton>
-        <AdminButton variant="secondary" onClick={() => delivery.mutate()} disabled={delivery.isPending || !data.provider.sms_configured} data-testid="verification-delivery-refresh">
+        <AdminButton
+          variant="secondary"
+          onClick={() => delivery.mutate()}
+          disabled={delivery.isPending || !data.provider.sms_configured || (data.provider.sms_delivery_reports ?? "query") !== "query"}
+          data-testid="verification-delivery-refresh"
+        >
           SMS-Zustellung aktualisieren
         </AdminButton>
         <Message message={message} />
@@ -135,8 +160,22 @@ function ProviderCard({ data }: { data: VerificationOverview }) {
       {h && (
         <ul className="mt-3 space-y-2 text-sm text-[var(--admin-text-primary)]" data-testid="verification-health">
           <li className="flex flex-wrap items-center gap-2">
-            SMS: <Badge ok={h.sms.ok} yes="erreichbar" no={h.sms.error ?? "Fehler"} />
+            SMS: <Badge ok={h.sms.ok} yes={h.sms.credentials_checked === false ? "bereit" : "erreichbar"} no={h.sms.error ?? "Fehler"} />
             {h.sms.balance !== null && h.sms.balance !== undefined && <span className="text-xs text-[var(--admin-text-muted)]">Guthaben: {String(h.sms.balance)}</span>}
+          </li>
+          {h.sms.credentials_checked === false && (
+            <li className="space-y-1 text-xs text-[var(--admin-text-muted)]" data-testid="verification-sms-readiness">
+              <div className="flex flex-wrap items-center gap-2">
+                <Badge ok={Boolean(h.sms.credentials_configured)} yes="Zugangsdaten gesetzt" no="Zugangsdaten fehlen" />
+                <Badge ok={Boolean(h.sms.originator_configured)} yes="Absender (Originator) gesetzt" no="Absender fehlt / ungültig" />
+                {h.sms.template_id_configured && <span>Template-ID gesetzt</span>}
+              </div>
+              <div>Nur die Konfiguration wurde geprüft: der Anbieter bietet keine Prüfung der Zugangsdaten ohne Versand. Der erste echte Versand ist der Nachweis.</div>
+            </li>
+          )}
+          <li className="text-xs text-[var(--admin-text-muted)]" data-testid="verification-sms-activity">
+            Letzte akzeptierte SMS: {h.sms.last_accepted_at ? fmt(h.sms.last_accepted_at) : "—"} · Letzter Anbieterfehler:{" "}
+            {h.sms.last_error ? `${h.sms.last_error} (${fmt(h.sms.last_error_at ?? null)})` : "—"} · {deliveryLabel(h.sms.delivery_reports)}
           </li>
           <li className="flex flex-wrap items-center gap-2">
             Telegram: <Badge ok={h.telegram.ok} yes="Bot erreichbar" no={h.telegram.error ?? "Fehler"} />

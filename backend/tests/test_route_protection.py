@@ -27,6 +27,10 @@ PUBLIC_ALLOWLIST = {
     ("POST", "/auth/telegram"),
     # Telegram calls this itself: guarded by the shared webhook secret header (no secret configured -> 404, wrong -> 403)
     ("POST", "/telegram/verification-webhook"),
+    # Play Mobile calls this itself (no documented authentication on their side): a secret path segment we chose decides, no secret configured or a wrong
+    # one -> 404; only our own message ids are accepted (tests/test_playmobile_callback.py, 2026-12-11)
+    ("POST", "/sms/playmobile/{secret}/status"),
+    ("PUT", "/sms/playmobile/{secret}/status"),
     # public certificate verification (QR / link on the certificate)
     ("GET", "/certificates/verify/{verification_code}"),
     # tracking redirect opened by the browser (no Authorization header possible)

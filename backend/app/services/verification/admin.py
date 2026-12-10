@@ -71,6 +71,7 @@ def overview(db: Session) -> dict:
         "provider": {
             "sms_provider": (env.SMS_PROVIDER or "").strip().lower() or None,
             "sms_configured": provider is not None,
+            "sms_delivery_reports": providers.selected().delivery_reports() if providers.selected() is not None else None,
             "telegram_configured": vsettings.telegram_configured(),
             "telegram_bot_username": env.TELEGRAM_BOT_USERNAME or None,
         },
@@ -264,18 +265,38 @@ def _telegram_health() -> dict:
     return out
 
 
-def provider_health(db: Session) -> dict:
-    """Read-only checks on the providers (no SMS is sent, no Telegram message, no webhook is changed). Called only when an admin asks."""
+def _sms_activity(db: Session) -> dict:
+    """Last SMS the provider accepted without any problem, and the last provider problem (the stored short code only: no text, number or credential)."""
+    ok_at = db.scalar(select(func.max(Challenge.created_at)).where(Challenge.channel == "sms", Challenge.provider_reference.is_not(None), Challenge.failure_reason.is_(None)))
+    err = db.execute(
+        select(Challenge.created_at, Challenge.failure_reason)
+        .where(Challenge.channel == "sms", Challenge.failure_reason.startswith("PROVIDER_", autoescape=True))
+        .order_by(Challenge.created_at.desc())
+        .limit(1)
+    ).first()
+    return {"last_accepted_at": ok_at, "last_error_at": err[0] if err else None, "last_error": err[1] if err else None}
+
+
+def provider_health(db: Session | None) -> dict:
+    """Read-only checks on the providers (no SMS is sent, no Telegram message, no webhook is changed). Called only when an admin asks.
+    For Play Mobile the SMS check is configuration readiness only (the provider has no credential-check endpoint): `credentials_checked` says so."""
+    selected = providers.selected()
     provider = providers.get_provider()
-    sms = {"configured": provider is not None, "provider": (env.SMS_PROVIDER or "").strip().lower() or None, "ok": False, "error": None, "balance": None}
+    sms = {"configured": provider is not None, "provider": (env.SMS_PROVIDER or "").strip().lower() or None, "ok": False, "error": None, "balance": None,
+           "delivery_reports": selected.delivery_reports() if selected is not None else None}
     if provider is None:
-        sms["error"] = "NOT_CONFIGURED"
+        reason = getattr(selected, "readiness_error", None)  # an adapter that can say WHY it is not ready (Play Mobile)
+        sms["error"] = (reason() if callable(reason) else None) or "NOT_CONFIGURED"
+        if selected is not None and callable(reason):
+            sms.update({k: v for k, v in selected.health().items() if k not in ("ok", "error")})
     else:
         try:
             sms.update(provider.health())
         except Exception as exc:  # an adapter must not raise here, but the admin page must still answer
             logger.warning("sms health check failed: %s", type(exc).__name__)
             sms["error"] = "PROVIDER_ERROR"
+    if db is not None:
+        sms.update(_sms_activity(db))
     return {"sms": sms, "telegram": _telegram_health(), "checked_at": rate_limiter.now()}
 
 
@@ -284,6 +305,9 @@ def refresh_delivery(db: Session, limit: int = 20) -> dict:
     provider = providers.get_provider()
     if provider is None:
         raise HTTPException(status_code=409, detail="CHANNEL_UNAVAILABLE")
+    if provider.delivery_reports() != "query":
+        # Play Mobile: reports are pushed to the callback (api/auth/sms_callback.py), there is nothing to ask; "unavailable" = callback not set up
+        return {"checked": 0, "provider_errors": 0, "mode": provider.delivery_reports()}
     since = rate_limiter.now() - timedelta(hours=24)
     rows = db.scalars(
         select(Challenge)

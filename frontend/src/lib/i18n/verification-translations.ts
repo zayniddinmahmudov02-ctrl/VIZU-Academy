@@ -16,6 +16,10 @@ export const verificationTranslations: Record<string, { de: string; uz: string }
   sendCode: { de: "Code senden", uz: "Kod yuborish" },
   sending: { de: "Wird gesendet...", uz: "Yuborilmoqda..." },
   codeSent: { de: "Bestätigungscode wurde gesendet.", uz: "Tasdiqlash kodi yuborildi." },
+  codeMaybeSent: {
+    de: "Der SMS-Versand konnte nicht bestätigt werden, der Code kann aber trotzdem ankommen. Bitte kurz warten. Kommt nichts an, sende nach Ablauf des Timers erneut.",
+    uz: "SMS yuborilgani tasdiqlanmadi, ammo kod baribir kelishi mumkin. Biroz kuting. Kelmasa, taymer tugagach qayta yuboring.",
+  },
   codeLabel: { de: "6-stelliger Code", uz: "6 xonali kod" },
   codeSentTo: { de: "Code gesendet an {phone}", uz: "Kod {phone} raqamiga yuborildi" },
   verifyButton: { de: "Bestätigen", uz: "Tasdiqlash" },

@@ -7,6 +7,9 @@ Status 2026-12-10:
   switch OFF** (`PHONE_VERIFICATION_REQUIRED=false` in the server `.env`, because the code default is ON and no provider credentials exist). Enforcement is not
   active on production. Not pushed; no real SMS or Telegram message sent. Checklist steps 1-4 below are done (backup `pre-phonemand-20261210-162305`). Audit and decisions: `VIZU_ACCOUNT_VERIFICATION_AUDIT.md`.
 
+**2026-12-11: Play Mobile is the primary SMS provider (local, NOT deployed, no credentials yet).** `SMS_PROVIDER=playmobile` → `providers/playmobile.py` (section
+"Play Mobile" below); Eskiz stays selectable (`SMS_PROVIDER=eskiz`). Enforcement stays OFF until both SMS and Telegram are proven live.
+
 ## The rule
 
 No account of any role (student, teacher, support, content / payment manager, admin, super admin) and no login method (e-mail, phone,
@@ -67,15 +70,62 @@ delivery-status refresh, channel switches and all limits, verified / unverified 
 (problems filter, delivery status), immutable override history, audit log. Endpoints: `/api/v1/admin/phone-verification/{overview,settings,users,challenges,audit,overrides,health,delivery/refresh,users/{id}/override}`
 (overview: admin panel access; everything else: Super Admin).
 
+## Play Mobile (primary SMS provider, `services/verification/providers/playmobile.py`)
+
+Official API (wiki.playmobile.uz "Интеграция по HTTP", read 2026-12-11): `POST https://send.smsxabar.uz/broker-api/send`, HTTP Basic, `Content-Type: application/json; charset=UTF-8`, body
+`{"messages":[{"recipient":"998XXXXXXXXX","message-id":"<unique, max 40>","sms":{"originator":"<max 11>","ttl":<seconds>,"content":{"text":"..."}}}]}` (+ optional `template-id`).
+HTTP 200 + text `Request is received` = **accepted, not delivered**; HTTP 400 + `{"error_code","error_description"}` = rejected (102 account lock, 202 empty recipient, 401 empty originator, ...).
+
+- **Our rules:** HTTPS only; no redirects followed; message-id `vz` + 32 hex (34 chars, fresh per submission); recipient digits only, only `998` + 9 digits (other countries verify by Telegram);
+  originator 1-11 printable ASCII characters without spaces; `sms.ttl` = `PLAYMOBILE_TTL`; text = `SMS_OTP_TEMPLATE` (default `VIZU Academy: Tasdiqlash kodingiz {code}. Kod 5 daqiqa amal qiladi. Uni hech kimga bermang.`,
+  88 plain GSM-7 characters = one SMS; it says 5 minutes, so keep the OTP expiry at 300 s while this text is used).
+- **Duplicates:** the adapter never retries after an uncertain outcome. Only a connect timeout / refused connection / DNS / TLS-handshake failure (nothing reached the server) gets ONE retry with a new
+  message-id. A read timeout, dropped connection, 5xx or a 200 with an unexpected body is *ambiguous*: the challenge stays `pending` (the code that may arrive still works), `provider_reference`
+  = the submitted message-id, `failure_reason` = the code, the API answer carries `delivery_uncertain: true` (the page tells the user to wait), and the normal 60 s resend cooldown prevents a second
+  SMS. Known failures (400, 401, 429, ...) mark the challenge `send_failed` and allow an immediate retry. Stored reasons: PROVIDER_TIMEOUT, PROVIDER_UNREACHABLE, PROVIDER_AUTH, PROVIDER_ACCOUNT_LOCKED,
+  PROVIDER_INVALID_RECIPIENT, PROVIDER_REJECTED, PROVIDER_RATE_LIMITED, PROVIDER_ERROR, PROVIDER_UNEXPECTED_RESPONSE, PROVIDER_NOT_CONFIGURED.
+- **Delivery status:** Play Mobile PUSHES reports to `<partner base url>/status` (statuses Delivered, Transmitted, NotDelivered, Rejected, Failed, Expired). Its wiki documents no query endpoint and **no callback
+  authentication**. Endpoint `POST|PUT /api/v1/sms/playmobile/{PLAYMOBILE_CALLBACK_SECRET}/status` (`api/auth/sms_callback.py`): no secret configured / wrong secret / IP outside
+  `PLAYMOBILE_CALLBACK_IPS` (optional) = 404; body ≤ 64 KB; only our own message ids; states move forward only, a final state is never overwritten (replay-safe); a report never verifies or cancels
+  a challenge. The partner base URL for Play Mobile is `https://vizu-deutsch.com/api/v1/sms/playmobile/<secret>` (the script `pv_set_secrets.sh` prints it on the owner's terminal only). Without the
+  secret the admin page shows "Zustellstatus nicht verfügbar". Ask Play Mobile whether the callback can also use Basic auth or fixed IPs, and whether it is enabled for the account.
+- **Health:** the API has no credential-check or balance endpoint and a trial request with wrong credentials could trigger the account lock, so "Anbieter jetzt prüfen" = configuration readiness only
+  (`credentials_checked: false`, says which piece is missing); the first authorised live SMS proves the credentials. Admin also shows last accepted SMS, last provider error code, delivery capability.
+- **Approval (provider side, unconfirmed):** the sender (originator) and, if Play Mobile requires it, the OTP text / a template id. The wiki does not describe the approval process: ask Play Mobile support.
+  Nothing is claimed approved. `PLAYMOBILE_TEMPLATE_ID` is only sent when set (together with the text; whether Play Mobile wants `variables` instead is unknown: the first live test decides).
+
+### Secure configuration on the server (never through chat)
+1. `ssh -t root@217.76.62.208 'bash /root/pv_set_secrets.sh'` → choose `playmobile` → login, password (hidden), originator, optional template id, OTP text; the script backs up the `.env`
+   (`/var/backups/vizu/env-before-pv-secrets-<stamp>`, root only), writes only the names it lists, generates the callback secret, never touches `PHONE_VERIFICATION_REQUIRED`, restarts nothing.
+2. Restart `vizu-backend` (when quiet), `PYTHONPATH=. .venv/bin/python /root/pv_tool.py check` (readiness; sends nothing).
+3. Tell Play Mobile the partner base URL (support channel, not chat) when delivery reports are wanted.
+
+### Controlled live test (only after credentials + approved sender; one authorised number)
+Send exactly one OTP to the number the owner names → provider answer `Request is received` (challenge has `provider_reference`) → SMS actually arrives (owner confirms) → the code verifies → a wrong code and an
+expired code are refused (use a second throw-away challenge for those) → record the sanitized result (reason codes, times; no number, no code) in `AI_WORK_STATE.md`. No bulk sends, no real students.
+
+### Rollback
+Provider only: set `SMS_PROVIDER=` (SMS off, Telegram stays) or `SMS_PROVIDER=eskiz`, restart (`cp -p /var/backups/vizu/env-before-pv-secrets-<stamp> backend/.env` restores the previous `.env`). Code: the previous
+overlay originals are in the deploy backup folder (`overlay-originals.tar`). Enforcement stays `false`; no migration is involved in this feature (no schema change).
+
 ## Configuration (names only, values in the server `.env`)
 
 ```
 PHONE_VERIFICATION_REQUIRED=true            # server switch (default true)
-SMS_PROVIDER=eskiz                          # "mock" only for tests / local, refused when APP_ENV=production
-SMS_API_LOGIN=<provider login>
-SMS_API_SECRET=<provider password / secret>
-SMS_SENDER_ID=<approved sender>
-SMS_BASE_URL=                               # optional
+SMS_PROVIDER=playmobile                     # playmobile | eskiz | (empty = SMS off); "mock" only for tests / local, refused when APP_ENV=production
+PLAYMOBILE_BASE_URL=https://send.smsxabar.uz
+PLAYMOBILE_API_LOGIN=<Play Mobile login>
+PLAYMOBILE_API_PASSWORD=<Play Mobile password>
+PLAYMOBILE_ORIGINATOR=<approved sender, max 11 characters>
+PLAYMOBILE_TTL=300                          # seconds
+PLAYMOBILE_TIMEOUT=15                       # seconds (connect timeout is min(5, this))
+PLAYMOBILE_TEMPLATE_ID=                     # only if Play Mobile requires one
+PLAYMOBILE_CALLBACK_SECRET=<random>         # switches the delivery-report endpoint on (path secret)
+PLAYMOBILE_CALLBACK_IPS=                    # optional comma separated allow-list
+SMS_API_LOGIN=<Eskiz login>                 # Eskiz only
+SMS_API_SECRET=<Eskiz password / secret>
+SMS_SENDER_ID=<Eskiz approved sender>
+SMS_BASE_URL=                               # optional (Eskiz)
 SMS_OTP_TEMPLATE=<approved text with {code}>
 TELEGRAM_BOT_USERNAME=<verification bot, no @>
 TELEGRAM_VERIFICATION_BOT_TOKEN=<dedicated bot token>   # else TELEGRAM_BOT_TOKEN is used: never nano_bot / telegram-cours2026
