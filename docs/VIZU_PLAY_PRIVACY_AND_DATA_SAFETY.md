@@ -99,7 +99,8 @@ Phone verification is mandatory for every account (`VIZU_PHONE_VERIFICATION.md`)
 - **Your choices and requests.** You can change your number in your profile (it must be verified again). To ask for access, correction or deletion
   of your data, including the phone number, write to the support contact in section 1; deletion of the number means the account can no longer be used
   because verification is mandatory, so deletion is handled together with account deletion (section 4, not built yet).
-- **Retention** (owner to decide): verification attempt records [e.g. 12 months], the verified number as long as the account exists.
+- **Retention** (implemented 2026-12-11 as the default, owner may change `PHONE_VERIFICATION_RETENTION_DAYS`): code / token hashes cleared 24 h after an attempt ends,
+  attempt records deleted after 12 months, the verified number as long as the account exists, manual-confirmation records kept without the full number. Public page: `/privacy`.
 
 Data safety form: "Phone number" is collected (required, account management, security / fraud prevention), not shared with third parties except the
 processors named above, encrypted in transit. Update section 5 when the provider is chosen.

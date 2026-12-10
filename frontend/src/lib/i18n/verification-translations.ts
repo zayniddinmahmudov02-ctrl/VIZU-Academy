@@ -87,4 +87,48 @@ export const verificationTranslations: Record<string, { de: string; uz: string }
   },
   errPhoneRequired: { de: "Bitte gib deine Telefonnummer ein.", uz: "Telefon raqamingizni kiriting." },
   errVerificationRequired: { de: "Bitte bestätige zuerst deine Telefonnummer.", uz: "Avval telefon raqamingizni tasdiqlang." },
+  // public page /privacy (phone number and verification)
+  privacyLink: { de: "Datenschutz: Telefonnummer", uz: "Maxfiylik: telefon raqami" },
+  privacyBack: { de: "Zurück", uz: "Orqaga" },
+  privacyTitle: { de: "Datenschutz: Telefonnummer und Verifizierung", uz: "Maxfiylik: telefon raqami va tasdiqlash" },
+  privacyUpdated: { de: "Stand: 11. Dezember 2026", uz: "Yangilangan: 2026-yil 11-dekabr" },
+  privacyIntro: {
+    de: "Diese Seite erklärt, wie VIZU Academy deine Telefonnummer erhebt, prüft und schützt. Die Bestätigung einer eigenen Telefonnummer ist für alle Konten Pflicht.",
+    uz: "Bu sahifa VIZU Academy telefon raqamingizni qanday yig‘ishi, tekshirishi va himoya qilishini tushuntiradi. Shaxsiy telefon raqamni tasdiqlash barcha akkauntlar uchun majburiy.",
+  },
+  privacyWhyH: { de: "Warum wir die Nummer brauchen", uz: "Raqam nima uchun kerak" },
+  privacyWhyB: {
+    de: "Um sicherzustellen, dass jedes Konto zu einer realen, erreichbaren Person gehört, um Missbrauch sowie doppelte oder gefälschte Registrierungen zu verhindern, um den Zugang wiederherzustellen und um dich bei Bedarf zu Kurs oder Zahlung zu kontaktieren. Wir nutzen die Nummer nicht für Werbung und verkaufen sie nicht.",
+    uz: "Har bir akkaunt haqiqiy va aloqaga chiqish mumkin bo‘lgan odamga tegishli ekanini ta’minlash, suiiste’mol va takroriy yoki soxta ro‘yxatdan o‘tishning oldini olish, kirishni tiklash hamda kurs yoki to‘lov bo‘yicha zarur bo‘lsa siz bilan bog‘lanish uchun. Raqam reklama uchun ishlatilmaydi va sotilmaydi.",
+  },
+  privacyHowH: { de: "So funktioniert die Bestätigung", uz: "Tasdiqlash qanday ishlaydi" },
+  privacyHowB: {
+    de: "Per SMS senden wir einen 6-stelligen Code, der 5 Minuten gültig ist und höchstens 5-mal eingegeben werden darf. Per Telegram öffnest du unseren eigenen Verifizierungs-Bot und teilst mit der von Telegram bereitgestellten Schaltfläche deinen eigenen Kontakt; wir vergleichen ihn mit der eingegebenen Nummer. Eine Nummer kann nur für ein Konto bestätigt werden.",
+    uz: "SMS orqali 6 xonali kod yuboriladi: u 5 daqiqa amal qiladi va ko‘pi bilan 5 marta kiritish mumkin. Telegram orqali maxsus tasdiqlash botini ochasiz va Telegram taqdim etgan tugma bilan o‘z kontaktingizni ulashasiz; biz uni kiritilgan raqam bilan solishtiramiz. Bitta raqam faqat bitta akkauntda tasdiqlanadi.",
+  },
+  privacyWhoH: { de: "Wer die Daten verarbeitet", uz: "Ma’lumotni kim qayta ishlaydi" },
+  privacyWhoB: {
+    de: "Unser SMS-Anbieter Eskiz (Usbekistan) erhält deine Nummer und den Text mit dem Code. Telegram verarbeitet den Kontakt, den du dem Bot sendest. Hosting-Anbieter verarbeiten Daten in unserem Auftrag.",
+    uz: "SMS xizmati Eskiz (O‘zbekiston) raqamingizni va kod yozilgan xabarni oladi. Telegram botga yuborgan kontaktingizni qayta ishlaydi. Xosting provayderlari ma’lumotni bizning nomimizdan qayta ishlaydi.",
+  },
+  privacyStoreH: { de: "Was wir speichern", uz: "Nimalar saqlanadi" },
+  privacyStoreB: {
+    de: "Die Nummer, Zeitpunkt und Art der Bestätigung sowie technische Protokolle jedes Versuchs (Zeit, Kanal, Ergebnis, ein gehashter Netzwerk-Wert, maskierte Nummer). Einmalcodes speichern wir nie lesbar, nur als geschützten Hash. Mitarbeitende sehen Nummern maskiert; eine manuelle Bestätigung durch einen Administrator braucht eine schriftliche Begründung und wird dauerhaft protokolliert.",
+    uz: "Raqam, tasdiqlash vaqti va usuli hamda har bir urinishning texnik yozuvlari (vaqt, kanal, natija, tarmoq manzilining xesh qiymati, maskalangan raqam). Bir martalik kodlar hech qachon ochiq ko‘rinishda saqlanmaydi, faqat himoyalangan xesh sifatida. Xodimlar raqamni maskalangan holda ko‘radi; administratorning qo‘lda tasdiqlashi yozma sababni talab qiladi va doimiy qayd etiladi.",
+  },
+  privacyKeepH: { de: "Aufbewahrung", uz: "Saqlash muddati" },
+  privacyKeepB: {
+    de: "Code- und Token-Hashes werden 24 Stunden nach Ablauf bzw. Abschluss eines Versuchs gelöscht. Versuchsprotokolle werden nach 12 Monaten automatisch gelöscht. Die bestätigte Nummer bleibt gespeichert, solange das Konto besteht. Manuelle Bestätigungen durch Administratoren bleiben als Sicherheitsnachweis ohne Klarnummer erhalten.",
+    uz: "Kod va token xeshlari urinish tugagandan yoki muddati o‘tgandan 24 soat keyin o‘chiriladi. Urinish yozuvlari 12 oydan keyin avtomatik o‘chiriladi. Tasdiqlangan raqam akkaunt mavjud ekan saqlanadi. Administratorning qo‘lda tasdiqlashlari xavfsizlik isboti sifatida (to‘liq raqamsiz) saqlanib qoladi.",
+  },
+  privacyRightsH: { de: "Deine Möglichkeiten", uz: "Sizning huquqlaringiz" },
+  privacyRightsB: {
+    de: "Du kannst deine Nummer im Profil ändern; sie muss dann erneut bestätigt werden. Für Auskunft, Berichtigung oder Löschung deiner Daten wende dich an den Support von VIZU Academy. Da die Bestätigung Pflicht ist, wird die Löschung der Nummer zusammen mit der Kontolöschung bearbeitet.",
+    uz: "Raqamni profilda o‘zgartirishingiz mumkin; u qayta tasdiqlanadi. Ma’lumotlaringizni ko‘rish, tuzatish yoki o‘chirish uchun VIZU Academy yordam xizmatiga murojaat qiling. Tasdiqlash majburiy bo‘lgani uchun raqamni o‘chirish akkauntni o‘chirish bilan birga ko‘riladi.",
+  },
+  privacySecurityH: { de: "Schutz", uz: "Himoya" },
+  privacySecurityB: {
+    de: "Verschlüsselte Übertragung (HTTPS), Begrenzung von Versuchen und Anfragen, gehashte Codes, rollenbasierter Zugriff und ein Prüfprotokoll.",
+    uz: "Shifrlangan uzatish (HTTPS), urinish va so‘rovlar cheklovi, xeshlangan kodlar, rollar bo‘yicha kirish va audit jurnali.",
+  },
 };

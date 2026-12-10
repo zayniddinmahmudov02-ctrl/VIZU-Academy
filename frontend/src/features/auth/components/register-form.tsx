@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useForm, useWatch, type FieldErrors } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -167,7 +168,12 @@ export default function RegisterForm() {
           {phoneErrorKey ? (
             <p className="mt-2 text-sm text-danger" role="alert">{t(phoneErrorKey)}</p>
           ) : (
-            <p className="mt-2 text-xs text-text-muted">{t("verify.regPhoneHint")}</p>
+            <p className="mt-2 text-xs text-text-muted">
+              {t("verify.regPhoneHint")}{" "}
+              <Link href="/privacy" className="underline hover:text-text-primary" data-testid="register-privacy-link">
+                {t("verify.privacyLink")}
+              </Link>
+            </p>
           )}
         </div>
       )}

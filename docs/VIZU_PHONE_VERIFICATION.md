@@ -53,6 +53,11 @@ behaviour (rollback = one env value + restart). With the switch on and **no chan
 - Manual override (Super Admin only): reason ≥ 10 characters, written in one transaction to the append-only `phone_verification_overrides` table (DB trigger
   forbids UPDATE / DELETE) and the audit log. Never silent.
 - Logs and admin screens: masked numbers only; never codes, tokens or credentials.
+- Retention (`services/verification/retention.py`, hourly job inside the existing scheduler, advisory lock): `code_hash` / `token_hash` of a challenge that is no
+  longer pending, or expired > 24 h ago, are set to NULL; challenge rows older than `PHONE_VERIFICATION_RETENTION_DAYS` (default 365, 0 = keep) are deleted.
+  The verified number on the account and `phone_verification_overrides` (append-only, no FK) are never touched; challenges of a deleted user cascade.
+- Public page `/privacy` (uz / de / en / ru, no login) states purpose, flow, processors (Eskiz, Telegram, hosting), stored data, retention and rights; it is linked
+  from `/verify-phone` and the registration phone field. It covers the phone number only, not the whole policy; owner / counsel review pending.
 
 ## Admin → Authentication → Verifizierung (`/admin/authentication/verification`)
 
@@ -75,13 +80,18 @@ SMS_OTP_TEMPLATE=<approved text with {code}>
 TELEGRAM_BOT_USERNAME=<verification bot, no @>
 TELEGRAM_VERIFICATION_BOT_TOKEN=<dedicated bot token>   # else TELEGRAM_BOT_TOKEN is used: never nano_bot / telegram-cours2026
 TELEGRAM_WEBHOOK_SECRET=<random secret, header value>
+PHONE_VERIFICATION_RETENTION_DAYS=365        # optional, 0 = keep challenge rows
 ```
+
+Do NOT put the verification bot token into `TELEGRAM_BOT_TOKEN` (that one is the Mini App login bot).
 
 ## Production activation checklist (nothing of this has been done)
 
 Missing before go-live (owner): an SMS provider account with approved sender + message template and credentials; a dedicated Telegram bot (token, username)
-whose webhook nobody else owns; the webhook secret; a decision on the switch default. **The Eskiz adapter was written from public API descriptions and never
-run against the real service** (paths and response shapes unverified): the first authorised live test decides.
+whose webhook nobody else owns; the webhook secret; a decision on the switch default. **The Eskiz adapter matches the official Eskiz API collection
+(checked 2026-12-11: login, send, status_by_id, get-limit; 30-day token) but was never run against the real service**; error bodies (balance, sender, template) are
+undocumented, so the first authorised live test decides. A not yet activated Eskiz account can send only its fixed test texts, not our OTP template.
+Shared numbers: `python -m app.scripts.phone_verification_audit duplicates` (masked, read-only) for the ownership decision.
 
 1. Owner approves activation (explicitly; this feature locks every unverified account out, including admins).
 2. Read-only audit on the server: `python -m app.scripts.phone_verification_audit plan` (counts only; accounts without a number, invalid numbers, shared numbers).

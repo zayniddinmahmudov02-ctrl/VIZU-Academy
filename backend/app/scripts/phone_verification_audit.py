@@ -58,12 +58,49 @@ def plan(db) -> dict:
     }
 
 
+def _mask(number: str) -> str:
+    return number[:4] + "*" * max(len(number) - 6, 0) + number[-2:]
+
+
+def duplicates(db) -> dict:
+    """Numbers claimed by several accounts, for the ownership decision: masked number, short account refs (first 8 characters of the id),
+    role, whether the number is the phone LOGIN of that account, creation / last login DATE. No names, e-mails or full numbers."""
+    groups: dict[str, list] = {}
+    for user in db.execute(select(User)).scalars():
+        number = user.login_phone or user.phone_number
+        e164 = normalize_e164(number) if number else None
+        if e164:
+            groups.setdefault(e164, []).append(user)
+    report = []
+    for e164, users in sorted(groups.items()):
+        if len(users) < 2:
+            continue
+        report.append(
+            {
+                "number": _mask(e164),
+                "verified_anywhere": any(u.phone_verified_number == e164 for u in users),
+                "accounts": [
+                    {
+                        "ref": str(u.id)[:8],
+                        "role": str(getattr(u.role, "value", u.role)),
+                        "active": bool(u.is_active),
+                        "is_phone_login": bool(u.login_phone),
+                        "created": u.created_at.date().isoformat() if u.created_at else None,
+                        "last_login": u.last_login_at.date().isoformat() if getattr(u, "last_login_at", None) else None,
+                    }
+                    for u in sorted(users, key=lambda x: x.created_at.isoformat() if x.created_at else "")
+                ],
+            }
+        )
+    return {"shared_numbers": report, "note": "masked report; nothing was changed, no account is merged or verified by a script"}
+
+
 def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("command", choices=["plan"])
-    parser.parse_args(argv)
+    parser.add_argument("command", choices=["plan", "duplicates"])
+    args = parser.parse_args(argv)
     with SessionLocal() as db:
-        print(json.dumps(plan(db), indent=2))
+        print(json.dumps(plan(db) if args.command == "plan" else duplicates(db), indent=2))
     return 0
 
 

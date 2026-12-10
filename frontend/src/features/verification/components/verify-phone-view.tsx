@@ -401,6 +401,10 @@ export default function VerifyPhoneView() {
           )}
         </div>
       )}
+
+      <Link href="/privacy" className="block min-h-11 pt-3 text-center text-xs text-text-secondary underline hover:text-text-primary" data-testid="verify-privacy-link">
+        {t("verify.privacyLink")}
+      </Link>
     </div>
   );
 }

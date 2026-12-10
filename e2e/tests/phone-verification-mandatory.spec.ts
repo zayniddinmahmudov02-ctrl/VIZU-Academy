@@ -361,4 +361,25 @@ test.describe("mandatory phone verification", () => {
     await page.getByTestId("verify-logout").click();
     await expect(page).toHaveURL(/\/login/);
   });
+
+  test("public privacy page explains the phone number, needs no login and is linked from verification", async ({ page }) => {
+    await page.goto("/privacy");
+    await expect(page.getByTestId("privacy-page")).toBeVisible();
+    for (const key of ["why", "how", "who", "store", "keep", "rights", "security"]) {
+      await expect(page.getByTestId(`privacy-section-${key}`)).toBeVisible();
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+    await page.getByRole("button", { name: /^en$/i }).click();
+    await expect(page.getByRole("heading", { name: "Privacy: phone number and verification" })).toBeVisible();
+    await expect(page.getByTestId("privacy-section-keep")).toContainText("12 months");
+    await page.getByRole("button", { name: /^de$/i }).click();
+    await expect(page.getByRole("heading", { name: /Datenschutz: Telefonnummer/ })).toBeVisible();
+
+    const email = await registerAccount(newPhone());
+    await loginViaForm(page, email, PASSWORD);
+    await openVerifyPage(page);
+    await page.getByTestId("verify-privacy-link").click();
+    await expect(page).toHaveURL(/\/privacy$/);
+    await expect(page.getByTestId("privacy-page")).toBeVisible();
+  });
 });

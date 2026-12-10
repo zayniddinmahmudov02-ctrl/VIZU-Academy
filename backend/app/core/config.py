@@ -277,6 +277,9 @@ class Settings(BaseSettings):
     # except the verification / session endpoints answers. A server-side rollout switch only - no role, setting or request can turn it off.
     # Tests that are not about verification set it to False (tests/conftest.py); production must have working channels BEFORE it is deployed.
     PHONE_VERIFICATION_REQUIRED: bool = True
+    # Retention of verification challenge rows (services/verification/retention.py): hashes of dead challenges are cleared after 24 h, rows
+    # are deleted after this many days (0 = keep). The verified number on the account and the override audit trail are never touched.
+    PHONE_VERIFICATION_RETENTION_DAYS: int = 365
 
     # ==================================================
     # GROUP VIDEO LESSONS (LiveKit SFU)

@@ -24,10 +24,15 @@ _guard = threading.Lock()
 
 def _jobs():
     from app.services.teacher_market import special_lessons
+    from app.services.verification import retention
     from app.services.vizu_pay import expiry_reminders
 
     # course access: "ends in 3 days" notification, once per order (owner 2026-11-25)
-    return (("special lessons", special_lessons.tick), ("course access reminders", expiry_reminders.tick))
+    return (
+        ("special lessons", special_lessons.tick),
+        ("course access reminders", expiry_reminders.tick),
+        ("phone verification retention", retention.tick),  # hourly, idempotent (2026-12-11)
+    )
 
 
 def _round() -> bool:

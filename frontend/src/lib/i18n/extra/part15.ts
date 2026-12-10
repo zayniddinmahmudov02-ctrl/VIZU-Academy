@@ -73,5 +73,48 @@ export const part15: Record<string, Record<string, [string, string]>> = {
     regPhoneHint: ["Required. You confirm the number right after registration by SMS or Telegram.", "Обязательно. Номер подтверждается сразу после регистрации по SMS или в Telegram."],
     errPhoneRequired: ["Please enter your phone number.", "Введите номер телефона."],
     errVerificationRequired: ["Please verify your phone number first.", "Сначала подтвердите номер телефона."],
+    privacyLink: ["Privacy: phone number", "Конфиденциальность: номер телефона"],
+    privacyBack: ["Back", "Назад"],
+    privacyTitle: ["Privacy: phone number and verification", "Конфиденциальность: номер телефона и подтверждение"],
+    privacyUpdated: ["Updated: 11 December 2026", "Обновлено: 11 декабря 2026"],
+    privacyIntro: [
+      "This page explains how VIZU Academy collects, checks and protects your phone number. Verifying your own phone number is mandatory for every account.",
+      "На этой странице объясняется, как VIZU Academy собирает, проверяет и защищает ваш номер телефона. Подтверждение собственного номера обязательно для каждой учётной записи.",
+    ],
+    privacyWhyH: ["Why we need the number", "Зачем нужен номер"],
+    privacyWhyB: [
+      "To make sure every account belongs to a real, reachable person, to prevent misuse and duplicate or fake registrations, to recover access, and to contact you about your course or payment when needed. We do not use the number for advertising and we do not sell it.",
+      "Чтобы каждая учётная запись принадлежала реальному человеку, с которым можно связаться, чтобы предотвращать злоупотребления, дубликаты и поддельные регистрации, восстанавливать доступ и при необходимости связываться с вами по курсу или оплате. Номер не используется для рекламы и не продаётся.",
+    ],
+    privacyHowH: ["How verification works", "Как работает подтверждение"],
+    privacyHowB: [
+      "By SMS we send a 6-digit code that is valid for 5 minutes and can be entered at most 5 times. By Telegram you open our dedicated verification bot and share your own contact with the button Telegram provides; we compare it with the number you entered. A number can be verified for one account only.",
+      "По SMS мы отправляем 6-значный код: он действует 5 минут, ввести его можно не более 5 раз. Через Telegram вы открываете наш отдельный бот подтверждения и делитесь собственным контактом кнопкой Telegram; мы сравниваем его с введённым номером. Номер можно подтвердить только для одной учётной записи.",
+    ],
+    privacyWhoH: ["Who processes the data", "Кто обрабатывает данные"],
+    privacyWhoB: [
+      "Our SMS provider Eskiz (Uzbekistan) receives your number and the message with the code. Telegram processes the contact you send to the bot. Hosting providers process data on our behalf.",
+      "Наш SMS-провайдер Eskiz (Узбекистан) получает ваш номер и сообщение с кодом. Telegram обрабатывает контакт, который вы отправляете боту. Хостинг-провайдеры обрабатывают данные по нашему поручению.",
+    ],
+    privacyStoreH: ["What we store", "Что мы храним"],
+    privacyStoreB: [
+      "The number, the time and method of verification, and technical records of each attempt (time, channel, result, a hashed network value, masked number). One-time codes are never stored in readable form, only as a protected hash. Staff see numbers masked; a manual confirmation by an administrator needs a written reason and is recorded permanently.",
+      "Номер, время и способ подтверждения, а также технические записи каждой попытки (время, канал, результат, хэш сетевого адреса, маскированный номер). Одноразовые коды никогда не хранятся в открытом виде, только как защищённый хэш. Сотрудники видят номера в маскированном виде; ручное подтверждение администратором требует письменной причины и навсегда фиксируется.",
+    ],
+    privacyKeepH: ["Retention", "Сроки хранения"],
+    privacyKeepB: [
+      "Code and token hashes are deleted 24 hours after an attempt ends or expires. Attempt records are deleted automatically after 12 months. The verified number stays while the account exists. Manual confirmations by administrators are kept as a security record without the full number.",
+      "Хэши кодов и токенов удаляются через 24 часа после завершения или истечения попытки. Записи о попытках автоматически удаляются через 12 месяцев. Подтверждённый номер хранится, пока существует учётная запись. Ручные подтверждения администраторов сохраняются как запись безопасности без полного номера.",
+    ],
+    privacyRightsH: ["Your choices", "Ваши права"],
+    privacyRightsB: [
+      "You can change your number in your profile; it must then be verified again. For access, correction or deletion of your data, contact VIZU Academy support. Because verification is mandatory, deleting the number is handled together with deleting the account.",
+      "Номер можно изменить в профиле, после чего его нужно подтвердить заново. Для доступа к данным, их исправления или удаления обратитесь в поддержку VIZU Academy. Поскольку подтверждение обязательно, удаление номера рассматривается вместе с удалением учётной записи.",
+    ],
+    privacySecurityH: ["Protection", "Защита"],
+    privacySecurityB: [
+      "Encrypted transport (HTTPS), limits on attempts and requests, hashed codes, role-based access and an audit log.",
+      "Шифрование при передаче (HTTPS), ограничения на попытки и запросы, хэшированные коды, доступ по ролям и журнал аудита.",
+    ],
   },
 };
