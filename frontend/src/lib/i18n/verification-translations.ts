@@ -97,8 +97,8 @@ export const verificationTranslations: Record<string, { de: string; uz: string }
   privacyTitle: { de: "Datenschutz: Telefonnummer und Verifizierung", uz: "Maxfiylik: telefon raqami va tasdiqlash" },
   privacyUpdated: { de: "Stand: 11. Dezember 2026", uz: "Yangilangan: 2026-yil 11-dekabr" },
   privacyIntro: {
-    de: "Diese Seite erklärt, wie VIZU Academy deine Telefonnummer erhebt, prüft und schützt. Die Bestätigung einer eigenen Telefonnummer ist für alle Konten Pflicht.",
-    uz: "Bu sahifa VIZU Academy telefon raqamingizni qanday yig‘ishi, tekshirishi va himoya qilishini tushuntiradi. Shaxsiy telefon raqamni tasdiqlash barcha akkauntlar uchun majburiy.",
+    de: "Diese Seite erklärt, wie VIZU Academy deine Telefonnummer erhebt, prüft und schützt. Aktuell ist die Bestätigung einer eigenen Telefonnummer noch nicht verpflichtend; sie wird künftig für alle Konten Pflicht. Den Beginn geben wir vorher in der App bekannt.",
+    uz: "Bu sahifa VIZU Academy telefon raqamingizni qanday yig‘ishi, tekshirishi va himoya qilishini tushuntiradi. Hozircha shaxsiy telefon raqamni tasdiqlash majburiy emas; keyinchalik barcha akkauntlar uchun majburiy bo‘ladi. Boshlanish sanasi oldindan ilovada e’lon qilinadi.",
   },
   privacyWhyH: { de: "Warum wir die Nummer brauchen", uz: "Raqam nima uchun kerak" },
   privacyWhyB: {
@@ -112,8 +112,8 @@ export const verificationTranslations: Record<string, { de: string; uz: string }
   },
   privacyWhoH: { de: "Wer die Daten verarbeitet", uz: "Ma’lumotni kim qayta ishlaydi" },
   privacyWhoB: {
-    de: "Unser SMS-Anbieter Eskiz (Usbekistan) erhält deine Nummer und den Text mit dem Code. Telegram verarbeitet den Kontakt, den du dem Bot sendest. Hosting-Anbieter verarbeiten Daten in unserem Auftrag.",
-    uz: "SMS xizmati Eskiz (O‘zbekiston) raqamingizni va kod yozilgan xabarni oladi. Telegram botga yuborgan kontaktingizni qayta ishlaydi. Xosting provayderlari ma’lumotni bizning nomimizdan qayta ishlaydi.",
+    de: "Unser SMS-Anbieter (Play Mobile oder Eskiz, Usbekistan) erhält deine Nummer und den Text mit dem Code. Telegram verarbeitet den Kontakt, den du dem Bot sendest. Hosting-Anbieter verarbeiten Daten in unserem Auftrag.",
+    uz: "SMS xizmati (Play Mobile yoki Eskiz, O‘zbekiston) raqamingizni va kod yozilgan xabarni oladi. Telegram botga yuborgan kontaktingizni qayta ishlaydi. Xosting provayderlari ma’lumotni bizning nomimizdan qayta ishlaydi.",
   },
   privacyStoreH: { de: "Was wir speichern", uz: "Nimalar saqlanadi" },
   privacyStoreB: {
@@ -127,8 +127,8 @@ export const verificationTranslations: Record<string, { de: string; uz: string }
   },
   privacyRightsH: { de: "Deine Möglichkeiten", uz: "Sizning huquqlaringiz" },
   privacyRightsB: {
-    de: "Du kannst deine Nummer im Profil ändern; sie muss dann erneut bestätigt werden. Für Auskunft, Berichtigung oder Löschung deiner Daten wende dich an den Support von VIZU Academy. Da die Bestätigung Pflicht ist, wird die Löschung der Nummer zusammen mit der Kontolöschung bearbeitet.",
-    uz: "Raqamni profilda o‘zgartirishingiz mumkin; u qayta tasdiqlanadi. Ma’lumotlaringizni ko‘rish, tuzatish yoki o‘chirish uchun VIZU Academy yordam xizmatiga murojaat qiling. Tasdiqlash majburiy bo‘lgani uchun raqamni o‘chirish akkauntni o‘chirish bilan birga ko‘riladi.",
+    de: "Du kannst deine Nummer im Profil ändern; sie muss dann erneut bestätigt werden. Für Auskunft, Berichtigung oder Löschung deiner Daten wende dich an den Support von VIZU Academy. Da die Bestätigung Pflicht werden soll, wird die Löschung der Nummer zusammen mit der Kontolöschung bearbeitet.",
+    uz: "Raqamni profilda o‘zgartirishingiz mumkin; u qayta tasdiqlanadi. Ma’lumotlaringizni ko‘rish, tuzatish yoki o‘chirish uchun VIZU Academy yordam xizmatiga murojaat qiling. Tasdiqlash majburiy bo‘ladigan bo‘lgani uchun raqamni o‘chirish akkauntni o‘chirish bilan birga ko‘riladi.",
   },
   privacySecurityH: { de: "Schutz", uz: "Himoya" },
   privacySecurityB: {

@@ -82,8 +82,8 @@ export const part15: Record<string, Record<string, [string, string]>> = {
     privacyTitle: ["Privacy: phone number and verification", "Конфиденциальность: номер телефона и подтверждение"],
     privacyUpdated: ["Updated: 11 December 2026", "Обновлено: 11 декабря 2026"],
     privacyIntro: [
-      "This page explains how VIZU Academy collects, checks and protects your phone number. Verifying your own phone number is mandatory for every account.",
-      "На этой странице объясняется, как VIZU Academy собирает, проверяет и защищает ваш номер телефона. Подтверждение собственного номера обязательно для каждой учётной записи.",
+      "This page explains how VIZU Academy collects, checks and protects your phone number. At the moment verifying your own phone number is not yet mandatory; it will become mandatory for every account. The start date will be announced in the app beforehand.",
+      "На этой странице объясняется, как VIZU Academy собирает, проверяет и защищает ваш номер телефона. Сейчас подтверждение собственного номера пока не обязательно; в будущем оно станет обязательным для каждой учётной записи. Дата начала будет заранее объявлена в приложении.",
     ],
     privacyWhyH: ["Why we need the number", "Зачем нужен номер"],
     privacyWhyB: [
@@ -97,8 +97,8 @@ export const part15: Record<string, Record<string, [string, string]>> = {
     ],
     privacyWhoH: ["Who processes the data", "Кто обрабатывает данные"],
     privacyWhoB: [
-      "Our SMS provider Eskiz (Uzbekistan) receives your number and the message with the code. Telegram processes the contact you send to the bot. Hosting providers process data on our behalf.",
-      "Наш SMS-провайдер Eskiz (Узбекистан) получает ваш номер и сообщение с кодом. Telegram обрабатывает контакт, который вы отправляете боту. Хостинг-провайдеры обрабатывают данные по нашему поручению.",
+      "Our SMS provider (Play Mobile or Eskiz, Uzbekistan) receives your number and the message with the code. Telegram processes the contact you send to the bot. Hosting providers process data on our behalf.",
+      "Наш SMS-провайдер (Play Mobile или Eskiz, Узбекистан) получает ваш номер и сообщение с кодом. Telegram обрабатывает контакт, который вы отправляете боту. Хостинг-провайдеры обрабатывают данные по нашему поручению.",
     ],
     privacyStoreH: ["What we store", "Что мы храним"],
     privacyStoreB: [
@@ -112,8 +112,8 @@ export const part15: Record<string, Record<string, [string, string]>> = {
     ],
     privacyRightsH: ["Your choices", "Ваши права"],
     privacyRightsB: [
-      "You can change your number in your profile; it must then be verified again. For access, correction or deletion of your data, contact VIZU Academy support. Because verification is mandatory, deleting the number is handled together with deleting the account.",
-      "Номер можно изменить в профиле, после чего его нужно подтвердить заново. Для доступа к данным, их исправления или удаления обратитесь в поддержку VIZU Academy. Поскольку подтверждение обязательно, удаление номера рассматривается вместе с удалением учётной записи.",
+      "You can change your number in your profile; it must then be verified again. For access, correction or deletion of your data, contact VIZU Academy support. Because verification will become mandatory, deleting the number is handled together with deleting the account.",
+      "Номер можно изменить в профиле, после чего его нужно подтвердить заново. Для доступа к данным, их исправления или удаления обратитесь в поддержку VIZU Academy. Поскольку подтверждение станет обязательным, удаление номера рассматривается вместе с удалением учётной записи.",
     ],
     privacySecurityH: ["Protection", "Защита"],
     privacySecurityB: [
