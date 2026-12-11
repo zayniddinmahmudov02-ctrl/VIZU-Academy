@@ -573,7 +573,7 @@
    "model_test_id": "0772c40d-065c-400d-a8ab-f96416c4c745",
    "status": "PUBLISHED",
    "logic_fingerprint": "8579731855dded9ea454a155b7848e503256996cafef56e2ee5002001219b4b8",
-   "illustrated": false,
+   "illustrated": true,
    "hoeren_teil1": {
     "teil_id": "ecc3d77e-c976-40c0-9899-1157cc05174b",
     "image": "ga06-h1.jpg",
@@ -686,7 +686,7 @@
    "model_test_id": "2c91a2e1-5f93-43b0-83d5-83e85a0207e0",
    "status": "PUBLISHED",
    "logic_fingerprint": "71a4b7d75ed75e05350c315a1069b3050629e4521c23b7d51712e94d51d43007",
-   "illustrated": false,
+   "illustrated": true,
    "hoeren_teil1": {
     "teil_id": "0a3256b3-b388-4218-92d8-524f4eca8679",
     "image": "ga07-h1.jpg",
@@ -799,7 +799,7 @@
    "model_test_id": "b2c0f53d-bbbc-48be-a6e0-8bb5546bee51",
    "status": "PUBLISHED",
    "logic_fingerprint": "8a1652ad357ebbabf62d0f8bad591b21e21a722d4c20f8265f9547f017527429",
-   "illustrated": false,
+   "illustrated": true,
    "hoeren_teil1": {
     "teil_id": "8584e343-d977-4931-a0c1-d0c60b18c4de",
     "image": "ga08-h1.jpg",
@@ -912,7 +912,7 @@
    "model_test_id": "1cce0458-043f-4b97-9ced-9cd205c6f215",
    "status": "PUBLISHED",
    "logic_fingerprint": "97d52525891024fdcc786d8dddadd5379eee21572ddab80ecbe1d81c8bc4940f",
-   "illustrated": false,
+   "illustrated": true,
    "hoeren_teil1": {
     "teil_id": "823e45dc-5d15-4105-aaca-e048e6948aca",
     "image": "ga09-h1.jpg",
@@ -1025,7 +1025,7 @@
    "model_test_id": "7e914527-2782-48af-8522-f358f5625df4",
    "status": "PUBLISHED",
    "logic_fingerprint": "6cf13345c9ff8dd5ec865492c378787f09619a7aa85ad921ae8ee9bd55a9590f",
-   "illustrated": false,
+   "illustrated": true,
    "hoeren_teil1": {
     "teil_id": "aaaf4321-690e-4978-9dd0-2407cc9a3d44",
     "image": "ga10-h1.jpg",
