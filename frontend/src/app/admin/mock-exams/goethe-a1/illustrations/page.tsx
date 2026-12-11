@@ -46,8 +46,8 @@ export default function GoetheIllustrationsPage() {
   return (
     <div className="space-y-6" data-testid="goethe-illustrations-admin">
       <AdminPageHeader
-        title="Goethe A1 · neue Illustrationen (Modelltest 1)"
-        description="Neue Originalbilder für Hören Teil 1 und die Sprechen-Teil-3-Karten. Die fünf Pilotbilder sind vom Besitzer freigegeben, die übrigen warten auf Prüfung. Freigeben oder Ablehnen speichert nur die Entscheidung: Fragen, Antworten, Audio, Punkte und die aktuellen Prüfungsbilder bleiben unverändert, bis die Veröffentlichung separat bestätigt wird."
+        title="Goethe A1 · neue Illustrationen (Modelltests 1–5)"
+        description="Neue Originalbilder für Hören Teil 1 und die Sprechen-Teil-3-Karten. Die Bilder sind vom Besitzer freigegeben; ein Ablehnen hier verhindert die Veröffentlichung der betroffenen Seite. Eine Entscheidung speichert nur den Status: Fragen, Antworten, Audio, Punkte und die aktuellen Prüfungsbilder bleiben unverändert, bis die Veröffentlichung separat bestätigt wird."
       />
       <Link href="/admin/mock-exams/goethe-a1" className="text-sm text-[var(--admin-accent)] hover:underline">← Goethe A1 Modelltests</Link>
 

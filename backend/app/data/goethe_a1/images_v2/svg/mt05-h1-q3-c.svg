@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" role="img">
+<rect width="640" height="480" fill="#FFFDE7"/><rect y="390" width="640" height="90" fill="#D7CCC8"/><ellipse cx="320" cy="410" rx="200" ry="12" fill="#000" opacity="0.13"/><polygon points="160,340 480,340 480,250 340,170 160,250" fill="#FFC107"/><polygon points="160,250 340,170 480,250 340,300" fill="#FFD54F"/><polygon points="340,300 480,250 480,340 340,340" fill="#FFB300"/><circle cx="250" cy="260" r="16" fill="#F9A825"/><circle cx="340" cy="220" r="12" fill="#F9A825"/><circle cx="400" cy="260" r="14" fill="#F9A825"/><circle cx="300" cy="310" r="12" fill="#F9A825"/><circle cx="420" cy="320" r="10" fill="#F9A825"/><circle cx="210" cy="310" r="10" fill="#F9A825"/>
+</svg>

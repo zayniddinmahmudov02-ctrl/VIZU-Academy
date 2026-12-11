@@ -24,9 +24,9 @@ const decide = (token: string, asset: string, status: string) =>
     method: "PUT", headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" }, body: JSON.stringify({ status }),
   });
 
-test("the admin reviews the 24 Modelltest 1 pictures (5 pilot ones already approved by the owner): approve / reject is stored, nothing in the exam changes, students are refused", async ({ page }, info) => {
+test("the admin reviews the 120 pictures of Modelltests 1-5 (approved by the owner): approve / reject is stored, nothing in the exam changes, students are refused", async ({ page }, info) => {
   const mobile = info.project.name.toLowerCase().includes("pixel") || info.project.name.toLowerCase().includes("mobile");
-  const [ok, no] = mobile ? ["mt01-h1-q4-a", "mt01-h1-q4-b"] : ["mt01-h1-q3-a", "mt01-h1-q3-b"]; // pending pictures; the two projects run in parallel: own pictures each
+  const [ok, no] = mobile ? ["mt01-h1-q4-a", "mt01-h1-q4-b"] : ["mt01-h1-q3-a", "mt01-h1-q3-b"]; // the two projects run in parallel: own pictures each
   const admin = await apiToken(ADMIN.email, ADMIN.password);
   await decide(admin, ok, "PENDING");
   await decide(admin, no, "PENDING");
@@ -36,11 +36,11 @@ test("the admin reviews the 24 Modelltest 1 pictures (5 pilot ones already appro
   await page.getByTestId("goethe-illustrations-link").click();
   await expect(page).toHaveURL(new RegExp(`${ADMIN_PAGE}$`));
   await expect(page.getByTestId("goethe-illustrations-admin")).toBeVisible();
-  await expect(page.locator('[data-testid^="illustration-image-"]')).toHaveCount(24);
+  await expect(page.locator('[data-testid^="illustration-image-"]')).toHaveCount(120);
   await expect(page.getByTestId("illustration-live-unchanged")).toContainText("ja");
   await expect(page.getByTestId("illustration-status-mt01-h1-q1-a")).toHaveText("Freigegeben"); // the owner's chat approval of the pilot
-  await expect(page.getByTestId("illustration-status-mt01-s3-card1")).toHaveText("Offen");
-  await expect(page.getByTestId("illustration-composite")).toHaveCount(2); // the two full replacement pages
+  await expect(page.getByTestId("illustration-status-mt05-s3-card6")).toHaveText("Freigegeben");
+  await expect(page.getByTestId("illustration-composite")).toHaveCount(10); // the ten full replacement pages (Hören Teil 1 + Sprechen Teil 3 of Modelltests 1-5)
   for (const img of await page.locator('[data-testid^="illustration-image-"], [data-testid="illustration-composite"]').all()) {
     await expect(img).toBeVisible();
     expect(await img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true); // loaded with the staff token
@@ -65,8 +65,8 @@ test("the admin reviews the 24 Modelltest 1 pictures (5 pilot ones already appro
   }
   expect((await decide(student, ok, "APPROVED")).status).toBe(403);
   expect((await fetch(`${API_URL}/api/v1/admin/goethe-a1/illustrations`)).status).toBe(401);
-  await decide(admin, ok, "PENDING");
-  await decide(admin, no, "PENDING");
+  await decide(admin, ok, "APPROVED");
+  await decide(admin, no, "APPROVED");
 });
 
 test("the student's Hören Teil 1 shows the pilot picture page; audio, questions and options are intact", async ({ page }, info) => {
@@ -97,5 +97,22 @@ test("the student's Hören Teil 1 shows the pilot picture page; audio, questions
     await picture.scrollIntoViewIfNeeded();
     await page.screenshot({ path: `${SHOTS}/student-hoeren-${mobile ? "mobile" : "desktop"}.png`, fullPage: false });
     await page.screenshot({ path: `${SHOTS}/student-hoeren-${mobile ? "mobile" : "desktop"}-full.png`, fullPage: true });
+  }
+});
+
+test("the pages of Modelltests 1-5 are the live pictures of their Hören Teil 1 / Sprechen Teil 3 and are served as PNG", async () => {
+  test.skip(!process.env.E2E_GOETHE_PUBLISHED, "needs the local database after the publish step (E2E_GOETHE_PUBLISHED=1)");
+  const admin = await apiToken(ADMIN.email, ADMIN.password);
+  const tests = await (await fetch(`${API_URL}/api/v1/admin/goethe-a1/tests`, { headers: { Authorization: `Bearer ${admin}` } })).json();
+  for (const n of [1, 2, 3, 4, 5]) {
+    const row = tests[n - 1];
+    const preview = JSON.stringify(await (await fetch(`${API_URL}/api/v1/admin/multilevel-exam/model-tests/${row.model_test_id}/preview`, { headers: { Authorization: `Bearer ${admin}` } })).json());
+    for (const page of [`mt0${n}-h1-page.png`, `mt0${n}-s3-sheet.png`]) {
+      expect(preview, page).toContain(page);
+      const png = await fetch(`${API_URL}/uploads/images/mock-exams/goethe-a1/${page}`);
+      expect([png.status, png.headers.get("content-type")], page).toEqual([200, "image/png"]);
+    }
+    expect(preview).not.toContain(`ga0${n}-h1.jpg`);
+    expect(preview).not.toContain(`ga0${n}-s3.jpg`);
   }
 });
