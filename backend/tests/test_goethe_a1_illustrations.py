@@ -1,4 +1,4 @@
-"""Goethe A1 Modelltest illustrations (pilot 2026-12-11): the mapping / inventory files are consistent (every new picture exists, hash and ids match, the
+"""Goethe A1 Modelltest illustrations (Modelltest 1, 2026-12-11): the mapping / inventory files are consistent (every new picture exists, hash and ids match, the
 ORIGINAL pictures are untouched), and over HTTP (PostgreSQL via VIZU_WB_TEST_DB_URL + httpx) staff-only access, the approve / reject decision, the audit
 entry and that a decision never touches a Modelltest picture."""
 
@@ -32,19 +32,29 @@ class TestAssetFiles(unittest.TestCase):
         cls.mapping = json.loads((V2 / "mapping.json").read_text(encoding="utf-8"))
         cls.inventory = json.loads((V2 / "inventory.json").read_text(encoding="utf-8"))
 
-    def test_five_pilot_pictures_each_with_a_file_a_source_and_matching_hashes(self):
+    def test_every_picture_has_a_file_a_source_matching_hashes_and_the_right_status(self):
         items = self.mapping["items"]
-        self.assertEqual(len(items), 5)
-        self.assertEqual(len({i["asset_id"] for i in items}), 5)
+        self.assertEqual((len(items), len({i["asset_id"] for i in items})), (24, 24))
+        self.assertEqual(sum(1 for i in items if i["kind"] == "hoeren_option"), 18)
+        self.assertEqual(sum(1 for i in items if i["kind"] == "sprechen_card"), 6)
         for item in items:
             self.assertEqual(sha(V2 / item["new_image"]), item["new_image_sha256"], item["asset_id"])
-            self.assertTrue((V2 / item["new_source"]).is_file(), item["asset_id"])
-            self.assertNotIn("<text", (V2 / item["new_source"]).read_text(encoding="utf-8"), "pictures must not carry text")
-            self.assertEqual(item["status"], "PILOT")
+            source = (V2 / item["new_source"]).read_text(encoding="utf-8")
+            if not item.get("contains_text"):
+                self.assertNotIn("<text", source, f"{item['asset_id']}: only pictures flagged contains_text may carry text")
+            else:
+                self.assertIn("<text", source, item["asset_id"])
+        approved = {i["asset_id"] for i in items if i["status"] == "APPROVED"}
+        self.assertEqual(approved, {"mt01-h1-q1-a", "mt01-h1-q1-b", "mt01-h1-q1-c", "mt01-h1-q2-a", "mt01-h1-q2-c"})  # the owner's chat approval of the pilot
+        self.assertTrue(all(i.get("approval") for i in items if i["status"] == "APPROVED"))
+        self.assertTrue(all(i["status"] == "PENDING" for i in items if i["asset_id"] not in approved))
         for composite in self.mapping["composites"]:
-            self.assertTrue((V2 / "pilot" / composite["name"]).is_file())
-            self.assertTrue(composite["pilot_preview_only"])
-
+            self.assertTrue((V2 / "pages" / composite["name"]).is_file())
+            self.assertTrue(composite["complete"])
+            self.assertTrue((DATA / "images" / composite["replaces"]).is_file())
+            self.assertEqual(set(composite["covers"]), {i["asset_id"] for i in items if i["page"] == composite["name"]})
+        self.assertEqual({c["replaces"] for c in self.mapping["composites"]}, {"ga01-h1.jpg", "ga01-s3.jpg"})
+        self.assertEqual({i["mark"] for i in items if i["kind"] == "sprechen_card"}, {"?", "!"})
     def test_the_original_pictures_are_untouched(self):
         self.assertEqual(self.inventory["page_images"], 20)
         seen = 0
@@ -58,7 +68,7 @@ class TestAssetFiles(unittest.TestCase):
             self.assertEqual(sha(DATA / "images" / item["old_image"]), item["old_image_sha256"])
         self.assertFalse(any(p.parent.name == "images" for p in V2.rglob("*") if p.is_file()), "new assets must not be written into images/")
 
-    def test_inventory_counts_and_pilot_ids(self):
+    def test_inventory_counts_and_picture_ids(self):
         self.assertEqual((self.inventory["hoeren_option_pictures"], self.inventory["sprechen_cards"]), (180, 60))
         slots, questions = {}, {}
         for test in self.inventory["tests"]:
@@ -69,10 +79,15 @@ class TestAssetFiles(unittest.TestCase):
                 for slot in q["slots"]:
                     slots[slot] = q["question_id"]
         self.assertEqual(len(slots), 180)
+        cards = {c: t["sprechen_teil3"] for t in self.inventory["tests"] for c in t["sprechen_teil3"]["cards"]}
         for item in self.mapping["items"]:
-            self.assertEqual(slots[item["asset_id"]], item["question_id"], item["asset_id"])
-            q = questions[item["question_id"]]
-            self.assertEqual(q["options"]["abc".index(item["option"])], item["option_text"])
+            if item["kind"] == "hoeren_option":
+                self.assertEqual(slots[item["asset_id"]], item["question_id"], item["asset_id"])
+                q = questions[item["question_id"]]
+                self.assertEqual(q["options"]["abc".index(item["option"])], item["option_text"])
+            else:
+                self.assertEqual(cards[item["asset_id"]]["speaking_task_id"], item["speaking_task_id"], item["asset_id"])
+                self.assertEqual(cards[item["asset_id"]]["teil_id"], item["teil_id"], item["asset_id"])
 
 
 @unittest.skipUnless(DB_URL and HAVE_HTTPX, "integration test: needs VIZU_WB_TEST_DB_URL and httpx")
@@ -129,8 +144,8 @@ class TestIllustrationApi(unittest.TestCase):
             return user.id, {"Authorization": f"Bearer {create_user_token(user)}"}
 
     def test_every_endpoint_needs_staff_and_decisions_need_a_content_editor(self):
-        calls = [("GET", API), ("GET", f"{API}/mt01-h1-q1-a/image"), ("GET", f"{API}/composite/mt01-h1-aufgaben-1-2.png"),
-                 ("PUT", f"{API}/mt01-h1-q1-a")]
+        calls = [("GET", API), ("GET", f"{API}/mt01-h1-q3-a/image"), ("GET", f"{API}/composite/mt01-h1-page.png"),
+                 ("PUT", f"{API}/mt01-h1-q3-a")]
         body = {"status": "APPROVED"}
         _, student = self.make("STUDENT")
         _, support = self.make("SUPPORT")
@@ -138,15 +153,15 @@ class TestIllustrationApi(unittest.TestCase):
             self.assertEqual(self.client.request(method, path, json=body).status_code, 401, path)
             self.assertEqual(self.client.request(method, path, json=body, headers=student).status_code, 403, path)
         self.assertEqual(self.client.get(API, headers=support).status_code, 200)
-        self.assertEqual(self.client.get(f"{API}/mt01-h1-q1-a/image", headers=support).status_code, 200)
-        self.assertEqual(self.client.put(f"{API}/mt01-h1-q1-a", json=body, headers=support).status_code, 403)
+        self.assertEqual(self.client.get(f"{API}/mt01-h1-q3-a/image", headers=support).status_code, 200)
+        self.assertEqual(self.client.put(f"{API}/mt01-h1-q3-a", json=body, headers=support).status_code, 403)
 
     def test_files_are_private_png_and_unknown_ids_never_reach_the_disk(self):
         _, editor = self.make("CONTENT_MANAGER")
-        r = self.client.get(f"{API}/mt01-h1-q1-a/image", headers=editor)
+        r = self.client.get(f"{API}/mt01-h1-q3-a/image", headers=editor)
         self.assertEqual((r.status_code, r.headers["content-type"], r.headers["cache-control"]), (200, "image/png", "private, no-store"))
         self.assertTrue(r.content.startswith(b"\x89PNG"))
-        c = self.client.get(f"{API}/composite/mt01-h1-aufgaben-1-2.png", headers=editor)
+        c = self.client.get(f"{API}/composite/mt01-h1-page.png", headers=editor)
         self.assertEqual((c.status_code, c.headers["cache-control"]), (200, "private, no-store"))
         for bad in ("nope", "..%2F..%2Fetc%2Fpasswd", "mt01-h1-q1-z"):
             self.assertEqual(self.client.get(f"{API}/{bad}/image", headers=editor).status_code, 404, bad)
@@ -163,23 +178,25 @@ class TestIllustrationApi(unittest.TestCase):
         with self.Session() as db:
             before = db.scalar(select(func.count()).select_from(ListeningContent).where(ListeningContent.image_url.like("%images_v2%")))
         first = self.client.get(API, headers=editor).json()
-        self.assertEqual(first["summary"], {"PENDING": 5, "APPROVED": 0, "REJECTED": 0, "total": 5})
+        self.assertEqual(first["summary"], {"PENDING": 19, "APPROVED": 5, "REJECTED": 0, "total": 24})
         self.assertFalse(first["live_exam_changed"])
-        ok = self.client.put(f"{API}/mt01-h1-q1-a", json={"status": "APPROVED", "note": "  passt  "}, headers=editor)
+        status = {i["asset_id"]: i["status"] for i in first["items"]}
+        self.assertEqual((status["mt01-h1-q1-a"], status["mt01-s3-card1"]), ("APPROVED", "PENDING"))  # the owner's approval comes from mapping.json
+        ok = self.client.put(f"{API}/mt01-h1-q3-a", json={"status": "APPROVED", "note": "  passt  "}, headers=editor)
         self.assertEqual((ok.status_code, ok.json()["status"], ok.json()["note"]), (200, "APPROVED", "passt"))
-        self.assertEqual(self.client.put(f"{API}/mt01-h1-q2-c", json={"status": "REJECTED", "note": "Mütze zu groß"}, headers=editor).json()["status"], "REJECTED")
+        self.assertEqual(self.client.put(f"{API}/mt01-h1-q3-b", json={"status": "REJECTED", "note": "Mütze zu groß"}, headers=editor).json()["status"], "REJECTED")
         after = self.client.get(API, headers=editor).json()
-        self.assertEqual(after["summary"], {"PENDING": 3, "APPROVED": 1, "REJECTED": 1, "total": 5})
-        self.assertEqual(self.client.put(f"{API}/mt01-h1-q1-a", json={"status": "PENDING"}, headers=editor).json()["status"], "PENDING")
+        self.assertEqual(after["summary"], {"PENDING": 17, "APPROVED": 6, "REJECTED": 1, "total": 24})
+        self.assertEqual(self.client.put(f"{API}/mt01-h1-q3-a", json={"status": "PENDING"}, headers=editor).json()["status"], "PENDING")
         with self.Session() as db:
             actions = list(db.scalars(select(AuditLog.details).where(AuditLog.actor_id == str(admin_id), AuditLog.action == "goethe_a1_illustration_decision")))
-            self.assertEqual(sorted(actions), ["mt01-h1-q1-a -> APPROVED", "mt01-h1-q1-a -> PENDING", "mt01-h1-q2-c -> REJECTED"])
+            self.assertEqual(sorted(actions), ["mt01-h1-q3-a -> APPROVED", "mt01-h1-q3-a -> PENDING", "mt01-h1-q3-b -> REJECTED"])
             self.assertEqual(db.scalar(select(func.count()).select_from(ListeningContent).where(ListeningContent.image_url.like("%images_v2%"))), before)
 
     def test_invalid_input_is_refused(self):
         _, editor = self.make("ADMIN")
         for body in ({"status": "PUBLISHED"}, {"status": "APPROVED", "extra": 1}, {"status": "APPROVED", "note": "x" * 301}, {}):
-            self.assertEqual(self.client.put(f"{API}/mt01-h1-q1-a", json=body, headers=editor).status_code, 422, body)
+            self.assertEqual(self.client.put(f"{API}/mt01-h1-q3-a", json=body, headers=editor).status_code, 422, body)
         self.assertEqual(self.client.put(f"{API}/unknown", json={"status": "APPROVED"}, headers=editor).status_code, 404)
 
 

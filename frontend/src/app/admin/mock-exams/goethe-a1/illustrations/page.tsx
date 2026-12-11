@@ -46,8 +46,8 @@ export default function GoetheIllustrationsPage() {
   return (
     <div className="space-y-6" data-testid="goethe-illustrations-admin">
       <AdminPageHeader
-        title="Goethe A1 · neue Illustrationen (Pilot)"
-        description="Neue Originalbilder für die Hören-Teil-1-Aufgaben. Freigeben oder Ablehnen speichert nur die Entscheidung: Fragen, Antworten, Audio, Punkte und die aktuellen Prüfungsbilder bleiben unverändert, bis die Veröffentlichung separat bestätigt wird."
+        title="Goethe A1 · neue Illustrationen (Modelltest 1)"
+        description="Neue Originalbilder für Hören Teil 1 und die Sprechen-Teil-3-Karten. Die fünf Pilotbilder sind vom Besitzer freigegeben, die übrigen warten auf Prüfung. Freigeben oder Ablehnen speichert nur die Entscheidung: Fragen, Antworten, Audio, Punkte und die aktuellen Prüfungsbilder bleiben unverändert, bis die Veröffentlichung separat bestätigt wird."
       />
       <Link href="/admin/mock-exams/goethe-a1" className="text-sm text-[var(--admin-accent)] hover:underline">← Goethe A1 Modelltests</Link>
 
@@ -56,7 +56,7 @@ export default function GoetheIllustrationsPage() {
       {summary && (
         <AdminCard>
           <p className="text-sm text-[var(--admin-text-primary)]" data-testid="illustration-summary">
-            {summary.total} Pilotbilder · {summary.APPROVED} freigegeben · {summary.REJECTED} abgelehnt · {summary.PENDING} offen
+            {summary.total} Bilder ·{summary.APPROVED} freigegeben · {summary.REJECTED} abgelehnt · {summary.PENDING} offen
           </p>
           <p className={muted} data-testid="illustration-live-unchanged">
             Prüfungsinhalt live unverändert: {data.data?.live_exam_changed ? "NEIN" : "ja"}
@@ -66,7 +66,7 @@ export default function GoetheIllustrationsPage() {
 
       {data.data?.composites.map((c) => (
         <AdminCard key={c.name}>
-          <h2 className="mb-1 text-sm font-semibold text-[var(--admin-text-primary)]">Vorschau der Bildseite (Aufgaben 1 und 2)</h2>
+          <h2 className="mb-1 text-sm font-semibold text-[var(--admin-text-primary)]">Vollständige Ersatzseite für {c.replaces ?? c.name} ({c.covers.length} Bilder)</h2>
           {c.note && <p className={`${muted} mb-2`}>{c.note}</p>}
           <StaffImage kind="composite" name={c.name} testId="illustration-composite" className="h-auto w-full max-w-2xl rounded-xl ring-1 ring-[var(--admin-border)]" />
         </AdminCard>
@@ -93,10 +93,19 @@ function IllustrationCard({ item }: { item: GoetheIllustration }) {
         <StaffImage kind="image" name={item.asset_id} testId={`illustration-image-${item.asset_id}`} className="aspect-[4/3] w-full rounded-xl object-cover ring-1 ring-[var(--admin-border)]" />
         <div>
           <p className="text-sm font-semibold text-[var(--admin-text-primary)]">
-            Modelltest {item.model_test_number} · Hören Teil {item.teil} · Aufgabe {item.question_no} · Bild {item.option}
+            {item.kind === "sprechen_card"
+              ? `Modelltest ${item.model_test_number} · Sprechen Teil ${item.teil} · Karte ${item.card} (${item.mark === "?" ? "Frage ?" : "Bitte !"})`
+              : `Modelltest ${item.model_test_number} · Hören Teil ${item.teil} · Aufgabe ${item.question_no} · Bild ${item.option}`}
           </p>
-          <p className={muted}>{item.question_text} <span className="font-medium">{item.option}) {item.option_text}</span></p>
-          <p className={muted}>Frage-ID {item.question_id}</p>
+          {item.kind === "hoeren_option" ? (
+            <>
+              <p className={muted}>{item.question_text} <span className="font-medium">{item.option}) {item.option_text}</span></p>
+              <p className={muted}>Frage-ID {item.question_id}</p>
+            </>
+          ) : (
+            <p className={muted}>{item.concept}</p>
+          )}
+          {item.contains_text && <p className={muted}>Enthält Text: {item.contains_text}</p>}
           <p className={`text-xs font-medium ${STATUS_CLASS[item.status]}`} data-testid={`illustration-status-${item.asset_id}`}>{STATUS_DE[item.status]}</p>
         </div>
         <a href={resolveMediaUrl(item.old_image_url) ?? "#"} target="_blank" rel="noreferrer" className="text-xs text-[var(--admin-accent)] hover:underline">

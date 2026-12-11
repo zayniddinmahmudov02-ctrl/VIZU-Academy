@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" role="img">
+<rect width="640" height="480" fill="#C8A27A"/>
+<rect x="22" y="22" width="596" height="436" fill="none" stroke="#8D6E63" stroke-width="16"/>
+<circle cx="90" cy="400" r="14" fill="#B98C5E" opacity=".55"/>
+<circle cx="540" cy="90" r="10" fill="#B98C5E" opacity=".55"/>
+<circle cx="560" cy="400" r="18" fill="#B98C5E" opacity=".55"/>
+<circle cx="80" cy="90" r="8" fill="#B98C5E" opacity=".55"/>
+<g transform="rotate(-3 320 250)">
+<rect x="156" y="86" width="344" height="344" fill="#000" opacity=".18"/>
+<rect x="146" y="76" width="344" height="344" fill="#FFF176"/>
+<polygon points="490,420 430,420 490,360" fill="#FBC02D"/>
+<circle cx="318" cy="98" r="16" fill="#E53935"/><circle cx="313" cy="93" r="5" fill="#fff" opacity=".7"/>
+<text x="318" y="231" text-anchor="middle" font-size="60" font-weight="600" fill="#4E342E" font-family="'Segoe Print', 'Bradley Hand', 'Comic Sans MS', cursive">Samstag –</text>
+<text x="318" y="305" text-anchor="middle" font-size="60" font-weight="600" fill="#4E342E" font-family="'Segoe Print', 'Bradley Hand', 'Comic Sans MS', cursive">Sonntag</text>
+</g>
+</svg>

@@ -78,7 +78,7 @@ test("a student takes Modelltest 1, passes and gets the certificate; the admin s
 
   await page.getByTestId("exam-section-SPRECHEN").getByRole("button").click();
   await expect(page.getByTestId("speaking-box")).toHaveCount(3);
-  await expect(page.locator('img[src*="ga01-s3.jpg"]')).toBeVisible();
+  await expect(page.locator(`img[src*="${process.env.E2E_SPRECHEN_IMAGE ?? "ga01-s3.jpg"}"]`)).toBeVisible();
   await noHorizontalScroll(page);
   await submitSection(page);
 

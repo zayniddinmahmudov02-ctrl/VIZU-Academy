@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" role="img">
+<rect width="640" height="480" fill="#E0F7FA"/>
+<rect y="372" width="640" height="108" fill="#B2EBF2"/>
+<ellipse cx="320" cy="400" rx="240" ry="16" fill="#000" opacity=".10"/>
+<rect x="116" y="150" width="86" height="236" rx="30" fill="#5D4037"/><rect x="138" y="86" width="42" height="80" rx="12" fill="#5D4037"/><rect x="134" y="70" width="50" height="22" rx="6" fill="#E53935"/><rect x="116" y="230" width="86" height="64" fill="#fff" opacity=".9"/><circle cx="159" cy="262" r="16" fill="#E53935"/>
+<rect x="252" y="130" width="136" height="256" rx="10" fill="#FB8C00"/><polygon points="252,130 320,96 388,130" fill="#EF6C00"/><circle cx="320" cy="258" r="46" fill="#FFB74D"/><path d="M320 212 q22 -4 30 -22 q-26 0 -30 22" fill="#43A047"/>
+<rect x="438" y="150" width="86" height="236" rx="30" fill="#AED581"/><rect x="460" y="86" width="42" height="80" rx="12" fill="#AED581"/><rect x="456" y="70" width="50" height="22" rx="6" fill="#7CB342"/><rect x="438" y="230" width="86" height="64" fill="#fff" opacity=".85"/><circle cx="481" cy="262" r="16" fill="#8BC34A"/>
+<rect x="560" y="300" width="46" height="86" rx="6" fill="#B3E5FC" opacity=".9"/><rect x="560" y="340" width="46" height="46" rx="6" fill="#4FC3F7"/>
+</svg>

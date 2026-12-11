@@ -45,11 +45,16 @@ export interface GoetheIllustration {
   model_test_id: string;
   section: string;
   teil: number;
-  question_no: number;
-  question_id: string;
-  question_text: string;
-  option: string;
-  option_text: string;
+  kind: "hoeren_option" | "sprechen_card";
+  question_no: number | null;
+  question_id: string | null;
+  question_text: string | null;
+  option: string | null;
+  option_text: string | null;
+  card: number | null;
+  mark: "?" | "!" | null;
+  page: string | null;
+  contains_text: string | null;
   old_image: string;
   old_image_url: string;
   old_position: string;
@@ -61,7 +66,7 @@ export interface GoetheIllustration {
 
 export interface GoetheIllustrations {
   items: GoetheIllustration[];
-  composites: { name: string; covers: string[]; note: string | null }[];
+  composites: { name: string; covers: string[]; replaces: string | null; note: string | null }[];
   summary: Record<IllustrationStatus | "total", number>;
   live_exam_changed: boolean;
 }

@@ -2,8 +2,8 @@ import { expect, test, type Page } from "@playwright/test";
 
 import { ADMIN, API_URL, apiToken, createStudent, loginViaForm, PASSWORD, useLanguage } from "./helpers";
 
-// Goethe A1 new illustrations (pilot 2026-12-11). Local stack only. The review page needs no exam data; the student-side preview needs the local seed
-// D:\vz_tmp\work\ga_e2e_seed.py PLUS Modelltest 1's Hören picture pointing at the pilot composite (set E2E_GOETHE_PILOT=1 once that is done).
+// Goethe A1 new illustrations (Modelltest 1, 2026-12-11). Local stack only. The review page needs no exam data; the student-side preview needs the local seed
+// D:\vz_tmp\work\ga_e2e_seed.py PLUS Modelltest 1's Hören / Sprechen pictures pointing at the new pages (gi_swap.py swap; set E2E_GOETHE_PILOT=1).
 const ADMIN_PAGE = "/admin/mock-exams/goethe-a1/illustrations";
 const SHOTS = process.env.E2E_SHOTS_DIR;
 
@@ -24,9 +24,9 @@ const decide = (token: string, asset: string, status: string) =>
     method: "PUT", headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" }, body: JSON.stringify({ status }),
   });
 
-test("the admin reviews the five pilot pictures: approve / reject is stored, nothing in the exam changes, students are refused", async ({ page }, info) => {
+test("the admin reviews the 24 Modelltest 1 pictures (5 pilot ones already approved by the owner): approve / reject is stored, nothing in the exam changes, students are refused", async ({ page }, info) => {
   const mobile = info.project.name.toLowerCase().includes("pixel") || info.project.name.toLowerCase().includes("mobile");
-  const [ok, no] = mobile ? ["mt01-h1-q2-a", "mt01-h1-q2-c"] : ["mt01-h1-q1-a", "mt01-h1-q1-b"]; // the two projects run in parallel: own pictures each
+  const [ok, no] = mobile ? ["mt01-h1-q4-a", "mt01-h1-q4-b"] : ["mt01-h1-q3-a", "mt01-h1-q3-b"]; // pending pictures; the two projects run in parallel: own pictures each
   const admin = await apiToken(ADMIN.email, ADMIN.password);
   await decide(admin, ok, "PENDING");
   await decide(admin, no, "PENDING");
@@ -36,8 +36,11 @@ test("the admin reviews the five pilot pictures: approve / reject is stored, not
   await page.getByTestId("goethe-illustrations-link").click();
   await expect(page).toHaveURL(new RegExp(`${ADMIN_PAGE}$`));
   await expect(page.getByTestId("goethe-illustrations-admin")).toBeVisible();
-  await expect(page.locator('[data-testid^="illustration-image-"]')).toHaveCount(5);
+  await expect(page.locator('[data-testid^="illustration-image-"]')).toHaveCount(24);
   await expect(page.getByTestId("illustration-live-unchanged")).toContainText("ja");
+  await expect(page.getByTestId("illustration-status-mt01-h1-q1-a")).toHaveText("Freigegeben"); // the owner's chat approval of the pilot
+  await expect(page.getByTestId("illustration-status-mt01-s3-card1")).toHaveText("Offen");
+  await expect(page.getByTestId("illustration-composite")).toHaveCount(2); // the two full replacement pages
   for (const img of await page.locator('[data-testid^="illustration-image-"], [data-testid="illustration-composite"]').all()) {
     await expect(img).toBeVisible();
     expect(await img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true); // loaded with the staff token
@@ -62,6 +65,7 @@ test("the admin reviews the five pilot pictures: approve / reject is stored, not
   }
   expect((await decide(student, ok, "APPROVED")).status).toBe(403);
   expect((await fetch(`${API_URL}/api/v1/admin/goethe-a1/illustrations`)).status).toBe(401);
+  await decide(admin, ok, "PENDING");
   await decide(admin, no, "PENDING");
 });
 
@@ -83,7 +87,7 @@ test("the student's Hören Teil 1 shows the pilot picture page; audio, questions
   await expect(questions).toHaveCount(12);
   for (const i of [0, 1, 5]) await expect(questions.nth(i).getByTestId("exam-option")).toHaveCount(3);
   const picture = page.getByTestId("teil-image").first();
-  await expect(picture).toHaveAttribute("src", /mt01-h1-aufgaben-1-2/);
+  await expect(picture).toHaveAttribute("src", /mt01-h1-page/);
   await expect(picture).toBeVisible();
   expect(await picture.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
   await expect(page.locator('img[src*="ga01-h1.jpg"]')).toHaveCount(0);

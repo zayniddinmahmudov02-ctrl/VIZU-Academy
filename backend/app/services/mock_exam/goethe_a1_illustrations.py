@@ -1,4 +1,5 @@
-"""Goethe A1 Modelltest illustrations (pilot 2026-12-11). The NEW pictures live in app/data/goethe_a1/images_v2 (mapping.json lists each one with the
+"""Goethe A1 Modelltest illustrations (Modelltest 1, 2026-12-11; the five pilot pictures were approved by the owner in chat, the rest wait for review).
+The NEW pictures live in app/data/goethe_a1/images_v2 (mapping.json lists each one with the
 exact Modelltest / Teil / question id it replaces); the live exam pictures in images/ and every Modelltest row stay untouched.
 
 An administrator approves or rejects each new picture here. A decision is only recorded (app_settings key `goethe_a1_illustrations`, audit log); it
@@ -35,10 +36,17 @@ def _decisions(db: Session) -> dict:
     return data if isinstance(data, dict) else {}
 
 
+_FIELDS = ("asset_id", "kind", "model_test_number", "model_test_id", "section", "teil", "question_no", "question_id", "question_text",
+           "option", "option_text", "card", "mark", "old_image", "old_position", "concept", "method", "page", "contains_text")
+
+
 def _item(raw: dict, decisions: dict) -> dict:
-    d = decisions.get(raw["asset_id"]) or {}
-    return {k: raw[k] for k in ("asset_id", "model_test_number", "model_test_id", "section", "teil", "question_no", "question_id", "question_text",
-                                 "option", "option_text", "old_image", "old_position", "concept", "method")} | {
+    """A decision stored in the database wins; otherwise the status written into mapping.json (the owner's chat approval of the five pilot pictures)."""
+    d = decisions.get(raw["asset_id"])
+    if not d:
+        a = raw.get("approval") or {}
+        d = {"status": raw.get("status") if raw.get("status") in STATUSES else "PENDING", "at": a.get("at"), "note": a.get("note")}
+    return {k: raw.get(k) for k in _FIELDS} | {
         "old_image_url": OLD_IMAGE_URL + raw["old_image"],
         "status": d.get("status", "PENDING"), "decided_at": d.get("at"), "note": d.get("note"),
     }
@@ -49,7 +57,7 @@ def overview(db: Session) -> dict:
     rows = [_item(i, decisions) for i in mapping["items"]]
     return {
         "items": rows,
-        "composites": [{"name": c["name"], "covers": c["covers"], "note": c.get("note")} for c in mapping.get("composites", [])],
+        "composites": [{"name": c["name"], "covers": c["covers"], "replaces": c.get("replaces"), "note": c.get("note")} for c in mapping.get("composites", [])],
         "summary": {s: sum(1 for r in rows if r["status"] == s) for s in STATUSES} | {"total": len(rows)},
         "live_exam_changed": False,
     }
@@ -71,7 +79,7 @@ def image_path(asset_id: str) -> Path:
 
 def composite_path(name: str) -> Path:
     found = next((c for c in _mapping().get("composites", []) if c["name"] == name), None)
-    path = DATA_DIR / "pilot" / name if found else None
+    path = DATA_DIR / "pages" / name if found else None
     if path is None or not path.is_file():
         raise HTTPException(status_code=404, detail="ILLUSTRATION_NOT_FOUND")
     return path
