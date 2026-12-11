@@ -15,7 +15,7 @@ from fastapi import HTTPException
 
 DB_URL = os.environ.get("VIZU_WB_TEST_DB_URL")
 LEVELS = ("A1", "A2", "B1", "B2", "C1")
-PRODUCT_OF = {"A1": "GOETHE_A1", "A2": None, "B1": "MULTILEVEL", "B2": "MULTILEVEL", "C1": "MULTILEVEL"}
+PRODUCT_OF = {"A1": "GOETHE_A1", "A2": "GOETHE_A2", "B1": "MULTILEVEL", "B2": "MULTILEVEL", "C1": "MULTILEVEL"}
 
 
 class TestRoutes(unittest.TestCase):
@@ -156,7 +156,7 @@ class TestMockRewards(unittest.TestCase):
 
         self.db = self.Session()
         self.admin = self.db.get(User, self.admin_id)
-        # a clean slate for the rules: medals active, rules enabled for the mapping A1 / B1 / B2 / C1 (A2 has no tests yet)
+        # a clean slate for the rules: medals active, rules enabled for the mapping A1 / A2 / B1 / B2 / C1
         for level in LEVELS:
             medal = self.db.scalar(select(Achievement).where(Achievement.key == f"level-{level.lower()}"))
             medal.is_active = True
@@ -213,6 +213,8 @@ class TestMockRewards(unittest.TestCase):
         user = self.db.get(type(user), user.id)
         if kind == "goethe":
             test = SimpleNamespace(sort_order=2, level=SimpleNamespace(level="A1", title=None, provider=SimpleNamespace(code="GOETHE")), level_id=uuid.uuid4())
+        elif kind == "goethe_a2":
+            test = SimpleNamespace(sort_order=2, level=SimpleNamespace(level="A2", title=None, provider=SimpleNamespace(code="GOETHE")), level_id=uuid.uuid4())
         elif kind == "multilevel":
             test = SimpleNamespace(sort_order=2, level=SimpleNamespace(level="B1–C1", title=LEVEL_TITLE, provider=SimpleNamespace(code="NATIONAL")), level_id=uuid.uuid4())
         else:  # an unrelated provider: the legacy rule (Modelltest 1 free, the rest Premium)
@@ -339,14 +341,24 @@ class TestMockRewards(unittest.TestCase):
         self.assertFalse(self._can(a1, "other"))  # unrelated providers keep their own rule
         self.assertEqual(self.db.scalar(select(func.count()).select_from(SubscriptionOrder).where(SubscriptionOrder.user_id.in_([a1.id, b1.id]))), 0)  # no payment
 
-    def test_a2_reward_is_stored_but_opens_no_product(self):
-        from app.services import achievements
+    def test_a2_reward_opens_only_the_goethe_a2_tests(self):
+        from app.services import achievements, mock_rewards
 
         u = self._student()
         self._complete(u, "A2")
+        self.assertFalse(self._can(u, "goethe_a2"))  # nothing before the course is completed
         achievements.evaluate_user(self.db, u.id)
-        self.assertEqual(self._rewards(u)["A2"].product, None)
-        self.assertFalse(self._can(u, "goethe") or self._can(u, "multilevel"))
+        self.assertEqual(self._rewards(u)["A2"].product, "GOETHE_A2")
+        self.assertTrue(self._can(u, "goethe_a2"))
+        self.assertFalse(self._can(u, "goethe") or self._can(u, "multilevel"))  # A2 never opens A1 or B1–C1
+        other = self._student("a1only")
+        self._complete(other, "A1")
+        achievements.evaluate_user(self.db, other.id)
+        self.assertTrue(self._can(other, "goethe"))
+        self.assertFalse(self._can(other, "goethe_a2"))  # and A1 never opens A2
+        card = next(i for i in mock_rewards.my_rewards(self.db, u)["items"] if i["course_level"] == "A2")
+        self.assertEqual((card["state"], card["product"], card["link"], card["product_label"]), ("ACTIVE", "GOETHE_A2", "/vorbereitung/goethe-a2", "Goethe A2 Modelltests"))
+        self.assertIn("GOETHE_A2", [p["code"] for p in mock_rewards.admin_rules(self.db)["products"]])
 
     def test_revoked_reward_is_denied_and_never_granted_again_automatically(self):
         from app.services import achievements, mock_rewards

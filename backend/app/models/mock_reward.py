@@ -7,8 +7,9 @@ from sqlalchemy.orm import Mapped, mapped_column
 from app.models.base import BaseModel
 
 PRODUCT_GOETHE_A1 = "GOETHE_A1"  # the Goethe A1 Modelltests (provider GOETHE, level A1)
+PRODUCT_GOETHE_A2 = "GOETHE_A2"  # the Goethe A2 Modelltests (provider GOETHE, level A2)
 PRODUCT_MULTILEVEL = "MULTILEVEL"  # the "Multilevel B1–C1" Modelltests (one level for B1, B2 and C1)
-PRODUCTS = (PRODUCT_GOETHE_A1, PRODUCT_MULTILEVEL)
+PRODUCTS = (PRODUCT_GOETHE_A1, PRODUCT_GOETHE_A2, PRODUCT_MULTILEVEL)
 COURSE_LEVELS = ("A1", "A2", "B1", "B2", "C1")
 
 STATUS_ACTIVE = "ACTIVE"
@@ -32,7 +33,7 @@ class MockRewardRule(BaseModel):
     __tablename__ = "mock_reward_rules"
     __table_args__ = (
         CheckConstraint("course_level IN ('A1','A2','B1','B2','C1')", name="ck_mock_reward_rules_level"),
-        CheckConstraint("product IS NULL OR product IN ('GOETHE_A1','MULTILEVEL')", name="ck_mock_reward_rules_product"),
+        CheckConstraint("product IS NULL OR product IN ('GOETHE_A1','GOETHE_A2','MULTILEVEL')", name="ck_mock_reward_rules_product"),
     )
 
     course_level: Mapped[str] = mapped_column(String(2), nullable=False, unique=True)
@@ -57,7 +58,7 @@ class MockRewardEntitlement(BaseModel):
         CheckConstraint("course_level IN ('A1','A2','B1','B2','C1')", name="ck_mock_reward_ent_level"),
         CheckConstraint("status IN ('ACTIVE','REVOKED')", name="ck_mock_reward_ent_status"),
         CheckConstraint("source IN ('AUTO','BACKFILL','ADMIN')", name="ck_mock_reward_ent_source"),
-        CheckConstraint("product IS NULL OR product IN ('GOETHE_A1','MULTILEVEL')", name="ck_mock_reward_ent_product"),
+        CheckConstraint("product IS NULL OR product IN ('GOETHE_A1','GOETHE_A2','MULTILEVEL')", name="ck_mock_reward_ent_product"),
         Index("ix_mock_reward_ent_product_status", "product", "status"),
     )
 

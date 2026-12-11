@@ -64,7 +64,7 @@ class TestMockRewardsMigration(unittest.TestCase):
         medals, rules = self._seed()
         self.assertEqual({m[0] for m in medals}, KEYS)
         self.assertTrue(all(not m[1] and m[2] == "LEVEL_COURSE_COMPLETED" and m[3] == "NONE" for m in medals))  # inactive, no discount
-        self.assertEqual([(r[0], r[1]) for r in rules], [("A1", "GOETHE_A1"), ("A2", None), ("B1", "MULTILEVEL"), ("B2", "MULTILEVEL"), ("C1", "MULTILEVEL")])
+        self.assertEqual([(r[0], r[1]) for r in rules], [("A1", "GOETHE_A1"), ("A2", "GOETHE_A2"), ("B1", "MULTILEVEL"), ("B2", "MULTILEVEL"), ("C1", "MULTILEVEL")])
         self.assertTrue(all(not r[2] and not r[3] and r[4] is None for r in rules))  # disabled, nothing granted by deploying
         self.assertEqual(self._q("SELECT count(*) FROM mock_reward_entitlements")[0][0], 0)
         constraints = {r[0] for r in self._q("SELECT conname FROM pg_constraint WHERE conname LIKE '%mock_reward%'")}

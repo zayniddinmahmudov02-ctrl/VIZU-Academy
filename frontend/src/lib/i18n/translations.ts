@@ -777,8 +777,8 @@ export const translations: Record<string, Namespace> = {
     kicker: { de: "VIZU-Academy Vorbereitung zum Goethe", uz: "VIZU-Academy Vorbereitung zum Goethe" },
     subtitle: { de: "10 Modelltests mit Lesen, Hören, Schreiben und Sprechen – im Prüfungsformat.", uz: "Lesen, Hören, Schreiben va Sprechen bo'limli 10 ta Modelltest — imtihon formatida." },
     howItWorks: {
-      de: "Lesen und Hören werden automatisch ausgewertet (1,25 Punkte je richtiger Antwort), Schreiben und Sprechen bewertet die KI. Jeder Teil zählt 25 Punkte, insgesamt 100. Bestanden: mindestens 60 Punkte, davon 45 im schriftlichen Teil und 15 im Sprechen.",
-      uz: "Lesen va Hören avtomatik tekshiriladi (har to'g'ri javob 1,25 ball), Schreiben va Sprechen'ni sun'iy intellekt baholaydi. Har bir bo'lim 25 ball, jami 100. O'tish uchun kamida 60 ball, shundan yozma qismda 45 va Sprechen'da 15 ball kerak.",
+      de: "Lesen und Hören werden automatisch ausgewertet (1,25 Punkte je richtiger Antwort), Schreiben und Sprechen bewertet die KI. Jeder Teil zählt 25 Punkte, insgesamt 100. Bestanden: mindestens 60 Punkte, davon 45 im schriftlichen Teil und 15 im Sprechen. Für einen bestandenen Modelltest gibt es ein Zertifikat.",
+      uz: "Lesen va Hören avtomatik tekshiriladi (har to'g'ri javob 1,25 ball), Schreiben va Sprechen'ni sun'iy intellekt baholaydi. Har bir bo'lim 25 ball, jami 100. O'tish uchun kamida 60 ball, shundan yozma qismda 45 va Sprechen'da 15 ball kerak. O'tilgan Modelltest uchun sertifikat beriladi.",
     },
     freeNote: {
       de: "Modelltest 1 kann beim ersten Versuch kostenlos gestartet werden. Die Modelltests 2–10 sind kostenpflichtig.",
@@ -811,6 +811,13 @@ export const translations: Record<string, Namespace> = {
     totalPending: { de: "Das Gesamtergebnis erscheint, sobald Schreiben und Sprechen bewertet sind.", uz: "Umumiy natija Schreiben va Sprechen baholangach chiqadi." },
     transcripts: { de: "Transkripte des Hörtexts", uz: "Eshitish matnlari (transkript)" },
     transcript: { de: "Transkript", uz: "Transkript" },
+    certificateTitle: { de: "Zertifikat · VIZU-Academy Vorbereitung zum Goethe", uz: "Sertifikat · VIZU-Academy Vorbereitung zum Goethe" },
+    certificateReady: { de: "Dein Zertifikat ist bereit.", uz: "Sertifikatingiz tayyor." },
+    certificateNOT_PASSED: {
+      de: "Das Zertifikat gibt es nur für einen bestandenen Modelltest (mindestens 60 von 100 Punkten, schriftlich 45 von 75, Sprechen 15 von 25).",
+      uz: "Sertifikat faqat o'tilgan Modelltest uchun beriladi (100 balldan kamida 60, yozma qism 75 dan kamida 45, Sprechen 25 dan kamida 15).",
+    },
+    certificateNOT_GRADED: { de: "Das Zertifikat erscheint, sobald alle vier Teile bewertet sind.", uz: "Sertifikat to'rtala bo'lim baholangach chiqadi." },
     aiNote: {
       de: "Schreiben und Sprechen bewertet die KI nach den Kriterien der Prüfung; das ist eine Übungsbewertung, keine offizielle Note.",
       uz: "Schreiben va Sprechen'ni sun'iy intellekt imtihon mezonlari bo'yicha baholaydi; bu mashq bahosi, rasmiy baho emas.",

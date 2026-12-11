@@ -1,7 +1,7 @@
 """The educational Shop catalogue and the student's "Olingan" / "Aktiv" lists — built ONLY from the products and entitlements that already exist (no second product table, no second
 access system).
 
-* Catalogue: the Angebote course packages (`vizu_pay.offers`), the Multilevel Modelltest Premium and the Goethe A1 Modelltests, each with the server's UZS price, the VC part payment
+* Catalogue: the Angebote course packages (`vizu_pay.offers`), the Multilevel Modelltest Premium and the Goethe A1 / A2 Modelltests, each with the server's UZS price, the VC part payment
   limit (`checkout.max_vc`, at most 50 %) and the student's own status (owned / request pending / available / coming soon). Buying happens in the normal VIZU Pay checkout, where
   the VC are chosen; this module sells nothing.
 * Olingan: the student's APPROVED orders (paid, partly paid with VC, or granted) with what was paid. Aktiv: what opens right now, decided by the existing access helpers
@@ -15,7 +15,7 @@ from sqlalchemy.orm import Session
 
 from app.models.subscription_order import SubscriptionOrder
 from app.services.coin import checkout, config
-from app.services.vizu_pay import goethe_a1_product, multilevel_premium
+from app.services.vizu_pay import goethe_a1_product, goethe_a2_product, multilevel_premium
 from app.services.vizu_pay import offers as offer_config
 from app.services.vizu_pay import plans as plan_config
 from app.services.vizu_pay.access import owned_levels
@@ -76,6 +76,15 @@ def catalog(db: Session, user) -> dict:
         status = "AVAILABLE" if ga["purchasable"] else "UNAVAILABLE"
     items.append(_item("product:goethe_a1", "GOETHE", ga["label"], "A1", ga["price"], status, HREF_MOCK, None, pct))
 
+    gb = goethe_a2_product.product(db)
+    if goethe_a2_product.active_entitlement(db, user.id) is not None or goethe_a2_product.included_with_a2(user):
+        status = "OWNED"
+    elif offer_config.GA2_PLAN in pending:
+        status = "PENDING"
+    else:
+        status = "AVAILABLE" if gb["purchasable"] else "UNAVAILABLE"
+    items.append(_item("product:goethe_a2", "GOETHE", gb["label"], "A2", gb["price"], status, HREF_MOCK, None, pct))
+
     present = [c for c in CATEGORIES if any(i["category"] == c for i in items)]  # only categories that hold a product
     return {"items": items, "categories": present, "rate_uzs": config.VC_TO_UZS, "vc_percent": pol["percent"], "vc_enabled": pol["enabled"], "full_vc_payment": False}
 
@@ -88,6 +97,8 @@ def _plan_info(plan: str) -> tuple[str, str, str]:
         return "MULTILEVEL", HREF_MOCK, offer_config.ML_PREMIUM_LABEL
     if plan == offer_config.GA1_PLAN:
         return "GOETHE", HREF_MOCK, offer_config.GA1_LABEL
+    if plan == offer_config.GA2_PLAN:
+        return "GOETHE", HREF_MOCK, offer_config.GA2_LABEL
     if offer_config.is_offer(plan):
         return "VIDEO_COURSES", "/kurse", plan_config.plan_label(plan)
     return "", "", ""
@@ -133,10 +144,16 @@ def my_products(db: Session, user) -> dict:
     if ga is not None or goethe_a1_product.included_with_a1(user):
         active.append({"key": "product:goethe_a1", "name": offer_config.GA1_LABEL, "category": "GOETHE", "href": "/vorbereitung/goethe-a1", "source": ga.source if ga is not None else "A1_COURSE",
                        "access_start": ga.granted_at if ga is not None else None, "access_end": ga.expires_at if ga is not None else None, "levels": ["A1"]})
+    gb = goethe_a2_product.active_entitlement(db, user.id)
+    if gb is not None or goethe_a2_product.included_with_a2(user):
+        active.append({"key": "product:goethe_a2", "name": offer_config.GA2_LABEL, "category": "GOETHE", "href": "/vorbereitung/goethe-a2", "source": gb.source if gb is not None else "A2_COURSE",
+                       "access_start": gb.granted_at if gb is not None else None, "access_end": gb.expires_at if gb is not None else None, "levels": ["A2"]})
     return {"owned": bought, "active": active}
 
 
 def _entitled(db: Session, user, plan: str) -> bool:
     if plan == offer_config.ML_PREMIUM_PLAN:
         return multilevel_premium.active_entitlement(db, user.id) is not None
+    if plan == offer_config.GA2_PLAN:
+        return goethe_a2_product.active_entitlement(db, user.id) is not None or goethe_a2_product.included_with_a2(user)
     return goethe_a1_product.active_entitlement(db, user.id) is not None or goethe_a1_product.included_with_a1(user)

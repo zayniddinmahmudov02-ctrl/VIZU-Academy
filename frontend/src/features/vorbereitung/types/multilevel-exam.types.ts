@@ -29,9 +29,9 @@ export interface ModelltestCertificate {
   available: boolean;
   reason: CertificateReason | null;
   level: "A1" | "B1" | "B2" | "C1" | null;
-  /** "VIZU-MT-2026-…" (Goethe A1: "VIZU-GA1-2026-…") */
+  /** "VIZU-MT-2026-…" (Goethe A1: "VIZU-GA1-2026-…", Goethe A2: "VIZU-GA2-2026-…") */
   number: string | null;
-  /** registry id "mt:<attempt id>" / "ga1:<attempt id>" for /my-certificates/{id}/pdf and /admin/zertifikate/{id}/pdf */
+  /** registry id "mt:<attempt id>" / "ga1:<attempt id>" / "ga2:<attempt id>" for /my-certificates/{id}/pdf and /admin/zertifikate/{id}/pdf */
   item_id: string | null;
 }
 

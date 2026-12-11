@@ -43,8 +43,8 @@ export const part14: Record<string, Record<string, [string, string]>> = {
     kicker: ["VIZU-Academy Vorbereitung zum Goethe", "VIZU-Academy Vorbereitung zum Goethe"],
     subtitle: ["10 model tests with reading, listening, writing and speaking – in the exam format.", "10 пробных тестов: чтение, аудирование, письмо и говорение — в формате экзамена."],
     howItWorks: [
-      "Reading and listening are graded automatically (1.25 points per correct answer); the AI grades writing and speaking. Every part counts 25 points, 100 in total. To pass you need at least 60 points, 45 of them in the written part and 15 in speaking.",
-      "Чтение и аудирование проверяются автоматически (1,25 балла за верный ответ), письмо и говорение оценивает ИИ. Каждая часть — 25 баллов, всего 100. Чтобы сдать, нужно минимум 60 баллов, из них 45 в письменной части и 15 в говорении.",
+      "Reading and listening are graded automatically (1.25 points per correct answer); the AI grades writing and speaking. Every part counts 25 points, 100 in total. To pass you need at least 60 points, 45 of them in the written part and 15 in speaking. A passed Modelltest earns a certificate.",
+      "Чтение и аудирование проверяются автоматически (1,25 балла за верный ответ), письмо и говорение оценивает ИИ. Каждая часть — 25 баллов, всего 100. Чтобы сдать, нужно минимум 60 баллов, из них 45 в письменной части и 15 в говорении. За сданный Modelltest выдаётся сертификат.",
     ],
     freeNote: ["Model test 1 can be started for free on the first attempt. Model tests 2–10 are paid.", "Пробный тест 1 можно начать бесплатно с первой попытки. Тесты 2–10 платные."],
     back: ["Back to Goethe A2", "Назад к Goethe A2"],
@@ -74,6 +74,13 @@ export const part14: Record<string, Record<string, [string, string]>> = {
     totalPending: ["The total appears once writing and speaking are graded.", "Общий результат появится после проверки письма и говорения."],
     transcripts: ["Listening transcripts", "Тексты аудирования"],
     transcript: ["Transcript", "Транскрипт"],
+    certificateTitle: ["Certificate · VIZU-Academy Vorbereitung zum Goethe", "Сертификат · VIZU-Academy Vorbereitung zum Goethe"],
+    certificateReady: ["Your certificate is ready.", "Ваш сертификат готов."],
+    certificateNOT_PASSED: [
+      "The certificate is only issued for a passed Modelltest (at least 60 of 100 points, written part 45 of 75, speaking 15 of 25).",
+      "Сертификат выдаётся только за сданный Modelltest (не менее 60 из 100 баллов, письменная часть 45 из 75, говорение 15 из 25).",
+    ],
+    certificateNOT_GRADED: ["The certificate appears once all four parts are graded.", "Сертификат появится после проверки всех четырёх частей."],
     aiNote: [
       "The AI grades writing and speaking by the exam criteria; this is a practice grade, not an official mark.",
       "Письмо и говорение оценивает ИИ по критериям экзамена; это тренировочная оценка, а не официальная.",

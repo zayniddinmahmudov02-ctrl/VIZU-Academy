@@ -179,6 +179,18 @@ test("Modelltest 1 is free: all answers right → 100 points; no key or transcri
   for (const type of ["LESEN", "HOEREN", "SCHREIBEN", "SPRECHEN"]) await expect(page.getByTestId(`result-${type}`).getByTestId("section-points")).toContainText("25");
   await expect(page.getByTestId("transcripts")).toBeVisible(); // transcripts only now
   await noHorizontalScroll(page);
+  // the passed exam has its certificate: number from the server, PDF only for the owner
+  await expect(page.getByTestId("goethe-certificate")).toHaveAttribute("data-available", "1");
+  await expect(page.getByTestId("goethe-certificate-number")).toContainText("VIZU-GA2-");
+  const pdf = page.waitForResponse((r) => r.url().includes("/pdf"));
+  await page.getByTestId("goethe-certificate-download").click();
+  const pdfResponse = await pdf;
+  expect(pdfResponse.status()).toBe(200);
+  expect(pdfResponse.headers()["content-type"]).toContain("application/pdf");
+  const file = await api(`/my-certificates/ga2:${attemptId}/pdf`, await apiToken(email, PASSWORD));
+  expect(file.status).toBe(200);
+  expect(Buffer.from(await file.arrayBuffer()).subarray(0, 4).toString()).toBe("%PDF");
+  expect((await api(`/my-certificates/ga2:${attemptId}/pdf`, admin)).status, "another user never gets it").toBe(404);
   // control: the same watcher does see keys and transcripts on the result page of a finished attempt (so the empty result above means something)
   const control = watchLeaks(page);
   await page.reload();
@@ -189,6 +201,17 @@ test("Modelltest 1 is free: all answers right → 100 points; no key or transcri
   await page.goto("/vorbereitung/goethe-a2");
   await expect(page.getByTestId("goethe-exam-1")).toContainText("100 / 100");
   await expect(page.getByTestId("goethe-exam-1").getByTestId("unlock-exam")).toBeVisible();
+
+  // the certificate list shows it, and the Coin Shop sells the product next to the A1 one (server price, not owned yet)
+  await page.goto("/certificates");
+  await expect(page.getByText("VIZU-Academy Vorbereitung zum Goethe").first()).toBeVisible();
+  await expect(page.getByText("100 / 100").first()).toBeVisible();
+  await page.goto("/coin-shop");
+  const shop = page.locator('[data-testid="catalog-item"][data-key="product:goethe_a2"]');
+  await expect(shop).toBeVisible();
+  await expect(shop).toHaveAttribute("data-status", "AVAILABLE");
+  await expect(shop).toContainText("29");
+  await noHorizontalScroll(page);
 });
 
 test("a student buys Modelltests 2–10 (29 000 so'm), takes Modelltest 2 with every answer wrong → 0 points, not passed", async ({ page }) => {
@@ -245,5 +268,13 @@ test("a student buys Modelltests 2–10 (29 000 so'm), takes Modelltest 2 with e
   for (const key of ["total", "written", "speaking"]) await expect(page.getByTestId(`condition-${key}`)).toHaveAttribute("data-ok", "0");
   await expect(page.getByTestId("result-LESEN").getByTestId("section-points")).toContainText("0");
   await expect(page.getByTestId("result-HOEREN").getByTestId("section-points")).toContainText("0");
+  await expect(page.getByTestId("goethe-certificate")).toHaveAttribute("data-available", "0"); // not passed → no certificate, and only the reason is shown
+  await expect(page.getByTestId("goethe-certificate-reason")).toBeVisible();
+  await expect(page.getByTestId("goethe-certificate-download")).toHaveCount(0);
+  expect((await api(`/my-certificates/ga2:${attemptId}/pdf`, student)).status).toBe(404);
   await noHorizontalScroll(page);
+
+  // the Coin Shop now shows the product as owned (approved purchase)
+  await page.goto("/coin-shop");
+  await expect(page.locator('[data-testid="catalog-item"][data-key="product:goethe_a2"]')).toHaveAttribute("data-status", "OWNED");
 });

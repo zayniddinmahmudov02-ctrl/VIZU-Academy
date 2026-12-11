@@ -1,5 +1,5 @@
 """PDF of one registry item ("c:<certificate id>", "ml:<VIZU-Multilevel attempt id>", "mt:<Multilevel Modelltest attempt id>" or
-"ga1:<Goethe A1 Modelltest attempt id>").
+"ga1:<Goethe A1 Modelltest attempt id>" or "ga2:<Goethe A2 Modelltest attempt id>").
 `owner` set = student access (only their own); None = admin access."""
 
 from uuid import UUID
@@ -70,4 +70,16 @@ def certificate_pdf(db: Session, item_id: str, owner: User | None) -> Response:
         except goethe_a1_certificate.CertificateUnavailable as exc:
             raise HTTPException(status_code=404, detail=f"NO_CERTIFICATE_{exc.reason}") from None
         return goethe_a1_certificate.certificate_pdf_response(data)
+    if kind == "ga2":
+        from app.models.mock_test_attempt import MockTestAttempt
+        from app.services.mock_exam import goethe_a2_certificate
+
+        attempt = db.get(MockTestAttempt, uid)
+        if attempt is None or (owner is not None and str(attempt.user_id) != str(owner.id)):
+            raise HTTPException(status_code=404, detail="Certificate not found")
+        try:
+            data = goethe_a2_certificate.build(db, attempt, owner)  # passed attempts only, from the stored result
+        except goethe_a2_certificate.CertificateUnavailable as exc:
+            raise HTTPException(status_code=404, detail=f"NO_CERTIFICATE_{exc.reason}") from None
+        return goethe_a2_certificate.certificate_pdf_response(data)
     raise HTTPException(status_code=404, detail="Certificate not found")

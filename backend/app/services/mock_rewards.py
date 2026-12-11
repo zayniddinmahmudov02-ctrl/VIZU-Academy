@@ -7,7 +7,7 @@ Business rules (all checked on the server, never trusted from the browser):
 * One row per (student, level) (`mock_reward_entitlements`, unique): a repeated medal event, a parallel request or a re-run of the backfill
   inserts nothing (INSERT … ON CONFLICT DO NOTHING). A revoked reward is never re-granted automatically.
 * The reward is no payment: no order, no receipt, no price, the payment history is never touched.
-* It opens one product only (GOETHE_A1 or MULTILEVEL, snapshot of the rule at grant time); see `vizu_pay/access.py:has_mock_reward_access`.
+* It opens one product only (GOETHE_A1, GOETHE_A2 or MULTILEVEL, snapshot of the rule at grant time); see `vizu_pay/access.py:has_mock_reward_access`.
 * Students whose course was finished before a rule was enabled get the reward only through the reviewed backfill (`backfill_plan` /
   `backfill_apply`, script `app/scripts/mock_rewards_backfill.py`) unless the rule says `grant_existing`.
 * Manual grant / revoke / backfill need a reason, are Super-Admin only, are written to `mock_reward_events` and the audit log.
@@ -32,6 +32,7 @@ from app.models.mock_reward import (
     ACTION_REVOKED,
     COURSE_LEVELS,
     PRODUCT_GOETHE_A1,
+    PRODUCT_GOETHE_A2,
     PRODUCT_MULTILEVEL,
     PRODUCTS,
     REWARD_TYPE_COURSE_COMPLETION,
@@ -52,8 +53,8 @@ logger = logging.getLogger(__name__)
 
 CACHE_KEY = "vizu_pay_access:mock_reward"
 MEDAL_CONDITIONS = ("LEVEL_COURSE_COMPLETED", "LEVEL_LESSONS_COMPLETED")
-PRODUCT_LINKS = {PRODUCT_GOETHE_A1: "/vorbereitung/goethe-a1", PRODUCT_MULTILEVEL: "/vorbereitung/multilevel"}
-PRODUCT_LABELS = {PRODUCT_GOETHE_A1: "Goethe A1 Modelltests", PRODUCT_MULTILEVEL: "Multilevel B1–C1 Modelltests"}
+PRODUCT_LINKS = {PRODUCT_GOETHE_A1: "/vorbereitung/goethe-a1", PRODUCT_GOETHE_A2: "/vorbereitung/goethe-a2", PRODUCT_MULTILEVEL: "/vorbereitung/multilevel"}
+PRODUCT_LABELS = {PRODUCT_GOETHE_A1: "Goethe A1 Modelltests", PRODUCT_GOETHE_A2: "Goethe A2 Modelltests", PRODUCT_MULTILEVEL: "Multilevel B1–C1 Modelltests"}
 REASON_MIN, REASON_MAX = 5, 500
 MAX_VALID_DAYS = 3650
 
@@ -216,10 +217,13 @@ def product_tests(db: Session, product: str | None) -> list:
     """The published Modelltests of a product."""
     from app.models.model_test import ModelTest
     from app.services.mock_exam import goethe_a1 as goethe
+    from app.services.mock_exam import goethe_a2
     from app.services.mock_exam import multilevel_exam_service as exam
 
     if product == PRODUCT_GOETHE_A1:
         ids = goethe.level_ids(db)
+    elif product == PRODUCT_GOETHE_A2:
+        ids = goethe_a2.level_ids(db)
     elif product == PRODUCT_MULTILEVEL:
         ids = exam._multilevel_level_ids(db)
     else:

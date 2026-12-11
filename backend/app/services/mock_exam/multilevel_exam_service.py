@@ -27,7 +27,7 @@ Settings live in app_settings["multilevel_scoring"]; changing them recomputes th
 
 Goethe A1 Modelltests (goethe_a1, 2026-11-30) run on the same engine (same attempts, sections, timers, saving, AI worker, overrides). Only the
 scoring differs there: a section score is the raw 0–12, the total 0–60 with Hören / Sprechen × 1.5, passed from 30 → certificate
-(goethe_a1_certificate). The Multilevel settings never apply to them."""
+(goethe_a1_certificate / goethe_a2_certificate). The Multilevel settings never apply to them."""
 
 import json
 import re
@@ -71,7 +71,7 @@ from app.models.user import User
 from app.models.writing_task import WritingTask
 from app.services.mock_exam import goethe_a1 as goethe
 from app.services.mock_exam import goethe_a1_certificate
-from app.services.mock_exam import goethe_a2
+from app.services.mock_exam import goethe_a2, goethe_a2_certificate
 from app.services.mock_exam import multilevel_certificate
 from app.services.mock_exam import multilevel_scoring as scoring
 from app.services.mock_exam.multilevel_service import LEVEL_TITLE
@@ -815,7 +815,7 @@ def _goethe_summary(attempt: MockTestAttempt, secs: dict[str, MockAttemptSection
                              "passed": _taken(secs[t]) and g.section_passed(t, secs[t].score)}
                             if t in secs else None) for t in SECTIONS},
            "final_score": attempt.total_score if graded else None, "final_max": g.TOTAL_MAX, "cefr_level": None,
-           "certificate": goethe_a1_certificate.view(attempt, secs) if g is goethe else None}
+           "certificate": goethe_a1_certificate.view(attempt, secs) if g is goethe else goethe_a2_certificate.view(attempt, secs)}
     if g is goethe_a2:  # the three pass conditions with the exact (decimal) points, computed on the server
         raws = {t: secs[t].score if t in secs and secs[t].score is not None else None for t in SECTIONS}
         done = graded and all(v is not None for v in raws.values())

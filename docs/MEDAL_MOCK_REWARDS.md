@@ -21,7 +21,7 @@ the five seeded medals are inactive, all rules disabled, 0 entitlements, nothing
 | Level | Medal key | Opens | Notes |
 | --- | --- | --- | --- |
 | A1 | `level-a1` | Goethe A1 Modelltests (provider GOETHE, level A1, up to 10) | A1 course owners already get these free (`owns_level(user,"A1")`) — the reward matters for students who completed the A1 course by other means (group, promo, expired access) |
-| A2 | `level-a2` | **nothing yet** (`product` NULL) | stored and shown ("vorgemerkt"), opens tests automatically once the admin maps a product |
+| A2 | `level-a2` | Goethe A2 Modelltests (`GOETHE_A2`, migration `e8c4a1f7b3d6`, 2026-12-11; before: `product` NULL) | opens only the A2 tests (all 10, free); the rule stays disabled and the medal inactive until a Super Admin enables them |
 | B1 / B2 / C1 | `level-b1`, `level-b2`, `level-c1` | VIZU Multilevel B1–C1 Modelltests (level title "Multilevel B1–C1") | each level reward opens the **same** Multilevel set (there are no separate B1 / B2 / C1 tests) |
 
 The admin can change medal and product per level (Admin → Achievements / Medals → "Mock-Belohnungen"). The product is snapshotted on the

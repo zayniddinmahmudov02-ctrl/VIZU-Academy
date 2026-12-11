@@ -1,10 +1,12 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowLeft, Check, X } from "lucide-react";
+import { ArrowLeft, Award, Check, Download, Loader2, X } from "lucide-react";
 
+import { fetchMyCertificatePdf } from "@/features/certificates/services/my-certificates-service";
 import AiEvaluationDetails from "@/features/vorbereitung/components/multilevel/ai-evaluation-details";
 import AnswerReview from "@/features/vorbereitung/components/multilevel/answer-review";
 import GoetheA2Footer from "@/features/vorbereitung/components/goethe-a2-footer";
@@ -14,9 +16,10 @@ import { formatDuration, SECTION_LABEL_KEY } from "@/features/vorbereitung/lib/m
 import { getResult } from "@/features/vorbereitung/services/multilevel-exam-service";
 import type { ExamResult, ResultSection } from "@/features/vorbereitung/types/multilevel-exam.types";
 import { useTranslation } from "@/lib/i18n/use-translation";
+import { openBlob } from "@/lib/save-blob";
 
 // Result of a finished Goethe A2 Modelltest — all numbers from the server: total / 100 with its Prädikat, the three pass conditions (total 60, written 45,
-// spoken 15) with the exact points, the four parts (right answers → points, Schreiben / Sprechen by the AI), the answers and — only now — the transcripts.
+// spoken 15) with the exact points, the certificate of a passed exam, the four parts (right answers → points, Schreiben / Sprechen by the AI), the answers and — only now — the transcripts.
 export default function GoetheA2ResultPage() {
   const { attemptId } = useParams<{ attemptId: string }>();
   const { t } = useTranslation();
@@ -58,6 +61,8 @@ export default function GoetheA2ResultPage() {
           </header>
 
           <PassConditions result={result} />
+
+          <CertificateCard result={result} />
 
           <div className="grid gap-3 sm:grid-cols-2">
             {inGoetheA2Order(result.sections).map((s) => <SectionCard key={s.type} s={s} />)}
@@ -109,6 +114,50 @@ function PassConditions({ result }: { result: ExamResult }) {
           </li>
         ))}
       </ul>
+    </section>
+  );
+}
+
+/** The certificate of a passed exam (built on the server from this attempt) or why there is none yet. */
+function CertificateCard({ result }: { result: ExamResult }) {
+  const { t } = useTranslation();
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState(false);
+  const cert = result.certificate;
+  if (!cert || result.status === "IN_PROGRESS") return null;
+
+  async function download() {
+    if (!cert?.item_id) return;
+    setBusy(true);
+    setError(false);
+    try {
+      openBlob(await fetchMyCertificatePdf(cert.item_id), `VIZU-Zertifikat-Goethe-A2-${cert.number}.pdf`);
+    } catch {
+      setError(true);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <section className="rounded-2xl bg-surface-card p-5 ring-1 ring-surface-border" data-testid="goethe-certificate" data-available={cert.available ? "1" : "0"}>
+      <h2 className="flex items-center gap-2 text-base font-semibold text-text-primary"><Award size={18} className="shrink-0 text-warning" /> {t("goetheA2.certificateTitle")}</h2>
+      {cert.available ? (
+        <div className="mt-2 space-y-2 text-sm">
+          <p className="text-text-primary">{t("goetheA2.certificateReady")}</p>
+          <p className="text-text-secondary">{t("multilevelExam.certificateNumber")}: <span className="break-all font-mono text-xs text-text-primary" data-testid="goethe-certificate-number">{cert.number}</span></p>
+          <button onClick={() => void download()} disabled={busy} data-testid="goethe-certificate-download"
+            className="inline-flex items-center gap-1.5 rounded-full bg-accent-blue px-4 py-2 text-sm font-semibold text-white hover:bg-accent-blue-hover disabled:opacity-50">
+            {busy ? <Loader2 size={14} className="animate-spin" /> : <Download size={14} />} {t("multilevelExam.certificateDownload")}
+          </button>
+          <p className="text-xs text-text-muted">{t("multilevelExam.certificateInList")}</p>
+          {error && <p className="text-xs text-danger" role="alert">{t("multilevelExam.certificateError")}</p>}
+        </div>
+      ) : (
+        <p className="mt-2 text-sm text-text-secondary" data-testid="goethe-certificate-reason">
+          {t(cert.reason === "NOT_PASSED" ? "goetheA2.certificateNOT_PASSED" : "goetheA2.certificateNOT_GRADED")}
+        </p>
+      )}
     </section>
   );
 }

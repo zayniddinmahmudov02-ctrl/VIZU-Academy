@@ -183,13 +183,14 @@ def mock_reward_products(user: User | None) -> set:
 
 
 def has_mock_reward_access(model_test, user: User | None) -> bool:
-    """The test belongs to a product the student's completion rewards open (Goethe A1 or Multilevel); the level is matched by the product, so a reward
-    never opens another one."""
+    """The test belongs to a product the student's completion rewards open (Goethe A1, Goethe A2 or Multilevel); the level is matched by the product, so a
+    reward never opens another one."""
     if user is None:
         return False
-    from app.models.mock_reward import PRODUCT_GOETHE_A1, PRODUCT_MULTILEVEL
+    from app.models.mock_reward import PRODUCT_GOETHE_A1, PRODUCT_GOETHE_A2, PRODUCT_MULTILEVEL
 
-    product = PRODUCT_GOETHE_A1 if is_goethe_a1_model_test(model_test) else PRODUCT_MULTILEVEL if is_multilevel_model_test(model_test) else None
+    product = (PRODUCT_GOETHE_A1 if is_goethe_a1_model_test(model_test) else PRODUCT_GOETHE_A2 if is_goethe_a2_model_test(model_test)
+               else PRODUCT_MULTILEVEL if is_multilevel_model_test(model_test) else None)
     return product is not None and product in mock_reward_products(user)
 
 
@@ -230,6 +231,7 @@ def can_access_model_test(model_test, user: User | None) -> bool:
             has_free_goethe_or_multilevel_attempt(model_test, user)
             or owns_level(user, "A2")
             or has_goethe_a2_entitlement(user)
+            or has_mock_reward_access(model_test, user)  # or the free A2 course-completion reward
         )
     if is_multilevel_model_test(model_test):
         # Modelltest 1: only the student's first attempt is free.

@@ -251,7 +251,8 @@ def certificates(db: Session) -> dict:
     issued = db.scalar(select(func.count(func.distinct(final.c.id))).select_from(final).join(User, User.id == final.c.user_id)
                        .where(final.c.certificate_number.isnot(None), student))
     by_category[SOURCE_VIZU_MULTILEVEL] += int(issued or 0)
-    derived = certificate_registry.modelltest_certificates.collect(db) + certificate_registry.goethe_certificates.collect(db)
+    derived = (certificate_registry.modelltest_certificates.collect(db) + certificate_registry.goethe_certificates.collect(db)
+               + certificate_registry.goethe_a2_certificates.collect(db))
     if derived:
         holders = {item["attempt"].user_id for item in derived}
         eligible = set(db.scalars(select(User.id).where(User.id.in_(holders), student)))

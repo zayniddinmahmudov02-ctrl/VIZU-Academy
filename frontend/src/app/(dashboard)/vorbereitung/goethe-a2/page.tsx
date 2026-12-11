@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowLeft, Clock3, History, Lock, LockOpen, PlayCircle } from "lucide-react";
+import { ArrowLeft, Clock3, Gift, History, Lock, LockOpen, PlayCircle } from "lucide-react";
 
 import Button from "@/components/ui/button";
 import GoetheA2Footer from "@/features/vorbereitung/components/goethe-a2-footer";
@@ -81,6 +81,11 @@ export default function GoetheA2Page() {
                   {t(access === "LOCKED" ? "goetheA2.locked" : access === "OPEN" ? (exam.number === 1 ? "goetheA2.free" : "goetheA2.open") : "goetheA2.preparing")}
                 </span>
               </div>
+              {exam.reward_unlocked && !exam.is_locked && (
+                <p className="inline-flex w-fit items-center gap-1 rounded-full bg-success/10 px-2.5 py-0.5 text-xs font-bold text-success" title={t("mockRewards.badgeTitle")} data-testid="exam-reward-badge">
+                  <Gift size={12} aria-hidden="true" /> {t("mockRewards.badge")}
+                </p>
+              )}
               <ul className="space-y-1.5 text-sm">
                 {inGoetheA2Order(exam.sections).map((s) => (
                   <li key={s.type} className="flex items-center justify-between gap-2">

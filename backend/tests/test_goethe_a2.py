@@ -87,6 +87,44 @@ class TestScoring(unittest.TestCase):
             goethe.validate_sprechen({"aufgabe": 6, "wortschatz": 1, "strukturen": 1, "aussprache": 1}, [p | {"transcript": "x"} for p in silent])
 
 
+class TestCertificate(unittest.TestCase):
+    """The A2 certificate exists only for a passed exam (no pass mark per part) — pure rules + PDF, no database."""
+
+    def _attempt(self, **kw):
+        from datetime import datetime, timezone
+        from types import SimpleNamespace
+
+        base = {"id": uuid.uuid4(), "status": "GRADED", "result_rule": "GA2", "total_score": 80, "result_level": "GUT",
+                "submitted_at": datetime(2026, 12, 11, 9, 0, tzinfo=timezone.utc), "started_at": datetime(2026, 12, 11, 8, 0, tzinfo=timezone.utc)}
+        return SimpleNamespace(**(base | kw))
+
+    def test_only_a_graded_passed_exam_has_one(self):
+        from app.services.mock_exam import goethe_a2_certificate as cert
+
+        for level in ("SEHR_GUT", "GUT", "BEFRIEDIGEND", "BESTANDEN"):
+            self.assertIsNone(cert.unavailable_reason(self._attempt(result_level=level)), level)
+        self.assertEqual(cert.unavailable_reason(self._attempt(result_level="NICHT_BESTANDEN", total_score=59)), "NOT_PASSED")
+        for bad in ({"status": "SUBMITTED", "total_score": None, "result_level": "PENDING"}, {"result_rule": "GA1"}, {"result_rule": None}, {"total_score": None}):
+            self.assertEqual(cert.unavailable_reason(self._attempt(**bad)), "NOT_GRADED", bad)
+        a = self._attempt()
+        self.assertEqual(cert.view(a), {"available": True, "reason": None, "level": "A2", "number": cert.certificate_number(a), "item_id": f"ga2:{a.id}"})
+        self.assertEqual(cert.view(self._attempt(result_level="NICHT_BESTANDEN")), {"available": False, "reason": "NOT_PASSED", "level": None, "number": None, "item_id": None})
+        self.assertRegex(cert.certificate_number(a), r"^VIZU-GA2-2026-[0-9A-F]{10}$")
+
+    def test_the_pdf_is_rendered_from_the_four_parts(self):
+        from app.services.mock_exam import goethe_a2_certificate as cert
+        from app.services.mock_exam.goethe_a1_certificate import CertificateData
+
+        a = self._attempt()
+        data = CertificateData(student_name="Test Student", test_title="Modelltest 3", total=80, grade="gut",
+                               parts=(("Hören", 20.0, 25), ("Lesen", 21.25, 25), ("Schreiben", 18.75, 25), ("Sprechen", 20.0, 25)),
+                               exam_date=a.submitted_at, certificate_number=cert.certificate_number(a), level="A2", all_passed=True)
+        response = cert.certificate_pdf_response(data)
+        self.assertEqual((response.media_type, response.body[:4], response.headers["cache-control"]), ("application/pdf", b"%PDF", "private, no-store"))
+        self.assertGreater(len(response.body), 3000)
+        self.assertIn("Goethe-A2-VIZU-GA2-2026-", response.headers["content-disposition"])
+
+
 class TestData(unittest.TestCase):
     def test_ten_complete_modelltests(self):
         doc = importer.load_doc()
@@ -356,6 +394,11 @@ class TestGoetheA2Flow(unittest.TestCase):
             self.assertEqual(locked.exception.status_code, 403)
             status = goethe_a2_product.status(db, student)
             self.assertEqual((status["product"]["price"], status["has_access"], status["included_with_a2"], status["tests"]["free"]), (29000, False, False, 1))
+            from app.services.coin import catalog  # the Coin Shop lists the product next to the A1 one (server price, own status)
+
+            shop = next(i for i in catalog.catalog(db, student)["items"] if i["key"] == "product:goethe_a2")
+            self.assertEqual((shop["category"], shop["level"], shop["price_uzs"], shop["status"], shop["name"]), ("GOETHE", "A2", 29000, "AVAILABLE", "Goethe A2 Modelltest"))
+            self.assertNotIn("product:goethe_a2", [a["key"] for a in catalog.my_products(db, student)["active"]])
 
             # ---- an all-correct exam: 100 points, passed
             attempt = exam.start_attempt(db, student, first.id)
@@ -379,6 +422,23 @@ class TestGoetheA2Flow(unittest.TestCase):
             self.assertTrue(all(q["explanation"] for q in hoeren["review"][:5]))
             note = db.scalar(select(Notification).where(Notification.user_id == student.id).order_by(Notification.created_at.desc()))
             self.assertEqual(note.link_path, f"/vorbereitung/goethe-a2/ergebnis/{attempt.id}")
+
+            # ---- the certificate of the passed exam: derived from the attempt, only its owner (or staff) gets the PDF
+            from app.services.certificate import pdf_access, registry
+
+            cert = result["certificate"]
+            self.assertEqual((cert["available"], cert["reason"], cert["level"], cert["item_id"]), (True, None, "A2", f"ga2:{attempt.id}"))
+            self.assertRegex(cert["number"], r"^VIZU-GA2-\d{4}-[0-9A-F]{10}$")
+            pdf = pdf_access.certificate_pdf(db, cert["item_id"], student)
+            self.assertEqual((pdf.media_type, pdf.body[:4], pdf.headers["cache-control"]), ("application/pdf", b"%PDF", "private, no-store"))
+            self.assertIn("Goethe-A2", pdf.headers["content-disposition"])
+            with self.assertRaises(HTTPException) as nope:
+                pdf_access.certificate_pdf(db, cert["item_id"], other)
+            self.assertEqual(nope.exception.status_code, 404)
+            self.assertEqual(pdf_access.certificate_pdf(db, cert["item_id"], None).status_code, 200)  # the admin path (no owner)
+            mine = [i for i in registry.for_student(db, student)["items"] if i["id"].startswith("ga2:")]
+            self.assertEqual([(i["id"], i["level"], i["score"], i["score_max"], i["certificate_number"]) for i in mine], [(cert["item_id"], "A2", 100, 100, cert["number"])])
+            self.assertEqual([i for i in registry.for_student(db, other)["items"] if i["id"].startswith("ga2:")], [])
             with self.assertRaises(HTTPException) as again:  # Modelltest 1: only the first attempt is free
                 exam.start_attempt(db, student, first.id)
             self.assertEqual((again.exception.status_code, again.exception.detail), (403, "PREMIUM_REQUIRED"))
@@ -402,6 +462,14 @@ class TestGoetheA2Flow(unittest.TestCase):
             wrong = exam.results(db, other, attempt2.id)
             self.assertEqual((wrong["total_score"], wrong["result_level"], wrong["passed"]), (0, "NICHT_BESTANDEN", False))
             self.assertEqual({s["type"]: s["score"] for s in wrong["sections"]}, {"LESEN": 0, "HOEREN": 0, "SCHREIBEN": 0, "SPRECHEN": 0})
+            self.assertEqual((wrong["certificate"]["available"], wrong["certificate"]["reason"], wrong["certificate"]["item_id"]), (False, "NOT_PASSED", None))
+            with self.assertRaises(HTTPException) as no_cert:  # a failed exam has no certificate, not even by guessing the id
+                pdf_access.certificate_pdf(db, f"ga2:{attempt2.id}", other)
+            self.assertEqual((no_cert.exception.status_code, no_cert.exception.detail), (404, "NO_CERTIFICATE_NOT_PASSED"))
+            shop_other = next(i for i in catalog.catalog(db, other)["items"] if i["key"] == "product:goethe_a2")
+            self.assertEqual(shop_other["status"], "OWNED")  # student b holds the Goethe A2 entitlement (added above)
+            active = [a for a in catalog.my_products(db, other)["active"] if a["key"] == "product:goethe_a2"]
+            self.assertEqual([(a["category"], a["href"], a["levels"], a["source"]) for a in active], [("GOETHE", "/vorbereitung/goethe-a2", ["A2"], SOURCE_PAYMENT)])
 
             # ---- the three pass conditions (Super Admin override of the raw parts, 0–20 each)
             def override(**raws):
@@ -412,13 +480,16 @@ class TestGoetheA2Flow(unittest.TestCase):
 
             # total 62 and written 50 are fine, but Sprechen 0 < 12 raw (15 points): not passed
             self.assertEqual(override(lesen=20, hoeren=20, schreiben=10, sprechen=0), (62, "NICHT_BESTANDEN", False))
+            self.assertFalse(exam.results(db, other, attempt2.id)["certificate"]["available"])  # written 50 and total 62 are not enough alone
             self.assertEqual(override(sprechen=12), (77, "BEFRIEDIGEND", True))
+            self.assertEqual(exam.results(db, other, attempt2.id)["certificate"]["available"], True)  # the override changed the result, so the certificate follows it
             # total 62 and Sprechen 20, but written only 30 raw = 37.5 < 45: not passed
             self.assertEqual(override(lesen=5, hoeren=5, schreiben=20, sprechen=20), (62, "NICHT_BESTANDEN", False))
             # exactly on the three limits: total 60, written 45, spoken 15
             self.assertEqual(override(lesen=10, hoeren=10, schreiben=16, sprechen=12), (60, "BESTANDEN", True))
             # one raw point below: 58.75 shows as 58 and is not passed
             self.assertEqual(override(schreiben=15), (58, "NICHT_BESTANDEN", False))
+            self.assertEqual(exam.results(db, other, attempt2.id)["certificate"]["reason"], "NOT_PASSED")
             with self.assertRaises(HTTPException) as too_high:
                 exam.override_section(db, admin, attempt2.id, "HOEREN", 21, "Test")
             self.assertEqual(too_high.exception.status_code, 422)
