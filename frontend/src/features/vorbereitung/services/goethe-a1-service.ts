@@ -35,3 +35,47 @@ export async function getGoetheAdminTests(): Promise<GoetheAdminTest[]> {
 export async function getGoetheAdminAttempts(): Promise<AdminAttemptRow[]> {
   return ensureArray<AdminAttemptRow>((await api.get(`${ADMIN}/attempts`)).data);
 }
+
+// ── new illustrations (pilot): staff review; a decision never changes a Modelltest (services/mock_exam/goethe_a1_illustrations.py) ──
+export type IllustrationStatus = "PENDING" | "APPROVED" | "REJECTED";
+
+export interface GoetheIllustration {
+  asset_id: string;
+  model_test_number: number;
+  model_test_id: string;
+  section: string;
+  teil: number;
+  question_no: number;
+  question_id: string;
+  question_text: string;
+  option: string;
+  option_text: string;
+  old_image: string;
+  old_image_url: string;
+  old_position: string;
+  concept: string;
+  status: IllustrationStatus;
+  decided_at: string | null;
+  note: string | null;
+}
+
+export interface GoetheIllustrations {
+  items: GoetheIllustration[];
+  composites: { name: string; covers: string[]; note: string | null }[];
+  summary: Record<IllustrationStatus | "total", number>;
+  live_exam_changed: boolean;
+}
+
+export async function getGoetheIllustrations(): Promise<GoetheIllustrations> {
+  return (await api.get(`${ADMIN}/illustrations`)).data;
+}
+
+export async function decideGoetheIllustration(assetId: string, status: IllustrationStatus, note: string | null): Promise<GoetheIllustration> {
+  return (await api.put(`${ADMIN}/illustrations/${encodeURIComponent(assetId)}`, { status, note: note || null })).data;
+}
+
+/** The files need the staff token, so they are fetched as blobs (an <img src> cannot send it). */
+export async function fetchGoetheIllustrationBlob(path: "image" | "composite", name: string): Promise<Blob> {
+  const url = path === "image" ? `${ADMIN}/illustrations/${encodeURIComponent(name)}/image` : `${ADMIN}/illustrations/composite/${encodeURIComponent(name)}`;
+  return (await api.get(url, { responseType: "blob" })).data;
+}

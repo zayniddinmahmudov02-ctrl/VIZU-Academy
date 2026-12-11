@@ -1,0 +1,187 @@
+"""Goethe A1 Modelltest illustrations (pilot 2026-12-11): the mapping / inventory files are consistent (every new picture exists, hash and ids match, the
+ORIGINAL pictures are untouched), and over HTTP (PostgreSQL via VIZU_WB_TEST_DB_URL + httpx) staff-only access, the approve / reject decision, the audit
+entry and that a decision never touches a Modelltest picture."""
+
+import hashlib
+import json
+import os
+import unittest
+import uuid
+from pathlib import Path
+
+DB_URL = os.environ.get("VIZU_WB_TEST_DB_URL")
+try:
+    import httpx  # noqa: F401
+
+    HAVE_HTTPX = True
+except ImportError:  # the server has no httpx; these tests only run locally
+    HAVE_HTTPX = False
+
+DATA = Path(__file__).resolve().parents[1] / "app" / "data" / "goethe_a1"
+V2 = DATA / "images_v2"
+API = "/api/v1/admin/goethe-a1/illustrations"
+
+
+def sha(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+class TestAssetFiles(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.mapping = json.loads((V2 / "mapping.json").read_text(encoding="utf-8"))
+        cls.inventory = json.loads((V2 / "inventory.json").read_text(encoding="utf-8"))
+
+    def test_five_pilot_pictures_each_with_a_file_a_source_and_matching_hashes(self):
+        items = self.mapping["items"]
+        self.assertEqual(len(items), 5)
+        self.assertEqual(len({i["asset_id"] for i in items}), 5)
+        for item in items:
+            self.assertEqual(sha(V2 / item["new_image"]), item["new_image_sha256"], item["asset_id"])
+            self.assertTrue((V2 / item["new_source"]).is_file(), item["asset_id"])
+            self.assertNotIn("<text", (V2 / item["new_source"]).read_text(encoding="utf-8"), "pictures must not carry text")
+            self.assertEqual(item["status"], "PILOT")
+        for composite in self.mapping["composites"]:
+            self.assertTrue((V2 / "pilot" / composite["name"]).is_file())
+            self.assertTrue(composite["pilot_preview_only"])
+
+    def test_the_original_pictures_are_untouched(self):
+        self.assertEqual(self.inventory["page_images"], 20)
+        seen = 0
+        for test in self.inventory["tests"]:
+            for part, key in (("hoeren_teil1", "image"), ("sprechen_teil3", "image")):
+                path = DATA / "images" / test[part][key]
+                self.assertEqual(sha(path), test[part]["image_sha256"], path.name)  # the live picture == the audited one
+                seen += 1
+        self.assertEqual(seen, 20)
+        for item in self.mapping["items"]:
+            self.assertEqual(sha(DATA / "images" / item["old_image"]), item["old_image_sha256"])
+        self.assertFalse(any(p.parent.name == "images" for p in V2.rglob("*") if p.is_file()), "new assets must not be written into images/")
+
+    def test_inventory_counts_and_pilot_ids(self):
+        self.assertEqual((self.inventory["hoeren_option_pictures"], self.inventory["sprechen_cards"]), (180, 60))
+        slots, questions = {}, {}
+        for test in self.inventory["tests"]:
+            self.assertEqual(len(test["sprechen_teil3"]["cards"]), 6)
+            for q in test["hoeren_teil1"]["pictures"]:
+                self.assertEqual(len(q["options"]), 3)
+                questions[q["question_id"]] = q
+                for slot in q["slots"]:
+                    slots[slot] = q["question_id"]
+        self.assertEqual(len(slots), 180)
+        for item in self.mapping["items"]:
+            self.assertEqual(slots[item["asset_id"]], item["question_id"], item["asset_id"])
+            q = questions[item["question_id"]]
+            self.assertEqual(q["options"]["abc".index(item["option"])], item["option_text"])
+
+
+@unittest.skipUnless(DB_URL and HAVE_HTTPX, "integration test: needs VIZU_WB_TEST_DB_URL and httpx")
+class TestIllustrationApi(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        from fastapi.testclient import TestClient
+        from sqlalchemy import create_engine
+        from sqlalchemy.orm import sessionmaker
+
+        import app.models  # noqa: F401
+        from app.main import app
+
+        cls.client = TestClient(app)
+        cls.engine = create_engine(DB_URL)
+        cls.Session = sessionmaker(bind=cls.engine, expire_on_commit=False)
+        cls.user_ids: list = []
+
+    @classmethod
+    def tearDownClass(cls):
+        from sqlalchemy import delete
+
+        from app.models.app_setting import AppSetting
+        from app.models.audit_log import AuditLog
+        from app.models.user import User
+
+        with cls.Session() as db:
+            db.execute(delete(AuditLog).where(AuditLog.actor_id.in_(cls.user_ids)))
+            db.execute(delete(AppSetting).where(AppSetting.key == "goethe_a1_illustrations"))
+            db.execute(delete(User).where(User.id.in_(cls.user_ids)))
+            db.commit()
+        cls.engine.dispose()
+
+    def setUp(self):
+        from sqlalchemy import delete
+
+        from app.models.app_setting import AppSetting
+
+        with self.Session() as db:
+            db.execute(delete(AppSetting).where(AppSetting.key == "goethe_a1_illustrations"))
+            db.commit()
+
+    def make(self, role):
+        from app.core.security.jwt import create_user_token
+        from app.models.user import User
+
+        tag = uuid.uuid4().hex[:10]
+        with self.Session() as db:
+            user = User(email=f"gil-{tag}@vizu-statistics.org.uz", username=f"gil_{tag}", password_hash="x", is_active=True, is_verified=True,
+                        is_superuser=False, role=role, is_banned=False, preferred_language="uz")
+            db.add(user)
+            db.commit()
+            self.user_ids.append(user.id)
+            return user.id, {"Authorization": f"Bearer {create_user_token(user)}"}
+
+    def test_every_endpoint_needs_staff_and_decisions_need_a_content_editor(self):
+        calls = [("GET", API), ("GET", f"{API}/mt01-h1-q1-a/image"), ("GET", f"{API}/composite/mt01-h1-aufgaben-1-2.png"),
+                 ("PUT", f"{API}/mt01-h1-q1-a")]
+        body = {"status": "APPROVED"}
+        _, student = self.make("STUDENT")
+        _, support = self.make("SUPPORT")
+        for method, path in calls:
+            self.assertEqual(self.client.request(method, path, json=body).status_code, 401, path)
+            self.assertEqual(self.client.request(method, path, json=body, headers=student).status_code, 403, path)
+        self.assertEqual(self.client.get(API, headers=support).status_code, 200)
+        self.assertEqual(self.client.get(f"{API}/mt01-h1-q1-a/image", headers=support).status_code, 200)
+        self.assertEqual(self.client.put(f"{API}/mt01-h1-q1-a", json=body, headers=support).status_code, 403)
+
+    def test_files_are_private_png_and_unknown_ids_never_reach_the_disk(self):
+        _, editor = self.make("CONTENT_MANAGER")
+        r = self.client.get(f"{API}/mt01-h1-q1-a/image", headers=editor)
+        self.assertEqual((r.status_code, r.headers["content-type"], r.headers["cache-control"]), (200, "image/png", "private, no-store"))
+        self.assertTrue(r.content.startswith(b"\x89PNG"))
+        c = self.client.get(f"{API}/composite/mt01-h1-aufgaben-1-2.png", headers=editor)
+        self.assertEqual((c.status_code, c.headers["cache-control"]), (200, "private, no-store"))
+        for bad in ("nope", "..%2F..%2Fetc%2Fpasswd", "mt01-h1-q1-z"):
+            self.assertEqual(self.client.get(f"{API}/{bad}/image", headers=editor).status_code, 404, bad)
+        for bad in ("mapping.json", "..%2Fmapping.json", "x.png"):
+            self.assertEqual(self.client.get(f"{API}/composite/{bad}", headers=editor).status_code, 404, bad)
+
+    def test_decision_is_recorded_audited_and_changes_no_modelltest(self):
+        from sqlalchemy import func, select
+
+        from app.models.audit_log import AuditLog
+        from app.models.listening_content import ListeningContent
+
+        admin_id, editor = self.make("ADMIN")
+        with self.Session() as db:
+            before = db.scalar(select(func.count()).select_from(ListeningContent).where(ListeningContent.image_url.like("%images_v2%")))
+        first = self.client.get(API, headers=editor).json()
+        self.assertEqual(first["summary"], {"PENDING": 5, "APPROVED": 0, "REJECTED": 0, "total": 5})
+        self.assertFalse(first["live_exam_changed"])
+        ok = self.client.put(f"{API}/mt01-h1-q1-a", json={"status": "APPROVED", "note": "  passt  "}, headers=editor)
+        self.assertEqual((ok.status_code, ok.json()["status"], ok.json()["note"]), (200, "APPROVED", "passt"))
+        self.assertEqual(self.client.put(f"{API}/mt01-h1-q2-c", json={"status": "REJECTED", "note": "Mütze zu groß"}, headers=editor).json()["status"], "REJECTED")
+        after = self.client.get(API, headers=editor).json()
+        self.assertEqual(after["summary"], {"PENDING": 3, "APPROVED": 1, "REJECTED": 1, "total": 5})
+        self.assertEqual(self.client.put(f"{API}/mt01-h1-q1-a", json={"status": "PENDING"}, headers=editor).json()["status"], "PENDING")
+        with self.Session() as db:
+            actions = list(db.scalars(select(AuditLog.details).where(AuditLog.actor_id == str(admin_id), AuditLog.action == "goethe_a1_illustration_decision")))
+            self.assertEqual(sorted(actions), ["mt01-h1-q1-a -> APPROVED", "mt01-h1-q1-a -> PENDING", "mt01-h1-q2-c -> REJECTED"])
+            self.assertEqual(db.scalar(select(func.count()).select_from(ListeningContent).where(ListeningContent.image_url.like("%images_v2%"))), before)
+
+    def test_invalid_input_is_refused(self):
+        _, editor = self.make("ADMIN")
+        for body in ({"status": "PUBLISHED"}, {"status": "APPROVED", "extra": 1}, {"status": "APPROVED", "note": "x" * 301}, {}):
+            self.assertEqual(self.client.put(f"{API}/mt01-h1-q1-a", json=body, headers=editor).status_code, 422, body)
+        self.assertEqual(self.client.put(f"{API}/unknown", json={"status": "APPROVED"}, headers=editor).status_code, 404)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,1127 @@
+{
+ "page_images": 20,
+ "hoeren_option_pictures": 180,
+ "sprechen_cards": 60,
+ "tests": [
+  {
+   "model_test_number": 1,
+   "model_test_id": "20482165-1304-4e68-804f-30a2de593a2d",
+   "status": "PUBLISHED",
+   "logic_fingerprint": "e139ce801439ff89129432e2bb356a56b7c7c6a66b9072bdc79a7fc37dea7e03",
+   "hoeren_teil1": {
+    "teil_id": "9a710bd7-ff8f-4d51-8330-19482cf9881e",
+    "image": "ga01-h1.jpg",
+    "image_sha256": "10f57986e45048bfb8e68c72b29683c2f1282f87f4f0b06cfd4037d69e69c33d",
+    "pictures": [
+     {
+      "question_no": 1,
+      "question_id": "34555f06-7571-4d40-bae6-2a03e12c9777",
+      "options": [
+       "im Supermarkt.",
+       "zu Hause.",
+       "in der Arbeit."
+      ],
+      "slots": [
+       "mt01-h1-q1-a",
+       "mt01-h1-q1-b",
+       "mt01-h1-q1-c"
+      ]
+     },
+     {
+      "question_no": 2,
+      "question_id": "2ea5d426-e9ad-4818-91fa-3be011fa6884",
+      "options": [
+       "zum Supermarkt gehen.",
+       "das Essen kochen.",
+       "vor der Schule warten."
+      ],
+      "slots": [
+       "mt01-h1-q2-a",
+       "mt01-h1-q2-b",
+       "mt01-h1-q2-c"
+      ]
+     },
+     {
+      "question_no": 3,
+      "question_id": "233ec1c9-4686-4f0c-bcec-8fa79d2d66fa",
+      "options": [
+       "Mathe.",
+       "Physik.",
+       "Deutsch."
+      ],
+      "slots": [
+       "mt01-h1-q3-a",
+       "mt01-h1-q3-b",
+       "mt01-h1-q3-c"
+      ]
+     },
+     {
+      "question_no": 4,
+      "question_id": "dbafaa75-baa1-4a03-9f22-fe2179865cef",
+      "options": [
+       "am Montag.",
+       "am Wochenende.",
+       "heute Abend."
+      ],
+      "slots": [
+       "mt01-h1-q4-a",
+       "mt01-h1-q4-b",
+       "mt01-h1-q4-c"
+      ]
+     },
+     {
+      "question_no": 5,
+      "question_id": "be53cae9-b7f6-40e8-a7f4-6434f487b512",
+      "options": [
+       "Getränke.",
+       "einen Kuchen.",
+       "ein Geschenk."
+      ],
+      "slots": [
+       "mt01-h1-q5-a",
+       "mt01-h1-q5-b",
+       "mt01-h1-q5-c"
+      ]
+     },
+     {
+      "question_no": 6,
+      "question_id": "595c3494-d889-4c9e-99b6-e5b8d6e242fc",
+      "options": [
+       "besuchen.",
+       "eine Nachricht schicken.",
+       "anrufen."
+      ],
+      "slots": [
+       "mt01-h1-q6-a",
+       "mt01-h1-q6-b",
+       "mt01-h1-q6-c"
+      ]
+     }
+    ]
+   },
+   "sprechen_teil3": {
+    "teil_id": "4aa89d86-1045-416b-87e0-b1d544a1bcb7",
+    "speaking_task_id": "31f3f852-ce83-4a89-b7bb-7e340342421a",
+    "image": "ga01-s3.jpg",
+    "image_sha256": "4a30fd3da0715db56c0f2fd7eba0a4ba095c357c83ff8b3d0c856c1d8c0f55d8",
+    "cards": [
+     "mt01-s3-card1",
+     "mt01-s3-card2",
+     "mt01-s3-card3",
+     "mt01-s3-card4",
+     "mt01-s3-card5",
+     "mt01-s3-card6"
+    ],
+    "note": "6 cards, each with a ? (ask) or ! (request) mark that must be kept; no question rows exist (picture task)"
+   }
+  },
+  {
+   "model_test_number": 2,
+   "model_test_id": "f5118683-3d5a-4d85-ac51-9dd9b0538cd9",
+   "status": "PUBLISHED",
+   "logic_fingerprint": "5afb9707db656773f2cc825cf19c89cb2794ea03913ef98de2e5454f85ebffd9",
+   "hoeren_teil1": {
+    "teil_id": "78dd160b-af8e-463a-ad68-282bea7477b2",
+    "image": "ga02-h1.jpg",
+    "image_sha256": "9b29a097e9320ca07ba1c376d1fed3b41d4f7d38e3524f5c10da83fca91e8634",
+    "pictures": [
+     {
+      "question_no": 1,
+      "question_id": "61c86e7b-cda4-4a44-be42-9399677082ca",
+      "options": [
+       "Der Bauch.",
+       "Das Bein.",
+       "Der Kopf."
+      ],
+      "slots": [
+       "mt02-h1-q1-a",
+       "mt02-h1-q1-b",
+       "mt02-h1-q1-c"
+      ]
+     },
+     {
+      "question_no": 2,
+      "question_id": "387ee41a-9b28-4e7d-abee-4a058a2ef5da",
+      "options": [
+       "im Krankenhaus.",
+       "in der Schule.",
+       "zu Hause."
+      ],
+      "slots": [
+       "mt02-h1-q2-a",
+       "mt02-h1-q2-b",
+       "mt02-h1-q2-c"
+      ]
+     },
+     {
+      "question_no": 3,
+      "question_id": "9bfd98c2-e639-47e7-a8c5-492d60fedce9",
+      "options": [
+       "zu kurz.",
+       "richtig cool.",
+       "zu lang."
+      ],
+      "slots": [
+       "mt02-h1-q3-a",
+       "mt02-h1-q3-b",
+       "mt02-h1-q3-c"
+      ]
+     },
+     {
+      "question_no": 4,
+      "question_id": "87d70f72-3f8c-422f-bb80-5410335bd207",
+      "options": [
+       "zu Anna gehen.",
+       "zum Frisör gehen.",
+       "Anna anrufen."
+      ],
+      "slots": [
+       "mt02-h1-q4-a",
+       "mt02-h1-q4-b",
+       "mt02-h1-q4-c"
+      ]
+     },
+     {
+      "question_no": 5,
+      "question_id": "b14305f7-4529-42bf-bfd2-c4236d563c3d",
+      "options": [
+       "den Tee.",
+       "die Zitronen.",
+       "die Suppe."
+      ],
+      "slots": [
+       "mt02-h1-q5-a",
+       "mt02-h1-q5-b",
+       "mt02-h1-q5-c"
+      ]
+     },
+     {
+      "question_no": 6,
+      "question_id": "9aa58dad-c8ea-4a47-a994-e179a73e8682",
+      "options": [
+       "Orangen kaufen.",
+       "Honig kaufen.",
+       "zur Apotheke gehen."
+      ],
+      "slots": [
+       "mt02-h1-q6-a",
+       "mt02-h1-q6-b",
+       "mt02-h1-q6-c"
+      ]
+     }
+    ]
+   },
+   "sprechen_teil3": {
+    "teil_id": "2a57e8b4-9b30-4053-a7db-f8dc3d186c9f",
+    "speaking_task_id": "68230b37-79fb-4d3f-ad56-61ddec95b96a",
+    "image": "ga02-s3.jpg",
+    "image_sha256": "6ae23e9ea028195a622dc9240ad7ca79850b49a7ca9d0a25357a7937ada5f973",
+    "cards": [
+     "mt02-s3-card1",
+     "mt02-s3-card2",
+     "mt02-s3-card3",
+     "mt02-s3-card4",
+     "mt02-s3-card5",
+     "mt02-s3-card6"
+    ],
+    "note": "6 cards, each with a ? (ask) or ! (request) mark that must be kept; no question rows exist (picture task)"
+   }
+  },
+  {
+   "model_test_number": 3,
+   "model_test_id": "59bae05b-36cb-421c-b70e-f858b07f790d",
+   "status": "PUBLISHED",
+   "logic_fingerprint": "8778618386a66feda20ec269e9fe75c422c81b92d194c7df612bea9c5cb8a7dc",
+   "hoeren_teil1": {
+    "teil_id": "3870d6e0-6c30-43ac-8b56-4e0a24357b15",
+    "image": "ga03-h1.jpg",
+    "image_sha256": "615b8069d3ceb22a31dd3fb4c3e88aad9a896106ce633278811fa80ff2eeb84d",
+    "pictures": [
+     {
+      "question_no": 1,
+      "question_id": "63e6b7cf-544a-4924-8508-432f96db55d7",
+      "options": [
+       "Sie schlafen.",
+       "Sie arbeiten.",
+       "Sie kaufen ein."
+      ],
+      "slots": [
+       "mt03-h1-q1-a",
+       "mt03-h1-q1-b",
+       "mt03-h1-q1-c"
+      ]
+     },
+     {
+      "question_no": 2,
+      "question_id": "97f23e1a-5246-47ec-836e-7b046e83ba38",
+      "options": [
+       "18.30 Uhr",
+       "17.30 Uhr",
+       "18.00 Uhr"
+      ],
+      "slots": [
+       "mt03-h1-q2-a",
+       "mt03-h1-q2-b",
+       "mt03-h1-q2-c"
+      ]
+     },
+     {
+      "question_no": 3,
+      "question_id": "0d7a5d66-8b6d-4c54-8631-a4f33d112079",
+      "options": [
+       "Samstag, den 05.05.",
+       "Sonntag, den 09.05.",
+       "Samstag, den 09.05."
+      ],
+      "slots": [
+       "mt03-h1-q3-a",
+       "mt03-h1-q3-b",
+       "mt03-h1-q3-c"
+      ]
+     },
+     {
+      "question_no": 4,
+      "question_id": "096df073-fc57-4fb1-ae47-e60292096b97",
+      "options": [
+       "mit dem Bus und dann zu Fuß.",
+       "mit der U-Bahn und dann mit dem Bus.",
+       "mit der U-Bahn und dann zu Fuß."
+      ],
+      "slots": [
+       "mt03-h1-q4-a",
+       "mt03-h1-q4-b",
+       "mt03-h1-q4-c"
+      ]
+     },
+     {
+      "question_no": 5,
+      "question_id": "ce5759a3-46b1-461d-944c-69abe4c4c0c8",
+      "options": [
+       "85",
+       "58",
+       "75"
+      ],
+      "slots": [
+       "mt03-h1-q5-a",
+       "mt03-h1-q5-b",
+       "mt03-h1-q5-c"
+      ]
+     },
+     {
+      "question_no": 6,
+      "question_id": "07fb525d-7a04-41dd-a10a-81d90f8eb51a",
+      "options": [
+       "heute.",
+       "am Freitag.",
+       "am Samstag."
+      ],
+      "slots": [
+       "mt03-h1-q6-a",
+       "mt03-h1-q6-b",
+       "mt03-h1-q6-c"
+      ]
+     }
+    ]
+   },
+   "sprechen_teil3": {
+    "teil_id": "271a9278-fe64-4ee5-9143-1e4d17522ee8",
+    "speaking_task_id": "b73a5338-63ae-4da2-b68e-301f2db1d924",
+    "image": "ga03-s3.jpg",
+    "image_sha256": "2e2fb9f76a1146ef3646496077388831aa0c895c15d160c44f40f3e3b4e319ee",
+    "cards": [
+     "mt03-s3-card1",
+     "mt03-s3-card2",
+     "mt03-s3-card3",
+     "mt03-s3-card4",
+     "mt03-s3-card5",
+     "mt03-s3-card6"
+    ],
+    "note": "6 cards, each with a ? (ask) or ! (request) mark that must be kept; no question rows exist (picture task)"
+   }
+  },
+  {
+   "model_test_number": 4,
+   "model_test_id": "8514127b-048a-432d-ae7e-1a78bf89908f",
+   "status": "PUBLISHED",
+   "logic_fingerprint": "a8a5285659283b0127df40f7e07da827ac79d9b8a9373f3be4471ecfbc81173a",
+   "hoeren_teil1": {
+    "teil_id": "9499c684-25b5-4632-95d5-265e809f1a54",
+    "image": "ga04-h1.jpg",
+    "image_sha256": "1e1bbff1ba969b1df1268735a4c46af804bee8f4066f386c0611ba1b66559db4",
+    "pictures": [
+     {
+      "question_no": 1,
+      "question_id": "1b7c4c2e-ede5-4cb4-99f4-d53a01bfd47b",
+      "options": [
+       "Eine Hose und einen Rucksack.",
+       "Schwarze Turnschuhe.",
+       "Eine Hose, Turnschuhe und vielleicht einen Rucksack."
+      ],
+      "slots": [
+       "mt04-h1-q1-a",
+       "mt04-h1-q1-b",
+       "mt04-h1-q1-c"
+      ]
+     },
+     {
+      "question_no": 2,
+      "question_id": "d37d5e70-a882-4a25-a98e-f203564b5683",
+      "options": [
+       "100 € von ihrer Oma und 140 € von ihrem Taschengeld.",
+       "140 € von ihrem Opa.",
+       "140 € von ihren Großeltern und ihrem Taschengeld."
+      ],
+      "slots": [
+       "mt04-h1-q2-a",
+       "mt04-h1-q2-b",
+       "mt04-h1-q2-c"
+      ]
+     },
+     {
+      "question_no": 3,
+      "question_id": "e7e8c900-0dea-4206-affe-f39924494ac6",
+      "options": [
+       "Landkarten.",
+       "Computerspiele.",
+       "Smartphones, Computer, Tablets und Laptops."
+      ],
+      "slots": [
+       "mt04-h1-q3-a",
+       "mt04-h1-q3-b",
+       "mt04-h1-q3-c"
+      ]
+     },
+     {
+      "question_no": 4,
+      "question_id": "43a60f29-cca9-410b-8108-aa00e63d7c31",
+      "options": [
+       "200 Euro.",
+       "300 Euro.",
+       "400 Euro."
+      ],
+      "slots": [
+       "mt04-h1-q4-a",
+       "mt04-h1-q4-b",
+       "mt04-h1-q4-c"
+      ]
+     },
+     {
+      "question_no": 5,
+      "question_id": "e9fc358f-e152-487b-bfd4-4cd66e5c8f42",
+      "options": [
+       "um fünf.",
+       "in einer halben Stunde.",
+       "um sechs."
+      ],
+      "slots": [
+       "mt04-h1-q5-a",
+       "mt04-h1-q5-b",
+       "mt04-h1-q5-c"
+      ]
+     },
+     {
+      "question_no": 6,
+      "question_id": "cc4db41f-eb23-48bc-8687-3866e430dd12",
+      "options": [
+       "Bleistifte und einen Spitzer kaufen.",
+       "Burger und Cola bestellen.",
+       "einen Film sehen."
+      ],
+      "slots": [
+       "mt04-h1-q6-a",
+       "mt04-h1-q6-b",
+       "mt04-h1-q6-c"
+      ]
+     }
+    ]
+   },
+   "sprechen_teil3": {
+    "teil_id": "1cc8225f-6b13-4708-8f9f-8b42a07a6575",
+    "speaking_task_id": "4d64aa97-9767-4257-8d36-d9e4af435893",
+    "image": "ga04-s3.jpg",
+    "image_sha256": "b8a2de496eda3ec25ea99cc8cd27a177fbf8738c36aa0d34d23679e7b331c092",
+    "cards": [
+     "mt04-s3-card1",
+     "mt04-s3-card2",
+     "mt04-s3-card3",
+     "mt04-s3-card4",
+     "mt04-s3-card5",
+     "mt04-s3-card6"
+    ],
+    "note": "6 cards, each with a ? (ask) or ! (request) mark that must be kept; no question rows exist (picture task)"
+   }
+  },
+  {
+   "model_test_number": 5,
+   "model_test_id": "d43f9dba-6e7b-4fbd-a6d9-6eb91900fc47",
+   "status": "PUBLISHED",
+   "logic_fingerprint": "06f418fd664091cb2cc1a5f5fd594ce65f4c8c5f82e217ba65e7a85b0b4d56bf",
+   "hoeren_teil1": {
+    "teil_id": "5f27d4a5-37e3-4a58-991b-308127a88f70",
+    "image": "ga05-h1.jpg",
+    "image_sha256": "7bd5374fbd9e61d1d0f6b2ca5d517cd29052ac8bc4e6bbfb555480a5721de887",
+    "pictures": [
+     {
+      "question_no": 1,
+      "question_id": "3a7c37a6-41cb-407b-8346-822da10b6146",
+      "options": [
+       "Am Samstagmorgen.",
+       "Am Sonntagvormittag.",
+       "Am Sonntagabend."
+      ],
+      "slots": [
+       "mt05-h1-q1-a",
+       "mt05-h1-q1-b",
+       "mt05-h1-q1-c"
+      ]
+     },
+     {
+      "question_no": 2,
+      "question_id": "27814c09-efd0-4889-ad6a-18af7fdf7bb2",
+      "options": [
+       "kommt etwas später.",
+       "bringt was zu essen mit.",
+       "kommt pünktlich um 11."
+      ],
+      "slots": [
+       "mt05-h1-q2-a",
+       "mt05-h1-q2-b",
+       "mt05-h1-q2-c"
+      ]
+     },
+     {
+      "question_no": 3,
+      "question_id": "9f820bee-2fb7-496a-8c05-870d7d924e6e",
+      "options": [
+       "kein Brot.",
+       "auch Obst und Gemüse.",
+       "Käse."
+      ],
+      "slots": [
+       "mt05-h1-q3-a",
+       "mt05-h1-q3-b",
+       "mt05-h1-q3-c"
+      ]
+     },
+     {
+      "question_no": 4,
+      "question_id": "19ba4790-6b4b-4e61-80bd-b2081bdcfe46",
+      "options": [
+       "eine Einkaufsliste machen.",
+       "seinen Vater anrufen.",
+       "Spaghetti kochen."
+      ],
+      "slots": [
+       "mt05-h1-q4-a",
+       "mt05-h1-q4-b",
+       "mt05-h1-q4-c"
+      ]
+     },
+     {
+      "question_no": 5,
+      "question_id": "6d0e3343-6ac5-4f66-be9a-ba180c2b5433",
+      "options": [
+       "Pizza essen.",
+       "Eis essen.",
+       "Wurst essen."
+      ],
+      "slots": [
+       "mt05-h1-q5-a",
+       "mt05-h1-q5-b",
+       "mt05-h1-q5-c"
+      ]
+     },
+     {
+      "question_no": 6,
+      "question_id": "6c93c19e-a1b3-4655-a660-933dfb2f3d78",
+      "options": [
+       "Um 20.30 Uhr.",
+       "Um 20.00 Uhr.",
+       "Um 19.00 Uhr."
+      ],
+      "slots": [
+       "mt05-h1-q6-a",
+       "mt05-h1-q6-b",
+       "mt05-h1-q6-c"
+      ]
+     }
+    ]
+   },
+   "sprechen_teil3": {
+    "teil_id": "a8f4fae1-435a-49f1-988f-39610a3150f1",
+    "speaking_task_id": "81108f99-413c-4aa4-bc08-7369613f5438",
+    "image": "ga05-s3.jpg",
+    "image_sha256": "e32b608b670f517cd6ef6f9e776c1bd3eb9c84ad0caed06b39287d1f8dc372c9",
+    "cards": [
+     "mt05-s3-card1",
+     "mt05-s3-card2",
+     "mt05-s3-card3",
+     "mt05-s3-card4",
+     "mt05-s3-card5",
+     "mt05-s3-card6"
+    ],
+    "note": "6 cards, each with a ? (ask) or ! (request) mark that must be kept; no question rows exist (picture task)"
+   }
+  },
+  {
+   "model_test_number": 6,
+   "model_test_id": "0772c40d-065c-400d-a8ab-f96416c4c745",
+   "status": "PUBLISHED",
+   "logic_fingerprint": "8579731855dded9ea454a155b7848e503256996cafef56e2ee5002001219b4b8",
+   "hoeren_teil1": {
+    "teil_id": "ecc3d77e-c976-40c0-9899-1157cc05174b",
+    "image": "ga06-h1.jpg",
+    "image_sha256": "1a0276b77c157b4ec12215999d7d7a92ddccd0c26674e8ac2d20c0681e726f5c",
+    "pictures": [
+     {
+      "question_no": 1,
+      "question_id": "531cc70c-dc82-46ea-890e-61ab62b8d241",
+      "options": [
+       "morgen Nachmittag skypen.",
+       "Lennard am Strand treffen.",
+       "Lennards Hotelzimmer sehen."
+      ],
+      "slots": [
+       "mt06-h1-q1-a",
+       "mt06-h1-q1-b",
+       "mt06-h1-q1-c"
+      ]
+     },
+     {
+      "question_no": 2,
+      "question_id": "e0e6c715-c6a6-4880-999d-aa0f134b89bd",
+      "options": [
+       "Salami und Kaffee mitbringen.",
+       "Kaffee trinken und Eis essen.",
+       "Pizza und Salami mitbringen."
+      ],
+      "slots": [
+       "mt06-h1-q2-a",
+       "mt06-h1-q2-b",
+       "mt06-h1-q2-c"
+      ]
+     },
+     {
+      "question_no": 3,
+      "question_id": "183fc328-d5b9-445b-8f5e-55acd1f95551",
+      "options": [
+       "Morgen.",
+       "Mittag.",
+       "Abend."
+      ],
+      "slots": [
+       "mt06-h1-q3-a",
+       "mt06-h1-q3-b",
+       "mt06-h1-q3-c"
+      ]
+     },
+     {
+      "question_no": 4,
+      "question_id": "0f4c6634-65b6-4172-aa4e-b17a77fcfa7f",
+      "options": [
+       "soll aufwachen.",
+       "soll Josefine Fotos mailen.",
+       "gibt heute eine Party."
+      ],
+      "slots": [
+       "mt06-h1-q4-a",
+       "mt06-h1-q4-b",
+       "mt06-h1-q4-c"
+      ]
+     },
+     {
+      "question_no": 5,
+      "question_id": "b5c6582c-9892-4589-8783-2db6980b4bd1",
+      "options": [
+       "Seiten 10, 26, 34, 39 und 2 lernen.",
+       "Seiten 2, 10–26, 34–39 lernen.",
+       "Seiten 10–26 und 34–39 lernen."
+      ],
+      "slots": [
+       "mt06-h1-q5-a",
+       "mt06-h1-q5-b",
+       "mt06-h1-q5-c"
+      ]
+     },
+     {
+      "question_no": 6,
+      "question_id": "5cf18e95-4f93-48a4-b66b-df70642a2ed8",
+      "options": [
+       "am Montag.",
+       "am Mittwoch.",
+       "übermorgen."
+      ],
+      "slots": [
+       "mt06-h1-q6-a",
+       "mt06-h1-q6-b",
+       "mt06-h1-q6-c"
+      ]
+     }
+    ]
+   },
+   "sprechen_teil3": {
+    "teil_id": "99cc8264-2bc3-476e-9e52-2204c609afa6",
+    "speaking_task_id": "a091f8bb-7c70-48d7-937a-694ba628448f",
+    "image": "ga06-s3.jpg",
+    "image_sha256": "0f1120f57226821a5268df51d8bc42ef190416f868c4b308f4a6427fb78d3e68",
+    "cards": [
+     "mt06-s3-card1",
+     "mt06-s3-card2",
+     "mt06-s3-card3",
+     "mt06-s3-card4",
+     "mt06-s3-card5",
+     "mt06-s3-card6"
+    ],
+    "note": "6 cards, each with a ? (ask) or ! (request) mark that must be kept; no question rows exist (picture task)"
+   }
+  },
+  {
+   "model_test_number": 7,
+   "model_test_id": "2c91a2e1-5f93-43b0-83d5-83e85a0207e0",
+   "status": "PUBLISHED",
+   "logic_fingerprint": "71a4b7d75ed75e05350c315a1069b3050629e4521c23b7d51712e94d51d43007",
+   "hoeren_teil1": {
+    "teil_id": "0a3256b3-b388-4218-92d8-524f4eca8679",
+    "image": "ga07-h1.jpg",
+    "image_sha256": "7e49809e5faecb37752597206377a1f30e5dfab0f0e890fa9ea12f5e4578e66a",
+    "pictures": [
+     {
+      "question_no": 1,
+      "question_id": "b8edcb9d-9672-4f1d-993c-0efb4c2e91eb",
+      "options": [
+       "Ein Geschenk.",
+       "Tanzmusik.",
+       "Essen oder Getränke."
+      ],
+      "slots": [
+       "mt07-h1-q1-a",
+       "mt07-h1-q1-b",
+       "mt07-h1-q1-c"
+      ]
+     },
+     {
+      "question_no": 2,
+      "question_id": "1ad56b75-61f1-4d8a-9eac-1aec74bdb32f",
+      "options": [
+       "am 10. Februar.",
+       "am 5. Februar.",
+       "im März."
+      ],
+      "slots": [
+       "mt07-h1-q2-a",
+       "mt07-h1-q2-b",
+       "mt07-h1-q2-c"
+      ]
+     },
+     {
+      "question_no": 3,
+      "question_id": "7fdddf03-065e-4340-8a65-0a296ed08e00",
+      "options": [
+       "Der Flughafen ist zu weit.",
+       "Ihr Gepäck ist zu schwer.",
+       "Die U-Bahn-Fahrt ist zu teuer."
+      ],
+      "slots": [
+       "mt07-h1-q3-a",
+       "mt07-h1-q3-b",
+       "mt07-h1-q3-c"
+      ]
+     },
+     {
+      "question_no": 4,
+      "question_id": "567bb67e-9482-4677-9f01-79a28df10573",
+      "options": [
+       "Um 12.30 Uhr.",
+       "Um 10.30 Uhr.",
+       "Um 10.00 Uhr."
+      ],
+      "slots": [
+       "mt07-h1-q4-a",
+       "mt07-h1-q4-b",
+       "mt07-h1-q4-c"
+      ]
+     },
+     {
+      "question_no": 5,
+      "question_id": "d74169e4-704b-45dc-9048-2701b3b41f1c",
+      "options": [
+       "Lissabon liegt im Westen.",
+       "Lissabon liegt im Osten.",
+       "Lissabon liegt im Norden."
+      ],
+      "slots": [
+       "mt07-h1-q5-a",
+       "mt07-h1-q5-b",
+       "mt07-h1-q5-c"
+      ]
+     },
+     {
+      "question_no": 6,
+      "question_id": "65710321-ea39-44af-ac51-29ff8f6b486b",
+      "options": [
+       "Tickets für das Flugzeug und das Schiff.",
+       "Tickets für das Flugzeug und ein Hotelzimmer.",
+       "Tickets für das Flugzeug und das Schiff und ein Hotelzimmer."
+      ],
+      "slots": [
+       "mt07-h1-q6-a",
+       "mt07-h1-q6-b",
+       "mt07-h1-q6-c"
+      ]
+     }
+    ]
+   },
+   "sprechen_teil3": {
+    "teil_id": "694765da-0260-47bf-a26b-c1df3949b7b8",
+    "speaking_task_id": "733b105a-01b6-4827-aba3-60023dfa9b3a",
+    "image": "ga07-s3.jpg",
+    "image_sha256": "ce08585b80e1eaeed95c674c99555213611c5760c4e3537b62f8f989fea569ba",
+    "cards": [
+     "mt07-s3-card1",
+     "mt07-s3-card2",
+     "mt07-s3-card3",
+     "mt07-s3-card4",
+     "mt07-s3-card5",
+     "mt07-s3-card6"
+    ],
+    "note": "6 cards, each with a ? (ask) or ! (request) mark that must be kept; no question rows exist (picture task)"
+   }
+  },
+  {
+   "model_test_number": 8,
+   "model_test_id": "b2c0f53d-bbbc-48be-a6e0-8bb5546bee51",
+   "status": "PUBLISHED",
+   "logic_fingerprint": "8a1652ad357ebbabf62d0f8bad591b21e21a722d4c20f8265f9547f017527429",
+   "hoeren_teil1": {
+    "teil_id": "8584e343-d977-4931-a0c1-d0c60b18c4de",
+    "image": "ga08-h1.jpg",
+    "image_sha256": "690941baa5ec7ed622bf55e0da16f15a12343d18d9c06d5796f605e1ac71527f",
+    "pictures": [
+     {
+      "question_no": 1,
+      "question_id": "e8b9529e-5293-41ac-809b-b7eb468aa797",
+      "options": [
+       "in Englisch.",
+       "in Deutsch.",
+       "in Französisch."
+      ],
+      "slots": [
+       "mt08-h1-q1-a",
+       "mt08-h1-q1-b",
+       "mt08-h1-q1-c"
+      ]
+     },
+     {
+      "question_no": 2,
+      "question_id": "2ace651d-80af-42f9-8560-4d151b424e46",
+      "options": [
+       "hat ein englisches, aber kein deutsches Wörterbuch.",
+       "hat ein deutsches und ein englisches Wörterbuch.",
+       "hat ein deutsches, aber kein englisches Wörterbuch."
+      ],
+      "slots": [
+       "mt08-h1-q2-a",
+       "mt08-h1-q2-b",
+       "mt08-h1-q2-c"
+      ]
+     },
+     {
+      "question_no": 3,
+      "question_id": "9d787824-a82a-4c13-b5ce-db6c40b033fb",
+      "options": [
+       "ist heute krank und geht nicht zum Kurs.",
+       "kommt heute später zum Kurs.",
+       "hat ein bisschen Fieber, aber sie geht zum Kurs."
+      ],
+      "slots": [
+       "mt08-h1-q3-a",
+       "mt08-h1-q3-b",
+       "mt08-h1-q3-c"
+      ]
+     },
+     {
+      "question_no": 4,
+      "question_id": "618e8f0f-5877-4be5-942a-963f7613fda9",
+      "options": [
+       "Jeden Tag, von Montag bis Donnerstag.",
+       "Am Dienstag oder am Donnerstag.",
+       "Montags, dienstags oder donnerstags."
+      ],
+      "slots": [
+       "mt08-h1-q4-a",
+       "mt08-h1-q4-b",
+       "mt08-h1-q4-c"
+      ]
+     },
+     {
+      "question_no": 5,
+      "question_id": "a28986e9-22cd-457e-b2fb-ca67143cf9d4",
+      "options": [
+       "am Dienstag und am Freitag, 15.30 – 17.00 Uhr.",
+       "am Montag und am Mittwoch, 16.00 – 17.30 Uhr.",
+       "am Montag und am Mittwoch, 15.30 – 17.00 Uhr."
+      ],
+      "slots": [
+       "mt08-h1-q5-a",
+       "mt08-h1-q5-b",
+       "mt08-h1-q5-c"
+      ]
+     },
+     {
+      "question_no": 6,
+      "question_id": "3cf36120-172b-4c7f-9c51-2c354bf900cb",
+      "options": [
+       "am Freitag.",
+       "nächste Woche.",
+       "heute um 19.00 Uhr."
+      ],
+      "slots": [
+       "mt08-h1-q6-a",
+       "mt08-h1-q6-b",
+       "mt08-h1-q6-c"
+      ]
+     }
+    ]
+   },
+   "sprechen_teil3": {
+    "teil_id": "cb83e672-ef27-47f7-92f3-874d41193de4",
+    "speaking_task_id": "a0d77463-76f4-47d5-b4c0-4fd40d788a4c",
+    "image": "ga08-s3.jpg",
+    "image_sha256": "f2c6f7766ded49a132c537abe7f611a4c5b37996e7d93eaf06f9db4b011604d4",
+    "cards": [
+     "mt08-s3-card1",
+     "mt08-s3-card2",
+     "mt08-s3-card3",
+     "mt08-s3-card4",
+     "mt08-s3-card5",
+     "mt08-s3-card6"
+    ],
+    "note": "6 cards, each with a ? (ask) or ! (request) mark that must be kept; no question rows exist (picture task)"
+   }
+  },
+  {
+   "model_test_number": 9,
+   "model_test_id": "1cce0458-043f-4b97-9ced-9cd205c6f215",
+   "status": "PUBLISHED",
+   "logic_fingerprint": "97d52525891024fdcc786d8dddadd5379eee21572ddab80ecbe1d81c8bc4940f",
+   "hoeren_teil1": {
+    "teil_id": "823e45dc-5d15-4105-aaca-e048e6948aca",
+    "image": "ga09-h1.jpg",
+    "image_sha256": "fdafd93ff2e36397881322aa1f164df595394f1dcc8e7a93e5871187f2ab5593",
+    "pictures": [
+     {
+      "question_no": 1,
+      "question_id": "a7c1fdff-0d29-46c5-b0f6-437a27e88e57",
+      "options": [
+       "Fußball.",
+       "Tennis.",
+       "Basketball."
+      ],
+      "slots": [
+       "mt09-h1-q1-a",
+       "mt09-h1-q1-b",
+       "mt09-h1-q1-c"
+      ]
+     },
+     {
+      "question_no": 2,
+      "question_id": "c309a999-19a8-4e5d-bc06-b9a0dc776909",
+      "options": [
+       "Heute Vormittag.",
+       "Morgen Nachmittag.",
+       "Heute Abend."
+      ],
+      "slots": [
+       "mt09-h1-q2-a",
+       "mt09-h1-q2-b",
+       "mt09-h1-q2-c"
+      ]
+     },
+     {
+      "question_no": 3,
+      "question_id": "269392c1-6815-4b55-9fa0-0f2ec22c8bcc",
+      "options": [
+       "heiratet.",
+       "tanzt gern.",
+       "hat Geburtstag."
+      ],
+      "slots": [
+       "mt09-h1-q3-a",
+       "mt09-h1-q3-b",
+       "mt09-h1-q3-c"
+      ]
+     },
+     {
+      "question_no": 4,
+      "question_id": "8d7cbce3-929e-41fb-9363-a1ae8c67151f",
+      "options": [
+       "Am 10.06.",
+       "Am 16.10.",
+       "Am 16.06."
+      ],
+      "slots": [
+       "mt09-h1-q4-a",
+       "mt09-h1-q4-b",
+       "mt09-h1-q4-c"
+      ]
+     },
+     {
+      "question_no": 5,
+      "question_id": "29d1ebdf-6c17-4e0f-9f20-aa36b6d8bae5",
+      "options": [
+       "zum Supermarkt gehen.",
+       "einen Artikel lesen.",
+       "reiten."
+      ],
+      "slots": [
+       "mt09-h1-q5-a",
+       "mt09-h1-q5-b",
+       "mt09-h1-q5-c"
+      ]
+     },
+     {
+      "question_no": 6,
+      "question_id": "1a528bd8-5d00-42ea-9e1b-f9cdc0f2148a",
+      "options": [
+       "am Kiosk eine Zeitung kaufen.",
+       "in 5 Minuten am Marktplatz sein.",
+       "mit Jasmin einkaufen gehen."
+      ],
+      "slots": [
+       "mt09-h1-q6-a",
+       "mt09-h1-q6-b",
+       "mt09-h1-q6-c"
+      ]
+     }
+    ]
+   },
+   "sprechen_teil3": {
+    "teil_id": "ff7f76ef-af40-4df9-a742-0f6c0584c964",
+    "speaking_task_id": "8215827c-e6c8-474b-980c-0a52d26d0d1e",
+    "image": "ga09-s3.jpg",
+    "image_sha256": "12112fc49e0bcb62c4b441063ea9a79dcdc2584af497ab07d653015a96304f58",
+    "cards": [
+     "mt09-s3-card1",
+     "mt09-s3-card2",
+     "mt09-s3-card3",
+     "mt09-s3-card4",
+     "mt09-s3-card5",
+     "mt09-s3-card6"
+    ],
+    "note": "6 cards, each with a ? (ask) or ! (request) mark that must be kept; no question rows exist (picture task)"
+   }
+  },
+  {
+   "model_test_number": 10,
+   "model_test_id": "7e914527-2782-48af-8522-f358f5625df4",
+   "status": "PUBLISHED",
+   "logic_fingerprint": "6cf13345c9ff8dd5ec865492c378787f09619a7aa85ad921ae8ee9bd55a9590f",
+   "hoeren_teil1": {
+    "teil_id": "aaaf4321-690e-4978-9dd0-2407cc9a3d44",
+    "image": "ga10-h1.jpg",
+    "image_sha256": "d188c6beba28eab77f42cbd6898956a3e72eba8a93f4efbb337cab26fc6cca54",
+    "pictures": [
+     {
+      "question_no": 1,
+      "question_id": "94e5b29b-f23c-412e-a0c4-0487d3760886",
+      "options": [
+       "Kinder.",
+       "Kinder und Jugendliche.",
+       "Jugendliche und Erwachsene."
+      ],
+      "slots": [
+       "mt10-h1-q1-a",
+       "mt10-h1-q1-b",
+       "mt10-h1-q1-c"
+      ]
+     },
+     {
+      "question_no": 2,
+      "question_id": "05231f1b-b615-4044-ba59-ba29f352889f",
+      "options": [
+       "heute im Internet kaufen.",
+       "am Freitag an der Kasse kaufen.",
+       "am Freitag online kaufen."
+      ],
+      "slots": [
+       "mt10-h1-q2-a",
+       "mt10-h1-q2-b",
+       "mt10-h1-q2-c"
+      ]
+     },
+     {
+      "question_no": 3,
+      "question_id": "c053e51d-18d2-4e77-a7f9-d8b6c2d794cb",
+      "options": [
+       "Anton, Markus und Jan.",
+       "Erik, Anton und Jan.",
+       "Erik, Markus und Jan."
+      ],
+      "slots": [
+       "mt10-h1-q3-a",
+       "mt10-h1-q3-b",
+       "mt10-h1-q3-c"
+      ]
+     },
+     {
+      "question_no": 4,
+      "question_id": "262bd413-2eec-42c0-87b2-8a77864ba7b2",
+      "options": [
+       "jeden Samstag.",
+       "zweimal in der Woche.",
+       "diesen Samstag."
+      ],
+      "slots": [
+       "mt10-h1-q4-a",
+       "mt10-h1-q4-b",
+       "mt10-h1-q4-c"
+      ]
+     },
+     {
+      "question_no": 5,
+      "question_id": "21db4095-cf99-4a1f-ae8f-40da9afc1665",
+      "options": [
+       "Sänger.",
+       "Schauspieler.",
+       "DJ."
+      ],
+      "slots": [
+       "mt10-h1-q5-a",
+       "mt10-h1-q5-b",
+       "mt10-h1-q5-c"
+      ]
+     },
+     {
+      "question_no": 6,
+      "question_id": "77a2dd71-d955-4d07-8a4f-c8819a4cead3",
+      "options": [
+       "am Samstag fernsehen.",
+       "ins Theater gehen.",
+       "ins Kino gehen."
+      ],
+      "slots": [
+       "mt10-h1-q6-a",
+       "mt10-h1-q6-b",
+       "mt10-h1-q6-c"
+      ]
+     }
+    ]
+   },
+   "sprechen_teil3": {
+    "teil_id": "c8599673-945f-4f06-b52b-080dc29a8943",
+    "speaking_task_id": "c0cd26cf-2c4a-4b63-86e0-9c15ee64bb5e",
+    "image": "ga10-s3.jpg",
+    "image_sha256": "51e162d28f5fe67965f1980f9fc0f6ebd95d361c09eff0d8ba033d1023fd10f1",
+    "cards": [
+     "mt10-s3-card1",
+     "mt10-s3-card2",
+     "mt10-s3-card3",
+     "mt10-s3-card4",
+     "mt10-s3-card5",
+     "mt10-s3-card6"
+    ],
+    "note": "6 cards, each with a ? (ask) or ! (request) mark that must be kept; no question rows exist (picture task)"
+   }
+  }
+ ]
+}

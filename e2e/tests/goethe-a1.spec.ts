@@ -58,7 +58,7 @@ test("a student takes Modelltest 1, passes and gets the certificate; the admin s
     await page.getByTestId(`exam-section-${type}`).getByRole("button").click();
     const questions = page.getByTestId("exam-question");
     await expect(questions).toHaveCount(12);
-    if (type === "HOEREN") await expect(page.locator('img[src*="ga01-h1.jpg"]')).toBeVisible();
+    if (type === "HOEREN") await expect(page.locator(`img[src*="${process.env.E2E_HOEREN_IMAGE ?? "ga01-h1.jpg"}"]`)).toBeVisible();
     for (const [i, option] of correct(type).entries()) {
       const saved = page.waitForResponse((r) => r.url().includes("/answers") && r.request().method() === "PUT");
       await questions.nth(i).getByTestId("exam-option").nth(option).click();

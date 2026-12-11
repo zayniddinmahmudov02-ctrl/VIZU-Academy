@@ -62,6 +62,7 @@ _ROUTES = (
     ("/admin/mock-exams/multilevel", "Multilevel Ergebnisse", "Mock exams", "ADMIN_PAGE", "mock_exams", False, False),
     ("/admin/mock-exams/multilevel-audio", "Multilevel Audio", "Mock exams", "ADMIN_PAGE", "mock_exams", False, False),
     ("/admin/mock-exams/goethe-a1", "Goethe A1 Modelltests", "Mock exams", "ADMIN_PAGE", "mock_exams", False, False),
+    ("/admin/mock-exams/goethe-a1/illustrations", "Goethe A1 Illustrationen", "Mock exams", "ADMIN_PAGE", "mock_exams", False, False),
     ("/admin/vizu-multilevel", "Stufe Bestimmung", "Exams", "ADMIN_PAGE", "exams", True, False),
     ("/admin/users", "Users", "Users", "ADMIN_PAGE", "users", True, False),
     ("/admin/authentication/verification", "Authentication · Verification", "Users", "ADMIN_PAGE", "users", True, False),

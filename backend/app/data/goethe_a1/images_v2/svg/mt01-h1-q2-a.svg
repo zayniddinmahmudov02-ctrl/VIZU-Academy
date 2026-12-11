@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" role="img">
+<defs>
+<g id="cart" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M14 12 H96 L82 56 H28 Z" fill="#F1F8FF" stroke="#455A64" stroke-width="4"/>
+<path d="M40 12 V56 M62 12 V56 M20 34 H90" stroke="#90A4AE" stroke-width="2.5"/>
+<path d="M14 12 L6 -2 H-10" stroke="#E53935" stroke-width="6"/>
+<path d="M34 56 L30 74 M78 56 L82 74 M26 74 H86" stroke="#455A64" stroke-width="4"/>
+<circle cx="32" cy="80" r="7" fill="#37474F" stroke="none"/><circle cx="80" cy="80" r="7" fill="#37474F" stroke="none"/>
+</g></defs>
+<rect width="640" height="480" fill="#FFF8E1"/>
+<circle cx="320" cy="238" r="196" fill="#FFE0B2" opacity=".65"/>
+<rect y="402" width="640" height="78" fill="#FFECB3"/>
+<ellipse cx="320" cy="400" rx="176" ry="15" fill="#000" opacity=".09"/>
+<g transform="translate(165 80) scale(3.6)"><use href="#cart"/></g>
+</svg>

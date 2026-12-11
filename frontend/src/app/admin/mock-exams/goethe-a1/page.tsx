@@ -53,6 +53,12 @@ export default function GoetheA1AdminPage() {
 
       <MultilevelAudioClient exam="goethe-a1" />
 
+      <AdminCard>
+        <Link href="/admin/mock-exams/goethe-a1/illustrations" className="text-sm font-semibold text-[var(--admin-accent)] hover:underline" data-testid="goethe-illustrations-link">
+          Neue Illustrationen prüfen (Pilot) →
+        </Link>
+      </AdminCard>
+
       <AttemptsCard selected={selected} onSelect={setSelected} />
       {selected && <AttemptDetailCard attemptId={selected} />}
     </div>
