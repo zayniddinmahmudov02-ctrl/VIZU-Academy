@@ -42,6 +42,12 @@ def deep_link(token: str) -> str:
     return f"https://t.me/{env.TELEGRAM_BOT_USERNAME}?start={otp.TOKEN_PREFIX}{token}"
 
 
+def _login_phone_verified_elsewhere(db: Session, user: User) -> bool:
+    """True when the number this account logs in with is already verified by ANOTHER account: it can never be verified here, so the owner of
+    this account must prove a number of their own (the login number stays the sign-in identifier; nothing is merged or transferred)."""
+    return db.query(User.id).filter(User.phone_verified_number == user.login_phone, User.id != user.id).first() is not None
+
+
 # ---------------------------------------------------------------- start / resend
 
 def start(db: Session, user: User, channel: str, raw_phone: str, ip: str | None) -> dict:
@@ -55,7 +61,7 @@ def start(db: Session, user: User, channel: str, raw_phone: str, ip: str | None)
         raise HTTPException(status_code=422, detail="PHONE_INVALID")
     if user.phone_verified_number == phone:
         raise HTTPException(status_code=409, detail="ALREADY_VERIFIED")
-    if user.login_phone and user.login_phone != phone:
+    if user.login_phone and user.login_phone != phone and not _login_phone_verified_elsewhere(db, user):
         # a phone-registered account proves the number it logs in with; changing the login number is not part of this feature
         raise HTTPException(status_code=422, detail="PHONE_MISMATCH_LOGIN")
 

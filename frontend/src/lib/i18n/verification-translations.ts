@@ -2,8 +2,8 @@
 export const verificationTranslations: Record<string, { de: string; uz: string }> = {
   title: { de: "Bestätige deine Telefonnummer", uz: "Telefon raqamingizni tasdiqlang" },
   intro: {
-    de: "Bestätige, dass die Nummer dir gehört. Wähle eine der beiden Möglichkeiten.",
-    uz: "Raqam sizga tegishli ekanini tasdiqlang. Ikki usuldan birini tanlang.",
+    de: "Die Bestätigung deiner Telefonnummer über Telegram ist Pflicht. Gib deine eigene Nummer ein und teile sie dann im Bot.",
+    uz: "Telefon raqamingizni Telegram orqali tasdiqlash majburiy. O‘zingizning raqamingizni kiriting va botda ulashing.",
   },
   telegramOption: { de: "Per Telegram bestätigen", uz: "Telegram orqali tasdiqlash" },
   telegramHint: { de: "Bot öffnen und den eigenen Kontakt teilen.", uz: "Botni oching va o‘z kontaktingizni ulashing." },
@@ -29,7 +29,10 @@ export const verificationTranslations: Record<string, { de: string; uz: string }
   expiresIn: { de: "Gültig noch {time}", uz: "Amal qilish muddati: {time}" },
   attemptsLeft: { de: "Noch {n} Versuche", uz: "Yana {n} ta urinish qoldi" },
   changeNumber: { de: "Nummer ändern", uz: "Raqamni o‘zgartirish" },
-  telegramContinue: { de: "Weiter mit Telegram", uz: "Telegram orqali davom etish" },
+  telegramContinue: {
+    de: "Per Telegram bestätigen",
+    uz: "Telegram orqali tasdiqlash",
+  },
   telegramStart: { de: "Starte den Telegram-Bot.", uz: "Telegram botni ishga tushiring." },
   telegramStep1: { de: "Öffne den Bot in Telegram.", uz: "Telegramda botni oching." },
   telegramStep2: { de: "Tippe auf „Start“.", uz: "«Start» tugmasini bosing." },
@@ -69,8 +72,8 @@ export const verificationTranslations: Record<string, { de: string; uz: string }
     uz: "Telefon raqami tasdiqlandi. Admin kirishini ochish uchun qayta tizimga kiring.",
   },
   requiredNotice: {
-    de: "Die Bestätigung der Telefonnummer ist für alle Konten Pflicht. Bis dahin sind keine anderen Bereiche verfügbar. Deine Fortschritte, Käufe und Zahlungen bleiben unverändert erhalten.",
-    uz: "Telefon raqamini tasdiqlash barcha akkauntlar uchun majburiy. Shu paytgacha boshqa bo‘limlar ochilmaydi. Natijalaringiz, xaridlaringiz va to‘lovlaringiz o‘zgarishsiz saqlanadi.",
+    de: "Um VIZU Academy zu nutzen, musst du deine Telefonnummer über Telegram bestätigen. Bis dahin sind keine anderen Bereiche verfügbar. Deine Fortschritte, Käufe und Zahlungen bleiben unverändert erhalten.",
+    uz: "VIZU Academy platformasidan foydalanish uchun telefon raqamingizni Telegram orqali tasdiqlashingiz shart. Shu paytgacha boshqa bo‘limlar ochilmaydi. Natijalaringiz, xaridlaringiz va to‘lovlaringiz o‘zgarishsiz saqlanadi.",
   },
   supportInfo: {
     de: "Wenn die Bestätigung weiter nicht möglich ist, wende dich an den VIZU-Support (Telegram oder die auf der Website genannte Telefonnummer). Dein Konto und deine Daten bleiben erhalten.",
@@ -81,13 +84,13 @@ export const verificationTranslations: Record<string, { de: string; uz: string }
     uz: "Telegram orqali tasdiqlash hozircha mavjud emas. SMS orqali tasdiqlang.",
   },
   onlyTelegram: {
-    de: "Die Bestätigung per SMS ist im Moment nicht verfügbar. Nutze Telegram.",
-    uz: "SMS orqali tasdiqlash hozircha mavjud emas. Telegram orqali tasdiqlang.",
+    de: "Die Bestätigung erfolgt über Telegram.",
+    uz: "Tasdiqlash Telegram orqali amalga oshiriladi.",
   },
   regPhoneLabel: { de: "Telefonnummer", uz: "Telefon raqami" },
   regPhoneHint: {
-    de: "Pflichtfeld. Du bestätigst die Nummer direkt nach der Registrierung per SMS oder Telegram.",
-    uz: "Majburiy maydon. Raqamni ro‘yxatdan o‘tgach SMS yoki Telegram orqali tasdiqlaysiz.",
+    de: "Pflichtfeld und muss deine eigene Nummer sein. Du bestätigst sie direkt nach der Registrierung über Telegram.",
+    uz: "Majburiy maydon va o‘zingizning raqamingiz bo‘lishi shart. Raqamni ro‘yxatdan o‘tgach Telegram orqali tasdiqlaysiz.",
   },
   errPhoneRequired: { de: "Bitte gib deine Telefonnummer ein.", uz: "Telefon raqamingizni kiriting." },
   errVerificationRequired: { de: "Bitte bestätige zuerst deine Telefonnummer.", uz: "Avval telefon raqamingizni tasdiqlang." },
@@ -97,8 +100,8 @@ export const verificationTranslations: Record<string, { de: string; uz: string }
   privacyTitle: { de: "Datenschutz: Telefonnummer und Verifizierung", uz: "Maxfiylik: telefon raqami va tasdiqlash" },
   privacyUpdated: { de: "Stand: 11. Dezember 2026", uz: "Yangilangan: 2026-yil 11-dekabr" },
   privacyIntro: {
-    de: "Diese Seite erklärt, wie VIZU Academy deine Telefonnummer erhebt, prüft und schützt. Aktuell ist die Bestätigung einer eigenen Telefonnummer noch nicht verpflichtend; sie wird künftig für alle Konten Pflicht. Den Beginn geben wir vorher in der App bekannt.",
-    uz: "Bu sahifa VIZU Academy telefon raqamingizni qanday yig‘ishi, tekshirishi va himoya qilishini tushuntiradi. Hozircha shaxsiy telefon raqamni tasdiqlash majburiy emas; keyinchalik barcha akkauntlar uchun majburiy bo‘ladi. Boshlanish sanasi oldindan ilovada e’lon qilinadi.",
+    de: "Diese Seite erklärt, wie VIZU Academy deine Telefonnummer erhebt, prüft und schützt. Die Bestätigung einer eigenen, einmaligen Telefonnummer ist für alle Konten Pflicht. Aktueller Bestätigungsweg ist Telegram.",
+    uz: "Bu sahifa VIZU Academy telefon raqamingizni qanday yig‘ishi, tekshirishi va himoya qilishini tushuntiradi. Shaxsiy va noyob telefon raqamni tasdiqlash barcha akkauntlar uchun majburiy. Hozirgi tasdiqlash usuli — Telegram.",
   },
   privacyWhyH: { de: "Warum wir die Nummer brauchen", uz: "Raqam nima uchun kerak" },
   privacyWhyB: {
@@ -107,13 +110,13 @@ export const verificationTranslations: Record<string, { de: string; uz: string }
   },
   privacyHowH: { de: "So funktioniert die Bestätigung", uz: "Tasdiqlash qanday ishlaydi" },
   privacyHowB: {
-    de: "Per SMS senden wir einen 6-stelligen Code, der 5 Minuten gültig ist und höchstens 5-mal eingegeben werden darf. Per Telegram öffnest du unseren eigenen Verifizierungs-Bot und teilst mit der von Telegram bereitgestellten Schaltfläche deinen eigenen Kontakt; wir vergleichen ihn mit der eingegebenen Nummer. Eine Nummer kann nur für ein Konto bestätigt werden.",
-    uz: "SMS orqali 6 xonali kod yuboriladi: u 5 daqiqa amal qiladi va ko‘pi bilan 5 marta kiritish mumkin. Telegram orqali maxsus tasdiqlash botini ochasiz va Telegram taqdim etgan tugma bilan o‘z kontaktingizni ulashasiz; biz uni kiritilgan raqam bilan solishtiramiz. Bitta raqam faqat bitta akkauntda tasdiqlanadi.",
+    de: "Du gibst deine Nummer ein und öffnest unseren eigenen Verifizierungs-Bot in Telegram. Mit der von Telegram bereitgestellten Schaltfläche teilst du deinen eigenen Kontakt; wir prüfen auf dem Server, dass der Kontakt zu deinem Telegram-Konto gehört und zur eingegebenen Nummer passt. Weitergeleitete Kontakte oder Nummern anderer Personen werden nicht akzeptiert. Der Link ist nur kurz gültig und einmal verwendbar. Jede Nummer kann nur für ein Konto bestätigt werden. Eine SMS mit Einmalcode wird derzeit nicht verwendet.",
+    uz: "Raqamingizni kiritasiz va Telegramda maxsus tasdiqlash botini ochasiz. Telegram taqdim etgan tugma bilan o‘z kontaktingizni ulashasiz; biz serverda kontakt sizning Telegram akkauntingizga tegishli ekanini va kiritilgan raqamga mosligini tekshiramiz. Boshqa odamning kontakti yoki yo‘naltirilgan (forward) kontakt qabul qilinmaydi. Havola qisqa muddat amal qiladi va faqat bir marta ishlatiladi. Bitta raqam faqat bitta akkauntda tasdiqlanadi. SMS orqali bir martalik kod hozir ishlatilmaydi.",
   },
   privacyWhoH: { de: "Wer die Daten verarbeitet", uz: "Ma’lumotni kim qayta ishlaydi" },
   privacyWhoB: {
-    de: "Unser SMS-Anbieter (Play Mobile oder Eskiz, Usbekistan) erhält deine Nummer und den Text mit dem Code. Telegram verarbeitet den Kontakt, den du dem Bot sendest. Hosting-Anbieter verarbeiten Daten in unserem Auftrag.",
-    uz: "SMS xizmati (Play Mobile yoki Eskiz, O‘zbekiston) raqamingizni va kod yozilgan xabarni oladi. Telegram botga yuborgan kontaktingizni qayta ishlaydi. Xosting provayderlari ma’lumotni bizning nomimizdan qayta ishlaydi.",
+    de: "Telegram verarbeitet den Kontakt, den du dem Bot sendest. Hosting-Anbieter verarbeiten Daten in unserem Auftrag. Ein SMS-Anbieter erhält derzeit keine Daten, weil keine SMS versendet werden.",
+    uz: "Telegram botga yuborgan kontaktingizni qayta ishlaydi. Xosting provayderlari ma’lumotni bizning nomimizdan qayta ishlaydi. Hozir SMS yuborilmagani uchun SMS xizmati hech qanday ma’lumot olmaydi.",
   },
   privacyStoreH: { de: "Was wir speichern", uz: "Nimalar saqlanadi" },
   privacyStoreB: {
@@ -127,8 +130,8 @@ export const verificationTranslations: Record<string, { de: string; uz: string }
   },
   privacyRightsH: { de: "Deine Möglichkeiten", uz: "Sizning huquqlaringiz" },
   privacyRightsB: {
-    de: "Du kannst deine Nummer im Profil ändern; sie muss dann erneut bestätigt werden. Für Auskunft, Berichtigung oder Löschung deiner Daten wende dich an den Support von VIZU Academy. Da die Bestätigung Pflicht werden soll, wird die Löschung der Nummer zusammen mit der Kontolöschung bearbeitet.",
-    uz: "Raqamni profilda o‘zgartirishingiz mumkin; u qayta tasdiqlanadi. Ma’lumotlaringizni ko‘rish, tuzatish yoki o‘chirish uchun VIZU Academy yordam xizmatiga murojaat qiling. Tasdiqlash majburiy bo‘ladigan bo‘lgani uchun raqamni o‘chirish akkauntni o‘chirish bilan birga ko‘riladi.",
+    de: "Die Bestätigung ist Pflicht. Wenn du deine Nummer ändern musst oder Probleme mit der Bestätigung hast, wende dich an den Support von VIZU Academy (Telegram oder die auf der Website genannte Telefonnummer). Für Auskunft, Berichtigung oder Löschung deiner Daten und Löschung deines Kontos wende dich ebenfalls an den Support; die Löschung der Nummer wird zusammen mit der Kontolöschung bearbeitet.",
+    uz: "Tasdiqlash majburiy. Raqamni o‘zgartirish kerak bo‘lsa yoki tasdiqlashda muammo bo‘lsa, VIZU Academy yordam xizmatiga murojaat qiling (Telegram yoki saytdagi telefon raqami). Ma’lumotlaringizni ko‘rish, tuzatish yoki o‘chirish hamda akkauntni o‘chirish uchun ham yordam xizmatiga murojaat qiling; raqamni o‘chirish akkauntni o‘chirish bilan birga ko‘riladi.",
   },
   privacySecurityH: { de: "Schutz", uz: "Himoya" },
   privacySecurityB: {

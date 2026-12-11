@@ -2,7 +2,10 @@
 export const part15: Record<string, Record<string, [string, string]>> = {
   verify: {
     title: ["Verify your phone number", "Подтвердите номер телефона"],
-    intro: ["Confirm that the number belongs to you. Choose one of the two ways.", "Подтвердите, что номер принадлежит вам. Выберите один из двух способов."],
+    intro: [
+      "Verifying your phone number through Telegram is mandatory. Enter your own number and then share it in the bot.",
+      "Подтверждение номера телефона через Telegram обязательно. Введите свой номер и затем поделитесь им в боте.",
+    ],
     telegramOption: ["Verify with Telegram", "Подтвердить через Telegram"],
     telegramHint: ["Open the bot and share your own contact.", "Откройте бота и поделитесь своим контактом."],
     smsOption: ["Verify with SMS", "Подтвердить по SMS"],
@@ -27,7 +30,10 @@ export const part15: Record<string, Record<string, [string, string]>> = {
     expiresIn: ["Valid for {time}", "Действителен ещё {time}"],
     attemptsLeft: ["{n} attempts left", "Осталось попыток: {n}"],
     changeNumber: ["Change number", "Изменить номер"],
-    telegramContinue: ["Continue with Telegram", "Продолжить через Telegram"],
+    telegramContinue: [
+      "Verify with Telegram",
+      "Подтвердить через Telegram",
+    ],
     telegramStart: ["Start the Telegram bot.", "Запустите Telegram-бота."],
     telegramStep1: ["Open the bot in Telegram.", "Откройте бота в Telegram."],
     telegramStep2: ["Tap “Start”.", "Нажмите «Start»."],
@@ -64,17 +70,23 @@ export const part15: Record<string, Record<string, [string, string]>> = {
     bannerLater: ["Later", "Позже"],
     logout: ["Log out", "Выйти"],
     requiredNotice: [
-      "Phone verification is mandatory for every account. No other area is available until it is done. Your progress, purchases and payments stay untouched.",
-      "Подтверждение номера телефона обязательно для всех аккаунтов. Пока оно не выполнено, другие разделы недоступны. Ваш прогресс, покупки и платежи сохраняются без изменений.",
+      "To use VIZU Academy you must verify your phone number through Telegram. No other area is available until it is done. Your progress, purchases and payments stay untouched.",
+      "Чтобы пользоваться VIZU Academy, необходимо подтвердить номер телефона через Telegram. Пока это не сделано, другие разделы недоступны. Ваш прогресс, покупки и платежи сохраняются без изменений.",
     ],
     supportInfo: [
       "If verification keeps failing, contact VIZU support (Telegram or the phone number on the website). Your account and data are kept.",
       "Если подтверждение не удаётся, обратитесь в поддержку VIZU (Telegram или телефон на сайте). Ваш аккаунт и данные сохраняются.",
     ],
     onlySms: ["Verification with Telegram is not available right now. Use SMS.", "Подтверждение через Telegram сейчас недоступно. Используйте SMS."],
-    onlyTelegram: ["Verification with SMS is not available right now. Use Telegram.", "Подтверждение по SMS сейчас недоступно. Используйте Telegram."],
+    onlyTelegram: [
+      "Verification is done through Telegram.",
+      "Подтверждение выполняется через Telegram.",
+    ],
     regPhoneLabel: ["Phone number", "Номер телефона"],
-    regPhoneHint: ["Required. You confirm the number right after registration by SMS or Telegram.", "Обязательно. Номер подтверждается сразу после регистрации по SMS или в Telegram."],
+    regPhoneHint: [
+      "Required, and it must be your own number. You verify it right after registration through Telegram.",
+      "Обязательно, и это должен быть ваш собственный номер. Вы подтверждаете его сразу после регистрации через Telegram.",
+    ],
     errPhoneRequired: ["Please enter your phone number.", "Введите номер телефона."],
     errVerificationRequired: ["Please verify your phone number first.", "Сначала подтвердите номер телефона."],
     privacyLink: ["Privacy: phone number", "Конфиденциальность: номер телефона"],
@@ -82,8 +94,8 @@ export const part15: Record<string, Record<string, [string, string]>> = {
     privacyTitle: ["Privacy: phone number and verification", "Конфиденциальность: номер телефона и подтверждение"],
     privacyUpdated: ["Updated: 11 December 2026", "Обновлено: 11 декабря 2026"],
     privacyIntro: [
-      "This page explains how VIZU Academy collects, checks and protects your phone number. At the moment verifying your own phone number is not yet mandatory; it will become mandatory for every account. The start date will be announced in the app beforehand.",
-      "На этой странице объясняется, как VIZU Academy собирает, проверяет и защищает ваш номер телефона. Сейчас подтверждение собственного номера пока не обязательно; в будущем оно станет обязательным для каждой учётной записи. Дата начала будет заранее объявлена в приложении.",
+      "This page explains how VIZU Academy collects, checks and protects your phone number. Verifying your own, unique phone number is mandatory for every account. The current verification channel is Telegram.",
+      "На этой странице объясняется, как VIZU Academy собирает, проверяет и защищает ваш номер телефона. Подтверждение собственного уникального номера обязательно для каждой учётной записи. Сейчас подтверждение выполняется через Telegram.",
     ],
     privacyWhyH: ["Why we need the number", "Зачем нужен номер"],
     privacyWhyB: [
@@ -92,13 +104,13 @@ export const part15: Record<string, Record<string, [string, string]>> = {
     ],
     privacyHowH: ["How verification works", "Как работает подтверждение"],
     privacyHowB: [
-      "By SMS we send a 6-digit code that is valid for 5 minutes and can be entered at most 5 times. By Telegram you open our dedicated verification bot and share your own contact with the button Telegram provides; we compare it with the number you entered. A number can be verified for one account only.",
-      "По SMS мы отправляем 6-значный код: он действует 5 минут, ввести его можно не более 5 раз. Через Telegram вы открываете наш отдельный бот подтверждения и делитесь собственным контактом кнопкой Telegram; мы сравниваем его с введённым номером. Номер можно подтвердить только для одной учётной записи.",
+      "You enter your number and open our dedicated verification bot in Telegram. With the button Telegram provides you share your own contact; our server checks that the contact belongs to your Telegram account and matches the number you entered. Forwarded contacts or other people’s numbers are not accepted. The link is valid only briefly and can be used once. A number can be verified for one account only. An SMS with a one-time code is currently not used.",
+      "Вы вводите номер и открываете наш отдельный бот подтверждения в Telegram. Кнопкой Telegram вы делитесь собственным контактом; сервер проверяет, что контакт принадлежит вашему аккаунту Telegram и совпадает с введённым номером. Пересланные контакты и чужие номера не принимаются. Ссылка действует недолго и только один раз. Номер можно подтвердить только для одной учётной записи. SMS с одноразовым кодом сейчас не используется.",
     ],
     privacyWhoH: ["Who processes the data", "Кто обрабатывает данные"],
     privacyWhoB: [
-      "Our SMS provider (Play Mobile or Eskiz, Uzbekistan) receives your number and the message with the code. Telegram processes the contact you send to the bot. Hosting providers process data on our behalf.",
-      "Наш SMS-провайдер (Play Mobile или Eskiz, Узбекистан) получает ваш номер и сообщение с кодом. Telegram обрабатывает контакт, который вы отправляете боту. Хостинг-провайдеры обрабатывают данные по нашему поручению.",
+      "Telegram processes the contact you send to the bot. Hosting providers process data on our behalf. No SMS provider receives data at the moment because no SMS is sent.",
+      "Telegram обрабатывает контакт, который вы отправляете боту. Хостинг-провайдеры обрабатывают данные по нашему поручению. SMS-провайдер сейчас не получает данные, так как SMS не отправляются.",
     ],
     privacyStoreH: ["What we store", "Что мы храним"],
     privacyStoreB: [
@@ -112,8 +124,8 @@ export const part15: Record<string, Record<string, [string, string]>> = {
     ],
     privacyRightsH: ["Your choices", "Ваши права"],
     privacyRightsB: [
-      "You can change your number in your profile; it must then be verified again. For access, correction or deletion of your data, contact VIZU Academy support. Because verification will become mandatory, deleting the number is handled together with deleting the account.",
-      "Номер можно изменить в профиле, после чего его нужно подтвердить заново. Для доступа к данным, их исправления или удаления обратитесь в поддержку VIZU Academy. Поскольку подтверждение станет обязательным, удаление номера рассматривается вместе с удалением учётной записи.",
+      "Verification is mandatory. If you need to change your number or have problems verifying, contact VIZU Academy support (Telegram or the phone number on the website). For access, correction or deletion of your data and deletion of your account, contact support as well; deleting the number is handled together with deleting the account.",
+      "Подтверждение обязательно. Если нужно изменить номер или возникли проблемы с подтверждением, обратитесь в поддержку VIZU Academy (Telegram или телефон на сайте). Для доступа к данным, их исправления или удаления, а также удаления учётной записи также обратитесь в поддержку; удаление номера рассматривается вместе с удалением учётной записи.",
     ],
     privacySecurityH: ["Protection", "Защита"],
     privacySecurityB: [

@@ -1,11 +1,13 @@
 # VIZU phone verification (Telegram + SMS), mandatory for every account
 
-Status 2026-12-10:
-
-- Part 1 (verification flows, dormant) is **deployed as overlay 99** (migration `c4e8b2a7d915`, no provider settings, banner hidden).
-- Part 2 (**mandatory for all users**, migration `d5a1f7c3e9b2`, admin page, new login / registration behaviour) is **deployed as overlay 100 with the
-  switch OFF** (`PHONE_VERIFICATION_REQUIRED=false` in the server `.env`, because the code default is ON and no provider credentials exist). Enforcement is not
-  active on production. Not pushed; no real SMS or Telegram message sent. Checklist steps 1-4 below are done (backup `pre-phonemand-20261210-162305`). Audit and decisions: `VIZU_ACCOUNT_VERIFICATION_AUDIT.md`.
+**Status 2026-12-11: ENFORCEMENT IS ACTIVE ON PRODUCTION** (overlay 104, backup `pre-phoneactivate-20261211-082732`, switch `PHONE_VERIFICATION_REQUIRED=true`
+set 08:35 CET, backend restarted, running process confirmed). Telegram (`@vizu_verfication_bot`) is the ONLY active channel: SMS is not configured, not offered
+in the UI and sends nothing (adapter code stays dormant). All 614 unverified accounts must verify through the bot; the verified Super Admin keeps access.
+Rollback: `sed -i 's/^PHONE_VERIFICATION_REQUIRED=.*/PHONE_VERIFICATION_REQUIRED=false/' .env` + `systemctl restart vizu-backend` (data stays; also in `ROLLBACK.txt` of the backup).
+Earlier: part 1 = overlay 99 (migration `c4e8b2a7d915`), part 2 = overlay 100 (migration `d5a1f7c3e9b2`), overlay 101 = Play Mobile adapter + `/privacy`.
+Overlay 104: Telegram-only wording (mandated message "VIZU Academy platformasidan foydalanish uchun telefon raqamingizni Telegram orqali tasdiqlashingiz shart." in
+uz / de / en / ru, button "Telegram orqali tasdiqlash"), admin page line "Aktiver Kanal", and `service.start()` lets a phone-login account whose login number is already
+verified by ANOTHER account verify a number of its own (login number unchanged, nothing merged). Audit decisions: `VIZU_ACCOUNT_VERIFICATION_AUDIT.md`.
 
 **2026-12-11: Play Mobile is the primary SMS provider (local, NOT deployed, no credentials yet).** `SMS_PROVIDER=playmobile` → `providers/playmobile.py` (section
 "Play Mobile" below); Eskiz stays selectable (`SMS_PROVIDER=eskiz`). Enforcement stays OFF until both SMS and Telegram are proven live.
@@ -135,7 +137,7 @@ PHONE_VERIFICATION_RETENTION_DAYS=365        # optional, 0 = keep challenge rows
 
 Do NOT put the verification bot token into `TELEGRAM_BOT_TOKEN` (that one is the Mini App login bot).
 
-## Production activation checklist (nothing of this has been done)
+## Production activation checklist (done 2026-12-11 for Telegram only; SMS credentials / live SMS test stay open and are NOT needed)
 
 Missing before go-live (owner): an SMS provider account with approved sender + message template and credentials; a dedicated Telegram bot (token, username)
 whose webhook nobody else owns; the webhook secret; a decision on the switch default. **The Eskiz adapter matches the official Eskiz API collection

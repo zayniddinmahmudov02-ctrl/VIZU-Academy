@@ -122,6 +122,11 @@ function ProviderCard({ data }: { data: VerificationOverview }) {
     <AdminCard>
       <h2 className="text-base font-semibold text-[var(--admin-text-primary)]">Anbieter-Status</h2>
       <ul className="mt-3 space-y-2 text-sm text-[var(--admin-text-primary)]" data-testid="verification-provider">
+        <li className="flex flex-wrap items-center gap-2" data-testid="verification-active-channels">
+          Aktiver Kanal:{" "}
+          <strong>{data.available_channels.length ? data.available_channels.map((c) => (c === "telegram" ? "Telegram" : "SMS")).join(", ") : "keiner"}</strong>
+          {!data.available_channels.includes("sms") && <span className="text-xs text-[var(--admin-text-muted)]">SMS wird derzeit nicht verwendet und nicht angeboten.</span>}
+        </li>
         <li className="flex flex-wrap items-center gap-2">
           SMS-Anbieter: <strong data-testid="verification-sms-provider">{providerLabel(data.provider.sms_provider)}</strong>
           <Badge ok={data.provider.sms_configured} yes="konfiguriert" no="nicht konfiguriert" />

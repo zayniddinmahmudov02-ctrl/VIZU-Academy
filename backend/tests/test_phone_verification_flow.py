@@ -323,6 +323,23 @@ class TestSmsFlow(PhoneVerificationBase):
         self.start(uid, "sms", phone)
         self.assertEqual(self.verify(uid, self.otp())["status"], "verified")
 
+    def test_login_number_verified_by_another_account_lets_this_account_prove_its_own_number(self):
+        from app.models.user import User
+
+        shared, own = self.phone(), self.phone()
+        owner, student = self.make_user(), self.make_user()
+        self.start(owner, "sms", shared)
+        self.verify(owner, self.otp())
+        with self.Session() as db:
+            db.get(User, student).login_phone = shared
+            db.commit()
+        self.start(student, "sms", own)
+        self.assertEqual(self.verify(student, self.otp())["status"], "verified")
+        self.assertEqual(self.user(student).phone_verified_number, own)
+        self.assertEqual(self.user(student).login_phone, shared)  # sign-in identifier untouched, nothing merged
+        self.assertEqual(self.user(owner).phone_verified_number, shared)
+        self.assertRaisesCode("ALREADY_VERIFIED", self.start, student, "sms", own)
+
     def test_already_verified_number_is_reported_to_its_own_account(self):
         uid, phone = self.make_user(), self.phone()
         self.start(uid, "sms", phone)
