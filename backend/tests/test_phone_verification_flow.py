@@ -63,6 +63,7 @@ class PhoneVerificationBase(unittest.TestCase):
             db.execute(delete(AppSetting).where(AppSetting.key == "phone_verification"))
             db.execute(delete(User).where(User.id.in_(cls.user_ids)))
             db.commit()
+        cls.Session.kw["bind"].dispose()  # every subclass owns an engine: give its connections back (a long full run otherwise exhausts max_connections)
 
     def setUp(self):
         from sqlalchemy import delete

@@ -57,7 +57,6 @@ def _never_reached(exc: BaseException) -> bool:
 
 class PlayMobileSMSProvider:
     name = "playmobile"
-    delivery_state_note = "reports are pushed by Play Mobile (no query endpoint)"
 
     # ------------------------------------------------------------ configuration
     def _base(self) -> str:
