@@ -112,7 +112,7 @@ def order_reward_event(order) -> str | None:
 
     if (order.gateway or "") in (plan_config.GATEWAY_ADMIN_GRANT, "vizu_coin") or int(order.final_amount or 0) <= 0:
         return None
-    if order.plan in (offers.ML_PREMIUM_PLAN, offers.GA1_PLAN):
+    if order.plan in (offers.ML_PREMIUM_PLAN, offers.GA1_PLAN, offers.GA2_PLAN):
         return "mock_purchased"
     if order.plan == offers.TEACHER_COURSE_PLAN or offers.is_offer(order.plan):
         return "course_purchased"

@@ -162,6 +162,7 @@ export async function getPaymentSettings(): Promise<PaymentSettings> {
 
 export async function updatePaymentSettings(body: {
   multilevel_price?: number; multilevel_status?: "ACTIVE" | "DISABLED"; goethe_price?: number; goethe_status?: "ACTIVE" | "DISABLED";
+  goethe_a2_price?: number; goethe_a2_status?: "ACTIVE" | "DISABLED";
 }): Promise<PaymentSettings> {
   return (await api.put<PaymentSettings>(`${ADMIN_ENDPOINTS.adminVizuPay}/payment-settings`, body)).data;
 }

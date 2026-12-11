@@ -31,11 +31,21 @@ export interface GoetheStatus {
   tests: { total: number; available: number; free: number; locked: number };
 }
 
-export const goetheKeys = { status: ["vizu-pay", "goethe-a1"] as const };
+export const goetheKeys = { status: ["vizu-pay", "goethe-a1"] as const, statusA2: ["vizu-pay", "goethe-a2"] as const };
 
 export async function getGoetheStatus(): Promise<GoetheStatus> {
   return (await api.get<GoetheStatus>("/api/v1/vizu-pay/goethe-a1")).data;
 }
+
+/** Goethe A2 Modelltest product (backend services/vizu_pay/goethe_a2_product.py): same shape, the A2 course owner gets it free. */
+export type GoetheLevel = "A1" | "A2";
+export type GoetheA2Status = Omit<GoetheStatus, "included_with_a1"> & { included_with_a2: boolean };
+
+export async function getGoetheA2Status(): Promise<GoetheA2Status> {
+  return (await api.get<GoetheA2Status>("/api/v1/vizu-pay/goethe-a2")).data;
+}
+
+const base = (level: GoetheLevel) => `/api/v1/vizu-pay/goethe-${level.toLowerCase()}`;
 
 export interface GoetheQuote {
   base_amount: number;
@@ -45,8 +55,8 @@ export interface GoetheQuote {
   payable_amount: number;
 }
 
-export async function getGoetheQuote(vcAmount?: number): Promise<GoetheQuote> {
-  return (await api.get<GoetheQuote>("/api/v1/vizu-pay/goethe-a1/quote", { params: vcAmount && vcAmount > 0 ? { vc_amount: vcAmount } : {} })).data;
+export async function getGoetheQuote(vcAmount?: number, level: GoetheLevel = "A1"): Promise<GoetheQuote> {
+  return (await api.get<GoetheQuote>(`${base(level)}/quote`, { params: vcAmount && vcAmount > 0 ? { vc_amount: vcAmount } : {} })).data;
 }
 
 export interface GoetheOrderInput {
@@ -60,7 +70,7 @@ export interface GoetheOrderInput {
 }
 
 /** Multipart: no amount is ever sent — the server computes it. */
-export async function createGoetheOrder(input: GoetheOrderInput): Promise<MlOrder> {
+export async function createGoetheOrder(input: GoetheOrderInput, level: GoetheLevel = "A1"): Promise<MlOrder> {
   const form = new FormData();
   if (input.vcAmount && input.vcAmount > 0) form.append("vc_amount", String(Math.floor(input.vcAmount)));
   form.append("no_receipt", input.noReceipt ? "true" : "false");
@@ -68,7 +78,7 @@ export async function createGoetheOrder(input: GoetheOrderInput): Promise<MlOrde
   if (input.paidDate) form.append("paid_date", input.paidDate);
   if (input.paidTime) form.append("paid_time", input.paidTime);
   if (input.note?.trim()) form.append("note", input.note.trim());
-  return (await api.post<MlOrder>("/api/v1/vizu-pay/goethe-a1/orders", form, { headers: { "Content-Type": "multipart/form-data" } })).data;
+  return (await api.post<MlOrder>(`${base(level)}/orders`, form, { headers: { "Content-Type": "multipart/form-data" } })).data;
 }
 
 /** The server's error code as a `buy.gErr*` translation key. */
@@ -80,6 +90,7 @@ export function goetheErrorKey(message: string | null | undefined): string {
     case "PAYMENT_REQUEST_ALREADY_PENDING": return "buy.gErrPending";
     case "ALREADY_ENTITLED": return "buy.gErrEntitled";
     case "INCLUDED_WITH_A1": return "buy.gErrIncluded";
+    case "INCLUDED_WITH_A2": return "buy.g2ErrIncluded";
     case "PRODUCT_NOT_AVAILABLE": return "buy.gErrUnavailable";
     case "PAYMENT_REQUEST_BLOCKED": return "buy.gErrBlocked";
     default: {

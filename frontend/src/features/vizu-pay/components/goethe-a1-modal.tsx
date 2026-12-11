@@ -9,7 +9,7 @@ import VcPartPay from "@/features/coin/components/vc-part-pay";
 import { clampVc } from "@/features/coin/lib/checkout-vc";
 import { useTranslation } from "@/lib/i18n/use-translation";
 import { apiCode, createGoetheOrder, getGoetheQuote, goetheErrorKey } from "../services/goethe-a1-product-service";
-import type { GoetheStatus } from "../services/goethe-a1-product-service";
+import type { GoetheLevel, GoetheStatus } from "../services/goethe-a1-product-service";
 import { som } from "./multilevel-premium-modal";
 import { CardCopyFallback, useCardCopy } from "./receiving-card";
 
@@ -20,7 +20,9 @@ const INPUT = "w-full rounded-xl border border-surface-border bg-surface-hover p
 
 interface Props {
   open: boolean;
-  status: GoetheStatus | undefined;
+  /** only the card and the price are used: the same dialog serves the A1 and the A2 product */
+  status: Pick<GoetheStatus, "cards" | "product"> | undefined;
+  level?: GoetheLevel;
   onClose: () => void;
   /** after the payment request was sent: reload the status */
   onChanged: () => void;
@@ -31,8 +33,9 @@ export default function GoetheA1Modal(props: Props) {
   return props.open ? <GoetheDialog {...props} /> : null;
 }
 
-function GoetheDialog({ status, onClose, onChanged }: Props) {
+function GoetheDialog({ status, level = "A1", onClose, onChanged }: Props) {
   const { t } = useTranslation();
+  const k = level === "A2" ? "g2" : "g"; // buy.gTitle / gIntro / gSent (A1) · buy.g2Title / g2Intro / g2Sent (A2)
   const [sent, setSent] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -47,8 +50,8 @@ function GoetheDialog({ status, onClose, onChanged }: Props) {
   // VIZU Coin part payment (at most half of the price): the server limits the wanted amount and answers with the preview
   const [vcWanted, setVcWanted] = useState(0);
   const { data: quote } = useQuery({
-    queryKey: ["vizu-pay", "goethe-quote", vcWanted],
-    queryFn: () => getGoetheQuote(vcWanted),
+    queryKey: ["vizu-pay", "goethe-quote", level, vcWanted],
+    queryFn: () => getGoetheQuote(vcWanted, level),
     staleTime: 0,
     placeholderData: keepPreviousData,
   });
@@ -71,7 +74,7 @@ function GoetheDialog({ status, onClose, onChanged }: Props) {
     if ((paidDate && !paidTime) || (!paidDate && paidTime)) return setError(t("buy.gErrPaidAt"));
     setBusy(true);
     try {
-      await createGoetheOrder({ vcAmount: vcUsed, noReceipt, receipt: noReceipt ? null : file, paidDate, paidTime, note });
+      await createGoetheOrder({ vcAmount: vcUsed, noReceipt, receipt: noReceipt ? null : file, paidDate, paidTime, note }, level);
       setSent(true);
       onChanged();
     } catch (err) {
@@ -88,19 +91,19 @@ function GoetheDialog({ status, onClose, onChanged }: Props) {
         <Dialog.Popup className="fixed left-1/2 top-1/2 z-[61] max-h-[90vh] w-[92vw] max-w-md -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-card bg-surface-card p-5 shadow-[var(--shadow-lg)] ring-1 ring-surface-border outline-none sm:p-6"
           data-testid="goethe-modal" data-step={sent ? "sent" : "pay"}>
           <div className="mb-4 flex items-start justify-between gap-3">
-            <Dialog.Title className="text-base font-extrabold tracking-tight text-text-primary sm:text-lg">{t("buy.gTitle")}</Dialog.Title>
+            <Dialog.Title className="text-base font-extrabold tracking-tight text-text-primary sm:text-lg">{t(`buy.${k}Title`)}</Dialog.Title>
             <Dialog.Close className="rounded-lg p-1 text-text-muted transition-colors hover:bg-surface-hover hover:text-text-primary" aria-label={t("buy.gClose")}><X size={18} /></Dialog.Close>
           </div>
 
           {sent ? (
             <div className="space-y-3 text-center" data-testid="goethe-sent">
               <Clock3 size={36} className="mx-auto text-warning" />
-              <p className="text-sm text-text-secondary">{t("buy.gSent")}</p>
+              <p className="text-sm text-text-secondary">{t(`buy.${k}Sent`)}</p>
               <button type="button" onClick={onClose} className="w-full rounded-xl bg-surface-hover px-4 py-2.5 text-sm font-bold text-text-primary">{t("buy.gClose")}</button>
             </div>
           ) : (
             <div className="space-y-4">
-              <p className="text-sm text-text-secondary">{t("buy.gIntro")}</p>
+              <p className="text-sm text-text-secondary">{t(`buy.${k}Intro`)}</p>
               {card && (
                 <div className="rounded-xl bg-surface-hover px-3.5 py-2.5">
                   <div className="flex items-center justify-between gap-2">

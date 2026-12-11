@@ -295,6 +295,8 @@ class PaymentSettingsUpdate(BaseSchema):
     multilevel_status: str | None = Field(default=None, pattern="^(ACTIVE|DISABLED)$")
     goethe_price: int | None = Field(default=None, ge=1_000, le=10_000_000)  # Goethe A1 Modelltest (default 29 000)
     goethe_status: str | None = Field(default=None, pattern="^(ACTIVE|DISABLED)$")
+    goethe_a2_price: int | None = Field(default=None, ge=1_000, le=10_000_000)  # Goethe A2 Modelltest (default 29 000)
+    goethe_a2_status: str | None = Field(default=None, pattern="^(ACTIVE|DISABLED)$")
 
 
 class PromoValidateResponse(BaseSchema):

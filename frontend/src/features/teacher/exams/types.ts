@@ -1,7 +1,7 @@
 /** Teacher Panel → Prüfungen (backend app/services/teacher/exams.py). Dates are ISO strings. A value that is not available is null — never 0. */
 import type { AiEvaluationView, ScoreHistoryEntry } from "../../vorbereitung/types/multilevel-exam.types";
 
-export type ExamKind = "MULTILEVEL" | "GOETHE_A1" | "VIZU_LEVEL_CHECK";
+export type ExamKind = "MULTILEVEL" | "GOETHE_A1" | "GOETHE_A2" | "VIZU_LEVEL_CHECK";
 export type ExamSectionType = "LESEN" | "HOEREN" | "SCHREIBEN" | "SPRECHEN";
 export type AttemptStatus = "IN_PROGRESS" | "SUBMITTED" | "AWAITING_EVALUATION" | "EVALUATED";
 export type SectionStatus = "NOT_STARTED" | AttemptStatus;

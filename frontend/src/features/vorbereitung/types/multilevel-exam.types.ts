@@ -5,7 +5,7 @@ export const EXAM_SECTIONS = ["LESEN", "HOEREN", "SCHREIBEN", "SPRECHEN"] as con
 export type ExamSection = (typeof EXAM_SECTIONS)[number];
 export type SectionStatus = "NOT_STARTED" | "OPEN" | "SUBMITTED" | "EXPIRED";
 /** SEHR_GUT / GUT / BEFRIEDIGEND: the Prädikat of a Goethe A1 Modelltest (same engine) */
-export type ResultLevel = "NICHT_BESTANDEN" | "B1" | "B2" | "C1" | "UNGEKLAERT" | "PENDING" | "SEHR_GUT" | "GUT" | "BEFRIEDIGEND";
+export type ResultLevel = "NICHT_BESTANDEN" | "B1" | "B2" | "C1" | "UNGEKLAERT" | "PENDING" | "SEHR_GUT" | "GUT" | "BEFRIEDIGEND" | "BESTANDEN";
 
 export interface SectionSummary {
   score: number | null;
@@ -35,6 +35,16 @@ export interface ModelltestCertificate {
   item_id: string | null;
 }
 
+export interface GoetheA2Summary {
+  rule: { total: number; total_max: number; written: number; written_max: number; speaking: number; speaking_max: number };
+  total_points: number | null;
+  written_points: number | null;
+  speaking_points: number | null;
+  total_ok: boolean;
+  written_ok: boolean;
+  speaking_ok: boolean;
+}
+
 export interface AttemptSummary {
   attempt_id: string;
   /** CANCELLED: stopped without a result because the Modelltest was replaced by a new version (never in the history) */
@@ -52,9 +62,11 @@ export interface AttemptSummary {
   cefr_level: ResultLevel | null;
   certificate: ModelltestCertificate;
   /** Goethe A1 only: 60 points, passed from `pass_points` with all four parts taken */
-  exam?: "GOETHE_A1";
+  exam?: "GOETHE_A1" | "GOETHE_A2";
   passed?: boolean;
   pass_points?: number;
+  /** Goethe A2 only: 100 points, the three pass conditions (total 60, written 45, spoken 15) with the exact points — computed on the server */
+  a2?: GoetheA2Summary;
   title?: string;
   duration_seconds?: number;
 }
@@ -191,6 +203,8 @@ export interface SharedAudio {
   url: string;
   duration_ms: number | null;
   kompetenz_id: string;
+  /** Goethe A2 Mock: plays once together with the exam clock — no pause, no seeking */
+  once?: boolean;
 }
 
 export interface SectionPaper {
@@ -199,6 +213,9 @@ export interface SectionPaper {
   title: string;
   remaining_seconds: number;
   deadline_at: string;
+  started_at?: string;
+  /** "GOETHE_A2": the paper of the Goethe A2 Modelltest (picture options, one-time audio) */
+  format?: "GOETHE_A2" | null;
   teile: PaperTeil[];
   shared_audio?: SharedAudio | null;
   answers: Record<string, string[]>;
@@ -215,6 +232,8 @@ export interface ReviewItem {
   is_correct: boolean;
   /** false: the question has no answer key yet — not graded */
   has_key?: boolean;
+  /** Goethe A2: the transcript of the question's audio part (only in the result of a finished attempt) */
+  explanation?: string | null;
 }
 
 export interface ResultSection {
@@ -236,6 +255,8 @@ export interface ResultSection {
   awaiting_grading: boolean;
   feedback: string | null;
   review?: ReviewItem[];
+  /** Goethe A2 Hören: the transcripts of the Teile (only in the result of a finished attempt) */
+  transcripts?: { teil: string; text: string }[];
   section_id?: string | null;
   /** where the score comes from (2026-11-28): the Lesen / Hören table, the AI or a Super Admin */
   score_source?: "AUTO" | "AI" | "MANUAL" | null;

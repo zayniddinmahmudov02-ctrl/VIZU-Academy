@@ -63,6 +63,8 @@ export interface PaymentSettings {
   multilevel: { code: string; label: string; price: number; default_price: number; status: "ACTIVE" | "DISABLED"; currency: string };
   /** Goethe A1 Modelltest (default 29 000 UZS) */
   goethe_a1: { code: string; label: string; price: number; default_price: number; status: "ACTIVE" | "DISABLED"; currency: string };
+  /** Goethe A2 Modelltest (default 29 000 UZS) */
+  goethe_a2: { code: string; label: string; price: number; default_price: number; status: "ACTIVE" | "DISABLED"; currency: string };
   review_window_days: number;
   max_rejections: number;
 }

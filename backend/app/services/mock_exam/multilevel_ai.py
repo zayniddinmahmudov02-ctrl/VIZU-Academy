@@ -43,6 +43,7 @@ from app.models.speaking_task import SpeakingTask
 from app.models.teil import Teil
 from app.models.writing_task import WritingTask
 from app.services.mock_exam import goethe_a1 as goethe
+from app.services.mock_exam import goethe_a2
 from app.services.mock_exam import multilevel_scoring as scoring
 
 log = logging.getLogger(__name__)
@@ -359,7 +360,10 @@ def _call(prompt: str) -> tuple[dict, str]:
 def evaluate(db: Session, s: MockAttemptSection) -> tuple[dict, str | None]:
     """(validated result, model). Raises InvalidAIResult / AIServiceError / SpeechToTextError on failure."""
     attempt = db.get(MockTestAttempt, s.attempt_id)
-    if goethe.is_goethe_test(db, db.get(ModelTest, attempt.model_test_id)):
+    test = db.get(ModelTest, attempt.model_test_id)
+    if goethe_a2.is_goethe_test(db, test):
+        return _evaluate_goethe_a2(db, s)
+    if goethe.is_goethe_test(db, test):
         return _evaluate_goethe(db, s)
     if s.section_type == "SCHREIBEN":
         parts = _writing_parts(db, s)
@@ -400,6 +404,32 @@ def _evaluate_goethe(db: Session, s: MockAttemptSection) -> tuple[dict, str | No
         return goethe.validate_sprechen({"tasks": []}, parts), None
     raw, model = _call(goethe.sprechen_prompt(spoken))
     return goethe.validate_sprechen(raw, parts), model
+
+
+def _evaluate_goethe_a2(db: Session, s: MockAttemptSection) -> tuple[dict, str | None]:
+    """Goethe A2 (goethe_a2.py): Schreiben = two tasks (SMS, e-mail), Sprechen = three recorded Teile; raw 0–20 each."""
+    if s.section_type == "SCHREIBEN":
+        teile = list(db.scalars(select(Teil).where(Teil.kompetenz_id == s.kompetenz_id).order_by(Teil.sort_order)))
+        answers = {w.writing_task_id: w.answer_text or "" for w in
+                   db.scalars(select(MockWritingSubmission).where(MockWritingSubmission.attempt_id == s.attempt_id))}
+        parts = []
+        for key, teil in zip(("1", "2"), teile):
+            tasks = list(db.scalars(select(WritingTask).where(WritingTask.teil_id == teil.id)))
+            parts.append({"key": key, "title": teil.title, "task": "\n".join(t.task_text for t in tasks)[:3000],
+                          "answer": "\n".join(answers.get(t.id, "") for t in tasks).strip()[:6000]})
+        if not any(goethe_a2.count_words(p["answer"]) for p in parts):
+            return goethe_a2.validate_schreiben(None, parts), None
+        raw, model = _call(goethe_a2.schreiben_prompt([p for p in parts if goethe_a2.count_words(p["answer"])]))
+        return goethe_a2.validate_schreiben(raw, parts), model
+    parts = _speaking_parts(db, s)
+    for (key, _), p in zip(goethe_a2.SPRECHEN_TASKS, parts):  # the Teile are stored in the official order 1–3
+        p["key"] = key
+    _transcribe(parts)
+    spoken = [p for p in parts if p["transcript"]]
+    if not spoken:
+        return goethe_a2.validate_sprechen(None, parts), None
+    raw, model = _call(goethe_a2.sprechen_prompt(spoken))
+    return goethe_a2.validate_sprechen(raw, parts), model
 
 
 def claim(db: Session, section_id: UUID | None = None) -> UUID | None:
@@ -472,9 +502,10 @@ def store_result(db: Session, attempt: MockTestAttempt, s: MockAttemptSection, r
     s.ai_claimed_at = None
     result["converted"] = s.auto_score
     result["conversion_missing"] = s.auto_score is None and not result.get("needs_admin")
-    is_goethe = goethe.is_goethe_test(db, db.get(ModelTest, attempt.model_test_id))
-    result["max_converted"] = goethe.RAW_MAX if is_goethe else exam.SECTION_MAX
-    result["scale_version"] = goethe.RULE if is_goethe else scoring.get_scoring_scale_version(settings)
+    g = exam.goethe_module(db, attempt.model_test_id)
+    is_goethe = g is not None
+    result["max_converted"] = g.RAW_MAX if is_goethe else exam.SECTION_MAX
+    result["scale_version"] = g.RULE if is_goethe else scoring.get_scoring_scale_version(settings)
     result["score_source"] = "AI"
     if source_note:
         result["source_note"] = source_note
@@ -482,7 +513,7 @@ def store_result(db: Session, attempt: MockTestAttempt, s: MockAttemptSection, r
                         score=s.auto_score, result=result, model=model))
     exam._recompute(db, attempt, settings)
     if attempt.status == STATUS_GRADED and not was_graded:
-        _notify_result(db, attempt, "goethe-a1" if is_goethe else "multilevel")
+        _notify_result(db, attempt, "goethe-a2" if g is goethe_a2 else "goethe-a1" if is_goethe else "multilevel")
 
 
 def _notify_result(db: Session, attempt: MockTestAttempt, area: str = "multilevel") -> None:

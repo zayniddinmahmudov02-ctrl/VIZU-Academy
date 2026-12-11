@@ -63,6 +63,10 @@ def activate(db: Session, order: SubscriptionOrder, actor: User | None) -> None:
         from . import goethe_a1_product
 
         goethe_a1_product.grant_for_order(db, order, actor)  # Goethe A1 Modelltests 2-10, unlimited
+    elif order.plan == offer_config.GA2_PLAN:
+        from . import goethe_a2_product
+
+        goethe_a2_product.grant_for_order(db, order, actor)  # Goethe A2 Modelltests 2-10, unlimited
     elif order.plan == offer_config.TEACHER_COURSE_PLAN:
         from app.services.teacher_market import enrollments
 
@@ -129,6 +133,10 @@ def _reverse_approval(db: Session, order: SubscriptionOrder, actor: User | None,
         from . import goethe_a1_product
 
         goethe_a1_product.revoke_for_order(db, order, actor, reason)
+    elif order.plan == offer_config.GA2_PLAN:
+        from . import goethe_a2_product
+
+        goethe_a2_product.revoke_for_order(db, order, actor, reason)
     elif order.plan == offer_config.TEACHER_COURSE_PLAN:
         from app.services.teacher_market import enrollments
 

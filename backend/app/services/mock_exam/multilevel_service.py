@@ -38,6 +38,7 @@ from app.models.reading_content import CONTENT_TEXT, ReadingContent
 from app.models.speaking_task import SpeakingTask
 from app.models.teil import Teil
 from app.models.writing_task import WritingTask
+from app.services.mock_exam import goethe_a2
 
 DATA_DIR = Path(__file__).resolve().parents[2] / "data" / "multilevel"
 PROVIDER_CODE = "NATIONAL"
@@ -315,8 +316,8 @@ def readiness(db: Session, model_test_id: UUID) -> dict:
     from app.services.mock_exam.multilevel_exam_service import exam_gaps, is_exam_mode_test, is_multilevel_test  # import cycle
 
     test = db.get(ModelTest, model_test_id)
-    if test is not None and shared_audio_test(test) and is_multilevel_test(db, test):
-        # one audio for the whole Hören section: it is there, or exactly one thing is missing
+    if test is not None and ((shared_audio_test(test) and is_multilevel_test(db, test)) or goethe_a2.is_goethe_test(db, test)):
+        # one audio for the whole Hören section (Multilevel Modelltest 1, every Goethe A2 Modelltest): it is there, or exactly one thing is missing
         komp = db.scalar(select(Kompetenz).where(Kompetenz.model_test_id == model_test_id, Kompetenz.type == "HOEREN"))
         has = komp is not None and komp.audio_file is not None and komp.audio_file.deleted_at is None
         missing_audio = [] if has or komp is None else [SHARED_AUDIO_MISSING]

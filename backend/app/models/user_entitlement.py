@@ -7,6 +7,7 @@ from app.models.base import BaseModel
 
 PRODUCT_MULTILEVEL_PREMIUM = "MULTILEVEL_MODELLTEST_PREMIUM"
 PRODUCT_GOETHE_A1 = "GOETHE_A1_MODELLTEST"  # Goethe A1 Modelltests 2-10 (services/vizu_pay/goethe_a1_product.py)
+PRODUCT_GOETHE_A2 = "GOETHE_A2_MODELLTEST"  # Goethe A2 Modelltests 2-10 (services/vizu_pay/goethe_a2_product.py)
 SOURCE_PAYMENT = "PAYMENT"  # an APPROVED order (the Super Admin checked the receipt)
 SOURCE_PROMO = "PROMO"  # a 100 % promo code that an admin had approved
 

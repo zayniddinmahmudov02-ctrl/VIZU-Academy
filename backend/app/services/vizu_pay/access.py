@@ -54,6 +54,14 @@ def is_goethe_a1_model_test(model_test) -> bool:
                 and getattr(provider, "code", None) == "GOETHE")
 
 
+def is_goethe_a2_model_test(model_test) -> bool:
+    """A Modelltest of the Goethe A2 preparation level."""
+    level = getattr(model_test, "level", None)
+    provider = getattr(level, "provider", None) if level is not None else None
+    return bool(level is not None and level.level == "A2"
+                and getattr(provider, "code", None) == "GOETHE")
+
+
 def has_free_goethe_or_multilevel_attempt(model_test, user: User | None) -> bool:
     """Modelltest 1 may be started once without payment. An already running first
     attempt stays open, while a completed, submitted or second start is paid."""
@@ -118,6 +126,30 @@ def has_goethe_a1_entitlement(user: User | None) -> bool:
         row = session.execute(
             select(UserEntitlement.id).where(
                 UserEntitlement.user_id == user.id, UserEntitlement.product == PRODUCT_GOETHE_A1, UserEntitlement.revoked_at.is_(None),
+                (UserEntitlement.expires_at.is_(None)) | (UserEntitlement.expires_at > now),
+            ).limit(1)
+        ).first()
+        cache[key] = row is not None
+    return cache[key]
+
+
+def has_goethe_a2_entitlement(user: User | None) -> bool:
+    """An active "Goethe A2 Modelltest" purchase (approved by the Super Admin) — see vizu_pay/goethe_a2_product.py. An owned A2 course opens the tests too
+    (can_access_model_test)."""
+    if user is None:
+        return False
+    cache = _session_cache(user, "ga2_entitlement")
+    key = str(user.id)
+    if key not in cache:
+        session = object_session(user)
+        if session is None:
+            return False
+        from app.models.user_entitlement import PRODUCT_GOETHE_A2, UserEntitlement
+
+        now = datetime.now(timezone.utc)
+        row = session.execute(
+            select(UserEntitlement.id).where(
+                UserEntitlement.user_id == user.id, UserEntitlement.product == PRODUCT_GOETHE_A2, UserEntitlement.revoked_at.is_(None),
                 (UserEntitlement.expires_at.is_(None)) | (UserEntitlement.expires_at > now),
             ).limit(1)
         ).first()
@@ -191,6 +223,13 @@ def can_access_model_test(model_test, user: User | None) -> bool:
             or owns_level(user, "A1")  # the A1 course includes the preparation for free
             or has_goethe_a1_entitlement(user)  # or the separate Goethe A1 Modelltest purchase (29 000 UZS)
             or has_mock_reward_access(model_test, user)  # or the free A1 course-completion reward
+        )
+    if is_goethe_a2_model_test(model_test):
+        # Modelltest 1: only the first attempt is free; 2–10: the A2 course or the separate Goethe A2 Modelltest purchase (29 000 UZS).
+        return user is not None and (
+            has_free_goethe_or_multilevel_attempt(model_test, user)
+            or owns_level(user, "A2")
+            or has_goethe_a2_entitlement(user)
         )
     if is_multilevel_model_test(model_test):
         # Modelltest 1: only the student's first attempt is free.

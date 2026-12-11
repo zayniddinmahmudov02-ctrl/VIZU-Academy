@@ -106,7 +106,7 @@ export function PaymentSettingsTab() {
   const queryClient = useQueryClient();
   const { data, isLoading } = useQuery({ queryKey: ["admin-payment-settings"], queryFn: getPaymentSettings });
   if (isLoading || !data) return <Loader2 className="animate-spin text-[var(--admin-text-muted)]" />;
-  return <SettingsForm key={`${data.multilevel.price}:${data.multilevel.status}:${data.goethe_a1.price}:${data.goethe_a1.status}`} data={data} onSaved={() => {
+  return <SettingsForm key={`${data.multilevel.price}:${data.multilevel.status}:${data.goethe_a1.price}:${data.goethe_a1.status}:${data.goethe_a2.price}:${data.goethe_a2.status}`} data={data} onSaved={() => {
     void queryClient.invalidateQueries({ queryKey: ["admin-payment-settings"] });
     void queryClient.invalidateQueries({ queryKey: ["promo-products"] });
     void queryClient.invalidateQueries({ queryKey: ["admin-payments-overview"] });
@@ -183,6 +183,40 @@ function SettingsForm({ data, onSaved }: { data: PaymentSettings; onSaved: () =>
           {saveGoethe.isPending ? <Loader2 size={15} className="animate-spin" /> : <Save size={15} />} Speichern (Audit-Log)
         </AdminButton>
       </section>
+      <GoetheA2Settings data={data} onSaved={onSaved} />
     </div>
+  );
+}
+
+/** Goethe A2 Modelltest: price and sale status (the same rules as A1: Modelltest 1 free, 2–10 paid, A2 course owners free). */
+function GoetheA2Settings({ data, onSaved }: { data: PaymentSettings; onSaved: () => void }) {
+  const [price, setPrice] = useState(data.goethe_a2.price);
+  const [status, setStatus] = useState(data.goethe_a2.status);
+  const save = useMutation({ mutationFn: () => updatePaymentSettings({ goethe_a2_price: price, goethe_a2_status: status }), onSuccess: onSaved });
+  const changed = price !== data.goethe_a2.price || status !== data.goethe_a2.status;
+  return (
+    <section className="space-y-3 rounded-2xl bg-[var(--admin-card)] p-4 ring-1 ring-[var(--admin-border)]" data-testid="goethe-a2-settings">
+      <h3 className="text-sm font-semibold text-[var(--admin-text-primary)]">{data.goethe_a2.label}</h3>
+      <p className="text-xs text-[var(--admin-text-muted)]">Ein Kauf öffnet die Goethe-A2-Modelltests 2–10 (Modelltest 1 ist kostenlos). Wer den A2-Kurs besitzt, erhält sie kostenlos. Bestehende Anfragen behalten ihren Betrag.</p>
+      <div className="grid grid-cols-2 gap-3">
+        <div>
+          <AdminLabel htmlFor="ga2-price">Preis (UZS)</AdminLabel>
+          <AdminInput id="ga2-price" type="number" min={1000} max={10_000_000} step={1000} value={price} data-testid="settings-ga2-price"
+            onChange={(e) => setPrice(Number(e.target.value))} />
+          <p className="mt-1 text-[11px] text-[var(--admin-text-muted)]">Standard: {money(data.goethe_a2.default_price)}</p>
+        </div>
+        <div>
+          <AdminLabel htmlFor="ga2-status">Verkauf</AdminLabel>
+          <AdminSelect id="ga2-status" value={status} onChange={(e) => setStatus(e.target.value as "ACTIVE" | "DISABLED")} data-testid="settings-ga2-status">
+            <option value="ACTIVE">Aktiv (wird verkauft)</option>
+            <option value="DISABLED">Gestoppt</option>
+          </AdminSelect>
+        </div>
+      </div>
+      {save.isError && <p className="text-sm text-[var(--admin-danger)]" role="alert">{apiErrorMessage(save.error, "Speichern fehlgeschlagen.")}</p>}
+      <AdminButton onClick={() => save.mutate()} disabled={!changed || save.isPending || !(price >= 1000 && price <= 10_000_000)} data-testid="settings-ga2-save">
+        {save.isPending ? <Loader2 size={15} className="animate-spin" /> : <Save size={15} />} Speichern (Audit-Log)
+      </AdminButton>
+    </section>
   );
 }

@@ -185,7 +185,7 @@ export default function VorbereitungView() {
                   key={pl.provider.id}
                   type="button"
                   // Goethe A1 Modelltests are timed exams with their own page (60 points, certificate)
-                  onClick={() => (pl.provider.code === "GOETHE" && levelCode === "A1" ? router.push("/vorbereitung/goethe-a1") : setSelected(pl))}
+                  onClick={() => (pl.provider.code === "GOETHE" && (levelCode === "A1" || levelCode === "A2") ? router.push(`/vorbereitung/goethe-${levelCode.toLowerCase()}`) : setSelected(pl))}
                   data-testid={`provider-${pl.provider.code}-${levelCode}`}
                   className="group flex items-center justify-between rounded-2xl bg-surface-card p-5 text-left shadow-[var(--shadow-sm)] ring-1 ring-surface-border transition-all duration-200 hover:-translate-y-1 hover:shadow-[var(--shadow-lg)]"
                 >

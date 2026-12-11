@@ -7,8 +7,9 @@ import { useTranslation } from "@/lib/i18n/use-translation";
 import { SECTION_LABEL_KEY } from "../../lib/multilevel-labels";
 import type { ResultSection } from "../../types/multilevel-exam.types";
 
-/** The Lesen / Hören answers of a finished attempt: chosen and correct option per question (the server sends keys only after the exam). */
-export default function AnswerReview({ section }: { section: ResultSection }) {
+/** The Lesen / Hören answers of a finished attempt: chosen and correct option per question (the server sends keys only after the exam).
+ * `a2`: Goethe A2 — letters a, b, c, picture options shown as their letter, and the transcript of each question of the finished Hören. */
+export default function AnswerReview({ section, a2 = false }: { section: ResultSection; a2?: boolean }) {
   const { t } = useTranslation();
   return (
     <details className="rounded-2xl bg-surface-card p-4 ring-1 ring-surface-border sm:p-5">
@@ -17,7 +18,9 @@ export default function AnswerReview({ section }: { section: ResultSection }) {
         {section.review!.map((r) => {
           const text = (ids: string[]) => ids.map((id) => {
             const i = r.options.findIndex((o) => o.id === id);
-            return i >= 0 ? `${"ABCDEFGHIJ"[i] ?? i + 1}) ${r.options[i].option_text}` : "";
+            if (i < 0) return "";
+            const letter = a2 ? "abcdefghij"[i] : "ABCDEFGHIJ"[i];
+            return r.options[i].option_text.startsWith("img:") ? (letter ?? String(i + 1)) : `${letter ?? i + 1}) ${r.options[i].option_text}`;
           }).join(", ");
           return (
             <li key={r.question_id} className="rounded-xl bg-surface-hover/50 p-3 text-sm" data-testid="review-item" data-has-key={r.has_key === false ? "0" : "1"}>
@@ -29,6 +32,12 @@ export default function AnswerReview({ section }: { section: ResultSection }) {
               <p className="mt-1 text-xs text-text-secondary">{t("multilevelExam.yourAnswer")}: {r.chosen.length ? text(r.chosen) : t("multilevelExam.noAnswer")}</p>
               {r.has_key === false ? <p className="text-xs text-text-muted">{t("multilevelExam.noKeyQuestion")}</p>
                 : !r.is_correct && <p className="text-xs text-success">{t("multilevelExam.correctAnswer")}: {text(r.correct)}</p>}
+              {a2 && r.explanation && (
+                <details className="mt-1.5 text-xs text-text-secondary" data-testid="review-transcript">
+                  <summary className="cursor-pointer font-semibold text-accent-blue">{t("goetheA2.transcript")}</summary>
+                  <p className="mt-1 whitespace-pre-line break-words">{r.explanation}</p>
+                </details>
+              )}
             </li>
           );
         })}

@@ -32,6 +32,7 @@ from app.models.teil import Teil
 from app.models.user import User
 from app.services.audio_files import service as audio_service
 from app.services.mock_exam import goethe_a1 as goethe
+from app.services.mock_exam import goethe_a2
 from app.services.mock_exam import multilevel_service as ml
 
 PURPOSE = "multilevel_audio"
@@ -44,20 +45,24 @@ def _err(code: int, detail: str) -> HTTPException:
 
 
 def _of_exam(exam: str | None = None):
-    """The levels whose Hören slots this tool manages: Multilevel and Goethe A1 (`exam` narrows to one of them)."""
+    """The levels whose Hören slots this tool manages: Multilevel, Goethe A1 and Goethe A2 (`exam` narrows to one of them)."""
     multilevel = and_(MockExamLevel.title == ml.LEVEL_TITLE, CertificationProvider.code == ml.PROVIDER_CODE)
     goethe_a1 = and_(MockExamLevel.level == goethe.LEVEL_CODE, CertificationProvider.code == goethe.PROVIDER_CODE)
-    return {"multilevel": multilevel, "goethe-a1": goethe_a1}.get(exam, or_(multilevel, goethe_a1))
+    goethe_a2_ = and_(MockExamLevel.level == goethe_a2.LEVEL_CODE, CertificationProvider.code == goethe_a2.PROVIDER_CODE)
+    return {"multilevel": multilevel, "goethe-a1": goethe_a1, "goethe-a2": goethe_a2_}.get(exam, or_(multilevel, goethe_a1, goethe_a2_))
 
 
 def _shared_mode(db: Session, test: ModelTest) -> bool:
-    """Shared audio is a Multilevel rule (Modelltest 1); a Goethe A1 Modelltest 1 plays one audio per Teil."""
+    """Shared audio is a Multilevel rule (Modelltest 1); a Goethe A1 Modelltest 1 plays one audio per Teil. EVERY Goethe A2 Modelltest plays ONE audio
+    file for its whole Hören section (one MP3 per Modelltest)."""
+    if goethe_a2.is_goethe_test(db, test):
+        return True
     return ml.shared_audio_test(test) and not goethe.is_goethe_test(db, test)
 
 
 def _stays_open(db: Session, test: ModelTest) -> bool:
     """True: the test stays published without this audio (the open Multilevel Modelltests only)."""
-    return ml.open_test(test) and not goethe.is_goethe_test(db, test)
+    return ml.open_test(test) and not goethe.is_goethe_test(db, test) and not goethe_a2.is_goethe_test(db, test)
 
 
 def _slots_query(exam: str | None = None):
@@ -105,7 +110,7 @@ def overview(db: Session, exam: str = "multilevel") -> dict:
         by_test[test.id].append(_slot(db, lc, teil, test, shared_of.get(test.id)))
     out = [{"model_test_id": t.id, "title": t.title, "status": t.status, "sort_order": t.sort_order, "slots": by_test[t.id], "shared": shared_of.get(t.id)} for t in tests]
     slots = [s for t in out for s in t["slots"]]
-    return {"level": ml.LEVEL_TITLE if exam == "multilevel" else "Goethe A1", "tests": out, "total": len(slots), "with_audio": sum(s["status"] in ("ok", "external") for s in slots)}
+    return {"level": ml.LEVEL_TITLE if exam == "multilevel" else "Goethe A2" if exam == "goethe-a2" else "Goethe A1", "tests": out, "total": len(slots), "with_audio": sum(s["status"] in ("ok", "external") for s in slots)}
 
 
 def _slot_row(db: Session, content_id: UUID):
@@ -188,9 +193,10 @@ def _refuse_shared(db: Session, test: ModelTest) -> None:
 def _shared_row(db: Session, model_test_id: UUID) -> tuple[Kompetenz, ModelTest]:
     row = db.execute(select(Kompetenz, ModelTest).join(ModelTest, Kompetenz.model_test_id == ModelTest.id)
                      .join(MockExamLevel, ModelTest.level_id == MockExamLevel.id).join(CertificationProvider, MockExamLevel.provider_id == CertificationProvider.id)
-                     .where(ModelTest.id == model_test_id, Kompetenz.type == "HOEREN", MockExamLevel.title == ml.LEVEL_TITLE,
-                            CertificationProvider.code == ml.PROVIDER_CODE)).first()
-    if row is None or not ml.shared_audio_test(row[1]):
+                     .where(ModelTest.id == model_test_id, Kompetenz.type == "HOEREN",
+                            or_(and_(MockExamLevel.title == ml.LEVEL_TITLE, CertificationProvider.code == ml.PROVIDER_CODE),
+                                and_(MockExamLevel.level == goethe_a2.LEVEL_CODE, CertificationProvider.code == goethe_a2.PROVIDER_CODE)))).first()
+    if row is None or not (ml.shared_audio_test(row[1]) or goethe_a2.is_goethe_test(db, row[1])):
         raise _err(404, "SHARED_AUDIO_NOT_AVAILABLE")
     return row[0], row[1]
 
@@ -226,8 +232,11 @@ async def attach_shared(db: Session, model_test_id: UUID, audio_id: UUID, user: 
         raise _err(409, "AUDIO_FILE_MISSING")
     old = komp.audio_file
     komp.audio_file_id = audio.id
+    if goethe_a2.is_goethe_test(db, test) and audio.duration_ms:
+        # Goethe A2 Mock: the audio plays once, then 5 minutes remain to hand in the answers → the Hören time is the audio length + 5 minutes
+        komp.duration_minutes = -(-audio.duration_ms // 60000) + goethe_a2.HOEREN_EXTRA_MINUTES
     db.commit()
-    write_audit(db, actor_id=user.id, action="multilevel_audio_shared_set", details=f"test={test.id} audio={audio.id}")
+    write_audit(db, actor_id=user.id if user is not None else None, action="multilevel_audio_shared_set", details=f"test={test.id} audio={audio.id}")
     if old is not None and old.id != audio.id:
         await audio_service.discard(db, old)  # a TRIMMED file nobody uses any more; originals stay
     db.refresh(komp)
@@ -240,7 +249,7 @@ async def detach_shared(db: Session, model_test_id: UUID, user: User) -> dict:
         raise _err(404, "AUDIO_NOT_FOUND")
     old = komp.audio_file
     komp.audio_file_id = None
-    reopened = test.status == STATUS_PUBLISHED and not ml.open_test(test)
+    reopened = test.status == STATUS_PUBLISHED and not _stays_open(db, test)
     if reopened:  # a Modelltest without its audio cannot be taken (the open Modelltest 1–6 can: Hören then has no player)
         test.status = STATUS_DRAFT
     db.commit()
@@ -267,20 +276,29 @@ def shared_file_path(db: Session, model_test_id: UUID):
 
 
 def is_shared(db: Session, komp: Kompetenz) -> bool:
-    """True for the Hören section of a Multilevel Modelltest in shared-audio mode."""
+    """True for the Hören section of a Multilevel Modelltest in shared-audio mode, and of EVERY Goethe A2 Modelltest."""
     if komp.type != "HOEREN":
         return False
     test = db.get(ModelTest, komp.model_test_id)
+    if goethe_a2.is_goethe_test(db, test):
+        return True
     return ml.shared_audio_test(test) and test.level_id in db.scalars(select(MockExamLevel.id).where(MockExamLevel.title == ml.LEVEL_TITLE)).all()
 
 
-def shared_for_paper(db: Session, komp: Kompetenz, user_id: UUID | None) -> dict | None:
-    """What the exam paper hands to the player: one signed URL for the whole section (None when the audio is not there)."""
+def shared_for_paper(db: Session, komp: Kompetenz, user_id: UUID | None, attempt_id: UUID | None = None) -> dict | None:
+    """What the exam paper hands to the player: one signed URL for the whole section (None when the audio is not there). A Goethe A2 token is bound to the
+    attempt: it streams only while that attempt's Hören section is open (stream_target_shared)."""
     audio = komp.audio_file
     if audio is None or audio.deleted_at is not None or audio_service.path_of(audio) is None or user_id is None:
         return None
-    token = create_access_token({"sub": str(komp.id), "purpose": SHARED_PURPOSE, "user_id": str(user_id)}, expires_minutes=settings.VIDEO_STREAM_TOKEN_EXPIRE_MINUTES)
-    return {"url": f"/api/v1/multilevel-exam/audio-shared/{komp.id}?token={token}", "duration_ms": audio.duration_ms, "kompetenz_id": komp.id}
+    claims = {"sub": str(komp.id), "purpose": SHARED_PURPOSE, "user_id": str(user_id)}
+    once = attempt_id is not None and goethe_a2.is_goethe_test(db, db.get(ModelTest, komp.model_test_id))
+    if once:
+        claims["attempt_id"] = str(attempt_id)
+    token = create_access_token(claims, expires_minutes=settings.VIDEO_STREAM_TOKEN_EXPIRE_MINUTES)
+    return {"url": f"/api/v1/multilevel-exam/audio-shared/{komp.id}?token={token}", "duration_ms": audio.duration_ms, "kompetenz_id": komp.id,
+            # Goethe A2 Mock: the player plays once with the exam clock — no pause, no seeking (the page has no controls)
+            "once": once}
 
 
 # ---------------- students: signed stream URL ----------------
@@ -319,10 +337,31 @@ def stream_target_shared(db: Session, komp_id: UUID, token: str):
         raise _err(404, "Audio not found")
     if user.role not in UserRole.ADMIN_PANEL_ROLES and test.status != STATUS_PUBLISHED:
         raise _err(404, "Audio not found")
+    if goethe_a2.is_goethe_test(db, test) and user.role not in UserRole.ADMIN_PANEL_ROLES:
+        _require_open_hoeren(db, user, komp, payload.get("attempt_id"))
     path = audio_service.path_of(komp.audio_file) if komp.audio_file is not None and komp.audio_file.deleted_at is None else None
     if path is None:
         raise _err(404, "AUDIO_FILE_MISSING")
     return path, komp.audio_file.content_type
+
+
+def _require_open_hoeren(db: Session, user: User, komp: Kompetenz, attempt_id) -> None:
+    """Goethe A2 Mock: the audio of a Hören section streams only inside that student's own attempt while its Hören section is open (plus the grace the
+    exam allows) — a copied link is useless once the section is closed, and another student's attempt id never works."""
+    from datetime import datetime, timedelta, timezone
+
+    from app.models.mock_attempt_section import SECTION_OPEN, MockAttemptSection
+    from app.models.mock_test_attempt import STATUS_IN_PROGRESS, MockTestAttempt
+
+    try:
+        attempt = db.get(MockTestAttempt, UUID(str(attempt_id))) if attempt_id else None
+    except ValueError:
+        attempt = None
+    if attempt is None or attempt.user_id != user.id or attempt.model_test_id != komp.model_test_id or attempt.status != STATUS_IN_PROGRESS:
+        raise _err(403, "Token does not authorize this audio")
+    section = db.scalar(select(MockAttemptSection).where(MockAttemptSection.attempt_id == attempt.id, MockAttemptSection.section_type == "HOEREN"))
+    if section is None or section.status != SECTION_OPEN or datetime.now(timezone.utc) > section.deadline_at + timedelta(seconds=30):
+        raise _err(403, "AUDIO_SECTION_CLOSED")
 
 
 def stream_target(db: Session, content_id: UUID, token: str):

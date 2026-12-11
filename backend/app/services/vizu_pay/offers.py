@@ -82,7 +82,13 @@ GA1_PLAN = "GA1_MODELLTEST"
 GA1_PRODUCT = "GOETHE_A1_MODELLTEST"
 GA1_LABEL = "Goethe A1 Modelltest"
 GA1_PRICE = 29_000
-ENTITLEMENT_PLANS = frozenset({ML_PREMIUM_PLAN, GA1_PLAN})  # orders that open an entitlement, not a course level: they never block / count as a course order
+# Goethe A2 Modelltest (owner, 2026-12-11): the same product shape for the A2 preparation, Modelltest 1 free first attempt, 2-10 for 29 000 UZS
+# (services/vizu_pay/goethe_a2_product.py, app_settings["goethe_a2_modelltest"]).
+GA2_PLAN = "GA2_MODELLTEST"
+GA2_PRODUCT = "GOETHE_A2_MODELLTEST"
+GA2_LABEL = "Goethe A2 Modelltest"
+GA2_PRICE = 29_000
+ENTITLEMENT_PLANS = frozenset({ML_PREMIUM_PLAN, GA1_PLAN, GA2_PLAN})  # orders that open an entitlement, not a course level: they never block / count as a course order
 
 # My Teacher courses (2026-11-24): the price is the one the teacher set and a SUPER_ADMIN approved (teacher_courses.price), stored on the
 # order at checkout (services/teacher_market/enrollments.py); the same manual card transfer + receipt + Super Admin approval as every
@@ -229,6 +235,8 @@ def offer_label(code: str) -> str | None:
         return ML_PREMIUM_LABEL
     if code == GA1_PLAN:
         return GA1_LABEL
+    if code == GA2_PLAN:
+        return GA2_LABEL
     if code == TEACHER_COURSE_PLAN:
         return TEACHER_COURSE_LABEL
     cfg = offer(code) or OFFERS.get(code)

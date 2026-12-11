@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 import { formatPercent, formatPoints, formatScore } from "../lib";
 import type { ExamKind, ExamTypeOverview } from "../types";
 
-const ICONS: Record<ExamKind, typeof Layers> = { MULTILEVEL: Layers, GOETHE_A1: GraduationCap, VIZU_LEVEL_CHECK: ClipboardCheck };
+const ICONS: Record<ExamKind, typeof Layers> = { MULTILEVEL: Layers, GOETHE_A1: GraduationCap, GOETHE_A2: GraduationCap, VIZU_LEVEL_CHECK: ClipboardCheck };
 
 function Stat({ label, value, hint, highlight, testId }: { label: string; value: string | number; hint?: string; highlight?: boolean; testId: string }) {
   return (

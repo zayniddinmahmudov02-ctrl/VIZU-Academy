@@ -72,6 +72,11 @@ def section_passed(section_type: str, raw: int | None) -> bool:
     return value is not None and value >= SECTION_PASS
 
 
+def exam_ok(raws: dict[str, int], taken: dict[str, bool]) -> bool:
+    """Passed: every part taken AND passed (15 of 25 points)."""
+    return all(taken[t] and section_passed(t, raws[t]) for t in FACTORS)
+
+
 def total(raws: dict[str, int]) -> int:
     """Sum of the four parts, rounded half up to whole points (0–100)."""
     return math.floor(sum(points(t, raws[t]) for t in FACTORS) + 0.5)

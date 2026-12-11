@@ -114,6 +114,7 @@ export const STATUS_TONE: Record<SectionStatus, Tone> = {
 export function resultLabel(t: Translate, kind: ExamKind, level: string | null | undefined): string | null {
   if (!level || level === "PENDING") return null;
   if (kind === "GOETHE_A1") return t(`goetheA1.grade${level}`);
+  if (kind === "GOETHE_A2") return t(`goetheA2.grade${level}`);
   if (kind === "MULTILEVEL" && !/^[ABC][12]$/.test(level)) return t(`multilevelExam.level${level}`);
   return level;
 }

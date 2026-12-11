@@ -10,6 +10,7 @@ import { useSprechenRecorder } from "@/features/vizu-multilevel/hooks/use-sprech
 import { useTranslation } from "@/lib/i18n/use-translation";
 
 import { saveAnswer, saveWriting, submitSection, uploadRecording } from "../../services/multilevel-exam-service";
+import { A2_MAX_WORDS } from "../../lib/goethe-a2";
 import type { PaperQuestion, PaperTeil, SectionPaper } from "../../types/multilevel-exam.types";
 import PaperTeilView from "./paper-teil";
 import SharedAudioPlayer from "./shared-audio-player";
@@ -32,6 +33,9 @@ export default function ExamSection({ paper, onClosed }: { paper: SectionPaper; 
   const [submitting, setSubmitting] = useState(false);
   const [closedMessage, setClosedMessage] = useState<string | null>(null);
   const closedRef = useRef(false);
+  const a2 = paper.format === "GOETHE_A2";
+  // seconds the section has run, by the server's clock (granted time − remaining): the one-time A2 audio follows it, a reload cannot restart it
+  const elapsed = Math.max(0, (Date.parse(paper.deadline_at) - Date.parse(paper.started_at ?? paper.deadline_at)) / 1000 - paper.remaining_seconds);
 
   const handleClosed = useCallback(
     (message: string | null) => {
@@ -93,7 +97,8 @@ export default function ExamSection({ paper, onClosed }: { paper: SectionPaper; 
           so it stays reachable and keeps playing while the Teile scroll by; above the chat button on phones, beside it on wider screens */}
       {paper.shared_audio && (
         <div className="fixed inset-x-2 bottom-20 z-40 sm:inset-x-auto sm:bottom-4 sm:right-24 sm:w-[28rem]" data-testid="shared-audio-dock">
-          <SharedAudioPlayer url={paper.shared_audio.url} durationMs={paper.shared_audio.duration_ms} storageKey={`vizu-ml-audio:${paper.attempt_id}:${paper.section_type}`} />
+          <SharedAudioPlayer url={paper.shared_audio.url} durationMs={paper.shared_audio.duration_ms} storageKey={`vizu-ml-audio:${paper.attempt_id}:${paper.section_type}`}
+            once={!!paper.shared_audio.once} elapsedSeconds={elapsed} />
         </div>
       )}
       {!paper.shared_audio && paper.teile.some((teil) => teil.audio_shared) && (
@@ -107,13 +112,15 @@ export default function ExamSection({ paper, onClosed }: { paper: SectionPaper; 
           key={teil.id}
           teil={teil}
           mode="exam"
+          format={paper.format}
           answers={answers}
           onAnswer={answer}
           savingState={saving}
           disabled={!!closedMessage}
         >
           {teil.writing_task && (
-            <WritingBox attemptId={paper.attempt_id} teil={teil} initial={paper.writings[teil.writing_task.id] ?? ""} onError={onSaveError} />
+            <WritingBox attemptId={paper.attempt_id} teil={teil} initial={paper.writings[teil.writing_task.id] ?? ""} onError={onSaveError}
+              maxWords={a2 ? A2_MAX_WORDS[teil.writing_task.word_limit ?? 0] : undefined} />
           )}
           {teil.speaking_task && (
             <SpeakingBox attemptId={paper.attempt_id} teil={teil} saved={!!paper.recordings[teil.speaking_task.id]} onError={onSaveError} />
@@ -146,7 +153,7 @@ function countWords(text: string): number {
 
 const UMLAUTS = ["Ä", "Ö", "Ü", "ä", "ö", "ü", "ß"];
 
-function WritingBox({ attemptId, teil, initial, onError }: { attemptId: string; teil: PaperTeil; initial: string; onError: (e: unknown) => void }) {
+function WritingBox({ attemptId, teil, initial, onError, maxWords }: { attemptId: string; teil: PaperTeil; initial: string; onError: (e: unknown) => void; maxWords?: number }) {
   const { t } = useTranslation();
   const [value, setValue] = useState(initial);
   const [state, setState] = useState<SaveState | null>(null);
@@ -213,7 +220,7 @@ function WritingBox({ attemptId, teil, initial, onError }: { attemptId: string; 
         className="w-full resize-y rounded-2xl bg-white p-4 text-sm leading-relaxed text-black ring-1 ring-surface-border outline-none focus:ring-2 focus:ring-accent-blue"
       />
       <div className="mt-1.5 flex items-center justify-between text-xs font-semibold text-text-muted">
-        <span>{t("multilevelExam.words", { count: countWords(value) })}{teil.writing_task!.word_limit ? ` / ~${teil.writing_task!.word_limit}` : ""}</span>
+        <span data-testid="word-count">{t("multilevelExam.words", { count: countWords(value) })}{teil.writing_task!.word_limit ? (maxWords ? ` / ${teil.writing_task!.word_limit}–${maxWords}` : ` / ~${teil.writing_task!.word_limit}`) : ""}</span>
         {state && (
           <span className={state === "error" ? "text-danger" : ""}>
             {state === "saving" ? t("multilevelExam.saving") : state === "saved" ? t("multilevelExam.saved") : t("multilevelExam.saveError")}

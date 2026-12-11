@@ -82,6 +82,8 @@ def order_category(plan: str) -> str:
         return CATEGORY_MULTILEVEL
     if plan == offer_config.GA1_PLAN:
         return "GOETHE_A1"
+    if plan == offer_config.GA2_PLAN:
+        return "GOETHE_A2"
     if plan == offer_config.TEACHER_COURSE_PLAN:
         return "TEACHER_COURSES"
     if offer_config.is_offer(plan):
