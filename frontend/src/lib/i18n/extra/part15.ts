@@ -3,9 +3,15 @@ export const part15: Record<string, Record<string, [string, string]>> = {
   verify: {
     title: ["Verify your phone number", "Подтвердите номер телефона"],
     intro: [
-      "Verifying your phone number through Telegram is mandatory. Enter your own number and then share it in the bot.",
-      "Подтверждение номера телефона через Telegram обязательно. Введите свой номер и затем поделитесь им в боте.",
+      "Verify your phone number through Telegram to protect your account. Enter your own number and then share it in the bot.",
+      "Подтвердите номер телефона через Telegram, чтобы защитить аккаунт. Введите свой номер и затем поделитесь им в боте.",
     ],
+    skip: ["Skip", "Пропустить"],
+    skipHint: ["You can verify the number any time later in Settings.", "Номер можно подтвердить в любое время позже в настройках."],
+    settingsTitle: ["Verify phone number", "Подтверждение номера телефона"],
+    settingsNotVerified: ["Your phone number is not verified yet. You can verify it through Telegram at any time.", "Номер телефона ещё не подтверждён. Вы можете подтвердить его через Telegram в любое время."],
+    settingsVerified: ["Verified: {phone}", "Подтверждён: {phone}"],
+    settingsCta: ["Verify phone number", "Подтвердить номер телефона"],
     telegramOption: ["Verify with Telegram", "Подтвердить через Telegram"],
     telegramHint: ["Open the bot and share your own contact.", "Откройте бота и поделитесь своим контактом."],
     smsOption: ["Verify with SMS", "Подтвердить по SMS"],
@@ -84,8 +90,8 @@ export const part15: Record<string, Record<string, [string, string]>> = {
     ],
     regPhoneLabel: ["Phone number", "Номер телефона"],
     regPhoneHint: [
-      "Required, and it must be your own number. You verify it right after registration through Telegram.",
-      "Обязательно, и это должен быть ваш собственный номер. Вы подтверждаете его сразу после регистрации через Telegram.",
+      "Optional, but it must be your own number. You can verify it through Telegram after registration or later in Settings.",
+      "Необязательно, но это должен быть ваш собственный номер. Вы можете подтвердить его через Telegram после регистрации или позже в настройках.",
     ],
     errPhoneRequired: ["Please enter your phone number.", "Введите номер телефона."],
     errVerificationRequired: ["Please verify your phone number first.", "Сначала подтвердите номер телефона."],
@@ -94,8 +100,8 @@ export const part15: Record<string, Record<string, [string, string]>> = {
     privacyTitle: ["Privacy: phone number and verification", "Конфиденциальность: номер телефона и подтверждение"],
     privacyUpdated: ["Updated: 11 December 2026", "Обновлено: 11 декабря 2026"],
     privacyIntro: [
-      "This page explains how VIZU Academy collects, checks and protects your phone number. Verifying your own, unique phone number is mandatory for every account. The current verification channel is Telegram.",
-      "На этой странице объясняется, как VIZU Academy собирает, проверяет и защищает ваш номер телефона. Подтверждение собственного уникального номера обязательно для каждой учётной записи. Сейчас подтверждение выполняется через Telegram.",
+      "This page explains how VIZU Academy collects, checks and protects your phone number. Verifying your own, unique phone number is optional and available at any time in Settings. The current verification channel is Telegram.",
+      "На этой странице объясняется, как VIZU Academy собирает, проверяет и защищает ваш номер телефона. Подтверждение собственного уникального номера необязательно и доступно в любое время в настройках. Сейчас подтверждение выполняется через Telegram.",
     ],
     privacyWhyH: ["Why we need the number", "Зачем нужен номер"],
     privacyWhyB: [
@@ -124,8 +130,8 @@ export const part15: Record<string, Record<string, [string, string]>> = {
     ],
     privacyRightsH: ["Your choices", "Ваши права"],
     privacyRightsB: [
-      "Verification is mandatory. If you need to change your number or have problems verifying, contact VIZU Academy support (Telegram or the phone number on the website). For access, correction or deletion of your data and deletion of your account, contact support as well; deleting the number is handled together with deleting the account.",
-      "Подтверждение обязательно. Если нужно изменить номер или возникли проблемы с подтверждением, обратитесь в поддержку VIZU Academy (Telegram или телефон на сайте). Для доступа к данным, их исправления или удаления, а также удаления учётной записи также обратитесь в поддержку; удаление номера рассматривается вместе с удалением учётной записи.",
+      "Verification is optional and available at any time in Settings. If you need to change your number or have problems verifying, contact VIZU Academy support (Telegram or the phone number on the website). For access, correction or deletion of your data and deletion of your account, contact support as well; deleting the number is handled together with deleting the account.",
+      "Подтверждение необязательно и доступно в любое время в настройках. Если нужно изменить номер или возникли проблемы с подтверждением, обратитесь в поддержку VIZU Academy (Telegram или телефон на сайте). Для доступа к данным, их исправления или удаления, а также удаления учётной записи также обратитесь в поддержку; удаление номера рассматривается вместе с удалением учётной записи.",
     ],
     privacySecurityH: ["Protection", "Защита"],
     privacySecurityB: [

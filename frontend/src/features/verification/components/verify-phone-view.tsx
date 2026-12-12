@@ -167,12 +167,20 @@ export default function VerifyPhoneView() {
     );
   }
 
+  // Verification is optional unless the server switch makes it mandatory again: then there is no way past this page
+  const skipLink = user?.phoneVerificationRequired ? null : (
+    <Link href={home} data-testid="verify-skip" className="flex min-h-11 w-full items-center justify-center rounded-button text-sm font-medium text-text-secondary ring-1 ring-surface-border hover:text-text-primary">
+      {t("verify.skip")}
+    </Link>
+  );
+
   if (data.channels.length === 0) {
     return (
       <div className="space-y-3 text-center">
         <h1 className="text-xl font-bold text-text-primary">{t("verify.title")}</h1>
         <Notice kind="info">{t("verify.unavailable")}</Notice>
         <p className="text-sm text-text-secondary" data-testid="verify-support">{t("verify.supportInfo")}</p>
+        {skipLink}
       </div>
     );
   }
@@ -401,6 +409,8 @@ export default function VerifyPhoneView() {
           )}
         </div>
       )}
+
+      {skipLink && <div className="space-y-2 pt-1">{skipLink}<p className="text-center text-xs text-text-muted">{t("verify.skipHint")}</p></div>}
 
       <Link href="/privacy" className="block min-h-11 pt-3 text-center text-xs text-text-secondary underline hover:text-text-primary" data-testid="verify-privacy-link">
         {t("verify.privacyLink")}

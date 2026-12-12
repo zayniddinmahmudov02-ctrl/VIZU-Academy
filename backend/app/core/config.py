@@ -286,10 +286,11 @@ class Settings(BaseSettings):
     # Optional DEDICATED verification bot: when set, the verification replies use this token instead of TELEGRAM_BOT_TOKEN (which stays the
     # Mini App login bot). Leave empty only when one bot serves both. Never nano_bot / telegram-cours2026.
     TELEGRAM_VERIFICATION_BOT_TOKEN: str = ""
-    # Mandatory verification (services/verification, api/dependencies/auth.py): every account needs a verified phone number before any API
+    # Mandatory verification (services/verification, api/dependencies/auth.py): when True every account needs a verified phone number before any API
     # except the verification / session endpoints answers. A server-side rollout switch only - no role, setting or request can turn it off.
-    # Tests that are not about verification set it to False (tests/conftest.py); production must have working channels BEFORE it is deployed.
-    PHONE_VERIFICATION_REQUIRED: bool = True
+    # Default False since 2026-12-12 (owner: verification is optional, skippable, started from Settings); True makes it mandatory again.
+    # Tests that are not about verification set it to False (tests/conftest.py).
+    PHONE_VERIFICATION_REQUIRED: bool = False
     # Retention of verification challenge rows (services/verification/retention.py): hashes of dead challenges are cleared after 24 h, rows
     # are deleted after this many days (0 = keep). The verified number on the account and the override audit trail are never touched.
     PHONE_VERIFICATION_RETENTION_DAYS: int = 365

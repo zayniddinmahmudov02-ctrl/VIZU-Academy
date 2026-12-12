@@ -134,10 +134,11 @@ test.describe("video lesson invitations", () => {
     await expect(vp.getByPlaceholder("Ism", { exact: true })).toHaveValue("Mehmon");
     await vp.getByPlaceholder("Familiya", { exact: true }).fill("Talaba");
     await vp.getByPlaceholder("Elektron pochta yoki +998 90 123 45 67").fill(`guest-${Date.now()}@example.com`);
-    await vp.getByTestId("register-phone").fill("90 123 45 67"); // an e-mail account gives its phone number (mandatory verification)
     await vp.getByPlaceholder("Parol", { exact: true }).fill(PASSWORD);
     await vp.getByPlaceholder("Parolni qayta kiriting").fill(PASSWORD);
     await vp.getByRole("button", { name: "Hisob yaratish" }).click();
+    await expect(vp).toHaveURL(/\/verify-phone/); // phone verification is offered once and can be skipped
+    await vp.getByTestId("verify-skip").click();
     await expect(vp).toHaveURL(/\/video-invite\//);
     await expect(vp.getByTestId("invite-title")).toHaveText(title);
     await expect(vp.getByTestId("invite-teacher")).toContainText("Tara");

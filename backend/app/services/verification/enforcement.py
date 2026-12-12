@@ -1,4 +1,6 @@
-"""Mandatory phone verification, the single rule every layer asks (api/dependencies/auth.py, login / register responses).
+"""Phone verification enforcement, the single rule every layer asks (api/dependencies/auth.py, login / register responses).
+Since 2026-12-12 the switch is OFF by default: verification is optional (skip button on /verify-phone, entry in Settings) and the
+rules below apply only when `PHONE_VERIFICATION_REQUIRED=true` is set again.
 
 An account is *verified* when `users.phone_verified_number` and `users.phone_verified_at` are set (only services/verification writes them).
 While `settings.PHONE_VERIFICATION_REQUIRED` is on, an unverified account of ANY role gets 403 PHONE_VERIFICATION_REQUIRED from every

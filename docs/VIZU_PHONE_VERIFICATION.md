@@ -1,4 +1,10 @@
-# VIZU phone verification (Telegram + SMS), mandatory for every account
+# VIZU phone verification (Telegram + SMS), optional since 2026-12-12 (was mandatory 2026-12-11)
+
+**2026-12-12 (owner: "Telegram orqali tasdiqlashni majburiy qilma, o'tkazib yuborish tugmasi bo'lsin, sozlamalarga ko'chsin"): verification is OPTIONAL.**
+`PHONE_VERIFICATION_REQUIRED` defaults to `false` (config) and is set to `false` in the server `.env`; nobody gets 403. `/verify-phone` shows a "O'tkazib yuborish"
+button (`verify-skip`, hidden again while the switch is true); a NEW registration is sent to that page once; the dashboard banner stays; Settings has a card
+(`settings-phone-verification`: verified number, or "Telefon raqamini tasdiqlash" -> `/verify-phone`); the register phone field is optional. Setting the switch
+back to `true` restores everything described below. Texts that said "mandatory" (intro, register hint, `/privacy`) were changed in uz / de / en / ru.
 
 **Status 2026-12-11: ENFORCEMENT IS ACTIVE ON PRODUCTION** (overlay 104, backup `pre-phoneactivate-20261211-082732`, switch `PHONE_VERIFICATION_REQUIRED=true`
 set 08:35 CET, backend restarted, running process confirmed). Telegram (`@vizu_verfication_bot`) is the ONLY active channel: SMS is not configured, not offered

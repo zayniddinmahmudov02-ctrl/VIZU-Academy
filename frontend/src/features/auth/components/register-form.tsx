@@ -43,7 +43,7 @@ export default function RegisterForm() {
     resolver: zodResolver(registerSchema),
   });
 
-  // Mandatory phone verification: an e-mail account must give its phone number now (a phone number as login already is one)
+  // An e-mail account may give its phone number now (optional; a phone number as login already is one)
   const needsPhone = (useWatch({ control, name: "identifier" }) ?? "").includes("@");
 
   /** A required field left empty: one summary line above the fields too. */
@@ -57,10 +57,11 @@ export default function RegisterForm() {
 
     const identifier = data.identifier.trim();
     let phone: string | undefined;
-    if (identifier.includes("@")) {
+    // the phone number of an e-mail account is optional (verification can be skipped); when given it must be valid
+    if (identifier.includes("@") && nationalPhone.trim()) {
       const composed = composePhone(country, nationalPhone);
       if (!composed) {
-        setPhoneErrorKey(nationalPhone.trim() ? "verify.errPhoneInvalid" : "verify.errPhoneRequired");
+        setPhoneErrorKey("verify.errPhoneInvalid");
         return;
       }
       phone = composed;
@@ -87,7 +88,8 @@ export default function RegisterForm() {
       saveRefreshToken(tokens.refresh_token, true);
       // back to the page that sent the visitor here (?next=, e.g. a video invitation), else the dashboard
       const next = readNextParam();
-      router.push(tokens.phone_verification_required ? verifyPhoneUrl(next) : (next ?? "/dashboard"));
+      // a new account is offered the verification page once (it has a skip button); no verification is mandatory
+      router.push(tokens.phone_verification_required || tokens.phone_verified === false ? verifyPhoneUrl(next) : (next ?? "/dashboard"));
     } catch {
       const next = readNextParam();
       router.push(next ? loginUrl(next) : "/login");
