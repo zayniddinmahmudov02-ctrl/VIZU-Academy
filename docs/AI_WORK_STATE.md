@@ -1,5 +1,10 @@
-﻿# AI work state (2026-12-11, overwrite each session)
+﻿# AI work state (2026-12-16, overwrite each session)
 
+## 2026-12-16 PWA failed-fetch incident: DEPLOYED
+- Root browser defect: `public/sw.js` cacheFirst fetch at line 162 had no catch, and ordinary API GET responses used a runtime cache/network fallback.
+- Fix: cache-static-only behavior; every API request bypasses Cache Storage; cache-miss fetch catches network failure; old caches are deleted; `/sw.js` is no-store.
+- Production: both frontend overlay backups created, active slot `.next-a`, backend/frontend/nginx/PostgreSQL active, public pages and health 200, anonymous Group API 401, CORS preflight 200.
+- Validation: TypeScript, changed-file ESLint, node SW syntax, 199 frontend unit tests, final production build, 12 Study Groups tests + 36 subtests. Real authenticated login not run with production credentials.
 ## 2026-12-12 Phone verification made OPTIONAL: DEPLOYED as overlay 107 (owner said "deploy qil" after the first SSH attempt was denied), not pushed
 - Production: backup `pre-phoneopt-20261212-195441` (restore check ok, `env.before-optional`, `ROLLBACK.txt`), 8 files, `.env` switch `false` + backend restart 19:57 (0 log errors, 213 x 200, 0 real 403), frontend slot `.next-a` (`c1140b7d-20261212195829`), 20 URLs 200, skip button + Settings card in the build. Back to mandatory = `.env` line `true` + restart. NOT verified on production: a real unverified user clicking skip / Settings (no test users allowed).
 - (history of the local work:)

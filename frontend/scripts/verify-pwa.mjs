@@ -141,6 +141,11 @@ console.log("\nService worker — sensitive data never cached");
   await check("non-GET/HEAD requests are never intercepted", () => assert.ok(src.includes('request.method !== "GET"')));
   await check("logout can clear the runtime cache via postMessage", () => assert.ok(src.includes("CLEAR_RUNTIME_CACHE")));
   await check("offline navigation fallback is wired", () => assert.ok(src.includes("OFFLINE_URL") && src.includes('mode === "navigate"')));
+  const nextConfigSrc = read("next.config.ts");
+  await check("service worker script is never browser-cached", () => {
+    assert.ok(nextConfigSrc.includes('source: "/sw.js"'), "next.config.ts has no /sw.js cache policy");
+    assert.ok(nextConfigSrc.includes('value: "no-cache, no-store, must-revalidate"'), "the /sw.js Cache-Control header is missing");
+  });
 }
 
 console.log("\nOffline page + install UI");

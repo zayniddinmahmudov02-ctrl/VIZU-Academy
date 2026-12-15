@@ -432,6 +432,8 @@ See `database-map.md` and `.claude/rules/database.md`.
 
 See `frontend-map.md` and `.claude/rules/frontend.md`. PWA: `fe/features/pwa`, `fe/components/pwa`,
 `frontend/scripts/verify-pwa.mjs`; i18n `fe/lib/i18n/translations.ts`.
+**PWA connectivity fix (2026-12-16, deployed):** `public/sw.js` is static-assets-only: API requests bypass Cache Storage,
+`cacheFirst` catches network failures, activation deletes obsolete caches, and `/sw.js` uses `no-cache, no-store, must-revalidate`.
 
 **Design system (2026-11-29, frontend only):** tokens in `app/globals.css` (`@theme` + light / dark variables), one button
 `components/ui/button.tsx` (primary / secondary / outline / ghost / destructive, sm / md / lg / icon, `loading`; `buttonVariants` for links),
