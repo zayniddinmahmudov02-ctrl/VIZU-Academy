@@ -4,18 +4,10 @@
 // src/components/pwa/service-worker-registration.tsx and the security
 // notes below):
 //
-//   NEVER CACHED, network-only, no fallback at all — auth, payments,
-//   admin data. A request matching NEVER_CACHE_PATTERNS is passed
-//   straight through to the network and its response is never written
-//   to any Cache Storage, regardless of method or status.
-//
-//   NETWORK-FIRST, cached fallback — every other /api/v1/* GET (lesson
-//   content, progress, exams, results, user data). Tries the network
-//   first; only on a network failure (offline) does it fall back to the
-//   last successful cached copy, if any. A fresh response always
-//   overwrites the cached one, so a stale cache is never preferred over
-//   live data while online. Never caches non-GET requests (mutations
-//   are never replayed from cache).
+//   NEVER CACHED, network-only, no fallback at all — every API request
+//   (auth, payments, admin data, groups, lessons, progress, exams,
+//   results, and student/teacher information). API responses must always
+//   come from the origin and are never written to Cache Storage.
 //
 //   CACHE-FIRST — same-origin static build assets (_next/static/*),
 //   local icons/fonts, and the manifest. These are content-hashed or
@@ -30,31 +22,11 @@
 // has no access to at all; this file only ever deals with HTTP
 // response bodies for the URLs listed above.
 
-// Bumped v1 -> v2 with this fix: the activate handler below already
-// deletes any cache key that isn't one of these two current names, so
-// changing the version here is what actually purges the old (possibly
-// bug-affected) caches on the next SW activation — not a rename for
-// its own sake.
-// v3 (2026-11-05, VIZU DEUTSCH app): new app name/icons in the manifest and
-// /api/v1/app/* (APK downloads, release metadata) added to the never-cached
-// list — bumping the names makes every installed copy drop its old caches.
-// v4 (2026-11-24, official VIZU-DEUTSCH logo): icons moved from /icons/ and
-// /icon.svg to /branding/ and favicon.ico / the manifest changed. The brand
-// files keep their names, so bump again whenever the logo files change.
-const STATIC_CACHE = "vizu-static-v4";
-const RUNTIME_CACHE = "vizu-runtime-v4";
+// v5 (2026-12-16): remove network-fallback caching for all dynamic API
+// responses and make static cache-miss fetches fail safely. The activate
+// handler deletes every cache not named here, purging old runtime caches.
+const STATIC_CACHE = "vizu-static-v5";
 const OFFLINE_URL = "/offline";
-
-// /api/v1/battle: live match state must never come from a cache when offline.
-// /api/v1/app: the APK is large and must always be the current file.
-const NEVER_CACHE_PATTERNS = [
-  "/api/v1/auth",
-  "/api/v1/admin",
-  "/api/v1/vizu-pay",
-  "/api/v1/payments",
-  "/api/v1/battle",
-  "/api/v1/app/",
-];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -70,7 +42,7 @@ self.addEventListener("activate", (event) => {
       .then((keys) =>
         Promise.all(
           keys
-            .filter((key) => key !== STATIC_CACHE && key !== RUNTIME_CACHE)
+            .filter((key) => key !== STATIC_CACHE)
             .map((key) => caches.delete(key)),
         ),
       )
@@ -78,19 +50,23 @@ self.addEventListener("activate", (event) => {
   );
 });
 
-// A logged-out user's page (see src/lib/token.ts) posts this so the
-// runtime cache never keeps serving another account's lesson/progress
-// data after logout — the static asset cache is untouched (nothing
-// sensitive lives there).
+// Logout compatibility message. Dynamic API data has never been cached
+// after this version, and old runtime caches are deleted on activation.
 self.addEventListener("message", (event) => {
   if (event.data?.type === "CLEAR_RUNTIME_CACHE") {
-    event.waitUntil(caches.delete(RUNTIME_CACHE));
+    event.waitUntil(
+      caches
+        .keys()
+        .then((keys) =>
+          Promise.all(
+            keys
+              .filter((key) => key !== STATIC_CACHE)
+              .map((key) => caches.delete(key)),
+          ),
+        ),
+    );
   }
 });
-
-function isNeverCached(pathname) {
-  return NEVER_CACHE_PATTERNS.some((prefix) => pathname.startsWith(prefix));
-}
 
 function isStaticAsset(url) {
   return (
@@ -137,33 +113,23 @@ async function safeCachePut(cacheName, request, response) {
   try {
     const cache = await caches.open(cacheName);
     await cache.put(request, response);
-  } catch (err) {
+  } catch {
     // Best-effort only — the user already got the real response.
-  }
-}
-
-async function networkFirst(request, cacheName) {
-  try {
-    const response = await fetch(request);
-    if (request.method === "GET" && !isRangeRequest(request) && isCacheableResponse(response)) {
-      safeCachePut(cacheName, request, response.clone());
-    }
-    return response;
-  } catch (err) {
-    const cached = await caches.match(request);
-    // the page sees an ordinary network error; throwing here only added an "uncaught (in promise)" to the console
-    return cached || Response.error();
   }
 }
 
 async function cacheFirst(request) {
   const cached = await caches.match(request);
   if (cached) return cached;
-  const response = await fetch(request);
-  if (!isRangeRequest(request) && isCacheableResponse(response)) {
-    safeCachePut(STATIC_CACHE, request, response.clone());
+  try {
+    const response = await fetch(request);
+    if (!isRangeRequest(request) && isCacheableResponse(response)) {
+      safeCachePut(STATIC_CACHE, request, response.clone());
+    }
+    return response;
+  } catch {
+    return Response.error();
   }
-  return response;
 }
 
 self.addEventListener("fetch", (event) => {
@@ -186,21 +152,15 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Never-cache list: bypass this service worker entirely (no cache
-  // read, no cache write, no offline fallback) — a failure here should
-  // surface as a normal network error, not silently serve stale
-  // auth/payment/admin data.
-  if (isApiRequest(url) && isNeverCached(url.pathname)) {
-    return;
-  }
-
   if (isStaticAsset(url)) {
     event.respondWith(cacheFirst(request));
     return;
   }
 
+  // Every dynamic API request bypasses Cache Storage and offline fallback.
+  // It remains subject to the browser/network request and returns its real
+  // HTTP status or network error to the page.
   if (isApiRequest(url)) {
-    event.respondWith(networkFirst(request, RUNTIME_CACHE));
     return;
   }
 

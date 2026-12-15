@@ -125,21 +125,18 @@ console.log("\nService worker — sensitive data never cached");
     assert.ok(src.includes("safeCachePut"), "cache.put() is not wrapped in a try/catch helper");
   });
   await check("auth/admin/payments are in the never-cache list", () => {
-    for (const p of ["/api/v1/auth", "/api/v1/admin", "/api/v1/vizu-pay", "/api/v1/payments"]) {
-      assert.ok(src.includes(p), `sw.js never-cache list missing ${p}`);
-    }
+    assert.ok(src.includes("Every dynamic API request bypasses Cache Storage"), "all API requests must bypass Cache Storage");
   });
-  await check("never-cache requests bypass respondWith entirely", () => {
-    // The never-cache branch must `return` (no event.respondWith call),
-    // i.e. fall through to default browser network handling untouched —
-    // proven by the branch appearing before any cache.put/match call in
-    // the fetch handler and containing a bare `return;`.
+  await check("static cache-miss fetches catch network failures", () => {
+    const cacheFirst = src.slice(src.indexOf("async function cacheFirst"), src.indexOf('self.addEventListener("fetch"'));
+    assert.ok(/const response = await fetch\(request\)/.test(cacheFirst), "cacheFirst fetch has no network call");
+    assert.ok(/catch \(err\)/.test(cacheFirst) && cacheFirst.includes("Response.error()"), "cacheFirst fetch failure is not handled");
+  });
+  await check("API requests bypass respondWith and Cache Storage entirely", () => {
     const fetchHandler = src.slice(src.indexOf('addEventListener("fetch"'));
-    const neverCacheBranch = fetchHandler.slice(
-      fetchHandler.indexOf("isNeverCached"),
-      fetchHandler.indexOf("isNeverCached") + 200,
-    );
-    assert.ok(neverCacheBranch.includes("return;"), "never-cache branch doesn't bypass respondWith");
+    const apiBranch = fetchHandler.slice(fetchHandler.indexOf("Every dynamic API request"), fetchHandler.indexOf("if (request.mode"));
+    assert.ok(apiBranch.includes("return;"), "API branch doesn't bypass respondWith");
+    assert.ok(!apiBranch.includes("cache"), "API branch must not access Cache Storage");
   });
   await check("non-GET/HEAD requests are never intercepted", () => assert.ok(src.includes('request.method !== "GET"')));
   await check("logout can clear the runtime cache via postMessage", () => assert.ok(src.includes("CLEAR_RUNTIME_CACHE")));
