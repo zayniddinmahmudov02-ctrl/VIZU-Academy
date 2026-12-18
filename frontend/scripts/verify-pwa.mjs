@@ -218,13 +218,13 @@ console.log("\nExisting lesson architecture untouched");
 {
   const src = read("src/constants/lesson-sections.ts");
   const expectedSlugs = [
-    "video", "wortschatz", "wortschatz-quiz", "grammatik", "grammatik-quiz",
-    "lesen", "hoeren", "schreiben", "sprechen", "hausaufgabe", "ergebnis",
+    "video", "frage", "grammatik", "lesen", "hoeren",
+    "schreiben", "sprechen", "wortschatz", "yakuniy-test", "natijalar",
   ];
-  await check("all 11 student sections still present, in order", () => {
-    for (const slug of expectedSlugs) {
-      assert.ok(src.includes(`slug: "${slug}"`), `missing section slug "${slug}"`);
-    }
+  await check("all current student sections are present in order", () => {
+    const arrayBody = src.slice(src.indexOf("lessonSections: LessonSectionMeta[] = ["), src.indexOf("];"));
+    const actualSlugs = [...arrayBody.matchAll(/slug:\s*"([^"]+)"/g)].map(([, slug]) => slug);
+    assert.deepEqual(actualSlugs, expectedSlugs);
   });
   await check("lesson-quiz is not in the student nav array", () => {
     const arrayBody = src.slice(src.indexOf("lessonSections: LessonSectionMeta[] = ["), src.indexOf("];"));

@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { apiBaseUrl, isInvalidRefreshTokenStatus, retryDelay } from "../../src/lib/network.ts";
+import { apiBaseUrl, isInvalidRefreshTokenStatus, refreshFailureResult, retryDelay } from "../../src/lib/network.ts";
 
 const page = (url) => new URL(url);
 
@@ -35,4 +35,22 @@ test("only a 401 refresh response means the refresh token was rejected", () => {
   assert.equal(isInvalidRefreshTokenStatus(403), false);
   assert.equal(isInvalidRefreshTokenStatus(503), false);
   assert.equal(isInvalidRefreshTokenStatus(undefined), false);
+});
+
+test("refresh failures clear authentication only after an explicit 401", () => {
+  const unauthorized = { response: { status: 401 } };
+  assert.equal(refreshFailureResult(unauthorized, 401), null);
+
+  const failures = [
+    [new Error("network error"), undefined],
+    [Object.assign(new Error("timeout"), { code: "ECONNABORTED" }), undefined],
+    [{ response: { status: 400 } }, 400],
+    [{ response: { status: 403 } }, 403],
+    [{ response: { status: 500 } }, 500],
+    [{ response: { status: 503 } }, 503],
+  ];
+
+  for (const [error, status] of failures) {
+    assert.throws(() => refreshFailureResult(error, status), (actual) => actual === error);
+  }
 });

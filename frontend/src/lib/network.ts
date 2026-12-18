@@ -27,6 +27,11 @@ export function isInvalidRefreshTokenStatus(status?: number): boolean {
   return status === 401;
 }
 
+export function refreshFailureResult(error: unknown, status?: number): null {
+  if (isInvalidRefreshTokenStatus(status)) return null;
+  throw error;
+}
+
 interface FailedRequest {
   response?: unknown;
   code?: string;
