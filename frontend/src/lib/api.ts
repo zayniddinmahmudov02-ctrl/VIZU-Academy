@@ -1,5 +1,6 @@
 import { REQUEST_URL } from "@/constants/api";
 import { loginUrl } from "@/lib/auth-redirect";
+import { isInvalidRefreshTokenStatus } from "@/lib/network";
 import {
   getRefreshToken,
   getToken,
@@ -36,14 +37,22 @@ async function refreshAccessToken(): Promise<string | null> {
       body: JSON.stringify({ refresh_token: refreshToken }),
     })
       .then(async (response) => {
-        if (!response.ok) return null;
+        if (isInvalidRefreshTokenStatus(response.status)) return null;
+        if (!response.ok) {
+          let data: unknown = null;
+          try {
+            data = await response.json();
+          } catch {
+            // A non-JSON error body still carries a useful HTTP status.
+          }
+          throw new ApiError(response.status, data, response.headers.get("x-request-id"));
+        }
         const data = await response.json();
         const remember = isRemembered();
         saveToken(data.access_token, remember);
         saveRefreshToken(data.refresh_token, remember);
         return data.access_token as string;
       })
-      .catch(() => null)
       .finally(() => {
         refreshPromise = null;
       });

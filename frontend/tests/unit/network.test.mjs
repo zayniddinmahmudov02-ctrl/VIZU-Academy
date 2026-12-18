@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { apiBaseUrl, retryDelay } from "../../src/lib/network.ts";
+import { apiBaseUrl, isInvalidRefreshTokenStatus, retryDelay } from "../../src/lib/network.ts";
 
 const page = (url) => new URL(url);
 
@@ -27,4 +27,12 @@ test("only unanswered GETs and repeatable calls are sent again", () => {
   assert.equal(retryDelay(failed({ method: "get" }, { response: { status: 500 } })), null); // the server answered
   assert.equal(retryDelay(failed({ method: "get" }, { code: "ERR_CANCELED" })), null);
   assert.equal(retryDelay({ code: "ERR_NETWORK" }), null);
+});
+
+test("only a 401 refresh response means the refresh token was rejected", () => {
+  assert.equal(isInvalidRefreshTokenStatus(401), true);
+  assert.equal(isInvalidRefreshTokenStatus(400), false);
+  assert.equal(isInvalidRefreshTokenStatus(403), false);
+  assert.equal(isInvalidRefreshTokenStatus(503), false);
+  assert.equal(isInvalidRefreshTokenStatus(undefined), false);
 });

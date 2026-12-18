@@ -23,6 +23,10 @@ export const GET_TIMEOUT_MS = 30_000;
 const GET_WAITS_MS = [700];
 const REPEATABLE_WAITS_MS = [700, 2500];
 
+export function isInvalidRefreshTokenStatus(status?: number): boolean {
+  return status === 401;
+}
+
 interface FailedRequest {
   response?: unknown;
   code?: string;

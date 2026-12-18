@@ -2,7 +2,7 @@ import axios, { AxiosError, InternalAxiosRequestConfig } from "axios";
 import { loginUrl } from "@/lib/auth-redirect";
 
 import { REQUEST_URL } from "@/src/constants/api";
-import { GET_TIMEOUT_MS, retryDelay } from "@/lib/network";
+import { GET_TIMEOUT_MS, isInvalidRefreshTokenStatus, retryDelay } from "@/lib/network";
 import {
   getRefreshToken,
   getToken,
@@ -129,7 +129,12 @@ export async function refreshAccessToken(): Promise<string | null> {
         saveRefreshToken(response.data.refresh_token, remember);
         return response.data.access_token;
       })
-      .catch(() => null)
+      .catch((error: unknown) => {
+        if (axios.isAxiosError(error) && isInvalidRefreshTokenStatus(error.response?.status)) {
+          return null;
+        }
+        throw error;
+      })
       .finally(() => {
         refreshPromise = null;
       });
