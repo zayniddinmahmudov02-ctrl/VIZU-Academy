@@ -56,9 +56,21 @@ fi
 current=""
 [ -f "$ACTIVE_ENV" ] && current="$(sed -n 's/^NEXT_DIST_DIR=//p' "$ACTIVE_ENV")"
 if [ "$current" = ".next-a" ]; then slot=".next-b"; else slot=".next-a"; fi
+case "$current" in
+  .next-a|.next-b) current_dist="$current" ;;
+  "") current_dist=".next" ;;
+  *) echo "ERROR: unexpected active slot '$current' in $ACTIVE_ENV." >&2; exit 1 ;;
+esac
 deploy_id="$(git -C "$FRONTEND_DIR" rev-parse --short HEAD)-$(date +%Y%m%d%H%M%S)"
 
 echo "live slot: ${current:-.next}  ->  building $slot (deployment $deploy_id)"
+
+# Keep the older slot's immutable assets in the active output before that
+# slot is replaced. This lets deployments accumulate prior lazy chunks.
+if [ -d "$slot/static" ]; then
+  mkdir -p "$current_dist/static"
+  cp -an "$slot/static/." "$current_dist/static/"
+fi
 
 if [ "$install" = 1 ]; then
   npm ci --no-audit --no-fund
@@ -83,6 +95,12 @@ done
 if [ "$missing" = 1 ]; then
   echo "ERROR: build output incomplete — live slot ${current:-.next} untouched." >&2
   exit 1
+fi
+
+# Include all static assets retained by the active slot in this build. Next.js
+# deploymentId handles version skew on navigation; this preserves old lazy chunks.
+if [ -d "$current_dist/static" ]; then
+  cp -an "$current_dist/static/." "$slot/static/"
 fi
 
 [ -f "$ACTIVE_ENV" ] && cp "$ACTIVE_ENV" "$ACTIVE_ENV.prev"

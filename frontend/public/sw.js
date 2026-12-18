@@ -30,9 +30,11 @@ const OFFLINE_URL = "/offline";
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(STATIC_CACHE).then((cache) => cache.addAll([OFFLINE_URL])).catch(() => {}),
+    caches
+      .open(STATIC_CACHE)
+      .then((cache) => cache.add(OFFLINE_URL))
+      .then(() => self.skipWaiting()),
   );
-  self.skipWaiting();
 });
 
 self.addEventListener("activate", (event) => {
@@ -113,13 +115,18 @@ async function safeCachePut(cacheName, request, response) {
   try {
     const cache = await caches.open(cacheName);
     await cache.put(request, response);
-  } catch {
-    // Best-effort only — the user already got the real response.
+  } catch (error) {
+    console.warn("[PWA] Could not cache a static asset:", error);
   }
 }
 
 async function cacheFirst(request) {
-  const cached = await caches.match(request);
+  let cached;
+  try {
+    cached = await caches.match(request);
+  } catch (error) {
+    console.warn("[PWA] Could not read the static asset cache:", error);
+  }
   if (cached) return cached;
   try {
     const response = await fetch(request);
@@ -130,6 +137,16 @@ async function cacheFirst(request) {
   } catch {
     return Response.error();
   }
+}
+
+async function offlineFallback() {
+  try {
+    const response = await caches.match(OFFLINE_URL);
+    if (response) return response;
+  } catch (error) {
+    console.error("[PWA] Could not read the offline fallback:", error);
+  }
+  return Response.error();
 }
 
 self.addEventListener("fetch", (event) => {
@@ -165,9 +182,7 @@ self.addEventListener("fetch", (event) => {
   }
 
   if (request.mode === "navigate") {
-    event.respondWith(
-      fetch(request).catch(() => caches.match(OFFLINE_URL).then((res) => res || Response.error())),
-    );
+    event.respondWith(fetch(request).catch(() => offlineFallback()));
   }
   // Everything else (e.g. cross-origin third-party requests) is left
   // completely alone — no respondWith(), default browser handling.

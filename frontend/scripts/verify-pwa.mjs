@@ -130,7 +130,17 @@ console.log("\nService worker — sensitive data never cached");
   await check("static cache-miss fetches catch network failures", () => {
     const cacheFirst = src.slice(src.indexOf("async function cacheFirst"), src.indexOf('self.addEventListener("fetch"'));
     assert.ok(/const response = await fetch\(request\)/.test(cacheFirst), "cacheFirst fetch has no network call");
-    assert.ok(/catch \(err\)/.test(cacheFirst) && cacheFirst.includes("Response.error()"), "cacheFirst fetch failure is not handled");
+    assert.ok(/catch(?:\s*\([^)]*\))?\s*\{\s*return Response\.error\(\);/.test(cacheFirst), "cacheFirst fetch failure is not handled");
+  });
+  await check("cache read failures fall through to the network", () => {
+    const cacheFirst = src.slice(src.indexOf("async function cacheFirst"), src.indexOf('self.addEventListener("fetch"'));
+    assert.ok(/caches\.match\(request\)[\s\S]*catch/.test(cacheFirst), "cache.match failure is not handled");
+    assert.ok(cacheFirst.indexOf("catch") < cacheFirst.indexOf("await fetch(request)"), "cache read failure prevents the network request");
+  });
+  await check("offline fallback cache errors return Response.error()", () => {
+    const fallback = src.slice(src.indexOf("async function offlineFallback"), src.indexOf('self.addEventListener("fetch"'));
+    assert.ok(/caches\.match\(OFFLINE_URL\)[\s\S]*catch/.test(fallback), "offline cache read failure is not handled");
+    assert.ok(fallback.includes("return Response.error()"), "offline fallback has no valid error response");
   });
   await check("API requests bypass respondWith and Cache Storage entirely", () => {
     const fetchHandler = src.slice(src.indexOf('addEventListener("fetch"'));
@@ -141,10 +151,29 @@ console.log("\nService worker — sensitive data never cached");
   await check("non-GET/HEAD requests are never intercepted", () => assert.ok(src.includes('request.method !== "GET"')));
   await check("logout can clear the runtime cache via postMessage", () => assert.ok(src.includes("CLEAR_RUNTIME_CACHE")));
   await check("offline navigation fallback is wired", () => assert.ok(src.includes("OFFLINE_URL") && src.includes('mode === "navigate"')));
+  await check("failed offline-page precache cannot silently activate the new worker", () => {
+    const install = src.slice(src.indexOf('addEventListener("install"'), src.indexOf('addEventListener("activate"'));
+    assert.ok(install.includes("cache.add(OFFLINE_URL)"), "offline page is not precached");
+    assert.ok(!/\.catch\s*\(\s*\(\s*\)\s*=>\s*\{\s*\}\s*\)/.test(install), "offline precache failure is swallowed");
+  });
   const nextConfigSrc = read("next.config.ts");
   await check("service worker script is never browser-cached", () => {
     assert.ok(nextConfigSrc.includes('source: "/sw.js"'), "next.config.ts has no /sw.js cache policy");
     assert.ok(nextConfigSrc.includes('value: "no-cache, no-store, must-revalidate"'), "the /sw.js Cache-Control header is missing");
+  });
+}
+
+console.log("\nDeployment asset consistency");
+{
+  const deploySrc = read("scripts/deploy-frontend.sh");
+  await check("older slot static assets are retained before slot reuse", () => {
+    assert.ok(/cp -an "\$slot\/static\/\." "\$current_dist\/static\/"/.test(deploySrc));
+  });
+  await check("retained static assets are copied into the new active build", () => {
+    assert.ok(/cp -an "\$current_dist\/static\/\." "\$slot\/static\/"/.test(deploySrc));
+  });
+  await check("deployment ID is provided to Next.js for version-skew protection", () => {
+    assert.ok(deploySrc.includes('NEXT_DEPLOYMENT_ID="$deploy_id"'));
   });
 }
 

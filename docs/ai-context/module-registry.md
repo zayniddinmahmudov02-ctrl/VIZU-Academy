@@ -434,6 +434,9 @@ See `frontend-map.md` and `.claude/rules/frontend.md`. PWA: `fe/features/pwa`, `
 `frontend/scripts/verify-pwa.mjs`; i18n `fe/lib/i18n/translations.ts`.
 **PWA connectivity fix (2026-12-16, deployed):** `public/sw.js` is static-assets-only: API requests bypass Cache Storage,
 `cacheFirst` catches network failures, activation deletes obsolete caches, and `/sw.js` uses `no-cache, no-store, must-revalidate`.
+**Static asset skew hardening (2026-12-18, local):** `deploy-frontend.sh` carries immutable `static/` assets from the
+two retained slots into each new build, so older open tabs can still fetch lazy chunks; `NEXT_DEPLOYMENT_ID` enables
+Next.js version-skew reloads. No production missing chunk was reproduced on 2026-12-18.
 
 **Design system (2026-11-29, frontend only):** tokens in `app/globals.css` (`@theme` + light / dark variables), one button
 `components/ui/button.tsx` (primary / secondary / outline / ghost / destructive, sm / md / lg / icon, `loading`; `buttonVariants` for links),

@@ -23,6 +23,12 @@ Slot nomi server bundle ichiga kompilyatsiya qilinadi (`distDir`). Shuning uchun
 
 Har bir build `NEXT_DEPLOYMENT_ID` oladi (git sha + vaqt). Bu Next.js'ning version skew himoyasini yoqadi: eski tab yangi deployga client-side navigatsiya qilsa, Next.js mismatch'ni sezadi va sahifani to'liq qayta yuklaydi.
 
+Har deploydan oldin inactive slotdagi `static/` fayllari active slotga qo'shiladi; yangi build esa
+active slotdagi to'plangan static fayllarni o'z ichiga oladi. `cp -an` faqat yo'q fayllarni qo'shadi,
+shuning uchun content-hash'langan eski JavaScript / CSS / font fayllari yangi build bilan
+almashtirilmaydi va eski ochiq sahifalarning lazy chunk so'rovlari deploydan keyin ham xizmat oladi.
+Bu fayllar buildlar orasida yig'ilib boradi; ularni avtomatik o'chirmang. Diskni kuzating.
+
 ## Bir martalik sozlash (serverda)
 
 1. Hozirgi unitni ko'ring. `WorkingDirectory=/opt/vizu/VIZU-Academy/frontend` va `ExecStart` `next start` (yoki `npm run start`) bo'lishi kerak:
