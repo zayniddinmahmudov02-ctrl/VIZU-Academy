@@ -195,6 +195,16 @@ class Settings(BaseSettings):
     DIALOG_TUTOR_ENABLED: bool = True
     # Offline TTS voice (services/dialog/local_tts.py, Piper `de_DE-thorsten-medium`); empty = /opt/vizu/models/piper. DIALOG_TTS_PROVIDER=piper makes it the first choice.
     DIALOG_PIPER_MODEL_DIR: str = ""
+    # Optional local multilingual STT / Uzbek TTS for AI Teacher voice. Empty paths disable these capabilities; there is never a cloud fallback.
+    AI_TEACHER_VOICE_WHISPER_CPP_BIN: str = ""
+    AI_TEACHER_VOICE_WHISPER_MODEL: str = ""
+    AI_TEACHER_VOICE_UZBEK_MODEL_DIR: str = ""
+    AI_TEACHER_VOICE_LANGUAGE_ID_MODEL_DIR: str = ""
+    AI_TEACHER_VOICE_GAPIRING_MODEL_DIR: str = ""
+    AI_TEACHER_VOICE_ESPEAK_NG_BIN: str = ""
+    AI_TEACHER_VOICE_WORKER_URL: str = "http://127.0.0.1:8765"
+    AI_TEACHER_VOICE_WORKER_TOKEN: str = ""
+    AI_TEACHER_VOICE_MEMORY_STRESS_TESTED: bool = False
     DIALOG_GEMINI_TTS_MODEL: str = "gemini-2.5-flash-preview-tts"
     DIALOG_OPENAI_TTS_MODEL: str = "gpt-4o-mini-tts"
     GOOGLE_TTS_API_KEY: str = ""

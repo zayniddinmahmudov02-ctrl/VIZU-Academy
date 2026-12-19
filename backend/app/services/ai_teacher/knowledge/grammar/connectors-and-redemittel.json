@@ -1,0 +1,101 @@
+[
+  {
+    "id": "connectors-a1",
+    "category": "grammar",
+    "title_de": "Einfache Konnektoren: und, aber, oder",
+    "title_uz": "Sodda bog'lovchilar: und, aber, oder",
+    "keywords": ["Konnektor", "und", "aber", "oder", "Bog'lovchi", "va", "ammo", "yoki"],
+    "answer_de": "Und, aber und oder verbinden Wörter oder Hauptsätze. In einem Hauptsatz bleibt das konjugierte Verb normalerweise an zweiter Stelle: Ich lerne Deutsch und meine Schwester lernt Englisch. Aber zeigt einen Gegensatz, oder eine Auswahl.",
+    "answer_uz": "Und, aber va oder so'zlarni yoki bosh gaplarni bog'laydi. Bosh gapda tuslangan fe'l odatda ikkinchi o'rinda qoladi: Ich lerne Deutsch und meine Schwester lernt Englisch — Men nemis tilini, singlim esa ingliz tilini o'rganyapti. Aber qarama-qarshilik, oder tanlovni bildiradi."
+  },
+  {
+    "id": "connectors-cause-result",
+    "category": "grammar",
+    "title_de": "Begründung und Folge: denn, deshalb",
+    "title_uz": "Sabab va natija: denn, deshalb",
+    "keywords": ["denn", "deshalb", "darum", "Begründung", "Folge", "sabab", "natija", "chunki"],
+    "answer_de": "Denn leitet eine Begründung ein; die normale Wortstellung bleibt: Ich bleibe zu Hause, denn ich bin krank. Deshalb steht oft am Anfang eines Hauptsatzes; danach kommt direkt das Verb: Ich bin krank, deshalb bleibe ich zu Hause.",
+    "answer_uz": "Denn sababni bildiradi, undan keyin odatiy gap tartibi saqlanadi: Ich bleibe zu Hause, denn ich bin krank — Uyda qolaman, chunki kasalman. Deshalb natijani bildiradi; gap boshida kelsa, undan keyin darhol fe'l keladi: Ich bin krank, deshalb bleibe ich zu Hause — Kasalman, shuning uchun uyda qolaman."
+  },
+  {
+    "id": "connectors-concession",
+    "category": "grammar",
+    "title_de": "Gegensatz: obwohl und trotzdem",
+    "title_uz": "Qarama-qarshilik: obwohl va trotzdem",
+    "keywords": ["obwohl", "trotzdem", "Konzessivsatz", "Gegensatz", "qarama-qarshilik", "shunga qaramay"],
+    "answer_de": "Obwohl leitet einen Nebensatz ein; das konjugierte Verb steht am Ende: Obwohl es regnet, gehen wir spazieren. Trotzdem steht oft in einem Hauptsatz; das Verb bleibt an zweiter Stelle: Es regnet, trotzdem gehen wir spazieren.",
+    "answer_uz": "Obwohl ergash gapni boshlaydi va tuslangan fe'l oxirida keladi: Obwohl es regnet, gehen wir spazieren — Yomg'ir yog'ayotgan bo'lsa ham, sayr qilamiz. Trotzdem bosh gapda ishlatiladi; fe'l ikkinchi o'rinda qoladi: Es regnet, trotzdem gehen wir spazieren — Yomg'ir yog'yapti, shunga qaramay sayr qilamiz."
+  },
+  {
+    "id": "connectors-when-als-wenn",
+    "category": "grammar",
+    "title_de": "Zeit: als und wenn",
+    "title_uz": "Vaqt: als va wenn",
+    "keywords": ["als", "wenn", "Zeit", "Vergangenheit", "Bedingung", "vaqt", "qachon", "agar"],
+    "answer_de": "Als verwendet man meistens für ein einmaliges Ereignis in der Vergangenheit: Als ich ein Kind war, wohnte ich in Samarkand. Wenn passt für wiederholte Ereignisse, Gegenwart, Zukunft oder Bedingungen: Wenn ich Zeit habe, lerne ich Deutsch.",
+    "answer_uz": "Als ko'pincha o'tmishda bir marta sodir bo'lgan voqea uchun ishlatiladi: Als ich ein Kind war, wohnte ich in Samarkand — Bolaligimda Samarqandda yashaganman. Wenn takroriy voqea, hozirgi/kelasi zamon yoki shart uchun ishlatiladi: Wenn ich Zeit habe, lerne ich Deutsch — Vaqtim bo'lsa, nemis tilini o'rganaman."
+  },
+  {
+    "id": "connectors-purpose",
+    "category": "grammar",
+    "title_de": "Zweck: um zu und damit",
+    "title_uz": "Maqsad: um zu va damit",
+    "keywords": ["um zu", "damit", "Finalsatz", "Zweck", "maqsad", "uchun"],
+    "answer_de": "Um ... zu + Infinitiv beschreibt häufig einen Zweck, wenn das Subjekt in beiden Satzteilen gleich ist: Ich lerne Deutsch, um in Deutschland zu studieren. Damit leitet einen Nebensatz ein und passt auch bei verschiedenen Subjekten: Ich erkläre es langsam, damit du alles verstehst.",
+    "answer_uz": "Um ... zu + infinitiv ko'pincha ikkala qismning egasi bir xil bo'lganda maqsadni bildiradi: Ich lerne Deutsch, um in Deutschland zu studieren — Germaniyada o'qish uchun nemis tilini o'rganyapman. Damit ergash gap boshlaydi va egalar boshqa bo'lganda ham ishlatiladi: Ich erkläre es langsam, damit du alles verstehst — Tushunishing uchun sekin tushuntiraman."
+  },
+  {
+    "id": "redemittel-opinion",
+    "category": "skill",
+    "title_de": "Redemittel: Meinung ausdrücken",
+    "title_uz": "Redemittel: fikr bildirish",
+    "keywords": ["Redemittel", "Meinung", "Argumentation", "ich denke", "meiner Meinung nach", "fikr", "menimcha"],
+    "answer_de": "Nützliche Redemittel: Ich denke, dass ...; Meiner Meinung nach ...; Ich bin dafür/dagegen, weil ...; Ein Vorteil ist ...; Zum Beispiel ...; Zusammenfassend kann man sagen, dass ... Nach dass steht das konjugierte Verb am Ende.",
+    "answer_uz": "Fikr bildirish uchun: Ich denke, dass ... — Menimcha ...; Meiner Meinung nach ... — Mening fikrimcha ...; Ich bin dafür/dagegen, weil ... — Men tarafdoriman/qarshiman, chunki ...; Ein Vorteil ist ... — Bir afzalligi ...; Zum Beispiel ... — Masalan ...; Zusammenfassend kann man sagen, dass ... — Xulosa qilib aytganda ..."
+  },
+  {
+    "id": "redemittel-clarification",
+    "category": "skill",
+    "title_de": "Redemittel: nachfragen und klären",
+    "title_uz": "Redemittel: qayta so'rash va aniqlashtirish",
+    "keywords": ["Redemittel", "nachfragen", "wiederholen", "verstehen", "qaytarish", "tushunmadim", "aniqlashtirish"],
+    "answer_de": "Wenn du etwas nicht verstanden hast, kannst du höflich sagen: Könnten Sie das bitte wiederholen? Was bedeutet ...? Habe ich richtig verstanden, dass ...? Können Sie ein Beispiel geben? So bleibt das Gespräch höflich und du kannst die Information prüfen.",
+    "answer_uz": "Biror narsani tushunmasangiz, muloyim ayting: Könnten Sie das bitte wiederholen? — Iltimos, takrorlay olasizmi? Was bedeutet ...? — ... nimani anglatadi? Habe ich richtig verstanden, dass ...? — ... deb to'g'ri tushundimmi? Können Sie ein Beispiel geben? — Misol keltira olasizmi?"
+  },
+  {
+    "id": "redemittel-formal-email",
+    "category": "skill",
+    "title_de": "Redemittel: formelle E-Mail",
+    "title_uz": "Redemittel: rasmiy elektron xat",
+    "keywords": ["formelle E-Mail", "Brief", "Anrede", "Schluss", "rasmiy xat", "murojaat", "yakun"],
+    "answer_de": "Eine formelle E-Mail kann mit Sehr geehrte Frau ... / Sehr geehrter Herr ... beginnen. Für den Anlass: Ich schreibe Ihnen, weil ...; Ich möchte Sie bitten, ... . Zum Schluss: Vielen Dank im Voraus. Mit freundlichen Grüßen. Passe Anrede, Inhalt und Höflichkeitsform an die Aufgabe an.",
+    "answer_uz": "Rasmiy elektron xat Sehr geehrte Frau ... yoki Sehr geehrter Herr ... bilan boshlanishi mumkin. Maqsadni bildirish: Ich schreibe Ihnen, weil ... — Sizga ... sababli yozyapman; Ich möchte Sie bitten, ... — Sizdan ... iltimos qilmoqchiman. Yakunda: Vielen Dank im Voraus. Mit freundlichen Grüßen. Murojaat va mazmunni topshiriqqa moslang."
+  },
+  {
+    "id": "multilevel-exam-overview",
+    "category": "exam",
+    "title_de": "Multilevel-Prüfung: Vorbereitung",
+    "title_uz": "Multilevel imtihoni: tayyorgarlik",
+    "keywords": ["Multilevel", "multilevel imtihon", "Lesen", "Hören", "Schreiben", "Sprechen", "daraja aniqlash"],
+    "answer_de": "Bei einer Multilevel-Prüfung können Aufgaben mehrere Kompetenzstufen abdecken; die genaue Struktur, Zeit und Bewertung hängen von der jeweiligen offiziellen Prüfungsfassung ab. Übe Lesen, Hören, Schreiben und Sprechen getrennt, nutze aktuelle Modelltests und prüfe vor der Anmeldung die offizielle Prüfungsbeschreibung.",
+    "answer_uz": "Multilevel imtihonida topshiriqlar bir nechta til darajasini qamrab olishi mumkin; aniq tuzilish, vaqt va baholash amaldagi rasmiy imtihon turiga bog'liq. Lesen, Hören, Schreiben va Sprechenni alohida mashq qiling, yangi namunaviy testlardan foydalaning va ro'yxatdan oldin rasmiy tavsifni tekshiring."
+  },
+  {
+    "id": "exam-b2-strategy",
+    "category": "exam",
+    "title_de": "B2: komplexe Prüfungsaufgaben",
+    "title_uz": "B2: murakkab imtihon topshiriqlari",
+    "keywords": ["B2", "Argumentation", "Text", "Prüfung", "Goethe", "telc", "dalillash"],
+    "answer_de": "Auf B2-Niveau solltest du längere Texte strukturieren, Standpunkte mit Gründen und Beispielen stützen und auch Gegenargumente berücksichtigen. Beim Lesen und Hören unterscheide Hauptaussage von Einzelheiten. Prüfungsaufbau und Bewertung unterscheiden sich zwischen Goethe, telc und anderen Anbietern.",
+    "answer_uz": "B2 darajasida uzunroq matnlarni tartibli tuzish, fikrni sabab va misollar bilan asoslash hamda qarshi fikrni ko'rib chiqish kerak. Lesen va Hörenda asosiy fikrni tafsilotlardan ajrating. Goethe, telc va boshqa tashkilotlarda imtihon tuzilishi va baholash farq qiladi."
+  },
+  {
+    "id": "exam-c1-academic-writing",
+    "category": "skill",
+    "title_de": "C1: akademisches Schreiben",
+    "title_uz": "C1: akademik yozish",
+    "keywords": ["C1", "akademisch", "Schreiben", "These", "Beleg", "akademik", "tezis", "dalil"],
+    "answer_de": "Ein anspruchsvoller argumentativer Text braucht eine klare These, logisch geordnete Absätze, passende Belege und einen Schluss, der die Argumentation bündelt. Verwende präzise Verknüpfungen, vermeide unbelegte Verallgemeinerungen und prüfe Register, Referenzen und Satzbau.",
+    "answer_uz": "Murakkab daliliy matnda aniq tezis, mantiqiy tartiblangan abzatslar, mos dalillar va fikrlarni jamlaydigan xulosa bo'lishi kerak. Bog'lovchi vositalarni aniq ishlating, dalilsiz umumlashtirishdan qoching va uslub, havola hamda gap tuzilishini tekshiring."
+  }
+]

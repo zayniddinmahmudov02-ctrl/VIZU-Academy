@@ -1,0 +1,11 @@
+[
+  {
+    "id": "vocabulary-common",
+    "category": "vocabulary",
+    "title_de": "Häufige Wörter",
+    "title_uz": "Ko'p ishlatiladigan so'zlar",
+    "keywords": ["Übersetzung", "Wörter", "Bedeutung", "tarjima", "ma'nosi", "so'z", "Haus", "Schule", "lernen", "sprechen", "Wasser", "Arbeit"],
+    "answer_de": "Einige häufige Übersetzungen: Haus = uy, Schule = maktab, lernen = o'rganmoq, sprechen = gapirmoq, Wasser = suv, Arbeit = ish. Für andere Wörter nenne bitte das konkrete deutsche Wort.",
+    "answer_uz": "Ba'zi ko'p ishlatiladigan tarjimalar: Haus = uy, Schule = maktab, lernen = o'rganmoq, sprechen = gapirmoq, Wasser = suv, Arbeit = ish. Boshqa so'zlar uchun aniq nemischa so'zni yozing."
+  }
+]

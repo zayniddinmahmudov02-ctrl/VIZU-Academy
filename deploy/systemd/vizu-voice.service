@@ -1,0 +1,32 @@
+[Unit]
+Description=VIZU AI Teacher offline voice worker
+After=network.target
+
+[Service]
+Type=simple
+User=vizu
+Group=vizu
+WorkingDirectory=/opt/vizu/VIZU-Academy/backend
+EnvironmentFile=/etc/vizu/voice-worker.env
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/vizu/VIZU-Academy/backend/.venv/bin/python -m app.services.ai_teacher.voice_worker
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=15
+KillMode=control-group
+
+MemoryHigh=3G
+MemoryMax=4G
+TasksMax=32
+CPUQuota=200%
+
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadOnlyPaths=-/opt/vizu/models
+RestrictSUIDSGID=true
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

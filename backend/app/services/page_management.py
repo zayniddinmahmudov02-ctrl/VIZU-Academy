@@ -96,6 +96,7 @@ _ROUTES = (
     ("/admin/games/crossword", "Kreuzworträtsel (Game Management)", "Games", "ADMIN_PAGE", "crossword", True, False),
     ("/admin/economy", "VIZU Economy (Coin, Wallet, Shop, Cash-out)", "Economy", "ADMIN_PAGE", "economy", True, False),
     ("/admin/dialog", "VIZU Dialog (AI voice conversations)", "Dialog", "ADMIN_PAGE", "dialog", True, False),
+    ("/admin/ai-teacher/voice-knowledge", "AI Teacher · Wissensbasis", "AI Teacher", "ADMIN_PAGE", "settings", True, False),
     ("/admin/app-management", "App Management", "Mobile App", "SYSTEM_PAGE", "app", True, True),
 )
 

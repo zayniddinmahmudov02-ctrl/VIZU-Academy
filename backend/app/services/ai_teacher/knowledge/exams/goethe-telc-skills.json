@@ -1,0 +1,83 @@
+[
+  {
+    "id": "goethe-a1-exam",
+    "category": "exam",
+    "title_de": "Goethe-Zertifikat A1",
+    "title_uz": "Goethe A1 imtihoni",
+    "keywords": ["Goethe", "A1", "Start Deutsch 1", "Prüfung", "Goethe A1", "imtihon"],
+    "answer_de": "Das Goethe-Zertifikat A1 überprüft grundlegende Kommunikation. Je nach Prüfungsfassung gehören Lesen, Hören, Schreiben und Sprechen dazu. Übe kurze Alltagstexte, einfache Mitteilungen, persönliche Angaben und ein kurzes Gespräch. Aufgaben, Zeiten und Bewertung können sich ändern; maßgeblich sind die aktuellen offiziellen Goethe-Unterlagen.",
+    "answer_uz": "Goethe-Zertifikat A1 boshlang'ich darajadagi muloqotni tekshiradi. Imtihon shakliga qarab Lesen, Hören, Schreiben va Sprechen qismlari bo'ladi. Qisqa kundalik matnlar, sodda xabarlar, shaxsiy ma'lumotlar va qisqa suhbatni mashq qiling. Topshiriq, vaqt va baholash o'zgarishi mumkin; amaldagi rasmiy Goethe materialiga tayaning."
+  },
+  {
+    "id": "goethe-b1-exam",
+    "category": "exam",
+    "title_de": "Goethe-Zertifikat B1",
+    "title_uz": "Goethe B1 imtihoni",
+    "keywords": ["Goethe", "B1", "Modular", "Lesen", "Hören", "Schreiben", "Sprechen", "B1 imtihon"],
+    "answer_de": "Das Goethe-Zertifikat B1 prüft die vier Fertigkeiten Lesen, Hören, Schreiben und Sprechen. Trainiere jede Fertigkeit getrennt und zusätzlich unter Zeitbedingungen. Lies die Aufgabenstellung genau, plane beim Schreiben kurz und begründe im Gespräch deine Meinung. Verbindlich sind die aktuellen offiziellen Modell- und Übungssätze.",
+    "answer_uz": "Goethe-Zertifikat B1 Lesen, Hören, Schreiben va Sprechen ko'nikmalarini tekshiradi. Har bir ko'nikmani alohida, keyin vaqt chegarasida mashq qiling. Topshiriqni diqqat bilan o'qing, yozishda qisqa reja tuzing va suhbatda fikringizni asoslang. Rasmiy amaldagi namunaviy topshiriqlar asosiy manba hisoblanadi."
+  },
+  {
+    "id": "goethe-c1-exam",
+    "category": "exam",
+    "title_de": "Goethe-Zertifikat C1",
+    "title_uz": "Goethe C1 imtihoni",
+    "keywords": ["Goethe", "C1", "akademisch", "Argumentation", "Prüfung", "C1 imtihon"],
+    "answer_de": "Auf C1-Niveau werden komplexe Texte, differenzierte Argumentation und situationsgerechte Sprache erwartet. Übe das Erkennen von Hauptthese und Belegen, strukturiertes Schreiben sowie präzises mündliches Begründen. Der konkrete Aufbau ist prüfungs- und versionsabhängig; prüfe deshalb die aktuelle Goethe-Prüfungsordnung.",
+    "answer_uz": "C1 darajasida murakkab matnlarni tushunish, batafsil dalillash va vaziyatga mos til ishlatish talab qilinadi. Asosiy tezis va dalillarni topish, tartibli yozish hamda og'zaki fikrni aniq asoslashni mashq qiling. Imtihon tuzilishi tur va versiyaga bog'liq; Goethe'ning amaldagi rasmiy qoidalarini tekshiring."
+  },
+  {
+    "id": "telc-b1-exam",
+    "category": "exam",
+    "title_de": "telc Deutsch B1",
+    "title_uz": "telc Deutsch B1 imtihoni",
+    "keywords": ["telc", "B1", "Deutsch B1", "Prüfung", "Lesen", "Hören", "imtihon"],
+    "answer_de": "telc Deutsch B1 umfasst schriftliche und mündliche Prüfungsteile; Lesen, Hören, Schreiben und Sprechen werden geprüft. Die Aufgabenformate und Zeitvorgaben unterscheiden sich von anderen Prüfungsanbietern. Nutze aktuelle telc-Modelltests und übe, Antworten direkt an Text- oder Hörbelegen zu begründen.",
+    "answer_uz": "telc Deutsch B1 yozma va og'zaki qismlardan iborat; Lesen, Hören, Schreiben va Sprechen ko'nikmalari tekshiriladi. Topshiriq shakli va vaqti boshqa imtihon tashkilotchilaridan farq qilishi mumkin. telc'ning amaldagi namunaviy testlaridan foydalanib, javobni matn yoki audiodagi dalil bilan asoslashni mashq qiling."
+  },
+  {
+    "id": "exam-reading-strategy",
+    "category": "skill",
+    "title_de": "Lesen: Prüfungsstrategie",
+    "title_uz": "Lesen: imtihon strategiyasi",
+    "keywords": ["Lesen", "Leseverstehen", "Text", "O'qish", "matn", "kalit so'z"],
+    "answer_de": "Lies zuerst die Aufgaben und markiere, wonach du suchen sollst. Überfliege danach den Text für Thema und Aufbau, suche Schlüsselwörter und prüfe die passende Textstelle genau. Verlasse dich nicht nur auf gleiche Wörter: Synonyme und Verneinungen verändern die Aussage.",
+    "answer_uz": "Avval topshiriqlarni o'qib, nimani topishingiz kerakligini belgilang. Keyin matnni umumiy mazmuni uchun ko'zdan kechiring, kalit so'zlarni qidiring va mos joyni diqqat bilan tekshiring. Bir xil so'zga qarabgina xulosa qilmang: sinonim va inkor ma'noni o'zgartirishi mumkin."
+  },
+  {
+    "id": "exam-listening-strategy",
+    "category": "skill",
+    "title_de": "Hören: Prüfungsstrategie",
+    "title_uz": "Hören: imtihon strategiyasi",
+    "keywords": ["Hören", "Hörverstehen", "Audio", "Tinglash", "audio", "eshitish"],
+    "answer_de": "Lies vor dem Hören die Fragen und achte auf Namen, Zahlen, Orte und Absichten. Höre auf den Sinn statt auf jedes einzelne Wort; markiere beim ersten Hören die Hauptinformation und prüfe beim erneuten Hören Details. Achte besonders auf Korrekturen und Verneinungen.",
+    "answer_uz": "Audio boshlanishidan oldin savollarni o'qib, ism, son, joy va maqsadga e'tibor bering. Har bir so'zni emas, umumiy ma'noni tinglang; birinchi tinglashda asosiy ma'lumotni, keyingisida tafsilotlarni tekshiring. Tuzatish va inkor shakllariga alohida qarang."
+  },
+  {
+    "id": "exam-writing-strategy",
+    "category": "skill",
+    "title_de": "Schreiben: Aufbau und Kontrolle",
+    "title_uz": "Schreiben: tuzilish va tekshirish",
+    "keywords": ["Schreiben", "Brief", "E-Mail", "Text", "Yozish", "xat", "email"],
+    "answer_de": "Markiere zuerst alle Inhaltspunkte der Aufgabe und beantworte jeden. Ordne den Text in Anrede, Einleitung, Hauptteil und Schluss. Prüfe danach Verbposition, Verbformen, Artikel, Großschreibung und Wortzahl. Ein klarer einfacher Satz ist oft besser als ein langer Satz mit unsicherer Grammatik.",
+    "answer_uz": "Avval topshiriqdagi barcha mazmun bandlarini belgilang va har biriga javob bering. Matnni murojaat, kirish, asosiy qism va yakunga ajrating. Keyin fe'l o'rni, tuslanish, artikl, bosh harf va so'z sonini tekshiring. Grammatikasi noaniq uzun gapdan ko'ra aniq sodda gap ko'pincha yaxshiroq."
+  },
+  {
+    "id": "exam-speaking-strategy",
+    "category": "skill",
+    "title_de": "Sprechen: strukturiert antworten",
+    "title_uz": "Sprechen: tartibli javob berish",
+    "keywords": ["Sprechen", "mündlich", "Dialog", "Gapirish", "suhbat", "fikr"],
+    "answer_de": "Antworte zuerst direkt auf die Frage und ergänze dann einen Grund oder ein Beispiel. Nützliche Struktur: Meinung – Begründung – Beispiel. Bitte höflich um Wiederholung, wenn du etwas nicht verstanden hast: Können Sie die Frage bitte wiederholen? Sprich verständlich und bleibe beim Thema.",
+    "answer_uz": "Avval savolga to'g'ridan-to'g'ri javob bering, so'ng sabab yoki misol qo'shing. Foydali tuzilma: fikr – sabab – misol. Tushunmasangiz, muloyim takrorlashni so'rang: Können Sie die Frage bitte wiederholen? — Savolni takrorlay olasizmi? Aniq gapiring va mavzudan chetga chiqmang."
+  },
+  {
+    "id": "exam-cefr-levels",
+    "category": "exam",
+    "title_de": "A1 bis C1: Lernziele",
+    "title_uz": "A1 dan C1 gacha o'quv maqsadlari",
+    "keywords": ["A1", "A2", "B1", "B2", "C1", "CEFR", "Niveau", "daraja"],
+    "answer_de": "A1/A2 stehen für einfache Alltagssituationen; B1/B2 für zunehmend selbstständige Kommunikation und differenziertere Texte; C1 für flexible, präzise Sprachverwendung auch bei komplexen Themen. Das sind allgemeine CEFR-Orientierungen, keine Garantie für das Format einer bestimmten Goethe- oder telc-Prüfung.",
+    "answer_uz": "A1/A2 sodda kundalik vaziyatlar, B1/B2 mustaqilroq muloqot va murakkabroq matnlar, C1 esa murakkab mavzularda moslashuvchan va aniq til ishlatishni anglatadi. Bu CEFR bo'yicha umumiy yo'nalishlar, muayyan Goethe yoki telc imtihoni formatining kafolati emas."
+  }
+]

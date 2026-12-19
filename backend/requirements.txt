@@ -58,6 +58,13 @@ tqdm==4.70.1
 websockets==17.4
 piper-tts==1.9.0
 onnxruntime==1.32.0
+gapiring==0.2.1
+tokenizers==0.23.3
 numpy==2.5.5
 flatbuffers==25.12.19
 pathvalidate==3.3.1
+ctranslate2==4.9.4
+faster-whisper==1.2.1
+torch==2.16.0
+torchaudio==2.11.1
+speechbrain @ https://github.com/speechbrain/speechbrain/archive/c672b6607d195b1fd2bf6e66c4b1eb281798bc02.zip

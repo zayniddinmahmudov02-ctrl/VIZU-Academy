@@ -1,0 +1,200 @@
+[
+  {
+    "id": "nominativ-subject",
+    "category": "grammar",
+    "title_de": "Nominativ und Subjekt",
+    "title_uz": "Nominativ va ega",
+    "keywords": ["Nominativ", "Subjekt", "Wer", "Was", "ega", "kim", "nima"],
+    "answer_de": "Der Nominativ bezeichnet meistens das Subjekt: Wer oder was tut etwas? Beispiel: Der Schüler lernt. Der Artikel bleibt im Nominativ der, die, das; im Plural die.",
+    "answer_uz": "Nominativ ko'pincha egani bildiradi: Kim yoki nima ish qilyapti? Misol: Der Schüler lernt — O'quvchi o'rganyapti. Nominativdagi artikellar: der, die, das; ko'plikda die."
+  },
+  {
+    "id": "akkusativ-articles",
+    "category": "grammar",
+    "title_de": "Akkusativ und Artikel",
+    "title_uz": "Akkusativ va artikellar",
+    "keywords": ["Akkusativ", "Artikel", "den", "einen", "wen", "kimni", "nimani"],
+    "answer_de": "Der Akkusativ bezeichnet oft das direkte Objekt: Wen oder was? Bei maskulinen Nomen wird der Artikel der zu den und ein zu einen: Ich sehe den Mann. Die Artikel für feminine und neutrale Nomen ändern sich im Akkusativ nicht: die Frau, das Kind.",
+    "answer_uz": "Akkusativ ko'pincha bevosita to'ldiruvchini bildiradi: Kimni? Nimani? Erkak jinsdagi otlarda der artikeli den, ein esa einen bo'ladi: Ich sehe den Mann — Men erkakni ko'ryapman. Ayol va o'rta jins artikellari o'zgarmaydi: die Frau, das Kind."
+  },
+  {
+    "id": "dativ-pronouns",
+    "category": "grammar",
+    "title_de": "Dativpronomen",
+    "title_uz": "Dativ olmoshlari",
+    "keywords": ["Dativ", "Pronomen", "mir", "dir", "ihm", "ihr", "olmosh", "menga", "senga"],
+    "answer_de": "Die Dativpronomen lauten mir, dir, ihm, ihr, ihm, uns, euch, ihnen, Ihnen. Sie antworten oft auf Wem?: Die Lehrerin hilft mir. Das Geschenk gehört ihr.",
+    "answer_uz": "Dativ olmoshlari: mir, dir, ihm, ihr, ihm, uns, euch, ihnen, Ihnen. Ular ko'pincha Wem? — Kimga? savoliga javob beradi: Die Lehrerin hilft mir — O'qituvchi menga yordam beradi. Das Geschenk gehört ihr — Sovg'a unga tegishli."
+  },
+  {
+    "id": "genitiv-possession",
+    "category": "grammar",
+    "title_de": "Genitiv und Besitz",
+    "title_uz": "Genitiv va egalik",
+    "keywords": ["Genitiv", "Besitz", "wessen", "des", "der", "egalik", "kimning"],
+    "answer_de": "Der Genitiv zeigt häufig Zugehörigkeit und antwortet auf Wessen? Bei maskulinen und neutralen Nomen stehen des und meist die Endung -(e)s: das Auto des Lehrers. Bei femininen Nomen und im Plural steht oft der: die Tasche der Studentin.",
+    "answer_uz": "Genitiv ko'pincha egalikni bildiradi va Wessen? — Kimning? savoliga javob beradi. Erkak va o'rta jinsdagi otlarda des va ko'pincha -(e)s qo'shimchasi ishlatiladi: das Auto des Lehrers — o'qituvchining mashinasi. Ayol jins va ko'plikda ko'pincha der ishlatiladi."
+  },
+  {
+    "id": "present-conjugation",
+    "category": "grammar",
+    "title_de": "Präsens und Verbkonjugation",
+    "title_uz": "Präsens va fe'l tuslanishi",
+    "keywords": ["Präsens", "Konjugation", "Verb", "tuslanish", "fe'l", "lernen", "ich lerne"],
+    "answer_de": "Bei regelmäßigen Verben entfernt man -en und ergänzt im Präsens meist -e, -st, -t, -en, -t, -en: ich lerne, du lernst, er lernt, wir lernen, ihr lernt, sie lernen. Die Verben sein und haben sind unregelmäßig und müssen gelernt werden.",
+    "answer_uz": "Muntazam fe'llarda -en olib tashlanib, Präsensda odatda -e, -st, -t, -en, -t, -en qo'shiladi: ich lerne, du lernst, er lernt, wir lernen, ihr lernt, sie lernen. Sein va haben noto'g'ri fe'llar bo'lib, alohida yodlanadi."
+  },
+  {
+    "id": "modal-verbs",
+    "category": "grammar",
+    "title_de": "Modalverben",
+    "title_uz": "Modal fe'llar",
+    "keywords": ["Modalverben", "können", "müssen", "dürfen", "sollen", "wollen", "mögen", "modal", "qila olmoq"],
+    "answer_de": "Die Modalverben können, müssen, dürfen, sollen, wollen und mögen verändern die Aussage des zweiten Verbs. Das Modalverb wird konjugiert; der Infinitiv steht am Satzende: Ich muss heute lernen. Du darfst hier sitzen.",
+    "answer_uz": "Können, müssen, dürfen, sollen, wollen va mögen modal fe'llari ikkinchi fe'l ma'nosini o'zgartiradi. Modal fe'l tuslanadi, asosiy fe'l infinitiv shaklida gap oxirida keladi: Ich muss heute lernen — Bugun o'qishim kerak. Du darfst hier sitzen — Bu yerda o'tirishing mumkin."
+  },
+  {
+    "id": "separable-verbs",
+    "category": "grammar",
+    "title_de": "Trennbare Verben",
+    "title_uz": "Ajraladigan fe'llar",
+    "keywords": ["trennbar", "trennbare Verben", "aufstehen", "einkaufen", "ajraladigan fe'l", "old qo'shimcha"],
+    "answer_de": "Bei trennbaren Verben steht das konjugierte Verb im Hauptsatz an Position zwei; die Vorsilbe kommt ans Satzende: Ich stehe um sieben Uhr auf. Mit einem Modalverb bleibt der Infinitiv zusammen: Ich muss früh aufstehen.",
+    "answer_uz": "Ajraladigan fe'llarda tuslangan fe'l bosh gapda ikkinchi o'rinda, old qo'shimcha esa gap oxirida keladi: Ich stehe um sieben Uhr auf — Soat yettida turaman. Modal fe'l bilan infinitiv ajralmaydi: Ich muss früh aufstehen — Erta turishim kerak."
+  },
+  {
+    "id": "imperative-commands",
+    "category": "grammar",
+    "title_de": "Imperativ und Bitten",
+    "title_uz": "Imperativ va iltimos",
+    "keywords": ["Imperativ", "Befehl", "Bitte", "Komm", "Kommen Sie", "buyruq", "iltimos"],
+    "answer_de": "Der Imperativ richtet sich an du, ihr oder Sie: Komm bitte! Lernt zusammen! Kommen Sie bitte herein! Für eine höfliche Bitte verwendet man oft bitte und die Sie-Form.",
+    "answer_uz": "Imperativ du, ihr yoki Sie shakllariga qaratiladi: Komm bitte! — Iltimos, kel! Lernt zusammen! — Birga o'rganinglar! Kommen Sie bitte herein! — Marhamat, kiring! Muloyim iltimosda ko'pincha bitte va Sie shakli ishlatiladi."
+  },
+  {
+    "id": "negation-nicht-kein",
+    "category": "grammar",
+    "title_de": "Negation mit nicht und kein",
+    "title_uz": "Nicht va kein bilan inkor",
+    "keywords": ["Negation", "nicht", "kein", "keine", "inkor", "emas", "yo'q"],
+    "answer_de": "Kein verneint meistens ein unbestimmtes Nomen: Ich habe kein Auto. Nicht verneint Verben, Adjektive oder bestimmte Satzteile: Ich komme heute nicht. Sie ist nicht müde. Die Stellung von nicht hängt davon ab, was verneint wird.",
+    "answer_uz": "Kein ko'pincha noaniq artikelli otni inkor qiladi: Ich habe kein Auto — Menda mashina yo'q. Nicht fe'l, sifat yoki gap bo'lagini inkor qiladi: Ich komme heute nicht — Bugun kelmayman. Sie ist nicht müde — U charchamagan. Nichtning o'rni qaysi qism inkor qilinishiga bog'liq."
+  },
+  {
+    "id": "word-order-time-manner-place",
+    "category": "grammar",
+    "title_de": "Satzbau: Zeit, Art und Ort",
+    "title_uz": "Gap tartibi: vaqt, usul va joy",
+    "keywords": ["Satzbau", "Zeit", "Art", "Ort", "Temporal", "Modal", "Lokal", "gap tartibi", "vaqt", "joy"],
+    "answer_de": "Eine häufige Reihenfolge für Angaben im deutschen Hauptsatz ist Zeit vor Art und Ort: Ich fahre morgen mit dem Bus zur Schule. Das ist eine Orientierung, keine starre Regel; betonte Angaben können an den Satzanfang rücken, das konjugierte Verb bleibt im Aussagesatz an zweiter Stelle.",
+    "answer_uz": "Nemischa bosh gapda hol bo'laklarining keng tarqalgan tartibi: vaqt, usul, joy. Misol: Ich fahre morgen mit dem Bus zur Schule — Ertaga maktabga avtobusda boraman. Bu qat'iy qoida emas; urg'u uchun bo'lak gap boshiga chiqishi mumkin, ammo darak gapda tuslangan fe'l ikkinchi o'rinda qoladi."
+  },
+  {
+    "id": "subordinate-weil-dass",
+    "category": "grammar",
+    "title_de": "Nebensätze mit weil und dass",
+    "title_uz": "Weil va dass bilan ergash gaplar",
+    "keywords": ["Nebensatz", "weil", "dass", "Konjunktion", "ergash gap", "chunki", "deb"],
+    "answer_de": "Nach weil und dass steht das konjugierte Verb im Nebensatz am Ende: Ich bleibe zu Hause, weil ich krank bin. Sie sagt, dass sie heute arbeitet. Beginnt der Satz mit dem Nebensatz, folgt im Hauptsatz direkt das Verb: Weil ich krank bin, bleibe ich zu Hause.",
+    "answer_uz": "Weil va dassdan keyingi ergash gapda tuslangan fe'l oxirida keladi: Ich bleibe zu Hause, weil ich krank bin — Kasal bo'lganim uchun uyda qolaman. Sie sagt, dass sie heute arbeitet — U bugun ishlashini aytyapti. Ergash gap boshida kelsa, undan keyin bosh gap fe'li keladi."
+  },
+  {
+    "id": "relative-clauses",
+    "category": "grammar",
+    "title_de": "Relativsätze",
+    "title_uz": "Nisbiy ergash gaplar",
+    "keywords": ["Relativsatz", "Relativpronomen", "der", "die", "das", "nisbiy olmosh", "ergash gap"],
+    "answer_de": "Ein Relativsatz beschreibt ein Nomen genauer und wird durch ein Relativpronomen eingeleitet. Das Pronomen richtet sich in Genus und Zahl nach dem Bezugswort; der Kasus hängt von seiner Funktion im Relativsatz ab. Das Verb steht am Ende: Das ist die Frau, die hier arbeitet.",
+    "answer_uz": "Nisbiy ergash gap otni aniqlab beradi va nisbiy olmosh bilan boshlanadi. Olmoshning jinsi va soni aniqlanayotgan otga, kelishigi esa ergash gapdagi vazifasiga bog'liq. Fe'l gap oxirida keladi: Das ist die Frau, die hier arbeitet — Bu shu yerda ishlaydigan ayol."
+  },
+  {
+    "id": "adjective-endings",
+    "category": "grammar",
+    "title_de": "Adjektivdeklination",
+    "title_uz": "Sifatlarning turlanishi",
+    "keywords": ["Adjektivdeklination", "Adjektiv", "Endungen", "sifat", "turlanish", "ein guter"],
+    "answer_de": "Die Endung eines Adjektivs vor einem Nomen hängt von Artikelwort, Genus, Zahl und Kasus ab: der kleine Tisch, ein kleiner Tisch, mit einem kleinen Tisch. Lerne zunächst häufige Muster und prüfe dann Artikelwort und Kasus gemeinsam.",
+    "answer_uz": "Otdan oldin kelgan sifat qo'shimchasi artikl turiga, jinsga, songa va kelishikka bog'liq: der kleine Tisch, ein kleiner Tisch, mit einem kleinen Tisch. Avval ko'p uchraydigan shakllarni o'rganib, keyin artikl va kelishikni birgalikda tekshiring."
+  },
+  {
+    "id": "possessive-articles",
+    "category": "grammar",
+    "title_de": "Possessivartikel",
+    "title_uz": "Egalik artikellari",
+    "keywords": ["Possessivartikel", "mein", "dein", "sein", "ihr", "unser", "egalik", "mening", "sening"],
+    "answer_de": "Possessivartikel zeigen Zugehörigkeit: mein, dein, sein, ihr, unser, euer, ihr und Ihr. Ihre Endung richtet sich nach dem Nomen und seinem Kasus: mein Bruder, meine Schwester, mit meinem Bruder.",
+    "answer_uz": "Egalik artikellari tegishlilikni bildiradi: mein, dein, sein, ihr, unser, euer, ihr va Ihr. Ularning qo'shimchasi otdagi jins va kelishikka bog'liq: mein Bruder — mening akam/ukam, meine Schwester — opam/singlim, mit meinem Bruder — akam/ukam bilan."
+  },
+  {
+    "id": "plural-nouns",
+    "category": "grammar",
+    "title_de": "Plural der Nomen",
+    "title_uz": "Otlarning ko'plik shakli",
+    "keywords": ["Plural", "Mehrzahl", "Nomen", "ko'plik", "otlar", "Bücher", "Kinder"],
+    "answer_de": "Deutsche Nomen bilden den Plural auf verschiedene Arten, zum Beispiel -e, -(e)n, -er, -s oder ohne Endung, manchmal mit Umlaut: der Tag – die Tage, die Frau – die Frauen, das Kind – die Kinder, das Auto – die Autos. Lerne den Plural am besten mit dem Artikel.",
+    "answer_uz": "Nemischa otlarning ko'pligi turlicha yasaladi: -e, -(e)n, -er, -s qo'shimchasi yoki qo'shimchasiz; ba'zan umlaut ham o'zgaradi: der Tag – die Tage, die Frau – die Frauen, das Kind – die Kinder, das Auto – die Autos. Ko'plikni artikl bilan birga yodlang."
+  },
+  {
+    "id": "prateritum-tense",
+    "category": "grammar",
+    "title_de": "Präteritum",
+    "title_uz": "Präteritum o'tgan zamoni",
+    "keywords": ["Präteritum", "Vergangenheit", "war", "hatte", "wurde", "o'tgan zamon"],
+    "answer_de": "Das Präteritum ist eine einfache Vergangenheitsform. Es ist besonders häufig in geschriebenen Erzählungen; sein und haben sowie Modalverben kommen auch im Gespräch oft im Präteritum vor: ich war, ich hatte, ich konnte. Viele regelmäßige Verben bilden es mit -te: ich lernte.",
+    "answer_uz": "Präteritum sodda o'tgan zamon shaklidir. U yozma hikoyalarda ko'p ishlatiladi; sein, haben va modal fe'llar suhbatda ham tez-tez Präteritumda keladi: ich war, ich hatte, ich konnte. Ko'p muntazam fe'llar -te bilan yasaladi: ich lernte."
+  },
+  {
+    "id": "futur-one",
+    "category": "grammar",
+    "title_de": "Futur I",
+    "title_uz": "Futur I kelasi zamoni",
+    "keywords": ["Futur", "Futur I", "werden", "Zukunft", "kelasi zamon", "bo'lajak"],
+    "answer_de": "Futur I bildet man mit einer Präsensform von werden und dem Infinitiv am Satzende: Ich werde morgen lernen. Für geplante Zukunft verwendet man im Deutschen oft auch Präsens mit einer Zeitangabe: Morgen lerne ich.",
+    "answer_uz": "Futur I werden fe'lining Präsens shakli va gap oxiridagi infinitiv bilan yasaladi: Ich werde morgen lernen — Ertaga o'qiyman. Rejalashtirilgan kelajak uchun nemis tilida vaqt ko'rsatkichi bilan Präsens ham ko'p ishlatiladi: Morgen lerne ich."
+  },
+  {
+    "id": "konjunktiv-two",
+    "category": "grammar",
+    "title_de": "Konjunktiv II und höfliche Wünsche",
+    "title_uz": "Konjunktiv II va muloyim istaklar",
+    "keywords": ["Konjunktiv II", "würde", "wäre", "hätte", "könnte", "muloyim", "istak", "shart"],
+    "answer_de": "Konjunktiv II drückt oft Wünsche, irreale Bedingungen oder höfliche Bitten aus: Ich hätte gern einen Tee. Könnten Sie mir helfen? Für viele Verben verwendet man würde plus Infinitiv; häufige Formen wie wäre, hätte und könnte lernt man direkt.",
+    "answer_uz": "Konjunktiv II ko'pincha istak, amalga oshmagan shart yoki muloyim iltimosni bildiradi: Ich hätte gern einen Tee — Choy xohlardim. Könnten Sie mir helfen? — Menga yordam bera olasizmi? Ko'p fe'llar würde va infinitiv bilan, wäre, hätte, könnte kabi shakllar esa alohida ishlatiladi."
+  },
+  {
+    "id": "passive-voice",
+    "category": "grammar",
+    "title_de": "Passiv mit werden",
+    "title_uz": "Werden bilan Passiv",
+    "keywords": ["Passiv", "Vorgangspassiv", "werden", "Partizip II", "majhul nisbat"],
+    "answer_de": "Das Vorgangspassiv bildet man mit werden und Partizip II: Der Brief wird geschrieben. Im Präteritum: Der Brief wurde geschrieben. Das Passiv betont die Handlung; die handelnde Person kann mit von genannt werden: Der Brief wird von Anna geschrieben.",
+    "answer_uz": "Vorgangspassiv werden va Partizip II bilan yasaladi: Der Brief wird geschrieben — Xat yozilyapti. Präteritumda: Der Brief wurde geschrieben — Xat yozildi. Passiv harakatning o'ziga urg'u beradi; bajaruvchi von bilan ko'rsatilishi mumkin."
+  },
+  {
+    "id": "verbs-with-prepositions",
+    "category": "grammar",
+    "title_de": "Verben mit Präpositionen",
+    "title_uz": "Predlog bilan keladigan fe'llar",
+    "keywords": ["Verben mit Präpositionen", "warten auf", "denken an", "sprechen über", "fe'l predlog", "kutmoq", "haqida"],
+    "answer_de": "Viele Verben verlangen eine feste Präposition und einen bestimmten Kasus. Beispiele: warten auf + Akkusativ (Ich warte auf den Bus), sprechen mit + Dativ (Ich spreche mit der Lehrerin), sich interessieren für + Akkusativ. Lerne Verb, Präposition und Kasus zusammen.",
+    "answer_uz": "Ko'p fe'llar doimiy predlog va ma'lum kelishikni talab qiladi. Misollar: warten auf + Akkusativ (avtobusni kutmoq), sprechen mit + Dativ (o'qituvchi bilan gaplashmoq), sich interessieren für + Akkusativ (qiziqmoq). Fe'lni predlogi va kelishigi bilan birga yodlang."
+  },
+  {
+    "id": "comparison-adjectives",
+    "category": "grammar",
+    "title_de": "Komparativ und Superlativ",
+    "title_uz": "Komparativ va Superlativ",
+    "keywords": ["Komparativ", "Superlativ", "Vergleich", "größer", "am besten", "taqqoslash", "eng"],
+    "answer_de": "Der Komparativ vergleicht zwei Dinge und endet meist auf -er: Anna ist größer als Tom. Der Superlativ steht oft mit am und -sten: Anna läuft am schnellsten. Einige Formen sind unregelmäßig, zum Beispiel gut – besser – am besten.",
+    "answer_uz": "Komparativ ikki narsani taqqoslaydi va ko'pincha -er bilan yasaladi: Anna ist größer als Tom — Anna Tomdan balandroq. Superlativ ko'pincha am va -sten bilan keladi: Anna läuft am schnellsten — Anna eng tez yuguradi. Ba'zi shakllar noto'g'ri: gut – besser – am besten."
+  },
+  {
+    "id": "konjunktiv-one-reported-speech",
+    "category": "grammar",
+    "title_de": "Konjunktiv I und indirekte Rede",
+    "title_uz": "Konjunktiv I va o'zlashtirma gap",
+    "keywords": ["Konjunktiv I", "indirekte Rede", "er sagte", "o'zlashtirma gap", "xabar berish"],
+    "answer_de": "Konjunktiv I wird vor allem in formeller indirekter Rede verwendet, um eine Aussage wiederzugeben, ohne sie als eigene Tatsache zu markieren: Er sagt, er sei krank. Wenn die Form mit dem Indikativ identisch ist, wird häufig auf Konjunktiv II ausgewichen.",
+    "answer_uz": "Konjunktiv I asosan rasmiy o'zlashtirma gapda birovning fikrini o'z tasdig'isiz yetkazish uchun ishlatiladi: Er sagt, er sei krank — U kasalligini aytyapti. Shakl Indikativ bilan bir xil bo'lsa, ko'pincha Konjunktiv II ishlatiladi."
+  }
+]

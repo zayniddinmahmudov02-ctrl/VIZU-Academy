@@ -1,14 +1,12 @@
-﻿# AI work state (2026-12-18, overwrite each session)
+﻿# AI work state (2026-12-20, overwrite each session)
 
-## Network compatibility audit (LOCAL ONLY; not deployed)
+## AI Teacher offline voice remediation (LOCAL ONLY; deployment blocked)
 
-- Read-only production checks found the active frontend/backend/Nginx healthy; no production changes were made.
-- On the tested workstation, pinned IPv4 Cloudflare requests passed 12/12; pinned IPv6 requests failed before TCP/TLS in 9/12. The user's home ISP must be tested separately.
-- Integrated-browser timing showed `h2` on navigation and `h3` on multiple chunks. Cloudflare advertises HTTP/3; Nginx proxies to local services using HTTP/1.1.
-- Apex and `www` both serve HTTPS; their CORS preflights pass. `/sw.js` is no-store; the current login chunk is an immutable CDN hit.
-- Fixed both frontend refresh clients: only HTTP 401 now means invalid refresh credentials; transport and other HTTP errors propagate without clearing stored tokens.
-- Reports: `NETWORK_AUDIT_REPORT.md`, `NETWORK_FIX_REPORT.md`, `DEPLOYMENT_CHECKLIST.md`, `ROLLBACK_GUIDE.md`.
-- Validation: full frontend unit suite (203 passed), changed-file ESLint, and `npx tsc --noEmit -p tsconfig.json` passed.
-- The legacy fetch API wrapper still lacks bounded GET timeout/retry; documented as a follow-up. No authenticated production account was used.
-- Earlier local PWA reliability changes remain in the worktree and are also not deployed; preserve them.
-- Owner authorization is required before push or deployment. See `DEPLOYMENT_CHECKLIST.md`.
+- Local assets in `D:\vz_tmp\models\ai-teacher-voice`: German Vosk/Piper, Navai Uzbek Whisper Small CT2 int8, SpeechBrain VoxLingua107 LID, Uzbek Gapiring Edge v2. Model hashes/licenses/results: `VIZU_AI_USTOZ_VOICE_READINESS.md`.
+- FLEURS n=6 through the worker: DE WER/CER 20.80/8.89%, mean 0.865 s; UZ 18.69/7.92%, mean 4.543 s. LID correct 5/6 per language; the remaining clips abstained below 0.8 confidence.
+- German synthetic speech completed a local knowledge/TTS round-trip. Uzbek STT worked on six clips, but the useful Uzbek knowledge round-trip failed: ASR dropped grammar terms and retrieval returned clarification.
+- 1/2/5/10 local stress batches all succeeded; means 5.115/7.487/15.047/27.231 s; 10-user wall time 49.83 s. Correct nearest-rank P95 not retained. Process-tree peak RSS 1,875.7 MiB; not proof of cgroup enforcement.
+- `MemoryHigh=3G` / `MemoryMax=4G` exist in the unit template only. Windows has no `memory.max`; `memory_limit_enforced=false`. True network-disconnected operation remains untested.
+- Separate loopback-authenticated worker and audited CMS preserve all 61 JSON entries; no migration. Typed AI chat and VIZU Dialog unchanged.
+- Focused voice + page-registration tests: 37 passed, 2 warnings, 3 subtests. Frontend TS, ESLint and 204 unit tests passed earlier, not rerun. Full backend/browser suites not run.
+- No production access, backup, reconciliation, deployment, restart or migration. Do not deploy until the Uzbek useful round-trip, cgroup stress, offline, P95 and full validation gates pass.

@@ -1,0 +1,92 @@
+[
+  {
+    "id": "vocabulary-family",
+    "category": "vocabulary",
+    "title_de": "Familie und Personen",
+    "title_uz": "Oila va insonlar",
+    "keywords": ["Familie", "Mutter", "Vater", "Geschwister", "oila", "ona", "ota", "aka", "opa"],
+    "answer_de": "Nützliche Wörter: die Familie = oila, die Mutter = ona, der Vater = ota, die Eltern = ota-ona, der Bruder = aka/uka, die Schwester = opa/singil, das Kind = bola. Lerne neue Nomen immer mit Artikel und Plural.",
+    "answer_uz": "Foydali so'zlar: die Familie = oila, die Mutter = ona, der Vater = ota, die Eltern = ota-ona, der Bruder = aka/uka, die Schwester = opa/singil, das Kind = bola. Yangi otlarni artikli va ko'plik shakli bilan yodlang."
+  },
+  {
+    "id": "vocabulary-food",
+    "category": "vocabulary",
+    "title_de": "Essen und Trinken",
+    "title_uz": "Yegulik va ichimliklar",
+    "keywords": ["Essen", "Trinken", "Brot", "Wasser", "Milch", "ovqat", "ichimlik", "non", "suv"],
+    "answer_de": "Nützliche Wörter: das Brot = non, das Wasser = suv, die Milch = sut, der Apfel = olma, das Gemüse = sabzavot, das Frühstück = nonushta. Frage im Geschäft: Was kostet ein Kilo Äpfel?",
+    "answer_uz": "Foydali so'zlar: das Brot = non, das Wasser = suv, die Milch = sut, der Apfel = olma, das Gemüse = sabzavot, das Frühstück = nonushta. Do'konda so'rash: Was kostet ein Kilo Äpfel? — Bir kilo olma qancha turadi?"
+  },
+  {
+    "id": "vocabulary-home",
+    "category": "vocabulary",
+    "title_de": "Wohnung und Haus",
+    "title_uz": "Uy va xonadon",
+    "keywords": ["Wohnung", "Haus", "Zimmer", "Küche", "Badezimmer", "uy", "xona", "oshxona"],
+    "answer_de": "Nützliche Wörter: das Haus = uy, die Wohnung = xonadon, das Zimmer = xona, die Küche = oshxona, das Bad = hammom, die Tür = eshik, das Fenster = deraza. Beispiel: Die Küche ist neben dem Wohnzimmer.",
+    "answer_uz": "Foydali so'zlar: das Haus = uy, die Wohnung = xonadon, das Zimmer = xona, die Küche = oshxona, das Bad = hammom, die Tür = eshik, das Fenster = deraza. Misol: Die Küche ist neben dem Wohnzimmer — Oshxona mehmonxonaning yonida."
+  },
+  {
+    "id": "vocabulary-travel",
+    "category": "vocabulary",
+    "title_de": "Reisen und Verkehr",
+    "title_uz": "Sayohat va transport",
+    "keywords": ["Reise", "Verkehr", "Bahnhof", "Fahrkarte", "Bus", "sayohat", "transport", "bekat", "chipta"],
+    "answer_de": "Nützliche Wörter: die Reise = sayohat, der Bahnhof = vokzal, die Haltestelle = bekat, die Fahrkarte = chipta, der Zug = poyezd, der Bus = avtobus. Frage: Wann fährt der nächste Zug nach Berlin?",
+    "answer_uz": "Foydali so'zlar: die Reise = sayohat, der Bahnhof = vokzal, die Haltestelle = bekat, die Fahrkarte = chipta, der Zug = poyezd, der Bus = avtobus. Savol: Wann fährt der nächste Zug nach Berlin? — Berlinga keyingi poyezd qachon jo'naydi?"
+  },
+  {
+    "id": "vocabulary-time",
+    "category": "vocabulary",
+    "title_de": "Zeit und Tagesablauf",
+    "title_uz": "Vaqt va kun tartibi",
+    "keywords": ["Uhrzeit", "Tagesablauf", "gestern", "heute", "morgen", "vaqt", "kun tartibi", "kecha", "bugun", "ertaga"],
+    "answer_de": "Nützliche Zeitwörter: heute = bugun, morgen = ertaga, gestern = kecha, früh = erta, spät = kech, die Woche = hafta, der Monat = oy. Uhrzeit: Es ist halb acht bedeutet 7:30 Uhr.",
+    "answer_uz": "Foydali vaqt so'zlari: heute = bugun, morgen = ertaga, gestern = kecha, früh = erta, spät = kech, die Woche = hafta, der Monat = oy. Soat: Es ist halb acht — soat yetti yarim (7:30)."
+  },
+  {
+    "id": "vocabulary-work-study",
+    "category": "vocabulary",
+    "title_de": "Arbeit und Lernen",
+    "title_uz": "Ish va o'qish",
+    "keywords": ["Arbeit", "Beruf", "lernen", "Schule", "Universität", "kasb", "ish", "o'qish", "maktab"],
+    "answer_de": "Nützliche Wörter: die Arbeit = ish, der Beruf = kasb, die Schule = maktab, die Universität = universitet, die Prüfung = imtihon, lernen = o'rganmoq, unterrichten = dars bermoq. Beispiel: Ich lerne Deutsch für meine Arbeit.",
+    "answer_uz": "Foydali so'zlar: die Arbeit = ish, der Beruf = kasb, die Schule = maktab, die Universität = universitet, die Prüfung = imtihon, lernen = o'rganmoq, unterrichten = dars bermoq. Misol: Ich lerne Deutsch für meine Arbeit — Ishim uchun nemis tilini o'rganyapman."
+  },
+  {
+    "id": "vocabulary-directions",
+    "category": "vocabulary",
+    "title_de": "Orte und Wegbeschreibung",
+    "title_uz": "Joylar va yo'l so'rash",
+    "keywords": ["Wegbeschreibung", "links", "rechts", "geradeaus", "neben", "yo'l", "chap", "o'ng", "to'g'ri"],
+    "answer_de": "Nützliche Richtungen: links = chapga, rechts = o'ngga, geradeaus = to'g'riga, neben = yonida, gegenüber = ro'parasida, die Kreuzung = chorraha. Frage höflich: Entschuldigung, wie komme ich zum Bahnhof?",
+    "answer_uz": "Foydali yo'nalishlar: links = chapga, rechts = o'ngga, geradeaus = to'g'riga, neben = yonida, gegenüber = ro'parasida, die Kreuzung = chorraha. Muloyim savol: Entschuldigung, wie komme ich zum Bahnhof? — Kechirasiz, vokzalga qanday boraman?"
+  },
+  {
+    "id": "vocabulary-health",
+    "category": "vocabulary",
+    "title_de": "Gesundheit und Körper",
+    "title_uz": "Sog'liq va tana",
+    "keywords": ["Gesundheit", "Körper", "Arzt", "Schmerzen", "sog'liq", "tana", "shifokor", "og'riq"],
+    "answer_de": "Nützliche Wörter: der Arzt / die Ärztin = shifokor, der Kopf = bosh, der Bauch = qorin, die Hand = qo'l, die Schmerzen (Pl.) = og'riq. Beim Arzt kann man sagen: Ich habe seit gestern Kopfschmerzen.",
+    "answer_uz": "Foydali so'zlar: der Arzt / die Ärztin = shifokor, der Kopf = bosh, der Bauch = qorin, die Hand = qo'l, die Schmerzen (ko'plik) = og'riq. Shifokorga: Ich habe seit gestern Kopfschmerzen — Kechadan beri boshim og'riyapti."
+  },
+  {
+    "id": "vocabulary-common-adjectives",
+    "category": "vocabulary",
+    "title_de": "Häufige Adjektive",
+    "title_uz": "Ko'p ishlatiladigan sifatlar",
+    "keywords": ["Adjektiv", "Eigenschaft", "groß", "klein", "gut", "sifat", "katta", "kichik", "yaxshi"],
+    "answer_de": "Häufige Adjektive: groß = katta, klein = kichik, gut = yaxshi, schlecht = yomon, neu = yangi, alt = eski/qari, schnell = tez, langsam = sekin, teuer = qimmat, billig = arzon. Ein Adjektiv nach sein bleibt unverändert: Das Haus ist groß.",
+    "answer_uz": "Ko'p ishlatiladigan sifatlar: groß = katta, klein = kichik, gut = yaxshi, schlecht = yomon, neu = yangi, alt = eski/qari, schnell = tez, langsam = sekin, teuer = qimmat, billig = arzon. Sein fe'lidan keyingi sifat o'zgarmaydi: Das Haus ist groß — Uy katta."
+  },
+  {
+    "id": "vocabulary-common-verbs",
+    "category": "vocabulary",
+    "title_de": "Häufige Verben",
+    "title_uz": "Ko'p ishlatiladigan fe'llar",
+    "keywords": ["Verb", "Bedeutung", "sein", "haben", "gehen", "machen", "fe'l", "ma'nosi"],
+    "answer_de": "Häufige Verben: sein = bo'lmoq, haben = ega bo'lmoq, gehen = bormoq, kommen = kelmoq, machen = qilmoq, geben = bermoq, nehmen = olmoq, finden = topmoq, fragen = so'ramoq, antworten = javob bermoq. Achte bei jedem Verb auf seine Konjugation.",
+    "answer_uz": "Ko'p ishlatiladigan fe'llar: sein = bo'lmoq, haben = ega bo'lmoq, gehen = bormoq, kommen = kelmoq, machen = qilmoq, geben = bermoq, nehmen = olmoq, finden = topmoq, fragen = so'ramoq, antworten = javob bermoq. Har bir fe'lning tuslanishiga e'tibor bering."
+  }
+]

@@ -1,0 +1,11 @@
+[
+  {
+    "id": "cefr-levels",
+    "category": "exam",
+    "title_de": "Niveaus A1 bis C1",
+    "title_uz": "A1 dan C1 gacha darajalar",
+    "keywords": ["A1", "A2", "B1", "B2", "C1", "Niveau", "Sprachniveau", "daraja", "Goethe", "telc"],
+    "answer_de": "A1 und A2 stehen für grundlegende Sprachverwendung, B1 und B2 für selbstständigere Kommunikation, C1 für weitgehend kompetente und flexible Sprachverwendung. Die genaue Struktur und Bewertung hängt von der jeweiligen Goethe- oder telc-Prüfung ab; dieses Offline-Wissen enthält keine vollständigen Prüfungsaufgaben.",
+    "answer_uz": "A1 va A2 — tilni boshlang'ich darajada qo'llash, B1 va B2 — mustaqilroq muloqot, C1 esa tilni keng va moslashuvchan ishlatish darajalaridir. Goethe yoki telc imtihonining aniq tuzilishi va baholashi imtihon turiga bog'liq; bu oflayn bazada to'liq imtihon topshiriqlari yo'q."
+  }
+]

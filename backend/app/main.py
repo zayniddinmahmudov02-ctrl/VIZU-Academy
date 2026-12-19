@@ -211,6 +211,7 @@ from app.api.activity import router as activity_router
 from app.api.public_statistics.router import router as public_statistics_router
 from app.api.site_stats.router import router as site_stats_router
 from app.api.ai_teacher.router import router as ai_teacher_router
+from app.api.ai_teacher.admin_knowledge_router import router as admin_ai_teacher_knowledge_router
 from app.api.teacher_questions.router import router as teacher_questions_router
 from app.api.teacher_questions.router import staff_router as teacher_questions_staff_router
 
@@ -425,6 +426,7 @@ _ALL_ROUTERS = [
     site_stats_router,
     public_statistics_router,
     ai_teacher_router,
+    admin_ai_teacher_knowledge_router,
     teacher_questions_router,
     teacher_questions_staff_router,
     vizu_pay_router,

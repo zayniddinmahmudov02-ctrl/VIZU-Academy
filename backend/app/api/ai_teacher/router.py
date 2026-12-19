@@ -3,14 +3,15 @@
 
 from datetime import datetime
 
-from fastapi import APIRouter, Depends, Query, Response
+from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, Response, UploadFile
 from pydantic import BaseModel, ConfigDict, Field
+from fastapi.responses import Response as BinaryResponse
 from sqlalchemy.orm import Session
 
 from app.api.dependencies.auth import get_current_user
 from app.db.session import get_db
 from app.models.user import User
-from app.services.ai_teacher import service
+from app.services.ai_teacher import service, voice
 
 router = APIRouter(prefix="/ai-teacher", tags=["AI Teacher"])
 
@@ -19,6 +20,26 @@ class ChatIn(BaseModel):
     model_config = ConfigDict(extra="forbid")
     message: str = Field(min_length=1, max_length=service.MAX_MESSAGE * 2)
     level: str = Field(default="A1", max_length=2)
+
+
+class VoiceAskIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    message: str = Field(min_length=1, max_length=voice.MAX_TEXT_CHARS)
+    language: str = Field(default="auto", pattern="^(auto|de|uz)$")
+    previous_topic: str | None = Field(default=None, max_length=80)
+
+
+class VoiceSpeakIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    text: str = Field(min_length=1, max_length=voice.MAX_SPEAK_CHARS)
+    language: str = Field(pattern="^(de|uz)$")
+
+
+class VoiceFeedbackIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    topic: str = Field(min_length=1, max_length=80)
+    helpful: bool
+    reason: str | None = Field(default=None, max_length=16)
 
 
 @router.get("/usage")
@@ -44,3 +65,54 @@ def get_history(response: Response, before: datetime | None = Query(default=None
 @router.delete("/history")
 def delete_history(db: Session = Depends(get_db), user: User = Depends(get_current_user)):
     return {"deleted": service.clear_history(db, user)}
+
+
+@router.get("/voice/status")
+def get_voice_status(response: Response, user: User = Depends(get_current_user)):
+    response.headers["Cache-Control"] = "private, no-store"
+    return voice.worker_status()
+
+
+@router.get("/voice/languages")
+def get_voice_languages(response: Response, user: User = Depends(get_current_user)):
+    response.headers["Cache-Control"] = "private, no-store"
+    return voice.worker_languages()
+
+
+@router.post("/voice/transcribe")
+async def post_voice_transcribe(
+    response: Response,
+    audio_file: UploadFile = File(..., alias="audio"),
+    language: str = Form(default="auto"),
+    user: User = Depends(get_current_user),
+):
+    response.headers["Cache-Control"] = "private, no-store"
+    try:
+        data = await audio_file.read(voice.MAX_AUDIO_BYTES + 1)
+    finally:
+        await audio_file.close()
+    if len(data) > voice.MAX_AUDIO_BYTES:
+        raise HTTPException(status_code=413, detail="AUDIO_TOO_LARGE")
+    return voice.worker_transcribe(user.id, data, audio_file.content_type, language)
+
+
+@router.post("/voice/ask")
+def post_voice_ask(
+    payload: VoiceAskIn,
+    response: Response,
+    db: Session = Depends(get_db),
+    user: User = Depends(get_current_user),
+):
+    response.headers["Cache-Control"] = "private, no-store"
+    return voice.ask(db, user, payload.message, payload.language, payload.previous_topic)
+
+
+@router.post("/voice/speak")
+def post_voice_speak(payload: VoiceSpeakIn, user: User = Depends(get_current_user)):
+    data, mime = voice.worker_speak(user.id, payload.text, payload.language)
+    return BinaryResponse(content=data, media_type=mime, headers={"Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff"})
+
+
+@router.post("/voice/feedback")
+def post_voice_feedback(payload: VoiceFeedbackIn, db: Session = Depends(get_db), user: User = Depends(get_current_user)):
+    return voice.feedback(user.id, payload.topic, payload.helpful, payload.reason, db)

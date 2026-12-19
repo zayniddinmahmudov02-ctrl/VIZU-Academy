@@ -1,0 +1,11 @@
+[
+  {
+    "id": "dialogue-greetings",
+    "category": "dialogue",
+    "title_de": "Begrüßung und Vorstellung",
+    "title_uz": "Salomlashish va tanishish",
+    "keywords": ["Begrüßung", "Vorstellung", "Hallo", "Guten Tag", "heißen", "Dialog", "salom", "tanishish"],
+    "answer_de": "Ein kurzer Dialog: A: Guten Tag! Wie heißt du? B: Ich heiße Ali. Und du? A: Ich heiße Anna. Freut mich! B: Freut mich auch. — Wie heißt du? fragt nach dem Namen; Ich heiße ... stellt dich vor.",
+    "answer_uz": "Qisqa dialog: A: Guten Tag! Wie heißt du? — Xayrli kun! Isming nima? B: Ich heiße Ali. Und du? — Mening ismim Ali. Seniki-chi? A: Ich heiße Anna. Freut mich! — Mening ismim Anna. Tanishganimdan xursandman! B: Freut mich auch. — Men ham xursandman."
+  }
+]

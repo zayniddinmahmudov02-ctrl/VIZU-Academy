@@ -1,0 +1,47 @@
+[
+  {
+    "id": "cases-dativ-akkusativ",
+    "category": "grammar",
+    "title_de": "Dativ und Akkusativ",
+    "title_uz": "Dativ va Akkusativ",
+    "keywords": ["Dativ", "Akkusativ", "Kasus", "Wem", "Wen", "Unterschied", "to'ldiruvchi", "kimga", "kimni"],
+    "answer_de": "Der Akkusativ bezeichnet oft das direkte Objekt: Wen oder was? Beispiel: Ich sehe den Mann. Der Dativ bezeichnet oft das indirekte Objekt: Wem? Beispiel: Ich helfe dem Mann. Manche Verben und Präpositionen verlangen fest einen bestimmten Kasus.",
+    "answer_uz": "Akkusativ ko'pincha bevosita to'ldiruvchini bildiradi: Kimni? Nimani? Misol: Ich sehe den Mann — Men erkakni ko'ryapman. Dativ ko'pincha bilvosita to'ldiruvchini bildiradi: Kimga? Misol: Ich helfe dem Mann — Men erkakka yordam beryapman. Ayrim fe'l va predloglar doim ma'lum kelishikni talab qiladi."
+  },
+  {
+    "id": "articles-gender",
+    "category": "grammar",
+    "title_de": "Artikel der, die und das",
+    "title_uz": "Der, die, das artikellari",
+    "keywords": ["Artikel", "der", "die", "das", "Genus", "Geschlecht", "artikellar", "jinsi", "Nominativ"],
+    "answer_de": "Deutsche Nomen haben ein grammatisches Geschlecht: der (maskulin), die (feminin) oder das (neutrum). Das Geschlecht ist nicht immer aus der Bedeutung erkennbar. Lerne neue Nomen deshalb am besten zusammen mit Artikel und Plural, zum Beispiel: der Tisch, die Lampe, das Buch.",
+    "answer_uz": "Nemis tilidagi otlar grammatik jinsga ega: der (erkak jins), die (ayol jins) yoki das (o'rta jins). Jinsni har doim ma'nosidan bilib bo'lmaydi. Yangi so'zlarni artikeli va ko'plik shakli bilan birga yodlang: der Tisch, die Lampe, das Buch."
+  },
+  {
+    "id": "verb-position",
+    "category": "grammar",
+    "title_de": "Wortstellung und Verbposition",
+    "title_uz": "Gap tartibi va fe'l o'rni",
+    "keywords": ["Satzbau", "Wortstellung", "Verb", "Position", "Hauptsatz", "Nebensatz", "gap", "tartib", "fe'l"],
+    "answer_de": "Im Aussagesatz steht das konjugierte Verb normalerweise an zweiter Stelle: Heute lerne ich Deutsch. In einer Ja/Nein-Frage steht es oft an erster Stelle: Lernst du Deutsch? In einem Nebensatz mit weil steht das konjugierte Verb am Ende: ..., weil ich Deutsch lerne.",
+    "answer_uz": "Nemis tilidagi darak gapda tuslangan fe'l odatda ikkinchi o'rinda turadi: Heute lerne ich Deutsch — Bugun nemis tilini o'rganyapman. Ha/yo'q savolida fe'l ko'pincha birinchi o'ringa chiqadi: Lernst du Deutsch? Weil bilan kelgan ergash gapda tuslangan fe'l oxirida turadi: ..., weil ich Deutsch lerne."
+  },
+  {
+    "id": "perfekt-tense",
+    "category": "grammar",
+    "title_de": "Perfekt",
+    "title_uz": "Perfekt o'tgan zamoni",
+    "keywords": ["Perfekt", "Vergangenheit", "Partizip", "haben", "sein", "o'tgan", "zamon", "fe'l"],
+    "answer_de": "Das Perfekt bildet man meistens mit haben oder sein plus Partizip II: Ich habe gelernt. Bei vielen Bewegungsverben und bei sein selbst steht sein: Ich bin nach Hause gegangen. Das Partizip steht im Hauptsatz oft am Ende.",
+    "answer_uz": "Perfekt odatda haben yoki sein yordamchi fe'li va Partizip II bilan yasaladi: Ich habe gelernt — Men o'rgandim. Ko'plab harakat fe'llari va sein fe'li bilan sein ishlatiladi: Ich bin nach Hause gegangen — Men uyga bordim. Darak gapda Partizip ko'pincha oxirida keladi."
+  },
+  {
+    "id": "prepositions-cases",
+    "category": "grammar",
+    "title_de": "Präpositionen und Kasus",
+    "title_uz": "Predloglar va kelishiklar",
+    "keywords": ["Präposition", "Präpositionen", "Kasus", "mit", "nach", "für", "ohne", "Wechselpräpositionen", "predlog"],
+    "answer_de": "Einige Präpositionen verlangen immer denselben Kasus: mit, nach und aus stehen mit Dativ; für und ohne mit Akkusativ. Wechselpräpositionen wie in, an und auf stehen bei einer Ortsangabe mit Dativ, bei einer Richtung mit Akkusativ: Ich bin in der Schule / Ich gehe in die Schule.",
+    "answer_uz": "Ba'zi predloglar doim bir xil kelishikni talab qiladi: mit, nach va aus — Dativ bilan; für va ohne — Akkusativ bilan ishlatiladi. In, an va auf kabi almashinuvchi predloglarda joylashuv Dativ, yo'nalish esa Akkusativ bo'ladi: Ich bin in der Schule — Men maktabdaman / Ich gehe in die Schule — Men maktabga ketyapman."
+  }
+]

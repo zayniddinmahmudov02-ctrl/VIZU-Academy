@@ -1,0 +1,11 @@
+[
+  {
+    "id": "offline-knowledge-scope",
+    "category": "faq",
+    "title_de": "Offline-Wissen und Grenzen",
+    "title_uz": "Oflayn bilim va cheklovlar",
+    "keywords": ["offline", "Internet", "Cloud", "API", "Wissen", "Material", "Grenze", "tashqi", "internet", "oflayn", "bilim", "material"],
+    "answer_de": "Der Sprachchat arbeitet ohne externe KI-Dienste. Er antwortet nur mit geprüften Einträgen aus der lokalen Wissensbasis. Wenn kein passender Eintrag gefunden wird, sagt er das offen und bittet um eine genauere Frage. Die getippten AI-Teacher-Fragen bleiben ein separater Dienst.",
+    "answer_uz": "Ovozli suhbat tashqi AI xizmatlarisiz ishlaydi va faqat lokal bazadagi tekshirilgan materiallardan javob beradi. Mos material topilmasa, buni ochiq aytib, savolni aniqlashtirishni so'raydi. AI Ustozning matnli savollari alohida xizmat bo'lib qoladi."
+  }
+]
