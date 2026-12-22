@@ -10,3 +10,9 @@
 - Separate loopback-authenticated worker and audited CMS preserve all 61 JSON entries; no migration. Typed AI chat and VIZU Dialog unchanged.
 - Focused voice + page-registration tests: 37 passed, 2 warnings, 3 subtests. Frontend TS, ESLint and 204 unit tests passed earlier, not rerun. Full backend/browser suites not run.
 - No production access, backup, reconciliation, deployment, restart or migration. Do not deploy until the Uzbek useful round-trip, cgroup stress, offline, P95 and full validation gates pass.
+
+## 2026-12-23 review + deploy attempt
+
+- Review fixes (uncommitted, local): `POST /ai-teacher/voice/transcribe` now runs the blocking worker call in a threadpool (it blocked the event loop up to 60 s); the voice panel hides itself (no red error) when the worker is not configured (503 `VOICE_WORKER_UNAVAILABLE`), status query without retries; duplicate resets removed in `record()`.
+- Checks: tsc clean, eslint (ai-teacher) clean, 204 unit tests, voice + ai_teacher tests 49 passed, full backend 2206 passed / 7 failed (all known #33 test-DB state: a2_audio_manager, 2 teacher_exams, 4 online_courses).
+- DEPLOY NOT DONE: production SSH rejected the key `claude_vizu_new` (`Permission denied (publickey,password)`; also `~/.ssh/config` IdentityFile is the broken `:USERPROFILE\.ssh\...`). Owner must restore access (or push and let auto-deploy run). Voice models + `vizu-voice` worker are not installed on the server; deploying the code alone leaves the panel hidden.

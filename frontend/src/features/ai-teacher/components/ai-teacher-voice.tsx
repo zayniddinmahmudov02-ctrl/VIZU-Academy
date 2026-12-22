@@ -12,6 +12,7 @@ import {
   aiVoiceErrorKey,
   askAiTeacherVoice,
   getAiTeacherVoiceStatus,
+  isVoiceWorkerUnavailable,
   sendAiTeacherVoiceFeedback,
   speakAiTeacherVoice,
   transcribeAiTeacherVoice,
@@ -30,7 +31,7 @@ export default function AiTeacherVoice({ disabled = false }: { disabled?: boolea
   const { t } = useTranslation();
   const qc = useQueryClient();
   const recorder = useRecorder();
-  const status = useQuery({ queryKey: aiTeacherVoiceKeys.status, queryFn: getAiTeacherVoiceStatus });
+  const status = useQuery({ queryKey: aiTeacherVoiceKeys.status, queryFn: getAiTeacherVoiceStatus, retry: false });
   const [language, setLanguage] = useState<VoiceInputLanguage>("auto");
   const [answerLanguage, setAnswerLanguage] = useState<VoiceAnswerLanguage>("auto");
   const [speed, setSpeed] = useState(1);
@@ -169,6 +170,8 @@ export default function AiTeacherVoice({ disabled = false }: { disabled?: boolea
     const blob = retryAudio.current;
     if (blob) void processRecording(blob, transcript);
   }
+
+  if (status.isError && isVoiceWorkerUnavailable(status.error)) return null;
 
   const latest = turns[turns.length - 1];
   const canRecord = !disabled && phase === "idle" && !!languages && (selectedLanguage === "de"
