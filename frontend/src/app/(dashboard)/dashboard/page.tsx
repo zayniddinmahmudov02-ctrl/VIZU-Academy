@@ -2,12 +2,9 @@ import AdvertisementBanner from "@/components/dashboard/home/advertisement-banne
 import AppDownloadLink from "@/features/mobile-app/components/app-download-link";
 import DashboardHub from "@/components/dashboard/home/dashboard-hub";
 import DashboardMotion from "@/components/dashboard/home/dashboard-motion";
-import DashboardQuickLinks from "@/components/dashboard/home/dashboard-quick-links";
 import DashboardWelcome from "@/components/dashboard/home/dashboard-welcome";
 import LearningLeaderboard from "@/components/dashboard/home/learning-leaderboard";
-import LearningTools from "@/components/dashboard/home/learning-tools";
 import LearningStreakCard from "@/components/dashboard/home/learning-streak-card";
-import WalletWidget from "@/components/dashboard/home/wallet-widget";
 import PhoneVerificationBanner from "@/features/verification/components/phone-verification-banner";
 
 // This page's content is 100% client-fetched (React Query) — forcing
@@ -27,25 +24,15 @@ export default function DashboardPage() {
           {/* reminder to verify the phone number (hidden when verified, unavailable or dismissed) */}
           <PhoneVerificationBanner />
 
-          {/* Werbung-Banner (admin-managed): low, right under the welcome; the quick buttons sit directly under it
-              (beside it on very wide screens, where a row of its own would leave the width unused).
+          {/* Werbung-Banner (admin-managed): low, right under the welcome.
               mt-[68px] sm:mt-16 = stage for the New Year penguin that rises from behind the banner (advertisement-banner.tsx) */}
-          <div className="grid grid-cols-[minmax(0,1fr)] gap-3 desk-short:gap-2 mt-[68px] sm:mt-16 3xl:grid-cols-[minmax(0,4fr)_minmax(0,1fr)] 3xl:gap-5">
-            <div data-testid="dashboard-ad" className="min-w-0">
-              <AdvertisementBanner />
-            </div>
-            <DashboardQuickLinks />
+          <div data-testid="dashboard-ad" className="mt-[68px] min-w-0 sm:mt-16">
+            <AdvertisementBanner />
           </div>
 
-          {/* The five main entries: A1–C1 Kurse (one card — the levels live on /kurse), Medien, Vorbereitung, Zertifikate, Angebote
-              (Mein Lehrer/in, Online Kurslar and Lug'at are the quick buttons under the banner) */}
+          {/* All entries as cards of one size: A1–C1 Kurse, Online-Kurse, Mein Lehrer/in, Wörterbuch, Medien, Vorbereitung, KI-Lehrer,
+              Frag deinen Lehrer, Spiele, Stufe Bestimmung, Medaillen, Kauf-Center (the wallet card is gone: the VC chip in the header opens it) */}
           <DashboardHub />
-
-          {/* Battle and Stufe Bestimmung (Vorbereitung is a main card above, the Wörterbuch a quick button) */}
-          <LearningTools />
-
-          {/* VIZU Wallet: balance, latest reward, one button (hidden while the wallet is off); below the first screen so the main part still fits it */}
-          <WalletWidget />
 
           <div data-testid="dashboard-stats">
             <LearningStreakCard />

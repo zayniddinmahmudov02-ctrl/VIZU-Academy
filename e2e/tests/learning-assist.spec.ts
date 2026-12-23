@@ -31,14 +31,14 @@ async function postQuestion(token: string, n: number) {
 test.describe("dashboard additions", () => {
   test("quick buttons show the day's usage; the medals strip links to all medals", async ({ page, isMobile }) => {
     const email = await loginStudent(page);
-    const ai = page.locator('[data-testid="quick-link"][data-link="ai-teacher"]');
-    const ask = page.locator('[data-testid="quick-link"][data-link="ask-teacher"]');
+    const ai = page.locator('[data-testid="hub-card"][data-card="ai-teacher"]');
+    const ask = page.locator('[data-testid="hub-card"][data-card="ask-teacher"]');
     await expect(ai).toHaveAttribute("href", "/ai-teacher");
     await expect(ask).toHaveAttribute("href", "/ustozga-savol");
     await expect(ai.getByTestId("quick-usage")).toContainText("0/50", { timeout: 15_000 });
     await expect(ask.getByTestId("quick-usage")).toContainText("0/5");
     // the three existing buttons are still there
-    for (const id of ["my-teacher", "online-courses", "dictionary"]) await expect(page.locator(`[data-testid="quick-link"][data-link="${id}"]`)).toHaveCount(1);
+    for (const id of ["my-teacher", "online-courses", "dictionary"]) await expect(page.locator(`[data-testid="hub-card"][data-card="${id}"]`)).toHaveCount(1);
 
     // medals: shown only when the server has medals; the strip is one line inside the Lernserie strip
     const token = await apiToken(email, PASSWORD);

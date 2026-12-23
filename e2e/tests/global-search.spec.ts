@@ -13,7 +13,7 @@ async function login(page: Page) {
   await expect(page).toHaveURL(/\/dashboard/, { timeout: 20_000 });
   await page.evaluate(() => localStorage.setItem("vizu-language", JSON.stringify({ state: { language: "uz" }, version: 0 })));
   await page.reload();
-  await expect(page.getByTestId("hub-card")).toHaveCount(5);
+  await expect(page.getByTestId("hub-card")).toHaveCount(12);
   return email;
 }
 
