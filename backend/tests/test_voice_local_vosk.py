@@ -1,4 +1,4 @@
-"""VIZU Dialog offline speech recogniser (services/dialog/vosk_stt.py + the `vosk` STT provider).
+"""Offline speech recogniser (services/voice_local/vosk_stt.py).
 
 Unit tests fake the `vosk` package, so they need neither the package nor the model. The last class runs the REAL model on generated audio (silence / a tone) and is skipped
 unless `vosk` is installed and DIALOG_VOSK_MODEL_PATH (or the default directory) holds the model. No test makes a network call."""
@@ -14,8 +14,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from app.core.config import settings
-from app.services.dialog import config, evaluate, providers, settings_store, tutor, vosk_stt
-from app.services.dialog import pronunciation as pron
+from app.services.voice_local import vosk_stt
 
 
 def wav16k(seconds: float = 0.5, value: int = 0, rate: int = 16000, channels: int = 1) -> bytes:
@@ -92,50 +91,6 @@ class TestVoskUnit(unittest.TestCase):
             with patch.dict(sys.modules, {"vosk": fake_vosk()}), self.assertRaises(vosk_stt.VoskError) as ctx:
                 vosk_stt.transcribe_pcm(b"\x00\x00" * 160)
         self.assertNotIn("/nonexistent", str(ctx.exception))  # only the model name, never a server path
-
-
-class TestVoskProvider(unittest.TestCase):
-    def test_vosk_is_a_valid_admin_choice_and_a_provider_name(self):
-        self.assertIn("vosk", config.SETTINGS["stt_provider"][2])
-        self.assertEqual(providers.stt_provider_name("vosk"), "vosk")
-
-    def test_vosk_never_reaches_a_cloud_service_and_failures_do_not_fall_back(self):
-        ok = vosk_stt.Result("guten tag", 0.9, 2)
-        with patch.object(vosk_stt, "transcribe", return_value=ok), patch("app.services.speech.speech_to_text_service.SpeechToTextService", side_effect=AssertionError("cloud STT called")):
-            heard = providers.transcribe(wav16k(), "audio/wav", "vosk")
-        self.assertEqual((heard.text, heard.confidence, heard.provider, heard.observations), ("guten tag", 0.9, "vosk", None))
-        with patch.object(vosk_stt, "transcribe", side_effect=vosk_stt.VoskError("vosk model not found: x")), \
-                patch("app.services.speech.speech_to_text_service.SpeechToTextService", side_effect=AssertionError("cloud STT called")):
-            with self.assertRaises(providers.ProviderError):
-                providers.transcribe(wav16k(), "audio/wav", "vosk")
-
-    def test_tutor_can_be_switched_off_so_no_ai_service_is_called(self):
-        with patch.object(settings, "GEMINI_API_KEY", "k"), patch.object(settings, "DIALOG_TUTOR_ENABLED", True):
-            self.assertTrue(tutor.available())
-        with patch.object(settings, "GEMINI_API_KEY", "k"), patch.object(settings, "DIALOG_TUTOR_ENABLED", False):
-            self.assertFalse(tutor.available())
-            self.assertIsNone(tutor.judge("Wie heisst du?", "name", "ich bin anna"))
-
-    def test_engine_decisions_with_what_vosk_returns(self):
-        th = settings_store.thresholds(config.DEFAULTS)
-        verdict, _ = evaluate.judge_repeat("ich heisse anna", 0.9, ["Ich heiße Anna."], None, None, th)
-        self.assertEqual(verdict.outcome, config.ACCEPT)
-        verdict, _ = evaluate.judge_repeat("", None, ["Ich heiße Anna."], None, None, th)  # silence
-        self.assertEqual(verdict.outcome, config.RETRY_AUDIO)
-        verdict, _ = evaluate.judge_repeat("wo ist der bahnhof", 0.9, ["Ich heiße Anna."], None, None, th)
-        self.assertNotEqual(verdict.outcome, config.ACCEPT)
-
-
-class TestEvalHelpers(unittest.TestCase):
-    def test_word_error_counting(self):
-        from app.scripts import dialog_stt_eval as ev
-
-        self.assertEqual(ev._edits(["a", "b", "c"], ["a", "b", "c"]), 0)
-        self.assertEqual(ev._edits(["a", "b", "c"], ["a", "x", "c"]), 1)
-        self.assertEqual(ev._edits(["a", "b", "c"], ["a", "c"]), 1)
-        self.assertEqual(ev._edits(["a"], ["a", "b", "c"]), 2)
-        self.assertEqual([ev._bucket(n) for n in (1, 3, 4, 6, 7, 20)], ["1-3 words"] * 2 + ["4-6 words"] * 2 + ["7+ words"] * 2)
-        self.assertEqual(pron.words("Ich heiße Anna."), pron.words("ich heisse anna"))
 
 
 @unittest.skipUnless(vosk_stt.available(), "real model test: install `vosk` and set DIALOG_VOSK_MODEL_PATH to a vosk-model-small-de directory")

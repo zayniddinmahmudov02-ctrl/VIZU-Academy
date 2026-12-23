@@ -14,7 +14,7 @@ from app.services.mock_exam.ai_service import AIServiceError
 from app.services.speech import speech_to_text_service as stt
 from app.services.vizu_multilevel import schreiben_evaluation_service as sch
 
-KEYS = ("GROQ_API_KEY", "CEREBRAS_API_KEY", "OPENROUTER_API_KEY", "MISTRAL_API_KEY", "GITHUB_MODELS_TOKEN", "NVIDIA_API_KEY")
+KEYS = ("GROQ_API_KEY", "CEREBRAS_API_KEY", "OPENROUTER_API_KEY", "MISTRAL_API_KEY", "GITHUB_MODELS_TOKEN", "NVIDIA_API_KEY", "SAMBANOVA_API_KEY")
 
 
 def keys(**values):

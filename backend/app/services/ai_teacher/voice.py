@@ -1,6 +1,6 @@
 """Offline-only voice pipeline for AI Teacher.
 
-German recognition and synthesis reuse VIZU Dialog's local Vosk / Piper adapters. Optional whisper.cpp and eSpeak NG
+German recognition and synthesis reuse the local Vosk / Piper adapters of services/voice_local. Optional whisper.cpp and eSpeak NG
 executables are local-only and explicitly configured. This module has no network provider or cloud fallback.
 """
 
@@ -27,7 +27,7 @@ from fastapi import HTTPException
 from app.core.config import settings
 from app.services.ai_teacher import service
 from app.services.ai_teacher import voice_knowledge
-from app.services.dialog import audio, local_tts, vosk_stt
+from app.services.voice_local import audio, local_tts, vosk_stt
 
 log = logging.getLogger("vizu.ai_teacher.voice")
 MAX_AUDIO_BYTES = 3_000_000

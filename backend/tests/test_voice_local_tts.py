@@ -1,4 +1,4 @@
-"""VIZU Dialog offline bot voice (services/dialog/local_tts.py + the `piper` TTS provider).
+"""Offline German voice (services/voice_local/local_tts.py).
 
 Unit tests fake the `piper_tts` package, so they need neither the package nor the voice. The last class runs the REAL voice and is skipped unless `piper_tts` is installed and
 DIALOG_PIPER_MODEL_DIR (or /opt/vizu/models/piper) holds `de_DE-thorsten-medium.onnx`. No test makes a network call."""
@@ -13,7 +13,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from app.core.config import settings
-from app.services.dialog import config, local_tts, providers, tts
+from app.services.voice_local import local_tts
 
 
 class FakeVoice:
@@ -66,34 +66,6 @@ class TestLocalTts(unittest.TestCase):
             with self.assertRaises(local_tts.LocalTtsError) as ctx:
                 local_tts.synthesize("Hallo")
         self.assertNotIn("/nonexistent", str(ctx.exception))
-
-    def test_piper_is_a_choice_and_joins_the_chain_only_when_the_voice_exists(self):
-        self.assertIn("piper", config.SETTINGS["tts_provider"][2])
-        with patch.object(settings, "GEMINI_API_KEY", ""), patch.object(settings, "OPENAI_API_KEY", ""), patch.object(settings, "GOOGLE_TTS_API_KEY", ""):
-            self.assertEqual(providers.tts_chain("piper"), ["piper"])
-            with patch.object(settings, "DIALOG_PIPER_MODEL_DIR", "/nonexistent/piper"):
-                self.assertEqual(providers.tts_chain("piper"), [])
-        with patch.object(settings, "GEMINI_API_KEY", "k"), patch.object(settings, "OPENAI_API_KEY", ""), patch.object(settings, "GOOGLE_TTS_API_KEY", ""):
-            self.assertEqual(providers.tts_chain("piper"), ["piper", "gemini"])
-            self.assertEqual(providers.tts_chain("gemini"), ["gemini", "piper"])  # the offline voice is the last resort when a cloud provider is chosen
-
-    def test_provider_uses_no_network_and_a_failure_moves_on(self):
-        with patch.object(providers, "http_post", side_effect=AssertionError("network call")):
-            data, mime, used = providers.synthesize("Hallo", ["piper"], "", True)
-        self.assertEqual((mime, used), ("audio/wav", "piper"))
-        self.assertTrue(data.startswith(b"RIFF"))
-        with patch.object(local_tts, "synthesize", side_effect=local_tts.LocalTtsError("piper synthesis failed (X)")), patch.dict(providers._TTS, {"gemini": lambda text, voice, slow: (b"RIFFxxxx", "audio/wav")}):
-            self.assertEqual(providers.synthesize("Hallo", ["piper", "gemini"], "", True)[2], "gemini")
-
-    def test_audio_is_cached_after_the_first_synthesis(self):
-        db = None
-        with tempfile.TemporaryDirectory() as root, patch.object(tts, "ROOT", Path(root)), \
-                patch.object(tts.settings_store, "get_all", return_value={"tts_provider": "piper", "tts_speed": "slow", "tts_voice": "Kore"}), \
-                patch.object(settings, "GEMINI_API_KEY", ""), patch.object(settings, "OPENAI_API_KEY", ""), patch.object(settings, "GOOGLE_TTS_API_KEY", ""):
-            first, mime = tts.get_audio(db, "Wie heißt du?")
-            with patch.object(local_tts, "synthesize", side_effect=AssertionError("synthesised twice")):
-                second, _ = tts.get_audio(db, "Wie heißt du?")
-        self.assertEqual((first.name, mime), (second.name, "audio/wav"))
 
 
 @unittest.skipUnless(local_tts.available(), "real voice test: install `piper-tts` and set DIALOG_PIPER_MODEL_DIR to the folder with de_DE-thorsten-medium.onnx")

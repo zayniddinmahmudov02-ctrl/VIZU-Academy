@@ -26,7 +26,7 @@ VIZU-DEUTSCH — nemis tilini A1 dan C1 gacha o'rganish uchun yagona ilova.
 
 • Kurslar: A1, A2, B1, B2 va C1 darajalari, video darslar va tartibli o'quv yo'li.
 • Imtihonga tayyorgarlik: VIZU-Multilevel darajani aniqlash testi, Goethe va boshqa model testlar, Lesen, Hören, Schreiben va Sprechen mashqlari.
-• VIZU Dialog: ovozli suhbat mashqlari — talaffuzingiz tekshiriladi.
+• VIZU-Teacher: AI ustoz bilan matnli va ovozli suhbat.
 • AI ustoz va "Ustozga savol": savollaringizga tushunarli javoblar.
 • O'yinlar: VIZU Battle, Dame (shashka), krossvord va so'z o'yinlari bilan lug'atni mustahkamlang.
 • Wörterbuch (lug'at), kitoblar, musiqa va filmlar bo'limi.
@@ -42,7 +42,7 @@ VIZU-DEUTSCH — deine Lernplattform für Deutsch von A1 bis C1.
 
 • Kurse: Niveaus A1, A2, B1, B2 und C1 mit Videolektionen und klarem Lernpfad.
 • Prüfungsvorbereitung: VIZU-Multilevel-Einstufungstest, Goethe- und weitere Modelltests, Übungen zu Lesen, Hören, Schreiben und Sprechen.
-• VIZU Dialog: Sprechübungen im Gespräch — deine Aussprache wird geprüft.
+• VIZU-Teacher: Gespräche mit dem KI-Lehrer per Text und Stimme.
 • KI-Lehrer und „Frage an die Lehrkraft“: verständliche Antworten auf deine Fragen.
 • Spiele: VIZU Battle, Dame, Kreuzworträtsel und Wortspiele festigen den Wortschatz.
 • Wörterbuch, Bücher, Musik und Filme.
@@ -58,7 +58,7 @@ certificate — say so if the owner wants the wording explicit.)
 
 ## Promotional text / what's new (en, ≤ 500)
 
-"Version 1.0.2: Google Play edition of VIZU-DEUTSCH. Courses A1–C1, exam practice, VIZU Dialog speaking practice and AI tools
+"Version 1.0.2: Google Play edition of VIZU-DEUTSCH. Courses A1–C1, exam practice, VIZU-Teacher voice chat and AI tools
 in one app."
 
 ## Category and tags

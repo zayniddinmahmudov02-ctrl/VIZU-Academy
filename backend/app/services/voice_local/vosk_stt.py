@@ -1,11 +1,8 @@
-"""Offline speech-to-text for VIZU Dialog: a small German Vosk (Kaldi) model that runs inside this backend process.
+"""Offline speech-to-text: a small German Vosk (Kaldi) model that runs inside this backend process (used by the AI Teacher voice worker, `ai_teacher/voice.py`).
 
-No network, no API key, no paid or third-party AI service: the recording never leaves the server and is discarded by the caller. Selected with the Dialog STT provider "vosk"
-(`DIALOG_STT_PROVIDER=vosk` or the admin setting). The model directory comes from `DIALOG_VOSK_MODEL_PATH` (default `/opt/vizu/models/vosk-model-small-de-0.15`).
-
-It is a trained recogniser (a small acoustic + language model), not a rule: it recognises FREE German speech word by word and returns a per-word confidence, which is averaged. What it
-cannot do is be perfect: the small model is weaker than cloud models on long, rare-word or accented speech. The accuracy that was MEASURED is in docs/VIZU_DIALOG.md ("Offline recognition").
-The decision whether an answer is accepted stays with `evaluate.py` (deterministic word comparison), exactly as with every other provider.
+No network, no API key, no paid or third-party AI service: the recording never leaves the server and is discarded by the caller. The model directory comes from
+`DIALOG_VOSK_MODEL_PATH` (default `/opt/vizu/models/vosk-model-small-de-0.15`). It recognises free German speech word by word and returns a per-word confidence, which is averaged;
+the small model is weaker than cloud models on long, rare-word or accented speech.
 
 The web client sends 16 kHz mono 16-bit PCM WAV, which is decoded directly; any other container is converted with ffmpeg when it is installed."""
 
@@ -21,9 +18,9 @@ from io import BytesIO
 from pathlib import Path
 
 from app.core.config import settings
-from app.services.dialog import audio
+from app.services.voice_local import audio
 
-log = logging.getLogger("vizu.dialog")
+log = logging.getLogger("vizu.voice_local")
 RATE = 16000
 DEFAULT_MODEL_DIR = "/opt/vizu/models/vosk-model-small-de-0.15"
 CHUNK_BYTES = 8000  # 0.25 s of 16 kHz 16-bit mono
@@ -72,7 +69,7 @@ def _get_model():
             SetLogLevel(-1)
             _model = Model(str(path))
             _model_dir = str(path)
-            log.info("dialog vosk model loaded: %s", path.name)
+            log.info("vosk model loaded: %s", path.name)
         return _model
 
 

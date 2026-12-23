@@ -72,11 +72,8 @@ test("dashboard: O'yinlar tile instead of the Battle banner, no 'Lernwerkzeuge' 
   await expect(page.getByTestId("dashboard-battle-banner")).toHaveCount(0);
   await expect(page.getByText("Lernwerkzeuge")).toHaveCount(0);
   await expect(tools.getByRole("link", { name: "Stufe Bestimmung öffnen" })).toBeVisible();
-  // 2026-12-09 (owner): VIZU-Dialogen tile next to them
-  const dialogen = page.getByTestId("dashboard-dialog-tile");
-  await expect(dialogen).toBeVisible();
-  await expect(dialogen).toHaveAttribute("href", "/dialog");
-  await expect(dialogen).toContainText("VIZU-Dialogen");
+  // 2026-12-23 (owner): the VIZU-Dialogen tile was removed
+  await expect(page.getByTestId("dashboard-dialog-tile")).toHaveCount(0);
   // the Wörterbuch is a quick button under the Werbung banner (no second link in the tools row)
   await expect(tools.locator('a[href="/woerterbuch"]')).toHaveCount(0);
   await expect(page.locator('[data-testid="quick-link"][data-link="dictionary"]')).toHaveAttribute("href", "/woerterbuch");
