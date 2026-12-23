@@ -60,7 +60,7 @@ class TestFailover(unittest.TestCase):
         from app.services.ai_teacher import service
 
         names = {"AI_TEACHER_BASE_URL": "", "GEMINI_API_KEY": "", "GROQ_API_KEY": "", "CEREBRAS_API_KEY": "", "OPENROUTER_API_KEY": "", "MISTRAL_API_KEY": "",
-                 "GITHUB_MODELS_TOKEN": "", "NVIDIA_API_KEY": ""}
+                 "GITHUB_MODELS_TOKEN": "", "NVIDIA_API_KEY": "", "SAMBANOVA_API_KEY": ""}
         names.update(values)
         return [patch.object(service.settings, k, v) for k, v in names.items()]
 

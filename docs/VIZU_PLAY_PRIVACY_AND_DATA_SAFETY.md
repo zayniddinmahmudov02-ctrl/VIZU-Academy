@@ -19,7 +19,7 @@ Nothing here is live: the website has **no privacy-policy page, no terms page an
 Account: e-mail, username, login phone, phone number, first / last name, country, profile image, preferred language, Telegram id
 (if linked), password hash, role, ban / suspension state, premium dates, last login. Learning: attempts, results, progress,
 certificates, medals, groups / classroom membership, homework / writing / speaking submissions (speaking = audio files for teacher
-grading — **confirm retention**), VIZU Dialog text, scores and phoneme labels (**no raw audio stored**, `VIZU_DIALOG.md`), AI
+grading — **confirm retention**), VIZU-Teacher voice chat (**no raw audio stored**, usage minutes only), AI
 Teacher and "Ustozga savol" messages, Global Chat messages, support tickets. Money: orders, receipts / payment references,
 VC ledger (immutable, plain user ids), audit logs.
 Device data: IP in audit / security logs; no advertising id, no analytics SDK found in the Android shell (Capacitor + 3 official
@@ -27,13 +27,13 @@ plugins only). Login session in Keystore-encrypted storage on the device.
 
 Third-party AI / speech processing (configured server-side; owner to confirm the **active** list before writing the policy):
 Google Gemini, Groq (text / tutor), Azure speech (optional), offline Vosk speech recognition (overlay 92, no external service).
-Disclose which user text / audio is sent to which provider and that audio for Dialog is processed transiently.
+Disclose which user text / audio is sent to which provider and that audio for the voice chat is processed transiently.
 
 ## 3. Permissions and runtime disclosures (Android)
 
 | Permission | Why (user-visible reason) | When asked |
 |---|---|---|
-| `RECORD_AUDIO`, `MODIFY_AUDIO_SETTINGS` | Speaking practice (Sprechen) and VIZU Dialog: the student's voice is recorded to be assessed / checked | at the first recording, runtime prompt |
+| `RECORD_AUDIO`, `MODIFY_AUDIO_SETTINGS` | Speaking practice (Sprechen) and VIZU-Teacher voice chat: the student's voice is recorded to be assessed / checked | at the first recording, runtime prompt |
 | `CAMERA` | "Take photo" in the profile-photo / upload picker | only when the student picks camera |
 | `POST_NOTIFICATIONS`, `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_MEDIA_PLAYBACK` | media notification with lock-screen controls while music plays | media notification; no push is built (`mobile-notifications.md`) |
 | `INTERNET`, `ACCESS_NETWORK_STATE` | the site and offline banner | install |
@@ -67,7 +67,7 @@ Proposal (needs owner decisions on retention):
 |---|---|---|---|---|---|---|
 | Name, e-mail, phone, user id | yes | no (processors only: hosting) | account, app functionality | no | yes (HTTPS) | yes, after account deletion is built |
 | Photos (profile image) | yes | no | account | yes | yes | yes |
-| Audio files (speaking submissions; Dialog processed transiently) | yes | with AI / speech processors where used — confirm | app functionality | yes (feature) | yes | yes |
+| Audio files (speaking submissions; voice chat processed transiently) | yes | with AI / speech processors where used — confirm | app functionality | yes (feature) | yes | yes |
 | Messages (chat, support, AI Teacher, Ustozga savol) | yes | AI text to providers — confirm | app functionality | yes | yes | yes |
 | App activity (progress, results) | yes | no | app functionality, analytics inside the app | no | yes | yes |
 | Purchase history (orders, VC) | yes | no | account, accounting | no | yes | partly (retained, anonymised) |

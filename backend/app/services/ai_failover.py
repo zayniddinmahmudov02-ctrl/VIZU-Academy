@@ -25,6 +25,7 @@ FREE_PROVIDERS = (
     ("mistral", "https://api.mistral.ai/v1", "MISTRAL_API_KEY", "MISTRAL_MODEL"),
     ("github-models", "https://models.github.ai/inference", "GITHUB_MODELS_TOKEN", "GITHUB_MODELS_MODEL"),
     ("nvidia", "https://integrate.api.nvidia.com/v1", "NVIDIA_API_KEY", "NVIDIA_MODEL"),
+    ("sambanova", "https://api.sambanova.ai/v1", "SAMBANOVA_API_KEY", "SAMBANOVA_MODEL"),
 )
 
 SYSTEM_PROMPT = "You are a careful German language examiner and teacher. Follow the instructions of the user exactly and answer in exactly the format they ask for. If JSON is requested, reply with one JSON object only."

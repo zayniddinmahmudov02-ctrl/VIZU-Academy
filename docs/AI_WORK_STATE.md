@@ -1,5 +1,11 @@
 ﻿# AI work state (2026-12-23, overwrite each session)
 
+## VIZU Dialog removed + more free AI providers (DEPLOYED 2026-12-23 as `d48e041c`, not pushed)
+
+- Dialog UI / routers / services / settings / tests deleted; DB tables, migrations and the coin rule kept (student data). Shared code moved to `services/voice_local/` and `features/voice-recorder/`. Details: `module-registry.md` §30.
+- `ai_failover` got a `sambanova` entry (`SAMBANOVA_API_KEY`, `SAMBANOVA_MODEL` empty = off). Keys added to the server `.env` 2026-12-23: Cerebras (`gpt-oss-120b`, 0.3 s, works) and OpenRouter (`google/gemma-4-31b-it:free`, often HTTP 429 = shared free pool; `nemotron-3-ultra...:free` answered in 12 s). Chain now groq, cerebras, openrouter, mistral (402). Still open: NVIDIA, SambaNova keys. The repo default `OPENROUTER_MODEL` changed to the gemma model (the old llama-3.3 `:free` id no longer exists), not deployed.
+- Open: optional later migration to drop the 7 `dialog_*` tables (needs verified backup + owner decision).
+
 ## VIZU-Teacher voice chat (DEPLOYED 2026-12-23, not pushed)
 
 - `/ai-teacher`: tabs "Matnli chat" / "Ovozli chat". Voice = blue stage (16:9 computer, 9:16 phone), laptop with the VIZU-Teacher robot (8 emotions) and logo; the old offline-knowledge voice panel is removed (its backend routes, the worker and the admin CMS stay).

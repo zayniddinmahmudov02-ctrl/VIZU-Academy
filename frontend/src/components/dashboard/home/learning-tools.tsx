@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, Gamepad2, Gauge, MessagesSquare } from "lucide-react";
+import { ArrowRight, Gamepad2, Gauge } from "lucide-react";
 
 import { dashboardTile, tileCta, tileHead, tileIcon, tileText, tileTitle } from "@/components/dashboard/home/tile";
 import { buttonVariants } from "@/components/ui/button";
@@ -31,17 +31,6 @@ const tools = [
     icon: Gauge,
     tone: "bg-violet-500/10 text-violet-700 dark:text-violet-300",
     testId: "dashboard-multilevel-tile",
-  },
-  // 2026-12-09 (owner): VIZU-Dialogen = the AI voice conversations (/dialog)
-  {
-    titleKey: "dialog.hubTitle",
-    subtitleKey: "dialog.hubLead",
-    ariaKey: "dialog.hubAria",
-    ctaKey: "dialog.open",
-    href: "/dialog",
-    icon: MessagesSquare,
-    tone: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
-    testId: "dashboard-dialog-tile",
   },
   // Wörterbuch (Lug'at) is a quick button under the Werbung banner — one link, no duplicate here
 ];

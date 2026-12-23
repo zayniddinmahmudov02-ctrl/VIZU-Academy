@@ -5,7 +5,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Loader2, Mic, Send, SkipForward, Square } from "lucide-react";
 
 import { LogoMark } from "@/components/common/logo";
-import { useRecorder } from "@/features/dialog/hooks/use-recorder";
+import { useRecorder } from "@/features/voice-recorder/use-recorder";
 import { useTranslation } from "@/lib/i18n/use-translation";
 import { LEVELS, type Level } from "../services/ai-teacher-service";
 import {

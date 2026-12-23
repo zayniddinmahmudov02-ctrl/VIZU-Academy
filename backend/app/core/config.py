@@ -183,17 +183,9 @@ class Settings(BaseSettings):
     GROQ_API_KEY: str = ""
     GROQ_MODEL: str = "openai/gpt-oss-120b"
     GROQ_STT_MODEL: str = "whisper-large-v3-turbo"  # speech-to-text fallback when the main provider fails (same GROQ_API_KEY)
-    # VIZU Dialog (services/dialog): voice conversation with VIZU-Bot. Provider NAMES live here, keys stay server-side; the admin page can switch between the configured ones.
-    # TTS: "gemini" (GEMINI_API_KEY) | "openai" (OPENAI_API_KEY) | "google" (GOOGLE_TTS_API_KEY, Cloud Text-to-Speech) | "browser" (no server audio: the student's browser speaks).
-    # STT: empty = SPEECH_TO_TEXT_PROVIDER. Pronunciation: "none" (word comparison only) or "azure" (AZURE_SPEECH_KEY + AZURE_SPEECH_REGION, phoneme-level scores).
-    DIALOG_TTS_PROVIDER: str = "gemini"
-    DIALOG_STT_PROVIDER: str = ""
-    DIALOG_PRONUNCIATION_PROVIDER: str = "none"
-    # "vosk" STT = offline German model (services/dialog/vosk_stt.py); empty path = /opt/vizu/models/vosk-model-small-de-0.15. DIALOG_TUTOR_ENABLED=false turns the optional Gemini answer judge
-    # off, so with STT "vosk" no AI service is called at all (the decision is then the deterministic word comparison only).
+    # Offline German voice models shared by the AI Teacher voice worker (services/voice_local). Empty path = /opt/vizu/models/vosk-model-small-de-0.15 and /opt/vizu/models/piper.
+    # (The names keep the old DIALOG_ prefix because the production .env already uses them.)
     DIALOG_VOSK_MODEL_PATH: str = ""
-    DIALOG_TUTOR_ENABLED: bool = True
-    # Offline TTS voice (services/dialog/local_tts.py, Piper `de_DE-thorsten-medium`); empty = /opt/vizu/models/piper. DIALOG_TTS_PROVIDER=piper makes it the first choice.
     DIALOG_PIPER_MODEL_DIR: str = ""
     # Optional local multilingual STT / Uzbek TTS for AI Teacher voice. Empty paths disable these capabilities; there is never a cloud fallback.
     AI_TEACHER_VOICE_WHISPER_CPP_BIN: str = ""
@@ -205,21 +197,18 @@ class Settings(BaseSettings):
     AI_TEACHER_VOICE_WORKER_URL: str = "http://127.0.0.1:8765"
     AI_TEACHER_VOICE_WORKER_TOKEN: str = ""
     AI_TEACHER_VOICE_MEMORY_STRESS_TESTED: bool = False
-    DIALOG_GEMINI_TTS_MODEL: str = "gemini-2.5-flash-preview-tts"
-    DIALOG_OPENAI_TTS_MODEL: str = "gpt-4o-mini-tts"
-    GOOGLE_TTS_API_KEY: str = ""
-    AZURE_SPEECH_KEY: str = ""
-    AZURE_SPEECH_REGION: str = ""
     CEREBRAS_API_KEY: str = ""
     CEREBRAS_MODEL: str = "gpt-oss-120b"
     OPENROUTER_API_KEY: str = ""
-    OPENROUTER_MODEL: str = "meta-llama/llama-3.3-70b-instruct:free"
+    OPENROUTER_MODEL: str = "google/gemma-4-31b-it:free"
     MISTRAL_API_KEY: str = ""
     MISTRAL_MODEL: str = "mistral-small-latest"
     GITHUB_MODELS_TOKEN: str = ""
     GITHUB_MODELS_MODEL: str = "openai/gpt-4o-mini"
     NVIDIA_API_KEY: str = ""
     NVIDIA_MODEL: str = "meta/llama-3.3-70b-instruct"
+    SAMBANOVA_API_KEY: str = ""
+    SAMBANOVA_MODEL: str = ""  # set after listing the account's models (GET /v1/models); empty = the provider stays off
 
     # Bulk vocabulary generator text enrichment (see
     # app/services/vocabulary/ai_enrichment.py) — word-type/article/

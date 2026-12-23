@@ -2,9 +2,9 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 
-import type { MicState } from "@/features/dialog/lib/flow";
-import { VoiceActivity, rmsOf } from "@/features/dialog/lib/vad";
-import { chunksToWav } from "@/features/dialog/lib/wav";
+import type { MicState } from "@/features/voice-recorder/lib/mic";
+import { VoiceActivity, rmsOf } from "@/features/voice-recorder/lib/vad";
+import { chunksToWav } from "@/features/voice-recorder/lib/wav";
 
 export type RecordEnd = "end" | "max" | "manual" | "no_speech" | "cancelled" | "error";
 export interface RecordResult {

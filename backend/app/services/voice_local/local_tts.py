@@ -1,5 +1,4 @@
-"""Offline VIZU-Bot voice (Piper, German voice `de_DE-thorsten-medium`): synthesised inside this backend, no key, no quota, no network. Used by the Dialog TTS provider `piper`
-(`providers._piper_tts`); the result is cached on disk by `tts.py` like every other provider.
+"""Offline German voice (Piper, German voice `de_DE-thorsten-medium`): synthesised inside this backend, no key, no quota, no network. Used by the AI Teacher voice worker (`ai_teacher/voice.py`).
 
 The model is `<dir>/de_DE-thorsten-medium.onnx` (+ `.onnx.json`); `<dir>` is `DIALOG_PIPER_MODEL_DIR` or `/opt/vizu/models/piper`. It is loaded lazily, once per worker (~65 MB on disk)."""
 
@@ -11,7 +10,7 @@ from pathlib import Path
 
 from app.core.config import settings
 
-log = logging.getLogger("vizu.dialog")
+log = logging.getLogger("vizu.voice_local")
 DEFAULT_DIR = "/opt/vizu/models/piper"
 MODEL_NAME = "de_DE-thorsten-medium"
 MAX_CHARS = 600
@@ -71,7 +70,7 @@ def synthesize(text: str, slow: bool = True) -> bytes:
     except LocalTtsError:
         raise
     except Exception as exc:  # noqa: BLE001 - onnx / phonemizer failures
-        log.warning("dialog piper synthesis failed (%s)", type(exc).__name__)
+        log.warning("piper synthesis failed (%s)", type(exc).__name__)
         raise LocalTtsError(f"piper synthesis failed ({type(exc).__name__})") from None
     if len(data) < 2000:
         raise LocalTtsError("piper returned no audio")

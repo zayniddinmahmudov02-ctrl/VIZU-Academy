@@ -8,7 +8,7 @@ Status 2026-12-20: **LOCAL ONLY; not production-ready or deployed.** German Vosk
 
 ```text
 Browser microphone
-  -> 16 kHz mono WAV (existing VIZU Dialog recorder, max ~28 s)
+  -> 16 kHz mono WAV (`features/voice-recorder/use-recorder.ts`, max ~28 s)
   -> authenticated /ai-teacher/voice/transcribe (main backend)
        -> loopback-only worker request with shared bearer token
   -> separate FastAPI worker process (`voice_worker.py`, one Uvicorn inference worker)

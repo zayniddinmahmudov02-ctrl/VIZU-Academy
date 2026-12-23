@@ -5,7 +5,9 @@ import struct
 
 from fastapi import HTTPException
 
-from app.services.dialog import config
+MAX_AUDIO_BYTES = 3_000_000  # a 30 s mono 16 kHz WAV is ~960 KB; webm / ogg answers are smaller
+MIN_AUDIO_BYTES = 800
+MAX_AUDIO_SECONDS = 30
 
 _FAMILIES = {
     "wav": {"audio/wav", "audio/x-wav", "audio/wave", "audio/vnd.wave"},
@@ -55,9 +57,9 @@ def wav_info(data: bytes) -> tuple[int, int, int, float] | None:
 
 def check_upload(data: bytes, declared: str | None) -> tuple[str, float | None]:
     """Return (canonical mime, seconds or None). 400 / 413 / 415 error codes (UPPER_SNAKE) otherwise."""
-    if len(data) > config.MAX_AUDIO_BYTES:
+    if len(data) > MAX_AUDIO_BYTES:
         raise HTTPException(413, "AUDIO_TOO_LARGE")
-    if len(data) < config.MIN_AUDIO_BYTES:
+    if len(data) < MIN_AUDIO_BYTES:
         raise HTTPException(400, "AUDIO_TOO_SHORT")
     kind = sniff(data)
     if kind is None:
@@ -71,7 +73,7 @@ def check_upload(data: bytes, declared: str | None) -> tuple[str, float | None]:
         if info is None:
             raise HTTPException(415, "AUDIO_FORMAT_UNSUPPORTED")
         seconds = info[3]
-        if seconds > config.MAX_AUDIO_SECONDS:
+        if seconds > MAX_AUDIO_SECONDS:
             raise HTTPException(413, "AUDIO_TOO_LONG")
         if seconds < 0.25:
             raise HTTPException(400, "AUDIO_TOO_SHORT")
