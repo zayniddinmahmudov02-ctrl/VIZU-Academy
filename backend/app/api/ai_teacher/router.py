@@ -12,7 +12,7 @@ from sqlalchemy.orm import Session
 from app.api.dependencies.auth import get_current_user
 from app.db.session import get_db
 from app.models.user import User
-from app.services.ai_teacher import service, voice
+from app.services.ai_teacher import service, voice, voice_chat
 
 router = APIRouter(prefix="/ai-teacher", tags=["AI Teacher"])
 
@@ -118,3 +118,42 @@ def post_voice_speak(payload: VoiceSpeakIn, user: User = Depends(get_current_use
 @router.post("/voice/feedback")
 def post_voice_feedback(payload: VoiceFeedbackIn, db: Session = Depends(get_db), user: User = Depends(get_current_user)):
     return voice.feedback(user.id, payload.topic, payload.helpful, payload.reason, db)
+
+
+# ---- VIZU-Teacher voice chat (services/ai_teacher/voice_chat.py): 20 minutes of conversation per student and day -------------------------------------
+@router.get("/voice-chat/status")
+def get_voice_chat_status(response: Response, db: Session = Depends(get_db), user: User = Depends(get_current_user)):
+    response.headers["Cache-Control"] = "private, no-store"
+    return voice_chat.status(db, user)
+
+
+@router.post("/voice-chat/start")
+def post_voice_chat_start(
+    response: Response,
+    mode: str = Form(default="talk"),
+    level: str = Form(default="A1"),
+    scenario: str | None = Form(default=None),
+    db: Session = Depends(get_db),
+    user: User = Depends(get_current_user),
+):
+    response.headers["Cache-Control"] = "private, no-store"
+    return voice_chat.turn(db, user, None, mode, level, scenario, None)
+
+
+@router.post("/voice-chat/turn")
+def post_voice_chat_turn(
+    response: Response,
+    audio_file: UploadFile = File(..., alias="audio"),
+    mode: str = Form(default="talk"),
+    level: str = Form(default="A1"),
+    scenario: str | None = Form(default=None),
+    history: str | None = Form(default=None, max_length=8000),
+    db: Session = Depends(get_db),
+    user: User = Depends(get_current_user),
+):
+    response.headers["Cache-Control"] = "private, no-store"
+    try:
+        data = audio_file.file.read(voice_chat.MAX_AUDIO_BYTES + 1)
+    finally:
+        audio_file.file.close()
+    return voice_chat.turn(db, user, data, mode, level, scenario, history)

@@ -7,7 +7,6 @@ import { Bot, Check, Copy, Loader2, Send, Trash2, User } from "lucide-react";
 import { useTranslation } from "@/lib/i18n/use-translation";
 import { aiErrorKey, aiTeacherKeys, askAiTeacher, clearAiHistory, getAiHistory, getAiUsage, LEVELS } from "../services/ai-teacher-service";
 import type { AiHistoryPage, AiMessage, AiUsage, Level } from "../services/ai-teacher-service";
-import AiTeacherVoice from "./ai-teacher-voice";
 
 const MAX_LENGTH = 1000;
 
@@ -133,7 +132,6 @@ export default function AiTeacherChat() {
         </div>
       </div>
 
-      <AiTeacherVoice disabled={limitReached} />
 
       <div className="flex min-h-[50vh] flex-col gap-3 rounded-card bg-surface-hover/40 p-3 ring-1 ring-surface-border sm:p-4" data-testid="ai-thread" aria-live="polite">
         {history.isLoading && <p className="m-auto text-sm text-text-muted">…</p>}

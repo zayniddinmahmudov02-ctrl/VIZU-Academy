@@ -202,6 +202,7 @@ from .subscription_order import SubscriptionOrder
 from .payment_transaction import PaymentTransaction
 from .user_entitlement import UserEntitlement
 from .ai_teacher import AiTeacherMessage, AiTeacherUsage
+from .ai_teacher_voice import AiTeacherVoiceUsage
 from .teacher_question import TeacherQuestion, TeacherQuestionReply
 
 # Media Library
