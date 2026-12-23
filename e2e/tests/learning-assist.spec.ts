@@ -38,7 +38,7 @@ test.describe("dashboard additions", () => {
     await expect(ai.getByTestId("quick-usage")).toContainText("0/50", { timeout: 15_000 });
     await expect(ask.getByTestId("quick-usage")).toContainText("0/5");
     // the three existing buttons are still there
-    for (const id of ["my-teacher", "online-courses", "dictionary"]) await expect(page.locator(`[data-testid="hub-card"][data-card="${id}"]`)).toHaveCount(1);
+    for (const id of ["ebooks", "online-courses", "dictionary"]) await expect(page.locator(`[data-testid="hub-card"][data-card="${id}"]`)).toHaveCount(1);
 
     // medals: shown only when the server has medals; the strip is one line inside the Lernserie strip
     const token = await apiToken(email, PASSWORD);
