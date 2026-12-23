@@ -10,3 +10,9 @@
 - Separate loopback-authenticated worker and audited CMS preserve all 61 JSON entries; no migration. Typed AI chat and VIZU Dialog unchanged.
 - Focused voice + page-registration tests: 37 passed, 2 warnings, 3 subtests. Frontend TS, ESLint and 204 unit tests passed earlier, not rerun. Full backend/browser suites not run.
 - No production access, backup, reconciliation, deployment, restart or migration. Do not deploy until the Uzbek useful round-trip, cgroup stress, offline, P95 and full validation gates pass.
+
+## 2026-12-23 review + deploy attempt
+
+- Review fixes (uncommitted, local): `POST /ai-teacher/voice/transcribe` now runs the blocking worker call in a threadpool (it blocked the event loop up to 60 s); the voice panel hides itself (no red error) when the worker is not configured (503 `VOICE_WORKER_UNAVAILABLE`), status query without retries; duplicate resets removed in `record()`.
+- Checks: tsc clean, eslint (ai-teacher) clean, 204 unit tests, voice + ai_teacher tests 49 passed, full backend 2206 passed / 7 failed (all known #33 test-DB state: a2_audio_manager, 2 teacher_exams, 4 online_courses).
+- DEPLOYED 2026-12-23: code only (deploy commit `262546d5`, backup `/var/backups/vizu/pre-deploy-262546d5-20261223-010125`, slot `.next-b`, no migration, pip skipped). Worker NOT enabled (no token / unit): panel hidden. German worker trial on the server passed (round trip OK, 680 MB peak, 1 GB cgroup). Enabling = unit + token in `/etc/vizu/voice-worker.env` and backend `.env` + restart; waits for owner / permission. Uzbek models absent. SSH: use `C:\Windows\System32\OpenSSH\ssh.exe` (agent holds the passphrase key); `~/.ssh/config` IdentityFile is broken. Receipt PNGs in the owner's push (`app/protected_storage/payment-proofs/`) = personal data in git.

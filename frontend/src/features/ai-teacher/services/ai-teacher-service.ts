@@ -140,6 +140,13 @@ export function aiErrorKey(err: unknown): string {
   return "aiTeacher.generic";
 }
 
+/** True when the voice worker is not installed / configured on the server (the panel is then hidden, not shown as an error). */
+export function isVoiceWorkerUnavailable(err: unknown): boolean {
+  if (!isAxiosError<{ message?: string; detail?: string }>(err)) return false;
+  const raw = err.response?.data?.message ?? err.response?.data?.detail;
+  return typeof raw === "string" && raw.split(":")[0].trim() === "VOICE_WORKER_UNAVAILABLE";
+}
+
 export function aiVoiceErrorKey(err: unknown): string {
   if (!isAxiosError<{ message?: string; detail?: string }>(err)) return "aiTeacher.voice.errorGeneric";
   const raw = err.response?.data?.message ?? err.response?.data?.detail;

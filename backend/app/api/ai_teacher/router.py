@@ -5,6 +5,7 @@ from datetime import datetime
 
 from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, Response, UploadFile
 from pydantic import BaseModel, ConfigDict, Field
+from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import Response as BinaryResponse
 from sqlalchemy.orm import Session
 
@@ -93,7 +94,8 @@ async def post_voice_transcribe(
         await audio_file.close()
     if len(data) > voice.MAX_AUDIO_BYTES:
         raise HTTPException(status_code=413, detail="AUDIO_TOO_LARGE")
-    return voice.worker_transcribe(user.id, data, audio_file.content_type, language)
+    # The worker call blocks for seconds (Uzbek Whisper); keep it off the event loop.
+    return await run_in_threadpool(voice.worker_transcribe, user.id, data, audio_file.content_type, language)
 
 
 @router.post("/voice/ask")
