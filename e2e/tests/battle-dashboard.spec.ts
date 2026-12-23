@@ -146,7 +146,8 @@ test("profile photo: crop + upload, shown in Battle and leaderboard, wrong file 
   await expect(page.getByTestId("battle-home").getByTestId("player-photo").first()).toBeVisible({ timeout: 15_000 });
   await expect(page.getByTestId("battle-nav").getByTestId("player-photo")).toBeVisible();
   await page.goto("/battle/rangliste");
-  await expect(page.getByTestId("battle-leaderboard").getByTestId("player-photo").first()).toBeVisible({ timeout: 15_000 });
+  // the own photo sits in the "your position" panel: on a long-lived database a new player is far below the visible top list
+  await expect(page.getByTestId("leaderboard-me").getByTestId("player-photo")).toBeVisible({ timeout: 15_000 });
 
   // replace from inside Battle, then remove → the 3D avatar comes back
   await page.goto("/battle?avatar=1");

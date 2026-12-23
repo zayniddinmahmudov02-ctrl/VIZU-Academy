@@ -70,8 +70,21 @@ test.describe("dashboard additions", () => {
 });
 
 test.describe("AI Teacher", () => {
-  test("injection → fixed German refusal without using the quota; an unavailable provider does not consume a question", async ({ page }) => {
-    await loginStudent(page);
+  // the service worker would answer fetches before page.route() sees them
+  test.use({ serviceWorkers: "block" });
+  test("out-of-rules question → fixed German refusal without using the quota; an unavailable provider does not consume a question", async ({ page }) => {
+    const email = await loginStudent(page);
+    // Since 2026-12-06 the AI model itself decides whether a question is out of the rules (`in_scope: false` -> the fixed refusal text), and the local stack has no AI
+    // provider. So the first answer is stubbed with exactly what the server returns for such a question (the real usage block from the server); the second question
+    // goes to the real backend, which answers 503 without a provider and must not count the question.
+    const token = await apiToken(email, PASSWORD);
+    const usageNow = await (await fetch(`${API_URL}/api/v1/ai-teacher/usage`, { headers: { Authorization: `Bearer ${token}` } })).json();
+    let stubbed = false;
+    await page.route("**/api/v1/ai-teacher/chat", async (route) => {
+      if (stubbed) return route.continue();
+      stubbed = true;
+      await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ answer: REFUSAL, in_scope: false, usage: usageNow }) });
+    });
     await page.goto("/ai-teacher");
     await expect(page.getByTestId("ai-usage")).toContainText("0/50", { timeout: 15_000 });
     await expect(page.getByTestId("ai-empty")).toBeVisible();
