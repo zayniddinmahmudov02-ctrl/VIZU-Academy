@@ -120,6 +120,84 @@ class TestPureHelpers(unittest.TestCase):
             self.assertTrue(voice_chat._usable_transcript(good), good)
 
 
+class TestSpeechRouting(unittest.TestCase):
+    """German goes through Groq Whisper (fast); Uzbek, which Whisper cannot recognise, goes to Gemini; the local German worker is the last fallback."""
+
+    def setUp(self):
+        from app.core.config import settings
+        from app.services.ai_teacher import voice_chat
+
+        self.vc, self.settings = voice_chat, settings
+        self.keys = patch.multiple(settings, GROQ_API_KEY="g", GEMINI_API_KEY="k")
+        self.keys.start()
+        self.addCleanup(self.keys.stop)
+
+    def test_german_stays_on_groq(self):
+        with patch.object(self.vc, "_groq_transcribe", lambda d: {"text": "Ich heiße Ali.", "language": "de"}), \
+                patch.object(self.vc, "_gemini_transcribe", side_effect=AssertionError("Gemini must not be asked")):
+            self.assertEqual(self.vc.transcribe("u", b"x")["text"], "Ich heiße Ali.")
+
+    def test_uzbek_misdetected_by_whisper_goes_to_gemini(self):
+        for wrong in ("other", "ru", "en"):  # measured: Uzbek came back as Tibetan / Arabic / Kazakh / Persian
+            with patch.object(self.vc, "_groq_transcribe", lambda d, w=wrong: {"text": "бір күнді", "language": w}), \
+                    patch.object(self.vc, "_gemini_transcribe", lambda d: {"text": "Men nemis tilini o'rganmoqchiman", "language": "uz"}):
+                heard = self.vc.transcribe("u", b"x")
+            self.assertEqual(heard, {"text": "Men nemis tilini o'rganmoqchiman", "language": "uz"})
+
+    def test_silence_is_not_sent_on(self):
+        with patch.object(self.vc, "_groq_transcribe", lambda d: {"text": "", "language": "other"}), \
+                patch.object(self.vc, "_gemini_transcribe", side_effect=AssertionError("no second call for silence")):
+            self.assertEqual(self.vc.transcribe("u", b"x")["text"], "")
+
+    def test_without_groq_gemini_does_it_and_the_worker_is_the_last_resort(self):
+        from app.services.mock_exam.ai_service import AIServiceError
+
+        with patch.object(self.settings, "GROQ_API_KEY", ""), patch.object(self.vc, "_gemini_transcribe", lambda d: {"text": "Salom", "language": "uz"}):
+            self.assertEqual(self.vc.transcribe("u", b"x")["language"], "uz")
+        with patch.object(self.vc, "_groq_transcribe", side_effect=AIServiceError("stt HTTP 429")), \
+                patch.object(self.vc, "_gemini_transcribe", side_effect=AIServiceError("stt HTTP 503")), \
+                patch.object(self.vc.voice, "worker_transcribe", lambda *a, **k: {"text": " Guten  Tag ", "language": "de"}):
+            self.assertEqual(self.vc.transcribe("u", b"x"), {"text": "Guten Tag", "language": "de"})
+
+    def test_gemini_answer_is_parsed_and_non_speech_is_dropped(self):
+        class Resp:
+            def __init__(self, text):
+                self.body = json.dumps({"candidates": [{"content": {"parts": [{"text": text}]}}]}).encode()
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *a):
+                return False
+
+            def read(self):
+                return self.body
+
+        calls = []
+
+        def fake(request, timeout=None):
+            calls.append(request.full_url)
+            return Resp(json.dumps({"language": "Uzbek", "text": " Salom,  qalaysiz? "}))
+
+        with patch.object(self.vc.urllib.request, "urlopen", fake):
+            self.assertEqual(self.vc._gemini_transcribe(b"x"), {"text": "Salom, qalaysiz?", "language": "uz"})
+        self.assertIn(self.vc.GEMINI_FAST_MODEL, calls[0])
+        with patch.object(self.vc.urllib.request, "urlopen", lambda r, timeout=None: Resp(json.dumps({"language": "other", "text": "(silence)"}))):
+            self.assertEqual(self.vc._gemini_transcribe(b"x")["text"], "")
+
+    def test_every_gemini_model_failing_is_reported_without_the_key(self):
+        import urllib.error
+
+        from app.services.mock_exam.ai_service import AIServiceError
+
+        def boom(request, timeout=None):
+            raise urllib.error.HTTPError(request.full_url, 503, "unavailable", {}, None)
+
+        with patch.object(self.vc.urllib.request, "urlopen", boom), self.assertRaises(AIServiceError) as ctx:
+            self.vc._gemini_transcribe(b"x")
+        self.assertNotIn("key=", str(ctx.exception))
+
+
 class TestVoiceChatDb(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
