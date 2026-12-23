@@ -146,7 +146,7 @@ export default function BibliothekClient() {
 
   return (
     <div className="space-y-6" data-testid="bibliothek">
-      <Link href="/medien" className="inline-flex items-center gap-1.5 text-sm font-medium text-text-secondary hover:text-accent-blue"><ArrowLeft size={16} /> {t("medien.title")}</Link>
+      <Link href="/e-books" className="inline-flex items-center gap-1.5 text-sm font-medium text-text-secondary hover:text-accent-blue"><ArrowLeft size={16} /> {t("ebooks.nav")}</Link>
       <header className="rounded-3xl bg-gradient-to-br from-amber-800 via-stone-900 to-brand-900 p-6 text-white shadow-[var(--shadow-md)] sm:p-9">
         <h1 className="text-2xl font-extrabold sm:text-4xl">{t("medien.library")}</h1>
         <p className="mt-1 text-white/75">{t("medien.libraryDesc")}</p>

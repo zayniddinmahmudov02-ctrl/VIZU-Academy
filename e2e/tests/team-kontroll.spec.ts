@@ -183,7 +183,7 @@ test("the student sees no Medien statistics (only the note what is measured); Mu
   await expect(page).toHaveURL(/\/dashboard/, { timeout: 20_000 });
   await page.goto("/medien");
   await expect(page.getByTestId("medien-home")).toBeVisible({ timeout: 20_000 });
-  for (const id of ["medien-card-library", "medien-card-music", "medien-card-films"]) await expect(page.getByTestId(id)).toBeVisible();
+  for (const id of ["medien-card-music", "medien-card-films"]) await expect(page.getByTestId(id)).toBeVisible();
   for (const id of ["medien-stats", "medien-stats-chart", "medien-stats-recent", "stat-music", "stat-books", "stat-films", "stat-usage"]) {
     await expect(page.getByTestId(id)).toHaveCount(0);
   }

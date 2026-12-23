@@ -27,11 +27,16 @@ export default function BookDetailClient({ bookId }: { bookId: string }) {
   if (error || !book) return <EmptyState text={errorCode(error) === "NOT_FOUND" ? t("medien.err.NOT_FOUND") : t("medien.err.GENERIC")} />;
 
   const page = book.progress?.position ?? 0;
+  const isCourseBook = book.access_type === "COURSE";
   const meta = [book.level, book.category?.name, book.year, book.file_format?.toUpperCase()].filter(Boolean);
 
   return (
     <div className="space-y-6" data-testid="book-detail">
-      <Link href="/medien/bibliothek" className="inline-flex items-center gap-1.5 text-sm font-medium text-text-secondary hover:text-accent-blue"><ArrowLeft size={16} /> {t("medien.library")}</Link>
+      {isCourseBook ? (
+        <Link href="/e-books" className="inline-flex items-center gap-1.5 text-sm font-medium text-text-secondary hover:text-accent-blue"><ArrowLeft size={16} /> {t("ebooks.nav")}</Link>
+      ) : (
+        <Link href="/medien/bibliothek" className="inline-flex items-center gap-1.5 text-sm font-medium text-text-secondary hover:text-accent-blue"><ArrowLeft size={16} /> {t("medien.library")}</Link>
+      )}
       <article className="grid gap-6 rounded-3xl bg-surface-card p-5 shadow-[var(--shadow-sm)] ring-1 ring-surface-border sm:p-8 md:grid-cols-[260px_1fr]">
         <div className="relative mx-auto w-48 md:w-full">
           <Cover src={book.cover_url} kind="BOOK" alt={book.title} eager className="aspect-[3/4] w-full rounded-r-lg rounded-l-[4px] shadow-[8px_10px_24px_rgba(0,0,0,0.4)]" />
@@ -48,7 +53,14 @@ export default function BookDetailClient({ bookId }: { bookId: string }) {
             <PriceTag item={book} />
             {book.locked ? (
               <>
-                <BookBuyButton book={book} open={paying} onOpenChange={setPaying} />
+                {isCourseBook ? (
+                  <Link href={`/purchases/video-courses?offer=${encodeURIComponent(book.level ?? "")}`} data-testid="book-buy-course"
+                        className="inline-flex items-center gap-2 rounded-xl bg-accent-blue px-5 py-2.5 text-sm font-semibold text-white transition hover:opacity-90">
+                    <Lock size={16} /> {t("ebooks.buyCourse", { level: book.level ?? "" })}
+                  </Link>
+                ) : (
+                  <BookBuyButton book={book} open={paying} onOpenChange={setPaying} />
+                )}
                 {book.preview_available && (
                   <button type="button" onClick={() => setReading(true)} data-testid="book-preview"
                           className="inline-flex items-center gap-2 rounded-xl bg-surface-hover px-5 py-2.5 text-sm font-semibold text-text-primary ring-1 ring-surface-border transition hover:opacity-90">
@@ -67,7 +79,7 @@ export default function BookDetailClient({ bookId }: { bookId: string }) {
             )}
           </div>
           {book.locked && (
-            <p className="flex items-center gap-2 rounded-xl bg-warning/10 p-3 text-sm text-text-secondary" data-testid="book-locked-note"><Lock size={15} className="shrink-0 text-warning" /> {book.my_payment?.status === "PENDING" ? t("medien.pay.pendingText") : t("medien.lockedNote")}</p>
+            <p className="flex items-center gap-2 rounded-xl bg-warning/10 p-3 text-sm text-text-secondary" data-testid="book-locked-note"><Lock size={15} className="shrink-0 text-warning" /> {isCourseBook ? t("ebooks.courseNote", { level: book.level ?? "" }) : book.my_payment?.status === "PENDING" ? t("medien.pay.pendingText") : t("medien.lockedNote")}</p>
           )}
         </div>
       </article>

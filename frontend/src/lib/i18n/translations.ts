@@ -20,6 +20,24 @@ interface Entry {
 type Namespace = Record<string, Entry>;
 
 export const translations: Record<string, Namespace> = {
+  // E-books (2026-12-23): the Bibliothek card and the level-book shelf "VIZU-BOOKS JAVONI" (A1–C1)
+  ebooks: {
+    nav: { de: "E-Books", uz: "E-books" },
+    title: { de: "E-BOOKS", uz: "E-BOOKS" },
+    sub: { de: "Bibliothek und die Level-Bücher von VIZU", uz: "Kutubxona va VIZU daraja kitoblari" },
+    shelfTitle: { de: "VIZU-BOOKS REGAL", uz: "VIZU-BOOKS JAVONI" },
+    shelfSub: { de: "Die Bücher der Levels A1 bis C1. Ein Buch öffnet sich für alle, die den Kurs dieses Levels gekauft haben.", uz: "A1 dan C1 gacha daraja kitoblari. Kitob faqat shu daraja kursini xarid qilganlarga ochiladi." },
+    soon: { de: "In Vorbereitung", uz: "Tayyorlovda" },
+    soonHint: { de: "Das Buch dieses Levels wird gerade vorbereitet.", uz: "Bu daraja kitobi tayyorlanmoqda." },
+    levelBook: { de: "{level}-Buch", uz: "{level} kitobi" },
+    pages: { de: "{n} Seiten", uz: "{n} bet" },
+    open: { de: "Lesen", uz: "O'qish" },
+    locked: { de: "Kurs nötig", uz: "Kurs kerak" },
+    buyCourse: { de: "{level}-Kurs kaufen", uz: "{level} kursini xarid qilish" },
+    courseNote: { de: "Dieses Buch öffnet sich für alle, die den Kurs {level} gekauft haben.", uz: "Bu kitob {level} kursini xarid qilganlarga ochiladi." },
+    badge: { de: "Kursbuch", uz: "Kurs kitobi" },
+    error: { de: "Das Regal konnte nicht geladen werden.", uz: "Javonni yuklab bo'lmadi." },
+  },
   medien: {
     title: { de: "Medien", uz: "Medien" },
     bannerSub: { de: "Deutsch lernen. Lesen. Hören. Entdecken.", uz: "Nemis tilini o'rganing. O'qing. Tinglang. Kashf qiling." },

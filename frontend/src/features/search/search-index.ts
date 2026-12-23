@@ -49,6 +49,7 @@ export const SEARCH_SECTIONS: SearchSection[] = [
   { href: "/battle", titleKey: "sidebar.battle", keywords: "battle oyin spiel game игра" },
   { href: "/spiele/shashka", titleKey: "games.navShashka", keywords: "shashka dame checkers draughts bot shashka oyini шашки онлайн" },
   { href: "/medien", titleKey: "sidebar.medien", keywords: "medien media медиа" },
+  { href: "/e-books", titleKey: "ebooks.nav", keywords: "e-books ebooks elektron kitoblar vizu books javon regal daraja kitoblari a1 a2 b1 b2 c1 e-book" },
   { href: "/medien/bibliothek", titleKey: "medien.library", keywords: "kutubxona kitoblar bibliothek bücher library books библиотека книги" },
   { href: "/medien/filme", titleKey: "medien.films", keywords: "filmlar kino filme movies films фильмы кино" },
   { href: "/medien/musik", titleKey: "medien.music", keywords: "musiqa qoshiqlar musik lieder music songs музыка песни" },

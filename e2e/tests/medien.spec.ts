@@ -171,9 +171,12 @@ test.describe.serial("Medienwelt", () => {
     await studentLogin(page, student);
     await page.goto("/medien");
     await expect(page.getByTestId("medien-title")).toHaveText("VIZU MEDIENWELT");
-    for (const id of ["library", "music", "films"]) await expect(page.getByTestId(`medien-card-${id}`)).toBeVisible();
+    for (const id of ["music", "films"]) await expect(page.getByTestId(`medien-card-${id}`)).toBeVisible();
+    await expect(page.getByTestId("medien-card-library")).toHaveCount(0); // the Bibliothek card moved to /e-books (2026-12-23)
     await expect(page.getByRole("link", { name: "Medien" }).first()).toBeVisible();
-    await page.getByTestId("medien-card-library").click();
+    await page.goto("/e-books");
+    await expect(page.getByTestId("ebooks-page")).toBeVisible({ timeout: 20_000 });
+    await page.getByTestId("ebooks-card-library").click();
     await expect(page).toHaveURL(/\/medien\/bibliothek/);
     await page.waitForTimeout(1200); // the shared page transition remounts a page once after a client-side navigation: let it settle
     await expect(page.getByTestId("bookshelves")).toBeVisible({ timeout: 20_000 });

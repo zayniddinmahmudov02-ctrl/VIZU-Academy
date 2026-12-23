@@ -3,7 +3,7 @@ import { getToken } from "@/src/lib/token";
 import { api } from "@/src/services/api";
 
 import type {
-  BookCard, BookDetail, BookPayment, Category, ContinueItem, CueList, FilmCard, LookupResult, MediaKind, OpenBookInfo, Overview, Page, PaymentInfo, Playlist,
+  BookCard, BookDetail, BookPayment, Category, ContinueItem, CueList, EbookSlot, FilmCard, LookupResult, MediaKind, OpenBookInfo, Overview, Page, PaymentInfo, Playlist,
   PlaylistDetail, PlayerState, Progress, PurchaseInfo, SongCard, SubtitlePrefs, WatchInfo, AnyCard,
 } from "../types";
 
@@ -23,6 +23,10 @@ function clean(params: Params): Params {
 
 export async function getOverview() {
   return (await api.get<Overview>(`${BASE}/overview`)).data;
+}
+
+export async function getEbooksShelf() {
+  return (await api.get<{ items: EbookSlot[]; count: number }>(`${BASE}/ebooks/shelf`)).data;
 }
 
 export async function getCategories(kind: "BOOK" | "FILM") {

@@ -4,7 +4,7 @@ const BASE = "/api/v1/admin/medien";
 
 export type Kind = "BOOK" | "SONG" | "FILM";
 export type Status = "DRAFT" | "PUBLISHED" | "HIDDEN";
-export type Access = "FREE" | "PAID";
+export type Access = "FREE" | "PAID" | "COURSE";  // COURSE (books only): a level book of VIZU-Books Javoni, opens with the level's course
 export type FileStatus = "ok" | "missing" | "none";
 
 export interface AdminCategory { id: string; kind: Kind; name: string; slug: string; sort_order: number; is_active: boolean; item_count: number }
@@ -199,6 +199,37 @@ export const uploadBookFile = async (id: string, file: File, onProgress?: Progre
   form.append("file", file);
   return (await api.post<AdminItem>(`${BASE}/books/${id}/file`, form, multipart(onProgress))).data;
 };
+
+/** A book PDF up to 1 GB: bigger than `BOOK_SINGLE_LIMIT` goes in chunks (the single request is limited by the proxy), same flow as the film video. */
+export const BOOK_SINGLE_LIMIT = 50 * 1024 * 1024;
+export const BOOK_MAX_BYTES = 1024 * 1024 * 1024;
+export async function uploadBookFileLarge(id: string, file: File, onProgress?: Progress): Promise<AdminItem> {
+  if (file.size <= BOOK_SINGLE_LIMIT) return uploadBookFile(id, file, onProgress);
+  const init = (await api.post<{ upload_id: string; chunk_size: number; chunks: number }>(`${BASE}/books/${id}/file/init`, { filename: file.name, size: file.size })).data;
+  try {
+    for (let i = 0; i < init.chunks; i += 1) {
+      const slice = file.slice(i * init.chunk_size, Math.min(file.size, (i + 1) * init.chunk_size));
+      for (let attempt = 0; ; attempt += 1) {
+        try {
+          await api.put(`${BASE}/books/${id}/file/${init.upload_id}/${i}`, slice, {
+            headers: { "Content-Type": "application/octet-stream" },
+            onUploadProgress: (e) => onProgress?.(Math.min(99, Math.round(((i * init.chunk_size + (e.loaded ?? 0)) / file.size) * 100))),
+          });
+          break;
+        } catch (err) {
+          if (attempt >= 2) throw err; // a failed chunk is retried twice before giving up
+        }
+      }
+    }
+    onProgress?.(99);
+    const done = (await api.post<AdminItem>(`${BASE}/books/${id}/file/${init.upload_id}/complete`)).data;
+    onProgress?.(100);
+    return done;
+  } catch (err) {
+    await api.delete(`${BASE}/books/${id}/file/${init.upload_id}`).catch(() => undefined);
+    throw err;
+  }
+}
 
 /** One song with its metadata — the bulk upload calls this once per file (own progress, own error). */
 export const uploadSong = async (file: File, meta: Record<string, string | number | boolean | undefined>, cover: File | null, onProgress?: Progress) => {
