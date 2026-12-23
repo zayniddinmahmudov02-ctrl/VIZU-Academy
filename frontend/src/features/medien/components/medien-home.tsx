@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowRight, BookOpen, Clapperboard, Music } from "lucide-react";
+import { ArrowRight, Clapperboard, Music } from "lucide-react";
 
 import { useTranslation } from "@/lib/i18n/use-translation";
 
@@ -11,12 +11,11 @@ import { Cover, PriceTag, SectionTitle, StatusBadge } from "./media-ui";
 import { MedienTrackingNote } from "./tracking-note";
 
 const CARDS = [
-  { href: "/medien/bibliothek", key: "library", icon: BookOpen, tone: "from-amber-600/90 via-amber-800 to-stone-950", count: "books" as const, testId: "medien-card-library" },
   { href: "/medien/musik", key: "music", icon: Music, tone: "from-fuchsia-600/90 via-violet-800 to-indigo-950", count: "songs" as const, testId: "medien-card-music" },
   { href: "/medien/filme", key: "films", icon: Clapperboard, tone: "from-sky-600/90 via-blue-900 to-slate-950", count: "films" as const, testId: "medien-card-films" },
 ];
 
-/** VIZU MEDIENWELT start page: banner, the three worlds, continue reading / watching and the special offers. Students do not see
+/** VIZU MEDIENWELT start page: banner, the two worlds (Musik, Filme — the Bibliothek card moved to /e-books on 2026-12-23), continue reading / watching and the special offers. Students do not see
  * their own usage statistics (owner, 2026-11-24): the server still measures them for Teacher Kontroll; a folded note says what is measured. */
 export default function MedienHome() {
   const { t } = useTranslation();
@@ -32,7 +31,7 @@ export default function MedienHome() {
         <p className="mt-3 max-w-xl text-base text-white/80 sm:text-lg">{t("medien.bannerSub")}</p>
       </header>
 
-      <section className="grid gap-4 md:grid-cols-3" aria-label="Medienwelt">
+      <section className="grid gap-4 md:grid-cols-2" aria-label="Medienwelt">
         {CARDS.map(({ href, key, icon: Icon, tone, count, testId }) => (
           <Link key={href} href={href} data-testid={testId}
                 className={`group relative flex min-h-[200px] flex-col justify-between overflow-hidden rounded-3xl bg-gradient-to-br ${tone} p-6 text-white shadow-[var(--shadow-md)] transition hover:-translate-y-1 hover:shadow-[var(--shadow-lg)]`}>

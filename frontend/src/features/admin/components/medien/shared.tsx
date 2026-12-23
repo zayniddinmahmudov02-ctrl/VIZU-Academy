@@ -108,7 +108,7 @@ function Field({ label, children, className }: { label: string; children: React.
 }
 
 /** The fields every Medienwelt content has: text, language, level, FREE / PAID with prices, special offer, featured, status. */
-export function ContentFields({ value, onChange, withDescription = true, part = "all" }: { value: ContentValues; onChange: (v: ContentValues) => void; withDescription?: boolean; part?: "all" | "info" | "access" }) {
+export function ContentFields({ value, onChange, withDescription = true, part = "all", allowCourse = false }: { value: ContentValues; onChange: (v: ContentValues) => void; withDescription?: boolean; part?: "all" | "info" | "access"; allowCourse?: boolean }) {
   const set = <K extends keyof ContentValues>(k: K, v: ContentValues[K]) => onChange({ ...value, [k]: v });
   const paid = value.access_type === "PAID";
   const info = part !== "access"; // title, description, language, level
@@ -120,13 +120,18 @@ export function ContentFields({ value, onChange, withDescription = true, part = 
           <Field label="Titel *" className="sm:col-span-2"><AdminInput value={value.title} onChange={(e) => set("title", e.target.value)} maxLength={255} data-testid="f-title" /></Field>
           {withDescription && <Field label="Beschreibung" className="sm:col-span-2"><AdminTextarea rows={3} value={value.description} onChange={(e) => set("description", e.target.value)} data-testid="f-description" /></Field>}
           <Field label="Sprache"><AdminInput value={value.language} onChange={(e) => set("language", e.target.value)} maxLength={10} placeholder="de" data-testid="f-language" /></Field>
-          <Field label="Niveau"><AdminSelect value={value.level} onChange={(e) => set("level", e.target.value)} data-testid="f-level"><option value="">—</option>{["A1", "A2", "B1", "B2", "C1"].map((l) => <option key={l} value={l}>{l}</option>)}</AdminSelect></Field>
+          <Field label={value.access_type === "COURSE" ? "Niveau *" : "Niveau"}><AdminSelect value={value.level} onChange={(e) => set("level", e.target.value)} data-testid="f-level"><option value="">—</option>{["A1", "A2", "B1", "B2", "C1"].map((l) => <option key={l} value={l}>{l}</option>)}</AdminSelect></Field>
         </>
       )}
       {access && (
         <>
-          <Field label="Zugang"><AdminSelect value={value.access_type} onChange={(e) => set("access_type", e.target.value as Access)} data-testid="f-access"><option value="FREE">Kostenlos (FREE)</option><option value="PAID">Kostenpflichtig (PAID)</option></AdminSelect></Field>
+          <Field label="Zugang"><AdminSelect value={value.access_type} onChange={(e) => set("access_type", e.target.value as Access)} data-testid="f-access"><option value="FREE">Kostenlos (FREE)</option><option value="PAID">Kostenpflichtig (PAID)</option>{allowCourse && <option value="COURSE">Mit Kurs (VIZU-Books Regal)</option>}</AdminSelect></Field>
           <Field label="Status"><AdminSelect value={value.status} onChange={(e) => set("status", e.target.value as Status)} data-testid="f-status">{(Object.keys(STATUS_DE) as Status[]).map((s) => <option key={s} value={s}>{STATUS_DE[s]}</option>)}</AdminSelect></Field>
+          {allowCourse && value.access_type === "COURSE" && (
+            <p className="rounded-xl bg-[var(--admin-hover)] p-3 text-xs text-[var(--admin-text-muted)] sm:col-span-2" data-testid="f-course-hint">
+              Level-Buch im Regal „VIZU-BOOKS JAVONI“ (E-books): ein Buch pro Niveau, kein Preis, keine Leseprobe. Es öffnet sich nur für Studenten, die den Kurs dieses Niveaus gekauft haben. Ohne hochgeladene PDF zeigt das Regal „Tayyorlovda“.
+            </p>
+          )}
           {paid && (
             <>
               <Field label="Preis (UZS) *"><AdminInput type="number" min={1} value={value.price} onChange={(e) => set("price", e.target.value)} data-testid="f-price" /></Field>

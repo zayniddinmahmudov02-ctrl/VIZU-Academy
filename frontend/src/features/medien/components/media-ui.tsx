@@ -39,6 +39,7 @@ export function formatPrice(n: number | null | undefined, currency = "UZS"): str
 /** FREE badge, or the price (old price struck through and the discount when there is one). */
 export function PriceTag({ item, className }: { item: Pick<MediaCard, "access_type" | "price" | "old_price" | "discount_percent" | "currency">; className?: string }) {
   const { t } = useTranslation();
+  if (item.access_type === "COURSE") return null; // a level book: opens with the level's course, has no price
   if (item.access_type === "FREE") {
     return <span className={cn("inline-flex rounded-full bg-success/15 px-2 py-0.5 text-[11px] font-bold text-success", className)} data-testid="tag-free">{t("medien.free")}</span>;
   }
@@ -56,7 +57,7 @@ export function StatusBadge({ item }: { item: Pick<MediaCard, "access_type" | "l
   if (item.access_type === "FREE") return <span className="rounded-full bg-success px-2 py-0.5 text-[10px] font-bold uppercase text-white shadow">{t("medien.free")}</span>;
   return (
     <span className={cn("inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase shadow", item.locked ? "bg-black/70 text-white" : "bg-success text-white")}>
-      {item.locked ? <Lock size={10} /> : <Check size={10} />}{t("medien.paid")}
+      {item.locked ? <Lock size={10} /> : <Check size={10} />}{item.access_type === "COURSE" ? t("ebooks.badge") : t("medien.paid")}
     </span>
   );
 }

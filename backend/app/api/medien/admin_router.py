@@ -241,6 +241,28 @@ async def book_file(book_id: UUID, file: UploadFile = File(...), db: Session = D
     return svc.admin_card(BOOK_KIND, await svc.set_book_file(db, user, svc.get_item(db, BOOK_KIND, book_id), file), db)
 
 
+@router.post("/books/{book_id}/file/init")
+async def book_file_init(book_id: UUID, data: InitIn, db: Session = Depends(get_db), user: User = Depends(require_content_editor)):
+    """Chunked PDF upload up to 1 GB (the single-request upload above is for small files): init → PUT chunks → complete."""
+    return await svc.book_file_init(db, user, svc.get_item(db, BOOK_KIND, book_id), data.filename, data.size)
+
+
+@router.put("/books/{book_id}/file/{upload_id}/{index}")
+async def book_file_part(book_id: UUID, upload_id: str, index: int, request: Request, db: Session = Depends(get_db),
+                         _: User = Depends(require_content_editor)):
+    return {"index": index, "bytes": await svc.book_file_part(svc.get_item(db, BOOK_KIND, book_id), upload_id, index, request.stream())}
+
+
+@router.post("/books/{book_id}/file/{upload_id}/complete")
+async def book_file_complete(book_id: UUID, upload_id: str, db: Session = Depends(get_db), user: User = Depends(require_content_editor)):
+    return svc.admin_card(BOOK_KIND, await svc.book_file_complete(db, user, svc.get_item(db, BOOK_KIND, book_id), upload_id), db)
+
+
+@router.delete("/books/{book_id}/file/{upload_id}", status_code=204)
+def book_file_abort(book_id: UUID, upload_id: str, db: Session = Depends(get_db), _: User = Depends(require_content_editor)):
+    svc.book_file_abort(svc.get_item(db, BOOK_KIND, book_id), upload_id)
+
+
 @router.get("/books/{book_id}/file")
 def book_preview(book_id: UUID, db: Session = Depends(get_db), _: User = Depends(require_admin_panel_access)):
     return _file_response(c.file_path(svc.get_item(db, BOOK_KIND, book_id).file_key), "application/pdf")

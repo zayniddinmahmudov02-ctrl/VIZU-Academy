@@ -18,7 +18,9 @@ from app.models.base import BaseModel
 STATUS_DRAFT, STATUS_PUBLISHED, STATUS_HIDDEN = "DRAFT", "PUBLISHED", "HIDDEN"
 STATUSES = (STATUS_DRAFT, STATUS_PUBLISHED, STATUS_HIDDEN)
 ACCESS_FREE, ACCESS_PAID = "FREE", "PAID"
-ACCESS_TYPES = (ACCESS_FREE, ACCESS_PAID)
+# COURSE (books only, 2026-12-23): a level book of the "VIZU-Books Javoni" shelf — opens for who has the level's course (no price, no preview)
+ACCESS_COURSE = "COURSE"
+ACCESS_TYPES = (ACCESS_FREE, ACCESS_PAID, ACCESS_COURSE)
 KIND_BOOK, KIND_SONG, KIND_FILM = "BOOK", "SONG", "FILM"
 PURCHASE_REQUESTED, PURCHASE_GRANTED, PURCHASE_REJECTED, PURCHASE_REVOKED = "REQUESTED", "GRANTED", "REJECTED", "REVOKED"
 LEVELS = ("A1", "A2", "B1", "B2", "C1")
@@ -65,7 +67,15 @@ class _Content:
 
 class MediaBook(_Content, BaseModel):
     __tablename__ = "media_books"
-    __table_args__ = _common_checks("media_books")
+    __table_args__ = (
+        CheckConstraint("status IN ('DRAFT','PUBLISHED','HIDDEN')", name="ck_media_books_status"),
+        CheckConstraint("access_type IN ('FREE','PAID','COURSE')", name="ck_media_books_access"),
+        CheckConstraint("price IS NULL OR price > 0", name="ck_media_books_price"),
+        CheckConstraint("access_type IN ('FREE','COURSE') OR price IS NOT NULL", name="ck_media_books_paid_price"),
+        CheckConstraint("access_type <> 'COURSE' OR level IS NOT NULL", name="ck_media_books_course_level"),
+        # one book per level on the shelf
+        Index("uq_media_books_course_level", "level", unique=True, postgresql_where=text("access_type = 'COURSE'")),
+    )
 
     author: Mapped[str | None] = mapped_column(String(255), nullable=True, index=True)
     category_id: Mapped[UUID | None] = _uuid_fk("media_categories", "fk_media_books_category_id")

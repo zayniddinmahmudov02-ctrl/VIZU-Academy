@@ -148,6 +148,13 @@ def overview(db: Session = Depends(get_db), user: User = Depends(get_current_use
     return catalog.overview(db, user)
 
 
+@router.get("/ebooks/shelf")
+def ebooks_shelf(response: Response, db: Session = Depends(get_db), user: User = Depends(get_current_user)):
+    """VIZU-Books Javoni (A1–C1 level books): state per level, never a file path."""
+    response.headers["Cache-Control"] = "private, no-store"
+    return catalog.ebooks_shelf(db, user)
+
+
 @router.get("/categories")
 def categories(kind: str = Query(pattern="^(BOOK|FILM)$"), db: Session = Depends(get_db), _: User = Depends(get_current_user)):
     return catalog.categories(db, kind)

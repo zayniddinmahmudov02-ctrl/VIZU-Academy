@@ -761,6 +761,12 @@ notifications, support, advertisements ("Werbung-Banner"), achievements.
 
 ## 22. VIZU Medienwelt (Bibliothek · Musik · Filme)
 
+- **E-books (2026-12-23):** student page `/e-books` (sidebar "E-books") holds the Bibliothek card (moved out of `/medien`, which now has Musik + Filme) and the shelf
+  "VIZU-BOOKS JAVONI": one level book per A1–C1 = `media_books.access_type = 'COURSE'` (level required, unique per level, no price / preview / purchase). `GET /medien/ebooks/shelf`
+  → per level `SOON` ("Tayyorlovda": no published book with a file) / `LOCKED` / `OPEN`. Access = `vizu_pay.access.can_access_level_content` (the level's course; staff / legacy Premium too),
+  wired into `common.can_access` / `owned_ids`; COURSE books are hidden from `/medien/books` lists and offers. Admin: Bibliothek dialog access "Mit Kurs (VIZU-Books Regal)"; PDF up to 1 GB
+  via chunked upload `POST/PUT/POST/DELETE /admin/medien/books/{id}/file/init|{upload_id}/{i}|complete` (files > 50 MB go chunked in the UI). Migration `e5b7c9d1f3a2`.
+  Tests: `test_ebooks.py`, `test_ebooks_migration.py`, `e2e/tests/ebooks.spec.ts`.
 - **Purpose:** student media centre (`/medien`) + admin management (`/admin/medien`). Content: books (PDF), songs, films
   with categories, FREE / PAID (+ old price, special offer, featured), Published / Draft / Hidden. Separate from the course
   `books` and lesson `videos` (those are level-gated course material).

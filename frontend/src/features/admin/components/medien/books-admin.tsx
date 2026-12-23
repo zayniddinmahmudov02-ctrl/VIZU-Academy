@@ -11,7 +11,7 @@ import ConfirmDialog from "@/components/admin/confirm-dialog";
 import FormDialog from "@/components/admin/form-dialog";
 import { mediaUrl } from "@/features/medien/services/medien-service";
 import {
-  createItem, deleteItem, getCategories, getStats, listItems, medienError, updateItem, uploadBookFile, uploadCover, type AdminItem,
+  createItem, deleteItem, getCategories, getStats, listItems, medienError, updateItem, BOOK_MAX_BYTES, uploadBookFileLarge, uploadCover, type AdminItem,
 } from "@/features/admin/services/medien-admin-service";
 
 import BookPaymentsAdmin from "./book-payments-admin";
@@ -96,7 +96,7 @@ function BooksPanel() {
                   <span className="min-w-0"><span className="block truncate font-semibold text-[var(--admin-text-primary)]">{b.title}</span><span className="block truncate text-xs text-[var(--admin-text-muted)]">{b.author ?? "—"}{b.is_featured ? " · ★ empfohlen" : ""}{b.is_special_offer ? " · Sonderangebot" : ""}</span></span>
                 </div></td>
                 <td>{catName(b.category_id)}</td><td>{b.level ?? "—"}</td>
-                <td>{b.access_type === "FREE" ? "Kostenlos" : <>{`${new Intl.NumberFormat("de-DE").format(b.price ?? 0)} UZS`}<span className="block text-xs text-[var(--admin-text-muted)]">{b.preview_pages_count ? `Leseprobe: ${b.preview_pages_count} Seiten` : "Keine Leseprobe"}{b.page_count ? ` · ${b.page_count} Seiten` : ""}</span></>}</td>
+                <td>{b.access_type === "FREE" ? "Kostenlos" : b.access_type === "COURSE" ? `Mit Kurs ${b.level ?? ""}` : <>{`${new Intl.NumberFormat("de-DE").format(b.price ?? 0)} UZS`}<span className="block text-xs text-[var(--admin-text-muted)]">{b.preview_pages_count ? `Leseprobe: ${b.preview_pages_count} Seiten` : "Keine Leseprobe"}{b.page_count ? ` · ${b.page_count} Seiten` : ""}</span></>}</td>
                 <td><StatusPill status={b.status} /></td>
                 <td className={b.file_status === "ok" ? "" : "text-[var(--admin-warning)]"}>{FILE_DE[b.file_status]}{b.file_size ? ` · ${fileSize(b.file_size)}` : ""}</td>
                 <td>{b.views ?? 0}</td>
@@ -138,17 +138,19 @@ function BookDialog({ initial, categories, onClose }: { initial: AdminItem | nul
     setNote(null);
     setBusy("Speichern …");
     try {
+      if (values.access_type === "COURSE" && !values.level) throw new Error("LEVEL_REQUIRED");
+      if (pdf && pdf.size > BOOK_MAX_BYTES) throw new Error("PDF_TOO_LARGE");
       const pages = Math.round(Number(preview));
       if (values.access_type === "PAID" && (!Number.isFinite(pages) || pages < 0 || pages > 500)) throw new Error("PREVIEW_RANGE");
       const data = { ...contentInput(values), author: author.trim() || null, category_id: category || null, year: year ? Number(year) : null, ...(values.access_type === "PAID" ? { preview_pages_count: pages } : {}) };
       let saved = item ? await updateItem("BOOK", item.id, data) : await createItem("BOOK", data);
       setItem(saved);
       if (cover) { setBusy("Cover wird hochgeladen …"); setPercent(0); saved = await uploadCover("BOOK", saved.id, cover, setPercent); setCover(null); }
-      if (pdf) { setBusy("PDF wird hochgeladen …"); setPercent(0); saved = await uploadBookFile(saved.id, pdf, setPercent); setPdf(null); }
+      if (pdf) { setBusy("PDF wird hochgeladen …"); setPercent(0); saved = await uploadBookFileLarge(saved.id, pdf, setPercent); setPdf(null); }
       setItem(saved);
       setNote({ ok: true, text: "Gespeichert." });
     } catch (err) {
-      setNote({ ok: false, text: err instanceof Error && err.message === "PREVIEW_RANGE" ? "Die Anzahl der Leseprobe-Seiten muss zwischen 0 und 500 liegen." : medienError(err) });
+      setNote({ ok: false, text: err instanceof Error && err.message === "PREVIEW_RANGE" ? "Die Anzahl der Leseprobe-Seiten muss zwischen 0 und 500 liegen." : err instanceof Error && err.message === "LEVEL_REQUIRED" ? "Ein Level-Buch braucht ein Niveau (A1–C1)." : err instanceof Error && err.message === "PDF_TOO_LARGE" ? "Die PDF ist größer als 1 GB." : medienError(err) });
     } finally {
       setBusy(null);
     }
@@ -158,7 +160,7 @@ function BookDialog({ initial, categories, onClose }: { initial: AdminItem | nul
     <FormDialog open onOpenChange={(o) => { if (!o && !busy) onClose(); }} title={item ? "Buch bearbeiten" : "Neues Buch"} size="lg"
                 footer={<><AdminButton variant="ghost" onClick={onClose} disabled={!!busy} data-testid="book-close">Schließen</AdminButton><AdminButton onClick={save} disabled={!!busy || !values.title.trim()} data-testid="book-save">{busy ?? "Speichern"}</AdminButton></>}>
       <div className="space-y-4" data-testid="book-dialog">
-        <ContentFields value={values} onChange={setValues} />
+        <ContentFields value={values} onChange={setValues} allowCourse />
         {values.access_type === "PAID" && (
           <div className="max-w-xs">
             <AdminLabel htmlFor="f-preview-pages">Leseprobe: kostenlose Seiten</AdminLabel>
@@ -173,7 +175,7 @@ function BookDialog({ initial, categories, onClose }: { initial: AdminItem | nul
         </div>
         <div className="grid gap-3 sm:grid-cols-2">
           <FilePick label={item?.has_cover ? "Cover ersetzen" : "Cover (JPG, PNG, WebP)"} accept="image/jpeg,image/png,image/webp" file={cover} onFile={setCover} testId="book-cover-file" />
-          <FilePick label={item?.file_status === "ok" ? "PDF ersetzen" : "Buchdatei (PDF)"} accept="application/pdf" file={pdf} onFile={setPdf} testId="book-pdf-file" hint={item ? `Aktuell: ${FILE_DE[item.file_status]}${item.file_size ? ` · ${fileSize(item.file_size)}` : ""}` : "max. 300 MB"} />
+          <FilePick label={item?.file_status === "ok" ? "PDF ersetzen" : "Buchdatei (PDF)"} accept="application/pdf" file={pdf} onFile={setPdf} testId="book-pdf-file" hint={item ? `Aktuell: ${FILE_DE[item.file_status]}${item.file_size ? ` · ${fileSize(item.file_size)}` : ""}` : "max. 1 GB (große Dateien werden in Teilen hochgeladen)"} />
         </div>
         {busy && busy.includes("hochgeladen") && <ProgressBar percent={percent} />}
         {note && <p role="status" className={`text-sm ${note.ok ? "text-[var(--admin-success)]" : "text-[var(--admin-danger)]"}`} data-testid="book-note">{note.text}</p>}

@@ -10,7 +10,7 @@ from uuid import UUID
 from sqlalchemy import delete, func, or_, select, update
 from sqlalchemy.orm import Session
 
-from app.models.medien import (ACCESS_FREE, ACCESS_PAID, KIND_BOOK, KIND_FILM, KIND_SONG, PURCHASE_REQUESTED, SOURCE_AI, STATUS_PUBLISHED,
+from app.models.medien import (ACCESS_COURSE, ACCESS_FREE, ACCESS_PAID, KIND_BOOK, KIND_FILM, KIND_SONG, PURCHASE_REQUESTED, SOURCE_AI, STATUS_PUBLISHED,
                                SUBTITLE_APPROVED, BookPaymentRequest, Film,
                                FilmRendition, FilmSubtitle, MediaBook, MediaCategory, MediaPlayHistory, MediaProgress, MediaPurchase, Playlist,
                                PlaylistSong, Song, UserFavoriteSong)
@@ -103,7 +103,7 @@ def _category_filter(db: Session, kind: str, value: str):
 
 def list_books(db: Session, user: User | None, *, category=None, level=None, q=None, sort="new", special=False, access=None, featured=False,
                page=1, page_size=24) -> dict:
-    stmt = select(MediaBook).where(_published(MediaBook))
+    stmt = select(MediaBook).where(_published(MediaBook), MediaBook.access_type != ACCESS_COURSE)  # level books live on the VIZU-Books shelf only
     if category:
         stmt = stmt.where(MediaBook.category_id == _category_filter(db, KIND_BOOK, category))
     if level in c.LEVELS:
@@ -169,6 +169,23 @@ def list_films(db: Session, user: User | None, *, category=None, level=None, q=N
     rows, meta = _paginate(db, stmt.order_by(*_order(Film, sort, Film.view_count)), page, page_size)
     owned, cats = c.owned_ids(db, user, KIND_FILM), {}
     return {"items": [film_card(db, user, f, owned, cats) for f in rows], **meta}
+
+
+def ebooks_shelf(db: Session, user: User) -> dict:
+    """VIZU-Books Javoni: one slot per level A1–C1. SOON = no book uploaded (or not published) yet, LOCKED = the book exists but the student has not got the level's
+    course, OPEN = the student may read it. Only text, the public cover and the page count are returned here; the file comes through `open` after the access check."""
+    books = {b.level: b for b in db.scalars(select(MediaBook).where(MediaBook.access_type == ACCESS_COURSE, _published(MediaBook)))}
+    items = []
+    for level in c.LEVELS:
+        book = books.get(level)
+        if book is None or not book.file_key:
+            items.append({"level": level, "state": "SOON", "book": None})
+            continue
+        state = "OPEN" if c.can_access(db, user, KIND_BOOK, book) else "LOCKED"
+        items.append({"level": level, "state": state, "book": {
+            "id": book.id, "title": book.title, "author": book.author, "description": book.description, "cover_url": c.cover_url(KIND_BOOK, book),
+            "page_count": book.page_count, "progress": progress(db, user, KIND_BOOK, book.id) if state == "OPEN" else None}})
+    return {"items": items, "count": sum(1 for i in items if i["book"])}
 
 
 def previewable(book: MediaBook) -> bool:
@@ -670,7 +687,7 @@ def my_purchases(db: Session, user: User) -> list[dict]:
 
 
 def overview(db: Session, user: User) -> dict:
-    count = lambda m: db.scalar(select(func.count()).select_from(m).where(_published(m))) or 0  # noqa: E731
-    return {"counts": {"books": count(MediaBook), "songs": count(Song), "films": count(Film)},
+    count = lambda m, *where: db.scalar(select(func.count()).select_from(m).where(_published(m), *where)) or 0  # noqa: E731
+    return {"counts": {"books": count(MediaBook, MediaBook.access_type != ACCESS_COURSE), "songs": count(Song), "films": count(Film)},
             "continue": continue_list(db, user, limit=6), "special_offers": special_offers(db, user, 8),
             "featured_film": next(iter(list_films(db, user, featured=True, page_size=1)["items"]), None)}

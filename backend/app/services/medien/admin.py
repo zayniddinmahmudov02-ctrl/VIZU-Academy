@@ -18,7 +18,7 @@ from sqlalchemy import delete, func, select, text
 from sqlalchemy.orm import Session
 
 from app.core.audit import write_audit
-from app.models.medien import (ACCESS_FREE, ACCESS_PAID, ACCESS_TYPES, KIND_BOOK, KIND_FILM, KIND_SONG, PURCHASE_GRANTED, PURCHASE_REJECTED,
+from app.models.medien import (ACCESS_COURSE, ACCESS_FREE, ACCESS_PAID, ACCESS_TYPES, KIND_BOOK, KIND_FILM, KIND_SONG, PURCHASE_GRANTED, PURCHASE_REJECTED,
                                PURCHASE_REQUESTED, PURCHASE_REVOKED, SOURCE_UPLOAD, STATUS_PUBLISHED, STATUSES, SUBTITLE_APPROVED, SUBTITLE_DRAFT,
                                Film, FilmRendition, FilmSubtitle, MediaBook,
                                MediaCategory, MediaPlayHistory, MediaProgress, MediaPurchase, Playlist, PlaylistSong, Song, UserFavoriteSong)
@@ -104,15 +104,29 @@ def clean(db: Session, kind: str, data: dict, current=None) -> dict:
             if cat is None or cat.kind != kind:
                 raise c.err(422, "INVALID_CATEGORY")
         out["category_id"] = UUID(str(cid)) if cid else None
-    # access: FREE has no price; PAID needs one; an old price only counts when it is higher
+    # access: FREE has no price; PAID needs one; COURSE (level book) needs a level; an old price only counts when it is higher
     touch = {"access_type", "price", "old_price", "is_special_offer"} & set(data)
+    if current is not None and "level" in data and getattr(current, "access_type", None) == ACCESS_COURSE:
+        touch.add("access_type")
     if touch or current is None:
         access = data.get("access_type", current.access_type if current else ACCESS_FREE)
         if access not in ACCESS_TYPES:
             raise c.err(422, "INVALID_ACCESS_TYPE")
         price = _int(data["price"], "price", 1, 100_000_000) if "price" in data else (current.price if current else None)
         old = _int(data["old_price"], "old_price", 1, 100_000_000) if "old_price" in data else (current.old_price if current else None)
-        if access == ACCESS_PAID:
+        if access == ACCESS_COURSE:  # a level book of the VIZU-Books shelf: books only, a level, one book per level, never a price or an offer
+            level = out["level"] if "level" in out else (current.level if current else None)
+            if kind != KIND_BOOK:
+                raise c.err(422, "INVALID_ACCESS_TYPE: COURSE is for books only.")
+            if level is None:
+                raise c.err(422, "LEVEL_REQUIRED: a level book needs its level (A1–C1).")
+            other = db.scalar(select(MediaBook.id).where(MediaBook.access_type == ACCESS_COURSE, MediaBook.level == level,
+                                                         MediaBook.id != (current.id if current else None)))
+            if other:
+                raise c.err(409, f"LEVEL_BOOK_EXISTS: the shelf already has a book for {level}.")
+            price = old = None
+            out["is_special_offer"] = False
+        elif access == ACCESS_PAID:
             if price is None:
                 raise c.err(422, "PRICE_REQUIRED: a PAID item needs a price.")
             if old is not None and old <= price:
@@ -313,6 +327,78 @@ async def set_book_file(db: Session, user: User, book: MediaBook, file: UploadFi
     db.refresh(book)
     _audit(db, user, "medien_book_file", f"{book.id} {size} bytes {pages} pages")
     return book
+
+
+async def book_file_init(db: Session, user: User, book: MediaBook, filename: str, size: int) -> dict:
+    """Starts a chunked book upload (a PDF up to 1 GB; the Cloudflare request limit rules out one request). Same chunk flow as the films."""
+    if not 0 < size <= c.MAX_BOOK_LARGE:
+        raise c.err(422, f"INVALID_SIZE: 1 byte – {c.MAX_BOOK_LARGE // (1024 * c.MB)} GB.")
+    if not (filename or "").lower().endswith(".pdf"):
+        raise c.err(422, "UNSUPPORTED_FILE: the book must be a PDF.")
+    upload_id = uuid4().hex
+    folder = _chunk_dir(upload_id)
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / "meta.json").write_text(json.dumps({"book_id": str(book.id), "user_id": str(user.id), "name": (filename or "")[:255], "size": size}))
+    return {"upload_id": upload_id, "chunk_size": CHUNK_SIZE, "chunks": -(-size // CHUNK_SIZE), "max_size": c.MAX_BOOK_LARGE}
+
+
+def _book_meta(upload_id: str, book: MediaBook) -> tuple[Path, dict]:
+    folder = _chunk_dir(upload_id)
+    try:
+        meta = json.loads((folder / "meta.json").read_text())
+    except (OSError, ValueError):
+        raise c.err(404, "UPLOAD_NOT_FOUND") from None
+    if meta.get("book_id") != str(book.id):
+        raise c.err(404, "UPLOAD_NOT_FOUND")
+    return folder, meta
+
+
+async def book_file_part(book: MediaBook, upload_id: str, index: int, stream) -> int:
+    folder, meta = _book_meta(upload_id, book)
+    if not 0 <= index < -(-meta["size"] // CHUNK_SIZE):
+        raise c.err(422, "INVALID_CHUNK_INDEX")
+    target, written = folder / f"part_{index:06d}", 0
+    with open(target, "wb") as handle:
+        async for piece in stream:
+            written += len(piece)
+            if written > MAX_CHUNK:
+                handle.close()
+                target.unlink(missing_ok=True)
+                raise c.err(413, "CHUNK_TOO_LARGE")
+            await asyncio.to_thread(handle.write, piece)
+    return written
+
+
+async def book_file_complete(db: Session, user: User, book: MediaBook, upload_id: str) -> MediaBook:
+    folder, meta = _book_meta(upload_id, book)
+    total = -(-meta["size"] // CHUNK_SIZE)
+    missing = [i for i in range(total) if not (folder / f"part_{i:06d}").is_file()]
+    if missing:
+        raise c.err(409, f"MISSING_CHUNKS: {len(missing)} of {total} chunks are missing (first: {missing[0]}).")
+    if c.sniff_pdf((folder / "part_000000").read_bytes()[:16]) is None:
+        shutil.rmtree(folder, ignore_errors=True)
+        raise c.err(400, "UNSUPPORTED_FILE: the book file (PDF) has an unsupported or unreadable format.")
+    key = f"books/{uuid4().hex}.pdf"
+    size = await asyncio.to_thread(_assemble, folder, total, meta["size"], key)
+    shutil.rmtree(folder, ignore_errors=True)
+    if size != meta["size"]:
+        await c.remove_file(key)
+        raise c.err(422, "SIZE_MISMATCH: the assembled file does not have the announced size.")
+    pages = await asyncio.to_thread(pdf_tools.page_count, c.storage.ROOT / key)
+    old = book.file_key
+    book.file_key, book.file_format, book.file_size, book.page_count = key, "pdf", size, pages
+    book.original_name = (meta["name"] or "")[:255] or None
+    db.commit()
+    drop_previews(book.id)
+    await c.remove_file(old)
+    db.refresh(book)
+    _audit(db, user, "medien_book_file", f"{book.id} {size} bytes {pages} pages (chunked)")
+    return book
+
+
+def book_file_abort(book: MediaBook, upload_id: str) -> None:
+    folder, _ = _book_meta(upload_id, book)
+    shutil.rmtree(folder, ignore_errors=True)
 
 
 # ---------------- songs ----------------

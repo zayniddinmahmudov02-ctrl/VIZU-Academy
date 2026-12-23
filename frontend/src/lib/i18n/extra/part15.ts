@@ -1,5 +1,22 @@
 /** [en, ru] — mandatory phone verification (namespace verify; uz / de in ../verification-translations.ts). */
 export const part15: Record<string, Record<string, [string, string]>> = {
+  ebooks: {
+    nav: ["E-books", "E-books"],
+    title: ["E-BOOKS", "E-BOOKS"],
+    sub: ["The library and the VIZU level books", "Библиотека и книги уровней VIZU"],
+    shelfTitle: ["VIZU-BOOKS SHELF", "ПОЛКА VIZU-BOOKS"],
+    shelfSub: ["The books of levels A1 to C1. A book opens for everyone who bought the course of that level.", "Книги уровней A1–C1. Книга открывается тем, кто купил курс этого уровня."],
+    soon: ["In preparation", "Готовится"],
+    soonHint: ["The book of this level is being prepared.", "Книга этого уровня готовится."],
+    levelBook: ["{level} book", "Книга {level}"],
+    pages: ["{n} pages", "{n} стр."],
+    open: ["Read", "Читать"],
+    locked: ["Course required", "Нужен курс"],
+    buyCourse: ["Buy the {level} course", "Купить курс {level}"],
+    courseNote: ["This book opens for everyone who bought the {level} course.", "Эта книга открывается тем, кто купил курс {level}."],
+    badge: ["Course book", "Книга курса"],
+    error: ["The shelf could not be loaded.", "Не удалось загрузить полку."],
+  },
   verify: {
     title: ["Verify your phone number", "Подтвердите номер телефона"],
     intro: [

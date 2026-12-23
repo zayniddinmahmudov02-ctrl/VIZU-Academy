@@ -20,9 +20,10 @@ from app.core.security.jwt import create_access_token, decode_access_token
 from app.core.security.roles import UserRole
 from app.core.storage.local import UploadTooLarge
 from app.core.storage.protected_local import ProtectedMedienStorage
-from app.models.medien import (ACCESS_PAID, KIND_BOOK, KIND_FILM, KIND_SONG, PURCHASE_GRANTED, STATUS_PUBLISHED, Film, MediaBook,
+from app.models.medien import (ACCESS_COURSE, ACCESS_FREE, ACCESS_PAID, KIND_BOOK, KIND_FILM, KIND_SONG, PURCHASE_GRANTED, STATUS_PUBLISHED, Film, MediaBook,
                                MediaPurchase, Song)
 from app.models.user import User
+from app.services.vizu_pay.access import can_access_level_content
 
 storage = ProtectedMedienStorage()
 MODELS = {KIND_BOOK: MediaBook, KIND_SONG: Song, KIND_FILM: Film}
@@ -31,6 +32,7 @@ MB = 1024 * 1024
 MAX_COVER, MAX_BOOK, MAX_AUDIO, MAX_VIDEO_SINGLE, MAX_SUBTITLE = 8 * MB, 300 * MB, 100 * MB, 90 * MB, 2 * MB
 MAX_RECEIPT = 8 * MB
 MAX_VIDEO = 8 * 1024 * MB
+MAX_BOOK_LARGE = 1024 * MB  # a book sent in chunks (admin → Bibliothek): up to 1 GB
 LEVELS = ("A1", "A2", "B1", "B2", "C1")
 
 
@@ -151,10 +153,16 @@ def item_or_404(db: Session, kind: str, item_id: UUID, user: User | None = None)
 
 
 def owned_ids(db: Session, user: User | None, kind: str) -> set:
+    """Ids the user may open besides the FREE ones: GRANTED purchases and, for books, the level books (COURSE) of the levels whose course they have."""
     if user is None:
         return set()
-    return set(db.scalars(select(MediaPurchase.content_id).where(MediaPurchase.user_id == user.id, MediaPurchase.content_type == kind,
-                                                                  MediaPurchase.status == PURCHASE_GRANTED)))
+    owned = set(db.scalars(select(MediaPurchase.content_id).where(MediaPurchase.user_id == user.id, MediaPurchase.content_type == kind,
+                                                                   MediaPurchase.status == PURCHASE_GRANTED)))
+    if kind == KIND_BOOK:
+        for book_id, level in db.execute(select(MediaBook.id, MediaBook.level).where(MediaBook.access_type == ACCESS_COURSE, MediaBook.status == STATUS_PUBLISHED)):
+            if can_access_level_content(user, level):
+                owned.add(book_id)
+    return owned
 
 
 def can_access(db: Session, user: User | None, kind: str, item) -> bool:
@@ -162,6 +170,8 @@ def can_access(db: Session, user: User | None, kind: str, item) -> bool:
         return True
     if item.status != STATUS_PUBLISHED:
         return False
+    if item.access_type == ACCESS_COURSE:  # a level book: the level's course (same rule as the paid lessons of the level)
+        return user is not None and can_access_level_content(user, item.level)
     if item.access_type != ACCESS_PAID:
         return True
     return user is not None and item.id in owned_ids(db, user, kind)
@@ -219,7 +229,7 @@ def discount_percent(item) -> int | None:
 
 
 def base_card(kind: str, item, owned: set | None = None, staff: bool = False) -> dict:
-    has = staff or item.access_type != ACCESS_PAID or (owned is not None and item.id in owned)
+    has = staff or item.access_type == ACCESS_FREE or (owned is not None and item.id in owned)
     return {"id": item.id, "kind": kind, "title": item.title, "description": item.description, "cover_url": cover_url(kind, item),
             "language": item.language, "level": item.level, "access_type": item.access_type, "price": item.price,
             "old_price": item.old_price, "discount_percent": discount_percent(item), "is_special_offer": item.is_special_offer,

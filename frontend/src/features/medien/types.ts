@@ -5,7 +5,8 @@ import type { Cue, PlayerState, SubtitlePrefs } from "./lib/subtitles";
 export type { Cue, PlayerState, SubtitlePrefs };
 
 export type MediaKind = "BOOK" | "SONG" | "FILM";
-export type AccessType = "FREE" | "PAID";
+export type AccessType = "FREE" | "PAID" | "COURSE";
+export type ShelfState = "SOON" | "LOCKED" | "OPEN";
 export type Level = "A1" | "A2" | "B1" | "B2" | "C1";
 export const LEVELS: Level[] = ["A1", "A2", "B1", "B2", "C1"];
 
@@ -167,3 +168,10 @@ export interface LookupResult {
 }
 
 export interface PurchaseInfo { id: string; kind: MediaKind; content_id: string; title: string | null; price: number | null; status: string; created_at: string }
+
+/** VIZU-Books Javoni: one slot per level (GET /medien/ebooks/shelf); `book` is null while the level is "in preparation". */
+export interface EbookSlot {
+  level: Level;
+  state: ShelfState;
+  book: { id: string; title: string; author: string | null; description: string | null; cover_url: string | null; page_count: number | null; progress: Progress | null } | null;
+}

@@ -1,4 +1,5 @@
 import {
+  BookMarked,
   Award,
   Bot,
   BookOpen,
@@ -69,6 +70,12 @@ export const sidebarItems = [
     titleKey: "sidebar.medien",
     href: "/medien",
     icon: Library,
+  },
+  // E-books (2026-12-23): the Bibliothek and the level books shelf "VIZU-BOOKS JAVONI"
+  {
+    titleKey: "ebooks.nav",
+    href: "/e-books",
+    icon: BookMarked,
   },
   {
     titleKey: "sidebar.informationen",
