@@ -21,7 +21,7 @@ function silentWav(seconds = 0.4, rate = 16000): string {
 const usage = (used: number) => ({ limit_seconds: 1200, used_seconds: used, remaining_seconds: 1200 - used, turns: used ? 1 : 0, day: "2026-12-23", timezone: "Asia/Tashkent" });
 const status = (used = 0, extra: Record<string, unknown> = {}) => ({
   ...usage(used), modes: ["talk", "exam", "coach", "role"], scenarios: ["restaurant", "doctor", "shop", "station", "hotel", "interview", "phone", "neighbour"],
-  emotions: ["neutral", "happy", "curious", "thinking", "surprised", "proud", "concerned", "encouraging"], levels: ["A1", "A2", "B1", "B2", "C1"], stt: true, tts: true, llm: true, ...extra,
+  emotions: ["neutral", "happy", "curious", "thinking", "surprised", "proud", "concerned", "encouraging"], levels: ["A1", "A2", "B1", "B2", "C1"], stt: true, tts: true, tts_uz: true, llm: true, ...extra,
 });
 
 async function stubApi(page: Page, opts: { used?: number; status?: Record<string, unknown> } = {}) {
@@ -30,17 +30,24 @@ async function stubApi(page: Page, opts: { used?: number; status?: Record<string
   await page.route("**/api/v1/ai-teacher/voice-chat/**", async (route) => {
     const url = new URL(route.request().url());
     const path = url.pathname.replace(/^.*voice-chat\//, "");
-    calls.push({ path, body: route.request().postData() ?? "" });
+    const body = route.request().postData() ?? "";
+    calls.push({ path, body });
+    const uz = /name="reply_lang"\s+uz/.test(body);
     const json = (body: unknown, code = 200) => route.fulfill({ status: code, contentType: "application/json", body: JSON.stringify(body) });
     if (path === "status") return json(status(opts.used ?? 0, opts.status));
     if (path === "start") {
-      return json({ german: "Hallo! Ich bin VIZU-Teacher. Wie heißt du?", uzbek: "Salom! Men VIZU-Teacherman. Isming nima?", correction: null, emotion: "happy", transcript: null, language: null,
-        audio: silentWav(), audio_mime: "audio/wav", speech_seconds: 0.4, charged_seconds: 1, usage: usage(1) });
+      if (uz) {
+        return json({ german: "Hallo, ich heiße Ali.", uzbek: "Salom! Men VIZU-Teacherman. Endi o'zingizni tanishtiring.", correction: null, emotion: "happy", transcript: null, language: null, reply_lang: "uz",
+          clips: [{ lang: "uz", text: "Salom! Men VIZU-Teacherman. Endi o'zingizni tanishtiring.", audio: silentWav(), mime: "audio/wav" }, { lang: "de", text: "Hallo, ich heiße Ali.", audio: silentWav(), mime: "audio/wav" }],
+          speech_seconds: 0.8, charged_seconds: 1, usage: usage(1) });
+      }
+      return json({ german: "Hallo! Ich bin VIZU-Teacher. Wie heißt du?", uzbek: "Salom! Men VIZU-Teacherman. Isming nima?", correction: null, emotion: "happy", transcript: null, language: null, reply_lang: "de",
+        clips: [{ lang: "de", text: "Hallo! Ich bin VIZU-Teacher. Wie heißt du?", audio: silentWav(), mime: "audio/wav" }], speech_seconds: 0.4, charged_seconds: 1, usage: usage(1) });
     }
     turn += 1;
     return json({ german: turn === 1 ? "Schön, dich kennenzulernen! Woher kommst du?" : "Das ist fast richtig. Sag: Ich komme aus Usbekistan.", uzbek: "Tanishganimdan xursandman! Qayerdansan?",
       correction: turn === 1 ? null : "Ich komme aus Usbekistan (aus + Dativ)", emotion: turn === 1 ? "proud" : "encouraging", transcript: "Ich heiße Ali.", language: "de",
-      audio: silentWav(), audio_mime: "audio/wav", speech_seconds: 0.4, charged_seconds: 2, usage: usage(1 + turn * 2) });
+      reply_lang: "de", clips: [{ lang: "de", text: "Schön, dich kennenzulernen!", audio: silentWav(), mime: "audio/wav" }], speech_seconds: 0.4, charged_seconds: 2, usage: usage(1 + turn * 2) });
   });
   return calls;
 }
@@ -154,6 +161,36 @@ test.describe("AI Teacher panels + VIZU-Teacher voice stage", () => {
     await expect(page.getByTestId("voice-stage")).toHaveAttribute("data-phase", "idle");
     await page.getByTestId("voice-transcript").locator("summary").click();
     await expect(page.getByTestId("voice-transcript")).toContainText("Ich heiße Ali.");
+  });
+
+  test("the DE / UZ switch: Uzbek explanation first, then the German phrase to repeat; the choice is remembered", async ({ page }) => {
+    await login(page);
+    const calls = await stubApi(page);
+    await openVoice(page);
+    await expect(page.getByTestId("voice-lang-de")).toHaveAttribute("aria-pressed", "true");
+    await page.getByTestId("voice-lang-uz").click();
+    await expect(page.getByTestId("voice-lang-uz")).toHaveAttribute("aria-pressed", "true");
+    await page.getByTestId("voice-mic").click();
+    await expect(page.getByTestId("voice-caption-uz")).toContainText("Endi o'zingizni tanishtiring", { timeout: 15_000 });
+    await expect(page.getByTestId("voice-phrase")).toContainText("Hallo, ich heiße Ali.");
+    if (SHOTS) await page.getByTestId("voice-stage").screenshot({ path: `${SHOTS}/vt-uz-${test.info().project.name}.png` });
+    expect(calls.find((c) => c.path === "start")!.body).toMatch(/name="reply_lang"\s+uz/);
+    await expect(page.getByTestId("voice-credit")).toContainText("Gapiring");
+    // remembered after a reload; back to German on request
+    await page.reload();
+    await page.getByTestId("ai-tab-voice").click();
+    await expect(page.getByTestId("voice-lang-uz")).toHaveAttribute("aria-pressed", "true");
+    await page.getByTestId("voice-lang-de").click();
+    await expect(page.getByTestId("voice-lang-de")).toHaveAttribute("aria-pressed", "true");
+  });
+
+  test("the Uzbek voice is missing: the switch still works and says so", async ({ page }) => {
+    await login(page);
+    await stubApi(page, { status: { tts_uz: false } });
+    await openVoice(page);
+    await page.getByTestId("voice-lang-uz").click();
+    await expect(page.getByTestId("voice-uz-note")).toBeVisible();
+    await expect(page.getByTestId("voice-credit")).toHaveCount(0);
   });
 
   test("the 20 minutes are used up: the stage is locked and points to the text chat", async ({ page }) => {

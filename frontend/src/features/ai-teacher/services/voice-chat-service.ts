@@ -2,7 +2,7 @@ import { isAxiosError } from "axios";
 
 import { api } from "@/services/api";
 import type { Level } from "./ai-teacher-service";
-import type { TeacherEmotion, VoiceMode, VoiceScenario } from "../lib/voice-chat-model";
+import type { ReplyLang, TeacherEmotion, VoiceMode, VoiceScenario } from "../lib/voice-chat-model";
 
 /** VIZU-Teacher voice chat API (`/api/v1/ai-teacher/voice-chat/*`): 20 minutes of conversation per student and day, enforced by the server. */
 
@@ -22,7 +22,18 @@ export interface VoiceChatStatus extends VoiceChatUsage {
   levels: Level[];
   stt: boolean;
   tts: boolean;
+  /** the Uzbek voice of the local worker; without it the browser voice (or the text alone) is used in the Uzbek switch */
+  tts_uz?: boolean;
   llm: boolean;
+}
+
+/** One piece of what the teacher says aloud: the Uzbek explanation, then the German phrase (German switch: only the German sentence). */
+export interface VoiceClip {
+  lang: "de" | "uz";
+  text: string;
+  /** base64 WAV; null = the local voice is down and the browser voice reads `text` */
+  audio: string | null;
+  mime: string;
 }
 
 export interface VoiceChatReply {
@@ -32,9 +43,8 @@ export interface VoiceChatReply {
   emotion: TeacherEmotion;
   transcript: string | null;
   language: string | null;
-  /** base64 WAV of the German answer; null = the local voice is down and the browser voice reads `german` */
-  audio: string | null;
-  audio_mime: string;
+  reply_lang: ReplyLang;
+  clips: VoiceClip[];
   speech_seconds: number;
   charged_seconds: number;
   usage: VoiceChatUsage;
@@ -44,6 +54,7 @@ export interface VoiceChatSettings {
   mode: VoiceMode;
   level: Level;
   scenario: VoiceScenario;
+  replyLang: ReplyLang;
 }
 
 export const voiceChatKeys = { status: ["ai-teacher", "voice-chat", "status"] as const };
@@ -53,6 +64,7 @@ function settingsForm(settings: VoiceChatSettings): FormData {
   form.append("mode", settings.mode);
   form.append("level", settings.level);
   if (settings.mode === "role") form.append("scenario", settings.scenario);
+  form.append("reply_lang", settings.replyLang);
   return form;
 }
 

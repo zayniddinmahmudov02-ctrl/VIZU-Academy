@@ -18,15 +18,21 @@ import {
   type VoiceChatReply,
   type VoiceChatSettings,
   type VoiceChatStatus,
+  type VoiceClip,
 } from "../services/voice-chat-service";
 import {
+  REPLY_LANGS,
+  REPLY_LANG_STORAGE_KEY,
   VOICE_MODES,
   VOICE_SCENARIOS,
   faceFor,
   formatClock,
   historyPayload,
   normalizeEmotion,
+  normalizeReplyLang,
+  speechTag,
   timeState,
+  type ReplyLang,
   type TeacherEmotion,
   type VoiceMode,
   type VoicePhase,
@@ -59,6 +65,14 @@ export default function AiTeacherVoiceChat({ onOpenText }: { onOpenText: () => v
   const [level, setLevel] = useState<Level>("A1");
   const [scenario, setScenario] = useState<VoiceScenario>("restaurant");
   const [auto, setAuto] = useState(true);
+  // the DE / UZ choice is remembered on this device (the first render is the loading state, so reading it here cannot mismatch the server markup)
+  const [replyLang, setReplyLang] = useState<ReplyLang>(() => {
+    try {
+      return typeof window === "undefined" ? "de" : normalizeReplyLang(window.localStorage.getItem(REPLY_LANG_STORAGE_KEY));
+    } catch {
+      return "de";
+    }
+  });
   const [session, setSession] = useState(false);
   const [phase, setPhase] = useState<VoicePhase>("idle");
   const [emotion, setEmotion] = useState<TeacherEmotion>("neutral");
@@ -66,7 +80,7 @@ export default function AiTeacherVoiceChat({ onOpenText }: { onOpenText: () => v
   const [notice, setNotice] = useState<string | null>(null);
   const [talkLoop, setTalkLoop] = useState(false);
 
-  const settingsRef = useRef<VoiceChatSettings>({ mode, level, scenario });
+  const settingsRef = useRef<VoiceChatSettings>({ mode, level, scenario, replyLang });
   const autoRef = useRef(auto);
   const turnsRef = useRef<VoiceTurn[]>([]);
   const runId = useRef(0);
@@ -76,11 +90,21 @@ export default function AiTeacherVoiceChat({ onOpenText }: { onOpenText: () => v
   const raf = useRef(0);
   const robotRef = useRef<SVGSVGElement>(null);
   const remainingRef = useRef(0);
+  const skipped = useRef(false);
 
   useEffect(() => {
-    settingsRef.current = { mode, level, scenario };
+    settingsRef.current = { mode, level, scenario, replyLang };
     autoRef.current = auto;
-  }, [mode, level, scenario, auto]);
+  }, [mode, level, scenario, auto, replyLang]);
+
+  function chooseReplyLang(next: ReplyLang) {
+    setReplyLang(next); // applies from the next answer; a running conversation goes on
+    try {
+      window.localStorage.setItem(REPLY_LANG_STORAGE_KEY, next);
+    } catch {
+      /* not remembered */
+    }
+  }
 
   const data: VoiceChatStatus | undefined = status.data;
   const remaining = data?.remaining_seconds ?? 0;
@@ -124,14 +148,23 @@ export default function AiTeacherVoiceChat({ onOpenText }: { onOpenText: () => v
     else el.style.setProperty("--mouth", value.toFixed(2));
   }
 
-  /** Plays the German answer: the server's WAV through Web Audio (the mouth follows its level), else the browser voice. Resolves when it ends or is skipped. */
+  /** Plays what the teacher says, clip after clip (Uzbek explanation, then the German phrase). Resolves when it ends or is skipped. */
   async function playReply(reply: VoiceChatReply, id: number): Promise<void> {
     setPhase("speaking");
     setTalkLoop(false);
+    skipped.current = false;
+    for (const clip of reply.clips) {
+      if (runId.current !== id || skipped.current) return;
+      await playClip(clip, id);
+    }
+  }
+
+  /** One clip: the server's WAV through Web Audio (the mouth follows its level), else the browser voice of that language. */
+  async function playClip(clip: VoiceClip, id: number): Promise<void> {
     const ctx = audioCtx.current;
-    if (reply.audio && ctx) {
+    if (clip.audio && ctx) {
       try {
-        const bytes = Uint8Array.from(atob(reply.audio), (c) => c.charCodeAt(0));
+        const bytes = Uint8Array.from(atob(clip.audio), (c) => c.charCodeAt(0));
         const buffer = await ctx.decodeAudioData(bytes.buffer);
         if (runId.current !== id) return;
         await new Promise<void>((resolve) => {
@@ -159,6 +192,7 @@ export default function AiTeacherVoiceChat({ onOpenText }: { onOpenText: () => v
           };
           source.onended = done;
           stopPlayback.current = () => {
+            skipped.current = true;
             source.onended = null;
             try {
               source.stop();
@@ -184,20 +218,25 @@ export default function AiTeacherVoiceChat({ onOpenText }: { onOpenText: () => v
         setTalkLoop(false);
         resolve();
       };
-      if (!synth) {
-        const timer = window.setTimeout(done, Math.max(1500, reply.german.split(/\s+/).length * 420));
+      // no browser voice for this language (Uzbek is rare): the text on the stage is the answer, give it time to be read
+      const tag = speechTag(clip.lang);
+      const hasVoice = !!synth && synth.getVoices().some((v) => v.lang.toLowerCase().startsWith(tag.slice(0, 2)));
+      if (!synth || (clip.lang !== "de" && !hasVoice)) {
+        const timer = window.setTimeout(done, Math.max(1500, clip.text.split(/\s+/).length * 420));
         stopPlayback.current = () => {
+          skipped.current = true;
           window.clearTimeout(timer);
           done();
         };
         return;
       }
-      const utterance = new SpeechSynthesisUtterance(reply.german);
-      utterance.lang = "de-DE";
+      const utterance = new SpeechSynthesisUtterance(clip.text);
+      utterance.lang = tag;
       utterance.rate = 0.95;
       utterance.onend = done;
       utterance.onerror = done;
       stopPlayback.current = () => {
+        skipped.current = true;
         utterance.onend = null;
         utterance.onerror = null;
         synth.cancel();
@@ -211,7 +250,7 @@ export default function AiTeacherVoiceChat({ onOpenText }: { onOpenText: () => v
   function applyReply(reply: VoiceChatReply) {
     const next: VoiceTurn[] = [...turnsRef.current];
     if (reply.transcript) next.push({ role: "user", text: reply.transcript });
-    next.push({ role: "assistant", text: reply.german, uzbek: reply.uzbek, correction: reply.correction, emotion: normalizeEmotion(reply.emotion) });
+    next.push({ role: "assistant", text: reply.german, uzbek: reply.uzbek, correction: reply.correction, emotion: normalizeEmotion(reply.emotion), replyLang: reply.reply_lang });
     turnsRef.current = next;
     setTurns(next);
     setEmotion(normalizeEmotion(reply.emotion));
@@ -419,8 +458,17 @@ export default function AiTeacherVoiceChat({ onOpenText }: { onOpenText: () => v
               {showHeard && lastLearner && <p className="vt-heard">{t("aiTeacher.voiceChat.you")}: {lastLearner.text}</p>}
               {lastTeacher && phase !== "thinking" ? (
                 <>
-                  <p className="vt-german" lang="de">{lastTeacher.text}</p>
-                  {lastTeacher.uzbek && <p className="vt-uzbek" lang="uz">{lastTeacher.uzbek}</p>}
+                  {lastTeacher.replyLang === "uz" ? (
+                    <>
+                      <p className="vt-german" lang="uz" data-testid="voice-caption-uz">{lastTeacher.uzbek}</p>
+                      {lastTeacher.text && <p className="vt-phrase" lang="de" data-testid="voice-phrase"><span>{t("aiTeacher.voiceChat.sayIt")}</span> {lastTeacher.text}</p>}
+                    </>
+                  ) : (
+                    <>
+                      <p className="vt-german" lang="de">{lastTeacher.text}</p>
+                      {lastTeacher.uzbek && <p className="vt-uzbek" lang="uz">{lastTeacher.uzbek}</p>}
+                    </>
+                  )}
                   {lastTeacher.correction && <p className="vt-correction" data-testid="voice-correction">✎ {t("aiTeacher.voiceChat.correction")} {lastTeacher.correction}</p>}
                 </>
               ) : (
@@ -437,6 +485,11 @@ export default function AiTeacherVoiceChat({ onOpenText }: { onOpenText: () => v
               {session && (
                 <button type="button" className="vt-ghost" onClick={end} data-testid="voice-end"><Square size={13} />{t("aiTeacher.voiceChat.end")}</button>
               )}
+              <div className="vt-lang" role="group" aria-label={t("aiTeacher.voiceChat.replyLang")} title={t("aiTeacher.voiceChat.replyLangHint")} data-testid="voice-lang">
+                {REPLY_LANGS.map((l) => (
+                  <button key={l} type="button" aria-pressed={replyLang === l} data-testid={`voice-lang-${l}`} onClick={() => chooseReplyLang(l)}>{l.toUpperCase()}</button>
+                ))}
+              </div>
               <button type="button" className="vt-ghost" aria-pressed={auto} onClick={() => setAuto((v) => !v)} title={t("aiTeacher.voiceChat.autoHint")} data-testid="voice-auto">
                 {t("aiTeacher.voiceChat.auto")}
               </button>
@@ -455,6 +508,7 @@ export default function AiTeacherVoiceChat({ onOpenText }: { onOpenText: () => v
       </div>
 
       {!data?.tts && <p className="text-center text-xs text-text-muted" data-testid="voice-browser-note">{t("aiTeacher.voiceChat.browserVoice")}</p>}
+      {replyLang === "uz" && !data?.tts_uz && <p className="text-center text-xs text-text-muted" data-testid="voice-uz-note">{t("aiTeacher.voiceChat.uzVoiceMissing")}</p>}
       <details className="mx-auto max-w-3xl rounded-card bg-surface-card p-3 text-sm ring-1 ring-surface-border" data-testid="voice-transcript">
         <summary className="cursor-pointer font-semibold text-text-primary">{t("aiTeacher.voiceChat.transcript")}</summary>
         {turns.length === 0 ? (
@@ -464,14 +518,15 @@ export default function AiTeacherVoiceChat({ onOpenText }: { onOpenText: () => v
             {turns.map((turn, i) => (
               <li key={i} className={turn.role === "user" ? "text-text-secondary" : "text-text-primary"}>
                 <span className="font-bold">{turn.role === "user" ? t("aiTeacher.voiceChat.you") : "VIZU-Teacher"}: </span>
-                {turn.text}
-                {turn.uzbek && <span className="block text-xs text-text-muted">{turn.uzbek}</span>}
+                {turn.replyLang === "uz" ? turn.uzbek : turn.text}
+                {turn.replyLang === "uz" ? (turn.text && <span className="block text-xs text-text-muted">{turn.text}</span>) : (turn.uzbek && <span className="block text-xs text-text-muted">{turn.uzbek}</span>)}
               </li>
             ))}
           </ul>
         )}
       </details>
       <p className="mx-auto max-w-3xl text-center text-xs text-text-muted">{t("aiTeacher.voiceChat.privacy")}</p>
+      {data?.tts_uz && <p className="mx-auto max-w-3xl text-center text-[0.68rem] text-text-muted" data-testid="voice-credit">{t("aiTeacher.voiceChat.uzCredit")}</p>}
     </div>
   );
 }

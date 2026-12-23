@@ -10,6 +10,8 @@ import {
   historyPayload,
   languageLabel,
   normalizeEmotion,
+  normalizeReplyLang,
+  speechTag,
   timeState,
   usedShare,
 } from "../../src/features/ai-teacher/lib/voice-chat-model.ts";
@@ -62,4 +64,29 @@ test("language label", () => {
   assert.equal(languageLabel("de"), "de");
   assert.equal(languageLabel("en"), "other");
   assert.equal(languageLabel(null), null);
+});
+
+test("the DE / UZ switch: only 'uz' selects Uzbek, anything else (old storage, garbage) is German", () => {
+  assert.equal(normalizeReplyLang("uz"), "uz");
+  for (const v of ["de", "", null, undefined, "UZ", "tr", 3]) assert.equal(normalizeReplyLang(v), "de");
+});
+
+test("the browser voice tag follows the clip language", () => {
+  assert.equal(speechTag("uz"), "uz-UZ");
+  assert.equal(speechTag("de"), "de-DE");
+  assert.equal(speechTag("anything"), "de-DE");
+});
+
+test("history keeps the Uzbek explanation when a turn has no German phrase", () => {
+  const out = historyPayload([
+    { role: "user", text: "Salom" },
+    { role: "assistant", text: "", uzbek: "Salom degani Hallo.", replyLang: "uz" },
+    { role: "assistant", text: "Hallo!", uzbek: "Salom!" },
+    { role: "assistant", text: "  ", uzbek: "" },
+  ]);
+  assert.deepEqual(out, [
+    { role: "user", text: "Salom" },
+    { role: "assistant", text: "Salom degani Hallo." },
+    { role: "assistant", text: "Hallo!" },
+  ]);
 });
