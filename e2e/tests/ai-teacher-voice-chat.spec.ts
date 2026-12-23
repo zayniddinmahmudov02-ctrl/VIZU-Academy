@@ -59,6 +59,24 @@ async function openVoice(page: Page) {
 }
 
 test.describe("AI Teacher panels + VIZU-Teacher voice stage", () => {
+  test("the switch stays on screen at the end of a long text chat, one tap from the voice chat", async ({ page }) => {
+    await login(page);
+    await stubApi(page);
+    await page.goto("/ai-teacher");
+    await expect(page.getByTestId("ai-thread")).toBeVisible();
+    await page.getByTestId("ai-thread").evaluate((el) => { (el as HTMLElement).style.minHeight = "3500px"; });
+    await page.evaluate(() => { window.scrollTo(0, document.documentElement.scrollHeight); document.querySelector("main")?.scrollTo(0, 99999); });
+    await page.waitForTimeout(300);
+    const tabs = page.getByTestId("ai-teacher-tabs");
+    await expect(tabs).toBeInViewport({ ratio: 1 });
+    const top = (await tabs.boundingBox())!.y;
+    expect(top).toBeGreaterThan(60);
+    expect(top).toBeLessThan(160);
+    if (SHOTS) await page.screenshot({ path: `${SHOTS}/pinned-switch-${test.info().project.name}.png` });
+    await page.getByTestId("ai-tab-voice").click();
+    await expect(page.getByTestId("voice-stage")).toBeVisible({ timeout: 15_000 });
+  });
+
   test("two panels with a switch on top; the voice stage has the right shape, the laptop, the robot, the name and the logo", async ({ page, isMobile }) => {
     await login(page);
     await stubApi(page);
