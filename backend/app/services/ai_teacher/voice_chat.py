@@ -343,12 +343,21 @@ def _gemini_chat(messages: list[dict]) -> str:
         raise AIServiceError(type(exc).__name__) from None
 
 
+def _without_phrase(text: str, phrase: str) -> str:
+    """The Uzbek voice would mangle the German phrase the model quoted inside the Uzbek text; the phrase has its own German clip, so it is removed here ("Endi ayting:" stays as the lead-in)."""
+    stripped = re.sub(re.escape(phrase.rstrip(".!? ")) + r"[.!?]?", " ", text, flags=re.IGNORECASE)
+    stripped = re.sub(r"[\"'«»“”„]\s*[\"'«»“”„]", " ", stripped)  # quotes left empty by the cut
+    return " ".join(stripped.split()).strip()
+
+
 def parse_reply(raw: str, reply_lang: str = "de") -> dict:
     """The model's JSON -> {german, uzbek, correction, emotion}; anything unusable raises AIServiceError.
     German answers need `german`; in the Uzbek language switch `uzbek` is the spoken part and `german` (the phrase to repeat) may be empty."""
     data = _extract_json(raw)
     german = _speakable(data.get("german"))
     uzbek = _speakable(data.get("uzbek")) if reply_lang == "uz" else " ".join(str(data.get("uzbek") or "").split())[:400]
+    if reply_lang == "uz" and german:
+        uzbek = _without_phrase(uzbek, german) or uzbek
     if not (uzbek if reply_lang == "uz" else german):
         raise AIServiceError("empty reply")
     correction = data.get("correction")

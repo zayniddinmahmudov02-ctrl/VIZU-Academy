@@ -147,6 +147,16 @@ class TestUzbekSwitch(unittest.TestCase):
         with self.assertRaises(AIServiceError):  # the German switch still needs German
             self.vc.parse_reply(json.dumps({"uzbek": "Salom", "german": "", "emotion": "happy"}), "de")
 
+    def test_the_german_phrase_is_not_repeated_inside_the_uzbek_text(self):
+        raw = json.dumps({"uzbek": "Kofe buyurtma qilish: \"Ich möchte einen Kaffee bestellen.\" Endi ayting: Ich möchte einen Kaffee bestellen.", "german": "Ich möchte einen Kaffee bestellen.",
+                          "correction": None, "emotion": "happy"})
+        out = self.vc.parse_reply(raw, "uz")
+        self.assertNotIn("Kaffee", out["uzbek"])
+        self.assertIn("Endi ayting:", out["uzbek"])
+        self.assertEqual(out["german"], "Ich möchte einen Kaffee bestellen.")
+        only = json.dumps({"uzbek": "Ich möchte einen Kaffee.", "german": "Ich möchte einen Kaffee.", "emotion": "happy"})
+        self.assertEqual(self.vc.parse_reply(only, "uz")["uzbek"], "Ich möchte einen Kaffee.")  # never ends up empty
+
     def test_uzbek_is_spoken_first_then_the_german_phrase(self):
         said = []
 
