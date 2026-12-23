@@ -63,43 +63,38 @@ test("anonymous visitors are sent to the login page", async ({ page }) => {
 
 test("dashboard: O'yinlar tile instead of the Battle banner, no 'Lernwerkzeuge' heading, Battle inside the games hub", async ({ page, isMobile }) => {
   await login(page);
-  const games = page.getByTestId("dashboard-games-tile");
-  const tools = page.getByTestId("dashboard-learning-tools");
+  const hub = page.getByTestId("dashboard-hub");
+  const games = hub.locator('[data-card="games"]');
   await expect(games).toBeVisible();
   await expect(games).toHaveAttribute("href", "/spiele");
   await expect(games).toContainText("Spiele");
   // 2026-12-06 (owner): the Battle banner and the "Lernwerkzeuge / O'quv vositalari" heading are gone from the dashboard
   await expect(page.getByTestId("dashboard-battle-banner")).toHaveCount(0);
   await expect(page.getByText("Lernwerkzeuge")).toHaveCount(0);
-  await expect(tools.getByRole("link", { name: "Stufe Bestimmung öffnen" })).toBeVisible();
+  await expect(hub.getByRole("link", { name: "Stufe Bestimmung öffnen" })).toBeVisible();
   // 2026-12-23 (owner): the VIZU-Dialogen tile was removed
   await expect(page.getByTestId("dashboard-dialog-tile")).toHaveCount(0);
-  // the Wörterbuch is a quick button under the Werbung banner (no second link in the tools row)
-  await expect(tools.locator('a[href="/woerterbuch"]')).toHaveCount(0);
-  await expect(page.locator('[data-testid="quick-link"][data-link="dictionary"]')).toHaveAttribute("href", "/woerterbuch");
-  // Vorbereitung and the A1–C1 courses are cards of the dashboard hub now (one navigation, no duplicates in the tools row)
-  await expect(tools.getByRole("link", { name: "Zertifikatsprüfungen öffnen" })).toHaveCount(0);
+  // 2026-12-23: every entry (Wörterbuch, Vorbereitung, A1–C1 courses, games, level check ...) is a card of the one dashboard hub
+  await expect(hub.locator('[data-card="dictionary"]')).toHaveAttribute("href", "/woerterbuch");
+  await expect(hub.getByRole("link", { name: "Zertifikatsprüfungen öffnen" })).toHaveCount(0);
   await expect(page.getByTestId("dashboard-hub").locator('[data-card="prep"]')).toHaveAttribute("href", "/vorbereitung");
   await expect(page.getByTestId("dashboard-hub").getByRole("heading", { name: "A1–C1 Kurse" })).toBeVisible();
-  await expect(page.getByTestId("hub-card")).toHaveCount(5);
+  await expect(page.getByTestId("hub-card")).toHaveCount(12);
   await expect(page.getByTestId("dashboard-stats")).toBeVisible();
   await expect(page.getByTestId("dashboard-achievements")).toHaveCount(0);
   await expect(page.getByTestId("dashboard-certificates")).toHaveCount(0);
 
-  await tools.getByRole("link", { name: "Stufe Bestimmung öffnen" }).click();
+  await hub.getByRole("link", { name: "Stufe Bestimmung öffnen" }).click();
   await expect(page).toHaveURL(/\/vizu-multilevel$/);
   await expect(page.getByRole("heading", { name: "Stufe Bestimmung" })).toBeVisible();
   await expect(page.getByText("Bestimme dein aktuelles Deutschniveau.")).toBeVisible();
   await page.goto("/dashboard");
-  await page.locator('[data-testid="quick-link"][data-link="dictionary"]').click();
+  await page.locator('[data-testid="hub-card"][data-card="dictionary"]').click();
   await expect(page).toHaveURL(/\/woerterbuch$/);
   await page.goto("/dashboard");
 
-  const gamesBox = await games.boundingBox();
-  const hubBox = await page.getByTestId("dashboard-hub").boundingBox();
-  expect(hubBox!.y).toBeLessThan(gamesBox!.y); // the five main cards come first, the O'yinlar tile follows directly below
-  // starts on the first screen (above it: the compact Werbung banner and, since 2026-11-29, the quick buttons under it)
-  if (!isMobile) expect(gamesBox!.y).toBeLessThan(page.viewportSize()!.height);
+  const hubBox = await hub.boundingBox();
+  expect(hubBox!.y).toBeLessThan(page.viewportSize()!.height); // the hub starts on the first screen (above it: welcome + the compact Werbung banner)
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   expect(overflow).toBeLessThanOrEqual(1);
   // since 2026-12-06 Battle lives inside the games hub: the sidebar has one "Spiele" entry (/spiele), Battle itself is a card there
@@ -167,15 +162,15 @@ test("profile photo: crop + upload, shown in Battle and leaderboard, wrong file 
 // 2026-12-09 (owner): "Stufe Bestimmung" is "Daraja Aniqlash" in Uzbek mode (German mode keeps the German name)
 test("dashboard tile: Daraja Aniqlash in Uzbek, Stufe Bestimmung in German", async ({ page }) => {
   await login(page);
-  const tile = page.getByTestId("dashboard-multilevel-tile");
+  const tile = page.locator('[data-testid="hub-card"][data-card="multilevel"]');
   await expect(tile).toContainText("Stufe Bestimmung");
   await expect(tile).toHaveAttribute("aria-label", "Stufe Bestimmung öffnen");
   await page.addInitScript(() => localStorage.setItem("vizu-language", JSON.stringify({ state: { language: "uz" }, version: 0 }))); // runs after the helper's "de"
   await page.reload();
-  await expect(page.getByTestId("dashboard-multilevel-tile")).toContainText("Daraja Aniqlash");
-  await expect(page.getByTestId("dashboard-multilevel-tile")).toHaveAttribute("aria-label", "Daraja Aniqlash sahifasini ochish");
-  await expect(page.getByTestId("dashboard-learning-tools")).not.toContainText("Stufe Bestimmung");
-  await page.getByTestId("dashboard-multilevel-tile").click();
+  await expect(page.locator('[data-testid="hub-card"][data-card="multilevel"]')).toContainText("Daraja Aniqlash");
+  await expect(page.locator('[data-testid="hub-card"][data-card="multilevel"]')).toHaveAttribute("aria-label", "Daraja Aniqlash sahifasini ochish");
+  await expect(page.getByTestId("dashboard-hub")).not.toContainText("Stufe Bestimmung");
+  await page.locator('[data-testid="hub-card"][data-card="multilevel"]').click();
   await expect(page).toHaveURL(/\/vizu-multilevel$/);
   await expect(page.getByRole("heading", { name: "Daraja Aniqlash" })).toBeVisible();
 });

@@ -20,12 +20,12 @@ function sql(q: string) {
 }
 
 const NAMES: Record<string, string[]> = {
-  uz: ["A1–C1 Kurslar", "Medien", "Tayyorlov", "Medallar", "Sotuv bo'limi"],
-  de: ["A1–C1 Kurse", "Medien", "Vorbereitung", "Medaillen", "Kauf-Center"],
-  en: ["A1–C1 Courses", "Media", "Preparation", "Medals", "Purchase center"],
-  ru: ["A1–C1 Курсы", "Медиа", "Подготовка", "Медали", "Центр покупок"],
+  uz: ["A1–C1 Kurslar", "Online Kurslar", "Mening ustozim", "Lug'at", "Medien", "Tayyorlov", "AI Ustoz", "Ustozga savol", "O‘yinlar", "Daraja Aniqlash", "Medallar", "Sotuv bo'limi"],
+  de: ["A1–C1 Kurse", "Online-Kurse", "Mein Lehrer/in", "Wörterbuch", "Medien", "Vorbereitung", "KI-Lehrer", "Frag deinen Lehrer", "Spiele", "Stufe Bestimmung", "Medaillen", "Kauf-Center"],
+  en: ["A1–C1 Courses", "Online courses", "My teacher", "Dictionary", "Media", "Preparation", "AI Teacher", "Ask your teacher", "Games", "Level check", "Medals", "Purchase center"],
+  ru: ["A1–C1 Курсы", "Онлайн-курсы", "Мой преподаватель", "Словарь", "Медиа", "Подготовка", "ИИ-учитель", "Спроси учителя", "Игры", "Определение уровня", "Медали", "Центр покупок"],
 };
-const CARDS = ["courses", "media", "prep", "medals", "purchase"];
+const CARDS = ["courses", "online-courses", "my-teacher", "dictionary", "media", "prep", "ai-teacher", "ask-teacher", "games", "multilevel", "medals", "purchase"];
 
 /** Default language (German) — no init script, so a chosen language survives reloads like for a real user. */
 async function login(page: Page) {
@@ -46,7 +46,7 @@ const noOverflow = async (page: Page) => expect(await page.evaluate(() => docume
 test.describe("hub and course overview", () => {
   // the PWA service worker would answer fetches before page.route() sees them (status stub below)
   test.use({ serviceWorkers: "block" });
-  test("five cards, each opens its page", async ({ page }) => {
+  test("twelve cards, each opens its page", async ({ page }) => {
     await login(page);
     for (const [id, url] of [["courses", /\/kurse$/], ["media", /\/medien$/], ["prep", /\/vorbereitung$/], ["medals", /\/achievements$/], ["purchase", /\/purchases\/video-courses$/]] as const) {
       await page.goto("/dashboard");
@@ -54,10 +54,10 @@ test.describe("hub and course overview", () => {
       await expect(page).toHaveURL(url, { timeout: 15_000 });
       await expect(page.locator("main").first()).toBeVisible();
     }
-    // quick buttons of the welcome header (2026-11-25)
+    // the former quick buttons are cards of the same hub (2026-12-23)
     for (const [id, url] of [["my-teacher", /\/my-teacher$/], ["dictionary", /\/woerterbuch$/]] as const) {
       await page.goto("/dashboard");
-      await page.locator(`[data-testid="quick-link"][data-link="${id}"]`).click();
+      await page.locator(`[data-testid="dashboard-hub"] [data-card="${id}"]`).click();
       await expect(page).toHaveURL(url, { timeout: 15_000 });
       await expect(page.locator("main").first()).toBeVisible();
     }

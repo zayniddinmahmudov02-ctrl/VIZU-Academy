@@ -40,12 +40,12 @@ test.describe("VIZU Wallet student", () => {
     await expect(page).toHaveURL(/\/dashboard/);
   });
 
-  test("header chip and dashboard widget show the real balance and open the wallet", async ({ page }) => {
+  test("header chip shows the real balance (no wallet card on the dashboard since 2026-12-23) and opens the wallet", async ({ page }) => {
     await expect(page.getByTestId("header-wallet")).toBeVisible();
-    await expect(page.getByTestId("dashboard-wallet")).toBeVisible();
-    await expect(page.getByTestId("dashboard-wallet-total")).toContainText("0");
+    await expect(page.getByTestId("dashboard-wallet")).toHaveCount(0);
+    await expect(page.getByTestId("header-wallet")).toContainText("0");
     await noHorizontalScroll(page);
-    await page.getByTestId("dashboard-wallet-open").click();
+    await page.getByTestId("header-wallet").click();
     await expect(page).toHaveURL(/\/wallet/);
     await expect(page.getByTestId("wallet-total")).toContainText("0");
     await expect(page.getByTestId("wallet-total-uzs")).toContainText("0");
@@ -127,10 +127,10 @@ test.describe("VIZU Wallet purchases and rewards", () => {
     await useLanguage(page, "uz");
     await loginViaForm(page, email, PASSWORD);
     await expect(page).toHaveURL(/\/dashboard/);
-    await expect(page.getByTestId("dashboard-wallet-total")).toContainText("2", { timeout: 15_000 });
+    await expect(page.getByTestId("header-wallet")).toContainText("2", { timeout: 15_000 });
     await page.reload();
-    await expect(page.getByTestId("dashboard-wallet-total")).toContainText("2");  // a reload the same day pays nothing more
-    await expect(page.getByTestId("dashboard-wallet-total")).not.toContainText("4");
+    await expect(page.getByTestId("header-wallet")).toContainText("2");  // a reload the same day pays nothing more
+    await expect(page.getByTestId("header-wallet")).not.toContainText("4");
   });
 
   test("a Goethe A1 order is part-paid with VC: at most half the price, the server refuses more, nothing is bought until approval", async ({ page }) => {

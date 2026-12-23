@@ -1,0 +1,42 @@
+/* Animations of the dashboard card pictures (hub-art.tsx). Transforms and opacity only; every animated shape carries `.g`,
+   so a single reduced-motion rule switches them all off. */
+.g { transform-box: fill-box; transform-origin: center; }
+.vb { transform-box: view-box; }
+
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes rise { 0%, 100% { transform: scaleY(0.62); } 45%, 70% { transform: scaleY(1); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.14); } }
+@keyframes sweep { 0% { transform: rotate(-68deg); } 55%, 100% { transform: rotate(52deg); } }
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
+@keyframes draw { 0% { stroke-dashoffset: 24; } 35%, 85% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 24; } }
+@keyframes twinkle { 0%, 100% { transform: scale(0.4); opacity: 0.2; } 50% { transform: scale(1); opacity: 1; } }
+@keyframes swing { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+@keyframes drop { 0% { transform: translateY(-30px); opacity: 0; } 35% { opacity: 1; } 62%, 100% { transform: translateY(8px); opacity: 0; } }
+@keyframes type { 0%, 100% { opacity: 0.25; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
+@keyframes scan { 0%, 100% { transform: translateX(-16px); } 50% { transform: translateX(16px); } }
+@keyframes pop { 0%, 18% { transform: scale(0); } 34%, 82% { transform: scale(1); } 100% { transform: scale(0); } }
+@keyframes bar { 0% { transform: scaleX(0.05); } 80%, 100% { transform: scaleX(1); } }
+@keyframes write { 0%, 100% { transform: scaleX(0.15); } 45%, 80% { transform: scaleX(1); } }
+@keyframes bounce { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-6px) rotate(8deg); } }
+
+.float { animation: float 3.4s ease-in-out infinite; }
+.rise { animation: rise 3.6s ease-in-out infinite; }
+.spin { animation: spin 7s linear infinite; }
+.pulse { animation: pulse 2.2s ease-in-out infinite; }
+.sweep { animation: sweep 3.4s ease-in-out infinite alternate; }
+.blink { animation: blink 1.4s ease-in-out infinite; }
+.draw { stroke-dasharray: 24; animation: draw 4s ease-in-out infinite; }
+.twinkle { animation: twinkle 2.6s ease-in-out infinite; }
+.swing { animation: swing 3s ease-in-out infinite; }
+.drop { animation: drop 2.8s ease-in infinite; }
+.type { animation: type 1.3s ease-in-out infinite; }
+.scan { animation: scan 3.6s ease-in-out infinite; }
+.pop { animation: pop 4.2s ease-in-out infinite; }
+.bar { animation: bar 4s ease-out infinite; }
+.write { animation: write 4s ease-in-out infinite; }
+.bounce { animation: bounce 2.6s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .g { animation: none !important; }
+}

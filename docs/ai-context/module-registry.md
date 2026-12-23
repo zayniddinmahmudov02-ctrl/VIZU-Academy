@@ -460,6 +460,8 @@ filtered in the browser), so access rules stay server-side. Server results show 
 `/woerterbuch?q=&word=`, `/medien/musik?q=` (cleared by typing on the page; both pages need `Suspense`). Unit `global-search`, E2E
 `global-search.spec.ts` (needs a published song and book in the E2E database).
 
+**Dashboard cards (2026-12-23, owner):** `dashboard-hub.tsx` is the only block of entries: 12 cards of the same size (`data-testid="hub-card"`, `data-card` = courses, online-courses, my-teacher, dictionary, media, prep, ai-teacher, ask-teacher, games, multilevel, medals, purchase), each with an animated illustration (`hub-art.tsx`, reduced-motion safe) and texts in uz / de / en / ru (`hub.*` keys incl. `aiTitle`, `gamesTitle`, `levelTitle`, `left`). `dashboard-quick-links.tsx`, `learning-tools.tsx` and `wallet-widget.tsx` (Mein Wallet card; the header VC chip opens the wallet) are deleted; the notes below about them are historical.
+
 **Student navigation (since 2026-11-15, frontend only):** the dashboard `fe/components/dashboard/home/dashboard-hub.tsx` has five cards
 (`data-card` courses → `/kurse`, media → `/medien`, prep → `/vorbereitung`, medals → `/achievements` (since 2026-12-06, replaced certificates; certificates stay a sidebar entry), purchase → `/purchases` since 2026-12-06 (was `/angebote`)); quick buttons
 directly under the Werbung banner (`dashboard-quick-links.tsx`, since 2026-11-29, `data-testid="quick-link"`): my-teacher → `/my-teacher`

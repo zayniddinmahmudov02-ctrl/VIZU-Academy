@@ -97,8 +97,8 @@ test.describe("online courses", () => {
     buyer = await createStudent();
     await login(page, buyer);
     await page.goto("/dashboard");
-    const quick = page.locator('[data-testid="quick-link"][data-link="online-courses"]');
-    await expect(quick).toHaveText("Online Kurslar", { timeout: 20_000 });
+    const quick = page.locator('[data-testid="hub-card"][data-card="online-courses"]');
+    await expect(quick.locator("h3")).toHaveText("Online Kurslar", { timeout: 20_000 });
     await quick.click();
     await expect(page).toHaveURL(/\/online-kurse$/);
     const card = page.getByTestId("online-card").filter({ hasText: TITLE });
@@ -228,7 +228,7 @@ test("phone: dashboard button and the course pages fit the screen", async ({ pag
   test.setTimeout(90_000);
   await login(page, await createStudent());
   await page.goto("/dashboard");
-  await expect(page.locator('[data-testid="quick-link"][data-link="online-courses"]')).toBeVisible({ timeout: 20_000 });
+  await expect(page.locator('[data-testid="hub-card"][data-card="online-courses"]')).toBeVisible({ timeout: 20_000 });
   await noHorizontalScroll(page);
   await page.goto("/online-kurse");
   await expect(page.getByTestId("online-catalog")).toBeVisible({ timeout: 20_000 });
