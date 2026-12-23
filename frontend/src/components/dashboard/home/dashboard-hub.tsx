@@ -25,8 +25,9 @@ const CARDS = [
     tint: "from-blue-500/25 to-sky-400/10", ink: "group-hover:bg-brand-700" },
   { id: "online-courses", href: "/online-kurse", title: "hub.onlineTitle", desc: "hub.onlineDesc", cta: "hub.open", variant: "primary",
     tint: "from-indigo-500/25 to-blue-400/10", ink: "group-hover:bg-brand-700" },
-  { id: "my-teacher", href: "/my-teacher", title: "hub.teacherTitle", desc: "hub.teacherDesc", cta: "hub.open", variant: "purple",
-    tint: "from-violet-500/25 to-fuchsia-400/10", ink: "group-hover:bg-violet-700" },
+  // E-books took the place of "Mein Lehrer/in" (owner 2026-12-23; the teacher marketplace stays in the sidebar)
+  { id: "ebooks", href: "/e-books", title: "hub.ebooksTitle", desc: "hub.ebooksDesc", cta: "hub.open", variant: "gold",
+    tint: "from-amber-400/30 to-orange-300/10", ink: "group-hover:bg-[#e2c35a]" },
   { id: "dictionary", href: "/woerterbuch", title: "hub.dictTitle", desc: "hub.dictDesc", cta: "hub.open", variant: "navy",
     tint: "from-slate-500/25 to-slate-400/10", ink: "group-hover:bg-[#1b2a52] dark:group-hover:bg-[#2c437a]" },
   { id: "media", href: "/medien", title: "hub.mediaTitle", desc: "hub.mediaDesc", cta: "hub.open", variant: "purple",

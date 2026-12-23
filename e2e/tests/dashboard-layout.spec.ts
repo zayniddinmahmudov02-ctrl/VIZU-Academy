@@ -16,7 +16,7 @@ async function login(page: Page) {
 }
 
 const top = async (page: Page, id: string) => (await page.getByTestId(id).first().boundingBox())!.y;
-const CARDS = ["courses", "online-courses", "my-teacher", "dictionary", "media", "prep", "ai-teacher", "ask-teacher", "games", "multilevel", "medals", "purchase"];
+const CARDS = ["courses", "online-courses", "ebooks", "dictionary", "media", "prep", "ai-teacher", "ask-teacher", "games", "multilevel", "medals", "purchase"];
 
 test("order, compact banner, twelve equal hub cards (no level buttons, no wallet card), links, stats", async ({ page, isMobile }) => {
   await login(page);
@@ -61,13 +61,13 @@ test("order, compact banner, twelve equal hub cards (no level buttons, no wallet
   }
   // the new cards: names (German), texts and targets
   await expect(card("online-courses")).toContainText("Online-Kurse");
-  await expect(card("my-teacher")).toContainText("Mein Lehrer/in");
+  await expect(card("ebooks")).toContainText("E-Books"); // took the place of "Mein Lehrer/in" (2026-12-23)
   await expect(card("dictionary")).toContainText("Wörterbuch");
   await expect(card("ai-teacher")).toContainText("KI-Lehrer");
   await expect(card("ask-teacher")).toContainText("Frag deinen Lehrer");
   await expect(card("games")).toContainText("Spiele");
   await expect(card("multilevel")).toContainText("Stufe Bestimmung");
-  for (const [id, href] of [["online-courses", "/online-kurse"], ["my-teacher", "/my-teacher"], ["dictionary", "/woerterbuch"], ["ai-teacher", "/ai-teacher"], ["ask-teacher", "/ustozga-savol"], ["games", "/spiele"], ["multilevel", "/vizu-multilevel"]]) {
+  for (const [id, href] of [["online-courses", "/online-kurse"], ["ebooks", "/e-books"], ["dictionary", "/woerterbuch"], ["ai-teacher", "/ai-teacher"], ["ask-teacher", "/ustozga-savol"], ["games", "/spiele"], ["multilevel", "/vizu-multilevel"]]) {
     await expect(card(id)).toHaveAttribute("href", href);
   }
   // owner 2026-12-23: all cards are exactly the same size (polled: the cards slide in with a staggered entrance animation first)
@@ -81,8 +81,8 @@ test("order, compact banner, twelve equal hub cards (no level buttons, no wallet
     const welcome = (await page.getByTestId("dashboard-welcome").boundingBox())!;
     expect(welcome.height).toBeLessThan(90);
   }
-  await card("my-teacher").click();
-  await expect(page).toHaveURL(/\/my-teacher$/);
+  await card("ebooks").click();
+  await expect(page).toHaveURL(/\/e-books$/);
   await page.goto("/dashboard");
   await card("dictionary").click();
   await expect(page).toHaveURL(/\/woerterbuch$/);

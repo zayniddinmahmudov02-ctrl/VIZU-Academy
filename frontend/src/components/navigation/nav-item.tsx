@@ -15,7 +15,7 @@ interface Props {
   collapsed?: boolean;
 }
 
-/** A navy-sidebar link: quiet until hovered; the active page has a sliding highlight with a gold bar and a gold icon. */
+/** A navy-sidebar link drawn as a button in a translucent "glass" frame (owner 2026-12-23); the active page has a sliding highlight, a gold bar, a gold frame and a gold icon. */
 export default function NavItem({
   titleKey,
   href,
@@ -45,9 +45,10 @@ export default function NavItem({
         prefetch={false}
         aria-current={active ? "page" : undefined}
         aria-label={collapsed ? title : undefined}
-        className={`group relative flex h-[44px] shrink-0 items-center gap-3 rounded-xl px-3.5 text-sm transition-colors duration-200 ease-out ${
+        data-testid="nav-glass"
+        className={`group relative flex h-[44px] shrink-0 items-center gap-3 rounded-xl border bg-white/[0.06] px-3.5 text-sm shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_2px_8px_rgba(0,0,0,0.25)] backdrop-blur-md transition-[background-color,border-color,box-shadow] duration-200 ease-out ${
           collapsed ? "justify-center" : ""
-        } ${active ? "font-semibold" : "font-medium hover:bg-white/[0.07]"}`}
+        } ${active ? "border-accent-gold/45 font-semibold" : "border-white/15 font-medium hover:border-white/30 hover:bg-white/[0.13]"}`}
       >
         {active && (
           <motion.span

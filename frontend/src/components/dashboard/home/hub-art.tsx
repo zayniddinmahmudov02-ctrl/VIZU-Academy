@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
    only (aria-hidden), switched off for `prefers-reduced-motion`. The pictures are illustrations, not logos. */
 
 export type HubArtId =
-  | "courses" | "media" | "prep" | "medals" | "purchase" | "my-teacher" | "online-courses" | "dictionary" | "ai-teacher" | "ask-teacher" | "games" | "multilevel";
+  | "courses" | "media" | "prep" | "medals" | "purchase" | "my-teacher" | "online-courses" | "dictionary" | "ai-teacher" | "ask-teacher" | "games" | "multilevel" | "ebooks";
 
 const d = (seconds: number): CSSProperties => ({ animationDelay: `${seconds}s` });
 const at = (x: number, y: number): CSSProperties => ({ transformOrigin: `${x}px ${y}px` });
@@ -99,6 +99,24 @@ const ART: Record<HubArtId, () => ReactNode> = {
       <g className={cn(s.g, s.drop)}><circle cx={80} cy={22} r={9} fill="#fbbf24" stroke="#d99a06" strokeWidth={2} /><path d="M80 17v10M76.5 20.5h5.5a2.2 2.2 0 0 1 0 4.4h-4.2a2.2 2.2 0 0 0 0 4.4h5.5" fill="none" stroke="#b45309" strokeWidth={1.4} strokeLinecap="round" /></g>
       <Spark x={124} y={30} size={6} delay={0.4} fill="#a7f3d0" />
       <Spark x={36} y={50} size={5} delay={1.3} fill="#a7f3d0" />
+    </>
+  ),
+  // e-reader with a page that turns, a stack of level books beside it and sparkles (E-books card, 2026-12-23)
+  ebooks: () => (
+    <>
+      <rect x={90} y={50} width={40} height={9} rx={2.5} fill="#b45309" />
+      <rect x={94} y={41} width={34} height={9} rx={2.5} fill="#f59e0b" />
+      <g className={cn(s.g, s.float)}><rect x={98} y={32} width={28} height={9} rx={2.5} fill="#d97706" /></g>
+      <text x={110} y={58} textAnchor="middle" fontSize={6} fontWeight={800} fill={G}>A1 · C1</text>
+      <rect x={20} y={14} width={62} height={72} rx={8} fill="#1c1917" />
+      <rect x={25} y={19} width={52} height={62} rx={3} fill="#fffbeb" />
+      {[0, 1, 2, 3, 4].map((i) => <rect key={i} x={30} y={26 + i * 8} width={42 - (i % 3) * 7} height={3.2} rx={1.6} fill="#d6d3d1" />)}
+      <rect className={cn(s.g, s.flip)} style={{ transformOrigin: "100% 50%" }} x={25} y={19} width={52} height={62} rx={3} fill="#fde68a" />
+      <rect x={30} y={72} width={42} height={4} rx={2} fill="#78716c" fillOpacity={0.35} />
+      <rect className={cn(s.g, s.bar)} style={{ transformOrigin: "0% 50%" }} x={30} y={72} width={42} height={4} rx={2} fill="#d97706" />
+      <Spark x={104} y={20} size={8} delay={0.3} fill="#fbbf24" />
+      <Spark x={142} y={46} size={5} delay={1.2} fill="#fde68a" />
+      <Spark x={84} y={90} size={4} delay={0.8} fill="#fde68a" />
     </>
   ),
   // teacher at a board

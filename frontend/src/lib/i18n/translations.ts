@@ -309,6 +309,8 @@ export const translations: Record<string, Namespace> = {
     prepTitle: { de: "Vorbereitung", uz: "Tayyorlov" },
     prepDesc: { de: "Modelltests und Prüfungsvorbereitung", uz: "Modelltestlar va imtihonga tayyorgarlik" },
     quickNav: { de: "Schnellzugriff", uz: "Tezkor o'tish" },
+    ebooksTitle: { de: "E-Books", uz: "E-books" },
+    ebooksDesc: { de: "Bibliothek und die Level-Bücher A1–C1", uz: "Kutubxona va A1–C1 daraja kitoblari" },
     teacherTitle: { de: "Mein Lehrer/in", uz: "Mening ustozim" },
     teacherDesc: { de: "Lehrkräfte, ihre Kurse und kostenlose Live-Stunden", uz: "O'qituvchilar, ularning kurslari va bepul jonli darslar" },
     onlineTitle: { de: "Online-Kurse", uz: "Online Kurslar" },

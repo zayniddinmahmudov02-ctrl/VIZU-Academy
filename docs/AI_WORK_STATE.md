@@ -1,5 +1,9 @@
 ﻿# AI work state (2026-12-23, overwrite each session)
 
+## E-books (DEPLOYED 2026-12-23 as `ff6b3b09`, migration `e5b7c9d1f3a2`, slot `.next-b`, not pushed)
+
+- `/e-books`: Bibliothek card + shelf VIZU-BOOKS JAVONI (A1–C1, `access_type COURSE`, Tayyorlovda / locked / open); admin Bibliothek "Mit Kurs", PDF ≤ 1 GB chunked. Backup `pre-deploy-ff6b3b09-20261223-172013`. Open: owner uploads the level books (admin → Medien → Bibliothek); not verified with a real student who bought a course; local `medien.spec` bulk-song test fails on song duration (ffprobe, unrelated).
+
 ## Dashboard: 12 equal animated cards (DEPLOYED 2026-12-23 as `e55d8901`, frontend only, not pushed)
 
 - Wallet card, quick buttons and learning-tools removed; one grid of 12 cards with SVG pictures (`hub-art.tsx`), uz/de/en/ru texts. Backup `/var/backups/vizu/pre-deploy-e55d8901-20261223-141644`, slot `.next-b`. E2E dashboard specs updated and passed locally; stale / unrelated failures: battle profile-photo leaderboard, learning-assist AI injection (needs a provider, 503 locally).

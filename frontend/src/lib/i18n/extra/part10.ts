@@ -10,6 +10,8 @@ export const part10: Record<string, Record<string, [string, string]>> = {
     prepTitle: ["Preparation", "Подготовка"],
     prepDesc: ["Mock tests and exam preparation", "Пробные тесты и подготовка к экзамену"],
     quickNav: ["Quick access", "Быстрый доступ"],
+    ebooksTitle: ["E-books", "E-books"],
+    ebooksDesc: ["The library and the level books A1–C1", "Библиотека и книги уровней A1–C1"],
     teacherTitle: ["My teacher", "Мой преподаватель"],
     teacherDesc: ["Teachers, their courses and free live lessons", "Преподаватели, их курсы и бесплатные онлайн-уроки"],
     onlineTitle: ["Online courses", "Онлайн-курсы"],
