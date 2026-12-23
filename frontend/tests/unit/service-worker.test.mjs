@@ -32,6 +32,7 @@ function createWorker({ cacheMatch, cacheAdd, fetchImpl } = {}) {
     },
     Response,
     URL,
+    setTimeout: (fn) => fn(), // the retry pauses are skipped in tests
     fetch: fetchImpl ?? globalThis.fetch,
     console: {
       warn: (...args) => warnings.push(args),
@@ -113,4 +114,60 @@ test("the worker does not activate when the offline page cannot be precached", a
 
   await assert.rejects(installPromise, /offline precache failed/);
   assert.equal(worker.wasSkipWaitingCalled(), false);
+});
+
+test("a static asset whose connection breaks is fetched again until it arrives", async () => {
+  let calls = 0;
+  const worker = createWorker({
+    fetchImpl: async () => {
+      calls += 1;
+      if (calls < 3) throw new TypeError("Failed to fetch");
+      return new Response("asset body", { status: 200 });
+    },
+  });
+
+  const response = await dispatchFetch(worker.handlers.get("fetch"), new Request("https://vizu.test/_next/static/chunks/app.js"));
+
+  assert.equal(response.status, 200);
+  assert.equal(await response.text(), "asset body");
+  assert.equal(calls, 3);
+});
+
+test("a page navigation is retried, and the offline page only shows when every attempt fails", async () => {
+  let calls = 0;
+  const request = { method: "GET", mode: "navigate", url: "https://vizu.test/login", headers: new Headers() };
+  const flaky = createWorker({
+    fetchImpl: async () => {
+      calls += 1;
+      if (calls === 1) throw new TypeError("Failed to fetch");
+      return new Response("<html>login</html>", { status: 200 });
+    },
+  });
+  assert.equal(await (await dispatchFetch(flaky.handlers.get("fetch"), request)).text(), "<html>login</html>");
+  assert.equal(calls, 2);
+
+  calls = 0;
+  const down = createWorker({
+    cacheMatch: async () => new Response("offline page"),
+    fetchImpl: async () => {
+      calls += 1;
+      throw new TypeError("Failed to fetch");
+    },
+  });
+  assert.equal(await (await dispatchFetch(down.handlers.get("fetch"), request)).text(), "offline page");
+  assert.equal(calls, 4); // immediate + three delayed attempts, then the offline page
+});
+
+test("HTTP error statuses are not retried and API requests are left alone", async () => {
+  let calls = 0;
+  const worker = createWorker({
+    fetchImpl: async () => {
+      calls += 1;
+      return new Response("missing", { status: 404 });
+    },
+  });
+  const notFound = await dispatchFetch(worker.handlers.get("fetch"), new Request("https://vizu.test/_next/static/chunks/missing.js"));
+  assert.equal(notFound.status, 404);
+  assert.equal(calls, 1);
+  assert.equal(dispatchFetch(worker.handlers.get("fetch"), new Request("https://vizu.test/api/v1/users/me")), undefined);
 });

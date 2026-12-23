@@ -17,6 +17,13 @@
 //   Navigation (HTML page) requests: network-first; on failure, serves
 //   the cached /offline page instead of a raw browser error.
 //
+//   CONNECTION RETRIES — static assets and pages that fail at the network
+//   level are fetched again (a fresh connection) a few times before the
+//   failure is shown. Some networks and antivirus HTTPS scanners break a
+//   share of HTTP/2 requests (measured: about every second one on such a
+//   PC); the page then stayed half loaded and unstyled. HTTP error
+//   statuses are never retried, API requests are not touched here.
+//
 // Nothing here ever inspects, stores, or forwards a JWT/auth token —
 // tokens live in localStorage/sessionStorage, which a service worker
 // has no access to at all; this file only ever deals with HTTP
@@ -69,6 +76,26 @@ self.addEventListener("message", (event) => {
     );
   }
 });
+
+// Pauses (ms) before each further attempt of a request that failed at the
+// network level: an immediate retry first (the dead connection is already
+// dropped), then growing waits.
+const RETRY_DELAYS = [0, 250, 700, 1500];
+
+// GET only (a request body could not be re-sent); resolves with the first
+// response the network gives, rejects with the last network error.
+async function fetchWithRetry(request) {
+  let lastError;
+  for (const delay of RETRY_DELAYS) {
+    if (delay > 0) await new Promise((resolve) => setTimeout(resolve, delay));
+    try {
+      return await fetch(request);
+    } catch (error) {
+      lastError = error;
+    }
+  }
+  throw lastError;
+}
 
 function isStaticAsset(url) {
   return (
@@ -129,7 +156,7 @@ async function cacheFirst(request) {
   }
   if (cached) return cached;
   try {
-    const response = await fetch(request);
+    const response = await fetchWithRetry(request);
     if (!isRangeRequest(request) && isCacheableResponse(response)) {
       safeCachePut(STATIC_CACHE, request, response.clone());
     }
@@ -182,7 +209,7 @@ self.addEventListener("fetch", (event) => {
   }
 
   if (request.mode === "navigate") {
-    event.respondWith(fetch(request).catch(() => offlineFallback()));
+    event.respondWith(fetchWithRetry(request).catch(() => offlineFallback()));
   }
   // Everything else (e.g. cross-origin third-party requests) is left
   // completely alone — no respondWith(), default browser handling.

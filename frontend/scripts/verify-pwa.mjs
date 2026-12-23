@@ -129,13 +129,13 @@ console.log("\nService worker — sensitive data never cached");
   });
   await check("static cache-miss fetches catch network failures", () => {
     const cacheFirst = src.slice(src.indexOf("async function cacheFirst"), src.indexOf('self.addEventListener("fetch"'));
-    assert.ok(/const response = await fetch\(request\)/.test(cacheFirst), "cacheFirst fetch has no network call");
+    assert.ok(/const response = await fetchWithRetry\(request\)/.test(cacheFirst), "cacheFirst fetch has no network call");
     assert.ok(/catch(?:\s*\([^)]*\))?\s*\{\s*return Response\.error\(\);/.test(cacheFirst), "cacheFirst fetch failure is not handled");
   });
   await check("cache read failures fall through to the network", () => {
     const cacheFirst = src.slice(src.indexOf("async function cacheFirst"), src.indexOf('self.addEventListener("fetch"'));
     assert.ok(/caches\.match\(request\)[\s\S]*catch/.test(cacheFirst), "cache.match failure is not handled");
-    assert.ok(cacheFirst.indexOf("catch") < cacheFirst.indexOf("await fetch(request)"), "cache read failure prevents the network request");
+    assert.ok(cacheFirst.indexOf("catch") < cacheFirst.indexOf("await fetchWithRetry(request)"), "cache read failure prevents the network request");
   });
   await check("offline fallback cache errors return Response.error()", () => {
     const fallback = src.slice(src.indexOf("async function offlineFallback"), src.indexOf('self.addEventListener("fetch"'));

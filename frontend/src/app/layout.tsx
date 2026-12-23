@@ -12,6 +12,7 @@ import NativeBackButton from "@/components/pwa/native-back-button";
 import NetworkStatus from "@/components/pwa/network-status";
 import TelegramWebAppInit from "@/components/telegram/telegram-webapp-init";
 import TelegramWebAppScript from "@/components/telegram/telegram-webapp-script";
+import { ASSET_RECOVERY_SCRIPT } from "@/components/pwa/asset-recovery-script";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -72,6 +73,10 @@ export default function RootLayout({
 }) {
   return (
     <html lang="de" className={inter.variable} suppressHydrationWarning>
+      <head>
+        {/* first visit (no service worker yet): build files that fail at the network level are requested again */}
+        <script dangerouslySetInnerHTML={{ __html: ASSET_RECOVERY_SCRIPT }} />
+      </head>
       <body>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <QueryProvider>

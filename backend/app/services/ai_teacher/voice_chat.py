@@ -87,8 +87,9 @@ URLs or stage directions. End with ONE short question or invitation so that the 
 or request in Uzbek first (up to three short sentences) and then says which German phrase they should say. Never leave it empty."""
 
 _REPLY_UZ = """- LANGUAGE SWITCH = UZBEK: the learner wants your explanations in Uzbek. Both fields are read aloud, first "uzbek", then "german".
-- "uzbek": your spoken reply in simple Uzbek (Latin script), at most 3 short sentences, written to be read aloud: spell numbers out as words, no abbreviations, \
-symbols, lists, markdown or emojis. Answer the learner's question, explain the grammar or meaning, or give feedback in Uzbek. Never leave it empty.
+- "uzbek": your spoken reply in simple Uzbek (Latin script), at most TWO short sentences and about 25 words (it is synthesised slowly, so keep it short), written to be \
+read aloud: spell numbers out as words, no abbreviations, symbols, lists, markdown or emojis. NEVER put German words or sentences into it (the German phrase belongs \
+in "german" only; say "nemischa" instead of quoting it). Answer the learner's question, explain the grammar or meaning, or give feedback. Never leave it empty.
 - "german": ONE short, correct German sentence or phrase for level {level} (at most {words} words) that the learner should say or repeat now, without any Uzbek \
 in it; an empty string only when there is nothing to practise. Lead into it at the end of the Uzbek part ("Endi ayting: ...")."""
 
@@ -342,12 +343,21 @@ def _gemini_chat(messages: list[dict]) -> str:
         raise AIServiceError(type(exc).__name__) from None
 
 
+def _without_phrase(text: str, phrase: str) -> str:
+    """The Uzbek voice would mangle the German phrase the model quoted inside the Uzbek text; the phrase has its own German clip, so it is removed here ("Endi ayting:" stays as the lead-in)."""
+    stripped = re.sub(re.escape(phrase.rstrip(".!? ")) + r"[.!?]?", " ", text, flags=re.IGNORECASE)
+    stripped = re.sub(r"[\"'«»“”„]\s*[\"'«»“”„]", " ", stripped)  # quotes left empty by the cut
+    return " ".join(stripped.split()).strip()
+
+
 def parse_reply(raw: str, reply_lang: str = "de") -> dict:
     """The model's JSON -> {german, uzbek, correction, emotion}; anything unusable raises AIServiceError.
     German answers need `german`; in the Uzbek language switch `uzbek` is the spoken part and `german` (the phrase to repeat) may be empty."""
     data = _extract_json(raw)
     german = _speakable(data.get("german"))
     uzbek = _speakable(data.get("uzbek")) if reply_lang == "uz" else " ".join(str(data.get("uzbek") or "").split())[:400]
+    if reply_lang == "uz" and german:
+        uzbek = _without_phrase(uzbek, german) or uzbek
     if not (uzbek if reply_lang == "uz" else german):
         raise AIServiceError("empty reply")
     correction = data.get("correction")
@@ -393,6 +403,20 @@ def speak(user_id, text: str, lang: str = "de") -> tuple[bytes | None, str, floa
         return None, "audio/wav", max(1.0, len(text.split()) * 0.42)
 
 
+UZ_SPEAK_CHARS = 240  # the Uzbek voice synthesises at about real time on this server: a long explanation would keep the learner waiting
+
+
+def _short_for_speech(text: str, limit: int) -> str:
+    """The text up to `limit` characters, cut at the last sentence end (or word) that fits; the full text stays on the screen."""
+    if len(text) <= limit:
+        return text
+    cut = text[:limit]
+    end = max(cut.rfind(". "), cut.rfind("! "), cut.rfind("? "))
+    if end >= limit // 3:
+        return cut[: end + 1]
+    return cut.rsplit(" ", 1)[0].rstrip(",;: ")
+
+
 def _clips(user_id, reply: dict, reply_lang: str) -> list[dict]:
     """What is read aloud, in order: German = the German reply; Uzbek switch = the Uzbek explanation, then the German phrase to repeat."""
     parts = [("uz", reply["uzbek"]), ("de", reply["german"])] if reply_lang == "uz" else [("de", reply["german"])]
@@ -400,8 +424,9 @@ def _clips(user_id, reply: dict, reply_lang: str) -> list[dict]:
     for lang, text in parts:
         if not text:
             continue
-        data, mime, seconds = speak(user_id, text, lang)
-        clips.append({"lang": lang, "text": text, "audio": base64.b64encode(data).decode("ascii") if data else None, "mime": mime, "seconds": seconds})
+        spoken = _short_for_speech(text, UZ_SPEAK_CHARS) if lang == "uz" else text
+        data, mime, seconds = speak(user_id, spoken, lang)
+        clips.append({"lang": lang, "text": spoken, "audio": base64.b64encode(data).decode("ascii") if data else None, "mime": mime, "seconds": seconds})
     return clips
 
 

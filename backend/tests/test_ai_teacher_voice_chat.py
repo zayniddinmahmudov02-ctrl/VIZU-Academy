@@ -147,6 +147,16 @@ class TestUzbekSwitch(unittest.TestCase):
         with self.assertRaises(AIServiceError):  # the German switch still needs German
             self.vc.parse_reply(json.dumps({"uzbek": "Salom", "german": "", "emotion": "happy"}), "de")
 
+    def test_the_german_phrase_is_not_repeated_inside_the_uzbek_text(self):
+        raw = json.dumps({"uzbek": "Kofe buyurtma qilish: \"Ich möchte einen Kaffee bestellen.\" Endi ayting: Ich möchte einen Kaffee bestellen.", "german": "Ich möchte einen Kaffee bestellen.",
+                          "correction": None, "emotion": "happy"})
+        out = self.vc.parse_reply(raw, "uz")
+        self.assertNotIn("Kaffee", out["uzbek"])
+        self.assertIn("Endi ayting:", out["uzbek"])
+        self.assertEqual(out["german"], "Ich möchte einen Kaffee bestellen.")
+        only = json.dumps({"uzbek": "Ich möchte einen Kaffee.", "german": "Ich möchte einen Kaffee.", "emotion": "happy"})
+        self.assertEqual(self.vc.parse_reply(only, "uz")["uzbek"], "Ich möchte einen Kaffee.")  # never ends up empty
+
     def test_uzbek_is_spoken_first_then_the_german_phrase(self):
         said = []
 
@@ -163,6 +173,20 @@ class TestUzbekSwitch(unittest.TestCase):
             self.assertEqual([c["lang"] for c in self.vc._clips("u", reply, "de")], ["de"])
             self.assertEqual(said, [("de", "Hallo, ich bin Ali.")])
             self.assertEqual([c["lang"] for c in self.vc._clips("u", {**reply, "german": ""}, "uz")], ["uz"])
+
+    def test_long_uzbek_is_cut_at_a_sentence_for_the_voice_only(self):
+        sentence = "Bu juda yaxshi savol, endi shuni birga mashq qilamiz. "
+        text = sentence * 12
+        short = self.vc._short_for_speech(text, self.vc.UZ_SPEAK_CHARS)
+        self.assertLessEqual(len(short), self.vc.UZ_SPEAK_CHARS)
+        self.assertTrue(short.endswith("."))
+        self.assertEqual(self.vc._short_for_speech("Salom.", 240), "Salom.")
+        self.assertEqual(self.vc._short_for_speech("a" * 10 + " " + "b" * 400, 100), "a" * 10)
+        said = []
+        with patch.object(self.vc, "speak", lambda uid, t, lang="de": said.append(t) or (make_wav(1.0, 24000), "audio/wav", 1.0)):
+            clips = self.vc._clips("u", {"uzbek": text, "german": "Hallo.", "correction": None, "emotion": "happy"}, "uz")
+        self.assertLessEqual(len(said[0]), self.vc.UZ_SPEAK_CHARS)
+        self.assertEqual(clips[0]["text"], said[0])
 
     def test_a_missing_voice_gives_text_for_the_browser_voice(self):
         from fastapi import HTTPException
