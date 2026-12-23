@@ -164,6 +164,20 @@ class TestUzbekSwitch(unittest.TestCase):
             self.assertEqual(said, [("de", "Hallo, ich bin Ali.")])
             self.assertEqual([c["lang"] for c in self.vc._clips("u", {**reply, "german": ""}, "uz")], ["uz"])
 
+    def test_long_uzbek_is_cut_at_a_sentence_for_the_voice_only(self):
+        sentence = "Bu juda yaxshi savol, endi shuni birga mashq qilamiz. "
+        text = sentence * 12
+        short = self.vc._short_for_speech(text, self.vc.UZ_SPEAK_CHARS)
+        self.assertLessEqual(len(short), self.vc.UZ_SPEAK_CHARS)
+        self.assertTrue(short.endswith("."))
+        self.assertEqual(self.vc._short_for_speech("Salom.", 240), "Salom.")
+        self.assertEqual(self.vc._short_for_speech("a" * 10 + " " + "b" * 400, 100), "a" * 10)
+        said = []
+        with patch.object(self.vc, "speak", lambda uid, t, lang="de": said.append(t) or (make_wav(1.0, 24000), "audio/wav", 1.0)):
+            clips = self.vc._clips("u", {"uzbek": text, "german": "Hallo.", "correction": None, "emotion": "happy"}, "uz")
+        self.assertLessEqual(len(said[0]), self.vc.UZ_SPEAK_CHARS)
+        self.assertEqual(clips[0]["text"], said[0])
+
     def test_a_missing_voice_gives_text_for_the_browser_voice(self):
         from fastapi import HTTPException
 
