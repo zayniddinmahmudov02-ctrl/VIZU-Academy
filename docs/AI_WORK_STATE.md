@@ -1,5 +1,9 @@
 ﻿# AI work state (2026-12-23, overwrite each session)
 
+## Dashboard: 12 equal animated cards (DEPLOYED 2026-12-23 as `e55d8901`, frontend only, not pushed)
+
+- Wallet card, quick buttons and learning-tools removed; one grid of 12 cards with SVG pictures (`hub-art.tsx`), uz/de/en/ru texts. Backup `/var/backups/vizu/pre-deploy-e55d8901-20261223-141644`, slot `.next-b`. E2E dashboard specs updated and passed locally; stale / unrelated failures: battle profile-photo leaderboard, learning-assist AI injection (needs a provider, 503 locally).
+
 ## VIZU Dialog removed + more free AI providers (DEPLOYED 2026-12-23 as `d48e041c`, not pushed)
 
 - Dialog UI / routers / services / settings / tests deleted; DB tables, migrations and the coin rule kept (student data). Shared code moved to `services/voice_local/` and `features/voice-recorder/`. Details: `module-registry.md` §30.

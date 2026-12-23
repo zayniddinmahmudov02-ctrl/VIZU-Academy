@@ -94,6 +94,9 @@ export default function LeaderboardView() {
             </GlassPanel>
 
             <GlassPanel className="flex items-center gap-3 p-4" data-testid="leaderboard-me">
+              <span className="grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-full bg-[var(--bt-dark)] ring-1 ring-white/15" data-testid="leaderboard-me-avatar">
+                <PlayerAvatar player={q.data.me} size={40} round />
+              </span>
               <span className="text-sm font-bold text-white/70">{t("battle.yourPosition")}</span>
               <span className="text-2xl font-black">#{q.data.me.position}</span>
               <span className="ml-auto"><PointsChip points={q.data.me.points} /></span>
