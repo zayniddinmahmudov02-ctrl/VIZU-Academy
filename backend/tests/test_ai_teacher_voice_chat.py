@@ -120,6 +120,62 @@ class TestPureHelpers(unittest.TestCase):
             self.assertTrue(voice_chat._usable_transcript(good), good)
 
 
+class TestUzbekSwitch(unittest.TestCase):
+    """The DE / UZ switch: in Uzbek the teacher explains in Uzbek (read aloud with the Uzbek voice) and then says the German phrase to repeat."""
+
+    def setUp(self):
+        from app.services.ai_teacher import voice_chat
+
+        self.vc = voice_chat
+
+    def test_prompt_follows_the_switch(self):
+        de = self.vc.build_system("talk", "A1", "", 0, "de")
+        uz = self.vc.build_system("talk", "A1", "", 0, "uz")
+        self.assertIn("LANGUAGE SWITCH = UZBEK", uz)
+        self.assertNotIn("LANGUAGE SWITCH", de)
+        self.assertIn("spoken reply in simple, correct German", de)
+        self.assertEqual(self.vc.build_system("talk", "A1", "", 0), de)
+
+    def test_uzbek_reply_may_have_no_german_phrase_but_never_no_uzbek(self):
+        from app.services.mock_exam.ai_service import AIServiceError
+
+        raw = json.dumps({"uzbek": "Juda yaxshi! Endi ayting: Ich heisse Ali.", "german": "", "correction": None, "emotion": "happy"})
+        out = self.vc.parse_reply(raw, "uz")
+        self.assertEqual((out["german"], out["uzbek"].startswith("Juda yaxshi")), ("", True))
+        with self.assertRaises(AIServiceError):
+            self.vc.parse_reply(json.dumps({"uzbek": "", "german": "Hallo!", "emotion": "happy"}), "uz")
+        with self.assertRaises(AIServiceError):  # the German switch still needs German
+            self.vc.parse_reply(json.dumps({"uzbek": "Salom", "german": "", "emotion": "happy"}), "de")
+
+    def test_uzbek_is_spoken_first_then_the_german_phrase(self):
+        said = []
+
+        def fake_speak(uid, text, lang="de"):
+            said.append((lang, text))
+            return (make_wav(1.0, 24000), "audio/wav", 1.0)
+
+        reply = {"uzbek": "Salom degani Hallo.", "german": "Hallo, ich bin Ali.", "correction": None, "emotion": "happy"}
+        with patch.object(self.vc, "speak", fake_speak):
+            clips = self.vc._clips("u", reply, "uz")
+            self.assertEqual([c["lang"] for c in clips], ["uz", "de"])
+            self.assertEqual(said, [("uz", "Salom degani Hallo."), ("de", "Hallo, ich bin Ali.")])
+            said.clear()
+            self.assertEqual([c["lang"] for c in self.vc._clips("u", reply, "de")], ["de"])
+            self.assertEqual(said, [("de", "Hallo, ich bin Ali.")])
+            self.assertEqual([c["lang"] for c in self.vc._clips("u", {**reply, "german": ""}, "uz")], ["uz"])
+
+    def test_a_missing_voice_gives_text_for_the_browser_voice(self):
+        from fastapi import HTTPException
+
+        def down(user_id, text, lang):
+            raise HTTPException(status_code=503, detail="VOICE_TTS_UNAVAILABLE")
+
+        with patch.object(self.vc.voice, "worker_speak", down):
+            data, mime, seconds = self.vc.speak("u", "Salom, men VIZU-Teacher", "uz")
+        self.assertIsNone(data)
+        self.assertGreaterEqual(seconds, 1.0)
+
+
 class TestSpeechRouting(unittest.TestCase):
     """German goes through Groq Whisper (fast); Uzbek, which Whisper cannot recognise, goes to Gemini; the local German worker is the last fallback."""
 
@@ -238,8 +294,8 @@ class TestVoiceChatDb(unittest.TestCase):
         from app.services.ai_teacher import voice_chat
 
         return (patch.object(voice_chat, "transcribe", lambda uid, data: {"text": text, "language": "de"}),
-                patch.object(voice_chat, "generate", lambda messages: dict(REPLY)),
-                patch.object(voice_chat, "speak", lambda uid, t: (make_wav(speech), "audio/wav", speech)))
+                patch.object(voice_chat, "generate", lambda messages, reply_lang="de": dict(REPLY)),
+                patch.object(voice_chat, "speak", lambda uid, t, lang="de": (make_wav(speech), "audio/wav", speech)))
 
     def test_turn_returns_the_answer_and_charges_speech_plus_answer(self):
         from app.services.ai_teacher import voice_chat
@@ -255,7 +311,8 @@ class TestVoiceChatDb(unittest.TestCase):
             self.assertEqual(out["charged_seconds"], 8)  # ceil(3.2 + 4.0)
             self.assertEqual(out["usage"]["used_seconds"], 8)
             self.assertEqual(out["usage"]["remaining_seconds"], 1192)
-            self.assertEqual(wave.open(io.BytesIO(base64.b64decode(out["audio"]))).getnframes(), 64000)
+            self.assertEqual([c["lang"] for c in out["clips"]], ["de"])
+            self.assertEqual(wave.open(io.BytesIO(base64.b64decode(out["clips"][0]["audio"]))).getnframes(), 64000)
 
     def test_session_start_charges_only_the_teachers_voice(self):
         from app.services.ai_teacher import voice_chat
@@ -307,7 +364,7 @@ class TestVoiceChatDb(unittest.TestCase):
                         voice_chat.turn(db, u, make_wav(2.0), "talk", "A1", None, None)
                     self.assertEqual(cm.exception.detail, "VOICE_NOT_UNDERSTOOD")
 
-                def boom(messages):
+                def boom(messages, reply_lang="de"):
                     raise HTTPException(status_code=503, detail="VOICE_AI_UNAVAILABLE")
 
                 with patch.object(voice_chat, "generate", boom):
@@ -323,7 +380,7 @@ class TestVoiceChatDb(unittest.TestCase):
 
         calls = []
         with self.Session() as db, patch.object(voice_chat, "transcribe", lambda uid, data: calls.append("stt")), \
-                patch.object(voice_chat, "generate", lambda m: calls.append("llm")):
+                patch.object(voice_chat, "generate", lambda m, reply_lang="de": calls.append("llm")):
             u = self._user(db)
             cases = [((make_wav(1.0), "freestyle", "A1", None), 422, "VOICE_MODE_INVALID"), ((make_wav(1.0), "talk", "Z9", None), 422, "VOICE_LEVEL_INVALID"),
                      ((make_wav(1.0), "role", "A1", "casino"), 422, "VOICE_SCENARIO_INVALID"), ((make_wav(0.1), "talk", "A1", None), 422, "VOICE_NOT_UNDERSTOOD"),
@@ -333,6 +390,9 @@ class TestVoiceChatDb(unittest.TestCase):
                 with self.assertRaises(HTTPException) as cm:
                     voice_chat.turn(db, u, args[0], args[1], args[2], args[3], None)
                 self.assertEqual((cm.exception.status_code, cm.exception.detail), (code, detail), detail)
+            with self.assertRaises(HTTPException) as cm:
+                voice_chat.turn(db, u, make_wav(1.0), "talk", "A1", None, None, "tr")
+            self.assertEqual((cm.exception.status_code, cm.exception.detail), (422, "VOICE_REPLY_LANGUAGE_INVALID"))
             self.assertEqual(calls, [])
 
     def test_parallel_turns_of_one_student_never_lose_charges(self):

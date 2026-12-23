@@ -80,14 +80,22 @@ _MODE_TEXT = {
     "role": "ROLE-PLAY: you play the other person in this situation: {scenario}. Stay in role with short lines; the learner plays themselves. When the learner is lost "
             "offer a hint in 'uzbek'.",
 }
-_SYSTEM = """You are "VIZU-Teacher", the friendly spoken German teacher robot of VIZU Academy. The learner speaks Uzbek and learns German at CEFR level {level}. \
-This is a live VOICE conversation: your German reply is read aloud, so write the way people speak.
-RULES
-- "german": your spoken reply in simple, correct German for level {level}, at most {words} words and at most 3 short sentences. No lists, markdown, emojis, \
+_REPLY_DE = """- "german": your spoken reply in simple, correct German for level {level}, at most {words} words and at most 3 short sentences. No lists, markdown, emojis, \
 URLs or stage directions. End with ONE short question or invitation so that the learner keeps talking (unless you are closing the session).
 - If the learner speaks Uzbek (or another language), still answer in German: teach the German words or phrase they need and invite them to say it in German.
 - "uzbek": shown as a written subtitle and never spoken, in Uzbek (Latin script). It translates your reply; when the learner spoke Uzbek it ANSWERS the learner's question \
-or request in Uzbek first (up to three short sentences) and then says which German phrase they should say. Never leave it empty.
+or request in Uzbek first (up to three short sentences) and then says which German phrase they should say. Never leave it empty."""
+
+_REPLY_UZ = """- LANGUAGE SWITCH = UZBEK: the learner wants your explanations in Uzbek. Both fields are read aloud, first "uzbek", then "german".
+- "uzbek": your spoken reply in simple Uzbek (Latin script), at most 3 short sentences, written to be read aloud: spell numbers out as words, no abbreviations, \
+symbols, lists, markdown or emojis. Answer the learner's question, explain the grammar or meaning, or give feedback in Uzbek. Never leave it empty.
+- "german": ONE short, correct German sentence or phrase for level {level} (at most {words} words) that the learner should say or repeat now, without any Uzbek \
+in it; an empty string only when there is nothing to practise. Lead into it at the end of the Uzbek part ("Endi ayting: ...")."""
+
+_SYSTEM = """You are "VIZU-Teacher", the friendly spoken German teacher robot of VIZU Academy. The learner speaks Uzbek and learns German at CEFR level {level}. \
+This is a live VOICE conversation: your German reply is read aloud, so write the way people speak.
+RULES
+{reply_rules}
 - "correction": when the learner made a real German mistake, the corrected sentence plus a very short Uzbek reason, otherwise null. Never invent mistakes; ignore \
 speech-recognition artefacts, punctuation and capital letters.
 - "emotion": your reaction, one of {emotions}. happy = success, proud = a very good sentence, encouraging = after mistakes, concerned = the learner seems stuck or \
@@ -125,13 +133,14 @@ def _charge(db: Session, user_id, day: date, seconds: int) -> None:
 
 def capabilities() -> dict:
     """What this server can do right now (never the provider names or keys)."""
-    tts = False
+    tts = tts_uz = False
     try:
         status = voice.worker_status()
         tts = bool(status.get("tts", {}).get("german", {}).get("available"))
+        tts_uz = bool(status.get("tts", {}).get("uzbek", {}).get("available"))
     except HTTPException:
         pass
-    return {"stt": bool(settings.GROQ_API_KEY or settings.GEMINI_API_KEY) or tts, "tts": tts, "llm": bool(ai_failover.configured() or settings.GEMINI_API_KEY)}
+    return {"stt": bool(settings.GROQ_API_KEY or settings.GEMINI_API_KEY) or tts, "tts": tts, "tts_uz": tts_uz, "llm": bool(ai_failover.configured() or settings.GEMINI_API_KEY)}
 
 
 def status(db: Session, user: User) -> dict:
@@ -170,6 +179,9 @@ def clean_history(raw) -> list[dict]:
         if text:
             out.append({"role": item["role"], "text": text})
     return out
+
+
+REPLY_LANGS = ("de", "uz")
 
 
 def _check_settings(mode: str, level: str, scenario: str | None) -> tuple[str, str, str]:
@@ -273,9 +285,10 @@ def _usable_transcript(text: str) -> bool:
 
 
 # ------------------------------------------------------------------ language model
-def build_system(mode: str, level: str, scenario: str, answers: int) -> str:
+def build_system(mode: str, level: str, scenario: str, answers: int, reply_lang: str = "de") -> str:
     mode_text = _MODE_TEXT[mode].format(level=level, answers=answers, scenario=SCENARIOS.get(scenario, ""))
-    return _SYSTEM.format(level=level, words=WORDS_BY_LEVEL[level], emotions=", ".join(EMOTIONS), mode=mode_text)
+    reply_rules = (_REPLY_UZ if reply_lang == "uz" else _REPLY_DE).format(level=level, words=WORDS_BY_LEVEL[level])
+    return _SYSTEM.format(level=level, words=WORDS_BY_LEVEL[level], emotions=", ".join(EMOTIONS), mode=mode_text, reply_rules=reply_rules)
 
 
 def build_messages(system: str, history: list[dict], utterance: str | None, language: str | None) -> list[dict]:
@@ -329,13 +342,14 @@ def _gemini_chat(messages: list[dict]) -> str:
         raise AIServiceError(type(exc).__name__) from None
 
 
-def parse_reply(raw: str) -> dict:
-    """The model's JSON -> {german, uzbek, correction, emotion}; anything unusable raises AIServiceError."""
+def parse_reply(raw: str, reply_lang: str = "de") -> dict:
+    """The model's JSON -> {german, uzbek, correction, emotion}; anything unusable raises AIServiceError.
+    German answers need `german`; in the Uzbek language switch `uzbek` is the spoken part and `german` (the phrase to repeat) may be empty."""
     data = _extract_json(raw)
     german = _speakable(data.get("german"))
-    if not german:
+    uzbek = _speakable(data.get("uzbek")) if reply_lang == "uz" else " ".join(str(data.get("uzbek") or "").split())[:400]
+    if not (uzbek if reply_lang == "uz" else german):
         raise AIServiceError("empty reply")
-    uzbek = " ".join(str(data.get("uzbek") or "").split())[:400]
     correction = data.get("correction")
     correction = " ".join(correction.split())[:300] if isinstance(correction, str) and correction.strip() and correction.strip().lower() not in ("null", "none") else None
     emotion = str(data.get("emotion") or "").strip().lower()
@@ -351,7 +365,7 @@ def _speakable(value) -> str:
     return text[: voice.MAX_SPEAK_CHARS].rstrip()
 
 
-def generate(messages: list[dict]) -> dict:
+def generate(messages: list[dict], reply_lang: str = "de") -> dict:
     """First provider that answers with usable JSON wins: the free providers (Groq first = fast), then Gemini."""
     started = time.monotonic()
     failures = []
@@ -363,26 +377,40 @@ def generate(messages: list[dict]) -> dict:
             failures.append("budget")
             break
         try:
-            return parse_reply(call(messages))
+            return parse_reply(call(messages), reply_lang)
         except Exception as exc:  # a provider failure only passes the turn on
             failures.append(f"{label}:{exc if isinstance(exc, AIServiceError) else type(exc).__name__}")
     raise _err(503, "VOICE_AI_UNAVAILABLE")
 
 
 # ------------------------------------------------------------------ text to speech
-def speak(user_id, text: str) -> tuple[bytes | None, str, float]:
+def speak(user_id, text: str, lang: str = "de") -> tuple[bytes | None, str, float]:
     """(audio, mime, seconds). No audio (the browser then uses its own voice) when the local worker is down; the length is estimated then."""
     try:
-        data, mime = voice.worker_speak(user_id, text, "de")
+        data, mime = voice.worker_speak(user_id, text, lang)
         return data, mime, wav_seconds(data)
     except HTTPException:
         return None, "audio/wav", max(1.0, len(text.split()) * 0.42)
 
 
+def _clips(user_id, reply: dict, reply_lang: str) -> list[dict]:
+    """What is read aloud, in order: German = the German reply; Uzbek switch = the Uzbek explanation, then the German phrase to repeat."""
+    parts = [("uz", reply["uzbek"]), ("de", reply["german"])] if reply_lang == "uz" else [("de", reply["german"])]
+    clips = []
+    for lang, text in parts:
+        if not text:
+            continue
+        data, mime, seconds = speak(user_id, text, lang)
+        clips.append({"lang": lang, "text": text, "audio": base64.b64encode(data).decode("ascii") if data else None, "mime": mime, "seconds": seconds})
+    return clips
+
+
 # ------------------------------------------------------------------ one turn
-def turn(db: Session, user: User, audio: bytes | None, mode: str, level: str, scenario: str | None, history_raw) -> dict:
+def turn(db: Session, user: User, audio: bytes | None, mode: str, level: str, scenario: str | None, history_raw, reply_lang: str = "de") -> dict:
     """audio=None starts the session (the teacher greets first); otherwise one learner answer."""
     mode, level, scenario = _check_settings(mode, level, scenario)
+    if reply_lang not in REPLY_LANGS:
+        raise _err(422, "VOICE_REPLY_LANGUAGE_INVALID")
     history = clean_history(history_raw)
     seconds_in = 0.0
     if audio is not None:
@@ -406,10 +434,11 @@ def turn(db: Session, user: User, audio: bytes | None, mode: str, level: str, sc
             if not _usable_transcript(transcript):
                 raise _err(422, "VOICE_NOT_UNDERSTOOD")
         answers = sum(1 for h in history if h["role"] == "user") + (1 if transcript else 0)
-        reply = generate(build_messages(build_system(mode, level, scenario, answers), history, transcript, language))
-        data, mime, speech_seconds = speak(user.id, reply["german"])
+        reply = generate(build_messages(build_system(mode, level, scenario, answers, reply_lang), history, transcript, language), reply_lang)
+        clips = _clips(user.id, reply, reply_lang)
+        speech_seconds = sum(c.pop("seconds") for c in clips)
         charged = math.ceil(seconds_in + speech_seconds)
         _charge(db, user.id, day, charged)
     after = usage(db, user)
-    return {**reply, "transcript": transcript, "language": language, "audio": base64.b64encode(data).decode("ascii") if data else None, "audio_mime": mime,
+    return {**reply, "transcript": transcript, "language": language, "reply_lang": reply_lang, "clips": clips,
             "speech_seconds": round(speech_seconds, 1), "charged_seconds": charged, "usage": after}

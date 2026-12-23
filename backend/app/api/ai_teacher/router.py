@@ -133,11 +133,12 @@ def post_voice_chat_start(
     mode: str = Form(default="talk"),
     level: str = Form(default="A1"),
     scenario: str | None = Form(default=None),
+    reply_lang: str = Form(default="de"),
     db: Session = Depends(get_db),
     user: User = Depends(get_current_user),
 ):
     response.headers["Cache-Control"] = "private, no-store"
-    return voice_chat.turn(db, user, None, mode, level, scenario, None)
+    return voice_chat.turn(db, user, None, mode, level, scenario, None, reply_lang)
 
 
 @router.post("/voice-chat/turn")
@@ -148,6 +149,7 @@ def post_voice_chat_turn(
     level: str = Form(default="A1"),
     scenario: str | None = Form(default=None),
     history: str | None = Form(default=None, max_length=8000),
+    reply_lang: str = Form(default="de"),
     db: Session = Depends(get_db),
     user: User = Depends(get_current_user),
 ):
@@ -156,4 +158,4 @@ def post_voice_chat_turn(
         data = audio_file.file.read(voice_chat.MAX_AUDIO_BYTES + 1)
     finally:
         audio_file.file.close()
-    return voice_chat.turn(db, user, data, mode, level, scenario, history)
+    return voice_chat.turn(db, user, data, mode, level, scenario, history, reply_lang)
