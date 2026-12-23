@@ -1,5 +1,7 @@
 # VIZU AI Ustoz — offline voice mode
 
+> **2026-12-23:** the student-facing voice panel of this document (offline knowledge answers) was replaced by the **VIZU-Teacher voice chat** (`services/ai_teacher/voice_chat.py`, see `docs/ai-context/module-registry.md` §25). The loopback worker (`vizu-voice`: German Piper TTS, Vosk STT fallback) is still the voice of VIZU-Teacher; the routes below and the admin knowledge CMS remain but have no student UI.
+
 Status 2026-12-20: **LOCAL ONLY; not production-ready or deployed.** German Vosk/Piper, Uzbek Navai Whisper STT, SpeechBrain language ID, and Uzbek Gapiring Edge assets were exercised in a local worker. Uzbek speech-to-knowledge round-trip, systemd/cgroup enforcement and network-disconnected operation remain unproven. The detailed evidence and blockers are in [VIZU_AI_USTOZ_VOICE_READINESS.md](../VIZU_AI_USTOZ_VOICE_READINESS.md). Typed chat and VIZU Dialog were not changed.
 
 ## Architecture
