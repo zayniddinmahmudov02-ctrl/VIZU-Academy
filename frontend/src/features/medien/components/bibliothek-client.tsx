@@ -12,6 +12,7 @@ import { groupByCategory, rowsOf, shelfColumns } from "../lib/shelf";
 import { getBooks, getCategories } from "../services/medien-service";
 import { LEVELS, type BookCard } from "../types";
 import { BookBuyButton, MyBookPayments } from "./book-payment";
+import { usePlayBuild } from "@/features/mobile-app/hooks/use-play-build";
 import { Cover, EmptyState, formatPrice, Pager, PriceTag, SectionTitle, useDebounced } from "./media-ui";
 
 const PAGE_SIZE = 60;
@@ -34,6 +35,7 @@ function useWidth<T extends HTMLElement>() {
 /** The small sign on a cover: free / bought / price with a lock. */
 function AccessSign({ book }: { book: BookCard }) {
   const { t } = useTranslation();
+  const play = usePlayBuild();
   if (book.access_type === "FREE") {
     return <span className="rounded-full bg-success px-2 py-0.5 text-[10px] font-bold uppercase text-white shadow" data-testid="book-sign-free">{t("medien.free")}</span>;
   }
@@ -42,7 +44,7 @@ function AccessSign({ book }: { book: BookCard }) {
   }
   return (
     <span className="inline-flex items-center gap-1 rounded-full bg-black/75 px-2 py-0.5 text-[10px] font-bold text-white shadow" data-testid="book-sign-locked">
-      <Lock size={10} />{book.price ? formatPrice(book.price, book.currency) : t("medien.paid")}
+      <Lock size={10} />{book.price && !play ? formatPrice(book.price, book.currency) : t("medien.paid")}
     </span>
   );
 }
@@ -122,6 +124,7 @@ function OfferCard({ book }: { book: BookCard }) {
  * lock sign. The number of books per board follows the screen width, so the page only scrolls down. */
 export default function BibliothekClient() {
   const { t } = useTranslation();
+  const play = usePlayBuild();
   const [category, setCategory] = useState("");
   const [level, setLevel] = useState("");
   const [sort, setSort] = useState("new");
@@ -203,7 +206,7 @@ export default function BibliothekClient() {
       </div>
       {!!items.length && <ul className="sr-only">{items.map((b) => <li key={b.id}>{b.title} — {b.author}</li>)}</ul>}
       <Pager page={page} pageSize={PAGE_SIZE} total={books.data?.total ?? 0} onChange={setPage} />
-      <MyBookPayments />
+      {!play && <MyBookPayments />}
     </div>
   );
 }

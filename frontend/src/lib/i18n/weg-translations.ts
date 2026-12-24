@@ -13,6 +13,8 @@ export const wegTranslations: Record<string, { de: string; uz: string }> = {
   panelLessons: { de: "Lektionen", uz: "Darslar" },
   close: { de: "Schließen", uz: "Yopish" },
   openLesson: { de: "Lektion öffnen →", uz: "Darsni ochish →" },
+  playOnlineDesc: { de: "Kurse mit Lehrkraft", uz: "O'qituvchi bilan online kurslar" }, // Google Play build
+  playLocked: { de: "Gesperrt", uz: "Yopiq" }, // Google Play build: neutral closed state, no purchase wording
   lockedHint: { de: "Gesperrt – Kauf nötig", uz: "Yopiq – sotib olish kerak" },
   notReady: { de: "Diese Lektion ist noch nicht veröffentlicht.", uz: "Bu dars hali e’lon qilinmagan." },
   pickLesson: { de: "Wähle eine Lektion", uz: "Darsni tanlang" },

@@ -7,6 +7,7 @@ import { Lock, X } from "lucide-react";
 
 import type { LmsLessonCard, LmsLevel } from "@/features/lms/types";
 import { SHEET_TITLE, wegHref, wegSheets, wegStyle } from "@/features/lms/weg";
+import { usePlayBuild } from "@/features/mobile-app/hooks/use-play-build";
 import { useTranslation } from "@/lib/i18n/use-translation";
 
 /** The level panel of the map: numbered lesson circles on the left, an A4-landscape preview of the chosen lesson on the right. The whole
@@ -27,6 +28,7 @@ export default function WegLevelPanel({
   onClose: () => void;
 }) {
   const { t } = useTranslation();
+  const play = usePlayBuild(); // Google Play build: neutral "closed" wording
   const closeRef = useRef<HTMLButtonElement>(null);
   const lessons = new Map<number, LmsLessonCard>((data?.lessons ?? []).map((l) => [l.number, l]));
   const current = selected != null ? lessons.get(selected) : undefined;
@@ -92,7 +94,7 @@ export default function WegLevelPanel({
                         <span key={s} className="rounded-full border border-[color-mix(in_srgb,var(--c)_35%,#fff)] bg-[color-mix(in_srgb,var(--c)_10%,#fff)] px-2.5 py-1 text-xs">{SHEET_TITLE[s]}</span>
                       ))}
                     </div>
-                    {current.status === "locked" && <p className="text-xs font-semibold text-[#6b7694]" data-testid="weg-preview-locked">{t("weg.lockedHint")}</p>}
+                    {current.status === "locked" && <p className="text-xs font-semibold text-[#6b7694]" data-testid="weg-preview-locked">{t(play ? "weg.playLocked" : "weg.lockedHint")}</p>}
                   </>
                 ) : (
                   <p className="text-sm text-[#6b7694]">{selected == null ? t("weg.pickLesson") : !data ? t("common.loading") : t("weg.notReady")}</p>

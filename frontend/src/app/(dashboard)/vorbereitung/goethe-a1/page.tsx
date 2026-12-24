@@ -1,5 +1,6 @@
 "use client";
 
+import { usePlayBuild } from "@/features/mobile-app/hooks/use-play-build";
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -19,6 +20,7 @@ import { useTranslation } from "@/lib/i18n/use-translation";
 // shows "Tayyorlanmoqda".
 export default function GoetheA1Page() {
   const { t } = useTranslation();
+  const play = usePlayBuild(); // Google Play build: no purchase entry point
   const router = useRouter();
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -110,6 +112,10 @@ export default function GoetheA1Page() {
                   <p className="flex items-center justify-center gap-1.5 rounded-xl bg-surface-hover px-4 py-2.5 text-sm font-semibold text-text-muted" data-testid="exam-preparing">
                     <Clock3 size={14} /> {t("goetheA1.preparing")}
                   </p>
+                ) : exam.is_locked && play ? (
+                  <span className="flex items-center justify-center gap-1.5 rounded-xl bg-surface-hover px-4 py-2.5 text-sm font-semibold text-text-muted" data-testid="exam-locked">
+                    <Lock size={14} /> {t("weg.playLocked")}
+                  </span>
                 ) : exam.is_locked ? (
                   <Link href="/purchases/mock-tests" data-testid="unlock-exam"
                     className="flex items-center justify-center gap-1.5 rounded-xl border border-amber-500/40 px-4 py-2.5 text-sm font-bold text-amber-600 transition hover:bg-amber-500/10 dark:text-amber-400">

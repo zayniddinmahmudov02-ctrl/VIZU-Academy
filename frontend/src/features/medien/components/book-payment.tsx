@@ -6,6 +6,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Check, Clock, Copy, FileUp, Loader2, Lock, ShoppingCart, X } from "lucide-react";
 
 import { CardCopyFallback, useCardCopy } from "@/features/vizu-pay/components/receiving-card";
+import { usePlayBuild } from "@/features/mobile-app/hooks/use-play-build";
 import { useTranslation } from "@/lib/i18n/use-translation";
 import { cn } from "@/lib/utils";
 
@@ -232,11 +233,12 @@ export function BookPaymentModal({ book, onClose }: { book: BookLite; onClose: (
  * request. `open` / `onOpenChange` let the page (the reader's paywall) open the form too. */
 export function BookBuyButton({ book, className, size = "md", open, onOpenChange }: { book: BookLite; className?: string; size?: "sm" | "md"; open?: boolean; onOpenChange?: (open: boolean) => void }) {
   const { t } = useTranslation();
+  const play = usePlayBuild();
   const [inner, setInner] = useState(false);
   const shown = open ?? inner;
   const setShown = (next: boolean) => { if (onOpenChange) onOpenChange(next); else setInner(next); };
   const mine = useQuery({ queryKey: ["medien-book-payments"], queryFn: getMyBookPayments, enabled: book.locked, staleTime: 15_000 });
-  if (!book.locked) return null;
+  if (!book.locked || play) return null; // Google Play build: no purchase button
   const latest = mine.data?.find((p) => p.book_id === book.id);
   const pending = latest?.status === "PENDING";
   const rejected = latest?.status === "REJECTED";

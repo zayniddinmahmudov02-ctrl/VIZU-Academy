@@ -19,6 +19,9 @@ AUTH_FUNCS = {
 PUBLIC_ALLOWLIST = {
     ("GET", "/"),
     ("GET", "/health"),
+    # Google Play data-deletion form of /delete-account (no login by design): rate limited per IP, stores a request only, never reveals whether an
+    # account exists (tests/test_account_deletion.py, 2026-12-24)
+    ("POST", "/account/deletion-request"),
     # authentication itself
     ("POST", "/auth/login"),
     ("POST", "/auth/register"),

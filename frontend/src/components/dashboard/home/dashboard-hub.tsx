@@ -11,6 +11,8 @@ import { buttonVariants } from "@/components/ui/button";
 import ProgressBar from "@/components/ui/progress-bar";
 import { aiTeacherKeys, getAiUsage } from "@/features/ai-teacher/services/ai-teacher-service";
 import { useLmsLevels } from "@/features/lms/hooks/use-lms";
+import { usePlayBuild } from "@/features/mobile-app/hooks/use-play-build";
+import { isPlayHiddenPath } from "@/features/mobile-app/utils/play-build";
 import { getQuestionUsage, questionKeys } from "@/features/teacher-questions/services/teacher-questions-service";
 import { cardEntrance, staggerContainer } from "@/lib/motion";
 import { useTranslation } from "@/lib/i18n/use-translation";
@@ -89,6 +91,8 @@ function HubCard({ card, courses }: { card: Card; courses: { done: number; total
 export default function DashboardHub() {
   const { t } = useTranslation();
   const { data } = useLmsLevels();
+  const play = usePlayBuild();
+  const cards = play ? CARDS.filter((c) => !isPlayHiddenPath(c.href)) : CARDS; // Google Play build: no purchase card
   const done = data?.levels.reduce((n, l) => n + l.lessons_completed, 0) ?? 0;
   const total = data?.levels.reduce((n, l) => n + l.lessons_published, 0) ?? 0;
   const courses = { done, total, percent: total ? Math.round((100 * done) / total) : 0 };
@@ -98,7 +102,7 @@ export default function DashboardHub() {
     <section aria-label={t("hub.mainNav")} data-testid="dashboard-hub" className="@container">
       <motion.div variants={staggerContainer} initial="hidden" animate="show"
         className="grid auto-rows-fr grid-cols-1 gap-3 @min-[320px]:grid-cols-2 @min-[620px]:grid-cols-3 @min-[900px]:grid-cols-4 @min-[1400px]:grid-cols-6 3xl:gap-5">
-        {CARDS.map((card) => (
+        {cards.map((card) => (
           <motion.div key={card.id} variants={cardEntrance} className="h-full min-w-0">
             <HubCard card={card} courses={courses} />
           </motion.div>

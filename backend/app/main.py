@@ -67,6 +67,9 @@ from app.api.homework import (
 # Books
 from app.api.books.router import router as books_router
 
+# Account deletion requests (Google Play)
+from app.api.account.router import router as account_router
+
 # Notifications
 from app.api.notifications import (
     router as notifications_router,
@@ -365,6 +368,7 @@ _ALL_ROUTERS = [
     homework_router,
     books_router,
     notifications_router,
+    account_router,
     enrollment_router,
     payment_router,
     dashboard_router,

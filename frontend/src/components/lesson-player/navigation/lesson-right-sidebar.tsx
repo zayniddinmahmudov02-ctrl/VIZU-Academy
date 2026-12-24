@@ -13,6 +13,7 @@ import { useSectionGate } from "@/features/lessons/hooks/use-section-gate";
 import type { SectionGateState } from "@/features/lessons/services/section-gate-service";
 import type { Lesson } from "@/features/lessons/types/lesson";
 import { computeSectionProgress, isSectionDone } from "@/features/lessons/utils/section-progress";
+import { usePlayBuild } from "@/features/mobile-app/hooks/use-play-build";
 import { useTranslation } from "@/lib/i18n/use-translation";
 import { cn } from "@/lib/utils";
 
@@ -149,7 +150,8 @@ function LessonAccordionItem({
   onNavigate?: () => void;
 }) {
   const { t } = useTranslation();
-  const href = lesson.isLocked ? "/purchases/video-courses" : `/lessons/${lesson.id}`;
+  const play = usePlayBuild(); // Google Play build: a closed lesson does not point to the purchase pages
+  const href = lesson.isLocked ? (play ? "#" : "/purchases/video-courses") : `/lessons/${lesson.id}`;
   const completed = lesson.progress >= 100;
 
   return (
@@ -157,7 +159,7 @@ function LessonAccordionItem({
       <Link
         href={href}
         aria-current={isCurrent ? "page" : undefined}
-        onClick={onNavigate}
+        onClick={(e) => { if (play && lesson.isLocked) e.preventDefault(); else onNavigate?.(); }}
         className={cn(
           "flex min-h-11 items-center gap-2.5 rounded-lg px-2.5 py-2.5 text-sm transition-colors hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue/50",
           isCurrent ? "font-bold text-accent-blue" : "font-medium text-text-primary",

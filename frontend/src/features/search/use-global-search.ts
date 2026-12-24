@@ -11,6 +11,8 @@ import { useDebouncedValue } from "@/features/woerterbuch/hooks/use-debounced-va
 import { searchWords } from "@/features/woerterbuch/woerterbuch-service";
 import { useTranslation } from "@/lib/i18n/use-translation";
 
+import { usePlayBuild } from "@/features/mobile-app/hooks/use-play-build";
+import { isPlayHiddenPath } from "@/features/mobile-app/utils/play-build";
 import { matchesSearch, SEARCH_SECTIONS } from "./search-index";
 
 export const SEARCH_GROUPS = ["sections", "courses", "online", "words", "books", "films", "songs", "teachers"] as const;
@@ -33,6 +35,7 @@ export const MIN_REMOTE = 2;
  * show). Nothing is requested until the search is open; one source failing leaves the others. */
 export function useGlobalSearch(query: string, open: boolean) {
   const { t } = useTranslation();
+  const play = usePlayBuild(); // Google Play build: the purchase / shop pages are not searchable
   const typed = query.trim();
   const q = useDebouncedValue(typed, 250);
   const remote = open && q.length >= MIN_REMOTE;
@@ -56,7 +59,7 @@ export function useGlobalSearch(query: string, open: boolean) {
     rows.slice(0, limit).forEach((row) => results.push({ ...row, group, key: `${group}:${row.href}` }));
 
   if (typed) {
-    add("sections", SEARCH_SECTIONS.map((s) => ({ href: s.href, title: s.titleKey ? t(s.titleKey) : s.title!, keywords: s.keywords }))
+    add("sections", SEARCH_SECTIONS.filter((s) => !(play && isPlayHiddenPath(s.href))).map((s) => ({ href: s.href, title: s.titleKey ? t(s.titleKey) : s.title!, keywords: s.keywords }))
       .filter((s) => matchesSearch(typed, s.title, s.keywords))
       .map(({ href, title }) => ({ href, title })), 5);
 

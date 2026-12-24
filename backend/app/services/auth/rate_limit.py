@@ -22,6 +22,7 @@ from app.models.auth_rate_limit_event import AuthRateLimitEvent
 ACTION_LOGIN_FAILED = "login_failed"
 ACTION_REGISTER = "register"
 ACTION_BOOK_PAYMENT = "book_payment"
+ACTION_DELETION_REQUEST = "deletion_request"
 
 LOGIN_WINDOW = timedelta(minutes=15)
 MAX_FAILED_LOGINS_PER_IDENTIFIER = 10
@@ -31,6 +32,8 @@ MAX_REGISTRATIONS_PER_IP = 10
 BOOK_PAYMENT_WINDOW = timedelta(hours=1)
 MAX_BOOK_PAYMENTS_PER_USER = 6
 MAX_BOOK_PAYMENTS_PER_IP = 20
+DELETION_REQUEST_WINDOW = timedelta(hours=1)
+MAX_DELETION_REQUESTS_PER_IP = 5
 EVENT_RETENTION = timedelta(days=1)
 
 
@@ -95,6 +98,14 @@ def record_failed_login(db: Session, identifier: str, ip: str | None) -> None:
 def check_and_record_registration(db: Session, ip: str | None) -> None:
     _check(db, ACTION_REGISTER, AuthRateLimitEvent.ip_hash, ip_key(ip), MAX_REGISTRATIONS_PER_IP, REGISTER_WINDOW)
     db.add(AuthRateLimitEvent(action=ACTION_REGISTER, ip_hash=ip_key(ip)))
+    db.commit()
+
+
+def check_and_record_deletion_request(db: Session, ip: str | None) -> None:
+    """The public deletion-request form (no login): a few requests per IP per hour, so it cannot be used to flood the admins' notifications."""
+    _check(db, ACTION_DELETION_REQUEST, AuthRateLimitEvent.ip_hash, ip_key(ip), MAX_DELETION_REQUESTS_PER_IP, DELETION_REQUEST_WINDOW)
+    _prune(db)
+    db.add(AuthRateLimitEvent(action=ACTION_DELETION_REQUEST, ip_hash=ip_key(ip)))
     db.commit()
 
 

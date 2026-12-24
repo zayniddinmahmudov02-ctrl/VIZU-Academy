@@ -8,6 +8,7 @@ import { BookOpen, Check, Clapperboard, Loader2, Lock, Music, ShoppingCart } fro
 
 import { useTranslation } from "@/lib/i18n/use-translation";
 import { cn } from "@/lib/utils";
+import { usePlayBuild } from "@/features/mobile-app/hooks/use-play-build";
 
 import { errorCode, getMyPurchases, mediaUrl, requestPurchase } from "../services/medien-service";
 import type { MediaCard, MediaKind } from "../types";
@@ -39,6 +40,8 @@ export function formatPrice(n: number | null | undefined, currency = "UZS"): str
 /** FREE badge, or the price (old price struck through and the discount when there is one). */
 export function PriceTag({ item, className }: { item: Pick<MediaCard, "access_type" | "price" | "old_price" | "discount_percent" | "currency">; className?: string }) {
   const { t } = useTranslation();
+  const play = usePlayBuild();
+  if (play && item.access_type !== "FREE") return null; // Google Play build: no prices
   if (item.access_type === "COURSE") return null; // a level book: opens with the level's course, has no price
   if (item.access_type === "FREE") {
     return <span className={cn("inline-flex rounded-full bg-success/15 px-2 py-0.5 text-[11px] font-bold text-success", className)} data-testid="tag-free">{t("medien.free")}</span>;
@@ -67,13 +70,14 @@ export function StatusBadge({ item }: { item: Pick<MediaCard, "access_type" | "l
 export function PurchaseButton({ item, className, size = "md" }: { item: Pick<MediaCard, "id" | "kind" | "locked" | "price">; className?: string; size?: "sm" | "md" }) {
   const { t } = useTranslation();
   const queryClient = useQueryClient();
+  const play = usePlayBuild();
   const purchases = useQuery({ queryKey: ["medien-purchases"], queryFn: getMyPurchases, enabled: item.locked, staleTime: 30_000 });
   const open = purchases.data?.find((p) => p.content_id === item.id && (p.status === "REQUESTED" || p.status === "GRANTED"));
   const mutation = useMutation({
     mutationFn: () => requestPurchase(item.kind, item.id),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ["medien-purchases"] }),
   });
-  if (!item.locked) return null;
+  if (!item.locked || play) return null; // Google Play build: no purchase button
   const requested = !!open || mutation.isSuccess;
   return (
     <div className={className}>

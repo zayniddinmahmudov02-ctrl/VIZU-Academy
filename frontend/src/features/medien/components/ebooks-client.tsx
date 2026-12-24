@@ -5,6 +5,7 @@ import { useQuery } from "@tanstack/react-query";
 import { ArrowRight, BookOpen, Hammer, Lock } from "lucide-react";
 
 import { useTranslation } from "@/lib/i18n/use-translation";
+import { usePlayBuild } from "@/features/mobile-app/hooks/use-play-build";
 
 import { getEbooksShelf, getOverview } from "../services/medien-service";
 import type { EbookSlot } from "../types";
@@ -13,6 +14,7 @@ import { Cover } from "./media-ui";
 /** One level on the shelf: the book standing on its board (SOON = a "Tayyorlovda" dummy, LOCKED = the cover behind a lock, OPEN = readable). */
 function Slot({ slot }: { slot: EbookSlot }) {
   const { t } = useTranslation();
+  const play = usePlayBuild(); // Google Play build: a closed level book only shows the lock
   const { level, state, book } = slot;
   const body = (
     <div className="relative mx-auto w-full max-w-[150px]">
@@ -45,7 +47,10 @@ function Slot({ slot }: { slot: EbookSlot }) {
         {state === "OPEN" && book && (
           <p className="mt-0.5 text-[11px] text-amber-100/60">{book.page_count ? t("ebooks.pages", { n: book.page_count }) : t("ebooks.open")}</p>
         )}
-        {state === "LOCKED" && (
+        {state === "LOCKED" && play && (
+          <span className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-semibold text-amber-100/70"><Lock size={11} /> {t("weg.playLocked")}</span>
+        )}
+        {state === "LOCKED" && !play && (
           <Link href={`/purchases/video-courses?offer=${encodeURIComponent(level)}`} data-testid={`ebook-buy-${level}`}
                 className="mt-1.5 inline-flex items-center gap-1 rounded-lg bg-accent-gold px-2.5 py-1 text-[11px] font-bold text-amber-950 hover:opacity-90">
             <Lock size={11} /> {t("ebooks.buyCourse", { level })}

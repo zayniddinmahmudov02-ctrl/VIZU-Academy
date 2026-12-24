@@ -7,6 +7,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { ArrowLeft, Clock3, Crown, Gift, History, Lock, LockOpen, PlayCircle, Ticket } from "lucide-react";
 
 import Button from "@/components/ui/button";
+import { usePlayBuild } from "@/features/mobile-app/hooks/use-play-build";
 import MultilevelPremiumModal, { som, StatusNotice } from "@/features/vizu-pay/components/multilevel-premium-modal";
 import { getMlStatus } from "@/features/vizu-pay/services/multilevel-premium-service";
 import { formatDuration, levelLabel, levelTone, SECTION_LABEL_KEY, totalLabel } from "@/features/vorbereitung/lib/multilevel-labels";
@@ -21,6 +22,7 @@ import { useTranslation } from "@/lib/i18n/use-translation";
 export default function MultilevelPage() {
   const { t } = useTranslation();
   const router = useRouter();
+  const play = usePlayBuild(); // Google Play build: no purchase entry point
   const queryClient = useQueryClient();
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -33,7 +35,7 @@ export default function MultilevelPage() {
   const hasAccess = !!premium && (premium.entitled || premium.staff || !!premium.group_access);
   // the Premium is about the locked tests (all of them without it)
   const locked = exams.filter((e) => e.is_locked).length;
-  const canBuy = !!premium && !hasAccess && !premium.pending_order && !premium.blocked && premium.product.purchasable && locked > 0;
+  const canBuy = !play && !!premium && !hasAccess && !premium.pending_order && !premium.blocked && premium.product.purchasable && locked > 0;
 
   function refresh() {
     void queryClient.invalidateQueries({ queryKey: ["multilevel-premium"] });
@@ -153,7 +155,11 @@ export default function MultilevelPage() {
                     : exam.last_result.total_score !== null && `${exam.last_result.total_score} / ${exam.last_result.max_score ?? 300}`}
                 </p>
               )}
-              {exam.is_locked ? (
+              {exam.is_locked && play ? (
+                <span className="flex items-center justify-center gap-1.5 rounded-xl bg-surface-hover px-4 py-2.5 text-sm font-semibold text-text-muted" data-testid="exam-locked">
+                  <Lock size={14} /> {t("weg.playLocked")}
+                </span>
+              ) : exam.is_locked ? (
                 <button type="button" onClick={() => setModal("intro")} data-testid="unlock-exam"
                   className="flex items-center justify-center gap-1.5 rounded-xl border border-amber-500/40 px-4 py-2.5 text-sm font-bold text-amber-600 transition hover:bg-amber-500/10 dark:text-amber-400">
                   <Lock size={14} /> {t("multilevelExam.premium")} · {t("mlPremium.unlock")}

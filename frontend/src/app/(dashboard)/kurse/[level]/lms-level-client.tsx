@@ -13,6 +13,7 @@ import ProgressBar from "@/components/ui/progress-bar";
 import { lessonHref } from "@/features/lms/competencies";
 import { accessDate, paymentState } from "@/features/lms/level-status";
 import { useLmsLevel } from "@/features/lms/hooks/use-lms";
+import { usePlayBuild } from "@/features/mobile-app/hooks/use-play-build";
 import { useTranslation } from "@/lib/i18n/use-translation";
 
 /** One level: its published lessons in their order (drafts never reach a
@@ -21,10 +22,11 @@ export default function LmsLevelClient({ level }: { level: string }) {
   const { t } = useTranslation();
   const { data, isLoading, error, refetch } = useLmsLevel(level);
   const code = level.toUpperCase();
+  const play = usePlayBuild(); // Google Play build: consumption only, no purchase entry point
   const [buying, setBuying] = useState(false);
   const sale = data?.sale;
   // sales_enabled: an ACTIVE package (the level or a bundle) opens this level
-  const canBuy = !!sale && !sale.coming_soon && !!sale.sales_enabled && !sale.owned;
+  const canBuy = !play && !!sale && !sale.coming_soon && !!sale.sales_enabled && !sale.owned;
   const salesClosed = !!sale?.sales_closed && !sale.owned;
   // bought before, the access period is over (owner 2026-11-25: say so, offer to renew — the lessons stay closed)
   const expired = !!sale && !sale.owned && !sale.coming_soon && !!sale.expired_at;
@@ -55,7 +57,7 @@ export default function LmsLevelClient({ level }: { level: string }) {
                     <PlayCircle size={16} /> {t(data.last_lesson_id ? "lms.continue" : "lms.start")}
                   </Link>
                 )}
-                {sale?.payment && !sale.owned && (
+                {!play && sale?.payment && !sale.owned && (
                   <Link href="/purchases/video-courses" data-testid="lms-level-payment" data-payment={paymentState(sale.payment.status)}
                         className="inline-flex items-center gap-2 rounded-xl bg-white/15 px-4 py-2.5 text-sm font-semibold text-white ring-1 ring-white/30">
                     {t(`lms.pay${paymentState(sale.payment.status)}`)}

@@ -7,6 +7,8 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import Logo from "@/components/common/logo";
 import LanguageSwitcher from "./languages/language-switcher";
 import { sidebarItems } from "@/constants/sidebar";
+import { usePlayBuild } from "@/features/mobile-app/hooks/use-play-build";
+import { isPlayHiddenPath } from "@/features/mobile-app/utils/play-build";
 import { useHasMounted, useStoredBoolean } from "@/hooks/use-mounted";
 import { useTranslation } from "@/lib/i18n/use-translation";
 import NavItem from "../navigation/nav-item";
@@ -19,6 +21,7 @@ export default function Sidebar() {
   const [override, setOverride] = useState<boolean | null>(null);
   const collapsed = override ?? storedCollapsed;
   const { t } = useTranslation();
+  const play = usePlayBuild();
 
   function toggle() {
     const next = !collapsed;
@@ -68,7 +71,7 @@ export default function Sidebar() {
 
           {/* Navigation */}
           <nav className="scrollbar-thin relative z-10 flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto overflow-x-hidden px-2.5 py-2.5 [@media(max-height:900px)]:gap-0.5 [@media(max-height:900px)]:py-1.5 [@media(max-height:820px)]:[&_a]:h-[38px]">
-            {sidebarItems.map((item) => (
+            {sidebarItems.filter((item) => !(play && isPlayHiddenPath(item.href))).map((item) => (
               <NavItem key={item.href} {...item} collapsed={collapsed} />
             ))}
           </nav>
