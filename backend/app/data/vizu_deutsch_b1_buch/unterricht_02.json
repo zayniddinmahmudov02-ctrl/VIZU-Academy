@@ -1,0 +1,739 @@
+{
+ "schema_version": "1.2",
+ "language": "de",
+ "source": "vizu-deutsch-b1-buch",
+ "items": [
+  {
+   "content_id": "vizu-b1buch-l02-frage-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 2,
+   "skill": "frage",
+   "title": "Frage des Themas: Was planen Sie in der Zukunft?",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": 27,
+    "key_source": "Buch S. 27 (Fragen ohne Schlüssel: freie Antwort)"
+   },
+   "prompt": "Was planen Sie in der Zukunft?",
+   "questions": [
+    "1. Ich möchte in Zukunft studieren. Ich plane, an einer guten Universität zu studieren und meinen Traumberuf zu lernen. Einleitung: In der Zukunft habe ich viele Pläne. Schluss: Daran arbeite ich jeden Tag.",
+    "2. Ich möchte eine gute Karriere aufbauen. Ich will in meinem Beruf erfolgreich sein, Erfahrung sammeln und Verantwortung übernehmen. Einleitung: Ein weiterer Plan ist meine Karriere. Schluss: Ich gebe mein Bestes, um meine Ziele zu erreichen.",
+    "3. Ich möchte viel reisen und die Welt entdecken. Ich plane, verschiedene Länder zu besuchen, neue Kulturen kennenzulernen und schöne Erinnerungen zu sammeln. Einleitung: Außerdem möchte ich die Welt entdecken. Schluss: Das Leben ist eine Reise, und ich möchte sie genießen."
+   ],
+   "min_duration": 0,
+   "max_duration": 300
+  },
+  {
+   "content_id": "vizu-b1buch-l02-grammatik-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 2,
+   "skill": "grammatik",
+   "title": "Grammatik: Finalsätze: damit · um … zu",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": "28-31",
+    "key_source": "Buch S. 28: Regeln"
+   },
+   "rules": [
+    {
+     "title": "Finalsätze: damit",
+     "html": "<p><b>Ziel oder Zweck ausdrücken</b></p><p><b>1. DAMIT</b></p><p><b>Regel:</b> „damit“ benutzt man vor allem, wenn die zwei Sätze <b>verschiedene Subjekte</b> haben (bei gleichem Subjekt ist es auch möglich).</p><p><b>Struktur:</b> Hauptsatz + , <b>damit</b> + Subjekt + … + Verb. Das <b>Verb</b> steht am Ende.</p><p><b>Beispiele:</b></p><ul><li>Ich lerne Deutsch, <b>damit ich</b> in Deutschland arbeiten <b>kann</b>.</li><li>Meine Eltern sparen Geld, <b>damit ich</b> studieren kann.</li><li>Wir trainieren viel, <b>damit wir</b> gesund bleiben.</li><li>Er erklärt alles langsam, <b>damit die Schüler ihn verstehen können</b>.</li></ul>"
+    },
+    {
+     "title": "Finalsätze: um … zu",
+     "html": "<p><b>2. UM … ZU</b></p><p><b>Regel:</b> „um … zu“ benutzt man, wenn beide Sätze <b>dasselbe Subjekt</b> haben.</p><p><b>Struktur:</b> Hauptsatz + , <b>um</b> + … + <b>zu</b> + <b>Infinitiv</b>. Nach „zu“ kommt der <b>Infinitiv</b>.</p><p><b>Beispiele:</b></p><ul><li>Ich lerne Deutsch, <b>um</b> in Deutschland <b>zu</b> arbeiten.</li><li>Er spart Geld, <b>um</b> ein Auto <b>zu</b> kaufen.</li><li>Wir üben jeden Tag, <b>um</b> die Prüfung <b>zu</b> bestehen.</li><li>Sie geht früh schlafen, <b>um</b> fit <b>zu</b> bleiben.</li></ul>"
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "content_id": "vizu-b1buch-l02-schreiben-11",
+   "level": "B1",
+   "module": 1,
+   "lesson": 2,
+   "skill": "schreiben",
+   "title": "Grammatik Aufgabe 1 · damit",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": 29,
+    "key_source": "Buch S. 29: offene Satzergänzung, im kalit ohne festen Schlüssel (von der KI / vom Lehrer geprüft)"
+   },
+   "competency": "GRAMMATIK",
+   "task_type": "other",
+   "prompt": "Machen Sie die Sätze mit „damit“ weiter.\n\n1. Der Arzt gibt mir Medikamente, damit …\n2. Meine Schwester ruft mich an, damit …\n3. Die Eltern kaufen ihrem Kind Bücher, damit …\n4. Der Chef erklärt die Aufgabe noch einmal, damit …\n5. Wir fahren früher los, damit …\n6. Der Lehrer schreibt neue Wörter an die Tafel, damit …",
+   "ai_instructions": "Offene Satzergänzung aus dem Buch, die kalit hat keinen festen Schlüssel: jede Ergänzung ist richtig, die sinnvoll ist und zur Grammatik der Aufgabe passt (damit + Nebensatz mit Verb am Ende bei verschiedenen Subjekten; um … zu + Infinitiv bei gleichem Subjekt. Kalit-Beispiele: „…, damit ich schnell gesund werde“, „…, um Deutsch zu lernen“; bei Aufgabe 3 gilt: gleiches Subjekt → um … zu, verschiedene Subjekte → damit). Korrigiere Grammatikfehler kurz."
+  },
+  {
+   "content_id": "vizu-b1buch-l02-schreiben-12",
+   "level": "B1",
+   "module": 1,
+   "lesson": 2,
+   "skill": "schreiben",
+   "title": "Grammatik Aufgabe 2 · um … zu",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": 30,
+    "key_source": "Buch S. 30: offene Satzergänzung, im kalit ohne festen Schlüssel (von der KI / vom Lehrer geprüft)"
+   },
+   "competency": "GRAMMATIK",
+   "task_type": "other",
+   "prompt": "Machen Sie die Sätze mit „um … zu“ weiter.\n\n1. Ich besuche einen Sprachkurs, um …\n2. Er spart seit Monaten Geld, um …\n3. Wir fahren mit dem Fahrrad, um …\n4. Sie liest deutsche Nachrichten, um …\n5. Der Student macht ein Praktikum, um …\n6. Ich benutze mein Handy nur kurz, um …",
+   "ai_instructions": "Offene Satzergänzung aus dem Buch, die kalit hat keinen festen Schlüssel: jede Ergänzung ist richtig, die sinnvoll ist und zur Grammatik der Aufgabe passt (damit + Nebensatz mit Verb am Ende bei verschiedenen Subjekten; um … zu + Infinitiv bei gleichem Subjekt. Kalit-Beispiele: „…, damit ich schnell gesund werde“, „…, um Deutsch zu lernen“; bei Aufgabe 3 gilt: gleiches Subjekt → um … zu, verschiedene Subjekte → damit). Korrigiere Grammatikfehler kurz."
+  },
+  {
+   "content_id": "vizu-b1buch-l02-schreiben-13",
+   "level": "B1",
+   "module": 1,
+   "lesson": 2,
+   "skill": "schreiben",
+   "title": "Grammatik Aufgabe 3 · damit / um … zu",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": 31,
+    "key_source": "Buch S. 31: offene Satzergänzung, im kalit ohne festen Schlüssel (von der KI / vom Lehrer geprüft)"
+   },
+   "competency": "GRAMMATIK",
+   "task_type": "other",
+   "prompt": "Machen Sie die Sätze weiter. Benutzen Sie „damit“ oder „um … zu“.\n\n1. Meine Freundin lernt jeden Abend, …\n2. Der Vater arbeitet auch am Wochenende, …\n3. Wir gehen in die Bibliothek, …\n4. Die Lehrerin wiederholt die Frage, …\n5. Ich mache jeden Morgen Sport, …\n6. Die Eltern kontrollieren die Internetnutzung ihrer Kinder, …\n7. Er sieht deutsche Filme ohne Untertitel, …\n8. Wir kaufen online Tickets, …",
+   "ai_instructions": "Offene Satzergänzung aus dem Buch, die kalit hat keinen festen Schlüssel: jede Ergänzung ist richtig, die sinnvoll ist und zur Grammatik der Aufgabe passt (damit + Nebensatz mit Verb am Ende bei verschiedenen Subjekten; um … zu + Infinitiv bei gleichem Subjekt. Kalit-Beispiele: „…, damit ich schnell gesund werde“, „…, um Deutsch zu lernen“; bei Aufgabe 3 gilt: gleiches Subjekt → um … zu, verschiedene Subjekte → damit). Korrigiere Grammatikfehler kurz."
+  },
+  {
+   "content_id": "vizu-b1buch-l02-lesen-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 2,
+   "skill": "lesen",
+   "title": "Lesen · Aufgabe 1: Die Berufswahl",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": 32,
+    "key_source": "kalit S. 1 (Lesen 1: 11 Lücken; „Suche“ ist das Beispiel im Text)"
+   },
+   "instruction": "Ergänzen Sie in der Zusammenfassung die Nomen. Arbeiten Sie zu zweit.",
+   "passages": [
+    {
+     "title": "Die Berufswahl",
+     "text": "Wörter: Arbeitsplatz · Berufsentscheidung · Arbeit · Verbrechen · Personal · Studien · Dinge · Ausbildung · Arbeitsmarkt · Fächern · Fähigkeiten · Suche (Beispiel)"
+    }
+   ],
+   "questions": [
+    {
+     "type": "gap_fill",
+     "question": "Ergänzen Sie die Nomen (1–11).",
+     "text": "Wenn man auf der Suche nach dem richtigen Beruf ist, muss man zwei [[1]] beachten. Erstens: Welche Interessen und [[2]] bringen die jungen Leute mit? Und zweitens: Welcher Beruf bietet gute Zukunftsaussichten und einen sicheren [[3]]? Grundlage für jede [[4]] sollten natürlich das Interesse und das Können sein. Aber auch über die Berufsperspektiven sollte man nachdenken. [[5]] zum Thema Berufe mit Zukunft haben ergeben, dass Fachkräfte mit einer [[6]] in den Bereichen Technik, Naturwissenschaften oder Mathematik beste Chancen auf dem [[7]] haben. Auch Ärzte oder Krankenschwestern bzw. Krankenpfleger werden benötigt. Im Bereich der Altenpflege gibt es schon jetzt zu wenig [[8]]. Polizisten und Anwälte werden ebenfalls immer [[9]] finden, denn das [[10]] stirbt leider nicht aus. Für Lehrer in den [[11]] Deutsch und Geschichte, für Übersetzer und für Verkäufer bestehen nicht so gute Zukunftsaussichten.",
+     "gaps": {
+      "1": [
+       "Dinge"
+      ],
+      "2": [
+       "Fähigkeiten"
+      ],
+      "3": [
+       "Arbeitsplatz"
+      ],
+      "4": [
+       "Berufsentscheidung"
+      ],
+      "5": [
+       "Studien"
+      ],
+      "6": [
+       "Ausbildung"
+      ],
+      "7": [
+       "Arbeitsmarkt"
+      ],
+      "8": [
+       "Personal"
+      ],
+      "9": [
+       "Arbeit"
+      ],
+      "10": [
+       "Verbrechen"
+      ],
+      "11": [
+       "Fächern"
+      ]
+     },
+     "points": 11,
+     "passage": 1,
+     "case_sensitive": false
+    }
+   ]
+  },
+  {
+   "content_id": "vizu-b1buch-l02-lesen-02",
+   "level": "B1",
+   "module": 1,
+   "lesson": 2,
+   "skill": "lesen",
+   "title": "Lesen · Aufgabe 2: Lesetext 1: Ich werde Architekt",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": 33,
+    "key_source": "kalit S. 1 (Lesen 2: 1F 2R 3R 4F 5R)"
+   },
+   "instruction": "Lesen Sie den Text. Richtig oder falsch?",
+   "passages": [
+    {
+     "title": "Ich werde Architekt",
+     "text": "Mein Traumberuf ist Architekt. Ich interessiere mich schon seit meiner Kindheit für Gebäude und Design. Deshalb möchte ich Architektur studieren, um moderne und schöne Häuser zu entwerfen.\nIch lerne jeden Tag Deutsch, damit ich später auch in Deutschland arbeiten kann. Außerdem verbessere ich meine Mathematikkenntnisse, um gute Lösungen für Bauprojekte zu finden.\nIch möchte kreativ sein und verantwortungsvoll arbeiten. Deshalb übe ich mit verschiedenen Computerprogrammen, damit ich professionelle Pläne erstellen kann.\nIn der Zukunft möchte ich Häuser bauen, damit sich die Menschen darin sicher und wohl fühlen."
+    }
+   ],
+   "questions": [
+    {
+     "type": "true_false",
+     "question": "Der Autor möchte Lehrer werden.",
+     "points": 1,
+     "passage": 1,
+     "correct_answer": "falsch"
+    },
+    {
+     "type": "true_false",
+     "question": "Er möchte Architektur studieren, um moderne Häuser zu entwerfen.",
+     "points": 1,
+     "passage": 1,
+     "correct_answer": "richtig"
+    },
+    {
+     "type": "true_false",
+     "question": "Er lernt Deutsch, damit er später in Deutschland arbeiten kann.",
+     "points": 1,
+     "passage": 1,
+     "correct_answer": "richtig"
+    },
+    {
+     "type": "true_false",
+     "question": "Mathematik ist für ihn nicht wichtig.",
+     "points": 1,
+     "passage": 1,
+     "correct_answer": "falsch"
+    },
+    {
+     "type": "true_false",
+     "question": "Er möchte Häuser bauen, damit sich die Menschen wohl fühlen.",
+     "points": 1,
+     "passage": 1,
+     "correct_answer": "richtig"
+    }
+   ]
+  },
+  {
+   "content_id": "vizu-b1buch-l02-lesen-03",
+   "level": "B1",
+   "module": 1,
+   "lesson": 2,
+   "skill": "lesen",
+   "title": "Lesen · Aufgabe 3: Lesetext 2: Ich werde Ärztin",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": 34,
+    "key_source": "kalit S. 1 (Lesen 3: 1R 2R 3F 4R 5R)"
+   },
+   "instruction": "Lesen Sie den Text. Richtig oder falsch?",
+   "passages": [
+    {
+     "title": "Ich werde Ärztin",
+     "text": "Mein Traumberuf ist Ärztin. Ich möchte Medizin studieren, um kranken Menschen zu helfen.\nIch lerne fleißig Biologie und Chemie, damit ich später eine gute Ärztin werde. Außerdem verbessere ich meine Kommunikationsfähigkeiten, um gut mit den Patienten zu sprechen.\nIch arbeite regelmäßig im Krankenhaus als Praktikantin, damit ich mehr Erfahrung sammeln kann. Mein Ziel ist es, Menschen zu behandeln und ihr Leben zu verbessern.\nIn Zukunft möchte ich in einem modernen Krankenhaus arbeiten, damit ich vielen Menschen helfen kann."
+    }
+   ],
+   "questions": [
+    {
+     "type": "true_false",
+     "question": "Die Autorin möchte Ärztin werden.",
+     "points": 1,
+     "passage": 1,
+     "correct_answer": "richtig"
+    },
+    {
+     "type": "true_false",
+     "question": "Sie möchte Medizin studieren, um kranken Menschen zu helfen.",
+     "points": 1,
+     "passage": 1,
+     "correct_answer": "richtig"
+    },
+    {
+     "type": "true_false",
+     "question": "Sie lernt keine Biologie.",
+     "points": 1,
+     "passage": 1,
+     "correct_answer": "falsch"
+    },
+    {
+     "type": "true_false",
+     "question": "Sie macht ein Praktikum im Krankenhaus.",
+     "points": 1,
+     "passage": 1,
+     "correct_answer": "richtig"
+    },
+    {
+     "type": "true_false",
+     "question": "Sie möchte später vielen Menschen helfen.",
+     "points": 1,
+     "passage": 1,
+     "correct_answer": "richtig"
+    }
+   ]
+  },
+  {
+   "content_id": "vizu-b1buch-l02-hoeren-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 2,
+   "skill": "hoeren",
+   "title": "Hören · Aufgabe 1: Martha und Max",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": 35,
+    "audio_label": "B1-02.1-2",
+    "key_source": "kalit S. 1 (Hören 1)"
+   },
+   "instruction": "Hören Sie den Dialog und ergänzen Sie die Lücken (1–6). Wörter: eingeladen · Wochenende · eifersüchtig · Egoismus · Freund · Mountainbike-Touren\nMartha und Max sind schon seit zwei Jahren zusammen, aber sie leben nicht zusammen. Nun hat Martha Benjamin, einen guten Freund aus ihrer Studienzeit, wieder getroffen und möchte mit ihm am Wochenende zum Skifahren gehen.",
+   "audio_file": "B1-02.1-2.mp3",
+   "questions": [
+    {
+     "type": "gap_fill",
+     "question": "Ergänzen Sie die Lücken (1–6).",
+     "text": "Martha: Du, ich denke, das wird richtig toll. Seine Eltern sind auf ihrer Hütte in den Bergen, und er fährt übers [[1]] zu ihnen. Ich finde das wahnsinnig nett von ihm, dass er mich dazu [[2]] hat! Max: ... Martha: Max? Max: Hmm? Martha: Was ist denn? Was hast du denn? Max: Was ich habe? Du erzählst mir so einfach, dass du das Wochenende mit einem anderen Mann und seinen Eltern in den Bergen verbringst und fragst mich dann ganz unschuldig, was ich habe? Martha: Max, komm, du bist doch wohl nicht etwa [[3]]? Max: Natürlich nicht! Martha: Aber warum bist du dann so wütend? Max: Du kommst noch nicht einmal auf die Idee, dass du mich vielleicht fragen könntest, ob es mir recht ist! Du bist einfach das Wochenende nicht da, hast eine schöne Zeit mit einem anderen Mann und ich bin dir ganz egal! So was von [[4]] habe ich ja noch nie erlebt! Martha: Ach ja, und wenn du deine [[5]] planst, hast du mich da jemals gefragt? Max: Das ist ja was anderes, das mache ich mit meinen Freunden! Martha: Ich fahre auch mit einem [[6]] zum Skifahren! Max: Aber das ist ein Mann!",
+     "gaps": {
+      "1": {
+       "accepted": [
+        "Wochenende"
+       ],
+       "options": [
+        "eingeladen",
+        "Wochenende",
+        "eifersüchtig",
+        "Egoismus",
+        "Freund",
+        "Mountainbike-Touren"
+       ]
+      },
+      "2": {
+       "accepted": [
+        "eingeladen"
+       ],
+       "options": [
+        "eingeladen",
+        "Wochenende",
+        "eifersüchtig",
+        "Egoismus",
+        "Freund",
+        "Mountainbike-Touren"
+       ]
+      },
+      "3": {
+       "accepted": [
+        "eifersüchtig"
+       ],
+       "options": [
+        "eingeladen",
+        "Wochenende",
+        "eifersüchtig",
+        "Egoismus",
+        "Freund",
+        "Mountainbike-Touren"
+       ]
+      },
+      "4": {
+       "accepted": [
+        "Egoismus"
+       ],
+       "options": [
+        "eingeladen",
+        "Wochenende",
+        "eifersüchtig",
+        "Egoismus",
+        "Freund",
+        "Mountainbike-Touren"
+       ]
+      },
+      "5": {
+       "accepted": [
+        "Mountainbike-Touren"
+       ],
+       "options": [
+        "eingeladen",
+        "Wochenende",
+        "eifersüchtig",
+        "Egoismus",
+        "Freund",
+        "Mountainbike-Touren"
+       ]
+      },
+      "6": {
+       "accepted": [
+        "Freund"
+       ],
+       "options": [
+        "eingeladen",
+        "Wochenende",
+        "eifersüchtig",
+        "Egoismus",
+        "Freund",
+        "Mountainbike-Touren"
+       ]
+      }
+     },
+     "points": 6,
+     "passage": 1,
+     "case_sensitive": false
+    }
+   ]
+  },
+  {
+   "content_id": "vizu-b1buch-l02-hoeren-02",
+   "level": "B1",
+   "module": 1,
+   "lesson": 2,
+   "skill": "hoeren",
+   "title": "Hören · Aufgabe 2: Martha und Max (Fortsetzung)",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": 36,
+    "audio_label": "B1-02.1-2",
+    "key_source": "kalit S. 1 (Hören 2)"
+   },
+   "instruction": "Hören Sie den Dialog und ergänzen Sie die Lücken (1–6). Wörter: vertrauen · enttäuscht · Ruhe · liebe · Problem · Schwiegereltern",
+   "audio_file": "B1-02.1-2.mp3",
+   "questions": [
+    {
+     "type": "gap_fill",
+     "question": "Ergänzen Sie die Lücken (1–6).",
+     "text": "Max: Vielleicht wären sie gern deine zukünftigen [[1]]? ... Martha: ... Aber ich muss schon zugeben, so ganz toll würde ich das auch nicht finden. Du musst mir halt [[2]]. Max: Das tue ich ja, Martha. Aber dass du nicht vorher mit mir darüber redest und es mit mir besprichst, ob du die Einladung annehmen sollst oder nicht – das hat mich echt [[3]]. Max: Vielleicht sollten wir noch eine Nacht darüber schlafen und morgen noch einmal darüber reden, in aller [[4]]. Martha: Ich [[5]] dich doch! Max: Ich dich doch auch. Das ist ja das [[6]]!",
+     "gaps": {
+      "1": {
+       "accepted": [
+        "Schwiegereltern"
+       ],
+       "options": [
+        "vertrauen",
+        "enttäuscht",
+        "Ruhe",
+        "liebe",
+        "Problem",
+        "Schwiegereltern"
+       ]
+      },
+      "2": {
+       "accepted": [
+        "vertrauen"
+       ],
+       "options": [
+        "vertrauen",
+        "enttäuscht",
+        "Ruhe",
+        "liebe",
+        "Problem",
+        "Schwiegereltern"
+       ]
+      },
+      "3": {
+       "accepted": [
+        "enttäuscht"
+       ],
+       "options": [
+        "vertrauen",
+        "enttäuscht",
+        "Ruhe",
+        "liebe",
+        "Problem",
+        "Schwiegereltern"
+       ]
+      },
+      "4": {
+       "accepted": [
+        "Ruhe"
+       ],
+       "options": [
+        "vertrauen",
+        "enttäuscht",
+        "Ruhe",
+        "liebe",
+        "Problem",
+        "Schwiegereltern"
+       ]
+      },
+      "5": {
+       "accepted": [
+        "liebe"
+       ],
+       "options": [
+        "vertrauen",
+        "enttäuscht",
+        "Ruhe",
+        "liebe",
+        "Problem",
+        "Schwiegereltern"
+       ]
+      },
+      "6": {
+       "accepted": [
+        "Problem"
+       ],
+       "options": [
+        "vertrauen",
+        "enttäuscht",
+        "Ruhe",
+        "liebe",
+        "Problem",
+        "Schwiegereltern"
+       ]
+      }
+     },
+     "points": 6,
+     "passage": 1,
+     "case_sensitive": false
+    }
+   ]
+  },
+  {
+   "content_id": "vizu-b1buch-l02-hoeren-03",
+   "level": "B1",
+   "module": 1,
+   "lesson": 2,
+   "skill": "hoeren",
+   "title": "Hören · Aufgabe 3: Der neue Job",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": 37,
+    "audio_label": "B1-02.3",
+    "key_source": "kalit S. 1 (Hören 3: 13 Lücken; „Stelle“ ist ein überzähliges Wort)"
+   },
+   "instruction": "Hören Sie den Text und ergänzen Sie die Lücken (1–13). Wörter: Arbeit · Messe · Nachteil · Stelle · Englischkurs · Karrieremöglichkeiten · Urlaubstage · Schule · Dienstreisen (2 ×) · Fremdsprachenkenntnisse · Besprechungen · Meeting · Präsentation",
+   "audio_file": "B1-02.3.mp3",
+   "questions": [
+    {
+     "type": "gap_fill",
+     "question": "Ergänzen Sie die Lücken (1–13).",
+     "text": "Conrad: Hallo Ute, wie geht’s? Ute: Danke, gut. Und dir? Conrad: Auch gut. Ich habe viel zu tun. Was macht dein neuer Job? Ute: Ich bin mit meinem neuen Job sehr zufrieden, er ist sehr interessant. Ich verdiene mehr als bei meiner alten Stelle und habe auch bessere [[1]]. Außerdem ist die [[2]] viel abwechslungsreicher. Conrad: Ja, ich kann mich noch daran erinnern, dass du deinen alten Job ein bisschen langweilig fandest, oder? Ute: Ja, das stimmt. Der einzige [[3]] ist, dass ich jetzt weniger [[4]] habe. Aber ich muss viele [[5]] machen und die sind ja auch ein bisschen wie Urlaub. Conrad: Ich weiß nicht. Wenn ich auf [[6]] bin, renne ich von einem [[7]] zum nächsten und habe keine Zeit, die Stadt zu besichtigen. Ute: Na ja, mal sehen. Jedenfalls muss ich nächste Woche nach Hannover, um unsere Produkte auf einer [[8]] zu präsentieren. Die [[9]] ist auf Englisch, das ist auch neu für mich. Conrad: Sprichst du denn so gut Englisch? Ute: Mein Englisch muss ich noch ein bisschen verbessern, aber die Firma bezahlt einen [[10]] für mich und eine Kollegin. Wie sind deine [[11]]? Conrad: Gut. Wir haben ja [[12]] auf Deutsch, Englisch oder Französisch. Ute: Ach, Französisch, das muss ich auch noch lernen. Conrad: Das schaffst du schon. Du warst ja auch in der [[13]] immer sehr fleißig ...",
+     "gaps": {
+      "1": [
+       "Karrieremöglichkeiten"
+      ],
+      "2": [
+       "Arbeit"
+      ],
+      "3": [
+       "Nachteil"
+      ],
+      "4": [
+       "Urlaubstage"
+      ],
+      "5": [
+       "Dienstreisen"
+      ],
+      "6": [
+       "Dienstreisen"
+      ],
+      "7": [
+       "Meeting"
+      ],
+      "8": [
+       "Messe"
+      ],
+      "9": [
+       "Präsentation"
+      ],
+      "10": [
+       "Englischkurs"
+      ],
+      "11": [
+       "Fremdsprachenkenntnisse"
+      ],
+      "12": [
+       "Besprechungen"
+      ],
+      "13": [
+       "Schule"
+      ]
+     },
+     "points": 13,
+     "passage": 1,
+     "case_sensitive": false
+    }
+   ]
+  },
+  {
+   "content_id": "vizu-b1buch-l02-schreiben-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 2,
+   "skill": "schreiben",
+   "title": "Schreiben · Teil 1: Informeller Brief: Ein Film",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": 38,
+    "key_source": "kalit (erkin yozma ish); Musterlösung des Buchs nur serverseitig"
+   },
+   "prompt": "Teil 1 · Informeller Brief: Ein Film\nSchreiben Sie einen informellen Brief (ca. 120 Wörter) an Ihren Freund / Ihre Freundin.\n\nSchreiben Sie etwas über:\n1. einen Film, den Sie vor Kurzem gesehen haben: Titel, Art des Films, Ihre Meinung dazu.\n2. die Hauptfigur und die Geschichte: Was passiert im Film?\n3. Ihre Empfehlung: Warum soll Ihr Freund / Ihre Freundin diesen Film auch sehen?\n\nSchreiben Sie etwa 100–120 Wörter.",
+   "task_type": "letter",
+   "audience": "Brief an Ihren Freund / Ihre Freundin.",
+   "ai_instructions": "Kalit: erkin yozma ish, Musterlösung steht im Buch. Bewerte einen eigenen Text zur Aufgabe (Inhaltspunkte, Aufbau, Konnektoren) in B1-Niveau.\n\nMusterlösung des Buchs:\nLieber Haytam,\nwie geht’s dir? Hoffentlich ist alles gut. Mir geht es zurzeit super.\nGestern habe ich einen guten Film im Kino gesehen. Der Film heißt „Lupin“.\nEr ist ein französischer Film. Der Film war sehr interessant und fantastisch. Besonders die Musik war wunderbar und harmonierte perfekt mit dem Film.\nIm Film geht es um Assane Diop, der als Teenager eine schreckliche Erfahrung machen muss: Sein geliebter Vater wird eines Verbrechens bezichtigt, das dieser Assanes Ansicht nach nie begangen hat. Kurz nach seiner Verhaftung stirbt sein Vater im Gefängnis.\nWas mir am besten gefallen hat, war, dass Assane sein Leben der Unschuld seines Vaters widmet. Das war so emotional.\nWie wäre es, wenn wir am Freitagabend zusammen ins Kino gehen und diesen Film sehen? Ich bin sicher, er wird dir gefallen.\nLass schnell von dir hören!\nLiebe Grüße"
+  },
+  {
+   "content_id": "vizu-b1buch-l02-schreiben-02",
+   "level": "B1",
+   "module": 1,
+   "lesson": 2,
+   "skill": "schreiben",
+   "title": "Schreiben · Teil 2: Einen kleinen Beitrag schreiben",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": 39,
+    "key_source": "kalit (erkin yozma ish); Musterlösung des Buchs nur serverseitig"
+   },
+   "prompt": "Teil 2 · Einen kleinen Beitrag schreiben\nSchreiben Sie einen kurzen Beitrag (ca. 80–100 Wörter) für ein Online-Magazin / ein Forum.\n\nAufgabe: Schreiben Sie einen Beitrag zum Thema „Arbeit am Feiertag und Sonntag verbieten“. Gehen Sie dabei auf die folgenden Punkte ein:\n1. Ihre Meinung zum Thema: Sind Sie dafür oder dagegen? Warum?\n2. Vorteile und Nachteile: Welche Vor- und Nachteile hat es für Arbeitnehmer und Gesellschaft?\n3. Ihre Lösung / Empfehlung: Was schlagen Sie vor? Wie kann man eine gute Balance finden?",
+   "task_type": "opinion",
+   "audience": "Beitrag für ein Online-Magazin / ein Forum.",
+   "ai_instructions": "Kalit: erkin yozma ish, Musterlösung steht im Buch. Bewerte einen eigenen Text zur Aufgabe (Inhaltspunkte, Aufbau, Konnektoren) in B1-Niveau.\n\nMusterlösung des Buchs:\nDas Thema „Arbeit an Feiertagen und Sonntagen verbieten“ finde ich sehr interessant, daher möchte ich meine Meinung dazu äußern. Ich bin der Meinung, dass man Arbeit an Feiertagen und Sonntagen grundsätzlich verbieten sollte.\nHeutzutage leiden viele Mitarbeiter unter Stress, insbesondere wenn sie unter Zeitdruck arbeiten und viele Überstunden machen. Wenn man an Feiertagen und Sonntagen nicht arbeiten muss, kann man viele Aktivitäten wie Sport, Reisen, Lesen usw. machen. Außerdem kann man sich nicht nur um seine Familie kümmern, sondern auch viele schöne Stunden mit seinen Freunden verbringen. Das hilft dabei, Stress abzubauen und Energie zu tanken, um eine neue Woche zu beginnen.\nAus den schon genannten Gründen kann ich sagen, dass die Arbeit an Feiertagen und Sonntagen verboten werden sollte."
+  },
+  {
+   "content_id": "vizu-b1buch-l02-sprechen-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 2,
+   "skill": "sprechen",
+   "title": "Sprechen · Teil 1: Gemeinsam planen",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": "40",
+    "key_source": "Buch: Musterlösung / Muster, keine Einzelantwort"
+   },
+   "topic": "Gemeinsam planen",
+   "prompt": "Teil 1 · Gemeinsam planen\nSie möchten für 3 deutsche Kollegen, die zum ersten Mal in Ihrer Stadt sind, ein touristisches Programm organisieren.\n\nIhre Aufgabe:\n• Machen Sie Vorschläge.\n• Fragen Sie nach Meinungen.\n• Treffen Sie gemeinsam eine Entscheidung.\n\nPlanen Sie zusammen:\n1. Was besichtigen?\n2. Wie hinfahren? (Fahrrad, Auto …)\n3. Wer kommt mit?\n4. Abendessen",
+   "questions": [
+    "Was besichtigen?",
+    "Wie hinfahren?",
+    "Wer kommt mit?",
+    "Abendessen"
+   ],
+   "sample_answer": "Kandidat 1: Hallo! Nächste Woche kommen drei deutsche Kollegen.\nKandidat 2: Hallo! Schön! Was möchten wir mit ihnen machen?\nKandidat 1: Wir können ihnen die Altstadt zeigen. Dort gibt es viele schöne Gebäude.\nKandidat 2: Gute Idee! Und was noch? Vielleicht das Waffenmuseum?\nKandidat 1: Ja, das ist interessant. Wie fahren wir?\nKandidat 2: Ich habe ein Auto. Ich kann fahren.\nKandidat 1: Super! Wer kommt mit?\nKandidat 2: Unser Chef fährt mit. Und du und ich.\nKandidat 1: Wann machen wir das?\nKandidat 2: Am Samstag. Vormittags Altstadt und Museum, nachmittags Kaffee trinken.\nKandidat 1: Klingt gut! Und zum Abendessen?\nKandidat 2: Ich kenne ein marokkanisches Restaurant. Sehr lecker!\nKandidat 1: Perfekt! Dann machen wir das so.\nKandidat 2: Einverstanden! Ich freue mich.\nKandidat 1: Ich auch! Bis nächste Woche!\nKandidat 2: Bis dann! Tschüss!",
+   "response_type": "dialog",
+   "min_duration": 0,
+   "max_duration": 300
+  },
+  {
+   "content_id": "vizu-b1buch-l02-sprechen-02",
+   "level": "B1",
+   "module": 1,
+   "lesson": 2,
+   "skill": "sprechen",
+   "title": "Sprechen · Teil 2: Präsentation: Kinder oder Karriere",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": "41",
+    "key_source": "Buch: Musterlösung / Muster, keine Einzelantwort"
+   },
+   "topic": "Kinder oder Karriere",
+   "prompt": "Teil 2 · Präsentation: Kinder oder Karriere\nBereiten Sie eine kurze Präsentation vor und sprechen Sie dazu (ca. 2 Minuten).\n\nIhre Aufgabe: Halten Sie eine kurze Präsentation zum Thema „Kinder oder Karriere“. Gehen Sie auf die folgenden Punkte ein:\n1. Ihre Erfahrung mit diesem Thema\n2. Die Situation in Ihrem Land / in Ihrer Umgebung\n3. Vorteile von Kindern und von Karriere\n4. Nachteile von Kindern und von Karriere\n5. Ihre Meinung: Was ist für Sie wichtiger? Warum?\n\nTipps:\n• Sprechen Sie deutlich und in ganzen Sätzen.\n• Begründen Sie Ihre Meinung.\n• Sie können Beispiele geben.",
+   "questions": [
+    "Ihre Erfahrung",
+    "Die Situation in Ihrem Land",
+    "Vorteile",
+    "Nachteile",
+    "Ihre Meinung"
+   ],
+   "sample_answer": "Heute spreche ich über das Thema „Kinder oder Karriere“. Ich habe keine persönliche Erfahrung damit, aber meine Schwester ist verheiratet und hat zwei Kinder. Sie hat mir erzählt, dass sie in der Babypause eine Fortbildung gemacht hat. So hat sie bessere Chancen für den Wiedereinstieg ins Berufsleben bekommen.\nIn meinem Umfeld ist die Situation ähnlich. In Marokko bleiben viele Frauen zu Hause, um sich um ihre Kinder zu kümmern. Es ist nicht immer leicht, Familie und Arbeit zu verbinden.\nKinder haben viele Vorteile. Wenn man ein Kind hat, fühlt man sich nie allein. Die Kinder bringen Freude und Wärme in die Familie. Karriere hat auch Vorteile. Man kann viel Geld verdienen und hat mehr Möglichkeiten im Leben.\nEs gibt aber auch Nachteile. Ein Kind braucht viel Zeit und Aufmerksamkeit, und es kostet viel Geld. Für eine Karriere hat man oft wenig Zeit für die Familie und man muss viel arbeiten. Das kann anstrengend sein.\nMeiner Meinung nach ist es wichtig, zuerst eine gute Karriere aufzubauen. Wenn man einen sicheren Job hat, kann man später ein Kind bekommen und ihm ein gutes Leben ermöglichen.",
+   "response_type": "monolog",
+   "min_duration": 0,
+   "max_duration": 300
+  },
+  {
+   "content_id": "vizu-b1buch-l02-wortschatz-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 2,
+   "skill": "wortschatz",
+   "title": "Wortschatz: Wichtige Redewendungen für Unterricht 2",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": 42,
+    "key_source": "Buch: Erklärung und Beispiel stehen deutsch im Buch (keine Übersetzung im Buch)"
+   },
+   "words": [
+    {
+     "word": "zum Ausdruck bringen",
+     "translation": "seine Gefühle oder Meinung sagen",
+     "example": "Ich möchte meine Dankbarkeit zum Ausdruck bringen.",
+     "group": "Wichtige Redewendungen für Unterricht 2"
+    },
+    {
+     "word": "eine Entscheidung treffen",
+     "translation": "sich für eine Möglichkeit entscheiden",
+     "example": "Wir müssen heute eine wichtige Entscheidung treffen.",
+     "group": "Wichtige Redewendungen für Unterricht 2"
+    },
+    {
+     "word": "in Betracht ziehen",
+     "translation": "etwas als Möglichkeit denken",
+     "example": "Ich ziehe in Betracht, im Ausland zu studieren.",
+     "group": "Wichtige Redewendungen für Unterricht 2"
+    },
+    {
+     "word": "Einfluss nehmen auf",
+     "translation": "etwas verändern oder beeinflussen",
+     "example": "Eltern nehmen großen Einfluss auf ihre Kinder.",
+     "group": "Wichtige Redewendungen für Unterricht 2"
+    },
+    {
+     "word": "eine Rolle spielen",
+     "translation": "wichtig sein oder eine Bedeutung haben",
+     "example": "Kommunikation spielt eine große Rolle im Berufsleben.",
+     "group": "Wichtige Redewendungen für Unterricht 2"
+    },
+    {
+     "word": "Maßnahmen ergreifen",
+     "translation": "etwas tun, um ein Ziel zu erreichen",
+     "example": "Wir müssen schnell Maßnahmen ergreifen, um das Problem zu lösen.",
+     "group": "Wichtige Redewendungen für Unterricht 2"
+    },
+    {
+     "word": "Priorität haben",
+     "translation": "wichtiger sein als andere Dinge",
+     "example": "Gesundheit hat für mich oberste Priorität.",
+     "group": "Wichtige Redewendungen für Unterricht 2"
+    },
+    {
+     "word": "im Voraus planen",
+     "translation": "frühzeitig Pläne machen und vorbereiten",
+     "example": "Wir sollten unsere Reise im Voraus planen.",
+     "group": "Wichtige Redewendungen für Unterricht 2"
+    },
+    {
+     "word": "sich engagieren für",
+     "translation": "sich für etwas einsetzen und aktiv sein",
+     "example": "Viele junge Leute engagieren sich für Umweltschutz.",
+     "group": "Wichtige Redewendungen für Unterricht 2"
+    },
+    {
+     "word": "eine Herausforderung annehmen",
+     "translation": "eine schwierige Aufgabe mit Motivation akzeptieren",
+     "example": "Ich nehme jede neue Herausforderung gern an.",
+     "group": "Wichtige Redewendungen für Unterricht 2"
+    }
+   ],
+   "exercises": [],
+   "auto_practice": false
+  }
+ ]
+}

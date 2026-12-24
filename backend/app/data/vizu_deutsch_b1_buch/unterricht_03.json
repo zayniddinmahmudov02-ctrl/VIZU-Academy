@@ -1,0 +1,1734 @@
+{
+ "schema_version": "1.2",
+ "language": "de",
+ "source": "vizu-deutsch-b1-buch",
+ "items": [
+  {
+   "content_id": "vizu-b1buch-l03-frage-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 3,
+   "skill": "frage",
+   "title": "Frage des Themas: Wie sind Ihre Essgewohnheiten?",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": 44,
+    "key_source": "Buch S. 44 (Fragen ohne Schlüssel: freie Antwort)"
+   },
+   "prompt": "Wie sind Ihre Essgewohnheiten?",
+   "questions": [
+    "1. Was essen Sie normalerweise zum Frühstück? Beispielantwort: Zum Frühstück esse ich meistens Haferflocken mit Obst und trinke eine Tasse Tee oder Kaffee.",
+    "2. Wie oft essen Sie Obst und Gemüse? Beispielantwort: Ich esse jeden Tag Obst und Gemüse, weil sie wichtig für meine Gesundheit sind.",
+    "3. Achten Sie auf eine gesunde Ernährung? Warum (nicht)? Beispielantwort: Ja, ich achte auf eine gesunde Ernährung. Ich vermeide Fast Food und esse lieber frisch gekochtes Essen, weil es mir Energie gibt."
+   ],
+   "min_duration": 0,
+   "max_duration": 300
+  },
+  {
+   "content_id": "vizu-b1buch-l03-grammatik-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 3,
+   "skill": "grammatik",
+   "title": "Grammatik: Infinitiv mit zu · um … zu · statt … zu · ohne … zu",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": "45-50",
+    "key_source": "kalit S. 1 (Grammatik 1-4); Buch S. 45-46: Regeln"
+   },
+   "rules": [
+    {
+     "title": "Infinitiv mit zu",
+     "html": "<p><b>Der Infinitiv mit „zu“ drückt Absichten, Pläne, Wünsche, Hoffnungen oder Ziele aus.</b></p><p><b>Regeln</b></p><ol><li>Der Infinitiv mit „zu“ wird nach bestimmten Verben, Adjektiven und Nomen verwendet.</li><li>„zu“ steht immer direkt vor dem Infinitiv.</li><li>Zwischen „zu“ und Infinitiv stehen keine weiteren Wörter.</li></ol><p><b>Struktur:</b> Subjekt + Verb/Adjektiv/Nomen + <b>zu</b> + Infinitiv</p><p><b>Typische Verben:</b> hoffen · planen · versuchen · vergessen · beginnen · lernen · wünschen · sich entscheiden · versprechen · vorhaben</p><p><b>Beispiele:</b></p><ul><li>Ich hoffe, Deutsch <b>zu lernen</b>.</li><li>Wir planen, im Sommer nach Deutschland <b>zu reisen</b>.</li><li>Er versucht, jeden Tag Sport <b>zu machen</b>.</li><li>Ich habe vergessen, dich <b>anzurufen</b>.</li><li>Sie beginnt, ein neues Buch <b>zu lesen</b>.</li></ul><p><b>Merke:</b> Der Infinitiv mit „zu“ steht nach bestimmten Verben, Adjektiven und Nomen und zeigt eine <b>Absicht</b>, einen <b>Plan</b>, einen <b>Wunsch</b> oder ein <b>Ziel</b>.</p>"
+    },
+    {
+     "title": "Infinitivgruppen: ohne „zu“",
+     "html": "<p><b>Der Infinitiv kann mit oder ohne „zu“ stehen. Manchmal wird „zu“ weggelassen oder durch andere Wörter ersetzt.</b></p><p><b>1. Infinitiv ohne „zu“</b></p><p><b>Regeln:</b> Nach Modalverben und bestimmten Verben steht der Infinitiv <b>ohne „zu“</b>.</p><p><b>Struktur:</b> Subjekt + Modalverb/Verb + Infinitiv (ohne zu)</p><p><b>Beispiele:</b></p><ul><li>Ich <b>kann</b> Deutsch <b>lernen</b>.</li><li>Wir <b>wollen</b> nach Berlin <b>fahren</b>.</li><li>Er <b>muss</b> früh <b>aufstehen</b>.</li><li>Sie <b>lässt</b> die Kinder <b>spielen</b>.</li></ul><p><b>Wichtige Verben:</b> können, wollen, müssen, sollen, dürfen, lassen, sehen, hören, fühlen, helfen, machen …</p>"
+    },
+    {
+     "title": "Infinitivgruppen: statt … zu",
+     "html": "<p><b>2. Infinitiv mit „statt … zu“</b></p><p><b>Regeln:</b> „statt … zu“ bedeutet „anstatt … zu“. Es wird benutzt, um eine Alternative auszudrücken.</p><p><b>Struktur:</b> Subjekt + Verb, <b>statt</b> + … + <b>zu</b> + Infinitiv</p><p><b>Beispiele:</b></p><ul><li>Ich lerne Deutsch, <b>statt zu schlafen</b>.</li><li>Wir gehen ins Kino, <b>statt zu Hause zu bleiben</b>.</li><li>Er arbeitet hart, <b>statt zu faulenzen</b>.</li></ul><p>„statt … zu“ = anstatt … zu. Es zeigt eine bessere Alternative.</p>"
+    },
+    {
+     "title": "Infinitivgruppen: um … zu",
+     "html": "<p><b>3. Infinitiv mit „um … zu“</b></p><p><b>Regeln:</b> „um … zu“ drückt den Zweck oder das Ziel einer Handlung aus.</p><p><b>Struktur:</b> Subjekt + Verb, <b>um</b> + … + <b>zu</b> + Infinitiv</p><p><b>Beispiele:</b></p><ul><li>Ich lerne Deutsch, <b>um besser zu kommunizieren</b>.</li><li>Wir sparen Geld, <b>um eine Reise zu machen</b>.</li><li>Sie geht zum Arzt, <b>um gesund zu bleiben</b>.</li></ul><p>„um … zu“ = mit dem Ziel, etwas zu erreichen.</p>"
+    }
+   ],
+   "exercises": [
+    {
+     "title": "Aufgabe 1 · Infinitiv mit zu",
+     "source": "book",
+     "questions": [
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie.",
+       "text": "Ich habe vor, nächstes Jahr nach Italien [[1]].",
+       "gaps": {
+        "1": [
+         "zu reisen"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie.",
+       "text": "Er versucht, jeden Tag Sport [[1]].",
+       "gaps": {
+        "1": [
+         "zu machen"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie.",
+       "text": "Wir planen, im Sommer nach Spanien [[1]].",
+       "gaps": {
+        "1": [
+         "zu fahren"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie.",
+       "text": "Es ist wichtig, Deutsch gut [[1]].",
+       "gaps": {
+        "1": [
+         "zu lernen"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie.",
+       "text": "Ich habe vergessen, dich gestern [[1]].",
+       "gaps": {
+        "1": [
+         "anzurufen"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie.",
+       "text": "Meine Schwester hat versprochen, mir bei den Hausaufgaben [[1]].",
+       "gaps": {
+        "1": [
+         "zu helfen"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie.",
+       "text": "Ich spare Geld, um ein neues Handy [[1]].",
+       "gaps": {
+        "1": [
+         "zu kaufen"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie.",
+       "text": "Sie beginnt, ein interessantes Buch [[1]].",
+       "gaps": {
+        "1": [
+         "zu lesen"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      }
+     ],
+     "instruction": "Setze die Verben in der richtigen Form mit „zu“ in die Lücken ein.\nWörter: lernen · reisen · machen · lesen · helfen · anrufen · fahren · kaufen"
+    },
+    {
+     "title": "Aufgabe 2 · Infinitiv mit um … zu",
+     "source": "book",
+     "questions": [
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie.",
+       "text": "Ich lerne jeden Tag Vokabeln, [[1]].",
+       "gaps": {
+        "1": [
+         "um Deutsch zu verbessern"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie.",
+       "text": "Ich gehe früh ins Bett, [[1]].",
+       "gaps": {
+        "1": [
+         "um pünktlich zu sein"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie.",
+       "text": "Er macht Sport, [[1]].",
+       "gaps": {
+        "1": [
+         "um gesund zu bleiben"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie.",
+       "text": "Wir fahren mit dem Bus, [[1]].",
+       "gaps": {
+        "1": [
+         "um Geld zu sparen"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie.",
+       "text": "Sie liest die Anweisungen sorgfältig, [[1]].",
+       "gaps": {
+        "1": [
+         "um Fehler zu vermeiden"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie.",
+       "text": "Ich übe regelmäßig Grammatik, [[1]].",
+       "gaps": {
+        "1": [
+         "um besser zu verstehen"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie.",
+       "text": "Mein Bruder arbeitet nebenbei, [[1]].",
+       "gaps": {
+        "1": [
+         "um erfolgreich zu sein"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie.",
+       "text": "Ich esse weniger Süßigkeiten, [[1]].",
+       "gaps": {
+        "1": [
+         "um abzunehmen"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      }
+     ],
+     "instruction": "Setze die Verben in der richtigen Form mit „um … zu“ in die Lücken ein. („um … zu“ drückt den Zweck oder das Ziel einer Handlung aus.)\nWörter: besser verstehen · pünktlich sein · gesund bleiben · Geld sparen · Fehler vermeiden · erfolgreich sein · Deutsch verbessern · abnehmen"
+    },
+    {
+     "title": "Aufgabe 3 · Infinitiv mit statt … zu",
+     "source": "book",
+     "questions": [
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie.",
+       "text": "Ich lerne heute Abend Deutsch, [[1]].",
+       "gaps": {
+        "1": [
+         "statt auszugehen"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie.",
+       "text": "Er geht ins Fitnessstudio, [[1]].",
+       "gaps": {
+        "1": [
+         "statt fernzusehen"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie.",
+       "text": "Wir nehmen den Zug, [[1]].",
+       "gaps": {
+        "1": [
+         "statt mit dem Auto zu fahren"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie.",
+       "text": "Sie isst Salat, [[1]].",
+       "gaps": {
+        "1": [
+         "statt Fleisch zu essen"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie.",
+       "text": "Kinder sollten Obst essen, [[1]].",
+       "gaps": {
+        "1": [
+         "statt Süßigkeiten zu essen"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie.",
+       "text": "Ich stehe früh auf, [[1]].",
+       "gaps": {
+        "1": [
+         "statt lange zu schlafen"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie.",
+       "text": "Er trinkt Tee, [[1]].",
+       "gaps": {
+        "1": [
+         "statt Kaffee zu trinken"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie.",
+       "text": "Wir treffen uns im Café, [[1]].",
+       "gaps": {
+        "1": [
+         "statt zu Hause zu bleiben"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      }
+     ],
+     "instruction": "Setze die Verben in der richtigen Form mit „statt … zu“ in die Lücken ein. („statt … zu“ bedeutet „anstatt … zu“.)\nWörter: fernsehen · ausgehen · Süßigkeiten essen · zu Hause bleiben · lange schlafen · Fleisch essen · Kaffee trinken · mit dem Auto fahren"
+    },
+    {
+     "title": "Aufgabe 4 · ohne … zu",
+     "source": "book",
+     "questions": [
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie.",
+       "text": "Ich [[1]] den Text, ohne ein Wörterbuch zu benutzen.",
+       "gaps": {
+        "1": [
+         "übersetze"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie.",
+       "text": "Er versteht die Regeln gut, ohne den Lehrer [[1]].",
+       "gaps": {
+        "1": [
+         "zu fragen"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie.",
+       "text": "Wir machen Sport, ohne ins Fitnessstudio [[1]].",
+       "gaps": {
+        "1": [
+         "zu gehen"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie.",
+       "text": "Sie schreibt E-Mails, ohne lange [[1]].",
+       "gaps": {
+        "1": [
+         "nachzudenken"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie.",
+       "text": "Ich höre Musik, ohne andere [[1]].",
+       "gaps": {
+        "1": [
+         "zu stören"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie.",
+       "text": "Du entscheidest dich schnell, ohne lange [[1]].",
+       "gaps": {
+        "1": [
+         "zu überlegen"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie.",
+       "text": "Wir verlassen das Haus, ohne etwas zu [[1]].",
+       "gaps": {
+        "1": [
+         "essen"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie.",
+       "text": "Er benutzt das Handy, ohne auf die Uhr [[1]].",
+       "gaps": {
+        "1": [
+         "zu schauen"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      }
+     ],
+     "instruction": "Setze die Verben in der richtigen Form in die Lücken ein. (Mit „ohne … zu“ sagt man, dass etwas nicht passiert.)\nWörter: übersetzen · fragen · gehen · nachdenken · stören · überlegen · essen · schauen"
+    }
+   ]
+  },
+  {
+   "content_id": "vizu-b1buch-l03-lesen-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 3,
+   "skill": "lesen",
+   "title": "Lesen · Aufgabe 1: Eine Einladung",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": 51,
+    "key_source": "kalit S. 1 (Lesen 1: 1d 2f 3a 4b 5c 6g 7e)"
+   },
+   "instruction": "Lesen Sie diesen sehr locker formulierten Einladungstext und ordnen Sie zu.",
+   "passages": [
+    {
+     "title": "Eine Einladung",
+     "text": "Hallo Anita und Klaus,\nnächstes Wochenende steigt bei uns eine riesige Geburtstagsparty – wie ihr wisst, wird Oliver, der arme alte Mann, 30 Jahre alt! Kommt doch am Samstag so um 20 Uhr bei uns vorbei und bringt gutes Wetter mit, wir würden gern im Garten feiern …!\nSupernett wäre es, wenn ihr auch etwas zum Essen machen würdet. Meldet euch doch die nächsten Tage mal bei mir, ob ihr kommen könnt und was ihr mitbringt.\nIch freu mich!\nLiebe Grüße\nHanna\nP.S.: Nehmt euch einen warmen Pulli mit, falls es nachts im Garten kalt wird!"
+    }
+   ],
+   "questions": [
+    {
+     "type": "matching",
+     "question": "Ordnen Sie zu: Was steht in der Einladung?",
+     "items": [
+      "Anlass",
+      "Ort",
+      "Zeit",
+      "Art der Veranstaltung",
+      "Termin für Antwort",
+      "Gastgeber",
+      "Kleiderordnung"
+     ],
+     "targets": [
+      "nächster Samstag, 20 Uhr",
+      "Gartenparty",
+      "in den nächsten Tagen",
+      "30. Geburtstag",
+      "keine, warmen Pulli mitnehmen",
+      "Garten von Hanna und Oliver",
+      "Hanna und Oliver"
+     ],
+     "pairs": {
+      "1": "D",
+      "2": "F",
+      "3": "A",
+      "4": "B",
+      "5": "C",
+      "6": "G",
+      "7": "E"
+     },
+     "points": 7,
+     "passage": 1
+    }
+   ]
+  },
+  {
+   "content_id": "vizu-b1buch-l03-lesen-02",
+   "level": "B1",
+   "module": 1,
+   "lesson": 3,
+   "skill": "lesen",
+   "title": "Lesen · Aufgabe 2: Leserbriefe",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": 52,
+    "key_source": "kalit S. 1 (Lesen 2: 4 Lücken; „trinken“ und „Gast“ sind überzählig)"
+   },
+   "instruction": "Lesen Sie den Text und ergänzen Sie die Lücken (1–4) mit den passenden Wörtern. Wörter: Kühlschrank · anderen · trinken · Gast · zu Hause · Essen",
+   "passages": [
+    {
+     "title": "Leserbriefe",
+     "text": "Sora Kim, 22, aus Korea\nLetzten Samstag war ich auf meiner ersten Party in Deutschland. Ich war ziemlich spät dran. Viele Leute waren schon da. Maria hat die Tür aufgemacht und mich sehr nett begrüßt. Sie hat gesagt: „Fühl dich wie ... (1)!\nWenn du was trinken willst – die Getränke stehen im ... (2) und das Essen ist auf dem Tisch im Wohnzimmer.“ Dann hat sie mir zwei Freundinnen vorgestellt und ist weggegangen. Maria hat mir kein Getränk angeboten und auch nichts zum ... (3). Das war nicht besonders höflich, oder? Ich habe mir dann selbst etwas genommen – so wie die ... (4)."
+    }
+   ],
+   "questions": [
+    {
+     "type": "gap_fill",
+     "question": "Ergänzen Sie die Lücken (1–4).",
+     "text": "Letzten Samstag war ich auf meiner ersten Party in Deutschland. Ich war ziemlich spät dran. Viele Leute waren schon da. Maria hat die Tür aufgemacht und mich sehr nett begrüßt. Sie hat gesagt: „Fühl dich wie [[1]]! Wenn du was trinken willst – die Getränke stehen im [[2]] und das Essen ist auf dem Tisch im Wohnzimmer.“ Dann hat sie mir zwei Freundinnen vorgestellt und ist weggegangen. Maria hat mir kein Getränk angeboten und auch nichts zum [[3]]. Das war nicht besonders höflich, oder? Ich habe mir dann selbst etwas genommen – so wie die [[4]].",
+     "gaps": {
+      "1": {
+       "accepted": [
+        "zu Hause"
+       ],
+       "options": [
+        "Kühlschrank",
+        "anderen",
+        "trinken",
+        "Gast",
+        "zu Hause",
+        "Essen"
+       ]
+      },
+      "2": {
+       "accepted": [
+        "Kühlschrank"
+       ],
+       "options": [
+        "Kühlschrank",
+        "anderen",
+        "trinken",
+        "Gast",
+        "zu Hause",
+        "Essen"
+       ]
+      },
+      "3": {
+       "accepted": [
+        "Essen"
+       ],
+       "options": [
+        "Kühlschrank",
+        "anderen",
+        "trinken",
+        "Gast",
+        "zu Hause",
+        "Essen"
+       ]
+      },
+      "4": {
+       "accepted": [
+        "anderen"
+       ],
+       "options": [
+        "Kühlschrank",
+        "anderen",
+        "trinken",
+        "Gast",
+        "zu Hause",
+        "Essen"
+       ]
+      }
+     },
+     "points": 4,
+     "passage": 1,
+     "case_sensitive": false
+    }
+   ]
+  },
+  {
+   "content_id": "vizu-b1buch-l03-lesen-03",
+   "level": "B1",
+   "module": 1,
+   "lesson": 3,
+   "skill": "lesen",
+   "title": "Lesen · Aufgabe 3: Abendessen mit Freunden",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": 53,
+    "key_source": "kalit S. 1 (Lesen 3: um / Statt … zu / um … zu / ohne … zu; bei der dritten Lücke sind „um“ und „ohne“ möglich)"
+   },
+   "instruction": "Lesen Sie den Text und ergänzen Sie die Lücken mit: um … zu, ohne … zu oder statt … zu.",
+   "passages": [
+    {
+     "title": "Abendessen mit Freunden",
+     "text": "Wörter: um … zu · ohne … zu · statt … zu"
+    }
+   ],
+   "questions": [
+    {
+     "type": "gap_fill",
+     "question": "Ergänzen Sie die Lücken.",
+     "text": "Am Freitag habe ich meine Freunde zum Abendessen eingeladen. Wir haben uns getroffen, [[1]] zusammen zu kochen und einen schönen Abend zu verbringen. [[2]] in ein Restaurant [[3]] gehen, haben wir Pizza und Salat selbst gemacht. Niemand hat sein Handy benutzt, [[4]] vorher ein Foto vom Essen [[5]] machen. Während des Essens haben wir viel gelacht und über unsere Zukunft gesprochen. Am Ende sind alle glücklich nach Hause gegangen, [[6]] sich [[7]] beeilen.",
+     "gaps": {
+      "1": {
+       "accepted": [
+        "um"
+       ],
+       "options": [
+        "um",
+        "ohne",
+        "Statt",
+        "zu"
+       ]
+      },
+      "2": {
+       "accepted": [
+        "Statt"
+       ],
+       "options": [
+        "um",
+        "ohne",
+        "Statt",
+        "zu"
+       ]
+      },
+      "3": {
+       "accepted": [
+        "zu"
+       ],
+       "options": [
+        "um",
+        "ohne",
+        "Statt",
+        "zu"
+       ]
+      },
+      "4": {
+       "accepted": [
+        "um",
+        "ohne"
+       ],
+       "options": [
+        "um",
+        "ohne",
+        "Statt",
+        "zu"
+       ]
+      },
+      "5": {
+       "accepted": [
+        "zu"
+       ],
+       "options": [
+        "um",
+        "ohne",
+        "Statt",
+        "zu"
+       ]
+      },
+      "6": {
+       "accepted": [
+        "ohne"
+       ],
+       "options": [
+        "um",
+        "ohne",
+        "Statt",
+        "zu"
+       ]
+      },
+      "7": {
+       "accepted": [
+        "zu"
+       ],
+       "options": [
+        "um",
+        "ohne",
+        "Statt",
+        "zu"
+       ]
+      }
+     },
+     "points": 7,
+     "passage": 1,
+     "case_sensitive": false
+    }
+   ]
+  },
+  {
+   "content_id": "vizu-b1buch-l03-hoeren-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 3,
+   "skill": "hoeren",
+   "title": "Hören · Teil 1: Guter Rat ist nicht teuer",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": 54,
+    "audio_label": "B1-03.1-2-3",
+    "key_source": "kalit S. 2 (Hören 1: 11 Lücken)"
+   },
+   "instruction": "Hören Sie und ergänzen Sie die Lücken im Text. (B1-03.1-2-3.mp3)",
+   "audio_file": "B1-03.1-2-3.mp3",
+   "questions": [
+    {
+     "type": "gap_fill",
+     "question": "Ergänzen Sie die Lücken (1–11).",
+     "text": "Ulrich hat von seiner Firma ein gutes Angebot bekommen. Er kann Abteilungsleiter werden, muss aber in einer anderen Stadt arbeiten. Seine Frau Gabi möchte nicht [[1]], weil sie gerade ein Haus gekauft haben und Lilli, ihre Tochter, in die Schule gekommen ist. Außerdem hat Gabi eine gute [[2]] in einer Apotheke. Ulrich weiß nicht, was er tun soll, und trifft sich mit seiner Schwester in einem Café, um vielleicht von ihr einen guten Rat zu [[3]]. Ulrich: Hallo Schwesterchen! Schön, dass du dir Zeit für mich [[4]] hast. Ella: Ist doch klar, Uli! Da komme ich doch gleich, wenn mein kleiner Bruder ein Problem hat! Trinkst du auch einen Cappuccino? Ulrich: Ja, einen großen! Ella: (zur Kellnerin) Zwei große Cappuccini, bitte! (zu Ulrich) So, und jetzt noch mal von vorne, vorhin am Telefon habe ich nicht alles ganz richtig verstanden. [[5]] genau? Ulrich: Also, mein Chef hat mir letzten Freitag angeboten, die neue Abteilung in Frankfurt als Leiter zu [[6]]. Das wäre genial für meinen [[7]], auch die Aufgabe wäre eine wirklich interessante [[8]]. Und es wird gut bezahlt! Ella: Super! Gratulation! Ulrich: (lacht geschmeichelt) Danke! Ich habe mich auch wirklich gefreut. (sorgenvoll) Aber Gabi möchte [[9]] umziehen. Sie liebt ihre Arbeit in der Apotheke und Lilli ist doch auch gerade erst [[10]]. Ella: Das heißt, dass du dir unter der Woche ein Zimmer in Frankfurt [[11]] müsstest.",
+     "gaps": {
+      "1": [
+       "umziehen"
+      ],
+      "2": [
+       "Teilzeitstelle"
+      ],
+      "3": [
+       "bekommen"
+      ],
+      "4": [
+       "genommen"
+      ],
+      "5": [
+       "Worum geht’s",
+       "Worum geht's",
+       "Worum geht es"
+      ],
+      "6": [
+       "übernehmen"
+      ],
+      "7": [
+       "Lebenslauf"
+      ],
+      "8": [
+       "Herausforderung"
+      ],
+      "9": [
+       "auf keinen Fall"
+      ],
+      "10": [
+       "in die Schule gekommen"
+      ],
+      "11": [
+       "mieten"
+      ]
+     },
+     "points": 11,
+     "passage": 1,
+     "case_sensitive": false
+    }
+   ]
+  },
+  {
+   "content_id": "vizu-b1buch-l03-hoeren-02",
+   "level": "B1",
+   "module": 1,
+   "lesson": 3,
+   "skill": "hoeren",
+   "title": "Hören · Teil 2",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": 55,
+    "audio_label": "B1-03.1-2-3",
+    "key_source": "kalit S. 2 (Hören 2: 12 Lücken); laut Buch fehlt in der Audiodatei der Teil mit den Lücken 9–11"
+   },
+   "instruction": "Hören Sie weiter und ergänzen Sie die Lücken. (B1-03.1-2-3.mp3)",
+   "audio_file": "B1-03.1-2-3.mp3",
+   "questions": [
+    {
+     "type": "gap_fill",
+     "question": "Ergänzen Sie die Lücken (1–12).",
+     "text": "Ulrich: Genau. Die einfache [[1]] von 200 km jeden Tag zu machen, ist unmöglich, das geht [[2]] zeitlich [[3]] finanziell. Ella: Könntest du denn nicht auch [[4]] arbeiten? Ulrich: Das hatte ich auch schon [[5]]. Mein Chef war von der Idee nicht begeistert, aber er meinte, den Freitag müsste ich nicht unbedingt im Büro verbringen, wenn nicht gerade wichtige [[6]] stattfinden. Ella: Aber das wäre doch eine gute [[7]]! Dann bist du immerhin von Donnerstagabend bis Sonntagabend zu Hause! Ulrich: (unsicher) Na ja, schon, aber ich bekomme nichts mehr vom [[8]] mit. Und Gabi müsste alles alleine machen. Ella: Aber [[9]], wenn du [[10]] hast, gehst du morgens um halb acht aus dem Haus und kommst auch nicht vor acht Uhr abends nach Hause. Und Lilli muss um die Zeit ins Bett – mehr als ein [[11]] ist da nicht drin! (leicht ironisch) Und ich glaube auch nicht, dass du dann noch den Rasen mähst oder den Wasserhahn im Bad reparierst! Ulrich: (zögernd) Na ja, natürlich nicht. Das macht eigentlich Gabi sowieso alles allein ... Ella: Siehst du? Und wenn du dich mal länger mit Lilli über Skype [[12]], ist das vielleicht mehr wert als ein müdes „Gute Nacht, mein Schatz!“",
+     "gaps": {
+      "1": [
+       "Strecke"
+      ],
+      "2": [
+       "weder"
+      ],
+      "3": [
+       "noch"
+      ],
+      "4": [
+       "von zu Hause aus"
+      ],
+      "5": [
+       "vorgeschlagen"
+      ],
+      "6": [
+       "Besprechungen"
+      ],
+      "7": [
+       "Lösung"
+      ],
+      "8": [
+       "Familienleben"
+      ],
+      "9": [
+       "schau mal"
+      ],
+      "10": [
+       "viel zu tun"
+      ],
+      "11": [
+       "Gute-Nacht-Kuss"
+      ],
+      "12": [
+       "unterhältst"
+      ]
+     },
+     "points": 12,
+     "passage": 1,
+     "case_sensitive": false
+    }
+   ]
+  },
+  {
+   "content_id": "vizu-b1buch-l03-hoeren-03",
+   "level": "B1",
+   "module": 1,
+   "lesson": 3,
+   "skill": "hoeren",
+   "title": "Hören · Teil 3",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": 56,
+    "audio_label": "B1-03.1-2-3",
+    "key_source": "kalit S. 2 (Hören 3: 13 Lücken)"
+   },
+   "instruction": "Hören Sie weiter und ergänzen Sie die Lücken. (B1-03.1-2-3.mp3)",
+   "audio_file": "B1-03.1-2-3.mp3",
+   "questions": [
+    {
+     "type": "gap_fill",
+     "question": "Ergänzen Sie die Lücken (1–13).",
+     "text": "Ulrich: Aber die [[1]]! Ich [[2]] eine ganze Menge [[3]] und müsste die Miete für ein Zimmer in Frankfurt zahlen! Ella: Tja, das müsstest du natürlich genau durchrechnen, ob es [[4]]. Aber denkst du nicht, dass du auch einen [[5]] von der Firma bekommen könntest, wenn du ihnen die Situation erklärst? Sie wollen dich doch gern auf der Position haben! Ulrich: Hm, ja, das könnte ich versuchen. Aber wirklich glücklich bin ich bei dem Gedanken nicht ... Ella: Ach, Uli, du solltest es einfach mal [[6]]. Schau dir das Ganze mal ein Jahr lang an. Dann könnt ihr sehen, was es für [[7]] oder [[8]] hat und wie ihr damit zurechtgekommen seid. Und wer weiß, vielleicht [[9]] ihr euch dann wirklich umzuziehen, oder vielleicht gibt es eine Möglichkeit für dich, wieder hier einen Job zu finden. Aber du bist um eine interessante [[10]] reicher! Ulrich: Und mein [[11]] auch ... Ach, ich glaube, Ella, du hast recht. Ich muss ja nicht mein ganzes Leben in dieser Situation verbringen. Manchmal hat man einfach [[12]] vor etwas Neuem! Ella: Das denke ich auch. Zahlen wir? Ulrich: Ja, aber das übernehme ich! Für so einen guten [[13]] sind zwei Cappuccino wirklich nicht zu viel ... (lacht) Ella: (lacht auch) Oh, wie großzügig, Bruderherz!",
+     "gaps": {
+      "1": [
+       "Kosten"
+      ],
+      "2": [
+       "bräuchte"
+      ],
+      "3": [
+       "Fahrgeld"
+      ],
+      "4": [
+       "sich lohnt"
+      ],
+      "5": [
+       "Zuschuss"
+      ],
+      "6": [
+       "ausprobieren"
+      ],
+      "7": [
+       "Vorteile"
+      ],
+      "8": [
+       "Nachteile"
+      ],
+      "9": [
+       "entscheidet"
+      ],
+      "10": [
+       "Erfahrung"
+      ],
+      "11": [
+       "Lebenslauf"
+      ],
+      "12": [
+       "Angst"
+      ],
+      "13": [
+       "Rat"
+      ]
+     },
+     "points": 13,
+     "passage": 1,
+     "case_sensitive": false
+    }
+   ]
+  },
+  {
+   "content_id": "vizu-b1buch-l03-schreiben-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 3,
+   "skill": "schreiben",
+   "title": "Schreiben · Teil 1: E-Mail: Mein neues Auto",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": 57,
+    "key_source": "kalit (erkin yozma ish); Musterlösung des Buchs nur serverseitig"
+   },
+   "prompt": "Teil 1 · E-Mail: Mein neues Auto\nSie haben ein neues Auto gekauft. Schreiben Sie eine E-Mail an Ihren Freund / Ihre Freundin.\n\nAufgabe: Beschreiben Sie, wie das neue Auto ist, warum Sie es gekauft haben, und laden Sie ihn / sie ein, das Auto mit Ihnen auszuprobieren.",
+   "task_type": "email",
+   "audience": "E-Mail an Ihren Freund / Ihre Freundin.",
+   "ai_instructions": "Kalit: erkin yozma ish, Musterlösung steht im Buch. Bewerte einen eigenen Text zur Aufgabe (Inhaltspunkte, Aufbau, Konnektoren) in B1-Niveau.\n\nMusterlösung des Buchs:\nLieber Haytam,\nwie geht’s dir? Hoffentlich ist alles gut. Mir geht es zurzeit super und ich habe heute einen tollen Grund, dir zu schreiben: Ich habe mir meinen Traum erfüllt und ein neues Auto gekauft!\nEs ist ein Mercedes C63 in der Farbe Weiß. Das Auto ist einfach fantastisch! Es hat einen starken Motor (250 km pro Stunde), ist sehr bequem und sieht dazu noch richtig elegant aus. Besonders mag ich die Ledersitze, die großen Sitzplätze und das moderne Display. Außerdem hat es viele Sicherheitsfunktionen und eine Klimaanlage, die bei jedem Wetter perfekt funktioniert.\nIch habe das Auto gekauft, weil mein altes Auto kaputt war und ich jeden Tag zur Arbeit fahren muss. Außerdem wollte ich schon lange etwas Modernes und Sicheres, auf das ich mich verlassen kann.\nIch würde mich sehr freuen, wenn du Zeit hättest, mit mir mein neues Auto auszuprobieren. Lass uns am Wochenende einen Ausflug machen – zum Beispiel an den See oder in die Berge. Dann kannst du das Auto selbst fahren und wir verbringen eine schöne Zeit zusammen.\nLass von dir hören, wann es dir passt!\nLiebe Grüße\nDein Freund"
+  },
+  {
+   "content_id": "vizu-b1buch-l03-schreiben-02",
+   "level": "B1",
+   "module": 1,
+   "lesson": 3,
+   "skill": "schreiben",
+   "title": "Schreiben · Teil 2: Meinung: Urlaub am Strand",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": 58,
+    "key_source": "kalit (erkin yozma ish); Musterlösung des Buchs nur serverseitig"
+   },
+   "prompt": "Teil 2 · Meinung: Urlaub am Strand\nSchreiben Sie Ihre Meinung zum Thema „Urlaub am Strand“.\n\nAufgabe:\n1. Beschreiben Sie, warum der Urlaub am Strand interessant ist.\n2. Nennen Sie Vor- und Nachteile des Strandurlaubs.\n3. Geben Sie Ihre Meinung und Empfehlung.",
+   "task_type": "opinion",
+   "audience": "Meinungstext zum Thema „Urlaub am Strand“.",
+   "ai_instructions": "Kalit: erkin yozma ish, Musterlösung steht im Buch. Bewerte einen eigenen Text zur Aufgabe (Inhaltspunkte, Aufbau, Konnektoren) in B1-Niveau.\n\nMusterlösung des Buchs:\nDas Thema „Urlaub am Strand“ halte ich für äußerst interessant, daher möchte ich meine Meinung dazu zum Ausdruck bringen.\nNatürlich kann man am Strand die frische Luft genießen und im Meer schwimmen, aber das ist nicht genug, denn man kann viele neue Dinge verpassen. Außerdem entscheiden sich viele für den Strand als Urlaubsort, was den Strand überfüllt macht. Man soll nicht vergessen, dass das starke Sonnenlicht der Haut schadet und man sich am Strand anstecken kann.\nAus den schon genannten Gründen kann ich sagen, dass man verschiedene Urlaubsorte ausprobieren sollte. So kann man etwas Neues entdecken und neue Erlebnisse genießen."
+  },
+  {
+   "content_id": "vizu-b1buch-l03-sprechen-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 3,
+   "skill": "sprechen",
+   "title": "Sprechen · Teil 1: Gemeinsam planen: Büro einrichten",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": "59-60",
+    "key_source": "Buch: Musterlösung / Muster, keine Einzelantwort"
+   },
+   "topic": "Büro einrichten",
+   "prompt": "Teil 1 · Gemeinsam planen: Büro einrichten\nSie arbeiten zusammen in einer Firma und sollen die Büros neu einrichten.\n\nAufgabe: Sie haben von Ihrem Chef den Auftrag bekommen, die Büros neu einzurichten. Machen Sie gemeinsam einen Plan und sprechen Sie über die folgenden Punkte.\n\nGemeinsamer Plan:\n1. Welche Möbel? Welche Möbel brauchen wir?\n2. Wohin mit den alten Möbeln? Verkaufen, verschenken oder spenden?\n3. Was brauchen wir noch? Welche Geräte und Dinge fehlen noch?\n4. Termin für die Präsentation: Wann präsentieren wir unseren Plan dem Chef?",
+   "questions": [
+    "Welche Möbel?",
+    "Wohin mit den alten Möbeln?",
+    "Was brauchen wir noch?",
+    "Termin für die Präsentation"
+   ],
+   "sample_answer": "Beispiel 1\nKandidat 1: Also, beginnen wir mit den Möbeln. Ich finde, wir brauchen neue Schreibtische und bequeme Drehstühle.\nKandidat 2: Stimmt, die alten Stühle sind nicht mehr bequem. Was hältst du von höhenverstellbaren Tischen?\nKandidat 1: Gute Idee! Außerdem brauchen wir Regale und Aktenschränke für mehr Stauraum.\nKandidat 2: Einverstanden. Und die Sofas für die Pause-Ecke wären auch schön.\nKandidat 1: Wohin mit den alten Möbeln? Sollen wir sie verkaufen?\nKandidat 2: Ja, auf dem Flohmarkt oder online. Den Erlös können wir für etwas anderes nutzen. Den Rest können wir spenden.\nKandidat 1: Was brauchen wir sonst noch? Eine Kaffeemaschine ist wichtig.\nKandidat 2: Ja, und ein neuer Drucker, ein Projektor für Präsentationen und ein paar Pflanzen für ein besseres Raumklima.\nKandidat 1: Gute Liste! Wann präsentieren wir den Plan unserem Chef?\nKandidat 2: Ich schlage vor, nächsten Montagmorgen. Dann haben wir bis dahin genug Zeit, alles vorzubereiten.\nKandidat 1: Perfekt! Dann machen wir uns an die Arbeit.\n\nBeispiel 2\nKandidat 2: Lass uns zuerst überlegen, welche Möbel wir brauchen.\nKandidat 1: Wir brauchen auf jeden Fall neue Schreibtische, bequeme Stühle und Regale.\nKandidat 2: Ich denke auch, ein großer Besprechungstisch wäre sinnvoll.\nKandidat 1: Ja, für Meetings und Teamarbeit. Und vielleicht ein Sofa für die Pause?\nKandidat 2: Gute Idee! Wohin mit den alten Möbeln?\nKandidat 1: Wir können sie verkaufen oder an eine gemeinnützige Organisation spenden.\nKandidat 2: 100 % richtig. Was fehlt uns noch? Oh, eine Kaffeemaschine!\nKandidat 1: Und ein neuer Computer für das Büro, ein Drucker und ein Beamer für Präsentationen.\nKandidat 2: Vergiss nicht die Bilder und Pflanzen. Sie machen das Büro gemütlicher.\nKandidat 1: Stimmt! Wann sollen wir unseren Plan präsentieren?\nKandidat 2: Wie wäre es nächsten Montag um 10 Uhr?\nKandidat 1: Passt gut. Dann bereiten wir bis dahin alles vor.",
+   "response_type": "dialog",
+   "min_duration": 0,
+   "max_duration": 300
+  },
+  {
+   "content_id": "vizu-b1buch-l03-sprechen-02",
+   "level": "B1",
+   "module": 1,
+   "lesson": 3,
+   "skill": "sprechen",
+   "title": "Sprechen · Teil 2: Präsentation: Fernsehen",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": 61,
+    "key_source": "Buch: Musterlösung / Muster, keine Einzelantwort"
+   },
+   "topic": "Wie viel Fernsehen ist gesund?",
+   "prompt": "Teil 2 · Präsentation: Fernsehen\nHalten Sie eine Präsentation zum Thema „Wie viel Fernsehen ist gesund?“. Sprechen Sie 1,5 bis 2 Minuten.\n\nPräsentationspunkte:\n1. Erfahrung\n2. Situation\n3. Vorteile\n4. Nachteile\n5. Meinung / Fazit\n\nTipps:\n• Sprechen Sie klar und deutlich.\n• Verwenden Sie Beispiele.\n• Nennen Sie Ihre eigene Meinung.\n• Achten Sie auf die Zeit.",
+   "questions": [
+    "Erfahrung",
+    "Situation",
+    "Vorteile",
+    "Nachteile",
+    "Meinung / Fazit"
+   ],
+   "sample_answer": "Guten Tag! Heute spreche ich über das Thema „Wie viel Fernsehen ist gesund?“. Ich selbst sehe selten fern, weil es mir zu langweilig ist, und ich mache das mit Telefonen und Computern wett.\nHier in Marokko gibt es zwei Kategorien. Die erste Kategorie verbringt stundenlang vor dem Fernseher, besonders Kinder und ältere Frauen, und die zweite Kategorie sieht gar nicht fern.\nEs gibt viele Vorteile vom Fernsehen. Man kann viele Informationen durch das Fernsehen bekommen. Man kann viel Spaß haben und dem Alltag entkommen. Außerdem kann man durch das Fernsehen Fremdsprachen lernen.\nAber es gibt auch Nachteile. Zu viel Fernsehen ist schlecht für unsere Augen. Man kann viel Zeit verlieren. Für Kinder ist Fernsehen eine Ablenkung von den Hausaufgaben.\nMeiner Meinung nach spielt Fernsehen in unserem Leben eine große Rolle, daher muss es richtig genutzt werden.\nDanke für Ihre Aufmerksamkeit!",
+   "response_type": "monolog",
+   "min_duration": 0,
+   "max_duration": 300
+  },
+  {
+   "content_id": "vizu-b1buch-l03-wortschatz-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 3,
+   "skill": "wortschatz",
+   "title": "Wortschatz: Wichtige Redewendungen für Unterricht 3",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": "62-63",
+    "key_source": "Buch: Erklärung und Beispiel stehen deutsch im Buch (keine Übersetzung im Buch)"
+   },
+   "words": [
+    {
+     "word": "etwas in Betracht ziehen",
+     "translation": "etwas als Möglichkeit ernsthaft überlegen",
+     "example": "Wir ziehen in Betracht, in Zukunft im Ausland zu studieren.",
+     "group": "Wichtige Redewendungen für Unterricht 3"
+    },
+    {
+     "word": "zu dem Schluss kommen",
+     "translation": "nach Überlegung eine Entscheidung treffen",
+     "example": "Nach vielen Gesprächen sind wir zu dem Schluss gekommen, zu reisen.",
+     "group": "Wichtige Redewendungen für Unterricht 3"
+    },
+    {
+     "word": "einen Einfluss haben auf",
+     "translation": "etwas bewirken oder verändern",
+     "example": "Unsere Umgebung hat einen großen Einfluss auf unsere Stimmung.",
+     "group": "Wichtige Redewendungen für Unterricht 3"
+    },
+    {
+     "word": "voneinander abhängen",
+     "translation": "zusammenhängen, sich gegenseitig beeinflussen",
+     "example": "Erfolg und Fleiß hängen voneinander ab.",
+     "group": "Wichtige Redewendungen für Unterricht 3"
+    },
+    {
+     "word": "eine Lösung finden",
+     "translation": "ein Problem erfolgreich bewältigen",
+     "example": "Wir müssen gemeinsam eine Lösung für dieses Problem finden.",
+     "group": "Wichtige Redewendungen für Unterricht 3"
+    },
+    {
+     "word": "Prioritäten setzen",
+     "translation": "wichtige Dinge zuerst behandeln",
+     "example": "Ich setze meine Prioritäten auf Gesundheit und gute Bildung.",
+     "group": "Wichtige Redewendungen für Unterricht 3"
+    },
+    {
+     "word": "Verantwortung übernehmen",
+     "translation": "für etwas die Pflicht akzeptieren",
+     "example": "Jeder sollte Verantwortung für seine Entscheidungen übernehmen.",
+     "group": "Wichtige Redewendungen für Unterricht 3"
+    },
+    {
+     "word": "etwas im Voraus planen",
+     "translation": "vorher vorbereiten und organisieren",
+     "example": "Eine gute Planung im Voraus spart Zeit und Stress.",
+     "group": "Wichtige Redewendungen für Unterricht 3"
+    },
+    {
+     "word": "sich bemühen um",
+     "translation": "sich anstrengen, um etwas zu erreichen",
+     "example": "Ich bemühe mich um bessere Noten an der Universität.",
+     "group": "Wichtige Redewendungen für Unterricht 3"
+    },
+    {
+     "word": "eine Herausforderung meistern",
+     "translation": "eine schwierige Aufgabe erfolgreich bewältigen",
+     "example": "Jede Herausforderung macht uns stärker und selbstbewusster.",
+     "group": "Wichtige Redewendungen für Unterricht 3"
+    }
+   ],
+   "exercises": [],
+   "auto_practice": false
+  },
+  {
+   "content_id": "vizu-b1buch-l03-uebungen-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 3,
+   "skill": "uebungen",
+   "title": "Wiederholung 1 · Test (Lektion 1–3)",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": "65-69",
+    "wiederholung": 1,
+    "key_source": "Kalit „Takrorlash testlari“ (Wiederholung 1)"
+   },
+   "exercises": [
+    {
+     "title": "Grammatik 1 · A. Kreuzen Sie an. (Kausalsätze)",
+     "source": "book",
+     "questions": [
+      {
+       "type": "multiple_choice",
+       "question": "Ich gehe joggen, ___ ich fit bleiben will.",
+       "options": [
+        "weil",
+        "deshalb",
+        "denn"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Er ist müde, ___ er hat schlecht geschlafen.",
+       "options": [
+        "weil",
+        "denn",
+        "da"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Es regnet, ___ bleiben wir zu Hause.",
+       "options": [
+        "denn",
+        "weil",
+        "deshalb"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "___ des Wetters fällt das Spiel aus.",
+       "options": [
+        "Weil",
+        "Aufgrund",
+        "Da"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "___ ich kein Auto habe, fahre ich Bus.",
+       "options": [
+        "Denn",
+        "Deswegen",
+        "Da"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      }
+     ]
+    },
+    {
+     "title": "Grammatik 1 · B. Ergänzen Sie: weil, denn, deshalb.",
+     "source": "book",
+     "questions": [
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie: weil, denn oder deshalb.",
+       "text": "Ich lerne Deutsch, [[1]] ich in Berlin studieren möchte.",
+       "gaps": {
+        "1": [
+         "weil"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie: weil, denn oder deshalb.",
+       "text": "Sie kocht selbst, [[1]] das ist gesünder.",
+       "gaps": {
+        "1": [
+         "denn"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie: weil, denn oder deshalb.",
+       "text": "Mein Handy ist kaputt, [[1]] rufe ich nicht an.",
+       "gaps": {
+        "1": [
+         "deshalb"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie: weil, denn oder deshalb.",
+       "text": "Wir feiern, [[1]] Anna Geburtstag hat.",
+       "gaps": {
+        "1": [
+         "weil"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie: weil, denn oder deshalb.",
+       "text": "Er hat Hunger, [[1]] macht er sich ein Brot.",
+       "gaps": {
+        "1": [
+         "deshalb"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      }
+     ]
+    },
+    {
+     "title": "Grammatik 2 · C. damit oder um … zu? (Finalsätze und Infinitiv mit zu)",
+     "source": "book",
+     "questions": [
+      {
+       "type": "multiple_choice",
+       "question": "Ich spare Geld, ___ ein Auto zu kaufen.",
+       "options": [
+        "um",
+        "damit",
+        "ohne"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Er spricht laut, ___ alle ihn hören.",
+       "options": [
+        "um",
+        "damit",
+        "statt"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Sie geht, ___ sich zu verabschieden.",
+       "options": [
+        "damit",
+        "ohne",
+        "dass"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "___ zu lernen, spielt er am Handy.",
+       "options": [
+        "Ohne",
+        "Um",
+        "Statt"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Ich versuche, gesund ___ essen.",
+       "options": [
+        "um",
+        "zu",
+        "damit"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      }
+     ]
+    },
+    {
+     "title": "Grammatik 2 · D. Verbinden Sie.",
+     "source": "book",
+     "questions": [
+      {
+       "type": "gap_fill",
+       "question": "Verbinden Sie die Sätze.",
+       "text": "Ich mache Sport. Ich will gesund bleiben. (um … zu) → [[1]]",
+       "gaps": {
+        "1": [
+         "Ich mache Sport, um gesund zu bleiben",
+         "Ich mache Sport um gesund zu bleiben"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Verbinden Sie die Sätze.",
+       "text": "Die Eltern arbeiten. Die Kinder sollen studieren können. (damit) → [[1]]",
+       "gaps": {
+        "1": [
+         "Die Eltern arbeiten, damit die Kinder studieren können",
+         "Die Eltern arbeiten damit die Kinder studieren können"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Verbinden Sie die Sätze.",
+       "text": "Ich habe vor: Ich lerne Spanisch. → Ich habe vor, [[1]]",
+       "gaps": {
+        "1": [
+         "Spanisch zu lernen"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Verbinden Sie die Sätze.",
+       "text": "Er isst. Er sitzt nicht. (ohne … zu) → [[1]]",
+       "gaps": {
+        "1": [
+         "Er isst, ohne zu sitzen",
+         "Er isst ohne zu sitzen"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      }
+     ]
+    },
+    {
+     "title": "Wortschatz · A. Auf Usbekisch",
+     "source": "book",
+     "questions": [
+      {
+       "type": "gap_fill",
+       "question": "Übersetzen Sie. / O'zbek tiliga tarjima qiling.",
+       "text": "die Freizeit – [[1]]",
+       "gaps": {
+        "1": [
+         "bo'sh vaqt",
+         "bo‘sh vaqt",
+         "boʻsh vaqt",
+         "bo’sh vaqt",
+         "bo`sh vaqt"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Übersetzen Sie. / O'zbek tiliga tarjima qiling.",
+       "text": "sich erholen – [[1]]",
+       "gaps": {
+        "1": [
+         "dam olmoq"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Übersetzen Sie. / O'zbek tiliga tarjima qiling.",
+       "text": "das Ziel – [[1]]",
+       "gaps": {
+        "1": [
+         "maqsad"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Übersetzen Sie. / O'zbek tiliga tarjima qiling.",
+       "text": "erreichen – [[1]]",
+       "gaps": {
+        "1": [
+         "erishmoq"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Übersetzen Sie. / O'zbek tiliga tarjima qiling.",
+       "text": "die Ernährung – [[1]]",
+       "gaps": {
+        "1": [
+         "ovqatlanish"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Übersetzen Sie. / O'zbek tiliga tarjima qiling.",
+       "text": "abnehmen – [[1]]",
+       "gaps": {
+        "1": [
+         "ozmoq"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      }
+     ]
+    },
+    {
+     "title": "Wortschatz · B. Auf Deutsch",
+     "source": "book",
+     "questions": [
+      {
+       "type": "gap_fill",
+       "question": "Übersetzen Sie. / Nemis tiliga tarjima qiling (otlarni artikli bilan).",
+       "text": "orzu – [[1]]",
+       "gaps": {
+        "1": [
+         "der Traum",
+         "Traum"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Übersetzen Sie. / Nemis tiliga tarjima qiling (otlarni artikli bilan).",
+       "text": "qiziqish, mashg'ulot – [[1]]",
+       "gaps": {
+        "1": [
+         "das Hobby",
+         "Hobby"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Übersetzen Sie. / Nemis tiliga tarjima qiling (otlarni artikli bilan).",
+       "text": "kelajak – [[1]]",
+       "gaps": {
+        "1": [
+         "die Zukunft",
+         "Zukunft"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Übersetzen Sie. / Nemis tiliga tarjima qiling (otlarni artikli bilan).",
+       "text": "sabzavot – [[1]]",
+       "gaps": {
+        "1": [
+         "das Gemüse",
+         "Gemüse"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Übersetzen Sie. / Nemis tiliga tarjima qiling (otlarni artikli bilan).",
+       "text": "odat – [[1]]",
+       "gaps": {
+        "1": [
+         "die Gewohnheit",
+         "Gewohnheit"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Übersetzen Sie. / Nemis tiliga tarjima qiling (otlarni artikli bilan).",
+       "text": "sog'liq – [[1]]",
+       "gaps": {
+        "1": [
+         "die Gesundheit",
+         "Gesundheit"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      }
+     ]
+    },
+    {
+     "title": "Lesen · Kochen statt bestellen",
+     "source": "book",
+     "questions": [
+      {
+       "type": "true_false",
+       "question": "Jana hat früher oft Essen bestellt.",
+       "points": 1,
+       "passage": 1,
+       "correct_answer": "richtig"
+      },
+      {
+       "type": "true_false",
+       "question": "Sie plant das Essen am Montag.",
+       "points": 1,
+       "passage": 1,
+       "correct_answer": "falsch"
+      },
+      {
+       "type": "true_false",
+       "question": "Sie kauft auf dem Markt ein.",
+       "points": 1,
+       "passage": 1,
+       "correct_answer": "richtig"
+      },
+      {
+       "type": "true_false",
+       "question": "Sie braucht jetzt mehr Geld als früher.",
+       "points": 1,
+       "passage": 1,
+       "correct_answer": "falsch"
+      },
+      {
+       "type": "true_false",
+       "question": "Sie bestellt nie mehr Pizza.",
+       "points": 1,
+       "passage": 1,
+       "correct_answer": "falsch"
+      }
+     ],
+     "instruction": "Lesen Sie den Text. Richtig oder falsch? / Matnni o'qing.\n\nKochen statt bestellen\n\nFrüher hat Jana fast jeden Abend Essen bestellt, weil sie nach der Arbeit müde war.\n\nSeit drei Monaten kocht sie selbst. Am Sonntag plant sie die Gerichte für die Woche, um Zeit zu sparen.\n\nSie kauft auf dem Markt ein, denn dort ist das Gemüse frisch.\n\nJetzt gibt sie weniger Geld aus und fühlt sich fitter. Nur freitags bestellt sie noch Pizza."
+    },
+    {
+     "title": "Hören · Lena klettert (B1-T1.mp3)",
+     "source": "book",
+     "questions": [
+      {
+       "type": "multiple_choice",
+       "question": "Wie oft klettert Lena?",
+       "options": [
+        "einmal pro Woche",
+        "zweimal pro Woche",
+        "jeden Tag"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Warum klettert sie?",
+       "options": [
+        "Sie braucht Bewegung.",
+        "Ihr Freund klettert.",
+        "Es ist billig."
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Was bezahlt sie im Monat?",
+       "options": [
+        "13 Euro",
+        "20 Euro",
+        "30 Euro"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Wo will sie im Sommer klettern?",
+       "options": [
+        "in der Halle",
+        "in den Bergen",
+        "im Büro"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Wann macht sie einen Kurs?",
+       "options": [
+        "im Juni",
+        "im März",
+        "im August"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      }
+     ],
+     "instruction": "Hören Sie zu und kreuzen Sie an. / Tinglang va belgilang (audio yuqorida: B1-T1)."
+    }
+   ]
+  },
+  {
+   "content_id": "vizu-b1buch-l03-schreiben-03",
+   "level": "B1",
+   "module": 1,
+   "lesson": 3,
+   "skill": "schreiben",
+   "title": "Wiederholung 1 · Schreiben: E-Mail an einen Freund",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": 70,
+    "key_source": "Kalit „Takrorlash testlari“ (Wiederholung 1): erkin javob",
+    "wiederholung": 1
+   },
+   "task_type": "email",
+   "prompt": "Schreiben Sie ca. 80 Wörter. / Taxminan 80 ta so'z yozing.\n\nE-Mail an einen Freund\nIhr Freund möchte gesünder leben und bittet Sie um Rat.\n\nPunkte:\n• Was machen Sie selbst für Ihre Gesundheit?\n• Was raten Sie ihm beim Essen? Begründen Sie.\n• Schlagen Sie eine gemeinsame Aktivität vor.",
+   "audience": "E-Mail an einen Freund, der gesünder leben möchte."
+  },
+  {
+   "content_id": "vizu-b1buch-l03-sprechen-03",
+   "level": "B1",
+   "module": 1,
+   "lesson": 3,
+   "skill": "sprechen",
+   "title": "Wiederholung 1 · Sprechen: Karten A, B, C",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": 71,
+    "key_source": "Kalit „Takrorlash testlari“ (Wiederholung 1): erkin javob",
+    "wiederholung": 1
+   },
+   "topic": "Wiederholung 1 · Sprechen",
+   "prompt": "Wählen Sie eine Karte und sprechen Sie. / Kartani tanlab gapiring.",
+   "questions": [
+    "Karte A · Freizeit: Was machen Sie am Wochenende? Was war früher Ihr Hobby? Warum ist Freizeit wichtig?",
+    "Karte B · Ziele: Was möchten Sie in fünf Jahren erreichen? Wozu lernen Sie Deutsch?",
+    "Karte C · Essen: Was kochen Sie gern? Fast Food: Ja oder nein? Warum?"
+   ],
+   "response_type": "dialog",
+   "min_duration": 0,
+   "max_duration": 300
+  }
+ ]
+}
