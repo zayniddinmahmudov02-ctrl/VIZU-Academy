@@ -1,0 +1,2099 @@
+{
+ "schema_version": "1.2",
+ "language": "de",
+ "source": "vizu-deutsch-a1-buch",
+ "items": [
+  {
+   "content_id": "vizu-a1buch-l03-frage-01",
+   "level": "A1",
+   "module": 1,
+   "lesson": 3,
+   "skill": "frage",
+   "title": "Frage des Themas: Welche Städte kennen Sie in Deutschland?",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": 52
+   },
+   "prompt": "Welche Städte kennen Sie in Deutschland? – Germaniyaning qaysi shaharlarini bilasiz?",
+   "questions": [
+    "Berlin: Berlin ist die Hauptstadt. / Berlin – poytaxt.",
+    "München: München ist im Süden. / Myunxen janubda.",
+    "Hamburg: Hamburg hat einen Hafen. / Gamburgda port bor.",
+    "Köln: In Köln ist der Dom. / Kyolnda katta sobor bor.",
+    "Frankfurt: Frankfurt hat viele Banken. / Frankfurtda bank ko'p."
+   ],
+   "min_duration": 0,
+   "max_duration": 300
+  },
+  {
+   "content_id": "vizu-a1buch-l03-grammatik-01",
+   "level": "A1",
+   "module": 1,
+   "lesson": 3,
+   "skill": "grammatik",
+   "title": "Grammatik: haben und sein · Artikel",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": "53-61"
+   },
+   "rules": [
+    {
+     "title": "haben – ega bo'lmoq",
+     "html": "<p><b>haben</b> = „… bor“. Kimda bor? Fe'l shu shaxsga qarab o'zgaradi.</p><table><thead><tr><th>Kim?</th><th>haben</th><th>Misol</th><th>Tarjima</th></tr></thead><tbody><tr><td>ich</td><td><b>habe</b></td><td>Ich habe ein Buch.</td><td>Mening kitobim bor.</td></tr><tr><td>du</td><td><b>hast</b></td><td>Du hast Zeit.</td><td>Sening vaqting bor.</td></tr><tr><td>er / sie / es</td><td><b>hat</b></td><td>Er hat einen Bruder.</td><td>Uning akasi bor.</td></tr><tr><td>wir</td><td><b>haben</b></td><td>Wir haben eine Schule.</td><td>Bizning maktabimiz bor.</td></tr><tr><td>ihr</td><td><b>habt</b></td><td>Ihr habt viele Freunde.</td><td>Sizlarning do'stlaringiz ko'p.</td></tr><tr><td>sie / Sie</td><td><b>haben</b></td><td>Sie haben eine Frage.</td><td>Ularda / Sizda savol bor.</td></tr></tbody></table><p><i>du bilan hast, er/sie/es bilan hat – bu ikkisida b tushib qoladi!</i></p>"
+    },
+    {
+     "title": "sein – bo'lmoq",
+     "html": "<p><b>sein</b> = „…man, …san, …dir“. Kim? Qanday? Qayerda? – shuni aytadi.</p><table><thead><tr><th>Kim?</th><th>sein</th><th>Misol</th><th>Tarjima</th></tr></thead><tbody><tr><td>ich</td><td><b>bin</b></td><td>Ich bin Lehrer.</td><td>Men o'qituvchiman.</td></tr><tr><td>du</td><td><b>bist</b></td><td>Du bist müde.</td><td>Sen charchagansan.</td></tr><tr><td>er / sie / es</td><td><b>ist</b></td><td>Sie ist Studentin.</td><td>U talaba (qiz).</td></tr><tr><td>wir</td><td><b>sind</b></td><td>Wir sind zu Hause.</td><td>Biz uydamiz.</td></tr><tr><td>ihr</td><td><b>seid</b></td><td>Ihr seid pünktlich.</td><td>Sizlar vaqtida yurasizlar.</td></tr><tr><td>sie / Sie</td><td><b>sind</b></td><td>Sie sind freundlich.</td><td>Ular / Siz muloyimsiz.</td></tr></tbody></table><p><i>sein butunlay o'zgaradi: bin, bist, ist, sind, seid, sind. Yod oling!</i></p>"
+    },
+    {
+     "title": "Artikel: aniq va noaniq",
+     "html": "<p>Nemis tilida har bir otning <b>artikli</b> bor. <b>der, die, das</b> – aniq (qaysi ekani ma'lum). <b>ein, eine</b> – noaniq (bitta, qandaydir).</p><table><thead><tr><th>Rod</th><th>Aniq</th><th>Noaniq</th><th>Misol</th><th>Tarjima</th></tr></thead><tbody><tr><td>Maskulin</td><td><b>der</b></td><td><b>ein</b></td><td>Ein Lehrer liest. Der Lehrer ist nett.</td><td>Bir o'qituvchi o'qiyapti. O'qituvchi yaxshi.</td></tr><tr><td>Feminin</td><td><b>die</b></td><td><b>eine</b></td><td>Eine Lehrerin liest. Die Lehrerin ist nett.</td><td>Bir o'qituvchi ayol o'qiyapti. U yaxshi.</td></tr><tr><td>Neutrum</td><td><b>das</b></td><td><b>ein</b></td><td>Ein Buch ist hier. Das Buch ist neu.</td><td>Bu yerda bir kitob bor. Kitob yangi.</td></tr><tr><td>Plural</td><td><b>die</b></td><td>–</td><td>Die Lehrer lesen Bücher.</td><td>O'qituvchilar kitob o'qiyapti.</td></tr></tbody></table><p><i>Otni doim artikli bilan yodlang: der Tisch, die Lampe, das Buch. Ko'plikda ein yo'q!</i></p>"
+    },
+    {
+     "title": "Bestimmter Artikel: 4 ta kelishik",
+     "html": "<table><thead><tr><th>Kelishik</th><th>Maskulin (der)</th><th>Feminin (die)</th><th>Neutrum (das)</th><th>Plural (die)</th></tr></thead><tbody><tr><td><b>Nominativ</b><br>kim? nima?</td><td><b>Der</b> Lehrer liest ein Buch.</td><td><b>Die</b> Lehrerin liest ein Buch.</td><td><b>Das</b> Buch ist interessant.</td><td><b>Die</b> Lehrer lesen Bücher.</td></tr><tr><td><b>Genitiv</b><br>kimning?</td><td>Das Buch <b>des</b> Lehrers ist interessant.</td><td>Das Buch <b>der</b> Lehrerin ist interessant.</td><td>Der Inhalt <b>des</b> Buches ist wichtig.</td><td>Die Bücher <b>der</b> Lehrer sind wichtig.</td></tr><tr><td><b>Dativ</b><br>kimga?</td><td>Ich gebe <b>dem</b> Lehrer ein Buch.</td><td>Ich gebe <b>der</b> Lehrerin ein Buch.</td><td>Ich schenke <b>dem</b> Buch Aufmerksamkeit.</td><td>Ich gebe <b>den</b> Lehrern Bücher.</td></tr><tr><td><b>Akkusativ</b><br>kimni? nimani?</td><td>Ich sehe <b>den</b> Lehrer.</td><td>Ich sehe <b>die</b> Lehrerin.</td><td>Ich lese <b>das</b> Buch.</td><td>Ich sehe <b>die</b> Lehrer.</td></tr></tbody></table><p><i>Eng muhimi: Akkusativda faqat der → den o'zgaradi. „Aufmerksamkeit schenken“ = e'tibor bermoq.</i></p>"
+    },
+    {
+     "title": "Unbestimmter Artikel: ein / eine",
+     "html": "<table><thead><tr><th>Kelishik</th><th>Maskulin</th><th>Feminin</th><th>Neutrum</th></tr></thead><tbody><tr><td><b>Nominativ</b></td><td><b>Ein</b> Lehrer liest ein Buch.</td><td><b>Eine</b> Lehrerin liest ein Buch.</td><td><b>Ein</b> Buch ist interessant.</td></tr><tr><td><b>Genitiv</b></td><td>das Buch <b>eines</b> Lehrers</td><td>das Buch <b>einer</b> Lehrerin</td><td>der Inhalt <b>eines</b> Buches</td></tr><tr><td><b>Dativ</b></td><td>Ich gebe <b>einem</b> Lehrer ein Buch.</td><td>Ich gebe <b>einer</b> Lehrerin ein Buch.</td><td>Ich schenke <b>einem</b> Buch Aufmerksamkeit.</td></tr><tr><td><b>Akkusativ</b></td><td>Ich sehe <b>einen</b> Lehrer.</td><td>Ich sehe <b>eine</b> Lehrerin.</td><td>Ich lese <b>ein</b> Buch.</td></tr></tbody></table><p><i>Plural (ko'plik)da noaniq artikl yo'q: Ich sehe Lehrer.</i></p>"
+    }
+   ],
+   "exercises": [
+    {
+     "title": "Aufgaben: haben oder sein (1–15)",
+     "source": "book",
+     "questions": [
+      {
+       "type": "gap_fill",
+       "question": "Setzen Sie haben oder sein in der richtigen Form ein. – haben yoki sein fe'lini qo'ying.",
+       "text": "Ich [[1]] ein Buch (kitob).",
+       "gaps": {
+        "1": [
+         "habe"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Setzen Sie haben oder sein in der richtigen Form ein. – haben yoki sein fe'lini qo'ying.",
+       "text": "Du [[1]] müde (charchagan).",
+       "gaps": {
+        "1": [
+         "bist"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Setzen Sie haben oder sein in der richtigen Form ein. – haben yoki sein fe'lini qo'ying.",
+       "text": "Er [[1]] Hunger (ochlik).",
+       "gaps": {
+        "1": [
+         "hat"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Setzen Sie haben oder sein in der richtigen Form ein. – haben yoki sein fe'lini qo'ying.",
+       "text": "Wir [[1]] zu Hause (uyda).",
+       "gaps": {
+        "1": [
+         "sind"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Setzen Sie haben oder sein in der richtigen Form ein. – haben yoki sein fe'lini qo'ying.",
+       "text": "Ihr [[1]] viele Freunde (ko'p do'stlar).",
+       "gaps": {
+        "1": [
+         "habt"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Setzen Sie haben oder sein in der richtigen Form ein. – haben yoki sein fe'lini qo'ying.",
+       "text": "Sie (ular) [[1]] Lehrer (o'qituvchi).",
+       "gaps": {
+        "1": [
+         "sind"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Setzen Sie haben oder sein in der richtigen Form ein. – haben yoki sein fe'lini qo'ying.",
+       "text": "Ich [[1]] eine Katze (mushuk).",
+       "gaps": {
+        "1": [
+         "habe"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Setzen Sie haben oder sein in der richtigen Form ein. – haben yoki sein fe'lini qo'ying.",
+       "text": "Du [[1]] pünktlich (vaqtida).",
+       "gaps": {
+        "1": [
+         "bist"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Setzen Sie haben oder sein in der richtigen Form ein. – haben yoki sein fe'lini qo'ying.",
+       "text": "Sie (ular) [[1]] ein Haus (uy).",
+       "gaps": {
+        "1": [
+         "haben"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Setzen Sie haben oder sein in der richtigen Form ein. – haben yoki sein fe'lini qo'ying.",
+       "text": "Wir [[1]] glücklich (baxtli).",
+       "gaps": {
+        "1": [
+         "sind"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Setzen Sie haben oder sein in der richtigen Form ein. – haben yoki sein fe'lini qo'ying.",
+       "text": "Er [[1]] krank (kasal).",
+       "gaps": {
+        "1": [
+         "ist"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Setzen Sie haben oder sein in der richtigen Form ein. – haben yoki sein fe'lini qo'ying.",
+       "text": "Ihr [[1]] ein Fahrrad (velosiped).",
+       "gaps": {
+        "1": [
+         "habt"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Setzen Sie haben oder sein in der richtigen Form ein. – haben yoki sein fe'lini qo'ying.",
+       "text": "Sie (ular) [[1]] viele Bücher (ko'p kitoblar).",
+       "gaps": {
+        "1": [
+         "haben"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Setzen Sie haben oder sein in der richtigen Form ein. – haben yoki sein fe'lini qo'ying.",
+       "text": "Ich [[1]] Zeit (vaqt).",
+       "gaps": {
+        "1": [
+         "habe"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Setzen Sie haben oder sein in der richtigen Form ein. – haben yoki sein fe'lini qo'ying.",
+       "text": "Du [[1]] laut (shovqinli).",
+       "gaps": {
+        "1": [
+         "bist"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      }
+     ],
+     "instruction": "Namuna: Ich ... Durst. → Ich habe Durst. Avval kim? ga qarang, keyin fe'l shaklini tanlang."
+    },
+    {
+     "title": "Aufgaben: haben oder sein (16–30)",
+     "source": "book",
+     "questions": [
+      {
+       "type": "gap_fill",
+       "question": "Setzen Sie haben oder sein in der richtigen Form ein. – haben yoki sein fe'lini qo'ying.",
+       "text": "Es [[1]] klein (kichik).",
+       "gaps": {
+        "1": [
+         "ist"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Setzen Sie haben oder sein in der richtigen Form ein. – haben yoki sein fe'lini qo'ying.",
+       "text": "Wir [[1]] Schüler (o'quvchi).",
+       "gaps": {
+        "1": [
+         "sind"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Setzen Sie haben oder sein in der richtigen Form ein. – haben yoki sein fe'lini qo'ying.",
+       "text": "Ihr [[1]] Spaß (zavq, xursandchilik).",
+       "gaps": {
+        "1": [
+         "habt"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Setzen Sie haben oder sein in der richtigen Form ein. – haben yoki sein fe'lini qo'ying.",
+       "text": "Er [[1]] einen Bruder (aka).",
+       "gaps": {
+        "1": [
+         "hat"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Setzen Sie haben oder sein in der richtigen Form ein. – haben yoki sein fe'lini qo'ying.",
+       "text": "Sie (ular) [[1]] freundlich (muloyim).",
+       "gaps": {
+        "1": [
+         "sind"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Setzen Sie haben oder sein in der richtigen Form ein. – haben yoki sein fe'lini qo'ying.",
+       "text": "Ich [[1]] Hunger (ochlik).",
+       "gaps": {
+        "1": [
+         "habe"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Setzen Sie haben oder sein in der richtigen Form ein. – haben yoki sein fe'lini qo'ying.",
+       "text": "Du [[1]] eine Katze (mushuk).",
+       "gaps": {
+        "1": [
+         "hast"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Setzen Sie haben oder sein in der richtigen Form ein. – haben yoki sein fe'lini qo'ying.",
+       "text": "Er [[1]] zu Hause (uyda).",
+       "gaps": {
+        "1": [
+         "ist"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Setzen Sie haben oder sein in der richtigen Form ein. – haben yoki sein fe'lini qo'ying.",
+       "text": "Wir [[1]] viele Bücher (ko'p kitoblar).",
+       "gaps": {
+        "1": [
+         "haben"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Setzen Sie haben oder sein in der richtigen Form ein. – haben yoki sein fe'lini qo'ying.",
+       "text": "Ihr [[1]] müde (charchagan).",
+       "gaps": {
+        "1": [
+         "seid"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Setzen Sie haben oder sein in der richtigen Form ein. – haben yoki sein fe'lini qo'ying.",
+       "text": "Sie (ular) [[1]] ein Auto (mashina).",
+       "gaps": {
+        "1": [
+         "haben"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Setzen Sie haben oder sein in der richtigen Form ein. – haben yoki sein fe'lini qo'ying.",
+       "text": "Ich [[1]] glücklich (baxtli).",
+       "gaps": {
+        "1": [
+         "bin"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Setzen Sie haben oder sein in der richtigen Form ein. – haben yoki sein fe'lini qo'ying.",
+       "text": "Du [[1]] freundlich (muloyim).",
+       "gaps": {
+        "1": [
+         "bist"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Setzen Sie haben oder sein in der richtigen Form ein. – haben yoki sein fe'lini qo'ying.",
+       "text": "Es [[1]] klein (kichik).",
+       "gaps": {
+        "1": [
+         "ist"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Setzen Sie haben oder sein in der richtigen Form ein. – haben yoki sein fe'lini qo'ying.",
+       "text": "Wir [[1]] Lehrer (o'qituvchi).",
+       "gaps": {
+        "1": [
+         "sind"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      }
+     ]
+    },
+    {
+     "title": "Test: Artikel der, die, das (1–10)",
+     "source": "book",
+     "questions": [
+      {
+       "type": "multiple_choice",
+       "question": "___ Mann liest ein Buch. (Erkak kitob o'qiyapti.)",
+       "options": [
+        "Der",
+        "Die",
+        "Das"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Ich sehe ___ Frau im Garten. (Men ayolni bog'da ko'ryapman.)",
+       "options": [
+        "der",
+        "die",
+        "das"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "___ Kind spielt im Park. (Bola bog'da o'ynayapti.)",
+       "options": [
+        "Der",
+        "Die",
+        "Das"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Ich gebe ___ Mann ein Geschenk. (Men erkakka sovg'a beryapman.)",
+       "options": [
+        "der",
+        "dem",
+        "den"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Das Buch ___ Kindes ist interessant. (Bolaning kitobi qiziqarli.)",
+       "options": [
+        "des",
+        "der",
+        "dem"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Ich sehe ___ Kinder auf der Straße. (Men ko'chada bolalarni ko'ryapman.)",
+       "options": [
+        "die",
+        "den",
+        "das"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Ich gebe ___ Frau einen Apfel. (Men ayolga olma beryapman.)",
+       "options": [
+        "die",
+        "der",
+        "dem"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "___ Vater arbeitet in einer Firma. (Ota firmada ishlaydi.)",
+       "options": [
+        "Der",
+        "Die",
+        "Das"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Ich sehe ___ Kind im Garten. (Men bolani bog'da ko'ryapman.)",
+       "options": [
+        "den",
+        "das",
+        "die"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "___ Spielsachen der Kinder sind neu. (Bolalarning o'yinchoqlari yangi.)",
+       "options": [
+        "Die",
+        "Der",
+        "Des"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      }
+     ],
+     "instruction": "Wählen Sie den richtigen Artikel. – To'g'ri artiklni tanlang."
+    },
+    {
+     "title": "Test: Artikel ein, eine (11–20)",
+     "source": "book",
+     "questions": [
+      {
+       "type": "multiple_choice",
+       "question": "___ Mann liest ein Buch. (Bir erkak kitob o'qiyapti.)",
+       "options": [
+        "Ein",
+        "Eine",
+        "Einer"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Ich sehe ___ Frau im Garten. (Men bir ayolni bog'da ko'ryapman.)",
+       "options": [
+        "ein",
+        "eine",
+        "einer"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "___ Kind spielt im Park. (Bir bola bog'da o'ynayapti.)",
+       "options": [
+        "Ein",
+        "Eine",
+        "Einer"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Ich gebe ___ Mann ein Geschenk. (Men bir erkakka sovg'a beryapman.)",
+       "options": [
+        "ein",
+        "einen",
+        "einem"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Ich gebe ___ Frau einen Apfel. (Men bir ayolga olma beryapman.)",
+       "options": [
+        "ein",
+        "eine",
+        "einer"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "___ Mann arbeitet in einer Firma. (Bir erkak firmada ishlaydi.)",
+       "options": [
+        "Ein",
+        "Eine",
+        "Einer"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Ich sehe ___ Kind im Garten. (Men bir bolani bog'da ko'ryapman.)",
+       "options": [
+        "ein",
+        "eine",
+        "einem"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Ich sehe ___ Frau im Park. (Men bir ayolni bog'da ko'ryapman.)",
+       "options": [
+        "ein",
+        "eine",
+        "einer"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Ich gebe ___ Kind ein Spielzeug. (Men bir bolaga o'yinchoq beryapman.)",
+       "options": [
+        "ein",
+        "eine",
+        "einem"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "___ Frau liest im Park. (Bir ayol bog'da o'qiyapti.)",
+       "options": [
+        "Ein",
+        "Eine",
+        "Einer"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      }
+     ],
+     "instruction": "Wählen Sie den richtigen Artikel. – To'g'ri artiklni tanlang."
+    }
+   ]
+  },
+  {
+   "content_id": "vizu-a1buch-l03-lesen-01",
+   "level": "A1",
+   "module": 1,
+   "lesson": 3,
+   "skill": "lesen",
+   "title": "Lesen: Tom und Anna im Restaurant",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": 62,
+    "note": "Kitobda bu matnlar uchun savol va tarjima yo'q (Kalitlar, S. 62): matn savolsiz ko'rsatiladi."
+   },
+   "instruction": "Lesen Sie die Texte. – Matnlarni o'qing.",
+   "passages": [
+    {
+     "title": "Tom ist Koch",
+     "text": "Tom arbeitet in einem Restaurant. Er hat viele Rezepte. Er liebt es zu kochen. Heute ist das Restaurant sehr voll. Viele Gäste sind da. Tom hat viel Gemüse, Fleisch und andere Zutaten vorbereitet. Er ist sehr beschäftigt, aber er ist glücklich. Manchmal hat Tom Stress, aber er hat Spaß an seiner Arbeit. Am Ende des Tages ist Tom müde, aber er hat alles geschafft. Er ist zufrieden, weil die Gäste das Essen mögen."
+    },
+    {
+     "title": "Anna ist Kellnerin",
+     "text": "Anna arbeitet in demselben Restaurant. Sie hat immer gute Laune. Sie bringt den Gästen das Essen. Heute ist das Restaurant sehr voll. Viele Gäste sind da. Anna hat viele Bestellungen aufgenommen. Sie ist schnell und freundlich. Manchmal ist Anna gestresst, aber sie hat Spaß an ihrer Arbeit. Am Ende des Tages ist Anna müde, aber sie hat alles gut gemacht. Sie ist zufrieden, weil die Gäste glücklich sind."
+    }
+   ],
+   "questions": []
+  },
+  {
+   "content_id": "vizu-a1buch-l03-hoeren-01",
+   "level": "A1",
+   "module": 1,
+   "lesson": 3,
+   "skill": "hoeren",
+   "title": "Hören: Dialoge im Restaurant",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": "63-64",
+    "audio_label": "A1-3",
+    "note": "Kitobda dialoglar sahifada beriladi, yozma topshiriq yo'q (Kalitlar, S. 63-64): audio va matn savolsiz."
+   },
+   "instruction": "Hören Sie die Dialoge im Restaurant. – Restorandagi dialoglarni tinglang.",
+   "audio_file": "A1-3.mp3",
+   "transcript": "1\nKellner: Guten Tag! Haben Sie einen Tisch reserviert?\nGast 1: Ja, wir haben einen Tisch für zwei Personen.\nKellner: Sehr gut. Folgen Sie mir bitte.\nGast 2: Danke. Der Tisch ist sehr schön.\n\n2\nKellner: Möchten Sie etwas trinken?\nGast 1: Ja, wir haben Durst. Ich hätte gern ein Glas Wasser.\nGast 2: Ich habe Lust auf einen Apfelsaft.\nKellner: Sehr gut. Ich bringe Ihnen gleich die Getränke.\n\n3\nKellner: Sind Sie bereit zu bestellen?\nGast 1: Ja, ich habe Hunger. Ich nehme das Schnitzel mit Pommes.\nGast 2: Ich habe schon lange Lust auf Pizza. Ich nehme die Margherita.\n\n4\nKellner: Haben Sie Allergien?\nGast 1: Nein, ich habe keine Allergien.\nGast 2: Ich auch nicht.\n\n5\nKellner: Hat es Ihnen geschmeckt?\nGast 1: Ja, das Essen war sehr lecker. Wir haben alles genossen.\nGast 2: Ja, alles war frisch. Wir sind sehr zufrieden.\n\n6\nKellner: Möchten Sie noch einen Kaffee oder ein Dessert?\nGast 1: Nein, danke. Wir haben genug.\nGast 2: Ja, wir sind satt.\n\n7\nKellner: Alles klar. Ich bringe Ihnen die Rechnung.\nGast 1: Vielen Dank! Wir haben heute einen schönen Abend gehabt.\nGast 2: Ja, es war sehr schön.",
+   "questions": []
+  },
+  {
+   "content_id": "vizu-a1buch-l03-schreiben_uebungen-01",
+   "level": "A1",
+   "module": 1,
+   "lesson": 3,
+   "skill": "schreiben_uebungen",
+   "title": "Schreiben: haben oder sein",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": 65
+   },
+   "exercises": [
+    {
+     "title": "haben oder sein (Präsens)",
+     "source": "book",
+     "questions": [
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie haben oder sein im Präsens. – haben yoki sein (hozirgi zamon).",
+       "text": "Ich [[1]] heute viel Zeit.",
+       "gaps": {
+        "1": [
+         "habe"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie haben oder sein im Präsens. – haben yoki sein (hozirgi zamon).",
+       "text": "Du [[1]] sehr müde.",
+       "gaps": {
+        "1": [
+         "bist"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie haben oder sein im Präsens. – haben yoki sein (hozirgi zamon).",
+       "text": "Er [[1]] einen Bruder.",
+       "gaps": {
+        "1": [
+         "hat"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie haben oder sein im Präsens. – haben yoki sein (hozirgi zamon).",
+       "text": "Wir [[1]] heute in der Stadt.",
+       "gaps": {
+        "1": [
+         "sind"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie haben oder sein im Präsens. – haben yoki sein (hozirgi zamon).",
+       "text": "Ihr [[1]] ein schönes Haus.",
+       "gaps": {
+        "1": [
+         "habt"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie haben oder sein im Präsens. – haben yoki sein (hozirgi zamon).",
+       "text": "Sie (u, ayol) [[1]] Lehrerin.",
+       "gaps": {
+        "1": [
+         "ist"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie haben oder sein im Präsens. – haben yoki sein (hozirgi zamon).",
+       "text": "Ich [[1]] einen Kaffee.",
+       "gaps": {
+        "1": [
+         "habe"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie haben oder sein im Präsens. – haben yoki sein (hozirgi zamon).",
+       "text": "Anna [[1]] sehr freundlich.",
+       "gaps": {
+        "1": [
+         "ist"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie haben oder sein im Präsens. – haben yoki sein (hozirgi zamon).",
+       "text": "Wir [[1]] viele Aufgaben.",
+       "gaps": {
+        "1": [
+         "haben"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie haben oder sein im Präsens. – haben yoki sein (hozirgi zamon).",
+       "text": "Die Kinder [[1]] im Park.",
+       "gaps": {
+        "1": [
+         "sind"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie haben oder sein im Präsens. – haben yoki sein (hozirgi zamon).",
+       "text": "Jetzt [[1]] wir im Café.",
+       "gaps": {
+        "1": [
+         "sind"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie haben oder sein im Präsens. – haben yoki sein (hozirgi zamon).",
+       "text": "Mein Vater [[1]] Arzt.",
+       "gaps": {
+        "1": [
+         "ist"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie haben oder sein im Präsens. – haben yoki sein (hozirgi zamon).",
+       "text": "Ich [[1]] ein neues Buch.",
+       "gaps": {
+        "1": [
+         "habe"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie haben oder sein im Präsens. – haben yoki sein (hozirgi zamon).",
+       "text": "Du [[1]] heute sehr aktiv.",
+       "gaps": {
+        "1": [
+         "bist"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie haben oder sein im Präsens. – haben yoki sein (hozirgi zamon).",
+       "text": "Das Wetter [[1]] schön.",
+       "gaps": {
+        "1": [
+         "ist"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie haben oder sein im Präsens. – haben yoki sein (hozirgi zamon).",
+       "text": "Wir [[1]] am Wochenende viel Zeit.",
+       "gaps": {
+        "1": [
+         "haben"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie haben oder sein im Präsens. – haben yoki sein (hozirgi zamon).",
+       "text": "Ihr [[1]] viele gute Freunde.",
+       "gaps": {
+        "1": [
+         "habt"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie haben oder sein im Präsens. – haben yoki sein (hozirgi zamon).",
+       "text": "Ich [[1]] zwanzig Jahre alt.",
+       "gaps": {
+        "1": [
+         "bin"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie haben oder sein im Präsens. – haben yoki sein (hozirgi zamon).",
+       "text": "Er [[1]] Fußballspieler.",
+       "gaps": {
+        "1": [
+         "ist"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie haben oder sein im Präsens. – haben yoki sein (hozirgi zamon).",
+       "text": "Sie (ular) [[1]] aus Deutschland.",
+       "gaps": {
+        "1": [
+         "sind"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      }
+     ],
+     "instruction": "Tipp: Achten Sie auf das Personalpronomen. – Olmoshga e'tibor bering."
+    }
+   ]
+  },
+  {
+   "content_id": "vizu-a1buch-l03-sprechen-01",
+   "level": "A1",
+   "module": 1,
+   "lesson": 3,
+   "skill": "sprechen",
+   "title": "Im Restaurant (1)",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": 66
+   },
+   "topic": "Im Restaurant (1)",
+   "prompt": "Üben Sie die Dialoge im Restaurant! – Juft bo'lib mashq qiling.",
+   "questions": [
+    "Gast: Guten Tag! Ich hätte gern einen Tisch.  →  Kellner: Guten Tag! Natürlich, bitte folgen Sie mir. Hier ist Ihr Tisch.",
+    "Gast: Danke schön. Kann ich bitte die Speisekarte haben?  →  Kellner: Ja, hier bitte. Möchten Sie etwas trinken?",
+    "Gast: Ja, ein Wasser bitte.  →  Kellner: Kommt sofort.",
+    "Gast: Ich nehme die Pizza, bitte.  →  Kellner: Alles klar. Ich bringe das gleich."
+   ],
+   "response_type": "dialog",
+   "min_duration": 0,
+   "max_duration": 300
+  },
+  {
+   "content_id": "vizu-a1buch-l03-sprechen-02",
+   "level": "A1",
+   "module": 1,
+   "lesson": 3,
+   "skill": "sprechen",
+   "title": "Im Restaurant (2)",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": 67
+   },
+   "topic": "Im Restaurant (2)",
+   "prompt": "Üben Sie die Dialoge im Restaurant! – Juft bo'lib mashq qiling.",
+   "questions": [
+    "Gast: Entschuldigung, kann ich noch Brot haben?  →  Kellner: Ja, natürlich. Bitte schön.",
+    "Gast: Vielen Dank! Das Essen schmeckt sehr gut.  →  Kellner: Das freut mich. Haben Sie alles, was Sie brauchen?",
+    "Gast: Ja, alles ist gut. Kann ich die Rechnung haben?  →  Kellner: Natürlich, hier bitte.",
+    "Gast: Danke schön! Auf Wiedersehen!  →  Kellner: Auf Wiedersehen und einen schönen Tag noch!"
+   ],
+   "response_type": "dialog",
+   "min_duration": 0,
+   "max_duration": 300
+  },
+  {
+   "content_id": "vizu-a1buch-l03-wortschatz-01",
+   "level": "A1",
+   "module": 1,
+   "lesson": 3,
+   "skill": "wortschatz",
+   "title": "Wortschatz Modul 3",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": "68-71"
+   },
+   "words": [
+    {
+     "word": "Mann",
+     "translation": "erkak, odam",
+     "article": "der",
+     "group": "Shaxslar va kasblar"
+    },
+    {
+     "word": "Frau",
+     "translation": "ayol",
+     "article": "die",
+     "group": "Shaxslar va kasblar"
+    },
+    {
+     "word": "Kind",
+     "translation": "bola",
+     "article": "das",
+     "group": "Shaxslar va kasblar"
+    },
+    {
+     "word": "Vater",
+     "translation": "ota",
+     "article": "der",
+     "group": "Shaxslar va kasblar"
+    },
+    {
+     "word": "Mutter",
+     "translation": "ona",
+     "article": "die",
+     "group": "Shaxslar va kasblar"
+    },
+    {
+     "word": "Freund",
+     "translation": "do'st (erkak)",
+     "article": "der",
+     "group": "Shaxslar va kasblar"
+    },
+    {
+     "word": "Freundin",
+     "translation": "do'st (ayol)",
+     "article": "die",
+     "group": "Shaxslar va kasblar"
+    },
+    {
+     "word": "Kinder",
+     "translation": "bolalar",
+     "article": "die",
+     "group": "Shaxslar va kasblar"
+    },
+    {
+     "word": "Kellner",
+     "translation": "ofitsiant",
+     "article": "der",
+     "group": "Shaxslar va kasblar"
+    },
+    {
+     "word": "Kellnerin",
+     "translation": "ofitsiant ayol",
+     "article": "die",
+     "group": "Shaxslar va kasblar"
+    },
+    {
+     "word": "Buch",
+     "translation": "kitob",
+     "article": "das",
+     "group": "Buyumlar va narsalar"
+    },
+    {
+     "word": "Handy",
+     "translation": "telefon",
+     "article": "das",
+     "group": "Buyumlar va narsalar"
+    },
+    {
+     "word": "Stift",
+     "translation": "ruchka",
+     "article": "der",
+     "group": "Buyumlar va narsalar"
+    },
+    {
+     "word": "Lampe",
+     "translation": "chiroq",
+     "article": "die",
+     "group": "Buyumlar va narsalar"
+    },
+    {
+     "word": "Auto",
+     "translation": "mashina",
+     "article": "das",
+     "group": "Buyumlar va narsalar"
+    },
+    {
+     "word": "Schlüssel",
+     "translation": "kalit",
+     "article": "der",
+     "group": "Buyumlar va narsalar"
+    },
+    {
+     "word": "Spielzeug",
+     "translation": "o'yinchoq",
+     "article": "das",
+     "group": "Buyumlar va narsalar"
+    },
+    {
+     "word": "Kleid",
+     "translation": "ko'ylak",
+     "article": "das",
+     "group": "Buyumlar va narsalar"
+    },
+    {
+     "word": "haben",
+     "translation": "ega bo'lmoq",
+     "group": "Fe'llar (A1)"
+    },
+    {
+     "word": "sein",
+     "translation": "bo'lmoq",
+     "group": "Fe'llar (A1)"
+    },
+    {
+     "word": "lesen",
+     "translation": "o'qimoq",
+     "group": "Fe'llar (A1)"
+    },
+    {
+     "word": "sehen",
+     "translation": "ko'rmoq",
+     "group": "Fe'llar (A1)"
+    },
+    {
+     "word": "geben",
+     "translation": "bermoq",
+     "group": "Fe'llar (A1)"
+    },
+    {
+     "word": "nehmen",
+     "translation": "olmoq",
+     "group": "Fe'llar (A1)"
+    },
+    {
+     "word": "arbeiten",
+     "translation": "ishlamoq",
+     "group": "Fe'llar (A1)"
+    },
+    {
+     "word": "kochen",
+     "translation": "pishirmoq",
+     "group": "Fe'llar (A1)"
+    },
+    {
+     "word": "trinken",
+     "translation": "ichmoq",
+     "group": "Fe'llar (A1)"
+    },
+    {
+     "word": "essen",
+     "translation": "yemoq",
+     "group": "Fe'llar (A1)"
+    },
+    {
+     "word": "bezahlen",
+     "translation": "to'lamoq",
+     "group": "Fe'llar (A1)"
+    },
+    {
+     "word": "finden",
+     "translation": "topmoq",
+     "group": "Fe'llar (A1)"
+    },
+    {
+     "word": "schlafen",
+     "translation": "uxlamoq",
+     "group": "Fe'llar (A1)"
+    },
+    {
+     "word": "lernen",
+     "translation": "o'rganmoq",
+     "group": "Fe'llar (A1)"
+    },
+    {
+     "word": "mögen",
+     "translation": "yoqtirmoq",
+     "group": "Fe'llar (A1)"
+    },
+    {
+     "word": "brauchen",
+     "translation": "kerak bo'lmoq",
+     "group": "Fe'llar (A1)"
+    },
+    {
+     "word": "es gibt",
+     "translation": "bor (mavjud)",
+     "group": "Fe'llar (A1)"
+    },
+    {
+     "word": "gut",
+     "translation": "yaxshi",
+     "group": "Sifatlar va boshqa so'zlar"
+    },
+    {
+     "word": "lecker",
+     "translation": "mazali",
+     "group": "Sifatlar va boshqa so'zlar"
+    },
+    {
+     "word": "frisch",
+     "translation": "yangi (uzilgan)",
+     "group": "Sifatlar va boshqa so'zlar"
+    },
+    {
+     "word": "groß",
+     "translation": "katta",
+     "group": "Sifatlar va boshqa so'zlar"
+    },
+    {
+     "word": "klein",
+     "translation": "kichik",
+     "group": "Sifatlar va boshqa so'zlar"
+    },
+    {
+     "word": "schön",
+     "translation": "chiroyli",
+     "group": "Sifatlar va boshqa so'zlar"
+    },
+    {
+     "word": "sauber",
+     "translation": "toza",
+     "group": "Sifatlar va boshqa so'zlar"
+    },
+    {
+     "word": "freundlich",
+     "translation": "muloyim, samimiy",
+     "group": "Sifatlar va boshqa so'zlar"
+    },
+    {
+     "word": "beschäftigt",
+     "translation": "band",
+     "group": "Sifatlar va boshqa so'zlar"
+    },
+    {
+     "word": "müde",
+     "translation": "charchagan",
+     "group": "Sifatlar va boshqa so'zlar"
+    },
+    {
+     "word": "zufrieden",
+     "translation": "mamnun",
+     "group": "Sifatlar va boshqa so'zlar"
+    },
+    {
+     "word": "hungrig",
+     "translation": "qorni och",
+     "group": "Sifatlar va boshqa so'zlar"
+    },
+    {
+     "word": "durstig",
+     "translation": "chanqagan",
+     "group": "Sifatlar va boshqa so'zlar"
+    },
+    {
+     "word": "glücklich",
+     "translation": "baxtli",
+     "group": "Sifatlar va boshqa so'zlar"
+    },
+    {
+     "word": "voll",
+     "translation": "to'la, gavjum",
+     "group": "Sifatlar va boshqa so'zlar"
+    },
+    {
+     "word": "schnell",
+     "translation": "tez",
+     "group": "Sifatlar va boshqa so'zlar"
+    },
+    {
+     "word": "manchmal",
+     "translation": "ba'zan",
+     "group": "Sifatlar va boshqa so'zlar"
+    },
+    {
+     "word": "Restaurant",
+     "translation": "restoran",
+     "article": "das",
+     "group": "Restoran so'zlari"
+    },
+    {
+     "word": "Tisch",
+     "translation": "stol",
+     "article": "der",
+     "group": "Restoran so'zlari"
+    },
+    {
+     "word": "Stuhl",
+     "translation": "stul",
+     "article": "der",
+     "group": "Restoran so'zlari"
+    },
+    {
+     "word": "Speisekarte",
+     "translation": "menyu",
+     "article": "die",
+     "group": "Restoran so'zlari"
+    },
+    {
+     "word": "Essen",
+     "translation": "taom",
+     "article": "das",
+     "group": "Restoran so'zlari"
+    },
+    {
+     "word": "Getränk",
+     "translation": "ichimlik",
+     "article": "das",
+     "group": "Restoran so'zlari"
+    },
+    {
+     "word": "Rechnung",
+     "translation": "hisob",
+     "article": "die",
+     "group": "Restoran so'zlari"
+    },
+    {
+     "word": "Kaffee",
+     "translation": "qahva",
+     "article": "der",
+     "group": "Restoran so'zlari"
+    },
+    {
+     "word": "Saft",
+     "translation": "sharbat",
+     "article": "der",
+     "group": "Restoran so'zlari"
+    },
+    {
+     "word": "Wasser",
+     "translation": "suv",
+     "article": "das",
+     "group": "Restoran so'zlari"
+    },
+    {
+     "word": "Brot",
+     "translation": "non",
+     "article": "das",
+     "group": "Restoran so'zlari"
+    },
+    {
+     "word": "Pizza",
+     "translation": "pitsa",
+     "article": "die",
+     "group": "Restoran so'zlari"
+    },
+    {
+     "word": "Schnitzel",
+     "translation": "shnitsel",
+     "article": "das",
+     "group": "Restoran so'zlari"
+    },
+    {
+     "word": "Pommes (Pl.)",
+     "translation": "kartoshka fri",
+     "article": "die",
+     "group": "Restoran so'zlari"
+    }
+   ],
+   "exercises": [],
+   "auto_practice": false
+  },
+  {
+   "content_id": "vizu-a1buch-l03-uebungen-01",
+   "level": "A1",
+   "module": 1,
+   "lesson": 3,
+   "skill": "uebungen",
+   "title": "Wiederholung 1 · Test (Lektion 1–3)",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": "72-76",
+    "wiederholung": 1
+   },
+   "exercises": [
+    {
+     "title": "Grammatik 1 · A. Kreuzen Sie an.",
+     "source": "book",
+     "questions": [
+      {
+       "type": "multiple_choice",
+       "question": "Ich ___ in Namangan.",
+       "options": [
+        "wohne",
+        "wohnst",
+        "wohnt"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Du ___ Fußball.",
+       "options": [
+        "spiele",
+        "spielst",
+        "spielt"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Er ___ Deutsch.",
+       "options": [
+        "lerne",
+        "lernst",
+        "lernt"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Wir ___ Tee.",
+       "options": [
+        "trinken",
+        "trinkt",
+        "trinke"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "___ ist meine Mutter. Sie kocht gern.",
+       "options": [
+        "Er",
+        "Sie",
+        "Es"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      }
+     ],
+     "instruction": "Lektionen 1–2: Pronomen und Präsens. – Olmoshlar va hozirgi zamon."
+    },
+    {
+     "title": "Grammatik 1 · B. Ergänzen Sie das Verb.",
+     "source": "book",
+     "questions": [
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie das Verb. – Fe'lni to'ldiring.",
+       "text": "Ich [[1]] aus Usbekistan. (kommen)",
+       "gaps": {
+        "1": [
+         "komme"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie das Verb. – Fe'lni to'ldiring.",
+       "text": "Du [[1]] ein Buch. (lesen)",
+       "gaps": {
+        "1": [
+         "liest"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie das Verb. – Fe'lni to'ldiring.",
+       "text": "Meine Schwester [[1]] gern. (tanzen)",
+       "gaps": {
+        "1": [
+         "tanzt"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie das Verb. – Fe'lni to'ldiring.",
+       "text": "Ihr [[1]] viel. (arbeiten)",
+       "gaps": {
+        "1": [
+         "arbeitet"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie das Verb. – Fe'lni to'ldiring.",
+       "text": "Er [[1]] bis 7 Uhr. (schlafen)",
+       "gaps": {
+        "1": [
+         "schläft"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      }
+     ]
+    },
+    {
+     "title": "Grammatik 2 · C. haben oder sein?",
+     "source": "book",
+     "questions": [
+      {
+       "type": "multiple_choice",
+       "question": "Ich ___ Schüler.",
+       "options": [
+        "bin",
+        "habe",
+        "ist"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Du ___ ein Handy.",
+       "options": [
+        "bist",
+        "hast",
+        "hat"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Das Kind ___ klein.",
+       "options": [
+        "ist",
+        "hat",
+        "sind"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Wir ___ Zeit.",
+       "options": [
+        "sind",
+        "haben",
+        "habt"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Ihr ___ sehr nett.",
+       "options": [
+        "habt",
+        "sind",
+        "seid"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      }
+     ],
+     "instruction": "Lektion 3: haben, sein und Artikel."
+    },
+    {
+     "title": "Grammatik 2 · D. der, die oder das?",
+     "source": "book",
+     "questions": [
+      {
+       "type": "gap_fill",
+       "question": "der, die oder das? – Artiklni yozing.",
+       "text": "[[1]] Buch",
+       "gaps": {
+        "1": [
+         "das"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "der, die oder das? – Artiklni yozing.",
+       "text": "[[1]] Lampe",
+       "gaps": {
+        "1": [
+         "die"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "der, die oder das? – Artiklni yozing.",
+       "text": "[[1]] Schlüssel",
+       "gaps": {
+        "1": [
+         "der"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "der, die oder das? – Artiklni yozing.",
+       "text": "[[1]] Auto",
+       "gaps": {
+        "1": [
+         "das"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "der, die oder das? – Artiklni yozing.",
+       "text": "[[1]] Frau",
+       "gaps": {
+        "1": [
+         "die"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      }
+     ],
+     "instruction": "Lektion 3: haben, sein und Artikel."
+    },
+    {
+     "title": "Wortschatz · A. Auf Usbekisch",
+     "source": "book",
+     "questions": [
+      {
+       "type": "gap_fill",
+       "question": "Übersetzen Sie. – O'zbek tiliga tarjima qiling.",
+       "text": "die Mutter – [[1]]",
+       "gaps": {
+        "1": [
+         "ona"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Übersetzen Sie. – O'zbek tiliga tarjima qiling.",
+       "text": "der Bruder – [[1]]",
+       "gaps": {
+        "1": [
+         "aka / uka",
+         "aka",
+         "uka"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Übersetzen Sie. – O'zbek tiliga tarjima qiling.",
+       "text": "die Schule – [[1]]",
+       "gaps": {
+        "1": [
+         "maktab"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Übersetzen Sie. – O'zbek tiliga tarjima qiling.",
+       "text": "kochen – [[1]]",
+       "gaps": {
+        "1": [
+         "pishirmoq"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Übersetzen Sie. – O'zbek tiliga tarjima qiling.",
+       "text": "die Tante – [[1]]",
+       "gaps": {
+        "1": [
+         "xola / amma",
+         "xola",
+         "amma"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Übersetzen Sie. – O'zbek tiliga tarjima qiling.",
+       "text": "lecker – [[1]]",
+       "gaps": {
+        "1": [
+         "mazali"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      }
+     ]
+    },
+    {
+     "title": "Wortschatz · B. Auf Deutsch",
+     "source": "book",
+     "questions": [
+      {
+       "type": "gap_fill",
+       "question": "Übersetzen Sie. – Nemis tiliga tarjima qiling (otlarni artikli bilan).",
+       "text": "ota – [[1]]",
+       "gaps": {
+        "1": [
+         "der Vater",
+         "Vater"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Übersetzen Sie. – Nemis tiliga tarjima qiling (otlarni artikli bilan).",
+       "text": "opa / singil – [[1]]",
+       "gaps": {
+        "1": [
+         "die Schwester",
+         "Schwester"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Übersetzen Sie. – Nemis tiliga tarjima qiling (otlarni artikli bilan).",
+       "text": "daftar – [[1]]",
+       "gaps": {
+        "1": [
+         "das Heft",
+         "Heft"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Übersetzen Sie. – Nemis tiliga tarjima qiling (otlarni artikli bilan).",
+       "text": "o'rganmoq – [[1]]",
+       "gaps": {
+        "1": [
+         "lernen"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Übersetzen Sie. – Nemis tiliga tarjima qiling (otlarni artikli bilan).",
+       "text": "do'st – [[1]]",
+       "gaps": {
+        "1": [
+         "der Freund",
+         "Freund"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Übersetzen Sie. – Nemis tiliga tarjima qiling (otlarni artikli bilan).",
+       "text": "ichmoq – [[1]]",
+       "gaps": {
+        "1": [
+         "trinken"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      }
+     ]
+    },
+    {
+     "title": "Lesen · Aziz und seine Familie",
+     "source": "book",
+     "questions": [
+      {
+       "type": "true_false",
+       "question": "Aziz ist 17 Jahre alt.",
+       "points": 1,
+       "passage": 1,
+       "correct_answer": "richtig"
+      },
+      {
+       "type": "true_false",
+       "question": "Er wohnt in Taschkent.",
+       "points": 1,
+       "passage": 1,
+       "correct_answer": "falsch"
+      },
+      {
+       "type": "true_false",
+       "question": "Die Mutter ist Lehrerin.",
+       "points": 1,
+       "passage": 1,
+       "correct_answer": "richtig"
+      },
+      {
+       "type": "true_false",
+       "question": "Aziz hat einen Bruder.",
+       "points": 1,
+       "passage": 1,
+       "correct_answer": "falsch"
+      },
+      {
+       "type": "true_false",
+       "question": "Am Sonntag spielt er Fußball.",
+       "points": 1,
+       "passage": 1,
+       "correct_answer": "richtig"
+      }
+     ],
+     "instruction": "Lesen Sie den Text. Richtig (R) oder falsch (F)? – Matnni o'qing.\n\nAziz und seine Familie\n\nHallo, ich heiße Aziz. Ich bin 17 Jahre alt.\nIch wohne in Namangan.\nMeine Mutter ist Lehrerin. Mein Vater arbeitet in einer Firma.\nIch habe eine Schwester. Sie heißt Nodira und ist 10 Jahre alt.\nAm Sonntag spiele ich Fußball."
+    },
+    {
+     "title": "Hören · Jonas (A1-T1.mp3)",
+     "source": "book",
+     "questions": [
+      {
+       "type": "multiple_choice",
+       "question": "Wie alt ist Jonas?",
+       "options": [
+        "12",
+        "20",
+        "22"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Wo wohnt er?",
+       "options": [
+        "in Berlin",
+        "in Bonn",
+        "in Bremen"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Was hat Jonas?",
+       "options": [
+        "eine Schwester",
+        "einen Bruder",
+        "ein Kind"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Die Mutter ist …",
+       "options": [
+        "Lehrerin",
+        "Köchin",
+        "Ärztin"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Was macht Jonas gern?",
+       "options": [
+        "Er hört Musik.",
+        "Er malt.",
+        "Er schwimmt."
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      }
+     ],
+     "instruction": "Hören Sie zu und kreuzen Sie an. – Tinglang va belgilang (audio yuqorida: A1-T1)."
+    }
+   ]
+  },
+  {
+   "content_id": "vizu-a1buch-l03-schreiben-02",
+   "level": "A1",
+   "module": 1,
+   "lesson": 3,
+   "skill": "schreiben",
+   "title": "Wiederholung 1 · Schreiben: Das bin ich",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": 77,
+    "key_source": "Kalitlar S. 3 (Wiederholung 1: erkin javob)",
+    "wiederholung": 1
+   },
+   "task_type": "description",
+   "prompt": "Schreiben Sie ca. 30 Wörter. – Taxminan 30 ta so'z yozing.\n\nDas bin ich: Stellen Sie sich und Ihre Familie vor.\n\nPunkte:\n• Wie heißen Sie? Wie alt sind Sie?\n• Wo wohnen Sie?\n• Wer ist in Ihrer Familie?\n• Was machen Sie gern?",
+   "audience": "Stellen Sie sich und Ihre Familie vor."
+  },
+  {
+   "content_id": "vizu-a1buch-l03-sprechen-03",
+   "level": "A1",
+   "module": 1,
+   "lesson": 3,
+   "skill": "sprechen",
+   "title": "Wiederholung 1 · Sprechen: Karten A, B, C",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": 78,
+    "key_source": "Kalitlar S. 3 (Wiederholung 1: erkin javob)",
+    "wiederholung": 1
+   },
+   "topic": "Wiederholung 1 · Sprechen",
+   "prompt": "Wählen Sie eine Karte und sprechen Sie. – Kartani tanlab gapiring.",
+   "questions": [
+    "Karte A · Ich: Wie heißt du? Woher kommst du? Was machst du gern?",
+    "Karte B · Familie: Hast du Geschwister? Wie heißt deine Mutter? Was macht dein Vater?",
+    "Karte C · Sachen: Was hast du in der Tasche? Ist das ein Buch? Wie ist dein Handy?"
+   ],
+   "response_type": "dialog",
+   "min_duration": 0,
+   "max_duration": 300
+  }
+ ]
+}

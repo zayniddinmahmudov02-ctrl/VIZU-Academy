@@ -1,0 +1,1255 @@
+{
+ "schema_version": "1.2",
+ "language": "de",
+ "source": "vizu-deutsch-a1-buch",
+ "items": [
+  {
+   "content_id": "vizu-a1buch-l02-frage-01",
+   "level": "A1",
+   "module": 1,
+   "lesson": 2,
+   "skill": "frage",
+   "title": "Frage des Themas: Wie ist das Leben in Deutschland?",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": 24
+   },
+   "prompt": "Wie ist das Leben in Deutschland? – Germaniyada hayot qanday?",
+   "questions": [
+    "Familie: Die Familie ist wichtig. / Oila muhim.",
+    "Wohnen: Die Häuser sind schön. / Uylar chiroyli.",
+    "Städte: Berlin und Köln sind groß. / Berlin va Kyoln katta shaharlar.",
+    "Freizeit: Viele Menschen fahren Rad. / Ko'p odamlar velosiped haydaydi."
+   ],
+   "min_duration": 0,
+   "max_duration": 300
+  },
+  {
+   "content_id": "vizu-a1buch-l02-grammatik-01",
+   "level": "A1",
+   "module": 1,
+   "lesson": 2,
+   "skill": "grammatik",
+   "title": "Grammatik: Präsens · Die Zahlen",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": "25-33, 42-45"
+   },
+   "rules": [
+    {
+     "title": "Präsens: oddiy (kuchsiz) fe'llar",
+     "html": "<p>Präsens = hozirgi zamon: hozir yoki har doim bo'ladigan ish.</p><p>Fe'l oxiridagi <b>-en</b> ni olib tashlang va qo'shimcha qo'shing: lern(en) → ich lern<b>e</b>.</p><table><thead><tr><th>Kim?</th><th>Qo'shimcha</th><th>lernen (o'rganmoq)</th></tr></thead><tbody><tr><td>ich (men)</td><td>-e</td><td>ich lern<b>e</b></td></tr><tr><td>du (sen)</td><td>-st</td><td>du lern<b>st</b></td></tr><tr><td>er / sie / es (u)</td><td>-t</td><td>er lern<b>t</b></td></tr><tr><td>wir (biz)</td><td>-en</td><td>wir lern<b>en</b></td></tr><tr><td>ihr (sizlar)</td><td>-t</td><td>ihr lern<b>t</b></td></tr><tr><td>sie / Sie (ular / Siz)</td><td>-en</td><td>sie lern<b>en</b></td></tr></tbody></table><h3>Misollar</h3><p>Ich spiel<b>e</b> Fußball. – Men futbol o'ynayman.</p><p>Du geh<b>st</b> zur Schule. – Sen maktabga borasan.</p><p>Wir les<b>en</b> ein Buch. – Biz kitob o'qiymiz.</p><p>Sie wohn<b>en</b> in Berlin. – Ular Berlinda yashaydi.</p><p><i>wir va sie/Sie shakli lug'atdagi fe'l bilan bir xil: lernen.</i></p>"
+    },
+    {
+     "title": "Präsens: kuchli fe'llar (a → ä, e → i / ie)",
+     "html": "<p>Ba'zi fe'llarda unli harf o'zgaradi – faqat <b>du</b> va <b>er / sie / es</b> da.</p><table><thead><tr><th>a → ä</th><th>du</th><th>er / sie</th></tr></thead><tbody><tr><td>fahren</td><td>fährst</td><td>fährt</td></tr><tr><td>schlafen</td><td>schläfst</td><td>schläft</td></tr><tr><td>tragen</td><td>trägst</td><td>trägt</td></tr><tr><td>waschen</td><td>wäschst</td><td>wäscht</td></tr></tbody></table><p>Du fährst zur Schule. – Sen maktabga (transportda) borasan.</p><p>Er fährt zur Schule. – U maktabga boradi.</p><table><thead><tr><th>e → i / ie</th><th>du</th><th>er / sie</th></tr></thead><tbody><tr><td>sprechen</td><td>sprichst</td><td>spricht</td></tr><tr><td>helfen</td><td>hilfst</td><td>hilft</td></tr><tr><td>essen</td><td>isst</td><td>isst</td></tr><tr><td>nehmen</td><td>nimmst</td><td>nimmt</td></tr><tr><td>lesen</td><td>liest</td><td>liest</td></tr></tbody></table><p>Du sprichst Deutsch. – Sen nemischa gapirasan.</p><p>Sie spricht Deutsch. – U (ayol) nemischa gapiradi.</p><p>Er liest ein Buch. – U kitob o'qiydi.</p><p><i>Uchlab yodlang: fahren – du fährst – er fährt.</i></p>"
+    },
+    {
+     "title": "Präsens: ajraladigan fe'llar (trennbare Verben)",
+     "html": "<p>Fe'l ikki bo'lakka ajraladi: asosiy fe'l <b>2-o'rinda</b>, old qo'shimcha (auf, los …) <b>gap oxirida</b>.</p><table><thead><tr><th>aufstehen – uyg'onib turmoq</th><th></th></tr></thead><tbody><tr><td>ich stehe <b>auf</b></td><td>wir stehen <b>auf</b></td></tr><tr><td>du stehst <b>auf</b></td><td>ihr steht <b>auf</b></td></tr><tr><td>er steht <b>auf</b></td><td>sie stehen <b>auf</b></td></tr></tbody></table><h3>Misollar</h3><p>Ich stehe jeden Morgen um 7 Uhr <b>auf</b>. – Men har kuni ertalab soat 7 da turaman.</p><p>Wir gehen um 8 Uhr <b>los</b>. – Biz soat 8 da yo'lga chiqamiz.</p><p><i>Gapning oxiriga qarang: u yerda fe'lning birinchi bo'lagi turadi.</i></p>"
+    },
+    {
+     "title": "Präsens: qo'shimcha -e- (arbeitest, wartet …)",
+     "html": "<p>Ba'zi fe'llarda talaffuz oson bo'lishi uchun qo'shimcha oldiga <b>-e-</b> qo'yiladi. Faqat <b>du, er/sie/es, ihr</b> da; ich, wir, sie/Sie o'zgarmaydi.</p><table><thead><tr><th>Oxiri</th><th>Fe'l</th><th>du</th><th>er / ihr</th></tr></thead><tbody><tr><td>-t</td><td>arbeiten</td><td>arbeit<b>e</b>st</td><td>arbeit<b>e</b>t</td></tr><tr><td>-t</td><td>warten</td><td>wart<b>e</b>st</td><td>wart<b>e</b>t</td></tr><tr><td>-d</td><td>reden</td><td>red<b>e</b>st</td><td>red<b>e</b>t</td></tr><tr><td>-chn</td><td>zeichnen</td><td>zeichn<b>e</b>st</td><td>zeichn<b>e</b>t</td></tr><tr><td>-gn</td><td>regnen</td><td>–</td><td>es regn<b>e</b>t</td></tr><tr><td>-ffn</td><td>öffnen</td><td>öffn<b>e</b>st</td><td>öffn<b>e</b>t</td></tr><tr><td>-tm</td><td>atmen</td><td>atm<b>e</b>st</td><td>atm<b>e</b>t</td></tr><tr><td>-dm</td><td>widmen</td><td>widm<b>e</b>st</td><td>widm<b>e</b>t</td></tr></tbody></table><p><i>-e- faqat talaffuz uchun, ma'no o'zgarmaydi.</i></p>"
+    },
+    {
+     "title": "Präsens: du + ß / z (heißt, tanzt)",
+     "html": "<p>Fe'l o'zagi <b>-ß</b> yoki <b>-z</b> bilan tugasa, <b>du</b> shaklida ortiqcha <b>s</b> yozilmaydi: faqat <b>-t</b>.</p><table><thead><tr><th></th><th>heißen (atalmoq)</th><th>tanzen (raqsga tushmoq)</th></tr></thead><tbody><tr><td>ich</td><td>heiße</td><td>tanze</td></tr><tr><td>du</td><td>heiß<b>t</b></td><td>tanz<b>t</b></td></tr><tr><td>er / sie</td><td>heißt</td><td>tanzt</td></tr><tr><td>ihr</td><td>heißt</td><td>tanzt</td></tr></tbody></table><h3>Misollar</h3><p>Ich heiße Max. – Mening ismim Maks.</p><p>Ich tanze gern. – Men raqsga tushishni yaxshi ko'raman.</p><p>Wie heißt du? – Isming nima?</p>"
+    },
+    {
+     "title": "Die Zahlen: 1–19",
+     "html": "<p>1–12 ni yodlang. 13–19 = son + <b>zehn</b>: vier + zehn = vierzehn.</p><table><thead><tr><th>Son</th><th>1–12: yodlang</th></tr></thead><tbody><tr><td>1</td><td>eins</td></tr><tr><td>2</td><td>zwei</td></tr><tr><td>3</td><td>drei</td></tr><tr><td>4</td><td>vier</td></tr><tr><td>5</td><td>fünf</td></tr><tr><td>6</td><td>sechs</td></tr><tr><td>7</td><td>sieben</td></tr><tr><td>8</td><td>acht</td></tr><tr><td>9</td><td>neun</td></tr><tr><td>10</td><td>zehn</td></tr><tr><td>11</td><td>elf</td></tr><tr><td>12</td><td>zwölf</td></tr></tbody></table><table><thead><tr><th>Son</th><th>13–19: … + zehn</th></tr></thead><tbody><tr><td>13</td><td>drei<b>zehn</b></td></tr><tr><td>14</td><td>vier<b>zehn</b></td></tr><tr><td>15</td><td>fünf<b>zehn</b></td></tr><tr><td>16</td><td>sech<b>zehn</b> (s tushadi)</td></tr><tr><td>17</td><td>sieb<b>zehn</b> (en tushadi)</td></tr><tr><td>18</td><td>acht<b>zehn</b></td></tr><tr><td>19</td><td>neun<b>zehn</b></td></tr></tbody></table>"
+    },
+    {
+     "title": "Die Zahlen: o'nliklar va 21–99",
+     "html": "<p>O'nliklar: son + <b>zig</b>.</p><table><thead><tr><th>Son</th><th>O'nliklar: … + zig</th></tr></thead><tbody><tr><td>20</td><td>zwan<b>zig</b></td></tr><tr><td>30</td><td>drei<b>ßig</b></td></tr><tr><td>40</td><td>vier<b>zig</b></td></tr><tr><td>50</td><td>fünf<b>zig</b></td></tr><tr><td>60</td><td>sech<b>zig</b></td></tr><tr><td>70</td><td>sieb<b>zig</b></td></tr><tr><td>80</td><td>acht<b>zig</b></td></tr><tr><td>90</td><td>neun<b>zig</b></td></tr><tr><td>100</td><td>hundert</td></tr></tbody></table><h3>Qoida: 21–99</h3><p>Avval <b>birlik</b>, keyin <b>und</b>, keyin <b>o'nlik</b>: 21 = ein + und + zwanzig.</p><table><thead><tr><th>Son</th><th>Nemischa</th></tr></thead><tbody><tr><td>21</td><td>ein<b>und</b>zwanzig</td></tr><tr><td>35</td><td>fünf<b>und</b>dreißig</td></tr><tr><td>48</td><td>acht<b>und</b>vierzig</td></tr><tr><td>99</td><td>neun<b>und</b>neunzig</td></tr></tbody></table><p><i>21 da eins emas, ein: einundzwanzig. Hammasi bitta so'z qilib yoziladi.</i></p>"
+    },
+    {
+     "title": "Die Zahlen 21–99 (jadval)",
+     "html": "<p>Lesen Sie laut. – Ovoz chiqarib o'qing.</p><table><thead><tr><th>Die Zahlen 21–29</th><th>31–49</th><th>51–99</th></tr></thead><tbody><tr><td>21 einundzwanzig</td><td>31 einunddreißig</td><td>51 einundfünfzig</td></tr><tr><td>22 zweiundzwanzig</td><td>32 zweiunddreißig</td><td>59 neunundfünfzig</td></tr><tr><td>23 dreiundzwanzig</td><td>33 dreiunddreißig</td><td>61 einundsechzig</td></tr><tr><td>24 vierundzwanzig</td><td>34 vierunddreißig</td><td>69 neunundsechzig</td></tr><tr><td>25 fünfundzwanzig</td><td>35 fünfunddreißig</td><td>71 einundsiebzig</td></tr><tr><td>26 sechsundzwanzig</td><td>39 neununddreißig</td><td>99 neunundneunzig</td></tr><tr><td>27 siebenundzwanzig</td><td>41 einundvierzig</td><td></td></tr><tr><td>28 achtundzwanzig</td><td>42 zweiundvierzig</td><td></td></tr><tr><td>29 neunundzwanzig</td><td>49 neunundvierzig</td><td></td></tr></tbody></table>"
+    },
+    {
+     "title": "Höhere Zahlen: yuzlar va minglar",
+     "html": "<p>Avval ming, keyin yuz, keyin qolgan son – hammasi bitta so'z.</p><table><thead><tr><th>Son</th><th>Hunderter und Tausender</th></tr></thead><tbody><tr><td>100</td><td>(ein)hundert</td></tr><tr><td>200</td><td>zweihundert</td></tr><tr><td>300</td><td>dreihundert</td></tr><tr><td>900</td><td>neunhundert</td></tr><tr><td>1.000</td><td>(ein)tausend</td></tr><tr><td>2.000</td><td>zweitausend</td></tr></tbody></table><table><thead><tr><th>Son</th><th>Misol</th></tr></thead><tbody><tr><td>350</td><td>dreihundertfünfzig</td></tr><tr><td>1.500</td><td>eintausendfünfhundert</td></tr></tbody></table><p><i>Tipp: Die Zahlen 1–12 sind einfach. 13–19 haben „zehn“ am Ende. Ab 21 steht „und“ zwischen Einern und Zehnern.</i></p>"
+    }
+   ],
+   "exercises": [
+    {
+     "title": "Yozma mashqlar (20 ta)",
+     "source": "book",
+     "questions": [
+      {
+       "type": "gap_fill",
+       "question": "Fe'lni to'g'ri shaklga keltiring (Präsens).",
+       "text": "Ich [[1]] (arbeiten – ishlamoq) jeden Tag.",
+       "gaps": {
+        "1": [
+         "arbeite"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Fe'lni to'g'ri shaklga keltiring (Präsens).",
+       "text": "Du [[1]] (warten – kutmoq) auf den Bus.",
+       "gaps": {
+        "1": [
+         "wartest"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Fe'lni to'g'ri shaklga keltiring (Präsens).",
+       "text": "Er [[1]] (reden – gapirmoq) mit seiner Freundin.",
+       "gaps": {
+        "1": [
+         "redet"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Fe'lni to'g'ri shaklga keltiring (Präsens).",
+       "text": "Wir [[1]] (lernen – o'rganmoq) Deutsch.",
+       "gaps": {
+        "1": [
+         "lernen"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Fe'lni to'g'ri shaklga keltiring (Präsens).",
+       "text": "Ihr [[1]] (tanzen – raqsga tushmoq) gern.",
+       "gaps": {
+        "1": [
+         "tanzt"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Fe'lni to'g'ri shaklga keltiring (Präsens).",
+       "text": "Sie (u, ayol) [[1]] (öffnen – ochmoq) die Tür.",
+       "gaps": {
+        "1": [
+         "öffnet"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Fe'lni to'g'ri shaklga keltiring (Präsens).",
+       "text": "Ich [[1]] (atmen – nafas olmoq) tief.",
+       "gaps": {
+        "1": [
+         "atme"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Fe'lni to'g'ri shaklga keltiring (Präsens).",
+       "text": "Du [[1]] (zeichnen – chizmoq) ein Haus.",
+       "gaps": {
+        "1": [
+         "zeichnest"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Fe'lni to'g'ri shaklga keltiring (Präsens).",
+       "text": "Es [[1]] (regnen – yomg'ir yog'moq) oft hier.",
+       "gaps": {
+        "1": [
+         "regnet"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Fe'lni to'g'ri shaklga keltiring (Präsens).",
+       "text": "Wir [[1]] (heißen – atalmoq) Anna und Tom.",
+       "gaps": {
+        "1": [
+         "heißen"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Fe'lni to'g'ri shaklga keltiring (Präsens).",
+       "text": "Du [[1]] (fahren – transportda bormoq) nach Berlin.",
+       "gaps": {
+        "1": [
+         "fährst"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Fe'lni to'g'ri shaklga keltiring (Präsens).",
+       "text": "Er [[1]] (schlafen – uxlamoq) lange.",
+       "gaps": {
+        "1": [
+         "schläft"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Fe'lni to'g'ri shaklga keltiring (Präsens).",
+       "text": "Ich [[1]] (lesen – o'qimoq) ein Buch.",
+       "gaps": {
+        "1": [
+         "lese"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Fe'lni to'g'ri shaklga keltiring (Präsens).",
+       "text": "Du [[1]] (sehen – ko'rmoq) den Film.",
+       "gaps": {
+        "1": [
+         "siehst"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Fe'lni to'g'ri shaklga keltiring (Präsens).",
+       "text": "Wir [[1]] (anfangen – boshlamoq) die Arbeit [[2]].",
+       "gaps": {
+        "1": [
+         "fangen"
+        ],
+        "2": [
+         "an"
+        ]
+       },
+       "points": 2,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Fe'lni to'g'ri shaklga keltiring (Präsens).",
+       "text": "Ihr [[1]] (mitkommen – birga kelmoq) zur Party [[2]].",
+       "gaps": {
+        "1": [
+         "kommt"
+        ],
+        "2": [
+         "mit"
+        ]
+       },
+       "points": 2,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Fe'lni to'g'ri shaklga keltiring (Präsens).",
+       "text": "Er [[1]] (tanzen – raqsga tushmoq) auf dem Fest.",
+       "gaps": {
+        "1": [
+         "tanzt"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Fe'lni to'g'ri shaklga keltiring (Präsens).",
+       "text": "Du [[1]] (heißen – atalmoq) Markus.",
+       "gaps": {
+        "1": [
+         "heißt"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Fe'lni to'g'ri shaklga keltiring (Präsens).",
+       "text": "Ich [[1]] (machen – qilmoq) die Hausaufgaben.",
+       "gaps": {
+        "1": [
+         "mache"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Fe'lni to'g'ri shaklga keltiring (Präsens).",
+       "text": "Sie (ular) [[1]] (öffnen – ochmoq) das Fenster.",
+       "gaps": {
+        "1": [
+         "öffnen"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      }
+     ],
+     "instruction": "Fe'lni to'g'ri shaklga keltiring (Präsens). – Namuna: Ich ... (kommen) aus Taschkent. → Ich komme aus Taschkent."
+    },
+    {
+     "title": "Test mashqlar 1–10",
+     "source": "book",
+     "questions": [
+      {
+       "type": "multiple_choice",
+       "question": "Du ___ (o'rganmoq) Deutsch.",
+       "options": [
+        "lerne",
+        "lernst",
+        "lernt"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Er ___ (ochmoq) die Tür.",
+       "options": [
+        "öffnet",
+        "öffnen",
+        "öffnest"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Ihr ___ (ishlamoq) am Montag.",
+       "options": [
+        "arbeitet",
+        "arbeitest",
+        "arbeite"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Ich ___ (o'qimoq) ein Buch.",
+       "options": [
+        "lese",
+        "liest",
+        "lesen"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Du ___ (bormoq) nach Hause.",
+       "options": [
+        "fährt",
+        "fahren",
+        "fährst"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Er ___ (uxlamoq) lange.",
+       "options": [
+        "schläfst",
+        "schläft",
+        "schlafen"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Wir ___ (boshlamoq) jetzt.",
+       "options": [
+        "fängst an",
+        "fangt an",
+        "fangen an"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Du ___ (o'qimoq) das Buch.",
+       "options": [
+        "lesen",
+        "liest",
+        "ließt"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Sie (u, qiz) ___ (o'ynamoq) gern Fußball.",
+       "options": [
+        "spielst",
+        "spielt",
+        "spielen"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Ich ___ (ko'rmoq) dich.",
+       "options": [
+        "sieht",
+        "sehe",
+        "siehst"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      }
+     ],
+     "instruction": "To'g'ri javobni belgilang: a, b yoki c."
+    },
+    {
+     "title": "Test mashqlar 11–20",
+     "source": "book",
+     "questions": [
+      {
+       "type": "multiple_choice",
+       "question": "Du ___ (kesib o'tmoq) die Straße.",
+       "options": [
+        "überquert",
+        "überquerst",
+        "überquere"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Er ___ (qilmoq) die Hausaufgaben.",
+       "options": [
+        "macht",
+        "machst",
+        "machen"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Ihr ___ (eshitmoq) Musik.",
+       "options": [
+        "hören",
+        "hört",
+        "hörst"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Wir ___ (bormoq) nach Deutschland.",
+       "options": [
+        "fährt",
+        "fahrst",
+        "fahren"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Du ___ (ko'rmoq) den Film.",
+       "options": [
+        "sieht",
+        "siehst",
+        "sehen"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Ich ___ (qilmoq) die Aufgabe.",
+       "options": [
+        "machst",
+        "mache",
+        "macht"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Du ___ (yordam bermoq) mir.",
+       "options": [
+        "hilft",
+        "hilfst",
+        "helfen"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Er ___ (dasturxon tuzamoq) den Tisch.",
+       "options": [
+        "deckst",
+        "deckt",
+        "decke"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Wir ___ (ochmoq) die Fenster.",
+       "options": [
+        "öffnest",
+        "öffnen",
+        "öffnet"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Ihr ___ (raqsga tushmoq) am Samstag.",
+       "options": [
+        "tanzen",
+        "tanze",
+        "tanzt"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      }
+     ],
+     "instruction": "To'g'ri javobni belgilang: a, b yoki c."
+    }
+   ]
+  },
+  {
+   "content_id": "vizu-a1buch-l02-lesen-01",
+   "level": "A1",
+   "module": 1,
+   "lesson": 2,
+   "skill": "lesen",
+   "title": "Lesen: Familie Müller",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": "34-39"
+   },
+   "instruction": "Lesen Sie den Text. – Matnni o'qing. Antworten Sie: A, B oder C? – To'g'ri javobni tanlang.",
+   "passages": [
+    {
+     "title": "1. Herr Müller",
+     "text": "Das ist Herr Müller, der Vater von Tom und Anna. Er arbeitet als Ingenieur in einer Firma. Seine Muttersprache ist Deutsch. Er spricht auch Englisch. Herr Müller ist verheiratet und liebt seine Familie sehr. In seiner Freizeit liest er gern Zeitung und fährt Fahrrad.\n\nO'zbekcha tarjima: Bu janob Müller, Tom va Annaning otasi. U bir firmada muhandis bo'lib ishlaydi. Uning ona tili nemis tili. U ingliz tilida ham gapiradi. Janob Müller uylangan va oilasini juda yaxshi ko'radi. Bo'sh vaqtida gazeta o'qishni va velosiped haydashni yaxshi ko'radi."
+    },
+    {
+     "title": "2. Frau Müller",
+     "text": "Das ist Frau Müller, die Mutter von Tom und Anna. Sie arbeitet als Ärztin in einem Krankenhaus. Ihre Muttersprache ist Deutsch. Sie spricht auch ein bisschen Französisch. Frau Müller kocht gern und hört abends gern ruhige Musik. Sie liebt ihre Kinder sehr.\n\nO'zbekcha tarjima: Bu Müller xonim, Tom va Annaning onasi. U shifoxonada shifokor bo'lib ishlaydi. Uning ona tili nemis tili. U fransuz tilini ham ozgina biladi. Müller xonim ovqat pishirishni yaxshi ko'radi va kechqurun sokin musiqa tinglashni yoqtiradi. U bolalarini juda yaxshi ko'radi."
+    },
+    {
+     "title": "3. Tom",
+     "text": "Das ist Tom, der Sohn von Herrn und Frau Müller und der Bruder von Anna. Er ist 14 Jahre alt und geht in die Schule. Tom spielt gern Fußball und hört gern Popmusik. Seine Lieblingsfächer sind Sport und Englisch. Er hilft seinem Vater oft im Garten.\n\nO'zbekcha tarjima: Bu Tom, janob va xonim Müllerlarning o'g'li va Annaning akasi. U 14 yoshda va maktabga boradi. Tom futbol o'ynashni va pop musiqa tinglashni yaxshi ko'radi. Uning sevimli fanlari sport va ingliz tili. U ko'pincha otasiga bog'da yordam beradi."
+    },
+    {
+     "title": "4. Anna",
+     "text": "Das ist Anna, die Tochter von Herrn und Frau Müller und die Schwester von Tom. Sie ist 11 Jahre alt und geht auch in die Schule. Anna malt gern und liest gern Märchen. Sie spielt gern mit ihrer Katze und hilft ihrer Mutter in der Küche.\n\nO'zbekcha tarjima: Bu Anna, janob va xonim Müllerlarning qizi va Tomning singlisi. U 11 yoshda va u ham maktabga boradi. Anna rasm chizishni va ertak o'qishni yaxshi ko'radi. U mushugi bilan o'ynashni yaxshi ko'radi va onasiga oshxonada yordam beradi."
+    }
+   ],
+   "questions": [
+    {
+     "type": "multiple_choice",
+     "question": "Wer ist Herr Müller? (Herr Müller kim?)",
+     "options": [
+      "Der Bruder von Tom",
+      "Der Vater von Tom und Anna",
+      "Der Lehrer"
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Wo arbeitet Herr Müller? (Herr Müller qayerda ishlaydi?)",
+     "options": [
+      "In einer Schule",
+      "In einer Firma",
+      "Im Krankenhaus"
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Welche Sprachen spricht Herr Müller? (Herr Müller qaysi tillarni biladi?)",
+     "options": [
+      "Deutsch und Englisch",
+      "Deutsch und Französisch",
+      "Nur Deutsch"
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Ist Herr Müller verheiratet? (Herr Müller uylanganmi?)",
+     "options": [
+      "Ja",
+      "Nein",
+      "Weiß nicht"
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Was macht Herr Müller gern in seiner Freizeit? (Herr Müller bo'sh vaqtida nima qilishni yaxshi ko'radi?)",
+     "options": [
+      "Kochen",
+      "Zeitung lesen und Fahrrad fahren",
+      "Fußball spielen"
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Wer ist Frau Müller? (Frau Müller kim?)",
+     "options": [
+      "Die Schwester von Tom",
+      "Die Mutter von Tom und Anna",
+      "Die Lehrerin"
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 2
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Wo arbeitet Frau Müller? (Frau Müller qayerda ishlaydi?)",
+     "options": [
+      "In einer Firma",
+      "In einem Krankenhaus",
+      "In der Schule"
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 2
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Welche Fremdsprache spricht Frau Müller? (Frau Müller qaysi chet tilini biladi?)",
+     "options": [
+      "Englisch",
+      "Französisch",
+      "Italienisch"
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 2
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Was macht Frau Müller gern? (Frau Müller nima qilishni yaxshi ko'radi?)",
+     "options": [
+      "Musik hören und kochen",
+      "Fußball spielen",
+      "Zeitung lesen"
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 2
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Wie alt ist Tom? (Tom necha yoshda?)",
+     "options": [
+      "14 Jahre",
+      "12 Jahre",
+      "10 Jahre"
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 3
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Was macht Tom gern? (Tom nima qilishni yaxshi ko'radi?)",
+     "options": [
+      "Fußball spielen und Musik hören",
+      "Malen",
+      "Lesen"
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 3
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Welche Lieblingsfächer hat Tom? (Tomning sevimli fanlari qaysilar?)",
+     "options": [
+      "Sport und Englisch",
+      "Mathematik und Deutsch",
+      "Musik und Kunst"
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 3
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Wer ist Anna? (Anna kim?)",
+     "options": [
+      "Die Schwester von Tom",
+      "Die Mutter von Tom",
+      "Die Lehrerin"
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 4
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Wie alt ist Anna? (Anna necha yoshda?)",
+     "options": [
+      "11 Jahre",
+      "12 Jahre",
+      "10 Jahre"
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 4
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Was macht Anna gern in ihrer Freizeit? (Anna bo'sh vaqtida nima qilishni yaxshi ko'radi?)",
+     "options": [
+      "Computerspiele spielen",
+      "Malen und Märchen lesen",
+      "Fußball spielen"
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 4
+    }
+   ]
+  },
+  {
+   "content_id": "vizu-a1buch-l02-hoeren-01",
+   "level": "A1",
+   "module": 1,
+   "lesson": 2,
+   "skill": "hoeren",
+   "title": "Hören: Meine Familie (Lückentext)",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": "40-41",
+    "audio_label": "A1-2"
+   },
+   "instruction": "Hören Sie und ergänzen Sie. – Tinglang va to'ldiring.\n\nWörter (S. 40, Lücken 1–13): Musik (musiqa) · Vater (ota) · backt (pishiradi) · Lisa (Liza) · Lehrerin (o'qituvchi) · Bücher (kitoblar) · Familie (oila) · liest (o'qiydi) · Fußball (futbol) · Ingenieur (muhandis) · Mutter (ona) · wohne (yashayman) · freundlich (do'stona)\nWörter (S. 41, Lücken 14–25): Haus (uy) · Musik (musiqa) · Katze (mushuk) · Bruder (aka) · Ausflüge (sayrlar) · malt (chizadi) · Garten (bog') · Geburtstage (tug'ilgan kunlar) · Fußball (futbol) · Schwester (singil) · Familie (oila) · Bücher (kitoblar)",
+   "audio_file": "A1-2.mp3",
+   "transcript": "Hallo! Ich heiße Lisa. Ich bin 12 Jahre alt. Ich wohne in Berlin.\nIch möchte euch meine Familie vorstellen. Das ist mein Vater. Er heißt Peter. Er arbeitet als Ingenieur in einer großen Firma. Er ist sehr freundlich und liest gern Bücher. Am Wochenende spielt er oft mit mir Fußball.\nDas ist meine Mutter. Sie heißt Maria. Sie arbeitet als Lehrerin in einer Schule. Sie liest gern und hört gern Musik. Jeden Samstag backt sie Kuchen für uns.\nDas ist mein Bruder. Er heißt Tom. Er ist 14 Jahre alt. Tom spielt gern Fußball und hört gern Musik. Er hilft oft meinem Vater im Garten.\nDas ist meine Schwester. Sie heißt Anna. Sie ist 10 Jahre alt. Anna malt gern und liest gern Bücher. Sie spielt gern mit unserer Katze.\nWir wohnen zusammen in einem großen Haus mit einem Garten. Ich liebe meine Familie sehr! Wir machen oft Ausflüge und feiern zusammen Geburtstage und Weihnachten.",
+   "questions": [
+    {
+     "type": "gap_fill",
+     "question": "Ergänzen Sie. – To'ldiring.",
+     "text": "Hallo! Ich heiße [[1]]. Ich bin 12 Jahre alt. Ich [[2]] in Berlin.",
+     "gaps": {
+      "1": [
+       "Lisa"
+      ],
+      "2": [
+       "wohne"
+      ]
+     },
+     "points": 2,
+     "passage": 1,
+     "case_sensitive": false
+    },
+    {
+     "type": "gap_fill",
+     "question": "Ergänzen Sie. – To'ldiring.",
+     "text": "Ich möchte euch meine [[3]] vorstellen. Das ist mein [[4]]. Er heißt Peter. Er arbeitet als [[5]] in einer großen Firma. Er ist sehr [[6]] und liest gern [[7]]. Am Wochenende spielt er oft mit mir [[8]].",
+     "gaps": {
+      "3": [
+       "Familie"
+      ],
+      "4": [
+       "Vater"
+      ],
+      "5": [
+       "Ingenieur"
+      ],
+      "6": [
+       "freundlich"
+      ],
+      "7": [
+       "Bücher"
+      ],
+      "8": [
+       "Fußball"
+      ]
+     },
+     "points": 6,
+     "passage": 1,
+     "case_sensitive": false
+    },
+    {
+     "type": "gap_fill",
+     "question": "Ergänzen Sie. – To'ldiring.",
+     "text": "Das ist meine [[9]]. Sie heißt Maria. Sie arbeitet als [[10]] in einer Schule. Sie [[11]] gern und hört gern [[12]]. Jeden Samstag [[13]] sie Kuchen für uns.",
+     "gaps": {
+      "9": [
+       "Mutter"
+      ],
+      "10": [
+       "Lehrerin"
+      ],
+      "11": [
+       "liest"
+      ],
+      "12": [
+       "Musik"
+      ],
+      "13": [
+       "backt"
+      ]
+     },
+     "points": 5,
+     "passage": 1,
+     "case_sensitive": false
+    },
+    {
+     "type": "gap_fill",
+     "question": "Ergänzen Sie. – To'ldiring.",
+     "text": "Das ist mein [[14]]. Er heißt Tom. Er ist 14 Jahre alt. Tom spielt gern [[15]] und hört gern [[16]]. Er hilft oft meinem Vater im [[17]].",
+     "gaps": {
+      "14": [
+       "Bruder"
+      ],
+      "15": [
+       "Fußball"
+      ],
+      "16": [
+       "Musik"
+      ],
+      "17": [
+       "Garten"
+      ]
+     },
+     "points": 4,
+     "passage": 1,
+     "case_sensitive": false
+    },
+    {
+     "type": "gap_fill",
+     "question": "Ergänzen Sie. – To'ldiring.",
+     "text": "Das ist meine [[18]]. Sie heißt Anna. Sie ist 10 Jahre alt. Anna [[19]] gern und liest gern [[20]]. Sie spielt gern mit unserer [[21]].",
+     "gaps": {
+      "18": [
+       "Schwester"
+      ],
+      "19": [
+       "malt"
+      ],
+      "20": [
+       "Bücher"
+      ],
+      "21": [
+       "Katze"
+      ]
+     },
+     "points": 4,
+     "passage": 1,
+     "case_sensitive": false
+    },
+    {
+     "type": "gap_fill",
+     "question": "Ergänzen Sie. – To'ldiring.",
+     "text": "Wir wohnen zusammen in einem großen [[22]] mit einem Garten. Ich liebe meine [[23]] sehr! Wir machen oft [[24]] und feiern zusammen [[25]] und Weihnachten.",
+     "gaps": {
+      "22": [
+       "Haus"
+      ],
+      "23": [
+       "Familie"
+      ],
+      "24": [
+       "Ausflüge"
+      ],
+      "25": [
+       "Geburtstage"
+      ]
+     },
+     "points": 4,
+     "passage": 1,
+     "case_sensitive": false
+    }
+   ]
+  },
+  {
+   "content_id": "vizu-a1buch-l02-schreiben-01",
+   "level": "A1",
+   "module": 1,
+   "lesson": 2,
+   "skill": "schreiben",
+   "title": "Schreiben: Oilani tanishtirish",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": "46-47",
+    "key_source": "Kalitlar S. 46-47 (erkin javob, Namuna)"
+   },
+   "prompt": "Ergänzen Sie. – „Hallo! Ich möchte meine Familie vorstellen.“ Bo'sh joylarga ism va yoshni yozing.\n\n1. Mein Großvater (bobom) heißt … und er ist … Jahre alt. Meine Großmutter (buvim) heißt … und sie ist … Jahre alt.\n2. Mein Vater (otam) heißt … und er ist … Jahre alt. Meine Mutter (onam) heißt … und sie ist … Jahre alt.\n3. Mein Bruder (ukam) heißt … und er ist … Jahre alt. Meine Schwester (singlim) heißt … und sie ist … Jahre alt.\n4. Mein Onkel (amakim / tog'am) heißt … und er ist … Jahre alt. Meine Tante (xolam / ammam) heißt … und sie ist … Jahre alt.\n5. Mein Cousin (amakivachcham / tog'avachcham) heißt … und er ist … Jahre alt. Meine Cousine (xolavachcham / ammavachcham) heißt … und sie ist … Jahre alt.\n6. Mein Sohn (o'g'lim) heißt … und er ist … Jahre alt. Meine Tochter (qizim) heißt … und sie ist … Jahre alt.\n7. Mein Enkel (nabiram, o'g'il) heißt … und er ist … Jahre alt. Meine Enkelin (nabiram, qiz) heißt … und sie ist … Jahre alt.\n8. Mein Neffe (jiyanim, o'g'il) heißt … und er ist … Jahre alt. Meine Nichte (jiyanim, qiz) heißt … und sie ist … Jahre alt.",
+   "task_type": "description",
+   "audience": "Hallo! Ich möchte meine Familie vorstellen. – Salom! Men oilamni tanishtirmoqchiman.",
+   "ai_instructions": "Kalitlar S. 46-47: erkin javob (ism va yosh). Namuna: Mein Großvater heißt Karim und er ist 70 Jahre alt. Meine Großmutter heißt Salima und sie ist 65 Jahre alt. 2-8-bandlar shu qolipda to'ldiriladi."
+  },
+  {
+   "content_id": "vizu-a1buch-l02-sprechen-01",
+   "level": "A1",
+   "module": 1,
+   "lesson": 2,
+   "skill": "sprechen",
+   "title": "Sprechen Sie über Ihre Familie!",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": 48,
+    "key_source": "Kalitlar S. 2 (Namuna)"
+   },
+   "topic": "Sprechen Sie über Ihre Familie!",
+   "prompt": "Ergänzen Sie und sprechen Sie. – Oilangiz haqida gapiring.",
+   "questions": [
+    "Meine Familie besteht aus … Personen.",
+    "In meiner Familie gibt es …",
+    "Mein Vater heißt …",
+    "Meine Mutter heißt …",
+    "Ich habe … Geschwister.",
+    "Mein Bruder / Meine Schwester heißt …",
+    "Wir wohnen in …",
+    "Am Wochenende … wir gerne zusammen.",
+    "Ich liebe meine Familie, weil …"
+   ],
+   "sample_answer": "Meine Familie besteht aus 5 Personen. In meiner Familie gibt es Vater, Mutter und drei Kinder. Mein Vater heißt Anvar. Meine Mutter heißt Nodira. Ich habe zwei Geschwister. Mein Bruder heißt Aziz. Wir wohnen in Namangan. Am Wochenende kochen wir gerne zusammen. Ich liebe meine Familie, weil sie nett ist.",
+   "response_type": "monolog",
+   "min_duration": 0,
+   "max_duration": 300
+  },
+  {
+   "content_id": "vizu-a1buch-l02-wortschatz-01",
+   "level": "A1",
+   "module": 1,
+   "lesson": 2,
+   "skill": "wortschatz",
+   "title": "Wortschatz Modul 2",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": "49-50"
+   },
+   "words": [
+    {
+     "word": "wohnen",
+     "translation": "yashamoq",
+     "group": "A1 daraja fe'llari"
+    },
+    {
+     "word": "gehen",
+     "translation": "bormoq, yurmoq",
+     "group": "A1 daraja fe'llari"
+    },
+    {
+     "word": "kommen",
+     "translation": "kelmoq",
+     "group": "A1 daraja fe'llari"
+    },
+    {
+     "word": "arbeiten",
+     "translation": "ishlamoq",
+     "group": "A1 daraja fe'llari"
+    },
+    {
+     "word": "lernen",
+     "translation": "o'rganmoq",
+     "group": "A1 daraja fe'llari"
+    },
+    {
+     "word": "lesen",
+     "translation": "o'qimoq",
+     "group": "A1 daraja fe'llari"
+    },
+    {
+     "word": "spielen",
+     "translation": "o'ynamoq",
+     "group": "A1 daraja fe'llari"
+    },
+    {
+     "word": "essen",
+     "translation": "yemoq",
+     "group": "A1 daraja fe'llari"
+    },
+    {
+     "word": "trinken",
+     "translation": "ichmoq",
+     "group": "A1 daraja fe'llari"
+    },
+    {
+     "word": "kochen",
+     "translation": "pishirmoq",
+     "group": "A1 daraja fe'llari"
+    },
+    {
+     "word": "schlafen",
+     "translation": "uxlamoq",
+     "group": "A1 daraja fe'llari"
+    },
+    {
+     "word": "sehen",
+     "translation": "ko'rmoq",
+     "group": "A1 daraja fe'llari"
+    },
+    {
+     "word": "sprechen",
+     "translation": "gapirmoq",
+     "group": "A1 daraja fe'llari"
+    },
+    {
+     "word": "lieben",
+     "translation": "sevmoq",
+     "group": "A1 daraja fe'llari"
+    },
+    {
+     "word": "helfen",
+     "translation": "yordam bermoq",
+     "group": "A1 daraja fe'llari"
+    },
+    {
+     "word": "tanzen",
+     "translation": "raqsga tushmoq",
+     "group": "A1 daraja fe'llari"
+    },
+    {
+     "word": "Vater",
+     "translation": "ota",
+     "article": "der",
+     "group": "Oila a'zolari"
+    },
+    {
+     "word": "Mutter",
+     "translation": "ona",
+     "article": "die",
+     "group": "Oila a'zolari"
+    },
+    {
+     "word": "Sohn",
+     "translation": "o'g'il (farzand)",
+     "article": "der",
+     "group": "Oila a'zolari"
+    },
+    {
+     "word": "Tochter",
+     "translation": "qiz (farzand)",
+     "article": "die",
+     "group": "Oila a'zolari"
+    },
+    {
+     "word": "Bruder",
+     "translation": "aka / uka",
+     "article": "der",
+     "group": "Oila a'zolari"
+    },
+    {
+     "word": "Schwester",
+     "translation": "opa / singil",
+     "article": "die",
+     "group": "Oila a'zolari"
+    },
+    {
+     "word": "Großvater / Opa",
+     "translation": "bobo",
+     "article": "der",
+     "group": "Oila a'zolari"
+    },
+    {
+     "word": "Großmutter / Oma",
+     "translation": "buvi",
+     "article": "die",
+     "group": "Oila a'zolari"
+    },
+    {
+     "word": "Onkel",
+     "translation": "amaki / tog'a",
+     "article": "der",
+     "group": "Oila a'zolari"
+    },
+    {
+     "word": "Tante",
+     "translation": "xola / amma",
+     "article": "die",
+     "group": "Oila a'zolari"
+    },
+    {
+     "word": "Cousin",
+     "translation": "amakivachcha, xolavachcha (o'g'il)",
+     "article": "der",
+     "group": "Oila a'zolari"
+    },
+    {
+     "word": "Cousine",
+     "translation": "amakivachcha, xolavachcha (qiz)",
+     "article": "die",
+     "group": "Oila a'zolari"
+    },
+    {
+     "word": "Neffe",
+     "translation": "jiyan (o'g'il)",
+     "article": "der",
+     "group": "Oila a'zolari"
+    },
+    {
+     "word": "Nichte",
+     "translation": "jiyan (qiz)",
+     "article": "die",
+     "group": "Oila a'zolari"
+    },
+    {
+     "word": "Ehemann",
+     "translation": "er (turmush o'rtog'i)",
+     "article": "der",
+     "group": "Oila a'zolari"
+    },
+    {
+     "word": "Ehefrau",
+     "translation": "xotin",
+     "article": "die",
+     "group": "Oila a'zolari"
+    },
+    {
+     "word": "Schwiegermutter",
+     "translation": "qaynona",
+     "article": "die",
+     "group": "Oila a'zolari"
+    },
+    {
+     "word": "Schwiegervater",
+     "translation": "qaynota",
+     "article": "der",
+     "group": "Oila a'zolari"
+    },
+    {
+     "word": "Schwägerin",
+     "translation": "qaynopa / qaynsingil",
+     "article": "die",
+     "group": "Oila a'zolari"
+    },
+    {
+     "word": "Schwager",
+     "translation": "qaynog'a / qayni",
+     "article": "der",
+     "group": "Oila a'zolari"
+    },
+    {
+     "word": "Enkel",
+     "translation": "nabira (o'g'il)",
+     "article": "der",
+     "group": "Oila a'zolari"
+    },
+    {
+     "word": "Enkelin",
+     "translation": "nabira (qiz)",
+     "article": "die",
+     "group": "Oila a'zolari"
+    }
+   ],
+   "exercises": [],
+   "auto_practice": false
+  }
+ ]
+}

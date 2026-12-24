@@ -138,7 +138,8 @@ export default function SkillTest({ sections, summary, attempts, start, submit, 
 
   return (
     <div className="space-y-6" data-testid={testId}>
-      {/* status bar */}
+      {/* status bar (a text the book gives no questions for has nothing to count) */}
+      {questions.length > 0 && (
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-surface-card px-4 py-3 ring-1 ring-surface-border">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
           {!result && (
@@ -163,6 +164,7 @@ export default function SkillTest({ sections, summary, attempts, start, submit, 
           </button>
         )}
       </div>
+      )}
 
       {result && (
         <div className="rounded-2xl bg-gradient-to-br from-brand-900 to-brand-700 p-6 text-white sm:p-7" data-testid="test-result">

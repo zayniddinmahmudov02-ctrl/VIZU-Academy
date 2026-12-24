@@ -1,0 +1,829 @@
+{
+ "schema_version": "1.2",
+ "language": "de",
+ "source": "vizu-deutsch-a1-buch",
+ "items": [
+  {
+   "content_id": "vizu-a1buch-l14-frage-01",
+   "level": "A1",
+   "module": 1,
+   "lesson": 14,
+   "skill": "frage",
+   "title": "Frage des Themas: Welche Gesundheitsprobleme gibt es in Deutschland?",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": "310-311",
+    "key_source": "Buch S. 310-311 (Fragen ohne Kalitlar-Schlüssel: freie Antwort)"
+   },
+   "prompt": "Welche Gesundheitsprobleme gibt es in Deutschland? – Germaniyada qanday sog'liq muammolari bor?\n\nGesundheitliche Beschwerden in Deutschland 2023 (Lesen Sie die Statistik. – Statistikani o'qing):\nSchmerzen (z. B. Rückenschmerzen, Kopfschmerzen, Gelenkschmerzen): 53 %\nErkältungssymptome (z. B. laufende Nase, Husten, Halsschmerzen): 38 %\nSchlafstörungen (z. B. Probleme beim Durchschlafen oder Einschlafen): 27 %\nVerdauungsbeschwerden (z. B. Durchfall, Blähungen, Sodbrennen …): 24 %\nPsychische Beschwerden (z. B. Stress, Depressionen, Angstzustände …): 20 %\nHautprobleme (z. B. Hautausschlag, Neurodermitis): 12 %\nIch habe keine dieser Symptome: 21 %\nQuelle: Statista Global Consumer Insights Studie, 12.027 Befragte, 18 bis 64 Jahre, eigene Angaben",
+   "questions": [
+    "Ein wichtiges Thema: Gesundheitsprobleme sind ein wichtiges Thema in Deutschland.",
+    "Schmerzen: Über die Hälfte leidet unter Schmerzen wie Rücken- oder Kopfschmerzen.",
+    "Erkältung und Schlaf: Erkältungen und Schlafstörungen sind ebenfalls häufig.",
+    "Psyche: Psychische Beschwerden betreffen viele Menschen.",
+    "Gesundheit schützen: Gesundheit bewusst zu schützen, ist sehr wichtig!"
+   ],
+   "min_duration": 0,
+   "max_duration": 300
+  },
+  {
+   "content_id": "vizu-a1buch-l14-grammatik-01",
+   "level": "A1",
+   "module": 1,
+   "lesson": 14,
+   "skill": "grammatik",
+   "title": "Grammatik: Futur I",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": "312-314"
+   },
+   "rules": [
+    {
+     "title": "Futur I (kelasi zamon): Qoida",
+     "html": "<p><b>Futur I</b> kelajakdagi ishni bildiradi.</p><p><b>werden</b> 2-o'rinda turadi. Asosiy fe'l gap <b>oxirida</b>, o'zgarmaydi (lernen, gehen, machen).</p><table><thead><tr><th>ega</th><th>werden</th><th>…</th><th>Infinitiv</th></tr></thead><tbody><tr><td>Ich</td><td><b>werde</b></td><td>morgen</td><td>lernen.</td></tr><tr><td>Er</td><td><b>wird</b></td><td>später</td><td>kommen.</td></tr></tbody></table><table><thead><tr><th>Shaxs</th><th>werden</th></tr></thead><tbody><tr><td>ich</td><td><b>werde</b></td></tr><tr><td>du</td><td><b>wirst</b></td></tr><tr><td>er / sie / es</td><td><b>wird</b></td></tr><tr><td>wir</td><td><b>werden</b></td></tr><tr><td>ihr</td><td><b>werdet</b></td></tr><tr><td>sie / Sie</td><td><b>werden</b></td></tr></tbody></table><p><i>Faqat werden o'zgaradi!</i></p>"
+    },
+    {
+     "title": "Futur I: Misollar",
+     "html": "<table><thead><tr><th>Nemischa</th><th>O'zbekcha</th></tr></thead><tbody><tr><td>Ich werde morgen lernen.</td><td>Men ertaga o'qiyman.</td></tr><tr><td>Du wirst Deutsch sprechen.</td><td>Sen nemis tilida gapirasan.</td></tr><tr><td>Er wird nach Berlin fahren.</td><td>U Berlinga boradi.</td></tr><tr><td>Wir werden zu Hause bleiben.</td><td>Biz uyda qolamiz.</td></tr><tr><td>Ihr werdet morgen abfahren.</td><td>Sizlar ertaga jo'nab ketasizlar.</td></tr><tr><td>Sie werden später kommen.</td><td>Ular keyinroq kelishadi.</td></tr></tbody></table><p><i>Savol: <b>Was wirst du morgen machen?</b> – Ertaga nima qilasan?</i></p>"
+    }
+   ],
+   "exercises": [
+    {
+     "title": "Aufgaben 1–10: werden",
+     "source": "book",
+     "questions": [
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie: werden. – werden fe'lini to'g'ri shaklda yozing.",
+       "text": "Ich [[1]] morgen nach Berlin fahren.",
+       "gaps": {
+        "1": [
+         "werde"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie: werden. – werden fe'lini to'g'ri shaklda yozing.",
+       "text": "Du [[1]] heute Abend lernen.",
+       "gaps": {
+        "1": [
+         "wirst"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie: werden. – werden fe'lini to'g'ri shaklda yozing.",
+       "text": "Er [[1]] später kommen.",
+       "gaps": {
+        "1": [
+         "wird"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie: werden. – werden fe'lini to'g'ri shaklda yozing.",
+       "text": "Wir [[1]] am Wochenende Fußball spielen.",
+       "gaps": {
+        "1": [
+         "werden"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie: werden. – werden fe'lini to'g'ri shaklda yozing.",
+       "text": "Ihr [[1]] Deutsch sprechen.",
+       "gaps": {
+        "1": [
+         "werdet"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie: werden. – werden fe'lini to'g'ri shaklda yozing.",
+       "text": "Sie (Plural) [[1]] das Buch lesen.",
+       "gaps": {
+        "1": [
+         "werden"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie: werden. – werden fe'lini to'g'ri shaklda yozing.",
+       "text": "Maria [[1]] ihre Oma besuchen.",
+       "gaps": {
+        "1": [
+         "wird"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie: werden. – werden fe'lini to'g'ri shaklda yozing.",
+       "text": "Thomas und Ali [[1]] im Sommer reisen.",
+       "gaps": {
+        "1": [
+         "werden"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie: werden. – werden fe'lini to'g'ri shaklda yozing.",
+       "text": "Du [[1]] mir helfen.",
+       "gaps": {
+        "1": [
+         "wirst"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie: werden. – werden fe'lini to'g'ri shaklda yozing.",
+       "text": "Ich [[1]] das nicht machen.",
+       "gaps": {
+        "1": [
+         "werde"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      }
+     ],
+     "instruction": "Ergänzen Sie: werden. – Namuna: Ich werde morgen arbeiten."
+    },
+    {
+     "title": "Aufgaben 11–20: Sätze bilden",
+     "source": "book",
+     "questions": [
+      {
+       "type": "short_answer",
+       "question": "Bilden Sie einen Satz: morgen / ich / lernen / werde",
+       "accepted": [
+        "Ich werde morgen lernen.",
+        "Morgen werde ich lernen."
+       ],
+       "points": 1,
+       "max_length": 120,
+       "passage": 1
+      },
+      {
+       "type": "short_answer",
+       "question": "Bilden Sie einen Satz: wird / er / kommen / später",
+       "accepted": [
+        "Er wird später kommen.",
+        "Später wird er kommen."
+       ],
+       "points": 1,
+       "max_length": 120,
+       "passage": 1
+      },
+      {
+       "type": "short_answer",
+       "question": "Bilden Sie einen Satz: wir / bleiben / zu Hause / werden",
+       "accepted": [
+        "Wir werden zu Hause bleiben.",
+        "Zu Hause werden wir bleiben."
+       ],
+       "points": 1,
+       "max_length": 120,
+       "passage": 1
+      },
+      {
+       "type": "short_answer",
+       "question": "Bilden Sie einen Satz: du / machen / wirst / was",
+       "accepted": [
+        "Was wirst du machen?"
+       ],
+       "points": 1,
+       "max_length": 120,
+       "passage": 1
+      },
+      {
+       "type": "short_answer",
+       "question": "Bilden Sie einen Satz: fahren / sie / nach Deutschland / werden",
+       "accepted": [
+        "Sie werden nach Deutschland fahren.",
+        "Nach Deutschland werden sie fahren."
+       ],
+       "points": 1,
+       "max_length": 120,
+       "passage": 1
+      },
+      {
+       "type": "short_answer",
+       "question": "Bilden Sie einen Satz: das Buch / lesen / ich / werde",
+       "accepted": [
+        "Ich werde das Buch lesen.",
+        "Das Buch werde ich lesen."
+       ],
+       "points": 1,
+       "max_length": 120,
+       "passage": 1
+      },
+      {
+       "type": "short_answer",
+       "question": "Bilden Sie einen Satz: arbeiten / ihr / morgen / werdet",
+       "accepted": [
+        "Ihr werdet morgen arbeiten.",
+        "Morgen werdet ihr arbeiten."
+       ],
+       "points": 1,
+       "max_length": 120,
+       "passage": 1
+      },
+      {
+       "type": "short_answer",
+       "question": "Bilden Sie einen Satz: wird / sie / nicht / kommen",
+       "accepted": [
+        "Sie wird nicht kommen."
+       ],
+       "points": 1,
+       "max_length": 120,
+       "passage": 1
+      },
+      {
+       "type": "short_answer",
+       "question": "Bilden Sie einen Satz: am Wochenende / spielen / wir / werden / Tennis",
+       "accepted": [
+        "Wir werden am Wochenende Tennis spielen.",
+        "Am Wochenende werden wir Tennis spielen."
+       ],
+       "points": 1,
+       "max_length": 120,
+       "passage": 1
+      },
+      {
+       "type": "short_answer",
+       "question": "Bilden Sie einen Satz: helfen / wirst / du / mir",
+       "accepted": [
+        "Du wirst mir helfen.",
+        "Wirst du mir helfen?",
+        "Wirst du mir helfen"
+       ],
+       "points": 1,
+       "max_length": 120,
+       "passage": 1
+      }
+     ],
+     "instruction": "Bilden Sie Sätze. – Gap tuzing. Namuna: heute / ich / kochen / werde → Ich werde heute kochen. (Boshqa so'z tartibi ham to'g'ri.)"
+    }
+   ]
+  },
+  {
+   "content_id": "vizu-a1buch-l14-lesen-01",
+   "level": "A1",
+   "module": 1,
+   "lesson": 14,
+   "skill": "lesen",
+   "title": "Lesen: Ich möchte immer gesund bleiben · Ich bin leider krank",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": "315-316",
+    "key_source": "Kalitlar S. 18 (je Text 3 Fragen; Antworten aus dem Text, Varianten von Hand ergänzt)"
+   },
+   "instruction": "Lesen Sie und antworten Sie. – O'qing va javob bering.",
+   "passages": [
+    {
+     "title": "Text 1: Ich möchte immer gesund bleiben",
+     "text": "Ich möchte immer gesund sein und gesund bleiben. Gesundheit ist für mich sehr wichtig, denn ohne Gesundheit ist alles schwer. Jeden Morgen stehe ich um sieben Uhr auf. Zuerst öffne ich das Fenster und atme frische Luft. Danach mache ich zehn Minuten Sport. Manchmal gehe ich im Park joggen, manchmal mache ich Yoga oder einfache Übungen zu Hause.\nZum Frühstück esse ich Obst, Eier und Brot. Ich trinke Tee oder Wasser, aber keine süßen Getränke. In der Schule oder bei der Arbeit esse ich auch gesund. Ich nehme oft einen Apfel oder einen Salat mit. Am Mittag esse ich nicht zu fett und nicht zu viel. Am Abend gehe ich spazieren oder fahre Fahrrad. Das hilft meinem Körper und meinem Kopf. Ich schlafe jeden Tag acht Stunden, weil Schlaf sehr wichtig ist. Wenn ich Stress habe, höre ich Musik oder lese ein Buch. Ich denke positiv und lache viel. So fühle ich mich stark und glücklich. Ich hoffe, ich werde immer gesund bleiben und ein langes Leben haben."
+    },
+    {
+     "title": "Text 2: Ich bin leider krank",
+     "text": "Ich bin leider krank und fühle mich nicht gut. Seit einer Woche habe ich Husten, Schnupfen und Fieber. Mein Hals tut weh und ich habe Kopfschmerzen. Ich bin sehr müde und habe keine Energie. Deshalb bleibe ich zu Hause und gehe nicht zur Schule oder zur Arbeit.\nIch liege viel im Bett und schlafe. Meine Familie hilft mir. Meine Mutter kocht Suppe und mein Bruder kauft Medikamente in der Apotheke. Ich trinke viel Tee mit Honig und Zitrone. Das hilft meinem Hals. Ich esse wenig, aber ich versuche, Obst zu essen. Vor zwei Tagen war ich beim Arzt. Der Arzt hat mich untersucht und gesagt: „Sie müssen viel schlafen und viel trinken.“ Er hat mir Tabletten gegeben. Ich nehme die Medikamente jeden Tag. Ich hoffe, ich werde bald wieder gesund. Ich vermisse meine Freunde und möchte wieder nach draußen gehen. Gesundheit ist wirklich sehr wichtig."
+    }
+   ],
+   "questions": [
+    {
+     "type": "short_answer",
+     "question": "Warum ist Gesundheit für die Person sehr wichtig?",
+     "accepted": [
+      "Denn ohne Gesundheit ist alles schwer.",
+      "Ohne Gesundheit ist alles schwer.",
+      "Gesundheit ist sehr wichtig, denn ohne Gesundheit ist alles schwer.",
+      "Weil ohne Gesundheit alles schwer ist."
+     ],
+     "points": 1,
+     "max_length": 250,
+     "passage": 1
+    },
+    {
+     "type": "short_answer",
+     "question": "Was macht die Person jeden Morgen nach dem Aufstehen?",
+     "accepted": [
+      "Sie öffnet das Fenster, atmet frische Luft und macht zehn Minuten Sport.",
+      "Sie öffnet das Fenster, atmet frische Luft und macht danach zehn Minuten Sport.",
+      "Die Person öffnet das Fenster, atmet frische Luft und macht zehn Minuten Sport.",
+      "Sie öffnet das Fenster und atmet frische Luft. Danach macht sie zehn Minuten Sport."
+     ],
+     "points": 1,
+     "max_length": 250,
+     "passage": 1
+    },
+    {
+     "type": "short_answer",
+     "question": "Was macht die Person am Abend gegen Stress?",
+     "accepted": [
+      "Sie hört Musik oder liest ein Buch.",
+      "Sie liest ein Buch oder hört Musik.",
+      "Die Person hört Musik oder liest ein Buch."
+     ],
+     "points": 1,
+     "max_length": 250,
+     "passage": 1
+    },
+    {
+     "type": "short_answer",
+     "question": "Welche Symptome hat die Person?",
+     "accepted": [
+      "Husten, Schnupfen, Fieber, Halsschmerzen, Kopfschmerzen; sie ist sehr müde und hat keine Energie.",
+      "Husten, Schnupfen, Fieber, Halsschmerzen und Kopfschmerzen; sie ist sehr müde und hat keine Energie.",
+      "Sie hat Husten, Schnupfen, Fieber, Halsschmerzen und Kopfschmerzen. Sie ist sehr müde und hat keine Energie.",
+      "Husten, Schnupfen, Fieber, Halsschmerzen, Kopfschmerzen und sie ist sehr müde und hat keine Energie."
+     ],
+     "points": 1,
+     "max_length": 250,
+     "passage": 2
+    },
+    {
+     "type": "short_answer",
+     "question": "Was sagt der Arzt?",
+     "accepted": [
+      "Sie müssen viel schlafen und viel trinken.",
+      "„Sie müssen viel schlafen und viel trinken.“",
+      "Er sagt: Sie müssen viel schlafen und viel trinken.",
+      "Man muss viel schlafen und viel trinken."
+     ],
+     "points": 1,
+     "max_length": 250,
+     "passage": 2
+    },
+    {
+     "type": "short_answer",
+     "question": "Warum möchte die Person schnell gesund werden?",
+     "accepted": [
+      "Die Person vermisst ihre Freunde und möchte wieder nach draußen gehen.",
+      "Sie vermisst ihre Freunde und möchte wieder nach draußen gehen.",
+      "Sie vermisst ihre Freunde und will wieder nach draußen gehen."
+     ],
+     "points": 1,
+     "max_length": 250,
+     "passage": 2
+    }
+   ]
+  },
+  {
+   "content_id": "vizu-a1buch-l14-hoeren-01",
+   "level": "A1",
+   "module": 1,
+   "lesson": 14,
+   "skill": "hoeren",
+   "title": "Hören: Alisa oder Alex?",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": 317,
+    "audio_label": "A1-14.1 + A1-14.2"
+   },
+   "instruction": "Hören Sie. Alisa oder Alex? – Tinglang va belgilang.",
+   "audio_file": "A1-14.1.mp3",
+   "transcript": "Alisa (A1-14.1)\nWas mache ich für meine Gesundheit? Ich heiße Alisa und ich denke jeden Tag an meine Gesundheit.\nAm Morgen stehe ich früh auf und öffne das Fenster. Ich mache ein bisschen Gymnastik und atme frische Luft. Danach frühstücke ich gesund. Ich esse Obst, Brot und Eier und trinke Tee.\nIn der Woche gehe ich oft zu Fuß zur Arbeit. Das ist gut für meinen Körper.\nAm Nachmittag gehe ich manchmal spazieren oder treffe meine Freundin im Park. Wir sprechen viel und lachen. Das macht mich glücklich.\nAm Abend esse ich leicht, zum Beispiel Salat oder Suppe. Ich esse nicht zu spät. Vor dem Schlafen lese ich ein Buch oder höre ruhige Musik.\nIch schlafe acht Stunden. So bleibe ich fit und zufrieden.\n\nAlex (A1-14.2)\nWas mache ich für meine Gesundheit? Ich bin Alex. Für meine Gesundheit mache ich regelmäßig Sport.\nDreimal pro Woche gehe ich ins Fitnessstudio. Dort trainiere ich eine Stunde. Am Wochenende spiele ich Basketball mit meinen Freunden.\nIch trinke jeden Tag viel Wasser und esse viel Gemüse. Ich mag auch Fisch und Reis. Süßigkeiten esse ich nur selten. Ich rauche nicht und ich trinke keinen Alkohol.\nWenn ich Stress habe, gehe ich nach draußen oder höre Musik. Ich schlafe genug und gehe nicht sehr spät ins Bett.\nGesundheit ist für mich wichtig, weil ich stark und aktiv bleiben möchte.",
+   "questions": [
+    {
+     "type": "multiple_choice",
+     "question": "1. Wer macht am Morgen Gymnastik und atmet frische Luft?",
+     "options": [
+      "Alisa",
+      "Alex"
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "2. Wer geht dreimal pro Woche ins Fitnessstudio?",
+     "options": [
+      "Alisa",
+      "Alex"
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "3. Wer isst am Abend Salat oder Suppe?",
+     "options": [
+      "Alisa",
+      "Alex"
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "4. Wer spielt am Wochenende Basketball?",
+     "options": [
+      "Alisa",
+      "Alex"
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "5. Wer geht oft zu Fuß zur Arbeit?",
+     "options": [
+      "Alisa",
+      "Alex"
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "6. Wer trainiert eine Stunde im Fitnessstudio?",
+     "options": [
+      "Alisa",
+      "Alex"
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "7. Wer liest vor dem Schlafen ein Buch?",
+     "options": [
+      "Alisa",
+      "Alex"
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "8. Wer isst viel Gemüse und Fisch?",
+     "options": [
+      "Alisa",
+      "Alex"
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "9. Wer trifft am Nachmittag eine Freundin im Park?",
+     "options": [
+      "Alisa",
+      "Alex"
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "10. Wer möchte stark und aktiv bleiben?",
+     "options": [
+      "Alisa",
+      "Alex"
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    }
+   ]
+  },
+  {
+   "content_id": "vizu-a1buch-l14-schreiben-01",
+   "level": "A1",
+   "module": 1,
+   "lesson": 14,
+   "skill": "schreiben",
+   "title": "Schreiben: Ich werde wieder gesund",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": 318,
+    "key_source": "Kalitlar S. 18 (erkin yozma ish)"
+   },
+   "prompt": "Lesen Sie und schreiben Sie Ihren Text. – O'qing va o'z matningizni yozing.\n\nIch werde wieder gesund\nIch bin krank, aber ich werde wieder gesund. Ich habe Fieber und Husten. Mein Kopf tut weh. Deshalb bleibe ich zu Hause. Ich liege im Bett und schlafe viel. Ich trinke Tee mit Honig und esse Suppe. Ich nehme Tabletten am Morgen und am Abend. Ich gehe nicht zur Arbeit und ich treffe keine Freunde. Ich sehe fern oder lese ein Buch. Ich öffne das Fenster und bekomme frische Luft. Ich denke positiv und ich bin ruhig. Gesundheit ist sehr wichtig für mich.\n\nIch werde bald wieder gesund sein. Danach mache ich jeden Tag etwas für meine Gesundheit. Ich gehe am Morgen spazieren und atme frische Luft. Ich mache einfache Gymnastik zu Hause. Ich esse Obst, Gemüse und Brot. Ich trinke viel Wasser und wenig Cola. Ich schlafe acht Stunden und gehe früh ins Bett. Am Wochenende spiele ich Fußball oder gehe ins Fitnessstudio. Ich lache viel und verbringe Zeit mit meiner Familie. So bleibe ich stark und gesund.",
+   "task_type": "description",
+   "audience": "Text über Krankheit und Gesundheit. – Kasallik va sog'liq haqida matn.",
+   "ai_instructions": "Kalitlar S. 18: erkin javob, namuna sahifada. Bewerte einen eigenen Text über Krankheit und Gesundheit (Symptome, was tut man, Futur I mit werden) in einfachen Sätzen."
+  },
+  {
+   "content_id": "vizu-a1buch-l14-sprechen-01",
+   "level": "A1",
+   "module": 1,
+   "lesson": 14,
+   "skill": "sprechen",
+   "title": "Beim Arzt: Dialog 1 und 2",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": "319-320",
+    "key_source": "Kalitlar S. 18 (Dialoge werden zu zweit gelesen; keine Einzelantwort)"
+   },
+   "topic": "Beim Arzt",
+   "prompt": "Lesen Sie die Dialoge zu zweit. – Dialoglarni juftlikda o'qing. (… = o'z ismingiz / kunlar soni)\n\nBeim Arzt – Dialog 1\nArzt: Guten Tag. Wie heißen Sie?\nPatient: Guten Tag. Ich heiße ….\nArzt: Was fehlt Ihnen?\nPatient: Ich fühle mich nicht gut. Ich habe Fieber und Husten.\nArzt: Seit wann sind Sie krank?\nPatient: Seit … Tagen.\nArzt: Haben Sie auch Kopfschmerzen?\nPatient: Ja, mein Kopf tut weh und ich bin sehr müde.\nArzt: Haben Sie Halsschmerzen?\nPatient: Ja, mein Hals tut auch weh.\nArzt: Gut. Ich untersuche Sie jetzt. Bitte öffnen Sie den Mund.\nPatient: Ja, natürlich.\n\nBeim Arzt – Dialog 2\nArzt: Atmen Sie tief ein und aus.\nPatient: In Ordnung.\nArzt: Sie haben eine Erkältung. Es ist nicht schlimm.\nPatient: Muss ich Medikamente nehmen?\nArzt: Ja. Hier ist ein Rezept. Nehmen Sie diese Tabletten zweimal am Tag.\nPatient: Soll ich zu Hause bleiben?\nArzt: Ja, bleiben Sie zu Hause und schlafen Sie viel. Trinken Sie viel Tee oder Wasser.\nPatient: Wann kann ich wieder arbeiten?\nArzt: In drei oder vier Tagen.\nPatient: Danke, Herr Doktor.\nArzt: Gern geschehen. Gute Besserung!",
+   "questions": [
+    "Wie heißen Sie?",
+    "Was fehlt Ihnen?",
+    "Seit wann sind Sie krank?",
+    "Haben Sie auch Kopfschmerzen?",
+    "Haben Sie Halsschmerzen?",
+    "Muss ich Medikamente nehmen?",
+    "Soll ich zu Hause bleiben?",
+    "Wann kann ich wieder arbeiten?"
+   ],
+   "sample_answer": "Arzt: Guten Tag. Wie heißen Sie?\nPatient: Guten Tag. Ich heiße ….\nArzt: Seit wann sind Sie krank?\nPatient: Seit … Tagen.",
+   "response_type": "dialog",
+   "min_duration": 0,
+   "max_duration": 300
+  },
+  {
+   "content_id": "vizu-a1buch-l14-wortschatz-01",
+   "level": "A1",
+   "module": 1,
+   "lesson": 14,
+   "skill": "wortschatz",
+   "title": "Wortschatz Modul 14",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": "321-322"
+   },
+   "words": [
+    {
+     "word": "Gesundheit",
+     "translation": "sog'liq",
+     "article": "die",
+     "group": "Wörter 1–20 (S. 321)"
+    },
+    {
+     "word": "gesund",
+     "translation": "sog'lom",
+     "group": "Wörter 1–20 (S. 321)"
+    },
+    {
+     "word": "krank",
+     "translation": "kasal",
+     "group": "Wörter 1–20 (S. 321)"
+    },
+    {
+     "word": "Krankheit",
+     "translation": "kasallik",
+     "article": "die",
+     "group": "Wörter 1–20 (S. 321)"
+    },
+    {
+     "word": "Fieber",
+     "translation": "isitma",
+     "article": "das",
+     "group": "Wörter 1–20 (S. 321)"
+    },
+    {
+     "word": "Husten",
+     "translation": "yo'tal",
+     "article": "der",
+     "group": "Wörter 1–20 (S. 321)"
+    },
+    {
+     "word": "Schnupfen",
+     "translation": "tumov",
+     "article": "der",
+     "group": "Wörter 1–20 (S. 321)"
+    },
+    {
+     "word": "Kopfschmerzen",
+     "translation": "bosh og'rig'i",
+     "article": "die",
+     "group": "Wörter 1–20 (S. 321)"
+    },
+    {
+     "word": "Halsschmerzen",
+     "translation": "tomoq og'rig'i",
+     "article": "die",
+     "group": "Wörter 1–20 (S. 321)"
+    },
+    {
+     "word": "müde",
+     "translation": "charchagan",
+     "group": "Wörter 1–20 (S. 321)"
+    },
+    {
+     "word": "Arzt",
+     "translation": "shifokor",
+     "article": "der",
+     "group": "Wörter 1–20 (S. 321)"
+    },
+    {
+     "word": "Ärztin",
+     "translation": "ayol shifokor",
+     "article": "die",
+     "group": "Wörter 1–20 (S. 321)"
+    },
+    {
+     "word": "Praxis",
+     "translation": "shifokor qabulxonasi",
+     "article": "die",
+     "group": "Wörter 1–20 (S. 321)"
+    },
+    {
+     "word": "Krankenhaus",
+     "translation": "shifoxona",
+     "article": "das",
+     "group": "Wörter 1–20 (S. 321)"
+    },
+    {
+     "word": "Tablette",
+     "translation": "tabletka",
+     "article": "die",
+     "group": "Wörter 1–20 (S. 321)"
+    },
+    {
+     "word": "Medikament",
+     "translation": "dori",
+     "article": "das",
+     "group": "Wörter 1–20 (S. 321)"
+    },
+    {
+     "word": "Apotheke",
+     "translation": "dorixona",
+     "article": "die",
+     "group": "Wörter 1–20 (S. 321)"
+    },
+    {
+     "word": "Patient",
+     "translation": "bemor",
+     "article": "der",
+     "group": "Wörter 1–20 (S. 321)"
+    },
+    {
+     "word": "Patientin",
+     "translation": "ayol bemor",
+     "article": "die",
+     "group": "Wörter 1–20 (S. 321)"
+    },
+    {
+     "word": "Termin",
+     "translation": "uchrashuv, qabul vaqti",
+     "article": "der",
+     "group": "Wörter 1–20 (S. 321)"
+    },
+    {
+     "word": "Rezept",
+     "translation": "retsept",
+     "article": "das",
+     "group": "Wörter 21–40 (S. 322)"
+    },
+    {
+     "word": "untersuchen",
+     "translation": "tekshirmoq",
+     "group": "Wörter 21–40 (S. 322)"
+    },
+    {
+     "word": "helfen",
+     "translation": "yordam bermoq",
+     "group": "Wörter 21–40 (S. 322)"
+    },
+    {
+     "word": "bleiben",
+     "translation": "qolmoq",
+     "group": "Wörter 21–40 (S. 322)"
+    },
+    {
+     "word": "schlafen",
+     "translation": "uxlamoq",
+     "group": "Wörter 21–40 (S. 322)"
+    },
+    {
+     "word": "trinken",
+     "translation": "ichmoq",
+     "group": "Wörter 21–40 (S. 322)"
+    },
+    {
+     "word": "essen",
+     "translation": "yemoq",
+     "group": "Wörter 21–40 (S. 322)"
+    },
+    {
+     "word": "spazieren gehen",
+     "translation": "sayr qilmoq",
+     "group": "Wörter 21–40 (S. 322)"
+    },
+    {
+     "word": "Sport machen",
+     "translation": "sport bilan shug'ullanmoq",
+     "group": "Wörter 21–40 (S. 322)"
+    },
+    {
+     "word": "Fitnessstudio",
+     "translation": "sport zali",
+     "article": "das",
+     "group": "Wörter 21–40 (S. 322)"
+    },
+    {
+     "word": "stark",
+     "translation": "kuchli",
+     "group": "Wörter 21–40 (S. 322)"
+    },
+    {
+     "word": "schwach",
+     "translation": "kuchsiz",
+     "group": "Wörter 21–40 (S. 322)"
+    },
+    {
+     "word": "sich fühlen",
+     "translation": "o'zini his qilmoq",
+     "group": "Wörter 21–40 (S. 322)"
+    },
+    {
+     "word": "Erkältung",
+     "translation": "shamollash",
+     "article": "die",
+     "group": "Wörter 21–40 (S. 322)"
+    },
+    {
+     "word": "zu Hause bleiben",
+     "translation": "uyda qolmoq",
+     "group": "Wörter 21–40 (S. 322)"
+    },
+    {
+     "word": "gesund bleiben",
+     "translation": "sog'lom qolmoq",
+     "group": "Wörter 21–40 (S. 322)"
+    },
+    {
+     "word": "Leben",
+     "translation": "hayot",
+     "article": "das",
+     "group": "Wörter 21–40 (S. 322)"
+    },
+    {
+     "word": "lange leben",
+     "translation": "uzoq yashamoq",
+     "group": "Wörter 21–40 (S. 322)"
+    },
+    {
+     "word": "frische Luft",
+     "translation": "toza havo",
+     "article": "die",
+     "group": "Wörter 21–40 (S. 322)"
+    },
+    {
+     "word": "Suppe",
+     "translation": "sho'rva",
+     "article": "die",
+     "group": "Wörter 21–40 (S. 322)"
+    }
+   ],
+   "exercises": [],
+   "auto_practice": false
+  }
+ ]
+}

@@ -1,0 +1,1090 @@
+{
+ "schema_version": "1.2",
+ "language": "de",
+ "source": "vizu-deutsch-a1-buch",
+ "items": [
+  {
+   "content_id": "vizu-a1buch-l10-frage-01",
+   "level": "A1",
+   "module": 1,
+   "lesson": 10,
+   "skill": "frage",
+   "title": "Frage des Themas: Wie kaufen die Deutschen ein?",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": 226,
+    "key_source": "Buch S. 226 (Fragen ohne Kalitlar-Schlüssel: freie Antwort)"
+   },
+   "prompt": "Wie kaufen die Deutschen ein? – Nemislar qanday xarid qiladi?",
+   "questions": [
+    "Im Supermarkt: Viele Deutsche kaufen Lebensmittel und andere Produkte im Supermarkt ein.",
+    "Gute Qualität: Deutsche achten auf Qualität, Frische und faire Preise.",
+    "Angebote nutzen: Viele nutzen Angebote und Rabatte, um Geld zu sparen.",
+    "Regional & Bio: Viele bevorzugen regionale Produkte und kaufen Bio-Lebensmittel.",
+    "Planvoll einkaufen: Die meisten machen eine Einkaufsliste und kaufen gezielt ein."
+   ],
+   "min_duration": 0,
+   "max_duration": 300
+  },
+  {
+   "content_id": "vizu-a1buch-l10-grammatik-01",
+   "level": "A1",
+   "module": 1,
+   "lesson": 10,
+   "skill": "grammatik",
+   "title": "Grammatik: Adjektivdeklination",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": "227-233"
+   },
+   "rules": [
+    {
+     "title": "Sifat + ot: qo'shimcha qachon qo'shiladi",
+     "html": "<p>Sifat <b>ot oldida</b> tursa, unga <b>qo'shimcha</b> qo'shiladi. Sifat <b>ist / sind</b> dan keyin kelsa, qo'shimcha <b>yo'q</b>.</p><table><thead><tr><th>Qo'shimchasiz</th><th>Qo'shimchali</th><th>Tarjima</th></tr></thead><tbody><tr><td>Der Mann ist gut.</td><td>der gut<b>e</b> Mann</td><td>yaxshi erkak</td></tr><tr><td>Die Frau ist schön.</td><td>die schön<b>e</b> Frau</td><td>chiroyli ayol</td></tr><tr><td>Das Kind ist klein.</td><td>das klein<b>e</b> Kind</td><td>kichik bola</td></tr><tr><td>Die Bücher sind neu.</td><td>die neu<b>en</b> Bücher</td><td>yangi kitoblar</td></tr></tbody></table><p><i>3 ta savol bering: Artikel bormi? Rod qaysi (der, die, das, ko'plik)? Kelishik qaysi?</i></p>"
+    },
+    {
+     "title": "Aniq artikel bilan: der, die, das",
+     "html": "<p><b>der, die, das</b> bo'lsa, qo'shimcha faqat ikkita: <b>-e</b> yoki <b>-en</b>.</p><table><thead><tr><th>Kelishik</th><th>erkak (der)</th><th>ayol (die)</th><th>o'rta (das)</th><th>ko'plik</th></tr></thead><tbody><tr><td>Nominativ (kim? nima?)</td><td>der gut<b>e</b> Mann</td><td>die gut<b>e</b> Frau</td><td>das gut<b>e</b> Kind</td><td>die gut<b>en</b> Leute</td></tr><tr><td>Akkusativ (kimni? nimani?)</td><td>den gut<b>en</b> Mann</td><td>die gut<b>e</b> Frau</td><td>das gut<b>e</b> Kind</td><td>die gut<b>en</b> Leute</td></tr><tr><td>Dativ (kimga?)</td><td>dem gut<b>en</b> Mann</td><td>der gut<b>en</b> Frau</td><td>dem gut<b>en</b> Kind</td><td>den gut<b>en</b> Leuten</td></tr><tr><td>Genitiv (kimning?)</td><td>des gut<b>en</b> Mannes</td><td>der gut<b>en</b> Frau</td><td>des gut<b>en</b> Kindes</td><td>der gut<b>en</b> Leute</td></tr></tbody></table><p><i>Der gut<b>e</b> Mann arbeitet. (Yaxshi erkak ishlayapti.)<br>Ich sehe den gut<b>en</b> Mann. (Men yaxshi erkakni ko'ryapman.)</i></p><p>Birlikda <b>-e</b>: Nominativ (der, die, das) va Akkusativ (die, das). Qolgan hamma joyda (ko'plikda ham) <b>-en</b>.</p>"
+    },
+    {
+     "title": "Noaniq artikel bilan: ein, eine, mein",
+     "html": "<p><b>ein</b> rodni ko'rsatmasa, rodni <b>sifat</b> ko'rsatadi: <b>-er</b> (der), <b>-es</b> (das).</p><table><thead><tr><th>Kelishik</th><th>erkak (der)</th><th>ayol (die)</th><th>o'rta (das)</th><th>ko'plik</th></tr></thead><tbody><tr><td>Nominativ</td><td>ein gut<b>er</b> Mann</td><td>eine gut<b>e</b> Frau</td><td>ein gut<b>es</b> Kind</td><td>meine gut<b>en</b> Leute</td></tr><tr><td>Akkusativ</td><td>einen gut<b>en</b> Mann</td><td>eine gut<b>e</b> Frau</td><td>ein gut<b>es</b> Kind</td><td>meine gut<b>en</b> Leute</td></tr><tr><td>Dativ</td><td>einem gut<b>en</b> Mann</td><td>einer gut<b>en</b> Frau</td><td>einem gut<b>en</b> Kind</td><td>meinen gut<b>en</b> Leuten</td></tr><tr><td>Genitiv</td><td>eines gut<b>en</b> Mannes</td><td>einer gut<b>en</b> Frau</td><td>eines gut<b>en</b> Kindes</td><td>meiner gut<b>en</b> Leute</td></tr></tbody></table><p><i>Das ist ein klein<b>es</b> Kind. (Bu kichkina bola.)<br>Ich habe einen neu<b>en</b> Freund. (Mening yangi do'stim bor.)</i></p><p>Ko'plikda <b>ein</b> ishlatilmaydi, shuning uchun jadvalda <b>meine</b> (mening) berilgan.</p>"
+    },
+    {
+     "title": "Artikelsiz: artikel yo'q",
+     "html": "<p>Artikel bo'lmasa, sifat <b>artikelning qo'shimchasini</b> oladi: der → gut<b>er</b>, das → gut<b>es</b>.</p><table><thead><tr><th>Kelishik</th><th>erkak (der)</th><th>ayol (die)</th><th>o'rta (das)</th><th>ko'plik</th></tr></thead><tbody><tr><td>Nominativ</td><td>gut<b>er</b> Kaffee</td><td>gut<b>e</b> Milch</td><td>gut<b>es</b> Brot</td><td>gut<b>e</b> Leute</td></tr><tr><td>Akkusativ</td><td>gut<b>en</b> Kaffee</td><td>gut<b>e</b> Milch</td><td>gut<b>es</b> Brot</td><td>gut<b>e</b> Leute</td></tr><tr><td>Dativ</td><td>gut<b>em</b> Kaffee</td><td>gut<b>er</b> Milch</td><td>gut<b>em</b> Brot</td><td>gut<b>en</b> Leuten</td></tr><tr><td>Genitiv</td><td>gut<b>en</b> Kaffees</td><td>gut<b>er</b> Milch</td><td>gut<b>en</b> Brotes</td><td>gut<b>er</b> Leute</td></tr></tbody></table><p><i>Frisch<b>es</b> Brot ist lecker. (Yangi non mazali.)<br>Ich trinke kalt<b>en</b> Saft. (Men sovuq sharbat ichaman.)</i></p><p>Artikelsiz shakl ko'pincha ovqat, ichimlik va ko'plik bilan keladi.</p>"
+    }
+   ],
+   "exercises": [
+    {
+     "title": "Aufgaben 1–10: aniq artikel",
+     "source": "book",
+     "questions": [
+      {
+       "type": "multiple_choice",
+       "question": "1. Der gut___ Mann arbeitet im Büro.",
+       "options": [
+        "-er",
+        "-e",
+        "-en"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "2. Die schön___ Frau wohnt in Berlin.",
+       "options": [
+        "-e",
+        "-er",
+        "-en"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "3. Das klein___ Kind schläft jetzt.",
+       "options": [
+        "-es",
+        "-e",
+        "-en"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "4. Ich sehe den alt___ Mann im Park.",
+       "options": [
+        "-er",
+        "-en",
+        "-e"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "5. Ich helfe dem gut___ Freund heute.",
+       "options": [
+        "-em",
+        "-en",
+        "-er"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "6. Das Dach der neu___ Schule ist groß.",
+       "options": [
+        "-e",
+        "-er",
+        "-en"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "7. Die jung___ Leute lernen Deutsch.",
+       "options": [
+        "-e",
+        "-er",
+        "-en"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "8. Ich spreche mit den gut___ Kindern.",
+       "options": [
+        "-e",
+        "-en",
+        "-er"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "9. Das groß___ Haus steht am See.",
+       "options": [
+        "-e",
+        "-es",
+        "-en"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "10. Die alt___ Bücher liegen auf dem Tisch.",
+       "options": [
+        "-e",
+        "-er",
+        "-en"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      }
+     ],
+     "instruction": "Wählen Sie die richtige Endung. – To'g'ri qo'shimchani tanlang. Namuna: der nett_ Lehrer → -e (der + Nominativ)."
+    },
+    {
+     "title": "Aufgaben 11–20: ein, eine, mein",
+     "source": "book",
+     "questions": [
+      {
+       "type": "multiple_choice",
+       "question": "11. Ein gut___ Mann hilft mir.",
+       "options": [
+        "-e",
+        "-er",
+        "-en"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "12. Eine schön___ Stadt gefällt mir.",
+       "options": [
+        "-e",
+        "-er",
+        "-en"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "13. Ein klein___ Kind spielt draußen.",
+       "options": [
+        "-e",
+        "-es",
+        "-en"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "14. Das Auto eines alt___ Mannes ist blau.",
+       "options": [
+        "-er",
+        "-en",
+        "-em"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "15. Ich danke einem gut___ Freund.",
+       "options": [
+        "-en",
+        "-em",
+        "-er"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "16. Ich kenne einen jung___ Lehrer.",
+       "options": [
+        "-e",
+        "-er",
+        "-en"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "17. Ich spreche mit meiner gut___ Mutter.",
+       "options": [
+        "-e",
+        "-er",
+        "-en"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "18. Mein neu___ Auto ist schnell.",
+       "options": [
+        "-e",
+        "-es",
+        "-en"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "19. Meine alt___ Tasche ist kaputt.",
+       "options": [
+        "-e",
+        "-er",
+        "-en"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "20. Ich besuche meinen klein___ Bruder.",
+       "options": [
+        "-e",
+        "-en",
+        "-er"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      }
+     ],
+     "instruction": "Wählen Sie die richtige Endung. – To'g'ri qo'shimchani tanlang. Namuna: ein nett_ Lehrer → -er (ein + der-so'z, Nominativ)."
+    },
+    {
+     "title": "Aufgaben 21–30: artikelsiz",
+     "source": "book",
+     "questions": [
+      {
+       "type": "multiple_choice",
+       "question": "21. Gut___ Käse ist teuer.",
+       "options": [
+        "-er",
+        "-e",
+        "-en"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "22. Frisch___ Milch ist gesund.",
+       "options": [
+        "-e",
+        "-er",
+        "-en"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "23. Kalt___ Wasser schmeckt gut.",
+       "options": [
+        "-e",
+        "-es",
+        "-en"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "24. Das ist der Duft frisch___ Kaffees.",
+       "options": [
+        "-er",
+        "-en",
+        "-em"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "25. Ich trinke Tee mit gut___ Honig.",
+       "options": [
+        "-em",
+        "-en",
+        "-er"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "26. Alt___ Brot ist hart.",
+       "options": [
+        "-e",
+        "-es",
+        "-en"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "27. Jung___ Leute reisen viel.",
+       "options": [
+        "-e",
+        "-er",
+        "-en"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "28. Ich spreche mit gut___ Kindern.",
+       "options": [
+        "-e",
+        "-en",
+        "-er"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "29. Neu___ Bücher sind interessant.",
+       "options": [
+        "-e",
+        "-er",
+        "-en"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "30. Groß___ Hitze ist ungesund.",
+       "options": [
+        "-e",
+        "-er",
+        "-en"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      }
+     ],
+     "instruction": "Wählen Sie die richtige Endung. – To'g'ri qo'shimchani tanlang. Namuna: heiß_ Tee → -er (artikel yo'q, der Tee)."
+    }
+   ]
+  },
+  {
+   "content_id": "vizu-a1buch-l10-lesen-01",
+   "level": "A1",
+   "module": 1,
+   "lesson": 10,
+   "skill": "lesen",
+   "title": "Lesen: Einkaufen im Supermarkt",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": "234-235",
+    "key_source": "Kalitlar S. 12 (Text 1 und Text 2: je 6 R / F)"
+   },
+   "instruction": "Lesen Sie. Richtig oder falsch? – O'qing. To'g'rimi yoki noto'g'ri?",
+   "passages": [
+    {
+     "title": "Text 1: Mein Einkauf im Supermarkt (Familie)",
+     "text": "Ich heiße Julian und ich kaufe oft im Supermarkt für meine Familie ein. Heute gehe ich nach der Arbeit einkaufen. Ich nehme meinen Einkaufswagen und gehe zuerst zum Brot und zur Milch. Ich kaufe frisches Brot, Milch, Eier und Käse. Für meine Kinder kaufe ich Äpfel, Bananen und Saft. Meine Frau möchte Reis, Nudeln und Gemüse. Manchmal gibt es Rabatte auf Obst und Gemüse, und heute gibt es 10 % Rabatt auf Äpfel, das ist gut für meine Familie.\nIm Supermarkt ist es sauber und groß. Die Preise sind gut, besonders die Angebote an der Kasse. Ich bezahle mit Karte und bekomme eine Quittung. Danach gehe ich nach Hause. Meine Kinder freuen sich über die Früchte und meine Frau kocht ein gesundes Abendessen. Ich mag den Einkauf im Supermarkt, weil er schnell und einfach ist und es immer viele gute Angebote gibt."
+    },
+    {
+     "title": "Text 2: Mein Einkauf fürs Wochenende",
+     "text": "Max und Alex sind gute Freunde und wohnen zusammen in einer Wohnung. Am Samstag gehen sie zusammen in den Supermarkt. Max kauft Brot, Butter und Käse, und Alex kauft Nudeln, Tomaten und Fleisch. Sie schauen auch auf Sonderangebote, zum Beispiel gibt es bei Cola 2 zum Preis von 1. Sie kaufen außerdem Wasser, Kekse und Snacks, weil sie heute Abend zusammen kochen wollen.\nDer Supermarkt ist groß und modern, aber es sind viele Menschen da. Die Freunde sprechen und lachen viel. Sie achten auf die Preise und vergleichen Angebote. Am Ende bezahlen sie zusammen an der Kasse. Zu Hause kochen sie ein leckeres Abendessen und genießen es. Der Einkauf macht Spaß, besonders wenn es gute Rabatte und frische Lebensmittel gibt."
+    }
+   ],
+   "questions": [
+    {
+     "type": "true_false",
+     "question": "Julian kauft oft im Supermarkt für seine Familie ein.",
+     "points": 1,
+     "passage": 1,
+     "correct_answer": "richtig"
+    },
+    {
+     "type": "true_false",
+     "question": "Heute kauft er nur Süßigkeiten für sich selbst.",
+     "points": 1,
+     "passage": 1,
+     "correct_answer": "falsch"
+    },
+    {
+     "type": "true_false",
+     "question": "Er kauft Brot, Milch, Eier und Käse.",
+     "points": 1,
+     "passage": 1,
+     "correct_answer": "richtig"
+    },
+    {
+     "type": "true_false",
+     "question": "Seine Kinder bekommen Äpfel, Bananen und Saft.",
+     "points": 1,
+     "passage": 1,
+     "correct_answer": "richtig"
+    },
+    {
+     "type": "true_false",
+     "question": "Im Supermarkt gibt es keine Rabatte auf Obst und Gemüse.",
+     "points": 1,
+     "passage": 1,
+     "correct_answer": "falsch"
+    },
+    {
+     "type": "true_false",
+     "question": "Julian bezahlt an der Kasse mit Karte.",
+     "points": 1,
+     "passage": 1,
+     "correct_answer": "richtig"
+    },
+    {
+     "type": "true_false",
+     "question": "Max und Alex sind gute Freunde und wohnen zusammen.",
+     "points": 1,
+     "passage": 2,
+     "correct_answer": "richtig"
+    },
+    {
+     "type": "true_false",
+     "question": "Sie gehen am Samstag alleine spazieren, nicht einkaufen.",
+     "points": 1,
+     "passage": 2,
+     "correct_answer": "falsch"
+    },
+    {
+     "type": "true_false",
+     "question": "Max kauft Brot, Butter und Käse, Alex kauft Nudeln, Tomaten und Fleisch.",
+     "points": 1,
+     "passage": 2,
+     "correct_answer": "richtig"
+    },
+    {
+     "type": "true_false",
+     "question": "Sie schauen auf Sonderangebote, z. B. 2 zum Preis von 1 bei Cola.",
+     "points": 1,
+     "passage": 2,
+     "correct_answer": "richtig"
+    },
+    {
+     "type": "true_false",
+     "question": "Der Supermarkt ist leer und es sind keine anderen Kunden da.",
+     "points": 1,
+     "passage": 2,
+     "correct_answer": "falsch"
+    },
+    {
+     "type": "true_false",
+     "question": "Am Ende bezahlen sie zusammen an der Kasse und kochen zu Hause.",
+     "points": 1,
+     "passage": 2,
+     "correct_answer": "richtig"
+    }
+   ]
+  },
+  {
+   "content_id": "vizu-a1buch-l10-hoeren-01",
+   "level": "A1",
+   "module": 1,
+   "lesson": 10,
+   "skill": "hoeren",
+   "title": "Hören Text 1: Wir sind im Supermarkt",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": "236, 238",
+    "audio_label": "A1-10.2"
+   },
+   "instruction": "Hören Sie und wählen Sie a, b oder c. – Tinglang va to'g'ri javobni tanlang.",
+   "audio_file": "A1-10.2.mp3",
+   "transcript": "Wir sind im Supermarkt.\nHeute sind wir mit unserem Deutschlehrer in den Supermarkt gegangen. Der Lehrer hat uns mitgenommen, damit wir neue Wörter lernen. Unsere Aufgabe war, 20 neue Wörter zu schreiben. Wir mussten die Namen von Produkten, die wir noch nicht kannten, auf Deutsch und auf Usbekisch aufschreiben. Im Supermarkt haben wir viele neue Sachen gesehen und viel gelernt. Am Ende hat unser Lehrer jedem von uns ein kleines Geschenk gekauft. Wir haben uns sehr gefreut. Heute haben wir 20 neue Wörter gelernt und Geschenke bekommen. Vielen Dank an unseren Lehrer!\n\nO'zbekcha tarjima: Bugun biz nemis tili ustozimiz bilan supermarketga bordik. Ustoz bizni yangi so'zlarni o'rganishimiz uchun olib bordi. Bizning vazifamiz 20 ta yangi so'z yozish edi. Biz hali bilmagan mahsulotlarning nomlarini nemischa va o'zbekcha yozishimiz kerak edi. Supermarketda biz juda ko'p yangi narsalarni ko'rdik va ko'p narsa o'rgandik. Oxirida ustozimiz har birimizga kichkina sovg'a olib berdi. Biz juda xursand bo'ldik. Bugun biz 20 ta yangi so'z o'rgandik va sovg'alar oldik. Ustozimizga katta rahmat!",
+   "questions": [
+    {
+     "type": "multiple_choice",
+     "question": "1. Wohin sind die Schüler heute gegangen?",
+     "options": [
+      "In die Schule",
+      "In den Supermarkt",
+      "In den Park"
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "2. Mit wem sind die Schüler in den Supermarkt gegangen?",
+     "options": [
+      "Mit ihren Eltern",
+      "Mit ihrem Freund",
+      "Mit ihrem Deutschlehrer"
+     ],
+     "correct_answer": "C",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "3. Was war die Aufgabe der Schüler?",
+     "options": [
+      "10 neue Wörter schreiben",
+      "20 neue Wörter schreiben",
+      "30 neue Wörter schreiben"
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "4. Was mussten die Schüler aufschreiben?",
+     "options": [
+      "Nur deutsche Wörter",
+      "Nur usbekische Wörter",
+      "Deutsche und usbekische Wörter"
+     ],
+     "correct_answer": "C",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "5. Was hat der Lehrer am Ende gemacht?",
+     "options": [
+      "Er hat Hausaufgaben gegeben",
+      "Er hat einen Test geschrieben",
+      "Er hat Geschenke gekauft"
+     ],
+     "correct_answer": "C",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "6. Wie fühlen sich die Schüler am Ende?",
+     "options": [
+      "Sie sind müde",
+      "Sie sind traurig",
+      "Sie freuen sich"
+     ],
+     "correct_answer": "C",
+     "points": 1,
+     "passage": 1
+    }
+   ]
+  },
+  {
+   "content_id": "vizu-a1buch-l10-hoeren-02",
+   "level": "A1",
+   "module": 1,
+   "lesson": 10,
+   "skill": "hoeren",
+   "title": "Hören Text 2: Wir sind auf dem Markt",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": "237, 239",
+    "audio_label": "A1-10.1"
+   },
+   "instruction": "Hören Sie und wählen Sie a, b oder c. – Tinglang va to'g'ri javobni tanlang.",
+   "audio_file": "A1-10.1.mp3",
+   "transcript": "Wir sind auf dem Markt.\nIch heiße Zayd und ich bin 12 Jahre alt. Heute sind wir als Familie auf den Markt gegangen. Wir wollten Kleidung für die Schule kaufen. Meine Mutter hat schöne Kleidung für uns Kinder gekauft. Für meine Mutter haben wir auch ein Kopftuch gekauft. Wir waren alle glücklich. Aber mein Vater hat für sich selbst nichts gekauft. Er hat nur auf uns geachtet. Er hat immer gesagt: „Das ist nicht wichtig.“ Als wir nach Hause gekommen sind, habe ich gesehen, dass mein Vater keine neue Kleidung hat. Ich war traurig und habe geweint. Ich habe gesagt: „Papa, du hast für alle Kleidung gekauft, aber für dich nichts.“ Mein Vater hat mich umarmt und gelächelt. Er hat gesagt, dass unsere Freude für ihn das Wichtigste ist. Ich liebe meinen Vater sehr.\n\nO'zbekcha tarjima: Mening ismim Zayd, men 12 yoshdaman. Bugun biz oilamiz bilan bozorga bordik. Biz maktab uchun kiyim sotib olmoqchi edik. Onam biz bolalarga chiroyli kiyimlar oldi. Onam uchun ham ro'mol sotib oldik. Biz hammamiz xursand edik. Lekin dadam o'zi uchun hech narsa olmadi. U faqat bizni o'yladi. U doim: «Bu muhim emas», derdi. Uyga qaytganimizda dadamning yangi kiyimi yo'qligini ko'rdim. Men xafa bo'ldim va yig'ladim. Men: «Dada, siz hammaga kiyim oldingiz, lekin o'zingizga hech narsa olmadingiz», dedim. Dadam meni quchoqladi va jilmaydi. U bizning quvonchimiz uning uchun eng muhim narsa ekanini aytdi. Men dadamni juda yaxshi ko'raman.",
+   "questions": [
+    {
+     "type": "multiple_choice",
+     "question": "1. Wie alt ist Zayd?",
+     "options": [
+      "10 Jahre alt",
+      "12 Jahre alt",
+      "14 Jahre alt"
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "2. Warum ist die Familie auf den Markt gegangen?",
+     "options": [
+      "Um Essen zu kaufen",
+      "Um Kleidung für die Schule zu kaufen",
+      "Um Geschenke zu kaufen"
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "3. Für wen hat die Mutter schöne Kleidung gekauft?",
+     "options": [
+      "Nur für sich selbst",
+      "Für die Kinder und für den Vater",
+      "Nur für die Kinder"
+     ],
+     "correct_answer": "C",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "4. Was hat die Familie für die Mutter gekauft?",
+     "options": [
+      "Eine Jacke",
+      "Ein Kopftuch",
+      "Schuhe"
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "5. Was hat der Vater für sich selbst gekauft?",
+     "options": [
+      "Kleidung",
+      "Schuhe",
+      "Nichts"
+     ],
+     "correct_answer": "C",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "6. Wie reagiert Zayd zu Hause?",
+     "options": [
+      "Er lacht",
+      "Er ist wütend",
+      "Er weint"
+     ],
+     "correct_answer": "C",
+     "points": 1,
+     "passage": 1
+    }
+   ]
+  },
+  {
+   "content_id": "vizu-a1buch-l10-schreiben-01",
+   "level": "A1",
+   "module": 1,
+   "lesson": 10,
+   "skill": "schreiben",
+   "title": "Schreiben: Über meinen Einkauf",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": "240-241",
+    "key_source": "Kalitlar S. 240-241 (erkin yozma ish)"
+   },
+   "prompt": "Schreiben Sie über Ihren Einkauf. – Xaridingiz haqida yozing. Lesen Sie das Beispiel und schreiben Sie. – Namunani o'qing va yozing.\n\n6 qadam:\n1. Matnni boshlash\n   Ich möchte einkaufen gehen. – Men xarid qilgani bormoqchiman.\n   Heute gehe ich in den Supermarkt. – Bugun men supermarketga boraman.\n2. Kim bilan borayotganingizni yozish\n   Ich gehe mit meinem Freund einkaufen. – Men do'stim bilan xarid qilgani boraman.\n3. Nima sotib olmoqchisiz\n   Ich kaufe Brot, Milch und Obst. – Men non, sut va meva sotib olaman.\n4. Xarid jarayoni\n   Ich gehe zum Obststand und kaufe Äpfel. – Men meva rastasiga boraman va olma sotib olaman.\n5. His-tuyg'ular\n   Ich freue mich, weil ich meiner Mutter geholfen habe. – Men xursandman, chunki onamga yordam berdim.\n6. Xulosa / Rahmat\n   Danke an meinen Freund für die Hilfe. – Yordami uchun do'stimga rahmat.\n\nNamuna:\nIch möchte einkaufen gehen. Heute gehe ich mit meinem Freund in den Supermarkt. Wir wollen Brot, Milch, Obst und Gemüse kaufen. Wir schreiben die Namen der Produkte in unser Heft. Im Supermarkt sehen wir viele neue Sachen: Äpfel, Bananen, Tomaten und Käse. Danach helfen wir meiner Mutter, die Taschen nach Hause zu bringen. Mein Freund hilft mir auch. Ich freue mich, weil ich meiner Mutter geholfen habe. Heute habe ich viele neue Wörter gelernt und es war ein schöner Tag zum Einkaufen. Danke an meinen Freund für die Hilfe!",
+   "task_type": "description",
+   "audience": "Text über Ihren Einkauf. – Xaridingiz haqida matn.",
+   "ai_instructions": "Kalitlar S. 240-241: erkin javob (6 qadam va namuna sahifada). Bewerte die 6 Schritte, Adjektivendungen (frisches Brot, neue Wörter, mit meinem Freund) und Satzbau."
+  },
+  {
+   "content_id": "vizu-a1buch-l10-sprechen-01",
+   "level": "A1",
+   "module": 1,
+   "lesson": 10,
+   "skill": "sprechen",
+   "title": "Dialoge: Brot und Milch · Eine neue Jacke",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": "242-243",
+    "key_source": "Buch S. 242-243 (Dialoge werden in Rollen gelesen; keine Einzelantwort)"
+   },
+   "topic": "Einkaufen",
+   "prompt": "Lesen und spielen Sie die Dialoge. – Dialoglarni o'qing va rol o'ynang (Kunde / Verkäufer). Sprechen Sie danach beide Rollen laut.\n\nDialog 1: Brot und Milch\nKunde: Guten Tag! Ich möchte Brot und Milch kaufen.\nVerkäufer: Guten Tag! Welches Brot möchten Sie? Weißbrot oder Vollkornbrot?\nKunde: Ich nehme das Vollkornbrot, bitte.\nVerkäufer: Möchten Sie noch Milch?\nKunde: Ja, zwei Liter Milch, bitte.\nVerkäufer: Möchten Sie auch Obst oder Gemüse?\nKunde: Ja, ich nehme Äpfel und Tomaten.\nVerkäufer: Sehr gut. Haben Sie eine Tasche?\nKunde: Ja, danke.\nVerkäufer: Das macht zusammen 15 Euro, bitte.\nKunde: Hier sind 15 Euro. Danke!\nVerkäufer: Vielen Dank! Einen schönen Tag noch!\nKunde: Danke, Ihnen auch!\n\nDialog 2: Eine neue Jacke\nKunde: Guten Tag! Ich möchte eine neue Jacke kaufen.\nVerkäufer: Guten Tag! Welche Größe haben Sie?\nKunde: Ich habe Größe M.\nVerkäufer: Möchten Sie eine blaue oder schwarze Jacke?\nKunde: Ich nehme die blaue Jacke, bitte.\nVerkäufer: Möchten Sie auch eine Hose oder ein T-Shirt?\nKunde: Ja, ich möchte eine schwarze Hose.\nVerkäufer: Sehr gut. Welche Größe?\nKunde: Größe 38, bitte.\nVerkäufer: Möchten Sie die Kleidung anprobieren?\nKunde: Ja, gern. Wo ist die Umkleidekabine?\nVerkäufer: Dort vorne, bitte.\nKunde: Danke!\nVerkäufer: Das macht zusammen 75 Euro, bitte.\nKunde: Hier sind 75 Euro. Danke schön!\nVerkäufer: Vielen Dank! Einen schönen Tag noch!\nKunde: Danke, Ihnen auch!",
+   "questions": [
+    "Was möchten Sie im Supermarkt kaufen?",
+    "Welches Brot möchten Sie?",
+    "Wie viel Milch möchten Sie?",
+    "Haben Sie eine Tasche?",
+    "Welche Größe haben Sie?",
+    "Welche Jacke möchten Sie: die blaue oder die schwarze?",
+    "Wo ist die Umkleidekabine?"
+   ],
+   "sample_answer": "Kunde: Guten Tag! Ich möchte Brot und Milch kaufen.\nVerkäufer: Guten Tag! Welches Brot möchten Sie? Weißbrot oder Vollkornbrot?\nKunde: Ich nehme das Vollkornbrot, bitte.\nVerkäufer: Möchten Sie noch Milch?\nKunde: Ja, zwei Liter Milch, bitte.\nVerkäufer: Möchten Sie auch Obst oder Gemüse?\nKunde: Ja, ich nehme Äpfel und Tomaten.\nVerkäufer: Sehr gut. Haben Sie eine Tasche?\nKunde: Ja, danke.\nVerkäufer: Das macht zusammen 15 Euro, bitte.\nKunde: Hier sind 15 Euro. Danke!\nVerkäufer: Vielen Dank! Einen schönen Tag noch!\nKunde: Danke, Ihnen auch!",
+   "response_type": "dialog",
+   "min_duration": 0,
+   "max_duration": 300
+  },
+  {
+   "content_id": "vizu-a1buch-l10-wortschatz-01",
+   "level": "A1",
+   "module": 1,
+   "lesson": 10,
+   "skill": "wortschatz",
+   "title": "Wortschatz Modul 10",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": "244-245"
+   },
+   "words": [
+    {
+     "word": "Supermarkt",
+     "translation": "supermarket",
+     "article": "der",
+     "group": "Wörter 1–25 (S. 244)"
+    },
+    {
+     "word": "Laden",
+     "translation": "do'kon",
+     "article": "der",
+     "group": "Wörter 1–25 (S. 244)"
+    },
+    {
+     "word": "Verkäufer",
+     "translation": "sotuvchi",
+     "article": "der",
+     "group": "Wörter 1–25 (S. 244)"
+    },
+    {
+     "word": "Verkäuferin",
+     "translation": "sotuvchi ayol",
+     "article": "die",
+     "group": "Wörter 1–25 (S. 244)"
+    },
+    {
+     "word": "Kunde",
+     "translation": "mijoz",
+     "article": "der",
+     "group": "Wörter 1–25 (S. 244)"
+    },
+    {
+     "word": "Kundin",
+     "translation": "mijoz ayol",
+     "article": "die",
+     "group": "Wörter 1–25 (S. 244)"
+    },
+    {
+     "word": "einkaufen",
+     "translation": "xarid qilmoq",
+     "group": "Wörter 1–25 (S. 244)"
+    },
+    {
+     "word": "Einkaufswagen",
+     "translation": "xarid aravachasi",
+     "article": "der",
+     "group": "Wörter 1–25 (S. 244)"
+    },
+    {
+     "word": "Tasche",
+     "translation": "sumka",
+     "article": "die",
+     "group": "Wörter 1–25 (S. 244)"
+    },
+    {
+     "word": "Brot",
+     "translation": "non",
+     "article": "das",
+     "group": "Wörter 1–25 (S. 244)"
+    },
+    {
+     "word": "Weißbrot",
+     "translation": "oq non",
+     "article": "das",
+     "group": "Wörter 1–25 (S. 244)"
+    },
+    {
+     "word": "Vollkornbrot",
+     "translation": "to'liq donli non",
+     "article": "das",
+     "group": "Wörter 1–25 (S. 244)"
+    },
+    {
+     "word": "Milch",
+     "translation": "sut",
+     "article": "die",
+     "group": "Wörter 1–25 (S. 244)"
+    },
+    {
+     "word": "Butter",
+     "translation": "sariyog'",
+     "article": "die",
+     "group": "Wörter 1–25 (S. 244)"
+    },
+    {
+     "word": "Käse",
+     "translation": "pishloq",
+     "article": "der",
+     "group": "Wörter 1–25 (S. 244)"
+    },
+    {
+     "word": "Eier (Pl.)",
+     "translation": "tuxumlar",
+     "article": "die",
+     "group": "Wörter 1–25 (S. 244)"
+    },
+    {
+     "word": "Obst",
+     "translation": "meva",
+     "article": "das",
+     "group": "Wörter 1–25 (S. 244)"
+    },
+    {
+     "word": "Apfel",
+     "translation": "olma",
+     "article": "der",
+     "group": "Wörter 1–25 (S. 244)"
+    },
+    {
+     "word": "Banane",
+     "translation": "banan",
+     "article": "die",
+     "group": "Wörter 1–25 (S. 244)"
+    },
+    {
+     "word": "Tomate",
+     "translation": "pomidor",
+     "article": "die",
+     "group": "Wörter 1–25 (S. 244)"
+    },
+    {
+     "word": "Gurke",
+     "translation": "bodring",
+     "article": "die",
+     "group": "Wörter 1–25 (S. 244)"
+    },
+    {
+     "word": "Gemüse",
+     "translation": "sabzavot",
+     "article": "das",
+     "group": "Wörter 1–25 (S. 244)"
+    },
+    {
+     "word": "Reis",
+     "translation": "guruch",
+     "article": "der",
+     "group": "Wörter 1–25 (S. 244)"
+    },
+    {
+     "word": "Nudeln (Pl.)",
+     "translation": "makaron",
+     "article": "die",
+     "group": "Wörter 1–25 (S. 244)"
+    },
+    {
+     "word": "Fleisch",
+     "translation": "go'sht",
+     "article": "das",
+     "group": "Wörter 1–25 (S. 244)"
+    },
+    {
+     "word": "Wasser",
+     "translation": "suv",
+     "article": "das",
+     "group": "Wörter 26–50 (S. 245)"
+    },
+    {
+     "word": "Saft",
+     "translation": "sharbat",
+     "article": "der",
+     "group": "Wörter 26–50 (S. 245)"
+    },
+    {
+     "word": "Cola",
+     "translation": "kola",
+     "article": "die",
+     "group": "Wörter 26–50 (S. 245)"
+    },
+    {
+     "word": "Snack",
+     "translation": "yengil gazak",
+     "article": "der",
+     "group": "Wörter 26–50 (S. 245)"
+    },
+    {
+     "word": "Angebot",
+     "translation": "aksiya, taklif",
+     "article": "das",
+     "group": "Wörter 26–50 (S. 245)"
+    },
+    {
+     "word": "Kasse",
+     "translation": "kassa",
+     "article": "die",
+     "group": "Wörter 26–50 (S. 245)"
+    },
+    {
+     "word": "bezahlen",
+     "translation": "to'lamoq",
+     "group": "Wörter 26–50 (S. 245)"
+    },
+    {
+     "word": "Karte",
+     "translation": "karta (to'lov)",
+     "article": "die",
+     "group": "Wörter 26–50 (S. 245)"
+    },
+    {
+     "word": "Preis",
+     "translation": "narx",
+     "article": "der",
+     "group": "Wörter 26–50 (S. 245)"
+    },
+    {
+     "word": "Produkt",
+     "translation": "mahsulot",
+     "article": "das",
+     "group": "Wörter 26–50 (S. 245)"
+    },
+    {
+     "word": "frisch",
+     "translation": "yangi (mahsulot)",
+     "group": "Wörter 26–50 (S. 245)"
+    },
+    {
+     "word": "alt",
+     "translation": "eski",
+     "group": "Wörter 26–50 (S. 245)"
+    },
+    {
+     "word": "groß",
+     "translation": "katta",
+     "group": "Wörter 26–50 (S. 245)"
+    },
+    {
+     "word": "klein",
+     "translation": "kichik",
+     "group": "Wörter 26–50 (S. 245)"
+    },
+    {
+     "word": "blau",
+     "translation": "ko'k",
+     "group": "Wörter 26–50 (S. 245)"
+    },
+    {
+     "word": "schwarz",
+     "translation": "qora",
+     "group": "Wörter 26–50 (S. 245)"
+    },
+    {
+     "word": "rot",
+     "translation": "qizil",
+     "group": "Wörter 26–50 (S. 245)"
+    },
+    {
+     "word": "Jacke",
+     "translation": "kurtka",
+     "article": "die",
+     "group": "Wörter 26–50 (S. 245)"
+    },
+    {
+     "word": "Hose",
+     "translation": "shim",
+     "article": "die",
+     "group": "Wörter 26–50 (S. 245)"
+    },
+    {
+     "word": "T-Shirt",
+     "translation": "futbolka",
+     "article": "das",
+     "group": "Wörter 26–50 (S. 245)"
+    },
+    {
+     "word": "Schuhe (Pl.)",
+     "translation": "poyabzal",
+     "article": "die",
+     "group": "Wörter 26–50 (S. 245)"
+    },
+    {
+     "word": "anprobieren",
+     "translation": "kiyib ko'rmoq",
+     "group": "Wörter 26–50 (S. 245)"
+    },
+    {
+     "word": "Umkleidekabine",
+     "translation": "kiyinish xonasi",
+     "article": "die",
+     "group": "Wörter 26–50 (S. 245)"
+    },
+    {
+     "word": "gesund",
+     "translation": "sog'lom",
+     "group": "Wörter 26–50 (S. 245)"
+    },
+    {
+     "word": "lecker",
+     "translation": "mazali",
+     "group": "Wörter 26–50 (S. 245)"
+    }
+   ],
+   "exercises": [],
+   "auto_practice": false
+  }
+ ]
+}

@@ -89,7 +89,7 @@ class _ItemBase(_Strict):
 class LesenItem(_ItemBase):
     skill: Literal["lesen"]
     passages: list[Passage] = Field(min_length=1, max_length=10)
-    questions: list[Question] = Field(min_length=1, max_length=60)
+    questions: list[Question] = Field(default_factory=list, max_length=60, description="empty = a text the book gives no questions for: shown without a test")
 
 
 class HoerenItem(_ItemBase):
@@ -97,7 +97,7 @@ class HoerenItem(_ItemBase):
     audio_asset_id: str | None = Field(default=None, max_length=120, description="Hint only — the audio file is uploaded by an admin after the import")
     audio_file: str | None = Field(default=None, max_length=255, description="Hint only (expected file name)")
     transcript: str | None = Field(default=None, max_length=20000, description="Script / transcript; shown to students only after their first attempt")
-    questions: list[Question] = Field(min_length=1, max_length=40)
+    questions: list[Question] = Field(default_factory=list, max_length=40, description="empty = an audio the book gives no questions for: played without a test")
     key_pending: bool = Field(
         default=False,
         description="True when the answer key can only be set after listening to the audio: questions may omit correct_answer; "

@@ -1,0 +1,1472 @@
+{
+ "schema_version": "1.2",
+ "language": "de",
+ "source": "vizu-deutsch-a1-buch",
+ "items": [
+  {
+   "content_id": "vizu-a1buch-l05-frage-01",
+   "level": "A1",
+   "module": 1,
+   "lesson": 5,
+   "skill": "frage",
+   "title": "Frage des Themas: Warum stellt man in Deutschland die Uhr um?",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": 98,
+    "key_source": "Kalitlar S. 98 (Namuna): Um das Tageslicht besser zu nutzen und Energie zu sparen."
+   },
+   "prompt": "Warum stellt man in Deutschland die Uhr um? – Nima uchun Germaniyada soat milini suradilar?",
+   "questions": [
+    "Sommerzeit: Letzter Sonntag im März: + 1 Stunde (02:00 → 03:00).",
+    "Winterzeit: Letzter Sonntag im Oktober: − 1 Stunde (03:00 → 02:00).",
+    "Mehr Tageslicht: Im Sommer bleibt es abends länger hell. / Yozda kech qorong'i tushadi.",
+    "Energie sparen: Weniger künstliches Licht am Abend. / Elektr tejaladi.",
+    "Unser Tagesrhythmus: Im Winter ist es morgens heller, im Sommer abends.",
+    "Tradition und Gewohnheit: Das ist seit vielen Jahren üblich. / Bu odat bo'lib qolgan."
+   ],
+   "min_duration": 0,
+   "max_duration": 300
+  },
+  {
+   "content_id": "vizu-a1buch-l05-grammatik-01",
+   "level": "A1",
+   "module": 1,
+   "lesson": 5,
+   "skill": "grammatik",
+   "title": "Grammatik: Ja/Nein-Fragen · W-Fragen · Die Uhrzeiten",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": "99-108"
+   },
+   "rules": [
+    {
+     "title": "Ja/Nein-Fragen (ha/yo'q savollar)",
+     "html": "<p><b>Ja/Nein savoli:</b> fe'l <b>1-o'ringa</b> chiqadi. Javob <b>Ja</b> (ha) yoki <b>Nein</b> (yo'q) bilan boshlanadi.</p><table><thead><tr><th>1. Fe'l</th><th>2. Kim?</th><th>3. Nima?</th></tr></thead><tbody><tr><td><b>Lernst</b></td><td>du</td><td>Deutsch?</td></tr><tr><td><b>Lernt</b></td><td>ihr</td><td>Deutsch?</td></tr><tr><td><b>Lernen</b></td><td>Sie</td><td>Deutsch?</td></tr></tbody></table><p>Fe'l tuslanishi (Präsens):</p><table><thead><tr><th>Infinitiv</th><th>du</th><th>ihr</th><th>Sie</th></tr></thead><tbody><tr><td>lernen</td><td>lern<b>st</b></td><td>lern<b>t</b></td><td>lern<b>en</b></td></tr><tr><td>wohnen</td><td>wohn<b>st</b></td><td>wohn<b>t</b></td><td>wohn<b>en</b></td></tr></tbody></table><p><i>du → -st, ihr → -t, Sie → -en</i></p>"
+    },
+    {
+     "title": "Ja/Nein-Fragen: misollar (du, ihr, Sie)",
+     "html": "<table><thead><tr><th></th><th>Gap</th><th>Savol</th><th>Tarjima</th></tr></thead><tbody><tr><td><b>du</b> (sen)</td><td>Du lernst Deutsch.</td><td><b>Lernst du Deutsch?</b></td><td>Sen nemis tilini o'rganyapsanmi?</td></tr><tr><td><b>ihr</b> (sizlar)</td><td>Ihr lernt Deutsch.</td><td><b>Lernt ihr Deutsch?</b></td><td>Sizlar nemis tilini o'rganyapsizlarmi?</td></tr><tr><td><b>Sie</b> (Siz, rasmiy)</td><td>Sie lernen Deutsch.</td><td><b>Lernen Sie Deutsch?</b></td><td>Siz nemis tilini o'rganyapsizmi?</td></tr></tbody></table><p>– Lernst du Deutsch?<br>– <b>Ja</b>, ich lerne Deutsch.</p>"
+    },
+    {
+     "title": "W-Fragen: so'roq so'zlar",
+     "html": "<p><b>W-savol</b> so'roq so'zi bilan boshlanadi. Fe'l doim <b>2-o'rinda</b> turadi. Oxirida so'roq belgisi <b>?</b> qo'yiladi.</p><table><thead><tr><th>Nemischa</th><th>O'zbekcha</th><th>Nemischa</th><th>O'zbekcha</th></tr></thead><tbody><tr><td>was</td><td>nima</td><td>wohin</td><td>qayerga</td></tr><tr><td>wo</td><td>qayerda</td><td>woher</td><td>qayerdan</td></tr><tr><td>wann</td><td>qachon</td><td>welche</td><td>qaysi</td></tr><tr><td>warum</td><td>nega</td><td>wie viel</td><td>qancha</td></tr><tr><td>wie</td><td>qanday</td><td>wer</td><td>kim</td></tr></tbody></table><p><i>W-so'z + fe'l + kim? + … ?</i></p>"
+    },
+    {
+     "title": "W-Fragen: misollar",
+     "html": "<table><thead><tr><th>du</th><th>ihr</th><th>Sie (rasmiy)</th></tr></thead><tbody><tr><td>Du lernst Deutsch.<br><b>Was</b> lernst du?<br><b>Wann</b> lernst du?</td><td>Ihr wohnt in Berlin.<br><b>Wo</b> wohnt ihr?<br><b>Warum</b> wohnt ihr in Berlin?</td><td>Sie arbeiten heute.<br><b>Warum</b> arbeiten Sie heute?<br><b>Wann</b> arbeiten Sie?</td></tr><tr><td>Sen nemis tilini o'rganasan.<br>Sen nimani o'rganasan?<br>Sen qachon o'rganasan?</td><td>Sizlar Berlinda yashaysizlar.<br>Sizlar qayerda yashaysizlar?<br>Nega sizlar Berlinda yashaysizlar?</td><td>Siz bugun ishlaysiz.<br>Nega bugun ishlaysiz?<br>Siz qachon ishlaysiz?</td></tr></tbody></table><p><i>Javobda oddiy tartib: Ich wohne in Berlin.</i></p>"
+    },
+    {
+     "title": "Die Uhrzeiten: rasmiy (formal)",
+     "html": "<p><b>Wie spät ist es?</b> – Soat necha bo'ldi? Rasmiy: <b>soat + Uhr + daqiqa</b>. 24 soatlik tizim ishlatiladi (0–23). Soat nechada? → <b>um</b>.</p><table><thead><tr><th>Raqam</th><th>Aytilishi</th></tr></thead><tbody><tr><td>08:00</td><td>Es ist acht Uhr.</td></tr><tr><td>09:15</td><td>Es ist neun Uhr fünfzehn.</td></tr><tr><td>12:30</td><td>Es ist zwölf Uhr dreißig.</td></tr><tr><td>14:45</td><td>Es ist vierzehn Uhr fünfundvierzig.</td></tr><tr><td>18:05</td><td>Es ist achtzehn Uhr fünf.</td></tr><tr><td>23:50</td><td>Es ist dreiundzwanzig Uhr fünfzig.</td></tr><tr><td>00:00</td><td>Es ist null Uhr.</td></tr></tbody></table><p>Der Zug kommt <b>um</b> 18:45 Uhr. – Poyezd soat 18:45 da keladi.</p><p><i>Radio, vokzal va ishda shunday aytiladi.</i></p>"
+    },
+    {
+     "title": "Die Uhrzeiten: og'zaki (informal)",
+     "html": "<p>O'g'zaki (informal): 12 soatlik tizim (1–12). <b>Uhr</b> ko'pincha aytilmaydi. <b>nach</b> = … daqiqa o'tdi · <b>vor</b> = … daqiqa qoldi · <b>halb</b> = keyingi soatga yarim soat.</p><table><thead><tr><th>Raqam</th><th>Aytilishi</th><th>Ma'nosi</th></tr></thead><tbody><tr><td>07:15</td><td>Viertel nach sieben</td><td>7 dan 15 daqiqa o'tdi</td></tr><tr><td>08:45</td><td>Viertel vor neun</td><td>9 ga 15 daqiqa qoldi</td></tr><tr><td>08:30</td><td>halb neun</td><td>sakkiz yarim</td></tr><tr><td>08:25</td><td>fünf vor halb neun</td><td>8:30 ga 5 daqiqa qoldi</td></tr><tr><td>08:35</td><td>fünf nach halb neun</td><td>8:30 dan 5 daqiqa o'tdi</td></tr></tbody></table><p><i>halb neun = 8:30 (9:30 emas!)</i></p>"
+    },
+    {
+     "title": "Die Uhrzeiten: og'zaki, misollar",
+     "html": "<table><thead><tr><th>Raqam</th><th>Aytilishi</th><th>Raqam</th><th>Aytilishi</th></tr></thead><tbody><tr><td>08:00</td><td>Es ist acht.</td><td>08:35</td><td>Es ist fünf nach halb neun.</td></tr><tr><td>09:15</td><td>Es ist Viertel nach neun.</td><td>18:05</td><td>Es ist fünf nach sechs.</td></tr><tr><td>12:30</td><td>Es ist halb eins.</td><td>23:50</td><td>Es ist zehn vor zwölf.</td></tr><tr><td>14:45</td><td>Es ist Viertel vor drei.</td><td>00:00</td><td>Es ist zwölf.</td></tr><tr><td>08:25</td><td>Es ist fünf vor halb neun.</td><td></td><td></td></tr></tbody></table><p><i>Ertalabmi yoki kechqurunmi – gapdan bilinadi.</i></p>"
+    }
+   ],
+   "exercises": [
+    {
+     "title": "Aufgaben (1–10): Ja/Nein-Frage und W-Frage",
+     "source": "book",
+     "questions": [
+      {
+       "type": "gap_fill",
+       "question": "1. Du lernst Deutsch. (Sen nemis tilini o'rganasan.)",
+       "text": "Ja/Nein-Frage: [[1]]  ·  W-Frage: [[2]]",
+       "gaps": {
+        "1": [
+         "Lernst du Deutsch?",
+         "Lernst du Deutsch"
+        ],
+        "2": [
+         "Was lernst du?",
+         "Was lernst du",
+         "Wann lernst du Deutsch?",
+         "Wann lernst du Deutsch",
+         "Warum lernst du Deutsch?",
+         "Warum lernst du Deutsch",
+         "Wo lernst du Deutsch?",
+         "Wo lernst du Deutsch",
+         "Wie lernst du Deutsch?",
+         "Wie lernst du Deutsch"
+        ]
+       },
+       "points": 2,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "2. Ihr wohnt in Berlin. (Sizlar Berlinda yashaysizlar.)",
+       "text": "Ja/Nein-Frage: [[1]]  ·  W-Frage: [[2]]",
+       "gaps": {
+        "1": [
+         "Wohnt ihr in Berlin?",
+         "Wohnt ihr in Berlin"
+        ],
+        "2": [
+         "Wo wohnt ihr?",
+         "Wo wohnt ihr",
+         "Wann wohnt ihr in Berlin?",
+         "Wann wohnt ihr in Berlin",
+         "Warum wohnt ihr in Berlin?",
+         "Warum wohnt ihr in Berlin",
+         "Wo wohnt ihr in Berlin?",
+         "Wo wohnt ihr in Berlin",
+         "Wie wohnt ihr in Berlin?",
+         "Wie wohnt ihr in Berlin"
+        ]
+       },
+       "points": 2,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "3. Sie arbeiten heute. (Siz bugun ishlaysiz.)",
+       "text": "Ja/Nein-Frage: [[1]]  ·  W-Frage: [[2]]",
+       "gaps": {
+        "1": [
+         "Arbeiten Sie heute?",
+         "Arbeiten Sie heute"
+        ],
+        "2": [
+         "Wann arbeiten Sie?",
+         "Wann arbeiten Sie",
+         "Wann arbeiten Sie heute?",
+         "Wann arbeiten Sie heute",
+         "Warum arbeiten Sie heute?",
+         "Warum arbeiten Sie heute",
+         "Wo arbeiten Sie heute?",
+         "Wo arbeiten Sie heute",
+         "Wie arbeiten Sie heute?",
+         "Wie arbeiten Sie heute"
+        ]
+       },
+       "points": 2,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "4. Er spielt Tennis. (U tennis o'ynaydi.)",
+       "text": "Ja/Nein-Frage: [[1]]  ·  W-Frage: [[2]]",
+       "gaps": {
+        "1": [
+         "Spielt er Tennis?",
+         "Spielt er Tennis"
+        ],
+        "2": [
+         "Was spielt er?",
+         "Was spielt er",
+         "Wann spielt er Tennis?",
+         "Wann spielt er Tennis",
+         "Warum spielt er Tennis?",
+         "Warum spielt er Tennis",
+         "Wo spielt er Tennis?",
+         "Wo spielt er Tennis",
+         "Wie spielt er Tennis?",
+         "Wie spielt er Tennis"
+        ]
+       },
+       "points": 2,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "5. Sie tanzt gern. (U raqsga tushishni yoqtiradi.)",
+       "text": "Ja/Nein-Frage: [[1]]  ·  W-Frage: [[2]]",
+       "gaps": {
+        "1": [
+         "Tanzt sie gern?",
+         "Tanzt sie gern"
+        ],
+        "2": [
+         "Was macht sie gern?",
+         "Was macht sie gern",
+         "Wann tanzt sie gern?",
+         "Wann tanzt sie gern",
+         "Warum tanzt sie gern?",
+         "Warum tanzt sie gern",
+         "Wo tanzt sie gern?",
+         "Wo tanzt sie gern",
+         "Wie tanzt sie gern?",
+         "Wie tanzt sie gern"
+        ]
+       },
+       "points": 2,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "6. Es arbeitet heute. (U bugun ishlaydi.)",
+       "text": "Ja/Nein-Frage: [[1]]  ·  W-Frage: [[2]]",
+       "gaps": {
+        "1": [
+         "Arbeitet es heute?",
+         "Arbeitet es heute"
+        ],
+        "2": [
+         "Wann arbeitet es?",
+         "Wann arbeitet es",
+         "Wann arbeitet es heute?",
+         "Wann arbeitet es heute",
+         "Warum arbeitet es heute?",
+         "Warum arbeitet es heute",
+         "Wo arbeitet es heute?",
+         "Wo arbeitet es heute",
+         "Wie arbeitet es heute?",
+         "Wie arbeitet es heute"
+        ]
+       },
+       "points": 2,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "7. Du liest ein Buch. (Sen kitob o'qiyapsan.)",
+       "text": "Ja/Nein-Frage: [[1]]  ·  W-Frage: [[2]]",
+       "gaps": {
+        "1": [
+         "Liest du ein Buch?",
+         "Liest du ein Buch"
+        ],
+        "2": [
+         "Was liest du?",
+         "Was liest du",
+         "Wann liest du ein Buch?",
+         "Wann liest du ein Buch",
+         "Warum liest du ein Buch?",
+         "Warum liest du ein Buch",
+         "Wo liest du ein Buch?",
+         "Wo liest du ein Buch",
+         "Wie liest du ein Buch?",
+         "Wie liest du ein Buch"
+        ]
+       },
+       "points": 2,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "8. Ihr macht Hausaufgaben. (Sizlar uy vazifasini qilasizlar.)",
+       "text": "Ja/Nein-Frage: [[1]]  ·  W-Frage: [[2]]",
+       "gaps": {
+        "1": [
+         "Macht ihr Hausaufgaben?",
+         "Macht ihr Hausaufgaben"
+        ],
+        "2": [
+         "Was macht ihr?",
+         "Was macht ihr",
+         "Wann macht ihr Hausaufgaben?",
+         "Wann macht ihr Hausaufgaben",
+         "Warum macht ihr Hausaufgaben?",
+         "Warum macht ihr Hausaufgaben",
+         "Wo macht ihr Hausaufgaben?",
+         "Wo macht ihr Hausaufgaben",
+         "Wie macht ihr Hausaufgaben?",
+         "Wie macht ihr Hausaufgaben"
+        ]
+       },
+       "points": 2,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "9. Sie besuchen Freunde. (Siz do'stlaringizning oldiga borasiz.)",
+       "text": "Ja/Nein-Frage: [[1]]  ·  W-Frage: [[2]]",
+       "gaps": {
+        "1": [
+         "Besuchen Sie Freunde?",
+         "Besuchen Sie Freunde"
+        ],
+        "2": [
+         "Wen besuchen Sie?",
+         "Wen besuchen Sie",
+         "Wann besuchen Sie Freunde?",
+         "Wann besuchen Sie Freunde",
+         "Warum besuchen Sie Freunde?",
+         "Warum besuchen Sie Freunde",
+         "Wo besuchen Sie Freunde?",
+         "Wo besuchen Sie Freunde",
+         "Wie besuchen Sie Freunde?",
+         "Wie besuchen Sie Freunde"
+        ]
+       },
+       "points": 2,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "10. Er kocht heute. (U bugun ovqat pishiradi.)",
+       "text": "Ja/Nein-Frage: [[1]]  ·  W-Frage: [[2]]",
+       "gaps": {
+        "1": [
+         "Kocht er heute?",
+         "Kocht er heute"
+        ],
+        "2": [
+         "Wann kocht er?",
+         "Wann kocht er",
+         "Wann kocht er heute?",
+         "Wann kocht er heute",
+         "Warum kocht er heute?",
+         "Warum kocht er heute",
+         "Wo kocht er heute?",
+         "Wo kocht er heute",
+         "Wie kocht er heute?",
+         "Wie kocht er heute"
+        ]
+       },
+       "points": 2,
+       "passage": 1,
+       "case_sensitive": false
+      }
+     ],
+     "instruction": "Bilden Sie Ja/Nein-Fragen und W-Fragen. – Ikki xil savol tuzing. Namuna: Du lernst Deutsch. → Lernst du Deutsch? / Was lernst du? (W-savolda boshqa to'g'ri so'roq so'zi ham mumkin.)"
+    },
+    {
+     "title": "Aufgaben (11–20): Ja/Nein-Frage und W-Frage",
+     "source": "book",
+     "questions": [
+      {
+       "type": "gap_fill",
+       "question": "11. Du gehst ins Kino. (Sen kinoga borasan.)",
+       "text": "Ja/Nein-Frage: [[1]]  ·  W-Frage: [[2]]",
+       "gaps": {
+        "1": [
+         "Gehst du ins Kino?",
+         "Gehst du ins Kino"
+        ],
+        "2": [
+         "Wohin gehst du?",
+         "Wohin gehst du",
+         "Wann gehst du ins Kino?",
+         "Wann gehst du ins Kino",
+         "Warum gehst du ins Kino?",
+         "Warum gehst du ins Kino"
+        ]
+       },
+       "points": 2,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "12. Ihr spielt Fußball. (Sizlar futbol o'ynaysizlar.)",
+       "text": "Ja/Nein-Frage: [[1]]  ·  W-Frage: [[2]]",
+       "gaps": {
+        "1": [
+         "Spielt ihr Fußball?",
+         "Spielt ihr Fußball"
+        ],
+        "2": [
+         "Was spielt ihr?",
+         "Was spielt ihr",
+         "Wann spielt ihr Fußball?",
+         "Wann spielt ihr Fußball",
+         "Warum spielt ihr Fußball?",
+         "Warum spielt ihr Fußball",
+         "Wo spielt ihr Fußball?",
+         "Wo spielt ihr Fußball",
+         "Wie spielt ihr Fußball?",
+         "Wie spielt ihr Fußball"
+        ]
+       },
+       "points": 2,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "13. Sie lesen Zeitung. (Siz gazeta o'qiysiz.)",
+       "text": "Ja/Nein-Frage: [[1]]  ·  W-Frage: [[2]]",
+       "gaps": {
+        "1": [
+         "Lesen Sie Zeitung?",
+         "Lesen Sie Zeitung"
+        ],
+        "2": [
+         "Was lesen Sie?",
+         "Was lesen Sie",
+         "Wann lesen Sie Zeitung?",
+         "Wann lesen Sie Zeitung",
+         "Warum lesen Sie Zeitung?",
+         "Warum lesen Sie Zeitung",
+         "Wo lesen Sie Zeitung?",
+         "Wo lesen Sie Zeitung",
+         "Wie lesen Sie Zeitung?",
+         "Wie lesen Sie Zeitung"
+        ]
+       },
+       "points": 2,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "14. Es schwimmt im See. (U ko'lda suzadi.)",
+       "text": "Ja/Nein-Frage: [[1]]  ·  W-Frage: [[2]]",
+       "gaps": {
+        "1": [
+         "Schwimmt es im See?",
+         "Schwimmt es im See"
+        ],
+        "2": [
+         "Wo schwimmt es?",
+         "Wo schwimmt es",
+         "Wann schwimmt es im See?",
+         "Wann schwimmt es im See",
+         "Warum schwimmt es im See?",
+         "Warum schwimmt es im See",
+         "Wo schwimmt es im See?",
+         "Wo schwimmt es im See",
+         "Wie schwimmt es im See?",
+         "Wie schwimmt es im See"
+        ]
+       },
+       "points": 2,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "15. Du schreibst einen Brief. (Sen xat yozasan.)",
+       "text": "Ja/Nein-Frage: [[1]]  ·  W-Frage: [[2]]",
+       "gaps": {
+        "1": [
+         "Schreibst du einen Brief?",
+         "Schreibst du einen Brief"
+        ],
+        "2": [
+         "Was schreibst du?",
+         "Was schreibst du",
+         "Wann schreibst du einen Brief?",
+         "Wann schreibst du einen Brief",
+         "Warum schreibst du einen Brief?",
+         "Warum schreibst du einen Brief",
+         "Wo schreibst du einen Brief?",
+         "Wo schreibst du einen Brief",
+         "Wie schreibst du einen Brief?",
+         "Wie schreibst du einen Brief"
+        ]
+       },
+       "points": 2,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "16. Ihr hört Musik. (Sizlar musiqa tinglaysizlar.)",
+       "text": "Ja/Nein-Frage: [[1]]  ·  W-Frage: [[2]]",
+       "gaps": {
+        "1": [
+         "Hört ihr Musik?",
+         "Hört ihr Musik"
+        ],
+        "2": [
+         "Was hört ihr?",
+         "Was hört ihr",
+         "Wann hört ihr Musik?",
+         "Wann hört ihr Musik",
+         "Warum hört ihr Musik?",
+         "Warum hört ihr Musik",
+         "Wo hört ihr Musik?",
+         "Wo hört ihr Musik",
+         "Wie hört ihr Musik?",
+         "Wie hört ihr Musik"
+        ]
+       },
+       "points": 2,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "17. Er fährt nach Berlin. (U Berlinga ketyapti.)",
+       "text": "Ja/Nein-Frage: [[1]]  ·  W-Frage: [[2]]",
+       "gaps": {
+        "1": [
+         "Fährt er nach Berlin?",
+         "Fährt er nach Berlin"
+        ],
+        "2": [
+         "Wohin fährt er?",
+         "Wohin fährt er",
+         "Wann fährt er nach Berlin?",
+         "Wann fährt er nach Berlin",
+         "Warum fährt er nach Berlin?",
+         "Warum fährt er nach Berlin"
+        ]
+       },
+       "points": 2,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "18. Sie fährt nach München. (U Myunxenga ketyapti.)",
+       "text": "Ja/Nein-Frage: [[1]]  ·  W-Frage: [[2]]",
+       "gaps": {
+        "1": [
+         "Fährt sie nach München?",
+         "Fährt sie nach München"
+        ],
+        "2": [
+         "Wohin fährt sie?",
+         "Wohin fährt sie",
+         "Wann fährt sie nach München?",
+         "Wann fährt sie nach München",
+         "Warum fährt sie nach München?",
+         "Warum fährt sie nach München"
+        ]
+       },
+       "points": 2,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "19. Es schläft viel. (U ko'p uxlaydi.)",
+       "text": "Ja/Nein-Frage: [[1]]  ·  W-Frage: [[2]]",
+       "gaps": {
+        "1": [
+         "Schläft es viel?",
+         "Schläft es viel"
+        ],
+        "2": [
+         "Wie viel schläft es?",
+         "Wie viel schläft es",
+         "Wann schläft es viel?",
+         "Wann schläft es viel",
+         "Warum schläft es viel?",
+         "Warum schläft es viel",
+         "Wo schläft es viel?",
+         "Wo schläft es viel",
+         "Wie schläft es viel?",
+         "Wie schläft es viel"
+        ]
+       },
+       "points": 2,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "20. Du kaufst ein neues Buch. (Sen yangi kitob sotib olasan.)",
+       "text": "Ja/Nein-Frage: [[1]]  ·  W-Frage: [[2]]",
+       "gaps": {
+        "1": [
+         "Kaufst du ein neues Buch?",
+         "Kaufst du ein neues Buch"
+        ],
+        "2": [
+         "Was kaufst du?",
+         "Was kaufst du",
+         "Wann kaufst du ein neues Buch?",
+         "Wann kaufst du ein neues Buch",
+         "Warum kaufst du ein neues Buch?",
+         "Warum kaufst du ein neues Buch",
+         "Wo kaufst du ein neues Buch?",
+         "Wo kaufst du ein neues Buch",
+         "Wie kaufst du ein neues Buch?",
+         "Wie kaufst du ein neues Buch"
+        ]
+       },
+       "points": 2,
+       "passage": 1,
+       "case_sensitive": false
+      }
+     ],
+     "instruction": "Bilden Sie Ja/Nein-Fragen und W-Fragen. – Ikki xil savol tuzing. Namuna: Du lernst Deutsch. → Lernst du Deutsch? / Was lernst du? (W-savolda boshqa to'g'ri so'roq so'zi ham mumkin.)"
+    },
+    {
+     "title": "Wie viel Uhr ist es? (1–12)",
+     "source": "book",
+     "questions": [
+      {
+       "type": "gap_fill",
+       "question": "Uhr 1",
+       "text": "[[1]] / [[2]]",
+       "gaps": {
+        "1": [
+         "09.15",
+         "09:15",
+         "9.15",
+         "9:15"
+        ],
+        "2": [
+         "21.15",
+         "21:15"
+        ]
+       },
+       "points": 2,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Uhr 2",
+       "text": "[[1]] / [[2]]",
+       "gaps": {
+        "1": [
+         "01.30",
+         "01:30",
+         "1.30",
+         "1:30"
+        ],
+        "2": [
+         "13.30",
+         "13:30"
+        ]
+       },
+       "points": 2,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Uhr 3",
+       "text": "[[1]] / [[2]]",
+       "gaps": {
+        "1": [
+         "12.00",
+         "12:00"
+        ],
+        "2": [
+         "0.00",
+         "00.00",
+         "00:00",
+         "0:00"
+        ]
+       },
+       "points": 2,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Uhr 4",
+       "text": "[[1]] / [[2]]",
+       "gaps": {
+        "1": [
+         "07.30",
+         "07:30",
+         "7.30",
+         "7:30"
+        ],
+        "2": [
+         "19.30",
+         "19:30"
+        ]
+       },
+       "points": 2,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Uhr 5",
+       "text": "[[1]] / [[2]]",
+       "gaps": {
+        "1": [
+         "08.15",
+         "08:15",
+         "8.15",
+         "8:15"
+        ],
+        "2": [
+         "20.15",
+         "20:15"
+        ]
+       },
+       "points": 2,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Uhr 6",
+       "text": "[[1]] / [[2]]",
+       "gaps": {
+        "1": [
+         "10.30",
+         "10:30"
+        ],
+        "2": [
+         "22.30",
+         "22:30"
+        ]
+       },
+       "points": 2,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Uhr 7",
+       "text": "[[1]] / [[2]]",
+       "gaps": {
+        "1": [
+         "03.45",
+         "03:45",
+         "3.45",
+         "3:45"
+        ],
+        "2": [
+         "15.45",
+         "15:45"
+        ]
+       },
+       "points": 2,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Uhr 8",
+       "text": "[[1]] / [[2]]",
+       "gaps": {
+        "1": [
+         "05.00",
+         "05:00",
+         "5.00",
+         "5:00"
+        ],
+        "2": [
+         "17.00",
+         "17:00"
+        ]
+       },
+       "points": 2,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Uhr 9",
+       "text": "[[1]] / [[2]]",
+       "gaps": {
+        "1": [
+         "05.00",
+         "05:00",
+         "5.00",
+         "5:00"
+        ],
+        "2": [
+         "17.00",
+         "17:00"
+        ]
+       },
+       "points": 2,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Uhr 10",
+       "text": "[[1]] / [[2]]",
+       "gaps": {
+        "1": [
+         "01.45",
+         "01:45",
+         "1.45",
+         "1:45"
+        ],
+        "2": [
+         "13.45",
+         "13:45"
+        ]
+       },
+       "points": 2,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Uhr 11",
+       "text": "[[1]] / [[2]]",
+       "gaps": {
+        "1": [
+         "12.00",
+         "12:00"
+        ],
+        "2": [
+         "0.00",
+         "00.00",
+         "00:00",
+         "0:00"
+        ]
+       },
+       "points": 2,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Uhr 12",
+       "text": "[[1]] / [[2]]",
+       "gaps": {
+        "1": [
+         "12.30",
+         "12:30"
+        ],
+        "2": [
+         "0.30",
+         "00.30",
+         "00:30",
+         "0:30"
+        ]
+       },
+       "points": 2,
+       "passage": 1,
+       "case_sensitive": false
+      }
+     ],
+     "instruction": "Wie viel Uhr ist es? Trage beide Uhrzeiten ein. – Ikkala vaqtni yozing: 12 soatlik / 24 soatlik (masalan 9:15 / 21:15). Rasmlar yuqorida."
+    }
+   ]
+  },
+  {
+   "content_id": "vizu-a1buch-l05-lesen-01",
+   "level": "A1",
+   "module": 1,
+   "lesson": 5,
+   "skill": "lesen",
+   "title": "Lesen: Tom und Anna",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": "109-111"
+   },
+   "instruction": "Lesen Sie den Text. Beantworten Sie die Fragen! – Matnni o'qing va savollarga javob bering.",
+   "passages": [
+    {
+     "title": "Tom",
+     "text": "Hallo! Ich heiße Tom. Ich bin 20 Jahre alt. Ich studiere an der Universität. Ich stehe um 06:45 Uhr auf, frühstücke um 07:15 Uhr und gehe um 07:45 Uhr zur Uni. Um 12:15 Uhr esse ich Mittag, danach lerne ich um 13:00 Uhr in der Bibliothek. Um 16:30 Uhr gehe ich nach Hause, spiele um 17:30 Uhr Tennis mit Freunden, esse um 19:00 Uhr Abendessen, sehe um 20:30 Uhr fern oder höre Musik und gehe um 22:45 Uhr ins Bett.\n\nO'zbekcha tarjima: Salom! Mening ismim Tom. Men 20 yoshdaman. Men universitetda o'qiyman. Men soat 06:45 da uyg'onaman, 07:15 da nonushta qilaman va 07:45 da universitetga boraman. 12:15 da tushlik qilaman, keyin 13:00 da kutubxonada o'qiyman. 16:30 da uyga qaytaman, 17:30 da do'stlarim bilan tennis o'ynayman, 19:00 da kechki ovqat yeyman, 20:30 da televizor ko'raman yoki musiqa tinglayman va 22:45 da yotaman."
+    },
+    {
+     "title": "Anna",
+     "text": "Hallo! Ich heiße Anna. Ich bin 19 Jahre alt. Ich arbeite in einem Café. Ich stehe um 07:00 Uhr auf, frühstücke um 07:30 Uhr, trinke Kaffee und gehe um 08:00 Uhr zur Arbeit. Um 12:30 Uhr esse ich Mittag, arbeite weiter bis 16:00 Uhr, gehe dann einkaufen oder treffe Freunde. Um 18:30 Uhr esse ich Abendessen, lerne um 19:30 Uhr Deutsch oder lese ein Buch, sehe um 21:00 Uhr fern und gehe um 22:30 Uhr ins Bett.\n\nO'zbekcha tarjima: Salom! Mening ismim Anna. Men 19 yoshdaman. Men bir kafeda ishlayman. Men soat 07:00 da uyg'onaman, 07:30 da nonushta qilaman, qahva ichaman va 08:00 da ishga boraman. 12:30 da tushlik qilaman, 16:00 gacha ishlayman, so'ng xaridga boraman yoki do'stlarim bilan uchrashaman. 18:30 da kechki ovqat yeyman, 19:30 da nemis tilini o'rganaman yoki kitob o'qiyman, 21:00 da televizor ko'raman va 22:30 da yotaman."
+    }
+   ],
+   "questions": [
+    {
+     "type": "multiple_choice",
+     "question": "Um wie viel Uhr steht Tom auf?",
+     "options": [
+      "06:00 Uhr",
+      "06:45 Uhr",
+      "07:15 Uhr"
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Was macht Tom um 07:15 Uhr?",
+     "options": [
+      "Er geht zur Universität.",
+      "Er frühstückt.",
+      "Er spielt Tennis."
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Wann frühstückt Anna?",
+     "options": [
+      "Um 07:00 Uhr",
+      "Um 07:30 Uhr",
+      "Um 08:00 Uhr"
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 2
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Was macht Anna direkt nach der Arbeit?",
+     "options": [
+      "Sie lernt Deutsch.",
+      "Sie geht einkaufen oder trifft Freunde.",
+      "Sie spielt Tennis."
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 2
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Um wie viel Uhr isst Anna Abendessen?",
+     "options": [
+      "Um 18:30 Uhr",
+      "Um 19:30 Uhr",
+      "Um 21:00 Uhr"
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 2
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Um wie viel Uhr geht Tom ins Bett?",
+     "options": [
+      "22:45 Uhr",
+      "21:00 Uhr",
+      "23:00 Uhr"
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 1
+    }
+   ]
+  },
+  {
+   "content_id": "vizu-a1buch-l05-hoeren-01",
+   "level": "A1",
+   "module": 1,
+   "lesson": 5,
+   "skill": "hoeren",
+   "title": "Hören: Mein Wochenende (Uhrzeiten)",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": "112-113",
+    "audio_label": "A1-5"
+   },
+   "instruction": "Hören Sie den Text und ergänzen Sie die Uhrzeiten. – Vaqtlarni yozing. Dann: Hören Sie noch einmal. – Yana tinglang va tarjimadagi bo'sh joylarni to'ldiring.",
+   "audio_file": "A1-5.mp3",
+   "transcript": "Mein Wochenende.\nMann: Hallo, ich heiße Tom. Ich möchte euch von meinem Wochenende erzählen.\nMann: Am Samstag stehe ich um acht Uhr auf. Ich frühstücke um acht Uhr dreißig und danach gehe ich spazieren.\nMann: Um elf Uhr treffe ich meine Freunde und wir spielen Fußball im Park.\nMann: Um dreizehn Uhr esse ich Mittag zu Hause. Am Nachmittag lerne ich ein bisschen Deutsch und lese ein Buch.\nMann: Um achtzehn Uhr gehe ich einkaufen und danach esse ich Abendessen. Am Abend sehe ich fern oder höre Musik.\nMann: Um dreiundzwanzig Uhr gehe ich ins Bett.\nMann: Am Sonntag stehe ich etwas später auf, um neun Uhr. Ich frühstücke gemütlich und danach helfe ich meiner Mutter im Haus.\nMann: Um zwölf Uhr gehe ich mit meiner Familie ins Café oder wir essen zusammen zu Hause.\nMann: Am Nachmittag gehe ich oft ins Kino oder treffe Freunde. Abends mache ich meine Hausaufgaben und lese ein Buch.\nMann: Um zweiundzwanzig Uhr dreißig gehe ich schlafen.\nMann: Mein Wochenende ist meistens interessant und ich habe viel Spaß mit meiner Familie und meinen Freunden.",
+   "questions": [
+    {
+     "type": "gap_fill",
+     "question": "Hören Sie den Text und ergänzen Sie die Uhrzeiten. – Vaqtlarni yozing. (1)",
+     "text": "Hallo! Ich heiße Tom. Ich möchte euch von meinem Wochenende erzählen. Am Samstag stehe ich um [[1]] Uhr auf. Ich frühstücke um [[2]] Uhr und danach gehe ich spazieren. Um [[3]] Uhr treffe ich meine Freunde und wir spielen Fußball im Park. Um [[4]] Uhr esse ich Mittag zu Hause. Am Nachmittag lerne ich ein bisschen Deutsch und lese ein Buch. Um [[5]] Uhr gehe ich einkaufen und danach esse ich Abendessen. Am Abend sehe ich fern oder höre Musik. Um [[6]] Uhr gehe ich ins Bett.",
+     "gaps": {
+      "1": [
+       "8",
+       "acht",
+       "8:00",
+       "08:00",
+       "8.00"
+      ],
+      "2": [
+       "8:30",
+       "08:30",
+       "8.30",
+       "acht dreißig",
+       "acht dreissig"
+      ],
+      "3": [
+       "11",
+       "elf",
+       "11:00",
+       "11.00"
+      ],
+      "4": [
+       "13",
+       "dreizehn",
+       "13:00",
+       "13.00"
+      ],
+      "5": [
+       "18",
+       "achtzehn",
+       "18:00",
+       "18.00"
+      ],
+      "6": [
+       "23",
+       "dreiundzwanzig",
+       "23:00",
+       "23.00"
+      ]
+     },
+     "points": 6,
+     "passage": 1,
+     "case_sensitive": false
+    },
+    {
+     "type": "gap_fill",
+     "question": "Hören Sie den Text und ergänzen Sie die Uhrzeiten. – Vaqtlarni yozing. (2)",
+     "text": "Am Sonntag stehe ich etwas später auf, um [[7]] Uhr. Ich frühstücke gemütlich und danach helfe ich meiner Mutter im Haus. Um [[8]] Uhr gehe ich mit meiner Familie ins Café oder wir essen zusammen zu Hause. Am Nachmittag gehe ich oft ins Kino oder treffe Freunde. Abends mache ich meine Hausaufgaben und lese ein Buch. Um [[9]] Uhr gehe ich schlafen.",
+     "gaps": {
+      "7": [
+       "9",
+       "neun",
+       "9:00",
+       "09:00",
+       "9.00"
+      ],
+      "8": [
+       "12",
+       "zwölf",
+       "zwoelf",
+       "12:00",
+       "12.00"
+      ],
+      "9": [
+       "22:30",
+       "22.30",
+       "zweiundzwanzig dreißig",
+       "zweiundzwanzig dreissig"
+      ]
+     },
+     "points": 3,
+     "passage": 1,
+     "case_sensitive": false
+    },
+    {
+     "type": "gap_fill",
+     "question": "Hören Sie noch einmal. – Yana tinglang va tarjimadagi bo'sh joylarni to'ldiring. (1)",
+     "text": "Salom! Mening ismim Tom. Men sizlarga hafta oxirim haqida gapirib bermoqchiman. Shanba kuni men [[1]] da uyg'onaman. Men [[2]] da nonushta qilaman va keyin sayrga chiqaman. [[3]] da do'stlarim bilan uchrashaman va parkda futbol o'ynaymiz. [[4]] da uyda tushlik qilaman. Tushdan keyin ozgina nemis tilini o'rganaman va kitob o'qiyman. [[5]] da xaridga boraman va keyin kechki ovqat yeyman. Kechqurun televizor ko'raman yoki musiqa tinglayman. [[6]] da yotaman.",
+     "gaps": {
+      "1": [
+       "8:00",
+       "08:00",
+       "8.00",
+       "8"
+      ],
+      "2": [
+       "8:30",
+       "08:30",
+       "8.30"
+      ],
+      "3": [
+       "11:00",
+       "11.00",
+       "11"
+      ],
+      "4": [
+       "13:00",
+       "13.00",
+       "13"
+      ],
+      "5": [
+       "18:00",
+       "18.00",
+       "18"
+      ],
+      "6": [
+       "23:00",
+       "23.00",
+       "23"
+      ]
+     },
+     "points": 6,
+     "passage": 1,
+     "case_sensitive": false
+    },
+    {
+     "type": "gap_fill",
+     "question": "Hören Sie noch einmal. – Yana tinglang va tarjimadagi bo'sh joylarni to'ldiring. (2)",
+     "text": "Yakshanba kuni biroz kechroq uyg'onaman, [[7]] da. Men shoshilmay nonushta qilaman va keyin onamga uy ishlarida yordam beraman. [[8]] da oilam bilan kafega boraman yoki uyda birga ovqatlanamiz. Tushdan keyin ko'pincha kinoga boraman yoki do'stlarim bilan uchrashaman. Kechqurun uy vazifalarini qilaman va kitob o'qiyman. [[9]] da yotaman.",
+     "gaps": {
+      "7": [
+       "9:00",
+       "09:00",
+       "9.00",
+       "9"
+      ],
+      "8": [
+       "12:00",
+       "12.00",
+       "12"
+      ],
+      "9": [
+       "22:30",
+       "22.30"
+      ]
+     },
+     "points": 3,
+     "passage": 1,
+     "case_sensitive": false
+    }
+   ]
+  },
+  {
+   "content_id": "vizu-a1buch-l05-schreiben-01",
+   "level": "A1",
+   "module": 1,
+   "lesson": 5,
+   "skill": "schreiben",
+   "title": "Schreiben: Mein Tagesablauf",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": 114,
+    "key_source": "Kalitlar S. 114 (erkin javob, Namuna)"
+   },
+   "prompt": "Schreiben Sie über Ihren Tagesablauf. Schreiben Sie vollständige Sätze. – Kun tartibingizni yozing.\n\nKirish: Hallo! Ich heiße … . Ich bin … Jahre alt. / Ich bin … . / Ich arbeite als … .\nErtalab (Morgen): Ich stehe um … Uhr auf. Ich frühstücke um … Uhr. Ich gehe um … Uhr zur Schule / zur Arbeit.\nTushlik (Mittag): Um … Uhr esse ich Mittag. Ich lerne / arbeite / spiele um … Uhr. Ich treffe Freunde um … Uhr.\nKechki vaqt (Abend): Ich esse um … Uhr Abendessen. Am Abend sehe ich fern / höre ich Musik / lese ich ein Buch. Um … Uhr gehe ich ins Bett.\nYakun (Schluss): Mein Tag ist interessant. / Ich habe viel Spaß.",
+   "task_type": "description",
+   "audience": "Mein Tagesablauf – Mening kun tartibim.",
+   "ai_instructions": "Kalitlar S. 114: erkin javob. Namuna: Hallo! Ich heiße Ali. Ich bin 17 Jahre alt. Ich bin Student. Ich stehe um 6 Uhr auf. Ich frühstücke um 7 Uhr. Ich gehe um 8 Uhr zur Schule. Um 13 Uhr esse ich Mittag. Ich lerne um 15 Uhr. Ich treffe Freunde um 17 Uhr. Ich esse um 19 Uhr Abendessen. Am Abend lese ich ein Buch. Um 22 Uhr gehe ich ins Bett. Mein Tag ist interessant."
+  },
+  {
+   "content_id": "vizu-a1buch-l05-sprechen-01",
+   "level": "A1",
+   "module": 1,
+   "lesson": 5,
+   "skill": "sprechen",
+   "title": "Ja/Nein-Fragen (ha/yo'q savollar)",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": 115,
+    "key_source": "Kalitlar S. 115-116 (namuna javoblar)"
+   },
+   "topic": "Ja/Nein-Fragen",
+   "prompt": "Beantworte die Fragen. Sprich in ganzen Sätzen und erzähle mehr! – To'liq gap bilan javob bering.",
+   "questions": [
+    "Lernst du Deutsch? – Sen nemis tilini o'rganyapsanmi?",
+    "Arbeitest du heute? – Sen bugun ishlayapsanmi?",
+    "Wohnst du in Berlin? – Sen Berlinda yashaysanmi?",
+    "Magst du Pizza? – Sen pitsani yoqtirasanmi?",
+    "Hast du Geschwister? – Aka-uka yoki opa-singillaring bormi?",
+    "Trinkst du Kaffee? – Sen qahva ichasanmi?",
+    "Spielst du Fußball? – Sen futbol o'ynaysanmi?",
+    "Gehst du zur Schule? – Sen maktabga borasanmi?",
+    "Isst du gern Obst? – Sen meva yeyishni yoqtirasanmi?",
+    "Fährst du mit dem Fahrrad? – Sen velosipedda yurasanmi?"
+   ],
+   "sample_answer": "1. Ja, ich lerne Deutsch. 2. Nein, ich arbeite heute nicht. 3. Nein, ich wohne in Namangan. 4. Ja, ich mag Pizza. 5. Ja, ich habe zwei Geschwister. 6. Nein, ich trinke keinen Kaffee. 7. Ja, ich spiele Fußball. 8. Ja, ich gehe zur Schule. 9. Ja, ich esse gern Obst. 10. Ja, ich fahre mit dem Fahrrad.",
+   "response_type": "monolog",
+   "min_duration": 0,
+   "max_duration": 300
+  },
+  {
+   "content_id": "vizu-a1buch-l05-sprechen-02",
+   "level": "A1",
+   "module": 1,
+   "lesson": 5,
+   "skill": "sprechen",
+   "title": "W-Fragen (kim, nima, qayerda, qachon, nega)",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": 116,
+    "key_source": "Kalitlar S. 115-116 (namuna javoblar)"
+   },
+   "topic": "W-Fragen",
+   "prompt": "Beantworte die Fragen. Sprich in ganzen Sätzen und erzähle mehr! – To'liq gap bilan javob bering.",
+   "questions": [
+    "Wie heißt du? – Isming nima?",
+    "Wo wohnst du? – Qayerda yashaysan?",
+    "Was machst du gern? – Nima qilishni yoqtirasan?",
+    "Wann stehst du auf? – Qachon uyg'onasan?",
+    "Mit wem spielst du Fußball? – Kim bilan futbol o'ynaysan?",
+    "Warum lernst du Deutsch? – Nega nemis tilini o'rganyapsan?",
+    "Was isst du zum Frühstück? – Nonushtada nima yeysan?",
+    "Wo gehst du einkaufen? – Qayerda xarid qilasan?",
+    "Welche Musik hörst du gern? – Qaysi musiqani tinglashni yoqtirasan?",
+    "Wie spät ist es jetzt? – Hozir soat necha?"
+   ],
+   "sample_answer": "1. Ich heiße Ali. 2. Ich wohne in Namangan. 3. Ich spiele gern Fußball. 4. Ich stehe um 7 Uhr auf. 5. Ich spiele mit meinen Freunden. 6. Ich lerne Deutsch, denn ich möchte in Deutschland arbeiten. 7. Ich esse Brot und Käse. 8. Ich gehe im Supermarkt einkaufen. 9. Ich höre gern Popmusik. 10. Es ist zehn Uhr.",
+   "response_type": "monolog",
+   "min_duration": 0,
+   "max_duration": 300
+  },
+  {
+   "content_id": "vizu-a1buch-l05-wortschatz-01",
+   "level": "A1",
+   "module": 1,
+   "lesson": 5,
+   "skill": "wortschatz",
+   "title": "Wortschatz Modul 5",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": "117-119"
+   },
+   "words": [
+    {
+     "word": "lernen",
+     "translation": "o'rganmoq",
+     "group": "Verben · Fe'llar"
+    },
+    {
+     "word": "arbeiten",
+     "translation": "ishlamoq",
+     "group": "Verben · Fe'llar"
+    },
+    {
+     "word": "wohnen",
+     "translation": "yashamoq",
+     "group": "Verben · Fe'llar"
+    },
+    {
+     "word": "schlafen",
+     "translation": "uxlamoq",
+     "group": "Verben · Fe'llar"
+    },
+    {
+     "word": "spielen",
+     "translation": "o'ynamoq",
+     "group": "Verben · Fe'llar"
+    },
+    {
+     "word": "tanzen",
+     "translation": "raqsga tushmoq",
+     "group": "Verben · Fe'llar"
+    },
+    {
+     "word": "lesen",
+     "translation": "o'qimoq",
+     "group": "Verben · Fe'llar"
+    },
+    {
+     "word": "schreiben",
+     "translation": "yozmoq",
+     "group": "Verben · Fe'llar"
+    },
+    {
+     "word": "essen",
+     "translation": "yemoq",
+     "group": "Verben · Fe'llar"
+    },
+    {
+     "word": "trinken",
+     "translation": "ichmoq",
+     "group": "Verben · Fe'llar"
+    },
+    {
+     "word": "gehen",
+     "translation": "bormoq",
+     "group": "Verben · Fe'llar"
+    },
+    {
+     "word": "um … Uhr",
+     "translation": "soat … da",
+     "group": "Zeit und Tag · Vaqt va kun"
+    },
+    {
+     "word": "morgens",
+     "translation": "ertalab",
+     "group": "Zeit und Tag · Vaqt va kun"
+    },
+    {
+     "word": "mittags",
+     "translation": "tush payti",
+     "group": "Zeit und Tag · Vaqt va kun"
+    },
+    {
+     "word": "nachmittags",
+     "translation": "tushdan keyin",
+     "group": "Zeit und Tag · Vaqt va kun"
+    },
+    {
+     "word": "abends",
+     "translation": "kechqurun",
+     "group": "Zeit und Tag · Vaqt va kun"
+    },
+    {
+     "word": "nachts",
+     "translation": "tunda",
+     "group": "Zeit und Tag · Vaqt va kun"
+    },
+    {
+     "word": "heute",
+     "translation": "bugun",
+     "group": "Zeit und Tag · Vaqt va kun"
+    },
+    {
+     "word": "am Wochenende",
+     "translation": "hafta oxirida",
+     "group": "Zeit und Tag · Vaqt va kun"
+    },
+    {
+     "word": "Haus",
+     "translation": "uy",
+     "article": "das",
+     "group": "Orte · Joy nomlari"
+    },
+    {
+     "word": "Straße",
+     "translation": "ko'cha",
+     "article": "die",
+     "group": "Orte · Joy nomlari"
+    },
+    {
+     "word": "Büro",
+     "translation": "idora",
+     "article": "das",
+     "group": "Orte · Joy nomlari"
+    },
+    {
+     "word": "Café",
+     "translation": "kafe",
+     "article": "das",
+     "group": "Orte · Joy nomlari"
+    },
+    {
+     "word": "Park",
+     "translation": "park",
+     "article": "der",
+     "group": "Orte · Joy nomlari"
+    },
+    {
+     "word": "Bibliothek",
+     "translation": "kutubxona",
+     "article": "die",
+     "group": "Orte · Joy nomlari"
+    },
+    {
+     "word": "Schule",
+     "translation": "maktab",
+     "article": "die",
+     "group": "Orte · Joy nomlari"
+    },
+    {
+     "word": "Universität",
+     "translation": "universitet",
+     "article": "die",
+     "group": "Orte · Joy nomlari"
+    },
+    {
+     "word": "aufstehen",
+     "translation": "uyg'onib turmoq",
+     "group": "Alltag · Kundalik iboralar"
+    },
+    {
+     "word": "frühstücken",
+     "translation": "nonushta qilmoq",
+     "group": "Alltag · Kundalik iboralar"
+    },
+    {
+     "word": "zu Mittag essen",
+     "translation": "tushlik qilmoq",
+     "group": "Alltag · Kundalik iboralar"
+    },
+    {
+     "word": "zu Abend essen",
+     "translation": "kechki ovqat yemoq",
+     "group": "Alltag · Kundalik iboralar"
+    },
+    {
+     "word": "fernsehen",
+     "translation": "televizor ko'rmoq",
+     "group": "Alltag · Kundalik iboralar"
+    },
+    {
+     "word": "Musik hören",
+     "translation": "musiqa tinglamoq",
+     "group": "Alltag · Kundalik iboralar"
+    },
+    {
+     "word": "ins Kino gehen",
+     "translation": "kinoga bormoq",
+     "group": "Alltag · Kundalik iboralar"
+    },
+    {
+     "word": "Hausaufgaben machen",
+     "translation": "uy vazifasini qilmoq",
+     "group": "Alltag · Kundalik iboralar"
+    },
+    {
+     "word": "spazieren gehen",
+     "translation": "sayr qilmoq",
+     "group": "Alltag · Kundalik iboralar"
+    },
+    {
+     "word": "einkaufen gehen",
+     "translation": "xaridga bormoq",
+     "group": "Alltag · Kundalik iboralar"
+    },
+    {
+     "word": "wer",
+     "translation": "kim",
+     "group": "Fragewörter · So'roq so'zlari"
+    },
+    {
+     "word": "was",
+     "translation": "nima",
+     "group": "Fragewörter · So'roq so'zlari"
+    },
+    {
+     "word": "wo",
+     "translation": "qayerda",
+     "group": "Fragewörter · So'roq so'zlari"
+    },
+    {
+     "word": "wann",
+     "translation": "qachon",
+     "group": "Fragewörter · So'roq so'zlari"
+    },
+    {
+     "word": "warum",
+     "translation": "nima uchun",
+     "group": "Fragewörter · So'roq so'zlari"
+    },
+    {
+     "word": "mit wem",
+     "translation": "kim bilan",
+     "group": "Fragewörter · So'roq so'zlari"
+    },
+    {
+     "word": "welche",
+     "translation": "qaysi",
+     "group": "Fragewörter · So'roq so'zlari"
+    },
+    {
+     "word": "wie",
+     "translation": "qanday",
+     "group": "Fragewörter · So'roq so'zlari"
+    },
+    {
+     "word": "wohin",
+     "translation": "qayerga",
+     "group": "Fragewörter · So'roq so'zlari"
+    },
+    {
+     "word": "ja",
+     "translation": "ha",
+     "group": "Wichtige Wörter · Boshqa muhim so'zlar"
+    },
+    {
+     "word": "nein",
+     "translation": "yo'q",
+     "group": "Wichtige Wörter · Boshqa muhim so'zlar"
+    },
+    {
+     "word": "gern",
+     "translation": "yoqtirib, bajonidil",
+     "group": "Wichtige Wörter · Boshqa muhim so'zlar"
+    },
+    {
+     "word": "viel Spaß",
+     "translation": "yaxshi vaqt o'tkazing",
+     "group": "Wichtige Wörter · Boshqa muhim so'zlar"
+    },
+    {
+     "word": "interessant",
+     "translation": "qiziqarli",
+     "group": "Wichtige Wörter · Boshqa muhim so'zlar"
+    },
+    {
+     "word": "zu Hause",
+     "translation": "uyda",
+     "group": "Wichtige Wörter · Boshqa muhim so'zlar"
+    }
+   ],
+   "exercises": [],
+   "auto_practice": false
+  }
+ ]
+}

@@ -121,3 +121,6 @@ mobile/keys/
 *.dpapi
 keystore.properties
 
+# Books / source PDFs (local only, never deployed)
+kitoblar/
+

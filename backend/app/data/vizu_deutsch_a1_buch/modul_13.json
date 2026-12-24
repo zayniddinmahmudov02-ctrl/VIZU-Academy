@@ -1,0 +1,700 @@
+{
+ "schema_version": "1.2",
+ "language": "de",
+ "source": "vizu-deutsch-a1-buch",
+ "items": [
+  {
+   "content_id": "vizu-a1buch-l13-frage-01",
+   "level": "A1",
+   "module": 1,
+   "lesson": 13,
+   "skill": "frage",
+   "title": "Frage des Themas: Wie ist die Situation im Büro?",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": 291,
+    "key_source": "Buch S. 291 (Fragen ohne Kalitlar-Schlüssel: freie Antwort)"
+   },
+   "prompt": "Wie ist die Situation im Büro? – Ofisdagi vaziyat qanday?",
+   "questions": [
+    "Teamarbeit: Zusammen arbeiten und Aufgaben teilen.",
+    "Zeitmanagement: Arbeitszeiten planen und Termine einhalten.",
+    "Aufgaben: Projekte planen, Aufgaben erledigen und Ziele erreichen.",
+    "Herausforderungen: Stress, viele Aufgaben und knappe Deadlines meistern.",
+    "Erfolg: Gute Organisation und Motivation führen zum Erfolg."
+   ],
+   "min_duration": 0,
+   "max_duration": 300
+  },
+  {
+   "content_id": "vizu-a1buch-l13-grammatik-01",
+   "level": "A1",
+   "module": 1,
+   "lesson": 13,
+   "skill": "grammatik",
+   "title": "Grammatik: Modalverben im Präteritum",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": "292-299"
+   },
+   "rules": [
+    {
+     "title": "Modalverben im Präteritum: Qoida",
+     "html": "<p><b>Präteritum</b> = o'tgan zamon. Modal fe'lga <b>-te</b> qo'shiladi, <b>ö, ü</b> nuqtalari tushadi. Asosiy fe'l (Infinitiv) gap <b>oxirida</b> turadi.</p><table><thead><tr><th>ega</th><th>modal fe'l</th><th>…</th><th>Infinitiv</th></tr></thead><tbody><tr><td>Ich</td><td><b>konnte</b></td><td>gestern nicht</td><td>kommen.</td></tr><tr><td>Wir</td><td><b>mussten</b></td><td>lange</td><td>arbeiten.</td></tr></tbody></table><table><thead><tr><th>Infinitiv</th><th>Präteritum</th><th>Ma'nosi</th></tr></thead><tbody><tr><td>können</td><td><b>konnte</b></td><td>…a olardi</td></tr><tr><td>müssen</td><td><b>musste</b></td><td>kerak edi</td></tr><tr><td>wollen</td><td><b>wollte</b></td><td>xohlardi</td></tr><tr><td>dürfen</td><td><b>durfte</b></td><td>mumkin edi</td></tr><tr><td>sollen</td><td><b>sollte</b></td><td>…ishi kerak edi</td></tr><tr><td>mögen</td><td><b>mochte</b></td><td>yoqtirardi</td></tr></tbody></table><table><thead><tr><th>Shaxs</th><th>Qo'shimcha</th><th>Misol</th></tr></thead><tbody><tr><td>ich / er, sie, es</td><td>-te</td><td>konnte</td></tr><tr><td>du</td><td>-test</td><td>konntest</td></tr><tr><td>wir / sie, Sie</td><td>-ten</td><td>konnten</td></tr><tr><td>ihr</td><td>-tet</td><td>konntet</td></tr></tbody></table><p><i>ich va er / sie / es shakli bir xil: ich konnte, er konnte.</i></p>"
+    },
+    {
+     "title": "können · müssen",
+     "html": "<p><b>KÖNNEN → konnte</b> (qila olish: ö → o)</p><table><thead><tr><th>Nemischa</th><th>O'zbekcha</th></tr></thead><tbody><tr><td>Ich konnte kommen.</td><td>Men kela oldim.</td></tr><tr><td>Du konntest Deutsch sprechen.</td><td>Sen nemischa gaplasha olding.</td></tr><tr><td>Er konnte Auto fahren.</td><td>U mashina hayday oldi.</td></tr><tr><td>Wir konnten heute lernen.</td><td>Biz bugun o'qiy oldik.</td></tr><tr><td>Ihr konntet schnell helfen.</td><td>Sizlar tez yordam bera oldingizlar.</td></tr><tr><td>Sie konnten bleiben.</td><td>Siz (ular) qola oldingiz (oldilar).</td></tr></tbody></table><p><i>Davom ettiring (erkin javob): Ich konnte früher gut … , nicht … · Warum konnten Sie nicht …?</i></p><p><b>MÜSSEN → musste</b> (majburiyat: ü → u)</p><table><thead><tr><th>Nemischa</th><th>O'zbekcha</th></tr></thead><tbody><tr><td>Ich musste kommen.</td><td>Men kelishim kerak edi.</td></tr><tr><td>Du musstest Deutsch lernen.</td><td>Sen nemischa o'rganishing kerak edi.</td></tr><tr><td>Er musste Auto fahren.</td><td>U mashina haydashi kerak edi.</td></tr><tr><td>Wir mussten heute arbeiten.</td><td>Biz bugun ishlashimiz kerak edi.</td></tr><tr><td>Ihr musstet schnell gehen.</td><td>Sizlar tez ketishingiz kerak edi.</td></tr><tr><td>Sie mussten bleiben.</td><td>Siz (ular) qolishingiz (qolishlari) kerak edi.</td></tr></tbody></table><p><i>Davom ettiring (erkin javob): Ich musste gestern … · Wir mussten … · Sie mussten um 9 Uhr Tabletten einnehmen.</i></p>"
+    },
+    {
+     "title": "wollen",
+     "html": "<p><b>WOLLEN → wollte</b> (xohish: o'zak o'zgarmaydi)</p><table><thead><tr><th>Nemischa</th><th>O'zbekcha</th></tr></thead><tbody><tr><td>Ich wollte kommen.</td><td>Men kelmoqchi edim.</td></tr><tr><td>Du wolltest Deutsch sprechen.</td><td>Sen nemischa gaplashmoqchi eding.</td></tr><tr><td>Er wollte Auto fahren.</td><td>U mashina haydamoqchi edi.</td></tr><tr><td>Wir wollten heute lernen.</td><td>Biz bugun o'qimoqchi edik.</td></tr><tr><td>Ihr wolltet helfen.</td><td>Sizlar yordam bermoqchi edingizlar.</td></tr><tr><td>Sie wollten bleiben.</td><td>Siz (ular) qolmoqchi edingiz (edilar).</td></tr></tbody></table><p><i>„Ich wollte …, aber …“ = …moqchi edim, lekin …</i></p><p><i>Davom ettiring: Ich wollte kommen, aber … (erkin javob) · Wir wollten uns heute treffen. Hast du das vergessen? · Du wolltest mich anrufen, aber du hast nicht angerufen.</i></p>"
+    },
+    {
+     "title": "dürfen · sollen",
+     "html": "<p><b>DÜRFEN → durfte</b> (ruxsat: ü → u)</p><table><thead><tr><th>Nemischa</th><th>O'zbekcha</th></tr></thead><tbody><tr><td>Ich durfte kommen.</td><td>Menga kelish mumkin edi.</td></tr><tr><td>Du durftest Deutsch sprechen.</td><td>Senga nemischa gaplashish mumkin edi.</td></tr><tr><td>Er durfte Auto fahren.</td><td>Unga mashina haydash mumkin edi.</td></tr><tr><td>Wir durften heute gehen.</td><td>Bizga bugun ketish mumkin edi.</td></tr><tr><td>Ihr durftet helfen.</td><td>Sizlarga yordam berish mumkin edi.</td></tr><tr><td>Sie durften bleiben.</td><td>Sizga (ularga) qolish mumkin edi.</td></tr></tbody></table><p><i>durfte nicht = mumkin emas edi · Sie durften gestern in den Urlaub fahren. Warum sind Sie heute bei der Arbeit?</i></p><p><b>SOLLEN → sollte</b> (topshiriq, maslahat: o'zak o'zgarmaydi)</p><table><thead><tr><th>Nemischa</th><th>O'zbekcha</th></tr></thead><tbody><tr><td>Ich sollte kommen.</td><td>Men kelishim kerak edi (birov aytgan).</td></tr><tr><td>Du solltest Deutsch lernen.</td><td>Sen nemischa o'rganishing kerak edi.</td></tr><tr><td>Er sollte Auto fahren.</td><td>U mashina haydashi kerak edi.</td></tr><tr><td>Wir sollten heute arbeiten.</td><td>Biz bugun ishlashimiz kerak edi.</td></tr><tr><td>Ihr solltet helfen.</td><td>Sizlar yordam berishingiz kerak edi.</td></tr><tr><td>Sie sollten bleiben.</td><td>Siz (ular) qolishingiz (qolishlari) kerak edi.</td></tr></tbody></table><p><i>sollte = kimdir aytgan yoki maslahat bergan · Sie sollten drei Tage zu Hause bleiben. Mein Arzt sagte, ich sollte … · Mein Chef sagte, ich sollte … (erkin javob)</i></p>"
+    },
+    {
+     "title": "mögen",
+     "html": "<p><b>MÖGEN → mochte</b> (yoqtirish: ö → o, g → ch)</p><table><thead><tr><th>Nemischa</th><th>O'zbekcha</th></tr></thead><tbody><tr><td>Ich mochte Pizza.</td><td>Men pitsani yoqtirardim.</td></tr><tr><td>Du mochtest Deutsch.</td><td>Sen nemis tilini yoqtirarding.</td></tr><tr><td>Er mochte Musik.</td><td>U musiqani yoqtirardi.</td></tr><tr><td>Wir mochten die Schule.</td><td>Biz maktabni yoqtirardik.</td></tr><tr><td>Ihr mochtet Sport.</td><td>Sizlar sportni yoqtirardingizlar.</td></tr><tr><td>Sie mochten Kaffee.</td><td>Siz (ular) qahvani yoqtirardingiz (yoqtirardilar).</td></tr></tbody></table><p><i>Ko'pincha ot bilan: Ich mochte Pizza. · Davom ettiring (erkin javob): Als Kind mochte ich … · Ich mochte … nicht.</i></p>"
+    }
+   ],
+   "exercises": [
+    {
+     "title": "Grammatik Aufgaben: Text 1–3",
+     "source": "book",
+     "questions": [
+      {
+       "type": "gap_fill",
+       "question": "Text 1 – Reise nach Berlin: Ergänzen Sie im Präteritum. – Qavsdagi fe'lni o'tgan zamonda yozing.",
+       "text": "Letzten Monat [[1]] (wollen) ich nach Berlin fahren. Ich [[2]] (müssen) sehr früh aufstehen. Am Bahnhof [[3]] (können) ich mein Ticket nicht finden. Ein Mann [[4]] (können) mir helfen. Im Hotel [[5]] (wollen) ich länger bleiben, aber es war teuer. Am Abend [[6]] (können) ich die Stadt besichtigen.",
+       "gaps": {
+        "1": [
+         "wollte"
+        ],
+        "2": [
+         "musste"
+        ],
+        "3": [
+         "konnte"
+        ],
+        "4": [
+         "konnte"
+        ],
+        "5": [
+         "wollte"
+        ],
+        "6": [
+         "konnte"
+        ]
+       },
+       "points": 6,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Text 2 – Schulzeit: Ergänzen Sie im Präteritum. – Qavsdagi fe'lni o'tgan zamonda yozing.",
+       "text": "In der Schule [[1]] (müssen) wir jeden Tag viele Aufgaben machen. Ich [[2]] (können) Mathe nicht verstehen. Mein Freund [[3]] (können) mir alles erklären. Wir [[4]] (dürfen) in der Pause nicht laut sein. Unsere Lehrerin sagte, wir [[5]] (sollen) mehr lernen. Nach der Schule [[6]] (dürfen) ich nach Hause gehen.",
+       "gaps": {
+        "1": [
+         "mussten"
+        ],
+        "2": [
+         "konnte"
+        ],
+        "3": [
+         "konnte"
+        ],
+        "4": [
+         "durften"
+        ],
+        "5": [
+         "sollten"
+        ],
+        "6": [
+         "durfte"
+        ]
+       },
+       "points": 6,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Text 3 – Familienabend: Ergänzen Sie im Präteritum. – Qavsdagi fe'lni o'tgan zamonda yozing.",
+       "text": "Gestern [[1]] (wollen) wir zusammen kochen. Meine Mutter [[2]] (wollen) eine Suppe machen. Ich [[3]] (sollen) den Tisch decken. Mein Bruder [[4]] (können) nicht helfen, weil er krank war. Wir [[5]] (dürfen) lange fernsehen. Am Ende [[6]] (wollen) ich noch Musik hören.",
+       "gaps": {
+        "1": [
+         "wollten"
+        ],
+        "2": [
+         "wollte"
+        ],
+        "3": [
+         "sollte"
+        ],
+        "4": [
+         "konnte"
+        ],
+        "5": [
+         "durften"
+        ],
+        "6": [
+         "wollte"
+        ]
+       },
+       "points": 6,
+       "passage": 1,
+       "case_sensitive": false
+      }
+     ],
+     "instruction": "Ergänzen Sie im Präteritum. – Qavsdagi fe'lni o'tgan zamonda yozing. Namuna: Ich … (müssen) arbeiten. → Ich musste arbeiten. ich / er: -te · du: -test · wir / sie: -ten · ihr: -tet"
+    },
+    {
+     "title": "Grammatik Aufgaben: Text 4–6",
+     "source": "book",
+     "questions": [
+      {
+       "type": "gap_fill",
+       "question": "Text 4 – Sporttag: Ergänzen Sie im Präteritum. – Qavsdagi fe'lni o'tgan zamonda yozing.",
+       "text": "Am Samstag [[1]] (wollen) wir am Sportfest teilnehmen. Ich [[2]] (können) sehr schnell laufen. Mein Freund [[3]] (können) leider nicht kommen. Wir [[4]] (müssen) lange trainieren. Der Trainer sagte, wir [[5]] (sollen) mehr üben. Am Ende [[6]] (dürfen) wir früher nach Hause gehen.",
+       "gaps": {
+        "1": [
+         "wollten"
+        ],
+        "2": [
+         "konnte"
+        ],
+        "3": [
+         "konnte"
+        ],
+        "4": [
+         "mussten"
+        ],
+        "5": [
+         "sollten"
+        ],
+        "6": [
+         "durften"
+        ]
+       },
+       "points": 6,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Text 5 – Krankenhaus: Ergänzen Sie im Präteritum. – Qavsdagi fe'lni o'tgan zamonda yozing.",
+       "text": "Letzte Woche [[1]] (müssen) ich ins Krankenhaus gehen. Ich [[2]] (können) nicht arbeiten. Der Arzt sagte, ich [[3]] (sollen) viel Wasser trinken. Ich [[4]] (müssen) im Bett bleiben. Meine Schwester [[5]] (wollen) mich besuchen. Zum Glück [[6]] (dürfen) ich bald nach Hause gehen.",
+       "gaps": {
+        "1": [
+         "musste"
+        ],
+        "2": [
+         "konnte"
+        ],
+        "3": [
+         "sollte"
+        ],
+        "4": [
+         "musste"
+        ],
+        "5": [
+         "wollte"
+        ],
+        "6": [
+         "durfte"
+        ]
+       },
+       "points": 6,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Text 6 – Kindheit: Ergänzen Sie im Präteritum. – Qavsdagi fe'lni o'tgan zamonda yozing.",
+       "text": "Als Kind [[1]] (können) ich nicht schwimmen. Meine Eltern [[2]] (wollen) mir helfen. Ich [[3]] (müssen) jeden Tag üben. Wir [[4]] (dürfen) abends nicht lange draußen bleiben. In der Schule [[5]] (sollen) ich viele Bücher lesen. Am Wochenende [[6]] (dürfen) ich mit Freunden spielen.",
+       "gaps": {
+        "1": [
+         "konnte"
+        ],
+        "2": [
+         "wollten"
+        ],
+        "3": [
+         "musste"
+        ],
+        "4": [
+         "durften"
+        ],
+        "5": [
+         "sollte"
+        ],
+        "6": [
+         "durfte"
+        ]
+       },
+       "points": 6,
+       "passage": 1,
+       "case_sensitive": false
+      }
+     ],
+     "instruction": "Ergänzen Sie im Präteritum. – Qavsdagi fe'lni o'tgan zamonda yozing. Namuna: Ich … (müssen) arbeiten. → Ich musste arbeiten. ich / er: -te · du: -test · wir / sie: -ten · ihr: -tet"
+    }
+   ]
+  },
+  {
+   "content_id": "vizu-a1buch-l13-lesen-01",
+   "level": "A1",
+   "module": 1,
+   "lesson": 13,
+   "skill": "lesen",
+   "title": "Lesen: E-Mails und Überschriften",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": "300-301",
+    "key_source": "Kalitlar S. 16 (Text A = 2, B = 4, C = 3, D = 1)"
+   },
+   "instruction": "Ordnen Sie die passenden Überschriften zu. – Mos sarlavhani tanlang.",
+   "passages": [
+    {
+     "title": "Text A",
+     "text": "Sehr geehrter Herr Becker,\nich hatte gestern einen Termin in Ihrer Praxis.\nLeider konnte ich nicht kommen, weil ich krank war.\nIch musste zu Hause bleiben und mich ausruhen.\nKönnten Sie mir bitte einen neuen Termin geben?\nMit freundlichen Grüßen\nAnna Weber"
+    },
+    {
+     "title": "Text B",
+     "text": "Sehr geehrter Herr Wagner,\nleider konnte ich gestern nicht zu unserem Termin kommen.\nIch musste kurzfristig an einer wichtigen Besprechung teilnehmen.\nKönnten wir bitte einen neuen Termin vereinbaren?\nVielen Dank für Ihr Verständnis.\nMit freundlichen Grüßen\nJulia Fischer"
+    },
+    {
+     "title": "Text C",
+     "text": "Sehr geehrte Frau Hoffmann,\nvielen Dank für unser Treffen letzte Woche.\nWir wollten über das neue Projekt sprechen und konnten gute Ideen sammeln.\nAm Ende mussten wir einen klaren Plan machen.\nIch freue mich auf die weitere Zusammenarbeit.\nMit freundlichen Grüßen\nThomas Schneider"
+    },
+    {
+     "title": "Text D",
+     "text": "Sehr geehrte Frau Schneider,\nvielen Dank für das Gespräch am Montag.\nIch konnte viele Informationen über die Stelle bekommen.\nIch musste noch einige Dokumente vorbereiten und habe sie heute geschickt.\nIch freue mich sehr auf Ihre Antwort.\nMit freundlichen Grüßen\nLukas Müller"
+    }
+   ],
+   "questions": [
+    {
+     "type": "matching",
+     "question": "Welche Überschrift passt zu welchem Text? – Qaysi sarlavha qaysi matnga mos?",
+     "items": [
+      "Text A",
+      "Text B",
+      "Text C",
+      "Text D"
+     ],
+     "targets": [
+      "Bewerbungsgespräch – Dank für das Gespräch",
+      "Verpasster Arzttermin – Bitte um neuen Termin",
+      "Geschäftstreffen – Erfolgreiche Zusammenarbeit",
+      "Termin verschoben – Neuer Termin gewünscht"
+     ],
+     "pairs": {
+      "1": "B",
+      "2": "D",
+      "3": "C",
+      "4": "A"
+     },
+     "points": 4,
+     "passage": 1
+    }
+   ]
+  },
+  {
+   "content_id": "vizu-a1buch-l13-hoeren-01",
+   "level": "A1",
+   "module": 1,
+   "lesson": 13,
+   "skill": "hoeren",
+   "title": "Hören: Nachrichten am Telefon",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": 302,
+    "audio_label": "A1-13"
+   },
+   "instruction": "Hören Sie und kreuzen Sie an. – Tinglang va belgilang.",
+   "audio_file": "A1-13.mp3",
+   "transcript": "Nachricht eins.\nGuten Tag, hier ist Markus Klein. Ich konnte heute leider nicht zu unserem Termin kommen. Bitte rufen Sie mich zurück.\nNachricht zwei.\nHallo Frau Berger, hier ist Leon Schmidt. Ich musste länger arbeiten und komme 30 Minuten später. Vielen Dank für Ihr Verständnis.\nNachricht drei.\nGuten Morgen, Herr Koch, hier spricht Laura Neumann. Ich bin krank geworden und musste zu Hause bleiben. Wir können einen neuen Termin machen.\nNachricht vier.\nHallo, hier ist Tim Wagner. Ich wollte heute zum Meeting kommen, aber ich konnte keinen Parkplatz finden. Können wir bitte einen neuen Termin vereinbaren?\nNachricht fünf.\nGuten Tag, Frau Sommer, hier ist Jana Hoffmann. Der Zug hatte Verspätung und ich konnte nicht pünktlich sein. Ich bin in 20 Minuten da.\nNachricht sechs.\nHallo Herr Braun, hier spricht Daniel Fischer. Ich musste kurzfristig zu einem anderen Termin gehen. Könnten wir das Treffen auf morgen verschieben?",
+   "questions": [
+    {
+     "type": "multiple_choice",
+     "question": "1. Markus Klein: Was sagt Markus?",
+     "options": [
+      "Er war krank.",
+      "Er konnte nicht zum Termin kommen.",
+      "Er hatte keinen Parkplatz."
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "2. Leon Schmidt: Wie spät kommt Leon?",
+     "options": [
+      "30 Minuten später.",
+      "20 Minuten später.",
+      "Er kommt nicht."
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "3. Laura Neumann: Warum musste Laura zu Hause bleiben?",
+     "options": [
+      "Sie hatte viel Arbeit.",
+      "Sie war krank.",
+      "Sie hatte einen anderen Termin."
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "4. Tim Wagner: Was war sein Problem?",
+     "options": [
+      "Der Zug hatte Verspätung.",
+      "Er konnte keinen Parkplatz finden.",
+      "Er war krank."
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "5. Jana Hoffmann: Warum konnte sie nicht pünktlich sein?",
+     "options": [
+      "Sie musste arbeiten.",
+      "Sie wollte nicht kommen.",
+      "Der Zug hatte Verspätung."
+     ],
+     "correct_answer": "C",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "6. Daniel Fischer: Was möchte Daniel?",
+     "options": [
+      "Das Treffen verschieben.",
+      "Den Termin absagen.",
+      "30 Minuten später kommen."
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 1
+    }
+   ]
+  },
+  {
+   "content_id": "vizu-a1buch-l13-schreiben-01",
+   "level": "A1",
+   "module": 1,
+   "lesson": 13,
+   "skill": "schreiben",
+   "title": "Schreiben: Norasmiy xat (Freund Max)",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": 303,
+    "key_source": "Kalitlar S. 17 (erkin yozma ish)"
+   },
+   "prompt": "Norasmiy xat (do'stga – Max). Lesen Sie den Brief und schreiben Sie so. – Namunadek xat yozing.\n\nNamuna:\nHallo Max,\nes tut mir sehr leid. Ich konnte nicht zu deinem Geburtstag kommen, weil ich viel Arbeit hatte. Ich war lange im Büro und war sehr müde.\nAlles Gute zum Geburtstag! Ich wünsche dir viel Glück, Gesundheit und Erfolg im neuen Lebensjahr.\nAm Wochenende komme ich zu dir. Ich bringe dein Geschenk mit. Dann können wir zusammen Kuchen essen und Zeit verbringen.\nBis bald!\nDein Freund Alex\n\n5 bosqich:\n1. Salomlashish: Hallo Max,\n2. Sabab yozish: Es tut mir leid. Ich konnte nicht kommen. Ich hatte viel Arbeit.\n3. Tabrik yoki asosiy fikr: Alles Gute zum Geburtstag! Ich wünsche dir viel Glück und Gesundheit.\n4. Kelajak rejasi: Am Wochenende komme ich zu dir. Ich bringe dein Geschenk mit. Wir verbringen zusammen Zeit.\n5. Yakun: Bis bald! Dein Freund (Name)",
+   "task_type": "description",
+   "audience": "Informeller Brief an einen Freund. – Do'stga xat.",
+   "ai_instructions": "Kalitlar S. 17: erkin javob, namuna sahifada. Bewerte die 5 Teile des Briefs (Gruß, Grund, Glückwunsch, Plan, Schluss) und Modalverben im Präteritum."
+  },
+  {
+   "content_id": "vizu-a1buch-l13-schreiben-02",
+   "level": "A1",
+   "module": 1,
+   "lesson": 13,
+   "skill": "schreiben",
+   "title": "Schreiben: Rasmiy xat (Termin)",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": 304,
+    "key_source": "Kalitlar S. 17 (erkin yozma ish)"
+   },
+   "prompt": "Rasmiy xat (termin haqida). Lesen Sie den Brief und schreiben Sie so. – Namunadek xat yozing.\n\nNamuna:\nSehr geehrte Frau Schneider,\nleider konnte ich gestern nicht zu unserem Termin kommen.\nIch war krank und musste zu Hause bleiben.\nIch bitte um Entschuldigung. Können wir bitte einen neuen Termin machen?\nVielen Dank für Ihr Verständnis.\nMit freundlichen Grüßen\nAli Karimov\n\n5 bosqich:\n1. Rasmiy salom: Sehr geehrte Frau Schneider,\n2. Muammo: Leider konnte ich nicht kommen. Ich war krank.\n3. Uzr: Ich bitte um Entschuldigung.\n4. Iltimos: Können wir einen neuen Termin machen?\n5. Yakun: Mit freundlichen Grüßen, Vor- und Nachname",
+   "task_type": "description",
+   "audience": "Formeller Brief wegen eines Termins. – Termin haqida rasmiy xat.",
+   "ai_instructions": "Kalitlar S. 17: erkin javob, namuna sahifada. Bewerte die 5 Teile des formellen Briefs (Gruß, Problem, Entschuldigung, Bitte, Schluss) und Modalverben im Präteritum."
+  },
+  {
+   "content_id": "vizu-a1buch-l13-sprechen-01",
+   "level": "A1",
+   "module": 1,
+   "lesson": 13,
+   "skill": "sprechen",
+   "title": "Dialoge: Chef und Mitarbeiter · Arztpraxis",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": "305-306",
+    "key_source": "Kalitlar S. 17 (Dialoge werden zu zweit gelesen; keine Einzelantwort)"
+   },
+   "topic": "Termine",
+   "prompt": "Lesen Sie die Dialoge zu zweit. – Dialoglarni juftlikda o'qing (har bir rolni o'qing).\n\nGespräch zwischen Chef und Mitarbeiter\nHerr Schneider: Guten Morgen, Herr Meier. Warum konnten Sie gestern nicht zum Termin kommen?\nHerr Meier: Guten Morgen, Herr Schneider. Es tut mir leid. Ich musste kurzfristig zum Arzt gehen.\nHerr Schneider: Waren Sie krank?\nHerr Meier: Ja, ich hatte starke Bauchschmerzen und konnte nicht im Büro bleiben.\nHerr Schneider: Geht es Ihnen heute besser?\nHerr Meier: Ja, etwas besser. Ich kann heute wieder arbeiten.\nHerr Schneider: Gut. Können Sie den Termin morgen um 11 Uhr nachholen?\nHerr Meier: Ja, das ist kein Problem. Vielen Dank für Ihr Verständnis.\n\nTelefonat mit der Arztpraxis – Termin vereinbaren\nPraxis: Guten Tag, Praxis Dr. Weber. Wie kann ich Ihnen helfen?\nFrau Becker: Guten Tag. Mein Name ist Julia Becker. Ich möchte bitte einen Termin machen.\nPraxis: Was ist Ihr Problem?\nFrau Becker: Ich habe seit zwei Tagen Fieber und Kopfschmerzen. Ich konnte gestern nicht arbeiten.\nPraxis: Haben Sie morgen Zeit?\nFrau Becker: Ja, ich kann am Vormittag kommen.\nPraxis: Gut, dann haben Sie morgen um 10 Uhr einen Termin. Bitte bringen Sie Ihre Versicherungskarte mit.\nFrau Becker: Danke schön. Auf Wiederhören.",
+   "questions": [
+    "Warum konnten Sie gestern nicht zum Termin kommen?",
+    "Waren Sie krank?",
+    "Geht es Ihnen heute besser?",
+    "Können Sie den Termin morgen um 11 Uhr nachholen?",
+    "Wie kann ich Ihnen helfen? (Arztpraxis)",
+    "Was ist Ihr Problem?",
+    "Haben Sie morgen Zeit?"
+   ],
+   "sample_answer": "Praxis: Guten Tag, Praxis Dr. Weber. Wie kann ich Ihnen helfen?\nFrau Becker: Guten Tag. Mein Name ist Julia Becker. Ich möchte bitte einen Termin machen.\nPraxis: Was ist Ihr Problem?\nFrau Becker: Ich habe seit zwei Tagen Fieber und Kopfschmerzen. Ich konnte gestern nicht arbeiten.\nPraxis: Haben Sie morgen Zeit?\nFrau Becker: Ja, ich kann am Vormittag kommen.\nPraxis: Gut, dann haben Sie morgen um 10 Uhr einen Termin. Bitte bringen Sie Ihre Versicherungskarte mit.\nFrau Becker: Danke schön. Auf Wiederhören.",
+   "response_type": "dialog",
+   "min_duration": 0,
+   "max_duration": 300
+  },
+  {
+   "content_id": "vizu-a1buch-l13-wortschatz-01",
+   "level": "A1",
+   "module": 1,
+   "lesson": 13,
+   "skill": "wortschatz",
+   "title": "Wortschatz Modul 13",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": "307-308"
+   },
+   "words": [
+    {
+     "word": "Termin",
+     "translation": "uchrashuv, belgilangan vaqt",
+     "article": "der",
+     "group": "Wörter 1–20 (S. 307)"
+    },
+    {
+     "word": "Büro",
+     "translation": "ofis",
+     "article": "das",
+     "group": "Wörter 1–20 (S. 307)"
+    },
+    {
+     "word": "Chef",
+     "translation": "boshliq",
+     "article": "der",
+     "group": "Wörter 1–20 (S. 307)"
+    },
+    {
+     "word": "Mitarbeiter",
+     "translation": "xodim",
+     "article": "der",
+     "group": "Wörter 1–20 (S. 307)"
+    },
+    {
+     "word": "Firma",
+     "translation": "firma",
+     "article": "die",
+     "group": "Wörter 1–20 (S. 307)"
+    },
+    {
+     "word": "Besprechung",
+     "translation": "yig'ilish",
+     "article": "die",
+     "group": "Wörter 1–20 (S. 307)"
+    },
+    {
+     "word": "Projekt",
+     "translation": "loyiha",
+     "article": "das",
+     "group": "Wörter 1–20 (S. 307)"
+    },
+    {
+     "word": "Zusammenarbeit",
+     "translation": "hamkorlik",
+     "article": "die",
+     "group": "Wörter 1–20 (S. 307)"
+    },
+    {
+     "word": "Arzt",
+     "translation": "shifokor",
+     "article": "der",
+     "group": "Wörter 1–20 (S. 307)"
+    },
+    {
+     "word": "Praxis",
+     "translation": "shifokor qabulxonasi",
+     "article": "die",
+     "group": "Wörter 1–20 (S. 307)"
+    },
+    {
+     "word": "Krankenhaus",
+     "translation": "kasalxona",
+     "article": "das",
+     "group": "Wörter 1–20 (S. 307)"
+    },
+    {
+     "word": "krank",
+     "translation": "kasal",
+     "group": "Wörter 1–20 (S. 307)"
+    },
+    {
+     "word": "Fieber",
+     "translation": "isitma",
+     "article": "das",
+     "group": "Wörter 1–20 (S. 307)"
+    },
+    {
+     "word": "Kopfschmerzen",
+     "translation": "bosh og'rig'i",
+     "article": "die",
+     "group": "Wörter 1–20 (S. 307)"
+    },
+    {
+     "word": "Anruf",
+     "translation": "qo'ng'iroq",
+     "article": "der",
+     "group": "Wörter 1–20 (S. 307)"
+    },
+    {
+     "word": "vereinbaren",
+     "translation": "kelishib olmoq",
+     "group": "Wörter 1–20 (S. 307)"
+    },
+    {
+     "word": "verschieben",
+     "translation": "boshqa vaqtga ko'chirmoq",
+     "group": "Wörter 1–20 (S. 307)"
+    },
+    {
+     "word": "absagen",
+     "translation": "bekor qilmoq",
+     "group": "Wörter 1–20 (S. 307)"
+    },
+    {
+     "word": "pünktlich",
+     "translation": "o'z vaqtida",
+     "group": "Wörter 1–20 (S. 307)"
+    },
+    {
+     "word": "spät",
+     "translation": "kech",
+     "group": "Wörter 1–20 (S. 307)"
+    },
+    {
+     "word": "Arbeit",
+     "translation": "ish",
+     "article": "die",
+     "group": "Wörter 21–40 (S. 308)"
+    },
+    {
+     "word": "arbeiten",
+     "translation": "ishlamoq",
+     "group": "Wörter 21–40 (S. 308)"
+    },
+    {
+     "word": "helfen",
+     "translation": "yordam bermoq",
+     "group": "Wörter 21–40 (S. 308)"
+    },
+    {
+     "word": "bleiben",
+     "translation": "qolmoq",
+     "group": "Wörter 21–40 (S. 308)"
+    },
+    {
+     "word": "kommen",
+     "translation": "kelmoq",
+     "group": "Wörter 21–40 (S. 308)"
+    },
+    {
+     "word": "gehen",
+     "translation": "bormoq",
+     "group": "Wörter 21–40 (S. 308)"
+    },
+    {
+     "word": "sprechen",
+     "translation": "gaplashmoq",
+     "group": "Wörter 21–40 (S. 308)"
+    },
+    {
+     "word": "warten",
+     "translation": "kutmoq",
+     "group": "Wörter 21–40 (S. 308)"
+    },
+    {
+     "word": "planen",
+     "translation": "rejalashtirmoq",
+     "group": "Wörter 21–40 (S. 308)"
+    },
+    {
+     "word": "teilnehmen",
+     "translation": "qatnashmoq",
+     "group": "Wörter 21–40 (S. 308)"
+    },
+    {
+     "word": "informieren",
+     "translation": "xabardor qilmoq",
+     "group": "Wörter 21–40 (S. 308)"
+    },
+    {
+     "word": "entschuldigen",
+     "translation": "uzr so'ramoq",
+     "group": "Wörter 21–40 (S. 308)"
+    },
+    {
+     "word": "Kalender",
+     "translation": "taqvim",
+     "article": "der",
+     "group": "Wörter 21–40 (S. 308)"
+    },
+    {
+     "word": "Kunde",
+     "translation": "mijoz",
+     "article": "der",
+     "group": "Wörter 21–40 (S. 308)"
+    },
+    {
+     "word": "Einladung",
+     "translation": "taklifnoma",
+     "article": "die",
+     "group": "Wörter 21–40 (S. 308)"
+    },
+    {
+     "word": "bestätigen",
+     "translation": "tasdiqlamoq",
+     "group": "Wörter 21–40 (S. 308)"
+    },
+    {
+     "word": "ändern",
+     "translation": "o'zgartirmoq",
+     "group": "Wörter 21–40 (S. 308)"
+    },
+    {
+     "word": "wichtig",
+     "translation": "muhim",
+     "group": "Wörter 21–40 (S. 308)"
+    },
+    {
+     "word": "dringend",
+     "translation": "shoshilinch",
+     "group": "Wörter 21–40 (S. 308)"
+    },
+    {
+     "word": "frei",
+     "translation": "bo'sh",
+     "group": "Wörter 21–40 (S. 308)"
+    }
+   ],
+   "exercises": [],
+   "auto_practice": false
+  }
+ ]
+}

@@ -641,6 +641,11 @@ html:not(.dark) .lms-theme {
 }
 
 .lms-fade-in { animation: lms-fade-in 0.28s ease-out both; }
+
+/* Lesson pages: light level colour behind the white cards (variable set by levelThemeStyle); dark theme keeps its own surface. */
+.lms-paper:empty { display: none; } /* a task wrapper whose list rendered nothing (e.g. no written tasks) */
+.level-soft-bg { background-color: var(--level-soft, transparent); }
+.dark .level-soft-bg { background-color: transparent; }
 .lms-pop { animation: lms-pop 0.22s ease-out both; }
 .lms-celebrate { animation: lms-celebrate 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.2) both, lms-ring 1.2s ease-out 0.3s 2; }
 

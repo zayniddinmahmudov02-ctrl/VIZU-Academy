@@ -80,11 +80,16 @@ LEGACY_QUIZ_OF = {"WORTSCHATZ": QUIZ_TYPE_VOCABULARY, "ABSCHLUSSTEST": QUIZ_TYPE
 CORE_COMPETENCIES = {"A2": ("LESEN", "HOEREN", "SCHREIBEN", "SPRECHEN")}
 
 
+# A1 book edition (owner, 2026-12-24): the book's own order — Frage des Themas (the EINFUEHRUNG slot) first, then Grammatik, Lesen, Hören,
+# Schreiben, Sprechen, Wortschatz; then the UEBUNGEN slot as "Wiederholung" (the book's test after lessons 3 / 6 / 9 / 12: a lesson without one has no
+# content there, so the competency is not shown); no Abschlusstest / Zusammenfassung (the book has none). Stored lessons are not changed.
+A1_BOOK_ORDER = ("EINFUEHRUNG", "GRAMMATIK", "LESEN", "HOEREN", "SCHREIBEN", "SPRECHEN", "WORTSCHATZ", "UEBUNGEN")
+
+
 def competency_order_for_level(level: str | None) -> tuple[str, ...]:
-    """A1 omits the introduction from the student course flow without
-    changing its shared competency model or any stored lesson content."""
+    """The student course flow of a level; position = index in it. Only A1 differs from the shared model (see A1_BOOK_ORDER)."""
     if (level or "").strip().upper() == "A1":
-        return tuple(kind for kind in COMPETENCY_ORDER if kind != "EINFUEHRUNG")
+        return A1_BOOK_ORDER
     return COMPETENCY_ORDER
 
 

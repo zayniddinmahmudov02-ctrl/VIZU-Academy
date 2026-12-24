@@ -1,0 +1,1863 @@
+{
+ "schema_version": "1.2",
+ "language": "de",
+ "source": "vizu-deutsch-a1-buch",
+ "items": [
+  {
+   "content_id": "vizu-a1buch-l12-frage-01",
+   "level": "A1",
+   "module": 1,
+   "lesson": 12,
+   "skill": "frage",
+   "title": "Frage des Themas: Ist Deutschland regnerisch?",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": 265,
+    "key_source": "Buch S. 265 (Fragen ohne Kalitlar-Schlüssel: freie Antwort)"
+   },
+   "prompt": "Ist Deutschland regnerisch? – Germaniyada yomg'ir ko'p yog'adimi? Wie oft regnet es in Deutschland?",
+   "questions": [
+    "Das ganze Jahr: In Deutschland regnet es das ganze Jahr, aber nicht überall gleich viel.",
+    "Norden und Süden: Im Norden und Westen regnet es häufiger, im Süden ist es oft trockener.",
+    "Herbst und Winter: Besonders im Herbst und Winter gibt es viele regnerische Tage.",
+    "Vier Jahreszeiten: Frühling: gelegentlicher Regen · Sommer: Schauer und Gewitter · Herbst: häufiger Regen · Winter: Schnee und Regen.",
+    "Ja, aber …: Deutschland ist regnerisch, aber es gibt auch viele schöne trockene und sonnige Tage!"
+   ],
+   "min_duration": 0,
+   "max_duration": 300
+  },
+  {
+   "content_id": "vizu-a1buch-l12-grammatik-01",
+   "level": "A1",
+   "module": 1,
+   "lesson": 12,
+   "skill": "grammatik",
+   "title": "Grammatik: Die Konjunktionen",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": "266-271"
+   },
+   "rules": [
+    {
+     "title": "Die Konjunktionen (1): und · oder · aber",
+     "html": "<p><b>und, oder, aber</b> ikki gapni yoki so'zni bog'laydi. Ulardan keyin so'z tartibi <b>o'zgarmaydi</b>: ega + fe'l.</p><table><thead><tr><th>Bog'lovchi</th><th>Ma'nosi</th><th>Tuzilishi</th></tr></thead><tbody><tr><td><b>und</b></td><td>va</td><td>Gap + und + gap</td></tr><tr><td><b>oder</b></td><td>yoki</td><td>Gap + oder + gap</td></tr><tr><td><b>aber</b></td><td>lekin</td><td>Gap, aber + gap</td></tr></tbody></table><p><b>und – va</b><br>Ich lerne Deutsch <b>und</b> Englisch. – Men nemis va ingliz tillarini o'rganaman.<br>Wir trinken Tee <b>und</b> Kaffee. – Biz choy va qahva ichamiz.</p><p><b>oder – yoki</b><br>Möchtest du Tee <b>oder</b> Kaffee? – Choy yoki qahva xohlaysanmi?<br>Kommst du heute <b>oder</b> morgen? – Bugun yoki ertaga kelasanmi?</p><p><b>aber – lekin</b><br>Die Wohnung ist klein, <b>aber</b> billig. – Kvartira kichkina, lekin arzon.<br>Er arbeitet viel, <b>aber</b> er verdient wenig. – U ko'p ishlaydi, lekin kam topadi.</p><p><i><b>aber</b> oldidan doim vergul qo'yiladi.</i></p>"
+    },
+    {
+     "title": "Die Konjunktionen (2): denn – chunki",
+     "html": "<p><b>denn</b> sababni aytadi: „chunki“. Savol: <b>Warum?</b> (Nega?) <b>denn</b> dan keyin: ega + fe'l.</p><table><thead><tr><th>1-gap</th><th>denn</th><th>ega</th><th>fe'l …</th></tr></thead><tbody><tr><td>Ich bleibe zu Hause,</td><td><b>denn</b></td><td>ich</td><td>bin krank.</td></tr><tr><td>Wir bleiben zu Hause,</td><td><b>denn</b></td><td>es</td><td>regnet.</td></tr></tbody></table><p><b>Misollar</b><br>Ich gehe nicht zur Arbeit, <b>denn</b> ich bin krank. – Men ishga bormayman, chunki kasalman.<br>Wir bleiben zu Hause, <b>denn</b> es regnet. – Biz uyda qolamiz, chunki yomg'ir yog'yapti.<br>Ich lerne Deutsch, <b>denn</b> es ist wichtig. – Men nemis tilini o'rganaman, chunki u muhim.</p><p><i><b>denn</b> oldidan vergul qo'ying. Fe'l o'z joyida qoladi.</i></p>"
+    },
+    {
+     "title": "Die Konjunktionen (3): deshalb · dann",
+     "html": "<p><b>deshalb / deswegen / darum</b> = shuning uchun.<br><b>dann / danach</b> = keyin.<br>Bu so'zlardan keyin darhol <b>fe'l</b> keladi, keyin ega.</p><table><thead><tr><th>1-gap</th><th>so'z</th><th>fe'l</th><th>ega …</th></tr></thead><tbody><tr><td>Ich bin krank.</td><td><b>Deshalb</b></td><td>bleibe</td><td>ich zu Hause.</td></tr><tr><td>Ich frühstücke.</td><td><b>Dann</b></td><td>gehe</td><td>ich zur Arbeit.</td></tr></tbody></table><p><b>shuning uchun</b><br>Ich bin krank. <b>Deshalb</b> gehe ich nicht zur Arbeit. – Men kasalman. Shuning uchun ishga bormayman.<br>Es ist kalt. <b>Darum</b> bleiben wir zu Hause. – Sovuq. Shuning uchun uyda qolamiz.<br>Ich habe viel Arbeit. <b>Deswegen</b> komme ich spät. – Ishim ko'p. Shuning uchun kech kelaman.</p><p><b>keyin</b><br>Wir essen zu Mittag. <b>Danach</b> gehen wir spazieren. – Tushlik qilamiz. Keyin sayr qilamiz.<br>Ich lerne Deutsch. <b>Dann</b> mache ich Hausaufgaben. – Nemis tilini o'rganaman. Keyin uy vazifasini qilaman.<br>Er arbeitet am Morgen. <b>Danach</b> ruht er sich aus. – U ertalab ishlaydi. Keyin dam oladi.</p><p><i>Yodda tuting: Deshalb + fe'l + ega.</i></p>"
+    }
+   ],
+   "exercises": [
+    {
+     "title": "1 UND – va",
+     "source": "book",
+     "questions": [
+      {
+       "type": "short_answer",
+       "question": "1. ich / Deutsch lernen / Englisch lernen",
+       "accepted": [
+        "Ich lerne Deutsch und Englisch."
+       ],
+       "points": 1,
+       "max_length": 200,
+       "passage": 1
+      },
+      {
+       "type": "short_answer",
+       "question": "2. meine Mutter / kochen / mein Vater / arbeiten",
+       "accepted": [
+        "Meine Mutter kocht und mein Vater arbeitet."
+       ],
+       "points": 1,
+       "max_length": 200,
+       "passage": 1
+      },
+      {
+       "type": "short_answer",
+       "question": "3. ich / Kaffee trinken / Musik hören",
+       "accepted": [
+        "Ich trinke Kaffee und höre Musik."
+       ],
+       "points": 1,
+       "max_length": 200,
+       "passage": 1
+      },
+      {
+       "type": "short_answer",
+       "question": "4. wir / Fußball spielen / Tennis spielen",
+       "accepted": [
+        "Wir spielen Fußball und Tennis."
+       ],
+       "points": 1,
+       "max_length": 200,
+       "passage": 1
+      },
+      {
+       "type": "short_answer",
+       "question": "5. Anna / lesen / Peter / schreiben",
+       "accepted": [
+        "Anna liest und Peter schreibt."
+       ],
+       "points": 1,
+       "max_length": 200,
+       "passage": 1
+      },
+      {
+       "type": "short_answer",
+       "question": "6. ich / in Berlin wohnen / Deutsch studieren",
+       "accepted": [
+        "Ich wohne in Berlin und studiere Deutsch."
+       ],
+       "points": 1,
+       "max_length": 200,
+       "passage": 1
+      },
+      {
+       "type": "short_answer",
+       "question": "7. er / früh aufstehen / zur Arbeit gehen",
+       "accepted": [
+        "Er steht früh auf und geht zur Arbeit."
+       ],
+       "points": 1,
+       "max_length": 200,
+       "passage": 1
+      },
+      {
+       "type": "short_answer",
+       "question": "8. wir / am Wochenende lernen / Freunde treffen",
+       "accepted": [
+        "Wir lernen am Wochenende und treffen Freunde."
+       ],
+       "points": 1,
+       "max_length": 200,
+       "passage": 1
+      },
+      {
+       "type": "short_answer",
+       "question": "9. sie / Brot kaufen / Milch kaufen",
+       "accepted": [
+        "Sie kauft Brot und Milch."
+       ],
+       "points": 1,
+       "max_length": 200,
+       "passage": 1
+      },
+      {
+       "type": "short_answer",
+       "question": "10. ich / ein Buch lesen / einen Film sehen",
+       "accepted": [
+        "Ich lese ein Buch und sehe einen Film."
+       ],
+       "points": 1,
+       "max_length": 200,
+       "passage": 1
+      }
+     ],
+     "instruction": "Bilden Sie Sätze mit „und“. – „und“ bilan gap tuzing. Namuna: Ich singe und tanze."
+    },
+    {
+     "title": "2 ODER – yoki",
+     "source": "book",
+     "questions": [
+      {
+       "type": "short_answer",
+       "question": "1. Tee / Kaffee trinken",
+       "accepted": [
+        "Trinkst du Tee oder Kaffee?"
+       ],
+       "points": 1,
+       "max_length": 200,
+       "passage": 1
+      },
+      {
+       "type": "short_answer",
+       "question": "2. heute / morgen kommen",
+       "accepted": [
+        "Kommst du heute oder morgen?"
+       ],
+       "points": 1,
+       "max_length": 200,
+       "passage": 1
+      },
+      {
+       "type": "short_answer",
+       "question": "3. zu Hause / in der Schule lernen",
+       "accepted": [
+        "Lernst du zu Hause oder in der Schule?"
+       ],
+       "points": 1,
+       "max_length": 200,
+       "passage": 1
+      },
+      {
+       "type": "short_answer",
+       "question": "4. mit dem Bus / mit dem Zug fahren",
+       "accepted": [
+        "Fährst du mit dem Bus oder mit dem Zug?"
+       ],
+       "points": 1,
+       "max_length": 200,
+       "passage": 1
+      },
+      {
+       "type": "short_answer",
+       "question": "5. Pizza / Hamburger essen",
+       "accepted": [
+        "Isst du Pizza oder Hamburger?"
+       ],
+       "points": 1,
+       "max_length": 200,
+       "passage": 1
+      },
+      {
+       "type": "short_answer",
+       "question": "6. Deutsch / Englisch sprechen",
+       "accepted": [
+        "Sprichst du Deutsch oder Englisch?"
+       ],
+       "points": 1,
+       "max_length": 200,
+       "passage": 1
+      },
+      {
+       "type": "short_answer",
+       "question": "7. am Samstag / am Sonntag arbeiten",
+       "accepted": [
+        "Arbeitest du am Samstag oder am Sonntag?"
+       ],
+       "points": 1,
+       "max_length": 200,
+       "passage": 1
+      },
+      {
+       "type": "short_answer",
+       "question": "8. einen Film / eine Serie sehen",
+       "accepted": [
+        "Siehst du einen Film oder eine Serie?"
+       ],
+       "points": 1,
+       "max_length": 200,
+       "passage": 1
+      },
+      {
+       "type": "short_answer",
+       "question": "9. im Sommer / im Winter reisen",
+       "accepted": [
+        "Reist du im Sommer oder im Winter?"
+       ],
+       "points": 1,
+       "max_length": 200,
+       "passage": 1
+      },
+      {
+       "type": "short_answer",
+       "question": "10. morgens / abends lernen",
+       "accepted": [
+        "Lernst du morgens oder abends?"
+       ],
+       "points": 1,
+       "max_length": 200,
+       "passage": 1
+      }
+     ],
+     "instruction": "Bilden Sie Fragen mit „oder“. – „oder“ bilan savol tuzing. Namuna: Möchtest du Saft oder Wasser?"
+    },
+    {
+     "title": "3 ABER – lekin",
+     "source": "book",
+     "questions": [
+      {
+       "type": "short_answer",
+       "question": "1. die Wohnung ist klein / sie ist schön",
+       "accepted": [
+        "Die Wohnung ist klein, aber sie ist schön."
+       ],
+       "points": 1,
+       "max_length": 200,
+       "passage": 1
+      },
+      {
+       "type": "short_answer",
+       "question": "2. ich bin müde / ich lerne Deutsch",
+       "accepted": [
+        "Ich bin müde, aber ich lerne Deutsch."
+       ],
+       "points": 1,
+       "max_length": 200,
+       "passage": 1
+      },
+      {
+       "type": "short_answer",
+       "question": "3. das Wetter ist schlecht / wir gehen spazieren",
+       "accepted": [
+        "Das Wetter ist schlecht, aber wir gehen spazieren."
+       ],
+       "points": 1,
+       "max_length": 200,
+       "passage": 1
+      },
+      {
+       "type": "short_answer",
+       "question": "4. der Kaffee ist teuer / er schmeckt gut",
+       "accepted": [
+        "Der Kaffee ist teuer, aber er schmeckt gut."
+       ],
+       "points": 1,
+       "max_length": 200,
+       "passage": 1
+      },
+      {
+       "type": "short_answer",
+       "question": "5. ich habe wenig Zeit / ich helfe dir",
+       "accepted": [
+        "Ich habe wenig Zeit, aber ich helfe dir."
+       ],
+       "points": 1,
+       "max_length": 200,
+       "passage": 1
+      },
+      {
+       "type": "short_answer",
+       "question": "6. er arbeitet viel / er verdient wenig",
+       "accepted": [
+        "Er arbeitet viel, aber er verdient wenig."
+       ],
+       "points": 1,
+       "max_length": 200,
+       "passage": 1
+      },
+      {
+       "type": "short_answer",
+       "question": "7. Deutsch ist schwierig / ich lerne es gern",
+       "accepted": [
+        "Deutsch ist schwierig, aber ich lerne es gern."
+       ],
+       "points": 1,
+       "max_length": 200,
+       "passage": 1
+      },
+      {
+       "type": "short_answer",
+       "question": "8. das Auto ist alt / es funktioniert gut",
+       "accepted": [
+        "Das Auto ist alt, aber es funktioniert gut."
+       ],
+       "points": 1,
+       "max_length": 200,
+       "passage": 1
+      },
+      {
+       "type": "short_answer",
+       "question": "9. sie ist krank / sie geht zur Arbeit",
+       "accepted": [
+        "Sie ist krank, aber sie geht zur Arbeit."
+       ],
+       "points": 1,
+       "max_length": 200,
+       "passage": 1
+      },
+      {
+       "type": "short_answer",
+       "question": "10. der Film ist lang / er ist interessant",
+       "accepted": [
+        "Der Film ist lang, aber er ist interessant."
+       ],
+       "points": 1,
+       "max_length": 200,
+       "passage": 1
+      }
+     ],
+     "instruction": "Verbinden Sie die Sätze mit „aber“. – Gaplarni „aber“ bilan bog'lang. Namuna: Das Haus ist alt, aber es ist schön."
+    },
+    {
+     "title": "4 DENN – chunki",
+     "source": "book",
+     "questions": [
+      {
+       "type": "short_answer",
+       "question": "1. ich gehe nicht zur Arbeit / ich bin krank",
+       "accepted": [
+        "Ich gehe nicht zur Arbeit, denn ich bin krank."
+       ],
+       "points": 1,
+       "max_length": 200,
+       "passage": 1
+      },
+      {
+       "type": "short_answer",
+       "question": "2. wir bleiben zu Hause / es regnet",
+       "accepted": [
+        "Wir bleiben zu Hause, denn es regnet."
+       ],
+       "points": 1,
+       "max_length": 200,
+       "passage": 1
+      },
+      {
+       "type": "short_answer",
+       "question": "3. ich lerne Deutsch / Deutsch ist wichtig",
+       "accepted": [
+        "Ich lerne Deutsch, denn Deutsch ist wichtig."
+       ],
+       "points": 1,
+       "max_length": 200,
+       "passage": 1
+      },
+      {
+       "type": "short_answer",
+       "question": "4. er geht früh ins Bett / er ist müde",
+       "accepted": [
+        "Er geht früh ins Bett, denn er ist müde."
+       ],
+       "points": 1,
+       "max_length": 200,
+       "passage": 1
+      },
+      {
+       "type": "short_answer",
+       "question": "5. sie kauft einen Regenschirm / es regnet",
+       "accepted": [
+        "Sie kauft einen Regenschirm, denn es regnet."
+       ],
+       "points": 1,
+       "max_length": 200,
+       "passage": 1
+      },
+      {
+       "type": "short_answer",
+       "question": "6. ich trinke keinen Kaffee / ich mag Kaffee nicht",
+       "accepted": [
+        "Ich trinke keinen Kaffee, denn ich mag Kaffee nicht."
+       ],
+       "points": 1,
+       "max_length": 200,
+       "passage": 1
+      },
+      {
+       "type": "short_answer",
+       "question": "7. wir fahren nicht mit dem Auto / das Auto ist kaputt",
+       "accepted": [
+        "Wir fahren nicht mit dem Auto, denn das Auto ist kaputt."
+       ],
+       "points": 1,
+       "max_length": 200,
+       "passage": 1
+      },
+      {
+       "type": "short_answer",
+       "question": "8. er lernt jeden Tag / er möchte die Prüfung bestehen",
+       "accepted": [
+        "Er lernt jeden Tag, denn er möchte die Prüfung bestehen."
+       ],
+       "points": 1,
+       "max_length": 200,
+       "passage": 1
+      },
+      {
+       "type": "short_answer",
+       "question": "9. ich esse jetzt / ich habe Hunger",
+       "accepted": [
+        "Ich esse jetzt, denn ich habe Hunger."
+       ],
+       "points": 1,
+       "max_length": 200,
+       "passage": 1
+      },
+      {
+       "type": "short_answer",
+       "question": "10. sie bleibt heute zu Hause / sie fühlt sich nicht gut",
+       "accepted": [
+        "Sie bleibt heute zu Hause, denn sie fühlt sich nicht gut."
+       ],
+       "points": 1,
+       "max_length": 200,
+       "passage": 1
+      }
+     ],
+     "instruction": "Verbinden Sie die Sätze mit „denn“. – Gaplarni „denn“ bilan bog'lang. Namuna: Ich trinke Wasser, denn ich habe Durst."
+    },
+    {
+     "title": "5 DESHALB / DARUM – shuning uchun",
+     "source": "book",
+     "questions": [
+      {
+       "type": "short_answer",
+       "question": "1. ich bin krank / ich gehe nicht zur Arbeit",
+       "accepted": [
+        "Ich bin krank. Deshalb gehe ich nicht zur Arbeit.",
+        "Ich bin krank. Deswegen gehe ich nicht zur Arbeit.",
+        "Ich bin krank. Darum gehe ich nicht zur Arbeit."
+       ],
+       "points": 1,
+       "max_length": 200,
+       "passage": 1
+      },
+      {
+       "type": "short_answer",
+       "question": "2. es ist kalt / wir bleiben zu Hause",
+       "accepted": [
+        "Es ist kalt. Deshalb bleiben wir zu Hause.",
+        "Es ist kalt. Deswegen bleiben wir zu Hause.",
+        "Es ist kalt. Darum bleiben wir zu Hause."
+       ],
+       "points": 1,
+       "max_length": 200,
+       "passage": 1
+      },
+      {
+       "type": "short_answer",
+       "question": "3. ich habe viel Arbeit / ich komme spät",
+       "accepted": [
+        "Ich habe viel Arbeit. Deshalb komme ich spät.",
+        "Ich habe viel Arbeit. Deswegen komme ich spät.",
+        "Ich habe viel Arbeit. Darum komme ich spät."
+       ],
+       "points": 1,
+       "max_length": 200,
+       "passage": 1
+      },
+      {
+       "type": "short_answer",
+       "question": "4. er ist müde / er geht früh ins Bett",
+       "accepted": [
+        "Er ist müde. Deshalb geht er früh ins Bett.",
+        "Er ist müde. Deswegen geht er früh ins Bett.",
+        "Er ist müde. Darum geht er früh ins Bett."
+       ],
+       "points": 1,
+       "max_length": 200,
+       "passage": 1
+      },
+      {
+       "type": "short_answer",
+       "question": "5. es regnet / wir nehmen einen Regenschirm",
+       "accepted": [
+        "Es regnet. Deshalb nehmen wir einen Regenschirm.",
+        "Es regnet. Deswegen nehmen wir einen Regenschirm.",
+        "Es regnet. Darum nehmen wir einen Regenschirm."
+       ],
+       "points": 1,
+       "max_length": 200,
+       "passage": 1
+      },
+      {
+       "type": "short_answer",
+       "question": "6. sie hat Hunger / sie macht ein Sandwich",
+       "accepted": [
+        "Sie hat Hunger. Deshalb macht sie ein Sandwich.",
+        "Sie hat Hunger. Deswegen macht sie ein Sandwich.",
+        "Sie hat Hunger. Darum macht sie ein Sandwich."
+       ],
+       "points": 1,
+       "max_length": 200,
+       "passage": 1
+      },
+      {
+       "type": "short_answer",
+       "question": "7. Deutsch ist wichtig / ich lerne jeden Tag",
+       "accepted": [
+        "Deutsch ist wichtig. Deshalb lerne ich jeden Tag.",
+        "Deutsch ist wichtig. Deswegen lerne ich jeden Tag.",
+        "Deutsch ist wichtig. Darum lerne ich jeden Tag."
+       ],
+       "points": 1,
+       "max_length": 200,
+       "passage": 1
+      },
+      {
+       "type": "short_answer",
+       "question": "8. das Auto ist kaputt / wir fahren mit dem Bus",
+       "accepted": [
+        "Das Auto ist kaputt. Deshalb fahren wir mit dem Bus.",
+        "Das Auto ist kaputt. Deswegen fahren wir mit dem Bus.",
+        "Das Auto ist kaputt. Darum fahren wir mit dem Bus."
+       ],
+       "points": 1,
+       "max_length": 200,
+       "passage": 1
+      },
+      {
+       "type": "short_answer",
+       "question": "9. morgen ist eine Prüfung / ich lerne heute viel",
+       "accepted": [
+        "Morgen ist eine Prüfung. Deshalb lerne ich heute viel.",
+        "Morgen ist eine Prüfung. Deswegen lerne ich heute viel.",
+        "Morgen ist eine Prüfung. Darum lerne ich heute viel."
+       ],
+       "points": 1,
+       "max_length": 200,
+       "passage": 1
+      },
+      {
+       "type": "short_answer",
+       "question": "10. ich habe keine Zeit / ich kann dir nicht helfen",
+       "accepted": [
+        "Ich habe keine Zeit. Deshalb kann ich dir nicht helfen.",
+        "Ich habe keine Zeit. Deswegen kann ich dir nicht helfen.",
+        "Ich habe keine Zeit. Darum kann ich dir nicht helfen."
+       ],
+       "points": 1,
+       "max_length": 200,
+       "passage": 1
+      }
+     ],
+     "instruction": "Bilden Sie zwei Sätze mit „deshalb“ (fe'l darhol keladi). Namuna: Ich habe Durst. Deshalb trinke ich Wasser."
+    },
+    {
+     "title": "6 DANN / DANACH – keyin",
+     "source": "book",
+     "questions": [
+      {
+       "type": "short_answer",
+       "question": "1. ich stehe auf / ich frühstücke",
+       "accepted": [
+        "Ich stehe auf. Dann frühstücke ich.",
+        "Ich stehe auf. Danach frühstücke ich."
+       ],
+       "points": 1,
+       "max_length": 200,
+       "passage": 1
+      },
+      {
+       "type": "short_answer",
+       "question": "2. ich frühstücke / ich gehe zur Arbeit",
+       "accepted": [
+        "Ich frühstücke. Dann gehe ich zur Arbeit.",
+        "Ich frühstücke. Danach gehe ich zur Arbeit."
+       ],
+       "points": 1,
+       "max_length": 200,
+       "passage": 1
+      },
+      {
+       "type": "short_answer",
+       "question": "3. wir essen zu Mittag / wir gehen spazieren",
+       "accepted": [
+        "Wir essen zu Mittag. Dann gehen wir spazieren.",
+        "Wir essen zu Mittag. Danach gehen wir spazieren."
+       ],
+       "points": 1,
+       "max_length": 200,
+       "passage": 1
+      },
+      {
+       "type": "short_answer",
+       "question": "4. ich lerne Deutsch / ich mache Hausaufgaben",
+       "accepted": [
+        "Ich lerne Deutsch. Dann mache ich Hausaufgaben.",
+        "Ich lerne Deutsch. Danach mache ich Hausaufgaben."
+       ],
+       "points": 1,
+       "max_length": 200,
+       "passage": 1
+      },
+      {
+       "type": "short_answer",
+       "question": "5. er arbeitet am Morgen / er ruht sich aus",
+       "accepted": [
+        "Er arbeitet am Morgen. Danach ruht er sich aus.",
+        "Er arbeitet am Morgen. Dann ruht er sich aus."
+       ],
+       "points": 1,
+       "max_length": 200,
+       "passage": 1
+      },
+      {
+       "type": "short_answer",
+       "question": "6. sie macht Sport / sie duscht",
+       "accepted": [
+        "Sie macht Sport. Danach duscht sie.",
+        "Sie macht Sport. Dann duscht sie."
+       ],
+       "points": 1,
+       "max_length": 200,
+       "passage": 1
+      },
+      {
+       "type": "short_answer",
+       "question": "7. ich komme nach Hause / ich esse zu Abend",
+       "accepted": [
+        "Ich komme nach Hause. Dann esse ich zu Abend.",
+        "Ich komme nach Hause. Danach esse ich zu Abend."
+       ],
+       "points": 1,
+       "max_length": 200,
+       "passage": 1
+      },
+      {
+       "type": "short_answer",
+       "question": "8. wir sehen einen Film / wir gehen ins Bett",
+       "accepted": [
+        "Wir sehen einen Film. Danach gehen wir ins Bett.",
+        "Wir sehen einen Film. Dann gehen wir ins Bett."
+       ],
+       "points": 1,
+       "max_length": 200,
+       "passage": 1
+      },
+      {
+       "type": "short_answer",
+       "question": "9. er kauft ein Buch / er liest das Buch",
+       "accepted": [
+        "Er kauft ein Buch. Dann liest er das Buch.",
+        "Er kauft ein Buch. Danach liest er das Buch."
+       ],
+       "points": 1,
+       "max_length": 200,
+       "passage": 1
+      },
+      {
+       "type": "short_answer",
+       "question": "10. ich mache meine Hausaufgaben / ich treffe meine Freunde",
+       "accepted": [
+        "Ich mache meine Hausaufgaben. Danach treffe ich meine Freunde.",
+        "Ich mache meine Hausaufgaben. Dann treffe ich meine Freunde."
+       ],
+       "points": 1,
+       "max_length": 200,
+       "passage": 1
+      }
+     ],
+     "instruction": "Bilden Sie zwei Sätze mit „dann“ oder „danach“. Namuna: Ich dusche. Dann gehe ich ins Bett."
+    }
+   ]
+  },
+  {
+   "content_id": "vizu-a1buch-l12-lesen-01",
+   "level": "A1",
+   "module": 1,
+   "lesson": 12,
+   "skill": "lesen",
+   "title": "Lesen: Das Wetter in den vier Jahreszeiten",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": "272-273",
+    "note": "Kitobda bu matnlar uchun savol yo'q (Kalitlar, S. 272-273): matnlar savolsiz ko'rsatiladi."
+   },
+   "instruction": "Lesen Sie die Texte. – Matnlarni o'qing.",
+   "passages": [
+    {
+     "title": "Winter in Deutschland",
+     "text": "Im Winter ist das Wetter in Deutschland sehr kalt. Die Temperaturen sind oft unter null Grad und es schneit viel. Die Tage sind kurz und die Nächte sind lang. Viele Menschen bleiben gern zu Hause, trinken heißen Tee oder Kaffee und verbringen Zeit mit der Familie. Im Winter kann man Nürnberg besuchen. Die Stadt ist bekannt für ihren großen Weihnachtsmarkt. Dort gibt es viele Lichter, Musik und traditionelles Essen. Auch Dresden ist im Winter sehr beliebt, weil der Weihnachtsmarkt dort alt und sehr schön ist. Der Winter ist kalt, aber ideal für Weihnachtsmärkte, Kultur und gemütliche Zeit."
+    },
+    {
+     "title": "Frühling in Deutschland",
+     "text": "Im Frühling wird das Wetter langsam wärmer. Die Sonne scheint öfter und die Natur wird grün. Blumen blühen überall und die Menschen sind wieder mehr draußen. Es regnet manchmal, aber die Luft ist frisch und angenehm. Im Frühling ist Bonn sehr schön, weil viele Bäume und Blumen blühen. Besonders die Kirschblüten sind sehr bekannt. Auch Freiburg ist im Frühling beliebt, denn die Stadt ist sonnig und liegt nah an der Natur. Der Frühling ist perfekt für Spaziergänge, Natur und frische Luft."
+    },
+    {
+     "title": "Sommer in Deutschland",
+     "text": "Im Sommer ist es in Deutschland warm oder manchmal sehr heiß. Die Tage sind lang und viele Menschen haben Urlaub. Man reist viel, geht schwimmen oder sitzt draußen im Café. Parks und Seen sind sehr beliebt. Im Sommer fahren viele Leute nach Berlin, weil es dort viele Feste, Parks und Seen gibt. Auch Hamburg ist im Sommer interessant, denn der Hafen, die Alster und die Spaziergänge am Wasser sind sehr schön. Der Sommer ist die beste Zeit für Reisen, Freizeit und Aktivitäten im Freien."
+    },
+    {
+     "title": "Herbst in Deutschland",
+     "text": "Im Herbst wird das Wetter kühler. Die Blätter werden gelb, rot und braun. Es regnet öfter und die Tage werden kürzer. Viele Menschen trinken gern warmen Tee und genießen ruhige Abende. Im Herbst kann man Heidelberg besuchen, weil die Stadt ruhig und romantisch ist. Auch Weimar kann man im Herbst gut besuchen, denn dort gibt es viel Kultur und Geschichte. Der Herbst ist ruhig und ideal für Kultur, Natur und Entspannung."
+    }
+   ],
+   "questions": []
+  },
+  {
+   "content_id": "vizu-a1buch-l12-hoeren-01",
+   "level": "A1",
+   "module": 1,
+   "lesson": 12,
+   "skill": "hoeren",
+   "title": "Hören: Wetterbericht 1",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": 274,
+    "audio_label": "A1-12.1"
+   },
+   "instruction": "Hören Sie und ergänzen Sie. – Tinglang va to'ldiring.",
+   "audio_file": "A1-12.1.mp3",
+   "transcript": "Wetterbericht 1.\nGuten Morgen! Hier ist der Wetterbericht für heute in Deutschland.\nHeute ist das Wetter kalt und wechselhaft. Am Morgen ist es bewölkt und es regnet leicht.\nIn Berlin sind es am Morgen 8 Grad. In Hamburg sind es nur 7 Grad und es ist windig.\nAm Mittag steigen die Temperaturen ein bisschen. In Berlin sind es 11 Grad, in Hamburg 10 Grad.\nAm Nachmittag bleibt es kühl. In Köln sind es 12 Grad und es gibt wenig Regen.\nAm Abend wird es wieder kälter. Die Temperaturen sinken auf 9 Grad. Ziehen Sie eine warme Jacke an.\nDas war der Wetterbericht. Vielen Dank fürs Zuhören.",
+   "questions": [
+    {
+     "type": "gap_fill",
+     "question": "Hören Sie den Wetterbericht 1 und ergänzen Sie die Lücken.",
+     "text": "Guten Morgen! Hier ist der Wetterbericht für heute in Deutschland. Heute ist das Wetter kalt und wechselhaft. Am Morgen ist es bewölkt und es regnet leicht. In [[1]] sind es am Morgen [[2]] Grad. In [[3]] sind es nur [[4]] Grad und es ist windig. Am Mittag steigen die Temperaturen ein bisschen. Am Nachmittag bleibt es kühl. In [[5]] sind es [[6]] Grad und es gibt wenig Regen. Am Abend wird es wieder kälter. Ziehen Sie eine warme Jacke an. Das war der Wetterbericht. Vielen Dank fürs Zuhören.",
+     "gaps": {
+      "1": [
+       "Berlin"
+      ],
+      "2": [
+       "8"
+      ],
+      "3": [
+       "Hamburg"
+      ],
+      "4": [
+       "7"
+      ],
+      "5": [
+       "Köln"
+      ],
+      "6": [
+       "12"
+      ]
+     },
+     "points": 6,
+     "passage": 1,
+     "case_sensitive": false
+    }
+   ]
+  },
+  {
+   "content_id": "vizu-a1buch-l12-hoeren-02",
+   "level": "A1",
+   "module": 1,
+   "lesson": 12,
+   "skill": "hoeren",
+   "title": "Hören: Wetterbericht 2",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": 275,
+    "audio_label": "A1-12.2"
+   },
+   "instruction": "Hören Sie und ergänzen Sie. – Tinglang va to'ldiring.",
+   "audio_file": "A1-12.2.mp3",
+   "transcript": "Wetterbericht 2.\nGuten Tag! Hier ist der Wetterbericht für morgen in Deutschland.\nMorgen ist das Wetter sehr schön und sonnig. Am Morgen scheint die Sonne.\nIn München sind es 16 Grad. In Stuttgart sind es 17 Grad.\nAm Mittag wird es warm. In München sind es 22 Grad, in Stuttgart 23 Grad.\nAm Nachmittag ist das Wetter angenehm. In Frankfurt steigen die Temperaturen auf 24 Grad.\nAm Abend bleibt es mild. Die Temperaturen sind zwischen 18 und 19 Grad. Ein perfekter Tag für einen Spaziergang.\nDas war der Wetterbericht. Auf Wiederhören!",
+   "questions": [
+    {
+     "type": "gap_fill",
+     "question": "Hören Sie den Wetterbericht 2 und ergänzen Sie die Lücken.",
+     "text": "Guten Tag! Hier ist der Wetterbericht für morgen in Deutschland. Morgen ist das Wetter sehr schön und sonnig. Am Morgen scheint die Sonne. In [[1]] sind es [[2]] Grad. In [[3]] sind es [[4]] Grad. Am Mittag wird es warm. Am Nachmittag ist das Wetter angenehm. In [[5]] steigen die Temperaturen auf [[6]] Grad. Am Abend bleibt es mild. Ein perfekter Tag für einen Spaziergang. Das war der Wetterbericht. Auf Wiederhören!",
+     "gaps": {
+      "1": [
+       "München"
+      ],
+      "2": [
+       "16"
+      ],
+      "3": [
+       "Stuttgart"
+      ],
+      "4": [
+       "17"
+      ],
+      "5": [
+       "Frankfurt"
+      ],
+      "6": [
+       "24"
+      ]
+     },
+     "points": 6,
+     "passage": 1,
+     "case_sensitive": false
+    }
+   ]
+  },
+  {
+   "content_id": "vizu-a1buch-l12-schreiben-01",
+   "level": "A1",
+   "module": 1,
+   "lesson": 12,
+   "skill": "schreiben",
+   "title": "Schreiben: Mein Lieblingswetter",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": 276,
+    "key_source": "Kalitlar S. 276 (erkin yozma ish)"
+   },
+   "prompt": "Mein Lieblingswetter\nWas ist dein Lieblingswetter? Warum? Beschreibe das Wetter und was du gern bei diesem Wetter machst. Schreibe 4–5 Sätze. – Sevimli ob-havoingiz qanday? Nega? Ob-havoni va shu ob-havoda nima qilishni yoqtirishingizni yozing. 4–5 ta gap yozing.\n\nNamuna:\nMein Lieblingswetter ist sonnig. Es ist warm. Ich gehe gern spazieren. Ich spiele gern Fußball.",
+   "task_type": "description",
+   "audience": "4–5 Sätze. – 4–5 ta gap.",
+   "ai_instructions": "Kalitlar S. 276: erkin javob (namuna: Mein Lieblingswetter ist sonnig. Es ist warm. Ich gehe gern spazieren. Ich spiele gern Fußball.). Bewerte 4–5 Sätze, Wetterwörter und Satzbau."
+  },
+  {
+   "content_id": "vizu-a1buch-l12-schreiben-02",
+   "level": "A1",
+   "module": 1,
+   "lesson": 12,
+   "skill": "schreiben",
+   "title": "Schreiben: Mein Lieblingsmonat",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": 276,
+    "key_source": "Kalitlar S. 276 (erkin yozma ish)"
+   },
+   "prompt": "Mein Lieblingsmonat\nWelcher ist dein Lieblingsmonat? Beschreibe den Monat, das Wetter, die Feste oder Aktivitäten. Schreibe 4–5 Sätze. – Sevimli oyingiz qaysi? Oyni, ob-havoni, bayramlar yoki mashg'ulotlarni yozing. 4–5 ta gap yozing.\n\nNamuna:\nMein Lieblingsmonat ist Mai. Im Mai ist es warm. Die Blumen blühen. Ich fahre gern Fahrrad.",
+   "task_type": "description",
+   "audience": "4–5 Sätze. – 4–5 ta gap.",
+   "ai_instructions": "Kalitlar S. 276: erkin javob (namuna: Mein Lieblingsmonat ist Mai. Im Mai ist es warm. Die Blumen blühen. Ich fahre gern Fahrrad.). Bewerte 4–5 Sätze, Monat, Wetter und Aktivitäten."
+  },
+  {
+   "content_id": "vizu-a1buch-l12-sprechen-01",
+   "level": "A1",
+   "module": 1,
+   "lesson": 12,
+   "skill": "sprechen",
+   "title": "Mein Lieblingsmonat · Meine Lieblingsjahreszeit",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": "277-278",
+    "key_source": "Kalitlar S. 277-278 (erkin javob: A, B yoki C variant)"
+   },
+   "topic": "Wetter und Jahreszeiten",
+   "prompt": "Fragen und antworten Sie. – Savol-javob qiling. Wählen Sie bei jeder Frage eine Antwort (A, B oder C) oder antworten Sie mit eigenen Worten.\n\nMein Lieblingsmonat\n1. Welcher ist dein Lieblingsmonat?\nA) Mein Lieblingsmonat ist Juli.\nB) Mein Lieblingsmonat ist Dezember.\nC) Mein Lieblingsmonat ist Mai.\n2. Warum ist es dein Lieblingsmonat?\nA) Im Juli haben wir Sommerferien.\nB) Im Dezember gibt es Schnee und Weihnachten.\nC) Im Mai blühen die Blumen.\n3. Was machst du dann gerne?\nA) Im Juli gehe ich gerne schwimmen.\nB) Im Dezember baue ich Schneemänner.\nC) Im Mai fahre ich gerne Fahrrad.\n\nMeine Lieblingsjahreszeit\n1. Welche ist deine Lieblingsjahreszeit?\nA) Meine Lieblingsjahreszeit ist der Sommer.\nB) Meine Lieblingsjahreszeit ist der Winter.\nC) Meine Lieblingsjahreszeit ist der Frühling.\n2. Warum ist das deine Lieblingsjahreszeit?\nA) Im Sommer ist das Wetter schön und warm.\nB) Im Winter liebe ich den Schnee.\nC) Der Frühling bringt viele Blumen.\n3. Was machst du gerne in dieser Jahreszeit?\nA) Im Sommer gehe ich gerne an den See.\nB) Im Winter laufe ich gerne Ski.\nC) Im Frühling mache ich gerne Spaziergänge.",
+   "questions": [
+    "Welcher ist dein Lieblingsmonat?",
+    "Warum ist es dein Lieblingsmonat?",
+    "Was machst du dann gerne?",
+    "Welche ist deine Lieblingsjahreszeit?",
+    "Warum ist das deine Lieblingsjahreszeit?",
+    "Was machst du gerne in dieser Jahreszeit?"
+   ],
+   "sample_answer": "Mein Lieblingsmonat ist Mai. Im Mai blühen die Blumen. Im Mai fahre ich gerne Fahrrad. Meine Lieblingsjahreszeit ist der Sommer. Im Sommer ist das Wetter schön und warm. Im Sommer gehe ich gerne an den See.",
+   "response_type": "dialog",
+   "min_duration": 0,
+   "max_duration": 300
+  },
+  {
+   "content_id": "vizu-a1buch-l12-wortschatz-01",
+   "level": "A1",
+   "module": 1,
+   "lesson": 12,
+   "skill": "wortschatz",
+   "title": "Wortschatz Modul 12",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": "279-282"
+   },
+   "words": [
+    {
+     "word": "regnen",
+     "translation": "yomg'ir yog'moq",
+     "group": "Verben – fe'llar (S. 279)"
+    },
+    {
+     "word": "schneien",
+     "translation": "qor yog'moq",
+     "group": "Verben – fe'llar (S. 279)"
+    },
+    {
+     "word": "scheinen",
+     "translation": "porlamoq (quyosh)",
+     "group": "Verben – fe'llar (S. 279)"
+    },
+    {
+     "word": "wehen",
+     "translation": "esmoq (shamol)",
+     "group": "Verben – fe'llar (S. 279)"
+    },
+    {
+     "word": "frieren",
+     "translation": "sovqotmoq",
+     "group": "Verben – fe'llar (S. 279)"
+    },
+    {
+     "word": "schwitzen",
+     "translation": "terlamoq",
+     "group": "Verben – fe'llar (S. 279)"
+    },
+    {
+     "word": "steigen",
+     "translation": "ko'tarilmoq",
+     "group": "Verben – fe'llar (S. 279)"
+    },
+    {
+     "word": "sinken",
+     "translation": "pasaymoq",
+     "group": "Verben – fe'llar (S. 279)"
+    },
+    {
+     "word": "blitzen",
+     "translation": "chaqmoq chaqnamoq",
+     "group": "Verben – fe'llar (S. 279)"
+    },
+    {
+     "word": "donnern",
+     "translation": "momaqaldiroq gumburlamoq",
+     "group": "Verben – fe'llar (S. 279)"
+    },
+    {
+     "word": "bewölkt sein",
+     "translation": "bulutli bo'lmoq",
+     "group": "Verben – fe'llar (S. 279)"
+    },
+    {
+     "word": "aufklaren",
+     "translation": "ochilmoq (osmon)",
+     "group": "Verben – fe'llar (S. 279)"
+    },
+    {
+     "word": "hageln",
+     "translation": "do'l yog'moq",
+     "group": "Verben – fe'llar (S. 279)"
+    },
+    {
+     "word": "tauen",
+     "translation": "erimoq",
+     "group": "Verben – fe'llar (S. 279)"
+    },
+    {
+     "word": "sich ändern",
+     "translation": "o'zgarmoq",
+     "group": "Verben – fe'llar (S. 279)"
+    },
+    {
+     "word": "Regen",
+     "translation": "yomg'ir",
+     "article": "der",
+     "group": "Nomen – otlar (S. 280)"
+    },
+    {
+     "word": "Schnee",
+     "translation": "qor",
+     "article": "der",
+     "group": "Nomen – otlar (S. 280)"
+    },
+    {
+     "word": "Sonne",
+     "translation": "quyosh",
+     "article": "die",
+     "group": "Nomen – otlar (S. 280)"
+    },
+    {
+     "word": "Wind",
+     "translation": "shamol",
+     "article": "der",
+     "group": "Nomen – otlar (S. 280)"
+    },
+    {
+     "word": "Kälte",
+     "translation": "sovuq",
+     "article": "die",
+     "group": "Nomen – otlar (S. 280)"
+    },
+    {
+     "word": "Hitze",
+     "translation": "jazirama, issiq",
+     "article": "die",
+     "group": "Nomen – otlar (S. 280)"
+    },
+    {
+     "word": "Temperatur",
+     "translation": "harorat",
+     "article": "die",
+     "group": "Nomen – otlar (S. 280)"
+    },
+    {
+     "word": "Wolke",
+     "translation": "bulut",
+     "article": "die",
+     "group": "Nomen – otlar (S. 280)"
+    },
+    {
+     "word": "Gewitter",
+     "translation": "momaqaldiroq",
+     "article": "das",
+     "group": "Nomen – otlar (S. 280)"
+    },
+    {
+     "word": "Sturm",
+     "translation": "bo'ron",
+     "article": "der",
+     "group": "Nomen – otlar (S. 280)"
+    },
+    {
+     "word": "Nebel",
+     "translation": "tuman",
+     "article": "der",
+     "group": "Nomen – otlar (S. 280)"
+    },
+    {
+     "word": "Himmel",
+     "translation": "osmon",
+     "article": "der",
+     "group": "Nomen – otlar (S. 280)"
+    },
+    {
+     "word": "Hagel",
+     "translation": "do'l",
+     "article": "der",
+     "group": "Nomen – otlar (S. 280)"
+    },
+    {
+     "word": "Eis",
+     "translation": "muz",
+     "article": "das",
+     "group": "Nomen – otlar (S. 280)"
+    },
+    {
+     "word": "Klima",
+     "translation": "iqlim",
+     "article": "das",
+     "group": "Nomen – otlar (S. 280)"
+    },
+    {
+     "word": "kalt",
+     "translation": "sovuq",
+     "group": "Adjektive – sifatlar (S. 281)"
+    },
+    {
+     "word": "warm",
+     "translation": "iliq",
+     "group": "Adjektive – sifatlar (S. 281)"
+    },
+    {
+     "word": "heiß",
+     "translation": "issiq",
+     "group": "Adjektive – sifatlar (S. 281)"
+    },
+    {
+     "word": "kühl",
+     "translation": "salqin",
+     "group": "Adjektive – sifatlar (S. 281)"
+    },
+    {
+     "word": "sonnig",
+     "translation": "quyoshli",
+     "group": "Adjektive – sifatlar (S. 281)"
+    },
+    {
+     "word": "windig",
+     "translation": "shamolli",
+     "group": "Adjektive – sifatlar (S. 281)"
+    },
+    {
+     "word": "regnerisch",
+     "translation": "yomg'irli",
+     "group": "Adjektive – sifatlar (S. 281)"
+    },
+    {
+     "word": "neblig",
+     "translation": "tumanli",
+     "group": "Adjektive – sifatlar (S. 281)"
+    },
+    {
+     "word": "trocken",
+     "translation": "quruq",
+     "group": "Adjektive – sifatlar (S. 281)"
+    },
+    {
+     "word": "nass",
+     "translation": "ho'l",
+     "group": "Adjektive – sifatlar (S. 281)"
+    },
+    {
+     "word": "bewölkt",
+     "translation": "bulutli",
+     "group": "Adjektive – sifatlar (S. 281)"
+    },
+    {
+     "word": "stürmisch",
+     "translation": "bo'ronli",
+     "group": "Adjektive – sifatlar (S. 281)"
+    },
+    {
+     "word": "angenehm",
+     "translation": "yoqimli",
+     "group": "Adjektive – sifatlar (S. 281)"
+    },
+    {
+     "word": "mild",
+     "translation": "mayin (ob-havo)",
+     "group": "Adjektive – sifatlar (S. 281)"
+    },
+    {
+     "word": "wechselhaft",
+     "translation": "o'zgaruvchan",
+     "group": "Adjektive – sifatlar (S. 281)"
+    },
+    {
+     "word": "heute",
+     "translation": "bugun",
+     "group": "Adverbien – ravishlar (S. 282)"
+    },
+    {
+     "word": "morgen",
+     "translation": "ertaga",
+     "group": "Adverbien – ravishlar (S. 282)"
+    },
+    {
+     "word": "gestern",
+     "translation": "kecha",
+     "group": "Adverbien – ravishlar (S. 282)"
+    },
+    {
+     "word": "draußen",
+     "translation": "tashqarida",
+     "group": "Adverbien – ravishlar (S. 282)"
+    },
+    {
+     "word": "drinnen",
+     "translation": "ichkarida",
+     "group": "Adverbien – ravishlar (S. 282)"
+    },
+    {
+     "word": "überall",
+     "translation": "hamma joyda",
+     "group": "Adverbien – ravishlar (S. 282)"
+    },
+    {
+     "word": "manchmal",
+     "translation": "ba'zan",
+     "group": "Adverbien – ravishlar (S. 282)"
+    },
+    {
+     "word": "oft",
+     "translation": "tez-tez",
+     "group": "Adverbien – ravishlar (S. 282)"
+    },
+    {
+     "word": "selten",
+     "translation": "kamdan-kam",
+     "group": "Adverbien – ravishlar (S. 282)"
+    },
+    {
+     "word": "plötzlich",
+     "translation": "to'satdan",
+     "group": "Adverbien – ravishlar (S. 282)"
+    },
+    {
+     "word": "langsam",
+     "translation": "sekin",
+     "group": "Adverbien – ravishlar (S. 282)"
+    },
+    {
+     "word": "schnell",
+     "translation": "tez",
+     "group": "Adverbien – ravishlar (S. 282)"
+    },
+    {
+     "word": "abends",
+     "translation": "kechqurunlari",
+     "group": "Adverbien – ravishlar (S. 282)"
+    },
+    {
+     "word": "tagsüber",
+     "translation": "kunduzi",
+     "group": "Adverbien – ravishlar (S. 282)"
+    },
+    {
+     "word": "nachts",
+     "translation": "tunda",
+     "group": "Adverbien – ravishlar (S. 282)"
+    }
+   ],
+   "exercises": [],
+   "auto_practice": false
+  },
+  {
+   "content_id": "vizu-a1buch-l12-uebungen-01",
+   "level": "A1",
+   "module": 1,
+   "lesson": 12,
+   "skill": "uebungen",
+   "title": "Wiederholung 4 · Test (Lektion 10–12)",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": "283-287",
+    "wiederholung": 4
+   },
+   "exercises": [
+    {
+     "title": "Grammatik 1 · A. Kreuzen Sie an.",
+     "source": "book",
+     "questions": [
+      {
+       "type": "multiple_choice",
+       "question": "der ___ Apfel",
+       "options": [
+        "gute",
+        "guter",
+        "guten"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Ich sehe den ___ Mann.",
+       "options": [
+        "alte",
+        "alten",
+        "alter"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Die Wohnung ist ___.",
+       "options": [
+        "teure",
+        "teuer",
+        "teuren"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Mein Haus ist ___ als dein Haus.",
+       "options": [
+        "groß",
+        "größer",
+        "am größten"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Ich trinke ___ Tee als Kaffee.",
+       "options": [
+        "gern",
+        "lieber",
+        "am liebsten"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      }
+     ],
+     "instruction": "Lektion 10–11: Adjektive und Steigerung."
+    },
+    {
+     "title": "Grammatik 1 · B. Ergänzen Sie.",
+     "source": "book",
+     "questions": [
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie. – To'ldiring.",
+       "text": "billig – billiger – am [[1]]",
+       "gaps": {
+        "1": [
+         "billigsten"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie. – To'ldiring.",
+       "text": "alt – [[1]] – am ältesten",
+       "gaps": {
+        "1": [
+         "älter"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie. – To'ldiring.",
+       "text": "gut – [[1]] – am besten",
+       "gaps": {
+        "1": [
+         "besser"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie. – To'ldiring.",
+       "text": "viel – mehr – am [[1]]",
+       "gaps": {
+        "1": [
+         "meisten"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie. – To'ldiring.",
+       "text": "Das Zimmer ist klein[[1]] als die Küche. (Endung)",
+       "gaps": {
+        "1": [
+         "er",
+         "kleiner"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      }
+     ],
+     "instruction": "Lektion 10–11: Adjektive und Steigerung."
+    },
+    {
+     "title": "Grammatik 2 · C. Kreuzen Sie an.",
+     "source": "book",
+     "questions": [
+      {
+       "type": "multiple_choice",
+       "question": "Ich lerne Deutsch ___ Englisch.",
+       "options": [
+        "und",
+        "aber",
+        "weil"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Möchtest du Tee ___ Kaffee?",
+       "options": [
+        "denn",
+        "oder",
+        "aber"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Das Zimmer ist klein, ___ schön.",
+       "options": [
+        "oder",
+        "weil",
+        "aber"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Ich bleibe zu Hause, ___ es regnet.",
+       "options": [
+        "weil",
+        "denn",
+        "und"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Er trägt eine Jacke, ___ es ist kalt.",
+       "options": [
+        "weil",
+        "denn",
+        "oder"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      }
+     ],
+     "instruction": "Lektion 12: und, oder, aber, weil, denn."
+    },
+    {
+     "title": "Grammatik 2 · D. Verbinden Sie.",
+     "source": "book",
+     "questions": [
+      {
+       "type": "gap_fill",
+       "question": "Verbinden Sie die Sätze. – Gaplarni bog'lang.",
+       "text": "Es ist warm. Die Sonne scheint. (und) → [[1]]",
+       "gaps": {
+        "1": [
+         "Es ist warm und die Sonne scheint."
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Verbinden Sie die Sätze. – Gaplarni bog'lang.",
+       "text": "Ich habe ein Auto. Ich fahre Rad. (aber) → [[1]]",
+       "gaps": {
+        "1": [
+         "Ich habe ein Auto, aber ich fahre Rad."
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Verbinden Sie die Sätze. – Gaplarni bog'lang.",
+       "text": "Ich komme nicht. Ich bin krank. (weil) → [[1]]",
+       "gaps": {
+        "1": [
+         "Ich komme nicht, weil ich krank bin."
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Verbinden Sie die Sätze. – Gaplarni bog'lang.",
+       "text": "Er schwitzt. Es ist heiß. (denn) → [[1]]",
+       "gaps": {
+        "1": [
+         "Er schwitzt, denn es ist heiß."
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      }
+     ],
+     "instruction": "Lektion 12: und, oder, aber, weil, denn."
+    },
+    {
+     "title": "Wortschatz · A. Auf Usbekisch",
+     "source": "book",
+     "questions": [
+      {
+       "type": "gap_fill",
+       "question": "Übersetzen Sie. – O'zbek tiliga tarjima qiling.",
+       "text": "der Kunde – [[1]]",
+       "gaps": {
+        "1": [
+         "mijoz"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Übersetzen Sie. – O'zbek tiliga tarjima qiling.",
+       "text": "die Miete – [[1]]",
+       "gaps": {
+        "1": [
+         "ijara haqi",
+         "ijara"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Übersetzen Sie. – O'zbek tiliga tarjima qiling.",
+       "text": "billig – [[1]]",
+       "gaps": {
+        "1": [
+         "arzon"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Übersetzen Sie. – O'zbek tiliga tarjima qiling.",
+       "text": "der Schnee – [[1]]",
+       "gaps": {
+        "1": [
+         "qor"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Übersetzen Sie. – O'zbek tiliga tarjima qiling.",
+       "text": "die Wolke – [[1]]",
+       "gaps": {
+        "1": [
+         "bulut"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Übersetzen Sie. – O'zbek tiliga tarjima qiling.",
+       "text": "der Vermieter – [[1]]",
+       "gaps": {
+        "1": [
+         "uy egasi"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      }
+     ]
+    },
+    {
+     "title": "Wortschatz · B. Auf Deutsch",
+     "source": "book",
+     "questions": [
+      {
+       "type": "gap_fill",
+       "question": "Übersetzen Sie. – Nemis tiliga tarjima qiling (otlarni artikli bilan).",
+       "text": "meva – [[1]]",
+       "gaps": {
+        "1": [
+         "das Obst",
+         "Obst"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Übersetzen Sie. – Nemis tiliga tarjima qiling (otlarni artikli bilan).",
+       "text": "kassa – [[1]]",
+       "gaps": {
+        "1": [
+         "die Kasse",
+         "Kasse"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Übersetzen Sie. – Nemis tiliga tarjima qiling (otlarni artikli bilan).",
+       "text": "qimmat – [[1]]",
+       "gaps": {
+        "1": [
+         "teuer"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Übersetzen Sie. – Nemis tiliga tarjima qiling (otlarni artikli bilan).",
+       "text": "tinch – [[1]]",
+       "gaps": {
+        "1": [
+         "ruhig"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Übersetzen Sie. – Nemis tiliga tarjima qiling (otlarni artikli bilan).",
+       "text": "yomg'ir – [[1]]",
+       "gaps": {
+        "1": [
+         "der Regen",
+         "Regen"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Übersetzen Sie. – Nemis tiliga tarjima qiling (otlarni artikli bilan).",
+       "text": "shamol – [[1]]",
+       "gaps": {
+        "1": [
+         "der Wind",
+         "Wind"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      }
+     ]
+    },
+    {
+     "title": "Lesen · Die neue Wohnung",
+     "source": "book",
+     "questions": [
+      {
+       "type": "true_false",
+       "question": "Die Wohnung ist kleiner als die alte.",
+       "points": 1,
+       "passage": 1,
+       "correct_answer": "falsch"
+      },
+      {
+       "type": "true_false",
+       "question": "Die Wohnung hat drei Zimmer.",
+       "points": 1,
+       "passage": 1,
+       "correct_answer": "richtig"
+      },
+      {
+       "type": "true_false",
+       "question": "Es gibt einen Balkon.",
+       "points": 1,
+       "passage": 1,
+       "correct_answer": "richtig"
+      },
+      {
+       "type": "true_false",
+       "question": "Die Miete ist billig.",
+       "points": 1,
+       "passage": 1,
+       "correct_answer": "falsch"
+      },
+      {
+       "type": "true_false",
+       "question": "Der Supermarkt ist fern.",
+       "points": 1,
+       "passage": 1,
+       "correct_answer": "falsch"
+      }
+     ],
+     "instruction": "Lesen Sie den Text. Richtig (R) oder falsch (F)? – Matnni o'qing.\n\nDie neue Wohnung\n\nFamilie Weber hat eine neue Wohnung.\nDie Wohnung ist größer als die alte Wohnung.\nSie hat drei Zimmer und einen kleinen Balkon.\nDie Miete ist teuer, aber die Straße ist ruhig.\nDer Supermarkt ist nah."
+    },
+    {
+     "title": "Hören · Wetter (A1-T4.mp3)",
+     "source": "book",
+     "questions": [
+      {
+       "type": "multiple_choice",
+       "question": "Wie ist das Wetter heute in Berlin?",
+       "options": [
+        "kalt und windig",
+        "warm und sonnig",
+        "heiß"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Wie viel Grad sind es?",
+       "options": [
+        "15",
+        "5",
+        "25"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Was passiert in Hamburg?",
+       "options": [
+        "Es schneit.",
+        "Die Sonne scheint.",
+        "Es regnet."
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Wo schneit es?",
+       "options": [
+        "in München",
+        "in Berlin",
+        "in Hamburg"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Wie ist es morgen in Berlin?",
+       "options": [
+        "neblig",
+        "sonnig",
+        "regnerisch"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      }
+     ],
+     "instruction": "Hören Sie zu und kreuzen Sie an. – Tinglang va belgilang (audio yuqorida: A1-T4)."
+    }
+   ]
+  },
+  {
+   "content_id": "vizu-a1buch-l12-schreiben-03",
+   "level": "A1",
+   "module": 1,
+   "lesson": 12,
+   "skill": "schreiben",
+   "title": "Wiederholung 4 · Schreiben: Meine Wohnung",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": 288,
+    "key_source": "Kalitlar S. 15 (Wiederholung 4: erkin javob)",
+    "wiederholung": 4
+   },
+   "task_type": "description",
+   "prompt": "Schreiben Sie ca. 30 Wörter. – Taxminan 30 ta so'z yozing.\n\nMeine Wohnung: Beschreiben Sie Ihre Wohnung oder Ihr Haus.\n\nPunkte:\n• Wie groß ist die Wohnung?\n• Wie viele Zimmer gibt es?\n• Was gefällt Ihnen? (weil …)\n• Was ist schöner: die Küche oder Ihr Zimmer?",
+   "audience": "Beschreiben Sie Ihre Wohnung oder Ihr Haus."
+  },
+  {
+   "content_id": "vizu-a1buch-l12-sprechen-03",
+   "level": "A1",
+   "module": 1,
+   "lesson": 12,
+   "skill": "sprechen",
+   "title": "Wiederholung 4 · Sprechen: Karten A, B, C",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": 289,
+    "key_source": "Kalitlar S. 15 (Wiederholung 4: erkin javob)",
+    "wiederholung": 4
+   },
+   "topic": "Wiederholung 4 · Sprechen",
+   "prompt": "Wählen Sie eine Karte und sprechen Sie. – Kartani tanlab gapiring.",
+   "questions": [
+    "Karte A · Einkaufen: Was kaufst du im Supermarkt? Was ist billig, was ist teuer?",
+    "Karte B · Wohnen: Wie ist deine Wohnung? Was ist besser: Stadt oder Dorf?",
+    "Karte C · Wetter: Wie ist das Wetter heute? Welche Jahreszeit magst du?"
+   ],
+   "response_type": "dialog",
+   "min_duration": 0,
+   "max_duration": 300
+  }
+ ]
+}

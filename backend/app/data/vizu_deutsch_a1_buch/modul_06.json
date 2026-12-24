@@ -1,0 +1,2550 @@
+{
+ "schema_version": "1.2",
+ "language": "de",
+ "source": "vizu-deutsch-a1-buch",
+ "items": [
+  {
+   "content_id": "vizu-a1buch-l06-frage-01",
+   "level": "A1",
+   "module": 1,
+   "lesson": 6,
+   "skill": "frage",
+   "title": "Frage des Themas: Was essen die Deutschen?",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": 121,
+    "key_source": "Kalitlar S. 121-122 (Namuna): Die Deutschen essen gern deftig und frisch: Bratwurst, Schnitzel, Sauerkraut, Kartoffeln, Brezeln, Brot."
+   },
+   "prompt": "Was essen die Deutschen? – Nemislar nima yeydilar?",
+   "questions": [
+    "Deftig und frisch: Die Deutschen essen gern deftig und frisch.",
+    "Beliebte Gerichte: Bratwurst, Schnitzel, Sauerkraut, Kartoffeln und Brezeln",
+    "Das Frühstück: Meist Brot mit Wurst, Käse oder Marmelade",
+    "Das Mittagessen: Oft gibt es eine warme Mahlzeit.",
+    "Das Abendessen: Gern etwas Leichtes, zum Beispiel Salat oder Brot"
+   ],
+   "min_duration": 0,
+   "max_duration": 300
+  },
+  {
+   "content_id": "vizu-a1buch-l06-grammatik-01",
+   "level": "A1",
+   "module": 1,
+   "lesson": 6,
+   "skill": "grammatik",
+   "title": "Grammatik: Modalverben · nicht und kein",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": "123-131"
+   },
+   "rules": [
+    {
+     "title": "Modalverben: qoida",
+     "html": "<p><b>Modal fe'l</b> nima qila olishimiz, xohlashimiz yoki kerakligini bildiradi. Modal fe'l <b>2-o'rinda</b>, ikkinchi fe'l <b>oxirida</b> (infinitiv). <b>ich</b> va <b>er/sie/es</b> shakli bir xil: ich kann, er kann.</p><table><thead><tr><th>Fe'l</th><th>Ma'nosi</th></tr></thead><tbody><tr><td><b>können</b></td><td>qila olmoq</td></tr><tr><td><b>müssen</b></td><td>majbur bo'lmoq</td></tr><tr><td><b>wollen</b></td><td>xohlamoq</td></tr><tr><td><b>sollen</b></td><td>kerak (maslahat)</td></tr><tr><td><b>dürfen</b></td><td>ruxsat</td></tr><tr><td><b>mögen</b></td><td>yoqtirmoq</td></tr></tbody></table><p>Gap tartibi:</p><table><thead><tr><th>1</th><th>2: modal</th><th>…</th><th>oxiri: infinitiv</th></tr></thead><tbody><tr><td>Ich</td><td><b>kann</b></td><td>Fußball</td><td><b>spielen</b>.</td></tr><tr><td>Du</td><td><b>musst</b></td><td>heute</td><td><b>arbeiten</b>.</td></tr><tr><td>—</td><td><b>Willst</b> du</td><td>Deutsch</td><td><b>lernen</b>?</td></tr></tbody></table>"
+    },
+    {
+     "title": "können und müssen",
+     "html": "<p><b>können</b> = qila olmoq</p><table><thead><tr><th>Kim?</th><th>Fe'l</th><th>Misol</th></tr></thead><tbody><tr><td>ich</td><td><b>kann</b></td><td>Fußball spielen</td></tr><tr><td>du</td><td><b>kannst</b></td><td>Deutsch sprechen</td></tr><tr><td>er/sie/es</td><td><b>kann</b></td><td>Auto fahren</td></tr><tr><td>wir</td><td><b>können</b></td><td>heute lernen</td></tr><tr><td>ihr</td><td><b>könnt</b></td><td>schnell kommen</td></tr><tr><td>sie/Sie</td><td><b>können</b></td><td>mir helfen</td></tr></tbody></table><p>– Kannst du Deutsch sprechen?<br>– Ja, ich kann Deutsch sprechen.</p><p><b>müssen</b> = kerak, majbur</p><table><thead><tr><th>Kim?</th><th>Fe'l</th><th>Misol</th></tr></thead><tbody><tr><td>ich</td><td><b>muss</b></td><td>arbeiten</td></tr><tr><td>du</td><td><b>musst</b></td><td>lernen</td></tr><tr><td>er/sie/es</td><td><b>muss</b></td><td>gehen</td></tr><tr><td>wir</td><td><b>müssen</b></td><td>warten</td></tr><tr><td>ihr</td><td><b>müsst</b></td><td>kommen</td></tr><tr><td>sie/Sie</td><td><b>müssen</b></td><td>helfen</td></tr></tbody></table><p>– Musst du heute arbeiten?<br>– Ja, ich muss heute arbeiten.</p>"
+    },
+    {
+     "title": "wollen und sollen",
+     "html": "<p><b>wollen</b> = xohlamoq</p><table><thead><tr><th>Kim?</th><th>Fe'l</th><th>Misol</th></tr></thead><tbody><tr><td>ich</td><td><b>will</b></td><td>Deutsch lernen</td></tr><tr><td>du</td><td><b>willst</b></td><td>schlafen</td></tr><tr><td>er/sie/es</td><td><b>will</b></td><td>essen</td></tr><tr><td>wir</td><td><b>wollen</b></td><td>bleiben</td></tr><tr><td>ihr</td><td><b>wollt</b></td><td>gehen</td></tr><tr><td>sie/Sie</td><td><b>wollen</b></td><td>fragen</td></tr></tbody></table><p>– Willst du Deutsch lernen?<br>– Ja, ich will Deutsch lernen.</p><p><b>sollen</b> = kerak (maslahat, buyruq)</p><table><thead><tr><th>Kim?</th><th>Fe'l</th><th>Misol</th></tr></thead><tbody><tr><td>ich</td><td><b>soll</b></td><td>lernen</td></tr><tr><td>du</td><td><b>sollst</b></td><td>kommen</td></tr><tr><td>er/sie/es</td><td><b>soll</b></td><td>helfen</td></tr><tr><td>wir</td><td><b>sollen</b></td><td>warten</td></tr><tr><td>ihr</td><td><b>sollt</b></td><td>zuhören</td></tr><tr><td>sie/Sie</td><td><b>sollen</b></td><td>antworten</td></tr></tbody></table><p>– Soll ich anfangen?<br>– Ja, du sollst anfangen.</p>"
+    },
+    {
+     "title": "dürfen und mögen",
+     "html": "<p><b>dürfen</b> = ruxsat bor, mumkin</p><table><thead><tr><th>Kim?</th><th>Fe'l</th><th>Misol</th></tr></thead><tbody><tr><td>ich</td><td><b>darf</b></td><td>gehen</td></tr><tr><td>du</td><td><b>darfst</b></td><td>fragen</td></tr><tr><td>er/sie/es</td><td><b>darf</b></td><td>bleiben</td></tr><tr><td>wir</td><td><b>dürfen</b></td><td>sprechen</td></tr><tr><td>ihr</td><td><b>dürft</b></td><td>essen</td></tr><tr><td>sie/Sie</td><td><b>dürfen</b></td><td>sitzen</td></tr></tbody></table><p>– Darf ich hier sitzen?<br>– Ja, du darfst hier sitzen.</p><p><b>mögen</b> = yoqtirmoq</p><table><thead><tr><th>Kim?</th><th>Fe'l</th><th>Misol</th></tr></thead><tbody><tr><td>ich</td><td><b>mag</b></td><td>Kaffee</td></tr><tr><td>du</td><td><b>magst</b></td><td>Musik</td></tr><tr><td>er/sie/es</td><td><b>mag</b></td><td>Bücher</td></tr><tr><td>wir</td><td><b>mögen</b></td><td>Filme</td></tr><tr><td>ihr</td><td><b>mögt</b></td><td>Sport</td></tr><tr><td>sie/Sie</td><td><b>mögen</b></td><td>Ruhe</td></tr></tbody></table><p>– Magst du Kaffee?<br>– Ja, ich mag Kaffee.</p>"
+    },
+    {
+     "title": "nicht = emas",
+     "html": "<p><b>nicht</b> fe'lni, sifatni yoki butun gapni inkor qiladi. Sifatdan oldin: Das ist <b>nicht</b> gut. Fe'lni inkor qilganda ko'pincha oxirida: Ich spiele <b>nicht</b>.</p><table><thead><tr><th>Nemischa</th><th>O'zbekcha</th></tr></thead><tbody><tr><td>Ich spiele <b>nicht</b>.</td><td>Men o'ynamayman.</td></tr><tr><td>Ich esse <b>nicht</b>.</td><td>Men yemayman.</td></tr><tr><td>Das ist <b>nicht</b> gut.</td><td>Bu yaxshi emas.</td></tr><tr><td>Er ist <b>nicht</b> müde.</td><td>U charchamagan.</td></tr><tr><td>Wir haben <b>nicht</b> genug Zeit.</td><td>Vaqtimiz yetarli emas.</td></tr><tr><td>Ich mag den Film <b>nicht</b>.</td><td>Men filmni yoqtirmayman.</td></tr></tbody></table><p><i>der, den, mein bilan kelgan ot + nicht: Ich mag den Film nicht.</i></p>"
+    },
+    {
+     "title": "kein = yo'q, hech qanday",
+     "html": "<p><b>kein / keine</b> faqat ot bilan ishlatiladi: Ega + fe'l + <b>kein/keine</b> + ot.</p><table><thead><tr><th>Rod</th><th>Nom.</th><th>Akk.</th></tr></thead><tbody><tr><td>der</td><td>kein</td><td><b>keinen</b></td></tr><tr><td>die</td><td>keine</td><td>keine</td></tr><tr><td>das</td><td>kein</td><td>kein</td></tr><tr><td>ko'plik</td><td>keine</td><td>keine</td></tr></tbody></table><table><thead><tr><th>Nemischa</th><th>O'zbekcha</th></tr></thead><tbody><tr><td>Ich habe <b>kein</b> Geld.</td><td>Menda pul yo'q.</td></tr><tr><td>Sie hat <b>keine</b> Zeit.</td><td>Uning vaqti yo'q.</td></tr><tr><td>Wir sehen <b>keinen</b> Hund.</td><td>Biz hech qanday itni ko'rmayapmiz.</td></tr></tbody></table><p>Ich trinke <b>nicht</b>. – Men ichmayman.<br>Ich trinke <b>keinen</b> Kaffee. – Men qahva ichmayman.</p>"
+    }
+   ],
+   "exercises": [
+    {
+     "title": "Übungen Modalverben (1–15)",
+     "source": "book",
+     "questions": [
+      {
+       "type": "gap_fill",
+       "question": "Setzen Sie das Modalverb in der richtigen Form ein. – Fe'lni to'g'ri shaklda yozing. Namuna: Ich kann Deutsch sprechen.",
+       "text": "Ich [[1]] (können) Deutsch sprechen. (nemischa gapira olaman)",
+       "gaps": {
+        "1": [
+         "kann"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Setzen Sie das Modalverb in der richtigen Form ein. – Fe'lni to'g'ri shaklda yozing. Namuna: Ich kann Deutsch sprechen.",
+       "text": "Du [[1]] (müssen) Hausaufgaben machen. (uy vazifasini bajarishing kerak)",
+       "gaps": {
+        "1": [
+         "musst"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Setzen Sie das Modalverb in der richtigen Form ein. – Fe'lni to'g'ri shaklda yozing. Namuna: Ich kann Deutsch sprechen.",
+       "text": "Er [[1]] (wollen) ein Buch lesen. (kitob o'qimoqchi)",
+       "gaps": {
+        "1": [
+         "will"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Setzen Sie das Modalverb in der richtigen Form ein. – Fe'lni to'g'ri shaklda yozing. Namuna: Ich kann Deutsch sprechen.",
+       "text": "Wir [[1]] (mögen) Filme sehen. (film ko'rishni yoqtiramiz)",
+       "gaps": {
+        "1": [
+         "mögen"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Setzen Sie das Modalverb in der richtigen Form ein. – Fe'lni to'g'ri shaklda yozing. Namuna: Ich kann Deutsch sprechen.",
+       "text": "Ihr [[1]] (dürfen) jetzt kommen. (hozir kelishingiz mumkin)",
+       "gaps": {
+        "1": [
+         "dürft"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Setzen Sie das Modalverb in der richtigen Form ein. – Fe'lni to'g'ri shaklda yozing. Namuna: Ich kann Deutsch sprechen.",
+       "text": "Sie (u, ayol) [[1]] (sollen) mir helfen. (menga yordam berishi kerak)",
+       "gaps": {
+        "1": [
+         "soll"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Setzen Sie das Modalverb in der richtigen Form ein. – Fe'lni to'g'ri shaklda yozing. Namuna: Ich kann Deutsch sprechen.",
+       "text": "Ich [[1]] (mögen) Kaffee trinken. (qahva ichishni yoqtiraman)",
+       "gaps": {
+        "1": [
+         "mag"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Setzen Sie das Modalverb in der richtigen Form ein. – Fe'lni to'g'ri shaklda yozing. Namuna: Ich kann Deutsch sprechen.",
+       "text": "Du [[1]] (dürfen) eine Frage stellen. (savol berishing mumkin)",
+       "gaps": {
+        "1": [
+         "darfst"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Setzen Sie das Modalverb in der richtigen Form ein. – Fe'lni to'g'ri shaklda yozing. Namuna: Ich kann Deutsch sprechen.",
+       "text": "Er [[1]] (können) Auto fahren. (mashina hayday oladi)",
+       "gaps": {
+        "1": [
+         "kann"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Setzen Sie das Modalverb in der richtigen Form ein. – Fe'lni to'g'ri shaklda yozing. Namuna: Ich kann Deutsch sprechen.",
+       "text": "Wir [[1]] (wollen) zu Hause bleiben. (uyda qolmoqchimiz)",
+       "gaps": {
+        "1": [
+         "wollen"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Setzen Sie das Modalverb in der richtigen Form ein. – Fe'lni to'g'ri shaklda yozing. Namuna: Ich kann Deutsch sprechen.",
+       "text": "Ihr [[1]] (können) schnell laufen. (tez yugura olasizlar)",
+       "gaps": {
+        "1": [
+         "könnt"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Setzen Sie das Modalverb in der richtigen Form ein. – Fe'lni to'g'ri shaklda yozing. Namuna: Ich kann Deutsch sprechen.",
+       "text": "Sie (ular) [[1]] (mögen) Ruhe haben. (tinchlikni yoqtiradilar)",
+       "gaps": {
+        "1": [
+         "mögen"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Setzen Sie das Modalverb in der richtigen Form ein. – Fe'lni to'g'ri shaklda yozing. Namuna: Ich kann Deutsch sprechen.",
+       "text": "Ich [[1]] (müssen) arbeiten. (ishlashim kerak)",
+       "gaps": {
+        "1": [
+         "muss"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Setzen Sie das Modalverb in der richtigen Form ein. – Fe'lni to'g'ri shaklda yozing. Namuna: Ich kann Deutsch sprechen.",
+       "text": "Du [[1]] (wollen) schlafen. (uxlamoqchisan)",
+       "gaps": {
+        "1": [
+         "willst"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Setzen Sie das Modalverb in der richtigen Form ein. – Fe'lni to'g'ri shaklda yozing. Namuna: Ich kann Deutsch sprechen.",
+       "text": "Er [[1]] (dürfen) essen. (yeyishi mumkin)",
+       "gaps": {
+        "1": [
+         "darf"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      }
+     ],
+     "instruction": "Modal fe'l 2-o'rinda, asosiy fe'l (infinitiv) gap oxirida."
+    },
+    {
+     "title": "Übungen Modalverben (16–30)",
+     "source": "book",
+     "questions": [
+      {
+       "type": "gap_fill",
+       "question": "Setzen Sie das Modalverb in der richtigen Form ein. – Fe'lni to'g'ri shaklda yozing. Namuna: Ich kann Deutsch sprechen.",
+       "text": "Wir [[1]] (sollen) lernen. (o'rganishimiz kerak)",
+       "gaps": {
+        "1": [
+         "sollen"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Setzen Sie das Modalverb in der richtigen Form ein. – Fe'lni to'g'ri shaklda yozing. Namuna: Ich kann Deutsch sprechen.",
+       "text": "Ihr [[1]] (müssen) Fragen beantworten. (savollarga javob berishingiz kerak)",
+       "gaps": {
+        "1": [
+         "müsst"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Setzen Sie das Modalverb in der richtigen Form ein. – Fe'lni to'g'ri shaklda yozing. Namuna: Ich kann Deutsch sprechen.",
+       "text": "Sie (ular) [[1]] (können) Deutsch sprechen. (nemischa gapira oladilar)",
+       "gaps": {
+        "1": [
+         "können"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Setzen Sie das Modalverb in der richtigen Form ein. – Fe'lni to'g'ri shaklda yozing. Namuna: Ich kann Deutsch sprechen.",
+       "text": "Ich [[1]] (können) Fußball spielen. (futbol o'yna olaman)",
+       "gaps": {
+        "1": [
+         "kann"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Setzen Sie das Modalverb in der richtigen Form ein. – Fe'lni to'g'ri shaklda yozing. Namuna: Ich kann Deutsch sprechen.",
+       "text": "Du [[1]] (müssen) zum Arzt gehen. (shifokorga borishing kerak)",
+       "gaps": {
+        "1": [
+         "musst"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Setzen Sie das Modalverb in der richtigen Form ein. – Fe'lni to'g'ri shaklda yozing. Namuna: Ich kann Deutsch sprechen.",
+       "text": "Er [[1]] (sollen) mir helfen. (menga yordam berishi kerak)",
+       "gaps": {
+        "1": [
+         "soll"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Setzen Sie das Modalverb in der richtigen Form ein. – Fe'lni to'g'ri shaklda yozing. Namuna: Ich kann Deutsch sprechen.",
+       "text": "Wir [[1]] (dürfen) warten. (kutishimiz mumkin)",
+       "gaps": {
+        "1": [
+         "dürfen"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Setzen Sie das Modalverb in der richtigen Form ein. – Fe'lni to'g'ri shaklda yozing. Namuna: Ich kann Deutsch sprechen.",
+       "text": "Ihr [[1]] (mögen) Musik hören. (musiqa tinglashni yoqtirasiz)",
+       "gaps": {
+        "1": [
+         "mögt"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Setzen Sie das Modalverb in der richtigen Form ein. – Fe'lni to'g'ri shaklda yozing. Namuna: Ich kann Deutsch sprechen.",
+       "text": "Sie (ular) [[1]] (wollen) zu Hause bleiben. (uyda qolmoqchilar)",
+       "gaps": {
+        "1": [
+         "wollen"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Setzen Sie das Modalverb in der richtigen Form ein. – Fe'lni to'g'ri shaklda yozing. Namuna: Ich kann Deutsch sprechen.",
+       "text": "Ich [[1]] (mögen) ein Buch lesen. (kitob o'qishni yoqtiraman)",
+       "gaps": {
+        "1": [
+         "mag"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Setzen Sie das Modalverb in der richtigen Form ein. – Fe'lni to'g'ri shaklda yozing. Namuna: Ich kann Deutsch sprechen.",
+       "text": "Du [[1]] (dürfen) gehen. (ketishing mumkin)",
+       "gaps": {
+        "1": [
+         "darfst"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Setzen Sie das Modalverb in der richtigen Form ein. – Fe'lni to'g'ri shaklda yozing. Namuna: Ich kann Deutsch sprechen.",
+       "text": "Er [[1]] (können) eine Frage stellen. (savol bera oladi)",
+       "gaps": {
+        "1": [
+         "kann"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Setzen Sie das Modalverb in der richtigen Form ein. – Fe'lni to'g'ri shaklda yozing. Namuna: Ich kann Deutsch sprechen.",
+       "text": "Wir [[1]] (sollen) antworten. (javob berishimiz kerak)",
+       "gaps": {
+        "1": [
+         "sollen"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Setzen Sie das Modalverb in der richtigen Form ein. – Fe'lni to'g'ri shaklda yozing. Namuna: Ich kann Deutsch sprechen.",
+       "text": "Ihr [[1]] (dürfen) essen. (yeyishingiz mumkin)",
+       "gaps": {
+        "1": [
+         "dürft"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Setzen Sie das Modalverb in der richtigen Form ein. – Fe'lni to'g'ri shaklda yozing. Namuna: Ich kann Deutsch sprechen.",
+       "text": "Sie (ular) [[1]] (müssen) lernen. (o'rganishlari kerak)",
+       "gaps": {
+        "1": [
+         "müssen"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      }
+     ]
+    },
+    {
+     "title": "nicht – emas (1–10)",
+     "source": "book",
+     "questions": [
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie mit nicht. – nicht yozing.",
+       "text": "Ich komme heute [[1]].",
+       "gaps": {
+        "1": [
+         "nicht"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie mit nicht. – nicht yozing.",
+       "text": "Er kann [[1]] Deutsch sprechen.",
+       "gaps": {
+        "1": [
+         "nicht"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie mit nicht. – nicht yozing.",
+       "text": "Wir gehen heute [[1]] ins Kino.",
+       "gaps": {
+        "1": [
+         "nicht"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie mit nicht. – nicht yozing.",
+       "text": "Sie hat [[1]] viel Geld.",
+       "gaps": {
+        "1": [
+         "nicht"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie mit nicht. – nicht yozing.",
+       "text": "Das Essen ist [[1]] gut.",
+       "gaps": {
+        "1": [
+         "nicht"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie mit nicht. – nicht yozing.",
+       "text": "Ich verstehe die Aufgabe [[1]].",
+       "gaps": {
+        "1": [
+         "nicht"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie mit nicht. – nicht yozing.",
+       "text": "Du darfst [[1]] zu spät kommen.",
+       "gaps": {
+        "1": [
+         "nicht"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie mit nicht. – nicht yozing.",
+       "text": "Wir haben [[1]] genug Platz.",
+       "gaps": {
+        "1": [
+         "nicht"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie mit nicht. – nicht yozing.",
+       "text": "Er spielt [[1]] Fußball.",
+       "gaps": {
+        "1": [
+         "nicht"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie mit nicht. – nicht yozing.",
+       "text": "Ich trinke den Kaffee [[1]].",
+       "gaps": {
+        "1": [
+         "nicht"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      }
+     ],
+     "instruction": "Ergänzen Sie mit nicht oder kein in der richtigen Form. – nicht yoki kein yozing. nicht – fe'l, sifat yoki butun gap uchun."
+    },
+    {
+     "title": "kein – yo'q, hech qanday (1–10)",
+     "source": "book",
+     "questions": [
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie mit kein in der richtigen Form. – kein / keine / keinen.",
+       "text": "Ich habe [[1]] Geld.",
+       "gaps": {
+        "1": [
+         "kein"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie mit kein in der richtigen Form. – kein / keine / keinen.",
+       "text": "Sie hat [[1]] Bruder.",
+       "gaps": {
+        "1": [
+         "keinen"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie mit kein in der richtigen Form. – kein / keine / keinen.",
+       "text": "Wir sehen [[1]] Film.",
+       "gaps": {
+        "1": [
+         "keinen"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie mit kein in der richtigen Form. – kein / keine / keinen.",
+       "text": "Er trinkt [[1]] Alkohol.",
+       "gaps": {
+        "1": [
+         "keinen"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie mit kein in der richtigen Form. – kein / keine / keinen.",
+       "text": "Du hast [[1]] Zeit.",
+       "gaps": {
+        "1": [
+         "keine"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie mit kein in der richtigen Form. – kein / keine / keinen.",
+       "text": "Ich kaufe [[1]] Brot.",
+       "gaps": {
+        "1": [
+         "kein"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie mit kein in der richtigen Form. – kein / keine / keinen.",
+       "text": "Wir haben [[1]] Auto.",
+       "gaps": {
+        "1": [
+         "kein"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie mit kein in der richtigen Form. – kein / keine / keinen.",
+       "text": "Sie isst [[1]] Fleisch.",
+       "gaps": {
+        "1": [
+         "kein"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie mit kein in der richtigen Form. – kein / keine / keinen.",
+       "text": "Ihr bringt [[1]] Bücher.",
+       "gaps": {
+        "1": [
+         "keine"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie mit kein in der richtigen Form. – kein / keine / keinen.",
+       "text": "Er stellt [[1]] Fragen.",
+       "gaps": {
+        "1": [
+         "keine"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      }
+     ],
+     "instruction": "kein / keine – ot bilan. Ich habe kein Geld."
+    }
+   ]
+  },
+  {
+   "content_id": "vizu-a1buch-l06-lesen-01",
+   "level": "A1",
+   "module": 1,
+   "lesson": 6,
+   "skill": "lesen",
+   "title": "Lesen: Meine Essgewohnheiten",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": "132-133",
+    "key_source": "Kalitlar S. 132-133 (Schlüssel + gleichwertige Kurzformen)"
+   },
+   "instruction": "Lies den Text aufmerksam. Beantworte die Fragen. – Matnni diqqat bilan o'qing va savollarga javob bering.",
+   "passages": [
+    {
+     "title": "Meine Essgewohnheiten (Markus)",
+     "text": "Hallo! Ich heiße Markus. Ich möchte über meine Essgewohnheiten erzählen. Ich frühstücke jeden Tag um 7 Uhr. Zum Frühstück esse ich Brot, Butter, Marmelade und manchmal Käse oder Wurst. Ich trinke dazu Kaffee oder Tee.\nMittags esse ich meistens Reis, Nudeln oder Kartoffeln mit Gemüse, Fleisch oder Fisch. Ich mag Salat, Tomaten, Gurken, Karotten und Paprika. Manchmal esse ich auch Suppe.\nAm Nachmittag esse ich oft Obst wie Äpfel, Bananen, Orangen oder Trauben. Ich trinke Wasser, Saft oder Milch.\nAbends esse ich Brot mit Käse oder Schinken. Manchmal koche ich auch ein warmes Gericht. Ich esse Fleisch wie Huhn, Rind oder Schwein. Ich mag auch Fisch wie Lachs oder Thunfisch.\nIch liebe Süßigkeiten, Schokolade, Kuchen und Kekse. Ich esse sie aber nur selten. Ich achte auf gesunde Ernährung. Ich esse viel Obst und Gemüse, und ich trinke viel Wasser."
+    }
+   ],
+   "questions": [
+    {
+     "type": "short_answer",
+     "question": "Wann frühstückt Markus?",
+     "accepted": [
+      "Markus frühstückt um 7 Uhr",
+      "Er frühstückt um 7 Uhr",
+      "Um 7 Uhr",
+      "Jeden Tag um 7 Uhr",
+      "Markus frühstückt jeden Tag um 7 Uhr",
+      "Er frühstückt jeden Tag um 7 Uhr",
+      "7 Uhr"
+     ],
+     "points": 1,
+     "max_length": 300,
+     "passage": 1
+    },
+    {
+     "type": "short_answer",
+     "question": "Was isst Markus zum Frühstück?",
+     "accepted": [
+      "Er isst Brot, Butter, Marmelade und manchmal Käse oder Wurst",
+      "Markus isst Brot, Butter, Marmelade und manchmal Käse oder Wurst",
+      "Brot, Butter, Marmelade und manchmal Käse oder Wurst",
+      "Er isst Brot, Butter, Marmelade und manchmal Käse oder Wurst. Er trinkt Kaffee oder Tee",
+      "Er isst Brot, Butter, Marmelade und manchmal Käse oder Wurst und trinkt Kaffee oder Tee"
+     ],
+     "points": 1,
+     "max_length": 300,
+     "passage": 1
+    },
+    {
+     "type": "short_answer",
+     "question": "Was isst er mittags?",
+     "accepted": [
+      "Mittags isst er Reis, Nudeln oder Kartoffeln mit Gemüse, Fleisch oder Fisch; manchmal Suppe",
+      "Mittags isst er Reis, Nudeln oder Kartoffeln mit Gemüse, Fleisch oder Fisch",
+      "Er isst mittags Reis, Nudeln oder Kartoffeln mit Gemüse, Fleisch oder Fisch",
+      "Er isst Reis, Nudeln oder Kartoffeln mit Gemüse, Fleisch oder Fisch",
+      "Reis, Nudeln oder Kartoffeln mit Gemüse, Fleisch oder Fisch",
+      "Mittags isst er Reis, Nudeln oder Kartoffeln mit Gemüse, Fleisch oder Fisch. Manchmal isst er Suppe",
+      "Mittags isst er meistens Reis, Nudeln oder Kartoffeln mit Gemüse, Fleisch oder Fisch"
+     ],
+     "points": 1,
+     "max_length": 300,
+     "passage": 1
+    },
+    {
+     "type": "short_answer",
+     "question": "Was isst er am Nachmittag?",
+     "accepted": [
+      "Am Nachmittag isst er oft Obst: Äpfel, Bananen, Orangen oder Trauben",
+      "Am Nachmittag isst er oft Obst",
+      "Er isst am Nachmittag oft Obst",
+      "Er isst oft Obst",
+      "Obst",
+      "Äpfel, Bananen, Orangen oder Trauben",
+      "Er isst Obst wie Äpfel, Bananen, Orangen oder Trauben",
+      "Am Nachmittag isst er oft Obst wie Äpfel, Bananen, Orangen oder Trauben",
+      "Er isst am Nachmittag oft Obst wie Äpfel, Bananen, Orangen oder Trauben",
+      "Er isst oft Obst wie Äpfel, Bananen, Orangen oder Trauben"
+     ],
+     "points": 1,
+     "max_length": 300,
+     "passage": 1
+    },
+    {
+     "type": "short_answer",
+     "question": "Was isst er abends?",
+     "accepted": [
+      "Abends isst er Brot mit Käse oder Schinken; manchmal ein warmes Gericht",
+      "Abends isst er Brot mit Käse oder Schinken",
+      "Er isst abends Brot mit Käse oder Schinken",
+      "Er isst Brot mit Käse oder Schinken",
+      "Brot mit Käse oder Schinken",
+      "Abends isst er Brot mit Käse oder Schinken. Manchmal kocht er ein warmes Gericht",
+      "Abends isst er Brot mit Käse oder Schinken. Manchmal isst er ein warmes Gericht"
+     ],
+     "points": 1,
+     "max_length": 300,
+     "passage": 1
+    }
+   ]
+  },
+  {
+   "content_id": "vizu-a1buch-l06-hoeren-01",
+   "level": "A1",
+   "module": 1,
+   "lesson": 6,
+   "skill": "hoeren",
+   "title": "Hören: Sätze 1–20 (Essen und Trinken)",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": "134-135",
+    "audio_label": "A1-6"
+   },
+   "instruction": "Höre die Sätze und ergänze die fehlenden Wörter. – Yetishmayotgan so'zni yozing. Hörtipp: gapni diqqat bilan tinglang.\n\nWörter zum Thema (Sätze 1–10): Käse · Nudeln · Brot · Rind · Gemüse · Marmelade · Huhn · Salat · Reis · Butter · Suppe · Kartoffeln · Fisch · Wurst\nWörter zum Thema (Sätze 11–20): Gurken · Saft · Gemüse · Äpfel · Wasser · Paprika · Schokolade · Tomaten · Kaffee · Bananen · Salat · Kuchen · Milch · Obst · Karotten · Joghurt",
+   "audio_file": "A1-6.mp3",
+   "transcript": "Eins.\nFrau: Ich esse jeden Morgen Brot.\nZwei.\nFrau: Zum Frühstück esse ich Butter.\nDrei.\nFrau: Ich streiche Marmelade auf mein Brot.\nVier.\nFrau: Ich esse gern Käse.\nFünf.\nFrau: Manchmal esse ich Wurst.\nSechs.\nFrau: Zum Mittagessen esse ich Reis.\nSieben.\nFrau: Ich esse oft Nudeln.\nAcht.\nFrau: Ich koche Kartoffeln mit Gemüse.\nNeun.\nFrau: Ich esse gern Huhn.\nZehn.\nFrau: Zum Abendessen esse ich Rind.\nElf.\nFrau: Ich esse viel Gemüse.\nZwölf.\nFrau: Ich esse oft Salat.\nDreizehn.\nFrau: Ich kaufe frische Tomaten.\nVierzehn.\nFrau: Ich schneide Gurken für den Salat.\nFünfzehn.\nFrau: Ich esse jeden Tag Karotten.\nSechzehn.\nFrau: Ich mag Paprika.\nSiebzehn.\nFrau: Ich esse gern Äpfel.\nAchtzehn.\nFrau: Ich esse oft Bananen.\nNeunzehn.\nFrau: Ich trinke Milch.\nZwanzig.\nFrau: Ich trinke Saft zum Frühstück.",
+   "questions": [
+    {
+     "type": "gap_fill",
+     "question": "Sätze (nemischa): Höre die Sätze und ergänze die fehlenden Wörter. (1)",
+     "text": "1. Ich esse jeden Morgen [[1]].  2. Zum Frühstück esse ich [[2]].  3. Ich streiche [[3]] auf mein Brot.  4. Ich esse gern [[4]].  5. Manchmal esse ich [[5]].",
+     "gaps": {
+      "1": [
+       "Brot"
+      ],
+      "2": [
+       "Butter"
+      ],
+      "3": [
+       "Marmelade"
+      ],
+      "4": [
+       "Käse"
+      ],
+      "5": [
+       "Wurst"
+      ]
+     },
+     "points": 5,
+     "passage": 1,
+     "case_sensitive": false
+    },
+    {
+     "type": "gap_fill",
+     "question": "Sätze (nemischa): Höre die Sätze und ergänze die fehlenden Wörter. (2)",
+     "text": "6. Zum Mittagessen esse ich [[6]].  7. Ich esse oft [[7]].  8. Ich koche [[8]] mit Gemüse.  9. Ich esse gern [[9]].  10. Zum Abendessen esse ich [[10]].",
+     "gaps": {
+      "6": [
+       "Reis"
+      ],
+      "7": [
+       "Nudeln"
+      ],
+      "8": [
+       "Kartoffeln"
+      ],
+      "9": [
+       "Huhn"
+      ],
+      "10": [
+       "Rind"
+      ]
+     },
+     "points": 5,
+     "passage": 1,
+     "case_sensitive": false
+    },
+    {
+     "type": "gap_fill",
+     "question": "Sätze (nemischa): Höre die Sätze und ergänze die fehlenden Wörter. (3)",
+     "text": "11. Ich esse viel [[11]].  12. Ich esse oft [[12]].  13. Ich kaufe frische [[13]].  14. Ich schneide [[14]] für den Salat.  15. Ich esse jeden Tag [[15]].",
+     "gaps": {
+      "11": [
+       "Gemüse"
+      ],
+      "12": [
+       "Salat"
+      ],
+      "13": [
+       "Tomaten"
+      ],
+      "14": [
+       "Gurken"
+      ],
+      "15": [
+       "Karotten"
+      ]
+     },
+     "points": 5,
+     "passage": 1,
+     "case_sensitive": false
+    },
+    {
+     "type": "gap_fill",
+     "question": "Sätze (nemischa): Höre die Sätze und ergänze die fehlenden Wörter. (4)",
+     "text": "16. Ich mag [[16]].  17. Ich esse gern [[17]].  18. Ich esse oft [[18]].  19. Ich trinke [[19]].  20. Ich trinke [[20]] zum Frühstück.",
+     "gaps": {
+      "16": [
+       "Paprika"
+      ],
+      "17": [
+       "Äpfel"
+      ],
+      "18": [
+       "Bananen"
+      ],
+      "19": [
+       "Milch"
+      ],
+      "20": [
+       "Saft"
+      ]
+     },
+     "points": 5,
+     "passage": 1,
+     "case_sensitive": false
+    },
+    {
+     "type": "gap_fill",
+     "question": "O'zbekcha: yetishmayotgan so'zni yozing. (1)",
+     "text": "1. Men har kuni ertalab [[1]] yeyman.  2. Nonushtada men [[2]] yeyman.  3. Men non ustiga [[3]] surtaman.  4. Men [[4]] yoqtiraman.  5. Ba'zan men [[5]] yeyman.",
+     "gaps": {
+      "1": [
+       "non"
+      ],
+      "2": [
+       "sariyog'",
+       "sariyogʻ",
+       "sariyog’",
+       "sariyog‘"
+      ],
+      "3": [
+       "murabbo"
+      ],
+      "4": [
+       "pishloqni",
+       "pishloq"
+      ],
+      "5": [
+       "kolbasa"
+      ]
+     },
+     "points": 5,
+     "passage": 1,
+     "case_sensitive": false
+    },
+    {
+     "type": "gap_fill",
+     "question": "O'zbekcha: yetishmayotgan so'zni yozing. (2)",
+     "text": "6. Tushlikda men [[6]] yeyman.  7. Men tez-tez [[7]] yeyman.  8. Men sabzavot bilan [[8]] pishiraman.  9. Men [[9]] yoqtiraman.  10. Kechki ovqatda men [[10]] yeyman.",
+     "gaps": {
+      "6": [
+       "guruch"
+      ],
+      "7": [
+       "makaron"
+      ],
+      "8": [
+       "kartoshka"
+      ],
+      "9": [
+       "tovuqni",
+       "tovuq"
+      ],
+      "10": [
+       "mol go'shti",
+       "mol goʻshti",
+       "mol go’shti",
+       "mol go‘shti"
+      ]
+     },
+     "points": 5,
+     "passage": 1,
+     "case_sensitive": false
+    },
+    {
+     "type": "gap_fill",
+     "question": "O'zbekcha: yetishmayotgan so'zni yozing. (3)",
+     "text": "11. Men ko'p [[11]] yeyman.  12. Men tez-tez [[12]] yeyman.  13. Men yangi [[13]] sotib olaman.  14. Men salat uchun [[14]] kesaman.  15. Men har kuni [[15]] yeyman.",
+     "gaps": {
+      "11": [
+       "sabzavot"
+      ],
+      "12": [
+       "salat"
+      ],
+      "13": [
+       "pomidor"
+      ],
+      "14": [
+       "bodring"
+      ],
+      "15": [
+       "sabzi"
+      ]
+     },
+     "points": 5,
+     "passage": 1,
+     "case_sensitive": false
+    },
+    {
+     "type": "gap_fill",
+     "question": "O'zbekcha: yetishmayotgan so'zni yozing. (4)",
+     "text": "16. Men [[16]] yoqtiraman.  17. Men [[17]] yoqtiraman.  18. Men tez-tez [[18]] yeyman.  19. Men [[19]] ichaman.  20. Men nonushtada [[20]] ichaman.",
+     "gaps": {
+      "16": [
+       "bulg'or qalampirini",
+       "bulgʻor qalampirini",
+       "bulg’or qalampirini",
+       "bulg‘or qalampirini",
+       "bulg'or qalampiri",
+       "bulgʻor qalampiri",
+       "bulg’or qalampiri",
+       "bulg‘or qalampiri",
+       "bulg'or qalampir",
+       "bulgʻor qalampir",
+       "bulg’or qalampir",
+       "bulg‘or qalampir"
+      ],
+      "17": [
+       "olmani",
+       "olma"
+      ],
+      "18": [
+       "banan"
+      ],
+      "19": [
+       "sut"
+      ],
+      "20": [
+       "sharbat"
+      ]
+     },
+     "points": 5,
+     "passage": 1,
+     "case_sensitive": false
+    }
+   ]
+  },
+  {
+   "content_id": "vizu-a1buch-l06-schreiben_uebungen-01",
+   "level": "A1",
+   "module": 1,
+   "lesson": 6,
+   "skill": "schreiben_uebungen",
+   "title": "Schreiben: Sätze bilden (1–10)",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": 136
+   },
+   "exercises": [
+    {
+     "title": "Sätze 1–10",
+     "source": "book",
+     "questions": [
+      {
+       "type": "word_order",
+       "question": "Bilde einen Satz: ich / jeden Morgen / Brot / esse",
+       "tokens": [
+        "ich",
+        "jeden Morgen",
+        "Brot",
+        "esse"
+       ],
+       "accepted": [
+        "Ich esse jeden Morgen Brot.",
+        "Jeden Morgen esse ich Brot."
+       ]
+      },
+      {
+       "type": "word_order",
+       "question": "Bilde einen Satz: Wasser / trinke / ich / oft",
+       "tokens": [
+        "Wasser",
+        "trinke",
+        "ich",
+        "oft"
+       ],
+       "accepted": [
+        "Ich trinke oft Wasser.",
+        "Oft trinke ich Wasser."
+       ]
+      },
+      {
+       "type": "word_order",
+       "question": "Bilde einen Satz: zum Mittagessen / Nudeln / ich / esse",
+       "tokens": [
+        "zum Mittagessen",
+        "Nudeln",
+        "ich",
+        "esse"
+       ],
+       "accepted": [
+        "Zum Mittagessen esse ich Nudeln.",
+        "Ich esse zum Mittagessen Nudeln."
+       ]
+      },
+      {
+       "type": "word_order",
+       "question": "Bilde einen Satz: ich / gern / Käse / esse",
+       "tokens": [
+        "ich",
+        "gern",
+        "Käse",
+        "esse"
+       ],
+       "accepted": [
+        "Ich esse gern Käse."
+       ]
+      },
+      {
+       "type": "word_order",
+       "question": "Bilde einen Satz: Saft / trinke / ich / zum Frühstück",
+       "tokens": [
+        "Saft",
+        "trinke",
+        "ich",
+        "zum Frühstück"
+       ],
+       "accepted": [
+        "Ich trinke Saft zum Frühstück.",
+        "Zum Frühstück trinke ich Saft.",
+        "Ich trinke zum Frühstück Saft."
+       ]
+      },
+      {
+       "type": "word_order",
+       "question": "Bilde einen Satz: ich / darf / hier / sitzen",
+       "tokens": [
+        "ich",
+        "darf",
+        "hier",
+        "sitzen"
+       ],
+       "accepted": [
+        "Ich darf hier sitzen.",
+        "Hier darf ich sitzen."
+       ]
+      },
+      {
+       "type": "word_order",
+       "question": "Bilde einen Satz: oft / ich / Obst / esse",
+       "tokens": [
+        "oft",
+        "ich",
+        "Obst",
+        "esse"
+       ],
+       "accepted": [
+        "Ich esse oft Obst.",
+        "Oft esse ich Obst."
+       ]
+      },
+      {
+       "type": "word_order",
+       "question": "Bilde einen Satz: ich / trinke / Milch / abends",
+       "tokens": [
+        "ich",
+        "trinke",
+        "Milch",
+        "abends"
+       ],
+       "accepted": [
+        "Ich trinke abends Milch.",
+        "Abends trinke ich Milch.",
+        "Ich trinke Milch abends."
+       ]
+      },
+      {
+       "type": "word_order",
+       "question": "Bilde einen Satz: ich / mag / Paprika",
+       "tokens": [
+        "ich",
+        "mag",
+        "Paprika"
+       ],
+       "accepted": [
+        "Ich mag Paprika."
+       ]
+      },
+      {
+       "type": "word_order",
+       "question": "Bilde einen Satz: ich / muss / Hausaufgaben / machen",
+       "tokens": [
+        "ich",
+        "muss",
+        "Hausaufgaben",
+        "machen"
+       ],
+       "accepted": [
+        "Ich muss Hausaufgaben machen.",
+        "Hausaufgaben muss ich machen."
+       ]
+      }
+     ],
+     "instruction": "Bilde Sätze aus den Wörtern und schreibe sie richtig. – Gap tuzib yozing."
+    }
+   ]
+  },
+  {
+   "content_id": "vizu-a1buch-l06-schreiben_uebungen-02",
+   "level": "A1",
+   "module": 1,
+   "lesson": 6,
+   "skill": "schreiben_uebungen",
+   "title": "Schreiben: Sätze bilden (11–20)",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": 137
+   },
+   "exercises": [
+    {
+     "title": "Sätze 11–20",
+     "source": "book",
+     "questions": [
+      {
+       "type": "word_order",
+       "question": "Bilde einen Satz: ich / Gemüse / oft / esse",
+       "tokens": [
+        "ich",
+        "Gemüse",
+        "oft",
+        "esse"
+       ],
+       "accepted": [
+        "Ich esse oft Gemüse.",
+        "Oft esse ich Gemüse."
+       ]
+      },
+      {
+       "type": "word_order",
+       "question": "Bilde einen Satz: zum Frühstück / ich / esse / Butter",
+       "tokens": [
+        "zum Frühstück",
+        "ich",
+        "esse",
+        "Butter"
+       ],
+       "accepted": [
+        "Zum Frühstück esse ich Butter.",
+        "Ich esse zum Frühstück Butter."
+       ]
+      },
+      {
+       "type": "word_order",
+       "question": "Bilde einen Satz: ich / kann / gut / kochen",
+       "tokens": [
+        "ich",
+        "kann",
+        "gut",
+        "kochen"
+       ],
+       "accepted": [
+        "Ich kann gut kochen."
+       ]
+      },
+      {
+       "type": "word_order",
+       "question": "Bilde einen Satz: ich / trinke / keinen / Kaffee",
+       "tokens": [
+        "ich",
+        "trinke",
+        "keinen",
+        "Kaffee"
+       ],
+       "accepted": [
+        "Ich trinke keinen Kaffee."
+       ]
+      },
+      {
+       "type": "word_order",
+       "question": "Bilde einen Satz: ich / möchte / Tee / trinken",
+       "tokens": [
+        "ich",
+        "möchte",
+        "Tee",
+        "trinken"
+       ],
+       "accepted": [
+        "Ich möchte Tee trinken.",
+        "Tee möchte ich trinken."
+       ]
+      },
+      {
+       "type": "word_order",
+       "question": "Bilde einen Satz: ich / esse / nicht / viel / Schokolade",
+       "tokens": [
+        "ich",
+        "esse",
+        "nicht",
+        "viel",
+        "Schokolade"
+       ],
+       "accepted": [
+        "Ich esse nicht viel Schokolade."
+       ]
+      },
+      {
+       "type": "word_order",
+       "question": "Bilde einen Satz: ich / manchmal / Wurst / esse",
+       "tokens": [
+        "ich",
+        "manchmal",
+        "Wurst",
+        "esse"
+       ],
+       "accepted": [
+        "Ich esse manchmal Wurst.",
+        "Manchmal esse ich Wurst."
+       ]
+      },
+      {
+       "type": "word_order",
+       "question": "Bilde einen Satz: ich / koche / Kartoffeln / mit / Gemüse",
+       "tokens": [
+        "ich",
+        "koche",
+        "Kartoffeln",
+        "mit",
+        "Gemüse"
+       ],
+       "accepted": [
+        "Ich koche Kartoffeln mit Gemüse."
+       ]
+      },
+      {
+       "type": "word_order",
+       "question": "Bilde einen Satz: ich / esse / Salat / gern",
+       "tokens": [
+        "ich",
+        "esse",
+        "Salat",
+        "gern"
+       ],
+       "accepted": [
+        "Ich esse gern Salat."
+       ]
+      },
+      {
+       "type": "word_order",
+       "question": "Bilde einen Satz: ich / kaufe / keine / Süßigkeiten",
+       "tokens": [
+        "ich",
+        "kaufe",
+        "keine",
+        "Süßigkeiten"
+       ],
+       "accepted": [
+        "Ich kaufe keine Süßigkeiten."
+       ]
+      }
+     ],
+     "instruction": "Bilde Sätze aus den Wörtern und schreibe sie richtig. – Gap tuzib yozing."
+    }
+   ]
+  },
+  {
+   "content_id": "vizu-a1buch-l06-sprechen-01",
+   "level": "A1",
+   "module": 1,
+   "lesson": 6,
+   "skill": "sprechen",
+   "title": "Fragen und Antworten 1–8",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": 138,
+    "key_source": "Kalitlar S. 138-140 (namuna javoblar; boshqa mahsulot ham mumkin)"
+   },
+   "topic": "Fragen und Antworten 1–8",
+   "prompt": "Beantwortet die Fragen mit den richtigen Wörtern und sprecht. – Javob bering va gapiring. (Boshqa mahsulot ham mumkin.)",
+   "questions": [
+    "Was essen Sie morgens zum Frühstück?  →  Ich esse … zum Frühstück.",
+    "Was trinken Sie zum Frühstück?  →  Ich trinke … zum Frühstück.",
+    "Was essen Sie zum Mittagessen?  →  Zum Mittagessen esse ich … .",
+    "Was trinken Sie zum Mittagessen?  →  Ich trinke … zum Mittagessen.",
+    "Was essen Sie zum Abendessen?  →  Zum Abendessen esse ich … .",
+    "Was trinken Sie am Abend?  →  Ich trinke … am Abend.",
+    "Wann können Sie morgens frühstücken?  →  Ich kann um … Uhr frühstücken.",
+    "Was möchten Sie zum Mittagessen essen?  →  Ich möchte … zum Mittagessen essen."
+   ],
+   "sample_answer": "Ich esse Brot und Käse zum Frühstück. Ich trinke Tee zum Frühstück. Zum Mittagessen esse ich Reis. Ich trinke Saft zum Mittagessen. Zum Abendessen esse ich Suppe. Ich trinke Wasser am Abend. Ich kann um 7 Uhr frühstücken. Ich möchte Nudeln zum Mittagessen essen.",
+   "response_type": "dialog",
+   "min_duration": 0,
+   "max_duration": 300
+  },
+  {
+   "content_id": "vizu-a1buch-l06-sprechen-02",
+   "level": "A1",
+   "module": 1,
+   "lesson": 6,
+   "skill": "sprechen",
+   "title": "Fragen und Antworten 9–16 · Lebensmittel und Getränke",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": "139-140",
+    "key_source": "Kalitlar S. 138-140 (namuna javoblar; boshqa mahsulot ham mumkin)"
+   },
+   "topic": "Fragen und Antworten 9–16",
+   "prompt": "Beantwortet die Fragen mit den richtigen Wörtern und sprecht. – Javob bering va gapiring. (Boshqa mahsulot ham mumkin.)\n\nLebensmittel und Getränke (S. 140) – oziq-ovqat mahsulotlari va ichimliklar, javobda ishlating:\nFrühstück: Brot (non), Butter (sariyog'), Marmelade (murabbo), Käse (pishloq), Wurst (kolbasa), Ei (tuxum) · Tee (choy), Kaffee (qahva), Saft (sharbat), Milch (sut), Kakao (kakao), Wasser (suv)\nMittag- und Abendessen: Nudeln (makaron), Reis (guruch), Kartoffeln (kartoshka), Gemüse (sabzavot), Huhn (tovuq), Fisch (baliq) · Brot, Käse, Wurst, Salat (salat), Fleisch (go'sht), Suppe (sho'rva)\nGetränke: Wasser, Saft, Tee, Milch, Limonade (limonad), Kaffee, Bier (pivo)\nGemüse und Obst: Gemüse, Salat, Karotten (sabzi), Paprika (bulg'or qalampiri), Brokkoli (brokkoli), Tomaten (pomidor) · Äpfel (olma), Bananen (banan), Orangen (apelsin), Trauben (uzum), Birnen (nok), Kirschen (gilos)\nSüßigkeiten: Kuchen (pirog), Kekse (pechenye), Schokolade (shokolad), Eis (muzqaymoq), Pralinen (pralin), Torte (tort)\nFleisch und Fisch: Huhn (tovuq), Rind (mol go'shti), Schwein (cho'chqa go'shti), Wurst (kolbasa) · Fisch (baliq), Lachs (losos), Thunfisch (tunets), Forelle (forel), Sardinen (sardina), Garnelen (krevetka)\nTipps: to'liq gap bilan javob bering; to'g'ri so'zni ishlating; talaffuz va ohangga e'tibor bering.",
+   "questions": [
+    "Was dürfen Sie am Abend trinken?  →  Ich darf … am Abend trinken.",
+    "Müssen Sie Gemüse essen?  →  Ich muss … essen.",
+    "Sollen Sie Obst essen?  →  Ich soll … essen.",
+    "Wollen Sie Kuchen essen?  →  Ich will … essen.",
+    "Haben Sie kein Fleisch zu Mittag?  →  Ich habe kein … zu Mittag.",
+    "Haben Sie keine Süßigkeiten?  →  Ich habe keine … .",
+    "Essen Sie nicht gern Fisch?  →  Ich esse nicht gern … .",
+    "Trinken Sie nicht oft Kaffee?  →  Ich trinke nicht oft … ."
+   ],
+   "sample_answer": "Ich darf Tee am Abend trinken. Ich muss Gemüse essen. Ich soll Obst essen. Ich will Kuchen essen. Ich habe kein Fleisch zu Mittag. Ich habe keine Süßigkeiten. Ich esse nicht gern Fisch. Ich trinke nicht oft Kaffee.",
+   "response_type": "dialog",
+   "min_duration": 0,
+   "max_duration": 300
+  },
+  {
+   "content_id": "vizu-a1buch-l06-wortschatz-01",
+   "level": "A1",
+   "module": 1,
+   "lesson": 6,
+   "skill": "wortschatz",
+   "title": "Wortschatz Modul 6",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": "122, 133, 141-143"
+   },
+   "words": [
+    {
+     "word": "deftig",
+     "translation": "to'yimli, quyuq",
+     "group": "Nützliche Wörter (S. 122)"
+    },
+    {
+     "word": "frisch",
+     "translation": "yangi, toza",
+     "group": "Nützliche Wörter (S. 122)"
+    },
+    {
+     "word": "Gericht",
+     "translation": "taom",
+     "article": "das",
+     "group": "Nützliche Wörter (S. 122)"
+    },
+    {
+     "word": "Frühstück",
+     "translation": "nonushta",
+     "article": "das",
+     "group": "Nützliche Wörter (S. 122)"
+    },
+    {
+     "word": "Mittagessen",
+     "translation": "tushlik",
+     "article": "das",
+     "group": "Nützliche Wörter (S. 122)"
+    },
+    {
+     "word": "Abendessen",
+     "translation": "kechki ovqat",
+     "article": "das",
+     "group": "Nützliche Wörter (S. 122)"
+    },
+    {
+     "word": "Salat",
+     "translation": "salat",
+     "article": "der",
+     "group": "Nützliche Wörter (S. 122)"
+    },
+    {
+     "word": "Brot",
+     "translation": "non",
+     "article": "das",
+     "group": "Nützliche Wörter (S. 122)"
+    },
+    {
+     "word": "Brot",
+     "translation": "non",
+     "article": "das",
+     "group": "Wortschatz zum Text (S. 133)"
+    },
+    {
+     "word": "Butter",
+     "translation": "sariyog'",
+     "article": "die",
+     "group": "Wortschatz zum Text (S. 133)"
+    },
+    {
+     "word": "Marmelade",
+     "translation": "murabbo",
+     "article": "die",
+     "group": "Wortschatz zum Text (S. 133)"
+    },
+    {
+     "word": "Käse",
+     "translation": "pishloq",
+     "article": "der",
+     "group": "Wortschatz zum Text (S. 133)"
+    },
+    {
+     "word": "Wurst",
+     "translation": "kolbasa",
+     "article": "die",
+     "group": "Wortschatz zum Text (S. 133)"
+    },
+    {
+     "word": "Reis",
+     "translation": "guruch",
+     "article": "der",
+     "group": "Wortschatz zum Text (S. 133)"
+    },
+    {
+     "word": "Nudeln",
+     "translation": "makaron",
+     "article": "die",
+     "group": "Wortschatz zum Text (S. 133)"
+    },
+    {
+     "word": "Kartoffeln",
+     "translation": "kartoshka",
+     "article": "die",
+     "group": "Wortschatz zum Text (S. 133)"
+    },
+    {
+     "word": "Gemüse",
+     "translation": "sabzavot",
+     "article": "das",
+     "group": "Wortschatz zum Text (S. 133)"
+    },
+    {
+     "word": "Fleisch",
+     "translation": "go'sht",
+     "article": "das",
+     "group": "Wortschatz zum Text (S. 133)"
+    },
+    {
+     "word": "Fisch",
+     "translation": "baliq",
+     "article": "der",
+     "group": "Wortschatz zum Text (S. 133)"
+    },
+    {
+     "word": "Wasser",
+     "translation": "suv",
+     "article": "das",
+     "group": "Wortschatz zum Text (S. 133)"
+    },
+    {
+     "word": "Brot",
+     "translation": "non",
+     "article": "das",
+     "group": "Brotwaren – non mahsulotlari"
+    },
+    {
+     "word": "Brötchen",
+     "translation": "bulochka",
+     "article": "das",
+     "group": "Brotwaren – non mahsulotlari"
+    },
+    {
+     "word": "Croissant",
+     "translation": "kruassan",
+     "article": "das",
+     "group": "Brotwaren – non mahsulotlari"
+    },
+    {
+     "word": "Butter",
+     "translation": "sariyog'",
+     "article": "die",
+     "group": "Fette – yog'lar"
+    },
+    {
+     "word": "Margarine",
+     "translation": "margarin",
+     "article": "die",
+     "group": "Fette – yog'lar"
+    },
+    {
+     "word": "Käse",
+     "translation": "pishloq",
+     "article": "der",
+     "group": "Milchprodukte – sut mahsulotlari"
+    },
+    {
+     "word": "Joghurt",
+     "translation": "yogurt",
+     "article": "der",
+     "group": "Milchprodukte – sut mahsulotlari"
+    },
+    {
+     "word": "Milch",
+     "translation": "sut",
+     "article": "die",
+     "group": "Milchprodukte – sut mahsulotlari"
+    },
+    {
+     "word": "Marmelade",
+     "translation": "murabbo",
+     "article": "die",
+     "group": "Aufstriche und Süßigkeiten – shirinliklar"
+    },
+    {
+     "word": "Schokolade",
+     "translation": "shokolad",
+     "article": "die",
+     "group": "Aufstriche und Süßigkeiten – shirinliklar"
+    },
+    {
+     "word": "Kuchen",
+     "translation": "pirog",
+     "article": "der",
+     "group": "Aufstriche und Süßigkeiten – shirinliklar"
+    },
+    {
+     "word": "Keks",
+     "translation": "pechenye",
+     "article": "der",
+     "plural": "Kekse",
+     "group": "Aufstriche und Süßigkeiten – shirinliklar"
+    },
+    {
+     "word": "Eis",
+     "translation": "muzqaymoq",
+     "article": "das",
+     "group": "Aufstriche und Süßigkeiten – shirinliklar"
+    },
+    {
+     "word": "Praline",
+     "translation": "pralin (konfet)",
+     "article": "die",
+     "group": "Aufstriche und Süßigkeiten – shirinliklar"
+    },
+    {
+     "word": "Torte",
+     "translation": "tort",
+     "article": "die",
+     "group": "Aufstriche und Süßigkeiten – shirinliklar"
+    },
+    {
+     "word": "Wurst",
+     "translation": "kolbasa",
+     "article": "die",
+     "group": "Fleisch und Wurst"
+    },
+    {
+     "word": "Huhn",
+     "translation": "tovuq",
+     "article": "das",
+     "group": "Fleisch und Wurst"
+    },
+    {
+     "word": "Rindfleisch",
+     "translation": "mol go'shti",
+     "article": "das",
+     "group": "Fleisch und Wurst"
+    },
+    {
+     "word": "Schweinefleisch",
+     "translation": "cho'chqa go'shti",
+     "article": "das",
+     "group": "Fleisch und Wurst"
+    },
+    {
+     "word": "Fisch",
+     "translation": "baliq",
+     "article": "der",
+     "group": "Fisch – baliq"
+    },
+    {
+     "word": "Lachs",
+     "translation": "losos",
+     "article": "der",
+     "group": "Fisch – baliq"
+    },
+    {
+     "word": "Thunfisch",
+     "translation": "tunets",
+     "article": "der",
+     "group": "Fisch – baliq"
+    },
+    {
+     "word": "Forelle",
+     "translation": "forel",
+     "article": "die",
+     "group": "Fisch – baliq"
+    },
+    {
+     "word": "Sardine",
+     "translation": "sardina",
+     "article": "die",
+     "group": "Fisch – baliq"
+    },
+    {
+     "word": "Garnele",
+     "translation": "krevetka",
+     "article": "die",
+     "group": "Fisch – baliq"
+    },
+    {
+     "word": "Salat",
+     "translation": "salat",
+     "article": "der",
+     "group": "Gemüse – sabzavot"
+    },
+    {
+     "word": "Karotte",
+     "translation": "sabzi",
+     "article": "die",
+     "group": "Gemüse – sabzavot"
+    },
+    {
+     "word": "Paprika",
+     "translation": "bulg'or qalampiri",
+     "article": "die",
+     "group": "Gemüse – sabzavot"
+    },
+    {
+     "word": "Tomate",
+     "translation": "pomidor",
+     "article": "die",
+     "group": "Gemüse – sabzavot"
+    },
+    {
+     "word": "Gurke",
+     "translation": "bodring",
+     "article": "die",
+     "group": "Gemüse – sabzavot"
+    },
+    {
+     "word": "Brokkoli",
+     "translation": "brokkoli",
+     "article": "der",
+     "group": "Gemüse – sabzavot"
+    },
+    {
+     "word": "Apfel",
+     "translation": "olma",
+     "article": "der",
+     "group": "Obst – mevalar"
+    },
+    {
+     "word": "Banane",
+     "translation": "banan",
+     "article": "die",
+     "group": "Obst – mevalar"
+    },
+    {
+     "word": "Orange",
+     "translation": "apelsin",
+     "article": "die",
+     "group": "Obst – mevalar"
+    },
+    {
+     "word": "Traube",
+     "translation": "uzum",
+     "article": "die",
+     "group": "Obst – mevalar"
+    },
+    {
+     "word": "Birne",
+     "translation": "nok",
+     "article": "die",
+     "group": "Obst – mevalar"
+    },
+    {
+     "word": "Kirsche",
+     "translation": "gilos",
+     "article": "die",
+     "group": "Obst – mevalar"
+    },
+    {
+     "word": "Wasser",
+     "translation": "suv",
+     "article": "das",
+     "group": "Getränke – ichimliklar"
+    },
+    {
+     "word": "Tee",
+     "translation": "choy",
+     "article": "der",
+     "group": "Getränke – ichimliklar"
+    },
+    {
+     "word": "Kaffee",
+     "translation": "qahva",
+     "article": "der",
+     "group": "Getränke – ichimliklar"
+    },
+    {
+     "word": "Saft",
+     "translation": "sharbat",
+     "article": "der",
+     "group": "Getränke – ichimliklar"
+    },
+    {
+     "word": "Milch",
+     "translation": "sut",
+     "article": "die",
+     "group": "Getränke – ichimliklar"
+    },
+    {
+     "word": "Limonade",
+     "translation": "limonad",
+     "article": "die",
+     "group": "Getränke – ichimliklar"
+    },
+    {
+     "word": "Bier",
+     "translation": "pivo",
+     "article": "das",
+     "group": "Getränke – ichimliklar"
+    },
+    {
+     "word": "Suppe",
+     "translation": "sho'rva",
+     "article": "die",
+     "group": "Suppen und warme Speisen"
+    },
+    {
+     "word": "Nudeln",
+     "translation": "makaron",
+     "article": "die",
+     "group": "Suppen und warme Speisen"
+    },
+    {
+     "word": "Reis",
+     "translation": "guruch",
+     "article": "der",
+     "group": "Suppen und warme Speisen"
+    },
+    {
+     "word": "Kartoffel",
+     "translation": "kartoshka",
+     "article": "die",
+     "group": "Suppen und warme Speisen"
+    },
+    {
+     "word": "Praline",
+     "translation": "pralin",
+     "article": "die",
+     "group": "Spezialitäten – maxsus shirinliklar"
+    },
+    {
+     "word": "Torte",
+     "translation": "tort",
+     "article": "die",
+     "group": "Spezialitäten – maxsus shirinliklar"
+    },
+    {
+     "word": "Kuchen",
+     "translation": "pirog",
+     "article": "der",
+     "group": "Spezialitäten – maxsus shirinliklar"
+    },
+    {
+     "word": "Keks",
+     "translation": "pechenye",
+     "article": "der",
+     "group": "Spezialitäten – maxsus shirinliklar"
+    },
+    {
+     "word": "Eis",
+     "translation": "muzqaymoq",
+     "article": "das",
+     "group": "Spezialitäten – maxsus shirinliklar"
+    }
+   ],
+   "exercises": [],
+   "auto_practice": false
+  },
+  {
+   "content_id": "vizu-a1buch-l06-uebungen-01",
+   "level": "A1",
+   "module": 1,
+   "lesson": 6,
+   "skill": "uebungen",
+   "title": "Wiederholung 2 · Test (Lektion 4–6)",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": "144-148",
+    "wiederholung": 2
+   },
+   "exercises": [
+    {
+     "title": "Grammatik 1 · A. Kreuzen Sie an.",
+     "source": "book",
+     "questions": [
+      {
+       "type": "multiple_choice",
+       "question": "Ich habe ein Zimmer. Das ist ___ Zimmer.",
+       "options": [
+        "mein",
+        "dein",
+        "sein"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Du hast eine Lampe. Ist das ___ Lampe?",
+       "options": [
+        "dein",
+        "deine",
+        "meine"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Er hat einen Hund. Das ist ___ Hund.",
+       "options": [
+        "ihr",
+        "sein",
+        "dein"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "___ wohnst du?",
+       "options": [
+        "Wo",
+        "Wer",
+        "Was"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "___ spät ist es?",
+       "options": [
+        "Wann",
+        "Wie",
+        "Wer"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      }
+     ],
+     "instruction": "Lektion 4–5: Possessivartikel und Fragen."
+    },
+    {
+     "title": "Grammatik 1 · B. Bilden Sie Fragen.",
+     "source": "book",
+     "questions": [
+      {
+       "type": "gap_fill",
+       "question": "Bilden Sie Fragen. – Savol tuzing. (Uhr: 14:30 = halb drei)",
+       "text": "Du lernst Deutsch. → [[1]]",
+       "gaps": {
+        "1": [
+         "Lernst du Deutsch?"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Bilden Sie Fragen. – Savol tuzing. (Uhr: 14:30 = halb drei)",
+       "text": "Er kommt heute. → [[1]]",
+       "gaps": {
+        "1": [
+         "Kommt er heute?"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Bilden Sie Fragen. – Savol tuzing. (Uhr: 14:30 = halb drei)",
+       "text": "Sie heißt Anna. (Wie) → [[1]]",
+       "gaps": {
+        "1": [
+         "Wie heißt sie?"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Bilden Sie Fragen. – Savol tuzing. (Uhr: 14:30 = halb drei)",
+       "text": "Wir essen um 1 Uhr. (Wann) → [[1]]",
+       "gaps": {
+        "1": [
+         "Wann essen wir?"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Bilden Sie Fragen. – Savol tuzing. (Uhr: 14:30 = halb drei)",
+       "text": "14:30 – Es ist halb [[1]].",
+       "gaps": {
+        "1": [
+         "drei"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      }
+     ],
+     "instruction": "Lektion 4–5: Possessivartikel und Fragen."
+    },
+    {
+     "title": "Grammatik 2 · C. Kreuzen Sie an.",
+     "source": "book",
+     "questions": [
+      {
+       "type": "multiple_choice",
+       "question": "Ich ___ Deutsch sprechen.",
+       "options": [
+        "kann",
+        "kannst",
+        "können"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Du ___ heute lernen.",
+       "options": [
+        "muss",
+        "musst",
+        "müssen"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Wir ___ Pizza essen.",
+       "options": [
+        "will",
+        "wollt",
+        "wollen"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Ich habe ___ Auto.",
+       "options": [
+        "nicht",
+        "kein",
+        "keine"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Er trinkt ___ Kaffee gern. Er mag Tee.",
+       "options": [
+        "kein",
+        "keine",
+        "nicht"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      }
+     ],
+     "instruction": "Lektion 6: Modalverben, nicht und kein."
+    },
+    {
+     "title": "Grammatik 2 · D. nicht oder kein(e)?",
+     "source": "book",
+     "questions": [
+      {
+       "type": "gap_fill",
+       "question": "nicht oder kein(e)? – nicht, kein yoki keine yozing.",
+       "text": "Ich komme [[1]].",
+       "gaps": {
+        "1": [
+         "nicht"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "nicht oder kein(e)? – nicht, kein yoki keine yozing.",
+       "text": "Das ist [[1]] Apfel.",
+       "gaps": {
+        "1": [
+         "kein"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "nicht oder kein(e)? – nicht, kein yoki keine yozing.",
+       "text": "Sie hat [[1]] Zeit.",
+       "gaps": {
+        "1": [
+         "keine"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "nicht oder kein(e)? – nicht, kein yoki keine yozing.",
+       "text": "Der Salat ist [[1]] frisch.",
+       "gaps": {
+        "1": [
+         "nicht"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "nicht oder kein(e)? – nicht, kein yoki keine yozing.",
+       "text": "Wir haben [[1]] Brot.",
+       "gaps": {
+        "1": [
+         "kein"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      }
+     ],
+     "instruction": "Lektion 6: Modalverben, nicht und kein."
+    },
+    {
+     "title": "Wortschatz · A. Auf Usbekisch",
+     "source": "book",
+     "questions": [
+      {
+       "type": "gap_fill",
+       "question": "Übersetzen Sie. – O'zbek tiliga tarjima qiling.",
+       "text": "das Regal – [[1]]",
+       "gaps": {
+        "1": [
+         "javon"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Übersetzen Sie. – O'zbek tiliga tarjima qiling.",
+       "text": "der Spiegel – [[1]]",
+       "gaps": {
+        "1": [
+         "ko'zgu",
+         "ko‘zgu",
+         "koʼzgu",
+         "ko’zgu"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Übersetzen Sie. – O'zbek tiliga tarjima qiling.",
+       "text": "aufstehen – [[1]]",
+       "gaps": {
+        "1": [
+         "uyg'onib turmoq",
+         "uyg‘onib turmoq",
+         "uygʼonib turmoq",
+         "uyg’onib turmoq"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Übersetzen Sie. – O'zbek tiliga tarjima qiling.",
+       "text": "das Frühstück – [[1]]",
+       "gaps": {
+        "1": [
+         "nonushta"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Übersetzen Sie. – O'zbek tiliga tarjima qiling.",
+       "text": "die Kartoffeln – [[1]]",
+       "gaps": {
+        "1": [
+         "kartoshka"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Übersetzen Sie. – O'zbek tiliga tarjima qiling.",
+       "text": "abends – [[1]]",
+       "gaps": {
+        "1": [
+         "kechqurun"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      }
+     ]
+    },
+    {
+     "title": "Wortschatz · B. Auf Deutsch",
+     "source": "book",
+     "questions": [
+      {
+       "type": "gap_fill",
+       "question": "Übersetzen Sie. – Nemis tiliga tarjima qiling (otlarni artikli bilan).",
+       "text": "karavot – [[1]]",
+       "gaps": {
+        "1": [
+         "das Bett",
+         "Bett"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Übersetzen Sie. – Nemis tiliga tarjima qiling (otlarni artikli bilan).",
+       "text": "deraza – [[1]]",
+       "gaps": {
+        "1": [
+         "das Fenster",
+         "Fenster"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Übersetzen Sie. – Nemis tiliga tarjima qiling (otlarni artikli bilan).",
+       "text": "oshxona – [[1]]",
+       "gaps": {
+        "1": [
+         "die Küche",
+         "Küche"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Übersetzen Sie. – Nemis tiliga tarjima qiling (otlarni artikli bilan).",
+       "text": "sabzavot – [[1]]",
+       "gaps": {
+        "1": [
+         "das Gemüse",
+         "Gemüse"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Übersetzen Sie. – Nemis tiliga tarjima qiling (otlarni artikli bilan).",
+       "text": "sut – [[1]]",
+       "gaps": {
+        "1": [
+         "die Milch",
+         "Milch"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Übersetzen Sie. – Nemis tiliga tarjima qiling (otlarni artikli bilan).",
+       "text": "bugun – [[1]]",
+       "gaps": {
+        "1": [
+         "heute"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      }
+     ]
+    },
+    {
+     "title": "Lesen · Lauras Tag",
+     "source": "book",
+     "questions": [
+      {
+       "type": "true_false",
+       "question": "Laura steht um 8 Uhr auf.",
+       "points": 1,
+       "passage": 1,
+       "correct_answer": "falsch"
+      },
+      {
+       "type": "true_false",
+       "question": "Sie trinkt Tee.",
+       "points": 1,
+       "passage": 1,
+       "correct_answer": "richtig"
+      },
+      {
+       "type": "true_false",
+       "question": "Sie lernt in der Bibliothek.",
+       "points": 1,
+       "passage": 1,
+       "correct_answer": "richtig"
+      },
+      {
+       "type": "true_false",
+       "question": "Am Nachmittag spielt sie Fußball.",
+       "points": 1,
+       "passage": 1,
+       "correct_answer": "falsch"
+      },
+      {
+       "type": "true_false",
+       "question": "Ihr Zimmer ist gemütlich.",
+       "points": 1,
+       "passage": 1,
+       "correct_answer": "richtig"
+      }
+     ],
+     "instruction": "Lesen Sie den Text. Richtig (R) oder falsch (F)? – Matnni o'qing.\n\nLauras Tag\n\nLaura steht um 7 Uhr auf.\nSie frühstückt: Brot, Käse und Tee.\nDann geht sie in die Bibliothek und lernt.\nAm Nachmittag arbeitet sie in einem Café.\nAm Abend liest sie in ihrem Zimmer. Ihr Zimmer ist klein, aber gemütlich."
+    },
+    {
+     "title": "Hören · Max (A1-T2.mp3)",
+     "source": "book",
+     "questions": [
+      {
+       "type": "multiple_choice",
+       "question": "Wann steht Max auf?",
+       "options": [
+        "um 7 Uhr",
+        "um 8 Uhr",
+        "um 9 Uhr"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Was isst er?",
+       "options": [
+        "ein Brötchen",
+        "ein Ei",
+        "Reis"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Was muss Max heute machen?",
+       "options": [
+        "arbeiten",
+        "kochen",
+        "lernen"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Wohin will er am Abend?",
+       "options": [
+        "ins Kino",
+        "ins Café",
+        "in den Park"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Wann beginnt der Film?",
+       "options": [
+        "um 6 Uhr",
+        "um 7 Uhr",
+        "um 8 Uhr"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      }
+     ],
+     "instruction": "Hören Sie zu und kreuzen Sie an. – Tinglang va belgilang (audio yuqorida: A1-T2)."
+    }
+   ]
+  },
+  {
+   "content_id": "vizu-a1buch-l06-schreiben-02",
+   "level": "A1",
+   "module": 1,
+   "lesson": 6,
+   "skill": "schreiben",
+   "title": "Wiederholung 2 · Schreiben: Mein Tag",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": 149,
+    "key_source": "Kalitlar S. 5 (Wiederholung 2: erkin javob)",
+    "wiederholung": 2
+   },
+   "task_type": "description",
+   "prompt": "Schreiben Sie ca. 30 Wörter. – Taxminan 30 ta so'z yozing.\n\nMein Tag: Schreiben Sie über Ihren Tag.\n\nPunkte:\n• Wann stehen Sie auf?\n• Was essen Sie zum Frühstück?\n• Was müssen Sie heute machen?\n• Was machen Sie am Abend?",
+   "audience": "Schreiben Sie über Ihren Tag."
+  },
+  {
+   "content_id": "vizu-a1buch-l06-sprechen-03",
+   "level": "A1",
+   "module": 1,
+   "lesson": 6,
+   "skill": "sprechen",
+   "title": "Wiederholung 2 · Sprechen: Karten A, B, C",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": 150,
+    "key_source": "Kalitlar S. 5 (Wiederholung 2: erkin javob)",
+    "wiederholung": 2
+   },
+   "topic": "Wiederholung 2 · Sprechen",
+   "prompt": "Wählen Sie eine Karte und sprechen Sie. – Kartani tanlab gapiring.",
+   "questions": [
+    "Karte A · Zimmer: Wie ist dein Zimmer? Was ist in deinem Zimmer?",
+    "Karte B · Tagesablauf: Wann stehst du auf? Was machst du am Abend?",
+    "Karte C · Essen: Was isst du gern? Was kannst du kochen?"
+   ],
+   "response_type": "dialog",
+   "min_duration": 0,
+   "max_duration": 300
+  }
+ ]
+}

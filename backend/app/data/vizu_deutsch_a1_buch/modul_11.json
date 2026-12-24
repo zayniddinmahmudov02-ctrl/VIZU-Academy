@@ -1,0 +1,938 @@
+{
+ "schema_version": "1.2",
+ "language": "de",
+ "source": "vizu-deutsch-a1-buch",
+ "items": [
+  {
+   "content_id": "vizu-a1buch-l11-frage-01",
+   "level": "A1",
+   "module": 1,
+   "lesson": 11,
+   "skill": "frage",
+   "title": "Frage des Themas: Sind Wohnungen in der BRD teuer?",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": 247,
+    "key_source": "Buch S. 247 (Fragen ohne Kalitlar-Schlüssel: freie Antwort)"
+   },
+   "prompt": "Sind Wohnungen in der BRD teuer? – Germaniyada (GFR) kvartiralar qimmatmi?",
+   "questions": [
+    "Wir werden: Preise vergleichen, Gründe analysieren und unsere Meinung sagen.",
+    "Schlüsselfrage 1: Wie hoch sind die Mietpreise in verschiedenen Städten Deutschlands?",
+    "Schlüsselfrage 2: Warum sind die Wohnungen in manchen Städten teuer?",
+    "Schlüsselfrage 3: Was kann man tun, um eine günstige Wohnung zu finden?"
+   ],
+   "min_duration": 0,
+   "max_duration": 300
+  },
+  {
+   "content_id": "vizu-a1buch-l11-grammatik-01",
+   "level": "A1",
+   "module": 1,
+   "lesson": 11,
+   "skill": "grammatik",
+   "title": "Grammatik: Adjektive – Steigerung",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": "248-254"
+   },
+   "rules": [
+    {
+     "title": "Steigerung: Positiv, Komparativ, Superlativ",
+     "html": "<p>Sifatning <b>3 darajasi</b> bor.</p><p><b>Positiv</b> – oddiy shakl: billig (arzon).<br><b>Komparativ</b> – solishtirish: sifat + <b>-er</b>.<br><b>Superlativ</b> – eng …: <b>am</b> + sifat + <b>-sten</b>.</p><table><thead><tr><th>Positiv</th><th>Komparativ</th><th>Superlativ</th></tr></thead><tbody><tr><td>billig (arzon)</td><td>billig<b>er</b> (arzonroq)</td><td><b>am</b> billig<b>sten</b> (eng arzon)</td></tr><tr><td>klein (kichik)</td><td>klein<b>er</b> (kichikroq)</td><td><b>am</b> klein<b>sten</b> (eng kichik)</td></tr><tr><td>laut (shovqinli)</td><td>laut<b>er</b> (shovqinliroq)</td><td><b>am</b> laut<b>esten</b> (eng shovqinli)</td></tr></tbody></table><p><i>Mein Zimmer ist klein<b>er</b> <b>als</b> dein Zimmer. (Mening xonam senikidan kichikroq.)</i></p><p>„-dan ko'ra“ = <b>als</b>. Sifat <b>d, t, s, ß, z</b> bilan tugasa: <b>-esten</b> (am lautesten). Lekin: am größten.</p>"
+    },
+    {
+     "title": "Maxsus shakllar va umlaut (ä, ö, ü)",
+     "html": "<p><b>Maxsus shakllar: yodlang!</b></p><table><thead><tr><th>Positiv</th><th>Komparativ</th><th>Superlativ</th></tr></thead><tbody><tr><td>gut (yaxshi)</td><td>besser (yaxshiroq)</td><td>am besten (eng yaxshi)</td></tr><tr><td>viel (ko'p)</td><td>mehr (ko'proq)</td><td>am meisten (eng ko'p)</td></tr><tr><td>gern (xush ko'rib)</td><td>lieber (ko'proq xush ko'rib)</td><td>am liebsten (eng xush ko'rib)</td></tr><tr><td>hoch (baland)</td><td>höher (balandroq)</td><td>am höchsten (eng baland)</td></tr><tr><td>nah (yaqin)</td><td>näher (yaqinroq)</td><td>am nächsten (eng yaqin)</td></tr></tbody></table><p><b>Umlaut bilan (ä, ö, ü)</b></p><table><thead><tr><th>Positiv</th><th>Komparativ</th><th>Superlativ</th></tr></thead><tbody><tr><td>alt (eski, qari)</td><td>älter</td><td>am ältesten</td></tr><tr><td>jung (yosh)</td><td>jünger</td><td>am jüngsten</td></tr><tr><td>groß (katta)</td><td>größer</td><td>am größten</td></tr><tr><td>lang (uzun)</td><td>länger</td><td>am längsten</td></tr><tr><td>kalt (sovuq)</td><td>kälter</td><td>am kältesten</td></tr></tbody></table>"
+    },
+    {
+     "title": "Oddiy (qoidali) sifatlar",
+     "html": "<p><b>Oddiy (qoidali) sifatlar</b></p><table><thead><tr><th>Positiv</th><th>Komparativ</th><th>Superlativ</th></tr></thead><tbody><tr><td>schnell (tez)</td><td>schneller</td><td>am schnellsten</td></tr><tr><td>billig (arzon)</td><td>billiger</td><td>am billigsten</td></tr><tr><td>teuer (qimmat)</td><td>teurer</td><td>am teuersten</td></tr><tr><td>schön (chiroyli)</td><td>schöner</td><td>am schönsten</td></tr><tr><td>klein (kichik)</td><td>kleiner</td><td>am kleinsten</td></tr><tr><td>langsam (sekin)</td><td>langsamer</td><td>am langsamsten</td></tr><tr><td>fleißig (tirishqoq)</td><td>fleißiger</td><td>am fleißigsten</td></tr><tr><td>freundlich (xushmuomala)</td><td>freundlicher</td><td>am freundlichsten</td></tr><tr><td>laut (shovqinli)</td><td>lauter</td><td>am lautesten</td></tr><tr><td>sauber (toza)</td><td>sauberer</td><td>am saubersten</td></tr></tbody></table><p><i>teuer → teurer: bitta <b>e</b> tushib qoladi.</i></p>"
+    },
+    {
+     "title": "Superlativ ot oldida: der, die, das + …ste",
+     "html": "<p>Superlativdan keyin <b>ot</b> kelsa, <b>am</b> ishlatilmaydi: <b>der / die / das</b> + sifat + <b>-ste</b>. Ko'plikda: <b>die</b> + sifat + <b>-sten</b>.</p><table><thead><tr><th>Ot yo'q</th><th>Ot bor</th><th>Tarjima</th></tr></thead><tbody><tr><td>Er ist am jüngsten.</td><td><b>der</b> jüng<b>ste</b> Sohn</td><td>eng kichik o'g'il</td></tr><tr><td>Sie ist am nächsten.</td><td><b>die</b> näch<b>ste</b> Stadt</td><td>eng yaqin shahar</td></tr><tr><td>Es ist am billigsten.</td><td><b>das</b> billig<b>ste</b> Zimmer</td><td>eng arzon xona</td></tr><tr><td>Sie sind am neuesten.</td><td><b>die</b> neue<b>sten</b> Bücher</td><td>eng yangi kitoblar</td></tr></tbody></table><p><i>Keyingi mashqda 2-bo'shliqqa shu shakl kerak bo'ladi.</i></p>"
+    }
+   ],
+   "exercises": [
+    {
+     "title": "Die Top-3 Fakten der Welt 1–5",
+     "source": "book",
+     "questions": [
+      {
+       "type": "gap_fill",
+       "question": "1. Ergänzen Sie Komparativ und Superlativ. – AQSh katta, Kanada undan kattaroq, Rossiya esa dunyodagi eng katta davlat.",
+       "text": "Die USA sind groß, Kanada ist [[1]] (groß), Russland ist das [[2]] Land der Welt.",
+       "gaps": {
+        "1": [
+         "größer"
+        ],
+        "2": [
+         "größte"
+        ]
+       },
+       "points": 2,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "2. Ergänzen Sie Komparativ und Superlativ. – Reyn uzun, Dunay undan uzunroq, dunyodagi eng uzun daryo esa Nil.",
+       "text": "Der Rhein ist lang, die Donau ist [[1]] (lang), der [[2]] Fluss der Welt ist der Nil.",
+       "gaps": {
+        "1": [
+         "länger"
+        ],
+        "2": [
+         "längste"
+        ]
+       },
+       "points": 2,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "3. Ergänzen Sie Komparativ und Superlativ. – Elbrus baland, Kilimanjaro undan balandroq, Everest esa dunyodagi eng baland tog'.",
+       "text": "Der Elbrus ist hoch, der Kilimandscharo ist [[1]] (hoch), der Mount Everest ist der [[2]] Berg der Welt.",
+       "gaps": {
+        "1": [
+         "höher"
+        ],
+        "2": [
+         "höchste"
+        ]
+       },
+       "points": 2,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "4. Ergänzen Sie Komparativ und Superlativ. – Nemis tili qiyin, rus tili undan qiyinroq, xitoy tili esa dunyodagi eng qiyin til.",
+       "text": "Deutsch ist schwierig, Russisch ist [[1]] (schwierig), Chinesisch ist die [[2]] Sprache der Welt.",
+       "gaps": {
+        "1": [
+         "schwieriger"
+        ],
+        "2": [
+         "schwierigste"
+        ]
+       },
+       "points": 2,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "5. Ergänzen Sie Komparativ und Superlativ. – Mashina tez, poyezd undan tezroq, samolyot esa eng tez transport vositasi.",
+       "text": "Ein Auto ist schnell, ein Zug ist [[1]] (schnell), ein Flugzeug ist das [[2]] Verkehrsmittel.",
+       "gaps": {
+        "1": [
+         "schneller"
+        ],
+        "2": [
+         "schnellste"
+        ]
+       },
+       "points": 2,
+       "passage": 1,
+       "case_sensitive": false
+      }
+     ],
+     "instruction": "Ergänzen Sie Komparativ und Superlativ. – Komparativ va superlativni yozing. Namuna: billig → billiger → das billigste Zimmer."
+    },
+    {
+     "title": "Die Top-3 Fakten der Welt 6–10",
+     "source": "book",
+     "questions": [
+      {
+       "type": "gap_fill",
+       "question": "6. Ergänzen Sie Komparativ und Superlativ. – Germaniyada yoz iliq, Ispaniyada undan issiqroq, cho'lda esa eng issiq.",
+       "text": "Der Sommer in Deutschland ist warm, der Sommer in Spanien ist [[1]] (warm), der Sommer in der Wüste ist der [[2]].",
+       "gaps": {
+        "1": [
+         "wärmer"
+        ],
+        "2": [
+         "wärmste"
+        ]
+       },
+       "points": 2,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "7. Ergänzen Sie Komparativ und Superlativ. – Kumush qimmat, oltin undan qimmatroq, olmoslar esa dunyodagi eng qimmat toshlar.",
+       "text": "Silber ist teuer, Gold ist [[1]] (teuer), Diamanten sind die [[2]] Steine der Welt.",
+       "gaps": {
+        "1": [
+         "teurer"
+        ],
+        "2": [
+         "teuersten"
+        ]
+       },
+       "points": 2,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "8. Ergänzen Sie Komparativ und Superlativ. – Qishloq katta, shahar undan kattaroq, megapolis esa eng katta shahar.",
+       "text": "Ein Dorf ist groß, eine Stadt ist [[1]] (groß), eine Metropole ist die [[2]] Stadt.",
+       "gaps": {
+        "1": [
+         "größer"
+        ],
+        "2": [
+         "größte"
+        ]
+       },
+       "points": 2,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "9. Ergänzen Sie Komparativ und Superlativ. – Ko'l chuqur, Qora dengiz undan chuqurroq, Tinch okeani esa dunyodagi eng chuqur okean.",
+       "text": "Ein See ist tief, das Schwarze Meer ist [[1]] (tief), der Pazifik ist der [[2]] Ozean der Welt.",
+       "gaps": {
+        "1": [
+         "tiefer"
+        ],
+        "2": [
+         "tiefste"
+        ]
+       },
+       "points": 2,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "10. Ergänzen Sie Komparativ und Superlativ. – It aqlli, delfin undan aqlliroq, inson esa eng aqlli mavjudot.",
+       "text": "Ein Hund ist intelligent, ein Delfin ist [[1]] (intelligent), der Mensch ist das [[2]] Lebewesen.",
+       "gaps": {
+        "1": [
+         "intelligenter"
+        ],
+        "2": [
+         "intelligenteste"
+        ]
+       },
+       "points": 2,
+       "passage": 1,
+       "case_sensitive": false
+      }
+     ],
+     "instruction": "Ergänzen Sie Komparativ und Superlativ. Eslang: ko'p qisqa sifatlar umlaut oladi (jung → jünger)."
+    },
+    {
+     "title": "Die Top-3 Fakten der Welt 11–15",
+     "source": "book",
+     "questions": [
+      {
+       "type": "gap_fill",
+       "question": "11. Ergänzen Sie Komparativ und Superlativ. – Karkidon og'ir, fil undan og'irroq, ko'k kit esa dunyodagi eng og'ir hayvon.",
+       "text": "Ein Nashorn ist schwer, ein Elefant ist [[1]] (schwer), der Blauwal ist das [[2]] Tier der Welt.",
+       "gaps": {
+        "1": [
+         "schwerer"
+        ],
+        "2": [
+         "schwerste"
+        ]
+       },
+       "points": 2,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "12. Ergänzen Sie Komparativ und Superlativ. – Kichik shahar tinch, qishloq undan tinchroq, tog' qishlog'i esa eng tinch joy.",
+       "text": "Eine Kleinstadt ist ruhig, ein Dorf ist [[1]] (ruhig), ein Bergdorf ist der [[2]] Ort.",
+       "gaps": {
+        "1": [
+         "ruhiger"
+        ],
+        "2": [
+         "ruhigste"
+        ]
+       },
+       "points": 2,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "13. Ergänzen Sie Komparativ und Superlativ. – Kitob qiziqarli, film undan qiziqroq, serial esa eng qiziqarli vosita.",
+       "text": "Ein Buch ist interessant, ein Film ist [[1]] (interessant), eine Serie ist das [[2]] Medium.",
+       "gaps": {
+        "1": [
+         "interessanter"
+        ],
+        "2": [
+         "interessanteste"
+        ]
+       },
+       "points": 2,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "14. Ergänzen Sie Komparativ und Superlativ. – Uy eski, saroy undan eskiroq, piramida esa dunyodagi eng eski inshoot.",
+       "text": "Ein Haus ist alt, ein Schloss ist [[1]] (alt), eine Pyramide ist das [[2]] Bauwerk der Welt.",
+       "gaps": {
+        "1": [
+         "älter"
+        ],
+        "2": [
+         "älteste"
+        ]
+       },
+       "points": 2,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "15. Ergänzen Sie Komparativ und Superlativ. – Daryo keng, dengiz undan kengroq, okean esa dunyodagi eng keng suv havzasi.",
+       "text": "Ein Fluss ist breit, ein Meer ist [[1]] (breit), ein Ozean ist das [[2]] Gewässer der Welt.",
+       "gaps": {
+        "1": [
+         "breiter"
+        ],
+        "2": [
+         "breiteste"
+        ]
+       },
+       "points": 2,
+       "passage": 1,
+       "case_sensitive": false
+      }
+     ],
+     "instruction": "Ergänzen Sie Komparativ und Superlativ. der, die, das dan keyin: …ste (die neueste Wohnung)."
+    }
+   ]
+  },
+  {
+   "content_id": "vizu-a1buch-l11-lesen-01",
+   "level": "A1",
+   "module": 1,
+   "lesson": 11,
+   "skill": "lesen",
+   "title": "Lesen: Die deutschen Städte",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": "255-256",
+    "key_source": "Kalitlar S. 13 (12 Fragen a/b/c)"
+   },
+   "instruction": "Lesen Sie den Text und wählen Sie A, B oder C. – Matnni o'qing va to'g'ri javobni tanlang.",
+   "passages": [
+    {
+     "title": "Die deutschen Städte",
+     "text": "Deutschland hat viele Städte. Jede Stadt ist anders. Manche Städte sind groß, andere sind ruhig oder teuer. Hier sind einige bekannte Städte in Deutschland.\nBerlin ist die Hauptstadt von Deutschland. Die Stadt ist sehr lebendig. Berlin ist größer als viele andere Städte. Es gibt viele Museen, Geschichte und Kultur. Das Leben in Berlin ist günstiger als in München.\nMünchen liegt im Süden von Deutschland. München ist eine saubere Stadt. Sie ist teurer als Berlin. Die Stadt ist ruhig und gut organisiert. Viele Menschen mögen München.\nHamburg liegt im Norden von Deutschland. Hamburg ist eine große Stadt. Sie ist kleiner als Berlin. Die Stadt hat einen großen Hafen. Hamburg ist ruhiger als Berlin.\nKöln liegt am Rhein. Die Stadt ist bekannt für den Kölner Dom. Köln ist lebendig und freundlich. Die Stadt ist nicht so groß wie Berlin.\nHeidelberg ist eine kleine Stadt. Sie ist ruhiger als Berlin und Hamburg. Viele Studierende leben dort. Die Altstadt ist sehr schön.\nFrankfurt am Main liegt in der Mitte von Deutschland. Die Stadt ist sehr modern. Frankfurt ist bekannt für Banken und hohe Häuser. Die Stadt ist größer als Heidelberg.\nStuttgart liegt im Süden von Deutschland. Stuttgart ist eine ruhige Stadt. Viele Autos kommen aus Stuttgart. Die Stadt ist kleiner als München.\nDüsseldorf liegt am Rhein. Die Stadt ist modern und sauber. Düsseldorf ist bekannt für Mode und Messen. Sie ist ruhiger als Berlin."
+    }
+   ],
+   "questions": [
+    {
+     "type": "multiple_choice",
+     "question": "1. Welche Stadt ist die Hauptstadt?",
+     "options": [
+      "Hamburg",
+      "Berlin",
+      "München"
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "2. Welche Stadt liegt im Süden?",
+     "options": [
+      "Köln",
+      "Hamburg",
+      "München"
+     ],
+     "correct_answer": "C",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "3. Welche Stadt hat einen großen Hafen?",
+     "options": [
+      "Frankfurt",
+      "Hamburg",
+      "Stuttgart"
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "4. Welche Stadt ist größer als Hamburg?",
+     "options": [
+      "München",
+      "Berlin",
+      "Köln"
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "5. Welche Stadt liegt am Rhein und hat den Dom?",
+     "options": [
+      "Düsseldorf",
+      "Köln",
+      "Frankfurt"
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "6. Welche Stadt ist klein und ruhig?",
+     "options": [
+      "Berlin",
+      "Hamburg",
+      "Heidelberg"
+     ],
+     "correct_answer": "C",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "7. Welche Stadt ist modern und bekannt für Banken?",
+     "options": [
+      "Stuttgart",
+      "Düsseldorf",
+      "Frankfurt"
+     ],
+     "correct_answer": "C",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "8. Welche Stadt ist bekannt für Mode und Messen?",
+     "options": [
+      "Köln",
+      "Hamburg",
+      "Düsseldorf"
+     ],
+     "correct_answer": "C",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "9. Welche Stadt ist größer als Heidelberg?",
+     "options": [
+      "Heidelberg",
+      "Frankfurt",
+      "Dorf"
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "10. Welche Stadt ist teurer als Berlin?",
+     "options": [
+      "Heidelberg",
+      "München",
+      "Köln"
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "11. Welche Stadt liegt im Norden?",
+     "options": [
+      "Hamburg",
+      "München",
+      "Stuttgart"
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "12. Welche Stadt ist ruhiger als Berlin?",
+     "options": [
+      "Berlin",
+      "Köln",
+      "Hamburg"
+     ],
+     "correct_answer": "C",
+     "points": 1,
+     "passage": 1
+    }
+   ]
+  },
+  {
+   "content_id": "vizu-a1buch-l11-hoeren-01",
+   "level": "A1",
+   "module": 1,
+   "lesson": 11,
+   "skill": "hoeren",
+   "title": "Hören: Unsere Wohngemeinschaft",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": 257,
+    "audio_label": "A1-11"
+   },
+   "instruction": "Hören Sie und wählen Sie A, B oder C. – Tinglang va to'g'ri javobni tanlang.",
+   "audio_file": "A1-11.mp3",
+   "transcript": "Unsere Wohngemeinschaft.\nWir wohnen in einer Wohngemeinschaft. Wir sind vier Studierende. Zwei Mädchen und zwei Jungen wohnen zusammen in einer großen Wohnung. Die Wohnung hat vier Zimmer, eine Küche, ein Bad und ein Wohnzimmer. Ich heiße Max und erzähle unsere Geschichte.\nDas ist Max, das bin ich. Ich studiere Informatik. Mein Zimmer ist klein, aber gemütlich. Ich lerne oft am Schreibtisch und arbeite am Laptop. Am Abend koche ich manchmal Pasta oder Reis für meine Mitbewohner.\nDas ist Tom. Er ist mein Mitbewohner. Tom studiert Wirtschaft. Er ist sehr ordentlich. In der Wohnung putzt er oft die Küche und das Bad. Am Morgen trinkt er Kaffee und liest Nachrichten. Am Wochenende hört er Musik im Wohnzimmer.\nDas ist Anna. Sie studiert Deutsch. Anna ist freundlich und hilfsbereit. Sie ist oft in der Küche. Dort kocht sie gern und backt Kuchen. Am Abend lernt sie Deutsch und schreibt Hausaufgaben in ihrem Zimmer.\nDas ist Lisa. Sie studiert Design. Lisa ist kreativ. In ihrem Zimmer malt sie Bilder oder arbeitet am Computer. Sie dekoriert das Wohnzimmer mit Pflanzen und Bildern. Am Abend sieht sie oft Serien.\nWir essen oft zusammen in der Küche. Wir sprechen über die Universität und unseren Alltag. Unsere Wohngemeinschaft ist ruhig und freundlich. Wir fühlen uns hier sehr wohl.",
+   "questions": [
+    {
+     "type": "multiple_choice",
+     "question": "1. Wie viele Personen wohnen zusammen?",
+     "options": [
+      "Drei",
+      "Vier",
+      "Fünf"
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "2. Wer erzählt die Geschichte?",
+     "options": [
+      "Max",
+      "Tom",
+      "Anna"
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "3. Was studiert Max?",
+     "options": [
+      "Design",
+      "Informatik",
+      "Deutsch"
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "4. Wer putzt oft die Küche?",
+     "options": [
+      "Tom",
+      "Lisa",
+      "Max"
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "5. Wer kocht gern?",
+     "options": [
+      "Anna",
+      "Tom",
+      "Max"
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "6. Wer ist kreativ?",
+     "options": [
+      "Max",
+      "Lisa",
+      "Anna"
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "7. Wo essen sie zusammen?",
+     "options": [
+      "Küche",
+      "Zimmer",
+      "Bad"
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "8. Wie ist die WG?",
+     "options": [
+      "Laut",
+      "Ruhig",
+      "Alt"
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    }
+   ]
+  },
+  {
+   "content_id": "vizu-a1buch-l11-schreiben-01",
+   "level": "A1",
+   "module": 1,
+   "lesson": 11,
+   "skill": "schreiben",
+   "title": "Schreiben: Was mache ich zu Hause?",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": "258-259",
+    "key_source": "Kalitlar S. 258-259 (erkin yozma ish)"
+   },
+   "prompt": "Schreiben Sie einen Text. – Uch qismli matn yozing. Thema: Was mache ich zu Hause?\n\nEinleitung – Kirish\nNima yoziladi: ismingiz, uyda ekaningiz, uy ishlaringiz haqida.\nIch heiße Ali und ich bin oft zu Hause. In diesem Text schreibe ich über meine Hausarbeit. – Mening ismim Ali va men ko'pincha uyda bo'laman. Bu matnda uy ishlarim haqida yozaman.\n\nHauptteil – Asosiy qism\nNima yoziladi: uyda nima qilasiz, qachon va qayerda qilasiz.\n✓ Am Morgen mache ich mein Bett und frühstücke in der Küche. – Ertalab o'rnimni yig'aman va oshxonada nonushta qilaman.\n✓ Danach putze ich mein Zimmer und räume meine Sachen auf. – Shundan keyin xonamni tozalayman va buyumlarimni joyiga qo'yaman.\n✓ Am Nachmittag lerne ich zu Hause und mache meine Hausaufgaben. – Tushdan keyin uyda o'qiyman va uy vazifalarimni qilaman.\n✓ Am Abend koche ich mit meiner Familie und wasche das Geschirr ab. – Kechqurun oilam bilan ovqat pishiraman va idishlarni yuvaman.\n\nSchluss – Xulosa\nNima yoziladi: uy ishlariga munosabatingiz, qisqa fikr.\nIch helfe zu Hause gern, weil Hausarbeit wichtig ist. – Men uyda yordam berishni yoqtiraman, chunki uy ishlari muhim.\n\nMein Text: ________",
+   "task_type": "description",
+   "audience": "Text in drei Teilen: Einleitung, Hauptteil, Schluss. – Uch qismli matn.",
+   "ai_instructions": "Kalitlar S. 258-259: erkin javob (Einleitung – Hauptteil – Schluss, namuna sahifada). Bewerte die drei Teile, Zeitangaben (am Morgen, danach, am Abend) und Satzbau (weil-Satz im Schluss)."
+  },
+  {
+   "content_id": "vizu-a1buch-l11-sprechen-01",
+   "level": "A1",
+   "module": 1,
+   "lesson": 11,
+   "skill": "sprechen",
+   "title": "Mein(e) beste(r) Freund(in)",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": "260-261",
+    "key_source": "Buch S. 260-261 (Antwortmöglichkeiten A/B/C, freie Wahl)"
+   },
+   "topic": "Mein(e) beste(r) Freund(in)",
+   "prompt": "Fragen und antworten Sie. – Savol bering va javob qaytaring. Wählen Sie bei jeder Frage eine Antwort (A, B oder C) oder antworten Sie mit eigenen Worten.\n\n1. Wie heißt dein(e) beste(r) Freund(in)?\nA) Mein bester Freund heißt Ali.\nB) Meine beste Freundin heißt Anna.\nC) Er/Sie heißt Max.\n\n2. Wie alt ist er/sie?\nA) Er/Sie ist 18 Jahre alt.\nB) Er/Sie ist 20 Jahre alt.\nC) Er/Sie ist 22 Jahre alt.\n\n3. Wo wohnt er/sie?\nA) Er/Sie wohnt in der Stadt.\nB) Er/Sie wohnt in einem Dorf.\nC) Er/Sie wohnt in einer Wohnung.\n\n4. Wie sieht er/sie aus?\nA) Er/Sie ist groß und freundlich.\nB) Er/Sie ist klein und nett.\nC) Er/Sie hat kurze Haare.\n\n5. Was macht er/sie gern?\nA) Er/Sie liest gern Bücher.\nB) Er/Sie hört gern Musik.\nC) Er/Sie spielt gern Fußball.\n\n6. Wie ist dein(e) beste(r) Freund(in)?\nA) Er/Sie ist sehr hilfsbereit.\nB) Er/Sie ist immer ehrlich.\nC) Wir verstehen uns sehr gut.",
+   "questions": [
+    "Wie heißt dein(e) beste(r) Freund(in)?",
+    "Wie alt ist er/sie?",
+    "Wo wohnt er/sie?",
+    "Wie sieht er/sie aus?",
+    "Was macht er/sie gern?",
+    "Wie ist dein(e) beste(r) Freund(in)?"
+   ],
+   "sample_answer": "Mein bester Freund heißt Ali. Er/Sie ist 18 Jahre alt. Er/Sie wohnt in der Stadt. Er/Sie ist groß und freundlich. Er/Sie liest gern Bücher. Er/Sie ist sehr hilfsbereit.",
+   "response_type": "dialog",
+   "min_duration": 0,
+   "max_duration": 300
+  },
+  {
+   "content_id": "vizu-a1buch-l11-wortschatz-01",
+   "level": "A1",
+   "module": 1,
+   "lesson": 11,
+   "skill": "wortschatz",
+   "title": "Wortschatz Modul 11",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": "262-263"
+   },
+   "words": [
+    {
+     "word": "groß",
+     "translation": "katta",
+     "group": "Adjektive 1–25 (S. 262)"
+    },
+    {
+     "word": "klein",
+     "translation": "kichik",
+     "group": "Adjektive 1–25 (S. 262)"
+    },
+    {
+     "word": "teuer",
+     "translation": "qimmat",
+     "group": "Adjektive 1–25 (S. 262)"
+    },
+    {
+     "word": "billig",
+     "translation": "arzon",
+     "group": "Adjektive 1–25 (S. 262)"
+    },
+    {
+     "word": "ruhig",
+     "translation": "tinch",
+     "group": "Adjektive 1–25 (S. 262)"
+    },
+    {
+     "word": "laut",
+     "translation": "shovqinli",
+     "group": "Adjektive 1–25 (S. 262)"
+    },
+    {
+     "word": "sauber",
+     "translation": "toza",
+     "group": "Adjektive 1–25 (S. 262)"
+    },
+    {
+     "word": "alt",
+     "translation": "eski",
+     "group": "Adjektive 1–25 (S. 262)"
+    },
+    {
+     "word": "neu",
+     "translation": "yangi",
+     "group": "Adjektive 1–25 (S. 262)"
+    },
+    {
+     "word": "modern",
+     "translation": "zamonaviy",
+     "group": "Adjektive 1–25 (S. 262)"
+    },
+    {
+     "word": "gemütlich",
+     "translation": "shinam",
+     "group": "Adjektive 1–25 (S. 262)"
+    },
+    {
+     "word": "hell",
+     "translation": "yorug'",
+     "group": "Adjektive 1–25 (S. 262)"
+    },
+    {
+     "word": "dunkel",
+     "translation": "qorong'i",
+     "group": "Adjektive 1–25 (S. 262)"
+    },
+    {
+     "word": "großzügig",
+     "translation": "keng",
+     "group": "Adjektive 1–25 (S. 262)"
+    },
+    {
+     "word": "nah",
+     "translation": "yaqin",
+     "group": "Adjektive 1–25 (S. 262)"
+    },
+    {
+     "word": "fern",
+     "translation": "uzoq",
+     "group": "Adjektive 1–25 (S. 262)"
+    },
+    {
+     "word": "hoch",
+     "translation": "baland",
+     "group": "Adjektive 1–25 (S. 262)"
+    },
+    {
+     "word": "niedrig",
+     "translation": "past",
+     "group": "Adjektive 1–25 (S. 262)"
+    },
+    {
+     "word": "warm",
+     "translation": "iliq",
+     "group": "Adjektive 1–25 (S. 262)"
+    },
+    {
+     "word": "kalt",
+     "translation": "sovuq",
+     "group": "Adjektive 1–25 (S. 262)"
+    },
+    {
+     "word": "schön",
+     "translation": "chiroyli",
+     "group": "Adjektive 1–25 (S. 262)"
+    },
+    {
+     "word": "hässlich",
+     "translation": "xunuk",
+     "group": "Adjektive 1–25 (S. 262)"
+    },
+    {
+     "word": "bequem",
+     "translation": "qulay",
+     "group": "Adjektive 1–25 (S. 262)"
+    },
+    {
+     "word": "ordentlich",
+     "translation": "tartibli",
+     "group": "Adjektive 1–25 (S. 262)"
+    },
+    {
+     "word": "freundlich",
+     "translation": "xushmuomala",
+     "group": "Adjektive 1–25 (S. 262)"
+    },
+    {
+     "word": "Wohnung",
+     "translation": "kvartira",
+     "article": "die",
+     "group": "Wörter 26–50 (S. 263)"
+    },
+    {
+     "word": "Haus",
+     "translation": "uy",
+     "article": "das",
+     "group": "Wörter 26–50 (S. 263)"
+    },
+    {
+     "word": "Zimmer",
+     "translation": "xona",
+     "article": "das",
+     "group": "Wörter 26–50 (S. 263)"
+    },
+    {
+     "word": "Miete",
+     "translation": "ijara haqi",
+     "article": "die",
+     "group": "Wörter 26–50 (S. 263)"
+    },
+    {
+     "word": "Balkon",
+     "translation": "balkon",
+     "article": "der",
+     "group": "Wörter 26–50 (S. 263)"
+    },
+    {
+     "word": "Küche",
+     "translation": "oshxona",
+     "article": "die",
+     "group": "Wörter 26–50 (S. 263)"
+    },
+    {
+     "word": "Bad",
+     "translation": "hammom",
+     "article": "das",
+     "group": "Wörter 26–50 (S. 263)"
+    },
+    {
+     "word": "Wohnzimmer",
+     "translation": "mehmonxona",
+     "article": "das",
+     "group": "Wörter 26–50 (S. 263)"
+    },
+    {
+     "word": "Vermieter",
+     "translation": "uy egasi",
+     "article": "der",
+     "group": "Wörter 26–50 (S. 263)"
+    },
+    {
+     "word": "Mieter",
+     "translation": "ijarachi",
+     "article": "der",
+     "group": "Wörter 26–50 (S. 263)"
+    },
+    {
+     "word": "wohnen",
+     "translation": "yashamoq, turmoq",
+     "group": "Wörter 26–50 (S. 263)"
+    },
+    {
+     "word": "leben",
+     "translation": "yashamoq, hayot kechirmoq",
+     "group": "Wörter 26–50 (S. 263)"
+    },
+    {
+     "word": "mieten",
+     "translation": "ijaraga olmoq",
+     "group": "Wörter 26–50 (S. 263)"
+    },
+    {
+     "word": "bezahlen",
+     "translation": "to'lamoq",
+     "group": "Wörter 26–50 (S. 263)"
+    },
+    {
+     "word": "suchen",
+     "translation": "qidirmoq",
+     "group": "Wörter 26–50 (S. 263)"
+    },
+    {
+     "word": "finden",
+     "translation": "topmoq",
+     "group": "Wörter 26–50 (S. 263)"
+    },
+    {
+     "word": "Nachbar",
+     "translation": "qo'shni",
+     "article": "der",
+     "group": "Wörter 26–50 (S. 263)"
+    },
+    {
+     "word": "Stadt",
+     "translation": "shahar",
+     "article": "die",
+     "group": "Wörter 26–50 (S. 263)"
+    },
+    {
+     "word": "Dorf",
+     "translation": "qishloq",
+     "article": "das",
+     "group": "Wörter 26–50 (S. 263)"
+    },
+    {
+     "word": "Gebäude",
+     "translation": "bino",
+     "article": "das",
+     "group": "Wörter 26–50 (S. 263)"
+    },
+    {
+     "word": "Aufzug",
+     "translation": "lift",
+     "article": "der",
+     "group": "Wörter 26–50 (S. 263)"
+    },
+    {
+     "word": "Heizung",
+     "translation": "isitish tizimi",
+     "article": "die",
+     "group": "Wörter 26–50 (S. 263)"
+    },
+    {
+     "word": "Fenster",
+     "translation": "deraza",
+     "article": "das",
+     "group": "Wörter 26–50 (S. 263)"
+    },
+    {
+     "word": "Tür",
+     "translation": "eshik",
+     "article": "die",
+     "group": "Wörter 26–50 (S. 263)"
+    },
+    {
+     "word": "Boden",
+     "translation": "pol",
+     "article": "der",
+     "group": "Wörter 26–50 (S. 263)"
+    }
+   ],
+   "exercises": [],
+   "auto_practice": false
+  }
+ ]
+}
