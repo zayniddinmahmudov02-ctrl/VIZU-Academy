@@ -6,6 +6,7 @@ import { Lock } from "lucide-react";
 
 import Loading from "@/components/common/loading";
 import { useLessonAccess } from "@/features/lessons/hooks/use-lesson-access";
+import { usePlayBuild } from "@/features/mobile-app/hooks/use-play-build";
 import { useTranslation } from "@/lib/i18n/use-translation";
 
 interface Props {
@@ -22,6 +23,7 @@ interface Props {
 export default function PremiumLessonGate({ lessonId, children }: Props) {
   const { t } = useTranslation();
   const state = useLessonAccess(lessonId);
+  const play = usePlayBuild(); // Google Play build: no purchase prompt, only the neutral "closed" state
 
   if (state === "loading") {
     return <Loading />;
@@ -37,15 +39,17 @@ export default function PremiumLessonGate({ lessonId, children }: Props) {
         <Lock size={22} />
       </div>
 
-      <p className="text-lg font-semibold text-text-primary">{t("lessons.premiumRequiredTitle")}</p>
-      <p className="max-w-sm text-sm text-text-secondary">{t("lessons.premiumRequiredHint")}</p>
+      <p className="text-lg font-semibold text-text-primary">{play ? t("weg.playLocked") : t("lessons.premiumRequiredTitle")}</p>
+      {!play && <p className="max-w-sm text-sm text-text-secondary">{t("lessons.premiumRequiredHint")}</p>}
 
-      <Link
-        href="/purchases/video-courses"
-        className="mt-2 rounded-xl bg-accent-blue px-5 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90"
-      >
-        {t("courses.unlockCourse")}
-      </Link>
+      {!play && (
+        <Link
+          href="/purchases/video-courses"
+          className="mt-2 rounded-xl bg-accent-blue px-5 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90"
+        >
+          {t("courses.unlockCourse")}
+        </Link>
+      )}
     </div>
   );
 }

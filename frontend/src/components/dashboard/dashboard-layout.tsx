@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { MotionConfig } from "framer-motion";
 
 import Header from "./header";
@@ -10,6 +10,8 @@ import Sidebar from "./sidebar";
 import MobileNav from "./mobile-nav";
 import PageTransition from "@/components/motion/page-transition";
 import ActivityTracker from "@/features/activity/components/activity-tracker";
+import { usePlayBuild } from "@/features/mobile-app/hooks/use-play-build";
+import { isPlayHiddenPath } from "@/features/mobile-app/utils/play-build";
 import GlobalChatWidget from "@/features/global-chat/components/global-chat-widget";
 import GlobalAudioPlayer from "@/features/medien/components/global-audio-player";
 import { cn } from "@/lib/utils";
@@ -24,6 +26,12 @@ export default function DashboardLayout({ children }: Props) {
   const pathname = usePathname() ?? "";
   const lms = /^\/(kurse|lektion)(\/|$)/.test(pathname);
   const home = pathname === "/dashboard";
+  // Google Play build: the purchase / VC-shop pages do not exist (Play Payments policy, see features/mobile-app/utils/play-build.ts)
+  const router = useRouter();
+  const hidden = usePlayBuild() && isPlayHiddenPath(pathname);
+  useEffect(() => {
+    if (hidden) router.replace("/dashboard");
+  }, [hidden, router]);
 
   return (
     <MotionConfig reducedMotion="user">
@@ -38,7 +46,7 @@ export default function DashboardLayout({ children }: Props) {
           {/* pb-24: the end of every page can scroll clear of the floating buttons (Global Chat on /dashboard only, the music disc) */}
           {/* the dashboard uses the whole width, in line with the header's edges; reading pages keep their centred column */}
           <section className={cn("relative z-10 mx-auto w-full pb-24", home ? "px-3 pt-3 sm:px-4" : "max-w-[1440px] px-4 pt-6 sm:px-6 lg:px-8 lg:pt-8")}>
-            <PageTransition>{children}</PageTransition>
+            {hidden ? null : <PageTransition>{children}</PageTransition>}
           </section>
         </main>
 

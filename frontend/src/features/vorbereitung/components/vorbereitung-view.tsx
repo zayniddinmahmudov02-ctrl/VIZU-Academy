@@ -1,5 +1,6 @@
 "use client";
 
+import { usePlayBuild } from "@/features/mobile-app/hooks/use-play-build";
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -62,6 +63,7 @@ interface ProviderLevel {
 
 export default function VorbereitungView() {
   const { t } = useTranslation();
+  const play = usePlayBuild(); // Google Play build: no purchase entry point
   const router = useRouter();
   const [levelCode, setLevelCode] = useState<string | null>(null);
   const [selected, setSelected] = useState<ProviderLevel | null>(null);
@@ -280,7 +282,9 @@ export default function VorbereitungView() {
                         {t("vorbereitung.notStarted")}
                       </span>
                     )}
-                    {mt.is_locked ? (
+                    {mt.is_locked && play ? (
+                      <span className="inline-flex items-center gap-1 text-xs font-semibold text-text-muted"><Lock size={14} /> {t("weg.playLocked")}</span>
+                    ) : mt.is_locked ? (
                       <Link href="/vizu-pay">
                         <Button size="sm" variant="secondary">
                           <Lock size={15} />

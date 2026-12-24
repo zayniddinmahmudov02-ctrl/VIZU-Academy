@@ -10,6 +10,7 @@ import type { LmsLesson } from "@/features/lms/types";
 import { useTranslation } from "@/lib/i18n/use-translation";
 
 import LmsPurchaseModal from "./lms-purchase-modal";
+import { usePlayBuild } from "@/features/mobile-app/hooks/use-play-build";
 
 /** Why a lesson is closed — exactly the reason the backend gave. The
  * backend also withholds the lesson content; this only explains it. A
@@ -20,7 +21,8 @@ export default function LmsLessonLock({ data }: { data: LmsLesson }) {
   const router = useRouter();
   const reason = data.access.reason;
   const level = data.lesson.level ?? "";
-  const premium = reason === "PREMIUM_REQUIRED";
+  const play = usePlayBuild(); // Google Play build: no purchase sheet / button / wording
+  const premium = reason === "PREMIUM_REQUIRED" && !play;
   const [buying, setBuying] = useState(premium && !!level);
   const back = () => {
     if (window.history.length > 1) router.back();
@@ -31,6 +33,8 @@ export default function LmsLessonLock({ data }: { data: LmsLesson }) {
   const previous = data.navigation.previous;
   const [title, hint] = premium
     ? [t("lms.lockPremiumTitle"), t("lms.lockBuyHint", { level })]
+    : play && reason === "PREMIUM_REQUIRED"
+      ? [t("weg.playLocked"), ""]
     : salesClosed
       ? [t("lms.lockComingSoonTitle"), t("lms.salesClosedHint")]
     : soon

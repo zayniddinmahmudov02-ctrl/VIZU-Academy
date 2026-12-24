@@ -4,6 +4,7 @@ import Link from "next/link";
 import { AlertTriangle, Lock, RotateCcw } from "lucide-react";
 
 import { describeLmsError } from "@/features/lms/errors";
+import { usePlayBuild } from "@/features/mobile-app/hooks/use-play-build";
 import { useTranslation } from "@/lib/i18n/use-translation";
 
 /** A failed LMS request, explained: 401 / 403 (Premium or locked) / 404 /
@@ -16,6 +17,7 @@ export default function LmsErrorCard({ error, onRetry, backHref, backLabelKey }:
   backLabelKey?: string;
 }) {
   const { t } = useTranslation();
+  const play = usePlayBuild(); // Google Play build: no link to the purchase pages
   const info = describeLmsError(error);
   const Icon = info.status === 403 ? Lock : AlertTriangle;
 
@@ -28,7 +30,7 @@ export default function LmsErrorCard({ error, onRetry, backHref, backLabelKey }:
       <p className="text-lg font-semibold text-text-primary">{t(info.titleKey)}</p>
       <p className="text-sm text-text-secondary">{t(info.hintKey)}</p>
       <div className="mt-2 flex flex-wrap justify-center gap-2">
-        {info.premium && (
+        {info.premium && !play && (
           <Link href="/purchases/video-courses" className="rounded-xl bg-accent-blue px-5 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90">
             {t("lms.toAngebote")}
           </Link>

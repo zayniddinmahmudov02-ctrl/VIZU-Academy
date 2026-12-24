@@ -6,6 +6,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { ArrowLeft, BookOpen, Lock } from "lucide-react";
 
 import { useTranslation } from "@/lib/i18n/use-translation";
+import { usePlayBuild } from "@/features/mobile-app/hooks/use-play-build";
 
 import { BookBuyButton } from "./book-payment";
 import DownloadPdfButton from "./download-pdf-button";
@@ -18,6 +19,7 @@ import PdfReader from "./pdf-reader";
  * ever fetched by the reader / the download link, both issued after the access check. */
 export default function BookDetailClient({ bookId }: { bookId: string }) {
   const { t } = useTranslation();
+  const play = usePlayBuild(); // Google Play build: no buy buttons
   const queryClient = useQueryClient();
   const [reading, setReading] = useState(false);
   const [paying, setPaying] = useState(false);
@@ -53,7 +55,9 @@ export default function BookDetailClient({ bookId }: { bookId: string }) {
             <PriceTag item={book} />
             {book.locked ? (
               <>
-                {isCourseBook ? (
+                {play ? (
+                  <span className="inline-flex items-center gap-2 text-sm font-semibold text-text-muted" data-testid="book-locked"><Lock size={16} /> {t("weg.playLocked")}</span>
+                ) : isCourseBook ? (
                   <Link href={`/purchases/video-courses?offer=${encodeURIComponent(book.level ?? "")}`} data-testid="book-buy-course"
                         className="inline-flex items-center gap-2 rounded-xl bg-accent-blue px-5 py-2.5 text-sm font-semibold text-white transition hover:opacity-90">
                     <Lock size={16} /> {t("ebooks.buyCourse", { level: book.level ?? "" })}
@@ -84,7 +88,7 @@ export default function BookDetailClient({ bookId }: { bookId: string }) {
         </div>
       </article>
       {reading && (
-        <PdfReader bookId={book.id} title={book.title} onBuy={book.locked ? () => { setReading(false); setPaying(true); } : undefined}
+        <PdfReader bookId={book.id} title={book.title} onBuy={book.locked && !play ? () => { setReading(false); setPaying(true); } : undefined}
                    onClose={() => { setReading(false); void queryClient.invalidateQueries({ queryKey: ["medien-book", bookId] }); void queryClient.invalidateQueries({ queryKey: ["medien-overview"] }); }} />
       )}
     </div>

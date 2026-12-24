@@ -16,9 +16,11 @@ import { resolveMediaUrl } from "@/lib/media";
 import { getOnlineCourses } from "../services/online-service";
 import type { OnlineCard } from "../types";
 import { SeatsBanner } from "./seats-banner";
+import { usePlayBuild } from "@/features/mobile-app/hooks/use-play-build";
 
 function Card({ course, onPay }: { course: OnlineCard; onPay: () => void }) {
   const { t } = useTranslation();
+  const play = usePlayBuild(); // Google Play build: paid courses show no price and no enrol / payment button
   const img = resolveMediaUrl(course.image_url);
   const href = `/online-kurse/${course.id}`;
   const status = course.my_enrollment?.status;
@@ -45,12 +47,12 @@ function Card({ course, onPay }: { course: OnlineCard; onPay: () => void }) {
         <div className="mt-auto space-y-2 pt-2">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="text-lg font-extrabold text-text-primary" data-testid="online-card-price">
-              {course.course_type === "FREE" ? t("market.free") : t("market.price", { price: formatPrice(course.price) })}</span>
+              {course.course_type === "FREE" ? t("market.free") : play ? "" : t("market.price", { price: formatPrice(course.price) })}</span>
             {live && <Pill tone={status === "PENDING_PAYMENT" ? "PENDING" : "APPROVED"} testId="online-card-enrollment">
               {status === "PENDING_PAYMENT" ? t("market.enrollmentStatus_PENDING_PAYMENT") : t("online.enrolled")}</Pill>}
           </div>
           {/* "Kursga yozilish" under every course that takes enrollments: paid → the payment window, free → the course page */}
-          {course.enroll_open && (course.course_type === "PAID"
+          {course.enroll_open && !(play && course.course_type === "PAID") && (course.course_type === "PAID"
             ? <button type="button" onClick={onPay} className={`${buttonPrimary} w-full`} data-testid="online-card-enroll">{t("online.enroll")}</button>
             : <Link href={`${href}?enroll=1`} className={`${buttonPrimary} w-full`} data-testid="online-card-enroll">{t("online.enroll")}</Link>)}
           {!course.enroll_open && course.my_enrollment?.group_id && (

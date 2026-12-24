@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePlayBuild } from "@/features/mobile-app/hooks/use-play-build";
 import { Clock, Crown, Lock, PlayCircle, Video } from "lucide-react";
 
 import ProgressBar from "@/components/ui/progress-bar";
@@ -25,6 +26,7 @@ const LOCK_HINT: Record<string, string> = {
  * free lesson(s) — off once the student owns the level. */
 export default function LmsLessonCard({ lesson, onBuy, showFree = true }: { lesson: Card; onBuy?: () => void; showFree?: boolean }) {
   const { t } = useTranslation();
+  const play = usePlayBuild(); // Google Play build: no purchase wording
   const locked = lesson.status === "locked";
   const premium = lesson.lock_reason === "PREMIUM_REQUIRED";
   const buyable = locked && premium && !!onBuy;
@@ -92,7 +94,7 @@ export default function LmsLessonCard({ lesson, onBuy, showFree = true }: { less
         </div>
       )}
 
-      {locked && lesson.lock_reason && <p className="text-xs text-text-secondary">{t(LOCK_HINT[lesson.lock_reason] ?? "lms.lockLockedHint")}</p>}
+      {locked && lesson.lock_reason && <p className="text-xs text-text-secondary">{t(play && lesson.lock_reason === "PREMIUM_REQUIRED" ? "weg.playLocked" : (LOCK_HINT[lesson.lock_reason] ?? "lms.lockLockedHint"))}</p>}
 
       {buyable ? (
         <button onClick={(e) => { e.stopPropagation(); onBuy?.(); }} data-testid="lms-lesson-buy"

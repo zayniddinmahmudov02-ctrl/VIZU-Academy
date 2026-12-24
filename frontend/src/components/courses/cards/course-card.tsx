@@ -11,6 +11,7 @@ import { OfferBadges, OfferPrice } from "@/features/vizu-pay/components/offer-ca
 import { offerState } from "@/features/vizu-pay/offer-state";
 import type { Offer, SubscriptionStatus } from "@/features/vizu-pay/types";
 import { scaleOnHover } from "@/lib/motion";
+import { usePlayBuild } from "@/features/mobile-app/hooks/use-play-build";
 import { useTranslation } from "@/lib/i18n/use-translation";
 
 // Presentation only — gradient/chip colors per CEFR level code. Not a
@@ -35,6 +36,7 @@ interface Props {
 }
 
 export default function CourseCard({ course, progress = 0, offer, offerStatus }: Props) {
+  const play = usePlayBuild(); // Google Play build: no price strip / buy button
   const { t } = useTranslation();
   const gradient = LEVEL_STYLE[course.level]?.gradient ?? DEFAULT_GRADIENT;
 
@@ -77,7 +79,7 @@ export default function CourseCard({ course, progress = 0, offer, offerStatus }:
         </div>
       </Link>
 
-      {offer && <CoursePriceFooter offer={offer} status={offerStatus} />}
+      {offer && !play && <CoursePriceFooter offer={offer} status={offerStatus} />}
     </motion.div>
   );
 }

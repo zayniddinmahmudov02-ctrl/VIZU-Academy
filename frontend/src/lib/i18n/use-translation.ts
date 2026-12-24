@@ -2,6 +2,8 @@
 
 import { usePathname } from "next/navigation";
 
+import { usePlayBuild } from "@/features/mobile-app/hooks/use-play-build";
+import { PLAY_TEXT_REPLACEMENTS } from "@/features/mobile-app/utils/play-build";
 import { isAuthPage } from "@/lib/auth-redirect";
 import { useLanguageStore } from "@/store/language-store";
 import { extraTranslations } from "./translations-extra";
@@ -33,9 +35,10 @@ export function translate(language: string, path: string, vars?: Record<string, 
 export function useTranslation() {
   const { language: chosen, setLanguage } = useLanguageStore();
   const language: typeof chosen = isAuthPage(usePathname()) ? "uz" : chosen;
+  const play = usePlayBuild(); // Google Play build: no wording about buying (features/mobile-app/utils/play-build.ts)
 
   function t(path: string, vars?: Record<string, string | number>): string {
-    return translate(language, path, vars);
+    return translate(language, play ? (PLAY_TEXT_REPLACEMENTS[path] ?? path) : path, vars);
   }
 
   return { t, language, setLanguage };

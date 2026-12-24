@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePlayBuild } from "@/features/mobile-app/hooks/use-play-build";
 import { Download, Lock, X } from "lucide-react";
 
 import { API_URL } from "@/constants/api";
@@ -33,6 +34,7 @@ async function fetchBookFile(bookId: string, token: string | null): Promise<Resp
  * obtain the file; a 403 here is shown as "Premium required", not a
  * generic error. */
 export default function BookViewer({ bookId, title, onClose }: Props) {
+  const play = usePlayBuild(); // Google Play build: no link to the purchase pages
   const [state, setState] = useState<ViewerState>("loading");
   const [blobUrl, setBlobUrl] = useState<string | null>(null);
 
@@ -117,15 +119,19 @@ export default function BookViewer({ bookId, title, onClose }: Props) {
               <Lock size={22} />
             </div>
             <p className="text-lg font-semibold text-text-primary">Kurs nicht freigeschaltet</p>
-            <p className="max-w-sm text-sm text-text-secondary">
-              Dieses Buch ist nach dem Kauf des Kurses (Angebote) verfügbar.
-            </p>
-            <Link
-              href="/purchases/video-courses"
-              className="mt-2 rounded-xl bg-accent-blue px-5 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90"
-            >
-              Kurs freischalten
-            </Link>
+            {!play && (
+              <p className="max-w-sm text-sm text-text-secondary">
+                Dieses Buch ist nach dem Kauf des Kurses (Angebote) verfügbar.
+              </p>
+            )}
+            {!play && (
+              <Link
+                href="/purchases/video-courses"
+                className="mt-2 rounded-xl bg-accent-blue px-5 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90"
+              >
+                Kurs freischalten
+              </Link>
+            )}
           </div>
         )}
 

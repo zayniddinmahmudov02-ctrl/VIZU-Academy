@@ -7,6 +7,7 @@ import ProgressBar from "@/components/ui/progress-bar";
 import { lessonHref, levelHref } from "@/features/lms/competencies";
 import { accessDate, canEnroll, levelStatus, PAYMENT_TONE, paymentState, renewHref, STATUS_TONE } from "@/features/lms/level-status";
 import type { LmsLevelSummary } from "@/features/lms/types";
+import { usePlayBuild } from "@/features/mobile-app/hooks/use-play-build";
 import { useTranslation } from "@/lib/i18n/use-translation";
 
 // presentation only — the level list and every number come from the backend
@@ -20,6 +21,7 @@ export const LEVEL_GRADIENT: Record<string, string> = {
 
 export default function LmsLevelCard({ level }: { level: LmsLevelSummary }) {
   const { t } = useTranslation();
+  const play = usePlayBuild(); // Google Play build: no price / renew / enrol / payment status
   const gradient = LEVEL_GRADIENT[level.level] ?? "from-brand-600 to-accent-blue";
   const started = level.lessons_completed > 0 || level.last_lesson_id !== null;
   const sale = level.sale;
@@ -81,12 +83,12 @@ export default function LmsLevelCard({ level }: { level: LmsLevelSummary }) {
           ) : status === "EXPIRED" ? (
             <span className="flex w-full flex-wrap items-center justify-between gap-2" data-testid="lms-level-expired">
               <span className="text-xs font-medium text-amber-700 dark:text-amber-300">{t("lms.accessExpired", { date: accessDate(sale?.expired_at) })}</span>
-              <Link href={renewHref(sale)} data-testid="lms-level-renew"
+              {!play && <Link href={renewHref(sale)} data-testid="lms-level-renew"
                     className="inline-flex items-center gap-1 rounded-full bg-amber-500 px-3 py-1 text-xs font-bold text-white hover:opacity-90">
                 <RotateCw size={12} /> {t("lms.renew")}
-              </Link>
+              </Link>}
             </span>
-          ) : sale?.offer?.purchasable && sale.offer.sale_price ? (
+          ) : !play && sale?.offer?.purchasable && sale.offer.sale_price ? (
             <span className="shrink-0 rounded-full bg-accent-blue/10 px-2.5 py-1 text-xs font-bold text-accent-blue" data-testid="lms-level-price">
               {t("lms.som", { n: sale.offer.sale_price.toLocaleString("ru-RU").replace(/ /g, " ") })}
             </span>
@@ -96,14 +98,14 @@ export default function LmsLevelCard({ level }: { level: LmsLevelSummary }) {
             </span>
           ) : null}
         </div>
-        {sale && !sale.owned && sale.free_lessons > 0 && <p className="-mt-2 text-xs text-text-muted">{t("lms.buyFree")}</p>}
-        {sale?.payment && !sale.owned && (
+        {!play && sale && !sale.owned && sale.free_lessons > 0 && <p className="-mt-2 text-xs text-text-muted">{t("lms.buyFree")}</p>}
+        {!play && sale?.payment && !sale.owned && (
           <p className={`-mt-1 inline-flex w-fit rounded-full px-2.5 py-1 text-xs font-bold ${PAYMENT_TONE[paymentState(sale.payment.status)]}`}
              data-testid="lms-level-payment" data-payment={paymentState(sale.payment.status)}>
             {t(`lms.pay${paymentState(sale.payment.status)}`)}
           </p>
         )}
-        {canEnroll(sale) && status !== "EXPIRED" && (
+        {!play && canEnroll(sale) && status !== "EXPIRED" && (
           <Link href={renewHref(sale)} data-testid="lms-level-enroll"
                 className="inline-flex items-center justify-center gap-2 rounded-xl bg-accent-blue px-4 py-2.5 text-sm font-bold text-white transition-opacity hover:opacity-90">
             <GraduationCap size={16} /> {t("lms.enroll")}

@@ -10,6 +10,7 @@ import { EmptyState, ErrorState, Loading } from "@/components/teacher/teacher-ui
 import { PaymentModal } from "@/features/teacher-market/components/course-dialog";
 import { Pill, buttonPrimary, formatDate, formatPrice, useErrorText } from "@/features/teacher-market/components/ui";
 import { enrollFree } from "@/features/teacher-market/services/market-service";
+import { usePlayBuild } from "@/features/mobile-app/hooks/use-play-build";
 import { useTranslation } from "@/lib/i18n/use-translation";
 import { resolveMediaUrl } from "@/lib/media";
 
@@ -22,9 +23,10 @@ const card = "rounded-2xl bg-surface-card p-5 shadow-[var(--shadow-md)] ring-1 r
 
 function Enrollment({ course, startPaying }: { course: OnlineDetail; startPaying: boolean }) {
   const { t } = useTranslation();
+  const play = usePlayBuild(); // Google Play build: paid courses show no price and no payment
   const errorText = useErrorText();
   const qc = useQueryClient();
-  const [paying, setPaying] = useState(() => startPaying && !!course.enroll_open && course.course_type === "PAID");
+  const [paying, setPaying] = useState(() => !play && startPaying && !!course.enroll_open && course.course_type === "PAID");
   const [message, setMessage] = useState("");
   const refresh = () => {
     for (const queryKey of [["online-course", course.id], ["online-courses"], ["my-teacher-courses"], ["teacher-profile"]]) {
@@ -39,7 +41,7 @@ function Enrollment({ course, startPaying }: { course: OnlineDetail; startPaying
     <section className={`${card} space-y-3`} data-testid="online-enrollment">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <span className="text-2xl font-extrabold text-text-primary" data-testid="online-price">
-          {course.course_type === "FREE" ? t("market.free") : t("market.price", { price: formatPrice(course.price) })}</span>
+          {course.course_type === "FREE" ? t("market.free") : play ? "" : t("market.price", { price: formatPrice(course.price) })}</span>
         {status && <Pill tone={status === "ACTIVE" || status === "COMPLETED" ? "APPROVED" : status === "PENDING_PAYMENT" ? "PENDING" : "REJECTED"} testId="online-my-status">
           {t(`market.enrollmentStatus_${status}`)}</Pill>}
       </div>
@@ -54,7 +56,7 @@ function Enrollment({ course, startPaying }: { course: OnlineDetail; startPaying
       ) : (
         <>
           {status === "REJECTED" && <p className="text-sm text-danger">{t("online.rejectedNote")}</p>}
-          {!course.enroll_open ? (
+          {play && course.course_type === "PAID" ? null : !course.enroll_open ? (
             <p className="text-sm text-text-secondary" data-testid="online-unavailable">
               {course.on_sale && course.seats_left === 0 ? t("online.full") : t("online.notOnSale")}</p>
           ) : (
@@ -63,7 +65,7 @@ function Enrollment({ course, startPaying }: { course: OnlineDetail; startPaying
           )}
         </>
       )}
-      <PaymentModal course={paying ? course : null} onClose={() => setPaying(false)} />
+      <PaymentModal course={paying && !play ? course : null} onClose={() => setPaying(false)} />
     </section>
   );
 }

@@ -5,6 +5,8 @@ import { LogOut, X } from "lucide-react";
 import Drawer from "@/components/ui/drawer";
 import Logo from "@/components/common/logo";
 import { sidebarItems } from "@/constants/sidebar";
+import { usePlayBuild } from "@/features/mobile-app/hooks/use-play-build";
+import { isPlayHiddenPath } from "@/features/mobile-app/utils/play-build";
 import { useLogout } from "@/features/auth/hooks/use-logout";
 import { useTranslation } from "@/lib/i18n/use-translation";
 import NavItem from "../navigation/nav-item";
@@ -17,6 +19,7 @@ type Props = {
 
 export default function MobileNav({ open, onOpenChange }: Props) {
   const { t } = useTranslation();
+  const play = usePlayBuild();
   const logout = useLogout();
 
   return (
@@ -40,7 +43,7 @@ export default function MobileNav({ open, onOpenChange }: Props) {
         </div>
 
         <nav className="scrollbar-thin flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto px-3 py-4" onClick={() => onOpenChange(false)}>
-          {sidebarItems.map((item) => (
+          {sidebarItems.filter((item) => !(play && isPlayHiddenPath(item.href))).map((item) => (
             <NavItem key={item.href} {...item} />
           ))}
         </nav>

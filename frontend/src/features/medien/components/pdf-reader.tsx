@@ -7,6 +7,7 @@ import { ArrowLeft, BookOpen, ChevronLeft, ChevronRight, Hand, Loader2, Lock, Ma
 
 import { useActivityStore } from "@/features/activity/store/activity-store";
 import { useTranslation } from "@/lib/i18n/use-translation";
+import { usePlayBuild } from "@/features/mobile-app/hooks/use-play-build";
 
 import { errorCode, mediaUrl, openBook, saveProgress, saveProgressKeepalive } from "../services/medien-service";
 import BookView, { type BookViewHandle } from "./book-view";
@@ -147,8 +148,10 @@ const PageView = memo(function PageView({ doc, n, width, ratio, active, onMeasur
  * - A PAID book that is not owned opens as a PREVIEW: the server hands out a separate PDF with only the free pages. Turning past the last free
  *   page shows the "unlock the full book" dialog; the locked pages do not exist in the delivered file.
  * The file comes from a short-lived signed URL issued after the access check. */
-export default function PdfReader({ bookId, title, onClose, onBuy, exitHref = "/medien/bibliothek" }: Props) {
+export default function PdfReader({ bookId, title, onClose, onBuy: onBuyProp, exitHref = "/medien/bibliothek" }: Props) {
   const { t } = useTranslation();
+  const play = usePlayBuild();
+  const onBuy = play ? undefined : onBuyProp; // Google Play build: no buy buttons in the paywall
   const router = useRouter();
   const rootRef = useRef<HTMLDivElement>(null);
   const scrollerRef = useRef<HTMLDivElement>(null);

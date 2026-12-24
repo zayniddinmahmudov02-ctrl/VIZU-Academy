@@ -12,10 +12,12 @@ import { resolveMediaUrl } from "@/lib/media";
 
 import { enrollFree, getCheckout, payCourse, setInterest } from "../services/market-service";
 import type { CourseItem } from "../types";
+import { usePlayBuild } from "@/features/mobile-app/hooks/use-play-build";
 import { Modal, Pill, buttonPrimary, buttonSecondary, formatDate, formatPrice, inputClass, useErrorText } from "./ui";
 
 export function CourseCard({ course, onOpen, onEnroll }: { course: CourseItem; onOpen: () => void; onEnroll: () => void }) {
   const { t, language } = useTranslation();
+  const play = usePlayBuild(); // Google Play build: paid courses show no price and no enrol / payment button
   const img = resolveMediaUrl(course.image_url);
   const live = !!course.my_enrollment && ["ACTIVE", "PENDING_PAYMENT", "COMPLETED"].includes(course.my_enrollment.status);
   return (
@@ -37,11 +39,11 @@ export function CourseCard({ course, onOpen, onEnroll }: { course: CourseItem; o
         </p>
         <div className="mt-auto flex items-center justify-between gap-2 pt-2">
           <span className="text-base font-extrabold text-text-primary" data-testid="course-price">
-            {course.course_type === "FREE" ? t("market.free") : t("market.price", { price: formatPrice(course.price) })}
+            {course.course_type === "FREE" ? t("market.free") : play ? "" : t("market.price", { price: formatPrice(course.price) })}
           </span>
           <button type="button" onClick={onOpen} className={buttonSecondary} data-testid="course-open">{t("market.details")}</button>
         </div>
-        {course.enroll_open && !live ? (
+        {course.enroll_open && !live && !(play && course.course_type === "PAID") ? (
           <button type="button" onClick={onEnroll} className={`${buttonPrimary} w-full`} data-testid="course-enroll">{t("online.enroll")}</button>
         ) : course.my_enrollment?.group_id ? (
           <Link href={`/groups/${course.my_enrollment.group_id}`} className={`${buttonPrimary} w-full`} data-testid="course-group">{t("online.group")}</Link>
@@ -154,6 +156,7 @@ export function PaymentModal({ course, onClose }: { course: CourseItem | null; o
 /** Course details with the one action that fits: enroll (free), pay (paid), interest (upcoming), or the classroom link. */
 export function CourseDialog({ course, open, onClose }: { course: CourseItem | null; open: boolean; onClose: () => void }) {
   const { t, language } = useTranslation();
+  const play = usePlayBuild(); // Google Play build: paid courses show no price and no payment
   const errorText = useErrorText();
   const qc = useQueryClient();
   const [paying, setPaying] = useState(false);
@@ -194,7 +197,7 @@ export function CourseDialog({ course, open, onClose }: { course: CourseItem | n
         {course.enrollment_deadline && <div><dt className="inline text-text-muted">{t("market.deadline")}: </dt><dd className="inline text-text-primary">{formatDate(course.enrollment_deadline, language)}</dd></div>}
       </dl>
       <div className="mb-4 text-2xl font-extrabold text-text-primary">
-        {course.course_type === "FREE" ? t("market.free") : t("market.price", { price: formatPrice(course.price) })}
+        {course.course_type === "FREE" ? t("market.free") : play ? "" : t("market.price", { price: formatPrice(course.price) })}
       </div>
 
       {message && <p className="mb-3 flex items-center gap-2 rounded-xl bg-emerald-500/10 px-3 py-2 text-sm text-emerald-700 dark:text-emerald-300" role="status" data-testid="course-message">
@@ -210,7 +213,7 @@ export function CourseDialog({ course, open, onClose }: { course: CourseItem | n
         <PaymentForm course={course} onDone={() => { setPaying(false); setMessage(t("market.paySent")); }} />
       ) : course.enroll_open && course.course_type === "FREE" ? (
         <button type="button" className={buttonPrimary} disabled={enroll.isPending} onClick={() => enroll.mutate()} data-testid="enroll-free">{t("online.enroll")}</button>
-      ) : course.enroll_open && course.course_type === "PAID" ? (
+      ) : course.enroll_open && course.course_type === "PAID" && !play ? (
         <button type="button" className={buttonPrimary} onClick={() => setPaying(true)} data-testid="enroll-paid">{t("online.enroll")}</button>
       ) : course.can_interest ? (
         <button type="button" className={course.interested ? buttonSecondary : buttonPrimary} disabled={interest.isPending}

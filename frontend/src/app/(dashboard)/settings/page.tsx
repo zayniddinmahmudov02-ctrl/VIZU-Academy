@@ -21,6 +21,7 @@ import {
   MAX_PHOTO_SIZE_BYTES,
 } from "@/features/profile/validation/profile.schema";
 import type { Crop } from "@/features/profile/utils/photo-crop";
+import DeleteAccountCard from "@/features/account-deletion/components/delete-account-card";
 import PhoneVerificationSettingsCard from "@/features/verification/components/phone-verification-settings-card";
 import MultilevelProfileResultsCard from "@/features/vorbereitung/components/multilevel/profile-results-card";
 import { useTranslation } from "@/lib/i18n/use-translation";
@@ -154,6 +155,7 @@ export default function SettingsPage() {
             <div className="space-y-6">
               <SecurityCard />
               <PhoneVerificationSettingsCard />
+              <DeleteAccountCard />
               <LanguageCard />
               <AccountInfoCard user={user} />
             </div>
