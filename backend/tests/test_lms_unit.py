@@ -53,10 +53,10 @@ class TestAggregate(unittest.TestCase):
         self.assertEqual(progress._frage_part({"available": True, "submitted": True, "status": "pending_evaluation"})["status"], "completed")
         self.assertEqual(progress._frage_part({"available": True, "submitted": False, "status": "not_started"})["status"], "not_started")
 
-    def test_a1_student_competency_order_omits_only_einfuehrung(self):
+    def test_a1_student_competency_order_follows_the_book(self):
         self.assertEqual(
             progress.competency_order_for_level("A1"),
-            ("WORTSCHATZ", "GRAMMATIK", "LESEN", "HOEREN", "SPRECHEN", "SCHREIBEN", "UEBUNGEN", "ABSCHLUSSTEST", "ZUSAMMENFASSUNG"),
+            ("EINFUEHRUNG", "GRAMMATIK", "LESEN", "HOEREN", "SCHREIBEN", "SPRECHEN", "WORTSCHATZ"),
         )
 
     def test_other_levels_keep_the_shared_competency_order(self):

@@ -1,0 +1,854 @@
+{
+ "schema_version": "1.2",
+ "language": "de",
+ "source": "vizu-deutsch-a1-buch",
+ "items": [
+  {
+   "content_id": "vizu-a1buch-l01-frage-01",
+   "level": "A1",
+   "module": 1,
+   "lesson": 1,
+   "skill": "frage",
+   "title": "Frage des Themas: Warum Deutsch?",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": 4
+   },
+   "prompt": "Warum Deutsch? – Nima uchun nemis tili?",
+   "questions": [
+    "Arbeit: Ich arbeite in Deutschland. / Men Germaniyada ishlayman.",
+    "Studium: Ich studiere in Deutschland. / Men Germaniyada o'qiyman.",
+    "Reisen: Ich reise gern. / Men sayohat qilishni yaxshi ko'raman.",
+    "Freunde: Ich finde neue Freunde. / Men yangi do'stlar topaman."
+   ],
+   "min_duration": 0,
+   "max_duration": 300
+  },
+  {
+   "content_id": "vizu-a1buch-l01-grammatik-01",
+   "level": "A1",
+   "module": 1,
+   "lesson": 1,
+   "skill": "grammatik",
+   "title": "Grammatik: Das deutsche Alphabet",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": "5-10"
+   },
+   "rules": [
+    {
+     "title": "Nemis tili alifbosi",
+     "html": "<p>Lesen Sie laut! – Harflarni ovoz chiqarib o'qing.</p><table><tbody><tr><td><b>Aa</b><br>[a]</td><td><b>Bb</b><br>[be]</td><td><b>Cc</b><br>[tse]</td></tr><tr><td><b>Dd</b><br>[de]</td><td><b>Ee</b><br>[e]</td><td><b>Ff</b><br>[ef]</td></tr><tr><td><b>Gg</b><br>[ge]</td><td><b>Hh</b><br>[ha]</td><td><b>Ii</b><br>[i]</td></tr><tr><td><b>Jj</b><br>[yot]</td><td><b>Kk</b><br>[ka]</td><td><b>Ll</b><br>[el]</td></tr><tr><td><b>Mm</b><br>[em]</td><td><b>Nn</b><br>[en]</td><td><b>Oo</b><br>[o]</td></tr><tr><td><b>Pp</b><br>[pe]</td><td><b>Qq</b><br>[ku]</td><td><b>Rr</b><br>[er]</td></tr><tr><td><b>Ss</b><br>[es]</td><td><b>Tt</b><br>[te]</td><td><b>Uu</b><br>[u]</td></tr><tr><td><b>Vv</b><br>[fau]</td><td><b>Ww</b><br>[ve]</td><td><b>Xx</b><br>[iks]</td></tr><tr><td><b>Yy</b><br>[üpsilon]</td><td><b>Zz</b><br>[tset]</td><td><b>Ää</b><br>[e]</td></tr><tr><td><b>Öö</b><br>[ö]</td><td><b>Üü</b><br>[ü]</td><td><b>ß</b><br>[es-tset]</td></tr></tbody></table><p><i>26 ta harf + 4 ta maxsus harf: Ä, Ö, Ü, ß. Ismingizni harflab ayting: A – N – N – A.</i></p>"
+    },
+    {
+     "title": "Muhim harflar: C, H, J, Q",
+     "html": "<h3>1. C c</h3><p>a, o, u va undosh oldidan → <b>[k]</b></p><p><b>Café</b> [kafe] – qahvaxona</p><p><b>Clown</b> [klaun] – masxaraboz</p><p>e, i, ä oldidan → ko'pincha <b>[ts]</b></p><p><b>Celsius</b> [tselzius] – selsiy</p><h3>2. H h</h3><p>So'z boshida va unli oldida → <b>[h]</b></p><p><b>Haus</b> [haus] – uy</p><p><b>heute</b> [hoyte] – bugun</p><p>Unlidan keyin o'qilmaydi, unli cho'ziladi:</p><p><b>sehen</b> [ze:en] – ko'rmoq</p><p><b>gehen</b> [ge:en] – bormoq</p><p><b>Uhr</b> [u:r] – soat, <b>Zahn</b> [tsa:n] – tish</p><h3>3. J j</h3><p>Nemischa so'zlarda → <b>[y]</b></p><p><b>Jahr</b> [ya:r] – yil</p><p><b>Junge</b> [yunge] – o'g'il bola</p><p>Chet so'zlarda → <b>[j]</b> (o'zbekcha J)</p><p><b>Job</b> – ish, <b>joggen</b> – yugurmoq</p><p><b>Jeans</b> – jinsi</p><h3>4. Q q</h3><p>Har doim u bilan keladi: qu → <b>[kv]</b></p><p><b>Qualität</b> [kvalite:t] – sifat</p><p><b>Quelle</b> [kvele] – manba, buloq</p>"
+    },
+    {
+     "title": "Muhim harflar: R, S, V, W",
+     "html": "<h3>5. R r</h3><p>So'z yoki bo'g'in boshida → tomoqda aytiladi:</p><p><b>rot</b> [ro:t] – qizil</p><p><b>Brief</b> [bri:f] – xat</p><p>So'z oxiridagi -er → <b>[a]</b> ga yaqin:</p><p><b>Lehrer</b> [le:ra] – o'qituvchi</p><p><b>Mutter</b> [muta] – ona</p><h3>6. S s</h3><p>So'z boshida, unli oldidan → <b>[z]</b></p><p><b>Sonne</b> [zone] – quyosh</p><p><b>sieben</b> [zi:ben] – yetti</p><p>So'z oxirida yoki undosh oldidan → <b>[s]</b></p><p><b>Haus</b> [haus] – uy, <b>ist</b> [ist]</p><p>So'z boshida sp → <b>[shp]</b>, st → <b>[sht]</b></p><p><b>Sport</b> [shport] – sport</p><p><b>Student</b> [shtudent] – talaba</p><h3>7. V v</h3><p>Ko'pincha → <b>[f]</b></p><p><b>Vater</b> [fa:ta] – ota</p><p><b>Volk</b> [folk] – xalq</p><p>Ba'zi chet so'zlarda → <b>[v]</b></p><p><b>Video</b> [vi:deo], <b>Virus</b> [vi:rus]</p><h3>8. W w</h3><p>Har doim → <b>[v]</b></p><p><b>Wasser</b> [vasa] – suv</p><p><b>Winter</b> [vinta] – qish</p>"
+    },
+    {
+     "title": "Muhim harflar: Y, Z, Ä, Ö, Ü, ß",
+     "html": "<h3>9. Y y</h3><p>Ko'pincha → <b>[ü]</b></p><p><b>Physik</b> [füzi:k] – fizika</p><p><b>Psychologie</b> [psüxologi:] – psixologiya</p><p>Ba'zi chet so'zlarda → <b>[y]</b></p><p><b>Yoga</b> [yo:ga] – yoga</p><h3>10. Z z</h3><p>Har doim → <b>[ts]</b></p><p><b>Zeit</b> [tsayt] – vaqt</p><p><b>Zimmer</b> [tsima] – xona</p><h3>11. Ä ä</h3><p>a bilan e oralig'ida, „e“ ga yaqin</p><p><b>Mädchen</b> [me:tçen] – qizcha</p><h3>12. Ö ö</h3><p>Lab „o“, til „e“ holatida</p><p><b>schön</b> [shö:n] – chiroyli</p><h3>13. Ü ü</h3><p>Lab „u“, til „i“ holatida</p><p><b>Tür</b> [tü:r] – eshik</p><h3>14. ß (Eszett, scharfes S)</h3><p>Har doim → <b>[s]</b></p><p><b>Straße</b> [shtra:se] – ko'cha</p><p><b>Fußball</b> [fu:sbal] – futbol</p><p><i>Ä, Ö, Ü ni aytishni kuniga 2 daqiqa mashq qiling.</i></p>"
+    },
+    {
+     "title": "A. Harf birikmalari",
+     "html": "<p>O'qing va takrorlang – Lesen Sie und sprechen Sie nach.</p><table><thead><tr><th>Birikma</th><th>O'qilishi</th><th>Misollar</th></tr></thead><tbody><tr><td>1. ch</td><td>[ç] yumshoq „x“</td><td><b>ich</b> [iç] – men, <b>Küche</b> [küçe] – oshxona<br>a, o, u, au dan keyin [x]: <b>Bach</b> – soy, <b>Buch</b> – kitob<br>ba'zi chet so'zlarda [k]: <b>Charakter</b> – xarakter</td></tr><tr><td>2. sch</td><td>[sh]</td><td><b>Schule</b> [shu:le] – maktab, <b>Schnee</b> [shne:] – qor</td></tr><tr><td>3. sp</td><td>[shp]</td><td><b>Sport</b> [shport] – sport, <b>Sprache</b> [shpra:xe] – til</td></tr><tr><td>4. st</td><td>[sht]</td><td><b>Student</b> [shtudent] – talaba, <b>Stadt</b> [shtat] – shahar</td></tr><tr><td>5. ph</td><td>[f]</td><td><b>Philosophie</b> [filozofi:] – falsafa, <b>Physik</b> [füzi:k] – fizika</td></tr><tr><td>6. th</td><td>[t]</td><td><b>Theater</b> [tea:ta] – teatr, <b>Thema</b> [te:ma] – mavzu</td></tr><tr><td>7. ck</td><td>[k]</td><td><b>Jacke</b> [yake] – kurtka, <b>Zucker</b> [tsuka] – shakar</td></tr><tr><td>8. ng</td><td>[ŋ]</td><td><b>singen</b> [ziŋen] – kuylamoq, <b>Finger</b> [fiŋa] – barmoq</td></tr></tbody></table>"
+    },
+    {
+     "title": "B. Diftonglar (ikki unli birikmasi)",
+     "html": "<p>O'qing va takrorlang – Lesen Sie und sprechen Sie nach.</p><table><thead><tr><th>Birikma</th><th>O'qilishi</th><th>Misollar</th></tr></thead><tbody><tr><td>1. ei / ai</td><td>[ay]</td><td><b>mein</b> [mayn] – mening, <b>Kaiser</b> [kayza] – imperator</td></tr><tr><td>2. eu / äu</td><td>[oy]</td><td><b>neu</b> [noy] – yangi, <b>Häuser</b> [hoyza] – uylar</td></tr><tr><td>3. au</td><td>[au]</td><td><b>Haus</b> [haus] – uy, <b>Auto</b> [auto] – mashina</td></tr><tr><td>4. ie</td><td>[i:] cho'ziq i</td><td><b>Liebe</b> [li:be] – muhabbat, <b>vier</b> [fi:r] – to'rt</td></tr><tr><td>5. eu (so'z boshida)</td><td>[oy]</td><td><b>Europa</b> [oyro:pa] – Yevropa, <b>Eule</b> [oyle] – boyo'g'li</td></tr></tbody></table><p><i>ie = cho'ziq „i“, ei = „ay“. Solishtiring: Liebe – mein.</i></p>"
+    }
+   ]
+  },
+  {
+   "content_id": "vizu-a1buch-l01-lesen-01",
+   "level": "A1",
+   "module": 1,
+   "lesson": 1,
+   "skill": "lesen",
+   "title": "Lesen: Tom und Anna",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": "11-13",
+    "note": "Kitobda bu matnlar uchun savol yo'q (Kalitlar, S. 11-13): matn va tarjima savolsiz ko'rsatiladi."
+   },
+   "instruction": "Lesen Sie den Text. – Matnni o'qing.",
+   "passages": [
+    {
+     "title": "1. Tom",
+     "text": "Hallo! Ich heiße Tom und ich bin 10 Jahre alt. Ich komme aus Usbekistan und wohne in Taschkent. Ich gehe in die Schule und lerne Deutsch. Ich mag Fußball. Danke!\n\nO'zbekcha tarjima: Salom! Mening ismim Tom va men 10 yoshdaman. Men O'zbekistondanman va Toshkentda yashayman. Men maktabga boraman va nemis tilini o'rganaman. Menga futbol yoqadi. Rahmat!"
+    },
+    {
+     "title": "2. Anna",
+     "text": "Hallo! Ich heiße Anna und ich bin 9 Jahre alt. Ich komme aus Usbekistan und wohne in Taschkent. Ich gehe in die Schule und lerne Deutsch. Ich mag Malen und Musik. Danke!\n\nO'zbekcha tarjima: Salom! Mening ismim Anna va men 9 yoshdaman. Men O'zbekistondanman va Toshkentda yashayman. Men maktabga boraman va nemis tilini o'rganaman. Menga rasm chizish va musiqa yoqadi. Rahmat!"
+    },
+    {
+     "title": "3. Tom und Anna",
+     "text": "Hallo! Wir heißen Tom und Anna. Wir sind 10 und 9 Jahre alt. Wir kommen aus Usbekistan und wohnen in Taschkent. Wir gehen in die Schule und lernen Deutsch. Wir mögen Fußball, Malen und Musik. Danke!\n\nO'zbekcha tarjima: Salom! Bizning ismimiz Tom va Anna. Biz 10 va 9 yoshdamiz. Biz O'zbekistondanmiz va Toshkentda yashaymiz. Biz maktabga boramiz va nemis tilini o'rganamiz. Bizga futbol, rasm chizish va musiqa yoqadi. Rahmat!"
+    }
+   ],
+   "questions": []
+  },
+  {
+   "content_id": "vizu-a1buch-l01-hoeren-01",
+   "level": "A1",
+   "module": 1,
+   "lesson": 1,
+   "skill": "hoeren",
+   "title": "Hören: Im Park",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": "14-16",
+    "audio_label": "A1-1",
+    "note": "Kitobda bu matn uchun savol yo'q (Kalitlar, S. 14-16): audio va matn savolsiz."
+   },
+   "instruction": "Hören Sie und lesen Sie. – Tinglang va o'qing.",
+   "audio_file": "A1-1.mp3",
+   "transcript": "Es ist Samstag. Tom und Anna gehen in den Park. Es ist sonnig und warm. Tom spielt Fußball und Anna liest ein Buch. Ein Hund kommt und läuft zu ihnen. Sie lachen und spielen mit dem Hund. Nach zwei Stunden gehen sie nach Hause. Sie sind müde, aber glücklich.\n\nO'zbekcha tarjima: Shanba kuni. Tom va Anna parkka borishadi. Havo quyoshli va iliq. Tom futbol o'ynaydi, Anna esa kitob o'qiydi. Bir it kelib ularning oldiga yuguradi. Ular kulib, it bilan o'ynashadi. Ikki soatdan so'ng uyga ketishadi. Ular charchagan, lekin baxtli.",
+   "questions": []
+  },
+  {
+   "content_id": "vizu-a1buch-l01-schreiben_uebungen-01",
+   "level": "A1",
+   "module": 1,
+   "lesson": 1,
+   "skill": "schreiben_uebungen",
+   "title": "Schreiben: Aufgaben 1-4",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": "17-18"
+   },
+   "exercises": [
+    {
+     "title": "O'zingiz haqingizda yozing (Tom)",
+     "source": "book",
+     "questions": [
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie. – Bo'sh joylarni to'ldiring.",
+       "text": "Hallo! Ich heiße [[1]], ich bin [[2]] Jahre alt, ich komme aus [[3]] und wohne in [[4]]. Ich gehe in die Schule und lerne [[5]]. Ich mag [[6]].",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "Tom"
+         ],
+         "options": [
+          "10",
+          "Fußball",
+          "Usbekistan",
+          "Tom",
+          "Taschkent",
+          "Deutsch"
+         ]
+        },
+        "2": {
+         "accepted": [
+          "10"
+         ],
+         "options": [
+          "10",
+          "Fußball",
+          "Usbekistan",
+          "Tom",
+          "Taschkent",
+          "Deutsch"
+         ]
+        },
+        "3": {
+         "accepted": [
+          "Usbekistan"
+         ],
+         "options": [
+          "10",
+          "Fußball",
+          "Usbekistan",
+          "Tom",
+          "Taschkent",
+          "Deutsch"
+         ]
+        },
+        "4": {
+         "accepted": [
+          "Taschkent"
+         ],
+         "options": [
+          "10",
+          "Fußball",
+          "Usbekistan",
+          "Tom",
+          "Taschkent",
+          "Deutsch"
+         ]
+        },
+        "5": {
+         "accepted": [
+          "Deutsch"
+         ],
+         "options": [
+          "10",
+          "Fußball",
+          "Usbekistan",
+          "Tom",
+          "Taschkent",
+          "Deutsch"
+         ]
+        },
+        "6": {
+         "accepted": [
+          "Fußball"
+         ],
+         "options": [
+          "10",
+          "Fußball",
+          "Usbekistan",
+          "Tom",
+          "Taschkent",
+          "Deutsch"
+         ]
+        }
+       },
+       "points": 6,
+       "passage": 1,
+       "case_sensitive": false
+      }
+     ]
+    },
+    {
+     "title": "O'zingiz haqingizda yozing (Tom, o'zbekcha)",
+     "source": "book",
+     "questions": [
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie. – Bo'sh joylarni to'ldiring.",
+       "text": "Salom! Mening ismim [[1]], men [[2]] yoshdaman, men [[3]]danman va [[4]]da yashayman. Men maktabga boraman va [[5]] tilini o'rganaman. Menga [[6]] yoqadi.",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "Tom"
+         ],
+         "options": [
+          "10",
+          "futbol",
+          "O'zbekiston",
+          "Tom",
+          "Toshkent",
+          "nemis"
+         ]
+        },
+        "2": {
+         "accepted": [
+          "10"
+         ],
+         "options": [
+          "10",
+          "futbol",
+          "O'zbekiston",
+          "Tom",
+          "Toshkent",
+          "nemis"
+         ]
+        },
+        "3": {
+         "accepted": [
+          "O'zbekiston"
+         ],
+         "options": [
+          "10",
+          "futbol",
+          "O'zbekiston",
+          "Tom",
+          "Toshkent",
+          "nemis"
+         ]
+        },
+        "4": {
+         "accepted": [
+          "Toshkent"
+         ],
+         "options": [
+          "10",
+          "futbol",
+          "O'zbekiston",
+          "Tom",
+          "Toshkent",
+          "nemis"
+         ]
+        },
+        "5": {
+         "accepted": [
+          "nemis"
+         ],
+         "options": [
+          "10",
+          "futbol",
+          "O'zbekiston",
+          "Tom",
+          "Toshkent",
+          "nemis"
+         ]
+        },
+        "6": {
+         "accepted": [
+          "futbol"
+         ],
+         "options": [
+          "10",
+          "futbol",
+          "O'zbekiston",
+          "Tom",
+          "Toshkent",
+          "nemis"
+         ]
+        }
+       },
+       "points": 6,
+       "passage": 1,
+       "case_sensitive": false
+      }
+     ]
+    },
+    {
+     "title": "Do'stingiz haqida yozing (Anna)",
+     "source": "book",
+     "questions": [
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie. – Bo'sh joylarni to'ldiring.",
+       "text": "Das ist meine Freundin [[1]]. Sie ist [[2]] Jahre alt. Sie kommt aus [[3]] und wohnt in [[4]]. Sie geht in die Schule und lernt [[5]]. Sie mag [[6]].",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "Anna"
+         ],
+         "options": [
+          "Usbekistan",
+          "Anna",
+          "Malen und Musik",
+          "Taschkent",
+          "9",
+          "Deutsch"
+         ]
+        },
+        "2": {
+         "accepted": [
+          "9"
+         ],
+         "options": [
+          "Usbekistan",
+          "Anna",
+          "Malen und Musik",
+          "Taschkent",
+          "9",
+          "Deutsch"
+         ]
+        },
+        "3": {
+         "accepted": [
+          "Usbekistan"
+         ],
+         "options": [
+          "Usbekistan",
+          "Anna",
+          "Malen und Musik",
+          "Taschkent",
+          "9",
+          "Deutsch"
+         ]
+        },
+        "4": {
+         "accepted": [
+          "Taschkent"
+         ],
+         "options": [
+          "Usbekistan",
+          "Anna",
+          "Malen und Musik",
+          "Taschkent",
+          "9",
+          "Deutsch"
+         ]
+        },
+        "5": {
+         "accepted": [
+          "Deutsch"
+         ],
+         "options": [
+          "Usbekistan",
+          "Anna",
+          "Malen und Musik",
+          "Taschkent",
+          "9",
+          "Deutsch"
+         ]
+        },
+        "6": {
+         "accepted": [
+          "Malen und Musik"
+         ],
+         "options": [
+          "Usbekistan",
+          "Anna",
+          "Malen und Musik",
+          "Taschkent",
+          "9",
+          "Deutsch"
+         ]
+        }
+       },
+       "points": 6,
+       "passage": 1,
+       "case_sensitive": false
+      }
+     ]
+    },
+    {
+     "title": "Do'stingiz haqida yozing (Anna, o'zbekcha)",
+     "source": "book",
+     "questions": [
+      {
+       "type": "gap_fill",
+       "question": "Ergänzen Sie. – Bo'sh joylarni to'ldiring.",
+       "text": "Bu mening dugonam [[1]]. U [[2]] yoshda, u [[3]]dan keladi va [[4]]da yashaydi. U maktabga boradi va [[5]] tilini o'rganadi. Unga [[6]] yoqadi.",
+       "gaps": {
+        "1": {
+         "accepted": [
+          "Anna"
+         ],
+         "options": [
+          "Anna",
+          "9",
+          "O'zbekiston",
+          "Toshkent",
+          "nemis",
+          "rasm chizish va musiqa"
+         ]
+        },
+        "2": {
+         "accepted": [
+          "9"
+         ],
+         "options": [
+          "Anna",
+          "9",
+          "O'zbekiston",
+          "Toshkent",
+          "nemis",
+          "rasm chizish va musiqa"
+         ]
+        },
+        "3": {
+         "accepted": [
+          "O'zbekiston"
+         ],
+         "options": [
+          "Anna",
+          "9",
+          "O'zbekiston",
+          "Toshkent",
+          "nemis",
+          "rasm chizish va musiqa"
+         ]
+        },
+        "4": {
+         "accepted": [
+          "Toshkent"
+         ],
+         "options": [
+          "Anna",
+          "9",
+          "O'zbekiston",
+          "Toshkent",
+          "nemis",
+          "rasm chizish va musiqa"
+         ]
+        },
+        "5": {
+         "accepted": [
+          "nemis"
+         ],
+         "options": [
+          "Anna",
+          "9",
+          "O'zbekiston",
+          "Toshkent",
+          "nemis",
+          "rasm chizish va musiqa"
+         ]
+        },
+        "6": {
+         "accepted": [
+          "rasm chizish va musiqa"
+         ],
+         "options": [
+          "Anna",
+          "9",
+          "O'zbekiston",
+          "Toshkent",
+          "nemis",
+          "rasm chizish va musiqa"
+         ]
+        }
+       },
+       "points": 6,
+       "passage": 1,
+       "case_sensitive": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "content_id": "vizu-a1buch-l01-sprechen-01",
+   "level": "A1",
+   "module": 1,
+   "lesson": 1,
+   "skill": "sprechen",
+   "title": "Stellen Sie sich vor!",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": 19,
+    "key_source": "Kalitlar S. 1 (Namuna)"
+   },
+   "topic": "Stellen Sie sich vor!",
+   "prompt": "Erzählen Sie über sich! – O'zingiz haqingizda gapiring.\n\nTipp: Sprechen Sie über sich! Seien Sie mutig und lächeln Sie!",
+   "questions": [
+    "Hallo! Ich heiße …, ich bin … Jahre alt,",
+    "ich komme aus … und wohne in …",
+    "Ich gehe in die Schule und lerne …",
+    "Ich mag … (z. B. Fußball, Musik, Bücher).",
+    "Meine Hobbys sind …",
+    "Mein Lieblingsfach ist …",
+    "Ich habe … (einen Bruder / zwei Brüder).",
+    "Ich habe … (eine Schwester / zwei Schwestern).",
+    "Meine Familie ist …",
+    "Ich freue mich, Deutsch zu lernen!"
+   ],
+   "sample_answer": "Ich heiße Ali, ich bin 16 Jahre alt, ich komme aus Usbekistan und wohne in Namangan. Ich gehe in die Schule und lerne Deutsch. Ich mag Fußball. Meine Hobbys sind Musik und Sport. Mein Lieblingsfach ist Deutsch. Ich habe einen Bruder. Ich habe eine Schwester. Meine Familie ist nett.",
+   "response_type": "monolog",
+   "min_duration": 0,
+   "max_duration": 300
+  },
+  {
+   "content_id": "vizu-a1buch-l01-wortschatz-01",
+   "level": "A1",
+   "module": 1,
+   "lesson": 1,
+   "skill": "wortschatz",
+   "title": "Wortschatz Modul 1",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": "20-22"
+   },
+   "words": [
+    {
+     "word": "ich",
+     "translation": "men",
+     "group": "Personen"
+    },
+    {
+     "word": "du",
+     "translation": "sen",
+     "group": "Personen"
+    },
+    {
+     "word": "er",
+     "translation": "u (o'g'il/erkak)",
+     "group": "Personen"
+    },
+    {
+     "word": "sie",
+     "translation": "u (qiz/ayol)",
+     "group": "Personen"
+    },
+    {
+     "word": "wir",
+     "translation": "biz",
+     "group": "Personen"
+    },
+    {
+     "word": "ihr",
+     "translation": "sizlar",
+     "group": "Personen"
+    },
+    {
+     "word": "sie",
+     "translation": "ular",
+     "group": "Personen"
+    },
+    {
+     "word": "Schule",
+     "translation": "maktab",
+     "article": "die",
+     "group": "Schule und Lernen"
+    },
+    {
+     "word": "lernen",
+     "translation": "o'rganmoq",
+     "group": "Schule und Lernen"
+    },
+    {
+     "word": "Deutschunterricht",
+     "translation": "nemis tili darsi",
+     "article": "der",
+     "group": "Schule und Lernen"
+    },
+    {
+     "word": "Buch",
+     "translation": "kitob",
+     "article": "das",
+     "group": "Schule und Lernen"
+    },
+    {
+     "word": "Heft",
+     "translation": "daftar",
+     "article": "das",
+     "group": "Schule und Lernen"
+    },
+    {
+     "word": "Stift",
+     "translation": "ruchka",
+     "article": "der",
+     "group": "Schule und Lernen"
+    },
+    {
+     "word": "Mutter",
+     "translation": "ona",
+     "article": "die",
+     "group": "Familie"
+    },
+    {
+     "word": "Vater",
+     "translation": "ota",
+     "article": "der",
+     "group": "Familie"
+    },
+    {
+     "word": "Bruder",
+     "translation": "aka / uka",
+     "article": "der",
+     "group": "Familie"
+    },
+    {
+     "word": "Schwester",
+     "translation": "opa / singil",
+     "article": "die",
+     "group": "Familie"
+    },
+    {
+     "word": "Familie",
+     "translation": "oila",
+     "article": "die",
+     "group": "Familie"
+    },
+    {
+     "word": "Freund",
+     "translation": "do'st (o'g'il)",
+     "article": "der",
+     "group": "Familie"
+    },
+    {
+     "word": "Freundin",
+     "translation": "do'st (qiz)",
+     "article": "die",
+     "group": "Familie"
+    },
+    {
+     "word": "Fußball spielen",
+     "translation": "futbol o'ynamoq",
+     "group": "Hobbys und Freizeit"
+    },
+    {
+     "word": "malen",
+     "translation": "rasm chizmoq",
+     "group": "Hobbys und Freizeit"
+    },
+    {
+     "word": "Musik hören",
+     "translation": "musiqa tinglamoq",
+     "group": "Hobbys und Freizeit"
+    },
+    {
+     "word": "lesen",
+     "translation": "o'qimoq",
+     "group": "Hobbys und Freizeit"
+    },
+    {
+     "word": "schwimmen",
+     "translation": "suzmoq",
+     "group": "Hobbys und Freizeit"
+    },
+    {
+     "word": "Rad fahren",
+     "translation": "velosiped haydamoq",
+     "group": "Hobbys und Freizeit"
+    },
+    {
+     "word": "Morgen",
+     "translation": "tong",
+     "article": "der",
+     "group": "Tageszeiten und Tage"
+    },
+    {
+     "word": "Tag",
+     "translation": "kun",
+     "article": "der",
+     "group": "Tageszeiten und Tage"
+    },
+    {
+     "word": "Abend",
+     "translation": "kechqurun",
+     "article": "der",
+     "group": "Tageszeiten und Tage"
+    },
+    {
+     "word": "Nacht",
+     "translation": "tun",
+     "article": "die",
+     "group": "Tageszeiten und Tage"
+    },
+    {
+     "word": "Montag",
+     "translation": "dushanba",
+     "article": "der",
+     "group": "Tageszeiten und Tage"
+    },
+    {
+     "word": "Dienstag",
+     "translation": "seshanba",
+     "article": "der",
+     "group": "Tageszeiten und Tage"
+    },
+    {
+     "word": "Mittwoch",
+     "translation": "chorshanba",
+     "article": "der",
+     "group": "Tageszeiten und Tage"
+    },
+    {
+     "word": "Donnerstag",
+     "translation": "payshanba",
+     "article": "der",
+     "group": "Tageszeiten und Tage"
+    },
+    {
+     "word": "Freitag",
+     "translation": "juma",
+     "article": "der",
+     "group": "Tageszeiten und Tage"
+    },
+    {
+     "word": "Samstag",
+     "translation": "shanba",
+     "article": "der",
+     "group": "Tageszeiten und Tage"
+    },
+    {
+     "word": "Sonntag",
+     "translation": "yakshanba",
+     "article": "der",
+     "group": "Tageszeiten und Tage"
+    },
+    {
+     "word": "sonnig",
+     "translation": "quyoshli",
+     "group": "Wetter und Jahreszeiten"
+    },
+    {
+     "word": "warm",
+     "translation": "iliq",
+     "group": "Wetter und Jahreszeiten"
+    },
+    {
+     "word": "kalt",
+     "translation": "sovuq",
+     "group": "Wetter und Jahreszeiten"
+    },
+    {
+     "word": "regnerisch",
+     "translation": "yomg'irli",
+     "group": "Wetter und Jahreszeiten"
+    },
+    {
+     "word": "windig",
+     "translation": "shamolli",
+     "group": "Wetter und Jahreszeiten"
+    },
+    {
+     "word": "Frühling",
+     "translation": "bahor",
+     "article": "der",
+     "group": "Wetter und Jahreszeiten"
+    },
+    {
+     "word": "Sommer",
+     "translation": "yoz",
+     "article": "der",
+     "group": "Wetter und Jahreszeiten"
+    },
+    {
+     "word": "Herbst",
+     "translation": "kuz",
+     "article": "der",
+     "group": "Wetter und Jahreszeiten"
+    },
+    {
+     "word": "Winter",
+     "translation": "qish",
+     "article": "der",
+     "group": "Wetter und Jahreszeiten"
+    },
+    {
+     "word": "kommen",
+     "translation": "kelmoq",
+     "group": "Wichtige Wörter"
+    },
+    {
+     "word": "wohnen",
+     "translation": "yashamoq",
+     "group": "Wichtige Wörter"
+    },
+    {
+     "word": "gehen",
+     "translation": "bormoq",
+     "group": "Wichtige Wörter"
+    },
+    {
+     "word": "mögen",
+     "translation": "yoqtirmoq",
+     "group": "Wichtige Wörter"
+    },
+    {
+     "word": "danke",
+     "translation": "rahmat",
+     "group": "Wichtige Wörter"
+    },
+    {
+     "word": "bitte",
+     "translation": "iltimos",
+     "group": "Wichtige Wörter"
+    },
+    {
+     "word": "ja",
+     "translation": "ha",
+     "group": "Wichtige Wörter"
+    },
+    {
+     "word": "nein",
+     "translation": "yo'q",
+     "group": "Wichtige Wörter"
+    }
+   ],
+   "exercises": [],
+   "auto_practice": false
+  }
+ ]
+}

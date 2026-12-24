@@ -19,6 +19,7 @@ import { COMPETENCY_META, competencyHref } from "@/features/lms/competencies";
 import type { LmsCompetency, LmsLesson, LmsResource, LmsVideo } from "@/features/lms/types";
 import { useTranslation } from "@/lib/i18n/use-translation";
 
+import LmsImageGallery from "./lms-image-gallery";
 import LmsResourceList from "./lms-resource-list";
 import LmsVideos from "./lms-video";
 
@@ -113,7 +114,9 @@ export default function LmsCompetencyContent({
   const kind = competency.kind;
   // Einführung videos (the default) are shown in Video-Unterricht before it — not twice
   const videos = kind === "EINFUEHRUNG" ? [] : data.videos.filter((v) => v.competency === kind);
-  const resources = data.resources.filter((r) => r.competency === kind);
+  const kindResources = data.resources.filter((r) => r.competency === kind);
+  const images = kindResources.filter((r) => r.resource_type === "IMAGE");
+  const resources = kindResources.filter((r) => r.resource_type !== "IMAGE");
 
   let section: ReactNode = null;
   switch (kind) {
@@ -184,6 +187,7 @@ export default function LmsCompetencyContent({
              data-testid="lms-competency-body"
              dangerouslySetInnerHTML={{ __html: competency.body }} />
       )}
+      <LmsImageGallery images={images} />
       <LmsVideos lessonId={lessonId} videos={videos} onReload={reloadVideos} />
       {section}
       <LmsResourceList resources={resources} onReload={reloadResources} />

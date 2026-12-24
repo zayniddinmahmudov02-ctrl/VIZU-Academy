@@ -76,6 +76,8 @@ API prefixes are listed without `/api/v1` (every router is mounted bare and unde
   book grammar is written only), vocabulary practice (`uz.py`) and mixes the options of VIZU-written choice questions. `--skip-kompetenz` =
   draft import (competency texts have no draft state).
 
+- **A1 book edition (2026-12-24, LOCAL ONLY — lesson 1 sample):** `be/scripts/vizu_deutsch_a1_buch/` (`modul_NN.py` = the book page by page, `build.py` -> `be/data/vizu_deutsch_a1_buch/modul_NN.json` + `images/modul_NN/*.webp`), importer `be/scripts/import_vizu_deutsch_a1_buch.py --modules N [--audio-dir DIR] [--publish] [--dry-run]`, ids `vizu-a1buch-lNN-…` (first edition `vizu-a1-…` untouched, treated as archived by the importer). Sources outside the repo: `D:\Nemis Tili Video dars\A1 darslar 1-14 (14)\VIZU-Deutsch_A1_{Lehrbuch,Kalitlar}.pdf` + `_Audio.zip` (book pages = images, no text layer: render with PyMuPDF to JPG 1600 px and read them; key PDF has text). Rules: nothing the book lacks (no Einführung / Übungen / Abschlusstest / Zusammenfassung / VIZU questions); Lesen / Hören without book questions are shown as text / audio only (schema `questions` may be empty; `publish_questionless_hoeren` waives only "keine Fragen"); A1 student order `progress.A1_BOOK_ORDER` = Frage des Themas (EINFUEHRUNG slot), Grammatik, Lesen, Hören, Schreiben, Sprechen, Wortschatz. Audio: A1-<n> = lesson n, `.1/.2` = two tasks, A1-T1..T4 = Wiederholung 1-4, `A1-Abschluss.*` not imported. Open: lessons 2-14, Wiederholung sections, archiving the first edition on production (owner approval).
+
 ## 4. Grammatik
 
 - **Backend:** `be/services/lms/grammar_text_only.py` = rule "Grammatik is text only" (student APIs drop

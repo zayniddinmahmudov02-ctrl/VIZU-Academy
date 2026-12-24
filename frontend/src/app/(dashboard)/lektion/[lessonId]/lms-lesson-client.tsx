@@ -2,7 +2,6 @@
 
 import { useEffect } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
 import { ArrowLeft, ArrowRight, ChevronRight, Clock, PlayCircle, Video } from "lucide-react";
 
@@ -15,7 +14,8 @@ import LmsSkeleton from "@/components/lms/lms-skeleton";
 import LmsVideos from "@/components/lms/lms-video";
 import LmsStatusBadge from "@/components/lms/lms-status-badge";
 import ProgressBar from "@/components/ui/progress-bar";
-import { COMPETENCY_META, VIDEO_SLUG, competencyHref, kindFromSlug, lessonHref, levelHref, videoHref } from "@/features/lms/competencies";
+import { COMPETENCY_META, VIDEO_SLUG, competencyHref, competencyName, kindFromSlug, lessonHref, levelHref, videoHref } from "@/features/lms/competencies";
+import { levelThemeStyle } from "@/features/lms/level-theme";
 import { lmsKeys, useLmsLesson } from "@/features/lms/hooks/use-lms";
 import { useLmsLessonSync } from "@/features/lms/hooks/use-lms-sync";
 import { visitCompetency } from "@/features/lms/services/lms-service";
@@ -23,7 +23,7 @@ import type { LmsCompetency, LmsLesson } from "@/features/lms/types";
 import { useTranslation } from "@/lib/i18n/use-translation";
 import { cn } from "@/lib/utils";
 
-function CompetencyCard({ lessonId, c, index }: { lessonId: string; c: LmsCompetency; index: number }) {
+function CompetencyCard({ lessonId, c, index, level }: { lessonId: string; c: LmsCompetency; index: number; level?: string | null }) {
   const { t } = useTranslation();
   const meta = COMPETENCY_META[c.kind];
   const Icon = meta.icon;
@@ -37,7 +37,7 @@ function CompetencyCard({ lessonId, c, index }: { lessonId: string; c: LmsCompet
         <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent-blue/10 text-accent-blue"><Icon size={18} /></span>
         <div className="min-w-0 flex-1">
           <p className="text-xs font-semibold text-text-muted">{c.position}.</p>
-          <h3 className="font-semibold text-text-primary">{meta.name}</h3>
+          <h3 className="font-semibold text-text-primary">{competencyName(c.kind, level)}</h3>
           <p className="text-xs text-text-secondary">{t(meta.descKey)}</p>
         </div>
       </div>
@@ -134,7 +134,6 @@ function LessonHeader({ data }: { data: LmsLesson }) {
  * states come from GET /lms/lessons/{id}. */
 export default function LmsLessonClient({ lessonId, kompetenz }: { lessonId: string; kompetenz?: string }) {
   const { t } = useTranslation();
-  const router = useRouter();
   const queryClient = useQueryClient();
   const { data, isLoading, error, refetch } = useLmsLesson(lessonId);
   useLmsLessonSync(lessonId);
@@ -142,12 +141,7 @@ export default function LmsLessonClient({ lessonId, kompetenz }: { lessonId: str
   const videoPage = kompetenz?.toLowerCase() === VIDEO_SLUG;
   const kind = kompetenz && !videoPage ? kindFromSlug(kompetenz) : null;
   const competency = data && kind ? data.competencies.find((c) => c.kind === kind) : undefined;
-  const removedA1Introduction = data?.lesson.level?.toUpperCase() === "A1" && kind === "EINFUEHRUNG";
   const visitable = Boolean(data?.access.unlocked && competency?.available);
-
-  useEffect(() => {
-    if (removedA1Introduction) router.replace(lessonHref(lessonId));
-  }, [lessonId, removedA1Introduction, router]);
 
   // Opening a competency is recorded on the server (completes only text /
   // resource competencies there); the answer is the server's new state.
@@ -174,7 +168,6 @@ export default function LmsLessonClient({ lessonId, kompetenz }: { lessonId: str
 
   if (isLoading) return <LmsSkeleton variant="lesson" />;
   if (error || !data) return <LmsErrorCard error={error} onRetry={() => refetch()} backHref="/kurse" backLabelKey="lms.levelsTitle" />;
-  if (removedA1Introduction) return <LmsSkeleton variant="lesson" />;
 
   const ordered = [...data.competencies].sort((a, b) => a.position - b.position);
   const reachable = ordered.filter((c) => c.status !== "not_available");
@@ -188,14 +181,14 @@ export default function LmsLessonClient({ lessonId, kompetenz }: { lessonId: str
   const lessonResources = data.resources.filter((r) => r.competency === null);
 
   return (
-    <div className="space-y-6" data-testid="lms-lesson" data-lesson-id={data.lesson.id}>
+    <div className="level-soft-bg -mx-1 space-y-6 rounded-card p-1 sm:-mx-2 sm:p-2" style={levelThemeStyle(data.lesson.level)} data-testid="lms-lesson" data-lesson-id={data.lesson.id}>
       <LessonHeader data={data} />
 
       {kompetenz ? (
         <div className="lg:grid lg:grid-cols-[16rem_minmax(0,1fr)] lg:items-start lg:gap-6">
           <aside className="mb-5 lg:sticky lg:top-4 lg:mb-0 lg:rounded-card lg:bg-surface-card lg:p-3 lg:ring-1 lg:ring-surface-border">
             <LmsCompetencyNav lessonId={data.lesson.id} competencies={data.competencies} current={kind ?? undefined}
-                              videoActive={videoPage} videoCount={data.videos.length} />
+                              videoActive={videoPage} videoCount={data.videos.length} level={data.lesson.level} />
             <Link href={lessonHref(data.lesson.id)} className="mt-3 hidden items-center gap-1.5 px-2 text-xs font-medium text-text-secondary hover:text-accent-blue lg:inline-flex">
               <ArrowLeft size={13} /> {t("lms.lessonOverview")}
             </Link>
@@ -221,7 +214,7 @@ export default function LmsLessonClient({ lessonId, kompetenz }: { lessonId: str
                 <div className="flex flex-wrap justify-end gap-3 border-t border-surface-border pt-5">
                   {nextC && (
                     <Link href={competencyHref(data.lesson.id, nextC.kind)} data-testid="lms-next-competency" className="inline-flex items-center gap-1.5 rounded-xl bg-accent-blue px-4 py-2.5 text-sm font-semibold text-white hover:opacity-90">
-                      {COMPETENCY_META[nextC.kind].name} <ArrowRight size={15} />
+                      {competencyName(nextC.kind, data.lesson.level)} <ArrowRight size={15} />
                     </Link>
                   )}
                 </div>
@@ -235,7 +228,7 @@ export default function LmsLessonClient({ lessonId, kompetenz }: { lessonId: str
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
                     <p className="text-xs font-semibold uppercase tracking-wide text-text-muted">{t("lms.competency")} {competency.position} / {data.competency_order.length}</p>
-                    <h2 className="text-xl font-bold text-text-primary">{COMPETENCY_META[competency.kind].name}</h2>
+                    <h2 className="text-xl font-bold text-text-primary">{competencyName(competency.kind, data.lesson.level)}</h2>
                     <p className="text-sm text-text-secondary">{t(COMPETENCY_META[competency.kind].descKey)}</p>
                   </div>
                   <LmsStatusBadge status={competency.status} detail={competency.detail} />
@@ -256,12 +249,12 @@ export default function LmsLessonClient({ lessonId, kompetenz }: { lessonId: str
                     </Link>
                   ) : prevC ? (
                     <Link href={competencyHref(data.lesson.id, prevC.kind)} className="inline-flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-sm font-semibold text-text-secondary ring-1 ring-surface-border hover:text-accent-blue">
-                      <ArrowLeft size={15} /> {COMPETENCY_META[prevC.kind].name}
+                      <ArrowLeft size={15} /> {competencyName(prevC.kind, data.lesson.level)}
                     </Link>
                   ) : <span />}
                   {nextC ? (
                     <Link href={competencyHref(data.lesson.id, nextC.kind)} data-testid="lms-next-competency" className="inline-flex items-center gap-1.5 rounded-xl bg-accent-blue px-4 py-2.5 text-sm font-semibold text-white hover:opacity-90">
-                      {COMPETENCY_META[nextC.kind].name} <ArrowRight size={15} />
+                      {competencyName(nextC.kind, data.lesson.level)} <ArrowRight size={15} />
                     </Link>
                   ) : data.navigation.next ? (
                     <Link href={lessonHref(data.navigation.next.id)} className="inline-flex items-center gap-1.5 rounded-xl bg-accent-blue px-4 py-2.5 text-sm font-semibold text-white hover:opacity-90">
@@ -283,7 +276,7 @@ export default function LmsLessonClient({ lessonId, kompetenz }: { lessonId: str
             ) : (
               <ol className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3" data-testid="lms-competencies">
                 <VideoCard lessonId={data.lesson.id} count={data.videos.length} unlocked={data.access.unlocked} />
-                {ordered.map((c, i) => <CompetencyCard key={c.kind} lessonId={data.lesson.id} c={c} index={i + 1} />)}
+                {ordered.map((c, i) => <CompetencyCard key={c.kind} lessonId={data.lesson.id} c={c} index={i + 1} level={data.lesson.level} />)}
               </ol>
             )}
           </section>

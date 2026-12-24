@@ -1,5 +1,11 @@
 ﻿# AI work state (2026-12-23, overwrite each session)
 
+## A1 book edition — lesson 1 sample (2026-12-24, LOCAL ONLY, branch `a1-buch-edition`, uncommitted)
+
+- Done: lesson 1 (book pp. 3-22) imported into the local copy DB `vizu_a1buch_local` (template of `vizu_gcr_e2e`; backup `D:\vz_tmp\work\a1_book\backup\`), shown at http://127.0.0.1:3000 (student `a1buch_student@example.com`, local test only). Tests: `test_vizu_a1_buch_edition`, `test_lms_unit`, 268 related backend tests, 213 frontend unit tests, tsc / eslint clean.
+- Waiting for the owner's "ma'qul" before lessons 2-14. Decision made: Wiederholung 1-4 = own small section (not built; needs design, audio A1-T1..T4).
+- Open / unverified: book pages 24-332 not read yet; real phone not tested (Pixel 7 emulation only); A2 green and B1 orange (owner palette) give white-on-button 3.4:1 (A1 4.9, B2 5.8, C1 5.5), text on the light background is dark (16:1); local-only race `uq_student_progress_user_lesson` on parallel first visits (old code, not changed); Frage max_duration 300 s is the recorder cap, not from the book.
+
 ## E-books (DEPLOYED 2026-12-23 as `ff6b3b09`, migration `e5b7c9d1f3a2`, slot `.next-b`, not pushed)
 
 - `/e-books`: Bibliothek card + shelf VIZU-BOOKS JAVONI (A1–C1, `access_type COURSE`, Tayyorlovda / locked / open); admin Bibliothek "Mit Kurs", PDF ≤ 1 GB chunked. Backup `pre-deploy-ff6b3b09-20261223-172013`. Open: owner uploads the level books (admin → Medien → Bibliothek); not verified with a real student who bought a course; local `medien.spec` bulk-song test fails on song duration (ffprobe, unrelated).
