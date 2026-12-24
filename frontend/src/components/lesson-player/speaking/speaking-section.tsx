@@ -7,6 +7,7 @@ import { getLessonSpeakings } from "@/features/lessons/services/speaking-service
 import { useTranslation } from "@/lib/i18n/use-translation";
 
 import LessonSection from "../common/lesson-section";
+import { useWegLayout } from "../common/weg-context";
 import SpeakingTaskRecorder from "./speaking-task-recorder";
 
 interface Props {
@@ -26,6 +27,7 @@ interface Props {
  * applies to this section specifically. */
 export default function SpeakingSection({ lessonId, kind = "SPRECHEN" }: Props) {
   const { t } = useTranslation();
+  const { split } = useWegLayout();
   const frage = kind === "FRAGE";
 
   const { data: items, isLoading } = useQuery({
@@ -49,7 +51,8 @@ export default function SpeakingSection({ lessonId, kind = "SPRECHEN" }: Props) 
 
       <div className="space-y-5">
         {items?.map((item) => (
-          <div key={item.id} className="rounded-2xl bg-surface-hover p-6">
+          <div key={item.id} className={`rounded-2xl bg-surface-hover p-6${split ? " grid items-start gap-4 lg:grid-cols-2 lg:gap-6" : ""}`}>
+            <div className="min-w-0">
             <h3 className="text-lg font-bold text-text-primary">{item.title}</h3>
             {item.topic && item.topic !== item.title && <p className="mt-1 text-sm text-text-muted">{item.topic}</p>}
             <p className="mt-2.5 whitespace-pre-line text-sm text-text-secondary sm:text-base">{item.instruction}</p>
@@ -65,7 +68,8 @@ export default function SpeakingSection({ lessonId, kind = "SPRECHEN" }: Props) 
               {item.preparation_time > 0 && <span>Vorbereitung: {item.preparation_time}s</span>}
               <span>Sprechzeit: {item.speaking_time}s</span>
             </div>
-            <SpeakingTaskRecorder speaking={item} />
+            </div>
+            <div className="min-w-0"><SpeakingTaskRecorder speaking={item} /></div>
           </div>
         ))}
       </div>

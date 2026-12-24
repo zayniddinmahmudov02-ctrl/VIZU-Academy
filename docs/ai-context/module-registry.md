@@ -56,6 +56,19 @@ API prefixes are listed without `/api/v1` (every router is mounted bare and unde
   the level (A1–C1 snapshot opens B2/C1 when released); `LEVEL_SALES_CLOSED` only when no ACTIVE package opens the level
   (`offers.level_purchasable`). `is_preview` opens only videos without a lesson. UI: closed card / direct URL opens
   `lms-purchase-modal` ("Kursni davom ettirish uchun xarid qiling!", Xarid qilish → `/purchases/video-courses` (was `/angebote`), Ortga qaytish).
+- **Mein Weg (2026-12-24, owner's design `design/mein-weg.html`):** `/kurse` starts with the map `fe/components/weg/weg-map.tsx` (road Namangan → Berlin,
+  level circles A1 blue · A2 green · B1 fire · B2 burgundy · C1 violet with progress rings, one numbered dot per lesson, panel `weg-level-panel.tsx`; counts from
+  `GET /lms/levels`, lesson cards `GET /lms/levels/{level}` only for levels with progress + the open one); the old card grid stays below. Lesson view
+  `fe/app/(dashboard)/weg/[lessonId]` = A4-landscape sheets (Video, Wortschatz, [Frage des Themas A2–C1], Grammatik, Lesen, Hören, Schreiben, Sprechen,
+  Natijalar) that reuse `LmsCompetencyContent` (same APIs, server grading); `WegLayoutProvider` (`lesson-player/common/weg-context.tsx`) switches
+  SkillTest / WritingSection / SpeakingSection to two columns and reports "Yuborish" → `POST /lms/lessons/{id}/weg/notify`. `/lektion/...` stays (Übungen,
+  Wiederholung, Abschlusstest via "Alle Aufgaben"). Helpers `fe/features/lms/weg.ts` (colours, sheet order, road layout; unit test `weg.test.mjs`).
+  Points (`be/services/lms/weg.py`, `GET /lms/lessons/{id}/weg/result`): Video 5, Wortschatz 10, Grammatik 15, Lesen 15, Hören 15, Schreiben 20, Sprechen 20;
+  Video = finished videos, Wortschatz = "learned" share, G/L/H = existing server-graded skills, Schreiben / Sprechen ONLY teacher grades (`reviewed_by_id`),
+  pending = `pending_teacher`; sections without content are left out and the total is rescaled to 100 (`interim` until all are final). Natijalar note
+  `lesson_feedback` (stars + text, `PUT …/weg/feedback`, `send` tells the teachers). Teacher notification `be/services/lms/weg_notify.py`: in-app notification to the
+  teachers of the student's active groups (else SUPER_ADMINs) + Telegram when `TEACHER_NOTIFY_BOT_TOKEN` (+ `TEACHER_NOTIFY_CHAT_IDS`) are set in `.env`
+  (empty = off; teachers with `users.telegram_id` get it too); same message not repeated within 5 minutes. Test `test_lms_weg`.
 - **Depends on:** Payments (access), Progress, every skill module.
 
 ## 3. A1–C1 courses (content)

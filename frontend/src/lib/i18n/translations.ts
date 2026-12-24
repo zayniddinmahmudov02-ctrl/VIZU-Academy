@@ -6,6 +6,7 @@ import { onlineTranslations } from "./online-translations";
 import { battleTranslations } from "./battle-translations";
 import { coinTranslations } from "./coin-translations";
 import { gamesTranslations } from "./games-translations";
+import { wegTranslations } from "./weg-translations";
 import { mockRewardsTranslations } from "./mock-rewards-translations";
 import { mobileAppTranslations } from "./mobile-app-translations";
 import { verificationTranslations } from "./verification-translations";
@@ -3032,6 +3033,7 @@ export const translations: Record<string, Namespace> = {
   },
   battle: battleTranslations,
   games: gamesTranslations,
+  weg: wegTranslations,
   mockRewards: mockRewardsTranslations,
   mobileApp: mobileAppTranslations,
   verify: verificationTranslations,

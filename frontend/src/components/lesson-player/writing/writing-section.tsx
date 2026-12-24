@@ -7,6 +7,7 @@ import { getLessonWritings, wordRange, type WritingCompetency } from "@/features
 import { useTranslation } from "@/lib/i18n/use-translation";
 
 import LessonSection from "../common/lesson-section";
+import { useWegLayout } from "../common/weg-context";
 import WritingTaskPanel from "./writing-task-panel";
 
 interface Props {
@@ -31,6 +32,7 @@ const TITLES: Record<WritingCompetency, [string, string]> = {
  * which renders this section with its `competency` (hidden when it has none). */
 export default function WritingSection({ lessonId, competency = "SCHREIBEN" }: Props) {
   const { t } = useTranslation();
+  const { split } = useWegLayout();
 
   const { data: items, isLoading } = useQuery({
     queryKey: ["lesson-writings", lessonId, competency],
@@ -53,7 +55,8 @@ export default function WritingSection({ lessonId, competency = "SCHREIBEN" }: P
 
         <div className="space-y-5">
           {items?.map((item) => (
-            <div key={item.id} className="rounded-2xl bg-surface-hover p-4 sm:p-6" data-testid="writing-task" data-title={item.title}>
+            <div key={item.id} className={`rounded-2xl bg-surface-hover p-4 sm:p-6${split ? " grid items-start gap-4 lg:grid-cols-2 lg:gap-6" : ""}`} data-testid="writing-task" data-title={item.title}>
+              <div className="min-w-0">
               <h3 className="text-lg font-bold text-text-primary">{item.title}</h3>
               <p className="mt-2.5 whitespace-pre-line break-words text-sm text-text-secondary sm:text-base">{item.instruction}</p>
               <div className="mt-3 flex flex-wrap gap-2 text-xs text-text-muted">
@@ -78,7 +81,8 @@ export default function WritingSection({ lessonId, competency = "SCHREIBEN" }: P
                   </span>
                 )}
               </div>
-              <WritingTaskPanel writing={item} />
+              </div>
+              <div className="min-w-0"><WritingTaskPanel writing={item} /></div>
             </div>
           ))}
         </div>

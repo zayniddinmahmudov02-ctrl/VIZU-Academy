@@ -15,6 +15,7 @@ import type {
 import { useTranslation } from "@/lib/i18n/use-translation";
 import { cn } from "@/lib/utils";
 
+import { useWegLayout } from "../common/weg-context";
 import ConfigQuestion, { CONFIG_TYPES, isAnswered } from "./config-question";
 
 export interface SkillTestSection {
@@ -48,8 +49,14 @@ function formatDuration(seconds: number | null): string {
  * result with the correct answers. The answer key never reaches the browser
  * before the attempt is submitted; the attempt (and its timer) starts on the
  * first selected answer. */
+/** The questions of one text. In the Mein-Weg two-column sheet they form the right column; elsewhere no extra element is added. */
+function Column({ split, children }: { split: boolean; children: ReactNode }) {
+  return split ? <div className="min-w-0 space-y-4">{children}</div> : <>{children}</>;
+}
+
 export default function SkillTest({ sections, summary, attempts, start, submit, review, invalidate, onResult, testId }: Props) {
   const { t } = useTranslation();
+  const { split } = useWegLayout();
   const queryClient = useQueryClient();
   const questions = useMemo(() => sections.flatMap((s) => s.questions), [sections]);
 
@@ -188,8 +195,9 @@ export default function SkillTest({ sections, summary, attempts, start, submit, 
       )}
 
       {sections.map((section) => (
-        <div key={section.id} className="space-y-4">
-          {section.header}
+        <div key={section.id} className={split ? "grid items-start gap-4 lg:grid-cols-2 lg:gap-6" : "space-y-4"} data-testid={split ? "weg-split" : undefined}>
+          {split ? <div className="min-w-0 space-y-4">{section.header}</div> : section.header}
+          <Column split={split}>
           {section.questions.map((q) => {
             const qIndex = questions.indexOf(q) + 1;
             const r = resultById.get(q.id);
@@ -279,6 +287,7 @@ export default function SkillTest({ sections, summary, attempts, start, submit, 
               </div>
             );
           })}
+          </Column>
         </div>
       ))}
 

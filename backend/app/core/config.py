@@ -285,6 +285,11 @@ class Settings(BaseSettings):
     # Optional DEDICATED verification bot: when set, the verification replies use this token instead of TELEGRAM_BOT_TOKEN (which stays the
     # Mini App login bot). Leave empty only when one bot serves both. Never nano_bot / telegram-cours2026.
     TELEGRAM_VERIFICATION_BOT_TOKEN: str = ""
+    # Teacher notifications of the Mein-Weg lesson view ("send to teacher", services/lms/weg_notify.py): the bot that writes to the teachers and a
+    # comma separated list of extra chat ids (e.g. a teachers' group). Empty token = no Telegram message (the in-app notification is always created).
+    # Teachers with a linked Telegram account (users.telegram_id) get the message too. Never nano_bot / telegram-cours2026; the token only in .env.
+    TEACHER_NOTIFY_BOT_TOKEN: str = ""
+    TEACHER_NOTIFY_CHAT_IDS: str = ""
     # Mandatory verification (services/verification, api/dependencies/auth.py): when True every account needs a verified phone number before any API
     # except the verification / session endpoints answers. A server-side rollout switch only - no role, setting or request can turn it off.
     # Default False since 2026-12-12 (owner: verification is optional, skippable, started from Settings); True makes it mandatory again.

@@ -186,6 +186,32 @@ export interface LmsLesson {
   resources: LmsResource[];
 }
 
+/** Mein-Weg lesson result (GET /lms/lessons/{id}/weg/result): points per section, computed on the server (Video 5, Wortschatz 10,
+ * Grammatik 15, Lesen 15, Hören 15, Schreiben 20, Sprechen 20); Schreiben / Sprechen only from the teacher's grade. */
+export type WegSectionKey = "video" | "wortschatz" | "grammatik" | "lesen" | "hoeren" | "schreiben" | "sprechen";
+
+export interface WegSection {
+  key: WegSectionKey;
+  available: boolean;
+  status: "completed" | "not_started" | "pending_teacher" | "not_available";
+  max: number;
+  points: number;
+  score?: number | null;
+}
+
+export interface WegResult {
+  lesson_id: string;
+  sections: WegSection[];
+  max_available: number;
+  points: number;
+  /** points rescaled to 100 over the sections this lesson has; null when it has none */
+  total: number | null;
+  status: "final" | "interim" | "not_available";
+  pending_teacher: WegSectionKey[];
+  repeat: WegSectionKey[];
+  feedback: { stars: number | null; comment: string | null; sent_at: string | null };
+}
+
 export interface LmsVisitResult {
   lesson_id: string;
   status: LessonStatus;
