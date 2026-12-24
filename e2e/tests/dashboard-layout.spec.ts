@@ -90,7 +90,7 @@ test("order, compact banner, twelve equal hub cards (no level buttons, no wallet
 
   // old course links keep working
   await page.goto("/kurse/a1");
-  await expect(page).toHaveURL(/\/kurse\/a1/i);
+  await expect(page).toHaveURL(/\/kurse$/); // the level page redirects to the Mein Weg map
   await page.goto("/dashboard");
 
   // compact Lernserie: four facts
