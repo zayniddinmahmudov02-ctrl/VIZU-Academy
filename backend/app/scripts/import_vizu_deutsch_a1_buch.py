@@ -36,7 +36,7 @@ def _use_edition() -> None:
     base.PACKAGE, base.FILE_PREFIX = "vizu_deutsch_a1_buch", "modul"
     base.DATA_DIR = Path(__file__).resolve().parents[1] / "data" / base.PACKAGE
     base.IMAGE_DIR = base.DATA_DIR / "images"
-    importer.ARCHIVED_CONTENT_PREFIXES = ("vizu-a1-",)
+    importer.ARCHIVED_CONTENT_PREFIXES = ("vizu-a1-", "archiv-")  # not yet archived first edition, and rows hidden by a1_buch_archive_first_edition
 
 
 def batch_file(n: int) -> str:
@@ -61,8 +61,31 @@ async def attach_images(db, lesson, n: int, mod) -> list[str]:
     return created
 
 
+async def attach_audio_resources(db, lesson, mod, audio_dir: Path) -> list[str]:
+    """Audio the book gives to a competency without a Hören task (the Wiederholung test): an AUDIO resource of that competency."""
+    from starlette.datastructures import Headers, UploadFile
+
+    from app.services.lms import resources
+
+    have = {t for (t,) in db.execute(select(LearningResource.title).where(LearningResource.lesson_id == lesson.id))}
+    created = []
+    for filename, competency, title, description in getattr(mod, "RESOURCE_AUDIO", []):
+        if title in have:
+            continue
+        path = audio_dir / filename
+        if not path.is_file():
+            created.append(f"{title}: Datei {filename} fehlt in {audio_dir}")
+            continue
+        with open(path, "rb") as fh:
+            upload = UploadFile(fh, filename=filename, headers=Headers({"content-type": "audio/mpeg"}))
+            await resources.create_file_resource(db, lesson, resource_type="AUDIO", file=upload, title=title, competency=competency,
+                                                 description=description, duration_seconds=None, actor_id=None)
+        created.append(f"{title}: hochgeladen")
+    return created
+
+
 def publish_images(db, lesson, mod) -> int:
-    titles = [i[2] for i in getattr(mod, "IMAGES", [])]
+    titles = [i[2] for i in getattr(mod, "IMAGES", [])] + [i[2] for i in getattr(mod, "RESOURCE_AUDIO", [])]
     rows = list(db.scalars(select(LearningResource).where(LearningResource.lesson_id == lesson.id, LearningResource.title.in_(titles))))
     for r in rows:
         r.is_published = True
@@ -82,6 +105,45 @@ def set_audio_labels(db, lesson, mod) -> list[str]:
         if row is not None and row.audio_label != label:
             row.audio_label = label
             out.append(f"{item['content_id']}: {label}")
+    db.commit()
+    return out
+
+
+def verify_book_keys(db, lesson, mod) -> list[str]:
+    """Hören keys come from the owner's key book (Kalitlar) and were checked against its audio texts while
+    importing: they are recorded as verified (system review, source in the note) so the task can publish.
+    A key that was edited afterwards no longer matches the fingerprint and is flagged again by Lösung."""
+    from datetime import datetime, timezone
+
+    from app.models.answer_key_review import REVIEW_VERIFIED, AnswerKeyReview
+    from app.models.listening import Listening
+    from app.services.lesson_skills import loesung
+
+    out = []
+    for item in mod.items():
+        if item["skill"] != "hoeren" or not item.get("questions"):
+            continue
+        row = db.scalar(select(Listening).where(Listening.lesson_id == lesson.id, Listening.content_id == item["content_id"]))
+        if row is None or row.is_published:
+            continue
+        page = (item.get("metadata") or {}).get("book_page")
+        done = 0
+        for q in loesung._sorted_questions(row):
+            valid, _ = loesung.key_valid(q)
+            if not valid:
+                continue
+            review = loesung._reviews(db, "hoeren", [q.id]).get(q.id)
+            if review is None:
+                review = AnswerKeyReview(listening_question_id=q.id, status=REVIEW_VERIFIED)
+                db.add(review)
+            review.status = REVIEW_VERIFIED
+            review.key_fingerprint = loesung.fingerprint(q)
+            review.note = f"Schlüssel aus VIZU-Deutsch_A1_Kalitlar.pdf (Buch S. {page}) übernommen und mit dem Hörtext der Kalitlar abgeglichen."
+            review.reviewed_by = None
+            review.reviewed_at = datetime.now(timezone.utc)
+            done += 1
+        if done:
+            out.append(f"{item['content_id']}: {done} key(s) verified from Kalitlar")
     db.commit()
     return out
 
@@ -119,13 +181,16 @@ def publish_lesson_batches(db, n: int) -> list[str]:
 
 def publish_structure(db, lesson, mod) -> list[str]:
     """EINFUEHRUNG is the A1 slot of the book's "Frage des Themas": shown only for a lesson whose document has one."""
-    kinds = PUBLISH_KINDS + (("EINFUEHRUNG",) if any(i["skill"] == "frage" for i in mod.items()) else ())
+    skills = {i["skill"] for i in mod.items()}
+    kinds = PUBLISH_KINDS + (("EINFUEHRUNG",) if "frage" in skills else ()) + (("UEBUNGEN",) if "uebungen" in skills else ())  # UEBUNGEN = the A1 "Wiederholung"
     lesson.is_published = True
     shown = []
     for c in structure.ensure_competencies(db, lesson):
         if c.kind in kinds and not c.is_published:
             c.is_published = True
             shown.append(c.kind)
+        elif c.kind == "UEBUNGEN" and "uebungen" not in skills and c.is_published:
+            c.is_published = False  # the first edition showed an Übungen slot in every lesson; the book has a Wiederholung only after lessons 3 / 6 / 9 / 12
     db.commit()
     return shown
 
@@ -158,7 +223,7 @@ def main() -> int:
                 print("  -> document errors — lesson skipped")
                 continue
             if args.dry_run:
-                print(f"  images to attach: {len(getattr(mod, 'IMAGES', []))} · audio: {', '.join(getattr(mod, 'AUDIO', {}).values()) or 'none'}")
+                print(f"  images to attach: {len(getattr(mod, 'IMAGES', []))} · audio: {', '.join(n for v in getattr(mod, 'AUDIO', {}).values() for n in (v if isinstance(v, list) else [v])) or 'none'}")
                 continue
             base.set_lesson_meta(db, lesson, mod)
             created = asyncio.run(attach_images(db, lesson, n, mod))
@@ -172,10 +237,15 @@ def main() -> int:
             if args.audio_dir:
                 for line in base.attach_audio(db, lesson, mod, Path(args.audio_dir), args.publish, False):
                     print(f"  -> audio {line}")
+            if args.audio_dir:
+                for line in asyncio.run(attach_audio_resources(db, lesson, mod, Path(args.audio_dir))):
+                    print(f"  -> audio resource {line}")
             labels = set_audio_labels(db, lesson, mod)
             if labels:
                 print(f"  -> audio labels: {', '.join(labels)}")
             if args.publish:
+                for line in verify_book_keys(db, lesson, mod):
+                    print(f"  -> {line}")
                 waiting = publish_lesson_batches(db, n)
                 print(f"  -> published; waiting ({len(waiting)}): " + ("; ".join(waiting) or "none"))
                 for line in publish_questionless_hoeren(db, lesson, mod):

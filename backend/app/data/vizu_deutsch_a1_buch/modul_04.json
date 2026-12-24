@@ -1,0 +1,798 @@
+{
+ "schema_version": "1.2",
+ "language": "de",
+ "source": "vizu-deutsch-a1-buch",
+ "items": [
+  {
+   "content_id": "vizu-a1buch-l04-frage-01",
+   "level": "A1",
+   "module": 1,
+   "lesson": 4,
+   "skill": "frage",
+   "title": "Frage des Themas: Wie sind die Wohnungen der Deutschen?",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": 80
+   },
+   "prompt": "Wie sind die Wohnungen der Deutschen? – Nemislarning xonadonlari qanday?",
+   "questions": [
+    "Moderne Wohnungen: Viele Wohnungen sind modern. / Ko'p uylar zamonaviy.",
+    "Typische Ausstattung: Es gibt Küche und Bad. / Oshxona va hammom bor.",
+    "Größe und Stil: Groß oder klein? / Kattami yoki kichikmi?",
+    "Komfort und Gemütlichkeit: Die Wohnung ist gemütlich. / Uy shinam."
+   ],
+   "min_duration": 0,
+   "max_duration": 300
+  },
+  {
+   "content_id": "vizu-a1buch-l04-grammatik-01",
+   "level": "A1",
+   "module": 1,
+   "lesson": 4,
+   "skill": "grammatik",
+   "title": "Grammatik: Possessivpronomen",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": "81-85"
+   },
+   "rules": [
+    {
+     "title": "Possessivpronomen: kimniki?",
+     "html": "<p><b>Possessivpronomen</b> – egalik olmoshlari: <b>kimniki?</b></p><table><thead><tr><th>Kim?</th><th>Kimniki?</th><th>Misol</th><th>Tarjima</th></tr></thead><tbody><tr><td>ich</td><td><b>mein</b></td><td>Das ist mein Buch.</td><td>mening</td></tr><tr><td>du</td><td><b>dein</b></td><td>Ist das dein Zimmer?</td><td>sening</td></tr><tr><td>er</td><td><b>sein</b></td><td>Das ist sein Auto.</td><td>uning (erkak)</td></tr><tr><td>sie</td><td><b>ihr</b></td><td>Das ist ihr Fahrrad.</td><td>uning (ayol)</td></tr><tr><td>es</td><td><b>sein</b></td><td>Das ist sein Spielzeug.</td><td>uning</td></tr><tr><td>wir</td><td><b>unser</b></td><td>Das ist unser Haus.</td><td>bizning</td></tr><tr><td>ihr</td><td><b>euer</b></td><td>Das ist euer Hund.</td><td>sizlarning</td></tr><tr><td>sie (Pl.)</td><td><b>ihr</b></td><td>Das ist ihr Garten.</td><td>ularning</td></tr><tr><td>Sie</td><td><b>Ihr</b></td><td>Ist das Ihr Auto?</td><td>Sizning</td></tr></tbody></table><p><i>Bu so'z kimniki ekanini aytadi va doim otdan oldin turadi.</i></p>"
+    },
+    {
+     "title": "mein / meine / meinen",
+     "html": "<p>Oxiri otning rodiga qarab o'zgaradi. Avval ikkita oson kelishikni o'rganing.</p><table><thead><tr><th>Kelishik</th><th>der (Maskulin)</th><th>die (Feminin)</th><th>das (Neutrum)</th><th>die (Plural)</th></tr></thead><tbody><tr><td><b>Nominativ</b><br>Wer? Was?</td><td>mein</td><td>mein<b>e</b></td><td>mein</td><td>mein<b>e</b></td></tr><tr><td><b>Akkusativ</b><br>Wen? Was?</td><td>mein<b>en</b></td><td>mein<b>e</b></td><td>mein</td><td>mein<b>e</b></td></tr></tbody></table><p>Das ist <b>mein</b> Bruder. – Bu mening akam.<br>Ich sehe <b>meinen</b> Bruder. – Men akamni ko'ryapman.<br>Das ist <b>meine</b> Tasche. – Bu mening sumkam.</p><p><i>die va ko'plik oldida → -e. Akkusativda der oldida → -en.</i></p>"
+    },
+    {
+     "title": "Dativ und Genitiv",
+     "html": "<table><thead><tr><th>Kelishik</th><th>der</th><th>die</th><th>das</th><th>Plural</th></tr></thead><tbody><tr><td><b>Dativ</b> – Wem?</td><td>mein<b>em</b></td><td>mein<b>er</b></td><td>mein<b>em</b></td><td>mein<b>en</b></td></tr><tr><td><b>Genitiv</b> – Wessen?</td><td>mein<b>es</b></td><td>mein<b>er</b></td><td>mein<b>es</b></td><td>mein<b>er</b></td></tr></tbody></table><p>In <b>meinem</b> Zimmer ist ein Bett. – Xonamda karavot bor.<br>An <b>meiner</b> Wand hängt ein Bild. – Devorimda rasm osig'liq.<br>Das ist das Auto <b>meines</b> Vaters. – Bu otamning mashinasi.</p><table><thead><tr><th>Qo'shimcha</th><th>Qachon?</th></tr></thead><tbody><tr><td><b>-es</b></td><td>Genitiv: Maskulin / Neutrum</td></tr><tr><td><b>-er</b></td><td>Genitiv: Feminin / Plural; Dativ: Feminin</td></tr><tr><td><b>-em</b></td><td>Dativ: Maskulin / Neutrum</td></tr><tr><td><b>-en</b></td><td>Dativ: Plural; Akkusativ: Maskulin</td></tr><tr><td><b>Ø</b></td><td>Nominativ: Maskulin / Neutrum (qo'shimchasiz)</td></tr></tbody></table><p><i>dein, sein, ihr, unser, euer, Ihr ham xuddi mein kabi o'zgaradi.</i></p>"
+    }
+   ],
+   "exercises": [
+    {
+     "title": "Test: Possessivpronomen (1–10)",
+     "source": "book",
+     "questions": [
+      {
+       "type": "multiple_choice",
+       "question": "Das ist ___ Buch.",
+       "options": [
+        "mein",
+        "meine",
+        "meines",
+        "meinen"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Ist das ___ Handy?",
+       "options": [
+        "dein",
+        "deine",
+        "deines",
+        "deinen"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Hier ist ___ Schlüssel.",
+       "options": [
+        "sein",
+        "seine",
+        "seines",
+        "seinen"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Das ist ___ Fahrrad.",
+       "options": [
+        "ihr",
+        "ihre",
+        "ihres",
+        "ihren"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Ich sehe ___ Bruder.",
+       "options": [
+        "mein",
+        "meine",
+        "meines",
+        "meinen"
+       ],
+       "correct_answer": "D",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Wir besuchen ___ Oma.",
+       "options": [
+        "unser",
+        "unsere",
+        "unseres",
+        "unseren"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Das ist ___ Haus.",
+       "options": [
+        "euer",
+        "eure",
+        "eures",
+        "euren"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Er zeigt ___ Auto.",
+       "options": [
+        "sein",
+        "seine",
+        "seines",
+        "seinen"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Ich putze ___ Zimmer.",
+       "options": [
+        "mein",
+        "meine",
+        "meines",
+        "meinen"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Sie liest ___ Buch.",
+       "options": [
+        "ihr",
+        "ihre",
+        "ihres",
+        "ihren"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      }
+     ],
+     "instruction": "Wählen Sie die richtige Form. – To'g'ri shaklni tanlang. Tipp: Kim egasi? Otning rodi va kelishigi qanday?"
+    },
+    {
+     "title": "Test: Possessivpronomen (11–20)",
+     "source": "book",
+     "questions": [
+      {
+       "type": "multiple_choice",
+       "question": "Das ist ___ Hund.",
+       "options": [
+        "unser",
+        "unsere",
+        "unseres",
+        "unseren"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Ist das ___ Stift?",
+       "options": [
+        "dein",
+        "deine",
+        "deines",
+        "deinen"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Das sind ___ Eltern.",
+       "options": [
+        "sein",
+        "seine",
+        "seines",
+        "seinen"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Ich nehme ___ Tasche.",
+       "options": [
+        "mein",
+        "meine",
+        "meines",
+        "meinen"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Wir machen ___ Hausaufgaben.",
+       "options": [
+        "unser",
+        "unsere",
+        "unseres",
+        "unseren"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Das ist ___ Idee.",
+       "options": [
+        "euer",
+        "eure",
+        "eures",
+        "euren"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Er trägt ___ Jacke.",
+       "options": [
+        "sein",
+        "seine",
+        "seines",
+        "seinen"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Sie öffnet ___ Tür.",
+       "options": [
+        "ihr",
+        "ihre",
+        "ihres",
+        "ihren"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Ich habe ___ Ball.",
+       "options": [
+        "mein",
+        "meine",
+        "meines",
+        "meinen"
+       ],
+       "correct_answer": "D",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Das sind ___ Freunde.",
+       "options": [
+        "unser",
+        "unsere",
+        "unseres",
+        "unseren"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      }
+     ],
+     "instruction": "Wählen Sie die richtige Form. – To'g'ri shaklni tanlang."
+    }
+   ]
+  },
+  {
+   "content_id": "vizu-a1buch-l04-lesen-01",
+   "level": "A1",
+   "module": 1,
+   "lesson": 4,
+   "skill": "lesen",
+   "title": "Lesen: Mein Zimmer",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": "86-88",
+    "note": "Kitobda bu matnlar uchun savol va tarjima yo'q (Kalitlar, S. 86-88): matnlar savolsiz ko'rsatiladi."
+   },
+   "instruction": "Lesen Sie den Text. – Matnni o'qing.",
+   "passages": [
+    {
+     "title": "Mein Zimmer (Niko)",
+     "text": "Hallo! Ich heiße Niko.\nDas ist mein Zimmer. Mein Zimmer ist klein, aber gemütlich. In meinem Zimmer gibt es ein Bett, einen Tisch und einen Stuhl.\nAuf meinem Tisch liegen meine Bücher und mein Heft. Neben meinem Bett steht meine Lampe. Mein Fenster ist groß.\nIch lerne und lese gern in meinem Zimmer. Mein Zimmer gefällt mir sehr."
+    },
+    {
+     "title": "Das Zimmer von Maria",
+     "text": "Maria ist meine Schwester.\nDas ist ihr Zimmer. Ihr Zimmer ist schön und sauber. In ihrem Zimmer gibt es ein Bett, einen Tisch und einen Schrank.\nAuf ihrem Tisch liegen ihre Bücher und ihr Handy. An ihrer Wand hängen Fotos.\nMaria liest gern in ihrem Zimmer. Ihr Zimmer gefällt ihr sehr."
+    },
+    {
+     "title": "Das Zimmer von Albert",
+     "text": "Albert ist mein Bruder.\nDas ist sein Zimmer. Sein Zimmer ist groß und modern. In seinem Zimmer gibt es ein Bett, einen Tisch und einen Computer.\nAuf seinem Tisch stehen sein Computer und seine Bücher. Sein Fenster ist groß.\nAlbert macht seine Hausaufgaben in seinem Zimmer. Sein Zimmer gefällt ihm sehr."
+    }
+   ],
+   "questions": []
+  },
+  {
+   "content_id": "vizu-a1buch-l04-hoeren-01",
+   "level": "A1",
+   "module": 1,
+   "lesson": 4,
+   "skill": "hoeren",
+   "title": "Hören: Alex und sein Zimmer",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": 89,
+    "audio_label": "A1-4"
+   },
+   "instruction": "Hören Sie den Text und kreuzen Sie die richtige Antwort an. – Tinglang va belgilang.",
+   "audio_file": "A1-4.mp3",
+   "transcript": "Mann: Hallo! Ich heiße Alex. Ich bin zwanzig Jahre alt.\nMann: Das ist mein Zimmer. Mein Zimmer ist schön, sauber und hell.\nMann: Ich habe ein Bett, einen Tisch und einen Stuhl. Auf dem Tisch steht mein Computer.\nMann: Für meine Kleidung habe ich einen Schrank.\nMann: In meinem Zimmer gibt es ein großes Fenster.\nMann: An der Wand hängen Bilder.\nMann: In meinem Zimmer lerne ich oft.\nMann: Manchmal lese ich Bücher oder höre Musik.\nMann: Ich mag mein Zimmer sehr. Es ist mein Lieblingsplatz zu Hause.",
+   "questions": [
+    {
+     "type": "multiple_choice",
+     "question": "Wie heißt die Person?",
+     "options": [
+      "Max",
+      "Alex",
+      "Tom"
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Wie alt ist er?",
+     "options": [
+      "19 Jahre alt",
+      "20 Jahre alt",
+      "21 Jahre alt"
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Wie ist sein Zimmer?",
+     "options": [
+      "schön, sauber und hell",
+      "klein und dunkel",
+      "alt und schmutzig"
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Was steht auf dem Tisch?",
+     "options": [
+      "ein Fernseher",
+      "ein Computer",
+      "eine Lampe"
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Was hat er für seine Kleidung?",
+     "options": [
+      "einen Schrank",
+      "ein Regal",
+      "einen Koffer"
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Was gibt es in seinem Zimmer?",
+     "options": [
+      "ein großes Fenster",
+      "zwei Türen",
+      "einen Balkon"
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Was hängt an der Wand?",
+     "options": [
+      "Uhren",
+      "Bilder",
+      "Spiegel"
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Was macht er oft in seinem Zimmer?",
+     "options": [
+      "Er schläft.",
+      "Er lernt.",
+      "Er kocht."
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Was macht er manchmal?",
+     "options": [
+      "Bücher lesen oder Musik hören",
+      "Fußball spielen",
+      "einkaufen gehen"
+     ],
+     "correct_answer": "A",
+     "points": 1,
+     "passage": 1
+    },
+    {
+     "type": "multiple_choice",
+     "question": "Warum mag er sein Zimmer?",
+     "options": [
+      "Es ist sehr groß.",
+      "Es ist sein Lieblingsplatz zu Hause.",
+      "Es hat einen Fernseher."
+     ],
+     "correct_answer": "B",
+     "points": 1,
+     "passage": 1
+    }
+   ]
+  },
+  {
+   "content_id": "vizu-a1buch-l04-schreiben-01",
+   "level": "A1",
+   "module": 1,
+   "lesson": 4,
+   "skill": "schreiben",
+   "title": "Schreiben: Mein Zimmer",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": "90-92",
+    "key_source": "Kalitlar S. 90-92 (erkin yozma ish)"
+   },
+   "prompt": "Schreiben Sie über Ihr Zimmer. – Xonangiz haqida yozing (shablon).\n\n1. Kirish – o'zingizni tanishtiring: Ich heiße … Das ist mein Zimmer.\n2. Xona haqida – umumiy gap: Mein Zimmer ist … (groß / klein / schön / gemütlich / modern).\n3. Nima bor? – asosiy narsalar: In meinem Zimmer gibt es … (ein Bett, einen Tisch, einen Schrank …).\n4. Batafsil – qayerda joylashgani: Mein Bett steht … Auf meinem Tisch liegen … Neben … steht … Über … hängt / steht …\n5. Ranglar va bezaklar: Die Wände sind … An der Wand hängen … Mein Zimmer ist hell / bunt / modern / schön.\n6. Siz nima qilasiz? – Ich lerne / lese / höre Musik / spiele … in meinem Zimmer.\n7. Yoqadimi? – Ich mag mein Zimmer sehr, weil …\n8. Yakuniy gap: Das ist mein Zimmer. Ich bin gern in meinem Zimmer.\n\nMaslahat: Oddiy gaplar yozing. Rangli so'zlardan foydalaning. O'z xonangizni tasvirlang!\n\nTo'liq namuna – Mein Zimmer von Aziz (S. 91):\nIch heiße Aziz. Das ist mein Zimmer. Mein Zimmer ist groß, modern und sehr gemütlich. In meinem Zimmer gibt es ein Bett, einen Schreibtisch, einen Stuhl, einen Kleiderschrank und ein Regal. Mein Bett steht neben meinem Fenster. Auf meinem Schreibtisch stehen mein Laptop, meine Bücher, mein Heft und meine Lampe. Neben meinem Bett steht mein Rucksack. Über dem Bett hängt ein Poster. An der Wand hängen meine Fotos und ein Kalender. Auf meinem Regal stehen meine Trophäen, meine Spiele und mein Fußball. Die Wände sind hellblau, das macht mein Zimmer hell. Ich lerne, höre Musik und spiele Fußball in meinem Zimmer. Ich mag mein Zimmer sehr, weil es schön, sauber und ruhig ist. Das ist mein Zimmer. Ich bin gern in meinem Zimmer!\n\nYangi so'zlar (S. 92): gemütlich – shinam, qulay · modern – zamonaviy · der Schreibtisch – yozuv stoli · der Kleiderschrank – kiyim shkafi · das Regal – javon · die Trophäe – sovrin, kubok · der Rucksack – ryukzak · der Kalender – taqvim · hell – yorug' · sauber – toza · ruhig – tinch",
+   "task_type": "description",
+   "audience": "Mein Zimmer. – Mening xonam.",
+   "ai_instructions": "Kalitlar S. 90-92: erkin yozma ish (namuna – Aziz matni, S. 91)."
+  },
+  {
+   "content_id": "vizu-a1buch-l04-sprechen-01",
+   "level": "A1",
+   "module": 1,
+   "lesson": 4,
+   "skill": "sprechen",
+   "title": "Thema: Mein Zimmer",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": 93,
+    "key_source": "Kalitlar S. 93 (Namuna)"
+   },
+   "topic": "Mein Zimmer",
+   "prompt": "Savollarga javob bering. To'liq gaplar bilan gapiring. – Eslatma: To'liq gaplar tuzing. O'z fikringizni erkin ifodalang!\n\nFoydali so'zlar: mein / meine / meinem · in meinem Zimmer · es gibt · neben / auf / an · ich habe · ich mag …, weil …",
+   "questions": [
+    "Wie ist dein Zimmer? – Xonangiz qanday?",
+    "Was gibt es in deinem Zimmer? – Xonangizda nima bor?",
+    "Wo stehen die Möbel in deinem Zimmer? – Mebellar xonangizda qayerda turibdi?",
+    "Was hast du in deinem Zimmer? – Xonangizda nimalaringiz bor?",
+    "Welche Farben hat dein Zimmer? – Xonangiz qaysi ranglarda?",
+    "Warum magst du dein Zimmer? – Nega xonangizni yoqtirasiz?"
+   ],
+   "sample_answer": "Mein Zimmer ist klein und gemütlich. Es gibt ein Bett, einen Tisch und einen Schrank. Das Bett steht neben dem Fenster. Ich habe Bücher und einen Computer. Mein Zimmer ist blau und weiß. Ich mag mein Zimmer, weil es ruhig ist.",
+   "response_type": "monolog",
+   "min_duration": 0,
+   "max_duration": 300
+  },
+  {
+   "content_id": "vizu-a1buch-l04-wortschatz-01",
+   "level": "A1",
+   "module": 1,
+   "lesson": 4,
+   "skill": "wortschatz",
+   "title": "Wortschatz Modul 4",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": "94-96"
+   },
+   "words": [
+    {
+     "word": "Schlafzimmer",
+     "translation": "yotoqxona",
+     "article": "das",
+     "group": "A. Xonalar (10 ta)"
+    },
+    {
+     "word": "Wohnzimmer",
+     "translation": "mehmonxona",
+     "article": "das",
+     "group": "A. Xonalar (10 ta)"
+    },
+    {
+     "word": "Küche",
+     "translation": "oshxona",
+     "article": "die",
+     "group": "A. Xonalar (10 ta)"
+    },
+    {
+     "word": "Badezimmer",
+     "translation": "hammom",
+     "article": "das",
+     "group": "A. Xonalar (10 ta)"
+    },
+    {
+     "word": "Kinderzimmer",
+     "translation": "bolalar xonasi",
+     "article": "das",
+     "group": "A. Xonalar (10 ta)"
+    },
+    {
+     "word": "Arbeitszimmer",
+     "translation": "ish xonasi",
+     "article": "das",
+     "group": "A. Xonalar (10 ta)"
+    },
+    {
+     "word": "Flur",
+     "translation": "yo'lak",
+     "article": "der",
+     "group": "A. Xonalar (10 ta)"
+    },
+    {
+     "word": "Esszimmer",
+     "translation": "ovqatlanish xonasi",
+     "article": "das",
+     "group": "A. Xonalar (10 ta)"
+    },
+    {
+     "word": "Balkon",
+     "translation": "balkon",
+     "article": "der",
+     "group": "A. Xonalar (10 ta)"
+    },
+    {
+     "word": "Garten",
+     "translation": "bog'",
+     "article": "der",
+     "group": "A. Xonalar (10 ta)"
+    },
+    {
+     "word": "Bett",
+     "translation": "karavot",
+     "article": "das",
+     "group": "B. Möbel und Sachen – mebel va buyumlar (24 ta)"
+    },
+    {
+     "word": "Tisch",
+     "translation": "stol",
+     "article": "der",
+     "group": "B. Möbel und Sachen – mebel va buyumlar (24 ta)"
+    },
+    {
+     "word": "Stuhl",
+     "translation": "stul",
+     "article": "der",
+     "group": "B. Möbel und Sachen – mebel va buyumlar (24 ta)"
+    },
+    {
+     "word": "Schrank",
+     "translation": "shkaf",
+     "article": "der",
+     "group": "B. Möbel und Sachen – mebel va buyumlar (24 ta)"
+    },
+    {
+     "word": "Kleiderschrank",
+     "translation": "kiyim shkafi",
+     "article": "der",
+     "group": "B. Möbel und Sachen – mebel va buyumlar (24 ta)"
+    },
+    {
+     "word": "Schreibtisch",
+     "translation": "yozuv stoli",
+     "article": "der",
+     "group": "B. Möbel und Sachen – mebel va buyumlar (24 ta)"
+    },
+    {
+     "word": "Regal",
+     "translation": "javon",
+     "article": "das",
+     "group": "B. Möbel und Sachen – mebel va buyumlar (24 ta)"
+    },
+    {
+     "word": "Sofa",
+     "translation": "divan",
+     "article": "das",
+     "group": "B. Möbel und Sachen – mebel va buyumlar (24 ta)"
+    },
+    {
+     "word": "Sessel",
+     "translation": "kreslo",
+     "article": "der",
+     "group": "B. Möbel und Sachen – mebel va buyumlar (24 ta)"
+    },
+    {
+     "word": "Lampe",
+     "translation": "chiroq",
+     "article": "die",
+     "group": "B. Möbel und Sachen – mebel va buyumlar (24 ta)"
+    },
+    {
+     "word": "Teppich",
+     "translation": "gilam",
+     "article": "der",
+     "group": "B. Möbel und Sachen – mebel va buyumlar (24 ta)"
+    },
+    {
+     "word": "Spiegel",
+     "translation": "ko'zgu",
+     "article": "der",
+     "group": "B. Möbel und Sachen – mebel va buyumlar (24 ta)"
+    },
+    {
+     "word": "Kommode",
+     "translation": "komod",
+     "article": "die",
+     "group": "B. Möbel und Sachen – mebel va buyumlar (24 ta)"
+    },
+    {
+     "word": "Fenster",
+     "translation": "deraza",
+     "article": "das",
+     "group": "B. Möbel und Sachen – mebel va buyumlar (24 ta)"
+    },
+    {
+     "word": "Tür",
+     "translation": "eshik",
+     "article": "die",
+     "group": "B. Möbel und Sachen – mebel va buyumlar (24 ta)"
+    },
+    {
+     "word": "Vorhang",
+     "translation": "parda",
+     "article": "der",
+     "group": "B. Möbel und Sachen – mebel va buyumlar (24 ta)"
+    },
+    {
+     "word": "Wand",
+     "translation": "devor",
+     "article": "die",
+     "group": "B. Möbel und Sachen – mebel va buyumlar (24 ta)"
+    },
+    {
+     "word": "Bild",
+     "translation": "rasm",
+     "article": "das",
+     "group": "B. Möbel und Sachen – mebel va buyumlar (24 ta)"
+    },
+    {
+     "word": "Uhr",
+     "translation": "soat",
+     "article": "die",
+     "group": "B. Möbel und Sachen – mebel va buyumlar (24 ta)"
+    },
+    {
+     "word": "Fernseher",
+     "translation": "televizor",
+     "article": "der",
+     "group": "B. Möbel und Sachen – mebel va buyumlar (24 ta)"
+    },
+    {
+     "word": "Kühlschrank",
+     "translation": "muzlatkich",
+     "article": "der",
+     "group": "B. Möbel und Sachen – mebel va buyumlar (24 ta)"
+    },
+    {
+     "word": "Herd",
+     "translation": "plita",
+     "article": "der",
+     "group": "B. Möbel und Sachen – mebel va buyumlar (24 ta)"
+    },
+    {
+     "word": "Waschmaschine",
+     "translation": "kir yuvish mashinasi",
+     "article": "die",
+     "group": "B. Möbel und Sachen – mebel va buyumlar (24 ta)"
+    },
+    {
+     "word": "Waschbecken",
+     "translation": "qo'l yuvgich",
+     "article": "das",
+     "group": "B. Möbel und Sachen – mebel va buyumlar (24 ta)"
+    },
+    {
+     "word": "schön",
+     "translation": "chiroyli",
+     "group": "C. Nützliche Wörter – foydali so'zlar (6 ta)"
+    },
+    {
+     "word": "sauber",
+     "translation": "toza",
+     "group": "C. Nützliche Wörter – foydali so'zlar (6 ta)"
+    },
+    {
+     "word": "groß",
+     "translation": "katta",
+     "group": "C. Nützliche Wörter – foydali so'zlar (6 ta)"
+    },
+    {
+     "word": "klein",
+     "translation": "kichik",
+     "group": "C. Nützliche Wörter – foydali so'zlar (6 ta)"
+    },
+    {
+     "word": "hell",
+     "translation": "yorug'",
+     "group": "C. Nützliche Wörter – foydali so'zlar (6 ta)"
+    },
+    {
+     "word": "gemütlich",
+     "translation": "shinam, qulay",
+     "group": "C. Nützliche Wörter – foydali so'zlar (6 ta)"
+    }
+   ],
+   "exercises": [],
+   "auto_practice": false
+  }
+ ]
+}

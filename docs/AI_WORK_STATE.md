@@ -1,10 +1,11 @@
 ﻿# AI work state (2026-12-23, overwrite each session)
 
-## A1 book edition — lesson 1 sample (2026-12-24, LOCAL ONLY, branch `a1-buch-edition`, uncommitted)
+## A1 book edition — lessons 1-14 + Wiederholung 1-4 (2026-12-24, LOCAL ONLY, branch `a1-buch-edition`, uncommitted, NOT deployed / pushed)
 
-- Done: lesson 1 (book pp. 3-22) imported into the local copy DB `vizu_a1buch_local` (template of `vizu_gcr_e2e`; backup `D:\vz_tmp\work\a1_book\backup\`), shown at http://127.0.0.1:3000 (student `a1buch_student@example.com`, local test only). Tests: `test_vizu_a1_buch_edition`, `test_lms_unit`, 268 related backend tests, 213 frontend unit tests, tsc / eslint clean.
-- Waiting for the owner's "ma'qul" before lessons 2-14. Decision made: Wiederholung 1-4 = own small section (not built; needs design, audio A1-T1..T4).
-- Open / unverified: book pages 24-332 not read yet; real phone not tested (Pixel 7 emulation only); A2 green and B1 orange (owner palette) give white-on-button 3.4:1 (A1 4.9, B2 5.8, C1 5.5), text on the light background is dark (16:1); local-only race `uq_student_progress_user_lesson` on parallel first visits (old code, not changed); Frage max_duration 300 s is the recorder cap, not from the book.
+- Done: all 14 lessons (book pp. 3-322) + Wiederholung 1-4 (after lessons 3/6/9/12, own "Wiederholung" section with the book's test + audio A1-T1..T4) written as `scripts/vizu_deutsch_a1_buch/modul_01..14.py`, built to `data/vizu_deutsch_a1_buch/modul_NN.json` + WebP crops, imported into the local DB `vizu_a1buch_local` (recreated from `vizu_gcr_e2e`, backup `D:\vz_tmp\work\a1_book\backup\`). The Abschlusstest (pp. 323-332) and `A1-Abschluss.*` audio are NOT imported.
+- Checks run: dry-run 14/14 "0 invalid"; API check `D:\vz_tmp\work\a1buch_api_check.py` 297/297 (every Lesen / Grammatik / Wiederholung set and Hören task graded 100 with the DB key, no `is_correct` / `accepted` / `pairs` in student responses, audio streams `private, no-store`, student locked on lessons 2-14, UEBUNGEN shown only for 3/6/9/12); `test_vizu_a1_buch_edition` (16), `test_lms_unit` (A1 order now 8-tuple), 167 related backend tests, tsc / eslint clean, 213 frontend unit tests; Playwright desktop + mobile (Pixel 7) screenshots of lessons 13 / 14: no horizontal scroll, no console errors.
+- Needs ffmpeg on PATH for lesson 14 (A1-14.1 + A1-14.2 are concatenated into one Hören task; local: `D:\vz_tmp\ffbin`).
+- Open / unverified: real phone and microphone not tested; audio not listened to (keys from Kalitlar + transcripts); open-answer `short` questions (M5-M8 Lesen, M12 60 sentences, M14 Sätze bilden / Lesen) accept the Kalitlar key + hand-listed variants, other correct sentences are marked wrong; Frage-des-Themas and free Schreiben / Sprechen have no key (listed, not invented); M12 Lesen has no questions (book has none); owner approval needed for: archiving the first-edition A1 content (`[Archiv]`) on production, backup + deploy, push. Known local-only race `uq_student_progress_user_lesson` on parallel first visits (old code).
 
 ## E-books (DEPLOYED 2026-12-23 as `ff6b3b09`, migration `e5b7c9d1f3a2`, slot `.next-b`, not pushed)
 

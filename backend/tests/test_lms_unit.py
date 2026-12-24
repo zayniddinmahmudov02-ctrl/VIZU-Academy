@@ -56,7 +56,7 @@ class TestAggregate(unittest.TestCase):
     def test_a1_student_competency_order_follows_the_book(self):
         self.assertEqual(
             progress.competency_order_for_level("A1"),
-            ("EINFUEHRUNG", "GRAMMATIK", "LESEN", "HOEREN", "SCHREIBEN", "SPRECHEN", "WORTSCHATZ"),
+            ("EINFUEHRUNG", "GRAMMATIK", "LESEN", "HOEREN", "SCHREIBEN", "SPRECHEN", "WORTSCHATZ", "UEBUNGEN"),
         )
 
     def test_other_levels_keep_the_shared_competency_order(self):

@@ -14,7 +14,20 @@ never touched; re-running the import skips what exists.
     python -m app.scripts.vizu_deutsch_a1_buch.build --modules 1
 """
 
-from app.scripts.vizu_deutsch_a1 import exercise, gap, html_table, mc, tf, ul, words  # noqa: F401  (shared item helpers)
+from app.scripts.vizu_deutsch_a1 import (  # noqa: F401  (shared item helpers)
+    choice_gap,
+    exercise,
+    gap,
+    gap_paragraphs,
+    html_table,
+    match,
+    mc,
+    short,
+    text_gap,
+    tf,
+    ul,
+    words,
+)
 
 LEVEL = "A1"
 MODULE = 1  # every book module is a lesson of the A1 course's module 1

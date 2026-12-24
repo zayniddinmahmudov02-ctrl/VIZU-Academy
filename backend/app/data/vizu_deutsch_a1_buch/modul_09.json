@@ -1,0 +1,1660 @@
+{
+ "schema_version": "1.2",
+ "language": "de",
+ "source": "vizu-deutsch-a1-buch",
+ "items": [
+  {
+   "content_id": "vizu-a1buch-l09-frage-01",
+   "level": "A1",
+   "module": 1,
+   "lesson": 9,
+   "skill": "frage",
+   "title": "Frage des Themas: Wie ist der Tourismus in Deutschland?",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": 196,
+    "key_source": "Buch S. 196 (Fragen ohne Kalitlar-Schlüssel: freie Antwort)"
+   },
+   "prompt": "Wie ist der Tourismus in Deutschland? – Germaniyada turizm qanday?",
+   "questions": [
+    "Beliebte Reiseziele: Berlin, München, Hamburg, Köln, Frankfurt sowie Schlösser, Berge und Seen ziehen viele Touristen an.",
+    "Vielfältige Natur: Von der Nordsee bis zu den Alpen – Deutschland bietet wunderschöne Landschaften.",
+    "Viele Besucher: Jedes Jahr besuchen Millionen von Menschen Deutschland wegen Kultur, Geschichte und Natur.",
+    "Attraktionen & Kultur: Museen, historische Städte, Feste, Konzerte und traditionelle Küche sind sehr beliebt."
+   ],
+   "min_duration": 0,
+   "max_duration": 300
+  },
+  {
+   "content_id": "vizu-a1buch-l09-grammatik-01",
+   "level": "A1",
+   "module": 1,
+   "lesson": 9,
+   "skill": "grammatik",
+   "title": "Grammatik: Lokalangaben (Wohin? Wo?)",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": "198-204"
+   },
+   "rules": [
+    {
+     "title": "Wohin? (1): nach und in",
+     "html": "<p><b>Wohin?</b> = Qayerga?</p><p><b>1. nach + shahar / davlat (artiklsiz)</b><br><b>nach</b> Deutschland – Germaniyaga<br><b>nach</b> Usbekistan – O'zbekistonga<br><b>nach</b> Berlin – Berlinga<br><b>nach Hause</b> – uyga (maxsus holat)<br><i>Ich fahre <b>nach</b> Berlin.</i></p><p><b>2. in + Akkusativ (ichiga kirish)</b><br><b>in die</b> Schule – maktabga<br><b>in die</b> Stadt – shaharga<br><b>in den</b> Park – parkka<br><b>ins</b> Kino (in das) – kinoga<br><b>ins</b> Krankenhaus – kasalxonaga<br><b>in die</b> Türkei – Turkiyaga<br><b>in die</b> Schweiz – Shveytsariyaga<br><b>in den</b> Iran – Eronga<br><i>der → <b>in den</b>, die → <b>in die</b>, das → <b>ins</b></i></p>"
+    },
+    {
+     "title": "Wohin? (2): zu und auf",
+     "html": "<p><b>3. zu + Dativ (odamga, ishga, maqsadga)</b><br><b>zur</b> Arbeit – ishga<br><b>zum</b> Arzt – shifokorga<br><b>zur</b> Schule – maktabga<br><b>zum</b> Freund – do'stimnikiga<br><b>zur</b> Party – bazmga<br><i>zu + der = <b>zur</b>, zu + dem = <b>zum</b></i></p><p><b>4. auf + Akkusativ (tadbir, ochiq joy)</b><br><b>auf den</b> Markt – bozorga<br><b>auf die</b> Party – bazmga<br><b>aufs</b> Konzert (auf das) – konsertga<br><b>auf die</b> Messe – ko'rgazmaga<br><i>Ich gehe <b>auf den</b> Markt.</i></p>"
+    },
+    {
+     "title": "Wo? (1): in und bei",
+     "html": "<p><b>Wo?</b> = Qayerda?</p><p><b>1. in + Dativ (ichida)</b><br><b>in der</b> Schule – maktabda<br><b>in der</b> Küche – oshxonada<br><b>in der</b> Stadt – shaharda<br><b>in</b> Deutschland – Germaniyada (artiklsiz)<br><b>in der</b> Türkei, <b>in der</b> Schweiz (artiklli)<br><i>der/das → <b>im</b>, die → <b>in der</b></i></p><p><b>2. bei + Dativ (yonida, huzurida)</b><br><b>bei der</b> Arbeit – ishda<br><b>beim</b> Arzt – shifokor huzurida<br><b>bei</b> meiner Mutter – onamnikida<br><b>beim</b> Freund – do'stimnikida<br><b>zu Hause</b> – uyda (maxsus holat!)<br><i><b>nach Hause</b> = uyga, <b>zu Hause</b> = uyda</i></p>"
+    },
+    {
+     "title": "Wo? (2): auf, an, von … aus",
+     "html": "<p><b>3. auf + Dativ (ustida, ochiq joyda)</b><br><b>auf der</b> Straße – ko'chada<br><b>auf dem</b> Markt – bozorda<br><b>auf der</b> Party – ziyofatda<br><b>auf der</b> Arbeit (ba'zan ishlatiladi)</p><p><b>4. an + Dativ (yonida, chetida)</b><br><b>am</b> Fenster – deraza yonida<br><b>an der</b> Wand – devorda<br><b>am</b> Meer – dengiz bo'yida<br><b>an der</b> Grenze – chegarada</p><p><b>5. von … aus (biror joydan turib)</b><br><b>von</b> zu Hause <b>aus</b> – uydan turib<br><b>von</b> hier <b>aus</b> – shu yerdan</p>"
+    },
+    {
+     "title": "Eslab qoling: Wohin? oder Wo?",
+     "html": "<table><thead><tr><th>Wohin? (qayerga)</th><th>Wo? (qayerda)</th></tr></thead><tbody><tr><td>in die Schule</td><td>in der Schule</td></tr><tr><td>auf den Markt</td><td>auf dem Markt</td></tr><tr><td>ans Meer</td><td>am Meer</td></tr><tr><td>zum Arzt</td><td>beim Arzt</td></tr><tr><td>nach Hause</td><td>zu Hause</td></tr></tbody></table><p><b>Wohin?</b> → harakat. <b>Wo?</b> → turgan joy.</p>"
+    }
+   ],
+   "exercises": [
+    {
+     "title": "Aufgaben 1–10",
+     "source": "book",
+     "questions": [
+      {
+       "type": "multiple_choice",
+       "question": "1. Ich bin ___ Schule.",
+       "options": [
+        "in die",
+        "in der",
+        "zur"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "2. Ich gehe ___ Schule.",
+       "options": [
+        "in der",
+        "zur",
+        "bei der"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "3. Er ist ___ Arbeit.",
+       "options": [
+        "in die",
+        "bei der",
+        "zur"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "4. Wir gehen ___ Arbeit.",
+       "options": [
+        "bei der",
+        "zur",
+        "in der"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "5. Sie lebt ___ Deutschland.",
+       "options": [
+        "nach",
+        "in",
+        "zu"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "6. Er fährt ___ Deutschland.",
+       "options": [
+        "zu",
+        "in",
+        "nach"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "7. Das Buch liegt ___ Tisch.",
+       "options": [
+        "auf den",
+        "auf dem",
+        "in dem"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "8. Ich lege das Buch ___ Tisch.",
+       "options": [
+        "auf dem",
+        "auf den",
+        "in den"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "9. Die Kinder sind ___ Park.",
+       "options": [
+        "in dem",
+        "in den",
+        "zu dem"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "10. Die Kinder gehen ___ Park.",
+       "options": [
+        "in dem",
+        "bei dem",
+        "in den"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      }
+     ],
+     "instruction": "Wählen Sie die richtige Präposition und ergänzen Sie die Sätze. – To'g'risini tanlang. Namuna: Er wohnt … Stadt. → Wo? → in der"
+    },
+    {
+     "title": "Aufgaben 11–20",
+     "source": "book",
+     "questions": [
+      {
+       "type": "multiple_choice",
+       "question": "11. Meine Mutter ist ___ Küche.",
+       "options": [
+        "in die",
+        "in der",
+        "zur"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "12. Meine Mutter geht ___ Küche.",
+       "options": [
+        "in der",
+        "bei der",
+        "in die"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "13. Wir sind ___ Markt.",
+       "options": [
+        "auf dem",
+        "auf den",
+        "in den"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "14. Wir gehen ___ Markt.",
+       "options": [
+        "auf dem",
+        "auf den",
+        "bei dem"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "15. Er ist ___ Arzt.",
+       "options": [
+        "beim",
+        "zum",
+        "bei den"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "16. Er geht ___ Arzt.",
+       "options": [
+        "beim",
+        "zum",
+        "bei dem"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "17. Sie sind ___ Party.",
+       "options": [
+        "auf der",
+        "auf die",
+        "zur"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "18. Sie gehen ___ Party.",
+       "options": [
+        "auf der",
+        "bei der",
+        "auf die"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "19. Ich bin ___ Hause.",
+       "options": [
+        "in",
+        "nach",
+        "zu"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "20. Ich gehe ___ Hause.",
+       "options": [
+        "zu",
+        "nach",
+        "in"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      }
+     ],
+     "instruction": "Wählen Sie die richtige Präposition. – To'g'risini tanlang. Wo? → Dativ (in der). Wohin? → Akkusativ (in die)."
+    },
+    {
+     "title": "Aufgaben 21–30",
+     "source": "book",
+     "questions": [
+      {
+       "type": "multiple_choice",
+       "question": "21. Das Bild hängt ___ Wand.",
+       "options": [
+        "an der",
+        "an die",
+        "auf der"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "22. Ich hänge das Bild ___ Wand.",
+       "options": [
+        "an der",
+        "auf die",
+        "an die"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "23. Wir sind ___ Schweiz.",
+       "options": [
+        "in die",
+        "in der",
+        "nach"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "24. Wir fahren ___ Schweiz.",
+       "options": [
+        "nach",
+        "in der",
+        "in die"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "25. Er ist ___ Meer.",
+       "options": [
+        "am",
+        "an das",
+        "ans"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "26. Wir fahren ___ Meer.",
+       "options": [
+        "am",
+        "an der",
+        "ans"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "27. Sie arbeitet ___ Hause aus.",
+       "options": [
+        "von zu",
+        "von dem",
+        "bei"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "28. Er sitzt ___ Fenster.",
+       "options": [
+        "ans",
+        "am",
+        "in das"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "29. Ich gehe ___ Kino.",
+       "options": [
+        "im",
+        "ins",
+        "in dem"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "30. Wir sind ___ Kino.",
+       "options": [
+        "im",
+        "ins",
+        "zum"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      }
+     ],
+     "instruction": "Wählen Sie die richtige Präposition. – To'g'risini tanlang. an + dem = am, an + das = ans, in + dem = im, in + das = ins"
+    }
+   ]
+  },
+  {
+   "content_id": "vizu-a1buch-l09-lesen-01",
+   "level": "A1",
+   "module": 1,
+   "lesson": 9,
+   "skill": "lesen",
+   "title": "Lesen: Tourismus und drei Briefe",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": "197, 205-207",
+    "key_source": "Kalitlar S. 205-207 (Richtig / Falsch je Brief); S. 197 ohne Fragen"
+   },
+   "instruction": "Lesen Sie den Text und entscheiden Sie: richtig oder falsch? – To'g'ri yoki noto'g'ri?",
+   "passages": [
+    {
+     "title": "Tourismus in Deutschland",
+     "text": "Gute Infrastruktur: Hotels, Restaurants und öffentliche Verkehrsmittel sind modern und zuverlässig. – Mehmonxona, restoran va jamoat transporti zamonaviy va ishonchli.\nWirtschaftlicher Beitrag: Der Tourismus schafft viele Arbeitsplätze und ist ein wichtiger Teil der deutschen Wirtschaft. – Turizm ko'p ish o'rni yaratadi va iqtisodiyotning muhim qismidir.\nSicher und gastfreundlich: Deutschland ist ein sicheres Land mit freundlichen Menschen und hoher Servicequalität. – Germaniya – xavfsiz va mehmondo'st mamlakat, xizmat sifati yuqori."
+    },
+    {
+     "title": "Brief 1 – Max (Italien)",
+     "text": "Lieber Tom,\nwie geht es dir? Ich hoffe, es geht dir gut. Mir geht es sehr gut.\nIch bin jetzt in Italien, in Rom. Die Stadt ist sehr alt und schön. Ich wohne in einem kleinen Hotel im Zentrum. Jeden Tag gehe ich durch die Stadt spazieren.\nIch besuche Museen und alte Gebäude. Das Kolosseum gefällt mir sehr. Ich esse Pizza und Pasta und trinke Kaffee. Das Essen ist lecker. Am Abend sitze ich in einem Café und höre Musik. Das Wetter ist warm und sonnig. Die Reise macht mir viel Spaß.\nViele Grüße\nMax"
+    },
+    {
+     "title": "Brief 2 – Paul (Schweiz)",
+     "text": "Sehr geehrter Herr Müller,\nwie geht es Ihnen? Mir geht es gut, vielen Dank. Ich bin zurzeit in der Schweiz, in Zürich. Die Stadt ist sehr sauber und ruhig. Ich wohne in einem kleinen Hostel.\nJeden Tag fahre ich mit dem Zug. Ich sehe die Berge und die Natur. Ich gehe viel spazieren und mache Notizen. Ich lerne neue Wörter und übe Deutsch.\nAm Nachmittag lese ich ein Buch oder schreibe E-Mails. Die Reise ist sehr schön und lehrreich.\nVielen Dank für Ihren Unterricht.\nMit freundlichen Grüßen\nPaul Schneider"
+    },
+    {
+     "title": "Brief 3 – Lisa (Türkei)",
+     "text": "Liebe Schwester Anna,\nwie geht es dir? Ich hoffe, du bist gesund.\nIch bin jetzt in der Türkei, in Istanbul. Die Stadt ist sehr groß und lebendig. Ich wohne bei einer Gastfamilie. Die Leute sind freundlich.\nAm Morgen gehe ich in die Stadt. Ich besichtige Moscheen und alte Häuser. Ich mache viele Fotos. Am Mittag esse ich türkisches Essen und trinke Tee. Am Abend gehe ich am Meer spazieren. Das Wetter ist schön, aber manchmal heiß. Die Reise ist sehr interessant.\nLiebe Grüße\nLisa"
+    }
+   ],
+   "questions": [
+    {
+     "type": "true_false",
+     "question": "Max ist in Rom.",
+     "points": 1,
+     "passage": 2,
+     "correct_answer": "richtig"
+    },
+    {
+     "type": "true_false",
+     "question": "Er wohnt in einem kleinen Hotel im Zentrum.",
+     "points": 1,
+     "passage": 2,
+     "correct_answer": "richtig"
+    },
+    {
+     "type": "true_false",
+     "question": "Max besucht Museen und hört Musik im Café.",
+     "points": 1,
+     "passage": 2,
+     "correct_answer": "richtig"
+    },
+    {
+     "type": "true_false",
+     "question": "Er isst Pizza und Pasta und trinkt Kaffee.",
+     "points": 1,
+     "passage": 2,
+     "correct_answer": "richtig"
+    },
+    {
+     "type": "true_false",
+     "question": "Das Wetter ist warm und sonnig.",
+     "points": 1,
+     "passage": 2,
+     "correct_answer": "richtig"
+    },
+    {
+     "type": "true_false",
+     "question": "Paul ist in Zürich.",
+     "points": 1,
+     "passage": 3,
+     "correct_answer": "richtig"
+    },
+    {
+     "type": "true_false",
+     "question": "Er wohnt in einem großen Hotel.",
+     "points": 1,
+     "passage": 3,
+     "correct_answer": "falsch"
+    },
+    {
+     "type": "true_false",
+     "question": "Paul fährt jeden Tag mit dem Zug und sieht die Berge.",
+     "points": 1,
+     "passage": 3,
+     "correct_answer": "richtig"
+    },
+    {
+     "type": "true_false",
+     "question": "Paul liest ein Buch oder schreibt E-Mails.",
+     "points": 1,
+     "passage": 3,
+     "correct_answer": "richtig"
+    },
+    {
+     "type": "true_false",
+     "question": "Die Reise ist langweilig.",
+     "points": 1,
+     "passage": 3,
+     "correct_answer": "falsch"
+    },
+    {
+     "type": "true_false",
+     "question": "Lisa ist in Istanbul.",
+     "points": 1,
+     "passage": 4,
+     "correct_answer": "richtig"
+    },
+    {
+     "type": "true_false",
+     "question": "Sie wohnt bei einer Gastfamilie.",
+     "points": 1,
+     "passage": 4,
+     "correct_answer": "richtig"
+    },
+    {
+     "type": "true_false",
+     "question": "Lisa macht viele Fotos in der Stadt.",
+     "points": 1,
+     "passage": 4,
+     "correct_answer": "richtig"
+    },
+    {
+     "type": "true_false",
+     "question": "Sie trinkt Tee zum Mittagessen.",
+     "points": 1,
+     "passage": 4,
+     "correct_answer": "richtig"
+    },
+    {
+     "type": "true_false",
+     "question": "Am Abend geht sie am Meer spazieren.",
+     "points": 1,
+     "passage": 4,
+     "correct_answer": "richtig"
+    }
+   ]
+  },
+  {
+   "content_id": "vizu-a1buch-l09-hoeren-01",
+   "level": "A1",
+   "module": 1,
+   "lesson": 9,
+   "skill": "hoeren",
+   "title": "Hören: Reise der Freunde",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": "208-209",
+    "audio_label": "A1-9"
+   },
+   "instruction": "Hören Sie den Text und ergänzen Sie die Lücken. – Tinglang va to'ldiring. Tipp: bo'sh joyga bitta yoki ikkita so'z yoziladi: in, in die, auf den … Reise der Freunde: Max und Lisa (S. 208), Paul (S. 209).",
+   "audio_file": "A1-9.mp3",
+   "transcript": "Reise der Freunde.\nLetzten Sommer haben drei Freunde aus Deutschland eine Reise gemacht.\nMax, Lisa und Paul haben neue Länder gesehen und viele Dinge erlebt.\nMax ist nach Italien gefahren.\nEr war in Rom und hat in einem kleinen Hotel im Zentrum gewohnt.\nDie Stadt war sehr alt und schön.\nMax hat viele Museen besucht und Musik im Café gehört.\nEr hat Pizza und Pasta gegessen und Kaffee getrunken.\nAm Nachmittag ist er auf den Markt gegangen und hat Fotos gemacht.\nAm Abend ist er noch auf der Straße spazieren gegangen.\nLisa ist in die Türkei gefahren.\nSie war in Istanbul und hat bei einer Gastfamilie gewohnt.\nDie Stadt war groß und lebendig.\nSie hat viele Fotos gemacht und alte Häuser besichtigt.\nLisa hat türkisches Essen gegessen und Tee getrunken.\nAm Abend ist sie am Meer spazieren gegangen.\nAm Wochenende ist sie noch auf die Party gegangen.\nPaul ist in die Schweiz gefahren.\nEr war in Zürich und hat in einem kleinen Hostel gewohnt.\nDie Stadt war sauber und ruhig.\nPaul hat jeden Tag mit dem Zug die Berge gesehen.\nEr hat viele Notizen geschrieben und Deutsch geübt.\nAm Morgen ist er zur Messe gegangen und hat etwas Neues gelernt.\nAlle drei Freunde haben eine schöne Reise gehabt.\nSie haben viel gesehen, gegessen und fotografiert.\nSie haben neue Länder, Städte und Kulturen kennengelernt.\nSie sind oft auf die Straße, ins Kino oder in den Park gegangen.",
+   "questions": [
+    {
+     "type": "gap_fill",
+     "question": "Hören Sie den Text und ergänzen Sie die Lücken. (1)",
+     "text": "Letzten Sommer haben drei Freunde aus Deutschland eine Reise gemacht. Max, Lisa und Paul haben neue Länder gesehen und viele Dinge erlebt. Max ist [[1]] Italien gefahren. Er war [[2]] Rom und hat in einem kleinen Hotel [[3]] Zentrum gewohnt. Die Stadt war sehr alt und schön. Max hat viele Museen besucht und Musik [[4]] Café gehört. Er hat Pizza und Pasta gegessen und Kaffee getrunken. Am Nachmittag ist er [[5]] Markt gegangen und hat Fotos gemacht. Am Abend ist er noch [[6]] Straße spazieren gegangen.",
+     "gaps": {
+      "1": [
+       "nach"
+      ],
+      "2": [
+       "in"
+      ],
+      "3": [
+       "im"
+      ],
+      "4": [
+       "im"
+      ],
+      "5": [
+       "auf den"
+      ],
+      "6": [
+       "auf der"
+      ]
+     },
+     "points": 6,
+     "passage": 1,
+     "case_sensitive": false
+    },
+    {
+     "type": "gap_fill",
+     "question": "Hören Sie den Text und ergänzen Sie die Lücken. (2)",
+     "text": "Lisa ist [[7]] Türkei gefahren. Sie war [[8]] Istanbul und hat bei einer Gastfamilie gewohnt. Die Stadt war groß und lebendig. Sie hat viele Fotos gemacht und alte Häuser besichtigt. Lisa hat türkisches Essen gegessen und Tee getrunken. Am Abend ist sie [[9]] Meer spazieren gegangen. Am Wochenende ist sie noch [[10]] Party gegangen.",
+     "gaps": {
+      "7": [
+       "in die"
+      ],
+      "8": [
+       "in"
+      ],
+      "9": [
+       "am"
+      ],
+      "10": [
+       "auf die"
+      ]
+     },
+     "points": 4,
+     "passage": 1,
+     "case_sensitive": false
+    },
+    {
+     "type": "gap_fill",
+     "question": "Hören Sie den Text und ergänzen Sie die Lücken. (3)",
+     "text": "Paul ist [[11]] Schweiz gefahren. Er war [[12]] Zürich und hat in einem kleinen Hostel gewohnt. Die Stadt war sauber und ruhig. Paul hat jeden Tag mit dem Zug die Berge gesehen. Er hat viele Notizen geschrieben und Deutsch geübt. Am Morgen ist er [[13]] Messe gegangen und hat etwas Neues gelernt.",
+     "gaps": {
+      "11": [
+       "in die"
+      ],
+      "12": [
+       "in"
+      ],
+      "13": [
+       "zur"
+      ]
+     },
+     "points": 3,
+     "passage": 1,
+     "case_sensitive": false
+    },
+    {
+     "type": "gap_fill",
+     "question": "Hören Sie den Text und ergänzen Sie die Lücken. (4)",
+     "text": "Alle drei Freunde haben eine schöne Reise gehabt. Sie haben viel gesehen, gegessen und fotografiert. Sie haben neue Länder, Städte und Kulturen kennengelernt. Sie sind oft [[14]] Straße, [[15]] Kino oder [[16]] Park gegangen.",
+     "gaps": {
+      "14": [
+       "auf die"
+      ],
+      "15": [
+       "ins"
+      ],
+      "16": [
+       "in den"
+      ]
+     },
+     "points": 3,
+     "passage": 1,
+     "case_sensitive": false
+    }
+   ]
+  },
+  {
+   "content_id": "vizu-a1buch-l09-schreiben-01",
+   "level": "A1",
+   "module": 1,
+   "lesson": 9,
+   "skill": "schreiben",
+   "title": "Schreiben: Brief über die Reise",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": "210-212",
+    "key_source": "Kalitlar S. 210-212 (erkin yozma ish)"
+   },
+   "prompt": "Schreiben Sie einen Brief über Ihre Reise. Nutzen Sie die Tabelle. – Sayohatingiz haqida xat yozing.\n\nBrief: Meine Reise\nLiebe/r Alex/Alexandra, …\n… (asosiy qism: reja 1–8)\nLiebe Grüße / Mit freundlichen Grüßen (Name)\n\nPlan:\n1. Kirish / Dastlabki ma'lumot – qachon va qayerda sayohat qilganingiz; kim bilan sayohat qilganingiz.\n   Letzten Sommer habe ich eine Reise gemacht. Ich bin mit meinen Freunden gereist.\n2. Yo'nalish / Qayerga borish – qaysi mamlakat, shahar yoki joyga borganingiz; predloglar bilan.\n   Ich bin nach Berlin gefahren. Ich war in der Stadt und habe viele Sehenswürdigkeiten besucht.\n3. Qayerda qolish / mehmonxona – mehmonxona yoki joyni aytish; in + Dativ predlogi.\n   Ich habe in einem kleinen Hotel gewohnt.\n4. Nimalar qilganingiz – kun davomida qilgan ishlar; joy predloglari bilan.\n   Ich habe viele Fotos gemacht und Musik im Café gehört. Am Nachmittag bin ich auf den Markt gegangen.\n5. Ovqat, ichimlik – mahalliy taomlar va ichimliklar.\n   Ich habe Pizza und Pasta gegessen und Kaffee getrunken.\n6. Havo va atmosfera – havo holati, sayohat hissi.\n   Das Wetter war schön und sonnig.\n7. Maxsus voqealar / dam olish – maxsus tadbir, ziyofat, sayr.\n   Am Abend bin ich am Meer spazieren gegangen. Am Wochenende bin ich auf die Party gegangen.\n8. Xulosa – sayohatdan umumiy taassurot, yangi narsalarni o'rganish.\n   Meine Reise war sehr schön. Ich habe neue Länder, Städte und Kulturen kennengelernt.",
+   "task_type": "description",
+   "audience": "Brief: Meine Reise. – Mening sayohatim haqida xat.",
+   "ai_instructions": "Kalitlar S. 210-212: erkin javob (reja va namuna gaplar sahifada). Bewerte Brief-Form, Perfekt und Lokalangaben (nach / in / auf / zu / bei / an)."
+  },
+  {
+   "content_id": "vizu-a1buch-l09-sprechen-01",
+   "level": "A1",
+   "module": 1,
+   "lesson": 9,
+   "skill": "sprechen",
+   "title": "Über die Reise erzählen",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": "213-215",
+    "key_source": "Kalitlar S. 213-215 (namuna matn sahifada)"
+   },
+   "topic": "Meine Reise",
+   "prompt": "Sprechen Sie über Ihre Reise nach dem Plan. – Reja bo'yicha gapiring. Lesen Sie das Beispiel und erzählen Sie. – Namunani o'qing va gapirib bering.\n\nFragen und Beispielantworten:\n1. Wann war die Reise? – Letzten Sommer habe ich eine Reise gemacht.\n2. Mit wem bist du gereist? – Ich bin mit meinen Freunden gereist.\n3. Wohin bist du gefahren? – Ich bin nach Italien gefahren. Ich war in Rom.\n4. Wo hast du gewohnt? – Ich habe in einem kleinen Hotel im Zentrum gewohnt.\n5. Was hast du gemacht? – Ich habe viele Museen besucht und Fotos gemacht.\n6. Wo hast du diese Dinge gemacht? – Ich habe Musik im Café gehört. Am Abend bin ich im Park spazieren gegangen.\n7. Wie war das Wetter? – Das Wetter war schön und sonnig.\n8. Wie war die Reise? – Die Reise war sehr schön. Vielen Dank fürs Zuhören!\n\nBeispiel: Meine Reise erzählen\nGuten Tag! Heute möchte ich über meine Reise erzählen. Letzten Sommer habe ich eine Reise gemacht. Ich bin mit meinen Freunden gereist. Wir sind zusammen von Deutschland losgefahren. Ich bin nach Italien gefahren und war in Rom. Ich habe in einem kleinen Hotel im Zentrum gewohnt. Die Stadt war sehr alt und schön. Ich habe viele Museen besucht und Musik im Café gehört. Am Nachmittag bin ich auf den Markt gegangen und habe viele Fotos gemacht. Am Abend bin ich auf der Straße spazieren gegangen. Ich habe Pizza und Pasta gegessen und Kaffee getrunken. Das Wetter war warm und sonnig. Die Reise war sehr schön. Ich habe viel gesehen und neue Orte kennengelernt. Vielen Dank fürs Zuhören!\n\nTarjima: Xayrli kun! Bugun men o'z sayohatim haqida gapirib bermoqchiman. O'tgan yozda men sayohat qildim. Men do'stlarim bilan sayohat qildim. Biz Germaniyadan birga yo'lga chiqdik. Men Italiyaga bordim va Rimda bo'ldim. Men shahar markazidagi kichik mehmonxonada qoldim. Shahar juda eski va chiroyli edi. Men ko'p muzeylarga bordim va kafeda musiqa tingladim. Tushdan keyin men bozorga bordim va ko'p suratlar tushirdim. Kechqurun men ko'chada sayr qildim. Men pitsa va pasta yedim va qahva ichdim. Havo iliq va quyoshli edi. Sayohat juda yaxshi o'tdi. Men ko'p narsalarni ko'rdim va yangi joylarni kashf qildim. E'tiboringiz uchun rahmat!",
+   "questions": [
+    "Wann war die Reise?",
+    "Mit wem bist du gereist?",
+    "Wohin bist du gefahren?",
+    "Wo hast du gewohnt?",
+    "Was hast du gemacht?",
+    "Wo hast du diese Dinge gemacht?",
+    "Wie war das Wetter?",
+    "Wie war die Reise?"
+   ],
+   "sample_answer": "Guten Tag! Heute möchte ich über meine Reise erzählen. Letzten Sommer habe ich eine Reise gemacht. Ich bin mit meinen Freunden gereist. Wir sind zusammen von Deutschland losgefahren. Ich bin nach Italien gefahren und war in Rom. Ich habe in einem kleinen Hotel im Zentrum gewohnt. Die Stadt war sehr alt und schön. Ich habe viele Museen besucht und Musik im Café gehört. Am Nachmittag bin ich auf den Markt gegangen und habe viele Fotos gemacht. Am Abend bin ich auf der Straße spazieren gegangen. Ich habe Pizza und Pasta gegessen und Kaffee getrunken. Das Wetter war warm und sonnig. Die Reise war sehr schön. Ich habe viel gesehen und neue Orte kennengelernt. Vielen Dank fürs Zuhören!",
+   "response_type": "dialog",
+   "min_duration": 0,
+   "max_duration": 300
+  },
+  {
+   "content_id": "vizu-a1buch-l09-wortschatz-01",
+   "level": "A1",
+   "module": 1,
+   "lesson": 9,
+   "skill": "wortschatz",
+   "title": "Wortschatz Modul 9",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": "216-217"
+   },
+   "words": [
+    {
+     "word": "Reise",
+     "translation": "sayohat",
+     "article": "die",
+     "group": "Wörter 1–25 (S. 216)"
+    },
+    {
+     "word": "reisen",
+     "translation": "sayohat qilmoq",
+     "group": "Wörter 1–25 (S. 216)"
+    },
+    {
+     "word": "Tourist",
+     "translation": "sayyoh",
+     "article": "der",
+     "group": "Wörter 1–25 (S. 216)"
+    },
+    {
+     "word": "Tourismus",
+     "translation": "turizm",
+     "article": "der",
+     "group": "Wörter 1–25 (S. 216)"
+    },
+    {
+     "word": "Land",
+     "translation": "mamlakat",
+     "article": "das",
+     "group": "Wörter 1–25 (S. 216)"
+    },
+    {
+     "word": "Stadt",
+     "translation": "shahar",
+     "article": "die",
+     "group": "Wörter 1–25 (S. 216)"
+    },
+    {
+     "word": "Zentrum",
+     "translation": "markaz",
+     "article": "das",
+     "group": "Wörter 1–25 (S. 216)"
+    },
+    {
+     "word": "Hotel",
+     "translation": "mehmonxona",
+     "article": "das",
+     "group": "Wörter 1–25 (S. 216)"
+    },
+    {
+     "word": "Hostel",
+     "translation": "xostel",
+     "article": "das",
+     "group": "Wörter 1–25 (S. 216)"
+    },
+    {
+     "word": "Gastfamilie",
+     "translation": "mezbon oila",
+     "article": "die",
+     "group": "Wörter 1–25 (S. 216)"
+    },
+    {
+     "word": "wohnen",
+     "translation": "yashamoq, qolmoq",
+     "group": "Wörter 1–25 (S. 216)"
+    },
+    {
+     "word": "fahren",
+     "translation": "(transportda) bormoq",
+     "group": "Wörter 1–25 (S. 216)"
+    },
+    {
+     "word": "gehen",
+     "translation": "piyoda bormoq",
+     "group": "Wörter 1–25 (S. 216)"
+    },
+    {
+     "word": "ankommen",
+     "translation": "yetib kelmoq",
+     "group": "Wörter 1–25 (S. 216)"
+    },
+    {
+     "word": "bleiben",
+     "translation": "qolmoq",
+     "group": "Wörter 1–25 (S. 216)"
+    },
+    {
+     "word": "besuchen",
+     "translation": "tashrif buyurmoq",
+     "group": "Wörter 1–25 (S. 216)"
+    },
+    {
+     "word": "besichtigen",
+     "translation": "tomosha qilmoq",
+     "group": "Wörter 1–25 (S. 216)"
+    },
+    {
+     "word": "Museum",
+     "translation": "muzey",
+     "article": "das",
+     "group": "Wörter 1–25 (S. 216)"
+    },
+    {
+     "word": "Markt",
+     "translation": "bozor",
+     "article": "der",
+     "group": "Wörter 1–25 (S. 216)"
+    },
+    {
+     "word": "Park",
+     "translation": "park",
+     "article": "der",
+     "group": "Wörter 1–25 (S. 216)"
+    },
+    {
+     "word": "Straße",
+     "translation": "ko'cha",
+     "article": "die",
+     "group": "Wörter 1–25 (S. 216)"
+    },
+    {
+     "word": "Café",
+     "translation": "kafe",
+     "article": "das",
+     "group": "Wörter 1–25 (S. 216)"
+    },
+    {
+     "word": "Kino",
+     "translation": "kino",
+     "article": "das",
+     "group": "Wörter 1–25 (S. 216)"
+    },
+    {
+     "word": "Meer",
+     "translation": "dengiz",
+     "article": "das",
+     "group": "Wörter 1–25 (S. 216)"
+    },
+    {
+     "word": "Berge",
+     "translation": "tog'lar",
+     "article": "die",
+     "group": "Wörter 1–25 (S. 216)"
+    },
+    {
+     "word": "spazieren gehen",
+     "translation": "sayr qilmoq",
+     "group": "Wörter 26–50 (S. 217)"
+    },
+    {
+     "word": "Fotos machen",
+     "translation": "suratga olmoq",
+     "group": "Wörter 26–50 (S. 217)"
+    },
+    {
+     "word": "essen",
+     "translation": "yemoq",
+     "group": "Wörter 26–50 (S. 217)"
+    },
+    {
+     "word": "trinken",
+     "translation": "ichmoq",
+     "group": "Wörter 26–50 (S. 217)"
+    },
+    {
+     "word": "Essen",
+     "translation": "ovqat",
+     "article": "das",
+     "group": "Wörter 26–50 (S. 217)"
+    },
+    {
+     "word": "Tee",
+     "translation": "choy",
+     "article": "der",
+     "group": "Wörter 26–50 (S. 217)"
+    },
+    {
+     "word": "Kaffee",
+     "translation": "qahva",
+     "article": "der",
+     "group": "Wörter 26–50 (S. 217)"
+    },
+    {
+     "word": "Pizza",
+     "translation": "pitsa",
+     "article": "die",
+     "group": "Wörter 26–50 (S. 217)"
+    },
+    {
+     "word": "Pasta",
+     "translation": "pasta",
+     "article": "die",
+     "group": "Wörter 26–50 (S. 217)"
+    },
+    {
+     "word": "Wetter",
+     "translation": "ob-havo",
+     "article": "das",
+     "group": "Wörter 26–50 (S. 217)"
+    },
+    {
+     "word": "sonnig",
+     "translation": "quyoshli",
+     "group": "Wörter 26–50 (S. 217)"
+    },
+    {
+     "word": "warm",
+     "translation": "iliq",
+     "group": "Wörter 26–50 (S. 217)"
+    },
+    {
+     "word": "schön",
+     "translation": "chiroyli",
+     "group": "Wörter 26–50 (S. 217)"
+    },
+    {
+     "word": "ruhig",
+     "translation": "tinch",
+     "group": "Wörter 26–50 (S. 217)"
+    },
+    {
+     "word": "lebendig",
+     "translation": "jonli, gavjum",
+     "group": "Wörter 26–50 (S. 217)"
+    },
+    {
+     "word": "lernen",
+     "translation": "o'rganmoq",
+     "group": "Wörter 26–50 (S. 217)"
+    },
+    {
+     "word": "kennenlernen",
+     "translation": "tanishmoq",
+     "group": "Wörter 26–50 (S. 217)"
+    },
+    {
+     "word": "erleben",
+     "translation": "boshdan kechirmoq",
+     "group": "Wörter 26–50 (S. 217)"
+    },
+    {
+     "word": "Kultur",
+     "translation": "madaniyat",
+     "article": "die",
+     "group": "Wörter 26–50 (S. 217)"
+    },
+    {
+     "word": "Party",
+     "translation": "bazm",
+     "article": "die",
+     "group": "Wörter 26–50 (S. 217)"
+    },
+    {
+     "word": "Messe",
+     "translation": "ko'rgazma",
+     "article": "die",
+     "group": "Wörter 26–50 (S. 217)"
+    },
+    {
+     "word": "Zug",
+     "translation": "poyezd",
+     "article": "der",
+     "group": "Wörter 26–50 (S. 217)"
+    },
+    {
+     "word": "Sehenswürdigkeit",
+     "translation": "diqqatga sazovor joy",
+     "article": "die",
+     "group": "Wörter 26–50 (S. 217)"
+    },
+    {
+     "word": "Urlaub",
+     "translation": "ta'til",
+     "article": "der",
+     "group": "Wörter 26–50 (S. 217)"
+    },
+    {
+     "word": "Erinnerung",
+     "translation": "xotira",
+     "article": "die",
+     "group": "Wörter 26–50 (S. 217)"
+    }
+   ],
+   "exercises": [],
+   "auto_practice": false
+  },
+  {
+   "content_id": "vizu-a1buch-l09-uebungen-01",
+   "level": "A1",
+   "module": 1,
+   "lesson": 9,
+   "skill": "uebungen",
+   "title": "Wiederholung 3 · Test (Lektion 7–9)",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": "218-222",
+    "wiederholung": 3
+   },
+   "exercises": [
+    {
+     "title": "Grammatik 1 · A. Kreuzen Sie an.",
+     "source": "book",
+     "questions": [
+      {
+       "type": "multiple_choice",
+       "question": "Gestern ___ ich zu Hause.",
+       "options": [
+        "war",
+        "hatte",
+        "bin"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Wir ___ keine Zeit.",
+       "options": [
+        "waren",
+        "hatten",
+        "habt"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Ich ___ eine Pizza gegessen.",
+       "options": [
+        "bin",
+        "habe",
+        "hatte ich"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Er ___ nach Bonn gefahren.",
+       "options": [
+        "hat",
+        "ist",
+        "sind"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Du hast Deutsch ___.",
+       "options": [
+        "lernen",
+        "lernt",
+        "gelernt"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      }
+     ],
+     "instruction": "Lektion 7–8: Präteritum (war, hatte) und Perfekt."
+    },
+    {
+     "title": "Grammatik 1 · B. Schreiben Sie im Perfekt.",
+     "source": "book",
+     "questions": [
+      {
+       "type": "gap_fill",
+       "question": "Schreiben Sie im Perfekt. – Perfektda yozing.",
+       "text": "Ich spiele Fußball. → [[1]]",
+       "gaps": {
+        "1": [
+         "Ich habe Fußball gespielt."
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Schreiben Sie im Perfekt. – Perfektda yozing.",
+       "text": "Er kauft Obst. → [[1]]",
+       "gaps": {
+        "1": [
+         "Er hat Obst gekauft."
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Schreiben Sie im Perfekt. – Perfektda yozing.",
+       "text": "Wir gehen ins Museum. → [[1]]",
+       "gaps": {
+        "1": [
+         "Wir sind ins Museum gegangen."
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Schreiben Sie im Perfekt. – Perfektda yozing.",
+       "text": "Sie liest ein Buch. → [[1]]",
+       "gaps": {
+        "1": [
+         "Sie hat ein Buch gelesen."
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Schreiben Sie im Perfekt. – Perfektda yozing.",
+       "text": "Du kommst spät. → [[1]]",
+       "gaps": {
+        "1": [
+         "Du bist spät gekommen."
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      }
+     ],
+     "instruction": "Lektion 7–8: Präteritum (war, hatte) und Perfekt."
+    },
+    {
+     "title": "Grammatik 2 · C. Kreuzen Sie an.",
+     "source": "book",
+     "questions": [
+      {
+       "type": "multiple_choice",
+       "question": "Ich fliege ___ Deutschland.",
+       "options": [
+        "nach",
+        "in",
+        "zu"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Er geht ___ Arzt.",
+       "options": [
+        "nach",
+        "zum",
+        "in die"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Wir gehen ___ Schule.",
+       "options": [
+        "in die",
+        "im",
+        "nach"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Sie ist ___ Schule.",
+       "options": [
+        "in die",
+        "nach",
+        "in der"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Ich gehe ___ den Markt.",
+       "options": [
+        "auf",
+        "nach",
+        "zu"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      }
+     ],
+     "instruction": "Lektion 9: Wohin? Wo?"
+    },
+    {
+     "title": "Grammatik 2 · D. nach, zur, zum, in, im?",
+     "source": "book",
+     "questions": [
+      {
+       "type": "gap_fill",
+       "question": "nach, zur, zum, in oder im? – To'g'ri so'zni yozing.",
+       "text": "Morgen fahre ich [[1]] Berlin.",
+       "gaps": {
+        "1": [
+         "nach"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "nach, zur, zum, in oder im? – To'g'ri so'zni yozing.",
+       "text": "Er geht [[1]] Arbeit.",
+       "gaps": {
+        "1": [
+         "zur"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "nach, zur, zum, in oder im? – To'g'ri so'zni yozing.",
+       "text": "Wir sind [[1]] Park.",
+       "gaps": {
+        "1": [
+         "im"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "nach, zur, zum, in oder im? – To'g'ri so'zni yozing.",
+       "text": "Sie geht [[1]] die Stadt.",
+       "gaps": {
+        "1": [
+         "in"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "nach, zur, zum, in oder im? – To'g'ri so'zni yozing.",
+       "text": "Du gehst [[1]] Supermarkt.",
+       "gaps": {
+        "1": [
+         "zum"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      }
+     ],
+     "instruction": "Lektion 9: Wohin? Wo?"
+    },
+    {
+     "title": "Wortschatz · A. Auf Usbekisch",
+     "source": "book",
+     "questions": [
+      {
+       "type": "gap_fill",
+       "question": "Übersetzen Sie. – O'zbek tiliga tarjima qiling.",
+       "text": "die Reise – [[1]]",
+       "gaps": {
+        "1": [
+         "sayohat"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Übersetzen Sie. – O'zbek tiliga tarjima qiling.",
+       "text": "gestern – [[1]]",
+       "gaps": {
+        "1": [
+         "kecha"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Übersetzen Sie. – O'zbek tiliga tarjima qiling.",
+       "text": "die Woche – [[1]]",
+       "gaps": {
+        "1": [
+         "hafta"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Übersetzen Sie. – O'zbek tiliga tarjima qiling.",
+       "text": "das Meer – [[1]]",
+       "gaps": {
+        "1": [
+         "dengiz"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Übersetzen Sie. – O'zbek tiliga tarjima qiling.",
+       "text": "besuchen – [[1]]",
+       "gaps": {
+        "1": [
+         "tashrif buyurmoq"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Übersetzen Sie. – O'zbek tiliga tarjima qiling.",
+       "text": "die Natur – [[1]]",
+       "gaps": {
+        "1": [
+         "tabiat"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      }
+     ]
+    },
+    {
+     "title": "Wortschatz · B. Auf Deutsch",
+     "source": "book",
+     "questions": [
+      {
+       "type": "gap_fill",
+       "question": "Übersetzen Sie. – Nemis tiliga tarjima qiling (otlarni artikli bilan).",
+       "text": "ta'til – [[1]]",
+       "gaps": {
+        "1": [
+         "der Urlaub",
+         "Urlaub"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Übersetzen Sie. – Nemis tiliga tarjima qiling (otlarni artikli bilan).",
+       "text": "bobo va buvi – [[1]]",
+       "gaps": {
+        "1": [
+         "die Großeltern",
+         "Großeltern",
+         "die Grosseltern",
+         "Grosseltern"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Übersetzen Sie. – Nemis tiliga tarjima qiling (otlarni artikli bilan).",
+       "text": "bozor – [[1]]",
+       "gaps": {
+        "1": [
+         "der Markt",
+         "Markt"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Übersetzen Sie. – Nemis tiliga tarjima qiling (otlarni artikli bilan).",
+       "text": "tog'lar – [[1]]",
+       "gaps": {
+        "1": [
+         "die Berge",
+         "Berge"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Übersetzen Sie. – Nemis tiliga tarjima qiling (otlarni artikli bilan).",
+       "text": "yetib kelmoq – [[1]]",
+       "gaps": {
+        "1": [
+         "ankommen"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      },
+      {
+       "type": "gap_fill",
+       "question": "Übersetzen Sie. – Nemis tiliga tarjima qiling (otlarni artikli bilan).",
+       "text": "chiroyli – [[1]]",
+       "gaps": {
+        "1": [
+         "schön"
+        ]
+       },
+       "points": 1,
+       "passage": 1,
+       "case_sensitive": false
+      }
+     ]
+    },
+    {
+     "title": "Lesen · Mein Urlaub",
+     "source": "book",
+     "questions": [
+      {
+       "type": "true_false",
+       "question": "Die Reise war im Winter.",
+       "points": 1,
+       "passage": 1,
+       "correct_answer": "falsch"
+      },
+      {
+       "type": "true_false",
+       "question": "Er ist mit dem Zug gefahren.",
+       "points": 1,
+       "passage": 1,
+       "correct_answer": "falsch"
+      },
+      {
+       "type": "true_false",
+       "question": "Er hat im Hotel gewohnt.",
+       "points": 1,
+       "passage": 1,
+       "correct_answer": "richtig"
+      },
+      {
+       "type": "true_false",
+       "question": "Er hat Fotos gemacht.",
+       "points": 1,
+       "passage": 1,
+       "correct_answer": "richtig"
+      },
+      {
+       "type": "true_false",
+       "question": "Das Wetter war kalt.",
+       "points": 1,
+       "passage": 1,
+       "correct_answer": "falsch"
+      }
+     ],
+     "instruction": "Lesen Sie den Text. Richtig (R) oder falsch (F)? – Matnni o'qing.\n\nMein Urlaub\n\nLetzten Sommer war ich in Berlin.\nIch bin mit dem Flugzeug geflogen.\nIch habe in einem Hotel gewohnt.\nIch habe das Brandenburger Tor gesehen und viele Fotos gemacht.\nDas Wetter war warm. Ich hatte viel Spaß."
+    },
+    {
+     "title": "Hören · Sara (A1-T3.mp3)",
+     "source": "book",
+     "questions": [
+      {
+       "type": "multiple_choice",
+       "question": "Wo war Sara?",
+       "options": [
+        "in Spanien",
+        "in Italien",
+        "in der Schweiz"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Wie ist sie gefahren?",
+       "options": [
+        "mit dem Auto",
+        "mit dem Bus",
+        "mit dem Zug"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Wo hat sie gewohnt?",
+       "options": [
+        "bei einer Gastfamilie",
+        "im Hotel",
+        "im Hostel"
+       ],
+       "correct_answer": "A",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Was hat sie gegessen?",
+       "options": [
+        "Pizza",
+        "Pasta",
+        "Paella"
+       ],
+       "correct_answer": "B",
+       "points": 1,
+       "passage": 1
+      },
+      {
+       "type": "multiple_choice",
+       "question": "Wie war das Wetter?",
+       "options": [
+        "kalt",
+        "regnerisch",
+        "sonnig und warm"
+       ],
+       "correct_answer": "C",
+       "points": 1,
+       "passage": 1
+      }
+     ],
+     "instruction": "Hören Sie zu und kreuzen Sie an. – Tinglang va belgilang (audio yuqorida: A1-T3)."
+    }
+   ]
+  },
+  {
+   "content_id": "vizu-a1buch-l09-schreiben-02",
+   "level": "A1",
+   "module": 1,
+   "lesson": 9,
+   "skill": "schreiben",
+   "title": "Wiederholung 3 · Schreiben: Meine letzte Reise",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": 223,
+    "key_source": "Kalitlar S. 11 (Wiederholung 3: erkin javob)",
+    "wiederholung": 3
+   },
+   "task_type": "description",
+   "prompt": "Schreiben Sie ca. 30 Wörter. – Taxminan 30 ta so'z yozing.\n\nMeine letzte Reise: Schreiben Sie im Perfekt.\n\nPunkte:\n• Wohin sind Sie gefahren?\n• Wie sind Sie gefahren?\n• Was haben Sie dort gemacht?\n• Wie war das Wetter?",
+   "audience": "Schreiben Sie im Perfekt über Ihre letzte Reise."
+  },
+  {
+   "content_id": "vizu-a1buch-l09-sprechen-03",
+   "level": "A1",
+   "module": 1,
+   "lesson": 9,
+   "skill": "sprechen",
+   "title": "Wiederholung 3 · Sprechen: Karten A, B, C",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": 224,
+    "key_source": "Kalitlar S. 11 (Wiederholung 3: erkin javob)",
+    "wiederholung": 3
+   },
+   "topic": "Wiederholung 3 · Sprechen",
+   "prompt": "Wählen Sie eine Karte und sprechen Sie. – Kartani tanlab gapiring.",
+   "questions": [
+    "Karte A · Gestern: Wo warst du gestern? Was hast du gemacht?",
+    "Karte B · Urlaub: Wohin bist du gefahren? Was hat dir gefallen?",
+    "Karte C · Stadt: Wohin gehst du gern? Was gibt es in deiner Stadt?"
+   ],
+   "response_type": "dialog",
+   "min_duration": 0,
+   "max_duration": 300
+  }
+ ]
+}
