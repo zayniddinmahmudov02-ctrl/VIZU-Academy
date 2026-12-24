@@ -1,0 +1,817 @@
+{
+ "schema_version": "1.2",
+ "language": "de",
+ "source": "vizu-deutsch-b1-buch",
+ "items": [
+  {
+   "content_id": "vizu-b1buch-l01-frage-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 1,
+   "skill": "frage",
+   "title": "Frage des Themas: Meine Freizeitaktivitäten",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": 5,
+    "key_source": "Buch S. 5 (Fragen ohne Schlüssel: freie Antwort)"
+   },
+   "prompt": "Das Thema: Meine Freizeitaktivitäten\nDenken Sie nach, diskutieren Sie und sagen Sie Ihre Meinung!",
+   "questions": [
+    "Frage 1: Welche Freizeitaktivitäten machst du am liebsten?",
+    "Frage 2: Wie verbringst du deine Freizeit meistens?",
+    "Frage 3: Warum ist Freizeit für dich wichtig?"
+   ],
+   "min_duration": 0,
+   "max_duration": 300
+  },
+  {
+   "content_id": "vizu-b1buch-l01-grammatik-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 1,
+   "skill": "grammatik",
+   "title": "Grammatik: Kausale Angaben",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": "6-12",
+    "key_source": "Buch S. 6-8: Regeln"
+   },
+   "rules": [
+    {
+     "title": "Kausale Angaben: weil · da",
+     "html": "<p><b>Beide leiten einen Nebensatz ein: Das Verb steht am Ende.</b></p><table><thead><tr><th>WEIL</th><th>DA</th></tr></thead><tbody><tr><td>Der Grund kommt meistens <b>nach</b> dem Hauptsatz.</td><td>Der Grund kommt oft <b>vor</b> dem Hauptsatz.</td></tr><tr><td><b>Hauptsatz + , weil + … + Verb</b></td><td><b>Da + … + Verb, + Verb + Subjekt</b></td></tr><tr><td>1. Ich gehe ins Fitnessstudio, <b>weil</b> ich gesund bleiben <b>möchte</b>.</td><td>1. <b>Da</b> ich morgen früh <b>aufstehe</b>, gehe ich heute früher schlafen.</td></tr><tr><td>2. Ich lerne Deutsch, <b>weil</b> ich später in Deutschland studieren <b>möchte</b>.</td><td>2. <b>Da</b> es <b>regnet</b>, bleiben wir heute zu Hause.</td></tr><tr><td>3. Ich bin mit dem Fahrrad zur Arbeit gefahren, <b>weil</b> das Wetter schön <b>war</b>.</td><td>3. <b>Da</b> ich viel zu tun <b>habe</b>, kann ich heute nicht mitkommen.</td></tr></tbody></table>"
+    },
+    {
+     "title": "Kausale Angaben: denn · deshalb",
+     "html": "<p><b>Achten Sie auf die Position des Verbs!</b></p><table><thead><tr><th>DENN</th><th>DESHALB</th></tr></thead><tbody><tr><td><b>Denn</b> verbindet zwei Hauptsätze (Position 0). Der Grund kommt <b>nach</b> dem ersten Satz.</td><td><b>Deshalb</b> nennt die <b>Folge</b>. Das Verb steht direkt danach (Position 2).</td></tr><tr><td><b>Hauptsatz, + denn + Subjekt + Verb</b></td><td><b>Grund, + deshalb + Verb + Subjekt</b></td></tr><tr><td>1. Ich gehe heute früher schlafen, <b>denn</b> ich <b>bin</b> sehr müde.</td><td>1. Ich habe viel gearbeitet, <b>deshalb habe</b> ich gute Noten.</td></tr><tr><td>2. Wir nehmen den Zug, <b>denn</b> es <b>gibt</b> heute Streik.</td><td>2. Es hat stark geregnet, <b>deshalb ist</b> das Spiel ausgefallen.</td></tr><tr><td>3. Er lernt jeden Tag Deutsch, <b>denn</b> er <b>möchte</b> in Deutschland studieren.</td><td>3. Ich habe mein Handy zu Hause vergessen, <b>deshalb bin</b> ich ohne Handy zur Schule gegangen.</td></tr></tbody></table>"
+    },
+    {
+     "title": "Kausale Angaben: deswegen · aufgrund",
+     "html": "<table><thead><tr><th>DESWEGEN</th><th>AUFGRUND + GENITIV</th></tr></thead><tbody><tr><td><b>Deswegen</b> bedeutet dasselbe wie <b>deshalb</b>.</td><td><b>Aufgrund</b> ist eine <b>Präposition</b>. Danach steht ein Nomen im Genitiv, kein Nebensatz.</td></tr><tr><td><b>Grund, + deswegen + Verb + Subjekt</b></td><td><b>aufgrund + Genitiv</b></td></tr><tr><td>1. Es hat geregnet, <b>deswegen fällt</b> das Spiel aus.</td><td>1. <b>Aufgrund</b> des schlechten Wetters bleiben wir zu Hause.</td></tr><tr><td>2. Ich habe viel zu tun, <b>deswegen kann</b> ich heute nicht mitkommen.</td><td>2. <b>Aufgrund</b> der hohen Preise kaufen viele Menschen weniger ein.</td></tr><tr><td>3. Die Straßen sind voll, <b>deswegen komme</b> ich später nach Hause.</td><td>3. <b>Aufgrund</b> meines vollen Terminkalenders habe ich wenig Zeit für Hobbys.</td></tr></tbody></table>"
+    }
+   ],
+   "exercises": []
+  },
+  {
+   "content_id": "vizu-b1buch-l01-schreiben-11",
+   "level": "B1",
+   "module": 1,
+   "lesson": 1,
+   "skill": "schreiben",
+   "title": "Grammatik Aufgabe 1 · denn / deshalb",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": 9,
+    "key_source": "Buch S. 9-12: offene Satzergänzung, im kalit ohne Schlüssel (von der KI / vom Lehrer geprüft)"
+   },
+   "competency": "GRAMMATIK",
+   "task_type": "other",
+   "prompt": "Schreiben Sie die Sätze zu Ende.\nVervollständigen Sie die Sätze sinnvoll.\n\n1. Ich lerne jeden Tag Deutsch, denn …\n2. Es regnet heute stark, deshalb …\n3. Meine Freundin ist krank, denn …\n4. Ich habe morgen eine wichtige Prüfung, deshalb …\n5. Wir fahren mit dem Bus, denn …\n6. Mein Handy funktioniert nicht mehr, deshalb …\n7. Ich gehe heute früh schlafen, denn …\n8. Die Straßen sind sehr voll, deshalb …\n9. Sara macht regelmäßig Sport, denn …\n10. Ich habe viel gearbeitet, deshalb …",
+   "ai_instructions": "Offene Satzergänzung aus dem Buch, die kalit hat keinen Schlüssel: jede Ergänzung ist richtig, die sinnvoll ist und zum Konnektor passt (Wortstellung: weil / da = Verb am Ende; denn = Hauptsatz; deshalb / deswegen = Verb direkt danach, dann das Subjekt; aufgrund + Genitiv = Nomen). Korrigiere Grammatikfehler kurz."
+  },
+  {
+   "content_id": "vizu-b1buch-l01-schreiben-12",
+   "level": "B1",
+   "module": 1,
+   "lesson": 1,
+   "skill": "schreiben",
+   "title": "Grammatik Aufgabe 2 · weil / da",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": 10,
+    "key_source": "Buch S. 9-12: offene Satzergänzung, im kalit ohne Schlüssel (von der KI / vom Lehrer geprüft)"
+   },
+   "competency": "GRAMMATIK",
+   "task_type": "other",
+   "prompt": "Schreiben Sie die Sätze zu Ende.\nVervollständigen Sie die Sätze sinnvoll.\n\n1. Ich bin heute glücklich, weil …\n2. Da das Wetter schön ist, …\n3. Wir können heute nicht schwimmen gehen, weil …\n4. Da ich morgen früh aufstehen muss, …\n5. Viele Menschen lernen Englisch, weil …\n6. Ich bleibe heute zu Hause, weil …\n7. Da meine Eltern Besuch bekommen, …\n8. Er kauft ein neues Fahrrad, weil …\n9. Da ich keine Zeit habe, …\n10. Wir trinken heute viel Wasser, weil …",
+   "ai_instructions": "Offene Satzergänzung aus dem Buch, die kalit hat keinen Schlüssel: jede Ergänzung ist richtig, die sinnvoll ist und zum Konnektor passt (Wortstellung: weil / da = Verb am Ende; denn = Hauptsatz; deshalb / deswegen = Verb direkt danach, dann das Subjekt; aufgrund + Genitiv = Nomen). Korrigiere Grammatikfehler kurz."
+  },
+  {
+   "content_id": "vizu-b1buch-l01-schreiben-13",
+   "level": "B1",
+   "module": 1,
+   "lesson": 1,
+   "skill": "schreiben",
+   "title": "Grammatik Aufgabe 3 · deswegen / aufgrund",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": 11,
+    "key_source": "Buch S. 9-12: offene Satzergänzung, im kalit ohne Schlüssel (von der KI / vom Lehrer geprüft)"
+   },
+   "competency": "GRAMMATIK",
+   "task_type": "other",
+   "prompt": "Schreiben Sie die Sätze zu Ende.\nVervollständigen Sie die Sätze sinnvoll.\n\n1. Ich habe starke Kopfschmerzen, deswegen …\n2. Aufgrund des schlechten Wetters …\n3. Mein Zug hatte Verspätung, deswegen …\n4. Aufgrund der hohen Preise …\n5. Ich habe gestern wenig geschlafen, deswegen …\n6. Aufgrund eines technischen Problems …\n7. Die Prüfung war sehr schwer, deswegen …\n8. Aufgrund des starken Verkehrs …\n9. Mein Laptop ist kaputt, deswegen …\n10. Aufgrund meiner wichtigen Termine …",
+   "ai_instructions": "Offene Satzergänzung aus dem Buch, die kalit hat keinen Schlüssel: jede Ergänzung ist richtig, die sinnvoll ist und zum Konnektor passt (Wortstellung: weil / da = Verb am Ende; denn = Hauptsatz; deshalb / deswegen = Verb direkt danach, dann das Subjekt; aufgrund + Genitiv = Nomen). Korrigiere Grammatikfehler kurz."
+  },
+  {
+   "content_id": "vizu-b1buch-l01-schreiben-14",
+   "level": "B1",
+   "module": 1,
+   "lesson": 1,
+   "skill": "schreiben",
+   "title": "Grammatik Aufgabe 4 · Konnektoren gemischt",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": 12,
+    "key_source": "Buch S. 9-12: offene Satzergänzung, im kalit ohne Schlüssel (von der KI / vom Lehrer geprüft)"
+   },
+   "competency": "GRAMMATIK",
+   "task_type": "other",
+   "prompt": "Schreiben Sie die Sätze zu Ende.\nVervollständigen Sie die Sätze sinnvoll.\n\n1. Ich lerne intensiv Deutsch, weil …\n2. Es regnet heute stark, deshalb …\n3. Aufgrund des vielen Schnees …\n4. Da meine Freundin Geburtstag hat, …\n5. Wir bleiben heute zu Hause, denn …\n6. Ich habe morgen frei, deswegen …\n7. Aufgrund der Prüfung nächste Woche …\n8. Ich trinke viel Wasser, weil …\n9. Die Bahn hatte Verspätung, deshalb …\n10. Da ich am Wochenende Zeit habe, …",
+   "ai_instructions": "Offene Satzergänzung aus dem Buch, die kalit hat keinen Schlüssel: jede Ergänzung ist richtig, die sinnvoll ist und zum Konnektor passt (Wortstellung: weil / da = Verb am Ende; denn = Hauptsatz; deshalb / deswegen = Verb direkt danach, dann das Subjekt; aufgrund + Genitiv = Nomen). Korrigiere Grammatikfehler kurz."
+  },
+  {
+   "content_id": "vizu-b1buch-l01-lesen-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 1,
+   "skill": "lesen",
+   "title": "Lesen · Aufgabe 1: Alltagszufriedenheit in Deutschland",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": 13,
+    "key_source": "kalit S. 1 (Lesen 1: 1R 2R 3F 4F 5R)"
+   },
+   "instruction": "a) Lesen Sie den Text. b) Richtig oder falsch? Kreuzen Sie an.",
+   "passages": [
+    {
+     "title": "Alltagszufriedenheit in Deutschland",
+     "text": "Eine Umfrage zur Alltagszufriedenheit in Deutschland ergab, dass 76 Prozent der Deutschen mit ihrem Alltag zufrieden sind. Besonders wichtig fanden die Befragten, dass der Alltag abwechslungsreich ist. Außerdem spielt das Gefühl, sein Leben selbst bestimmen zu können, eine wichtige Rolle. Einen großen Einfluss auf die Zufriedenheit haben auch eine sinnvolle Tätigkeit und die Anerkennung von anderen Menschen. Überraschenderweise liegen materielle Aspekte wie die finanzielle Situation der Umfrageteilnehmer nicht auf den vorderen Plätzen, sie kamen nur auf Platz neun.\nZu den Dingen, die die Deutschen im Alltag nerven, gehören ungeliebte Tätigkeiten im Haushalt, Verspätungen bei öffentlichen Verkehrsmitteln und Staus."
+    }
+   ],
+   "questions": [
+    {
+     "type": "true_false",
+     "question": "Etwa drei Viertel der Deutschen sind mit ihrem Alltag zufrieden.",
+     "points": 1,
+     "passage": 1,
+     "correct_answer": "richtig"
+    },
+    {
+     "type": "true_false",
+     "question": "Abwechslung und Selbstbestimmung spielen bei der Zufriedenheit eine große Rolle.",
+     "points": 1,
+     "passage": 1,
+     "correct_answer": "richtig"
+    },
+    {
+     "type": "true_false",
+     "question": "Nur wenn man viel Geld verdient, ist man glücklich.",
+     "points": 1,
+     "passage": 1,
+     "correct_answer": "falsch"
+    },
+    {
+     "type": "true_false",
+     "question": "Hausarbeit ist für viele Befragte wichtig.",
+     "points": 1,
+     "passage": 1,
+     "correct_answer": "falsch"
+    },
+    {
+     "type": "true_false",
+     "question": "Über Staus und Verspätungen ärgern sich viele.",
+     "points": 1,
+     "passage": 1,
+     "correct_answer": "richtig"
+    }
+   ]
+  },
+  {
+   "content_id": "vizu-b1buch-l01-lesen-02",
+   "level": "B1",
+   "module": 1,
+   "lesson": 1,
+   "skill": "lesen",
+   "title": "Lesen · Aufgabe 2: Kausale Angaben",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": 14,
+    "key_source": "kalit S. 1 (Lesen 2; deshalb / deswegen austauschbar laut Buch S. 8)"
+   },
+   "instruction": "Ergänzen Sie die Lücken.",
+   "passages": [
+    {
+     "title": "Ergänzen Sie die Lücken",
+     "text": "Wörter: weil · da · denn · deshalb · deswegen · aufgrund (+ Genitiv)"
+    }
+   ],
+   "questions": [
+    {
+     "type": "gap_fill",
+     "question": "Ergänzen Sie.",
+     "text": "Ich verbringe meine Freizeit oft draußen. [[1]] ich nach der Arbeit Entspannung brauche, gehe ich im Park spazieren.",
+     "gaps": {
+      "1": {
+       "accepted": [
+        "da",
+        "weil"
+       ],
+       "options": [
+        "weil",
+        "da",
+        "denn",
+        "deshalb",
+        "deswegen",
+        "aufgrund"
+       ]
+      }
+     },
+     "points": 1,
+     "passage": 1,
+     "case_sensitive": false
+    },
+    {
+     "type": "gap_fill",
+     "question": "Ergänzen Sie.",
+     "text": "Meine Freunde spielen jedes Wochenende Fußball. Ich spiele auch mit, [[1]] Sport ist gesund und macht viel Spaß.",
+     "gaps": {
+      "1": {
+       "accepted": [
+        "denn"
+       ],
+       "options": [
+        "weil",
+        "da",
+        "denn",
+        "deshalb",
+        "deswegen",
+        "aufgrund"
+       ]
+      }
+     },
+     "points": 1,
+     "passage": 1,
+     "case_sensitive": false
+    },
+    {
+     "type": "gap_fill",
+     "question": "Ergänzen Sie.",
+     "text": "Am Samstag hat es den ganzen Tag geregnet. [[1]] konnten wir nicht wandern.",
+     "gaps": {
+      "1": {
+       "accepted": [
+        "deshalb",
+        "deswegen"
+       ],
+       "options": [
+        "weil",
+        "da",
+        "denn",
+        "deshalb",
+        "deswegen",
+        "aufgrund"
+       ]
+      }
+     },
+     "points": 1,
+     "passage": 1,
+     "case_sensitive": false
+    },
+    {
+     "type": "gap_fill",
+     "question": "Ergänzen Sie.",
+     "text": "[[1]] des schlechten Wetters blieben wir zu Hause und spielten Brettspiele.",
+     "gaps": {
+      "1": {
+       "accepted": [
+        "aufgrund"
+       ],
+       "options": [
+        "weil",
+        "da",
+        "denn",
+        "deshalb",
+        "deswegen",
+        "aufgrund"
+       ]
+      }
+     },
+     "points": 1,
+     "passage": 1,
+     "case_sensitive": false
+    },
+    {
+     "type": "gap_fill",
+     "question": "Ergänzen Sie.",
+     "text": "Meine Schwester liest jeden Abend Romane, [[1]] sie spannende Geschichten liebt.",
+     "gaps": {
+      "1": {
+       "accepted": [
+        "weil",
+        "da"
+       ],
+       "options": [
+        "weil",
+        "da",
+        "denn",
+        "deshalb",
+        "deswegen",
+        "aufgrund"
+       ]
+      }
+     },
+     "points": 1,
+     "passage": 1,
+     "case_sensitive": false
+    },
+    {
+     "type": "gap_fill",
+     "question": "Ergänzen Sie.",
+     "text": "Ich wollte gestern schwimmen gehen. Das Schwimmbad war jedoch geschlossen. [[1]] bin ich ins Fitnessstudio gegangen.",
+     "gaps": {
+      "1": {
+       "accepted": [
+        "deswegen",
+        "deshalb"
+       ],
+       "options": [
+        "weil",
+        "da",
+        "denn",
+        "deshalb",
+        "deswegen",
+        "aufgrund"
+       ]
+      }
+     },
+     "points": 1,
+     "passage": 1,
+     "case_sensitive": false
+    },
+    {
+     "type": "gap_fill",
+     "question": "Ergänzen Sie.",
+     "text": "Viele Menschen verbringen ihre Freizeit aktiv. [[1]] sie regelmäßig Sport treiben, fühlen sie sich gesünder und haben mehr Energie.",
+     "gaps": {
+      "1": {
+       "accepted": [
+        "da",
+        "weil"
+       ],
+       "options": [
+        "weil",
+        "da",
+        "denn",
+        "deshalb",
+        "deswegen",
+        "aufgrund"
+       ]
+      }
+     },
+     "points": 1,
+     "passage": 1,
+     "case_sensitive": false
+    },
+    {
+     "type": "gap_fill",
+     "question": "Ergänzen Sie.",
+     "text": "Ich lerne jeden Tag Deutsch, [[1]] ich später in Deutschland studieren möchte.",
+     "gaps": {
+      "1": {
+       "accepted": [
+        "weil",
+        "da"
+       ],
+       "options": [
+        "weil",
+        "da",
+        "denn",
+        "deshalb",
+        "deswegen",
+        "aufgrund"
+       ]
+      }
+     },
+     "points": 1,
+     "passage": 1,
+     "case_sensitive": false
+    },
+    {
+     "type": "gap_fill",
+     "question": "Ergänzen Sie.",
+     "text": "[[1]] meines vollen Terminkalenders finde ich nur am Wochenende Zeit für meine Hobbys.",
+     "gaps": {
+      "1": {
+       "accepted": [
+        "aufgrund"
+       ],
+       "options": [
+        "weil",
+        "da",
+        "denn",
+        "deshalb",
+        "deswegen",
+        "aufgrund"
+       ]
+      }
+     },
+     "points": 1,
+     "passage": 1,
+     "case_sensitive": false
+    },
+    {
+     "type": "gap_fill",
+     "question": "Ergänzen Sie.",
+     "text": "Am Sonntag hatten wir schönes Wetter. [[1]] machten wir ein Picknick am See.",
+     "gaps": {
+      "1": {
+       "accepted": [
+        "deshalb",
+        "deswegen"
+       ],
+       "options": [
+        "weil",
+        "da",
+        "denn",
+        "deshalb",
+        "deswegen",
+        "aufgrund"
+       ]
+      }
+     },
+     "points": 1,
+     "passage": 1,
+     "case_sensitive": false
+    }
+   ]
+  },
+  {
+   "content_id": "vizu-b1buch-l01-lesen-03",
+   "level": "B1",
+   "module": 1,
+   "lesson": 1,
+   "skill": "lesen",
+   "title": "Lesen · Aufgabe 3: Am Wochenende",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": 15,
+    "key_source": "kalit S. 1 (Lesen 3: 1F 2R 3F 4R 5R 6F)"
+   },
+   "instruction": "Lesen Sie den Text. Richtig oder falsch?",
+   "passages": [
+    {
+     "title": "Am Wochenende",
+     "text": "Am Wochenende versuche ich, mich von der stressigen Woche zu erholen. Normalerweise stehe ich nicht so früh auf, weil ich etwas länger schlafen möchte. Nach dem Frühstück räume ich mein Zimmer auf und helfe meinen Eltern im Haushalt.\nAm Samstagnachmittag treffe ich mich oft mit meinen Freunden. Manchmal gehen wir ins Kino oder spielen Fußball im Park. Wenn das Wetter schlecht ist, bleiben wir zu Hause und schauen einen Film oder spielen Gesellschaftsspiele.\nDer Sonntag ist für mich etwas ruhiger. Ich lese gern Bücher oder lerne Deutsch, weil ich meine Sprachkenntnisse verbessern möchte. Außerdem bereite ich mich auf die neue Woche vor und plane meine wichtigsten Aufgaben. Am Abend verbringe ich noch etwas Zeit mit meiner Familie, bevor ich früh ins Bett gehe."
+    }
+   ],
+   "questions": [
+    {
+     "type": "true_false",
+     "question": "Der Autor steht am Wochenende immer sehr früh auf.",
+     "points": 1,
+     "passage": 1,
+     "correct_answer": "falsch"
+    },
+    {
+     "type": "true_false",
+     "question": "Am Samstag trifft sich der Autor oft mit seinen Freunden.",
+     "points": 1,
+     "passage": 1,
+     "correct_answer": "richtig"
+    },
+    {
+     "type": "true_false",
+     "question": "Bei schlechtem Wetter spielen sie Fußball im Park.",
+     "points": 1,
+     "passage": 1,
+     "correct_answer": "falsch"
+    },
+    {
+     "type": "true_false",
+     "question": "Am Sonntag lernt der Autor Deutsch, um seine Sprachkenntnisse zu verbessern.",
+     "points": 1,
+     "passage": 1,
+     "correct_answer": "richtig"
+    },
+    {
+     "type": "true_false",
+     "question": "Der Autor plant am Sonntag die Aufgaben für die neue Woche.",
+     "points": 1,
+     "passage": 1,
+     "correct_answer": "richtig"
+    },
+    {
+     "type": "true_false",
+     "question": "Am Sonntagabend arbeitet der Autor bis spät in die Nacht.",
+     "points": 1,
+     "passage": 1,
+     "correct_answer": "falsch"
+    }
+   ]
+  },
+  {
+   "content_id": "vizu-b1buch-l01-hoeren-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 1,
+   "skill": "hoeren",
+   "title": "Hören · Aufgabe 1: Ein Interview mit einem Fußballspieler",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": 16,
+    "audio_label": "B1-01.1",
+    "key_source": "kalit S. 1 (Hören 1: 1R 2F 3R 4F 5F 6R)"
+   },
+   "instruction": "Hören Sie das Interview mit Franz Bauer. Richtig oder falsch?",
+   "audio_file": "B1-01.1.mp3",
+   "questions": [
+    {
+     "type": "true_false",
+     "question": "Die Mannschaft von Franz hat heute drei Punkte geholt.",
+     "points": 1,
+     "passage": 1,
+     "correct_answer": "richtig"
+    },
+    {
+     "type": "true_false",
+     "question": "Franz hat ein kaputtes Bein.",
+     "points": 1,
+     "passage": 1,
+     "correct_answer": "falsch"
+    },
+    {
+     "type": "true_false",
+     "question": "Franz war mit der Leistung des Schiedsrichters nicht zufrieden.",
+     "points": 1,
+     "passage": 1,
+     "correct_answer": "richtig"
+    },
+    {
+     "type": "true_false",
+     "question": "Franz möchte gern für einen englischen Verein spielen, hat aber noch kein Angebot bekommen.",
+     "points": 1,
+     "passage": 1,
+     "correct_answer": "falsch"
+    },
+    {
+     "type": "true_false",
+     "question": "Borussia Dortmund wird in diesem Jahr deutscher Meister.",
+     "points": 1,
+     "passage": 1,
+     "correct_answer": "falsch"
+    },
+    {
+     "type": "true_false",
+     "question": "Franz tut etwas für die Jugendarbeit in seiner Heimatstadt.",
+     "points": 1,
+     "passage": 1,
+     "correct_answer": "richtig"
+    }
+   ]
+  },
+  {
+   "content_id": "vizu-b1buch-l01-hoeren-02",
+   "level": "B1",
+   "module": 1,
+   "lesson": 1,
+   "skill": "hoeren",
+   "title": "Hören · Aufgabe 2: Katrin und Ralf",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": "17-18",
+    "audio_label": "B1-01.2-3",
+    "key_source": "kalit S. 1 (Hören 2: 12 Lücken)"
+   },
+   "instruction": "Hören Sie den Dialog und ergänzen Sie die Lücken. (Teil 1: 1–6, Teil 2: 7–12)",
+   "audio_file": "B1-01.2-3.mp3",
+   "questions": [
+    {
+     "type": "gap_fill",
+     "question": "Teil 1 · Hören Sie den Dialog und ergänzen Sie die Lücken (1–6).",
+     "text": "Katrin und Ralf haben sich auf einer Geburtstagsparty bei gemeinsamen Freunden kennengelernt. Sie waren sich sehr sympathisch und haben sich für Samstagabend in einer Kneipe verabredet. Ralf sitzt schon an einem Tisch, als Katrin mit kleiner [[1]] eintrifft. Ralf: Katrin, hier! Hey, da bist du ja! Schön, dich zu sehen! Katrin: Oh, tut mir so leid, Ralf! Ich habe ganz knapp meine Trambahn verpasst! Und die nächste kam erst zehn Minuten später. Ralf: Ach, kein Problem, ich war auch nicht ganz [[2]]. Jetzt entspann dich erst einmal. Möchtest du auch ein Glas Rotwein? Katrin: Ja, gerne. Ist deiner gut? Schön trocken? Ralf: Ja, mir schmeckt er. Da, probier doch mal! Katrin: Wenn ich darf? Mmh, lecker. Den nehme ich auch. Ralf: Noch einen [[3]] von dem Rotwein, bitte! Super, dass es heute Abend geklappt hat! Letztes Mal hatten wir ja nicht viel Zeit zum Reden. Katrin: Klar, das war ja auch [[4]]. Aber jetzt erzähl mir doch noch mal, was du beruflich machst. Das habe ich auf der Party nicht so richtig verstanden. Ralf: Ach, das ist nicht so schwierig. Ich bin selbstständig und arbeite als Übersetzer für verschiedene [[5]]. Gerade übersetze ich ein Jugendbuch aus dem Englischen. Katrin: Du sprichst dann sicher fließend Englisch, oder? Ralf: Ja, sonst wär's schwierig! Aber Sprachen waren schon immer mein [[6]]. Ich kann auch Französisch, Spanisch und Italienisch. Und du?",
+     "gaps": {
+      "1": [
+       "Verspätung"
+      ],
+      "2": [
+       "pünktlich"
+      ],
+      "3": [
+       "Viertelliter"
+      ],
+      "4": [
+       "Werners Geburtstag"
+      ],
+      "5": [
+       "Verlage"
+      ],
+      "6": [
+       "Hobby"
+      ]
+     },
+     "points": 6,
+     "passage": 1,
+     "case_sensitive": false
+    },
+    {
+     "type": "gap_fill",
+     "question": "Teil 2 · Hören Sie weiter und ergänzen Sie die Lücken (7–12).",
+     "text": "Katrin: Oh nein, da bin ich nicht gut. Englisch geht gerade so, aber mein Schulfranzösisch versteht in Frankreich keiner. Meine Leidenschaft ist mehr der Sport! Ralf: Stimmt, du hast ja erzählt, dass du [[7]] bist. Was machst du denn am liebsten? Katrin: Reiten ist mein [[8]]. Wenn das nur nicht so teuer wäre! Aber ich fahre auch gern Rad, schwimme und [[9]] gern und gehe oft zum Joggen. Und im Winter natürlich Skifahren und Langlaufen! Ralf: Wann hast du denn noch Zeit zum Arbeiten? Katrin: Tja, da habe ich wirklich Glück. Ich arbeite in der Praxis meiner Mutter und bin deshalb ein wenig [[10]] in meinen Arbeitszeiten. Aber das ist bei dir doch sicher auch so? Du bist doch selbstständig! Ralf: Na ja, schon, aber ich muss rechtzeitig fertig sein, damit ich wieder neue [[11]] bekomme. Katrin: Klar, das verstehe ich. Man muss sicherlich sehr diszipliniert sein, wenn man allein zu Hause arbeitet. Du lebst doch allein, oder? Ralf: Nicht ganz, ich wohne mit meiner kleinen Schwester in einer WG. Sie ist gerade bei meinen Eltern ausgezogen und wollte nicht allein in einer fremden Stadt leben. Ich mag sie sehr. Du wirst sie ja bald kennenlernen! Katrin: Ach ja? Ralf: Äh, ja, ich meine, wenn du willst! Du könntest mich ja mal besuchen. Ich kann wirklich gut [[12]]! Katrin: Na, das ist doch ein Angebot! Wie wär's mit Samstag in acht Tagen? Ralf: (etwas überrascht) Okay! Das müsste passen! Was isst du denn gerne? ...",
+     "gaps": {
+      "7": [
+       "Physiotherapeutin"
+      ],
+      "8": [
+       "Lieblingssport"
+      ],
+      "9": [
+       "segle"
+      ],
+      "10": [
+       "flexibel"
+      ],
+      "11": [
+       "Aufträge"
+      ],
+      "12": [
+       "kochen"
+      ]
+     },
+     "points": 6,
+     "passage": 1,
+     "case_sensitive": false
+    }
+   ]
+  },
+  {
+   "content_id": "vizu-b1buch-l01-schreiben-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 1,
+   "skill": "schreiben",
+   "title": "Schreiben · Aufgabe 1: E-Mail „Mein neuer Laptop“",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": 19,
+    "key_source": "kalit S. 1 (erkin yozma ish); Musterlösung des Buchs nur serverseitig"
+   },
+   "prompt": "Sie haben einen neuen Laptop gekauft. Schreiben Sie eine E-Mail an Ihre Freundin Anna.\n\nIhr Auftrag:\n1. Warum haben Sie einen neuen Laptop gekauft?\n2. Beschreiben Sie den Laptop.\n3. Laden Sie Anna ein, den Laptop gemeinsam anzuschauen.\n\nSchreiben Sie ca. 80–100 Wörter. Vergessen Sie Anrede und Gruß nicht!",
+   "task_type": "email",
+   "audience": "E-Mail an Ihre Freundin Anna.",
+   "ai_instructions": "Kalit S. 1: erkin yozma ish, Musterlösung steht im Buch. Bewerte einen eigenen Text zur Aufgabe (Inhaltspunkte, Anrede / Gruß bzw. Meinung mit Begründung, kausale Konnektoren) in B1-Niveau.\n\nMusterlösung des Buchs:\nBetreff: Mein neuer Laptop\nLiebe Anna,\nwie geht es dir? Ich hoffe, dir geht es gut. Mir geht es sehr gut. Ich möchte dir eine schöne Nachricht erzählen. Ich habe mir einen neuen Laptop gekauft, weil ich ihn für mein Studium und meine Arbeit brauche.\nMein Laptop ist von der Marke HP. Er ist silberfarben, hat einen 15-Zoll-Bildschirm und 500 GB Speicherplatz. Ich finde ihn sehr modern und praktisch. Er wird mir bei meiner Arbeit wirklich helfen und meine Aufgaben schneller und professioneller machen.\nHast du am Freitagabend Zeit? Wir können uns treffen und den neuen Laptop gemeinsam ausprobieren. Ich freue mich schon sehr auf unser Treffen.\nLiebe Grüße\nDein Freund"
+  },
+  {
+   "content_id": "vizu-b1buch-l01-schreiben-02",
+   "level": "B1",
+   "module": 1,
+   "lesson": 1,
+   "skill": "schreiben",
+   "title": "Schreiben · Teil 2: Meinung äußern",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": 20,
+    "key_source": "kalit S. 1 (erkin yozma ish); Musterlösung des Buchs nur serverseitig"
+   },
+   "prompt": "Teil 2 · Meinung äußern (25 Minuten)\nDiskussionssendung im Fernsehen: „Fremdsprachen im Kindergarten“. Schreiben Sie Ihre Meinung (ca. 80 Wörter).\n\nGästebuch · Laura (12.10., 18:30)\nIch finde es sehr sinnvoll, dass Kinder schon im Kindergarten Fremdsprachen lernen. In diesem Alter lernen sie besonders schnell und haben keine Angst davor, Fehler zu machen. So können sie später leichter weitere Sprachen lernen und bessere Chancen im Beruf haben. Natürlich sollte aber auch genügend Zeit für die Muttersprache bleiben.",
+   "task_type": "opinion",
+   "audience": "Gästebuch einer Diskussionssendung im Fernsehen.",
+   "ai_instructions": "Kalit S. 1: erkin yozma ish, Musterlösung steht im Buch. Bewerte einen eigenen Text zur Aufgabe (Inhaltspunkte, Anrede / Gruß bzw. Meinung mit Begründung, kausale Konnektoren) in B1-Niveau.\n\nMusterlösung des Buchs:\nIch stimme Laura größtenteils zu. Fremdsprachen im Kindergarten können Kindern viele Vorteile bringen. In jungen Jahren sind Kinder sehr offen und lernen neue Wörter und Ausdrücke fast spielerisch. Besonders durch Lieder, Spiele und Geschichten macht das Lernen Spaß und bleibt lange im Gedächtnis. Außerdem haben die Kinder später in der Schule weniger Schwierigkeiten und bessere Chancen im Beruf, weil sie mehrsprachig sind.\nTrotzdem sollten wir nicht vergessen, wie wichtig die Muttersprache ist. Kinder müssen ihre eigene Sprache gut beherrschen, um richtig denken, fühlen und sich ausdrücken zu können. Deshalb sollte im Kindergarten ein gutes Gleichgewicht zwischen der Fremdsprache und der Muttersprache gefunden werden.\nZusammenfassend finde ich, dass Fremdsprachen im Kindergarten eine sehr gute Idee sind, wenn sie kindgerecht und in Maßen vermittelt werden."
+  },
+  {
+   "content_id": "vizu-b1buch-l01-sprechen-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 1,
+   "skill": "sprechen",
+   "title": "Sprechen · Teil 1: Gemeinsam etwas planen",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": "21-22",
+    "key_source": "Buch S. 22: Musterlösung (Dialog), keine Einzelantwort"
+   },
+   "topic": "Gemeinsam etwas planen",
+   "prompt": "Teil 1 · Gemeinsam etwas planen\nStellen Sie im Sprachkurs eine Stadt in Deutschland oder Österreich vor. Planen Sie gemeinsam.\n\nBesprechen Sie folgende Punkte.\n1. Welche Stadt? Entscheiden Sie sich für eine Stadt und nennen Sie ihren Namen.\n2. Welche Informationen? Einwohnerzahl, Wirtschaft, Arbeitsplätze, Industrie, Tourismus usw.\n3. Wer macht was? Verteilen Sie die Aufgaben für die Präsentation.\n4. Materialien? Bilder, Karten, Diagramme, Texte usw.",
+   "questions": [
+    "Welche Stadt?",
+    "Welche Informationen?",
+    "Wer macht was?",
+    "Materialien?"
+   ],
+   "sample_answer": "Welche Stadt?\nKandidat 1: Ich würde gern Berlin präsentieren. Berlin ist die Hauptstadt Deutschlands und eine sehr große und interessante Stadt. Dort gibt es viele Sehenswürdigkeiten, Parks, Museen und kulturelle Veranstaltungen.\nKandidat 2: Ich finde Berlin auch eine gute Wahl. Über Berlin haben wir viel zu berichten. Die Stadt hat eine spannende Geschichte und ist heute ein wichtiges Zentrum für Politik, Kultur, Wissenschaft und Wirtschaft.\n\nWelche Informationen?\nKandidat 1: Ich kenne einen Bekannten, der in Berlin lebt. Er kann uns bestimmt viele Tipps und Informationen geben. Wir können ihn über das Leben in Berlin, die Arbeitsmöglichkeiten und die Freizeitangebote fragen.\nKandidat 2: Außerdem können wir im Internet recherchieren. Dort finden wir viele Informationen über die Bevölkerung, die Wirtschaft, die Geschichte, das Wetter, das Verkehrssystem und vieles mehr.\n\nWer macht was?\nKandidat 1: Ich glaube, ich kann die Hauptinformationen sammeln und den Text schreiben. Ich kümmere mich um die Fakten über Bevölkerung, Wirtschaft und Sehenswürdigkeiten.\nKandidat 2: Ich kümmere mich um die Bilder. Ich suche schöne Fotos von Berlin, lade sie herunter, bearbeite sie und füge sie in die Präsentation ein. Außerdem kann ich die Informationen über Geschichte und Kultur vorbereiten.\n\nMaterialien?\nKandidat 1: Für unsere Präsentation brauchen wir einen Beamer, einen Lautsprecher, einen Laptop und natürlich eine stabile Internetverbindung.\nKandidat 2: Ja, und wir sollten auch Stifte, Papier und eventuell Karten oder Diagramme vorbereiten. So wird unsere Präsentation anschaulich und interessant.",
+   "response_type": "dialog",
+   "min_duration": 0,
+   "max_duration": 300
+  },
+  {
+   "content_id": "vizu-b1buch-l01-sprechen-02",
+   "level": "B1",
+   "module": 1,
+   "lesson": 1,
+   "skill": "sprechen",
+   "title": "Sprechen · Teil 2: Präsentation „Auto oder öffentlicher Verkehr?“",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": "23-24",
+    "key_source": "Buch S. 24: Musterlösung (Beispiel), keine Einzelantwort"
+   },
+   "topic": "Auto oder öffentlicher Verkehr?",
+   "prompt": "Teil 2 · Präsentation: Auto oder öffentlicher Verkehr?\nVorbereitung: 5 Minuten · Sprechzeit: 2–3 Minuten. Strukturieren Sie Ihre Präsentation klar.\n\nBesprechen Sie folgende Punkte.\n1. Erfahrung: Erzählen Sie von Ihren Erfahrungen mit dem Auto und mit öffentlichen Verkehrsmitteln.\n2. Situation: Beschreiben Sie die Situation in Ihrer Stadt.\n3. Vorteile: Nennen Sie die Vorteile vom Auto und vom öffentlichen Verkehr.\n4. Nachteile: Nennen Sie die Nachteile vom Auto und vom öffentlichen Verkehr.\n5. Meinung: Sagen Sie Ihre Meinung und geben Sie eine Empfehlung.",
+   "questions": [
+    "Erfahrung",
+    "Situation",
+    "Vorteile",
+    "Nachteile",
+    "Meinung"
+   ],
+   "sample_answer": "1. Erfahrung: Ich fahre jeden Tag mit öffentlichen Verkehrsmitteln zur Schule, aber manchmal fährt mich mein Vater mit dem Auto. Mit dem Bus oder der Straßenbahn bin ich meistens schneller im Stadtzentrum, besonders wenn viel Verkehr ist.\n2. Situation: In meiner Stadt nutzen die meisten Menschen öffentliche Verkehrsmittel wie Bus, Straßenbahn und U-Bahn. Sie sind günstig und praktisch. Trotzdem gibt es auch viele Autos auf den Straßen, besonders zu den Stoßzeiten. Dann gibt es oft Staus und die Luft ist nicht mehr so sauber.\n3. Vorteile: Mit dem Auto kann man die Überfüllung im öffentlichen Verkehr vermeiden. Man ist flexibler und kann sein Ziel schnell erreichen. Im Auto fühlt man sich auch ungestört, man kann Musik hören oder telefonieren. Öffentliche Verkehrsmittel sind dagegen günstiger und umweltfreundlicher, und man muss sich keine Sorgen um Parkplätze machen.\n4. Nachteile: Mit dem Auto muss man für Benzin, Reparaturen und Versicherung viel Geld ausgeben. Außerdem stoßen Autos Abgase aus und verursachen Staus. Öffentliche Verkehrsmittel sind manchmal überfüllt, besonders zu den Stoßzeiten, und wenn es Verspätungen gibt, kommt man nicht pünktlich an.\n5. Meinung: Meiner Meinung nach sind öffentliche Verkehrsmittel in einer Stadt die bessere Wahl, weil sie bequem, sicher und umweltfreundlich sind. Natürlich braucht man manchmal ein Auto, aber man sollte es nur dann benutzen, wenn es wirklich nötig ist.",
+   "response_type": "monolog",
+   "preparation_time": 300,
+   "min_duration": 0,
+   "max_duration": 300
+  },
+  {
+   "content_id": "vizu-b1buch-l01-wortschatz-01",
+   "level": "B1",
+   "module": 1,
+   "lesson": 1,
+   "skill": "wortschatz",
+   "title": "Wortschatz: Wichtige Redewendungen für Unterricht 1",
+   "source": "book",
+   "metadata": {
+    "edition": "buch-2026-12-24",
+    "book_page": 25,
+    "key_source": "Buch S. 25: Erklärung und Beispiel stehen deutsch im Buch (keine Übersetzung im Buch)"
+   },
+   "words": [
+    {
+     "word": "einen Wunsch haben",
+     "translation": "eine Sehnsucht oder einen Herzenswunsch haben",
+     "example": "Ich habe den Wunsch, einmal die Welt zu bereisen.",
+     "group": "Wichtige Redewendungen für Unterricht 1"
+    },
+    {
+     "word": "in Anspruch nehmen",
+     "translation": "etwas nutzen oder verwenden",
+     "example": "Viele Menschen nehmen diese Möglichkeit in Anspruch.",
+     "group": "Wichtige Redewendungen für Unterricht 1"
+    },
+    {
+     "word": "zur Verfügung stehen",
+     "translation": "bereit sein, genutzt zu werden",
+     "example": "Mein Bruder steht mir immer mit Rat und Tat zur Verfügung.",
+     "group": "Wichtige Redewendungen für Unterricht 1"
+    },
+    {
+     "word": "Rücksicht nehmen auf + Akk.",
+     "translation": "jemanden oder etwas berücksichtigen",
+     "example": "Wir sollten mehr Rücksicht auf ältere Menschen nehmen.",
+     "group": "Wichtige Redewendungen für Unterricht 1"
+    },
+    {
+     "word": "sich interessieren für + Akk.",
+     "translation": "Interesse an etwas haben",
+     "example": "Ich interessiere mich sehr für andere Kulturen.",
+     "group": "Wichtige Redewendungen für Unterricht 1"
+    },
+    {
+     "word": "sich kümmern um + Akk.",
+     "translation": "sich um jemanden oder etwas sorgen",
+     "example": "Meine Mutter kümmert sich immer um unsere Familie.",
+     "group": "Wichtige Redewendungen für Unterricht 1"
+    },
+    {
+     "word": "Angst haben vor + Dat.",
+     "translation": "Furcht oder Besorgnis haben",
+     "example": "Ich habe Angst vor Prüfungen.",
+     "group": "Wichtige Redewendungen für Unterricht 1"
+    },
+    {
+     "word": "sich vorbereiten auf + Akk.",
+     "translation": "sich im Voraus auf etwas einstellen",
+     "example": "Ich bereite mich auf die Prüfung gut vor.",
+     "group": "Wichtige Redewendungen für Unterricht 1"
+    },
+    {
+     "word": "verantwortlich sein für + Akk.",
+     "translation": "die Verantwortung für etwas haben",
+     "example": "Er ist verantwortlich für das Projekt.",
+     "group": "Wichtige Redewendungen für Unterricht 1"
+    },
+    {
+     "word": "die Möglichkeit haben",
+     "translation": "eine Gelegenheit oder Chance besitzen",
+     "example": "Wir haben die Möglichkeit, an einem Austauschprogramm teilzunehmen.",
+     "group": "Wichtige Redewendungen für Unterricht 1"
+    }
+   ],
+   "exercises": [],
+   "auto_practice": false
+  }
+ ]
+}

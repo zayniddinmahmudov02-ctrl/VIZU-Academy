@@ -29,10 +29,10 @@ export const COMPETENCY_META: Record<CompetencyKind, { slug: string; name: strin
   ZUSAMMENFASSUNG: { slug: "zusammenfassung", name: "Zusammenfassung", icon: Sparkles, descKey: "lms.descZusammenfassung" },
 };
 
-/** Display name of a competency in a level: the A1 book edition uses the EINFUEHRUNG slot for the book's "Frage des Themas"
- * and the UEBUNGEN slot for its "Wiederholung" (the test after lessons 3 / 6 / 9 / 12). */
+/** Display name of a competency in a level: the A1 / B1 book edition uses the EINFUEHRUNG slot for the book's "Frage des Themas"
+ * and the UEBUNGEN slot for its "Wiederholung" (the test after every third lesson). */
 export function competencyName(kind: CompetencyKind, level?: string | null): string {
-  if ((level ?? "").toUpperCase() === "A1") {
+  if (["A1", "B1"].includes((level ?? "").toUpperCase())) {
     if (kind === "EINFUEHRUNG") return "Frage des Themas";
     if (kind === "UEBUNGEN") return "Wiederholung";
   }

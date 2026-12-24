@@ -29,18 +29,28 @@ from app.services.lms import structure
 PUBLISH_KINDS = ("WORTSCHATZ", "GRAMMATIK", "LESEN", "HOEREN", "SPRECHEN", "SCHREIBEN")
 
 
-def _use_edition() -> None:
+# per level: package (file prefix of its lesson modules), first-edition content-id prefix, the owner's key file
+BOOKS = {
+    "A1": {"package": "vizu_deutsch_a1_buch", "prefix": "modul", "first_edition": "vizu-a1-", "key_file": "VIZU-Deutsch_A1_Kalitlar.pdf", "key_name": "Kalitlar"},
+    "B1": {"package": "vizu_deutsch_b1_buch", "prefix": "unterricht", "first_edition": "vizu-b1-", "key_file": "VIZU-Deutsch B1 kalit.pdf", "key_name": "kalit"},
+}
+BOOK = BOOKS["A1"]
+
+
+def _use_edition(level: str = "A1") -> None:
     """The A1 importer's helpers, pointed at the book edition (same level, own package / data / images).
     Rows of the first edition ("vizu-a1-…") do not count as already present."""
-    base.LEVEL = "A1"
-    base.PACKAGE, base.FILE_PREFIX = "vizu_deutsch_a1_buch", "modul"
+    global BOOK
+    BOOK = BOOKS[level]
+    base.LEVEL = level
+    base.PACKAGE, base.FILE_PREFIX = BOOK["package"], BOOK["prefix"]
     base.DATA_DIR = Path(__file__).resolve().parents[1] / "data" / base.PACKAGE
     base.IMAGE_DIR = base.DATA_DIR / "images"
-    importer.ARCHIVED_CONTENT_PREFIXES = ("vizu-a1-", "archiv-")  # not yet archived first edition, and rows hidden by a1_buch_archive_first_edition
+    importer.ARCHIVED_CONTENT_PREFIXES = (BOOK["first_edition"], "archiv-")  # not yet archived first edition, and rows hidden by the first-edition archive script
 
 
 def batch_file(n: int) -> str:
-    return f"vizu-deutsch-a1-buch/modul_{n:02d}.json"
+    return f"{BOOK['package'].replace('_', '-')}/{BOOK['prefix']}_{n:02d}.json"
 
 
 async def attach_images(db, lesson, n: int, mod) -> list[str]:
@@ -53,7 +63,7 @@ async def attach_images(db, lesson, n: int, mod) -> list[str]:
     for filename, competency, title, description in getattr(mod, "IMAGES", []):
         if title in have:
             continue
-        with open(base.IMAGE_DIR / f"modul_{n:02d}" / filename, "rb") as fh:
+        with open(base.IMAGE_DIR / f"{BOOK['prefix']}_{n:02d}" / filename, "rb") as fh:
             upload = UploadFile(fh, filename=filename, headers=Headers({"content-type": "image/webp"}))
             await resources.create_file_resource(db, lesson, resource_type="IMAGE", file=upload, title=title, competency=competency,
                                                  description=description, duration_seconds=None, actor_id=None)
@@ -138,12 +148,12 @@ def verify_book_keys(db, lesson, mod) -> list[str]:
                 db.add(review)
             review.status = REVIEW_VERIFIED
             review.key_fingerprint = loesung.fingerprint(q)
-            review.note = f"Schlüssel aus VIZU-Deutsch_A1_Kalitlar.pdf (Buch S. {page}) übernommen und mit dem Hörtext der Kalitlar abgeglichen."
+            review.note = f"Schlüssel aus {BOOK['key_file']} (Buch S. {page}) übernommen und mit dem Hörtext der {BOOK['key_name']} abgeglichen."
             review.reviewed_by = None
             review.reviewed_at = datetime.now(timezone.utc)
             done += 1
         if done:
-            out.append(f"{item['content_id']}: {done} key(s) verified from Kalitlar")
+            out.append(f"{item['content_id']}: {done} key(s) verified from the key book")
     db.commit()
     return out
 
@@ -197,13 +207,14 @@ def publish_structure(db, lesson, mod) -> list[str]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--level", choices=sorted(BOOKS), default="A1", help="which book edition (default A1)")
     parser.add_argument("--modules", type=int, nargs="+", required=True, help="book modules / lessons, e.g. 1")
     parser.add_argument("--dry-run", action="store_true", help="validate and report only, write nothing")
     parser.add_argument("--audio-dir", help="folder with the module's AUDIO files (A1-1.mp3 …)")
     parser.add_argument("--publish", action="store_true", help="publish created content, images, the lesson and its book competencies")
     args = parser.parse_args()
 
-    _use_edition()
+    _use_edition(args.level)
     failed = 0
     db = SessionLocal()
     try:
@@ -211,7 +222,7 @@ def main() -> int:
             mod = base.book_module(n)
             lesson = base.lesson_of(db, n)
             if lesson is None:
-                print(f"\nLektion {n}: A1 -> module 1 -> lesson {n} does not exist — skipped")
+                print(f"\nLektion {n}: {args.level} -> module 1 -> lesson {n} does not exist — skipped")
                 failed += 1
                 continue
             print(f"\nLektion {n} — {lesson.id} ({lesson.title} -> {mod.LESSON_TITLE})")

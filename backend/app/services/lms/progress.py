@@ -80,15 +80,16 @@ LEGACY_QUIZ_OF = {"WORTSCHATZ": QUIZ_TYPE_VOCABULARY, "ABSCHLUSSTEST": QUIZ_TYPE
 CORE_COMPETENCIES = {"A2": ("LESEN", "HOEREN", "SCHREIBEN", "SPRECHEN")}
 
 
-# A1 book edition (owner, 2026-12-24): the book's own order — Frage des Themas (the EINFUEHRUNG slot) first, then Grammatik, Lesen, Hören,
-# Schreiben, Sprechen, Wortschatz; then the UEBUNGEN slot as "Wiederholung" (the book's test after lessons 3 / 6 / 9 / 12: a lesson without one has no
+# A1 / B1 book edition (owner, 2026-12-24): the book's own order — Frage des Themas (the EINFUEHRUNG slot) first, then Grammatik, Lesen, Hören,
+# Schreiben, Sprechen, Wortschatz; then the UEBUNGEN slot as "Wiederholung" (the book's test after lessons 3 / 6 / 9 / 12 (A1), 3 / 6 / 9 / 12 / 15 / 18 (B1): a lesson without one has no
 # content there, so the competency is not shown); no Abschlusstest / Zusammenfassung (the book has none). Stored lessons are not changed.
+BOOK_LEVELS = ("A1", "B1")
 A1_BOOK_ORDER = ("EINFUEHRUNG", "GRAMMATIK", "LESEN", "HOEREN", "SCHREIBEN", "SPRECHEN", "WORTSCHATZ", "UEBUNGEN")
 
 
 def competency_order_for_level(level: str | None) -> tuple[str, ...]:
-    """The student course flow of a level; position = index in it. Only A1 differs from the shared model (see A1_BOOK_ORDER)."""
-    if (level or "").strip().upper() == "A1":
+    """The student course flow of a level; position = index in it. Only the book-edition levels (BOOK_LEVELS) differ from the shared model (see A1_BOOK_ORDER)."""
+    if (level or "").strip().upper() in BOOK_LEVELS:
         return A1_BOOK_ORDER
     return COMPETENCY_ORDER
 
@@ -492,7 +493,7 @@ def level_overview(db: Session, user: User, level: str, *, include_drafts: bool 
     for lesson in lessons:
         access = lesson_access(db, user, lesson)
         row = progress.get(lesson.id)
-        needs_state = (level == "A1" and row is not None) or (detail and (row is None or row.competencies_total is None))
+        needs_state = (level in BOOK_LEVELS and row is not None) or (detail and (row is None or row.competencies_total is None))
         state = compute(db, user, lesson) if needs_state else None
         completed = state["completed"] if state is not None else bool(row and row.lesson_completed)
         started = (

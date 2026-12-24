@@ -1,10 +1,11 @@
-"""Hide the A1 first edition ("vizu-a1-…") of lessons 1-14 so the book edition ("vizu-a1buch-…", import_vizu_deutsch_a1_buch) replaces it.
+"""Hide the A1 / B1 first edition ("vizu-a1-…" / "vizu-b1-…") of the book lessons (A1 1-14, B1 1-20) so the book edition ("vizu-a1buch-…" /
+"vizu-b1buch-…", import_vizu_deutsch_a1_buch --level) replaces it.
 
-    python -m app.scripts.a1_buch_archive_first_edition plan
-    python -m app.scripts.a1_buch_archive_first_edition apply --confirm <plan id> --archive-dir DIR
-    python -m app.scripts.a1_buch_archive_first_edition restore --archive-dir DIR --confirm <plan id>
+    python -m app.scripts.a1_buch_archive_first_edition [--level B1 [--lessons 1,2]] plan
+    python -m app.scripts.a1_buch_archive_first_edition [--level B1] apply --confirm <plan id> --archive-dir DIR
+    python -m app.scripts.a1_buch_archive_first_edition [--level B1] restore --archive-dir DIR --confirm <plan id>
 
-Nothing is deleted. Per lesson (A1 -> module 1 -> lessons 1-14):
+Nothing is deleted. Per lesson (<level> -> module 1 -> the book's lessons):
 * every Lesen / Hören / Schreiben / Sprechen / Frage / Grammatik / Wortschatz / exercise row whose content_id starts with "vizu-a1-" becomes
   unpublished, its title "[Archiv] …" and its content_id "archiv-<stamp>-<old id>" (student attempts / submissions stay attached to the row);
 * the Einführung / Zusammenfassung texts of the first edition are cleared (the A1 Einführung slot now shows "Frage des Themas");
@@ -33,24 +34,42 @@ from app.models.vocabulary import Vocabulary
 from app.models.writing import Writing
 from app.scripts import import_vizu_deutsch_a1 as first
 
-AUDIT_ACTION = "a1_buch_archive_first_edition"
+AUDIT_ACTION = "a1_buch_archive_first_edition"  # B1: "b1_buch_archive_first_edition"
 CONTENT = (("readings", Reading), ("listenings", Listening), ("writings", Writing), ("speakings", Speaking), ("grammars", Grammar),
            ("vocabularies", Vocabulary), ("skill_exercises", SkillExercise))
-FIRST_PREFIX, BOOK_PREFIX, ARCHIVE_PREFIX = "vizu-a1-", "vizu-a1buch-", "archiv-"
+ARCHIVE_PREFIX = "archiv-"
+EDITIONS = {
+    "A1": {"first": "vizu-a1-", "book": "vizu-a1buch-", "package": "vizu_deutsch_a1_buch", "prefix": "modul", "lessons": 14},
+    "B1": {"first": "vizu-b1-", "book": "vizu-b1buch-", "package": "vizu_deutsch_b1_buch", "prefix": "unterricht", "lessons": 20},
+}
+EDITION = EDITIONS["A1"]
+ONLY_LESSONS: set[int] | None = None  # --lessons: archive only these lessons (staged roll-out)
+FIRST_PREFIX, BOOK_PREFIX = EDITION["first"], EDITION["book"]
 TEXT_COMPETENCIES = ("EINFUEHRUNG", "ZUSAMMENFASSUNG")
+
+
+def use_level(level: str) -> None:
+    global EDITION, FIRST_PREFIX, BOOK_PREFIX, AUDIT_ACTION
+    EDITION = EDITIONS[level]
+    FIRST_PREFIX, BOOK_PREFIX = EDITION["first"], EDITION["book"]
+    AUDIT_ACTION = f"{level.lower()}_buch_archive_first_edition"
+    first.set_level(level)
 
 
 def _book_titles() -> set[str]:
     """Titles of the book edition's page images / audio resources (never hidden here)."""
     titles = set()
-    for n in range(1, 15):
-        mod = first.importlib.import_module(f"app.scripts.vizu_deutsch_a1_buch.modul_{n:02d}")
+    for n in range(1, EDITION["lessons"] + 1):
+        try:
+            mod = first.importlib.import_module(f"app.scripts.{EDITION['package']}.{EDITION['prefix']}_{n:02d}")
+        except ModuleNotFoundError:  # a lesson the book edition does not have yet
+            continue
         titles |= {i[2] for i in getattr(mod, "IMAGES", [])} | {i[2] for i in getattr(mod, "RESOURCE_AUDIO", [])}
     return titles
 
 
 def lessons(db) -> list[Lesson]:
-    return [lesson for n in range(1, 15) if (lesson := first.lesson_of(db, n)) is not None]
+    return [lesson for n in range(1, EDITION["lessons"] + 1) if (ONLY_LESSONS is None or n in ONLY_LESSONS) and (lesson := first.lesson_of(db, n)) is not None]
 
 
 def build_plan(db) -> dict:
@@ -85,7 +104,7 @@ def print_plan(plan: dict) -> None:
     for lesson, comp in plan["texts"][:3]:
         print(f"  text  lesson {lesson.number} {comp.kind} ({len(comp.body)} chars)")
     if plan["skipped"]:
-        print(f"  left alone (not vizu-a1-): {len(plan['skipped'])}")
+        print(f"  left alone (not first edition): {len(plan['skipped'])}")
         for s in plan["skipped"][:10]:
             print(f"    {s}")
 
@@ -146,6 +165,8 @@ def restore(db, archive_dir: Path, confirm: str) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--level", choices=sorted(EDITIONS), default="A1")
+    parser.add_argument("--lessons", help="only these lessons, comma separated, e.g. 1 or 1,2,3 (default: all lessons of the book)")
     sub = parser.add_subparsers(dest="cmd", required=True)
     sub.add_parser("plan")
     a = sub.add_parser("apply")
@@ -155,6 +176,9 @@ def main() -> int:
     r.add_argument("--archive-dir", required=True)
     r.add_argument("--confirm", required=True, help="the plan id of the apply run")
     args = parser.parse_args()
+    use_level(args.level)
+    global ONLY_LESSONS
+    ONLY_LESSONS = {int(x) for x in args.lessons.split(",")} if args.lessons else None
     db = SessionLocal()
     try:
         if args.cmd == "plan":
