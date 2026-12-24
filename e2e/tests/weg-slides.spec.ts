@@ -8,6 +8,28 @@ import { PASSWORD, createStudent, loginViaForm, openMapLevel, pickMapLesson } fr
 const NO_PICTURE = ["wortschatz", "grammatik", "natijalar"];
 
 test.describe("Mein Weg sheets", () => {
+  test("one click on a lesson dot of the map opens that lesson; a closed lesson opens with its purchase sheet", async ({ page }) => {
+    const email = await createStudent();
+    await loginViaForm(page, email, PASSWORD);
+    await expect(page).toHaveURL(/\/dashboard/);
+    await page.goto("/kurse");
+    await page.getByTestId("weg-map").waitFor();
+    const dot = (level: string, n: number) => page.locator(`[data-testid="weg-dot"][data-level="${level}"][data-number="${n}"]`);
+
+    // A2 is not open in the panel and the student has no progress there: the cards are loaded on the click
+    await dot("A2", 1).dispatchEvent("click");
+    await expect(page).toHaveURL(/\/weg\//);
+    await expect(page.getByTestId("weg-sheet")).toBeVisible();
+    await expect(page.getByTestId("lms-lesson-lock")).toHaveCount(0);
+
+    await page.goto("/kurse");
+    await page.getByTestId("weg-map").waitFor();
+    await dot("A2", 2).dispatchEvent("click"); // no purchase: lesson 2 is closed
+    await expect(page).toHaveURL(/\/weg\//);
+    await expect(page.getByTestId("lms-purchase-modal")).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1);
+  });
+
   test("slide look: big text, no pictures on Wortschatz / Grammatik / Natijalar, no horizontal scroll", async ({ page }) => {
     const email = await createStudent();
     await loginViaForm(page, email, PASSWORD);

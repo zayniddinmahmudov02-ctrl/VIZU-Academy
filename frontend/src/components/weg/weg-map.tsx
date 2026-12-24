@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { useQueries } from "@tanstack/react-query";
+import { useRouter } from "next/navigation";
+import { useQueries, useQueryClient } from "@tanstack/react-query";
 
 import { retryUnlessClientError } from "@/features/lms/errors";
 import { lmsKeys } from "@/features/lms/hooks/use-lms";
 import { getLmsLevel } from "@/features/lms/services/lms-service";
 import type { LmsLevel, LmsLevelSummary } from "@/features/lms/types";
-import { WEG_COLOR, layoutRoad, type Point } from "@/features/lms/weg";
+import { WEG_COLOR, layoutRoad, wegHref, type Point } from "@/features/lms/weg";
 import { useTranslation } from "@/lib/i18n/use-translation";
 
 import WegLevelPanel from "./weg-level-panel";
@@ -66,6 +67,9 @@ export default function WegMap({ levels }: { levels: LmsLevelSummary[] }) {
   const roadRef = useRef<SVGPathElement>(null);
   const [layout, setLayout] = useState<Layout | null>(null);
   const [open, setOpen] = useState<{ level: string; lesson: number | null } | null>(null);
+  const router = useRouter();
+  const queryClient = useQueryClient();
+  const [going, setGoing] = useState<string | null>(null); // "A1-3": the lesson dot that is being opened
 
   // The lesson cards of a level are loaded for the levels the student has progress in (their dots show "done") and for the level that is
   // open in the panel — not all five at once: each is a full level overview on the server.
@@ -79,6 +83,23 @@ export default function WegMap({ levels }: { levels: LmsLevelSummary[] }) {
     })),
   });
   const byLevel = new Map<string, LmsLevel | undefined>(levels.map((l, i) => [l.level, details[i]?.data]));
+  /** One click on a lesson dot opens that lesson (/weg/[lessonId]); a closed lesson opens with its purchase sheet. The lesson cards of a level
+   * the student has no progress in are loaded on the click (same query as the panel). Without a card ("soon") the panel opens instead. */
+  const openLesson = async (level: string, n: number) => {
+    const key = `${level}-${n}`;
+    if (going) return;
+    setGoing(key);
+    try {
+      const detail: LmsLevel = byLevel.get(level) ?? (await queryClient.fetchQuery({ queryKey: lmsKeys.level(level), queryFn: () => getLmsLevel(level), staleTime: 30_000 }));
+      const card = detail.lessons.find((l) => l.number === n);
+      if (card) router.push(wegHref(card.id));
+      else setOpen({ level, lesson: n });
+    } catch {
+      setOpen({ level, lesson: n }); // the panel shows the loading / error state of the level
+    } finally {
+      setGoing(null);
+    }
+  };
   const counts = levels.map((l) => l.lessons_target);
   const countsKey = counts.join(",");
 
@@ -184,9 +205,10 @@ export default function WegMap({ levels }: { levels: LmsLevelSummary[] }) {
                   return (
                     <g key={n} className="weg-dot" tabIndex={enabled ? 0 : -1} role="button" aria-label={`${lv.level} ${t("weg.lessonDot", { n })}`}
                        data-testid="weg-dot" data-level={lv.level} data-number={n} data-state={finished ? "done" : enabled ? "open" : "soon"}
-                       style={{ cursor: enabled ? "pointer" : "default", outline: "none", opacity: enabled ? 1 : 0.4 }}
-                       onClick={() => enabled && setOpen({ level: lv.level, lesson: n })}
-                       onKeyDown={(e) => enabled && (e.key === "Enter" || e.key === " ") && setOpen({ level: lv.level, lesson: n })}>
+                       aria-busy={going === `${lv.level}-${n}`}
+                       style={{ cursor: enabled ? (going ? "progress" : "pointer") : "default", outline: "none", opacity: enabled ? (going === `${lv.level}-${n}` ? 0.6 : 1) : 0.4 }}
+                       onClick={() => enabled && void openLesson(lv.level, n)}
+                       onKeyDown={(e) => enabled && (e.key === "Enter" || e.key === " ") && (e.preventDefault(), void openLesson(lv.level, n))}>
                       <circle cx={p.x} cy={p.y} r={vertical ? 19 : 15} fill="transparent" stroke="none" />
                       <circle cx={p.x} cy={p.y} r={vertical ? 13 : 10} fill={finished ? color : "#fff"} stroke={finished ? "#ffce00" : color} strokeWidth={2.5} />
                       <text x={p.x} y={p.y + (vertical ? 4 : 3)} textAnchor="middle" fontSize={vertical ? 11 : 9} fontWeight={700} fill={finished ? "#fff" : "#141c36"} pointerEvents="none">{n}</text>
