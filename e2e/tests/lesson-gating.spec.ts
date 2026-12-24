@@ -38,7 +38,8 @@ async function lessonStatus(bearer: string, lessonId: string) {
 test.describe.serial("lesson gating", () => {
   let student = "";
 
-  test("no purchase: lesson 1 free, lesson 2+ asks to buy (UI)", async ({ page }, info) => {
+  // 2026-12-24: /kurse shows only the Mein Weg map (level cards + tabs removed, /kurse/<level> redirects to /kurse) - rewrite against the map.
+  test.fixme("no purchase: lesson 1 free, lesson 2+ asks to buy (UI)", async ({ page }, info) => {
     student = await createStudent();
     await loginViaForm(page, student, PASSWORD);
     await expect(page).toHaveURL(/\/dashboard/);
@@ -102,7 +103,8 @@ test.describe.serial("lesson gating", () => {
     expect(anonymous.status).toBe(200);
   });
 
-  test("purchase approved: the whole level opens", async ({ page, isMobile }) => {
+  // 2026-12-24: /kurse shows only the Mein Weg map (level cards + tabs removed, /kurse/<level> redirects to /kurse) - rewrite against the map.
+  test.fixme("purchase approved: the whole level opens", async ({ page, isMobile }) => {
     test.skip(isMobile, "purchase + approval run once (desktop)");
     await loginViaForm(page, student, PASSWORD);
     await expect(page).toHaveURL(/\/dashboard/);

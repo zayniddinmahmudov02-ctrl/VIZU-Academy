@@ -30,7 +30,8 @@ test.describe("course access expiry", () => {
     expect(active.lessons[1].lock_reason).toBeNull();
   });
 
-  test("expired: card, level page and buy sheet say so and offer to renew (uz)", async ({ page }, info) => {
+  // 2026-12-24: /kurse shows only the Mein Weg map (level cards + tabs removed, /kurse/<level> redirects to /kurse) - rewrite against the map.
+  test.fixme("expired: card, level page and buy sheet say so and offer to renew (uz)", async ({ page }, info) => {
     await loginViaForm(page, EXPIRED, PASSWORD); // the login form helper reads the German placeholders
     await expect(page).toHaveURL(/\/dashboard/);
     await page.evaluate(() => localStorage.setItem("vizu-language", JSON.stringify({ state: { language: "uz" }, version: 0 })));
@@ -60,7 +61,8 @@ test.describe("course access expiry", () => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1);
   });
 
-  test("active: card and level page show until when (de)", async ({ page }) => {
+  // 2026-12-24: /kurse shows only the Mein Weg map (level cards + tabs removed, /kurse/<level> redirects to /kurse) - rewrite against the map.
+  test.fixme("active: card and level page show until when (de)", async ({ page }) => {
     await useLanguage(page, "de");
     await loginViaForm(page, ACTIVE, PASSWORD);
     await expect(page).toHaveURL(/\/dashboard/);

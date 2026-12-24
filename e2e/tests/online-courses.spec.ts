@@ -147,7 +147,6 @@ test.describe("online courses", () => {
     expect((await download).suggestedFilename()).toBe("Arbeitsblatt 1.pdf");
 
     await page.goto("/kurse");
-    await page.getByTestId("courses-tab-mine").click();
     await expect(page.getByTestId("my-online-course").filter({ hasText: TITLE })).toBeVisible({ timeout: 20_000 });
   });
 

@@ -63,7 +63,8 @@ test.describe("hub and course overview", () => {
     }
   });
 
-  test("/kurse: five level cards with their access status (real data)", async ({ page }) => {
+  // 2026-12-24: /kurse shows only the Mein Weg map (level cards + tabs removed, /kurse/<level> redirects to /kurse) - rewrite against the map.
+  test.fixme("/kurse: five level cards with their access status (real data)", async ({ page }) => {
     await login(page);
     await page.goto("/kurse");
     const cards = page.getByTestId("lms-level-card");
@@ -79,7 +80,8 @@ test.describe("hub and course overview", () => {
     await noOverflow(page);
   });
 
-  test("/kurse: status mapping ACTIVE / PURCHASE_REQUIRED / LOCKED / COMING_SOON follows the backend data, texts per language", async ({ page }) => {
+  // 2026-12-24: /kurse shows only the Mein Weg map (level cards + tabs removed, /kurse/<level> redirects to /kurse) - rewrite against the map.
+  test.fixme("/kurse: status mapping ACTIVE / PURCHASE_REQUIRED / LOCKED / COMING_SOON follows the backend data, texts per language", async ({ page }) => {
     await login(page);
     const sales: Record<string, Record<string, boolean>> = {
       A1: { owned: true, coming_soon: false, sales_enabled: true, sales_closed: false },
@@ -117,12 +119,12 @@ test.describe("hub and course overview", () => {
     await expect(status("A1")).toContainText("First steps in German");
   });
 
-  test("old course URLs keep working", async ({ page }) => {
+  test("old course URLs land on the Mein Weg map", async ({ page }) => {
     await login(page);
     for (const level of ["a1", "a2", "b1", "b2", "c1"]) {
       const res = await page.goto(`/kurse/${level}`);
       expect(res!.status(), `/kurse/${level}`).toBeLessThan(400);
-      await expect(page).toHaveURL(new RegExp(`/kurse/${level}$`));
+      await expect(page).toHaveURL(/\/kurse$/);
       await expect(page.locator("main").first()).toBeVisible();
     }
     await page.goto("/courses");
@@ -184,7 +186,7 @@ test.describe("language switcher — desktop sidebar", () => {
     expect(welcome.uz).not.toEqual(welcome.de);
     // course names / descriptions on the overview follow the language
     await page.goto("/kurse");
-    await expect(page.locator('[data-testid="lms-level-card"][data-level="A1"]')).toContainText("Nemis tilida birinchi qadamlar");
+    await expect(page.getByTestId("weg-map")).toBeVisible(); // the level cards are gone (Mein Weg only)
     // reload keeps UZ everywhere
     await page.goto("/dashboard");
     await page.reload();
