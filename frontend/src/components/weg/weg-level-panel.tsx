@@ -3,9 +3,10 @@
 import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { createPortal } from "react-dom";
-import { Lock, X } from "lucide-react";
+import { GraduationCap, Lock, RotateCw, X } from "lucide-react";
 
-import type { LmsLessonCard, LmsLevel } from "@/features/lms/types";
+import { accessDate, canEnroll, levelStatus, PAYMENT_TONE, paymentState, renewHref } from "@/features/lms/level-status";
+import type { LmsLessonCard, LmsLevel, LmsLevelSummary } from "@/features/lms/types";
 import { SHEET_TITLE, wegHref, wegSheets, wegStyle } from "@/features/lms/weg";
 import { usePlayBuild } from "@/features/mobile-app/hooks/use-play-build";
 import { useTranslation } from "@/lib/i18n/use-translation";
@@ -15,6 +16,7 @@ import { useTranslation } from "@/lib/i18n/use-translation";
 export default function WegLevelPanel({
   level,
   data,
+  summary,
   target,
   selected,
   onSelect,
@@ -22,6 +24,7 @@ export default function WegLevelPanel({
 }: {
   level: string;
   data: LmsLevel | undefined;
+  summary?: LmsLevelSummary; // the level row of GET /lms/levels: access / price / payment status
   target: number;
   selected: number | null;
   onSelect: (n: number) => void;
@@ -58,6 +61,8 @@ export default function WegLevelPanel({
             <X size={18} />
           </button>
         </div>
+
+        {summary?.sale && !play && <SaleStrip summary={summary} />}
 
         <div className="grid items-start gap-6 md:grid-cols-2">
           <div>
@@ -112,5 +117,50 @@ export default function WegLevelPanel({
       </div>
     </div>,
     document.body,
+  );
+}
+
+
+/** Access line of a level (moved here from the removed level cards, 2026-12-24): owned + until when, expired + renew, price + enrol, payment status.
+ * Not rendered in the Google Play build (no prices / purchase links there). */
+function SaleStrip({ summary }: { summary: LmsLevelSummary }) {
+  const { t } = useTranslation();
+  const sale = summary.sale!;
+  const status = levelStatus(summary);
+  const btn = "inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-bold !text-white hover:opacity-90";
+  return (
+    <div className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-2xl border border-[#dde4f3] bg-white px-4 py-3 text-sm" data-testid="weg-sale" data-status={status}>
+      {sale.owned ? (
+        <>
+          <span className="rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-semibold text-emerald-700">{t("lms.owned")}</span>
+          {sale.access_until && <span className="text-xs text-[#6b7694]" data-testid="lms-level-access-until">{t("lms.accessUntil", { date: accessDate(sale.access_until) })}</span>}
+        </>
+      ) : status === "EXPIRED" ? (
+        <span className="flex w-full flex-wrap items-center justify-between gap-2" data-testid="lms-level-expired">
+          <span className="text-xs font-medium text-amber-700">{t("lms.accessExpired", { date: accessDate(sale.expired_at) })}</span>
+          <Link href={renewHref(sale)} data-testid="lms-level-renew" className={`${btn} bg-amber-500 !px-3 !py-1 text-xs`}><RotateCw size={12} /> {t("lms.renew")}</Link>
+        </span>
+      ) : (
+        <>
+          {sale.coming_soon ? (
+            <span className="inline-flex items-center gap-1 rounded-full bg-[#f3f6fd] px-2.5 py-1 text-xs font-bold text-[#6b7694]"><Lock size={11} /> {t("lms.comingSoon")}</span>
+          ) : sale.offer?.purchasable && sale.offer.sale_price ? (
+            <span className="rounded-full bg-[#e7efff] px-2.5 py-1 text-xs font-bold text-[#1565d8]" data-testid="lms-level-price">
+              {t("lms.som", { n: sale.offer.sale_price.toLocaleString("ru-RU").replace(/ /g, " ") })}
+            </span>
+          ) : sale.sales_closed ? (
+            <span className="inline-flex items-center gap-1 rounded-full bg-[#f3f6fd] px-2.5 py-1 text-xs font-bold text-[#6b7694]"><Lock size={11} /> {t("lms.comingSoon")}</span>
+          ) : null}
+          {sale.free_lessons > 0 && <span className="text-xs text-[#6b7694]">{t("lms.buyFree")}</span>}
+          {sale.payment && (
+            <span className={`inline-flex rounded-full px-2.5 py-1 text-xs font-bold ${PAYMENT_TONE[paymentState(sale.payment.status)]}`}
+                  data-testid="lms-level-payment" data-payment={paymentState(sale.payment.status)}>{t(`lms.pay${paymentState(sale.payment.status)}`)}</span>
+          )}
+          {canEnroll(sale) && (
+            <Link href={renewHref(sale)} data-testid="lms-level-enroll" className={`${btn} ml-auto bg-[#1565d8]`}><GraduationCap size={16} /> {t("lms.enroll")}</Link>
+          )}
+        </>
+      )}
+    </div>
   );
 }

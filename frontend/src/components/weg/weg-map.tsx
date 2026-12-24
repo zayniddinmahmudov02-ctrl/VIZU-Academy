@@ -214,7 +214,7 @@ export default function WegMap({ levels }: { levels: LmsLevelSummary[] }) {
       </div>
 
       {open && activeLevel && (
-        <WegLevelPanel level={open.level} data={byLevel.get(open.level)} target={activeLevel.lessons_target} selected={open.lesson}
+        <WegLevelPanel level={open.level} data={byLevel.get(open.level)} summary={levels.find((l) => l.level === open.level)} target={activeLevel.lessons_target} selected={open.lesson}
                        onSelect={(n) => setOpen({ level: open.level, lesson: n })} onClose={() => setOpen(null)} />
       )}
     </section>
