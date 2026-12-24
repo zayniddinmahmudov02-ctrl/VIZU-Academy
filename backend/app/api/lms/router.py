@@ -9,6 +9,7 @@ from uuid import UUID
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from fastapi.responses import FileResponse
 from jose import JWTError
+from pydantic import BaseModel, Field
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -21,7 +22,7 @@ from app.models.lms import COMPETENCY_ORDER, LearningResource
 from app.models.user import User
 from app.models.video import Video
 from app.models.video_progress import VideoProgress
-from app.services.lms import grammar_text_only, progress, resources, structure
+from app.services.lms import grammar_text_only, progress, resources, structure, weg, weg_notify
 from app.services.lms.access import ensure_lesson_open, lesson_access
 from app.services.video.service import log_missing_file, stored_file_path
 
@@ -155,6 +156,56 @@ def visit_competency(lesson_id: UUID, kind: str, db: Session = Depends(get_db), 
     state = progress.record_visit(db, user, lesson, kind)
     view = progress.present(state, lesson_access(db, user, lesson))
     return {k: view[k] for k in ("lesson_id", "status", "completed", "percent", "competencies_total", "competencies_completed", "competencies")}
+
+
+class WegFeedbackIn(BaseModel):
+    stars: int | None = Field(default=None, ge=1, le=5)
+    comment: str | None = Field(default=None, max_length=2000)
+    send: bool = False
+
+    model_config = {"extra": "forbid"}
+
+
+class WegNotifyIn(BaseModel):
+    kind: str = Field(pattern="^(schreiben|sprechen)$")
+
+    model_config = {"extra": "forbid"}
+
+
+@router.get("/lessons/{lesson_id}/weg/result")
+def weg_result(lesson_id: UUID, db: Session = Depends(get_db), user: User = Depends(require_lesson_access)):
+    """Mein-Weg "Natijalar": points per section (Video 5, Wortschatz 10, Grammatik 15, Lesen 15, Hören 15, Schreiben 20, Sprechen 20), total,
+    the sections to repeat and the caller's own feedback. Computed on the server from the caller's own work; no answer keys."""
+    return weg.lesson_result(db, user.id, lesson_id)
+
+
+@router.put("/lessons/{lesson_id}/weg/feedback")
+def weg_feedback(lesson_id: UUID, data: WegFeedbackIn, db: Session = Depends(get_db), user: User = Depends(require_lesson_access)):
+    """The caller's own stars + note for the lesson; `send` also tells the teachers (panel notification + Telegram when configured)."""
+    lesson = db.get(Lesson, lesson_id)
+    course, _ = structure.lesson_level(db, lesson)
+    if data.send and not data.stars and not (data.comment or "").strip():
+        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail="FEEDBACK_EMPTY: stars or a note is required")
+    row = weg.save_feedback(db, user.id, lesson_id, data.stars, data.comment, data.send)
+    sent = None
+    if data.send:
+        res = weg.lesson_result(db, user.id, lesson_id)
+        detail = f"Ball: {res['points']}/{res['max_available']}" + (f" · ★{row.stars}" if row.stars else "") + (f"\n{row.comment}" if row.comment else "")
+        sent = weg_notify.notify_teachers(db, user, lesson, course.level if course else None, "result", detail)
+    db.commit()
+    return {"feedback": weg.feedback_of(db, user.id, lesson_id), "notified": sent}
+
+
+@router.post("/lessons/{lesson_id}/weg/notify")
+def weg_notify_teacher(lesson_id: UUID, data: WegNotifyIn, db: Session = Depends(get_db), user: User = Depends(require_lesson_access)):
+    """After "Yuborish" of a Schreiben / Sprechen sheet: tells the teachers. Only when the caller really has a submitted answer of that kind."""
+    if not weg.has_submission(db, user.id, lesson_id, data.kind):
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="NOTHING_SUBMITTED")
+    lesson = db.get(Lesson, lesson_id)
+    course, _ = structure.lesson_level(db, lesson)
+    sent = weg_notify.notify_teachers(db, user, lesson, course.level if course else None, data.kind)
+    db.commit()
+    return {"notified": sent}
 
 
 @router.get("/resources/{resource_id}/file")

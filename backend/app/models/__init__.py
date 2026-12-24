@@ -247,6 +247,7 @@ from .speaking_evaluation import SpeakingEvaluation
 
 # Notifications
 from .notification import Notification
+from .lesson_feedback import LessonFeedback
 
 
 __all__ = [

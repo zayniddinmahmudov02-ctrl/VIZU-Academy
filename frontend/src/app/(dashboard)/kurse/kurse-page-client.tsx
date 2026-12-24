@@ -9,6 +9,7 @@ import LmsSkeleton from "@/components/lms/lms-skeleton";
 import PageHeader from "@/components/dashboard/page-header";
 import LmsErrorCard from "@/components/lms/lms-error-card";
 import LmsLevelCard from "@/components/lms/lms-level-card";
+import WegMap from "@/components/weg/weg-map";
 import { useLmsLevels } from "@/features/lms/hooks/use-lms";
 import { isMyCourse } from "@/features/lms/level-status";
 import { Pill } from "@/features/teacher-market/components/ui";
@@ -40,6 +41,8 @@ export default function KursePageClient() {
 
       {isLoading && <LmsSkeleton variant="grid" />}
       {error ? <LmsErrorCard error={error} onRetry={() => refetch()} /> : null}
+
+      {data && <WegMap levels={data.levels} />}
 
       {data && (
         <>

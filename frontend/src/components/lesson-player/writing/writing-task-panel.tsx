@@ -13,6 +13,7 @@ import {
 } from "@/features/lessons/services/writing-submission-service";
 
 import AiEvaluationCard from "../common/ai-evaluation-card";
+import { useWegLayout } from "../common/weg-context";
 import WritingHistory from "./writing-history";
 import { ApiError } from "@/lib/api";
 import { useTranslation } from "@/lib/i18n/use-translation";
@@ -33,6 +34,7 @@ function countWords(text: string): number {
 export default function WritingTaskPanel({ writing }: { writing: LessonWriting }) {
   const { t } = useTranslation();
   const queryClient = useQueryClient();
+  const wegLayout = useWegLayout();
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   const ai = !!writing.ai_evaluation_enabled;
@@ -123,6 +125,7 @@ export default function WritingTaskPanel({ writing }: { writing: LessonWriting }
       const result = await submitWriting(writing.id, text, submitFinal);
       queryClient.setQueryData(["writing-submission", writing.id], result);
       if (submitFinal) {
+        wegLayout.onSubmitted?.("schreiben");
         setNewVersion(false);
         queryClient.invalidateQueries({ queryKey: ["section-gate"] });
         queryClient.invalidateQueries({ queryKey: ["lesson-skill-results", writing.lesson_id] });

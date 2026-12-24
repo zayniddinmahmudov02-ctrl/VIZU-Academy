@@ -1,0 +1,177 @@
+"""Mein-Weg lesson result: the 100-point scoring of one lesson, computed ONLY on the server from the student's own saved work.
+
+Points (owner's table, 2026-12-24): Video 5, Wortschatz 10, Grammatik 15, Lesen 15, Hören 15, Schreiben 20, Sprechen 20 = 100.
+"Frage des Themas" has no points. Rules:
+* Video = share of the lesson's videos the student finished (VideoProgress.completed or watch_percent >= 90).
+* Wortschatz = share of the lesson's published words marked "learned" (vocabulary_user_words).
+* Grammatik / Lesen / Hören = best score (0-100) of the existing auto-graded skills (`results.lesson_skill_results`), checked on the server.
+* Schreiben / Sprechen = mean score of the tasks a TEACHER graded (`reviewed_by_id` set); AI-only grades and drafts do not count, a task
+  waiting for the teacher is `pending_teacher`, never 0.
+A section without content in this lesson is left out (`available: False`); the total is rescaled to 100 over the available sections and is
+FINAL only when nothing is pending. Answer keys never appear here: only counts and points."""
+
+from datetime import datetime, timezone
+from uuid import UUID
+
+from sqlalchemy import func, select
+from sqlalchemy.orm import Session
+
+from app.models.lesson_feedback import LessonFeedback
+from app.models.speaking import Speaking
+from app.models.student_speaking import StudentSpeaking
+from app.models.student_writing import StudentWriting
+from app.models.video import Video
+from app.models.video_progress import VideoProgress
+from app.models.vocabulary import Vocabulary, VocabularyUserWord
+from app.models.writing import WRITING_COMPETENCY_SCHREIBEN, Writing, writing_competency_filter
+from app.services.lesson_skills.results import lesson_skill_results
+from app.models.lesson_skill import TASK_KIND_SPRECHEN
+
+WEIGHTS = {"video": 5, "wortschatz": 10, "grammatik": 15, "lesen": 15, "hoeren": 15, "schreiben": 20, "sprechen": 20}
+ORDER = ("video", "wortschatz", "grammatik", "lesen", "hoeren", "schreiben", "sprechen")
+# below this share of a section's points the student is advised to repeat the section
+REPEAT_BELOW = 0.7
+WATCHED_PERCENT = 90
+
+DONE = "completed"
+OPEN = "not_started"
+PENDING = "pending_teacher"
+NONE = "not_available"
+
+
+def _section(key: str, available: bool, status: str, ratio: float | None, **extra) -> dict:
+    weight = WEIGHTS[key]
+    points = round(weight * max(0.0, min(1.0, ratio)), 1) if (available and ratio is not None) else 0.0
+    return {"key": key, "available": available, "status": status, "max": weight, "points": points, **extra}
+
+
+def _video(db: Session, user_id: UUID, lesson_id: UUID) -> dict:
+    ids = list(db.scalars(select(Video.id).where(Video.lesson_id == lesson_id, Video.is_published.is_(True), Video.storage_key.is_not(None))))
+    if not ids:
+        return _section("video", False, NONE, None)
+    done = db.scalar(
+        select(func.count()).select_from(VideoProgress).where(
+            VideoProgress.user_id == user_id, VideoProgress.video_id.in_(ids),
+            (VideoProgress.completed.is_(True)) | (VideoProgress.watch_percent >= WATCHED_PERCENT),
+        )
+    ) or 0
+    return _section("video", True, DONE if done >= len(ids) else OPEN, done / len(ids), done=int(done), total=len(ids))
+
+
+def _wortschatz(db: Session, user_id: UUID, lesson_id: UUID) -> dict:
+    ids = list(db.scalars(select(Vocabulary.id).where(Vocabulary.lesson_id == lesson_id, Vocabulary.is_published.is_(True))))
+    if not ids:
+        return _section("wortschatz", False, NONE, None)
+    learned = db.scalar(
+        select(func.count()).select_from(VocabularyUserWord).where(
+            VocabularyUserWord.user_id == user_id, VocabularyUserWord.vocabulary_id.in_(ids), VocabularyUserWord.learned.is_(True)
+        )
+    ) or 0
+    return _section("wortschatz", True, DONE if learned >= len(ids) else OPEN, learned / len(ids), done=int(learned), total=len(ids))
+
+
+def _auto(skills: dict, key: str, skill_key: str) -> dict:
+    s = skills.get(skill_key) or {"available": False}
+    if not s.get("available"):
+        return _section(key, False, NONE, None)
+    score = s.get("score")
+    if score is None:
+        return _section(key, True, OPEN, None, score=None)
+    return _section(key, True, DONE if s.get("status") == "completed" else OPEN, score / 100, score=int(score))
+
+
+def _teacher_graded(rows: list, subs: dict, key: str) -> dict:
+    if not rows:
+        return _section(key, False, NONE, None)
+    scores, pending = [], 0
+    for task in rows:
+        sub = subs.get(str(task.id))
+        if sub is not None and sub.status == "GRADED" and sub.reviewed_by_id is not None and sub.score is not None:
+            scores.append(max(0, min(100, sub.score)))
+        elif sub is not None and sub.submitted_at is not None:
+            pending += 1
+    submitted = len(scores) + pending
+    if not scores and not pending:
+        return _section(key, True, OPEN, None, score=None, tasks=len(rows), submitted=0)
+    ratio = (sum(scores) / len(scores) / 100) if scores else None
+    status = PENDING if (pending or len(scores) < len(rows)) else DONE
+    return _section(key, True, status, ratio, score=round(sum(scores) / len(scores)) if scores else None, tasks=len(rows), submitted=submitted,
+                    graded=len(scores))
+
+
+def _schreiben(db: Session, user_id: UUID, lesson_id: UUID) -> dict:
+    rows = list(db.scalars(select(Writing).where(Writing.lesson_id == lesson_id, Writing.is_published.is_(True),
+                                                 writing_competency_filter(WRITING_COMPETENCY_SCHREIBEN)).order_by(Writing.order_index)))
+    subs = {str(s.writing_id): s for s in db.scalars(select(StudentWriting).where(StudentWriting.user_id == user_id,
+                                                                                     StudentWriting.writing_id.in_([w.id for w in rows])))} if rows else {}
+    return _teacher_graded(rows, subs, "schreiben")
+
+
+def _sprechen(db: Session, user_id: UUID, lesson_id: UUID) -> dict:
+    rows = list(db.scalars(select(Speaking).where(Speaking.lesson_id == lesson_id, Speaking.is_published.is_(True),
+                                                  Speaking.task_kind == TASK_KIND_SPRECHEN).order_by(Speaking.order_index)))
+    subs = {str(s.speaking_id): s for s in db.scalars(select(StudentSpeaking).where(StudentSpeaking.user_id == user_id,
+                                                                                       StudentSpeaking.speaking_id.in_([s.id for s in rows])))} if rows else {}
+    return _teacher_graded(rows, subs, "sprechen")
+
+
+def feedback_of(db: Session, user_id: UUID, lesson_id: UUID) -> dict:
+    row = db.scalar(select(LessonFeedback).where(LessonFeedback.user_id == user_id, LessonFeedback.lesson_id == lesson_id))
+    return {"stars": row.stars if row else None, "comment": row.comment if row else None, "sent_at": row.sent_at if row else None}
+
+
+def lesson_result(db: Session, user_id: UUID, lesson_id: UUID) -> dict:
+    skills = lesson_skill_results(db, user_id, lesson_id)["skills"]
+    sections = [
+        _video(db, user_id, lesson_id),
+        _wortschatz(db, user_id, lesson_id),
+        _auto(skills, "grammatik", "grammatik"),
+        _auto(skills, "lesen", "lesen"),
+        _auto(skills, "hoeren", "hoeren"),
+        _schreiben(db, user_id, lesson_id),
+        _sprechen(db, user_id, lesson_id),
+    ]
+    avail = [s for s in sections if s["available"]]
+    max_available = sum(s["max"] for s in avail)
+    earned = round(sum(s["points"] for s in avail), 1)
+    total = round(earned / max_available * 100) if max_available else None
+    pending = [s["key"] for s in avail if s["status"] == PENDING]
+    # a section is "repeat" when it was started/graded and is below the threshold, or not started at all (graded sections only by the teacher)
+    repeat = [s["key"] for s in avail if s["status"] != PENDING and s["points"] < s["max"] * REPEAT_BELOW]
+    final = bool(avail) and all(s["status"] == DONE for s in avail)
+    return {
+        "lesson_id": lesson_id,
+        "sections": sections,
+        "max_available": max_available,
+        "points": earned,
+        "total": total,
+        "status": "final" if final else ("interim" if avail else NONE),
+        "pending_teacher": pending,
+        "repeat": repeat,
+        "feedback": feedback_of(db, user_id, lesson_id),
+    }
+
+
+def save_feedback(db: Session, user_id: UUID, lesson_id: UUID, stars: int | None, comment: str | None, send: bool) -> LessonFeedback:
+    row = db.scalar(select(LessonFeedback).where(LessonFeedback.user_id == user_id, LessonFeedback.lesson_id == lesson_id))
+    if row is None:
+        row = LessonFeedback(user_id=user_id, lesson_id=lesson_id)
+        db.add(row)
+    row.stars = stars
+    row.comment = (comment or "").strip()[:2000] or None
+    if send:
+        row.sent_at = datetime.now(timezone.utc)
+    db.flush()
+    return row
+
+
+def has_submission(db: Session, user_id: UUID, lesson_id: UUID, kind: str) -> bool:
+    if kind == "schreiben":
+        q = select(StudentWriting.id).join(Writing, Writing.id == StudentWriting.writing_id).where(
+            StudentWriting.user_id == user_id, Writing.lesson_id == lesson_id, Writing.is_published.is_(True),
+            writing_competency_filter(WRITING_COMPETENCY_SCHREIBEN), StudentWriting.submitted_at.is_not(None))
+    else:
+        q = select(StudentSpeaking.id).join(Speaking, Speaking.id == StudentSpeaking.speaking_id).where(
+            StudentSpeaking.user_id == user_id, Speaking.lesson_id == lesson_id, Speaking.is_published.is_(True),
+            Speaking.task_kind == TASK_KIND_SPRECHEN, StudentSpeaking.submitted_at.is_not(None))
+    return db.scalar(q.limit(1)) is not None

@@ -15,6 +15,7 @@ import {
 } from "@/features/lessons/services/speaking-submission-service";
 
 import AiEvaluationCard from "../common/ai-evaluation-card";
+import { useWegLayout } from "../common/weg-context";
 
 type Stage = "idle" | "preparing" | "recording" | "paused" | "recorded" | "submitting";
 
@@ -57,6 +58,7 @@ function formatTime(seconds: number): string {
  * review — no fake recorder. */
 export default function SpeakingTaskRecorder({ speaking }: { speaking: LessonSpeaking }) {
   const queryClient = useQueryClient();
+  const wegLayout = useWegLayout();
   const { t } = useTranslation();
   const ai = !!speaking.ai_evaluation_enabled;
   const minDuration = speaking.min_duration_seconds ?? 0;
@@ -228,6 +230,7 @@ export default function SpeakingTaskRecorder({ speaking }: { speaking: LessonSpe
       const extension = EXTENSION_BY_MIME[blobRef.current.mimeType.split(";")[0]] ?? "webm";
       const result = await submitSpeakingRecording(speaking.id, blobRef.current.blob, elapsed, extension);
       queryClient.setQueryData(["speaking-submission", speaking.id], result);
+      wegLayout.onSubmitted?.("sprechen");
       queryClient.invalidateQueries({ queryKey: ["section-gate"] });
       queryClient.invalidateQueries({ queryKey: ["lesson-skill-results", speaking.lesson_id] });
       if (existingAudioUrl) URL.revokeObjectURL(existingAudioUrl);
