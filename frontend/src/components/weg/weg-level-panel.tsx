@@ -130,6 +130,7 @@ function SaleStrip({ summary }: { summary: LmsLevelSummary }) {
   const btn = "inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-bold !text-white hover:opacity-90";
   return (
     <div className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-2xl border border-[#dde4f3] bg-white px-4 py-3 text-sm" data-testid="weg-sale" data-status={status}>
+      <span className="rounded-full bg-[#eef3ff] px-2.5 py-1 text-xs font-bold text-[#141c36]" data-testid="lms-level-status">{t(`hub.status.${status}`)}</span>
       {sale.owned ? (
         <>
           <span className="rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-semibold text-emerald-700">{t("lms.owned")}</span>
@@ -142,9 +143,7 @@ function SaleStrip({ summary }: { summary: LmsLevelSummary }) {
         </span>
       ) : (
         <>
-          {sale.coming_soon ? (
-            <span className="inline-flex items-center gap-1 rounded-full bg-[#f3f6fd] px-2.5 py-1 text-xs font-bold text-[#6b7694]"><Lock size={11} /> {t("lms.comingSoon")}</span>
-          ) : sale.offer?.purchasable && sale.offer.sale_price ? (
+          {sale.offer?.purchasable && sale.offer.sale_price ? (
             <span className="rounded-full bg-[#e7efff] px-2.5 py-1 text-xs font-bold text-[#1565d8]" data-testid="lms-level-price">
               {t("lms.som", { n: sale.offer.sale_price.toLocaleString("ru-RU").replace(/ /g, " ") })}
             </span>

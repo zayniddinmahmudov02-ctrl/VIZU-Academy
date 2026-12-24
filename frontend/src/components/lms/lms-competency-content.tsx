@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowRight, PartyPopper } from "lucide-react";
 
+import { useWegLayout } from "@/components/lesson-player/common/weg-context";
 import GrammarSection from "@/components/lesson-player/grammar/grammar-section";
 import ListeningSection from "@/components/lesson-player/listening/listening-section";
 import FinalTestSection from "@/components/lesson-player/quiz/final-test-section";
@@ -14,12 +15,14 @@ import ExerciseSets, { useExercises } from "@/components/lesson-player/skill-tes
 import SpeakingSection from "@/components/lesson-player/speaking/speaking-section";
 import WortschatzSection from "@/components/lesson-player/vocabulary/wortschatz-section";
 import WritingSection from "@/components/lesson-player/writing/writing-section";
+import WegIllustration from "@/components/weg/weg-illustration";
 import { getLessonSpeakings } from "@/features/lessons/services/speaking-service";
 import { COMPETENCY_META, competencyHref } from "@/features/lms/competencies";
 import type { LmsCompetency, LmsLesson, LmsResource, LmsVideo } from "@/features/lms/types";
 import { useTranslation } from "@/lib/i18n/use-translation";
 
 import LmsImageGallery from "./lms-image-gallery";
+
 import LmsResourceList from "./lms-resource-list";
 import LmsVideos from "./lms-video";
 
@@ -112,6 +115,7 @@ export default function LmsCompetencyContent({
 }) {
   const lessonId = data.lesson.id;
   const kind = competency.kind;
+  const { slide } = useWegLayout();
   // Einführung videos (the default) are shown in Video-Unterricht before it — not twice
   const videos = kind === "EINFUEHRUNG" ? [] : data.videos.filter((v) => v.competency === kind);
   const kindResources = data.resources.filter((r) => r.competency === kind);
@@ -187,7 +191,8 @@ export default function LmsCompetencyContent({
              data-testid="lms-competency-body"
              dangerouslySetInnerHTML={{ __html: competency.body }} />
       )}
-      <LmsImageGallery images={images} />
+      {/* Mein Weg: big framed pictures, none on Wortschatz / Grammatik */}
+      {slide ? (kind === "WORTSCHATZ" || kind === "GRAMMATIK" ? null : <WegIllustration images={images} />) : <LmsImageGallery images={images} />}
       <LmsVideos lessonId={lessonId} videos={videos} onReload={reloadVideos} />
       {section}
       <LmsResourceList resources={resources} onReload={reloadResources} />

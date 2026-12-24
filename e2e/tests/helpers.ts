@@ -75,3 +75,16 @@ export async function loginViaForm(page: Page, email: string, password: string, 
   if ((await box.isChecked()) !== remember) await box.click();
   await page.getByRole("button", { name: "Kirish", exact: true }).click();
 }
+
+/** Mein Weg map on /kurse: open the panel of one level (SVG circle) and wait for it. */
+export async function openMapLevel(page: Page, level: string) {
+  await page.getByTestId("weg-map").waitFor();
+  await page.locator(`[data-testid="weg-level"][data-level="${level}"]`).dispatchEvent("click");
+  await page.getByTestId("weg-level-panel").waitFor();
+}
+
+/** In the open panel: choose lesson n and return the "open lesson" link. */
+export async function pickMapLesson(page: Page, n: number) {
+  await page.locator(`[data-testid="weg-node"][data-number="${n}"]`).click();
+  return page.getByTestId("weg-open-lesson");
+}

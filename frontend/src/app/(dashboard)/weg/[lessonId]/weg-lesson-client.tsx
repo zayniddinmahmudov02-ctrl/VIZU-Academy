@@ -76,6 +76,7 @@ export default function WegLessonClient({ lessonId }: { lessonId: string }) {
   // "Yuborish" of Schreiben / Sprechen: tell the teachers (best effort — the answer itself is already saved)
   const layout = useMemo(() => ({
     split: SPLIT.includes(current),
+    slide: true,
     onSubmitted: (k: "schreiben" | "sprechen") => { notifyWegTeacher(lessonId, k).catch(() => undefined); },
   }), [current, lessonId]);
 
@@ -121,12 +122,14 @@ export default function WegLessonClient({ lessonId }: { lessonId: string }) {
 
       <section className="mx-auto flex w-full max-w-[1123px] flex-col overflow-hidden bg-white text-[#141c36] shadow-[0_8px_30px_#1b2a5520] lg:min-h-[794px]" style={{ borderBottom: "8px solid var(--lv)" }}
                data-testid="weg-sheet" data-sheet={current}>
-        <header className="flex flex-wrap items-center justify-between gap-2 bg-[var(--lv)] px-4 py-3.5 text-white sm:px-9 sm:py-4">
-          <div><b className="mr-3.5 text-xl sm:text-2xl">{SHEET_TITLE[current]}</b><i className="text-sm not-italic opacity-80">{t(HINT[current])}</i></div>
-          <em className="text-[13px] not-italic">{t("weg.lessonDot", { n: data.lesson.number })} · {data.lesson.title} · {level}</em>
+        <header className="flex flex-wrap items-center justify-between gap-2 bg-[var(--lv)] px-4 py-4 text-white sm:px-9 sm:py-5">
+          <div><b className="mr-4 text-2xl sm:text-4xl">{SHEET_TITLE[current]}</b><i className="text-base not-italic opacity-85 sm:text-lg">{t(HINT[current])}</i></div>
+          <em className="text-sm not-italic sm:text-base">{t("weg.lessonDot", { n: data.lesson.number })} · {data.lesson.title} · {level}</em>
         </header>
         <div className="lms-paper min-w-0 flex-1 !rounded-none !shadow-none sm:!p-8">
-          <WegLayoutProvider value={layout}>{body}</WegLayoutProvider>
+          <div className="weg-slide" data-sheet={current}>
+            <WegLayoutProvider value={layout}>{body}</WegLayoutProvider>
+          </div>
           <div className="mt-8 flex flex-wrap justify-between gap-3">
             {idx > 0 ? (
               <button type="button" onClick={() => go(sheets[idx - 1])} data-testid="weg-prev" className="inline-flex items-center gap-1.5 rounded-[9px] border border-[#d5ddee] bg-white px-3.5 py-2 text-sm font-semibold"><ArrowLeft size={14} /> {SHEET_TITLE[sheets[idx - 1]]}</button>

@@ -4,7 +4,7 @@ import path from "node:path";
 
 import { expect, test, type Page } from "@playwright/test";
 
-import { createStudent, loginViaForm, PASSWORD } from "./helpers";
+import { createStudent, loginViaForm, openMapLevel, PASSWORD } from "./helpers";
 
 // Student navigation redesign (2026-11-15): one "A1–C1 Kurse" entry + five hub cards, the language switcher on top of the sidebar
 // (and of the mobile drawer), course overview with access statuses, old course URLs, certificates page. Local stack only;
@@ -63,25 +63,27 @@ test.describe("hub and course overview", () => {
     }
   });
 
-  // 2026-12-24: /kurse shows only the Mein Weg map (level cards + tabs removed, /kurse/<level> redirects to /kurse) - rewrite against the map.
-  test.fixme("/kurse: five level cards with their access status (real data)", async ({ page }) => {
+  test("/kurse: the Mein Weg map with five levels and their access status (real data)", async ({ page }) => {
     await login(page);
     await page.goto("/kurse");
-    const cards = page.getByTestId("lms-level-card");
-    await expect(cards).toHaveCount(5);
-    expect(await cards.evaluateAll((els) => els.map((e) => e.getAttribute("data-level")))).toEqual(["A1", "A2", "B1", "B2", "C1"]);
-    const label: Record<string, string> = { ACTIVE: "Aktiv", LOCKED: "Gesperrt", COMING_SOON: "Bald verfügbar", PURCHASE_REQUIRED: "Kauf erforderlich" };
-    for (const c of await cards.all()) {
-      const status = (await c.getAttribute("data-status"))!;
+    await expect(page.getByTestId("lms-level-card")).toHaveCount(0); // the old card grid and tabs are gone
+    await expect(page.getByTestId("courses-tab-all")).toHaveCount(0);
+    const levels = page.getByTestId("weg-level");
+    await expect(levels).toHaveCount(5);
+    expect(await levels.evaluateAll((els) => els.map((e) => e.getAttribute("data-level")))).toEqual(["A1", "A2", "B1", "B2", "C1"]);
+    const label: Record<string, string> = { ACTIVE: "Aktiv", LOCKED: "Gesperrt", COMING_SOON: "Bald verfügbar", PURCHASE_REQUIRED: "Kauf erforderlich", EXPIRED: "Abgelaufen" };
+    for (const level of ["A1", "A2", "B1", "B2", "C1"]) {
+      await openMapLevel(page, level);
+      const sale = page.getByTestId("weg-sale");
+      const status = (await sale.getAttribute("data-status"))!;
       expect(Object.keys(label)).toContain(status);
-      await expect(c.getByTestId("lms-level-status")).toHaveText(label[status]);
-      expect((await c.getAttribute("data-coming-soon")) === "true").toBe(status === "COMING_SOON");
+      await expect(sale.getByTestId("lms-level-status")).toHaveText(label[status]);
+      await page.getByTestId("weg-panel-close").click();
     }
     await noOverflow(page);
   });
 
-  // 2026-12-24: /kurse shows only the Mein Weg map (level cards + tabs removed, /kurse/<level> redirects to /kurse) - rewrite against the map.
-  test.fixme("/kurse: status mapping ACTIVE / PURCHASE_REQUIRED / LOCKED / COMING_SOON follows the backend data, texts per language", async ({ page }) => {
+  test("/kurse: status mapping ACTIVE / PURCHASE_REQUIRED / LOCKED / COMING_SOON follows the backend data, texts per language", async ({ page }) => {
     await login(page);
     const sales: Record<string, Record<string, boolean>> = {
       A1: { owned: true, coming_soon: false, sales_enabled: true, sales_closed: false },
@@ -97,26 +99,33 @@ test.describe("hub and course overview", () => {
       await route.fulfill({ response: res, json: body });
     });
     await page.goto("/kurse");
-    const status = (level: string) => page.locator(`[data-testid="lms-level-card"][data-level="${level}"]`);
+    const sale = page.getByTestId("weg-sale");
+    const chip = async (level: string) => {
+      await openMapLevel(page, level);
+      const text = await sale.getByTestId("lms-level-status").innerText();
+      await page.getByTestId("weg-panel-close").click();
+      return text;
+    };
     const expected = { A1: "ACTIVE", A2: "PURCHASE_REQUIRED", B1: "LOCKED", B2: "COMING_SOON", C1: "LOCKED" };
-    for (const [level, s] of Object.entries(expected)) await expect(status(level)).toHaveAttribute("data-status", s);
-    const chip = (level: string) => status(level).getByTestId("lms-level-status");
-    await expect(chip("A1")).toHaveText("Aktiv");
-    await expect(chip("A2")).toHaveText("Kauf erforderlich");
+    for (const [level, s] of Object.entries(expected)) {
+      await openMapLevel(page, level);
+      await expect(sale).toHaveAttribute("data-status", s);
+      await page.getByTestId("weg-panel-close").click();
+    }
+    expect(await chip("A1")).toBe("Aktiv");
+    expect(await chip("A2")).toBe("Kauf erforderlich");
 
     await page.evaluate(() => localStorage.setItem("vizu-language", JSON.stringify({ state: { language: "uz" }, version: 0 })));
     await page.reload();
-    await expect(chip("A1")).toHaveText("Faol");
-    await expect(chip("A2")).toHaveText("Xarid kerak");
-    await expect(chip("B1")).toHaveText("Yopiq");
-    await expect(chip("B2")).toHaveText("Tez orada");
-    await expect(status("A1")).toContainText("Nemis tilida birinchi qadamlar");
+    expect(await chip("A1")).toBe("Faol");
+    expect(await chip("A2")).toBe("Xarid kerak");
+    expect(await chip("B1")).toBe("Yopiq");
+    expect(await chip("B2")).toBe("Tez orada");
     await page.evaluate(() => localStorage.setItem("vizu-language", JSON.stringify({ state: { language: "en" }, version: 0 })));
     await page.reload();
-    await expect(chip("A1")).toHaveText("Active");
-    await expect(chip("A2")).toHaveText("Purchase required");
-    await expect(chip("B2")).toHaveText("Coming soon");
-    await expect(status("A1")).toContainText("First steps in German");
+    expect(await chip("A1")).toBe("Active");
+    expect(await chip("A2")).toBe("Purchase required");
+    expect(await chip("B2")).toBe("Coming soon");
   });
 
   test("old course URLs land on the Mein Weg map", async ({ page }) => {

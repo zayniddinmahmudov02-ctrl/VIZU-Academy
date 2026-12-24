@@ -1,12 +1,16 @@
 # AI work state (2026-12-24, overwrite each session)
+## Mein Weg sheets as book slides (worktree branch `weg-slides` = D:\vz_tmp\work\wt, based on play-store-release 5e404a39; NOT committed)
 
-## /kurse = Mein Weg only + vertical phone map (LOCAL ONLY, not deployed, not pushed)
-
-- Owner: remove the old A1–C1 level-card navigation, lessons open only via Mein Weg, map vertical on phones. Done: `kurse-page-client.tsx` (map + online-courses list), `kurse/[level]/page.tsx` redirects to `/kurse`, `weg-map.tsx` phone variant.
-- Checked locally (Pixel 7, Chrome): vertical layout, scrollWidth = clientWidth, 100 dots, dot click opens the panel, desktop 1280 stays landscape, `/kurse/a1` → `/kurse`; tsc, eslint, unit 219/219.
-- E2E: 7 tests on the old cards are `test.fixme` (dashboard-nav ×2, course-access-expiry ×2, enrollment-invites ×1, lesson-gating ×2) — rewrite against the map; NOT run (no seeded E2E stack).
-- Next: owner says "deploy" → overlay `d` on `517bcc68`, frontend only.
-
+- Owner: Wortschatz / Grammatik / Natijalar without pictures, the rest as in the design, bigger text, book-slide look. Done: `.weg-slide` (globals.css), `WegLayout.slide`, `weg-illustration.tsx`, status chip in the level panel. Checked: desktop + phone screenshots, tsc, eslint, unit 219/219, E2E (23 tests) pass. Owner's checkout is on `main` (no Mein Weg files): the work lives only in the worktree until committed.
+
+## /kurse = Mein Weg only + vertical phone map (DEPLOYED 2026-12-24 as `afc65424`, slot .next-a, not pushed)
+
+- Owner: remove the old A1–C1 level-card navigation, lessons open only via Mein Weg, map vertical on phones. Done: `kurse-page-client.tsx` (map + online-courses list), `kurse/[level]/page.tsx` redirects to `/kurse`, `weg-map.tsx` phone variant.
+- Checked locally (Pixel 7, Chrome): vertical layout, scrollWidth = clientWidth, 100 dots, dot click opens the panel, desktop 1280 stays landscape, `/kurse/a1` → `/kurse`; tsc, eslint, unit 219/219.
+- E2E: the 7 former `test.fixme` specs are rewritten against the map and PASS locally (course-access-expiry, dashboard-nav ×2, enrollment-invites, lesson-gating ×2 + dashboard-layout); new `weg-slides.spec.ts` passes.
+- Overlay `e` (`c65abea5`, ref `refs/vizu/deploy-20261224e`, on `afc65424`): level panel `SaleStrip` (price / enrol / renew / payment / access-until, hidden in Play). Bundle fetched on the server, `--check` OK; DEPLOYED (`DEPLOY_OK`, backup `pre-deploy-c65abea5-20261224-125442`).
+- Rollback: `frontend/.deploy/active.env.prev` -> `active.env` + restart vizu-frontend (previous slot .next-b).
+
 ## Google Play preparation (branch `play-store-release`; web + backend DEPLOYED 2026-12-24 as `517bcc68`, nothing pushed)
 
 - Owner: "prepare everything on your side, payment is by card, Play Billing not needed". Play Payments policy forbids in-app card payment for digital courses, so the Play build is
