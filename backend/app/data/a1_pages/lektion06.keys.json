@@ -6,6 +6,9 @@
   "grammatik": {
    "status": "confirmed"
   },
+  "lesen": {
+   "status": "confirmed"
+  },
   "hoeren": {
    "status": "confirmed"
   },
@@ -312,6 +315,13 @@
    "section": "grammatik",
    "accept": [
     "keine"
+   ]
+  },
+  "p133_1": {
+   "section": "lesen",
+   "accept": [
+    "Markus frühstückt um 7 Uhr.",
+    "Markus frühstückt um 7 Uhr"
    ]
   },
   "p134_1": {

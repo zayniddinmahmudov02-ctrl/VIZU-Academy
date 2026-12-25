@@ -6,9 +6,6 @@
   "grammatik": {
    "status": "confirmed"
   },
-  "lesen": {
-   "status": "confirmed"
-  },
   "hoeren": {
    "status": "confirmed"
   }
@@ -144,24 +141,6 @@
    "section": "grammatik",
    "accept": [
     "sahen"
-   ]
-  },
-  "p162_3": {
-   "section": "lesen",
-   "accept": [
-    "Sie isst Croissants"
-   ]
-  },
-  "p162_4": {
-   "section": "lesen",
-   "accept": [
-    "Sie trinkt Kaffee"
-   ]
-  },
-  "p162_7": {
-   "section": "lesen",
-   "accept": [
-    "Sie kauft Souvenirs"
    ]
   },
   "p165_1": {

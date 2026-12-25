@@ -9,9 +9,6 @@
   "lesen": {
    "status": "confirmed"
   },
-  "hoeren": {
-   "status": "confirmed"
-  },
   "wiederholung": {
    "status": "confirmed"
   }
@@ -171,24 +168,6 @@
    "section": "lesen",
    "accept": [
     "R"
-   ]
-  },
-  "p112_1": {
-   "section": "hoeren",
-   "accept": [
-    "Im Sommerlager"
-   ]
-  },
-  "p112_4": {
-   "section": "hoeren",
-   "accept": [
-    "Er war traurig"
-   ]
-  },
-  "p112_7": {
-   "section": "hoeren",
-   "accept": [
-    "Sie sind Brüder"
    ]
   },
   "p119_1": {

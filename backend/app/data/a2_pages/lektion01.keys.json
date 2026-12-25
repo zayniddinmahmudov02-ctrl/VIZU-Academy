@@ -3,9 +3,6 @@
  "level": "A2",
  "source": "VIZU-Deutsch_A2_Kalitlar.pdf",
  "sections": {
-  "grammatik": {
-   "status": "confirmed"
-  },
   "lesen": {
    "status": "confirmed"
   },
@@ -14,73 +11,6 @@
   }
  },
  "answers": {
-  "p11_1": {
-   "section": "grammatik",
-   "accept": [
-    "Ich lernte Deutsch"
-   ]
-  },
-  "p11_2": {
-   "section": "grammatik",
-   "accept": [
-    "Ich habe Deutsch gelernt"
-   ]
-  },
-  "p11_4": {
-   "section": "grammatik",
-   "accept": [
-    "Wir haben unsere Großeltern besucht"
-   ]
-  },
-  "p11_6": {
-   "section": "grammatik",
-   "accept": [
-    "Er hat ein neues Auto gekauft"
-   ]
-  },
-  "p11_8": {
-   "section": "grammatik",
-   "accept": [
-    "Sie ist nach Berlin gefahren"
-   ]
-  },
-  "p11_10": {
-   "section": "grammatik",
-   "accept": [
-    "Ich habe ein interessantes Buch gelesen"
-   ]
-  },
-  "p11_12": {
-   "section": "grammatik",
-   "accept": [
-    "Er hat eine E-Mail geschrieben"
-   ]
-  },
-  "p12_3": {
-   "section": "grammatik",
-   "accept": [
-    "Wo wohntest du?",
-    "Wo wohntest du"
-   ]
-  },
-  "p12_8": {
-   "section": "grammatik",
-   "accept": [
-    "Sie hat im Büro gearbeitet"
-   ]
-  },
-  "p12_10": {
-   "section": "grammatik",
-   "accept": [
-    "Wir haben zusammen zu Abend gegessen"
-   ]
-  },
-  "p12_12": {
-   "section": "grammatik",
-   "accept": [
-    "Er ist um acht Uhr gekommen"
-   ]
-  },
   "p13_1": {
    "section": "lesen",
    "accept": [

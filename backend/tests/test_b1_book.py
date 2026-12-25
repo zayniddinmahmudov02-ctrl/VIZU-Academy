@@ -143,7 +143,7 @@ class TestB1BookEndpoints(unittest.TestCase):
         s.add(lang)
         s.flush()
         cls.lessons = {}
-        for level in ("A1", "B1"):
+        for level in ("A1", "B2", "B1"):
             course = Course(language_id=lang.id, level=level, title=f"{level} b1book {tag}", order_index=1, is_active=True)
             s.add(course)
             s.flush()
@@ -214,7 +214,10 @@ class TestB1BookEndpoints(unittest.TestCase):
         self.assertEqual(r.status_code, 200, r.text)
         self.assertEqual(r.json()["lesson"], 1)
         self.assertNotIn("accept", r.text)
-        self.assertEqual(self.client.get(self.url("A1", "layout")).status_code, 404)
+        self.assertEqual(self.client.get(self.url("B2", "layout")).status_code, 404)  # no book for this level
+        a1 = self.client.get(self.url("A1", "layout"))
+        self.assertEqual((a1.status_code, a1.json()["level"]), (200, "A1"), a1.text)
+        self.assertNotIn('"accept"', a1.text)
 
     def test_03_pages_only_of_this_lesson_private_cache(self):
         self.as_(self.student)
@@ -224,7 +227,7 @@ class TestB1BookEndpoints(unittest.TestCase):
         self.assertIn("private", ok.headers["cache-control"])
         self.assertEqual(self.client.get(self.url("B1", "pages/30")).status_code, 404)  # lesson 2's page
         self.assertEqual(self.client.get(self.url("B1", "pages/6")).status_code, 404)  # in the layout, file not rendered
-        self.assertEqual(self.client.get(self.url("A1", "pages/5")).status_code, 404)
+        self.assertEqual(self.client.get(self.url("B2", "pages/5")).status_code, 404)
 
     def test_04_audio_whitelist_and_no_store(self):
         self.as_(self.student)
@@ -258,7 +261,7 @@ class TestB1BookEndpoints(unittest.TestCase):
         self.assertEqual(self.client.put(self.url("B1", "answers"), json={"answers": {"a1": "R"}, "other": 1}).status_code, 422)
         self.as_(other)  # IDOR: another student sees none of it
         self.assertEqual(self.client.get(self.url("B1", "state")).json()["answers"], {})
-        self.assertEqual(self.client.get(self.url("A1", "state")).status_code, 404)
+        self.assertEqual(self.client.get(self.url("B2", "state")).status_code, 404)
 
     def test_06_closed_section_is_graded_on_the_server_but_hidden_until_the_key_is_confirmed(self):
         from unittest import mock
