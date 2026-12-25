@@ -12,19 +12,16 @@
    "status": "unconfirmed"
   },
   "wiederholung": {
-   "status": "unconfirmed"
+   "status": "confirmed",
+   "confirmed_on": "2026-12-25",
+   "basis": "cell positions checked on the book pages (overlay); answers from VIZU-Deutsch B1 kalit.pdf; section complete (every key has a cell)"
   }
  },
  "check": [
   "Hoeren S.535: Zellen nicht platziert (Anzahl passt nicht zum Schlüssel) – nur Buchseite + Notizfeld",
   "Hoeren: 12 Schlüsselpunkte ohne Zelle (Nr. 1…)",
   "Schreiben: 3 Seiten, 3 Aufgaben (Anzahl aus dem Schlüssel / Standard abgeleitet) – bitte prüfen",
-  "Sprechen: 3 Seiten, 2 Aufgaben (Anzahl aus dem Schlüssel / Standard abgeleitet) – bitte prüfen",
-  "Abschluss-Wiederholung S.548: Zellen nicht platziert",
-  "Abschluss-Wiederholung S.549: Zellen nicht platziert",
-  "Abschluss-Wiederholung S.550: Zellen nicht platziert",
-  "Abschluss-Wiederholung S.555: Zellen nicht platziert",
-  "Abschluss-Wiederholung: 24 Schlüsselpunkte ohne Zelle"
+  "Sprechen: 3 Seiten, 2 Aufgaben (Anzahl aus dem Schlüssel / Standard abgeleitet) – bitte prüfen"
  ],
  "answers": {
   "q522_1": {
@@ -318,13 +315,13 @@
   "q547_1": {
    "section": "wiederholung",
    "accept": [
-    "b"
+    "a"
    ]
   },
   "q547_2": {
    "section": "wiederholung",
    "accept": [
-    "a"
+    "b"
    ]
   },
   "q547_3": {
@@ -348,13 +345,13 @@
   "q547_6": {
    "section": "wiederholung",
    "accept": [
-    "a"
+    "b"
    ]
   },
   "q547_7": {
    "section": "wiederholung",
    "accept": [
-    "b"
+    "a"
    ]
   },
   "q547_8": {
@@ -375,136 +372,179 @@
     "b"
    ]
   },
-  "g547_1": {
+  "q548_1": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "q548_2": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "q548_3": {
+   "section": "wiederholung",
+   "accept": [
+    "c"
+   ]
+  },
+  "q548_4": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "q548_5": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "g548_1": {
    "section": "wiederholung",
    "accept": [
     "noch"
    ]
   },
-  "g547_2": {
+  "g548_2": {
    "section": "wiederholung",
    "accept": [
     "als"
    ]
   },
-  "g547_3": {
+  "g548_3": {
    "section": "wiederholung",
    "accept": [
     "dessen"
    ]
   },
-  "g547_4": {
+  "g548_4": {
    "section": "wiederholung",
    "accept": [
     "oder"
    ]
   },
-  "g547_5": {
+  "g548_5": {
    "section": "wiederholung",
    "accept": [
     "Als"
    ]
   },
-  "g547_6": {
+  "q549_1": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "q549_2": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "q549_3": {
+   "section": "wiederholung",
+   "accept": [
+    "c"
+   ]
+  },
+  "q549_4": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "q549_5": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "g549_1": {
    "section": "wiederholung",
    "accept": [
     "Teilnahme"
    ]
   },
-  "g547_7": {
+  "g549_2": {
    "section": "wiederholung",
    "accept": [
     "ob"
    ]
   },
-  "g547_8": {
+  "g549_3": {
    "section": "wiederholung",
    "accept": [
     "geschriebener"
    ]
   },
-  "g547_9": {
+  "g549_4": {
    "section": "wiederholung",
    "accept": [
     "über"
    ]
   },
-  "g547_10": {
+  "g549_5": {
    "section": "wiederholung",
    "accept": [
     "gelesen"
    ]
   },
-  "g551_1": {
+  "q550_1": {
    "section": "wiederholung",
    "accept": [
-    "odat"
+    "a"
    ]
   },
-  "g551_2": {
+  "q550_2": {
    "section": "wiederholung",
    "accept": [
-    "ishga ariza"
+    "b"
    ]
   },
-  "g551_3": {
+  "q550_3": {
    "section": "wiederholung",
    "accept": [
-    "barqarorlik"
+    "b"
    ]
   },
-  "g551_4": {
+  "q550_4": {
    "section": "wiederholung",
    "accept": [
-    "urf-odat"
+    "b"
    ]
   },
-  "g551_5": {
+  "q550_5": {
    "section": "wiederholung",
    "accept": [
-    "ko‘rsatma, qoida"
+    "a"
    ]
   },
-  "g551_6": {
+  "g550_1": {
    "section": "wiederholung",
    "accept": [
-    "taqiqlamoq"
+    "Laut",
+    "Nach"
    ]
   },
-  "g551_7": {
+  "g550_2": {
    "section": "wiederholung",
    "accept": [
-    "das Fest"
+    "zufolge"
    ]
   },
-  "g551_8": {
+  "g550_3": {
    "section": "wiederholung",
    "accept": [
-    "das Gericht"
+    "nach"
    ]
   },
-  "g551_9": {
+  "g550_4": {
    "section": "wiederholung",
    "accept": [
-    "die Strafe"
-   ]
-  },
-  "g551_10": {
-   "section": "wiederholung",
-   "accept": [
-    "der Stau"
-   ]
-  },
-  "g551_11": {
-   "section": "wiederholung",
-   "accept": [
-    "die Gesellschaft"
-   ]
-  },
-  "g551_12": {
-   "section": "wiederholung",
-   "accept": [
-    "die Umwelt"
+    "Laut"
    ]
   },
   "q552_1": {
@@ -595,6 +635,36 @@
    "section": "wiederholung",
    "accept": [
     "b"
+   ]
+  },
+  "q555_1": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "q555_2": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "q555_3": {
+   "section": "wiederholung",
+   "accept": [
+    "c"
+   ]
+  },
+  "q555_4": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "q555_5": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
    ]
   }
  }
