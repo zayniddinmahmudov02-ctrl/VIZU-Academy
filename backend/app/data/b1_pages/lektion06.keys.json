@@ -12,7 +12,9 @@
    "basis": "cell positions checked on the book pages (overlay); answers from VIZU-Deutsch B1 kalit.pdf; section complete (every key has a cell)"
   },
   "wiederholung": {
-   "status": "unconfirmed"
+   "status": "confirmed",
+   "confirmed_on": "2026-12-25",
+   "basis": "cell positions checked on the book pages (overlay); answers from VIZU-Deutsch B1 kalit.pdf; section complete (every key has a cell)"
   }
  },
  "check": [
@@ -22,10 +24,7 @@
   "Hoeren: 6 Schlüsselpunkte ohne Zelle (Nr. 1…)",
   "Hoeren: freie / nicht automatisch prüfbare Aufgabe (Kreuzworträtsel, Zuordnung ohne Lücke o. Ä.) – Notizfeld",
   "Schreiben: 2 Seiten, 2 Aufgaben (Anzahl aus dem Schlüssel / Standard abgeleitet) – bitte prüfen",
-  "Sprechen: 1 Seiten, 2 Aufgaben (Anzahl aus dem Schlüssel / Standard abgeleitet) – bitte prüfen",
-  "Wiederholung 2 S.128: Zellen nicht platziert",
-  "Wiederholung 2 S.130: Zellen nicht platziert",
-  "Wiederholung 2: 10 Schlüsselpunkte ohne Zelle"
+  "Sprechen: 1 Seiten, 2 Aufgaben (Anzahl aus dem Schlüssel / Standard abgeleitet) – bitte prüfen"
  ],
  "answers": {
   "g115_1": {
@@ -367,25 +366,25 @@
   "q127_1": {
    "section": "wiederholung",
    "accept": [
-    "b"
+    "a"
    ]
   },
   "q127_2": {
    "section": "wiederholung",
    "accept": [
-    "a"
+    "b"
    ]
   },
   "q127_3": {
    "section": "wiederholung",
    "accept": [
-    "b"
+    "c"
    ]
   },
   "q127_4": {
    "section": "wiederholung",
    "accept": [
-    "c"
+    "b"
    ]
   },
   "q127_5": {
@@ -394,106 +393,94 @@
     "a"
    ]
   },
-  "g127_5": {
+  "q128_1": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "q128_2": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "q128_3": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "q128_4": {
+   "section": "wiederholung",
+   "accept": [
+    "c"
+   ]
+  },
+  "q128_5": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "g128_1": {
    "section": "wiederholung",
    "accept": [
     "uns"
    ]
   },
-  "g127_6": {
+  "g128_2": {
    "section": "wiederholung",
    "accept": [
     "sich"
    ]
   },
-  "g127_7": {
+  "g128_3": {
    "section": "wiederholung",
    "accept": [
     "wäre"
    ]
   },
-  "g127_8": {
+  "g128_4": {
    "section": "wiederholung",
    "accept": [
     "solltest"
    ]
   },
-  "g127_9": {
+  "g128_5": {
    "section": "wiederholung",
    "accept": [
     "mich"
    ]
   },
-  "g129_1": {
+  "q130_1": {
    "section": "wiederholung",
    "accept": [
-    "rivojlanish"
+    "R"
    ]
   },
-  "g129_2": {
+  "q130_2": {
    "section": "wiederholung",
    "accept": [
-    "aholi"
+    "F"
    ]
   },
-  "g129_3": {
+  "q130_3": {
    "section": "wiederholung",
    "accept": [
-    "ishga ariza"
+    "F"
    ]
   },
-  "g129_4": {
+  "q130_4": {
    "section": "wiederholung",
    "accept": [
-    "ish suhbati"
+    "R"
    ]
   },
-  "g129_5": {
+  "q130_5": {
    "section": "wiederholung",
    "accept": [
-    "malaka oshirish"
-   ]
-  },
-  "g129_6": {
-   "section": "wiederholung",
-   "accept": [
-    "imtihondan o‘tmoq"
-   ]
-  },
-  "g129_7": {
-   "section": "wiederholung",
-   "accept": [
-    "der Beruf"
-   ]
-  },
-  "g129_8": {
-   "section": "wiederholung",
-   "accept": [
-    "das Gehalt"
-   ]
-  },
-  "g129_9": {
-   "section": "wiederholung",
-   "accept": [
-    "die Wirtschaft"
-   ]
-  },
-  "g129_10": {
-   "section": "wiederholung",
-   "accept": [
-    "die Erfahrung"
-   ]
-  },
-  "g129_11": {
-   "section": "wiederholung",
-   "accept": [
-    "der Kollege"
-   ]
-  },
-  "g129_12": {
-   "section": "wiederholung",
-   "accept": [
-    "die Ausbildung"
+    "F"
    ]
   },
   "q131_1": {

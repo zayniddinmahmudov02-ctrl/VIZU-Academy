@@ -12,17 +12,15 @@
    "status": "unconfirmed"
   },
   "wiederholung": {
-   "status": "unconfirmed"
+   "status": "confirmed",
+   "confirmed_on": "2026-12-25",
+   "basis": "cell positions checked on the book pages (overlay); answers from VIZU-Deutsch B1 kalit.pdf; section complete (every key has a cell)"
   }
  },
  "check": [
   "Hoeren: 17 Schlüsselpunkte ohne Zelle (Nr. 1…)",
   "Schreiben: 2 Seiten, 3 Aufgaben (Anzahl aus dem Schlüssel / Standard abgeleitet) – bitte prüfen",
-  "Sprechen: 3 Seiten, 2 Aufgaben (Anzahl aus dem Schlüssel / Standard abgeleitet) – bitte prüfen",
-  "Wiederholung 5 S.376: Zellen nicht platziert",
-  "Wiederholung 5 S.378: Zellen nicht platziert",
-  "Wiederholung 5 S.380: Zellen nicht platziert",
-  "Wiederholung 5: 21 Schlüsselpunkte ohne Zelle"
+  "Sprechen: 3 Seiten, 2 Aufgaben (Anzahl aus dem Schlüssel / Standard abgeleitet) – bitte prüfen"
  ],
  "answers": {
   "q354_1": {
@@ -283,6 +281,42 @@
     "c"
    ]
   },
+  "q376_1": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "q376_2": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "q376_3": {
+   "section": "wiederholung",
+   "accept": [
+    "c"
+   ]
+  },
+  "q376_4": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "q376_5": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "g376_4": {
+   "section": "wiederholung",
+   "accept": [
+    "Entwicklung"
+   ]
+  },
   "q377_1": {
    "section": "wiederholung",
    "accept": [
@@ -313,36 +347,6 @@
     "b"
    ]
   },
-  "g377_5": {
-   "section": "wiederholung",
-   "accept": [
-    "munosabat"
-   ]
-  },
-  "g377_6": {
-   "section": "wiederholung",
-   "accept": [
-    "ishonmoq"
-   ]
-  },
-  "g377_7": {
-   "section": "wiederholung",
-   "accept": [
-    "jamiyat"
-   ]
-  },
-  "g377_8": {
-   "section": "wiederholung",
-   "accept": [
-    "saylov"
-   ]
-  },
-  "g377_9": {
-   "section": "wiederholung",
-   "accept": [
-    "chegirmali taklif"
-   ]
-  },
   "q379_1": {
    "section": "wiederholung",
    "accept": [
@@ -371,6 +375,36 @@
    "section": "wiederholung",
    "accept": [
     "R"
+   ]
+  },
+  "q380_1": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "q380_2": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "q380_3": {
+   "section": "wiederholung",
+   "accept": [
+    "c"
+   ]
+  },
+  "q380_4": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "q380_5": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
    ]
   }
  }

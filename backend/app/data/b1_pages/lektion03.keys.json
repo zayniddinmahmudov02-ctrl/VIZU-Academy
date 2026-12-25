@@ -19,13 +19,15 @@
    "basis": "cell positions checked on the book pages (overlay); answers from VIZU-Deutsch B1 kalit.pdf; section complete (every key has a cell)"
   },
   "wiederholung": {
-   "status": "unconfirmed"
+   "status": "confirmed",
+   "confirmed_on": "2026-12-25",
+   "basis": "cell positions checked on the book pages (overlay); answers from VIZU-Deutsch B1 kalit.pdf; section complete (every key has a cell)"
   }
  },
  "check": [
   "Lesen 3 (S. 53): Schlüssel nennt nur 'um / Statt … zu / um … zu / ohne … zu' für 7 Lücken; Zuordnung (um, Statt, zu, ohne, zu, ohne, zu) aus dem Satzsinn abgeleitet – bitte prüfen.",
-  "Wiederholung 1 / Wortschatz (S. 67): die Übersetzungen ins Usbekische (Teil A) haben oft mehrere richtige Formen; der Schlüssel nennt nur eine – bitte prüfen.",
-  "Wiederholung 1 / D (S. 66): freie Sätze – nicht automatisch bewertet (Muster im Schlüssel: 'Ich mache Sport, um gesund zu bleiben.' u. a.)."
+  "Wiederholung 1 / D (S. 66): freie Sätze – nicht automatisch bewertet (Muster im Schlüssel: 'Ich mache Sport, um gesund zu bleiben.' u. a.).",
+  "Wiederholung 1 / Wortschatz (S. 67): Übersetzungen haben mehrere richtige Formen – freie Eingabe (Lehrkraft prüft), nicht automatisch bewertet."
  ],
  "answers": {
   "g47_1": {
@@ -632,96 +634,6 @@
    "section": "wiederholung",
    "accept": [
     "b"
-   ]
-  },
-  "w1_67_1": {
-   "section": "wiederholung",
-   "accept": [
-    "bo‘sh vaqt",
-    "bo'sh vaqt",
-    "bo`sh vaqt",
-    "boʻsh vaqt"
-   ]
-  },
-  "w1_67_2": {
-   "section": "wiederholung",
-   "accept": [
-    "dam olmoq",
-    "dam olmoq",
-    "dam olmoq",
-    "dam olmoq"
-   ]
-  },
-  "w1_67_3": {
-   "section": "wiederholung",
-   "accept": [
-    "maqsad",
-    "maqsad",
-    "maqsad",
-    "maqsad"
-   ]
-  },
-  "w1_67_4": {
-   "section": "wiederholung",
-   "accept": [
-    "erishmoq",
-    "erishmoq",
-    "erishmoq",
-    "erishmoq"
-   ]
-  },
-  "w1_67_5": {
-   "section": "wiederholung",
-   "accept": [
-    "ovqatlanish",
-    "ovqatlanish",
-    "ovqatlanish",
-    "ovqatlanish"
-   ]
-  },
-  "w1_67_6": {
-   "section": "wiederholung",
-   "accept": [
-    "ozmoq",
-    "ozmoq",
-    "ozmoq",
-    "ozmoq"
-   ]
-  },
-  "w1_67_7": {
-   "section": "wiederholung",
-   "accept": [
-    "der Traum"
-   ]
-  },
-  "w1_67_8": {
-   "section": "wiederholung",
-   "accept": [
-    "das Hobby"
-   ]
-  },
-  "w1_67_9": {
-   "section": "wiederholung",
-   "accept": [
-    "die Zukunft"
-   ]
-  },
-  "w1_67_10": {
-   "section": "wiederholung",
-   "accept": [
-    "das Gemüse"
-   ]
-  },
-  "w1_67_11": {
-   "section": "wiederholung",
-   "accept": [
-    "die Gewohnheit"
-   ]
-  },
-  "w1_67_12": {
-   "section": "wiederholung",
-   "accept": [
-    "die Gesundheit"
    ]
   },
   "w1_68_1": {

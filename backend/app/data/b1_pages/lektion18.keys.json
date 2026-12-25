@@ -12,17 +12,16 @@
    "status": "unconfirmed"
   },
   "wiederholung": {
-   "status": "unconfirmed"
+   "status": "confirmed",
+   "confirmed_on": "2026-12-25",
+   "basis": "cell positions checked on the book pages (overlay); answers from VIZU-Deutsch B1 kalit.pdf; section complete (every key has a cell)"
   }
  },
  "check": [
   "Hoeren S.464: Zellen nicht platziert (Anzahl passt nicht zum Schlüssel) – nur Buchseite + Notizfeld",
   "Hoeren: 9 Schlüsselpunkte ohne Zelle (Nr. 1…)",
   "Schreiben: 3 Seiten, 3 Aufgaben (Anzahl aus dem Schlüssel / Standard abgeleitet) – bitte prüfen",
-  "Sprechen: 2 Seiten, 2 Aufgaben (Anzahl aus dem Schlüssel / Standard abgeleitet) – bitte prüfen",
-  "Wiederholung 6 S.474: Zellen nicht platziert",
-  "Wiederholung 6 S.476: Zellen nicht platziert",
-  "Wiederholung 6: 16 Schlüsselpunkte ohne Zelle"
+  "Sprechen: 2 Seiten, 2 Aufgaben (Anzahl aus dem Schlüssel / Standard abgeleitet) – bitte prüfen"
  ],
  "answers": {
   "q449_1": {
@@ -331,6 +330,60 @@
     "c"
    ]
   },
+  "q474_1": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "q474_2": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "q474_3": {
+   "section": "wiederholung",
+   "accept": [
+    "c"
+   ]
+  },
+  "q474_4": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "q474_5": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "g474_1": {
+   "section": "wiederholung",
+   "accept": [
+    "aufgehende"
+   ]
+  },
+  "g474_2": {
+   "section": "wiederholung",
+   "accept": [
+    "geöffnetes"
+   ]
+  },
+  "g474_3": {
+   "section": "wiederholung",
+   "accept": [
+    "bestanden"
+   ]
+  },
+  "g474_4": {
+   "section": "wiederholung",
+   "accept": [
+    "war"
+   ]
+  },
   "q475_1": {
    "section": "wiederholung",
    "accept": [
@@ -389,36 +442,6 @@
    "section": "wiederholung",
    "accept": [
     "um"
-   ]
-  },
-  "g475_6": {
-   "section": "wiederholung",
-   "accept": [
-    "tirbandlik"
-   ]
-  },
-  "g475_7": {
-   "section": "wiederholung",
-   "accept": [
-    "bekat"
-   ]
-  },
-  "g475_8": {
-   "section": "wiederholung",
-   "accept": [
-    "attestat"
-   ]
-  },
-  "g475_9": {
-   "section": "wiederholung",
-   "accept": [
-    "semestr"
-   ]
-  },
-  "g475_10": {
-   "section": "wiederholung",
-   "accept": [
-    "ko‘rgazma"
    ]
   },
   "q477_1": {

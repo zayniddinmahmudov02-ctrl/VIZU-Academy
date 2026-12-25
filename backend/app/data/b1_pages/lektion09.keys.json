@@ -15,7 +15,9 @@
    "basis": "cell positions checked on the book pages (overlay); answers from VIZU-Deutsch B1 kalit.pdf; section complete (every key has a cell)"
   },
   "wiederholung": {
-   "status": "unconfirmed"
+   "status": "confirmed",
+   "confirmed_on": "2026-12-25",
+   "basis": "cell positions checked on the book pages (overlay); answers from VIZU-Deutsch B1 kalit.pdf; section complete (every key has a cell)"
   }
  },
  "check": [
@@ -25,10 +27,7 @@
   "Lesen: 1 Schlüsselpunkte ohne Zelle (Nr. 4…)",
   "Lesen: freie / nicht automatisch prüfbare Aufgabe (Kreuzworträtsel, Zuordnung ohne Lücke o. Ä.) – Notizfeld",
   "Schreiben: 2 Seiten, 1 Aufgaben (Anzahl aus dem Schlüssel / Standard abgeleitet) – bitte prüfen",
-  "Sprechen: 2 Seiten, 2 Aufgaben (Anzahl aus dem Schlüssel / Standard abgeleitet) – bitte prüfen",
-  "Wiederholung 3 S.193: Zellen nicht platziert",
-  "Wiederholung 3 S.194: Zellen nicht platziert",
-  "Wiederholung 3: 19 Schlüsselpunkte ohne Zelle"
+  "Sprechen: 2 Seiten, 2 Aufgaben (Anzahl aus dem Schlüssel / Standard abgeleitet) – bitte prüfen"
  ],
  "answers": {
   "g176_1": {
@@ -401,76 +400,118 @@
     "Bescheid"
    ]
   },
-  "g195_1": {
+  "q193_1": {
    "section": "wiederholung",
    "accept": [
-    "xabar"
+    "b"
    ]
   },
-  "g195_2": {
+  "q193_2": {
    "section": "wiederholung",
    "accept": [
-    "yuklab olmoq"
+    "a"
    ]
   },
-  "g195_3": {
+  "q193_3": {
    "section": "wiederholung",
    "accept": [
-    "harakat"
+    "b"
    ]
   },
-  "g195_4": {
+  "q193_4": {
    "section": "wiederholung",
    "accept": [
-    "sug‘urta kassasi"
+    "c"
    ]
   },
-  "g195_5": {
+  "q193_5": {
    "section": "wiederholung",
    "accept": [
-    "ijara haqi"
+    "a"
    ]
   },
-  "g195_6": {
+  "g193_1": {
    "section": "wiederholung",
    "accept": [
-    "ko‘chib o‘tmoq"
+    "den"
    ]
   },
-  "g195_7": {
+  "g193_2": {
    "section": "wiederholung",
    "accept": [
-    "das Netz"
+    "denen"
    ]
   },
-  "g195_8": {
+  "g193_3": {
    "section": "wiederholung",
    "accept": [
-    "der Journalist"
+    "dessen"
    ]
   },
-  "g195_9": {
+  "g193_4": {
    "section": "wiederholung",
    "accept": [
-    "der Schmerz"
+    "dem"
    ]
   },
-  "g195_10": {
+  "g193_5": {
    "section": "wiederholung",
    "accept": [
-    "das Medikament"
+    "die"
    ]
   },
-  "g195_11": {
+  "q194_1": {
    "section": "wiederholung",
    "accept": [
-    "das Gebäude"
+    "b"
    ]
   },
-  "g195_12": {
+  "q194_2": {
    "section": "wiederholung",
    "accept": [
-    "der Balkon"
+    "a"
+   ]
+  },
+  "q194_3": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "q194_4": {
+   "section": "wiederholung",
+   "accept": [
+    "c"
+   ]
+  },
+  "q194_5": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "g194_1": {
+   "section": "wiederholung",
+   "accept": [
+    "des"
+   ]
+  },
+  "g194_2": {
+   "section": "wiederholung",
+   "accept": [
+    "der"
+   ]
+  },
+  "g194_3": {
+   "section": "wiederholung",
+   "accept": [
+    "einer"
+   ]
+  },
+  "g194_4": {
+   "section": "wiederholung",
+   "accept": [
+    "Wenn"
    ]
   },
   "q196_1": {

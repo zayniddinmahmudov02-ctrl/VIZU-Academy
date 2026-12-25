@@ -356,7 +356,7 @@ class TestB1BookEndpoints(unittest.TestCase):
         keys = b1_book.keys(3)["answers"]
         grammar = [cid for cid, k in keys.items() if k["section"] == "grammatik"]
         repeat = [cid for cid, k in keys.items() if k["section"] == "wiederholung"]
-        self.assertEqual((len(grammar), len(repeat)), (32, 37))
+        self.assertEqual((len(grammar), len(repeat)), (32, 25))  # Wortschatz translations are free text cells (no key)
         # lesson 3 Grammatik = closed gaps (graded like Lesen); lesson 2 Grammatik = free sentences (teacher work): no closed hand-in there
         self.client.put(self.url("B1-3", "answers"), json={"answers": {grammar[0]: "zu reisen", grammar[1]: "machen", "w1_65_1": "a", "w1_65_2": "c"}})
         r = self.client.post(self.url("B1-3", "submit/grammatik"))
@@ -366,7 +366,7 @@ class TestB1BookEndpoints(unittest.TestCase):
         self.assertEqual(self.client.get(self.url("B1-3", "state")).json()["answers"][grammar[0]], "zu reisen")
         r = self.client.post(self.url("B1-3", "submit/wiederholung"))
         self.assertEqual(r.status_code, 200, r.text)
-        self.assertEqual(r.json()["total"], 37)
+        self.assertEqual(r.json()["total"], 25)
         confirmed = {**b1_book.keys(3), "sections": {"grammatik": {"status": "confirmed"}, "wiederholung": {"status": "confirmed"}}}
         with mock.patch.object(b1_book, "keys", return_value=confirmed):
             st = self.client.get(self.url("B1-3", "state")).json()["closed"]
