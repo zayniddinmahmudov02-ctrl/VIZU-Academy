@@ -22,7 +22,7 @@ import { lmsKeys, useLmsLesson } from "@/features/lms/hooks/use-lms";
 import { useLmsLessonSync } from "@/features/lms/hooks/use-lms-sync";
 import { notifyWegTeacher, visitCompetency } from "@/features/lms/services/lms-service";
 import type { LmsLesson } from "@/features/lms/types";
-import { SHEET_KIND, SHEET_TITLE, wegHref, wegSheets, wegStyle, type WegSheet } from "@/features/lms/weg";
+import { SHEET_KIND, SHEET_TITLE, WEG_BOOK_LEVELS, wegHref, wegSheets, wegStyle, wegUnits, type WegSheet } from "@/features/lms/weg";
 import { useTranslation } from "@/lib/i18n/use-translation";
 
 const HINT: Record<WegSheet, string> = {
@@ -39,7 +39,6 @@ const HINT: Record<WegSheet, string> = {
 };
 // the two-column sheets: task / text on the left, questions / answer on the right
 const SPLIT: WegSheet[] = ["lesen", "hoeren", "schreiben", "sprechen"];
-const BOOK_LEVELS = ["A1", "A2", "B1"];
 
 /** "Mein Weg" lesson view: A4-landscape sheets (header, body, footer) in the level colour. Every sheet shows the existing lesson-player
  * section of its competency (same APIs: answers are checked and saved on the server), so nothing is graded in the browser. */
@@ -52,7 +51,7 @@ export default function WegLessonClient({ lessonId }: { lessonId: string }) {
   useLmsLessonSync(lessonId);
   // A1 / A2 / B1 lessons that have a book-page edition show the scanned book pages with the cells on top (the layout endpoint answers 404 -> null
   // for the others, which keep the existing sheets)
-  const { data: b1 } = useB1Layout(lessonId, BOOK_LEVELS.includes(data?.lesson.level ?? "") && Boolean(data?.access.unlocked));
+  const { data: b1 } = useB1Layout(lessonId, WEG_BOOK_LEVELS.includes(data?.lesson.level ?? "") && Boolean(data?.access.unlocked));
   // a Wiederholung that follows this lesson (book edition) is one more tab after the results; a book with a "Frage des Themas" page gets
   // that sheet even on a level whose plain lesson has none (A1)
   const hasRepeat = Boolean(b1?.sections.wiederholung?.length);
@@ -105,6 +104,9 @@ export default function WegLessonClient({ lessonId }: { lessonId: string }) {
 
   const level = data.lesson.level;
   const idx = sheets.indexOf(current);
+  // the tab after the results is named like in the book: "Wiederholung 2", or the closing test after the last lesson
+  const unit = wegUnits(level).find((u) => u.after === data.lesson.number);
+  const titleOf = (s: WegSheet) => (s === "wiederholung" && unit ? `★ ${t(unit.final ? "weg.finalTest" : "weg.unitName", { n: unit.id.slice(1) })}` : SHEET_TITLE[s]);
   const reloadVideos = async () => (await refetch()).data?.videos;
   const reloadResources = async () => (await refetch()).data?.resources;
   const done = (s: WegSheet) => {
@@ -135,7 +137,7 @@ export default function WegLessonClient({ lessonId }: { lessonId: string }) {
         {sheets.map((s, i) => (
           <button key={s} type="button" onClick={() => go(s)} data-testid="weg-tab" data-sheet={s} aria-current={s === current ? "page" : undefined}
                   className={`inline-flex items-center gap-1 rounded-[9px] border px-3 py-2 text-[13px] font-semibold ${s === current ? "border-white bg-[var(--lv)] text-white ring-2 ring-inset ring-white" : "border-[#d5ddee] bg-white text-[#141c36]"}`}>
-            {i + 1}. {SHEET_TITLE[s]}{done(s) && <Check size={13} aria-hidden />}
+            {i + 1}. {titleOf(s)}{done(s) && <Check size={13} aria-hidden />}
           </button>
         ))}
         <span className="flex-1" />
@@ -147,7 +149,7 @@ export default function WegLessonClient({ lessonId }: { lessonId: string }) {
       <section className={`mx-auto flex w-full ${b1Book ? "max-w-[1500px]" : "max-w-[1123px]"} flex-col overflow-hidden bg-white text-[#141c36] shadow-[0_8px_30px_#1b2a5520] lg:min-h-[794px]`} style={{ borderBottom: "8px solid var(--lv)" }}
                data-testid="weg-sheet" data-sheet={current}>
         <header className="flex flex-wrap items-center justify-between gap-2 bg-[var(--lv)] px-4 py-4 text-white sm:px-9 sm:py-5">
-          <div><b className="mr-4 text-2xl sm:text-4xl">{SHEET_TITLE[current]}</b><i className="text-base not-italic opacity-85 sm:text-lg">{t(HINT[current])}</i></div>
+          <div><b className="mr-4 text-2xl sm:text-4xl">{titleOf(current)}</b><i className="text-base not-italic opacity-85 sm:text-lg">{t(current === "wiederholung" && unit?.final ? "weg.finalHint" : HINT[current])}</i></div>
           <em className="text-sm not-italic sm:text-base">{t("weg.lessonDot", { n: data.lesson.number })} · {data.lesson.title} · {level}</em>
         </header>
         <div className="lms-paper min-w-0 flex-1 !rounded-none !shadow-none sm:!p-8">
@@ -156,10 +158,10 @@ export default function WegLessonClient({ lessonId }: { lessonId: string }) {
           </div>
           <div className="mt-8 flex flex-wrap justify-between gap-3">
             {idx > 0 ? (
-              <button type="button" onClick={() => go(sheets[idx - 1])} data-testid="weg-prev" className="inline-flex items-center gap-1.5 rounded-[9px] border border-[#d5ddee] bg-white px-3.5 py-2 text-sm font-semibold"><ArrowLeft size={14} /> {SHEET_TITLE[sheets[idx - 1]]}</button>
+              <button type="button" onClick={() => go(sheets[idx - 1])} data-testid="weg-prev" className="inline-flex items-center gap-1.5 rounded-[9px] border border-[#d5ddee] bg-white px-3.5 py-2 text-sm font-semibold"><ArrowLeft size={14} /> {titleOf(sheets[idx - 1])}</button>
             ) : <span />}
             {idx < sheets.length - 1 ? (
-              <button type="button" onClick={() => go(sheets[idx + 1])} data-testid="weg-next" className="inline-flex items-center gap-1.5 rounded-[9px] bg-[var(--lv)] px-3.5 py-2 text-sm font-semibold text-white">{SHEET_TITLE[sheets[idx + 1]]} <ArrowRight size={14} /></button>
+              <button type="button" onClick={() => go(sheets[idx + 1])} data-testid="weg-next" className="inline-flex items-center gap-1.5 rounded-[9px] bg-[var(--lv)] px-3.5 py-2 text-sm font-semibold text-white">{titleOf(sheets[idx + 1])} <ArrowRight size={14} /></button>
             ) : data.navigation.next ? (
               <Link href={wegHref(data.navigation.next.id)} data-testid="weg-next-lesson" className="inline-flex items-center gap-1.5 rounded-[9px] bg-[var(--lv)] px-3.5 py-2 text-sm font-semibold text-white">{t("weg.nextLesson")}</Link>
             ) : <span />}

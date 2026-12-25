@@ -234,22 +234,6 @@ export default function WegMap({ levels }: { levels: LmsLevelSummary[] }) {
                     </g>
                   );
                 })}
-                {starsOn && (WEG_STARS[lv.level] ?? []).map((s) => {
-                  const pt = starPoint(layout.dots[li], s.after, vertical ? 30 : 25, !!s.final);
-                  const label = s.final ? t("weg.starFinal") : s.id;
-                  const aria = s.final ? t("weg.starFinalAria") : t("weg.starAria", { n: s.after });
-                  return (
-                    <g key={s.id} className="weg-star" tabIndex={0} role="button" aria-label={`${lv.level} ${aria}`} data-testid="weg-star"
-                       data-level={lv.level} data-after={s.after} data-kind={s.final ? "final" : "unit"} aria-busy={going === `${lv.level}-${s.after}?sheet=wiederholung`}
-                       style={{ cursor: going ? "progress" : "pointer", outline: "none" }}
-                       onClick={() => void openLesson(lv.level, s.after, "?sheet=wiederholung")}
-                       onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), void openLesson(lv.level, s.after, "?sheet=wiederholung"))}>
-                      <circle cx={pt.x} cy={pt.y} r={vertical ? 20 : 17} fill="transparent" stroke="none" />
-                      <path d={STAR_PATH} transform={`translate(${pt.x} ${pt.y}) scale(${vertical ? 1.15 : 1})`} fill="#ffce00" stroke={color} strokeWidth={2} strokeLinejoin="round" />
-                      <text x={pt.lx} y={pt.ly} textAnchor="middle" fontSize={vertical ? 11 : 9} fontWeight={800} fill="#141c36" pointerEvents="none">{label}</text>
-                    </g>
-                  );
-                })}
                 <circle className="weg-spin" cx={layout.levels[li].x} cy={layout.levels[li].y} r={60} fill="none" stroke={color} strokeWidth={2} strokeDasharray="14 8" opacity={0.5} pointerEvents="none" />
                 <g className="weg-lv" tabIndex={0} role="button" aria-label={`${lv.level} · ${t("weg.lessonsCount", { n: lv.lessons_target })}`}
                    data-testid="weg-level" data-level={lv.level} style={{ cursor: "pointer", outline: "none" }}
@@ -265,6 +249,27 @@ export default function WegMap({ levels }: { levels: LmsLevelSummary[] }) {
               </g>
             );
           })}
+
+          {/* the stars are painted after every level, so the closing marker of a level stays readable next to the following level circle */}
+          {layout && starsOn && levels.map((lv, li) => (WEG_STARS[lv.level] ?? []).map((s) => {
+            const color = WEG_COLOR[lv.level] ?? WEG_COLOR.A1;
+            const pt = starPoint(layout.dots[li], s.after, vertical ? 30 : 25, !!s.final);
+            const label = s.final ? t("weg.starFinal") : s.id;
+            const aria = s.final ? t("weg.starFinalAria") : t("weg.starAria", { n: s.after });
+            const busy = going === `${lv.level}-${s.after}?sheet=wiederholung`;
+            return (
+              <g key={`${lv.level}-${s.id}`} className="weg-star" tabIndex={0} role="button" aria-label={`${lv.level} ${aria}`} data-testid="weg-star"
+                 data-level={lv.level} data-after={s.after} data-kind={s.final ? "final" : "unit"} aria-busy={busy}
+                 style={{ cursor: going ? "progress" : "pointer", outline: "none" }}
+                 onClick={() => void openLesson(lv.level, s.after, "?sheet=wiederholung")}
+                 onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), void openLesson(lv.level, s.after, "?sheet=wiederholung"))}>
+                <circle cx={pt.x} cy={pt.y} r={vertical ? 20 : 17} fill="transparent" stroke="none" />
+                <path d={STAR_PATH} transform={`translate(${pt.x} ${pt.y}) scale(${vertical ? 1.15 : 1})`} fill="#ffce00" stroke={color} strokeWidth={2} strokeLinejoin="round" />
+                {/* the phone road starts at the left edge of the drawing: keep the label inside it */}
+                <text x={vertical ? Math.max(pt.lx, 2) : pt.lx} y={pt.ly} textAnchor="middle" fontSize={vertical ? 11 : 9} fontWeight={800} fill="#141c36" stroke="#fff" strokeWidth={3} paintOrder="stroke" pointerEvents="none">{label}</text>
+              </g>
+            );
+          }))}
 
           <g><path d="M22 0 4-5-6-22h-6l5 19-11-1-5-7h-4l3 16-3 16h4l5-7 11-1-5 19h6L4 5Z" fill="#141c36" /><animateMotion dur="18s" repeatCount="indefinite" rotate="auto"><mpath href="#weg-road" /></animateMotion></g>
         </svg>

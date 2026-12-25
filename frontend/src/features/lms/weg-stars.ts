@@ -1,20 +1,10 @@
 import { useSyncExternalStore } from "react";
 
-/** Wiederholung / Abschluss-Wiederholung markers on the "Mein Weg" map. They sit next to the lesson dot they follow, do not count as lessons
- * and open that lesson's "Wiederholung" sheet. Only B1 has them so far (its book units); the student can switch them off in the settings. */
-export interface WegStar {
-  id: string;
-  /** the lesson number the marker follows (the unit lives inside that lesson) */
-  after: number;
-  final?: boolean;
-}
+import { WEG_BOOK_LEVELS, wegUnits, type WegUnit } from "./weg";
 
-export const WEG_STARS: Record<string, WegStar[]> = {
-  B1: [
-    { id: "W1", after: 3 }, { id: "W2", after: 6 }, { id: "W3", after: 9 }, { id: "W4", after: 12 }, { id: "W5", after: 15 }, { id: "W6", after: 18 },
-    { id: "Y", after: 20, final: true },
-  ],
-};
+/** Wiederholung / Abschluss-Wiederholung markers on the "Mein Weg" map. They sit next to the lesson dot they follow, do not count as lessons
+ * and open that lesson's "Wiederholung" sheet. Only levels with book pages have them; the student can switch them off in the settings. */
+export const WEG_STARS: Record<string, WegUnit[]> = Object.fromEntries(WEG_BOOK_LEVELS.map((level) => [level, wegUnits(level)]));
 
 const KEY = "vizu-weg-stars";
 const EVENT = "vizu-weg-stars-change";

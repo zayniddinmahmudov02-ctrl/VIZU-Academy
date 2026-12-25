@@ -1,7 +1,18 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { SECTION_MAX, layoutRoad, wegColor, wegSheets } from "../../src/features/lms/weg.ts";
+import { SECTION_MAX, layoutRoad, wegColor, wegSheets, wegUnits } from "../../src/features/lms/weg.ts";
+
+test("a Wiederholung after every third lesson and the closing test after the last one, as in the books", () => {
+  const after = (level) => wegUnits(level).map((u) => `${u.id}:${u.from}-${u.after}`);
+  assert.deepEqual(after("A1"), ["W1:1-3", "W2:4-6", "W3:7-9", "W4:10-12", "Y:1-14"]);
+  assert.deepEqual(after("a2"), after("A1"));
+  assert.deepEqual(after("B1"), ["W1:1-3", "W2:4-6", "W3:7-9", "W4:10-12", "W5:13-15", "W6:16-18", "Y:1-20"]);
+  assert.deepEqual(after("B2").slice(-2), ["W10:28-30", "Y:1-30"]);
+  assert.equal(wegUnits("B2").length, 11);
+  assert.deepEqual(after("C1").slice(-2), ["W7:19-21", "Y:1-22"]);
+  assert.deepEqual(wegUnits(null), []);
+});
 
 test("A1 has no Frage des Themas, A2-C1 get it right after Wortschatz", () => {
   assert.deepEqual(wegSheets("A1"), ["video", "wortschatz", "grammatik", "lesen", "hoeren", "schreiben", "sprechen", "natijalar"]);

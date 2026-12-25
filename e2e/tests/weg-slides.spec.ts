@@ -30,18 +30,47 @@ test.describe("Mein Weg sheets", () => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1);
   });
 
-  test("map: Wiederholung / Abschluss stars on the B1 stretch (not lessons), a click opens the lesson's Wiederholung tab, the setting hides them", async ({ page }) => {
+  test("level panel: a Wiederholung after every third lesson and the closing test, on all five levels; a test opens its sheet", async ({ page }) => {
+    const email = await createStudent();
+    await loginViaForm(page, email, PASSWORD);
+    await expect(page).toHaveURL(/\/dashboard/);
+    await page.goto("/kurse");
+    const units = page.getByTestId("weg-unit");
+    for (const [level, count] of [["A1", 5], ["A2", 5], ["B2", 11], ["C1", 8], ["B1", 7]] as const) {
+      await openMapLevel(page, level);
+      await expect(units).toHaveCount(count);
+      await expect(page.locator('[data-testid="weg-unit"][data-unit="Y"]')).toHaveCount(1);
+      if (level === "B2" || level === "C1") {
+        await units.first().click();
+        await expect(page.getByTestId("weg-preview-soon")).toBeVisible();
+        await expect(page.getByTestId("weg-open-unit")).toHaveCount(0);
+      }
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1);
+      if (level !== "B1") await page.getByTestId("weg-panel-close").click(); // B1 stays open: all its lessons are published locally
+    }
+    // the order in the list: three lessons, then their Wiederholung
+    const order = await page.getByTestId("weg-nodes").locator("button").evaluateAll((els) => els.slice(0, 5).map((e) => e.getAttribute("data-unit") ?? e.getAttribute("data-number")));
+    expect(order).toEqual(["1", "2", "3", "W1", "4"]);
+
+    await page.locator('[data-testid="weg-unit"][data-unit="W1"]').click();
+    await expect(page.getByTestId("weg-preview-title")).toHaveText("Wiederholung 1");
+    await page.getByTestId("weg-open-unit").click(); // lesson 3 is closed without a purchase
+    await expect(page).toHaveURL(/\/weg\/.+\?sheet=wiederholung/);
+    await expect(page.getByTestId("lms-purchase-modal")).toBeVisible();
+  });
+
+  test("map: Wiederholung / Abschluss stars on the A1, A2 and B1 stretches (not lessons), a click opens the lesson's Wiederholung tab, the setting hides them", async ({ page }) => {
     const email = await createStudent();
     await loginViaForm(page, email, PASSWORD);
     await expect(page).toHaveURL(/\/dashboard/);
     await page.goto("/kurse");
     await page.getByTestId("weg-map").waitFor();
     const stars = page.getByTestId("weg-star");
-    await expect(stars).toHaveCount(7); // W1-W6 + the closing test, B1 only
-    await expect(page.locator('[data-testid="weg-star"][data-level="B1"]')).toHaveCount(7);
-    await expect(page.locator('[data-testid="weg-star"][data-kind="final"]')).toHaveCount(1);
+    await expect(stars).toHaveCount(17); // A1 / A2: W1-W4 + the closing test; B1: W1-W6 + the closing test
+    for (const [level, count] of [["A1", 5], ["A2", 5], ["B1", 7]] as const) await expect(page.locator(`[data-testid="weg-star"][data-level="${level}"]`)).toHaveCount(count);
+    await expect(page.locator('[data-testid="weg-star"][data-kind="final"]')).toHaveCount(3);
     await expect(page.locator('[data-testid="weg-dot"][data-level="B1"]')).toHaveCount(20); // the stars are not lesson dots
-    await stars.nth(1).dispatchEvent("click"); // W2 follows lesson 6 (closed without a purchase: the lesson opens with its purchase sheet)
+    await page.locator('[data-testid="weg-star"][data-level="B1"]').nth(1).dispatchEvent("click"); // W2 follows lesson 6 (closed without a purchase: the lesson opens with its purchase sheet)
     await expect(page).toHaveURL(/\/weg\/.+\?sheet=wiederholung/);
     await expect(page.getByTestId("lms-purchase-modal")).toBeVisible();
 
@@ -71,11 +100,13 @@ test.describe("Mein Weg sheets", () => {
     for (const s of sheets) {
       await page.locator(`[data-testid="weg-tab"][data-sheet="${s}"]`).click();
       await expect(page.getByTestId("weg-sheet")).toHaveAttribute("data-sheet", s);
-      const slide = page.locator(".weg-slide");
+      // a section that has a book page (A1 / A2 / B1) shows that page as it is; the others are the enlarged "slide" sheets
+      const slide = page.locator('[data-testid="weg-sheet"] .lms-paper > div[data-sheet]');
       await expect(slide).toHaveAttribute("data-sheet", s);
-      expect(Number(await slide.evaluate((e) => getComputedStyle(e).zoom))).toBeGreaterThan(1); // text is one step bigger than in the lesson player
+      const bookPage = (await slide.getAttribute("data-b1")) === "1";
+      if (!bookPage) expect(Number(await slide.evaluate((e) => getComputedStyle(e).zoom))).toBeGreaterThan(1); // text is one step bigger than in the lesson player
       expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth), `${s} overflows sideways`).toBeLessThanOrEqual(1);
-      if (NO_PICTURE.includes(s)) await expect(page.locator('[data-testid="weg-sheet"] img:visible'), `${s} shows a picture`).toHaveCount(0);
+      if (!bookPage && NO_PICTURE.includes(s)) await expect(page.locator('[data-testid="weg-sheet"] img:visible'), `${s} shows a picture`).toHaveCount(0);
       // the section title card of the lesson player is not repeated inside the sheet (the sheet header carries it)
       await expect(page.locator('[data-testid="weg-sheet"] .lms-paper h2').filter({ hasText: /^(Lesen|Hören|Schreiben|Sprechen|Grammatik|Wortschatz)$/ })).toHaveCount(0);
     }
