@@ -85,7 +85,8 @@ class TestB1BookService(unittest.TestCase):
                                 collect(v)
 
                     collect(data["sections"].get(sec, []))
-                    self.assertFalse([b for b in blocks if b.get("type") == "notes"], f"lesson {number} {sec}: confirmed but has a notes box")
+                    # a "keyless" box belongs to an exercise the answer key has no solution for (crossword, "mark the words")
+                    self.assertFalse([b for b in blocks if b.get("type") == "notes" and not b.get("keyless")], f"lesson {number} {sec}: confirmed but has a notes box")
         d3 = b1_book.layout(3)
         self.assertIn("wiederholung", d3["sections"])
         # a Wiederholung task is not one of the lesson's own tasks (Mein Weg counts b1b-L03-... only)
@@ -264,16 +265,18 @@ class TestB1BookEndpoints(unittest.TestCase):
 
         from app.services import b1_book
 
-        user = self._user("c")
-        self.as_(user)
-        self.client.put(self.url("B1", "answers"), json={"answers": {"a1": "R", "a2": "F", "a3": "F", "a4": "F", "a5": "R", "b1": " weil "}})
-        r = self.client.post(self.url("B1", "submit/lesen"))
-        self.assertEqual(r.status_code, 200, r.text)
-        self.assertEqual(r.json(), {"submitted": True, "graded": False, "total": 21})  # no right / wrong while the key is unconfirmed
-        self.assertNotIn("cells", self.client.get(self.url("B1", "state")).text)
-        # locked after the hand-in
-        self.client.put(self.url("B1", "answers"), json={"answers": {"a2": "R"}})
-        self.assertEqual(self.client.get(self.url("B1", "state")).json()["answers"]["a2"], "F")
+        unconfirmed = {**b1_book.keys(1), "sections": {"lesen": {"status": "unconfirmed"}, "hoeren": {"status": "unconfirmed"}}}
+        with mock.patch.object(b1_book, "keys", return_value=unconfirmed):
+            user = self._user("c")
+            self.as_(user)
+            self.client.put(self.url("B1", "answers"), json={"answers": {"a1": "R", "a2": "F", "a3": "F", "a4": "F", "a5": "R", "b1": " weil "}})
+            r = self.client.post(self.url("B1", "submit/lesen"))
+            self.assertEqual(r.status_code, 200, r.text)
+            self.assertEqual(r.json(), {"submitted": True, "graded": False, "total": 21})  # no right / wrong while the key is unconfirmed
+            self.assertNotIn("cells", self.client.get(self.url("B1", "state")).text)
+            # locked after the hand-in
+            self.client.put(self.url("B1", "answers"), json={"answers": {"a2": "R"}})
+            self.assertEqual(self.client.get(self.url("B1", "state")).json()["answers"]["a2"], "F")
         confirmed = {**b1_book.keys(1), "sections": {"lesen": {"status": "confirmed"}, "hoeren": {"status": "unconfirmed"}}}
         with mock.patch.object(b1_book, "keys", return_value=confirmed):
             st = self.client.get(self.url("B1", "state")).json()["closed"]["lesen"]
@@ -327,23 +330,29 @@ class TestB1BookEndpoints(unittest.TestCase):
     def test_08_weg_result_of_a_book_lesson(self):
         from app.services.lms import weg
 
-        user = self._user("w")
-        self.as_(user)
-        res = lambda: {s["key"]: s for s in weg.lesson_result(self.sess, user.id, self.lessons["B1"].id)["sections"]}  # noqa: E731
-        self.assertEqual(res()["wortschatz"]["points"], 0)
-        self.client.put(self.url("B1", "answers"), json={"answers": {"learn": "1", "a1": "R"}})
-        self.client.post(self.url("B1", "submit/lesen"))
-        sec = res()
-        self.assertEqual((sec["wortschatz"]["points"], sec["wortschatz"]["max"]), (10.0, 10))
-        self.assertEqual(sec["lesen"]["status"], "pending_teacher")  # key unconfirmed: the teacher / owner decides, never an automatic 0
-        self.assertEqual(sec["lesen"]["points"], 0)
-        self.assertFalse(sec["grammatik"]["available"])  # no task row yet: nothing to grade
-        from app.models.writing import Writing
+        from unittest import mock
 
-        self.sess.add(Writing(lesson_id=self.lessons["B1"].id, title="Grammatik", instruction="x", is_published=True, competency="GRAMMATIK", content_id="b1b-L01-gram"))
-        self.sess.commit()
-        gram = res()["grammatik"]  # the grammar sentences are teacher work (a written hand-in)
-        self.assertEqual((gram["available"], gram["status"]), (True, "not_started"))
+        from app.services import b1_book
+
+        unconfirmed = {**b1_book.keys(1), "sections": {"lesen": {"status": "unconfirmed"}, "hoeren": {"status": "unconfirmed"}}}
+        with mock.patch.object(b1_book, "keys", return_value=unconfirmed):
+            user = self._user("w")
+            self.as_(user)
+            res = lambda: {s["key"]: s for s in weg.lesson_result(self.sess, user.id, self.lessons["B1"].id)["sections"]}  # noqa: E731
+            self.assertEqual(res()["wortschatz"]["points"], 0)
+            self.client.put(self.url("B1", "answers"), json={"answers": {"learn": "1", "a1": "R"}})
+            self.client.post(self.url("B1", "submit/lesen"))
+            sec = res()
+            self.assertEqual((sec["wortschatz"]["points"], sec["wortschatz"]["max"]), (10.0, 10))
+            self.assertEqual(sec["lesen"]["status"], "pending_teacher")  # key unconfirmed: the teacher / owner decides, never an automatic 0
+            self.assertEqual(sec["lesen"]["points"], 0)
+            self.assertFalse(sec["grammatik"]["available"])  # no task row yet: nothing to grade
+            from app.models.writing import Writing
+
+            self.sess.add(Writing(lesson_id=self.lessons["B1"].id, title="Grammatik", instruction="x", is_published=True, competency="GRAMMATIK", content_id="b1b-L01-gram"))
+            self.sess.commit()
+            gram = res()["grammatik"]  # the grammar sentences are teacher work (a written hand-in)
+            self.assertEqual((gram["available"], gram["status"]), (True, "not_started"))
 
     def test_09_closed_grammatik_choice_and_wiederholung_of_lesson_3(self):
         from unittest import mock

@@ -4,7 +4,9 @@
  "source": "VIZU-Deutsch B1 kalit.pdf (1. Unterricht) + design/mein-weg.html sample",
  "sections": {
   "lesen": {
-   "status": "unconfirmed"
+   "status": "confirmed",
+   "confirmed_on": "2026-12-25",
+   "basis": "cell positions checked on the book pages (overlay); answers from VIZU-Deutsch B1 kalit.pdf; section complete (every key has a cell)"
   },
   "hoeren": {
    "status": "confirmed",
@@ -12,13 +14,7 @@
    "basis": "cell positions checked on the book pages (overlay); answers from VIZU-Deutsch B1 kalit.pdf; section complete (every key has a cell)"
   }
  },
- "check": [
-  "b3: kalit ['Deshalb'], namuna ['Deshalb', 'Deswegen']",
-  "b6: kalit ['Deswegen'], namuna ['Deshalb', 'Deswegen']",
-  "b7: kalit ['Da'], namuna ['Weil', 'Da']",
-  "b8: kalit ['weil'], namuna ['weil', 'da']",
-  "b10: kalit ['Deshalb'], namuna ['Deshalb', 'Deswegen']"
- ],
+ "check": [],
  "answers": {
   "a1": {
    "section": "lesen",

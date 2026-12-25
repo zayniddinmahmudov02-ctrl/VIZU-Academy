@@ -4,49 +4,73 @@
  "source": "VIZU-Deutsch B1 kalit.pdf",
  "sections": {
   "lesen": {
-   "status": "unconfirmed"
+   "status": "confirmed",
+   "confirmed_on": "2026-12-25",
+   "basis": "cell positions checked on the book pages (overlay); answers from VIZU-Deutsch B1 kalit.pdf; section complete (every key has a cell)"
   },
   "hoeren": {
-   "status": "unconfirmed"
+   "status": "confirmed",
+   "confirmed_on": "2026-12-25",
+   "basis": "cell positions checked on the book pages (overlay); answers from VIZU-Deutsch B1 kalit.pdf; section complete (every key has a cell)"
   }
  },
  "check": [
-  "Lesen S.419: Zellen nicht platziert (Anzahl passt nicht zum Schlüssel) – nur Buchseite + Notizfeld",
-  "Lesen: 8 Schlüsselpunkte ohne Zelle (Nr. 1…)",
-  "Hoeren S.429: Zellen nicht platziert (Anzahl passt nicht zum Schlüssel) – nur Buchseite + Notizfeld",
-  "Hoeren: 10 Schlüsselpunkte ohne Zelle (Nr. 1…)",
   "Schreiben: 3 Seiten, 3 Aufgaben (Anzahl aus dem Schlüssel / Standard abgeleitet) – bitte prüfen",
   "Sprechen: 3 Seiten, 2 Aufgaben (Anzahl aus dem Schlüssel / Standard abgeleitet) – bitte prüfen"
  ],
  "answers": {
-  "q420_1": {
+  "q419_1": {
    "section": "lesen",
    "accept": [
     "R"
+   ]
+  },
+  "q419_2": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "q419_3": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "q419_4": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "q419_5": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "q419_6": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "q420_1": {
+   "section": "lesen",
+   "accept": [
+    "b"
    ]
   },
   "q420_2": {
    "section": "lesen",
    "accept": [
-    "F"
+    "c"
    ]
   },
   "q420_3": {
    "section": "lesen",
    "accept": [
-    "F"
-   ]
-  },
-  "q420_4": {
-   "section": "lesen",
-   "accept": [
-    "R"
-   ]
-  },
-  "q420_5": {
-   "section": "lesen",
-   "accept": [
-    "F"
+    "a"
    ]
   },
   "g423_1": {
@@ -133,7 +157,85 @@
     "R"
    ]
   },
+  "q427_1": {
+   "section": "lesen",
+   "accept": [
+    "c"
+   ]
+  },
+  "q427_2": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "q427_3": {
+   "section": "lesen",
+   "accept": [
+    "c"
+   ]
+  },
+  "q427_4": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
   "q428_1": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "q428_2": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "q428_3": {
+   "section": "hoeren",
+   "accept": [
+    "a"
+   ]
+  },
+  "q428_4": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "q429_1": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "q429_2": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "q429_3": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "q429_4": {
+   "section": "hoeren",
+   "accept": [
+    "a"
+   ]
+  },
+  "q429_5": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "q429_6": {
    "section": "hoeren",
    "accept": [
     "c"
@@ -251,6 +353,12 @@
    "section": "hoeren",
    "accept": [
     "b"
+   ]
+  },
+  "q432_8": {
+   "section": "hoeren",
+   "accept": [
+    "c"
    ]
   }
  }

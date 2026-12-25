@@ -4,10 +4,14 @@
  "source": "VIZU-Deutsch B1 kalit.pdf",
  "sections": {
   "lesen": {
-   "status": "unconfirmed"
+   "status": "confirmed",
+   "confirmed_on": "2026-12-25",
+   "basis": "cell positions checked on the book pages (overlay); answers from VIZU-Deutsch B1 kalit.pdf; section complete (every key has a cell)"
   },
   "hoeren": {
-   "status": "unconfirmed"
+   "status": "confirmed",
+   "confirmed_on": "2026-12-25",
+   "basis": "cell positions checked on the book pages (overlay); answers from VIZU-Deutsch B1 kalit.pdf; section complete (every key has a cell)"
   },
   "wiederholung": {
    "status": "confirmed",
@@ -16,247 +20,10 @@
   }
  },
  "check": [
-  "Lesen S.254: Zellen nicht platziert (Anzahl passt nicht zum Schlüssel) – nur Buchseite + Notizfeld",
-  "Lesen: 5 Schlüsselpunkte ohne Zelle (Nr. 1…)",
-  "Hoeren: 16 Schlüsselpunkte ohne Zelle (Nr. 1…)",
   "Schreiben: 2 Seiten, 2 Aufgaben (Anzahl aus dem Schlüssel / Standard abgeleitet) – bitte prüfen",
   "Sprechen: 3 Seiten, 2 Aufgaben (Anzahl aus dem Schlüssel / Standard abgeleitet) – bitte prüfen"
  ],
  "answers": {
-  "q255_1": {
-   "section": "lesen",
-   "accept": [
-    "F"
-   ]
-  },
-  "q255_2": {
-   "section": "lesen",
-   "accept": [
-    "R"
-   ]
-  },
-  "q255_3": {
-   "section": "lesen",
-   "accept": [
-    "F"
-   ]
-  },
-  "q255_4": {
-   "section": "lesen",
-   "accept": [
-    "F"
-   ]
-  },
-  "q256_1": {
-   "section": "lesen",
-   "accept": [
-    "a"
-   ]
-  },
-  "q256_2": {
-   "section": "lesen",
-   "accept": [
-    "a"
-   ]
-  },
-  "q256_3": {
-   "section": "lesen",
-   "accept": [
-    "c"
-   ]
-  },
-  "g257_1": {
-   "section": "lesen",
-   "accept": [
-    "D"
-   ]
-  },
-  "g257_2": {
-   "section": "lesen",
-   "accept": [
-    "J"
-   ]
-  },
-  "g257_3": {
-   "section": "lesen",
-   "accept": [
-    "A"
-   ]
-  },
-  "g257_4": {
-   "section": "lesen",
-   "accept": [
-    "0"
-   ]
-  },
-  "g257_5": {
-   "section": "lesen",
-   "accept": [
-    "B"
-   ]
-  },
-  "g257_6": {
-   "section": "lesen",
-   "accept": [
-    "H"
-   ]
-  },
-  "g257_7": {
-   "section": "lesen",
-   "accept": [
-    "G"
-   ]
-  },
-  "q260_1": {
-   "section": "lesen",
-   "accept": [
-    "R"
-   ]
-  },
-  "q260_2": {
-   "section": "lesen",
-   "accept": [
-    "R"
-   ]
-  },
-  "q260_3": {
-   "section": "lesen",
-   "accept": [
-    "R"
-   ]
-  },
-  "q260_4": {
-   "section": "lesen",
-   "accept": [
-    "F"
-   ]
-  },
-  "q260_5": {
-   "section": "lesen",
-   "accept": [
-    "R"
-   ]
-  },
-  "q260_6": {
-   "section": "lesen",
-   "accept": [
-    "R"
-   ]
-  },
-  "q260_7": {
-   "section": "lesen",
-   "accept": [
-    "F"
-   ]
-  },
-  "q263_1": {
-   "section": "lesen",
-   "accept": [
-    "c"
-   ]
-  },
-  "q263_2": {
-   "section": "lesen",
-   "accept": [
-    "b"
-   ]
-  },
-  "q263_3": {
-   "section": "lesen",
-   "accept": [
-    "a"
-   ]
-  },
-  "q263_4": {
-   "section": "lesen",
-   "accept": [
-    "c"
-   ]
-  },
-  "q264_1": {
-   "section": "hoeren",
-   "accept": [
-    "c"
-   ]
-  },
-  "q264_2": {
-   "section": "hoeren",
-   "accept": [
-    "b"
-   ]
-  },
-  "q264_3": {
-   "section": "hoeren",
-   "accept": [
-    "a"
-   ]
-  },
-  "q265_1": {
-   "section": "hoeren",
-   "accept": [
-    "F"
-   ]
-  },
-  "q265_2": {
-   "section": "hoeren",
-   "accept": [
-    "R"
-   ]
-  },
-  "q265_3": {
-   "section": "hoeren",
-   "accept": [
-    "R"
-   ]
-  },
-  "q265_4": {
-   "section": "hoeren",
-   "accept": [
-    "F"
-   ]
-  },
-  "q265_5": {
-   "section": "hoeren",
-   "accept": [
-    "F"
-   ]
-  },
-  "q265_6": {
-   "section": "hoeren",
-   "accept": [
-    "R"
-   ]
-  },
-  "q265_7": {
-   "section": "hoeren",
-   "accept": [
-    "F"
-   ]
-  },
-  "q266_1": {
-   "section": "hoeren",
-   "accept": [
-    "c"
-   ]
-  },
-  "q266_2": {
-   "section": "hoeren",
-   "accept": [
-    "b"
-   ]
-  },
-  "q266_3": {
-   "section": "hoeren",
-   "accept": [
-    "c"
-   ]
-  },
-  "q266_4": {
-   "section": "hoeren",
-   "accept": [
-    "b"
-   ]
-  },
   "q275_1": {
    "section": "wiederholung",
    "accept": [
@@ -400,6 +167,366 @@
    "section": "wiederholung",
    "accept": [
     "a"
+   ]
+  },
+  "q254_1": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "q254_2": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "q254_3": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "q254_4": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "q254_5": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "q254_6": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "q255_1": {
+   "section": "lesen",
+   "accept": [
+    "c"
+   ]
+  },
+  "q255_2": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "q255_3": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "q256_1": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "q256_2": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "q256_3": {
+   "section": "lesen",
+   "accept": [
+    "c"
+   ]
+  },
+  "g257_1": {
+   "section": "lesen",
+   "accept": [
+    "D"
+   ]
+  },
+  "g257_2": {
+   "section": "lesen",
+   "accept": [
+    "J"
+   ]
+  },
+  "g257_3": {
+   "section": "lesen",
+   "accept": [
+    "A"
+   ]
+  },
+  "g257_4": {
+   "section": "lesen",
+   "accept": [
+    "0"
+   ]
+  },
+  "g257_5": {
+   "section": "lesen",
+   "accept": [
+    "B"
+   ]
+  },
+  "g257_6": {
+   "section": "lesen",
+   "accept": [
+    "H"
+   ]
+  },
+  "g257_7": {
+   "section": "lesen",
+   "accept": [
+    "G"
+   ]
+  },
+  "q260_1": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "q260_2": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "q260_3": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "q260_4": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "q260_5": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "q260_6": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "q260_7": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "q263_1": {
+   "section": "lesen",
+   "accept": [
+    "c"
+   ]
+  },
+  "q263_2": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "q263_3": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "q263_4": {
+   "section": "lesen",
+   "accept": [
+    "c"
+   ]
+  },
+  "q264_1": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "q264_2": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "q264_3": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "q264_4": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "q264_5": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "q264_6": {
+   "section": "hoeren",
+   "accept": [
+    "a"
+   ]
+  },
+  "q264_7": {
+   "section": "hoeren",
+   "accept": [
+    "c"
+   ]
+  },
+  "q264_8": {
+   "section": "hoeren",
+   "accept": [
+    "a"
+   ]
+  },
+  "q264_9": {
+   "section": "hoeren",
+   "accept": [
+    "c"
+   ]
+  },
+  "q264_10": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "q265_1": {
+   "section": "hoeren",
+   "accept": [
+    "a"
+   ]
+  },
+  "q265_2": {
+   "section": "hoeren",
+   "accept": [
+    "c"
+   ]
+  },
+  "q265_3": {
+   "section": "hoeren",
+   "accept": [
+    "c"
+   ]
+  },
+  "q265_4": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "q265_5": {
+   "section": "hoeren",
+   "accept": [
+    "a"
+   ]
+  },
+  "q266_1": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "q266_2": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "q266_3": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "q266_4": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "q266_5": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "q266_6": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "q266_7": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "q267_1": {
+   "section": "hoeren",
+   "accept": [
+    "c"
+   ]
+  },
+  "q267_2": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "q267_3": {
+   "section": "hoeren",
+   "accept": [
+    "c"
+   ]
+  },
+  "q267_4": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "q267_5": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "q267_6": {
+   "section": "hoeren",
+   "accept": [
+    "c"
+   ]
+  },
+  "q267_7": {
+   "section": "hoeren",
+   "accept": [
+    "c"
+   ]
+  },
+  "q267_8": {
+   "section": "hoeren",
+   "accept": [
+    "c"
    ]
   }
  }

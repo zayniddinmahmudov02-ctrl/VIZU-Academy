@@ -47,7 +47,7 @@ test.describe("B1 book pages", () => {
     await expect(gap).toHaveValue("Weil"); // the answers survive a switch of the sheet
   });
 
-  test("answers are saved on the server (reload keeps them); Lesen is handed in, locked and shows no right / wrong while the key is unconfirmed", async ({ page }) => {
+  test("answers are saved on the server (reload keeps them); Lesen is handed in, locked and graded with the confirmed key", async ({ page }) => {
     const { lessonId, token } = await openB1Lesson1(page);
     await page.getByTestId("weg-tab").filter({ hasText: "Lesen" }).click();
     await page.locator('[data-testid="b1-tf"][data-cell="a1"][data-value="R"]').click();
@@ -62,8 +62,7 @@ test.describe("B1 book pages", () => {
     await expect(page.locator('[data-testid="b1-tf"][data-cell="a1"][data-value="R"]')).toHaveAttribute("aria-checked", "true");
 
     await page.locator('[data-testid="b1-submit-bar"][data-section="lesen"]').getByTestId("b1-section-submit").click();
-    await expect(page.getByTestId("b1-sent")).toBeVisible();
-    await expect(page.getByTestId("b1-closed-score")).toHaveCount(0); // unconfirmed key: no result, no right / wrong
+    await expect(page.getByTestId("b1-closed-score")).toBeVisible(); // confirmed key: the server result replaces the "handed in" note
     await expect(page.locator('[data-testid="b1-gap"][data-cell="b1"]')).toHaveAttribute("readonly", "");
     await expect(page.locator('[data-testid="b1-tf"][data-cell="a1"][data-value="F"]')).toBeDisabled();
   });
@@ -145,9 +144,8 @@ test.describe("B1 book pages", () => {
       await expect(choice).toHaveAttribute("aria-checked", "true");
       await sp.locator('[data-testid="b1-submit-bar"][data-section="wiederholung"]').getByTestId("b1-section-submit").click();
     }
-    await expect(sp.locator('[data-testid="b1-submit-bar"][data-section="wiederholung"] [data-testid="b1-sent"]')).toBeVisible({ timeout: 20_000 });
-    await expect(choice).toBeDisabled(); // locked after the hand-in; no right / wrong while the key is unconfirmed
-    await expect(sp.getByTestId("b1-closed-score")).toHaveCount(0);
+    await expect(sp.locator('[data-testid="b1-submit-bar"][data-section="wiederholung"] [data-testid="b1-closed-score"]')).toBeVisible({ timeout: 20_000 });
+    await expect(choice).toBeDisabled(); // locked after the hand-in; the confirmed key shows the result
     await sp.getByTestId("weg-tab").filter({ hasText: "Grammatik" }).click();
     await expect(sp.locator('[data-testid="b1-gap"][data-cell="g47_1"]')).toBeVisible({ timeout: 20_000 });
     // the W1 star of the map (after lesson 3) opens this lesson on its Wiederholung tab

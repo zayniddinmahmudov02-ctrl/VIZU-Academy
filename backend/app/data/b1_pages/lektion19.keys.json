@@ -9,16 +9,17 @@
    "basis": "cell positions checked on the book pages (overlay); answers from VIZU-Deutsch B1 kalit.pdf; section complete (every key has a cell)"
   },
   "lesen": {
-   "status": "unconfirmed"
+   "status": "confirmed",
+   "confirmed_on": "2026-12-25",
+   "basis": "cell positions checked on the book pages (overlay); answers from VIZU-Deutsch B1 kalit.pdf; section complete (every key has a cell)"
   },
   "hoeren": {
-   "status": "unconfirmed"
+   "status": "confirmed",
+   "confirmed_on": "2026-12-25",
+   "basis": "cell positions checked on the book pages (overlay); answers from VIZU-Deutsch B1 kalit.pdf; section complete (every key has a cell)"
   }
  },
  "check": [
-  "Lesen: 2 Schlüsselpunkte ohne Zelle (Nr. 7…)",
-  "Hoeren S.502: Zellen nicht platziert (Anzahl passt nicht zum Schlüssel) – nur Buchseite + Notizfeld",
-  "Hoeren: 10 Schlüsselpunkte ohne Zelle (Nr. 1…)",
   "Schreiben: 3 Seiten, 3 Aufgaben (Anzahl aus dem Schlüssel / Standard abgeleitet) – bitte prüfen",
   "Sprechen: 3 Seiten, 2 Aufgaben (Anzahl aus dem Schlüssel / Standard abgeleitet) – bitte prüfen"
  ],
@@ -302,6 +303,18 @@
   "q492_1": {
    "section": "lesen",
    "accept": [
+    "b"
+   ]
+  },
+  "q492_2": {
+   "section": "lesen",
+   "accept": [
+    "c"
+   ]
+  },
+  "q492_3": {
+   "section": "lesen",
+   "accept": [
     "a"
    ]
   },
@@ -429,6 +442,66 @@
    "section": "lesen",
    "accept": [
     "b"
+   ]
+  },
+  "q502_1": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "q502_2": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "q502_3": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "q502_4": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "q502_5": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "q502_6": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "q502_7": {
+   "section": "hoeren",
+   "accept": [
+    "c"
+   ]
+  },
+  "q502_8": {
+   "section": "hoeren",
+   "accept": [
+    "c"
+   ]
+  },
+  "q502_9": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "q502_10": {
+   "section": "hoeren",
+   "accept": [
+    "a"
    ]
   },
   "q503_1": {

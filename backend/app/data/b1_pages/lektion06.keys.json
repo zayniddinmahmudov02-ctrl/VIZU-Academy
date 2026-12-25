@@ -4,7 +4,9 @@
  "source": "VIZU-Deutsch B1 kalit.pdf",
  "sections": {
   "grammatik": {
-   "status": "unconfirmed"
+   "status": "confirmed",
+   "confirmed_on": "2026-12-25",
+   "basis": "cell positions checked on the book pages (overlay); answers from VIZU-Deutsch B1 kalit.pdf; section complete (every key has a cell)"
   },
   "lesen": {
    "status": "confirmed",
@@ -15,192 +17,18 @@
    "status": "confirmed",
    "confirmed_on": "2026-12-25",
    "basis": "cell positions checked on the book pages (overlay); answers from VIZU-Deutsch B1 kalit.pdf; section complete (every key has a cell)"
+  },
+  "hoeren": {
+   "status": "confirmed",
+   "confirmed_on": "2026-12-25",
+   "basis": "cell positions checked on the book pages (overlay); answers from VIZU-Deutsch B1 kalit.pdf; section complete (every key has a cell)"
   }
  },
  "check": [
-  "Grammatik: 1 Schlüsselpunkte ohne Zelle (Nr. 30…)",
-  "Hoeren S.120: Zellen nicht platziert (Anzahl passt nicht zum Schlüssel) – nur Buchseite + Notizfeld",
-  "Hoeren S.121: Zellen nicht platziert (Anzahl passt nicht zum Schlüssel) – nur Buchseite + Notizfeld",
-  "Hoeren: 6 Schlüsselpunkte ohne Zelle (Nr. 1…)",
-  "Hoeren: freie / nicht automatisch prüfbare Aufgabe (Kreuzworträtsel, Zuordnung ohne Lücke o. Ä.) – Notizfeld",
   "Schreiben: 2 Seiten, 2 Aufgaben (Anzahl aus dem Schlüssel / Standard abgeleitet) – bitte prüfen",
   "Sprechen: 1 Seiten, 2 Aufgaben (Anzahl aus dem Schlüssel / Standard abgeleitet) – bitte prüfen"
  ],
  "answers": {
-  "g115_1": {
-   "section": "grammatik",
-   "accept": [
-    "mich"
-   ]
-  },
-  "g115_2": {
-   "section": "grammatik",
-   "accept": [
-    "dir"
-   ]
-  },
-  "g115_3": {
-   "section": "grammatik",
-   "accept": [
-    "sich"
-   ]
-  },
-  "g115_4": {
-   "section": "grammatik",
-   "accept": [
-    "sich"
-   ]
-  },
-  "g115_5": {
-   "section": "grammatik",
-   "accept": [
-    "uns"
-   ]
-  },
-  "g115_6": {
-   "section": "grammatik",
-   "accept": [
-    "euch"
-   ]
-  },
-  "g115_7": {
-   "section": "grammatik",
-   "accept": [
-    "mich"
-   ]
-  },
-  "g115_8": {
-   "section": "grammatik",
-   "accept": [
-    "dich"
-   ]
-  },
-  "g115_9": {
-   "section": "grammatik",
-   "accept": [
-    "sich"
-   ]
-  },
-  "g115_10": {
-   "section": "grammatik",
-   "accept": [
-    "sich"
-   ]
-  },
-  "g115_11": {
-   "section": "grammatik",
-   "accept": [
-    "uns"
-   ]
-  },
-  "g115_12": {
-   "section": "grammatik",
-   "accept": [
-    "euch"
-   ]
-  },
-  "g115_13": {
-   "section": "grammatik",
-   "accept": [
-    "mich"
-   ]
-  },
-  "g115_14": {
-   "section": "grammatik",
-   "accept": [
-    "dich"
-   ]
-  },
-  "g115_15": {
-   "section": "grammatik",
-   "accept": [
-    "sich"
-   ]
-  },
-  "g115_16": {
-   "section": "grammatik",
-   "accept": [
-    "sich"
-   ]
-  },
-  "g115_17": {
-   "section": "grammatik",
-   "accept": [
-    "uns"
-   ]
-  },
-  "g115_18": {
-   "section": "grammatik",
-   "accept": [
-    "euch"
-   ]
-  },
-  "g115_19": {
-   "section": "grammatik",
-   "accept": [
-    "sich"
-   ]
-  },
-  "g115_20": {
-   "section": "grammatik",
-   "accept": [
-    "sich"
-   ]
-  },
-  "g115_21": {
-   "section": "grammatik",
-   "accept": [
-    "mich"
-   ]
-  },
-  "g115_22": {
-   "section": "grammatik",
-   "accept": [
-    "dich"
-   ]
-  },
-  "g115_23": {
-   "section": "grammatik",
-   "accept": [
-    "uns"
-   ]
-  },
-  "g115_24": {
-   "section": "grammatik",
-   "accept": [
-    "euch"
-   ]
-  },
-  "g115_25": {
-   "section": "grammatik",
-   "accept": [
-    "sich"
-   ]
-  },
-  "g115_26": {
-   "section": "grammatik",
-   "accept": [
-    "sich"
-   ]
-  },
-  "g115_27": {
-   "section": "grammatik",
-   "accept": [
-    "mich"
-   ]
-  },
-  "g115_28": {
-   "section": "grammatik",
-   "accept": [
-    "dir"
-   ]
-  },
-  "g115_29": {
-   "section": "grammatik",
-   "accept": [
-    "uns"
-   ]
-  },
   "q117_1": {
    "section": "lesen",
    "accept": [
@@ -511,6 +339,222 @@
    "section": "wiederholung",
    "accept": [
     "a"
+   ]
+  },
+  "g115_1": {
+   "section": "grammatik",
+   "accept": [
+    "mich"
+   ]
+  },
+  "g115_2": {
+   "section": "grammatik",
+   "accept": [
+    "dir"
+   ]
+  },
+  "g115_3": {
+   "section": "grammatik",
+   "accept": [
+    "sich"
+   ]
+  },
+  "g115_4": {
+   "section": "grammatik",
+   "accept": [
+    "sich"
+   ]
+  },
+  "g115_5": {
+   "section": "grammatik",
+   "accept": [
+    "uns"
+   ]
+  },
+  "g115_6": {
+   "section": "grammatik",
+   "accept": [
+    "euch"
+   ]
+  },
+  "g115_7": {
+   "section": "grammatik",
+   "accept": [
+    "mich"
+   ]
+  },
+  "g115_8": {
+   "section": "grammatik",
+   "accept": [
+    "dich"
+   ]
+  },
+  "g115_9": {
+   "section": "grammatik",
+   "accept": [
+    "sich"
+   ]
+  },
+  "g115_10": {
+   "section": "grammatik",
+   "accept": [
+    "sich"
+   ]
+  },
+  "g115_11": {
+   "section": "grammatik",
+   "accept": [
+    "uns"
+   ]
+  },
+  "g115_12": {
+   "section": "grammatik",
+   "accept": [
+    "euch"
+   ]
+  },
+  "g115_13": {
+   "section": "grammatik",
+   "accept": [
+    "mich"
+   ]
+  },
+  "g115_14": {
+   "section": "grammatik",
+   "accept": [
+    "dich"
+   ]
+  },
+  "g115_15": {
+   "section": "grammatik",
+   "accept": [
+    "sich"
+   ]
+  },
+  "g115_16": {
+   "section": "grammatik",
+   "accept": [
+    "sich"
+   ]
+  },
+  "g115_17": {
+   "section": "grammatik",
+   "accept": [
+    "uns"
+   ]
+  },
+  "g115_18": {
+   "section": "grammatik",
+   "accept": [
+    "euch"
+   ]
+  },
+  "g115_19": {
+   "section": "grammatik",
+   "accept": [
+    "sich"
+   ]
+  },
+  "g115_20": {
+   "section": "grammatik",
+   "accept": [
+    "sich"
+   ]
+  },
+  "g115_21": {
+   "section": "grammatik",
+   "accept": [
+    "mich"
+   ]
+  },
+  "g115_22": {
+   "section": "grammatik",
+   "accept": [
+    "dich"
+   ]
+  },
+  "g115_23": {
+   "section": "grammatik",
+   "accept": [
+    "uns"
+   ]
+  },
+  "g115_24": {
+   "section": "grammatik",
+   "accept": [
+    "euch"
+   ]
+  },
+  "g115_25": {
+   "section": "grammatik",
+   "accept": [
+    "sich"
+   ]
+  },
+  "g115_26": {
+   "section": "grammatik",
+   "accept": [
+    "sich"
+   ]
+  },
+  "g115_27": {
+   "section": "grammatik",
+   "accept": [
+    "mich"
+   ]
+  },
+  "g115_28": {
+   "section": "grammatik",
+   "accept": [
+    "dir"
+   ]
+  },
+  "g115_29": {
+   "section": "grammatik",
+   "accept": [
+    "uns"
+   ]
+  },
+  "g115_30": {
+   "section": "grammatik",
+   "accept": [
+    "sich"
+   ]
+  },
+  "q120_1": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "q120_2": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "q120_3": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "q120_4": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "q120_5": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "q120_6": {
+   "section": "hoeren",
+   "accept": [
+    "R"
    ]
   }
  }
