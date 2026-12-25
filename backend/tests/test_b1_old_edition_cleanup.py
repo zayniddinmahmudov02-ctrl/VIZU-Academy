@@ -90,7 +90,7 @@ class TestB1OldEditionCleanup(unittest.TestCase):
         # so the test applies through the same building blocks with the fixture's lesson only
         with tempfile.TemporaryDirectory() as tmp:
             orig = cleanup.b1_lessons
-            cleanup.b1_lessons = lambda db, lesson_ids=None: orig(db, ids)
+            cleanup.b1_lessons = lambda db, lesson_ids=None, level="B1": orig(db, ids, level)
             try:
                 with self.assertRaises(SystemExit):
                     cleanup.apply(s, "wrong-plan", Path(tmp))
@@ -117,6 +117,47 @@ class TestB1OldEditionCleanup(unittest.TestCase):
                          "the student's record stays attached")
         again = cleanup.build_plan(s, ids)
         self.assertEqual((len(again["delete"]), len(again["keep"])), (0, 0), "a second plan finds nothing left")
+
+    def test_a2_hand_made_rows_are_hidden_and_a_second_run_keeps_them(self):
+        from app.models.course import Course
+        from app.models.lesson import Lesson
+        from app.models.module import Module
+        from app.models.reading import Reading
+        from app.scripts import b1_old_edition_cleanup as cleanup
+
+        s = self.db
+        course = Course(language_id=s.get(Lesson, self.lesson.id).module.course.language_id, level="A2", title=f"A2 clean {self.tag}", order_index=2, is_active=True)
+        s.add(course)
+        s.flush()
+        module = Module(course_id=course.id, number=1, title="Modul 1", order_index=1, is_active=True)
+        s.add(module)
+        s.flush()
+        lesson = Lesson(module_id=module.id, number=1, title="L1", duration=10, is_published=True)
+        s.add(lesson)
+        s.flush()
+        manual = Reading(lesson_id=lesson.id, title="Von Hand", content="x", order_index=1, content_id=None, is_published=True)
+        old = Reading(lesson_id=lesson.id, title="Alt", content="x", order_index=2, content_id="vizu-a2buch-l01-lesen", is_published=True)
+        book = Reading(lesson_id=lesson.id, title="Buch", content="x", order_index=3, content_id="a2b-L01-x", is_published=True)
+        s.add_all([manual, old, book])
+        s.commit()
+        ids = [lesson.id]
+
+        plan = cleanup.build_plan(s, ids, "A2")
+        self.assertEqual({r.id for _, _, _, r in plan["delete"]}, {old.id})
+        self.assertEqual({r.id for _, _, _, r in plan["keep"]}, {manual.id})
+        orig = cleanup.b1_lessons
+        cleanup.b1_lessons = lambda db, lesson_ids=None, level="B1": orig(db, ids, level)
+        try:
+            with tempfile.TemporaryDirectory() as tmp:
+                cleanup.apply(s, plan["id"], Path(tmp), "A2")
+        finally:
+            cleanup.b1_lessons = orig
+        s.expire_all()
+        self.assertIsNone(s.get(Reading, old.id))
+        self.assertFalse(s.get(Reading, manual.id).is_published)
+        self.assertIsNotNone(s.get(Reading, book.id))
+        again = cleanup.build_plan(s, ids, "A2")
+        self.assertEqual((len(again["delete"]), len(again["keep"])), (0, 0), "the hidden hand-made row is not deleted later")
 
 
 if __name__ == "__main__":

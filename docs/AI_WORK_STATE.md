@@ -1,6 +1,8 @@
 # AI work state (2026-12-25, overwrite each session)
 ## Book pages A1 / A2 / B1 (worktree `D:\vz_tmp\work\wt3`, branch `a12-pages`)
-- 2026-12-25 (owner: "A1 va A2 ni ham b1 kabi yangila, eski nashrni olib tashla, deploy qil"): all A1 / A2 lessons + units built; every graded cell matches the owner's key, all pages viewed on overlays. Tests 24 OK, tsc + eslint clean.
+- 2026-12-25 (owner: "A1 va A2 ni ham b1 kabi yangila, eski nashrni olib tashla, deploy qil"): DEPLOYED (`14a15a32`), tasks created (84 A1, 82 A2), old editions removed (backup `pre-cleanup-a12-20261225-170237`). Production not checked with a real student login.
+- Not graded on purpose: whole-sentence answers (grammar ones go to AI). Lesen of A1 L7 / L8 and Hören of A2 L6 have only open questions, so they are not counted in completion.
+- Students' old A1 / A2 Lesen / Hören results are kept in the DB but do not show in the new book lessons.
 - B1 (all 20 lessons) deployed earlier (`606777a6`, `7a6158cc`, `0e4cb89b`). Open for all levels: no real student / real phone check.
 
 ## One click map -> lesson (DEPLOYED 2026-12-25 as `c39d2994`, slot .next-b; first frontend build failed on a Google Fonts fetch, `deploy-frontend.sh` rerun fixed it)

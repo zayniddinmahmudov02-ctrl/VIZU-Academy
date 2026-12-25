@@ -66,6 +66,12 @@ def b1_lessons(db, lesson_ids=None, level: str = "B1") -> list[Lesson]:
     return list(db.scalars(stmt.order_by(Lesson.number)))
 
 
+def hand_made_archive(row) -> bool:
+    """A hand-added row that an earlier run hid ("archiv-<stamp>-<row id>", no edition id inside): it stays hidden, a later run must not delete it."""
+    cid = row.content_id or ""
+    return cid.startswith(ARCHIVE_PREFIX) and "vizu-" not in cid
+
+
 def protected_ids(db, table: str, ids: list) -> set:
     """Ids of `ids` that student data (or private audio) refers to."""
     found: set = set()
@@ -81,7 +87,7 @@ def build_plan(db, lesson_ids=None, level: str = "B1") -> dict:
     for lesson in b1_lessons(db, lesson_ids, level):
         for table, model in CONTENT:
             everything = list(db.scalars(select(model).where(model.lesson_id == lesson.id)))
-            rows = [r for r in everything if (r.content_id or "").startswith(old)]
+            rows = [r for r in everything if (r.content_id or "").startswith(old) and not hand_made_archive(r)]
             guarded = protected_ids(db, table, [r.id for r in rows])
             for r in rows:
                 if r.id not in guarded:
