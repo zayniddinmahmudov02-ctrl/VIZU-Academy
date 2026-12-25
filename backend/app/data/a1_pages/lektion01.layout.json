@@ -1,0 +1,208 @@
+{
+ "lesson": 1,
+ "level": "A1",
+ "title": "Herzlich willkommen!",
+ "cover_page": 3,
+ "first_page": 3,
+ "last_page": 22,
+ "page_size": {
+  "w": 1754,
+  "h": 1240
+ },
+ "sections": {
+  "video": [],
+  "natijalar": [],
+  "wortschatz": [
+   {
+    "layout": "stack",
+    "blocks": [
+     {
+      "type": "page",
+      "page": 20,
+      "cells": []
+     },
+     {
+      "type": "page",
+      "page": 21,
+      "cells": []
+     },
+     {
+      "type": "page",
+      "page": 22,
+      "cells": []
+     },
+     {
+      "type": "learned",
+      "id": "learn",
+      "label": "So‘zlarni yodladim"
+     }
+    ]
+   }
+  ],
+  "frage": [
+   {
+    "layout": "side",
+    "left": [
+     {
+      "type": "page",
+      "page": 4,
+      "cells": []
+     }
+    ],
+    "right": [
+     {
+      "type": "response",
+      "id": "f1",
+      "kind": "speaking",
+      "title": "Frage des Themas · javobingiz",
+      "voice": true
+     }
+    ]
+   }
+  ],
+  "grammatik": [
+   {
+    "layout": "stack",
+    "blocks": [
+     {
+      "type": "page",
+      "page": 5,
+      "cells": []
+     },
+     {
+      "type": "page",
+      "page": 6,
+      "cells": []
+     },
+     {
+      "type": "page",
+      "page": 7,
+      "cells": []
+     },
+     {
+      "type": "page",
+      "page": 8,
+      "cells": []
+     },
+     {
+      "type": "page",
+      "page": 9,
+      "cells": []
+     },
+     {
+      "type": "page",
+      "page": 10,
+      "cells": []
+     }
+    ]
+   }
+  ],
+  "lesen": [
+   {
+    "layout": "stack",
+    "blocks": [
+     {
+      "type": "page",
+      "page": 11,
+      "cells": []
+     },
+     {
+      "type": "page",
+      "page": 12,
+      "cells": []
+     },
+     {
+      "type": "page",
+      "page": 13,
+      "cells": []
+     }
+    ]
+   }
+  ],
+  "hoeren": [
+   {
+    "layout": "stack",
+    "blocks": [
+     {
+      "type": "audio",
+      "file": "A1-1.mp3"
+     },
+     {
+      "type": "page",
+      "page": 14,
+      "cells": []
+     },
+     {
+      "type": "page",
+      "page": 15,
+      "cells": []
+     },
+     {
+      "type": "page",
+      "page": 16,
+      "cells": []
+     }
+    ]
+   }
+  ],
+  "schreiben": [
+   {
+    "layout": "side",
+    "left": [
+     {
+      "type": "page",
+      "page": 17,
+      "cells": []
+     }
+    ],
+    "right": [
+     {
+      "type": "response",
+      "id": "s1",
+      "kind": "writing",
+      "title": "Schreiben 1"
+     }
+    ]
+   },
+   {
+    "layout": "side",
+    "left": [
+     {
+      "type": "page",
+      "page": 18,
+      "cells": []
+     }
+    ],
+    "right": [
+     {
+      "type": "response",
+      "id": "s2",
+      "kind": "writing",
+      "title": "Schreiben 2"
+     }
+    ]
+   }
+  ],
+  "sprechen": [
+   {
+    "layout": "side",
+    "left": [
+     {
+      "type": "page",
+      "page": 19,
+      "cells": []
+     }
+    ],
+    "right": [
+     {
+      "type": "response",
+      "id": "p1",
+      "kind": "speaking",
+      "title": "Sprechen 1",
+      "voice": true
+     }
+    ]
+   }
+  ]
+ }
+}

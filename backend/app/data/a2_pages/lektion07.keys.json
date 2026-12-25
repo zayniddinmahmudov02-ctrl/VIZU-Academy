@@ -1,0 +1,360 @@
+{
+ "lesson": 7,
+ "level": "A2",
+ "source": "VIZU-Deutsch_A2_Kalitlar.pdf",
+ "sections": {
+  "grammatik": {
+   "status": "confirmed"
+  },
+  "lesen": {
+   "status": "confirmed"
+  },
+  "hoeren": {
+   "status": "confirmed"
+  }
+ },
+ "answers": {
+  "p133_1": {
+   "section": "grammatik",
+   "accept": [
+    "a"
+   ]
+  },
+  "p133_2": {
+   "section": "grammatik",
+   "accept": [
+    "b"
+   ]
+  },
+  "p133_3": {
+   "section": "grammatik",
+   "accept": [
+    "a"
+   ]
+  },
+  "p133_4": {
+   "section": "grammatik",
+   "accept": [
+    "c"
+   ]
+  },
+  "p133_5": {
+   "section": "grammatik",
+   "accept": [
+    "b"
+   ]
+  },
+  "p133_6": {
+   "section": "grammatik",
+   "accept": [
+    "b"
+   ]
+  },
+  "p133_7": {
+   "section": "grammatik",
+   "accept": [
+    "b"
+   ]
+  },
+  "p133_8": {
+   "section": "grammatik",
+   "accept": [
+    "b"
+   ]
+  },
+  "p133_9": {
+   "section": "grammatik",
+   "accept": [
+    "b"
+   ]
+  },
+  "p133_10": {
+   "section": "grammatik",
+   "accept": [
+    "a"
+   ]
+  },
+  "p134_1": {
+   "section": "grammatik",
+   "accept": [
+    "b"
+   ]
+  },
+  "p134_2": {
+   "section": "grammatik",
+   "accept": [
+    "c"
+   ]
+  },
+  "p134_3": {
+   "section": "grammatik",
+   "accept": [
+    "c"
+   ]
+  },
+  "p134_4": {
+   "section": "grammatik",
+   "accept": [
+    "b"
+   ]
+  },
+  "p134_5": {
+   "section": "grammatik",
+   "accept": [
+    "c"
+   ]
+  },
+  "p134_6": {
+   "section": "grammatik",
+   "accept": [
+    "a"
+   ]
+  },
+  "p134_7": {
+   "section": "grammatik",
+   "accept": [
+    "b"
+   ]
+  },
+  "p134_8": {
+   "section": "grammatik",
+   "accept": [
+    "b"
+   ]
+  },
+  "p134_9": {
+   "section": "grammatik",
+   "accept": [
+    "c"
+   ]
+  },
+  "p134_10": {
+   "section": "grammatik",
+   "accept": [
+    "a"
+   ]
+  },
+  "p135_1": {
+   "section": "grammatik",
+   "accept": [
+    "c"
+   ]
+  },
+  "p135_2": {
+   "section": "grammatik",
+   "accept": [
+    "b"
+   ]
+  },
+  "p135_3": {
+   "section": "grammatik",
+   "accept": [
+    "b"
+   ]
+  },
+  "p135_4": {
+   "section": "grammatik",
+   "accept": [
+    "c"
+   ]
+  },
+  "p135_5": {
+   "section": "grammatik",
+   "accept": [
+    "c"
+   ]
+  },
+  "p135_6": {
+   "section": "grammatik",
+   "accept": [
+    "b"
+   ]
+  },
+  "p135_7": {
+   "section": "grammatik",
+   "accept": [
+    "b"
+   ]
+  },
+  "p135_8": {
+   "section": "grammatik",
+   "accept": [
+    "b"
+   ]
+  },
+  "p135_9": {
+   "section": "grammatik",
+   "accept": [
+    "b"
+   ]
+  },
+  "p135_10": {
+   "section": "grammatik",
+   "accept": [
+    "c"
+   ]
+  },
+  "p138_1": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "p138_2": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "p138_3": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "p138_4": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "p138_5": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "p138_6": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "p138_7": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "p138_8": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "p138_9": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "p138_10": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "p138_11": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "p138_12": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "p139_1": {
+   "section": "hoeren",
+   "accept": [
+    "a"
+   ]
+  },
+  "p139_2": {
+   "section": "hoeren",
+   "accept": [
+    "a"
+   ]
+  },
+  "p139_3": {
+   "section": "hoeren",
+   "accept": [
+    "a"
+   ]
+  },
+  "p139_4": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "p139_5": {
+   "section": "hoeren",
+   "accept": [
+    "a"
+   ]
+  },
+  "p139_6": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "p139_7": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "p139_8": {
+   "section": "hoeren",
+   "accept": [
+    "a"
+   ]
+  },
+  "p140_1": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "p140_2": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "p140_3": {
+   "section": "hoeren",
+   "accept": [
+    "a"
+   ]
+  },
+  "p140_4": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "p140_5": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "p140_6": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "p140_7": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  }
+ }
+}

@@ -1,0 +1,195 @@
+{
+ "lesson": 4,
+ "level": "A2",
+ "source": "VIZU-Deutsch_A2_Kalitlar.pdf",
+ "sections": {
+  "lesen": {
+   "status": "confirmed"
+  },
+  "hoeren": {
+   "status": "confirmed"
+  }
+ },
+ "answers": {
+  "p72_1": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "p72_2": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "p72_3": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p72_4": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "p72_5": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "p72_6": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p74_1": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "p74_2": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "p74_3": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p74_4": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "p74_5": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "p74_6": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p76_1": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p76_2": {
+   "section": "lesen",
+   "accept": [
+    "c"
+   ]
+  },
+  "p76_3": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p76_4": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p76_5": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p76_6": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "p77_1": {
+   "section": "hoeren",
+   "accept": [
+    "a"
+   ]
+  },
+  "p77_2": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "p77_3": {
+   "section": "hoeren",
+   "accept": [
+    "a"
+   ]
+  },
+  "p77_4": {
+   "section": "hoeren",
+   "accept": [
+    "c"
+   ]
+  },
+  "p77_5": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "p77_6": {
+   "section": "hoeren",
+   "accept": [
+    "a"
+   ]
+  },
+  "p78_1": {
+   "section": "hoeren",
+   "accept": [
+    "a"
+   ]
+  },
+  "p78_2": {
+   "section": "hoeren",
+   "accept": [
+    "a"
+   ]
+  },
+  "p78_3": {
+   "section": "hoeren",
+   "accept": [
+    "a"
+   ]
+  },
+  "p78_4": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "p78_5": {
+   "section": "hoeren",
+   "accept": [
+    "a"
+   ]
+  },
+  "p78_6": {
+   "section": "hoeren",
+   "accept": [
+    "a"
+   ]
+  }
+ }
+}

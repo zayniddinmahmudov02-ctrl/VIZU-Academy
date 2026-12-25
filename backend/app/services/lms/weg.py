@@ -104,16 +104,16 @@ def _teacher_graded(rows: list, subs: dict, key: str, ai_counts: bool = False) -
 
 
 def _book_of(db: Session, lesson_id: UUID) -> tuple[int, dict] | None:
-    """(B1 lesson number, layout) when the lesson has a book-page edition (B1 `app/data/b1_pages`), else None."""
+    """(lesson number, layout) when the lesson has a book-page edition (`app/data/<level>_pages`), else None."""
     lesson = db.get(Lesson, lesson_id)
-    number = b1_book.b1_lesson_number(db, lesson) if lesson else None
-    data = b1_book.layout(number) if number else None
-    return (number, data) if number and data else None
+    found = b1_book.lesson_book(db, lesson) if lesson else None
+    data = b1_book.layout(found[1], found[0]) if found else None
+    return (found[1], data) if found and data else None
 
 
 def _book_only(model, book):
-    """A book-page lesson counts only its own hand-in tasks (content_id b1b-LNN-…), never the first edition's rows."""
-    return (model.content_id.like(f"b1b-L{book[0]:02d}-%"),) if book else ()
+    """A book-page lesson counts only its own hand-in tasks (content_id <level>b-LNN-…), never an earlier edition's rows."""
+    return (model.content_id.like(f"{b1_book.level_of(book[1]).lower()}b-L{book[0]:02d}-%"),) if book else ()
 
 
 def _schreiben(db: Session, user_id: UUID, lesson_id: UUID, book=None) -> dict:
@@ -142,6 +142,21 @@ def _book_grammatik(db: Session, user_id: UUID, lesson_id: UUID, book) -> dict:
     return _teacher_graded(rows, subs, "grammatik", ai_counts=True)
 
 
+def _book_grammar(db: Session, user_id: UUID, lesson_id: UUID, book, row) -> dict:
+    """Book lesson Grammatik: closed cells, free sentences (a written task) or both — then the section is the mean of the two halves."""
+    if not b1_answers.is_closed(book[1], "grammatik"):
+        return _book_grammatik(db, user_id, lesson_id, book)
+    closed = _book_closed("grammatik", book, row)
+    if not b1_answers.has_grammar_task(book[1]):
+        return closed
+    written = _book_grammatik(db, user_id, lesson_id, book)
+    if not written["available"]:
+        return closed
+    ratio = (closed["points"] + written["points"]) / (2 * WEIGHTS["grammatik"])
+    states = {closed["status"], written["status"]}
+    return _section("grammatik", True, PENDING if PENDING in states else (DONE if states == {DONE} else OPEN), ratio)
+
+
 def _book_closed(key: str, book, row) -> dict:
     """Book lesson Lesen / Hören (and a Grammatik of closed gaps): graded on the server from the saved cells; pending while the owner has not confirmed the key."""
     if not b1_answers.is_closed(book[1], key):
@@ -168,7 +183,7 @@ def lesson_result(db: Session, user_id: UUID, lesson_id: UUID) -> dict:
     sections = [
         _video(db, user_id, lesson_id),
         _book_wortschatz(book, brow) if has("wortschatz") else _wortschatz(db, user_id, lesson_id),
-        (_book_closed("grammatik", book, brow) if b1_answers.is_closed(book[1], "grammatik") else _book_grammatik(db, user_id, lesson_id, book)) if has("grammatik") else _auto(skills, "grammatik", "grammatik"),
+        _book_grammar(db, user_id, lesson_id, book, brow) if has("grammatik") else _auto(skills, "grammatik", "grammatik"),
         _book_closed("lesen", book, brow) if has("lesen") else _auto(skills, "lesen", "lesen"),
         _book_closed("hoeren", book, brow) if has("hoeren") else _auto(skills, "hoeren", "hoeren"),
         _schreiben(db, user_id, lesson_id, book if has("schreiben") else None),

@@ -143,7 +143,7 @@ class TestB1BookEndpoints(unittest.TestCase):
         s.add(lang)
         s.flush()
         cls.lessons = {}
-        for level in ("A1", "B1"):
+        for level in ("A1", "B2", "B1"):
             course = Course(language_id=lang.id, level=level, title=f"{level} b1book {tag}", order_index=1, is_active=True)
             s.add(course)
             s.flush()
@@ -214,7 +214,10 @@ class TestB1BookEndpoints(unittest.TestCase):
         self.assertEqual(r.status_code, 200, r.text)
         self.assertEqual(r.json()["lesson"], 1)
         self.assertNotIn("accept", r.text)
-        self.assertEqual(self.client.get(self.url("A1", "layout")).status_code, 404)
+        self.assertEqual(self.client.get(self.url("B2", "layout")).status_code, 404)  # no book for this level
+        a1 = self.client.get(self.url("A1", "layout"))
+        self.assertEqual((a1.status_code, a1.json()["level"]), (200, "A1"), a1.text)
+        self.assertNotIn('"accept"', a1.text)
 
     def test_03_pages_only_of_this_lesson_private_cache(self):
         self.as_(self.student)
@@ -224,7 +227,7 @@ class TestB1BookEndpoints(unittest.TestCase):
         self.assertIn("private", ok.headers["cache-control"])
         self.assertEqual(self.client.get(self.url("B1", "pages/30")).status_code, 404)  # lesson 2's page
         self.assertEqual(self.client.get(self.url("B1", "pages/6")).status_code, 404)  # in the layout, file not rendered
-        self.assertEqual(self.client.get(self.url("A1", "pages/5")).status_code, 404)
+        self.assertEqual(self.client.get(self.url("B2", "pages/5")).status_code, 404)
 
     def test_04_audio_whitelist_and_no_store(self):
         self.as_(self.student)
@@ -258,7 +261,7 @@ class TestB1BookEndpoints(unittest.TestCase):
         self.assertEqual(self.client.put(self.url("B1", "answers"), json={"answers": {"a1": "R"}, "other": 1}).status_code, 422)
         self.as_(other)  # IDOR: another student sees none of it
         self.assertEqual(self.client.get(self.url("B1", "state")).json()["answers"], {})
-        self.assertEqual(self.client.get(self.url("A1", "state")).status_code, 404)
+        self.assertEqual(self.client.get(self.url("B2", "state")).status_code, 404)
 
     def test_06_closed_section_is_graded_on_the_server_but_hidden_until_the_key_is_confirmed(self):
         from unittest import mock
@@ -415,3 +418,47 @@ def test_13_every_ai_checked_task_has_its_task_text():
     for n in range(1, 21):
         for task in b1_book.task_ids(b1_book.layout(n)):
             assert ai_instructions(n, task, task), (n, task)
+
+
+def test_14_a1_and_a2_books_are_complete_and_consistent():
+    """A1 / A2 (14 lessons each): keys cover exactly the graded cells, the student layout has no key, every option has its wording, every
+    page / audio name is inside the lesson's own level, a confirmed section has no unchecked box and every hand-in task has its task text."""
+    from app.scripts.b1_book_tasks import ai_instructions
+    from app.services import b1_book
+
+    for level in ("A1", "A2"):
+        for n in range(1, 15):
+            data = b1_book.layout(n, level)
+            assert data and data["level"] == level and data["lesson"] == n, (level, n)
+            assert '"accept"' not in json.dumps(data, ensure_ascii=False)
+            graded: set[str] = set()
+            ids: list[str] = []
+            for name, items in data["sections"].items():
+                def visit(block, _m):
+                    if block.get("type") == "audio":
+                        assert block["file"].startswith(level + "-") and b1_book.AUDIO_NAME.fullmatch(block["file"]), (level, n, block["file"])
+                    for cell in block.get("cells", []) if block.get("type") == "page" else []:
+                        ids.append(cell["id"])
+                        if cell["type"] in ("tf", "gap", "choice"):
+                            graded.add(cell["id"])
+                        if cell["type"] in ("tf", "choice"):
+                            assert set(cell["labels"]) == set(cell["options"]), (level, n, cell["id"])
+                b1_book._walk(items, visit)
+            assert len(ids) == len(set(ids)), (level, n)
+            keyed = b1_book.keys(n, level)
+            assert set(keyed["answers"]) == graded, (level, n, set(keyed["answers"]) ^ graded)
+            for cid, item in keyed["answers"].items():
+                assert item["accept"] and item["section"] in keyed["sections"], (level, n, cid)
+                if "options" in next_cell(data, cid):
+                    assert set(item["accept"]) <= set(next_cell(data, cid)["options"]), (level, n, cid, item["accept"])
+            for task in b1_book.task_ids(data):
+                assert ai_instructions(n, task, task, level), (level, n, task)
+
+
+def next_cell(data, cid):
+    from app.services import b1_book
+
+    found: list[dict] = []
+    for items in data["sections"].values():
+        b1_book._walk(items, lambda block, _m: found.extend(c for c in block.get("cells", []) if c["id"] == cid) if block.get("type") == "page" else None)
+    return found[0]

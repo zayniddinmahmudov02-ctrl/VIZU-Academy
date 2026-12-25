@@ -1,0 +1,428 @@
+{
+ "lesson": 9,
+ "level": "A2",
+ "source": "VIZU-Deutsch_A2_Kalitlar.pdf",
+ "sections": {
+  "lesen": {
+   "status": "confirmed"
+  },
+  "hoeren": {
+   "status": "confirmed"
+  },
+  "wiederholung": {
+   "status": "confirmed"
+  }
+ },
+ "answers": {
+  "p174_1": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "p174_2": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "p174_3": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "p174_4": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "p174_5": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "p174_6": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "p174_7": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "p174_8": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "p175_1": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "p175_2": {
+   "section": "hoeren",
+   "accept": [
+    "A"
+   ]
+  },
+  "p175_3": {
+   "section": "hoeren",
+   "accept": [
+    "D"
+   ]
+  },
+  "p175_4": {
+   "section": "hoeren",
+   "accept": [
+    "B"
+   ]
+  },
+  "p175_5": {
+   "section": "hoeren",
+   "accept": [
+    "C"
+   ]
+  },
+  "p175_6": {
+   "section": "hoeren",
+   "accept": [
+    "E"
+   ]
+  },
+  "p182_1": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "p182_2": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p182_3": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p182_4": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "p182_5": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p182_6": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p182_7": {
+   "section": "wiederholung",
+   "accept": [
+    "c"
+   ]
+  },
+  "p182_8": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "p182_9": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "p182_10": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p183_1": {
+   "section": "wiederholung",
+   "accept": [
+    "Es regnet. Trotzdem gehen wir spazieren.",
+    "Es regnet. Trotzdem gehen wir spazieren"
+   ]
+  },
+  "p183_2": {
+   "section": "wiederholung",
+   "accept": [
+    "Er hat wenig Geld. Trotzdem kauft er ein Handy.",
+    "Er hat wenig Geld. Trotzdem kauft er ein Handy"
+   ]
+  },
+  "p183_3": {
+   "section": "wiederholung",
+   "accept": [
+    "Sie ist müde. Trotzdem lernt sie Deutsch.",
+    "Sie ist müde. Trotzdem lernt sie Deutsch"
+   ]
+  },
+  "p183_4": {
+   "section": "wiederholung",
+   "accept": [
+    "Das Auto ist teuer. Trotzdem kaufen es viele Leute.",
+    "Das Auto ist teuer. Trotzdem kaufen es viele Leute"
+   ]
+  },
+  "p183_5": {
+   "section": "wiederholung",
+   "accept": [
+    "Ich habe keine Zeit. Trotzdem helfe ich dir.",
+    "Ich habe keine Zeit. Trotzdem helfe ich dir"
+   ]
+  },
+  "p183_6": {
+   "section": "wiederholung",
+   "accept": [
+    "Ich spare Geld, um nach Deutschland zu reisen.",
+    "Ich spare Geld, um nach Deutschland zu reisen",
+    "Ich spare Geld um nach Deutschland zu reisen.",
+    "Ich spare Geld um nach Deutschland zu reisen"
+   ]
+  },
+  "p183_7": {
+   "section": "wiederholung",
+   "accept": [
+    "Er liest Nachrichten, um informiert zu sein.",
+    "Er liest Nachrichten, um informiert zu sein",
+    "Er liest Nachrichten um informiert zu sein.",
+    "Er liest Nachrichten um informiert zu sein"
+   ]
+  },
+  "p183_8": {
+   "section": "wiederholung",
+   "accept": [
+    "Ich erkläre die Aufgabe, damit du sie verstehst.",
+    "Ich erkläre die Aufgabe, damit du sie verstehst",
+    "Ich erkläre die Aufgabe damit du sie verstehst.",
+    "Ich erkläre die Aufgabe damit du sie verstehst"
+   ]
+  },
+  "p183_9": {
+   "section": "wiederholung",
+   "accept": [
+    "Sie arbeitet viel, damit ihre Kinder ein gutes Leben haben.",
+    "Sie arbeitet viel, damit ihre Kinder ein gutes Leben haben",
+    "Sie arbeitet viel damit ihre Kinder ein gutes Leben haben.",
+    "Sie arbeitet viel damit ihre Kinder ein gutes Leben haben"
+   ]
+  },
+  "p183_10": {
+   "section": "wiederholung",
+   "accept": [
+    "Wir fahren früh los, um den Zug nicht zu verpassen.",
+    "Wir fahren früh los, um den Zug nicht zu verpassen",
+    "Wir fahren früh los um den Zug nicht zu verpassen.",
+    "Wir fahren früh los um den Zug nicht zu verpassen"
+   ]
+  },
+  "p184_1": {
+   "section": "wiederholung",
+   "accept": [
+    "qatnov jadvali"
+   ]
+  },
+  "p184_2": {
+   "section": "wiederholung",
+   "accept": [
+    "turar joy"
+   ]
+  },
+  "p184_3": {
+   "section": "wiederholung",
+   "accept": [
+    "band qilmoq"
+   ]
+  },
+  "p184_4": {
+   "section": "wiederholung",
+   "accept": [
+    "diqqatga sazovor joy"
+   ]
+  },
+  "p184_5": {
+   "section": "wiederholung",
+   "accept": [
+    "chegirma"
+   ]
+  },
+  "p184_6": {
+   "section": "wiederholung",
+   "accept": [
+    "reklama"
+   ]
+  },
+  "p184_7": {
+   "section": "wiederholung",
+   "accept": [
+    "buyurtma bermoq"
+   ]
+  },
+  "p184_8": {
+   "section": "wiederholung",
+   "accept": [
+    "yetkazib berish"
+   ]
+  },
+  "p184_9": {
+   "section": "wiederholung",
+   "accept": [
+    "yangiliklar"
+   ]
+  },
+  "p184_10": {
+   "section": "wiederholung",
+   "accept": [
+    "fikr"
+   ]
+  },
+  "p184_11": {
+   "section": "wiederholung",
+   "accept": [
+    "solishtirmoq"
+   ]
+  },
+  "p184_12": {
+   "section": "wiederholung",
+   "accept": [
+    "tejamoq"
+   ]
+  },
+  "p184_13": {
+   "section": "wiederholung",
+   "accept": [
+    "Stau"
+   ]
+  },
+  "p184_14": {
+   "section": "wiederholung",
+   "accept": [
+    "umweltfreundlich"
+   ]
+  },
+  "p184_15": {
+   "section": "wiederholung",
+   "accept": [
+    "Flughafen"
+   ]
+  },
+  "p184_16": {
+   "section": "wiederholung",
+   "accept": [
+    "Angebot"
+   ]
+  },
+  "p184_17": {
+   "section": "wiederholung",
+   "accept": [
+    "zurückgeben"
+   ]
+  },
+  "p184_18": {
+   "section": "wiederholung",
+   "accept": [
+    "Einkommen"
+   ]
+  },
+  "p184_19": {
+   "section": "wiederholung",
+   "accept": [
+    "Sendung"
+   ]
+  },
+  "p184_20": {
+   "section": "wiederholung",
+   "accept": [
+    "Quelle"
+   ]
+  },
+  "p185_1": {
+   "section": "wiederholung",
+   "accept": [
+    "F"
+   ]
+  },
+  "p185_2": {
+   "section": "wiederholung",
+   "accept": [
+    "R"
+   ]
+  },
+  "p185_3": {
+   "section": "wiederholung",
+   "accept": [
+    "F"
+   ]
+  },
+  "p185_4": {
+   "section": "wiederholung",
+   "accept": [
+    "R"
+   ]
+  },
+  "p185_5": {
+   "section": "wiederholung",
+   "accept": [
+    "F"
+   ]
+  },
+  "p185_6": {
+   "section": "wiederholung",
+   "accept": [
+    "R"
+   ]
+  },
+  "p186_1": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "p186_2": {
+   "section": "wiederholung",
+   "accept": [
+    "c"
+   ]
+  },
+  "p186_3": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p186_4": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "p186_5": {
+   "section": "wiederholung",
+   "accept": [
+    "c"
+   ]
+  }
+ }
+}

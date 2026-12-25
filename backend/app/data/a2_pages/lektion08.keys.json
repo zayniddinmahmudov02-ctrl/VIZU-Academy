@@ -1,0 +1,210 @@
+{
+ "lesson": 8,
+ "level": "A2",
+ "source": "VIZU-Deutsch_A2_Kalitlar.pdf",
+ "sections": {
+  "grammatik": {
+   "status": "confirmed"
+  },
+  "lesen": {
+   "status": "confirmed"
+  },
+  "hoeren": {
+   "status": "confirmed"
+  }
+ },
+ "answers": {
+  "p151_1": {
+   "section": "grammatik",
+   "accept": [
+    "Trotzdem gehe"
+   ]
+  },
+  "p151_2": {
+   "section": "grammatik",
+   "accept": [
+    "Trotzdem gehe"
+   ]
+  },
+  "p151_3": {
+   "section": "grammatik",
+   "accept": [
+    "Trotzdem mache"
+   ]
+  },
+  "p151_4": {
+   "section": "grammatik",
+   "accept": [
+    "Trotzdem kommt"
+   ]
+  },
+  "p151_5": {
+   "section": "grammatik",
+   "accept": [
+    "Trotzdem kaufen"
+   ]
+  },
+  "p151_6": {
+   "section": "grammatik",
+   "accept": [
+    "Trotzdem hilft"
+   ]
+  },
+  "p151_7": {
+   "section": "grammatik",
+   "accept": [
+    "Trotzdem gehe"
+   ]
+  },
+  "p151_8": {
+   "section": "grammatik",
+   "accept": [
+    "Trotzdem mache"
+   ]
+  },
+  "p151_9": {
+   "section": "grammatik",
+   "accept": [
+    "Trotzdem arbeite"
+   ]
+  },
+  "p151_10": {
+   "section": "grammatik",
+   "accept": [
+    "Trotzdem nehmen"
+   ]
+  },
+  "p156_1": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p156_2": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p156_3": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p156_4": {
+   "section": "lesen",
+   "accept": [
+    "c"
+   ]
+  },
+  "p156_5": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p156_6": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p156_7": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p156_8": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p156_9": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p156_10": {
+   "section": "lesen",
+   "accept": [
+    "c"
+   ]
+  },
+  "p157_1": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "p157_2": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "p157_3": {
+   "section": "hoeren",
+   "accept": [
+    "c"
+   ]
+  },
+  "p157_4": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "p157_5": {
+   "section": "hoeren",
+   "accept": [
+    "a"
+   ]
+  },
+  "p157_6": {
+   "section": "hoeren",
+   "accept": [
+    "c"
+   ]
+  },
+  "p158_1": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "p158_2": {
+   "section": "hoeren",
+   "accept": [
+    "a"
+   ]
+  },
+  "p158_3": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "p158_4": {
+   "section": "hoeren",
+   "accept": [
+    "c"
+   ]
+  },
+  "p158_5": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "p158_6": {
+   "section": "hoeren",
+   "accept": [
+    "c"
+   ]
+  }
+ }
+}

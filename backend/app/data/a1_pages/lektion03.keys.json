@@ -1,0 +1,571 @@
+{
+ "lesson": 3,
+ "level": "A1",
+ "source": "VIZU-Deutsch_A1_Kalitlar.pdf",
+ "sections": {
+  "grammatik": {
+   "status": "confirmed"
+  },
+  "wiederholung": {
+   "status": "confirmed"
+  }
+ },
+ "answers": {
+  "p55_1": {
+   "section": "grammatik",
+   "accept": [
+    "habe"
+   ]
+  },
+  "p55_2": {
+   "section": "grammatik",
+   "accept": [
+    "bist"
+   ]
+  },
+  "p55_3": {
+   "section": "grammatik",
+   "accept": [
+    "hat"
+   ]
+  },
+  "p55_4": {
+   "section": "grammatik",
+   "accept": [
+    "sind"
+   ]
+  },
+  "p55_5": {
+   "section": "grammatik",
+   "accept": [
+    "habt"
+   ]
+  },
+  "p55_6": {
+   "section": "grammatik",
+   "accept": [
+    "sind"
+   ]
+  },
+  "p55_7": {
+   "section": "grammatik",
+   "accept": [
+    "habe"
+   ]
+  },
+  "p55_8": {
+   "section": "grammatik",
+   "accept": [
+    "bist"
+   ]
+  },
+  "p55_9": {
+   "section": "grammatik",
+   "accept": [
+    "haben"
+   ]
+  },
+  "p55_10": {
+   "section": "grammatik",
+   "accept": [
+    "sind"
+   ]
+  },
+  "p55_11": {
+   "section": "grammatik",
+   "accept": [
+    "ist"
+   ]
+  },
+  "p55_12": {
+   "section": "grammatik",
+   "accept": [
+    "habt"
+   ]
+  },
+  "p55_13": {
+   "section": "grammatik",
+   "accept": [
+    "haben"
+   ]
+  },
+  "p55_14": {
+   "section": "grammatik",
+   "accept": [
+    "habe"
+   ]
+  },
+  "p55_15": {
+   "section": "grammatik",
+   "accept": [
+    "bist"
+   ]
+  },
+  "p56_1": {
+   "section": "grammatik",
+   "accept": [
+    "ist"
+   ]
+  },
+  "p56_2": {
+   "section": "grammatik",
+   "accept": [
+    "sind"
+   ]
+  },
+  "p56_3": {
+   "section": "grammatik",
+   "accept": [
+    "habt"
+   ]
+  },
+  "p56_4": {
+   "section": "grammatik",
+   "accept": [
+    "hat"
+   ]
+  },
+  "p56_5": {
+   "section": "grammatik",
+   "accept": [
+    "sind"
+   ]
+  },
+  "p56_6": {
+   "section": "grammatik",
+   "accept": [
+    "habe"
+   ]
+  },
+  "p56_7": {
+   "section": "grammatik",
+   "accept": [
+    "hast"
+   ]
+  },
+  "p56_8": {
+   "section": "grammatik",
+   "accept": [
+    "ist"
+   ]
+  },
+  "p56_9": {
+   "section": "grammatik",
+   "accept": [
+    "haben"
+   ]
+  },
+  "p56_10": {
+   "section": "grammatik",
+   "accept": [
+    "seid"
+   ]
+  },
+  "p56_11": {
+   "section": "grammatik",
+   "accept": [
+    "haben"
+   ]
+  },
+  "p56_12": {
+   "section": "grammatik",
+   "accept": [
+    "bin"
+   ]
+  },
+  "p56_13": {
+   "section": "grammatik",
+   "accept": [
+    "bist"
+   ]
+  },
+  "p56_14": {
+   "section": "grammatik",
+   "accept": [
+    "ist"
+   ]
+  },
+  "p56_15": {
+   "section": "grammatik",
+   "accept": [
+    "sind"
+   ]
+  },
+  "p60_1": {
+   "section": "grammatik",
+   "accept": [
+    "a"
+   ]
+  },
+  "p60_2": {
+   "section": "grammatik",
+   "accept": [
+    "b"
+   ]
+  },
+  "p60_3": {
+   "section": "grammatik",
+   "accept": [
+    "c"
+   ]
+  },
+  "p60_4": {
+   "section": "grammatik",
+   "accept": [
+    "b"
+   ]
+  },
+  "p60_5": {
+   "section": "grammatik",
+   "accept": [
+    "a"
+   ]
+  },
+  "p60_6": {
+   "section": "grammatik",
+   "accept": [
+    "a"
+   ]
+  },
+  "p60_7": {
+   "section": "grammatik",
+   "accept": [
+    "b"
+   ]
+  },
+  "p60_8": {
+   "section": "grammatik",
+   "accept": [
+    "a"
+   ]
+  },
+  "p60_9": {
+   "section": "grammatik",
+   "accept": [
+    "b"
+   ]
+  },
+  "p60_10": {
+   "section": "grammatik",
+   "accept": [
+    "a"
+   ]
+  },
+  "p61_1": {
+   "section": "grammatik",
+   "accept": [
+    "a"
+   ]
+  },
+  "p61_2": {
+   "section": "grammatik",
+   "accept": [
+    "b"
+   ]
+  },
+  "p61_3": {
+   "section": "grammatik",
+   "accept": [
+    "a"
+   ]
+  },
+  "p61_4": {
+   "section": "grammatik",
+   "accept": [
+    "c"
+   ]
+  },
+  "p61_5": {
+   "section": "grammatik",
+   "accept": [
+    "c"
+   ]
+  },
+  "p61_6": {
+   "section": "grammatik",
+   "accept": [
+    "a"
+   ]
+  },
+  "p61_7": {
+   "section": "grammatik",
+   "accept": [
+    "a"
+   ]
+  },
+  "p61_8": {
+   "section": "grammatik",
+   "accept": [
+    "b"
+   ]
+  },
+  "p61_9": {
+   "section": "grammatik",
+   "accept": [
+    "c"
+   ]
+  },
+  "p61_10": {
+   "section": "grammatik",
+   "accept": [
+    "b"
+   ]
+  },
+  "p72_1": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "p72_2": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p72_3": {
+   "section": "wiederholung",
+   "accept": [
+    "c"
+   ]
+  },
+  "p72_4": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "p72_5": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p72_6": {
+   "section": "wiederholung",
+   "accept": [
+    "komme"
+   ]
+  },
+  "p72_7": {
+   "section": "wiederholung",
+   "accept": [
+    "liest"
+   ]
+  },
+  "p72_8": {
+   "section": "wiederholung",
+   "accept": [
+    "tanzt"
+   ]
+  },
+  "p72_9": {
+   "section": "wiederholung",
+   "accept": [
+    "arbeitet"
+   ]
+  },
+  "p72_10": {
+   "section": "wiederholung",
+   "accept": [
+    "schläft"
+   ]
+  },
+  "p73_1": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "p73_2": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p73_3": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "p73_4": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p73_5": {
+   "section": "wiederholung",
+   "accept": [
+    "c"
+   ]
+  },
+  "p73_6": {
+   "section": "wiederholung",
+   "accept": [
+    "das"
+   ]
+  },
+  "p73_7": {
+   "section": "wiederholung",
+   "accept": [
+    "die"
+   ]
+  },
+  "p73_8": {
+   "section": "wiederholung",
+   "accept": [
+    "der"
+   ]
+  },
+  "p73_9": {
+   "section": "wiederholung",
+   "accept": [
+    "das"
+   ]
+  },
+  "p73_10": {
+   "section": "wiederholung",
+   "accept": [
+    "die"
+   ]
+  },
+  "p74_1": {
+   "section": "wiederholung",
+   "accept": [
+    "ona"
+   ]
+  },
+  "p74_2": {
+   "section": "wiederholung",
+   "accept": [
+    "aka / uka",
+    "aka",
+    "uka"
+   ]
+  },
+  "p74_3": {
+   "section": "wiederholung",
+   "accept": [
+    "maktab"
+   ]
+  },
+  "p74_4": {
+   "section": "wiederholung",
+   "accept": [
+    "pishirmoq"
+   ]
+  },
+  "p74_5": {
+   "section": "wiederholung",
+   "accept": [
+    "xola / amma",
+    "xola",
+    "amma"
+   ]
+  },
+  "p74_6": {
+   "section": "wiederholung",
+   "accept": [
+    "mazali"
+   ]
+  },
+  "p74_7": {
+   "section": "wiederholung",
+   "accept": [
+    "der Vater"
+   ]
+  },
+  "p74_8": {
+   "section": "wiederholung",
+   "accept": [
+    "die Schwester"
+   ]
+  },
+  "p74_9": {
+   "section": "wiederholung",
+   "accept": [
+    "das Heft"
+   ]
+  },
+  "p74_10": {
+   "section": "wiederholung",
+   "accept": [
+    "lernen"
+   ]
+  },
+  "p74_11": {
+   "section": "wiederholung",
+   "accept": [
+    "der Freund"
+   ]
+  },
+  "p74_12": {
+   "section": "wiederholung",
+   "accept": [
+    "trinken"
+   ]
+  },
+  "p75_1": {
+   "section": "wiederholung",
+   "accept": [
+    "R"
+   ]
+  },
+  "p75_2": {
+   "section": "wiederholung",
+   "accept": [
+    "F"
+   ]
+  },
+  "p75_3": {
+   "section": "wiederholung",
+   "accept": [
+    "R"
+   ]
+  },
+  "p75_4": {
+   "section": "wiederholung",
+   "accept": [
+    "F"
+   ]
+  },
+  "p75_5": {
+   "section": "wiederholung",
+   "accept": [
+    "R"
+   ]
+  },
+  "p76_1": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p76_2": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "p76_3": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p76_4": {
+   "section": "wiederholung",
+   "accept": [
+    "c"
+   ]
+  },
+  "p76_5": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  }
+ }
+}

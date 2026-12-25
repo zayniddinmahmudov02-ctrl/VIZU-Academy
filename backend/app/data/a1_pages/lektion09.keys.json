@@ -1,0 +1,676 @@
+{
+ "lesson": 9,
+ "level": "A1",
+ "source": "VIZU-Deutsch_A1_Kalitlar.pdf",
+ "sections": {
+  "grammatik": {
+   "status": "confirmed"
+  },
+  "lesen": {
+   "status": "confirmed"
+  },
+  "hoeren": {
+   "status": "confirmed"
+  },
+  "wiederholung": {
+   "status": "confirmed"
+  }
+ },
+ "answers": {
+  "p202_1": {
+   "section": "grammatik",
+   "accept": [
+    "b"
+   ]
+  },
+  "p202_2": {
+   "section": "grammatik",
+   "accept": [
+    "b"
+   ]
+  },
+  "p202_3": {
+   "section": "grammatik",
+   "accept": [
+    "b"
+   ]
+  },
+  "p202_4": {
+   "section": "grammatik",
+   "accept": [
+    "b"
+   ]
+  },
+  "p202_5": {
+   "section": "grammatik",
+   "accept": [
+    "b"
+   ]
+  },
+  "p202_6": {
+   "section": "grammatik",
+   "accept": [
+    "c"
+   ]
+  },
+  "p202_7": {
+   "section": "grammatik",
+   "accept": [
+    "b"
+   ]
+  },
+  "p202_8": {
+   "section": "grammatik",
+   "accept": [
+    "b"
+   ]
+  },
+  "p202_9": {
+   "section": "grammatik",
+   "accept": [
+    "a"
+   ]
+  },
+  "p202_10": {
+   "section": "grammatik",
+   "accept": [
+    "c"
+   ]
+  },
+  "p203_1": {
+   "section": "grammatik",
+   "accept": [
+    "b"
+   ]
+  },
+  "p203_2": {
+   "section": "grammatik",
+   "accept": [
+    "c"
+   ]
+  },
+  "p203_3": {
+   "section": "grammatik",
+   "accept": [
+    "a"
+   ]
+  },
+  "p203_4": {
+   "section": "grammatik",
+   "accept": [
+    "b"
+   ]
+  },
+  "p203_5": {
+   "section": "grammatik",
+   "accept": [
+    "a"
+   ]
+  },
+  "p203_6": {
+   "section": "grammatik",
+   "accept": [
+    "b"
+   ]
+  },
+  "p203_7": {
+   "section": "grammatik",
+   "accept": [
+    "a"
+   ]
+  },
+  "p203_8": {
+   "section": "grammatik",
+   "accept": [
+    "c"
+   ]
+  },
+  "p203_9": {
+   "section": "grammatik",
+   "accept": [
+    "c"
+   ]
+  },
+  "p203_10": {
+   "section": "grammatik",
+   "accept": [
+    "b"
+   ]
+  },
+  "p204_1": {
+   "section": "grammatik",
+   "accept": [
+    "a"
+   ]
+  },
+  "p204_2": {
+   "section": "grammatik",
+   "accept": [
+    "c"
+   ]
+  },
+  "p204_3": {
+   "section": "grammatik",
+   "accept": [
+    "b"
+   ]
+  },
+  "p204_4": {
+   "section": "grammatik",
+   "accept": [
+    "c"
+   ]
+  },
+  "p204_5": {
+   "section": "grammatik",
+   "accept": [
+    "a"
+   ]
+  },
+  "p204_6": {
+   "section": "grammatik",
+   "accept": [
+    "c"
+   ]
+  },
+  "p204_7": {
+   "section": "grammatik",
+   "accept": [
+    "a"
+   ]
+  },
+  "p204_8": {
+   "section": "grammatik",
+   "accept": [
+    "b"
+   ]
+  },
+  "p204_9": {
+   "section": "grammatik",
+   "accept": [
+    "b"
+   ]
+  },
+  "p204_10": {
+   "section": "grammatik",
+   "accept": [
+    "a"
+   ]
+  },
+  "p205_1": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "p205_2": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "p205_3": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "p205_4": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "p205_5": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "p206_1": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "p206_2": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "p206_3": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "p206_4": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "p206_5": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "p207_1": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "p207_2": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "p207_3": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "p207_4": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "p207_5": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "p208_1": {
+   "section": "hoeren",
+   "accept": [
+    "nach (Italien)",
+    "nach",
+    "nach Italien"
+   ]
+  },
+  "p208_2": {
+   "section": "hoeren",
+   "accept": [
+    "in (Rom)",
+    "in",
+    "in Rom"
+   ]
+  },
+  "p208_3": {
+   "section": "hoeren",
+   "accept": [
+    "im (Zentrum)",
+    "im",
+    "im Zentrum"
+   ]
+  },
+  "p208_4": {
+   "section": "hoeren",
+   "accept": [
+    "im (Café)",
+    "im",
+    "im Café"
+   ]
+  },
+  "p208_5": {
+   "section": "hoeren",
+   "accept": [
+    "auf den (Markt)",
+    "auf den",
+    "auf den Markt"
+   ]
+  },
+  "p208_6": {
+   "section": "hoeren",
+   "accept": [
+    "auf der (Straße)",
+    "auf der",
+    "auf der Straße"
+   ]
+  },
+  "p208_7": {
+   "section": "hoeren",
+   "accept": [
+    "in die (Türkei)",
+    "in die",
+    "in die Türkei"
+   ]
+  },
+  "p208_8": {
+   "section": "hoeren",
+   "accept": [
+    "in (Istanbul)",
+    "in",
+    "in Istanbul"
+   ]
+  },
+  "p208_9": {
+   "section": "hoeren",
+   "accept": [
+    "am (Meer)",
+    "am",
+    "am Meer"
+   ]
+  },
+  "p208_10": {
+   "section": "hoeren",
+   "accept": [
+    "auf die (Party)",
+    "auf die",
+    "auf die Party"
+   ]
+  },
+  "p209_1": {
+   "section": "hoeren",
+   "accept": [
+    "in die (Schweiz)",
+    "in die",
+    "in die Schweiz"
+   ]
+  },
+  "p209_2": {
+   "section": "hoeren",
+   "accept": [
+    "in (Zürich)",
+    "in",
+    "in Zürich"
+   ]
+  },
+  "p209_3": {
+   "section": "hoeren",
+   "accept": [
+    "zur (Messe)",
+    "zur",
+    "zur Messe"
+   ]
+  },
+  "p209_4": {
+   "section": "hoeren",
+   "accept": [
+    "auf die (Straße)",
+    "auf die",
+    "auf die Straße"
+   ]
+  },
+  "p209_5": {
+   "section": "hoeren",
+   "accept": [
+    "ins (Kino)",
+    "ins",
+    "ins Kino"
+   ]
+  },
+  "p209_6": {
+   "section": "hoeren",
+   "accept": [
+    "in den (Park)",
+    "in den",
+    "in den Park"
+   ]
+  },
+  "p218_1": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "p218_2": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p218_3": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p218_4": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p218_5": {
+   "section": "wiederholung",
+   "accept": [
+    "c"
+   ]
+  },
+  "p218_6": {
+   "section": "wiederholung",
+   "accept": [
+    "Ich habe Fußball gespielt.",
+    "Ich habe Fußball gespielt"
+   ]
+  },
+  "p218_7": {
+   "section": "wiederholung",
+   "accept": [
+    "Er hat Obst gekauft.",
+    "Er hat Obst gekauft"
+   ]
+  },
+  "p218_8": {
+   "section": "wiederholung",
+   "accept": [
+    "Wir sind ins Museum gegangen.",
+    "Wir sind ins Museum gegangen"
+   ]
+  },
+  "p218_9": {
+   "section": "wiederholung",
+   "accept": [
+    "Sie hat ein Buch gelesen.",
+    "Sie hat ein Buch gelesen"
+   ]
+  },
+  "p218_10": {
+   "section": "wiederholung",
+   "accept": [
+    "Du bist spät gekommen.",
+    "Du bist spät gekommen"
+   ]
+  },
+  "p219_1": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "p219_2": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p219_3": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "p219_4": {
+   "section": "wiederholung",
+   "accept": [
+    "c"
+   ]
+  },
+  "p219_5": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "p219_6": {
+   "section": "wiederholung",
+   "accept": [
+    "nach"
+   ]
+  },
+  "p219_7": {
+   "section": "wiederholung",
+   "accept": [
+    "zur"
+   ]
+  },
+  "p219_8": {
+   "section": "wiederholung",
+   "accept": [
+    "im"
+   ]
+  },
+  "p219_9": {
+   "section": "wiederholung",
+   "accept": [
+    "in"
+   ]
+  },
+  "p219_10": {
+   "section": "wiederholung",
+   "accept": [
+    "zum"
+   ]
+  },
+  "p220_1": {
+   "section": "wiederholung",
+   "accept": [
+    "sayohat"
+   ]
+  },
+  "p220_2": {
+   "section": "wiederholung",
+   "accept": [
+    "kecha"
+   ]
+  },
+  "p220_3": {
+   "section": "wiederholung",
+   "accept": [
+    "hafta"
+   ]
+  },
+  "p220_4": {
+   "section": "wiederholung",
+   "accept": [
+    "dengiz"
+   ]
+  },
+  "p220_5": {
+   "section": "wiederholung",
+   "accept": [
+    "tashrif buyurmoq"
+   ]
+  },
+  "p220_6": {
+   "section": "wiederholung",
+   "accept": [
+    "tabiat"
+   ]
+  },
+  "p220_7": {
+   "section": "wiederholung",
+   "accept": [
+    "der Urlaub"
+   ]
+  },
+  "p220_8": {
+   "section": "wiederholung",
+   "accept": [
+    "die Großeltern"
+   ]
+  },
+  "p220_9": {
+   "section": "wiederholung",
+   "accept": [
+    "der Markt"
+   ]
+  },
+  "p220_10": {
+   "section": "wiederholung",
+   "accept": [
+    "die Berge"
+   ]
+  },
+  "p220_11": {
+   "section": "wiederholung",
+   "accept": [
+    "ankommen"
+   ]
+  },
+  "p220_12": {
+   "section": "wiederholung",
+   "accept": [
+    "schön"
+   ]
+  },
+  "p221_1": {
+   "section": "wiederholung",
+   "accept": [
+    "F"
+   ]
+  },
+  "p221_2": {
+   "section": "wiederholung",
+   "accept": [
+    "F"
+   ]
+  },
+  "p221_3": {
+   "section": "wiederholung",
+   "accept": [
+    "R"
+   ]
+  },
+  "p221_4": {
+   "section": "wiederholung",
+   "accept": [
+    "R"
+   ]
+  },
+  "p221_5": {
+   "section": "wiederholung",
+   "accept": [
+    "F"
+   ]
+  },
+  "p222_1": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p222_2": {
+   "section": "wiederholung",
+   "accept": [
+    "c"
+   ]
+  },
+  "p222_3": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "p222_4": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p222_5": {
+   "section": "wiederholung",
+   "accept": [
+    "c"
+   ]
+  }
+ }
+}

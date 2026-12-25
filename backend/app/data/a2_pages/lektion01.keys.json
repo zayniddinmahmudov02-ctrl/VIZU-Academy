@@ -1,0 +1,195 @@
+{
+ "lesson": 1,
+ "level": "A2",
+ "source": "VIZU-Deutsch_A2_Kalitlar.pdf",
+ "sections": {
+  "lesen": {
+   "status": "confirmed"
+  },
+  "hoeren": {
+   "status": "confirmed"
+  }
+ },
+ "answers": {
+  "p13_1": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "p13_2": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "p13_3": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "p13_4": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "p13_5": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "p13_6": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "p14_1": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "p14_2": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "p14_3": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "p14_4": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "p14_5": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "p14_6": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "p15_1": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "p15_2": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "p15_3": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "p15_4": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "p15_5": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "p15_6": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "p16_1": {
+   "section": "hoeren",
+   "accept": [
+    "a"
+   ]
+  },
+  "p16_2": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "p16_3": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "p16_4": {
+   "section": "hoeren",
+   "accept": [
+    "a"
+   ]
+  },
+  "p16_5": {
+   "section": "hoeren",
+   "accept": [
+    "a"
+   ]
+  },
+  "p16_6": {
+   "section": "hoeren",
+   "accept": [
+    "c"
+   ]
+  },
+  "p17_1": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "p17_2": {
+   "section": "hoeren",
+   "accept": [
+    "a"
+   ]
+  },
+  "p17_3": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "p17_4": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "p17_5": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "p17_6": {
+   "section": "hoeren",
+   "accept": [
+    "a"
+   ]
+  }
+ }
+}

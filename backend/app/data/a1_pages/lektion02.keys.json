@@ -1,0 +1,510 @@
+{
+ "lesson": 2,
+ "level": "A1",
+ "source": "VIZU-Deutsch_A1_Kalitlar.pdf",
+ "sections": {
+  "grammatik": {
+   "status": "confirmed"
+  },
+  "lesen": {
+   "status": "confirmed"
+  },
+  "hoeren": {
+   "status": "confirmed"
+  }
+ },
+ "answers": {
+  "p30_1": {
+   "section": "grammatik",
+   "accept": [
+    "arbeite"
+   ]
+  },
+  "p30_2": {
+   "section": "grammatik",
+   "accept": [
+    "wartest"
+   ]
+  },
+  "p30_3": {
+   "section": "grammatik",
+   "accept": [
+    "redet"
+   ]
+  },
+  "p30_4": {
+   "section": "grammatik",
+   "accept": [
+    "lernen"
+   ]
+  },
+  "p30_5": {
+   "section": "grammatik",
+   "accept": [
+    "tanzt"
+   ]
+  },
+  "p30_6": {
+   "section": "grammatik",
+   "accept": [
+    "öffnet"
+   ]
+  },
+  "p30_7": {
+   "section": "grammatik",
+   "accept": [
+    "atme"
+   ]
+  },
+  "p30_8": {
+   "section": "grammatik",
+   "accept": [
+    "zeichnest"
+   ]
+  },
+  "p30_9": {
+   "section": "grammatik",
+   "accept": [
+    "regnet"
+   ]
+  },
+  "p30_10": {
+   "section": "grammatik",
+   "accept": [
+    "heißen"
+   ]
+  },
+  "p31_1": {
+   "section": "grammatik",
+   "accept": [
+    "fährst"
+   ]
+  },
+  "p31_2": {
+   "section": "grammatik",
+   "accept": [
+    "schläft"
+   ]
+  },
+  "p31_3": {
+   "section": "grammatik",
+   "accept": [
+    "lese"
+   ]
+  },
+  "p31_4": {
+   "section": "grammatik",
+   "accept": [
+    "siehst"
+   ]
+  },
+  "p31_5": {
+   "section": "grammatik",
+   "accept": [
+    "fangen"
+   ]
+  },
+  "p31_6": {
+   "section": "grammatik",
+   "accept": [
+    "an"
+   ]
+  },
+  "p31_7": {
+   "section": "grammatik",
+   "accept": [
+    "kommt"
+   ]
+  },
+  "p31_8": {
+   "section": "grammatik",
+   "accept": [
+    "mit"
+   ]
+  },
+  "p31_9": {
+   "section": "grammatik",
+   "accept": [
+    "tanzt"
+   ]
+  },
+  "p31_10": {
+   "section": "grammatik",
+   "accept": [
+    "heißt"
+   ]
+  },
+  "p31_11": {
+   "section": "grammatik",
+   "accept": [
+    "mache"
+   ]
+  },
+  "p31_12": {
+   "section": "grammatik",
+   "accept": [
+    "öffnen"
+   ]
+  },
+  "p32_1": {
+   "section": "grammatik",
+   "accept": [
+    "b"
+   ]
+  },
+  "p32_2": {
+   "section": "grammatik",
+   "accept": [
+    "a"
+   ]
+  },
+  "p32_3": {
+   "section": "grammatik",
+   "accept": [
+    "a"
+   ]
+  },
+  "p32_4": {
+   "section": "grammatik",
+   "accept": [
+    "a"
+   ]
+  },
+  "p32_5": {
+   "section": "grammatik",
+   "accept": [
+    "c"
+   ]
+  },
+  "p32_6": {
+   "section": "grammatik",
+   "accept": [
+    "b"
+   ]
+  },
+  "p32_7": {
+   "section": "grammatik",
+   "accept": [
+    "c"
+   ]
+  },
+  "p32_8": {
+   "section": "grammatik",
+   "accept": [
+    "b"
+   ]
+  },
+  "p32_9": {
+   "section": "grammatik",
+   "accept": [
+    "b"
+   ]
+  },
+  "p32_10": {
+   "section": "grammatik",
+   "accept": [
+    "b"
+   ]
+  },
+  "p33_1": {
+   "section": "grammatik",
+   "accept": [
+    "b"
+   ]
+  },
+  "p33_2": {
+   "section": "grammatik",
+   "accept": [
+    "a"
+   ]
+  },
+  "p33_3": {
+   "section": "grammatik",
+   "accept": [
+    "b"
+   ]
+  },
+  "p33_4": {
+   "section": "grammatik",
+   "accept": [
+    "c"
+   ]
+  },
+  "p33_5": {
+   "section": "grammatik",
+   "accept": [
+    "b"
+   ]
+  },
+  "p33_6": {
+   "section": "grammatik",
+   "accept": [
+    "b"
+   ]
+  },
+  "p33_7": {
+   "section": "grammatik",
+   "accept": [
+    "b"
+   ]
+  },
+  "p33_8": {
+   "section": "grammatik",
+   "accept": [
+    "b"
+   ]
+  },
+  "p33_9": {
+   "section": "grammatik",
+   "accept": [
+    "b"
+   ]
+  },
+  "p33_10": {
+   "section": "grammatik",
+   "accept": [
+    "c"
+   ]
+  },
+  "p38_1": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p38_2": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p38_3": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "p38_4": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "p38_5": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p38_6": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p38_7": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p38_8": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p39_1": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "p39_2": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "p39_3": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "p39_4": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "p39_5": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "p39_6": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "p39_7": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p40_1": {
+   "section": "hoeren",
+   "accept": [
+    "Lisa"
+   ]
+  },
+  "p40_2": {
+   "section": "hoeren",
+   "accept": [
+    "wohne"
+   ]
+  },
+  "p40_3": {
+   "section": "hoeren",
+   "accept": [
+    "Familie"
+   ]
+  },
+  "p40_4": {
+   "section": "hoeren",
+   "accept": [
+    "Vater"
+   ]
+  },
+  "p40_5": {
+   "section": "hoeren",
+   "accept": [
+    "Ingenieur"
+   ]
+  },
+  "p40_6": {
+   "section": "hoeren",
+   "accept": [
+    "freundlich"
+   ]
+  },
+  "p40_7": {
+   "section": "hoeren",
+   "accept": [
+    "Bücher"
+   ]
+  },
+  "p40_8": {
+   "section": "hoeren",
+   "accept": [
+    "Fußball"
+   ]
+  },
+  "p40_9": {
+   "section": "hoeren",
+   "accept": [
+    "Mutter"
+   ]
+  },
+  "p40_10": {
+   "section": "hoeren",
+   "accept": [
+    "Lehrerin"
+   ]
+  },
+  "p40_11": {
+   "section": "hoeren",
+   "accept": [
+    "liest"
+   ]
+  },
+  "p40_12": {
+   "section": "hoeren",
+   "accept": [
+    "Musik"
+   ]
+  },
+  "p40_13": {
+   "section": "hoeren",
+   "accept": [
+    "backt"
+   ]
+  },
+  "p41_1": {
+   "section": "hoeren",
+   "accept": [
+    "Bruder"
+   ]
+  },
+  "p41_2": {
+   "section": "hoeren",
+   "accept": [
+    "Fußball"
+   ]
+  },
+  "p41_3": {
+   "section": "hoeren",
+   "accept": [
+    "Musik"
+   ]
+  },
+  "p41_4": {
+   "section": "hoeren",
+   "accept": [
+    "Garten"
+   ]
+  },
+  "p41_5": {
+   "section": "hoeren",
+   "accept": [
+    "Schwester"
+   ]
+  },
+  "p41_6": {
+   "section": "hoeren",
+   "accept": [
+    "malt"
+   ]
+  },
+  "p41_7": {
+   "section": "hoeren",
+   "accept": [
+    "Bücher"
+   ]
+  },
+  "p41_8": {
+   "section": "hoeren",
+   "accept": [
+    "Katze"
+   ]
+  },
+  "p41_9": {
+   "section": "hoeren",
+   "accept": [
+    "Haus"
+   ]
+  },
+  "p41_10": {
+   "section": "hoeren",
+   "accept": [
+    "Familie"
+   ]
+  },
+  "p41_11": {
+   "section": "hoeren",
+   "accept": [
+    "Ausflüge"
+   ]
+  },
+  "p41_12": {
+   "section": "hoeren",
+   "accept": [
+    "Geburtstage"
+   ]
+  }
+ }
+}

@@ -1,0 +1,255 @@
+{
+ "lesson": 10,
+ "level": "A2",
+ "source": "VIZU-Deutsch_A2_Kalitlar.pdf",
+ "sections": {
+  "lesen": {
+   "status": "confirmed"
+  },
+  "hoeren": {
+   "status": "confirmed"
+  }
+ },
+ "answers": {
+  "p197_1": {
+   "section": "lesen",
+   "accept": [
+    "c"
+   ]
+  },
+  "p197_2": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "p198_1": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p198_2": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "p198_3": {
+   "section": "lesen",
+   "accept": [
+    "c"
+   ]
+  },
+  "p199_1": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "p199_2": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p200_1": {
+   "section": "lesen",
+   "accept": [
+    "c"
+   ]
+  },
+  "p200_2": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p200_3": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p204_1": {
+   "section": "lesen",
+   "accept": [
+    "c"
+   ]
+  },
+  "p204_2": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p204_3": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p205_1": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "p205_2": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "p208_1": {
+   "section": "lesen",
+   "accept": [
+    "e"
+   ]
+  },
+  "p208_2": {
+   "section": "lesen",
+   "accept": [
+    "X"
+   ]
+  },
+  "p208_3": {
+   "section": "lesen",
+   "accept": [
+    "f"
+   ]
+  },
+  "p208_4": {
+   "section": "lesen",
+   "accept": [
+    "c"
+   ]
+  },
+  "p208_5": {
+   "section": "lesen",
+   "accept": [
+    "d"
+   ]
+  },
+  "p209_1": {
+   "section": "hoeren",
+   "accept": [
+    "c"
+   ]
+  },
+  "p209_2": {
+   "section": "hoeren",
+   "accept": [
+    "a"
+   ]
+  },
+  "p209_3": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "p210_1": {
+   "section": "hoeren",
+   "accept": [
+    "c"
+   ]
+  },
+  "p210_2": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "p211_1": {
+   "section": "hoeren",
+   "accept": [
+    "c"
+   ]
+  },
+  "p211_2": {
+   "section": "hoeren",
+   "accept": [
+    "i"
+   ]
+  },
+  "p211_3": {
+   "section": "hoeren",
+   "accept": [
+    "d"
+   ]
+  },
+  "p211_4": {
+   "section": "hoeren",
+   "accept": [
+    "f"
+   ]
+  },
+  "p211_5": {
+   "section": "hoeren",
+   "accept": [
+    "g"
+   ]
+  },
+  "p212_1": {
+   "section": "hoeren",
+   "accept": [
+    "a"
+   ]
+  },
+  "p212_2": {
+   "section": "hoeren",
+   "accept": [
+    "a"
+   ]
+  },
+  "p212_3": {
+   "section": "hoeren",
+   "accept": [
+    "c"
+   ]
+  },
+  "p213_1": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "p213_2": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "p214_1": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "p214_2": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "p214_3": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "p214_4": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "p214_5": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  }
+ }
+}

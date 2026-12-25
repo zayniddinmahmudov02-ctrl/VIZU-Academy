@@ -1,0 +1,507 @@
+{
+ "lesson": 6,
+ "level": "A2",
+ "source": "VIZU-Deutsch_A2_Kalitlar.pdf",
+ "sections": {
+  "grammatik": {
+   "status": "confirmed"
+  },
+  "lesen": {
+   "status": "confirmed"
+  },
+  "wiederholung": {
+   "status": "confirmed"
+  }
+ },
+ "answers": {
+  "p106_1": {
+   "section": "grammatik",
+   "accept": [
+    "dass"
+   ]
+  },
+  "p106_2": {
+   "section": "grammatik",
+   "accept": [
+    "dass"
+   ]
+  },
+  "p106_3": {
+   "section": "grammatik",
+   "accept": [
+    "dass"
+   ]
+  },
+  "p106_4": {
+   "section": "grammatik",
+   "accept": [
+    "dass"
+   ]
+  },
+  "p106_5": {
+   "section": "grammatik",
+   "accept": [
+    "dass"
+   ]
+  },
+  "p106_6": {
+   "section": "grammatik",
+   "accept": [
+    "dass"
+   ]
+  },
+  "p109_1": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "p109_2": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "p109_3": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "p109_4": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "p109_5": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "p109_6": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "p109_7": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "p109_8": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "p109_9": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "p109_10": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "p111_1": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "p111_2": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "p111_3": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "p111_4": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "p111_5": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "p111_6": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "p111_7": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "p111_8": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "p111_9": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "p111_10": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "p119_1": {
+   "section": "wiederholung",
+   "accept": [
+    "Ich habe keine Zeit, heute zu kochen.",
+    "Ich habe keine Zeit, heute zu kochen",
+    "Ich habe keine Zeit heute zu kochen.",
+    "Ich habe keine Zeit heute zu kochen"
+   ]
+  },
+  "p119_2": {
+   "section": "wiederholung",
+   "accept": [
+    "Er versucht, früh aufzustehen.",
+    "Er versucht, früh aufzustehen",
+    "Er versucht früh aufzustehen.",
+    "Er versucht früh aufzustehen"
+   ]
+  },
+  "p119_3": {
+   "section": "wiederholung",
+   "accept": [
+    "Sie lernt Deutsch, um in Deutschland zu studieren.",
+    "Sie lernt Deutsch, um in Deutschland zu studieren",
+    "Sie lernt Deutsch um in Deutschland zu studieren.",
+    "Sie lernt Deutsch um in Deutschland zu studieren"
+   ]
+  },
+  "p119_4": {
+   "section": "wiederholung",
+   "accept": [
+    "Wir haben Lust, spazieren zu gehen.",
+    "Wir haben Lust, spazieren zu gehen",
+    "Wir haben Lust spazieren zu gehen.",
+    "Wir haben Lust spazieren zu gehen"
+   ]
+  },
+  "p119_5": {
+   "section": "wiederholung",
+   "accept": [
+    "Ich spare Geld, um eine Wohnung zu mieten.",
+    "Ich spare Geld, um eine Wohnung zu mieten",
+    "Ich spare Geld um eine Wohnung zu mieten.",
+    "Ich spare Geld um eine Wohnung zu mieten"
+   ]
+  },
+  "p119_6": {
+   "section": "wiederholung",
+   "accept": [
+    "Ich bleibe im Bett, weil ich Fieber habe.",
+    "Ich bleibe im Bett, weil ich Fieber habe",
+    "Ich bleibe im Bett weil ich Fieber habe.",
+    "Ich bleibe im Bett weil ich Fieber habe"
+   ]
+  },
+  "p119_7": {
+   "section": "wiederholung",
+   "accept": [
+    "Wir wohnen auf dem Land, weil es dort ruhig ist.",
+    "Wir wohnen auf dem Land, weil es dort ruhig ist",
+    "Wir wohnen auf dem Land weil es dort ruhig ist.",
+    "Wir wohnen auf dem Land weil es dort ruhig ist"
+   ]
+  },
+  "p119_8": {
+   "section": "wiederholung",
+   "accept": [
+    "Er fährt mit der U-Bahn, weil sie schnell ist.",
+    "Er fährt mit der U-Bahn, weil sie schnell ist",
+    "Er fährt mit der U-Bahn weil sie schnell ist.",
+    "Er fährt mit der U-Bahn weil sie schnell ist"
+   ]
+  },
+  "p119_9": {
+   "section": "wiederholung",
+   "accept": [
+    "Sie ist müde, weil sie viel gearbeitet hat.",
+    "Sie ist müde, weil sie viel gearbeitet hat",
+    "Sie ist müde weil sie viel gearbeitet hat.",
+    "Sie ist müde weil sie viel gearbeitet hat"
+   ]
+  },
+  "p119_10": {
+   "section": "wiederholung",
+   "accept": [
+    "Ich rufe dich an, weil ich Hilfe brauche.",
+    "Ich rufe dich an, weil ich Hilfe brauche",
+    "Ich rufe dich an weil ich Hilfe brauche.",
+    "Ich rufe dich an weil ich Hilfe brauche"
+   ]
+  },
+  "p120_1": {
+   "section": "wiederholung",
+   "accept": [
+    "Ich glaube, dass die Miete zu hoch ist.",
+    "Ich glaube, dass die Miete zu hoch ist",
+    "Ich glaube dass die Miete zu hoch ist.",
+    "Ich glaube dass die Miete zu hoch ist"
+   ]
+  },
+  "p120_2": {
+   "section": "wiederholung",
+   "accept": [
+    "Sie sagt, dass sie heute Zeit hat.",
+    "Sie sagt, dass sie heute Zeit hat",
+    "Sie sagt dass sie heute Zeit hat.",
+    "Sie sagt dass sie heute Zeit hat"
+   ]
+  },
+  "p120_3": {
+   "section": "wiederholung",
+   "accept": [
+    "Wir hoffen, dass du uns bald besuchst.",
+    "Wir hoffen, dass du uns bald besuchst",
+    "Wir hoffen dass du uns bald besuchst.",
+    "Wir hoffen dass du uns bald besuchst"
+   ]
+  },
+  "p120_4": {
+   "section": "wiederholung",
+   "accept": [
+    "Er weiß, dass sein Bruder ihn vermisst.",
+    "Er weiß, dass sein Bruder ihn vermisst",
+    "Er weiß dass sein Bruder ihn vermisst.",
+    "Er weiß dass sein Bruder ihn vermisst"
+   ]
+  },
+  "p120_5": {
+   "section": "wiederholung",
+   "accept": [
+    "Ich finde, dass Freundschaft wichtig ist.",
+    "Ich finde, dass Freundschaft wichtig ist",
+    "Ich finde dass Freundschaft wichtig ist.",
+    "Ich finde dass Freundschaft wichtig ist"
+   ]
+  },
+  "p120_6": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p120_7": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "p120_8": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p120_9": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p120_10": {
+   "section": "wiederholung",
+   "accept": [
+    "c"
+   ]
+  },
+  "p121_1": {
+   "section": "wiederholung",
+   "accept": [
+    "kun tartibi"
+   ]
+  },
+  "p121_2": {
+   "section": "wiederholung",
+   "accept": [
+    "bo‘sh vaqt"
+   ]
+  },
+  "p121_3": {
+   "section": "wiederholung",
+   "accept": [
+    "dam olmoq"
+   ]
+  },
+  "p121_4": {
+   "section": "wiederholung",
+   "accept": [
+    "ijara haqi"
+   ]
+  },
+  "p121_5": {
+   "section": "wiederholung",
+   "accept": [
+    "qo‘shni"
+   ]
+  },
+  "p121_6": {
+   "section": "wiederholung",
+   "accept": [
+    "shinam"
+   ]
+  },
+  "p121_7": {
+   "section": "wiederholung",
+   "accept": [
+    "arzon"
+   ]
+  },
+  "p121_8": {
+   "section": "wiederholung",
+   "accept": [
+    "munosabat"
+   ]
+  },
+  "p121_9": {
+   "section": "wiederholung",
+   "accept": [
+    "tushunmovchilik"
+   ]
+  },
+  "p121_10": {
+   "section": "wiederholung",
+   "accept": [
+    "sog‘inmoq"
+   ]
+  },
+  "p121_11": {
+   "section": "wiederholung",
+   "accept": [
+    "Miete"
+   ]
+  },
+  "p121_12": {
+   "section": "wiederholung",
+   "accept": [
+    "Nachbarn"
+   ]
+  },
+  "p121_13": {
+   "section": "wiederholung",
+   "accept": [
+    "pünktlich"
+   ]
+  },
+  "p121_14": {
+   "section": "wiederholung",
+   "accept": [
+    "Freizeit"
+   ]
+  },
+  "p121_15": {
+   "section": "wiederholung",
+   "accept": [
+    "vermisse"
+   ]
+  },
+  "p121_16": {
+   "section": "wiederholung",
+   "accept": [
+    "unterstützen"
+   ]
+  },
+  "p122_1": {
+   "section": "wiederholung",
+   "accept": [
+    "R"
+   ]
+  },
+  "p122_2": {
+   "section": "wiederholung",
+   "accept": [
+    "F"
+   ]
+  },
+  "p122_3": {
+   "section": "wiederholung",
+   "accept": [
+    "F"
+   ]
+  },
+  "p122_4": {
+   "section": "wiederholung",
+   "accept": [
+    "R"
+   ]
+  },
+  "p122_5": {
+   "section": "wiederholung",
+   "accept": [
+    "R"
+   ]
+  },
+  "p122_6": {
+   "section": "wiederholung",
+   "accept": [
+    "F"
+   ]
+  },
+  "p123_1": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p123_2": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p123_3": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p123_4": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p123_5": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "p123_6": {
+   "section": "wiederholung",
+   "accept": [
+    "c"
+   ]
+  }
+ }
+}

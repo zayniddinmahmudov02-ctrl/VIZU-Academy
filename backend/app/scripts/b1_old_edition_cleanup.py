@@ -1,15 +1,18 @@
-"""Remove the B1 first edition ("vizu-b1-…" rows of lessons 1-20) now that the book-page lessons (b1_book, content ids "b1b-…") replace it.
+"""Remove the earlier editions of a level (B1, A1, A2) now that the book-page lessons (b1_book, content ids "<level>b-…") replace them.
 
-    python -m app.scripts.b1_old_edition_cleanup plan
-    python -m app.scripts.b1_old_edition_cleanup apply --confirm <plan id> --archive-dir DIR
+    python -m app.scripts.b1_old_edition_cleanup plan [--level A1|A2|B1]
+    python -m app.scripts.b1_old_edition_cleanup apply --confirm <plan id> --archive-dir DIR [--level A1|A2|B1]
+
+Old rows by level (EDITIONS): B1 "vizu-b1-…"; A1 / A2 the first edition, the text book edition of 2026-12-24 and what was archived then.
+A row without a content id (added by hand in the admin) is never deleted, only hidden.
 
 Owner decision 2026-12-25: delete what no student touched, keep student data. Per row of the B1 content tables (Lesen, Hören, Schreiben, Sprechen,
-Grammatik, Wortschatz, exercises) whose content_id starts with "vizu-b1-":
+Grammatik, Wortschatz, exercises) of an old edition:
 * a row that holds student data (a submission, a writing version, a skill attempt, a learned-word record) or audio of the private Hören storage is
   NOT deleted: it is hidden like the A1 archive does (unpublished, title "[Archiv] …", content_id "archiv-<stamp>-<old id>") and its student
   data stays attached;
 * every other row is deleted; its questions / options / answer-key reviews go with it (database cascade).
-Never touched: rows "b1b-…" (book edition), videos, Einführung / Zusammenfassung texts, files in the storage folders, other levels, users, sales.
+Never touched: rows "<level>b-…" (book-page edition), videos, Einführung / Zusammenfassung texts, files in the storage folders, other levels, users, sales.
 Every deleted / archived row is written to DIR (deleted.jsonl, archived.jsonl) before the change, `plan` is read-only, `apply` needs the plan id
 (refuses when the data changed since), runs in one transaction and writes an audit log entry. There is no restore command: take a verified backup first
 (the database dump is the way back)."""
@@ -40,7 +43,9 @@ from app.models.vocabulary import Vocabulary, VocabularyUserWord
 from app.models.writing import Writing
 
 AUDIT_ACTION = "b1_old_edition_cleanup"
-OLD_PREFIX, ARCHIVE_PREFIX = "vizu-b1-", "archiv-"
+ARCHIVE_PREFIX = "archiv-"
+# level -> content id prefixes of the editions the book pages replace
+EDITIONS = {"B1": ("vizu-b1-",), "A1": ("vizu-a1", ARCHIVE_PREFIX), "A2": ("vizu-a2", ARCHIVE_PREFIX)}
 CONTENT = (("readings", Reading), ("listenings", Listening), ("writings", Writing), ("speakings", Speaking), ("grammars", Grammar),
            ("vocabularies", Vocabulary), ("skill_exercises", SkillExercise))
 
@@ -54,8 +59,8 @@ GUARDS = {
 }
 
 
-def b1_lessons(db, lesson_ids=None) -> list[Lesson]:
-    stmt = select(Lesson).join(Module, Module.id == Lesson.module_id).join(Course, Course.id == Module.course_id).where(Course.level == "B1")
+def b1_lessons(db, lesson_ids=None, level: str = "B1") -> list[Lesson]:
+    stmt = select(Lesson).join(Module, Module.id == Lesson.module_id).join(Course, Course.id == Module.course_id).where(Course.level == level)
     if lesson_ids is not None:
         stmt = stmt.where(Lesson.id.in_(lesson_ids))
     return list(db.scalars(stmt.order_by(Lesson.number)))
@@ -70,16 +75,22 @@ def protected_ids(db, table: str, ids: list) -> set:
     return found
 
 
-def build_plan(db, lesson_ids=None) -> dict:
+def build_plan(db, lesson_ids=None, level: str = "B1") -> dict:
+    old, new = EDITIONS[level], f"{level.lower()}b-"
     delete_rows, keep_rows, other = [], [], []
-    for lesson in b1_lessons(db, lesson_ids):
+    for lesson in b1_lessons(db, lesson_ids, level):
         for table, model in CONTENT:
-            rows = [r for r in db.scalars(select(model).where(model.lesson_id == lesson.id)) if (r.content_id or "").startswith(OLD_PREFIX)]
+            everything = list(db.scalars(select(model).where(model.lesson_id == lesson.id)))
+            rows = [r for r in everything if (r.content_id or "").startswith(old)]
             guarded = protected_ids(db, table, [r.id for r in rows])
             for r in rows:
-                (keep_rows if r.id in guarded else delete_rows).append((lesson.number, table, model, r))
-            other += [r for r in db.scalars(select(model).where(model.lesson_id == lesson.id))
-                      if not (r.content_id or "").startswith((OLD_PREFIX, "b1b-", ARCHIVE_PREFIX))]
+                if r.id not in guarded:
+                    delete_rows.append((lesson.number, table, model, r))
+                elif not ((r.content_id or "").startswith(ARCHIVE_PREFIX) and not r.is_published):  # already hidden: leave it
+                    keep_rows.append((lesson.number, table, model, r))
+            if level != "B1":  # hand-made rows of the old lessons: hidden, never deleted
+                keep_rows += [(lesson.number, table, model, r) for r in everything if not r.content_id and r.is_published]
+            other += [r for r in everything if not (r.content_id or "").startswith((*old, new, ARCHIVE_PREFIX))]
     key = json.dumps(sorted([["del", t, str(r.id)] for _, t, _, r in delete_rows] + [["keep", t, str(r.id)] for _, t, _, r in keep_rows]))
     return {"id": hashlib.sha256(key.encode()).hexdigest()[:12], "delete": delete_rows, "keep": keep_rows, "other": other}
 
@@ -98,8 +109,8 @@ def print_plan(plan: dict) -> None:
         print(f"    keep: lesson {number:>2} {table} {row.content_id}")
 
 
-def apply(db, plan_id: str, archive_dir: Path) -> None:
-    plan = build_plan(db)
+def apply(db, plan_id: str, archive_dir: Path, level: str = "B1") -> None:
+    plan = build_plan(db, level=level)
     if plan["id"] != plan_id:
         raise SystemExit(f"plan changed (now {plan['id']}): run plan again, nothing written")
     archive_dir.mkdir(parents=True, exist_ok=True)
@@ -120,7 +131,7 @@ def apply(db, plan_id: str, archive_dir: Path) -> None:
         title = getattr(row, "title", None)
         if title and not title.startswith("[Archiv]"):
             row.title = f"[Archiv] {title}"[:255]
-        row.content_id = f"{ARCHIVE_PREFIX}{stamp}-{row.content_id}"[:120]
+        row.content_id = f"{ARCHIVE_PREFIX}{stamp}-{row.content_id or row.id}"[:120]
     by_model: dict = {}
     for _, table, model, row in plan["delete"]:
         by_model.setdefault((table, model), []).append(row.id)
@@ -139,17 +150,19 @@ def apply(db, plan_id: str, archive_dir: Path) -> None:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest="cmd", required=True)
-    sub.add_parser("plan")
+    p = sub.add_parser("plan")
+    p.add_argument("--level", choices=tuple(EDITIONS), default="B1")
     a = sub.add_parser("apply")
+    a.add_argument("--level", choices=tuple(EDITIONS), default="B1")
     a.add_argument("--confirm", required=True)
     a.add_argument("--archive-dir", required=True)
     args = parser.parse_args()
     db = SessionLocal()
     try:
         if args.cmd == "plan":
-            print_plan(build_plan(db))
+            print_plan(build_plan(db, level=args.level))
         else:
-            apply(db, args.confirm, Path(args.archive_dir))
+            apply(db, args.confirm, Path(args.archive_dir), args.level)
     finally:
         db.close()
     return 0

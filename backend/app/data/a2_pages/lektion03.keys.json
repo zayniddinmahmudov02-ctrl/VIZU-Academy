@@ -1,0 +1,443 @@
+{
+ "lesson": 3,
+ "level": "A2",
+ "source": "VIZU-Deutsch_A2_Kalitlar.pdf",
+ "sections": {
+  "lesen": {
+   "status": "confirmed"
+  },
+  "hoeren": {
+   "status": "confirmed"
+  },
+  "wiederholung": {
+   "status": "confirmed"
+  }
+ },
+ "answers": {
+  "p48_1": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "p48_2": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p48_3": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p48_4": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p48_5": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "p48_6": {
+   "section": "lesen",
+   "accept": [
+    "c"
+   ]
+  },
+  "p50_1": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p50_2": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p50_3": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "p50_4": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p50_5": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "p50_6": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p51_1": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "p51_2": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "p51_3": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "p51_4": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "p51_5": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "p51_6": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "p51_7": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "p51_8": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "p57_1": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p57_2": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "p57_3": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p57_4": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p57_5": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "p57_6": {
+   "section": "wiederholung",
+   "accept": [
+    "Ich habe ein Auto gekauft.",
+    "Ich habe ein Auto gekauft"
+   ]
+  },
+  "p57_7": {
+   "section": "wiederholung",
+   "accept": [
+    "Er hat eine E-Mail geschrieben.",
+    "Er hat eine E-Mail geschrieben"
+   ]
+  },
+  "p57_8": {
+   "section": "wiederholung",
+   "accept": [
+    "Wir haben Oma besucht.",
+    "Wir haben Oma besucht"
+   ]
+  },
+  "p57_9": {
+   "section": "wiederholung",
+   "accept": [
+    "Du bist spazieren gegangen.",
+    "Du bist spazieren gegangen"
+   ]
+  },
+  "p57_10": {
+   "section": "wiederholung",
+   "accept": [
+    "Sie hat im Büro gearbeitet.",
+    "Sie hat im Büro gearbeitet"
+   ]
+  },
+  "p58_1": {
+   "section": "wiederholung",
+   "accept": [
+    "Wenn ich Zeit habe, lese ich.",
+    "Wenn ich Zeit habe, lese ich",
+    "Wenn ich Zeit habe lese ich.",
+    "Wenn ich Zeit habe lese ich"
+   ]
+  },
+  "p58_2": {
+   "section": "wiederholung",
+   "accept": [
+    "Wenn es regnet, bleiben wir zu Hause.",
+    "Wenn es regnet, bleiben wir zu Hause",
+    "Wenn es regnet bleiben wir zu Hause.",
+    "Wenn es regnet bleiben wir zu Hause"
+   ]
+  },
+  "p58_3": {
+   "section": "wiederholung",
+   "accept": [
+    "Wenn er krank ist, geht er zum Arzt.",
+    "Wenn er krank ist, geht er zum Arzt",
+    "Wenn er krank ist geht er zum Arzt.",
+    "Wenn er krank ist geht er zum Arzt"
+   ]
+  },
+  "p58_4": {
+   "section": "wiederholung",
+   "accept": [
+    "Ich gehe ins Bett, wenn ich müde bin.",
+    "Ich gehe ins Bett, wenn ich müde bin",
+    "Ich gehe ins Bett wenn ich müde bin.",
+    "Ich gehe ins Bett wenn ich müde bin"
+   ]
+  },
+  "p58_5": {
+   "section": "wiederholung",
+   "accept": [
+    "Wenn du Fragen hast, rufst du mich an.",
+    "Wenn du Fragen hast, rufst du mich an",
+    "Wenn du Fragen hast rufst du mich an.",
+    "Wenn du Fragen hast rufst du mich an"
+   ]
+  },
+  "p58_6": {
+   "section": "wiederholung",
+   "accept": [
+    "Trink viel Wasser!",
+    "Trink viel Wasser"
+   ]
+  },
+  "p58_7": {
+   "section": "wiederholung",
+   "accept": [
+    "Macht die Hausaufgabe!",
+    "Macht die Hausaufgabe"
+   ]
+  },
+  "p58_8": {
+   "section": "wiederholung",
+   "accept": [
+    "Warten Sie bitte hier!",
+    "Warten Sie bitte hier"
+   ]
+  },
+  "p58_9": {
+   "section": "wiederholung",
+   "accept": [
+    "Lies das Buch!",
+    "Lies das Buch"
+   ]
+  },
+  "p58_10": {
+   "section": "wiederholung",
+   "accept": [
+    "Seid leise!",
+    "Seid leise"
+   ]
+  },
+  "p59_1": {
+   "section": "wiederholung",
+   "accept": [
+    "kasb tanlash"
+   ]
+  },
+  "p59_2": {
+   "section": "wiederholung",
+   "accept": [
+    "tajriba"
+   ]
+  },
+  "p59_3": {
+   "section": "wiederholung",
+   "accept": [
+    "xabar"
+   ]
+  },
+  "p59_4": {
+   "section": "wiederholung",
+   "accept": [
+    "yuklab olmoq"
+   ]
+  },
+  "p59_5": {
+   "section": "wiederholung",
+   "accept": [
+    "sog‘liq"
+   ]
+  },
+  "p59_6": {
+   "section": "wiederholung",
+   "accept": [
+    "dam olmoq"
+   ]
+  },
+  "p59_7": {
+   "section": "wiederholung",
+   "accept": [
+    "der Arzt / die Ärztin",
+    "der Arzt",
+    "die Ärztin"
+   ]
+  },
+  "p59_8": {
+   "section": "wiederholung",
+   "accept": [
+    "der Lehrer / die Lehrerin",
+    "der Lehrer",
+    "die Lehrerin"
+   ]
+  },
+  "p59_9": {
+   "section": "wiederholung",
+   "accept": [
+    "das Passwort"
+   ]
+  },
+  "p59_10": {
+   "section": "wiederholung",
+   "accept": [
+    "der Link"
+   ]
+  },
+  "p59_11": {
+   "section": "wiederholung",
+   "accept": [
+    "die Apotheke"
+   ]
+  },
+  "p59_12": {
+   "section": "wiederholung",
+   "accept": [
+    "das Fieber"
+   ]
+  },
+  "p59_13": {
+   "section": "wiederholung",
+   "accept": [
+    "Traumberuf"
+   ]
+  },
+  "p59_14": {
+   "section": "wiederholung",
+   "accept": [
+    "Passwort"
+   ]
+  },
+  "p59_15": {
+   "section": "wiederholung",
+   "accept": [
+    "Gemüse"
+   ]
+  },
+  "p59_16": {
+   "section": "wiederholung",
+   "accept": [
+    "Apotheke"
+   ]
+  },
+  "p60_1": {
+   "section": "wiederholung",
+   "accept": [
+    "F"
+   ]
+  },
+  "p60_2": {
+   "section": "wiederholung",
+   "accept": [
+    "R"
+   ]
+  },
+  "p60_3": {
+   "section": "wiederholung",
+   "accept": [
+    "F"
+   ]
+  },
+  "p60_4": {
+   "section": "wiederholung",
+   "accept": [
+    "R"
+   ]
+  },
+  "p60_5": {
+   "section": "wiederholung",
+   "accept": [
+    "F"
+   ]
+  },
+  "p61_1": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p61_2": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "p61_3": {
+   "section": "wiederholung",
+   "accept": [
+    "c"
+   ]
+  },
+  "p61_4": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p61_5": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  }
+ }
+}
