@@ -1,0 +1,196 @@
+{
+ "lesson": 10,
+ "level": "B1",
+ "source": "VIZU-Deutsch B1 kalit.pdf",
+ "sections": {
+  "lesen": {
+   "status": "unconfirmed"
+  },
+  "hoeren": {
+   "status": "unconfirmed"
+  }
+ },
+ "check": [
+  "Lesen: freie / nicht automatisch prüfbare Aufgabe (Kreuzworträtsel, Zuordnung ohne Lücke o. Ä.) – Notizfeld",
+  "Hoeren S.210: Zellen nicht platziert (Anzahl passt nicht zum Schlüssel) – nur Buchseite + Notizfeld",
+  "Hoeren: 3 Schlüsselpunkte ohne Zelle (Nr. 1…)",
+  "Schreiben: 2 Seiten, 2 Aufgaben (Anzahl aus dem Schlüssel / Standard abgeleitet) – bitte prüfen",
+  "Sprechen: 2 Seiten, 2 Aufgaben (Anzahl aus dem Schlüssel / Standard abgeleitet) – bitte prüfen"
+ ],
+ "answers": {
+  "g206_1": {
+   "section": "lesen",
+   "accept": [
+    "Schiffsreise"
+   ]
+  },
+  "g206_2": {
+   "section": "lesen",
+   "accept": [
+    "Forschungsreise"
+   ]
+  },
+  "g206_3": {
+   "section": "lesen",
+   "accept": [
+    "Abenteuerreise"
+   ]
+  },
+  "g206_4": {
+   "section": "lesen",
+   "accept": [
+    "Pauschalreise"
+   ]
+  },
+  "g206_5": {
+   "section": "lesen",
+   "accept": [
+    "Hochzeitsreise"
+   ]
+  },
+  "g206_6": {
+   "section": "lesen",
+   "accept": [
+    "Städtereise"
+   ]
+  },
+  "g206_7": {
+   "section": "lesen",
+   "accept": [
+    "Geschäftsreise"
+   ]
+  },
+  "g206_8": {
+   "section": "lesen",
+   "accept": [
+    "Bildungsreise"
+   ]
+  },
+  "g207_1": {
+   "section": "lesen",
+   "accept": [
+    "Erholung"
+   ]
+  },
+  "g207_2": {
+   "section": "lesen",
+   "accept": [
+    "Gefahren"
+   ]
+  },
+  "g207_3": {
+   "section": "lesen",
+   "accept": [
+    "Handelsreisende"
+   ]
+  },
+  "g207_4": {
+   "section": "lesen",
+   "accept": [
+    "Wissen"
+   ]
+  },
+  "g207_5": {
+   "section": "lesen",
+   "accept": [
+    "Übernachtungsmöglichkeiten"
+   ]
+  },
+  "g207_6": {
+   "section": "lesen",
+   "accept": [
+    "Bürger"
+   ]
+  },
+  "g207_7": {
+   "section": "lesen",
+   "accept": [
+    "Kunst und Kultur"
+   ]
+  },
+  "g207_8": {
+   "section": "lesen",
+   "accept": [
+    "Reisegepäck"
+   ]
+  },
+  "g207_9": {
+   "section": "lesen",
+   "accept": [
+    "Reiseapotheke"
+   ]
+  },
+  "g207_10": {
+   "section": "lesen",
+   "accept": [
+    "Abenteuer"
+   ]
+  },
+  "g207_11": {
+   "section": "lesen",
+   "accept": [
+    "Gebiete"
+   ]
+  },
+  "g207_12": {
+   "section": "lesen",
+   "accept": [
+    "Massentourismus"
+   ]
+  },
+  "g207_13": {
+   "section": "lesen",
+   "accept": [
+    "Wohlstand"
+   ]
+  },
+  "g207_14": {
+   "section": "lesen",
+   "accept": [
+    "Buchung"
+   ]
+  },
+  "g207_15": {
+   "section": "lesen",
+   "accept": [
+    "Angebote"
+   ]
+  },
+  "q209_1": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "q209_2": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "q209_3": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "q209_4": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "q209_5": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "q209_6": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  }
+ }
+}

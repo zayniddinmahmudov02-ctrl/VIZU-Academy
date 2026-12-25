@@ -65,6 +65,7 @@ from app.api.homework import (
 )
 
 # Books
+from app.api.b1_book import router as b1_book_router
 from app.api.books.router import router as books_router
 
 # Account deletion requests (Google Play)
@@ -434,6 +435,7 @@ _ALL_ROUTERS = [
     vizu_pay_router,
     assessment_engine_router,
     lesson_skills_router,
+    b1_book_router,
     admin_lesson_skills_router,
     content_import_router,
     lms_router,

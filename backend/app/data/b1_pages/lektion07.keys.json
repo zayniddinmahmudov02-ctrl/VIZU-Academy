@@ -1,0 +1,525 @@
+{
+ "lesson": 7,
+ "level": "B1",
+ "source": "VIZU-Deutsch B1 kalit.pdf",
+ "sections": {
+  "grammatik": {
+   "status": "unconfirmed"
+  },
+  "lesen": {
+   "status": "unconfirmed"
+  },
+  "hoeren": {
+   "status": "unconfirmed"
+  }
+ },
+ "check": [
+  "Grammatik: 1 Schlüsselpunkte ohne Zelle (Nr. 20…)",
+  "Lesen: 7 Schlüsselpunkte ohne Zelle (Nr. 1…)",
+  "Hoeren S.150: Zellen nicht platziert (Anzahl passt nicht zum Schlüssel) – nur Buchseite + Notizfeld",
+  "Hoeren: 8 Schlüsselpunkte ohne Zelle (Nr. 1…)",
+  "Schreiben: 2 Seiten, 1 Aufgaben (Anzahl aus dem Schlüssel / Standard abgeleitet) – bitte prüfen",
+  "Sprechen: 2 Seiten, 2 Aufgaben (Anzahl aus dem Schlüssel / Standard abgeleitet) – bitte prüfen"
+ ],
+ "answers": {
+  "g139_1": {
+   "section": "grammatik",
+   "accept": [
+    "der"
+   ]
+  },
+  "g139_2": {
+   "section": "grammatik",
+   "accept": [
+    "die"
+   ]
+  },
+  "g139_3": {
+   "section": "grammatik",
+   "accept": [
+    "das"
+   ]
+  },
+  "g139_4": {
+   "section": "grammatik",
+   "accept": [
+    "die"
+   ]
+  },
+  "g139_5": {
+   "section": "grammatik",
+   "accept": [
+    "der"
+   ]
+  },
+  "g139_6": {
+   "section": "grammatik",
+   "accept": [
+    "die"
+   ]
+  },
+  "g139_7": {
+   "section": "grammatik",
+   "accept": [
+    "das"
+   ]
+  },
+  "g139_8": {
+   "section": "grammatik",
+   "accept": [
+    "die"
+   ]
+  },
+  "g139_9": {
+   "section": "grammatik",
+   "accept": [
+    "der"
+   ]
+  },
+  "g139_10": {
+   "section": "grammatik",
+   "accept": [
+    "die"
+   ]
+  },
+  "g139_11": {
+   "section": "grammatik",
+   "accept": [
+    "der"
+   ]
+  },
+  "g139_12": {
+   "section": "grammatik",
+   "accept": [
+    "die"
+   ]
+  },
+  "g139_13": {
+   "section": "grammatik",
+   "accept": [
+    "das"
+   ]
+  },
+  "g139_14": {
+   "section": "grammatik",
+   "accept": [
+    "die"
+   ]
+  },
+  "g139_15": {
+   "section": "grammatik",
+   "accept": [
+    "der"
+   ]
+  },
+  "g139_16": {
+   "section": "grammatik",
+   "accept": [
+    "der"
+   ]
+  },
+  "g139_17": {
+   "section": "grammatik",
+   "accept": [
+    "das"
+   ]
+  },
+  "g139_18": {
+   "section": "grammatik",
+   "accept": [
+    "die"
+   ]
+  },
+  "g139_19": {
+   "section": "grammatik",
+   "accept": [
+    "der"
+   ]
+  },
+  "g139_20": {
+   "section": "grammatik",
+   "accept": [
+    "die"
+   ]
+  },
+  "g140_1": {
+   "section": "grammatik",
+   "accept": [
+    "den"
+   ]
+  },
+  "g140_2": {
+   "section": "grammatik",
+   "accept": [
+    "der"
+   ]
+  },
+  "g140_3": {
+   "section": "grammatik",
+   "accept": [
+    "auf den"
+   ]
+  },
+  "g140_4": {
+   "section": "grammatik",
+   "accept": [
+    "mit der"
+   ]
+  },
+  "g140_5": {
+   "section": "grammatik",
+   "accept": [
+    "das"
+   ]
+  },
+  "g140_6": {
+   "section": "grammatik",
+   "accept": [
+    "dem"
+   ]
+  },
+  "g140_7": {
+   "section": "grammatik",
+   "accept": [
+    "von der"
+   ]
+  },
+  "g140_8": {
+   "section": "grammatik",
+   "accept": [
+    "denen"
+   ]
+  },
+  "g140_9": {
+   "section": "grammatik",
+   "accept": [
+    "über den"
+   ]
+  },
+  "g140_10": {
+   "section": "grammatik",
+   "accept": [
+    "über das"
+   ]
+  },
+  "g141_1": {
+   "section": "grammatik",
+   "accept": [
+    "von dem"
+   ]
+  },
+  "g141_2": {
+   "section": "grammatik",
+   "accept": [
+    "dem"
+   ]
+  },
+  "g141_3": {
+   "section": "grammatik",
+   "accept": [
+    "in dem"
+   ]
+  },
+  "g141_4": {
+   "section": "grammatik",
+   "accept": [
+    "an der"
+   ]
+  },
+  "g141_5": {
+   "section": "grammatik",
+   "accept": [
+    "bei dem"
+   ]
+  },
+  "g141_6": {
+   "section": "grammatik",
+   "accept": [
+    "auf den"
+   ]
+  },
+  "g141_7": {
+   "section": "grammatik",
+   "accept": [
+    "in dem"
+   ]
+  },
+  "g141_8": {
+   "section": "grammatik",
+   "accept": [
+    "bei der"
+   ]
+  },
+  "g141_9": {
+   "section": "grammatik",
+   "accept": [
+    "in dem"
+   ]
+  },
+  "g141_10": {
+   "section": "grammatik",
+   "accept": [
+    "zu dem",
+    "für den"
+   ]
+  },
+  "g142_1": {
+   "section": "grammatik",
+   "accept": [
+    "Wer"
+   ]
+  },
+  "g142_2": {
+   "section": "grammatik",
+   "accept": [
+    "Wer"
+   ]
+  },
+  "g142_3": {
+   "section": "grammatik",
+   "accept": [
+    "Wen"
+   ]
+  },
+  "g142_4": {
+   "section": "grammatik",
+   "accept": [
+    "Wem"
+   ]
+  },
+  "g142_5": {
+   "section": "grammatik",
+   "accept": [
+    "was"
+   ]
+  },
+  "g142_6": {
+   "section": "grammatik",
+   "accept": [
+    "was"
+   ]
+  },
+  "g142_7": {
+   "section": "grammatik",
+   "accept": [
+    "was"
+   ]
+  },
+  "g142_8": {
+   "section": "grammatik",
+   "accept": [
+    "was"
+   ]
+  },
+  "g142_9": {
+   "section": "grammatik",
+   "accept": [
+    "Wer"
+   ]
+  },
+  "g142_10": {
+   "section": "grammatik",
+   "accept": [
+    "was"
+   ]
+  },
+  "g142_11": {
+   "section": "grammatik",
+   "accept": [
+    "Was"
+   ]
+  },
+  "g142_12": {
+   "section": "grammatik",
+   "accept": [
+    "wer"
+   ]
+  },
+  "g142_13": {
+   "section": "grammatik",
+   "accept": [
+    "Wen"
+   ]
+  },
+  "g142_14": {
+   "section": "grammatik",
+   "accept": [
+    "wer"
+   ]
+  },
+  "g142_15": {
+   "section": "grammatik",
+   "accept": [
+    "was"
+   ]
+  },
+  "g142_16": {
+   "section": "grammatik",
+   "accept": [
+    "Wer"
+   ]
+  },
+  "g142_17": {
+   "section": "grammatik",
+   "accept": [
+    "was"
+   ]
+  },
+  "g142_18": {
+   "section": "grammatik",
+   "accept": [
+    "Wer"
+   ]
+  },
+  "g142_19": {
+   "section": "grammatik",
+   "accept": [
+    "was"
+   ]
+  },
+  "g145_1": {
+   "section": "lesen",
+   "accept": [
+    "bleibt"
+   ]
+  },
+  "g145_2": {
+   "section": "lesen",
+   "accept": [
+    "liegt"
+   ]
+  },
+  "g145_3": {
+   "section": "lesen",
+   "accept": [
+    "ergibt"
+   ]
+  },
+  "g145_4": {
+   "section": "lesen",
+   "accept": [
+    "gestiegen"
+   ]
+  },
+  "g145_5": {
+   "section": "lesen",
+   "accept": [
+    "benutzt"
+   ]
+  },
+  "g145_6": {
+   "section": "lesen",
+   "accept": [
+    "zählen"
+   ]
+  },
+  "g145_7": {
+   "section": "lesen",
+   "accept": [
+    "angeführt"
+   ]
+  },
+  "g145_8": {
+   "section": "lesen",
+   "accept": [
+    "verzeichnet"
+   ]
+  },
+  "q147_1": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "q147_2": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "q147_3": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "q147_4": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "q147_5": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "q147_6": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "g148_1": {
+   "section": "hoeren",
+   "accept": [
+    "Kinder"
+   ]
+  },
+  "g148_2": {
+   "section": "hoeren",
+   "accept": [
+    "alles"
+   ]
+  },
+  "g148_3": {
+   "section": "hoeren",
+   "accept": [
+    "tagsüber"
+   ]
+  },
+  "g148_4": {
+   "section": "hoeren",
+   "accept": [
+    "Telenovelas"
+   ]
+  },
+  "g148_5": {
+   "section": "hoeren",
+   "accept": [
+    "Krimiserien"
+   ]
+  },
+  "g148_6": {
+   "section": "hoeren",
+   "accept": [
+    "Jugendliche"
+   ]
+  },
+  "g149_1": {
+   "section": "hoeren",
+   "accept": [
+    "weil"
+   ]
+  },
+  "g149_2": {
+   "section": "hoeren",
+   "accept": [
+    "einsame"
+   ]
+  },
+  "g149_3": {
+   "section": "hoeren",
+   "accept": [
+    "möglichen"
+   ]
+  },
+  "g149_4": {
+   "section": "hoeren",
+   "accept": [
+    "weißt"
+   ]
+  }
+ }
+}

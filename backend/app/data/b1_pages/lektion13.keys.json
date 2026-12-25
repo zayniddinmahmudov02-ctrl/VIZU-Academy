@@ -1,0 +1,243 @@
+{
+ "lesson": 13,
+ "level": "B1",
+ "source": "VIZU-Deutsch B1 kalit.pdf",
+ "sections": {
+  "lesen": {
+   "status": "unconfirmed"
+  },
+  "hoeren": {
+   "status": "unconfirmed"
+  }
+ },
+ "check": [
+  "Lesen: 1 Schlüsselpunkte ohne Zelle (Nr. 30…)",
+  "Hoeren: 22 Schlüsselpunkte ohne Zelle (Nr. 1…)",
+  "Schreiben: 1 Seiten, 3 Aufgaben (Anzahl aus dem Schlüssel / Standard abgeleitet) – bitte prüfen",
+  "Sprechen: 3 Seiten, 2 Aufgaben (Anzahl aus dem Schlüssel / Standard abgeleitet) – bitte prüfen"
+ ],
+ "answers": {
+  "q288_1": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "q288_2": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "q288_3": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "q288_4": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "q288_5": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "q288_6": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "q289_1": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "q289_2": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "q289_3": {
+   "section": "lesen",
+   "accept": [
+    "c"
+   ]
+  },
+  "q290_1": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "q290_2": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "q290_3": {
+   "section": "lesen",
+   "accept": [
+    "c"
+   ]
+  },
+  "g291_1": {
+   "section": "lesen",
+   "accept": [
+    "D"
+   ]
+  },
+  "g291_2": {
+   "section": "lesen",
+   "accept": [
+    "0"
+   ]
+  },
+  "g291_3": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "g291_4": {
+   "section": "lesen",
+   "accept": [
+    "B"
+   ]
+  },
+  "g291_5": {
+   "section": "lesen",
+   "accept": [
+    "A"
+   ]
+  },
+  "g291_6": {
+   "section": "lesen",
+   "accept": [
+    "C"
+   ]
+  },
+  "g291_7": {
+   "section": "lesen",
+   "accept": [
+    "H"
+   ]
+  },
+  "q294_1": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "q294_2": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "q294_3": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "q294_4": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "q294_5": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "q294_6": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "q294_7": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "q298_1": {
+   "section": "lesen",
+   "accept": [
+    "c"
+   ]
+  },
+  "q298_2": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "q298_3": {
+   "section": "lesen",
+   "accept": [
+    "c"
+   ]
+  },
+  "q300_1": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "q300_2": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "q300_3": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "q300_4": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "q300_5": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "q301_1": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "q301_2": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "q302_1": {
+   "section": "hoeren",
+   "accept": [
+    "c"
+   ]
+  }
+ }
+}

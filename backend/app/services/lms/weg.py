@@ -16,6 +16,7 @@ from uuid import UUID
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
+from app.models.lesson import Lesson
 from app.models.lesson_feedback import LessonFeedback
 from app.models.speaking import Speaking
 from app.models.student_speaking import StudentSpeaking
@@ -24,6 +25,8 @@ from app.models.video import Video
 from app.models.video_progress import VideoProgress
 from app.models.vocabulary import Vocabulary, VocabularyUserWord
 from app.models.writing import WRITING_COMPETENCY_SCHREIBEN, Writing, writing_competency_filter
+from app.services import b1_book
+from app.services.b1_book import answers as b1_answers
 from app.services.lesson_skills.results import lesson_skill_results
 from app.models.lesson_skill import TASK_KIND_SPRECHEN
 
@@ -99,20 +102,56 @@ def _teacher_graded(rows: list, subs: dict, key: str) -> dict:
                     graded=len(scores))
 
 
-def _schreiben(db: Session, user_id: UUID, lesson_id: UUID) -> dict:
+def _book_of(db: Session, lesson_id: UUID) -> tuple[int, dict] | None:
+    """(B1 lesson number, layout) when the lesson has a book-page edition (B1 `app/data/b1_pages`), else None."""
+    lesson = db.get(Lesson, lesson_id)
+    number = b1_book.b1_lesson_number(db, lesson) if lesson else None
+    data = b1_book.layout(number) if number else None
+    return (number, data) if number and data else None
+
+
+def _book_only(model, book):
+    """A book-page lesson counts only its own hand-in tasks (content_id b1b-LNN-…), never the first edition's rows."""
+    return (model.content_id.like(f"b1b-L{book[0]:02d}-%"),) if book else ()
+
+
+def _schreiben(db: Session, user_id: UUID, lesson_id: UUID, book=None) -> dict:
     rows = list(db.scalars(select(Writing).where(Writing.lesson_id == lesson_id, Writing.is_published.is_(True),
-                                                 writing_competency_filter(WRITING_COMPETENCY_SCHREIBEN)).order_by(Writing.order_index)))
+                                                 writing_competency_filter(WRITING_COMPETENCY_SCHREIBEN), *_book_only(Writing, book)
+                                                 ).order_by(Writing.order_index)))
     subs = {str(s.writing_id): s for s in db.scalars(select(StudentWriting).where(StudentWriting.user_id == user_id,
                                                                                      StudentWriting.writing_id.in_([w.id for w in rows])))} if rows else {}
     return _teacher_graded(rows, subs, "schreiben")
 
 
-def _sprechen(db: Session, user_id: UUID, lesson_id: UUID) -> dict:
+def _sprechen(db: Session, user_id: UUID, lesson_id: UUID, book=None) -> dict:
     rows = list(db.scalars(select(Speaking).where(Speaking.lesson_id == lesson_id, Speaking.is_published.is_(True),
-                                                  Speaking.task_kind == TASK_KIND_SPRECHEN).order_by(Speaking.order_index)))
+                                                  Speaking.task_kind == TASK_KIND_SPRECHEN, *_book_only(Speaking, book)).order_by(Speaking.order_index)))
     subs = {str(s.speaking_id): s for s in db.scalars(select(StudentSpeaking).where(StudentSpeaking.user_id == user_id,
                                                                                        StudentSpeaking.speaking_id.in_([s.id for s in rows])))} if rows else {}
     return _teacher_graded(rows, subs, "sprechen")
+
+
+def _book_grammatik(db: Session, user_id: UUID, lesson_id: UUID, book) -> dict:
+    """Book lesson: the free grammar sentences are one written hand-in (competency GRAMMATIK) that the teacher grades."""
+    rows = list(db.scalars(select(Writing).where(Writing.lesson_id == lesson_id, Writing.is_published.is_(True), Writing.competency == "GRAMMATIK",
+                                                 *_book_only(Writing, book)).order_by(Writing.order_index)))
+    subs = {str(s.writing_id): s for s in db.scalars(select(StudentWriting).where(StudentWriting.user_id == user_id,
+                                                                                     StudentWriting.writing_id.in_([w.id for w in rows])))} if rows else {}
+    return _teacher_graded(rows, subs, "grammatik")
+
+
+def _book_closed(key: str, book, row) -> dict:
+    """Book lesson Lesen / Hören (and a Grammatik of closed gaps): graded on the server from the saved cells; pending while the owner has not confirmed the key."""
+    if not b1_answers.is_closed(book[1], key):
+        return _section(key, False, NONE, None)
+    status, ratio = b1_answers.closed_ratio(book[0], book[1], key, row)
+    return _section(key, True, {"completed": DONE, "pending_teacher": PENDING}.get(status, OPEN), ratio)
+
+
+def _book_wortschatz(book, row) -> dict:
+    ticked = bool(row and (row.answers or {}).get("learn") == "1")
+    return _section("wortschatz", True, DONE if ticked else OPEN, 1.0 if ticked else 0.0, done=int(ticked), total=1)
 
 
 def feedback_of(db: Session, user_id: UUID, lesson_id: UUID) -> dict:
@@ -122,14 +161,17 @@ def feedback_of(db: Session, user_id: UUID, lesson_id: UUID) -> dict:
 
 def lesson_result(db: Session, user_id: UUID, lesson_id: UUID) -> dict:
     skills = lesson_skill_results(db, user_id, lesson_id)["skills"]
+    book = _book_of(db, lesson_id)
+    brow = b1_answers.row_of(db, user_id, lesson_id) if book else None
+    has = (lambda key: bool(book and b1_answers.cells_of(book[1], key)))  # noqa: E731 - the book layout decides what a section is made of
     sections = [
         _video(db, user_id, lesson_id),
-        _wortschatz(db, user_id, lesson_id),
-        _auto(skills, "grammatik", "grammatik"),
-        _auto(skills, "lesen", "lesen"),
-        _auto(skills, "hoeren", "hoeren"),
-        _schreiben(db, user_id, lesson_id),
-        _sprechen(db, user_id, lesson_id),
+        _book_wortschatz(book, brow) if has("wortschatz") else _wortschatz(db, user_id, lesson_id),
+        (_book_closed("grammatik", book, brow) if b1_answers.is_closed(book[1], "grammatik") else _book_grammatik(db, user_id, lesson_id, book)) if has("grammatik") else _auto(skills, "grammatik", "grammatik"),
+        _book_closed("lesen", book, brow) if has("lesen") else _auto(skills, "lesen", "lesen"),
+        _book_closed("hoeren", book, brow) if has("hoeren") else _auto(skills, "hoeren", "hoeren"),
+        _schreiben(db, user_id, lesson_id, book if has("schreiben") else None),
+        _sprechen(db, user_id, lesson_id, book if has("sprechen") else None),
     ]
     avail = [s for s in sections if s["available"]]
     max_available = sum(s["max"] for s in avail)
