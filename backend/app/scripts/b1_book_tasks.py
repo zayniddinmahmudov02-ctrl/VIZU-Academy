@@ -7,8 +7,8 @@ For every lesson that has `app/data/b1_pages/lektionNN.layout.json`, one row per
 sentences "gram" -> Writing competency GRAMMATIK, Sprechen p1 / p2 -> Speaking SPRECHEN, Frage f1 -> Speaking FRAGE), published, with the stable
 content_id `b1b-LNN-<task>`. The task text itself is the book page: the row only carries a title and a pointer. Existing rows are never changed,
 nothing is deleted; the first edition's rows are hidden by the separate archive step.
-Schreiben, Sprechen and Frage rows are also switched to AI evaluation, with the task text of the book page (`app/data/b1_pages/task_texts.json`,
-OCR) as the server-only instruction of the evaluator; the Grammatik sentences stay with the teacher. `plan` is read-only; `apply` writes one audit log entry.
+Schreiben, Sprechen, Frage and the free Grammatik sentences are also switched to AI evaluation, with the task text of the book page (`app/data/b1_pages/task_texts.json`,
+OCR) as the server-only instruction of the evaluator. `plan` is read-only; `apply` writes one audit log entry.
 Run `apply` only after a verified backup."""
 
 import argparse
@@ -77,7 +77,7 @@ def ai_updates(db, numbers: list[int]) -> list[dict]:
         titles = _titles(data)
         for task, kind in b1_book.task_ids(data).items():
             text = ai_instructions(n, task, titles.get(task, task))
-            if task == "gram" or text is None:
+            if text is None:
                 continue
             model = Writing if kind == "writing" else Speaking
             cid = b1_book.task_content_id(n, task)

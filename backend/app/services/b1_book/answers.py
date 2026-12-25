@@ -4,7 +4,7 @@
 * Lesen / Hören are closed (richtig-falsch, gaps): graded here against the server-only keys. A section whose keys are still "unconfirmed"
   (the owner has not checked them) is NEVER shown as right / wrong to the student and counts as "pending"; once the owner sets the status to
   "confirmed" in the keys file the saved answers are graded on the next read, no student action needed.
-* Grammatik free sentences are teacher work; Schreiben, Sprechen and Frage are checked by the AI (teacher may correct). All are handed in through the existing Writing / Speaking tables
+* Grammatik free sentences, Schreiben, Sprechen and Frage are checked by the AI (teacher may correct). All are handed in through the existing Writing / Speaking tables
   (rows with content_id `b1b-LNN-<task>`, created by app.scripts.b1_book_tasks), so the teacher panel, notifications and the 100-point
   result of Mein Weg need no second pipeline."""
 

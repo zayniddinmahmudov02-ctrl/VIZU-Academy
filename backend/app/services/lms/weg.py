@@ -134,12 +134,12 @@ def _sprechen(db: Session, user_id: UUID, lesson_id: UUID, book=None) -> dict:
 
 
 def _book_grammatik(db: Session, user_id: UUID, lesson_id: UUID, book) -> dict:
-    """Book lesson: the free grammar sentences are one written hand-in (competency GRAMMATIK) that the teacher grades."""
+    """Book lesson: the free grammar sentences are one written hand-in (competency GRAMMATIK), AI-checked (teacher may correct)."""
     rows = list(db.scalars(select(Writing).where(Writing.lesson_id == lesson_id, Writing.is_published.is_(True), Writing.competency == "GRAMMATIK",
                                                  *_book_only(Writing, book)).order_by(Writing.order_index)))
     subs = {str(s.writing_id): s for s in db.scalars(select(StudentWriting).where(StudentWriting.user_id == user_id,
                                                                                      StudentWriting.writing_id.in_([w.id for w in rows])))} if rows else {}
-    return _teacher_graded(rows, subs, "grammatik")
+    return _teacher_graded(rows, subs, "grammatik", ai_counts=True)
 
 
 def _book_closed(key: str, book, row) -> dict:

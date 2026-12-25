@@ -414,5 +414,4 @@ def test_13_every_ai_checked_task_has_its_task_text():
 
     for n in range(1, 21):
         for task in b1_book.task_ids(b1_book.layout(n)):
-            if task != "gram":
-                assert ai_instructions(n, task, task), (n, task)
+            assert ai_instructions(n, task, task), (n, task)
