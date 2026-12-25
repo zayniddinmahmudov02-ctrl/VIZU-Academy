@@ -6,7 +6,9 @@
 For every lesson that has `app/data/b1_pages/lektionNN.layout.json`, one row per hand-in task of the layout (Schreiben s1 / s2 -> Writing, grammar
 sentences "gram" -> Writing competency GRAMMATIK, Sprechen p1 / p2 -> Speaking SPRECHEN, Frage f1 -> Speaking FRAGE), published, with the stable
 content_id `b1b-LNN-<task>`. The task text itself is the book page: the row only carries a title and a pointer. Existing rows are never changed,
-nothing is deleted; the first edition's rows are hidden by the separate archive step. `plan` is read-only; `apply` writes one audit log entry.
+nothing is deleted; the first edition's rows are hidden by the separate archive step.
+Schreiben, Sprechen and Frage rows are also switched to AI evaluation, with the task text of the book page (`app/data/b1_pages/task_texts.json`,
+OCR) as the server-only instruction of the evaluator; the Grammatik sentences stay with the teacher. `plan` is read-only; `apply` writes one audit log entry.
 Run `apply` only after a verified backup."""
 
 import argparse
@@ -45,10 +47,48 @@ def available_numbers() -> list[int]:
     return sorted(int(m.group(1)) for p in b1_book.DATA_DIR.glob("lektion*.layout.json") if (m := re.fullmatch(r"lektion(\d+)\.layout\.json", p.name)))
 
 
-def build_plan(db, numbers: list[int]) -> dict:
+AI_ATTEMPTS = 3
+
+
+def _lessons(db) -> dict:
     course = structure.level_course(db, "B1")
     module = structure.main_module(db, course) if course else None
-    lessons = {lesson.number: lesson for lesson in structure.level_lessons(db, module)} if module else {}
+    return {lesson.number: lesson for lesson in structure.level_lessons(db, module)} if module else {}
+
+
+def ai_instructions(number: int, task: str, title: str) -> str | None:
+    """Server-only evaluator instruction of a hand-in task: the text of its book page(s)."""
+    path = b1_book.DATA_DIR / "task_texts.json"
+    text = json.loads(path.read_text(encoding="utf-8")).get(str(number), {}).get(task) if path.exists() else None
+    if not text:
+        return None
+    return (f"Quyida kitob sahifasidagi topshiriq matni (OCR, mayda o'qish xatolari bo'lishi mumkin). O'quvchi aynan \"{title}\" (id {task}) "
+            f"topshirig'ini bajaradi; javobni shu topshiriq mazmuniga muvofiqligi va grammatik xatolar bo'yicha bahola.\n{text}")
+
+
+def ai_updates(db, numbers: list[int]) -> list[dict]:
+    """Existing hand-in rows that still need AI evaluation switched on (or whose task text changed)."""
+    found = []
+    lessons = _lessons(db)
+    for n in numbers:
+        data, lesson = b1_book.layout(n), lessons.get(n)
+        if data is None or lesson is None:
+            continue
+        titles = _titles(data)
+        for task, kind in b1_book.task_ids(data).items():
+            text = ai_instructions(n, task, titles.get(task, task))
+            if task == "gram" or text is None:
+                continue
+            model = Writing if kind == "writing" else Speaking
+            cid = b1_book.task_content_id(n, task)
+            row = db.scalar(select(model).where(model.lesson_id == lesson.id, model.content_id == cid))
+            if row is None or not row.ai_evaluation_enabled or row.ai_instructions != text:
+                found.append({"model": model, "lesson_id": lesson.id, "content_id": cid, "text": text})
+    return found
+
+
+def build_plan(db, numbers: list[int]) -> dict:
+    lessons = _lessons(db)
     todo, missing = [], []
     for n in numbers:
         data, lesson = b1_book.layout(n), lessons.get(n)
@@ -61,8 +101,9 @@ def build_plan(db, numbers: list[int]) -> dict:
             model = Writing if kind == "writing" else Speaking
             if db.scalar(select(model.id).where(model.lesson_id == lesson.id, model.content_id == cid)) is None:
                 todo.append({"lesson": n, "lesson_id": str(lesson.id), "task": task, "kind": kind, "content_id": cid, "title": titles.get(task, task)})
-    key = json.dumps([[t["content_id"], t["lesson_id"]] for t in todo] + [missing])
-    return {"id": hashlib.sha256(key.encode()).hexdigest()[:12], "todo": todo, "missing_lessons": missing}
+    ai = ai_updates(db, numbers)
+    key = json.dumps([[t["content_id"], t["lesson_id"]] for t in todo] + [missing] + [[a["content_id"], a["text"]] for a in ai])
+    return {"id": hashlib.sha256(key.encode()).hexdigest()[:12], "todo": todo, "missing_lessons": missing, "ai": ai}
 
 
 def apply(db, plan: dict) -> None:
@@ -73,8 +114,12 @@ def apply(db, plan: dict) -> None:
             db.add(Writing(**common, competency="GRAMMATIK" if t["task"] == "gram" else None, min_words=None, max_words=None))
         else:
             db.add(Speaking(**common, topic=t["title"][:255], task_kind=TASK_KIND_FRAGE if t["kind"] == "speaking_frage" else TASK_KIND_SPRECHEN))
+    db.flush()
+    for a in plan["ai"]:
+        row = db.scalar(select(a["model"]).where(a["model"].lesson_id == a["lesson_id"], a["model"].content_id == a["content_id"]))
+        row.ai_evaluation_enabled, row.ai_instructions, row.max_attempts = True, a["text"], AI_ATTEMPTS
     db.commit()
-    write_audit(db, None, AUDIT_ACTION, details=f"plan {plan['id']}: {len(plan['todo'])} task rows created")
+    write_audit(db, None, AUDIT_ACTION, details=f"plan {plan['id']}: {len(plan['todo'])} task rows created, AI evaluation on {len(plan['ai'])} rows")
 
 
 def main() -> int:
@@ -87,7 +132,7 @@ def main() -> int:
     db = SessionLocal()
     try:
         plan = build_plan(db, numbers)
-        print(f"plan {plan['id']}: {len(plan['todo'])} task rows to create, lessons without layout / lesson row: {plan['missing_lessons']}")
+        print(f"plan {plan['id']}: {len(plan['todo'])} task rows to create, lessons without layout / lesson row: {plan['missing_lessons']}, AI evaluation to switch on: {len(plan['ai'])}")
         for t in plan["todo"]:
             print(f"  lesson {t['lesson']:>2}  {t['kind']:<15} {t['content_id']}  {t['title']}")
         if args.stage == "apply":

@@ -393,3 +393,26 @@ class TestB1BookEndpoints(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_12_option_cells_carry_their_printed_wording():
+    from app.services import b1_book
+
+    for n in range(1, 21):
+        data = b1_book.layout(n)
+        for name in data["sections"]:
+            def visit(block, _m):
+                for cell in block.get("cells", []) if block.get("type") == "page" else []:
+                    if cell["type"] in ("tf", "choice"):
+                        assert set(cell["labels"]) == set(cell["options"]), (n, cell["id"])
+            b1_book._walk(data["sections"][name], visit)
+
+
+def test_13_every_ai_checked_task_has_its_task_text():
+    from app.scripts.b1_book_tasks import ai_instructions
+    from app.services import b1_book
+
+    for n in range(1, 21):
+        for task in b1_book.task_ids(b1_book.layout(n)):
+            if task != "gram":
+                assert ai_instructions(n, task, task), (n, task)
