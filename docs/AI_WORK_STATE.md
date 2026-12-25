@@ -5,7 +5,7 @@
 - Still teacher / free: L16 Grammatik (no blanks in the book), Schreiben, Sprechen, crosswords and "mark the words" (`notes` blocks marked `keyless`), open-sentence Hören gaps of L6 / L8.
 - Checks: every placed cell viewed on the page overlays; backend `test_b1_book` + `test_lms_weg` + `test_route_protection` 21 OK; E2E b1-book 14 passed.
 - 2026-12-25 later (owner): option boxes redrawn white / blue, umlaut bar, AI check of Schreiben / Sprechen / Frage. DEPLOYED as `7a6158cc` and AI switched on on the server (120 rows). Not yet seen: a real AI result of a student. Grammatik free sentences and Wortschatz lines have no key: still teacher / free.
-- 2026-12-25 (owner): free Grammatik sentences are AI-checked too (15 rows; `b1_book_tasks plan` / `apply` on the server after the deploy).
+- 2026-12-25 (owner): free Grammatik sentences are AI-checked too (15 rows). DEPLOYED as `0e4cb89b` and switched on. Open: no real AI result of a student seen yet; phone view of the new boxes / umlaut bar not checked.
 - Data only (layout + keys JSON, tests): no migration, no frontend change. Old `b1b-Lxx-gram` task rows of L6 / L7 / L9 stay unused. Not checked: real student / real phone. DEPLOYED 2026-12-25 as `606777a6` (server HEAD, smoke OK). Not pushed (owner commits).
 
 ## One click map -> lesson (DEPLOYED 2026-12-25 as `c39d2994`, slot .next-b; first frontend build failed on a Google Fonts fetch, `deploy-frontend.sh` rerun fixed it)
