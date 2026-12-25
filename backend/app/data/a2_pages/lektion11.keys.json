@@ -1,0 +1,356 @@
+{
+ "lesson": 11,
+ "level": "A2",
+ "source": "VIZU-Deutsch_A2_Kalitlar.pdf",
+ "sections": {
+  "grammatik": {
+   "status": "confirmed"
+  },
+  "lesen": {
+   "status": "confirmed"
+  },
+  "hoeren": {
+   "status": "unconfirmed"
+  }
+ },
+ "answers": {
+  "p226_1": {
+   "section": "grammatik",
+   "accept": [
+    "Die Hausaufgaben werden (von den Schülern) gemacht.",
+    "Die Hausaufgaben werden (von den Schülern) gemacht",
+    "Die Hausaufgaben werden gemacht.",
+    "Die Hausaufgaben werden gemacht",
+    "Die Hausaufgaben werden von den Schülern gemacht.",
+    "Die Hausaufgaben werden von den Schülern gemacht"
+   ]
+  },
+  "p226_2": {
+   "section": "grammatik",
+   "accept": [
+    "Ein neues Haus wird gebaut.",
+    "Ein neues Haus wird gebaut"
+   ]
+  },
+  "p226_3": {
+   "section": "grammatik",
+   "accept": [
+    "Autos werden (von der Firma) produziert.",
+    "Autos werden (von der Firma) produziert",
+    "Autos werden produziert.",
+    "Autos werden produziert",
+    "Autos werden von der Firma produziert.",
+    "Autos werden von der Firma produziert"
+   ]
+  },
+  "p226_4": {
+   "section": "grammatik",
+   "accept": [
+    "Das Essen wird (vom Koch) gekocht.",
+    "Das Essen wird (vom Koch) gekocht",
+    "Das Essen wird gekocht.",
+    "Das Essen wird gekocht",
+    "Das Essen wird vom Koch gekocht.",
+    "Das Essen wird vom Koch gekocht"
+   ]
+  },
+  "p226_5": {
+   "section": "grammatik",
+   "accept": [
+    "Die Autos werden (von der Polizei) kontrolliert.",
+    "Die Autos werden (von der Polizei) kontrolliert",
+    "Die Autos werden kontrolliert.",
+    "Die Autos werden kontrolliert",
+    "Die Autos werden von der Polizei kontrolliert.",
+    "Die Autos werden von der Polizei kontrolliert"
+   ]
+  },
+  "p226_6": {
+   "section": "grammatik",
+   "accept": [
+    "Die Kleidung wird (von der Mutter) gewaschen.",
+    "Die Kleidung wird (von der Mutter) gewaschen",
+    "Die Kleidung wird gewaschen.",
+    "Die Kleidung wird gewaschen",
+    "Die Kleidung wird von der Mutter gewaschen.",
+    "Die Kleidung wird von der Mutter gewaschen"
+   ]
+  },
+  "p226_7": {
+   "section": "grammatik",
+   "accept": [
+    "Fußball wird (von den Kindern) gespielt.",
+    "Fußball wird (von den Kindern) gespielt",
+    "Fußball wird gespielt.",
+    "Fußball wird gespielt",
+    "Fußball wird von den Kindern gespielt.",
+    "Fußball wird von den Kindern gespielt"
+   ]
+  },
+  "p226_8": {
+   "section": "grammatik",
+   "accept": [
+    "Der Patient wird (vom Arzt) untersucht.",
+    "Der Patient wird (vom Arzt) untersucht",
+    "Der Patient wird untersucht.",
+    "Der Patient wird untersucht",
+    "Der Patient wird vom Arzt untersucht.",
+    "Der Patient wird vom Arzt untersucht"
+   ]
+  },
+  "p226_9": {
+   "section": "grammatik",
+   "accept": [
+    "Brot wird (von der Verkäuferin) verkauft.",
+    "Brot wird (von der Verkäuferin) verkauft",
+    "Brot wird verkauft.",
+    "Brot wird verkauft",
+    "Brot wird von der Verkäuferin verkauft.",
+    "Brot wird von der Verkäuferin verkauft"
+   ]
+  },
+  "p226_10": {
+   "section": "grammatik",
+   "accept": [
+    "Ein Test wird (von den Studenten) geschrieben.",
+    "Ein Test wird (von den Studenten) geschrieben",
+    "Ein Test wird geschrieben.",
+    "Ein Test wird geschrieben",
+    "Ein Test wird von den Studenten geschrieben.",
+    "Ein Test wird von den Studenten geschrieben"
+   ]
+  },
+  "p226_11": {
+   "section": "grammatik",
+   "accept": [
+    "Das Auto wird (vom Mechaniker) repariert.",
+    "Das Auto wird (vom Mechaniker) repariert",
+    "Das Auto wird repariert.",
+    "Das Auto wird repariert",
+    "Das Auto wird vom Mechaniker repariert.",
+    "Das Auto wird vom Mechaniker repariert"
+   ]
+  },
+  "p226_12": {
+   "section": "grammatik",
+   "accept": [
+    "Die Aufgaben werden (von den Lehrern) korrigiert.",
+    "Die Aufgaben werden (von den Lehrern) korrigiert",
+    "Die Aufgaben werden korrigiert.",
+    "Die Aufgaben werden korrigiert",
+    "Die Aufgaben werden von den Lehrern korrigiert.",
+    "Die Aufgaben werden von den Lehrern korrigiert"
+   ]
+  },
+  "p226_13": {
+   "section": "grammatik",
+   "accept": [
+    "Die Pakete werden (von der Firma) geliefert.",
+    "Die Pakete werden (von der Firma) geliefert",
+    "Die Pakete werden geliefert.",
+    "Die Pakete werden geliefert",
+    "Die Pakete werden von der Firma geliefert.",
+    "Die Pakete werden von der Firma geliefert"
+   ]
+  },
+  "p226_14": {
+   "section": "grammatik",
+   "accept": [
+    "Das Buch wird (von den Schülern) gelesen.",
+    "Das Buch wird (von den Schülern) gelesen",
+    "Das Buch wird gelesen.",
+    "Das Buch wird gelesen",
+    "Das Buch wird von den Schülern gelesen.",
+    "Das Buch wird von den Schülern gelesen"
+   ]
+  },
+  "p227_1": {
+   "section": "grammatik",
+   "accept": [
+    "Am Abend sieht man fern.",
+    "Am Abend sieht man fern"
+   ]
+  },
+  "p227_2": {
+   "section": "grammatik",
+   "accept": [
+    "In Deutschland spricht man Deutsch.",
+    "In Deutschland spricht man Deutsch"
+   ]
+  },
+  "p227_3": {
+   "section": "grammatik",
+   "accept": [
+    "Im Restaurant muss man bezahlen.",
+    "Im Restaurant muss man bezahlen"
+   ]
+  },
+  "p227_4": {
+   "section": "grammatik",
+   "accept": [
+    "Im Park geht man spazieren.",
+    "Im Park geht man spazieren"
+   ]
+  },
+  "p227_5": {
+   "section": "grammatik",
+   "accept": [
+    "Im Winter trinkt man Tee.",
+    "Im Winter trinkt man Tee"
+   ]
+  },
+  "p227_6": {
+   "section": "grammatik",
+   "accept": [
+    "Im Sommer schwimmt man.",
+    "Im Sommer schwimmt man"
+   ]
+  },
+  "p227_7": {
+   "section": "grammatik",
+   "accept": [
+    "In der Stadt sieht man viele Menschen.",
+    "In der Stadt sieht man viele Menschen"
+   ]
+  },
+  "p227_8": {
+   "section": "grammatik",
+   "accept": [
+    "Am Morgen steht man früh auf.",
+    "Am Morgen steht man früh auf"
+   ]
+  },
+  "p227_9": {
+   "section": "grammatik",
+   "accept": [
+    "Im Büro arbeitet man.",
+    "Im Büro arbeitet man"
+   ]
+  },
+  "p227_10": {
+   "section": "grammatik",
+   "accept": [
+    "Im Supermarkt kauft man Obst.",
+    "Im Supermarkt kauft man Obst"
+   ]
+  },
+  "p227_11": {
+   "section": "grammatik",
+   "accept": [
+    "Im Unterricht hört man gut zu.",
+    "Im Unterricht hört man gut zu"
+   ]
+  },
+  "p227_12": {
+   "section": "grammatik",
+   "accept": [
+    "Am Wochenende trifft man Freunde.",
+    "Am Wochenende trifft man Freunde"
+   ]
+  },
+  "p227_13": {
+   "section": "grammatik",
+   "accept": [
+    "In der Bibliothek ist man ruhig.",
+    "In der Bibliothek ist man ruhig"
+   ]
+  },
+  "p227_14": {
+   "section": "grammatik",
+   "accept": [
+    "Im Internet findet man viele Informationen.",
+    "Im Internet findet man viele Informationen"
+   ]
+  },
+  "p230_1": {
+   "section": "lesen",
+   "accept": [
+    "c"
+   ]
+  },
+  "p230_2": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p231_1": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "p231_2": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "p231_3": {
+   "section": "lesen",
+   "accept": [
+    "c"
+   ]
+  },
+  "p232_1": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "p232_2": {
+   "section": "lesen",
+   "accept": [
+    "c"
+   ]
+  },
+  "p233_1": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p233_2": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p233_3": {
+   "section": "lesen",
+   "accept": [
+    "c"
+   ]
+  },
+  "p238_1": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p238_2": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "p238_3": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p239_1": {
+   "section": "lesen",
+   "accept": [
+    "c"
+   ]
+  },
+  "p239_2": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  }
+ }
+}

@@ -1,0 +1,350 @@
+{
+ "lesson": 8,
+ "level": "A2",
+ "source": "VIZU-Deutsch_A2_Kalitlar.pdf",
+ "sections": {
+  "grammatik": {
+   "status": "confirmed"
+  },
+  "lesen": {
+   "status": "confirmed"
+  },
+  "hoeren": {
+   "status": "confirmed"
+  }
+ },
+ "answers": {
+  "p151_1": {
+   "section": "grammatik",
+   "accept": [
+    "Trotzdem gehe"
+   ]
+  },
+  "p151_2": {
+   "section": "grammatik",
+   "accept": [
+    "Trotzdem gehe"
+   ]
+  },
+  "p151_3": {
+   "section": "grammatik",
+   "accept": [
+    "Trotzdem mache"
+   ]
+  },
+  "p151_4": {
+   "section": "grammatik",
+   "accept": [
+    "Trotzdem kommt"
+   ]
+  },
+  "p151_5": {
+   "section": "grammatik",
+   "accept": [
+    "Trotzdem kaufen"
+   ]
+  },
+  "p151_6": {
+   "section": "grammatik",
+   "accept": [
+    "Trotzdem hilft"
+   ]
+  },
+  "p151_7": {
+   "section": "grammatik",
+   "accept": [
+    "Trotzdem gehe"
+   ]
+  },
+  "p151_8": {
+   "section": "grammatik",
+   "accept": [
+    "Trotzdem mache"
+   ]
+  },
+  "p151_9": {
+   "section": "grammatik",
+   "accept": [
+    "Trotzdem arbeite"
+   ]
+  },
+  "p151_10": {
+   "section": "grammatik",
+   "accept": [
+    "Trotzdem nehmen"
+   ]
+  },
+  "p152_1": {
+   "section": "grammatik",
+   "accept": [
+    "Ich bin müde. Trotzdem lerne ich Deutsch.",
+    "Ich bin müde. Trotzdem lerne ich Deutsch"
+   ]
+  },
+  "p152_2": {
+   "section": "grammatik",
+   "accept": [
+    "Es ist kalt. Trotzdem gehe ich schwimmen.",
+    "Es ist kalt. Trotzdem gehe ich schwimmen"
+   ]
+  },
+  "p152_3": {
+   "section": "grammatik",
+   "accept": [
+    "Sie hat Angst. Trotzdem spricht sie vor vielen Menschen.",
+    "Sie hat Angst. Trotzdem spricht sie vor vielen Menschen"
+   ]
+  },
+  "p152_4": {
+   "section": "grammatik",
+   "accept": [
+    "Wir haben kein Geld. Trotzdem kaufen wir ein Geschenk.",
+    "Wir haben kein Geld. Trotzdem kaufen wir ein Geschenk"
+   ]
+  },
+  "p152_5": {
+   "section": "grammatik",
+   "accept": [
+    "Er ist krank. Trotzdem kommt er zur Arbeit.",
+    "Er ist krank. Trotzdem kommt er zur Arbeit"
+   ]
+  },
+  "p152_6": {
+   "section": "grammatik",
+   "accept": [
+    "Ich habe wenig Zeit. Trotzdem lese ich ein Buch.",
+    "Ich habe wenig Zeit. Trotzdem lese ich ein Buch"
+   ]
+  },
+  "p152_7": {
+   "section": "grammatik",
+   "accept": [
+    "Du bist müde. Trotzdem machst du Sport.",
+    "Du bist müde. Trotzdem machst du Sport"
+   ]
+  },
+  "p152_8": {
+   "section": "grammatik",
+   "accept": [
+    "Sie hat viele Aufgaben. Trotzdem ruht sie sich aus.",
+    "Sie hat viele Aufgaben. Trotzdem ruht sie sich aus"
+   ]
+  },
+  "p152_9": {
+   "section": "grammatik",
+   "accept": [
+    "Wir haben Probleme. Trotzdem arbeiten wir weiterhin.",
+    "Wir haben Probleme. Trotzdem arbeiten wir weiterhin"
+   ]
+  },
+  "p152_10": {
+   "section": "grammatik",
+   "accept": [
+    "Ich fühle mich schlecht. Trotzdem bin ich heute glücklich.",
+    "Ich fühle mich schlecht. Trotzdem bin ich heute glücklich"
+   ]
+  },
+  "p153_1": {
+   "section": "grammatik",
+   "accept": [
+    "Ich bin müde. Trotzdem gehe ich zur Schule.",
+    "Ich bin müde. Trotzdem gehe ich zur Schule"
+   ]
+  },
+  "p153_2": {
+   "section": "grammatik",
+   "accept": [
+    "Es regnet. Trotzdem gehe ich spazieren.",
+    "Es regnet. Trotzdem gehe ich spazieren"
+   ]
+  },
+  "p153_3": {
+   "section": "grammatik",
+   "accept": [
+    "Sie haben viel Geld. Trotzdem kaufen sie nichts.",
+    "Sie haben viel Geld. Trotzdem kaufen sie nichts"
+   ]
+  },
+  "p153_4": {
+   "section": "grammatik",
+   "accept": [
+    "Wir sind spät. Trotzdem nehmen wir nicht den Bus.",
+    "Wir sind spät. Trotzdem nehmen wir nicht den Bus"
+   ]
+  },
+  "p153_5": {
+   "section": "grammatik",
+   "accept": [
+    "Er ist krank. Trotzdem geht er zur Arbeit.",
+    "Er ist krank. Trotzdem geht er zur Arbeit"
+   ]
+  },
+  "p153_6": {
+   "section": "grammatik",
+   "accept": [
+    "Ich habe keine Zeit. Trotzdem lese ich ein Buch.",
+    "Ich habe keine Zeit. Trotzdem lese ich ein Buch"
+   ]
+  },
+  "p153_7": {
+   "section": "grammatik",
+   "accept": [
+    "Du hast Angst. Trotzdem machst du die Prüfung.",
+    "Du hast Angst. Trotzdem machst du die Prüfung"
+   ]
+  },
+  "p153_8": {
+   "section": "grammatik",
+   "accept": [
+    "Sie ist müde. Trotzdem fährt sie mit dem Auto.",
+    "Sie ist müde. Trotzdem fährt sie mit dem Auto"
+   ]
+  },
+  "p153_9": {
+   "section": "grammatik",
+   "accept": [
+    "Wir haben Hunger. Trotzdem essen wir nichts.",
+    "Wir haben Hunger. Trotzdem essen wir nichts"
+   ]
+  },
+  "p153_10": {
+   "section": "grammatik",
+   "accept": [
+    "Ich bin traurig. Trotzdem lache ich.",
+    "Ich bin traurig. Trotzdem lache ich"
+   ]
+  },
+  "p156_1": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p156_2": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p156_3": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p156_4": {
+   "section": "lesen",
+   "accept": [
+    "c"
+   ]
+  },
+  "p156_5": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p156_6": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p156_7": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p156_8": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p156_9": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p156_10": {
+   "section": "lesen",
+   "accept": [
+    "c"
+   ]
+  },
+  "p157_1": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "p157_2": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "p157_3": {
+   "section": "hoeren",
+   "accept": [
+    "c"
+   ]
+  },
+  "p157_4": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "p157_5": {
+   "section": "hoeren",
+   "accept": [
+    "a"
+   ]
+  },
+  "p157_6": {
+   "section": "hoeren",
+   "accept": [
+    "c"
+   ]
+  },
+  "p158_1": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "p158_2": {
+   "section": "hoeren",
+   "accept": [
+    "a"
+   ]
+  },
+  "p158_3": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "p158_4": {
+   "section": "hoeren",
+   "accept": [
+    "c"
+   ]
+  },
+  "p158_5": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "p158_6": {
+   "section": "hoeren",
+   "accept": [
+    "c"
+   ]
+  }
+ }
+}

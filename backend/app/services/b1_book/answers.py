@@ -1,11 +1,11 @@
-"""Answers of the B1 book-page lessons: saving the cells, handing in the closed sections, grading them on the server, the hand-in tasks.
+"""Answers of the A1 / A2 / B1 book-page lessons: saving the cells, handing in the closed sections, grading them on the server, the hand-in tasks.
 
 * Cells (`tf`, `gap`, `choice`, `text`), the Wortschatz tick and the notes are saved in `B1BookAnswers.answers` (cell id -> text).
 * Lesen / Hören are closed (richtig-falsch, gaps): graded here against the server-only keys. A section whose keys are still "unconfirmed"
   (the owner has not checked them) is NEVER shown as right / wrong to the student and counts as "pending"; once the owner sets the status to
   "confirmed" in the keys file the saved answers are graded on the next read, no student action needed.
 * Grammatik free sentences, Schreiben, Sprechen and Frage are checked by the AI (teacher may correct). All are handed in through the existing Writing / Speaking tables
-  (rows with content_id `b1b-LNN-<task>`, created by app.scripts.b1_book_tasks), so the teacher panel, notifications and the 100-point
+  (rows with content_id `<level>b-LNN-<task>`, created by app.scripts.b1_book_tasks), so the teacher panel, notifications and the 100-point
   result of Mein Weg need no second pipeline."""
 
 from datetime import datetime, timezone
@@ -74,7 +74,8 @@ def save_answers(db: Session, user_id: UUID, lesson_id: UUID, data: dict, incomi
     if len(incoming) > MAX_CELLS:
         raise HTTPException(status_code=422, detail="B1_TOO_MANY_CELLS")
     row = row_of(db, user_id, lesson_id, create=True)
-    locked = {cid for sec in CLOSED_SECTIONS if sec in (row.submitted or {}) and is_closed(data, sec) for cid in cells_of(data, sec)}
+    # only the graded cells lock: a free sentence / note on the same sheet is handed in separately
+    locked = {cid for sec in CLOSED_SECTIONS if sec in (row.submitted or {}) and is_closed(data, sec) for cid in graded_ids(data, sec)}
     merged = dict(row.answers or {})
     for cid, value in incoming.items():
         if cid not in known:
@@ -106,10 +107,15 @@ def _norm(text: str) -> str:
     return " ".join(text.replace("\u00a0", " ").split()).casefold()
 
 
+def has_grammar_task(data: dict) -> bool:
+    """The Grammatik of the lesson also has free sentences handed in as a written task (next to, or instead of, its closed cells)."""
+    return b1_book.task_ids(data).get("gram") == "writing"
+
+
 def grade(number: int, data: dict, section: str, answers: dict) -> dict:
     """Grades one closed section from the saved answers. {"confirmed", "total", "correct", "cells"}; "cells" (right / wrong per cell) is only
     for a confirmed key."""
-    keys = b1_book.keys(number) or {}
+    keys = b1_book.keys(number, b1_book.level_of(data)) or {}
     confirmed = ((keys.get("sections") or {}).get(section) or {}).get("status") == "confirmed"
     key_answers = keys.get("answers") or {}
     ids = graded_ids(data, section)
@@ -154,7 +160,7 @@ def student_state(db: Session, user_id: UUID, lesson_id: UUID, number: int, data
 
 def task_rows(db: Session, lesson_id: UUID, number: int, data: dict) -> dict[str, dict]:
     """The Writing / Speaking rows of the lesson's hand-in tasks: task id -> {"kind", "id"} (missing rows = tasks not created yet)."""
-    wanted = {b1_book.task_content_id(number, t): (t, kind) for t, kind in b1_book.task_ids(data).items()}
+    wanted = {b1_book.task_content_id(number, t, b1_book.level_of(data)): (t, kind) for t, kind in b1_book.task_ids(data).items()}
     out: dict[str, dict] = {}
     for w in db.scalars(select(Writing).where(Writing.lesson_id == lesson_id, Writing.content_id.in_(wanted), Writing.is_published.is_(True))):
         out[wanted[w.content_id][0]] = {"kind": "writing", "id": str(w.id), "ai": bool(w.ai_evaluation_enabled)}

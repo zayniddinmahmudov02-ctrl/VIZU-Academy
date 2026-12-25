@@ -1,0 +1,607 @@
+{
+ "lesson": 12,
+ "level": "A2",
+ "source": "VIZU-Deutsch_A2_Kalitlar.pdf",
+ "sections": {
+  "grammatik": {
+   "status": "confirmed"
+  },
+  "lesen": {
+   "status": "unconfirmed"
+  },
+  "hoeren": {
+   "status": "unconfirmed"
+  },
+  "wiederholung": {
+   "status": "confirmed"
+  }
+ },
+ "answers": {
+  "p262_1": {
+   "section": "grammatik",
+   "accept": [
+    "der"
+   ]
+  },
+  "p262_2": {
+   "section": "grammatik",
+   "accept": [
+    "das"
+   ]
+  },
+  "p262_3": {
+   "section": "grammatik",
+   "accept": [
+    "die"
+   ]
+  },
+  "p262_4": {
+   "section": "grammatik",
+   "accept": [
+    "dem"
+   ]
+  },
+  "p262_5": {
+   "section": "grammatik",
+   "accept": [
+    "dessen"
+   ]
+  },
+  "p262_6": {
+   "section": "grammatik",
+   "accept": [
+    "die"
+   ]
+  },
+  "p262_7": {
+   "section": "grammatik",
+   "accept": [
+    "dem"
+   ]
+  },
+  "p262_8": {
+   "section": "grammatik",
+   "accept": [
+    "den"
+   ]
+  },
+  "p262_9": {
+   "section": "grammatik",
+   "accept": [
+    "deren"
+   ]
+  },
+  "p262_10": {
+   "section": "grammatik",
+   "accept": [
+    "das"
+   ]
+  },
+  "p262_11": {
+   "section": "grammatik",
+   "accept": [
+    "dem"
+   ]
+  },
+  "p262_12": {
+   "section": "grammatik",
+   "accept": [
+    "die"
+   ]
+  },
+  "p262_13": {
+   "section": "grammatik",
+   "accept": [
+    "dem"
+   ]
+  },
+  "p263_1": {
+   "section": "grammatik",
+   "accept": [
+    "dessen"
+   ]
+  },
+  "p263_2": {
+   "section": "grammatik",
+   "accept": [
+    "dem"
+   ]
+  },
+  "p263_3": {
+   "section": "grammatik",
+   "accept": [
+    "der"
+   ]
+  },
+  "p263_4": {
+   "section": "grammatik",
+   "accept": [
+    "dessen"
+   ]
+  },
+  "p263_5": {
+   "section": "grammatik",
+   "accept": [
+    "den"
+   ]
+  },
+  "p263_6": {
+   "section": "grammatik",
+   "accept": [
+    "der"
+   ]
+  },
+  "p263_7": {
+   "section": "grammatik",
+   "accept": [
+    "dessen"
+   ]
+  },
+  "p263_8": {
+   "section": "grammatik",
+   "accept": [
+    "den"
+   ]
+  },
+  "p263_9": {
+   "section": "grammatik",
+   "accept": [
+    "der"
+   ]
+  },
+  "p263_10": {
+   "section": "grammatik",
+   "accept": [
+    "das"
+   ]
+  },
+  "p263_11": {
+   "section": "grammatik",
+   "accept": [
+    "dessen"
+   ]
+  },
+  "p263_12": {
+   "section": "grammatik",
+   "accept": [
+    "denen"
+   ]
+  },
+  "p265_1": {
+   "section": "lesen",
+   "accept": [
+    "c"
+   ]
+  },
+  "p265_2": {
+   "section": "lesen",
+   "accept": [
+    "c"
+   ]
+  },
+  "p265_3": {
+   "section": "lesen",
+   "accept": [
+    "c"
+   ]
+  },
+  "p265_4": {
+   "section": "lesen",
+   "accept": [
+    "c"
+   ]
+  },
+  "p265_5": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "p267_1": {
+   "section": "lesen",
+   "accept": [
+    "c"
+   ]
+  },
+  "p267_2": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p267_3": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "p267_4": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p267_5": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "p269_1": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p269_2": {
+   "section": "lesen",
+   "accept": [
+    "c"
+   ]
+  },
+  "p269_3": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p269_4": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p269_5": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p272_1": {
+   "section": "hoeren",
+   "accept": [
+    "c"
+   ]
+  },
+  "p272_2": {
+   "section": "hoeren",
+   "accept": [
+    "c"
+   ]
+  },
+  "p272_3": {
+   "section": "hoeren",
+   "accept": [
+    "c"
+   ]
+  },
+  "p273_1": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "p273_2": {
+   "section": "hoeren",
+   "accept": [
+    "c"
+   ]
+  },
+  "p276_1": {
+   "section": "hoeren",
+   "accept": [
+    "a"
+   ]
+  },
+  "p276_2": {
+   "section": "hoeren",
+   "accept": [
+    "c"
+   ]
+  },
+  "p276_3": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "p277_1": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "p277_2": {
+   "section": "hoeren",
+   "accept": [
+    "a"
+   ]
+  },
+  "p287_1": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "p287_2": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p287_3": {
+   "section": "wiederholung",
+   "accept": [
+    "c"
+   ]
+  },
+  "p287_4": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p287_5": {
+   "section": "wiederholung",
+   "accept": [
+    "c"
+   ]
+  },
+  "p287_6": {
+   "section": "wiederholung",
+   "accept": [
+    "Ich werde ein Praktikum machen.",
+    "Ich werde ein Praktikum machen"
+   ]
+  },
+  "p287_7": {
+   "section": "wiederholung",
+   "accept": [
+    "Wir werden einen Kurs besuchen.",
+    "Wir werden einen Kurs besuchen"
+   ]
+  },
+  "p287_8": {
+   "section": "wiederholung",
+   "accept": [
+    "Ihr werdet einen Test schreiben.",
+    "Ihr werdet einen Test schreiben"
+   ]
+  },
+  "p287_9": {
+   "section": "wiederholung",
+   "accept": [
+    "Er wird die Ausbildung beendet haben.",
+    "Er wird die Ausbildung beendet haben"
+   ]
+  },
+  "p287_10": {
+   "section": "wiederholung",
+   "accept": [
+    "Sie werden nach Hause gefahren sein.",
+    "Sie werden nach Hause gefahren sein"
+   ]
+  },
+  "p288_1": {
+   "section": "wiederholung",
+   "accept": [
+    "Die Regel wird vom Lehrer erklärt.",
+    "Die Regel wird vom Lehrer erklärt"
+   ]
+  },
+  "p288_2": {
+   "section": "wiederholung",
+   "accept": [
+    "Der Müll wird getrennt.",
+    "Der Müll wird getrennt"
+   ]
+  },
+  "p288_3": {
+   "section": "wiederholung",
+   "accept": [
+    "Autos werden von der Firma produziert.",
+    "Autos werden von der Firma produziert"
+   ]
+  },
+  "p288_4": {
+   "section": "wiederholung",
+   "accept": [
+    "Hier spricht man Deutsch.",
+    "Hier spricht man Deutsch"
+   ]
+  },
+  "p288_5": {
+   "section": "wiederholung",
+   "accept": [
+    "Man spart das Wasser.",
+    "Man spart das Wasser"
+   ]
+  },
+  "p288_6": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "p288_7": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p288_8": {
+   "section": "wiederholung",
+   "accept": [
+    "c"
+   ]
+  },
+  "p288_9": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p288_10": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "p289_1": {
+   "section": "wiederholung",
+   "accept": [
+    "malaka oshirish"
+   ]
+  },
+  "p289_2": {
+   "section": "wiederholung",
+   "accept": [
+    "ro‘yxatdan o‘tmoq"
+   ]
+  },
+  "p289_3": {
+   "section": "wiederholung",
+   "accept": [
+    "atrof-muhit"
+   ]
+  },
+  "p289_4": {
+   "section": "wiederholung",
+   "accept": [
+    "axlat"
+   ]
+  },
+  "p289_5": {
+   "section": "wiederholung",
+   "accept": [
+    "jamiyat"
+   ]
+  },
+  "p289_6": {
+   "section": "wiederholung",
+   "accept": [
+    "asrab qolmoq"
+   ]
+  },
+  "p289_7": {
+   "section": "wiederholung",
+   "accept": [
+    "die Prüfung"
+   ]
+  },
+  "p289_8": {
+   "section": "wiederholung",
+   "accept": [
+    "das Praktikum"
+   ]
+  },
+  "p289_9": {
+   "section": "wiederholung",
+   "accept": [
+    "das Klima"
+   ]
+  },
+  "p289_10": {
+   "section": "wiederholung",
+   "accept": [
+    "die Energie"
+   ]
+  },
+  "p289_11": {
+   "section": "wiederholung",
+   "accept": [
+    "die Tradition"
+   ]
+  },
+  "p289_12": {
+   "section": "wiederholung",
+   "accept": [
+    "die Nachbarn"
+   ]
+  },
+  "p289_13": {
+   "section": "wiederholung",
+   "accept": [
+    "Zertifikat"
+   ]
+  },
+  "p289_14": {
+   "section": "wiederholung",
+   "accept": [
+    "schützen"
+   ]
+  },
+  "p289_15": {
+   "section": "wiederholung",
+   "accept": [
+    "Strom"
+   ]
+  },
+  "p289_16": {
+   "section": "wiederholung",
+   "accept": [
+    "Fest"
+   ]
+  },
+  "p290_1": {
+   "section": "wiederholung",
+   "accept": [
+    "F"
+   ]
+  },
+  "p290_2": {
+   "section": "wiederholung",
+   "accept": [
+    "R"
+   ]
+  },
+  "p290_3": {
+   "section": "wiederholung",
+   "accept": [
+    "F"
+   ]
+  },
+  "p290_4": {
+   "section": "wiederholung",
+   "accept": [
+    "R"
+   ]
+  },
+  "p290_5": {
+   "section": "wiederholung",
+   "accept": [
+    "F"
+   ]
+  },
+  "p291_1": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p291_2": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p291_3": {
+   "section": "wiederholung",
+   "accept": [
+    "c"
+   ]
+  },
+  "p291_4": {
+   "section": "wiederholung",
+   "accept": [
+    "c"
+   ]
+  },
+  "p291_5": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  }
+ }
+}

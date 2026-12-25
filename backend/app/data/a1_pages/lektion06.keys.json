@@ -1,0 +1,871 @@
+{
+ "lesson": 6,
+ "level": "A1",
+ "source": "VIZU-Deutsch_A1_Kalitlar.pdf",
+ "sections": {
+  "grammatik": {
+   "status": "confirmed"
+  },
+  "lesen": {
+   "status": "confirmed"
+  },
+  "hoeren": {
+   "status": "confirmed"
+  },
+  "wiederholung": {
+   "status": "confirmed"
+  }
+ },
+ "answers": {
+  "p127_1": {
+   "section": "grammatik",
+   "accept": [
+    "kann"
+   ]
+  },
+  "p127_2": {
+   "section": "grammatik",
+   "accept": [
+    "musst"
+   ]
+  },
+  "p127_3": {
+   "section": "grammatik",
+   "accept": [
+    "will"
+   ]
+  },
+  "p127_4": {
+   "section": "grammatik",
+   "accept": [
+    "mögen"
+   ]
+  },
+  "p127_5": {
+   "section": "grammatik",
+   "accept": [
+    "dürft"
+   ]
+  },
+  "p127_6": {
+   "section": "grammatik",
+   "accept": [
+    "soll"
+   ]
+  },
+  "p127_7": {
+   "section": "grammatik",
+   "accept": [
+    "mag"
+   ]
+  },
+  "p127_8": {
+   "section": "grammatik",
+   "accept": [
+    "darfst"
+   ]
+  },
+  "p127_9": {
+   "section": "grammatik",
+   "accept": [
+    "kann"
+   ]
+  },
+  "p127_10": {
+   "section": "grammatik",
+   "accept": [
+    "wollen"
+   ]
+  },
+  "p127_11": {
+   "section": "grammatik",
+   "accept": [
+    "könnt"
+   ]
+  },
+  "p127_12": {
+   "section": "grammatik",
+   "accept": [
+    "mögen"
+   ]
+  },
+  "p127_13": {
+   "section": "grammatik",
+   "accept": [
+    "muss"
+   ]
+  },
+  "p127_14": {
+   "section": "grammatik",
+   "accept": [
+    "willst"
+   ]
+  },
+  "p127_15": {
+   "section": "grammatik",
+   "accept": [
+    "darf"
+   ]
+  },
+  "p128_1": {
+   "section": "grammatik",
+   "accept": [
+    "sollen"
+   ]
+  },
+  "p128_2": {
+   "section": "grammatik",
+   "accept": [
+    "müsst"
+   ]
+  },
+  "p128_3": {
+   "section": "grammatik",
+   "accept": [
+    "können"
+   ]
+  },
+  "p128_4": {
+   "section": "grammatik",
+   "accept": [
+    "kann"
+   ]
+  },
+  "p128_5": {
+   "section": "grammatik",
+   "accept": [
+    "musst"
+   ]
+  },
+  "p128_6": {
+   "section": "grammatik",
+   "accept": [
+    "soll"
+   ]
+  },
+  "p128_7": {
+   "section": "grammatik",
+   "accept": [
+    "dürfen"
+   ]
+  },
+  "p128_8": {
+   "section": "grammatik",
+   "accept": [
+    "mögt"
+   ]
+  },
+  "p128_9": {
+   "section": "grammatik",
+   "accept": [
+    "wollen"
+   ]
+  },
+  "p128_10": {
+   "section": "grammatik",
+   "accept": [
+    "mag"
+   ]
+  },
+  "p128_11": {
+   "section": "grammatik",
+   "accept": [
+    "darfst"
+   ]
+  },
+  "p128_12": {
+   "section": "grammatik",
+   "accept": [
+    "kann"
+   ]
+  },
+  "p128_13": {
+   "section": "grammatik",
+   "accept": [
+    "sollen"
+   ]
+  },
+  "p128_14": {
+   "section": "grammatik",
+   "accept": [
+    "dürft"
+   ]
+  },
+  "p128_15": {
+   "section": "grammatik",
+   "accept": [
+    "müssen"
+   ]
+  },
+  "p131_1": {
+   "section": "grammatik",
+   "accept": [
+    "–10 hammasida nicht (1. Ich komme heute nicht.",
+    "–10 hammasida nicht (1. Ich komme heute nicht",
+    "–10 hammasida nicht 1. Ich komme heute nicht.",
+    "–10 hammasida nicht 1. Ich komme heute nicht"
+   ]
+  },
+  "p131_2": {
+   "section": "grammatik",
+   "accept": [
+    "Er kann nicht Deutsch sprechen.",
+    "Er kann nicht Deutsch sprechen"
+   ]
+  },
+  "p131_3": {
+   "section": "grammatik",
+   "accept": [
+    "Wir gehen heute nicht ins Kino.",
+    "Wir gehen heute nicht ins Kino"
+   ]
+  },
+  "p131_4": {
+   "section": "grammatik",
+   "accept": [
+    "Sie hat nicht viel Geld.",
+    "Sie hat nicht viel Geld"
+   ]
+  },
+  "p131_5": {
+   "section": "grammatik",
+   "accept": [
+    "Das Essen ist nicht gut.",
+    "Das Essen ist nicht gut"
+   ]
+  },
+  "p131_6": {
+   "section": "grammatik",
+   "accept": [
+    "Ich verstehe die Aufgabe nicht.",
+    "Ich verstehe die Aufgabe nicht"
+   ]
+  },
+  "p131_7": {
+   "section": "grammatik",
+   "accept": [
+    "Du darfst nicht zu spät kommen.",
+    "Du darfst nicht zu spät kommen"
+   ]
+  },
+  "p131_8": {
+   "section": "grammatik",
+   "accept": [
+    "Wir haben nicht genug Platz.",
+    "Wir haben nicht genug Platz"
+   ]
+  },
+  "p131_9": {
+   "section": "grammatik",
+   "accept": [
+    "Er spielt nicht Fußball.",
+    "Er spielt nicht Fußball"
+   ]
+  },
+  "p131_10": {
+   "section": "grammatik",
+   "accept": [
+    "Ich trinke den Kaffee nicht.)"
+   ]
+  },
+  "p131_11": {
+   "section": "grammatik",
+   "accept": [
+    "kein"
+   ]
+  },
+  "p131_12": {
+   "section": "grammatik",
+   "accept": [
+    "keinen"
+   ]
+  },
+  "p131_13": {
+   "section": "grammatik",
+   "accept": [
+    "keinen"
+   ]
+  },
+  "p131_14": {
+   "section": "grammatik",
+   "accept": [
+    "keinen"
+   ]
+  },
+  "p131_15": {
+   "section": "grammatik",
+   "accept": [
+    "keine"
+   ]
+  },
+  "p131_16": {
+   "section": "grammatik",
+   "accept": [
+    "kein"
+   ]
+  },
+  "p131_17": {
+   "section": "grammatik",
+   "accept": [
+    "kein"
+   ]
+  },
+  "p131_18": {
+   "section": "grammatik",
+   "accept": [
+    "kein"
+   ]
+  },
+  "p131_19": {
+   "section": "grammatik",
+   "accept": [
+    "keine"
+   ]
+  },
+  "p131_20": {
+   "section": "grammatik",
+   "accept": [
+    "keine"
+   ]
+  },
+  "p133_1": {
+   "section": "lesen",
+   "accept": [
+    "Markus frühstückt um 7 Uhr.",
+    "Markus frühstückt um 7 Uhr"
+   ]
+  },
+  "p133_2": {
+   "section": "lesen",
+   "accept": [
+    "Er isst Brot, Butter, Marmelade und manchmal Käse oder Wurst. (Er trinkt Kaffee oder Tee.)",
+    "Er isst Brot Butter Marmelade und manchmal Käse oder Wurst. (Er trinkt Kaffee oder Tee.)",
+    "Er isst Brot, Butter, Marmelade und manchmal Käse oder Wurst.",
+    "Er isst Brot, Butter, Marmelade und manchmal Käse oder Wurst",
+    "Er isst Brot, Butter, Marmelade und manchmal Käse oder Wurst. Er trinkt Kaffee oder Tee.",
+    "Er isst Brot, Butter, Marmelade und manchmal Käse oder Wurst. Er trinkt Kaffee oder Tee"
+   ]
+  },
+  "p133_3": {
+   "section": "lesen",
+   "accept": [
+    "Mittags isst er Reis, Nudeln oder Kartoffeln mit Gemüse, Fleisch oder Fisch; manchmal Suppe.",
+    "Mittags isst er Reis, Nudeln oder Kartoffeln mit Gemüse, Fleisch oder Fisch; manchmal Suppe",
+    "Mittags isst er Reis Nudeln oder Kartoffeln mit Gemüse Fleisch oder Fisch; manchmal Suppe.",
+    "Mittags isst er Reis Nudeln oder Kartoffeln mit Gemüse Fleisch oder Fisch; manchmal Suppe"
+   ]
+  },
+  "p133_4": {
+   "section": "lesen",
+   "accept": [
+    "Am Nachmittag isst er oft Obst: Äpfel, Bananen, Orangen oder Trauben.",
+    "Am Nachmittag isst er oft Obst: Äpfel, Bananen, Orangen oder Trauben",
+    "Am Nachmittag isst er oft Obst: Äpfel Bananen Orangen oder Trauben.",
+    "Am Nachmittag isst er oft Obst: Äpfel Bananen Orangen oder Trauben"
+   ]
+  },
+  "p133_5": {
+   "section": "lesen",
+   "accept": [
+    "Abends isst er Brot mit Käse oder Schinken; manchmal ein warmes Gericht.",
+    "Abends isst er Brot mit Käse oder Schinken; manchmal ein warmes Gericht"
+   ]
+  },
+  "p134_1": {
+   "section": "hoeren",
+   "accept": [
+    "Brot"
+   ]
+  },
+  "p134_2": {
+   "section": "hoeren",
+   "accept": [
+    "Butter"
+   ]
+  },
+  "p134_3": {
+   "section": "hoeren",
+   "accept": [
+    "Marmelade"
+   ]
+  },
+  "p134_4": {
+   "section": "hoeren",
+   "accept": [
+    "Käse"
+   ]
+  },
+  "p134_5": {
+   "section": "hoeren",
+   "accept": [
+    "Wurst"
+   ]
+  },
+  "p134_6": {
+   "section": "hoeren",
+   "accept": [
+    "Reis"
+   ]
+  },
+  "p134_7": {
+   "section": "hoeren",
+   "accept": [
+    "Nudeln"
+   ]
+  },
+  "p134_8": {
+   "section": "hoeren",
+   "accept": [
+    "Kartoffeln"
+   ]
+  },
+  "p134_9": {
+   "section": "hoeren",
+   "accept": [
+    "Huhn"
+   ]
+  },
+  "p134_10": {
+   "section": "hoeren",
+   "accept": [
+    "Rind"
+   ]
+  },
+  "p134_11": {
+   "section": "hoeren",
+   "accept": [
+    "Gemüse"
+   ]
+  },
+  "p134_12": {
+   "section": "hoeren",
+   "accept": [
+    "Salat"
+   ]
+  },
+  "p134_13": {
+   "section": "hoeren",
+   "accept": [
+    "Tomaten"
+   ]
+  },
+  "p134_14": {
+   "section": "hoeren",
+   "accept": [
+    "Gurken"
+   ]
+  },
+  "p134_15": {
+   "section": "hoeren",
+   "accept": [
+    "Karotten"
+   ]
+  },
+  "p134_16": {
+   "section": "hoeren",
+   "accept": [
+    "Paprika"
+   ]
+  },
+  "p134_17": {
+   "section": "hoeren",
+   "accept": [
+    "Äpfel"
+   ]
+  },
+  "p134_18": {
+   "section": "hoeren",
+   "accept": [
+    "Bananen"
+   ]
+  },
+  "p134_19": {
+   "section": "hoeren",
+   "accept": [
+    "Milch"
+   ]
+  },
+  "p134_20": {
+   "section": "hoeren",
+   "accept": [
+    "Saft"
+   ]
+  },
+  "p135_1": {
+   "section": "hoeren",
+   "accept": [
+    "non"
+   ]
+  },
+  "p135_2": {
+   "section": "hoeren",
+   "accept": [
+    "sariyog‘"
+   ]
+  },
+  "p135_3": {
+   "section": "hoeren",
+   "accept": [
+    "murabbo"
+   ]
+  },
+  "p135_4": {
+   "section": "hoeren",
+   "accept": [
+    "pishloqni"
+   ]
+  },
+  "p135_5": {
+   "section": "hoeren",
+   "accept": [
+    "kolbasa"
+   ]
+  },
+  "p135_6": {
+   "section": "hoeren",
+   "accept": [
+    "guruch"
+   ]
+  },
+  "p135_7": {
+   "section": "hoeren",
+   "accept": [
+    "makaron"
+   ]
+  },
+  "p135_8": {
+   "section": "hoeren",
+   "accept": [
+    "kartoshka"
+   ]
+  },
+  "p135_9": {
+   "section": "hoeren",
+   "accept": [
+    "tovuqni"
+   ]
+  },
+  "p135_10": {
+   "section": "hoeren",
+   "accept": [
+    "mol go‘shti"
+   ]
+  },
+  "p135_11": {
+   "section": "hoeren",
+   "accept": [
+    "sabzavot"
+   ]
+  },
+  "p135_12": {
+   "section": "hoeren",
+   "accept": [
+    "salat"
+   ]
+  },
+  "p135_13": {
+   "section": "hoeren",
+   "accept": [
+    "pomidor"
+   ]
+  },
+  "p135_14": {
+   "section": "hoeren",
+   "accept": [
+    "bodring"
+   ]
+  },
+  "p135_15": {
+   "section": "hoeren",
+   "accept": [
+    "sabzi"
+   ]
+  },
+  "p135_16": {
+   "section": "hoeren",
+   "accept": [
+    "bulg‘or qalampirini"
+   ]
+  },
+  "p135_17": {
+   "section": "hoeren",
+   "accept": [
+    "olmani"
+   ]
+  },
+  "p135_18": {
+   "section": "hoeren",
+   "accept": [
+    "banan"
+   ]
+  },
+  "p135_19": {
+   "section": "hoeren",
+   "accept": [
+    "sut"
+   ]
+  },
+  "p135_20": {
+   "section": "hoeren",
+   "accept": [
+    "sharbat"
+   ]
+  },
+  "p144_1": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "p144_2": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p144_3": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p144_4": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "p144_5": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p144_6": {
+   "section": "wiederholung",
+   "accept": [
+    "Lernst du Deutsch?",
+    "Lernst du Deutsch"
+   ]
+  },
+  "p144_7": {
+   "section": "wiederholung",
+   "accept": [
+    "Kommt er heute?",
+    "Kommt er heute"
+   ]
+  },
+  "p144_8": {
+   "section": "wiederholung",
+   "accept": [
+    "Wie heißt sie?",
+    "Wie heißt sie"
+   ]
+  },
+  "p144_9": {
+   "section": "wiederholung",
+   "accept": [
+    "Wann essen wir?",
+    "Wann essen wir"
+   ]
+  },
+  "p144_10": {
+   "section": "wiederholung",
+   "accept": [
+    "drei"
+   ]
+  },
+  "p145_1": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "p145_2": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p145_3": {
+   "section": "wiederholung",
+   "accept": [
+    "c"
+   ]
+  },
+  "p145_4": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p145_5": {
+   "section": "wiederholung",
+   "accept": [
+    "c"
+   ]
+  },
+  "p145_6": {
+   "section": "wiederholung",
+   "accept": [
+    "nicht"
+   ]
+  },
+  "p145_7": {
+   "section": "wiederholung",
+   "accept": [
+    "kein"
+   ]
+  },
+  "p145_8": {
+   "section": "wiederholung",
+   "accept": [
+    "keine"
+   ]
+  },
+  "p145_9": {
+   "section": "wiederholung",
+   "accept": [
+    "nicht"
+   ]
+  },
+  "p145_10": {
+   "section": "wiederholung",
+   "accept": [
+    "kein"
+   ]
+  },
+  "p146_1": {
+   "section": "wiederholung",
+   "accept": [
+    "javon"
+   ]
+  },
+  "p146_2": {
+   "section": "wiederholung",
+   "accept": [
+    "ko‘zgu"
+   ]
+  },
+  "p146_3": {
+   "section": "wiederholung",
+   "accept": [
+    "uyg‘onib turmoq"
+   ]
+  },
+  "p146_4": {
+   "section": "wiederholung",
+   "accept": [
+    "nonushta"
+   ]
+  },
+  "p146_5": {
+   "section": "wiederholung",
+   "accept": [
+    "kartoshka"
+   ]
+  },
+  "p146_6": {
+   "section": "wiederholung",
+   "accept": [
+    "kechqurun"
+   ]
+  },
+  "p146_7": {
+   "section": "wiederholung",
+   "accept": [
+    "das Bett"
+   ]
+  },
+  "p146_8": {
+   "section": "wiederholung",
+   "accept": [
+    "das Fenster"
+   ]
+  },
+  "p146_9": {
+   "section": "wiederholung",
+   "accept": [
+    "die Küche"
+   ]
+  },
+  "p146_10": {
+   "section": "wiederholung",
+   "accept": [
+    "das Gemüse"
+   ]
+  },
+  "p146_11": {
+   "section": "wiederholung",
+   "accept": [
+    "die Milch"
+   ]
+  },
+  "p146_12": {
+   "section": "wiederholung",
+   "accept": [
+    "heute"
+   ]
+  },
+  "p147_1": {
+   "section": "wiederholung",
+   "accept": [
+    "F"
+   ]
+  },
+  "p147_2": {
+   "section": "wiederholung",
+   "accept": [
+    "R"
+   ]
+  },
+  "p147_3": {
+   "section": "wiederholung",
+   "accept": [
+    "R"
+   ]
+  },
+  "p147_4": {
+   "section": "wiederholung",
+   "accept": [
+    "F"
+   ]
+  },
+  "p147_5": {
+   "section": "wiederholung",
+   "accept": [
+    "R"
+   ]
+  },
+  "p148_1": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p148_2": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "p148_3": {
+   "section": "wiederholung",
+   "accept": [
+    "c"
+   ]
+  },
+  "p148_4": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "p148_5": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  }
+ }
+}

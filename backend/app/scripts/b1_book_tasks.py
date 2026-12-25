@@ -1,13 +1,13 @@
-"""Creates the hand-in task rows of the B1 book-page lessons, so the existing teacher panel, notifications and 100-point result work for them.
+"""Creates the hand-in task rows of the A1 / A2 / B1 book-page lessons, so the existing teacher panel, notifications and 100-point result work for them.
 
-    python -m app.scripts.b1_book_tasks plan [--lessons 1,2]
-    python -m app.scripts.b1_book_tasks apply --confirm <plan id> [--lessons 1,2]
+    python -m app.scripts.b1_book_tasks plan [--level A1|A2|B1] [--lessons 1,2]
+    python -m app.scripts.b1_book_tasks apply --confirm <plan id> [--level A1|A2|B1] [--lessons 1,2]
 
-For every lesson that has `app/data/b1_pages/lektionNN.layout.json`, one row per hand-in task of the layout (Schreiben s1 / s2 -> Writing, grammar
+For every lesson that has `app/data/<level>_pages/lektionNN.layout.json` (default level B1), one row per hand-in task of the layout (Schreiben s1 / s2 -> Writing, grammar
 sentences "gram" -> Writing competency GRAMMATIK, Sprechen p1 / p2 -> Speaking SPRECHEN, Frage f1 -> Speaking FRAGE), published, with the stable
-content_id `b1b-LNN-<task>`. The task text itself is the book page: the row only carries a title and a pointer. Existing rows are never changed,
+content_id `<level>b-LNN-<task>`. The task text itself is the book page: the row only carries a title and a pointer. Existing rows are never changed,
 nothing is deleted; the first edition's rows are hidden by the separate archive step.
-Schreiben, Sprechen, Frage and the free Grammatik sentences are also switched to AI evaluation, with the task text of the book page (`app/data/b1_pages/task_texts.json`,
+Schreiben, Sprechen, Frage and the free Grammatik sentences are also switched to AI evaluation, with the task text of the book page (`app/data/<level>_pages/task_texts.json`,
 OCR) as the server-only instruction of the evaluator. `plan` is read-only; `apply` writes one audit log entry.
 Run `apply` only after a verified backup."""
 
@@ -43,22 +43,22 @@ def _titles(data: dict) -> dict[str, str]:
     return found
 
 
-def available_numbers() -> list[int]:
-    return sorted(int(m.group(1)) for p in b1_book.DATA_DIR.glob("lektion*.layout.json") if (m := re.fullmatch(r"lektion(\d+)\.layout\.json", p.name)))
+def available_numbers(level: str = "B1") -> list[int]:
+    return sorted(int(m.group(1)) for p in b1_book.data_dir(level).glob("lektion*.layout.json") if (m := re.fullmatch(r"lektion(\d+)\.layout\.json", p.name)))
 
 
 AI_ATTEMPTS = 3
 
 
-def _lessons(db) -> dict:
-    course = structure.level_course(db, "B1")
+def _lessons(db, level: str) -> dict:
+    course = structure.level_course(db, level)
     module = structure.main_module(db, course) if course else None
     return {lesson.number: lesson for lesson in structure.level_lessons(db, module)} if module else {}
 
 
-def ai_instructions(number: int, task: str, title: str) -> str | None:
+def ai_instructions(number: int, task: str, title: str, level: str = "B1") -> str | None:
     """Server-only evaluator instruction of a hand-in task: the text of its book page(s)."""
-    path = b1_book.DATA_DIR / "task_texts.json"
+    path = b1_book.data_dir(level) / "task_texts.json"
     text = json.loads(path.read_text(encoding="utf-8")).get(str(number), {}).get(task) if path.exists() else None
     if not text:
         return None
@@ -66,42 +66,42 @@ def ai_instructions(number: int, task: str, title: str) -> str | None:
             f"topshirig'ini bajaradi; javobni shu topshiriq mazmuniga muvofiqligi va grammatik xatolar bo'yicha bahola.\n{text}")
 
 
-def ai_updates(db, numbers: list[int]) -> list[dict]:
+def ai_updates(db, numbers: list[int], level: str = "B1") -> list[dict]:
     """Existing hand-in rows that still need AI evaluation switched on (or whose task text changed)."""
     found = []
-    lessons = _lessons(db)
+    lessons = _lessons(db, level)
     for n in numbers:
-        data, lesson = b1_book.layout(n), lessons.get(n)
+        data, lesson = b1_book.layout(n, level), lessons.get(n)
         if data is None or lesson is None:
             continue
         titles = _titles(data)
         for task, kind in b1_book.task_ids(data).items():
-            text = ai_instructions(n, task, titles.get(task, task))
+            text = ai_instructions(n, task, titles.get(task, task), level)
             if text is None:
                 continue
             model = Writing if kind == "writing" else Speaking
-            cid = b1_book.task_content_id(n, task)
+            cid = b1_book.task_content_id(n, task, level)
             row = db.scalar(select(model).where(model.lesson_id == lesson.id, model.content_id == cid))
             if row is None or not row.ai_evaluation_enabled or row.ai_instructions != text:
                 found.append({"model": model, "lesson_id": lesson.id, "content_id": cid, "text": text})
     return found
 
 
-def build_plan(db, numbers: list[int]) -> dict:
-    lessons = _lessons(db)
+def build_plan(db, numbers: list[int], level: str = "B1") -> dict:
+    lessons = _lessons(db, level)
     todo, missing = [], []
     for n in numbers:
-        data, lesson = b1_book.layout(n), lessons.get(n)
+        data, lesson = b1_book.layout(n, level), lessons.get(n)
         if data is None or lesson is None:
             missing.append(n)
             continue
         titles = _titles(data)
         for task, kind in b1_book.task_ids(data).items():
-            cid = b1_book.task_content_id(n, task)
+            cid = b1_book.task_content_id(n, task, level)
             model = Writing if kind == "writing" else Speaking
             if db.scalar(select(model.id).where(model.lesson_id == lesson.id, model.content_id == cid)) is None:
                 todo.append({"lesson": n, "lesson_id": str(lesson.id), "task": task, "kind": kind, "content_id": cid, "title": titles.get(task, task)})
-    ai = ai_updates(db, numbers)
+    ai = ai_updates(db, numbers, level)
     key = json.dumps([[t["content_id"], t["lesson_id"]] for t in todo] + [missing] + [[a["content_id"], a["text"]] for a in ai])
     return {"id": hashlib.sha256(key.encode()).hexdigest()[:12], "todo": todo, "missing_lessons": missing, "ai": ai}
 
@@ -125,13 +125,14 @@ def apply(db, plan: dict) -> None:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("stage", choices=("plan", "apply"))
+    ap.add_argument("--level", choices=b1_book.LEVELS, default="B1")
     ap.add_argument("--lessons", help="comma list, default: every lesson with a layout")
     ap.add_argument("--confirm")
     args = ap.parse_args()
-    numbers = [int(x) for x in args.lessons.split(",")] if args.lessons else available_numbers()
+    numbers = [int(x) for x in args.lessons.split(",")] if args.lessons else available_numbers(args.level)
     db = SessionLocal()
     try:
-        plan = build_plan(db, numbers)
+        plan = build_plan(db, numbers, args.level)
         print(f"plan {plan['id']}: {len(plan['todo'])} task rows to create, lessons without layout / lesson row: {plan['missing_lessons']}, AI evaluation to switch on: {len(plan['ai'])}")
         for t in plan["todo"]:
             print(f"  lesson {t['lesson']:>2}  {t['kind']:<15} {t['content_id']}  {t['title']}")

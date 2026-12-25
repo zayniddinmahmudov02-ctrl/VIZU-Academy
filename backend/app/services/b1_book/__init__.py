@@ -1,8 +1,9 @@
-"""B1 "book pages" course (2026-12): the lesson is the scanned book page with the cells laid ON TOP of it.
+"""A1 / A2 / B1 "book pages" course (2026-12): the lesson is the scanned book page with the cells laid ON TOP of it.
 
-Per lesson one layout file `app/data/b1_pages/lektionNN.layout.json` (pages, cells in px of a 1754-wide page, audio names) that
+Per lesson one layout file `app/data/<level>_pages/lektionNN.layout.json` (pages, cells in px of a 1754-wide page, audio names) that
 students may read, and one KEYS file `lektionNN.keys.json` that never leaves the server. Page images and audio live in the private
-storage `app/protected_storage/b1-book/{pages,audio}` (copyrighted paid content: not in git, only through access-checked endpoints)."""
+storage `app/protected_storage/<level>-book/{pages,audio}` (copyrighted paid content: not in git, only through access-checked endpoints).
+The level defaults to B1 everywhere (the first book); the hand-in rows of a level carry content ids `<level>b-LNN-…`."""
 
 import json
 import re
@@ -16,30 +17,42 @@ from app.services.lms.structure import lesson_level
 
 DATA_DIR = Path(__file__).resolve().parents[2] / "data" / "b1_pages"
 STORAGE_ROOT = Path("app/protected_storage/b1-book")
-LEVEL = "B1"
-AUDIO_NAME = re.compile(r"^B1-[A-Za-z0-9.\-]{1,40}\.mp3$")
+LEVELS = ("A1", "A2", "B1")
+AUDIO_NAME = re.compile(r"^(A1|A2|B1)-[A-Za-z0-9.\-]{1,40}\.mp3$")
 
 
-@lru_cache(maxsize=64)
-def _read(name: str) -> dict | None:
-    path = DATA_DIR / name
+def data_dir(level: str = "B1") -> Path:
+    return DATA_DIR if level == "B1" else DATA_DIR.parent / f"{level.lower()}_pages"
+
+
+def storage_root(level: str = "B1") -> Path:
+    return STORAGE_ROOT if level == "B1" else STORAGE_ROOT.parent / f"{level.lower()}-book"
+
+
+@lru_cache(maxsize=128)
+def _read(path: Path) -> dict | None:
     return json.loads(path.read_text("utf-8")) if path.is_file() else None
 
 
-def b1_lesson_number(db: Session, lesson: Lesson) -> int | None:
-    """The B1 lesson number (1..20) of a lesson, or None when it is not a B1 lesson."""
+def level_of(data: dict) -> str:
+    """The level a layout belongs to (part of the layout file itself)."""
+    return data.get("level") or "B1"
+
+
+def lesson_book(db: Session, lesson: Lesson) -> tuple[str, int] | None:
+    """(level, lesson number) of a lesson whose level has a book, or None (B2 / C1 and unknown lessons)."""
     course, _ = lesson_level(db, lesson)
-    return lesson.number if course is not None and course.level == LEVEL else None
+    return (course.level, lesson.number) if course is not None and course.level in LEVELS else None
 
 
-def layout(number: int) -> dict | None:
-    """The student-safe layout of B1 lesson `number` (no answer keys), None while it has not been built yet."""
-    return _read(f"lektion{number:02d}.layout.json")
+def layout(number: int, level: str = "B1") -> dict | None:
+    """The student-safe layout of lesson `number` (no answer keys), None while it has not been built yet."""
+    return _read(data_dir(level) / f"lektion{number:02d}.layout.json")
 
 
-def keys(number: int) -> dict | None:
+def keys(number: int, level: str = "B1") -> dict | None:
     """Answer keys of the lesson (server only)."""
-    return _read(f"lektion{number:02d}.keys.json")
+    return _read(data_dir(level) / f"lektion{number:02d}.keys.json")
 
 
 def _walk(node, visit, model_of: str | None = None) -> None:
@@ -96,18 +109,17 @@ def crop_specs(data: dict) -> dict[tuple[int, int, int, int, int], str | None]:
     return found
 
 
-def crop_image(page: int, x: int, y: int, w: int, h: int) -> bytes | None:
+def crop_image(page: int, x: int, y: int, w: int, h: int, level: str = "B1") -> bytes | None:
     """WebP bytes of one cut-out of a rendered page (the rest of the page never leaves the server)."""
-    return _crop(page, x, y, w, h)
+    return _crop(page_file(page, level), x, y, w, h)
 
 
 @lru_cache(maxsize=96)
-def _crop(page: int, x: int, y: int, w: int, h: int) -> bytes | None:
+def _crop(path: Path, x: int, y: int, w: int, h: int) -> bytes | None:
     from io import BytesIO  # noqa: PLC0415
 
     from PIL import Image  # noqa: PLC0415
 
-    path = page_file(page)
     if not path.is_file():
         return None
     with Image.open(path) as img:
@@ -133,11 +145,12 @@ def task_ids(data: dict) -> dict[str, str]:
     return found
 
 
-def task_content_id(number: int, task: str) -> str:
+def task_content_id(number: int, task: str, level: str = "B1") -> str:
     """Content id of a hand-in task row. A Wiederholung task (`w1_s`) is `b1b-W01-s`: it sits on the lesson row the Wiederholung follows but is
     not one of that lesson's own tasks (Mein Weg counts `b1b-LNN-…` only)."""
     m = re.fullmatch(r"w(\d{1,2})_(.+)", task)
-    return f"b1b-W{int(m.group(1)):02d}-{m.group(2)}" if m else f"b1b-L{number:02d}-{task}"
+    prefix = f"{level.lower()}b"
+    return f"{prefix}-W{int(m.group(1)):02d}-{m.group(2)}" if m else f"{prefix}-L{number:02d}-{task}"
 
 
 def layout_audio(data: dict) -> set[str]:
@@ -157,10 +170,12 @@ def layout_audio(data: dict) -> set[str]:
     return found
 
 
-def page_file(page: int) -> Path:
-    return STORAGE_ROOT / "pages" / f"{page:03d}.webp"
+def page_file(page: int, level: str = "B1") -> Path:
+    return storage_root(level) / "pages" / f"{page:03d}.webp"
 
 
-def audio_file(name: str) -> Path | None:
-    """Storage path of a book audio file; only validated names (no path parts)."""
-    return STORAGE_ROOT / "audio" / name if AUDIO_NAME.fullmatch(name) else None
+def audio_file(name: str, level: str = "B1") -> Path | None:
+    """Storage path of a book audio file; only validated names (no path parts) of that level's own book."""
+    if not AUDIO_NAME.fullmatch(name) or not name.startswith(f"{level}-"):
+        return None
+    return storage_root(level) / "audio" / name

@@ -203,6 +203,39 @@ def snapshot_rows(db: Session, user_id, lesson_id) -> dict[str, StudentCompetenc
     }
 
 
+def _book_parts(db: Session, user_id, lesson: Lesson) -> dict[str, dict] | None:
+    """Book-page lessons (b1_book): Lesen / Hören / gap Grammatik and the Wortschatz tick live in the student's book answers, not in DB content.
+    competency -> part, or None when the lesson has no book edition."""
+    from app.services import b1_book
+    from app.services.b1_book import answers as book_answers
+
+    found = b1_book.lesson_book(db, lesson)
+    data = b1_book.layout(found[1], found[0]) if found else None
+    if not data:
+        return None
+    row = book_answers.row_of(db, user_id, lesson.id)
+    answers = (row.answers or {}) if row else {}
+    submitted = (row.submitted or {}) if row else {}
+    parts: dict[str, dict] = {}
+    for section, kind in (("grammatik", "GRAMMATIK"), ("lesen", "LESEN"), ("hoeren", "HOEREN")):
+        if not book_answers.is_closed(data, section):
+            continue
+        score = None
+        if section in submitted:
+            status = PROGRESS_COMPLETED
+            graded = book_answers.grade(found[1], data, section, answers)
+            if graded["confirmed"] and graded["total"]:
+                score = round(100 * graded["correct"] / graded["total"])
+        else:
+            status = PROGRESS_IN_PROGRESS if any(answers.get(c) for c in book_answers.cells_of(data, section)) else PROGRESS_NOT_STARTED
+        parts[kind] = {"status": status, "score": score, "detail": None}
+        if kind == "GRAMMATIK":
+            parts[kind]["with_task"] = book_answers.has_grammar_task(data)
+    if book_answers.cells_of(data, "wortschatz"):
+        parts["WORTSCHATZ"] = {"status": PROGRESS_COMPLETED if answers.get("learn") == "1" else PROGRESS_NOT_STARTED, "score": None, "detail": None}
+    return parts
+
+
 def compute(db: Session, user: User, lesson: Lesson) -> dict:
     """The real per-competency state of one lesson for one student — every
     competency, hidden ones included, no lock overlay (see present())."""
@@ -220,6 +253,7 @@ def compute(db: Session, user: User, lesson: Lesson) -> dict:
     } if all_video_ids else {}
     counts = content_counts(db, lesson.id)
     snap = snapshot_rows(db, user.id, lesson.id)
+    book = _book_parts(db, user.id, lesson)
 
     extra_content = {
         "WORTSCHATZ": counts["vocabulary"],
@@ -238,7 +272,12 @@ def compute(db: Session, user: User, lesson: Lesson) -> dict:
                 parts.append(frage)
         kind_videos = videos.get(kind, [])
         wortschatz_tests = _wortschatz_tests_part(db, user.id, lesson.id) if kind == "WORTSCHATZ" else None
-        if wortschatz_tests:
+        if book and kind in book:
+            parts.append(book[kind])
+            written = _skill_part(skills["grammatik"]) if book[kind].get("with_task") else None
+            if written:
+                parts.append(written)
+        elif wortschatz_tests:
             # Wortschatz (all levels, 2026-11-05): doing every published Wortschatz test completes it — written
             # worksheets, videos, words and the dictionary stay available but are not required. Scores unchanged.
             parts.append(wortschatz_tests)
@@ -298,6 +337,9 @@ def compute(db: Session, user: User, lesson: Lesson) -> dict:
         c["counts_for_completion"] = True
     done = sum(c["progress_status"] == PROGRESS_COMPLETED for c in counted)
     completed = bool(counted) and done == len(counted)
+    if not completed and book is not None:
+        # a lesson finished before its book edition replaced the old tasks stays finished
+        completed = bool(db.scalar(select(StudentProgress.lesson_completed).where(StudentProgress.user_id == user.id, StudentProgress.lesson_id == lesson.id)))
     if completed:
         lesson_status = PROGRESS_COMPLETED
     elif any(c["progress_status"] in (PROGRESS_IN_PROGRESS, PROGRESS_COMPLETED) for c in visible):

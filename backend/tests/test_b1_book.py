@@ -415,3 +415,47 @@ def test_13_every_ai_checked_task_has_its_task_text():
     for n in range(1, 21):
         for task in b1_book.task_ids(b1_book.layout(n)):
             assert ai_instructions(n, task, task), (n, task)
+
+
+def test_14_a1_and_a2_books_are_complete_and_consistent():
+    """A1 / A2 (14 lessons each): keys cover exactly the graded cells, the student layout has no key, every option has its wording, every
+    page / audio name is inside the lesson's own level, a confirmed section has no unchecked box and every hand-in task has its task text."""
+    from app.scripts.b1_book_tasks import ai_instructions
+    from app.services import b1_book
+
+    for level in ("A1", "A2"):
+        for n in range(1, 15):
+            data = b1_book.layout(n, level)
+            assert data and data["level"] == level and data["lesson"] == n, (level, n)
+            assert '"accept"' not in json.dumps(data, ensure_ascii=False)
+            graded: set[str] = set()
+            ids: list[str] = []
+            for name, items in data["sections"].items():
+                def visit(block, _m):
+                    if block.get("type") == "audio":
+                        assert block["file"].startswith(level + "-") and b1_book.AUDIO_NAME.fullmatch(block["file"]), (level, n, block["file"])
+                    for cell in block.get("cells", []) if block.get("type") == "page" else []:
+                        ids.append(cell["id"])
+                        if cell["type"] in ("tf", "gap", "choice"):
+                            graded.add(cell["id"])
+                        if cell["type"] in ("tf", "choice"):
+                            assert set(cell["labels"]) == set(cell["options"]), (level, n, cell["id"])
+                b1_book._walk(items, visit)
+            assert len(ids) == len(set(ids)), (level, n)
+            keyed = b1_book.keys(n, level)
+            assert set(keyed["answers"]) == graded, (level, n, set(keyed["answers"]) ^ graded)
+            for cid, item in keyed["answers"].items():
+                assert item["accept"] and item["section"] in keyed["sections"], (level, n, cid)
+                if "options" in next_cell(data, cid):
+                    assert set(item["accept"]) <= set(next_cell(data, cid)["options"]), (level, n, cid, item["accept"])
+            for task in b1_book.task_ids(data):
+                assert ai_instructions(n, task, task, level), (level, n, task)
+
+
+def next_cell(data, cid):
+    from app.services import b1_book
+
+    found: list[dict] = []
+    for items in data["sections"].values():
+        b1_book._walk(items, lambda block, _m: found.extend(c for c in block.get("cells", []) if c["id"] == cid) if block.get("type") == "page" else None)
+    return found[0]

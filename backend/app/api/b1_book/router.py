@@ -1,4 +1,4 @@
-"""Student endpoints of the B1 book-page lessons: layout (no answer keys), page images, cut-outs, audio, the saved answers and the hand-in of the
+"""Student endpoints of the A1 / A2 / B1 book-page lessons: layout (no answer keys), page images, cut-outs, audio, the saved answers and the hand-in of the
 closed sections.
 
 Every route needs the lesson gate (`require_lesson_access`: free preview / purchase / staff + LMS lock rules). Pages, cut-outs and audio are only
@@ -18,8 +18,9 @@ from app.models.lesson import Lesson
 from app.models.user import User
 from app.services import b1_book
 from app.services.b1_book import answers as book_answers
+from app.services.lms import progress as lms_progress
 
-router = APIRouter(prefix="/b1-book", tags=["B1 book pages"])
+router = APIRouter(prefix="/b1-book", tags=["Book pages"])
 
 _PAGE_CACHE = {"Cache-Control": "private, max-age=86400"}
 _AUDIO_CACHE = {"Cache-Control": "private, no-store"}
@@ -28,9 +29,10 @@ _MODEL_CACHE = {"Cache-Control": "private, no-store"}  # a Musterlösung is neve
 
 def _lesson_layout(db: Session, lesson_id: UUID) -> tuple[int, dict]:
     lesson = db.get(Lesson, lesson_id)
-    number = b1_book.b1_lesson_number(db, lesson) if lesson else None
-    data = b1_book.layout(number) if number else None
-    if number is None or data is None:
+    book = b1_book.lesson_book(db, lesson) if lesson else None
+    data = b1_book.layout(book[1], book[0]) if book else None
+    number = book[1] if book else None
+    if data is None:
         raise HTTPException(status_code=404, detail="B1_BOOK_NOT_AVAILABLE")
     return number, data
 
@@ -49,7 +51,7 @@ def get_layout(lesson_id: UUID, db: Session = Depends(get_db), user: User = Depe
 @router.get("/{lesson_id}/pages/{page}")
 def get_page(lesson_id: UUID, page: int, db: Session = Depends(get_db), user: User = Depends(require_lesson_access)):
     number, data = _lesson_layout(db, lesson_id)
-    path = b1_book.page_file(page)
+    path = b1_book.page_file(page, b1_book.level_of(data))
     headers = _PAGE_CACHE
     if page not in b1_book.layout_pages(data):
         owners = b1_book.model_pages(data).get(page)
@@ -75,7 +77,7 @@ def get_crop(lesson_id: UUID, page: int, x: int, y: int, w: int, h: int, db: Ses
     if owner is not None and not _model_unlocked(db, user, lesson_id, number, data, {owner}):
         raise HTTPException(status_code=404, detail="Page not found.")
     release_db(db)
-    image = b1_book.crop_image(*key)
+    image = b1_book.crop_image(*key, b1_book.level_of(data))
     if image is None:
         raise HTTPException(status_code=404, detail="Page not found.")
     return Response(image, media_type="image/webp", headers=_PAGE_CACHE if owner is None else _MODEL_CACHE)
@@ -84,7 +86,7 @@ def get_crop(lesson_id: UUID, page: int, x: int, y: int, w: int, h: int, db: Ses
 @router.get("/{lesson_id}/audio/{name}")
 def get_audio(lesson_id: UUID, name: str, db: Session = Depends(get_db), user: User = Depends(require_lesson_access)):
     _, data = _lesson_layout(db, lesson_id)
-    path = b1_book.audio_file(name)
+    path = b1_book.audio_file(name, b1_book.level_of(data))
     if path is None or name not in b1_book.layout_audio(data) or not path.is_file():
         raise HTTPException(status_code=404, detail="Audio not found.")
     release_db(db)
@@ -109,6 +111,8 @@ def get_state(lesson_id: UUID, db: Session = Depends(get_db), user: User = Depen
 def put_answers(lesson_id: UUID, body: AnswersIn, db: Session = Depends(get_db), user: User = Depends(require_lesson_access)):
     _, data = _lesson_layout(db, lesson_id)
     book_answers.save_answers(db, user.id, lesson_id, data, body.answers)
+    if "learn" in body.answers:  # the Wortschatz tick counts for the lesson's completion
+        lms_progress.sync_lesson(db, user.id, lesson_id)
     return {"saved": len(body.answers)}
 
 
@@ -118,5 +122,6 @@ def post_submit(lesson_id: UUID, section: str, db: Session = Depends(get_db), us
     number, data = _lesson_layout(db, lesson_id)
     row = book_answers.submit_closed(db, user.id, lesson_id, data, section)
     grade = book_answers.grade(number, data, section, row.answers or {})
+    lms_progress.sync_lesson(db, user.id, lesson_id)
     return {"submitted": True, "graded": grade["confirmed"], "total": grade["total"],
             **({"correct": grade["correct"], "cells": grade["cells"]} if grade["confirmed"] else {})}

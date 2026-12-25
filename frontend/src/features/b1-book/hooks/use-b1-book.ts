@@ -8,7 +8,7 @@ export const b1Keys = {
   blob: (lessonId: string, kind: string, name: string | number) => ["b1-book", "blob", lessonId, kind, name] as const,
 };
 
-/** Layout of a lesson; `data === null` means "no book edition yet". Only asked for B1 lessons. */
+/** Layout of a lesson; `data === null` means "no book edition yet". Only asked for book levels (A1-B1). */
 export function useB1Layout(lessonId: string, enabled: boolean) {
   return useQuery({ queryKey: b1Keys.layout(lessonId), queryFn: () => getB1Layout(lessonId), enabled, staleTime: 5 * 60_000 });
 }

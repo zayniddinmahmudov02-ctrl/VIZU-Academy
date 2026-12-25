@@ -39,6 +39,7 @@ const HINT: Record<WegSheet, string> = {
 };
 // the two-column sheets: task / text on the left, questions / answer on the right
 const SPLIT: WegSheet[] = ["lesen", "hoeren", "schreiben", "sprechen"];
+const BOOK_LEVELS = ["A1", "A2", "B1"];
 
 /** "Mein Weg" lesson view: A4-landscape sheets (header, body, footer) in the level colour. Every sheet shows the existing lesson-player
  * section of its competency (same APIs: answers are checked and saved on the server), so nothing is graded in the browser. */
@@ -49,12 +50,18 @@ export default function WegLessonClient({ lessonId }: { lessonId: string }) {
   const initialSheet = useSearchParams().get("sheet");
   const { data, isLoading, error, refetch } = useLmsLesson(lessonId);
   useLmsLessonSync(lessonId);
-  // B1 lessons that already have a book-page edition show the scanned book pages with the cells on top (the layout endpoint answers 404 -> null
+  // A1 / A2 / B1 lessons that have a book-page edition show the scanned book pages with the cells on top (the layout endpoint answers 404 -> null
   // for the others, which keep the existing sheets)
-  const { data: b1 } = useB1Layout(lessonId, data?.lesson.level === "B1" && Boolean(data?.access.unlocked));
-  // a Wiederholung that follows this lesson (B1 book edition) is one more tab after the results
+  const { data: b1 } = useB1Layout(lessonId, BOOK_LEVELS.includes(data?.lesson.level ?? "") && Boolean(data?.access.unlocked));
+  // a Wiederholung that follows this lesson (book edition) is one more tab after the results; a book with a "Frage des Themas" page gets
+  // that sheet even on a level whose plain lesson has none (A1)
   const hasRepeat = Boolean(b1?.sections.wiederholung?.length);
-  const sheets = useMemo(() => [...wegSheets(data?.lesson.level), ...(hasRepeat ? (["wiederholung"] as WegSheet[]) : [])], [data?.lesson.level, hasRepeat]);
+  const hasFrage = Boolean(b1?.sections.frage?.length);
+  const sheets = useMemo(() => {
+    const base = wegSheets(data?.lesson.level);
+    if (hasFrage && !base.includes("frage")) base.splice(2, 0, "frage");
+    return hasRepeat ? [...base, "wiederholung" as WegSheet] : base;
+  }, [data?.lesson.level, hasRepeat, hasFrage]);
   // the sheet is kept in the URL hash (#lesen) so a reload or a shared link opens the same sheet; the page is data-driven, so the first
   // render is the skeleton and reading the hash here causes no hydration difference
   const [wanted, setCurrent] = useState<WegSheet>(() => (typeof window === "undefined" ? "video" : (window.location.hash.replace("#", "") as WegSheet) || (initialSheet as WegSheet) || "video"));

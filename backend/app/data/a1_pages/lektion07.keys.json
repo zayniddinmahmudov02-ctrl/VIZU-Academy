@@ -1,0 +1,314 @@
+{
+ "lesson": 7,
+ "level": "A1",
+ "source": "VIZU-Deutsch_A1_Kalitlar.pdf",
+ "sections": {
+  "grammatik": {
+   "status": "confirmed"
+  },
+  "lesen": {
+   "status": "confirmed"
+  },
+  "hoeren": {
+   "status": "confirmed"
+  }
+ },
+ "answers": {
+  "p157_1": {
+   "section": "grammatik",
+   "accept": [
+    "hatte"
+   ]
+  },
+  "p157_2": {
+   "section": "grammatik",
+   "accept": [
+    "waren"
+   ]
+  },
+  "p157_3": {
+   "section": "grammatik",
+   "accept": [
+    "spielten"
+   ]
+  },
+  "p157_4": {
+   "section": "grammatik",
+   "accept": [
+    "schrieb"
+   ]
+  },
+  "p157_5": {
+   "section": "grammatik",
+   "accept": [
+    "kamst"
+   ]
+  },
+  "p157_6": {
+   "section": "grammatik",
+   "accept": [
+    "sah"
+   ]
+  },
+  "p157_7": {
+   "section": "grammatik",
+   "accept": [
+    "blieben"
+   ]
+  },
+  "p157_8": {
+   "section": "grammatik",
+   "accept": [
+    "aßt"
+   ]
+  },
+  "p157_9": {
+   "section": "grammatik",
+   "accept": [
+    "half"
+   ]
+  },
+  "p157_10": {
+   "section": "grammatik",
+   "accept": [
+    "stand"
+   ]
+  },
+  "p157_11": {
+   "section": "grammatik",
+   "accept": [
+    "auf"
+   ]
+  },
+  "p157_12": {
+   "section": "grammatik",
+   "accept": [
+    "machte"
+   ]
+  },
+  "p157_13": {
+   "section": "grammatik",
+   "accept": [
+    "riefst"
+   ]
+  },
+  "p157_14": {
+   "section": "grammatik",
+   "accept": [
+    "an"
+   ]
+  },
+  "p157_15": {
+   "section": "grammatik",
+   "accept": [
+    "war"
+   ]
+  },
+  "p157_16": {
+   "section": "grammatik",
+   "accept": [
+    "machten"
+   ]
+  },
+  "p157_17": {
+   "section": "grammatik",
+   "accept": [
+    "wart"
+   ]
+  },
+  "p157_18": {
+   "section": "grammatik",
+   "accept": [
+    "las"
+   ]
+  },
+  "p157_19": {
+   "section": "grammatik",
+   "accept": [
+    "ging"
+   ]
+  },
+  "p157_20": {
+   "section": "grammatik",
+   "accept": [
+    "machtest"
+   ]
+  },
+  "p157_21": {
+   "section": "grammatik",
+   "accept": [
+    "arbeitete"
+   ]
+  },
+  "p157_22": {
+   "section": "grammatik",
+   "accept": [
+    "sahen"
+   ]
+  },
+  "p162_1": {
+   "section": "lesen",
+   "accept": [
+    "Lili ist in Paris. (2-xatda: war in Paris.)",
+    "Lili ist in Paris.",
+    "Lili ist in Paris",
+    "Lili ist in Paris. 2-xatda: war in Paris.",
+    "Lili ist in Paris. 2-xatda: war in Paris"
+   ]
+  },
+  "p162_2": {
+   "section": "lesen",
+   "accept": [
+    "Das Wetter ist schön.",
+    "Das Wetter ist schön"
+   ]
+  },
+  "p162_3": {
+   "section": "lesen",
+   "accept": [
+    "Sie isst Croissants"
+   ]
+  },
+  "p162_4": {
+   "section": "lesen",
+   "accept": [
+    "Sie trinkt Kaffee"
+   ]
+  },
+  "p162_5": {
+   "section": "lesen",
+   "accept": [
+    "Sie besucht den Eiffelturm.",
+    "Sie besucht den Eiffelturm"
+   ]
+  },
+  "p162_6": {
+   "section": "lesen",
+   "accept": [
+    "Sie geht spazieren und macht Fotos.",
+    "Sie geht spazieren und macht Fotos"
+   ]
+  },
+  "p162_7": {
+   "section": "lesen",
+   "accept": [
+    "Sie kauft Souvenirs"
+   ]
+  },
+  "p162_8": {
+   "section": "lesen",
+   "accept": [
+    "Sie war gestern in Paris.",
+    "Sie war gestern in Paris"
+   ]
+  },
+  "p165_1": {
+   "section": "hoeren",
+   "accept": [
+    "war"
+   ]
+  },
+  "p165_2": {
+   "section": "hoeren",
+   "accept": [
+    "kam"
+   ]
+  },
+  "p165_3": {
+   "section": "hoeren",
+   "accept": [
+    "war"
+   ]
+  },
+  "p165_4": {
+   "section": "hoeren",
+   "accept": [
+    "frühstückte"
+   ]
+  },
+  "p165_5": {
+   "section": "hoeren",
+   "accept": [
+    "aß"
+   ]
+  },
+  "p165_6": {
+   "section": "hoeren",
+   "accept": [
+    "trank"
+   ]
+  },
+  "p165_7": {
+   "section": "hoeren",
+   "accept": [
+    "ging"
+   ]
+  },
+  "p165_8": {
+   "section": "hoeren",
+   "accept": [
+    "sah"
+   ]
+  },
+  "p165_9": {
+   "section": "hoeren",
+   "accept": [
+    "besuchte"
+   ]
+  },
+  "p165_10": {
+   "section": "hoeren",
+   "accept": [
+    "machte"
+   ]
+  },
+  "p165_11": {
+   "section": "hoeren",
+   "accept": [
+    "ging"
+   ]
+  },
+  "p165_12": {
+   "section": "hoeren",
+   "accept": [
+    "ruhte"
+   ]
+  },
+  "p165_13": {
+   "section": "hoeren",
+   "accept": [
+    "kaufte"
+   ]
+  },
+  "p165_14": {
+   "section": "hoeren",
+   "accept": [
+    "aß"
+   ]
+  },
+  "p165_15": {
+   "section": "hoeren",
+   "accept": [
+    "probierte"
+   ]
+  },
+  "p165_16": {
+   "section": "hoeren",
+   "accept": [
+    "ging"
+   ]
+  },
+  "p165_17": {
+   "section": "hoeren",
+   "accept": [
+    "war"
+   ]
+  },
+  "p165_18": {
+   "section": "hoeren",
+   "accept": [
+    "war"
+   ]
+  }
+ }
+}

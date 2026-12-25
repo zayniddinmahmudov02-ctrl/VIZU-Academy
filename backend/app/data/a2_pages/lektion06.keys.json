@@ -1,0 +1,268 @@
+{
+ "lesson": 6,
+ "level": "A2",
+ "source": "VIZU-Deutsch_A2_Kalitlar.pdf",
+ "sections": {
+  "grammatik": {
+   "status": "confirmed"
+  },
+  "lesen": {
+   "status": "confirmed"
+  },
+  "hoeren": {
+   "status": "confirmed"
+  },
+  "wiederholung": {
+   "status": "unconfirmed"
+  }
+ },
+ "answers": {
+  "p106_1": {
+   "section": "grammatik",
+   "accept": [
+    "dass"
+   ]
+  },
+  "p106_2": {
+   "section": "grammatik",
+   "accept": [
+    "dass"
+   ]
+  },
+  "p106_3": {
+   "section": "grammatik",
+   "accept": [
+    "dass"
+   ]
+  },
+  "p106_4": {
+   "section": "grammatik",
+   "accept": [
+    "dass"
+   ]
+  },
+  "p106_5": {
+   "section": "grammatik",
+   "accept": [
+    "dass"
+   ]
+  },
+  "p106_6": {
+   "section": "grammatik",
+   "accept": [
+    "dass"
+   ]
+  },
+  "p109_1": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "p109_2": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "p109_3": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "p109_4": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "p109_5": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "p109_6": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "p109_7": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "p109_8": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "p109_9": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "p109_10": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "p111_1": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "p111_2": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "p111_3": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "p111_4": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "p111_5": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "p111_6": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "p111_7": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "p111_8": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "p111_9": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "p111_10": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "p112_1": {
+   "section": "hoeren",
+   "accept": [
+    "Im Sommerlager"
+   ]
+  },
+  "p112_2": {
+   "section": "hoeren",
+   "accept": [
+    "Sie haben zusammen gespielt, besonders Fußball.",
+    "Sie haben zusammen gespielt, besonders Fußball",
+    "Sie haben zusammen gespielt besonders Fußball.",
+    "Sie haben zusammen gespielt besonders Fußball"
+   ]
+  },
+  "p112_3": {
+   "section": "hoeren",
+   "accept": [
+    "Jonas hat einen Fehler gemacht, Lukas wurde wütend und sagte, dass Jonas schlecht spielt.",
+    "Jonas hat einen Fehler gemacht, Lukas wurde wütend und sagte, dass Jonas schlecht spielt",
+    "Jonas hat einen Fehler gemacht Lukas wurde wütend und sagte dass Jonas schlecht spielt.",
+    "Jonas hat einen Fehler gemacht Lukas wurde wütend und sagte dass Jonas schlecht spielt"
+   ]
+  },
+  "p112_4": {
+   "section": "hoeren",
+   "accept": [
+    "Er war traurig"
+   ]
+  },
+  "p112_5": {
+   "section": "hoeren",
+   "accept": [
+    "Er ist zu Jonas gegangen und hat sich entschuldigt.",
+    "Er ist zu Jonas gegangen und hat sich entschuldigt"
+   ]
+  },
+  "p112_6": {
+   "section": "hoeren",
+   "accept": [
+    "Dass Respekt in einer Freundschaft sehr wichtig ist.",
+    "Dass Respekt in einer Freundschaft sehr wichtig ist"
+   ]
+  },
+  "p112_7": {
+   "section": "hoeren",
+   "accept": [
+    "Sie sind Brüder"
+   ]
+  },
+  "p112_8": {
+   "section": "hoeren",
+   "accept": [
+    "Im Ausland, in Deutschland.",
+    "Im Ausland, in Deutschland",
+    "Im Ausland in Deutschland.",
+    "Im Ausland in Deutschland"
+   ]
+  },
+  "p112_9": {
+   "section": "hoeren",
+   "accept": [
+    "Weil er viel lernen musste.",
+    "Weil er viel lernen musste"
+   ]
+  },
+  "p112_10": {
+   "section": "hoeren",
+   "accept": [
+    "Er war traurig und fühlte sich allein.",
+    "Er war traurig und fühlte sich allein"
+   ]
+  },
+  "p112_11": {
+   "section": "hoeren",
+   "accept": [
+    "Dass er viel Stress im Studium hat, aber Paul ihm sehr wichtig ist.",
+    "Dass er viel Stress im Studium hat, aber Paul ihm sehr wichtig ist",
+    "Dass er viel Stress im Studium hat aber Paul ihm sehr wichtig ist.",
+    "Dass er viel Stress im Studium hat aber Paul ihm sehr wichtig ist"
+   ]
+  },
+  "p112_12": {
+   "section": "hoeren",
+   "accept": [
+    "Dass man immer miteinander sprechen muss, besonders bei Problemen.",
+    "Dass man immer miteinander sprechen muss, besonders bei Problemen",
+    "Dass man immer miteinander sprechen muss besonders bei Problemen.",
+    "Dass man immer miteinander sprechen muss besonders bei Problemen"
+   ]
+  }
+ }
+}

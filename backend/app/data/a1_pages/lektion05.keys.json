@@ -1,0 +1,443 @@
+{
+ "lesson": 5,
+ "level": "A1",
+ "source": "VIZU-Deutsch_A1_Kalitlar.pdf",
+ "sections": {
+  "grammatik": {
+   "status": "confirmed"
+  },
+  "lesen": {
+   "status": "confirmed"
+  },
+  "hoeren": {
+   "status": "confirmed"
+  }
+ },
+ "answers": {
+  "p108_1": {
+   "section": "grammatik",
+   "accept": [
+    "9:15",
+    "09:15",
+    "9.15",
+    "09.15"
+   ]
+  },
+  "p108_2": {
+   "section": "grammatik",
+   "accept": [
+    "21:15 (Viertel nach neun)",
+    "Viertel nach neun",
+    "21:15",
+    "21.15",
+    "21:15 Viertel nach neun"
+   ]
+  },
+  "p108_3": {
+   "section": "grammatik",
+   "accept": [
+    "1:30",
+    "01:30",
+    "1.30",
+    "01.30"
+   ]
+  },
+  "p108_4": {
+   "section": "grammatik",
+   "accept": [
+    "13:30 (halb zwei)",
+    "halb zwei",
+    "13:30",
+    "13.30",
+    "13:30 halb zwei"
+   ]
+  },
+  "p108_5": {
+   "section": "grammatik",
+   "accept": [
+    "12:00",
+    "12.00",
+    "12"
+   ]
+  },
+  "p108_6": {
+   "section": "grammatik",
+   "accept": [
+    "00:00 (zwölf)",
+    "zwölf",
+    "00:00",
+    "0:00",
+    "0.00",
+    "00.00",
+    "0",
+    "00:00 zwölf"
+   ]
+  },
+  "p108_7": {
+   "section": "grammatik",
+   "accept": [
+    "7:30",
+    "07:30",
+    "7.30",
+    "07.30"
+   ]
+  },
+  "p108_8": {
+   "section": "grammatik",
+   "accept": [
+    "19:30 (halb acht)",
+    "halb acht",
+    "19:30",
+    "19.30",
+    "19:30 halb acht"
+   ]
+  },
+  "p108_9": {
+   "section": "grammatik",
+   "accept": [
+    "8:15",
+    "08:15",
+    "8.15",
+    "08.15"
+   ]
+  },
+  "p108_10": {
+   "section": "grammatik",
+   "accept": [
+    "20:15 (Viertel nach acht)",
+    "Viertel nach acht",
+    "20:15",
+    "20.15",
+    "20:15 Viertel nach acht"
+   ]
+  },
+  "p108_11": {
+   "section": "grammatik",
+   "accept": [
+    "10:30",
+    "10.30"
+   ]
+  },
+  "p108_12": {
+   "section": "grammatik",
+   "accept": [
+    "22:30 (halb elf)",
+    "halb elf",
+    "22:30",
+    "22.30",
+    "22:30 halb elf"
+   ]
+  },
+  "p108_13": {
+   "section": "grammatik",
+   "accept": [
+    "3:45",
+    "03:45",
+    "3.45",
+    "03.45"
+   ]
+  },
+  "p108_14": {
+   "section": "grammatik",
+   "accept": [
+    "15:45 (Viertel vor vier)",
+    "Viertel vor vier",
+    "15:45",
+    "15.45",
+    "15:45 Viertel vor vier"
+   ]
+  },
+  "p108_15": {
+   "section": "grammatik",
+   "accept": [
+    "5:00",
+    "05:00",
+    "5.00",
+    "05.00",
+    "5"
+   ]
+  },
+  "p108_16": {
+   "section": "grammatik",
+   "accept": [
+    "17:00 (fünf)",
+    "fünf",
+    "17:00",
+    "17.00",
+    "17",
+    "17:00 fünf"
+   ]
+  },
+  "p108_17": {
+   "section": "grammatik",
+   "accept": [
+    "5:00",
+    "05:00",
+    "5.00",
+    "05.00",
+    "5"
+   ]
+  },
+  "p108_18": {
+   "section": "grammatik",
+   "accept": [
+    "17:00 (fünf)",
+    "fünf",
+    "17:00",
+    "17.00",
+    "17",
+    "17:00 fünf"
+   ]
+  },
+  "p108_19": {
+   "section": "grammatik",
+   "accept": [
+    "1:45",
+    "01:45",
+    "1.45",
+    "01.45"
+   ]
+  },
+  "p108_20": {
+   "section": "grammatik",
+   "accept": [
+    "13:45 (Viertel vor zwei)",
+    "Viertel vor zwei",
+    "13:45",
+    "13.45",
+    "13:45 Viertel vor zwei"
+   ]
+  },
+  "p108_21": {
+   "section": "grammatik",
+   "accept": [
+    "12:00",
+    "12.00",
+    "12"
+   ]
+  },
+  "p108_22": {
+   "section": "grammatik",
+   "accept": [
+    "00:00 (zwölf)",
+    "zwölf",
+    "00:00",
+    "0:00",
+    "0.00",
+    "00.00",
+    "0",
+    "00:00 zwölf"
+   ]
+  },
+  "p108_23": {
+   "section": "grammatik",
+   "accept": [
+    "12:30",
+    "12.30"
+   ]
+  },
+  "p108_24": {
+   "section": "grammatik",
+   "accept": [
+    "00:30 (halb eins)",
+    "halb eins",
+    "00:30",
+    "0:30",
+    "0.30",
+    "00.30",
+    "00:30 halb eins"
+   ]
+  },
+  "p111_1": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p111_2": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p111_3": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p111_4": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p111_5": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "p111_6": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "p112_1": {
+   "section": "hoeren",
+   "accept": [
+    "8 (acht)",
+    "acht",
+    "8",
+    "8:00",
+    "08:00",
+    "8.00",
+    "08.00",
+    "8 acht"
+   ]
+  },
+  "p112_2": {
+   "section": "hoeren",
+   "accept": [
+    "8:30",
+    "08:30",
+    "8.30",
+    "08.30"
+   ]
+  },
+  "p112_3": {
+   "section": "hoeren",
+   "accept": [
+    "11",
+    "11:00",
+    "11.00"
+   ]
+  },
+  "p112_4": {
+   "section": "hoeren",
+   "accept": [
+    "13",
+    "13:00",
+    "13.00"
+   ]
+  },
+  "p112_5": {
+   "section": "hoeren",
+   "accept": [
+    "18",
+    "18:00",
+    "18.00"
+   ]
+  },
+  "p112_6": {
+   "section": "hoeren",
+   "accept": [
+    "23",
+    "23:00",
+    "23.00"
+   ]
+  },
+  "p112_7": {
+   "section": "hoeren",
+   "accept": [
+    "9",
+    "9:00",
+    "09:00",
+    "9.00",
+    "09.00"
+   ]
+  },
+  "p112_8": {
+   "section": "hoeren",
+   "accept": [
+    "12",
+    "12:00",
+    "12.00"
+   ]
+  },
+  "p112_9": {
+   "section": "hoeren",
+   "accept": [
+    "22:30",
+    "22.30"
+   ]
+  },
+  "p113_1": {
+   "section": "hoeren",
+   "accept": [
+    "8:00",
+    "08:00",
+    "8.00",
+    "08.00",
+    "8"
+   ]
+  },
+  "p113_2": {
+   "section": "hoeren",
+   "accept": [
+    "8:30",
+    "08:30",
+    "8.30",
+    "08.30"
+   ]
+  },
+  "p113_3": {
+   "section": "hoeren",
+   "accept": [
+    "11:00",
+    "11.00",
+    "11"
+   ]
+  },
+  "p113_4": {
+   "section": "hoeren",
+   "accept": [
+    "13:00",
+    "13.00",
+    "13"
+   ]
+  },
+  "p113_5": {
+   "section": "hoeren",
+   "accept": [
+    "18:00",
+    "18.00",
+    "18"
+   ]
+  },
+  "p113_6": {
+   "section": "hoeren",
+   "accept": [
+    "23:00",
+    "23.00",
+    "23"
+   ]
+  },
+  "p113_7": {
+   "section": "hoeren",
+   "accept": [
+    "9:00",
+    "09:00",
+    "9.00",
+    "09.00",
+    "9"
+   ]
+  },
+  "p113_8": {
+   "section": "hoeren",
+   "accept": [
+    "12:00",
+    "12.00",
+    "12"
+   ]
+  },
+  "p113_9": {
+   "section": "hoeren",
+   "accept": [
+    "22:30",
+    "22.30"
+   ]
+  }
+ }
+}

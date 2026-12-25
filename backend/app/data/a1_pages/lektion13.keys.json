@@ -1,0 +1,267 @@
+{
+ "lesson": 13,
+ "level": "A1",
+ "source": "VIZU-Deutsch_A1_Kalitlar.pdf",
+ "sections": {
+  "grammatik": {
+   "status": "confirmed"
+  },
+  "hoeren": {
+   "status": "confirmed"
+  }
+ },
+ "answers": {
+  "p297_1": {
+   "section": "grammatik",
+   "accept": [
+    "wollte"
+   ]
+  },
+  "p297_2": {
+   "section": "grammatik",
+   "accept": [
+    "musste"
+   ]
+  },
+  "p297_3": {
+   "section": "grammatik",
+   "accept": [
+    "konnte"
+   ]
+  },
+  "p297_4": {
+   "section": "grammatik",
+   "accept": [
+    "konnte"
+   ]
+  },
+  "p297_5": {
+   "section": "grammatik",
+   "accept": [
+    "wollte"
+   ]
+  },
+  "p297_6": {
+   "section": "grammatik",
+   "accept": [
+    "konnte"
+   ]
+  },
+  "p297_7": {
+   "section": "grammatik",
+   "accept": [
+    "mussten"
+   ]
+  },
+  "p297_8": {
+   "section": "grammatik",
+   "accept": [
+    "konnte"
+   ]
+  },
+  "p297_9": {
+   "section": "grammatik",
+   "accept": [
+    "konnte"
+   ]
+  },
+  "p297_10": {
+   "section": "grammatik",
+   "accept": [
+    "durften"
+   ]
+  },
+  "p297_11": {
+   "section": "grammatik",
+   "accept": [
+    "sollten"
+   ]
+  },
+  "p297_12": {
+   "section": "grammatik",
+   "accept": [
+    "durfte"
+   ]
+  },
+  "p298_1": {
+   "section": "grammatik",
+   "accept": [
+    "wollten"
+   ]
+  },
+  "p298_2": {
+   "section": "grammatik",
+   "accept": [
+    "wollte"
+   ]
+  },
+  "p298_3": {
+   "section": "grammatik",
+   "accept": [
+    "sollte"
+   ]
+  },
+  "p298_4": {
+   "section": "grammatik",
+   "accept": [
+    "konnte"
+   ]
+  },
+  "p298_5": {
+   "section": "grammatik",
+   "accept": [
+    "durften"
+   ]
+  },
+  "p298_6": {
+   "section": "grammatik",
+   "accept": [
+    "wollte"
+   ]
+  },
+  "p298_7": {
+   "section": "grammatik",
+   "accept": [
+    "wollten"
+   ]
+  },
+  "p298_8": {
+   "section": "grammatik",
+   "accept": [
+    "konnte"
+   ]
+  },
+  "p298_9": {
+   "section": "grammatik",
+   "accept": [
+    "konnte"
+   ]
+  },
+  "p298_10": {
+   "section": "grammatik",
+   "accept": [
+    "mussten"
+   ]
+  },
+  "p298_11": {
+   "section": "grammatik",
+   "accept": [
+    "sollten"
+   ]
+  },
+  "p298_12": {
+   "section": "grammatik",
+   "accept": [
+    "durften"
+   ]
+  },
+  "p299_1": {
+   "section": "grammatik",
+   "accept": [
+    "musste"
+   ]
+  },
+  "p299_2": {
+   "section": "grammatik",
+   "accept": [
+    "konnte"
+   ]
+  },
+  "p299_3": {
+   "section": "grammatik",
+   "accept": [
+    "sollte"
+   ]
+  },
+  "p299_4": {
+   "section": "grammatik",
+   "accept": [
+    "musste"
+   ]
+  },
+  "p299_5": {
+   "section": "grammatik",
+   "accept": [
+    "wollte"
+   ]
+  },
+  "p299_6": {
+   "section": "grammatik",
+   "accept": [
+    "durfte"
+   ]
+  },
+  "p299_7": {
+   "section": "grammatik",
+   "accept": [
+    "konnte"
+   ]
+  },
+  "p299_8": {
+   "section": "grammatik",
+   "accept": [
+    "wollten"
+   ]
+  },
+  "p299_9": {
+   "section": "grammatik",
+   "accept": [
+    "musste"
+   ]
+  },
+  "p299_10": {
+   "section": "grammatik",
+   "accept": [
+    "durften"
+   ]
+  },
+  "p299_11": {
+   "section": "grammatik",
+   "accept": [
+    "sollte"
+   ]
+  },
+  "p299_12": {
+   "section": "grammatik",
+   "accept": [
+    "durfte"
+   ]
+  },
+  "p302_1": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "p302_2": {
+   "section": "hoeren",
+   "accept": [
+    "a"
+   ]
+  },
+  "p302_3": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "p302_4": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "p302_5": {
+   "section": "hoeren",
+   "accept": [
+    "c"
+   ]
+  },
+  "p302_6": {
+   "section": "hoeren",
+   "accept": [
+    "a"
+   ]
+  }
+ }
+}

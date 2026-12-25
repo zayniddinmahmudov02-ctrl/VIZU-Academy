@@ -1,0 +1,695 @@
+{
+ "lesson": 9,
+ "level": "A2",
+ "source": "VIZU-Deutsch_A2_Kalitlar.pdf",
+ "sections": {
+  "grammatik": {
+   "status": "confirmed"
+  },
+  "lesen": {
+   "status": "confirmed"
+  },
+  "hoeren": {
+   "status": "confirmed"
+  },
+  "wiederholung": {
+   "status": "confirmed"
+  }
+ },
+ "answers": {
+  "p170_1": {
+   "section": "grammatik",
+   "accept": [
+    "Sie arbeitet viel, damit sie mehr Geld verdient.",
+    "Sie arbeitet viel, damit sie mehr Geld verdient",
+    "Sie arbeitet viel damit sie mehr Geld verdient.",
+    "Sie arbeitet viel damit sie mehr Geld verdient"
+   ]
+  },
+  "p170_2": {
+   "section": "grammatik",
+   "accept": [
+    "Wir sparen Geld, damit wir ein Auto kaufen können.",
+    "Wir sparen Geld, damit wir ein Auto kaufen können",
+    "Wir sparen Geld damit wir ein Auto kaufen können.",
+    "Wir sparen Geld damit wir ein Auto kaufen können"
+   ]
+  },
+  "p170_3": {
+   "section": "grammatik",
+   "accept": [
+    "Er geht früh schlafen, damit er morgen fit ist.",
+    "Er geht früh schlafen, damit er morgen fit ist",
+    "Er geht früh schlafen damit er morgen fit ist.",
+    "Er geht früh schlafen damit er morgen fit ist"
+   ]
+  },
+  "p170_4": {
+   "section": "grammatik",
+   "accept": [
+    "Ich kaufe ein Geschenk, damit meine Mutter sich freut.",
+    "Ich kaufe ein Geschenk, damit meine Mutter sich freut",
+    "Ich kaufe ein Geschenk damit meine Mutter sich freut.",
+    "Ich kaufe ein Geschenk damit meine Mutter sich freut"
+   ]
+  },
+  "p170_5": {
+   "section": "grammatik",
+   "accept": [
+    "Sie übt jeden Tag, damit sie die Prüfung besteht.",
+    "Sie übt jeden Tag, damit sie die Prüfung besteht",
+    "Sie übt jeden Tag damit sie die Prüfung besteht.",
+    "Sie übt jeden Tag damit sie die Prüfung besteht"
+   ]
+  },
+  "p170_6": {
+   "section": "grammatik",
+   "accept": [
+    "Wir fahren langsam, damit wir sicher ankommen.",
+    "Wir fahren langsam, damit wir sicher ankommen",
+    "Wir fahren langsam damit wir sicher ankommen.",
+    "Wir fahren langsam damit wir sicher ankommen"
+   ]
+  },
+  "p170_7": {
+   "section": "grammatik",
+   "accept": [
+    "Er trainiert viel, damit er stärker wird.",
+    "Er trainiert viel, damit er stärker wird",
+    "Er trainiert viel damit er stärker wird.",
+    "Er trainiert viel damit er stärker wird"
+   ]
+  },
+  "p170_8": {
+   "section": "grammatik",
+   "accept": [
+    "Ich erkläre dir das, damit du es verstehst.",
+    "Ich erkläre dir das, damit du es verstehst",
+    "Ich erkläre dir das damit du es verstehst.",
+    "Ich erkläre dir das damit du es verstehst"
+   ]
+  },
+  "p170_9": {
+   "section": "grammatik",
+   "accept": [
+    "Sie nimmt einen Regenschirm, damit sie nicht nass wird.",
+    "Sie nimmt einen Regenschirm, damit sie nicht nass wird",
+    "Sie nimmt einen Regenschirm damit sie nicht nass wird.",
+    "Sie nimmt einen Regenschirm damit sie nicht nass wird"
+   ]
+  },
+  "p170_10": {
+   "section": "grammatik",
+   "accept": [
+    "Wir lernen Grammatik, damit wir besser sprechen.",
+    "Wir lernen Grammatik, damit wir besser sprechen",
+    "Wir lernen Grammatik damit wir besser sprechen.",
+    "Wir lernen Grammatik damit wir besser sprechen"
+   ]
+  },
+  "p170_11": {
+   "section": "grammatik",
+   "accept": [
+    "Er liest ein Buch, damit er neue Wörter lernt.",
+    "Er liest ein Buch, damit er neue Wörter lernt",
+    "Er liest ein Buch damit er neue Wörter lernt.",
+    "Er liest ein Buch damit er neue Wörter lernt"
+   ]
+  },
+  "p170_12": {
+   "section": "grammatik",
+   "accept": [
+    "Ich rufe dich an, damit wir alles besprechen.",
+    "Ich rufe dich an, damit wir alles besprechen",
+    "Ich rufe dich an damit wir alles besprechen.",
+    "Ich rufe dich an damit wir alles besprechen"
+   ]
+  },
+  "p170_13": {
+   "section": "grammatik",
+   "accept": [
+    "Sie kauft Obst, damit sie gesund bleibt.",
+    "Sie kauft Obst, damit sie gesund bleibt",
+    "Sie kauft Obst damit sie gesund bleibt.",
+    "Sie kauft Obst damit sie gesund bleibt"
+   ]
+  },
+  "p170_14": {
+   "section": "grammatik",
+   "accept": [
+    "Wir wiederholen die Lektion, damit wir alles gut verstehen.",
+    "Wir wiederholen die Lektion, damit wir alles gut verstehen",
+    "Wir wiederholen die Lektion damit wir alles gut verstehen.",
+    "Wir wiederholen die Lektion damit wir alles gut verstehen"
+   ]
+  },
+  "p171_1": {
+   "section": "grammatik",
+   "accept": [
+    "Sie arbeitet viel, um mehr Geld zu verdienen.",
+    "Sie arbeitet viel, um mehr Geld zu verdienen",
+    "Sie arbeitet viel um mehr Geld zu verdienen.",
+    "Sie arbeitet viel um mehr Geld zu verdienen"
+   ]
+  },
+  "p171_2": {
+   "section": "grammatik",
+   "accept": [
+    "Wir sparen Geld, um ein Auto zu kaufen.",
+    "Wir sparen Geld, um ein Auto zu kaufen",
+    "Wir sparen Geld um ein Auto zu kaufen.",
+    "Wir sparen Geld um ein Auto zu kaufen"
+   ]
+  },
+  "p171_3": {
+   "section": "grammatik",
+   "accept": [
+    "Er geht früh schlafen, um morgen fit zu sein.",
+    "Er geht früh schlafen, um morgen fit zu sein",
+    "Er geht früh schlafen um morgen fit zu sein.",
+    "Er geht früh schlafen um morgen fit zu sein"
+   ]
+  },
+  "p171_4": {
+   "section": "grammatik",
+   "accept": [
+    "Ich kaufe ein Geschenk, um meine Mutter glücklich zu machen.",
+    "Ich kaufe ein Geschenk, um meine Mutter glücklich zu machen",
+    "Ich kaufe ein Geschenk um meine Mutter glücklich zu machen.",
+    "Ich kaufe ein Geschenk um meine Mutter glücklich zu machen"
+   ]
+  },
+  "p171_5": {
+   "section": "grammatik",
+   "accept": [
+    "Sie übt jeden Tag, um die Prüfung zu bestehen.",
+    "Sie übt jeden Tag, um die Prüfung zu bestehen",
+    "Sie übt jeden Tag um die Prüfung zu bestehen.",
+    "Sie übt jeden Tag um die Prüfung zu bestehen"
+   ]
+  },
+  "p171_6": {
+   "section": "grammatik",
+   "accept": [
+    "Wir fahren langsam, um sicher anzukommen.",
+    "Wir fahren langsam, um sicher anzukommen",
+    "Wir fahren langsam um sicher anzukommen.",
+    "Wir fahren langsam um sicher anzukommen"
+   ]
+  },
+  "p171_7": {
+   "section": "grammatik",
+   "accept": [
+    "Er trainiert viel, um stärker zu werden.",
+    "Er trainiert viel, um stärker zu werden",
+    "Er trainiert viel um stärker zu werden.",
+    "Er trainiert viel um stärker zu werden"
+   ]
+  },
+  "p171_8": {
+   "section": "grammatik",
+   "accept": [
+    "Ich erkläre dir das, um dir zu helfen.",
+    "Ich erkläre dir das, um dir zu helfen",
+    "Ich erkläre dir das um dir zu helfen.",
+    "Ich erkläre dir das um dir zu helfen"
+   ]
+  },
+  "p171_9": {
+   "section": "grammatik",
+   "accept": [
+    "Sie nimmt einen Regenschirm, um nicht nass zu werden.",
+    "Sie nimmt einen Regenschirm, um nicht nass zu werden",
+    "Sie nimmt einen Regenschirm um nicht nass zu werden.",
+    "Sie nimmt einen Regenschirm um nicht nass zu werden"
+   ]
+  },
+  "p171_10": {
+   "section": "grammatik",
+   "accept": [
+    "Wir lernen Grammatik, um besser zu sprechen.",
+    "Wir lernen Grammatik, um besser zu sprechen",
+    "Wir lernen Grammatik um besser zu sprechen.",
+    "Wir lernen Grammatik um besser zu sprechen"
+   ]
+  },
+  "p171_11": {
+   "section": "grammatik",
+   "accept": [
+    "Er liest ein Buch, um neue Wörter zu lernen.",
+    "Er liest ein Buch, um neue Wörter zu lernen",
+    "Er liest ein Buch um neue Wörter zu lernen.",
+    "Er liest ein Buch um neue Wörter zu lernen"
+   ]
+  },
+  "p171_12": {
+   "section": "grammatik",
+   "accept": [
+    "Ich rufe dich an, um alles zu besprechen.",
+    "Ich rufe dich an, um alles zu besprechen",
+    "Ich rufe dich an um alles zu besprechen.",
+    "Ich rufe dich an um alles zu besprechen"
+   ]
+  },
+  "p171_13": {
+   "section": "grammatik",
+   "accept": [
+    "Sie kauft Obst, um gesund zu bleiben.",
+    "Sie kauft Obst, um gesund zu bleiben",
+    "Sie kauft Obst um gesund zu bleiben.",
+    "Sie kauft Obst um gesund zu bleiben"
+   ]
+  },
+  "p171_14": {
+   "section": "grammatik",
+   "accept": [
+    "Wir wiederholen die Lektion, um alles gut zu verstehen.",
+    "Wir wiederholen die Lektion, um alles gut zu verstehen",
+    "Wir wiederholen die Lektion um alles gut zu verstehen.",
+    "Wir wiederholen die Lektion um alles gut zu verstehen"
+   ]
+  },
+  "p174_1": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "p174_2": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "p174_3": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "p174_4": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "p174_5": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "p174_6": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "p174_7": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "p174_8": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "p175_1": {
+   "section": "hoeren",
+   "accept": [
+    "F (Zeitung)",
+    "F",
+    "F Zeitung"
+   ]
+  },
+  "p175_2": {
+   "section": "hoeren",
+   "accept": [
+    "A (Podcast)",
+    "A",
+    "A Podcast"
+   ]
+  },
+  "p175_3": {
+   "section": "hoeren",
+   "accept": [
+    "D (Radio)",
+    "D",
+    "D Radio"
+   ]
+  },
+  "p175_4": {
+   "section": "hoeren",
+   "accept": [
+    "B (Internet / soziale Medien)",
+    "B",
+    "B Internet / soziale Medien"
+   ]
+  },
+  "p175_5": {
+   "section": "hoeren",
+   "accept": [
+    "C (Fernsehen)",
+    "C",
+    "C Fernsehen"
+   ]
+  },
+  "p175_6": {
+   "section": "hoeren",
+   "accept": [
+    "E (Telefon / Anruf)",
+    "E",
+    "E Telefon / Anruf"
+   ]
+  },
+  "p182_1": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "p182_2": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p182_3": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p182_4": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "p182_5": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p182_6": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p182_7": {
+   "section": "wiederholung",
+   "accept": [
+    "c"
+   ]
+  },
+  "p182_8": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "p182_9": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "p182_10": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p183_1": {
+   "section": "wiederholung",
+   "accept": [
+    "Es regnet. Trotzdem gehen wir spazieren.",
+    "Es regnet. Trotzdem gehen wir spazieren"
+   ]
+  },
+  "p183_2": {
+   "section": "wiederholung",
+   "accept": [
+    "Er hat wenig Geld. Trotzdem kauft er ein Handy.",
+    "Er hat wenig Geld. Trotzdem kauft er ein Handy"
+   ]
+  },
+  "p183_3": {
+   "section": "wiederholung",
+   "accept": [
+    "Sie ist müde. Trotzdem lernt sie Deutsch.",
+    "Sie ist müde. Trotzdem lernt sie Deutsch"
+   ]
+  },
+  "p183_4": {
+   "section": "wiederholung",
+   "accept": [
+    "Das Auto ist teuer. Trotzdem kaufen es viele Leute.",
+    "Das Auto ist teuer. Trotzdem kaufen es viele Leute"
+   ]
+  },
+  "p183_5": {
+   "section": "wiederholung",
+   "accept": [
+    "Ich habe keine Zeit. Trotzdem helfe ich dir.",
+    "Ich habe keine Zeit. Trotzdem helfe ich dir"
+   ]
+  },
+  "p183_6": {
+   "section": "wiederholung",
+   "accept": [
+    "Ich spare Geld, um nach Deutschland zu reisen.",
+    "Ich spare Geld, um nach Deutschland zu reisen",
+    "Ich spare Geld um nach Deutschland zu reisen.",
+    "Ich spare Geld um nach Deutschland zu reisen"
+   ]
+  },
+  "p183_7": {
+   "section": "wiederholung",
+   "accept": [
+    "Er liest Nachrichten, um informiert zu sein.",
+    "Er liest Nachrichten, um informiert zu sein",
+    "Er liest Nachrichten um informiert zu sein.",
+    "Er liest Nachrichten um informiert zu sein"
+   ]
+  },
+  "p183_8": {
+   "section": "wiederholung",
+   "accept": [
+    "Ich erkläre die Aufgabe, damit du sie verstehst.",
+    "Ich erkläre die Aufgabe, damit du sie verstehst",
+    "Ich erkläre die Aufgabe damit du sie verstehst.",
+    "Ich erkläre die Aufgabe damit du sie verstehst"
+   ]
+  },
+  "p183_9": {
+   "section": "wiederholung",
+   "accept": [
+    "Sie arbeitet viel, damit ihre Kinder ein gutes Leben haben.",
+    "Sie arbeitet viel, damit ihre Kinder ein gutes Leben haben",
+    "Sie arbeitet viel damit ihre Kinder ein gutes Leben haben.",
+    "Sie arbeitet viel damit ihre Kinder ein gutes Leben haben"
+   ]
+  },
+  "p183_10": {
+   "section": "wiederholung",
+   "accept": [
+    "Wir fahren früh los, um den Zug nicht zu verpassen.",
+    "Wir fahren früh los, um den Zug nicht zu verpassen",
+    "Wir fahren früh los um den Zug nicht zu verpassen.",
+    "Wir fahren früh los um den Zug nicht zu verpassen"
+   ]
+  },
+  "p184_1": {
+   "section": "wiederholung",
+   "accept": [
+    "qatnov jadvali"
+   ]
+  },
+  "p184_2": {
+   "section": "wiederholung",
+   "accept": [
+    "turar joy"
+   ]
+  },
+  "p184_3": {
+   "section": "wiederholung",
+   "accept": [
+    "band qilmoq"
+   ]
+  },
+  "p184_4": {
+   "section": "wiederholung",
+   "accept": [
+    "diqqatga sazovor joy"
+   ]
+  },
+  "p184_5": {
+   "section": "wiederholung",
+   "accept": [
+    "chegirma"
+   ]
+  },
+  "p184_6": {
+   "section": "wiederholung",
+   "accept": [
+    "reklama"
+   ]
+  },
+  "p184_7": {
+   "section": "wiederholung",
+   "accept": [
+    "buyurtma bermoq"
+   ]
+  },
+  "p184_8": {
+   "section": "wiederholung",
+   "accept": [
+    "yetkazib berish"
+   ]
+  },
+  "p184_9": {
+   "section": "wiederholung",
+   "accept": [
+    "yangiliklar"
+   ]
+  },
+  "p184_10": {
+   "section": "wiederholung",
+   "accept": [
+    "fikr"
+   ]
+  },
+  "p184_11": {
+   "section": "wiederholung",
+   "accept": [
+    "solishtirmoq"
+   ]
+  },
+  "p184_12": {
+   "section": "wiederholung",
+   "accept": [
+    "tejamoq"
+   ]
+  },
+  "p184_13": {
+   "section": "wiederholung",
+   "accept": [
+    "Stau"
+   ]
+  },
+  "p184_14": {
+   "section": "wiederholung",
+   "accept": [
+    "umweltfreundlich"
+   ]
+  },
+  "p184_15": {
+   "section": "wiederholung",
+   "accept": [
+    "Flughafen"
+   ]
+  },
+  "p184_16": {
+   "section": "wiederholung",
+   "accept": [
+    "Angebot"
+   ]
+  },
+  "p184_17": {
+   "section": "wiederholung",
+   "accept": [
+    "zurückgeben"
+   ]
+  },
+  "p184_18": {
+   "section": "wiederholung",
+   "accept": [
+    "Einkommen"
+   ]
+  },
+  "p184_19": {
+   "section": "wiederholung",
+   "accept": [
+    "Sendung"
+   ]
+  },
+  "p184_20": {
+   "section": "wiederholung",
+   "accept": [
+    "Quelle"
+   ]
+  },
+  "p185_1": {
+   "section": "wiederholung",
+   "accept": [
+    "F"
+   ]
+  },
+  "p185_2": {
+   "section": "wiederholung",
+   "accept": [
+    "R"
+   ]
+  },
+  "p185_3": {
+   "section": "wiederholung",
+   "accept": [
+    "F"
+   ]
+  },
+  "p185_4": {
+   "section": "wiederholung",
+   "accept": [
+    "R"
+   ]
+  },
+  "p185_5": {
+   "section": "wiederholung",
+   "accept": [
+    "F"
+   ]
+  },
+  "p185_6": {
+   "section": "wiederholung",
+   "accept": [
+    "R"
+   ]
+  },
+  "p186_1": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "p186_2": {
+   "section": "wiederholung",
+   "accept": [
+    "c"
+   ]
+  },
+  "p186_3": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p186_4": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "p186_5": {
+   "section": "wiederholung",
+   "accept": [
+    "c"
+   ]
+  }
+ }
+}

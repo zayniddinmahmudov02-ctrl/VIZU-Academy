@@ -1,0 +1,318 @@
+{
+ "lesson": 11,
+ "level": "A1",
+ "source": "VIZU-Deutsch_A1_Kalitlar.pdf",
+ "sections": {
+  "grammatik": {
+   "status": "confirmed"
+  },
+  "lesen": {
+   "status": "confirmed"
+  },
+  "hoeren": {
+   "status": "confirmed"
+  }
+ },
+ "answers": {
+  "p252_1": {
+   "section": "grammatik",
+   "accept": [
+    "größer"
+   ]
+  },
+  "p252_2": {
+   "section": "grammatik",
+   "accept": [
+    "größte"
+   ]
+  },
+  "p252_3": {
+   "section": "grammatik",
+   "accept": [
+    "länger"
+   ]
+  },
+  "p252_4": {
+   "section": "grammatik",
+   "accept": [
+    "längste"
+   ]
+  },
+  "p252_5": {
+   "section": "grammatik",
+   "accept": [
+    "höher"
+   ]
+  },
+  "p252_6": {
+   "section": "grammatik",
+   "accept": [
+    "höchste"
+   ]
+  },
+  "p252_7": {
+   "section": "grammatik",
+   "accept": [
+    "schwieriger"
+   ]
+  },
+  "p252_8": {
+   "section": "grammatik",
+   "accept": [
+    "schwierigste"
+   ]
+  },
+  "p252_9": {
+   "section": "grammatik",
+   "accept": [
+    "schneller"
+   ]
+  },
+  "p252_10": {
+   "section": "grammatik",
+   "accept": [
+    "schnellste"
+   ]
+  },
+  "p253_1": {
+   "section": "grammatik",
+   "accept": [
+    "wärmer"
+   ]
+  },
+  "p253_2": {
+   "section": "grammatik",
+   "accept": [
+    "wärmste"
+   ]
+  },
+  "p253_3": {
+   "section": "grammatik",
+   "accept": [
+    "teurer"
+   ]
+  },
+  "p253_4": {
+   "section": "grammatik",
+   "accept": [
+    "teuersten"
+   ]
+  },
+  "p253_5": {
+   "section": "grammatik",
+   "accept": [
+    "größer"
+   ]
+  },
+  "p253_6": {
+   "section": "grammatik",
+   "accept": [
+    "größte"
+   ]
+  },
+  "p253_7": {
+   "section": "grammatik",
+   "accept": [
+    "tiefer"
+   ]
+  },
+  "p253_8": {
+   "section": "grammatik",
+   "accept": [
+    "tiefste"
+   ]
+  },
+  "p253_9": {
+   "section": "grammatik",
+   "accept": [
+    "intelligenter"
+   ]
+  },
+  "p253_10": {
+   "section": "grammatik",
+   "accept": [
+    "intelligenteste"
+   ]
+  },
+  "p254_1": {
+   "section": "grammatik",
+   "accept": [
+    "schwerer"
+   ]
+  },
+  "p254_2": {
+   "section": "grammatik",
+   "accept": [
+    "schwerste"
+   ]
+  },
+  "p254_3": {
+   "section": "grammatik",
+   "accept": [
+    "ruhiger"
+   ]
+  },
+  "p254_4": {
+   "section": "grammatik",
+   "accept": [
+    "ruhigste"
+   ]
+  },
+  "p254_5": {
+   "section": "grammatik",
+   "accept": [
+    "interessanter"
+   ]
+  },
+  "p254_6": {
+   "section": "grammatik",
+   "accept": [
+    "interessanteste"
+   ]
+  },
+  "p254_7": {
+   "section": "grammatik",
+   "accept": [
+    "älter"
+   ]
+  },
+  "p254_8": {
+   "section": "grammatik",
+   "accept": [
+    "älteste"
+   ]
+  },
+  "p254_9": {
+   "section": "grammatik",
+   "accept": [
+    "breiter"
+   ]
+  },
+  "p254_10": {
+   "section": "grammatik",
+   "accept": [
+    "breiteste"
+   ]
+  },
+  "p256_1": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p256_2": {
+   "section": "lesen",
+   "accept": [
+    "c"
+   ]
+  },
+  "p256_3": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p256_4": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p256_5": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p256_6": {
+   "section": "lesen",
+   "accept": [
+    "c"
+   ]
+  },
+  "p256_7": {
+   "section": "lesen",
+   "accept": [
+    "c"
+   ]
+  },
+  "p256_8": {
+   "section": "lesen",
+   "accept": [
+    "c"
+   ]
+  },
+  "p256_9": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p256_10": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p256_11": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "p256_12": {
+   "section": "lesen",
+   "accept": [
+    "c"
+   ]
+  },
+  "p257_1": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "p257_2": {
+   "section": "hoeren",
+   "accept": [
+    "a"
+   ]
+  },
+  "p257_3": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "p257_4": {
+   "section": "hoeren",
+   "accept": [
+    "a"
+   ]
+  },
+  "p257_5": {
+   "section": "hoeren",
+   "accept": [
+    "a"
+   ]
+  },
+  "p257_6": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "p257_7": {
+   "section": "hoeren",
+   "accept": [
+    "a"
+   ]
+  },
+  "p257_8": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  }
+ }
+}

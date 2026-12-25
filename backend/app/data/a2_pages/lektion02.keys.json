@@ -1,0 +1,159 @@
+{
+ "lesson": 2,
+ "level": "A2",
+ "source": "VIZU-Deutsch_A2_Kalitlar.pdf",
+ "sections": {
+  "lesen": {
+   "status": "confirmed"
+  },
+  "hoeren": {
+   "status": "confirmed"
+  }
+ },
+ "answers": {
+  "p30_1": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "p30_2": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "p30_3": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "p30_4": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "p31_1": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "p31_2": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "p31_3": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "p31_4": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "p32_1": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "p32_2": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "p32_3": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "p32_4": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "p33_1": {
+   "section": "hoeren",
+   "accept": [
+    "a"
+   ]
+  },
+  "p33_2": {
+   "section": "hoeren",
+   "accept": [
+    "c"
+   ]
+  },
+  "p33_3": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "p33_4": {
+   "section": "hoeren",
+   "accept": [
+    "a"
+   ]
+  },
+  "p33_5": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "p33_6": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "p34_1": {
+   "section": "hoeren",
+   "accept": [
+    "a"
+   ]
+  },
+  "p34_2": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "p34_3": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "p34_4": {
+   "section": "hoeren",
+   "accept": [
+    "a"
+   ]
+  },
+  "p34_5": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "p34_6": {
+   "section": "hoeren",
+   "accept": [
+    "a"
+   ]
+  }
+ }
+}

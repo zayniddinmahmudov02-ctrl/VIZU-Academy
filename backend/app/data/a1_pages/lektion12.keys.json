@@ -1,0 +1,361 @@
+{
+ "lesson": 12,
+ "level": "A1",
+ "source": "VIZU-Deutsch_A1_Kalitlar.pdf",
+ "sections": {
+  "hoeren": {
+   "status": "confirmed"
+  },
+  "wiederholung": {
+   "status": "confirmed"
+  }
+ },
+ "answers": {
+  "p274_1": {
+   "section": "hoeren",
+   "accept": [
+    "Berlin"
+   ]
+  },
+  "p274_2": {
+   "section": "hoeren",
+   "accept": [
+    "8",
+    "8:00",
+    "08:00",
+    "8.00",
+    "08.00"
+   ]
+  },
+  "p274_3": {
+   "section": "hoeren",
+   "accept": [
+    "Hamburg"
+   ]
+  },
+  "p274_4": {
+   "section": "hoeren",
+   "accept": [
+    "7",
+    "7:00",
+    "07:00",
+    "7.00",
+    "07.00"
+   ]
+  },
+  "p274_5": {
+   "section": "hoeren",
+   "accept": [
+    "Köln"
+   ]
+  },
+  "p274_6": {
+   "section": "hoeren",
+   "accept": [
+    "12",
+    "12:00",
+    "12.00"
+   ]
+  },
+  "p275_1": {
+   "section": "hoeren",
+   "accept": [
+    "München"
+   ]
+  },
+  "p275_2": {
+   "section": "hoeren",
+   "accept": [
+    "16",
+    "16:00",
+    "16.00"
+   ]
+  },
+  "p275_3": {
+   "section": "hoeren",
+   "accept": [
+    "Stuttgart"
+   ]
+  },
+  "p275_4": {
+   "section": "hoeren",
+   "accept": [
+    "17",
+    "17:00",
+    "17.00"
+   ]
+  },
+  "p275_5": {
+   "section": "hoeren",
+   "accept": [
+    "Frankfurt"
+   ]
+  },
+  "p275_6": {
+   "section": "hoeren",
+   "accept": [
+    "24",
+    "24:00",
+    "24.00"
+   ]
+  },
+  "p283_1": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "p283_2": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p283_3": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p283_4": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p283_5": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p283_6": {
+   "section": "wiederholung",
+   "accept": [
+    "billigsten"
+   ]
+  },
+  "p283_7": {
+   "section": "wiederholung",
+   "accept": [
+    "älter"
+   ]
+  },
+  "p283_8": {
+   "section": "wiederholung",
+   "accept": [
+    "besser"
+   ]
+  },
+  "p283_9": {
+   "section": "wiederholung",
+   "accept": [
+    "meisten"
+   ]
+  },
+  "p283_10": {
+   "section": "wiederholung",
+   "accept": [
+    "er (kleiner)",
+    "er",
+    "er kleiner"
+   ]
+  },
+  "p284_1": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "p284_2": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p284_3": {
+   "section": "wiederholung",
+   "accept": [
+    "c"
+   ]
+  },
+  "p284_4": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "p284_5": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p284_6": {
+   "section": "wiederholung",
+   "accept": [
+    "Es ist warm und die Sonne scheint.",
+    "Es ist warm und die Sonne scheint"
+   ]
+  },
+  "p284_7": {
+   "section": "wiederholung",
+   "accept": [
+    "Ich habe ein Auto, aber ich fahre Rad.",
+    "Ich habe ein Auto, aber ich fahre Rad",
+    "Ich habe ein Auto aber ich fahre Rad.",
+    "Ich habe ein Auto aber ich fahre Rad"
+   ]
+  },
+  "p284_8": {
+   "section": "wiederholung",
+   "accept": [
+    "Ich komme nicht, weil ich krank bin.",
+    "Ich komme nicht, weil ich krank bin",
+    "Ich komme nicht weil ich krank bin.",
+    "Ich komme nicht weil ich krank bin"
+   ]
+  },
+  "p284_9": {
+   "section": "wiederholung",
+   "accept": [
+    "Er schwitzt, denn es ist heiß.",
+    "Er schwitzt, denn es ist heiß",
+    "Er schwitzt denn es ist heiß.",
+    "Er schwitzt denn es ist heiß"
+   ]
+  },
+  "p285_1": {
+   "section": "wiederholung",
+   "accept": [
+    "mijoz"
+   ]
+  },
+  "p285_2": {
+   "section": "wiederholung",
+   "accept": [
+    "ijara haqi"
+   ]
+  },
+  "p285_3": {
+   "section": "wiederholung",
+   "accept": [
+    "arzon"
+   ]
+  },
+  "p285_4": {
+   "section": "wiederholung",
+   "accept": [
+    "qor"
+   ]
+  },
+  "p285_5": {
+   "section": "wiederholung",
+   "accept": [
+    "bulut"
+   ]
+  },
+  "p285_6": {
+   "section": "wiederholung",
+   "accept": [
+    "uy egasi"
+   ]
+  },
+  "p285_7": {
+   "section": "wiederholung",
+   "accept": [
+    "das Obst"
+   ]
+  },
+  "p285_8": {
+   "section": "wiederholung",
+   "accept": [
+    "die Kasse"
+   ]
+  },
+  "p285_9": {
+   "section": "wiederholung",
+   "accept": [
+    "teuer"
+   ]
+  },
+  "p285_10": {
+   "section": "wiederholung",
+   "accept": [
+    "ruhig"
+   ]
+  },
+  "p285_11": {
+   "section": "wiederholung",
+   "accept": [
+    "der Regen"
+   ]
+  },
+  "p285_12": {
+   "section": "wiederholung",
+   "accept": [
+    "der Wind"
+   ]
+  },
+  "p286_1": {
+   "section": "wiederholung",
+   "accept": [
+    "F"
+   ]
+  },
+  "p286_2": {
+   "section": "wiederholung",
+   "accept": [
+    "R"
+   ]
+  },
+  "p286_3": {
+   "section": "wiederholung",
+   "accept": [
+    "R"
+   ]
+  },
+  "p286_4": {
+   "section": "wiederholung",
+   "accept": [
+    "F"
+   ]
+  },
+  "p286_5": {
+   "section": "wiederholung",
+   "accept": [
+    "F"
+   ]
+  },
+  "p287_1": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "p287_2": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p287_3": {
+   "section": "wiederholung",
+   "accept": [
+    "c"
+   ]
+  },
+  "p287_4": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "p287_5": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  }
+ }
+}

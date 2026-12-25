@@ -1,0 +1,307 @@
+{
+ "lesson": 8,
+ "level": "A1",
+ "source": "VIZU-Deutsch_A1_Kalitlar.pdf",
+ "sections": {
+  "lesen": {
+   "status": "confirmed"
+  },
+  "hoeren": {
+   "status": "confirmed"
+  }
+ },
+ "answers": {
+  "p185_1": {
+   "section": "lesen",
+   "accept": [
+    "Ich bin nach Spanien gereist.",
+    "Ich bin nach Spanien gereist"
+   ]
+  },
+  "p185_2": {
+   "section": "lesen",
+   "accept": [
+    "Ich habe in einem Hotel am Strand gewohnt.",
+    "Ich habe in einem Hotel am Strand gewohnt"
+   ]
+  },
+  "p185_3": {
+   "section": "lesen",
+   "accept": [
+    "Das Wetter war sehr schön und warm.",
+    "Das Wetter war sehr schön und warm"
+   ]
+  },
+  "p185_4": {
+   "section": "lesen",
+   "accept": [
+    "Ich habe im Meer gebadet und viel Sonne getankt.",
+    "Ich habe im Meer gebadet und viel Sonne getankt"
+   ]
+  },
+  "p185_5": {
+   "section": "lesen",
+   "accept": [
+    "Ja, ich habe manchmal Volleyball am Strand gespielt.",
+    "Ja, ich habe manchmal Volleyball am Strand gespielt",
+    "Ja ich habe manchmal Volleyball am Strand gespielt.",
+    "Ja ich habe manchmal Volleyball am Strand gespielt"
+   ]
+  },
+  "p185_6": {
+   "section": "lesen",
+   "accept": [
+    "Ich habe Tapas gegessen und Paella probiert.",
+    "Ich habe Tapas gegessen und Paella probiert"
+   ]
+  },
+  "p185_7": {
+   "section": "lesen",
+   "accept": [
+    "Ich bin spazieren gegangen und habe Fotos gemacht.",
+    "Ich bin spazieren gegangen und habe Fotos gemacht"
+   ]
+  },
+  "p185_8": {
+   "section": "lesen",
+   "accept": [
+    "Ja, ich habe viele nette Leute getroffen.",
+    "Ja, ich habe viele nette Leute getroffen",
+    "Ja ich habe viele nette Leute getroffen.",
+    "Ja ich habe viele nette Leute getroffen"
+   ]
+  },
+  "p185_9": {
+   "section": "lesen",
+   "accept": [
+    "Ja, ich habe Souvenirs gekauft.",
+    "Ja, ich habe Souvenirs gekauft",
+    "Ja ich habe Souvenirs gekauft.",
+    "Ja ich habe Souvenirs gekauft"
+   ]
+  },
+  "p185_10": {
+   "section": "lesen",
+   "accept": [
+    "Ja, mein Urlaub hat mir sehr gut gefallen.",
+    "Ja, mein Urlaub hat mir sehr gut gefallen",
+    "Ja mein Urlaub hat mir sehr gut gefallen.",
+    "Ja mein Urlaub hat mir sehr gut gefallen"
+   ]
+  },
+  "p186_1": {
+   "section": "hoeren",
+   "accept": [
+    "bin"
+   ]
+  },
+  "p186_2": {
+   "section": "hoeren",
+   "accept": [
+    "geflogen"
+   ]
+  },
+  "p186_3": {
+   "section": "hoeren",
+   "accept": [
+    "bin"
+   ]
+  },
+  "p186_4": {
+   "section": "hoeren",
+   "accept": [
+    "gefahren"
+   ]
+  },
+  "p186_5": {
+   "section": "hoeren",
+   "accept": [
+    "habe"
+   ]
+  },
+  "p186_6": {
+   "section": "hoeren",
+   "accept": [
+    "übernachtet"
+   ]
+  },
+  "p186_7": {
+   "section": "hoeren",
+   "accept": [
+    "hat"
+   ]
+  },
+  "p186_8": {
+   "section": "hoeren",
+   "accept": [
+    "gefallen"
+   ]
+  },
+  "p186_9": {
+   "section": "hoeren",
+   "accept": [
+    "bin"
+   ]
+  },
+  "p186_10": {
+   "section": "hoeren",
+   "accept": [
+    "gegangen"
+   ]
+  },
+  "p186_11": {
+   "section": "hoeren",
+   "accept": [
+    "habe"
+   ]
+  },
+  "p186_12": {
+   "section": "hoeren",
+   "accept": [
+    "bewundert"
+   ]
+  },
+  "p186_13": {
+   "section": "hoeren",
+   "accept": [
+    "habe"
+   ]
+  },
+  "p186_14": {
+   "section": "hoeren",
+   "accept": [
+    "gemacht (Fotos)",
+    "gemacht",
+    "gemacht Fotos"
+   ]
+  },
+  "p186_15": {
+   "section": "hoeren",
+   "accept": [
+    "habe"
+   ]
+  },
+  "p186_16": {
+   "section": "hoeren",
+   "accept": [
+    "gemacht (Wanderungen)",
+    "gemacht",
+    "gemacht Wanderungen"
+   ]
+  },
+  "p186_17": {
+   "section": "hoeren",
+   "accept": [
+    "habe"
+   ]
+  },
+  "p186_18": {
+   "section": "hoeren",
+   "accept": [
+    "genossen"
+   ]
+  },
+  "p186_19": {
+   "section": "hoeren",
+   "accept": [
+    "habe"
+   ]
+  },
+  "p186_20": {
+   "section": "hoeren",
+   "accept": [
+    "probiert"
+   ]
+  },
+  "p187_1": {
+   "section": "hoeren",
+   "accept": [
+    "habe"
+   ]
+  },
+  "p187_2": {
+   "section": "hoeren",
+   "accept": [
+    "getroffen"
+   ]
+  },
+  "p187_3": {
+   "section": "hoeren",
+   "accept": [
+    "haben"
+   ]
+  },
+  "p187_4": {
+   "section": "hoeren",
+   "accept": [
+    "gelacht"
+   ]
+  },
+  "p187_5": {
+   "section": "hoeren",
+   "accept": [
+    "habe"
+   ]
+  },
+  "p187_6": {
+   "section": "hoeren",
+   "accept": [
+    "gekauft"
+   ]
+  },
+  "p187_7": {
+   "section": "hoeren",
+   "accept": [
+    "hat"
+   ]
+  },
+  "p187_8": {
+   "section": "hoeren",
+   "accept": [
+    "gefallen"
+   ]
+  },
+  "p187_9": {
+   "section": "hoeren",
+   "accept": [
+    "habe"
+   ]
+  },
+  "p187_10": {
+   "section": "hoeren",
+   "accept": [
+    "entspannt"
+   ]
+  },
+  "p187_11": {
+   "section": "hoeren",
+   "accept": [
+    "habe"
+   ]
+  },
+  "p187_12": {
+   "section": "hoeren",
+   "accept": [
+    "gesammelt"
+   ]
+  },
+  "p187_13": {
+   "section": "hoeren",
+   "accept": [
+    "ist"
+   ]
+  },
+  "p187_14": {
+   "section": "hoeren",
+   "accept": [
+    "möchte"
+   ]
+  },
+  "p187_15": {
+   "section": "hoeren",
+   "accept": [
+    "hinfahren"
+   ]
+  }
+ }
+}

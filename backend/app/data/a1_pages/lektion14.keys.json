@@ -1,0 +1,456 @@
+{
+ "lesson": 14,
+ "level": "A1",
+ "source": "VIZU-Deutsch_A1_Kalitlar.pdf",
+ "sections": {
+  "grammatik": {
+   "status": "confirmed"
+  },
+  "hoeren": {
+   "status": "confirmed"
+  },
+  "wiederholung": {
+   "status": "confirmed"
+  }
+ },
+ "answers": {
+  "p314_1": {
+   "section": "grammatik",
+   "accept": [
+    "–10 (werden) 1. werde",
+    "–10 1. werde",
+    "–10 werden 1. werde"
+   ]
+  },
+  "p314_2": {
+   "section": "grammatik",
+   "accept": [
+    "wirst"
+   ]
+  },
+  "p314_3": {
+   "section": "grammatik",
+   "accept": [
+    "wird"
+   ]
+  },
+  "p314_4": {
+   "section": "grammatik",
+   "accept": [
+    "werden"
+   ]
+  },
+  "p314_5": {
+   "section": "grammatik",
+   "accept": [
+    "werdet"
+   ]
+  },
+  "p314_6": {
+   "section": "grammatik",
+   "accept": [
+    "werden"
+   ]
+  },
+  "p314_7": {
+   "section": "grammatik",
+   "accept": [
+    "wird"
+   ]
+  },
+  "p314_8": {
+   "section": "grammatik",
+   "accept": [
+    "werden"
+   ]
+  },
+  "p314_9": {
+   "section": "grammatik",
+   "accept": [
+    "wirst"
+   ]
+  },
+  "p314_10": {
+   "section": "grammatik",
+   "accept": [
+    "werde"
+   ]
+  },
+  "p317_1": {
+   "section": "hoeren",
+   "accept": [
+    "a"
+   ]
+  },
+  "p317_2": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "p317_3": {
+   "section": "hoeren",
+   "accept": [
+    "a"
+   ]
+  },
+  "p317_4": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "p317_5": {
+   "section": "hoeren",
+   "accept": [
+    "a"
+   ]
+  },
+  "p317_6": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "p317_7": {
+   "section": "hoeren",
+   "accept": [
+    "a"
+   ]
+  },
+  "p317_8": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "p317_9": {
+   "section": "hoeren",
+   "accept": [
+    "a"
+   ]
+  },
+  "p317_10": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "p323_1": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "p323_2": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p323_3": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "p323_4": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p323_5": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p323_6": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "p323_7": {
+   "section": "wiederholung",
+   "accept": [
+    "c"
+   ]
+  },
+  "p323_8": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "p323_9": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p323_10": {
+   "section": "wiederholung",
+   "accept": [
+    "c"
+   ]
+  },
+  "p324_1": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p324_2": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "p324_3": {
+   "section": "wiederholung",
+   "accept": [
+    "c"
+   ]
+  },
+  "p324_4": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p324_5": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "p324_6": {
+   "section": "wiederholung",
+   "accept": [
+    "Ich habe Brot gekauft.",
+    "Ich habe Brot gekauft"
+   ]
+  },
+  "p324_7": {
+   "section": "wiederholung",
+   "accept": [
+    "Ich musste lernen"
+   ]
+  },
+  "p324_8": {
+   "section": "wiederholung",
+   "accept": [
+    "Du konntest nicht kommen.",
+    "Du konntest nicht kommen"
+   ]
+  },
+  "p324_9": {
+   "section": "wiederholung",
+   "accept": [
+    "Wir werden nach Buxoro fahren.",
+    "Wir werden nach Buxoro fahren"
+   ]
+  },
+  "p324_10": {
+   "section": "wiederholung",
+   "accept": [
+    "Er wird müde sein.",
+    "Er wird müde sein"
+   ]
+  },
+  "p325_1": {
+   "section": "wiederholung",
+   "accept": [
+    "oila"
+   ]
+  },
+  "p325_2": {
+   "section": "wiederholung",
+   "accept": [
+    "kiyim shkafi"
+   ]
+  },
+  "p325_3": {
+   "section": "wiederholung",
+   "accept": [
+    "tushlik"
+   ]
+  },
+  "p325_4": {
+   "section": "wiederholung",
+   "accept": [
+    "uchrashuv, qabul vaqti"
+   ]
+  },
+  "p325_5": {
+   "section": "wiederholung",
+   "accept": [
+    "dorixona"
+   ]
+  },
+  "p325_6": {
+   "section": "wiederholung",
+   "accept": [
+    "momaqaldiroq"
+   ]
+  },
+  "p325_7": {
+   "section": "wiederholung",
+   "accept": [
+    "die Schule"
+   ]
+  },
+  "p325_8": {
+   "section": "wiederholung",
+   "accept": [
+    "das Schlafzimmer"
+   ]
+  },
+  "p325_9": {
+   "section": "wiederholung",
+   "accept": [
+    "einkaufen"
+   ]
+  },
+  "p325_10": {
+   "section": "wiederholung",
+   "accept": [
+    "die Firma"
+   ]
+  },
+  "p325_11": {
+   "section": "wiederholung",
+   "accept": [
+    "gesund"
+   ]
+  },
+  "p325_12": {
+   "section": "wiederholung",
+   "accept": [
+    "das Fieber"
+   ]
+  },
+  "p326_1": {
+   "section": "wiederholung",
+   "accept": [
+    "R"
+   ]
+  },
+  "p326_2": {
+   "section": "wiederholung",
+   "accept": [
+    "F"
+   ]
+  },
+  "p326_3": {
+   "section": "wiederholung",
+   "accept": [
+    "R"
+   ]
+  },
+  "p326_4": {
+   "section": "wiederholung",
+   "accept": [
+    "R"
+   ]
+  },
+  "p326_5": {
+   "section": "wiederholung",
+   "accept": [
+    "F"
+   ]
+  },
+  "p327_1": {
+   "section": "wiederholung",
+   "accept": [
+    "F"
+   ]
+  },
+  "p327_2": {
+   "section": "wiederholung",
+   "accept": [
+    "R"
+   ]
+  },
+  "p327_3": {
+   "section": "wiederholung",
+   "accept": [
+    "R"
+   ]
+  },
+  "p327_4": {
+   "section": "wiederholung",
+   "accept": [
+    "F"
+   ]
+  },
+  "p327_5": {
+   "section": "wiederholung",
+   "accept": [
+    "F"
+   ]
+  },
+  "p328_1": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p328_2": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "p328_3": {
+   "section": "wiederholung",
+   "accept": [
+    "c"
+   ]
+  },
+  "p328_4": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "p328_5": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p329_1": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p329_2": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "p329_3": {
+   "section": "wiederholung",
+   "accept": [
+    "c"
+   ]
+  },
+  "p329_4": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "p329_5": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  }
+ }
+}
