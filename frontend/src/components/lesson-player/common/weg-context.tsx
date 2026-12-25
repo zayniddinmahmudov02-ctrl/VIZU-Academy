@@ -7,6 +7,8 @@ import { createContext, useContext } from "react";
  * teachers). Outside the Mein-Weg view the default applies: no split, no callback — the sections look and work as before. */
 export interface WegLayout {
   split: boolean;
+  /** Slide look (Mein Weg): the section keeps no card chrome and no title of its own (the sheet header already shows it). */
+  slide?: boolean;
   onSubmitted?: (kind: "schreiben" | "sprechen") => void;
 }
 

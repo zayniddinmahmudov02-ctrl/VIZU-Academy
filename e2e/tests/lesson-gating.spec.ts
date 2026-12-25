@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 
-import { ADMIN, API_URL, PASSWORD, createStudent, loginViaForm } from "./helpers";
+import { ADMIN, API_URL, PASSWORD, createStudent, loginViaForm, openMapLevel, pickMapLesson } from "./helpers";
 
 // Free first lesson + purchase gating (A2: the local E2E database has 13 published A2 lessons). A student without a
 // purchase opens lesson 1 ("Bepul"), every other lesson shows the purchase sheet and the API refuses it; after a real
@@ -38,23 +38,25 @@ async function lessonStatus(bearer: string, lessonId: string) {
 test.describe.serial("lesson gating", () => {
   let student = "";
 
-  // 2026-12-24: /kurse shows only the Mein Weg map (level cards + tabs removed, /kurse/<level> redirects to /kurse) - rewrite against the map.
-  test.fixme("no purchase: lesson 1 free, lesson 2+ asks to buy (UI)", async ({ page }, info) => {
+  test("no purchase: lesson 1 free, lesson 2+ asks to buy (map + lesson sheet)", async ({ page }, info) => {
     student = await createStudent();
     await loginViaForm(page, student, PASSWORD);
     await expect(page).toHaveURL(/\/dashboard/);
     await setLang(page, "uz");
-    await page.goto("/kurse/a2");
+    await page.goto("/kurse");
+    await openMapLevel(page, "A2");
 
-    const cards = page.getByTestId("lms-lesson-card");
-    await expect(cards.first()).toHaveAttribute("data-status", /not_started|in_progress|completed/);
-    await expect(cards.first().getByTestId("lms-lesson-free")).toHaveText("Bepul");
-    await expect(cards.nth(1)).toHaveAttribute("data-status", "locked");
-    await expect(cards.nth(2)).toHaveAttribute("data-status", "locked");
-    await expect(cards.nth(1).getByTestId("lms-lesson-free")).toHaveCount(0);
+    const sale = page.getByTestId("weg-sale");
+    await expect(sale).toHaveAttribute("data-status", "PURCHASE_REQUIRED");
+    await expect(sale.getByTestId("lms-level-price")).toBeVisible();
+    const node = (n: number) => page.locator(`[data-testid="weg-node"][data-number="${n}"]`);
+    await expect(node(1)).not.toHaveAttribute("data-state", "locked");
+    await expect(node(2)).toHaveAttribute("data-state", "locked");
+    await expect(node(3)).toHaveAttribute("data-state", "locked");
 
-    // click on a closed lesson -> the purchase sheet at once
-    await cards.nth(1).click();
+    // a closed lesson -> its page shows the purchase sheet at once
+    await (await pickMapLesson(page, 2)).click();
+    await expect(page).toHaveURL(/\/weg\//);
     const sheet = page.getByTestId("lms-purchase-modal");
     await expect(sheet.getByTestId("lms-purchase-title")).toHaveText(GATE_TITLE);
     await expect(sheet.getByTestId("lms-purchase-text")).toContainText(GATE_BODY);
@@ -65,11 +67,12 @@ test.describe.serial("lesson gating", () => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1);
     await sheet.getByTestId("lms-purchase-back").click();
     await expect(sheet).toHaveCount(0);
-    await expect(page).toHaveURL(/\/kurse\/a2/);
+    await expect(page).toHaveURL(/\/kurse$/);
 
     // lesson 1 opens; going on to lesson 2 directly shows the sheet, "Ortga qaytish" goes back
-    await cards.first().getByTestId("lms-lesson-open").click();
-    await expect(page).toHaveURL(/\/lektion\//);
+    await openMapLevel(page, "A2");
+    await (await pickMapLesson(page, 1)).click();
+    await expect(page).toHaveURL(/\/weg\//);
     await expect(page.getByTestId("lms-lesson-lock")).toHaveCount(0);
     const bearer = await token(student, PASSWORD);
     const lessons = await a2Lessons(bearer);
@@ -103,8 +106,7 @@ test.describe.serial("lesson gating", () => {
     expect(anonymous.status).toBe(200);
   });
 
-  // 2026-12-24: /kurse shows only the Mein Weg map (level cards + tabs removed, /kurse/<level> redirects to /kurse) - rewrite against the map.
-  test.fixme("purchase approved: the whole level opens", async ({ page, isMobile }) => {
+  test("purchase approved: the whole level opens", async ({ page, isMobile }) => {
     test.skip(isMobile, "purchase + approval run once (desktop)");
     await loginViaForm(page, student, PASSWORD);
     await expect(page).toHaveURL(/\/dashboard/);
@@ -141,10 +143,10 @@ test.describe.serial("lesson gating", () => {
     expect(lessons.every((l) => l.lock_reason === null)).toBe(true);
     for (const lesson of lessons.slice(1, 4)) expect((await lessonStatus(bearer, lesson.id)).status).toBe(200);
 
-    await page.goto("/kurse/a2");
-    const cards = page.getByTestId("lms-lesson-card");
-    await expect(cards.nth(1)).not.toHaveAttribute("data-status", "locked");
-    await expect(page.getByTestId("lms-lesson-free")).toHaveCount(0); // owners see no "Bepul" badge
+    await page.goto("/kurse");
+    await openMapLevel(page, "A2");
+    await expect(page.locator('[data-testid="weg-node"][data-number="2"]')).not.toHaveAttribute("data-state", "locked");
+    await expect(page.getByTestId("weg-sale").getByTestId("lms-level-enroll")).toHaveCount(0); // owners are not offered the course again
     await page.goto(`/lektion/${lessons[1].id}`);
     await expect(page.getByTestId("lms-lesson-lock")).toHaveCount(0);
     await expect(page.getByTestId("lms-purchase-modal")).toHaveCount(0);

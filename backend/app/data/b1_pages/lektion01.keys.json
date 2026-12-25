@@ -1,0 +1,263 @@
+{
+ "lesson": 1,
+ "level": "B1",
+ "source": "VIZU-Deutsch B1 kalit.pdf (1. Unterricht) + design/mein-weg.html sample",
+ "sections": {
+  "lesen": {
+   "status": "unconfirmed"
+  },
+  "hoeren": {
+   "status": "unconfirmed"
+  }
+ },
+ "check": [
+  "b3: kalit ['Deshalb'], namuna ['Deshalb', 'Deswegen']",
+  "b6: kalit ['Deswegen'], namuna ['Deshalb', 'Deswegen']",
+  "b7: kalit ['Da'], namuna ['Weil', 'Da']",
+  "b8: kalit ['weil'], namuna ['weil', 'da']",
+  "b10: kalit ['Deshalb'], namuna ['Deshalb', 'Deswegen']"
+ ],
+ "answers": {
+  "a1": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "a2": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "a3": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "a4": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "a5": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "b1": {
+   "section": "lesen",
+   "accept": [
+    "Da",
+    "Weil"
+   ]
+  },
+  "b2": {
+   "section": "lesen",
+   "accept": [
+    "denn"
+   ]
+  },
+  "b3": {
+   "section": "lesen",
+   "accept": [
+    "Deshalb",
+    "Deswegen"
+   ]
+  },
+  "b4": {
+   "section": "lesen",
+   "accept": [
+    "Aufgrund"
+   ]
+  },
+  "b5": {
+   "section": "lesen",
+   "accept": [
+    "weil",
+    "da"
+   ]
+  },
+  "b6": {
+   "section": "lesen",
+   "accept": [
+    "Deswegen",
+    "Deshalb"
+   ]
+  },
+  "b7": {
+   "section": "lesen",
+   "accept": [
+    "Da",
+    "Weil"
+   ]
+  },
+  "b8": {
+   "section": "lesen",
+   "accept": [
+    "weil",
+    "da"
+   ]
+  },
+  "b9": {
+   "section": "lesen",
+   "accept": [
+    "Aufgrund"
+   ]
+  },
+  "b10": {
+   "section": "lesen",
+   "accept": [
+    "Deshalb",
+    "Deswegen"
+   ]
+  },
+  "c1": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "c2": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "c3": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "c4": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "c5": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "c6": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "d1": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "d2": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "d3": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "d4": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "d5": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "d6": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "h1": {
+   "section": "hoeren",
+   "accept": [
+    "Verspätung"
+   ]
+  },
+  "h2": {
+   "section": "hoeren",
+   "accept": [
+    "pünktlich"
+   ]
+  },
+  "h3": {
+   "section": "hoeren",
+   "accept": [
+    "Viertelliter"
+   ]
+  },
+  "h4": {
+   "section": "hoeren",
+   "accept": [
+    "Werners Geburtstag"
+   ]
+  },
+  "h5": {
+   "section": "hoeren",
+   "accept": [
+    "Verlage"
+   ]
+  },
+  "h6": {
+   "section": "hoeren",
+   "accept": [
+    "Hobby"
+   ]
+  },
+  "h7": {
+   "section": "hoeren",
+   "accept": [
+    "Physiotherapeutin"
+   ]
+  },
+  "h8": {
+   "section": "hoeren",
+   "accept": [
+    "Lieblingssport"
+   ]
+  },
+  "h9": {
+   "section": "hoeren",
+   "accept": [
+    "segle"
+   ]
+  },
+  "h10": {
+   "section": "hoeren",
+   "accept": [
+    "flexibel"
+   ]
+  },
+  "h11": {
+   "section": "hoeren",
+   "accept": [
+    "Aufträge"
+   ]
+  },
+  "h12": {
+   "section": "hoeren",
+   "accept": [
+    "kochen"
+   ]
+  }
+ }
+}

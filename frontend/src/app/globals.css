@@ -672,3 +672,19 @@ html:not(.dark) .lms-theme {
   .lms-card,
   .lms-card:hover { transition: none; transform: none; }
 }
+
+/* Mein Weg (/weg/[lessonId]): the content of a sheet reads like a slide of the book — everything one step bigger, frames in the level colour
+   (--lv), no pictures on Wortschatz / Grammatik / Natijalar. `zoom` scales text, inputs and buttons together. */
+.weg-slide { zoom: 1.12; }
+@media (min-width: 1024px) {
+  .weg-slide { zoom: 1.25; }
+}
+.weg-slide[data-sheet="wortschatz"] img,
+.weg-slide[data-sheet="grammatik"] img,
+.weg-slide[data-sheet="natijalar"] img { display: none; }
+.weg-slide [class*="ring-surface-border"] {
+  box-shadow: none;
+  border: 2px solid color-mix(in srgb, var(--lv) 30%, #fff);
+  border-radius: 14px;
+}
+.weg-slide h3 { color: var(--lv); }

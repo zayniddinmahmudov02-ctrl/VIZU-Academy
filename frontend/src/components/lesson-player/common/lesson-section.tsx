@@ -5,6 +5,7 @@ import type { LucideIcon } from "lucide-react";
 import { motion } from "framer-motion";
 
 import { cardEntrance } from "@/lib/motion";
+import { useWegLayout } from "./weg-context";
 import LessonHeader from "./lesson-header";
 
 interface Props {
@@ -20,12 +21,13 @@ export default function LessonSection({
   icon,
   children,
 }: Props) {
+  const { slide } = useWegLayout();
   return (
     <motion.section
       variants={cardEntrance}
       initial="hidden"
       animate="show"
-      className="rounded-card bg-surface-card p-6 shadow-[var(--shadow-md)] ring-1 ring-surface-border sm:p-8"
+      className={slide ? "" : "rounded-card bg-surface-card p-6 shadow-[var(--shadow-md)] ring-1 ring-surface-border sm:p-8"}
     >
       <LessonHeader title={title} description={description} icon={icon} />
 

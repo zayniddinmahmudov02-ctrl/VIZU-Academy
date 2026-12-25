@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 
-import { ADMIN, API_URL, PASSWORD, apiToken, createStudent, loginViaForm, useLanguage } from "./helpers";
+import { ADMIN, API_URL, PASSWORD, apiToken, createStudent, loginViaForm, openMapLevel, useLanguage } from "./helpers";
 
 // Course enrollment (Kursga yozilish → payment states → cancel → manual grant → "Mening kurslarim") and video lesson invitation links
 // (teacher creates / copies / revokes; a new visitor registers and lands back on the invitation; joins that lesson only).
@@ -28,15 +28,15 @@ async function adminLogin(page: Page) {
 }
 
 test.describe("course enrollment", () => {
-  // 2026-12-24: /kurse shows only the Mein Weg map (level cards + tabs removed, /kurse/<level> redirects to /kurse) - rewrite against the map.
-  test.fixme("enroll button, pending request, cancel, manual grant, My courses", async ({ page, browser }, info) => {
+  test("enroll button, pending request, cancel, manual grant, access on the map", async ({ page, browser }, info) => {
     const email = await createStudent();
     const token = await apiToken(email, PASSWORD);
     await loginViaForm(page, email, PASSWORD);
     await expect(page).toHaveURL(/\/dashboard/);
     await uz(page);
     await page.goto("/kurse");
-    const a2 = page.locator('[data-testid="lms-level-card"][data-level="A2"]');
+    await openMapLevel(page, "A2");
+    const a2 = page.getByTestId("weg-sale");
     await expect(a2.getByTestId("lms-level-price")).toBeVisible();
     await a2.getByTestId("lms-level-enroll").click();
     await expect(page).toHaveURL(/\/purchases\/video-courses\?offer=A2/);
@@ -49,6 +49,7 @@ test.describe("course enrollment", () => {
     expect((await api("/vizu-pay/orders", token, { method: "POST", body: form })).status).toBe(200);
 
     await page.goto("/kurse");
+    await openMapLevel(page, "A2");
     await expect(a2.getByTestId("lms-level-payment")).toHaveAttribute("data-payment", "PENDING");
     await expect(a2.getByTestId("lms-level-enroll")).toHaveCount(0);
 
@@ -61,6 +62,7 @@ test.describe("course enrollment", () => {
     await expect(row.getByTestId("order-retry")).toBeVisible();
     await noScroll(page);
     await page.goto("/kurse");
+    await openMapLevel(page, "A2");
     await expect(a2.getByTestId("lms-level-payment")).toHaveAttribute("data-payment", "CANCELLED");
     await expect(a2.getByTestId("lms-level-enroll")).toBeVisible();
 
@@ -79,17 +81,18 @@ test.describe("course enrollment", () => {
     await ap.getByTestId("enrollments-level").selectOption("A1");
     await expect(ap.getByTestId("enrollment-revoke")).toHaveCount(1);
 
+    // the granted level is open on the map: "Mening kurslarim" no longer exists, the level panel carries the access line
     await page.goto("/kurse");
-    await page.getByTestId("courses-tab-mine").click();
-    await expect(page.getByTestId("lms-level-card")).toHaveCount(1);
-    await expect(page.getByTestId("lms-level-card")).toHaveAttribute("data-level", "A1");
+    await openMapLevel(page, "A1");
+    await expect(a2).toHaveAttribute("data-status", "ACTIVE");
+    await expect(a2.getByTestId("lms-level-enroll")).toHaveCount(0);
 
     ap.once("dialog", (d) => d.accept("E2E bekor"));
     await ap.getByTestId("enrollment-revoke").click();
     await expect(ap.getByTestId("enrollment-revoke")).toHaveCount(0);
     await page.reload();
-    await page.getByTestId("courses-tab-mine").click();
-    await expect(page.getByTestId("courses-mine-empty")).toBeVisible();
+    await openMapLevel(page, "A1");
+    await expect(a2).toHaveAttribute("data-status", "PURCHASE_REQUIRED");
     await admin.close();
   });
 });

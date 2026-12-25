@@ -1,12 +1,14 @@
-# AI work state (2026-12-24, overwrite each session)
+# AI work state (2026-12-25, overwrite each session)
+## B1 book pages rebuild (owner's prompt `design/B1-claude-code-prompt.md`) - STAGE 1 DONE LOCALLY, waiting for the owner's OK (worktree `D:\vz_tmp\work\wt`, branch `b1-pages`, uncommitted, NOT deployed)
 
-## /kurse = Mein Weg only + vertical phone map (DEPLOYED 2026-12-24 as `afc65424`, slot .next-a, not pushed)
+- Done: `design/` gitignored (+ `git rm --cached design/mein-weg.html`); 559 pages rendered (`app.scripts.b1_pages_extract`, 90 MB, `D:\vz_tmp\work\b1_book_store`; local run dir `D:\vz_tmp\work\b1_run`); lesson 1 layout + keys built from the sample `mein-weg.html` + owner's kalit PDF; endpoints + components + tests (backend 7, E2E 12 incl. weg-slides, tsc / eslint / unit clean).
+- Next (each stage shown to the owner first): 2 = answers table (migration shown, NOT applied without permission), auto grading on the server, Musterlösung pages only after submit, teacher panel + `weg_notify`; 3 = lessons 2-3 + Wiederholung 1 + coordinate check; 4 = lessons 4-20 in batches of 3 (+ archive of the old B1 edition like A1).
+- Open for the owner: Wortschatz / Grammatik as book pages (prompt) vs. his earlier "no pictures" (chose the prompt); kalit PDF keys = unconfirmed (Hören 6 / 7 / 12 / 20 caveats); Musterlösung pages are in the layout but not gated yet; grammar p.9 cells 3 and 5 sit slightly over wrapped text (sample coordinates).
 
-- Owner: remove the old A1–C1 level-card navigation, lessons open only via Mein Weg, map vertical on phones. Done: `kurse-page-client.tsx` (map + online-courses list), `kurse/[level]/page.tsx` redirects to `/kurse`, `weg-map.tsx` phone variant.
-- Checked locally (Pixel 7, Chrome): vertical layout, scrollWidth = clientWidth, 100 dots, dot click opens the panel, desktop 1280 stays landscape, `/kurse/a1` → `/kurse`; tsc, eslint, unit 219/219.
-- E2E: 7 tests on the old cards are `test.fixme` (dashboard-nav ×2, course-access-expiry ×2, enrollment-invites ×1, lesson-gating ×2) — rewrite against the map; NOT run (no seeded E2E stack).
-- Overlay `e` (`c65abea5`, ref `refs/vizu/deploy-20261224e`, on `afc65424`): level panel `SaleStrip` (price / enrol / renew / payment / access-until, hidden in Play). Bundle fetched on the server, `--check` OK; DEPLOYED (`DEPLOY_OK`, backup `pre-deploy-c65abea5-20261224-125442`).
-- Rollback: `frontend/.deploy/active.env.prev` -> `active.env` + restart vizu-frontend (previous slot .next-b).
+## One click map -> lesson (DEPLOYED 2026-12-25 as `c39d2994`, slot .next-b; first frontend build failed on a Google Fonts fetch, `deploy-frontend.sh` rerun fixed it)
+## Mein Weg sheets as book slides (DEPLOYED as `52ba24b9`, overlay f, backup `pre-deploy-52ba24b9-20261224-133910`; worktree branch `weg-slides` = D:\vz_tmp\work\wt, based on play-store-release 5e404a39; NOT committed)
+
+- Owner: Wortschatz / Grammatik / Natijalar without pictures, the rest as in the design, bigger text, book-slide look. Done: `.weg-slide` (globals.css), `WegLayout.slide`, `weg-illustration.tsx`, status chip in the level panel. Checked: desktop + phone screenshots, tsc, eslint, unit 219/219, E2E (23 tests) pass. Owner's checkout is on `main` (no Mein Weg files): the work lives only in the worktree until committed.
 
 ## Google Play preparation (branch `play-store-release`; web + backend DEPLOYED 2026-12-24 as `517bcc68`, nothing pushed)
 

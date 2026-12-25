@@ -11,7 +11,11 @@ import LmsErrorCard from "@/components/lms/lms-error-card";
 import LmsLessonLock from "@/components/lms/lms-lesson-lock";
 import LmsSkeleton from "@/components/lms/lms-skeleton";
 import LmsVideos from "@/components/lms/lms-video";
+import { B1AnswersProvider } from "@/components/b1-book/b1-answers";
+import B1BookSheet from "@/components/b1-book/b1-book-sheet";
 import WegResultSheet from "@/components/weg/weg-result-sheet";
+import { useB1Layout } from "@/features/b1-book/hooks/use-b1-book";
+import type { B1SectionKey } from "@/features/b1-book/types";
 import { lessonHref } from "@/features/lms/competencies";
 import { lmsKeys, useLmsLesson } from "@/features/lms/hooks/use-lms";
 import { useLmsLessonSync } from "@/features/lms/hooks/use-lms-sync";
@@ -41,6 +45,9 @@ export default function WegLessonClient({ lessonId }: { lessonId: string }) {
   const queryClient = useQueryClient();
   const { data, isLoading, error, refetch } = useLmsLesson(lessonId);
   useLmsLessonSync(lessonId);
+  // B1 lessons that already have a book-page edition show the scanned book pages with the cells on top (the layout endpoint answers 404 -> null
+  // for the others, which keep the existing sheets)
+  const { data: b1 } = useB1Layout(lessonId, data?.lesson.level === "B1" && Boolean(data?.access.unlocked));
   const sheets = useMemo(() => wegSheets(data?.lesson.level), [data?.lesson.level]);
   // the sheet is kept in the URL hash (#lesen) so a reload or a shared link opens the same sheet; the page is data-driven, so the first
   // render is the skeleton and reading the hash here causes no hydration difference
@@ -76,6 +83,7 @@ export default function WegLessonClient({ lessonId }: { lessonId: string }) {
   // "Yuborish" of Schreiben / Sprechen: tell the teachers (best effort — the answer itself is already saved)
   const layout = useMemo(() => ({
     split: SPLIT.includes(current),
+    slide: true,
     onSubmitted: (k: "schreiben" | "sprechen") => { notifyWegTeacher(lessonId, k).catch(() => undefined); },
   }), [current, lessonId]);
 
@@ -91,12 +99,15 @@ export default function WegLessonClient({ lessonId }: { lessonId: string }) {
     return k ? data.competencies.find((c) => c.kind === k)?.progress_status === "completed" : s === "video" ? data.videos.length > 0 && data.videos.every((v) => v.progress?.completed) : false;
   };
 
+  const b1Book = Boolean(data.access.unlocked && b1 && b1.sections[current as B1SectionKey]?.length);
   let body;
   if (!data.access.unlocked) body = <LmsLessonLock data={data} />;
   else if (current === "natijalar") body = <WegResultSheet lessonId={lessonId} />;
   else if (current === "video") {
     body = data.videos.length ? <div data-testid="lms-video-lesson"><LmsVideos lessonId={lessonId} videos={data.videos} onReload={reloadVideos} /></div>
       : <p className="text-[#6b7694]" data-testid="weg-empty">{t("weg.noVideo")}</p>;
+  } else if (b1 && b1.sections[current as B1SectionKey]?.length) {
+    body = <B1BookSheet lessonId={lessonId} layout={b1} section={current as B1SectionKey} />;
   } else if (competency && competency.available) {
     body = <LmsCompetencyContent data={data} competency={competency} reloadVideos={reloadVideos} reloadResources={reloadResources} />;
   } else {
@@ -104,6 +115,7 @@ export default function WegLessonClient({ lessonId }: { lessonId: string }) {
   }
 
   return (
+    <B1AnswersProvider>
     <div className="-mx-1 space-y-4 rounded-card p-1 sm:-mx-2 sm:p-2" style={{ ...wegStyle(level), background: "color-mix(in srgb, var(--lv) 12%, #fff)" }} data-testid="weg-lesson" data-lesson-id={lessonId} data-level={level ?? ""}>
       <nav className="sticky top-0 z-20 flex flex-wrap items-center gap-1.5 rounded-xl bg-[var(--lv)] p-2.5 shadow" aria-label="Mein Weg">
         <Link href="/kurse" data-testid="weg-back" className="rounded-[9px] border border-[#d5ddee] bg-white px-3 py-2 text-[13px] font-semibold text-[#141c36]">{t("weg.back")}</Link>
@@ -119,14 +131,16 @@ export default function WegLessonClient({ lessonId }: { lessonId: string }) {
         </Link>
       </nav>
 
-      <section className="mx-auto flex w-full max-w-[1123px] flex-col overflow-hidden bg-white text-[#141c36] shadow-[0_8px_30px_#1b2a5520] lg:min-h-[794px]" style={{ borderBottom: "8px solid var(--lv)" }}
+      <section className={`mx-auto flex w-full ${b1Book ? "max-w-[1500px]" : "max-w-[1123px]"} flex-col overflow-hidden bg-white text-[#141c36] shadow-[0_8px_30px_#1b2a5520] lg:min-h-[794px]`} style={{ borderBottom: "8px solid var(--lv)" }}
                data-testid="weg-sheet" data-sheet={current}>
-        <header className="flex flex-wrap items-center justify-between gap-2 bg-[var(--lv)] px-4 py-3.5 text-white sm:px-9 sm:py-4">
-          <div><b className="mr-3.5 text-xl sm:text-2xl">{SHEET_TITLE[current]}</b><i className="text-sm not-italic opacity-80">{t(HINT[current])}</i></div>
-          <em className="text-[13px] not-italic">{t("weg.lessonDot", { n: data.lesson.number })} · {data.lesson.title} · {level}</em>
+        <header className="flex flex-wrap items-center justify-between gap-2 bg-[var(--lv)] px-4 py-4 text-white sm:px-9 sm:py-5">
+          <div><b className="mr-4 text-2xl sm:text-4xl">{SHEET_TITLE[current]}</b><i className="text-base not-italic opacity-85 sm:text-lg">{t(HINT[current])}</i></div>
+          <em className="text-sm not-italic sm:text-base">{t("weg.lessonDot", { n: data.lesson.number })} · {data.lesson.title} · {level}</em>
         </header>
         <div className="lms-paper min-w-0 flex-1 !rounded-none !shadow-none sm:!p-8">
-          <WegLayoutProvider value={layout}>{body}</WegLayoutProvider>
+          <div className={b1Book ? undefined : "weg-slide"} data-sheet={current} data-b1={b1Book ? "1" : undefined}>
+            <WegLayoutProvider value={layout}>{body}</WegLayoutProvider>
+          </div>
           <div className="mt-8 flex flex-wrap justify-between gap-3">
             {idx > 0 ? (
               <button type="button" onClick={() => go(sheets[idx - 1])} data-testid="weg-prev" className="inline-flex items-center gap-1.5 rounded-[9px] border border-[#d5ddee] bg-white px-3.5 py-2 text-sm font-semibold"><ArrowLeft size={14} /> {SHEET_TITLE[sheets[idx - 1]]}</button>
@@ -141,5 +155,6 @@ export default function WegLessonClient({ lessonId }: { lessonId: string }) {
         <footer className="flex justify-between border-t border-[#e3e8f4] px-4 py-2 text-[11px] text-[#7a849c] sm:px-9"><span>{t("weg.school")}</span><span>{idx + 1}</span></footer>
       </section>
     </div>
+    </B1AnswersProvider>
   );
 }

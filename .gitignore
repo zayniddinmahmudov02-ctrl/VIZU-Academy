@@ -124,3 +124,5 @@ keystore.properties
 # Books / source PDFs (local only, never deployed)
 kitoblar/
 
+# owner design files and book PDFs / audio (large, copyrighted): never in git
+design/
