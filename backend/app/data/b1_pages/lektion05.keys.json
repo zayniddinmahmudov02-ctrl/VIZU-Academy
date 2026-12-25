@@ -4,7 +4,9 @@
  "source": "VIZU-Deutsch B1 kalit.pdf",
  "sections": {
   "lesen": {
-   "status": "unconfirmed"
+   "status": "confirmed",
+   "confirmed_on": "2026-12-25",
+   "basis": "cell positions checked on the book pages (overlay); answers from VIZU-Deutsch B1 kalit.pdf; section complete (every key has a cell)"
   },
   "hoeren": {
    "status": "confirmed",
@@ -13,61 +15,10 @@
   }
  },
  "check": [
-  "Lesen S.100: Zellen nicht platziert (Anzahl passt nicht zum Schlüssel) – nur Buchseite + Notizfeld",
-  "Lesen: 3 Schlüsselpunkte ohne Zelle (Nr. 2…)",
-  "Lesen: freie / nicht automatisch prüfbare Aufgabe (Kreuzworträtsel, Zuordnung ohne Lücke o. Ä.) – Notizfeld",
   "Schreiben: 3 Seiten, 2 Aufgaben (Anzahl aus dem Schlüssel / Standard abgeleitet) – bitte prüfen",
   "Sprechen: 2 Seiten, 2 Aufgaben (Anzahl aus dem Schlüssel / Standard abgeleitet) – bitte prüfen"
  ],
  "answers": {
-  "q99_1": {
-   "section": "lesen",
-   "accept": [
-    "R"
-   ]
-  },
-  "q99_2": {
-   "section": "lesen",
-   "accept": [
-    "R"
-   ]
-  },
-  "q99_3": {
-   "section": "lesen",
-   "accept": [
-    "F"
-   ]
-  },
-  "q99_4": {
-   "section": "lesen",
-   "accept": [
-    "F"
-   ]
-  },
-  "q99_5": {
-   "section": "lesen",
-   "accept": [
-    "F"
-   ]
-  },
-  "q99_6": {
-   "section": "lesen",
-   "accept": [
-    "F"
-   ]
-  },
-  "q99_7": {
-   "section": "lesen",
-   "accept": [
-    "R"
-   ]
-  },
-  "q101_1": {
-   "section": "lesen",
-   "accept": [
-    "F"
-   ]
-  },
   "g102_1": {
    "section": "hoeren",
    "accept": [
@@ -186,6 +137,72 @@
    "section": "hoeren",
    "accept": [
     "feiern"
+   ]
+  },
+  "q99_1": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "q99_2": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "q99_3": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "q99_4": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "q99_5": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "q99_6": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "q99_7": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "q101_1": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "q101_2": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "q101_3": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "q101_4": {
+   "section": "lesen",
+   "accept": [
+    "R"
    ]
   }
  }

@@ -4,20 +4,22 @@
  "source": "VIZU-Deutsch B1 kalit.pdf",
  "sections": {
   "grammatik": {
-   "status": "unconfirmed"
+   "status": "confirmed",
+   "confirmed_on": "2026-12-25",
+   "basis": "cell positions checked on the book pages (overlay); answers from VIZU-Deutsch B1 kalit.pdf; section complete (every key has a cell)"
   },
   "lesen": {
-   "status": "unconfirmed"
+   "status": "confirmed",
+   "confirmed_on": "2026-12-25",
+   "basis": "cell positions checked on the book pages (overlay); answers from VIZU-Deutsch B1 kalit.pdf; section complete (every key has a cell)"
   },
   "hoeren": {
-   "status": "unconfirmed"
+   "status": "confirmed",
+   "confirmed_on": "2026-12-25",
+   "basis": "cell positions checked on the book pages (overlay); answers from VIZU-Deutsch B1 kalit.pdf; section complete (every key has a cell)"
   }
  },
  "check": [
-  "Grammatik: 1 Schlüsselpunkte ohne Zelle (Nr. 20…)",
-  "Lesen: 7 Schlüsselpunkte ohne Zelle (Nr. 1…)",
-  "Hoeren S.150: Zellen nicht platziert (Anzahl passt nicht zum Schlüssel) – nur Buchseite + Notizfeld",
-  "Hoeren: 8 Schlüsselpunkte ohne Zelle (Nr. 1…)",
   "Schreiben: 2 Seiten, 1 Aufgaben (Anzahl aus dem Schlüssel / Standard abgeleitet) – bitte prüfen",
   "Sprechen: 2 Seiten, 2 Aufgaben (Anzahl aus dem Schlüssel / Standard abgeleitet) – bitte prüfen"
  ],
@@ -377,6 +379,54 @@
     "was"
    ]
   },
+  "g142_20": {
+   "section": "grammatik",
+   "accept": [
+    "was"
+   ]
+  },
+  "g144_1": {
+   "section": "lesen",
+   "accept": [
+    "D"
+   ]
+  },
+  "g144_2": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "g144_3": {
+   "section": "lesen",
+   "accept": [
+    "A"
+   ]
+  },
+  "g144_4": {
+   "section": "lesen",
+   "accept": [
+    "E"
+   ]
+  },
+  "g144_5": {
+   "section": "lesen",
+   "accept": [
+    "B"
+   ]
+  },
+  "g144_6": {
+   "section": "lesen",
+   "accept": [
+    "G"
+   ]
+  },
+  "g144_7": {
+   "section": "lesen",
+   "accept": [
+    "C"
+   ]
+  },
   "g145_1": {
    "section": "lesen",
    "accept": [
@@ -519,6 +569,54 @@
    "section": "hoeren",
    "accept": [
     "weißt"
+   ]
+  },
+  "q150_1": {
+   "section": "hoeren",
+   "accept": [
+    "a"
+   ]
+  },
+  "q150_2": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "q150_3": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "q150_4": {
+   "section": "hoeren",
+   "accept": [
+    "c"
+   ]
+  },
+  "q150_5": {
+   "section": "hoeren",
+   "accept": [
+    "c"
+   ]
+  },
+  "q150_6": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "q150_7": {
+   "section": "hoeren",
+   "accept": [
+    "c"
+   ]
+  },
+  "q150_8": {
+   "section": "hoeren",
+   "accept": [
+    "a"
    ]
   }
  }

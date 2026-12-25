@@ -4,10 +4,14 @@
  "source": "VIZU-Deutsch B1 kalit.pdf",
  "sections": {
   "grammatik": {
-   "status": "unconfirmed"
+   "status": "confirmed",
+   "confirmed_on": "2026-12-25",
+   "basis": "cell positions checked on the book pages (overlay); answers from VIZU-Deutsch B1 kalit.pdf; section complete (every key has a cell)"
   },
   "lesen": {
-   "status": "unconfirmed"
+   "status": "confirmed",
+   "confirmed_on": "2026-12-25",
+   "basis": "cell positions checked on the book pages (overlay); answers from VIZU-Deutsch B1 kalit.pdf; section complete (every key has a cell)"
   },
   "hoeren": {
    "status": "confirmed",
@@ -15,22 +19,232 @@
    "basis": "cell positions checked on the book pages (overlay); answers from VIZU-Deutsch B1 kalit.pdf; section complete (every key has a cell)"
   },
   "wiederholung": {
-   "status": "unconfirmed"
+   "status": "confirmed",
+   "confirmed_on": "2026-12-25",
+   "basis": "cell positions checked on the book pages (overlay); answers from VIZU-Deutsch B1 kalit.pdf; section complete (every key has a cell)"
   }
  },
  "check": [
-  "Grammatik: 1 Schlüsselpunkte ohne Zelle (Nr. 12…)",
-  "Lesen S.182: Zellen nicht platziert (Anzahl passt nicht zum Schlüssel) – nur Buchseite + Notizfeld",
-  "Lesen S.184: Zellen nicht platziert (Anzahl passt nicht zum Schlüssel) – nur Buchseite + Notizfeld",
-  "Lesen: 1 Schlüsselpunkte ohne Zelle (Nr. 4…)",
-  "Lesen: freie / nicht automatisch prüfbare Aufgabe (Kreuzworträtsel, Zuordnung ohne Lücke o. Ä.) – Notizfeld",
   "Schreiben: 2 Seiten, 1 Aufgaben (Anzahl aus dem Schlüssel / Standard abgeleitet) – bitte prüfen",
-  "Sprechen: 2 Seiten, 2 Aufgaben (Anzahl aus dem Schlüssel / Standard abgeleitet) – bitte prüfen",
-  "Wiederholung 3 S.193: Zellen nicht platziert",
-  "Wiederholung 3 S.194: Zellen nicht platziert",
-  "Wiederholung 3: 19 Schlüsselpunkte ohne Zelle"
+  "Sprechen: 2 Seiten, 2 Aufgaben (Anzahl aus dem Schlüssel / Standard abgeleitet) – bitte prüfen"
  ],
  "answers": {
+  "g186_1": {
+   "section": "hoeren",
+   "accept": [
+    "tun"
+   ]
+  },
+  "g186_2": {
+   "section": "hoeren",
+   "accept": [
+    "sprechen"
+   ]
+  },
+  "g186_3": {
+   "section": "hoeren",
+   "accept": [
+    "ausrichten"
+   ]
+  },
+  "g186_4": {
+   "section": "hoeren",
+   "accept": [
+    "Arbeitsverträge"
+   ]
+  },
+  "g186_5": {
+   "section": "hoeren",
+   "accept": [
+    "zurückruft"
+   ]
+  },
+  "g186_6": {
+   "section": "hoeren",
+   "accept": [
+    "Verträgen"
+   ]
+  },
+  "g186_7": {
+   "section": "hoeren",
+   "accept": [
+    "Bescheid"
+   ]
+  },
+  "q193_1": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "q193_2": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "q193_3": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "q193_4": {
+   "section": "wiederholung",
+   "accept": [
+    "c"
+   ]
+  },
+  "q193_5": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "g193_1": {
+   "section": "wiederholung",
+   "accept": [
+    "den"
+   ]
+  },
+  "g193_2": {
+   "section": "wiederholung",
+   "accept": [
+    "denen"
+   ]
+  },
+  "g193_3": {
+   "section": "wiederholung",
+   "accept": [
+    "dessen"
+   ]
+  },
+  "g193_4": {
+   "section": "wiederholung",
+   "accept": [
+    "dem"
+   ]
+  },
+  "g193_5": {
+   "section": "wiederholung",
+   "accept": [
+    "die"
+   ]
+  },
+  "q194_1": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "q194_2": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "q194_3": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "q194_4": {
+   "section": "wiederholung",
+   "accept": [
+    "c"
+   ]
+  },
+  "q194_5": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "g194_1": {
+   "section": "wiederholung",
+   "accept": [
+    "des"
+   ]
+  },
+  "g194_2": {
+   "section": "wiederholung",
+   "accept": [
+    "der"
+   ]
+  },
+  "g194_3": {
+   "section": "wiederholung",
+   "accept": [
+    "einer"
+   ]
+  },
+  "g194_4": {
+   "section": "wiederholung",
+   "accept": [
+    "Wenn"
+   ]
+  },
+  "q196_1": {
+   "section": "wiederholung",
+   "accept": [
+    "R"
+   ]
+  },
+  "q196_2": {
+   "section": "wiederholung",
+   "accept": [
+    "F"
+   ]
+  },
+  "q196_3": {
+   "section": "wiederholung",
+   "accept": [
+    "F"
+   ]
+  },
+  "q196_4": {
+   "section": "wiederholung",
+   "accept": [
+    "R"
+   ]
+  },
+  "q196_5": {
+   "section": "wiederholung",
+   "accept": [
+    "F"
+   ]
+  },
+  "q197_1": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "q197_2": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "q197_3": {
+   "section": "wiederholung",
+   "accept": [
+    "c"
+   ]
+  },
+  "q197_4": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "q197_5": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
   "g176_1": {
    "section": "grammatik",
    "accept": [
@@ -238,7 +452,8 @@
   "g178_11": {
    "section": "grammatik",
    "accept": [
-    "innerhalb yoki außerhalb"
+    "innerhalb",
+    "außerhalb"
    ]
   },
   "g178_12": {
@@ -317,6 +532,12 @@
     "aufgrund"
    ]
   },
+  "g179_12": {
+   "section": "grammatik",
+   "accept": [
+    "außerhalb"
+   ]
+  },
   "q180_1": {
    "section": "lesen",
    "accept": [
@@ -359,178 +580,10 @@
     "F"
    ]
   },
-  "g186_1": {
-   "section": "hoeren",
-   "accept": [
-    "tun"
-   ]
-  },
-  "g186_2": {
-   "section": "hoeren",
-   "accept": [
-    "sprechen"
-   ]
-  },
-  "g186_3": {
-   "section": "hoeren",
-   "accept": [
-    "ausrichten"
-   ]
-  },
-  "g186_4": {
-   "section": "hoeren",
-   "accept": [
-    "Arbeitsverträge"
-   ]
-  },
-  "g186_5": {
-   "section": "hoeren",
-   "accept": [
-    "zurückruft"
-   ]
-  },
-  "g186_6": {
-   "section": "hoeren",
-   "accept": [
-    "Verträgen"
-   ]
-  },
-  "g186_7": {
-   "section": "hoeren",
-   "accept": [
-    "Bescheid"
-   ]
-  },
-  "g195_1": {
-   "section": "wiederholung",
-   "accept": [
-    "xabar"
-   ]
-  },
-  "g195_2": {
-   "section": "wiederholung",
-   "accept": [
-    "yuklab olmoq"
-   ]
-  },
-  "g195_3": {
-   "section": "wiederholung",
-   "accept": [
-    "harakat"
-   ]
-  },
-  "g195_4": {
-   "section": "wiederholung",
-   "accept": [
-    "sug‘urta kassasi"
-   ]
-  },
-  "g195_5": {
-   "section": "wiederholung",
-   "accept": [
-    "ijara haqi"
-   ]
-  },
-  "g195_6": {
-   "section": "wiederholung",
-   "accept": [
-    "ko‘chib o‘tmoq"
-   ]
-  },
-  "g195_7": {
-   "section": "wiederholung",
-   "accept": [
-    "das Netz"
-   ]
-  },
-  "g195_8": {
-   "section": "wiederholung",
-   "accept": [
-    "der Journalist"
-   ]
-  },
-  "g195_9": {
-   "section": "wiederholung",
-   "accept": [
-    "der Schmerz"
-   ]
-  },
-  "g195_10": {
-   "section": "wiederholung",
-   "accept": [
-    "das Medikament"
-   ]
-  },
-  "g195_11": {
-   "section": "wiederholung",
-   "accept": [
-    "das Gebäude"
-   ]
-  },
-  "g195_12": {
-   "section": "wiederholung",
-   "accept": [
-    "der Balkon"
-   ]
-  },
-  "q196_1": {
-   "section": "wiederholung",
+  "q181_4": {
+   "section": "lesen",
    "accept": [
     "R"
-   ]
-  },
-  "q196_2": {
-   "section": "wiederholung",
-   "accept": [
-    "F"
-   ]
-  },
-  "q196_3": {
-   "section": "wiederholung",
-   "accept": [
-    "F"
-   ]
-  },
-  "q196_4": {
-   "section": "wiederholung",
-   "accept": [
-    "R"
-   ]
-  },
-  "q196_5": {
-   "section": "wiederholung",
-   "accept": [
-    "F"
-   ]
-  },
-  "q197_1": {
-   "section": "wiederholung",
-   "accept": [
-    "b"
-   ]
-  },
-  "q197_2": {
-   "section": "wiederholung",
-   "accept": [
-    "a"
-   ]
-  },
-  "q197_3": {
-   "section": "wiederholung",
-   "accept": [
-    "c"
-   ]
-  },
-  "q197_4": {
-   "section": "wiederholung",
-   "accept": [
-    "b"
-   ]
-  },
-  "q197_5": {
-   "section": "wiederholung",
-   "accept": [
-    "a"
    ]
   }
  }

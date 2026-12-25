@@ -4,16 +4,17 @@
  "source": "VIZU-Deutsch B1 kalit.pdf",
  "sections": {
   "lesen": {
-   "status": "unconfirmed"
+   "status": "confirmed",
+   "confirmed_on": "2026-12-25",
+   "basis": "cell positions checked on the book pages (overlay); answers from VIZU-Deutsch B1 kalit.pdf; section complete (every key has a cell)"
   },
   "hoeren": {
-   "status": "unconfirmed"
+   "status": "confirmed",
+   "confirmed_on": "2026-12-25",
+   "basis": "cell positions checked on the book pages (overlay); answers from VIZU-Deutsch B1 kalit.pdf; section complete (every key has a cell)"
   }
  },
  "check": [
-  "Lesen: freie / nicht automatisch prüfbare Aufgabe (Kreuzworträtsel, Zuordnung ohne Lücke o. Ä.) – Notizfeld",
-  "Hoeren S.210: Zellen nicht platziert (Anzahl passt nicht zum Schlüssel) – nur Buchseite + Notizfeld",
-  "Hoeren: 3 Schlüsselpunkte ohne Zelle (Nr. 1…)",
   "Schreiben: 2 Seiten, 2 Aufgaben (Anzahl aus dem Schlüssel / Standard abgeleitet) – bitte prüfen",
   "Sprechen: 2 Seiten, 2 Aufgaben (Anzahl aus dem Schlüssel / Standard abgeleitet) – bitte prüfen"
  ],
@@ -190,6 +191,42 @@
    "section": "hoeren",
    "accept": [
     "F"
+   ]
+  },
+  "q210_1": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "q210_2": {
+   "section": "hoeren",
+   "accept": [
+    "a"
+   ]
+  },
+  "q210_3": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "q210_4": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "q210_5": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "q210_6": {
+   "section": "hoeren",
+   "accept": [
+    "c"
    ]
   }
  }
