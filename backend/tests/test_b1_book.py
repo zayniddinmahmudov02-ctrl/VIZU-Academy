@@ -68,7 +68,24 @@ class TestB1BookService(unittest.TestCase):
             for cid, item in keyed["answers"].items():
                 self.assertTrue(item["accept"], cid)
                 self.assertIn(item["section"], keyed["sections"], cid)
-                self.assertEqual(keyed["sections"][item["section"]]["status"], "unconfirmed", "no key is confirmed by the owner yet")
+                self.assertIn(keyed["sections"][item["section"]]["status"], ("confirmed", "unconfirmed"))
+            # a section is only confirmed when it is complete: a free "notes" box means some keys have no cell, and a closed section would then be
+            # graded on the few cells that exist (100 % for 7 of 22 tasks)
+            for sec, info in keyed["sections"].items():
+                if info.get("status") == "confirmed":
+                    blocks: list[dict] = []
+
+                    def collect(node):
+                        if isinstance(node, dict):
+                            blocks.append(node)
+                            for v in node.values():
+                                collect(v)
+                        elif isinstance(node, list):
+                            for v in node:
+                                collect(v)
+
+                    collect(data["sections"].get(sec, []))
+                    self.assertFalse([b for b in blocks if b.get("type") == "notes"], f"lesson {number} {sec}: confirmed but has a notes box")
         d3 = b1_book.layout(3)
         self.assertIn("wiederholung", d3["sections"])
         # a Wiederholung task is not one of the lesson's own tasks (Mein Weg counts b1b-L03-... only)
@@ -344,7 +361,7 @@ class TestB1BookEndpoints(unittest.TestCase):
         self.client.put(self.url("B1-3", "answers"), json={"answers": {grammar[0]: "zu reisen", grammar[1]: "machen", "w1_65_1": "a", "w1_65_2": "c"}})
         r = self.client.post(self.url("B1-3", "submit/grammatik"))
         self.assertEqual(r.status_code, 200, r.text)
-        self.assertEqual(r.json(), {"submitted": True, "graded": False, "total": 32})
+        self.assertEqual({k: r.json()[k] for k in ("submitted", "graded", "total", "correct")}, {"submitted": True, "graded": True, "total": 32, "correct": 1})  # lesson 3 Grammatik key is confirmed
         self.client.put(self.url("B1-3", "answers"), json={"answers": {grammar[0]: "x"}})  # locked after the hand-in
         self.assertEqual(self.client.get(self.url("B1-3", "state")).json()["answers"][grammar[0]], "zu reisen")
         r = self.client.post(self.url("B1-3", "submit/wiederholung"))
