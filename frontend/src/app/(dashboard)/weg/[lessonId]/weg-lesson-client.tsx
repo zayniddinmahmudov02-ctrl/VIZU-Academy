@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { useQueryClient } from "@tanstack/react-query";
 import { ArrowLeft, ArrowRight, Check, LayoutList } from "lucide-react";
@@ -44,6 +45,8 @@ const SPLIT: WegSheet[] = ["lesen", "hoeren", "schreiben", "sprechen"];
 export default function WegLessonClient({ lessonId }: { lessonId: string }) {
   const { t } = useTranslation();
   const queryClient = useQueryClient();
+  // /weg/<id>?sheet=wiederholung: the star of the map opens that lesson on its Wiederholung tab (a client navigation changes the hash too late)
+  const initialSheet = useSearchParams().get("sheet");
   const { data, isLoading, error, refetch } = useLmsLesson(lessonId);
   useLmsLessonSync(lessonId);
   // B1 lessons that already have a book-page edition show the scanned book pages with the cells on top (the layout endpoint answers 404 -> null
@@ -54,7 +57,7 @@ export default function WegLessonClient({ lessonId }: { lessonId: string }) {
   const sheets = useMemo(() => [...wegSheets(data?.lesson.level), ...(hasRepeat ? (["wiederholung"] as WegSheet[]) : [])], [data?.lesson.level, hasRepeat]);
   // the sheet is kept in the URL hash (#lesen) so a reload or a shared link opens the same sheet; the page is data-driven, so the first
   // render is the skeleton and reading the hash here causes no hydration difference
-  const [wanted, setCurrent] = useState<WegSheet>(() => (typeof window === "undefined" ? "video" : (window.location.hash.replace("#", "") as WegSheet) || "video"));
+  const [wanted, setCurrent] = useState<WegSheet>(() => (typeof window === "undefined" ? "video" : (window.location.hash.replace("#", "") as WegSheet) || (initialSheet as WegSheet) || "video"));
   const current = sheets.includes(wanted) ? wanted : "video";
   const go = useCallback((s: WegSheet) => {
     setCurrent(s);

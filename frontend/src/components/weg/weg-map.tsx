@@ -9,6 +9,7 @@ import { lmsKeys } from "@/features/lms/hooks/use-lms";
 import { getLmsLevel } from "@/features/lms/services/lms-service";
 import type { LmsLevel, LmsLevelSummary } from "@/features/lms/types";
 import { WEG_COLOR, layoutRoad, wegHref, type Point } from "@/features/lms/weg";
+import { WEG_STARS, useWegStars } from "@/features/lms/weg-stars";
 import { useTranslation } from "@/lib/i18n/use-translation";
 
 import WegLevelPanel from "./weg-level-panel";
@@ -57,6 +58,23 @@ interface Layout {
   dots: Point[][];
 }
 
+/** Where the marker that follows lesson `after` sits: beside the road, half way between that lesson's dot and the next one, pushed `off` px
+ * to the side so it never covers a numbered dot; its label goes further out, away from the road. The closing marker (`final`) sits on the
+ * other side of the last dot, clear of the next level's circle. */
+function starPoint(dots: Point[], after: number, off: number, final: boolean): Point & { lx: number; ly: number } {
+  const last = dots.length - 1;
+  const i = final ? last : Math.min(Math.max(after - 1, 0), last);
+  const a = dots[i];
+  const b = i < last ? dots[i + 1] : { x: a.x + (a.x - (dots[i - 1]?.x ?? a.x - 1)), y: a.y + (a.y - (dots[i - 1]?.y ?? a.y)) };
+  const dx = b.x - a.x, dy = b.y - a.y;
+  const len = Math.hypot(dx, dy) || 1;
+  const k = final ? 0 : i < last ? 0.5 : 0.7;
+  const nx = (final ? 1 : -1) * (dy / len), ny = (final ? -1 : 1) * (dx / len); // unit normal, the "outer" side of the road (the other one for the closing marker)
+  const x = a.x + dx * k + nx * off, y = a.y + dy * k + ny * off;
+  return { x, y, lx: x + nx * 19, ly: y + ny * 19 + 3 };
+}
+const STAR_PATH = "M0 -13 3.8 -4.6 13 -4 5.9 2.2 8.2 11 0 6.3 -8.2 11 -5.9 2.2 -13 -4 -3.8 -4.6Z";
+
 /** "Mein Weg nach Deutschland": the course map — a road from home (Namangan) to the Brandenburger Tor with the five level circles
  * (A1 blue ... C1 violet) and one numbered dot per lesson. Every number (lessons per level, done) comes from the server (`levels` =
  * GET /lms/levels, the lesson cards = GET /lms/levels/{level}); a big or a small circle opens the level panel. */
@@ -70,6 +88,7 @@ export default function WegMap({ levels }: { levels: LmsLevelSummary[] }) {
   const router = useRouter();
   const queryClient = useQueryClient();
   const [going, setGoing] = useState<string | null>(null); // "A1-3": the lesson dot that is being opened
+  const [starsOn] = useWegStars();
 
   // The lesson cards of a level are loaded for the levels the student has progress in (their dots show "done") and for the level that is
   // open in the panel — not all five at once: each is a full level overview on the server.
@@ -85,14 +104,14 @@ export default function WegMap({ levels }: { levels: LmsLevelSummary[] }) {
   const byLevel = new Map<string, LmsLevel | undefined>(levels.map((l, i) => [l.level, details[i]?.data]));
   /** One click on a lesson dot opens that lesson (/weg/[lessonId]); a closed lesson opens with its purchase sheet. The lesson cards of a level
    * the student has no progress in are loaded on the click (same query as the panel). Without a card ("soon") the panel opens instead. */
-  const openLesson = async (level: string, n: number) => {
-    const key = `${level}-${n}`;
+  const openLesson = async (level: string, n: number, hash = "") => {
+    const key = `${level}-${n}${hash}`;
     if (going) return;
     setGoing(key);
     try {
       const detail: LmsLevel = byLevel.get(level) ?? (await queryClient.fetchQuery({ queryKey: lmsKeys.level(level), queryFn: () => getLmsLevel(level), staleTime: 30_000 }));
       const card = detail.lessons.find((l) => l.number === n);
-      if (card) router.push(wegHref(card.id));
+      if (card) router.push(wegHref(card.id) + hash);
       else setOpen({ level, lesson: n });
     } catch {
       setOpen({ level, lesson: n }); // the panel shows the loading / error state of the level
@@ -212,6 +231,22 @@ export default function WegMap({ levels }: { levels: LmsLevelSummary[] }) {
                       <circle cx={p.x} cy={p.y} r={vertical ? 19 : 15} fill="transparent" stroke="none" />
                       <circle cx={p.x} cy={p.y} r={vertical ? 13 : 10} fill={finished ? color : "#fff"} stroke={finished ? "#ffce00" : color} strokeWidth={2.5} />
                       <text x={p.x} y={p.y + (vertical ? 4 : 3)} textAnchor="middle" fontSize={vertical ? 11 : 9} fontWeight={700} fill={finished ? "#fff" : "#141c36"} pointerEvents="none">{n}</text>
+                    </g>
+                  );
+                })}
+                {starsOn && (WEG_STARS[lv.level] ?? []).map((s) => {
+                  const pt = starPoint(layout.dots[li], s.after, vertical ? 30 : 25, !!s.final);
+                  const label = s.final ? t("weg.starFinal") : s.id;
+                  const aria = s.final ? t("weg.starFinalAria") : t("weg.starAria", { n: s.after });
+                  return (
+                    <g key={s.id} className="weg-star" tabIndex={0} role="button" aria-label={`${lv.level} ${aria}`} data-testid="weg-star"
+                       data-level={lv.level} data-after={s.after} data-kind={s.final ? "final" : "unit"} aria-busy={going === `${lv.level}-${s.after}?sheet=wiederholung`}
+                       style={{ cursor: going ? "progress" : "pointer", outline: "none" }}
+                       onClick={() => void openLesson(lv.level, s.after, "?sheet=wiederholung")}
+                       onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), void openLesson(lv.level, s.after, "?sheet=wiederholung"))}>
+                      <circle cx={pt.x} cy={pt.y} r={vertical ? 20 : 17} fill="transparent" stroke="none" />
+                      <path d={STAR_PATH} transform={`translate(${pt.x} ${pt.y}) scale(${vertical ? 1.15 : 1})`} fill="#ffce00" stroke={color} strokeWidth={2} strokeLinejoin="round" />
+                      <text x={pt.lx} y={pt.ly} textAnchor="middle" fontSize={vertical ? 11 : 9} fontWeight={800} fill="#141c36" pointerEvents="none">{label}</text>
                     </g>
                   );
                 })}

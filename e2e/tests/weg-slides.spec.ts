@@ -30,6 +30,32 @@ test.describe("Mein Weg sheets", () => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1);
   });
 
+  test("map: Wiederholung / Abschluss stars on the B1 stretch (not lessons), a click opens the lesson's Wiederholung tab, the setting hides them", async ({ page }) => {
+    const email = await createStudent();
+    await loginViaForm(page, email, PASSWORD);
+    await expect(page).toHaveURL(/\/dashboard/);
+    await page.goto("/kurse");
+    await page.getByTestId("weg-map").waitFor();
+    const stars = page.getByTestId("weg-star");
+    await expect(stars).toHaveCount(7); // W1-W6 + the closing test, B1 only
+    await expect(page.locator('[data-testid="weg-star"][data-level="B1"]')).toHaveCount(7);
+    await expect(page.locator('[data-testid="weg-star"][data-kind="final"]')).toHaveCount(1);
+    await expect(page.locator('[data-testid="weg-dot"][data-level="B1"]')).toHaveCount(20); // the stars are not lesson dots
+    await stars.nth(1).dispatchEvent("click"); // W2 follows lesson 6 (closed without a purchase: the lesson opens with its purchase sheet)
+    await expect(page).toHaveURL(/\/weg\/.+\?sheet=wiederholung/);
+    await expect(page.getByTestId("lms-purchase-modal")).toBeVisible();
+
+    await page.goto("/settings");
+    const sw = page.getByTestId("settings-weg-stars-switch");
+    await expect(sw).toHaveAttribute("aria-checked", "true");
+    await sw.click();
+    await expect(sw).toHaveAttribute("aria-checked", "false");
+    await page.goto("/kurse");
+    await page.getByTestId("weg-map").waitFor();
+    await expect(page.locator('[data-testid="weg-dot"]').first()).toBeVisible();
+    await expect(page.getByTestId("weg-star")).toHaveCount(0);
+  });
+
   test("slide look: big text, no pictures on Wortschatz / Grammatik / Natijalar, no horizontal scroll", async ({ page }) => {
     const email = await createStudent();
     await loginViaForm(page, email, PASSWORD);

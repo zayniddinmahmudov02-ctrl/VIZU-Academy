@@ -23,6 +23,7 @@ import {
 import type { Crop } from "@/features/profile/utils/photo-crop";
 import DeleteAccountCard from "@/features/account-deletion/components/delete-account-card";
 import PhoneVerificationSettingsCard from "@/features/verification/components/phone-verification-settings-card";
+import WegStarsCard from "@/components/weg/weg-stars-card";
 import MultilevelProfileResultsCard from "@/features/vorbereitung/components/multilevel/profile-results-card";
 import { useTranslation } from "@/lib/i18n/use-translation";
 
@@ -157,6 +158,7 @@ export default function SettingsPage() {
               <PhoneVerificationSettingsCard />
               <DeleteAccountCard />
               <LanguageCard />
+              <WegStarsCard />
               <AccountInfoCard user={user} />
             </div>
           </div>

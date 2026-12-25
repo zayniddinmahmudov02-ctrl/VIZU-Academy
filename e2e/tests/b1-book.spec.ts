@@ -150,6 +150,12 @@ test.describe("B1 book pages", () => {
     await expect(sp.getByTestId("b1-closed-score")).toHaveCount(0);
     await sp.getByTestId("weg-tab").filter({ hasText: "Grammatik" }).click();
     await expect(sp.locator('[data-testid="b1-gap"][data-cell="g47_1"]')).toBeVisible({ timeout: 20_000 });
+    // the W1 star of the map (after lesson 3) opens this lesson on its Wiederholung tab
+    await sp.goto("/kurse");
+    await sp.getByTestId("weg-map").waitFor();
+    await sp.locator('[data-testid="weg-star"][data-after="3"]').dispatchEvent("click");
+    await expect(sp).toHaveURL(/\/weg\/.+\?sheet=wiederholung/);
+    await expect(sp.locator('[data-testid="weg-tab"][data-sheet="wiederholung"]')).toHaveAttribute("aria-current", "page", { timeout: 20_000 });
     await staff.close();
   });
 
