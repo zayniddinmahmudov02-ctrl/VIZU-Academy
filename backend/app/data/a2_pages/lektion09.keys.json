@@ -3,9 +3,6 @@
  "level": "A2",
  "source": "VIZU-Deutsch_A2_Kalitlar.pdf",
  "sections": {
-  "grammatik": {
-   "status": "confirmed"
-  },
   "lesen": {
    "status": "confirmed"
   },
@@ -17,258 +14,6 @@
   }
  },
  "answers": {
-  "p170_1": {
-   "section": "grammatik",
-   "accept": [
-    "Sie arbeitet viel, damit sie mehr Geld verdient.",
-    "Sie arbeitet viel, damit sie mehr Geld verdient",
-    "Sie arbeitet viel damit sie mehr Geld verdient.",
-    "Sie arbeitet viel damit sie mehr Geld verdient"
-   ]
-  },
-  "p170_2": {
-   "section": "grammatik",
-   "accept": [
-    "Wir sparen Geld, damit wir ein Auto kaufen können.",
-    "Wir sparen Geld, damit wir ein Auto kaufen können",
-    "Wir sparen Geld damit wir ein Auto kaufen können.",
-    "Wir sparen Geld damit wir ein Auto kaufen können"
-   ]
-  },
-  "p170_3": {
-   "section": "grammatik",
-   "accept": [
-    "Er geht früh schlafen, damit er morgen fit ist.",
-    "Er geht früh schlafen, damit er morgen fit ist",
-    "Er geht früh schlafen damit er morgen fit ist.",
-    "Er geht früh schlafen damit er morgen fit ist"
-   ]
-  },
-  "p170_4": {
-   "section": "grammatik",
-   "accept": [
-    "Ich kaufe ein Geschenk, damit meine Mutter sich freut.",
-    "Ich kaufe ein Geschenk, damit meine Mutter sich freut",
-    "Ich kaufe ein Geschenk damit meine Mutter sich freut.",
-    "Ich kaufe ein Geschenk damit meine Mutter sich freut"
-   ]
-  },
-  "p170_5": {
-   "section": "grammatik",
-   "accept": [
-    "Sie übt jeden Tag, damit sie die Prüfung besteht.",
-    "Sie übt jeden Tag, damit sie die Prüfung besteht",
-    "Sie übt jeden Tag damit sie die Prüfung besteht.",
-    "Sie übt jeden Tag damit sie die Prüfung besteht"
-   ]
-  },
-  "p170_6": {
-   "section": "grammatik",
-   "accept": [
-    "Wir fahren langsam, damit wir sicher ankommen.",
-    "Wir fahren langsam, damit wir sicher ankommen",
-    "Wir fahren langsam damit wir sicher ankommen.",
-    "Wir fahren langsam damit wir sicher ankommen"
-   ]
-  },
-  "p170_7": {
-   "section": "grammatik",
-   "accept": [
-    "Er trainiert viel, damit er stärker wird.",
-    "Er trainiert viel, damit er stärker wird",
-    "Er trainiert viel damit er stärker wird.",
-    "Er trainiert viel damit er stärker wird"
-   ]
-  },
-  "p170_8": {
-   "section": "grammatik",
-   "accept": [
-    "Ich erkläre dir das, damit du es verstehst.",
-    "Ich erkläre dir das, damit du es verstehst",
-    "Ich erkläre dir das damit du es verstehst.",
-    "Ich erkläre dir das damit du es verstehst"
-   ]
-  },
-  "p170_9": {
-   "section": "grammatik",
-   "accept": [
-    "Sie nimmt einen Regenschirm, damit sie nicht nass wird.",
-    "Sie nimmt einen Regenschirm, damit sie nicht nass wird",
-    "Sie nimmt einen Regenschirm damit sie nicht nass wird.",
-    "Sie nimmt einen Regenschirm damit sie nicht nass wird"
-   ]
-  },
-  "p170_10": {
-   "section": "grammatik",
-   "accept": [
-    "Wir lernen Grammatik, damit wir besser sprechen.",
-    "Wir lernen Grammatik, damit wir besser sprechen",
-    "Wir lernen Grammatik damit wir besser sprechen.",
-    "Wir lernen Grammatik damit wir besser sprechen"
-   ]
-  },
-  "p170_11": {
-   "section": "grammatik",
-   "accept": [
-    "Er liest ein Buch, damit er neue Wörter lernt.",
-    "Er liest ein Buch, damit er neue Wörter lernt",
-    "Er liest ein Buch damit er neue Wörter lernt.",
-    "Er liest ein Buch damit er neue Wörter lernt"
-   ]
-  },
-  "p170_12": {
-   "section": "grammatik",
-   "accept": [
-    "Ich rufe dich an, damit wir alles besprechen.",
-    "Ich rufe dich an, damit wir alles besprechen",
-    "Ich rufe dich an damit wir alles besprechen.",
-    "Ich rufe dich an damit wir alles besprechen"
-   ]
-  },
-  "p170_13": {
-   "section": "grammatik",
-   "accept": [
-    "Sie kauft Obst, damit sie gesund bleibt.",
-    "Sie kauft Obst, damit sie gesund bleibt",
-    "Sie kauft Obst damit sie gesund bleibt.",
-    "Sie kauft Obst damit sie gesund bleibt"
-   ]
-  },
-  "p170_14": {
-   "section": "grammatik",
-   "accept": [
-    "Wir wiederholen die Lektion, damit wir alles gut verstehen.",
-    "Wir wiederholen die Lektion, damit wir alles gut verstehen",
-    "Wir wiederholen die Lektion damit wir alles gut verstehen.",
-    "Wir wiederholen die Lektion damit wir alles gut verstehen"
-   ]
-  },
-  "p171_1": {
-   "section": "grammatik",
-   "accept": [
-    "Sie arbeitet viel, um mehr Geld zu verdienen.",
-    "Sie arbeitet viel, um mehr Geld zu verdienen",
-    "Sie arbeitet viel um mehr Geld zu verdienen.",
-    "Sie arbeitet viel um mehr Geld zu verdienen"
-   ]
-  },
-  "p171_2": {
-   "section": "grammatik",
-   "accept": [
-    "Wir sparen Geld, um ein Auto zu kaufen.",
-    "Wir sparen Geld, um ein Auto zu kaufen",
-    "Wir sparen Geld um ein Auto zu kaufen.",
-    "Wir sparen Geld um ein Auto zu kaufen"
-   ]
-  },
-  "p171_3": {
-   "section": "grammatik",
-   "accept": [
-    "Er geht früh schlafen, um morgen fit zu sein.",
-    "Er geht früh schlafen, um morgen fit zu sein",
-    "Er geht früh schlafen um morgen fit zu sein.",
-    "Er geht früh schlafen um morgen fit zu sein"
-   ]
-  },
-  "p171_4": {
-   "section": "grammatik",
-   "accept": [
-    "Ich kaufe ein Geschenk, um meine Mutter glücklich zu machen.",
-    "Ich kaufe ein Geschenk, um meine Mutter glücklich zu machen",
-    "Ich kaufe ein Geschenk um meine Mutter glücklich zu machen.",
-    "Ich kaufe ein Geschenk um meine Mutter glücklich zu machen"
-   ]
-  },
-  "p171_5": {
-   "section": "grammatik",
-   "accept": [
-    "Sie übt jeden Tag, um die Prüfung zu bestehen.",
-    "Sie übt jeden Tag, um die Prüfung zu bestehen",
-    "Sie übt jeden Tag um die Prüfung zu bestehen.",
-    "Sie übt jeden Tag um die Prüfung zu bestehen"
-   ]
-  },
-  "p171_6": {
-   "section": "grammatik",
-   "accept": [
-    "Wir fahren langsam, um sicher anzukommen.",
-    "Wir fahren langsam, um sicher anzukommen",
-    "Wir fahren langsam um sicher anzukommen.",
-    "Wir fahren langsam um sicher anzukommen"
-   ]
-  },
-  "p171_7": {
-   "section": "grammatik",
-   "accept": [
-    "Er trainiert viel, um stärker zu werden.",
-    "Er trainiert viel, um stärker zu werden",
-    "Er trainiert viel um stärker zu werden.",
-    "Er trainiert viel um stärker zu werden"
-   ]
-  },
-  "p171_8": {
-   "section": "grammatik",
-   "accept": [
-    "Ich erkläre dir das, um dir zu helfen.",
-    "Ich erkläre dir das, um dir zu helfen",
-    "Ich erkläre dir das um dir zu helfen.",
-    "Ich erkläre dir das um dir zu helfen"
-   ]
-  },
-  "p171_9": {
-   "section": "grammatik",
-   "accept": [
-    "Sie nimmt einen Regenschirm, um nicht nass zu werden.",
-    "Sie nimmt einen Regenschirm, um nicht nass zu werden",
-    "Sie nimmt einen Regenschirm um nicht nass zu werden.",
-    "Sie nimmt einen Regenschirm um nicht nass zu werden"
-   ]
-  },
-  "p171_10": {
-   "section": "grammatik",
-   "accept": [
-    "Wir lernen Grammatik, um besser zu sprechen.",
-    "Wir lernen Grammatik, um besser zu sprechen",
-    "Wir lernen Grammatik um besser zu sprechen.",
-    "Wir lernen Grammatik um besser zu sprechen"
-   ]
-  },
-  "p171_11": {
-   "section": "grammatik",
-   "accept": [
-    "Er liest ein Buch, um neue Wörter zu lernen.",
-    "Er liest ein Buch, um neue Wörter zu lernen",
-    "Er liest ein Buch um neue Wörter zu lernen.",
-    "Er liest ein Buch um neue Wörter zu lernen"
-   ]
-  },
-  "p171_12": {
-   "section": "grammatik",
-   "accept": [
-    "Ich rufe dich an, um alles zu besprechen.",
-    "Ich rufe dich an, um alles zu besprechen",
-    "Ich rufe dich an um alles zu besprechen.",
-    "Ich rufe dich an um alles zu besprechen"
-   ]
-  },
-  "p171_13": {
-   "section": "grammatik",
-   "accept": [
-    "Sie kauft Obst, um gesund zu bleiben.",
-    "Sie kauft Obst, um gesund zu bleiben",
-    "Sie kauft Obst um gesund zu bleiben.",
-    "Sie kauft Obst um gesund zu bleiben"
-   ]
-  },
-  "p171_14": {
-   "section": "grammatik",
-   "accept": [
-    "Wir wiederholen die Lektion, um alles gut zu verstehen.",
-    "Wir wiederholen die Lektion, um alles gut zu verstehen",
-    "Wir wiederholen die Lektion um alles gut zu verstehen.",
-    "Wir wiederholen die Lektion um alles gut zu verstehen"
-   ]
-  },
   "p174_1": {
    "section": "lesen",
    "accept": [
@@ -320,49 +65,37 @@
   "p175_1": {
    "section": "hoeren",
    "accept": [
-    "F (Zeitung)",
-    "F",
-    "F Zeitung"
+    "F"
    ]
   },
   "p175_2": {
    "section": "hoeren",
    "accept": [
-    "A (Podcast)",
-    "A",
-    "A Podcast"
+    "A"
    ]
   },
   "p175_3": {
    "section": "hoeren",
    "accept": [
-    "D (Radio)",
-    "D",
-    "D Radio"
+    "D"
    ]
   },
   "p175_4": {
    "section": "hoeren",
    "accept": [
-    "B (Internet / soziale Medien)",
-    "B",
-    "B Internet / soziale Medien"
+    "B"
    ]
   },
   "p175_5": {
    "section": "hoeren",
    "accept": [
-    "C (Fernsehen)",
-    "C",
-    "C Fernsehen"
+    "C"
    ]
   },
   "p175_6": {
    "section": "hoeren",
    "accept": [
-    "E (Telefon / Anruf)",
-    "E",
-    "E Telefon / Anruf"
+    "E"
    ]
   },
   "p182_1": {

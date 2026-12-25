@@ -13,7 +13,7 @@
    "status": "confirmed"
   },
   "wiederholung": {
-   "status": "unconfirmed"
+   "status": "confirmed"
   }
  },
  "answers": {
@@ -179,42 +179,10 @@
     "Im Sommerlager"
    ]
   },
-  "p112_2": {
-   "section": "hoeren",
-   "accept": [
-    "Sie haben zusammen gespielt, besonders Fußball.",
-    "Sie haben zusammen gespielt, besonders Fußball",
-    "Sie haben zusammen gespielt besonders Fußball.",
-    "Sie haben zusammen gespielt besonders Fußball"
-   ]
-  },
-  "p112_3": {
-   "section": "hoeren",
-   "accept": [
-    "Jonas hat einen Fehler gemacht, Lukas wurde wütend und sagte, dass Jonas schlecht spielt.",
-    "Jonas hat einen Fehler gemacht, Lukas wurde wütend und sagte, dass Jonas schlecht spielt",
-    "Jonas hat einen Fehler gemacht Lukas wurde wütend und sagte dass Jonas schlecht spielt.",
-    "Jonas hat einen Fehler gemacht Lukas wurde wütend und sagte dass Jonas schlecht spielt"
-   ]
-  },
   "p112_4": {
    "section": "hoeren",
    "accept": [
     "Er war traurig"
-   ]
-  },
-  "p112_5": {
-   "section": "hoeren",
-   "accept": [
-    "Er ist zu Jonas gegangen und hat sich entschuldigt.",
-    "Er ist zu Jonas gegangen und hat sich entschuldigt"
-   ]
-  },
-  "p112_6": {
-   "section": "hoeren",
-   "accept": [
-    "Dass Respekt in einer Freundschaft sehr wichtig ist.",
-    "Dass Respekt in einer Freundschaft sehr wichtig ist"
    ]
   },
   "p112_7": {
@@ -223,45 +191,337 @@
     "Sie sind Brüder"
    ]
   },
-  "p112_8": {
-   "section": "hoeren",
+  "p119_1": {
+   "section": "wiederholung",
    "accept": [
-    "Im Ausland, in Deutschland.",
-    "Im Ausland, in Deutschland",
-    "Im Ausland in Deutschland.",
-    "Im Ausland in Deutschland"
+    "Ich habe keine Zeit, heute zu kochen.",
+    "Ich habe keine Zeit, heute zu kochen",
+    "Ich habe keine Zeit heute zu kochen.",
+    "Ich habe keine Zeit heute zu kochen"
    ]
   },
-  "p112_9": {
-   "section": "hoeren",
+  "p119_2": {
+   "section": "wiederholung",
    "accept": [
-    "Weil er viel lernen musste.",
-    "Weil er viel lernen musste"
+    "Er versucht, früh aufzustehen.",
+    "Er versucht, früh aufzustehen",
+    "Er versucht früh aufzustehen.",
+    "Er versucht früh aufzustehen"
    ]
   },
-  "p112_10": {
-   "section": "hoeren",
+  "p119_3": {
+   "section": "wiederholung",
    "accept": [
-    "Er war traurig und fühlte sich allein.",
-    "Er war traurig und fühlte sich allein"
+    "Sie lernt Deutsch, um in Deutschland zu studieren.",
+    "Sie lernt Deutsch, um in Deutschland zu studieren",
+    "Sie lernt Deutsch um in Deutschland zu studieren.",
+    "Sie lernt Deutsch um in Deutschland zu studieren"
    ]
   },
-  "p112_11": {
-   "section": "hoeren",
+  "p119_4": {
+   "section": "wiederholung",
    "accept": [
-    "Dass er viel Stress im Studium hat, aber Paul ihm sehr wichtig ist.",
-    "Dass er viel Stress im Studium hat, aber Paul ihm sehr wichtig ist",
-    "Dass er viel Stress im Studium hat aber Paul ihm sehr wichtig ist.",
-    "Dass er viel Stress im Studium hat aber Paul ihm sehr wichtig ist"
+    "Wir haben Lust, spazieren zu gehen.",
+    "Wir haben Lust, spazieren zu gehen",
+    "Wir haben Lust spazieren zu gehen.",
+    "Wir haben Lust spazieren zu gehen"
    ]
   },
-  "p112_12": {
-   "section": "hoeren",
+  "p119_5": {
+   "section": "wiederholung",
    "accept": [
-    "Dass man immer miteinander sprechen muss, besonders bei Problemen.",
-    "Dass man immer miteinander sprechen muss, besonders bei Problemen",
-    "Dass man immer miteinander sprechen muss besonders bei Problemen.",
-    "Dass man immer miteinander sprechen muss besonders bei Problemen"
+    "Ich spare Geld, um eine Wohnung zu mieten.",
+    "Ich spare Geld, um eine Wohnung zu mieten",
+    "Ich spare Geld um eine Wohnung zu mieten.",
+    "Ich spare Geld um eine Wohnung zu mieten"
+   ]
+  },
+  "p119_6": {
+   "section": "wiederholung",
+   "accept": [
+    "Ich bleibe im Bett, weil ich Fieber habe.",
+    "Ich bleibe im Bett, weil ich Fieber habe",
+    "Ich bleibe im Bett weil ich Fieber habe.",
+    "Ich bleibe im Bett weil ich Fieber habe"
+   ]
+  },
+  "p119_7": {
+   "section": "wiederholung",
+   "accept": [
+    "Wir wohnen auf dem Land, weil es dort ruhig ist.",
+    "Wir wohnen auf dem Land, weil es dort ruhig ist",
+    "Wir wohnen auf dem Land weil es dort ruhig ist.",
+    "Wir wohnen auf dem Land weil es dort ruhig ist"
+   ]
+  },
+  "p119_8": {
+   "section": "wiederholung",
+   "accept": [
+    "Er fährt mit der U-Bahn, weil sie schnell ist.",
+    "Er fährt mit der U-Bahn, weil sie schnell ist",
+    "Er fährt mit der U-Bahn weil sie schnell ist.",
+    "Er fährt mit der U-Bahn weil sie schnell ist"
+   ]
+  },
+  "p119_9": {
+   "section": "wiederholung",
+   "accept": [
+    "Sie ist müde, weil sie viel gearbeitet hat.",
+    "Sie ist müde, weil sie viel gearbeitet hat",
+    "Sie ist müde weil sie viel gearbeitet hat.",
+    "Sie ist müde weil sie viel gearbeitet hat"
+   ]
+  },
+  "p119_10": {
+   "section": "wiederholung",
+   "accept": [
+    "Ich rufe dich an, weil ich Hilfe brauche.",
+    "Ich rufe dich an, weil ich Hilfe brauche",
+    "Ich rufe dich an weil ich Hilfe brauche.",
+    "Ich rufe dich an weil ich Hilfe brauche"
+   ]
+  },
+  "p120_1": {
+   "section": "wiederholung",
+   "accept": [
+    "Ich glaube, dass die Miete zu hoch ist.",
+    "Ich glaube, dass die Miete zu hoch ist",
+    "Ich glaube dass die Miete zu hoch ist.",
+    "Ich glaube dass die Miete zu hoch ist"
+   ]
+  },
+  "p120_2": {
+   "section": "wiederholung",
+   "accept": [
+    "Sie sagt, dass sie heute Zeit hat.",
+    "Sie sagt, dass sie heute Zeit hat",
+    "Sie sagt dass sie heute Zeit hat.",
+    "Sie sagt dass sie heute Zeit hat"
+   ]
+  },
+  "p120_3": {
+   "section": "wiederholung",
+   "accept": [
+    "Wir hoffen, dass du uns bald besuchst.",
+    "Wir hoffen, dass du uns bald besuchst",
+    "Wir hoffen dass du uns bald besuchst.",
+    "Wir hoffen dass du uns bald besuchst"
+   ]
+  },
+  "p120_4": {
+   "section": "wiederholung",
+   "accept": [
+    "Er weiß, dass sein Bruder ihn vermisst.",
+    "Er weiß, dass sein Bruder ihn vermisst",
+    "Er weiß dass sein Bruder ihn vermisst.",
+    "Er weiß dass sein Bruder ihn vermisst"
+   ]
+  },
+  "p120_5": {
+   "section": "wiederholung",
+   "accept": [
+    "Ich finde, dass Freundschaft wichtig ist.",
+    "Ich finde, dass Freundschaft wichtig ist",
+    "Ich finde dass Freundschaft wichtig ist.",
+    "Ich finde dass Freundschaft wichtig ist"
+   ]
+  },
+  "p120_6": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p120_7": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "p120_8": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p120_9": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p120_10": {
+   "section": "wiederholung",
+   "accept": [
+    "c"
+   ]
+  },
+  "p121_1": {
+   "section": "wiederholung",
+   "accept": [
+    "kun tartibi"
+   ]
+  },
+  "p121_2": {
+   "section": "wiederholung",
+   "accept": [
+    "bo‘sh vaqt"
+   ]
+  },
+  "p121_3": {
+   "section": "wiederholung",
+   "accept": [
+    "dam olmoq"
+   ]
+  },
+  "p121_4": {
+   "section": "wiederholung",
+   "accept": [
+    "ijara haqi"
+   ]
+  },
+  "p121_5": {
+   "section": "wiederholung",
+   "accept": [
+    "qo‘shni"
+   ]
+  },
+  "p121_6": {
+   "section": "wiederholung",
+   "accept": [
+    "shinam"
+   ]
+  },
+  "p121_7": {
+   "section": "wiederholung",
+   "accept": [
+    "arzon"
+   ]
+  },
+  "p121_8": {
+   "section": "wiederholung",
+   "accept": [
+    "munosabat"
+   ]
+  },
+  "p121_9": {
+   "section": "wiederholung",
+   "accept": [
+    "tushunmovchilik"
+   ]
+  },
+  "p121_10": {
+   "section": "wiederholung",
+   "accept": [
+    "sog‘inmoq"
+   ]
+  },
+  "p121_11": {
+   "section": "wiederholung",
+   "accept": [
+    "Miete"
+   ]
+  },
+  "p121_12": {
+   "section": "wiederholung",
+   "accept": [
+    "Nachbarn"
+   ]
+  },
+  "p121_13": {
+   "section": "wiederholung",
+   "accept": [
+    "pünktlich"
+   ]
+  },
+  "p121_14": {
+   "section": "wiederholung",
+   "accept": [
+    "Freizeit"
+   ]
+  },
+  "p121_15": {
+   "section": "wiederholung",
+   "accept": [
+    "vermisse"
+   ]
+  },
+  "p121_16": {
+   "section": "wiederholung",
+   "accept": [
+    "unterstützen"
+   ]
+  },
+  "p122_1": {
+   "section": "wiederholung",
+   "accept": [
+    "R"
+   ]
+  },
+  "p122_2": {
+   "section": "wiederholung",
+   "accept": [
+    "F"
+   ]
+  },
+  "p122_3": {
+   "section": "wiederholung",
+   "accept": [
+    "F"
+   ]
+  },
+  "p122_4": {
+   "section": "wiederholung",
+   "accept": [
+    "R"
+   ]
+  },
+  "p122_5": {
+   "section": "wiederholung",
+   "accept": [
+    "R"
+   ]
+  },
+  "p122_6": {
+   "section": "wiederholung",
+   "accept": [
+    "F"
+   ]
+  },
+  "p123_1": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p123_2": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p123_3": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p123_4": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p123_5": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "p123_6": {
+   "section": "wiederholung",
+   "accept": [
+    "c"
    ]
   }
  }

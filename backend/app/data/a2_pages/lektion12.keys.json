@@ -7,10 +7,10 @@
    "status": "confirmed"
   },
   "lesen": {
-   "status": "unconfirmed"
+   "status": "confirmed"
   },
   "hoeren": {
-   "status": "unconfirmed"
+   "status": "confirmed"
   },
   "wiederholung": {
    "status": "confirmed"
@@ -257,6 +257,42 @@
     "b"
    ]
   },
+  "p271_1": {
+   "section": "lesen",
+   "accept": [
+    "d"
+   ]
+  },
+  "p271_2": {
+   "section": "lesen",
+   "accept": [
+    "X"
+   ]
+  },
+  "p271_3": {
+   "section": "lesen",
+   "accept": [
+    "e"
+   ]
+  },
+  "p271_4": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "p271_5": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p271_6": {
+   "section": "lesen",
+   "accept": [
+    "c"
+   ]
+  },
   "p272_1": {
    "section": "hoeren",
    "accept": [
@@ -315,6 +351,36 @@
    "section": "hoeren",
    "accept": [
     "a"
+   ]
+  },
+  "p278_1": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "p278_2": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "p278_3": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "p278_4": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "p278_5": {
+   "section": "hoeren",
+   "accept": [
+    "F"
    ]
   },
   "p287_1": {

@@ -10,7 +10,7 @@
    "status": "confirmed"
   },
   "hoeren": {
-   "status": "unconfirmed"
+   "status": "confirmed"
   }
  },
  "answers": {
@@ -26,24 +26,10 @@
     "Ich habe Deutsch gelernt"
    ]
   },
-  "p11_3": {
-   "section": "grammatik",
-   "accept": [
-    "Wir besuchten unsere Großeltern.",
-    "Wir besuchten unsere Großeltern"
-   ]
-  },
   "p11_4": {
    "section": "grammatik",
    "accept": [
     "Wir haben unsere Großeltern besucht"
-   ]
-  },
-  "p11_5": {
-   "section": "grammatik",
-   "accept": [
-    "Er kaufte ein neues Auto.",
-    "Er kaufte ein neues Auto"
    ]
   },
   "p11_6": {
@@ -52,24 +38,10 @@
     "Er hat ein neues Auto gekauft"
    ]
   },
-  "p11_7": {
-   "section": "grammatik",
-   "accept": [
-    "Sie fuhr nach Berlin.",
-    "Sie fuhr nach Berlin"
-   ]
-  },
   "p11_8": {
    "section": "grammatik",
    "accept": [
     "Sie ist nach Berlin gefahren"
-   ]
-  },
-  "p11_9": {
-   "section": "grammatik",
-   "accept": [
-    "Ich las ein interessantes Buch.",
-    "Ich las ein interessantes Buch"
    ]
   },
   "p11_10": {
@@ -78,31 +50,10 @@
     "Ich habe ein interessantes Buch gelesen"
    ]
   },
-  "p11_11": {
-   "section": "grammatik",
-   "accept": [
-    "Er schrieb eine E-Mail.",
-    "Er schrieb eine E-Mail"
-   ]
-  },
   "p11_12": {
    "section": "grammatik",
    "accept": [
     "Er hat eine E-Mail geschrieben"
-   ]
-  },
-  "p12_1": {
-   "section": "grammatik",
-   "accept": [
-    "Machtet ihr heute Sport?",
-    "Machtet ihr heute Sport"
-   ]
-  },
-  "p12_2": {
-   "section": "grammatik",
-   "accept": [
-    "Habt ihr heute Sport gemacht?",
-    "Habt ihr heute Sport gemacht"
    ]
   },
   "p12_3": {
@@ -112,58 +63,16 @@
     "Wo wohntest du"
    ]
   },
-  "p12_4": {
-   "section": "grammatik",
-   "accept": [
-    "Wo hast du gewohnt?",
-    "Wo hast du gewohnt"
-   ]
-  },
-  "p12_5": {
-   "section": "grammatik",
-   "accept": [
-    "Gingst du oft spazieren?",
-    "Gingst du oft spazieren"
-   ]
-  },
-  "p12_6": {
-   "section": "grammatik",
-   "accept": [
-    "Bist du oft spazieren gegangen?",
-    "Bist du oft spazieren gegangen"
-   ]
-  },
-  "p12_7": {
-   "section": "grammatik",
-   "accept": [
-    "Sie arbeitete im Büro.",
-    "Sie arbeitete im Büro"
-   ]
-  },
   "p12_8": {
    "section": "grammatik",
    "accept": [
     "Sie hat im Büro gearbeitet"
    ]
   },
-  "p12_9": {
-   "section": "grammatik",
-   "accept": [
-    "Wir aßen zusammen zu Abend.",
-    "Wir aßen zusammen zu Abend"
-   ]
-  },
   "p12_10": {
    "section": "grammatik",
    "accept": [
     "Wir haben zusammen zu Abend gegessen"
-   ]
-  },
-  "p12_11": {
-   "section": "grammatik",
-   "accept": [
-    "Er kam um acht Uhr.",
-    "Er kam um acht Uhr"
    ]
   },
   "p12_12": {

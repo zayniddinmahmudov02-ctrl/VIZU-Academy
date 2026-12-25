@@ -10,7 +10,7 @@
    "status": "confirmed"
   },
   "hoeren": {
-   "status": "unconfirmed"
+   "status": "confirmed"
   }
  },
  "answers": {
@@ -350,6 +350,156 @@
    "section": "lesen",
    "accept": [
     "b"
+   ]
+  },
+  "p240_1": {
+   "section": "lesen",
+   "accept": [
+    "e"
+   ]
+  },
+  "p240_2": {
+   "section": "lesen",
+   "accept": [
+    "d"
+   ]
+  },
+  "p240_3": {
+   "section": "lesen",
+   "accept": [
+    "X"
+   ]
+  },
+  "p240_4": {
+   "section": "lesen",
+   "accept": [
+    "c"
+   ]
+  },
+  "p240_5": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p243_1": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "p243_2": {
+   "section": "hoeren",
+   "accept": [
+    "c"
+   ]
+  },
+  "p243_3": {
+   "section": "hoeren",
+   "accept": [
+    "c"
+   ]
+  },
+  "p244_1": {
+   "section": "hoeren",
+   "accept": [
+    "a"
+   ]
+  },
+  "p244_2": {
+   "section": "hoeren",
+   "accept": [
+    "c"
+   ]
+  },
+  "p245_1": {
+   "section": "hoeren",
+   "accept": [
+    "a"
+   ]
+  },
+  "p245_2": {
+   "section": "hoeren",
+   "accept": [
+    "e"
+   ]
+  },
+  "p245_3": {
+   "section": "hoeren",
+   "accept": [
+    "i"
+   ]
+  },
+  "p245_4": {
+   "section": "hoeren",
+   "accept": [
+    "d"
+   ]
+  },
+  "p245_5": {
+   "section": "hoeren",
+   "accept": [
+    "f"
+   ]
+  },
+  "p246_1": {
+   "section": "hoeren",
+   "accept": [
+    "a"
+   ]
+  },
+  "p246_2": {
+   "section": "hoeren",
+   "accept": [
+    "c"
+   ]
+  },
+  "p246_3": {
+   "section": "hoeren",
+   "accept": [
+    "a"
+   ]
+  },
+  "p247_1": {
+   "section": "hoeren",
+   "accept": [
+    "a"
+   ]
+  },
+  "p247_2": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "p248_1": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "p248_2": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "p248_3": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "p248_4": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "p248_5": {
+   "section": "hoeren",
+   "accept": [
+    "F"
    ]
   }
  }

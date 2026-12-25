@@ -3,92 +3,11 @@
  "level": "A1",
  "source": "VIZU-Deutsch_A1_Kalitlar.pdf",
  "sections": {
-  "lesen": {
-   "status": "confirmed"
-  },
   "hoeren": {
    "status": "confirmed"
   }
  },
  "answers": {
-  "p185_1": {
-   "section": "lesen",
-   "accept": [
-    "Ich bin nach Spanien gereist.",
-    "Ich bin nach Spanien gereist"
-   ]
-  },
-  "p185_2": {
-   "section": "lesen",
-   "accept": [
-    "Ich habe in einem Hotel am Strand gewohnt.",
-    "Ich habe in einem Hotel am Strand gewohnt"
-   ]
-  },
-  "p185_3": {
-   "section": "lesen",
-   "accept": [
-    "Das Wetter war sehr schön und warm.",
-    "Das Wetter war sehr schön und warm"
-   ]
-  },
-  "p185_4": {
-   "section": "lesen",
-   "accept": [
-    "Ich habe im Meer gebadet und viel Sonne getankt.",
-    "Ich habe im Meer gebadet und viel Sonne getankt"
-   ]
-  },
-  "p185_5": {
-   "section": "lesen",
-   "accept": [
-    "Ja, ich habe manchmal Volleyball am Strand gespielt.",
-    "Ja, ich habe manchmal Volleyball am Strand gespielt",
-    "Ja ich habe manchmal Volleyball am Strand gespielt.",
-    "Ja ich habe manchmal Volleyball am Strand gespielt"
-   ]
-  },
-  "p185_6": {
-   "section": "lesen",
-   "accept": [
-    "Ich habe Tapas gegessen und Paella probiert.",
-    "Ich habe Tapas gegessen und Paella probiert"
-   ]
-  },
-  "p185_7": {
-   "section": "lesen",
-   "accept": [
-    "Ich bin spazieren gegangen und habe Fotos gemacht.",
-    "Ich bin spazieren gegangen und habe Fotos gemacht"
-   ]
-  },
-  "p185_8": {
-   "section": "lesen",
-   "accept": [
-    "Ja, ich habe viele nette Leute getroffen.",
-    "Ja, ich habe viele nette Leute getroffen",
-    "Ja ich habe viele nette Leute getroffen.",
-    "Ja ich habe viele nette Leute getroffen"
-   ]
-  },
-  "p185_9": {
-   "section": "lesen",
-   "accept": [
-    "Ja, ich habe Souvenirs gekauft.",
-    "Ja, ich habe Souvenirs gekauft",
-    "Ja ich habe Souvenirs gekauft.",
-    "Ja ich habe Souvenirs gekauft"
-   ]
-  },
-  "p185_10": {
-   "section": "lesen",
-   "accept": [
-    "Ja, mein Urlaub hat mir sehr gut gefallen.",
-    "Ja, mein Urlaub hat mir sehr gut gefallen",
-    "Ja mein Urlaub hat mir sehr gut gefallen.",
-    "Ja mein Urlaub hat mir sehr gut gefallen"
-   ]
-  },
   "p186_1": {
    "section": "hoeren",
    "accept": [

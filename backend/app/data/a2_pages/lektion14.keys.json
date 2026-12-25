@@ -4,14 +4,537 @@
  "source": "VIZU-Deutsch_A2_Kalitlar.pdf",
  "sections": {
   "lesen": {
-   "status": "unconfirmed"
+   "status": "confirmed"
   },
   "hoeren": {
-   "status": "unconfirmed"
+   "status": "confirmed"
   },
   "wiederholung": {
-   "status": "unconfirmed"
+   "status": "confirmed"
   }
  },
- "answers": {}
+ "answers": {
+  "p339_1": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "p339_2": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "p339_3": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "p339_4": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "p339_5": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "p339_6": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "p340_1": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "p340_2": {
+   "section": "lesen",
+   "accept": [
+    "d"
+   ]
+  },
+  "p340_3": {
+   "section": "lesen",
+   "accept": [
+    "c"
+   ]
+  },
+  "p340_4": {
+   "section": "lesen",
+   "accept": [
+    "X"
+   ]
+  },
+  "p340_5": {
+   "section": "lesen",
+   "accept": [
+    "e"
+   ]
+  },
+  "p340_6": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p341_1": {
+   "section": "hoeren",
+   "accept": [
+    "c"
+   ]
+  },
+  "p341_2": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "p341_3": {
+   "section": "hoeren",
+   "accept": [
+    "a"
+   ]
+  },
+  "p341_4": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "p341_5": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "p342_1": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "p342_2": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "p342_3": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "p342_4": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "p342_5": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "p350_1": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p350_2": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p350_3": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p350_4": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "p350_5": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p350_6": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p350_7": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p350_8": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "p350_9": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p350_10": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p351_1": {
+   "section": "wiederholung",
+   "accept": [
+    "Ich habe eine E-Mail geschrieben.",
+    "Ich habe eine E-Mail geschrieben"
+   ]
+  },
+  "p351_2": {
+   "section": "wiederholung",
+   "accept": [
+    "Er war zu Hause.",
+    "Er war zu Hause"
+   ]
+  },
+  "p351_3": {
+   "section": "wiederholung",
+   "accept": [
+    "Iss viel Obst!",
+    "Iss viel Obst"
+   ]
+  },
+  "p351_4": {
+   "section": "wiederholung",
+   "accept": [
+    "Wir werden nach Xiva fahren.",
+    "Wir werden nach Xiva fahren"
+   ]
+  },
+  "p351_5": {
+   "section": "wiederholung",
+   "accept": [
+    "Die Maschine wird repariert.",
+    "Die Maschine wird repariert"
+   ]
+  },
+  "p351_6": {
+   "section": "wiederholung",
+   "accept": [
+    "Wenn ich Geld hätte, würde ich reisen.",
+    "Wenn ich Geld hätte, würde ich reisen",
+    "Wenn ich Geld hätte würde ich reisen.",
+    "Wenn ich Geld hätte würde ich reisen"
+   ]
+  },
+  "p351_7": {
+   "section": "wiederholung",
+   "accept": [
+    "Er ist müde. Trotzdem arbeitet er.",
+    "Er ist müde. Trotzdem arbeitet er"
+   ]
+  },
+  "p351_8": {
+   "section": "wiederholung",
+   "accept": [
+    "Ich lerne, um die Prüfung zu bestehen.",
+    "Ich lerne, um die Prüfung zu bestehen",
+    "Ich lerne um die Prüfung zu bestehen.",
+    "Ich lerne um die Prüfung zu bestehen"
+   ]
+  },
+  "p352_1": {
+   "section": "wiederholung",
+   "accept": [
+    "Ich komme nicht, weil ich Fieber habe.",
+    "Ich komme nicht, weil ich Fieber habe",
+    "Ich komme nicht weil ich Fieber habe.",
+    "Ich komme nicht weil ich Fieber habe"
+   ]
+  },
+  "p352_2": {
+   "section": "wiederholung",
+   "accept": [
+    "Ich glaube, dass der Test leicht ist.",
+    "Ich glaube, dass der Test leicht ist",
+    "Ich glaube dass der Test leicht ist.",
+    "Ich glaube dass der Test leicht ist"
+   ]
+  },
+  "p352_3": {
+   "section": "wiederholung",
+   "accept": [
+    "Das ist der Meister, der mir hilft.",
+    "Das ist der Meister, der mir hilft",
+    "Das ist der Meister der mir hilft.",
+    "Das ist der Meister der mir hilft"
+   ]
+  },
+  "p352_4": {
+   "section": "wiederholung",
+   "accept": [
+    "Das ist das Werkzeug, das ich brauche.",
+    "Das ist das Werkzeug, das ich brauche",
+    "Das ist das Werkzeug das ich brauche.",
+    "Das ist das Werkzeug das ich brauche"
+   ]
+  },
+  "p352_5": {
+   "section": "wiederholung",
+   "accept": [
+    "Wenn es kalt ist, heizen wir.",
+    "Wenn es kalt ist, heizen wir",
+    "Wenn es kalt ist heizen wir.",
+    "Wenn es kalt ist heizen wir"
+   ]
+  },
+  "p352_6": {
+   "section": "wiederholung",
+   "accept": [
+    "Ich erkläre es, damit du es verstehst.",
+    "Ich erkläre es, damit du es verstehst",
+    "Ich erkläre es damit du es verstehst.",
+    "Ich erkläre es damit du es verstehst"
+   ]
+  },
+  "p353_1": {
+   "section": "wiederholung",
+   "accept": [
+    "kasb tanlash"
+   ]
+  },
+  "p353_2": {
+   "section": "wiederholung",
+   "accept": [
+    "xabar"
+   ]
+  },
+  "p353_3": {
+   "section": "wiederholung",
+   "accept": [
+    "uchrashuv vaqti"
+   ]
+  },
+  "p353_4": {
+   "section": "wiederholung",
+   "accept": [
+    "reklama"
+   ]
+  },
+  "p353_5": {
+   "section": "wiederholung",
+   "accept": [
+    "atrof-muhit"
+   ]
+  },
+  "p353_6": {
+   "section": "wiederholung",
+   "accept": [
+    "daromad"
+   ]
+  },
+  "p353_7": {
+   "section": "wiederholung",
+   "accept": [
+    "die Gesundheit"
+   ]
+  },
+  "p353_8": {
+   "section": "wiederholung",
+   "accept": [
+    "die Wohnung"
+   ]
+  },
+  "p353_9": {
+   "section": "wiederholung",
+   "accept": [
+    "die Reise"
+   ]
+  },
+  "p353_10": {
+   "section": "wiederholung",
+   "accept": [
+    "die Zeitung"
+   ]
+  },
+  "p353_11": {
+   "section": "wiederholung",
+   "accept": [
+    "die Prüfung"
+   ]
+  },
+  "p353_12": {
+   "section": "wiederholung",
+   "accept": [
+    "die Tradition"
+   ]
+  },
+  "p354_1": {
+   "section": "wiederholung",
+   "accept": [
+    "Bahnhof"
+   ]
+  },
+  "p354_2": {
+   "section": "wiederholung",
+   "accept": [
+    "Angebot"
+   ]
+  },
+  "p354_3": {
+   "section": "wiederholung",
+   "accept": [
+    "Praktikum"
+   ]
+  },
+  "p354_4": {
+   "section": "wiederholung",
+   "accept": [
+    "Konto"
+   ]
+  },
+  "p355_1": {
+   "section": "wiederholung",
+   "accept": [
+    "F"
+   ]
+  },
+  "p355_2": {
+   "section": "wiederholung",
+   "accept": [
+    "R"
+   ]
+  },
+  "p355_3": {
+   "section": "wiederholung",
+   "accept": [
+    "R"
+   ]
+  },
+  "p355_4": {
+   "section": "wiederholung",
+   "accept": [
+    "F"
+   ]
+  },
+  "p355_5": {
+   "section": "wiederholung",
+   "accept": [
+    "R"
+   ]
+  },
+  "p356_1": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p356_2": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "p356_3": {
+   "section": "wiederholung",
+   "accept": [
+    "d"
+   ]
+  },
+  "p356_4": {
+   "section": "wiederholung",
+   "accept": [
+    "X"
+   ]
+  },
+  "p356_5": {
+   "section": "wiederholung",
+   "accept": [
+    "c"
+   ]
+  },
+  "p357_1": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p357_2": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p357_3": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p357_4": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "p357_5": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p358_1": {
+   "section": "wiederholung",
+   "accept": [
+    "F"
+   ]
+  },
+  "p358_2": {
+   "section": "wiederholung",
+   "accept": [
+    "R"
+   ]
+  },
+  "p358_3": {
+   "section": "wiederholung",
+   "accept": [
+    "R"
+   ]
+  },
+  "p358_4": {
+   "section": "wiederholung",
+   "accept": [
+    "R"
+   ]
+  },
+  "p358_5": {
+   "section": "wiederholung",
+   "accept": [
+    "F"
+   ]
+  }
+ }
 }

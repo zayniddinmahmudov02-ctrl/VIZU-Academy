@@ -6,9 +6,6 @@
   "grammatik": {
    "status": "confirmed"
   },
-  "lesen": {
-   "status": "confirmed"
-  },
   "hoeren": {
    "status": "confirmed"
   },
@@ -200,72 +197,61 @@
   "p131_1": {
    "section": "grammatik",
    "accept": [
-    "–10 hammasida nicht (1. Ich komme heute nicht.",
-    "–10 hammasida nicht (1. Ich komme heute nicht",
-    "–10 hammasida nicht 1. Ich komme heute nicht.",
-    "–10 hammasida nicht 1. Ich komme heute nicht"
+    "nicht"
    ]
   },
   "p131_2": {
    "section": "grammatik",
    "accept": [
-    "Er kann nicht Deutsch sprechen.",
-    "Er kann nicht Deutsch sprechen"
+    "nicht"
    ]
   },
   "p131_3": {
    "section": "grammatik",
    "accept": [
-    "Wir gehen heute nicht ins Kino.",
-    "Wir gehen heute nicht ins Kino"
+    "nicht"
    ]
   },
   "p131_4": {
    "section": "grammatik",
    "accept": [
-    "Sie hat nicht viel Geld.",
-    "Sie hat nicht viel Geld"
+    "nicht"
    ]
   },
   "p131_5": {
    "section": "grammatik",
    "accept": [
-    "Das Essen ist nicht gut.",
-    "Das Essen ist nicht gut"
+    "nicht"
    ]
   },
   "p131_6": {
    "section": "grammatik",
    "accept": [
-    "Ich verstehe die Aufgabe nicht.",
-    "Ich verstehe die Aufgabe nicht"
+    "nicht"
    ]
   },
   "p131_7": {
    "section": "grammatik",
    "accept": [
-    "Du darfst nicht zu spät kommen.",
-    "Du darfst nicht zu spät kommen"
+    "nicht"
    ]
   },
   "p131_8": {
    "section": "grammatik",
    "accept": [
-    "Wir haben nicht genug Platz.",
-    "Wir haben nicht genug Platz"
+    "nicht"
    ]
   },
   "p131_9": {
    "section": "grammatik",
    "accept": [
-    "Er spielt nicht Fußball.",
-    "Er spielt nicht Fußball"
+    "nicht"
    ]
   },
   "p131_10": {
    "section": "grammatik",
    "accept": [
-    "Ich trinke den Kaffee nicht.)"
+    "nicht"
    ]
   },
   "p131_11": {
@@ -326,49 +312,6 @@
    "section": "grammatik",
    "accept": [
     "keine"
-   ]
-  },
-  "p133_1": {
-   "section": "lesen",
-   "accept": [
-    "Markus frühstückt um 7 Uhr.",
-    "Markus frühstückt um 7 Uhr"
-   ]
-  },
-  "p133_2": {
-   "section": "lesen",
-   "accept": [
-    "Er isst Brot, Butter, Marmelade und manchmal Käse oder Wurst. (Er trinkt Kaffee oder Tee.)",
-    "Er isst Brot Butter Marmelade und manchmal Käse oder Wurst. (Er trinkt Kaffee oder Tee.)",
-    "Er isst Brot, Butter, Marmelade und manchmal Käse oder Wurst.",
-    "Er isst Brot, Butter, Marmelade und manchmal Käse oder Wurst",
-    "Er isst Brot, Butter, Marmelade und manchmal Käse oder Wurst. Er trinkt Kaffee oder Tee.",
-    "Er isst Brot, Butter, Marmelade und manchmal Käse oder Wurst. Er trinkt Kaffee oder Tee"
-   ]
-  },
-  "p133_3": {
-   "section": "lesen",
-   "accept": [
-    "Mittags isst er Reis, Nudeln oder Kartoffeln mit Gemüse, Fleisch oder Fisch; manchmal Suppe.",
-    "Mittags isst er Reis, Nudeln oder Kartoffeln mit Gemüse, Fleisch oder Fisch; manchmal Suppe",
-    "Mittags isst er Reis Nudeln oder Kartoffeln mit Gemüse Fleisch oder Fisch; manchmal Suppe.",
-    "Mittags isst er Reis Nudeln oder Kartoffeln mit Gemüse Fleisch oder Fisch; manchmal Suppe"
-   ]
-  },
-  "p133_4": {
-   "section": "lesen",
-   "accept": [
-    "Am Nachmittag isst er oft Obst: Äpfel, Bananen, Orangen oder Trauben.",
-    "Am Nachmittag isst er oft Obst: Äpfel, Bananen, Orangen oder Trauben",
-    "Am Nachmittag isst er oft Obst: Äpfel Bananen Orangen oder Trauben.",
-    "Am Nachmittag isst er oft Obst: Äpfel Bananen Orangen oder Trauben"
-   ]
-  },
-  "p133_5": {
-   "section": "lesen",
-   "accept": [
-    "Abends isst er Brot mit Käse oder Schinken; manchmal ein warmes Gericht.",
-    "Abends isst er Brot mit Käse oder Schinken; manchmal ein warmes Gericht"
    ]
   },
   "p134_1": {

@@ -10,7 +10,7 @@
    "status": "confirmed"
   },
   "hoeren": {
-   "status": "unconfirmed"
+   "status": "confirmed"
   }
  },
  "answers": {
@@ -266,6 +266,38 @@
     "b"
    ]
   },
+  "p308_1": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "p308_2": {
+   "section": "lesen",
+   "accept": [
+    "X (klavier o‘rgatilmaydi)",
+    "X",
+    "X klavier o‘rgatilmaydi"
+   ]
+  },
+  "p308_3": {
+   "section": "lesen",
+   "accept": [
+    "d"
+   ]
+  },
+  "p308_4": {
+   "section": "lesen",
+   "accept": [
+    "c"
+   ]
+  },
+  "p308_5": {
+   "section": "lesen",
+   "accept": [
+    "e"
+   ]
+  },
   "p309_1": {
    "section": "hoeren",
    "accept": [
@@ -296,6 +328,36 @@
     "c"
    ]
   },
+  "p312_1": {
+   "section": "hoeren",
+   "accept": [
+    "Carmen-f"
+   ]
+  },
+  "p312_2": {
+   "section": "hoeren",
+   "accept": [
+    "Paul-h"
+   ]
+  },
+  "p312_3": {
+   "section": "hoeren",
+   "accept": [
+    "Luisa-d"
+   ]
+  },
+  "p312_4": {
+   "section": "hoeren",
+   "accept": [
+    "Nadine-c"
+   ]
+  },
+  "p312_5": {
+   "section": "hoeren",
+   "accept": [
+    "Eltern-a"
+   ]
+  },
   "p313_1": {
    "section": "hoeren",
    "accept": [
@@ -324,6 +386,36 @@
    "section": "hoeren",
    "accept": [
     "b"
+   ]
+  },
+  "p315_1": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "p315_2": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "p315_3": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "p315_4": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "p315_5": {
+   "section": "hoeren",
+   "accept": [
+    "F"
    ]
   }
  }

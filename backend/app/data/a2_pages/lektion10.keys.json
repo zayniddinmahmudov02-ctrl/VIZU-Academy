@@ -3,227 +3,14 @@
  "level": "A2",
  "source": "VIZU-Deutsch_A2_Kalitlar.pdf",
  "sections": {
-  "grammatik": {
-   "status": "confirmed"
-  },
   "lesen": {
-   "status": "unconfirmed"
+   "status": "confirmed"
   },
   "hoeren": {
    "status": "confirmed"
   }
  },
  "answers": {
-  "p193_1": {
-   "section": "grammatik",
-   "accept": [
-    "Ich werde morgen viel arbeiten.",
-    "Ich werde morgen viel arbeiten"
-   ]
-  },
-  "p193_2": {
-   "section": "grammatik",
-   "accept": [
-    "Wir werden später ins Kino gehen.",
-    "Wir werden später ins Kino gehen"
-   ]
-  },
-  "p193_3": {
-   "section": "grammatik",
-   "accept": [
-    "Du wirst das Buch lesen.",
-    "Du wirst das Buch lesen"
-   ]
-  },
-  "p193_4": {
-   "section": "grammatik",
-   "accept": [
-    "Sie werden in Berlin leben.",
-    "Sie werden in Berlin leben"
-   ]
-  },
-  "p193_5": {
-   "section": "grammatik",
-   "accept": [
-    "Ich werde dich heute anrufen.",
-    "Ich werde dich heute anrufen"
-   ]
-  },
-  "p193_6": {
-   "section": "grammatik",
-   "accept": [
-    "Er wird schnell laufen.",
-    "Er wird schnell laufen"
-   ]
-  },
-  "p193_7": {
-   "section": "grammatik",
-   "accept": [
-    "Wir werden Deutsch lernen.",
-    "Wir werden Deutsch lernen"
-   ]
-  },
-  "p193_8": {
-   "section": "grammatik",
-   "accept": [
-    "Ihr werdet die Aufgabe lösen.",
-    "Ihr werdet die Aufgabe lösen"
-   ]
-  },
-  "p193_9": {
-   "section": "grammatik",
-   "accept": [
-    "Sie werden morgen kommen.",
-    "Sie werden morgen kommen"
-   ]
-  },
-  "p193_10": {
-   "section": "grammatik",
-   "accept": [
-    "Ich werde ein Auto kaufen.",
-    "Ich werde ein Auto kaufen"
-   ]
-  },
-  "p193_11": {
-   "section": "grammatik",
-   "accept": [
-    "Du wirst deine Hausaufgaben machen.",
-    "Du wirst deine Hausaufgaben machen"
-   ]
-  },
-  "p193_12": {
-   "section": "grammatik",
-   "accept": [
-    "Wir werden im Sommer reisen.",
-    "Wir werden im Sommer reisen"
-   ]
-  },
-  "p193_13": {
-   "section": "grammatik",
-   "accept": [
-    "Er wird das Problem verstehen.",
-    "Er wird das Problem verstehen"
-   ]
-  },
-  "p193_14": {
-   "section": "grammatik",
-   "accept": [
-    "Sie wird ein Geschenk bekommen.",
-    "Sie wird ein Geschenk bekommen"
-   ]
-  },
-  "p193_15": {
-   "section": "grammatik",
-   "accept": [
-    "Ich werde früh aufstehen.",
-    "Ich werde früh aufstehen"
-   ]
-  },
-  "p194_1": {
-   "section": "grammatik",
-   "accept": [
-    "Ich werde die Arbeit gemacht haben.",
-    "Ich werde die Arbeit gemacht haben"
-   ]
-  },
-  "p194_2": {
-   "section": "grammatik",
-   "accept": [
-    "Wir werden das Projekt beendet haben.",
-    "Wir werden das Projekt beendet haben"
-   ]
-  },
-  "p194_3": {
-   "section": "grammatik",
-   "accept": [
-    "Du wirst dein Ziel erreicht haben.",
-    "Du wirst dein Ziel erreicht haben"
-   ]
-  },
-  "p194_4": {
-   "section": "grammatik",
-   "accept": [
-    "Sie wird den Text gelesen haben.",
-    "Sie wird den Text gelesen haben"
-   ]
-  },
-  "p194_5": {
-   "section": "grammatik",
-   "accept": [
-    "Er wird nach Hause gegangen sein.",
-    "Er wird nach Hause gegangen sein"
-   ]
-  },
-  "p194_6": {
-   "section": "grammatik",
-   "accept": [
-    "Ich werde alles vorbereitet haben.",
-    "Ich werde alles vorbereitet haben"
-   ]
-  },
-  "p194_7": {
-   "section": "grammatik",
-   "accept": [
-    "Wir werden das Essen gekocht haben.",
-    "Wir werden das Essen gekocht haben"
-   ]
-  },
-  "p194_8": {
-   "section": "grammatik",
-   "accept": [
-    "Ihr werdet die Prüfung bestanden haben.",
-    "Ihr werdet die Prüfung bestanden haben"
-   ]
-  },
-  "p194_9": {
-   "section": "grammatik",
-   "accept": [
-    "Sie wird die Aufgabe gelöst haben.",
-    "Sie wird die Aufgabe gelöst haben"
-   ]
-  },
-  "p194_10": {
-   "section": "grammatik",
-   "accept": [
-    "Ich werde das Buch geschrieben haben.",
-    "Ich werde das Buch geschrieben haben"
-   ]
-  },
-  "p194_11": {
-   "section": "grammatik",
-   "accept": [
-    "Du wirst die Regeln gelernt haben.",
-    "Du wirst die Regeln gelernt haben"
-   ]
-  },
-  "p194_12": {
-   "section": "grammatik",
-   "accept": [
-    "Wir werden das Haus gebaut haben.",
-    "Wir werden das Haus gebaut haben"
-   ]
-  },
-  "p194_13": {
-   "section": "grammatik",
-   "accept": [
-    "Er wird die Antwort gefunden haben.",
-    "Er wird die Antwort gefunden haben"
-   ]
-  },
-  "p194_14": {
-   "section": "grammatik",
-   "accept": [
-    "Sie wird die Reise gemacht haben.",
-    "Sie wird die Reise gemacht haben"
-   ]
-  },
-  "p194_15": {
-   "section": "grammatik",
-   "accept": [
-    "Ich werde die Nachricht bekommen haben.",
-    "Ich werde die Nachricht bekommen haben"
-   ]
-  },
   "p197_1": {
    "section": "lesen",
    "accept": [
@@ -252,6 +39,36 @@
    "section": "lesen",
    "accept": [
     "c"
+   ]
+  },
+  "p199_1": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "p199_2": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p200_1": {
+   "section": "lesen",
+   "accept": [
+    "c"
+   ]
+  },
+  "p200_2": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p200_3": {
+   "section": "lesen",
+   "accept": [
+    "b"
    ]
   },
   "p204_1": {
@@ -284,6 +101,36 @@
     "a"
    ]
   },
+  "p208_1": {
+   "section": "lesen",
+   "accept": [
+    "e"
+   ]
+  },
+  "p208_2": {
+   "section": "lesen",
+   "accept": [
+    "X"
+   ]
+  },
+  "p208_3": {
+   "section": "lesen",
+   "accept": [
+    "f"
+   ]
+  },
+  "p208_4": {
+   "section": "lesen",
+   "accept": [
+    "c"
+   ]
+  },
+  "p208_5": {
+   "section": "lesen",
+   "accept": [
+    "d"
+   ]
+  },
   "p209_1": {
    "section": "hoeren",
    "accept": [
@@ -309,6 +156,66 @@
    ]
   },
   "p210_2": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "p211_1": {
+   "section": "hoeren",
+   "accept": [
+    "c"
+   ]
+  },
+  "p211_2": {
+   "section": "hoeren",
+   "accept": [
+    "i"
+   ]
+  },
+  "p211_3": {
+   "section": "hoeren",
+   "accept": [
+    "d"
+   ]
+  },
+  "p211_4": {
+   "section": "hoeren",
+   "accept": [
+    "f"
+   ]
+  },
+  "p211_5": {
+   "section": "hoeren",
+   "accept": [
+    "g"
+   ]
+  },
+  "p212_1": {
+   "section": "hoeren",
+   "accept": [
+    "a"
+   ]
+  },
+  "p212_2": {
+   "section": "hoeren",
+   "accept": [
+    "a"
+   ]
+  },
+  "p212_3": {
+   "section": "hoeren",
+   "accept": [
+    "c"
+   ]
+  },
+  "p213_1": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "p213_2": {
    "section": "hoeren",
    "accept": [
     "b"

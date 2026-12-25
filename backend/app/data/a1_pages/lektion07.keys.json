@@ -146,23 +146,6 @@
     "sahen"
    ]
   },
-  "p162_1": {
-   "section": "lesen",
-   "accept": [
-    "Lili ist in Paris. (2-xatda: war in Paris.)",
-    "Lili ist in Paris.",
-    "Lili ist in Paris",
-    "Lili ist in Paris. 2-xatda: war in Paris.",
-    "Lili ist in Paris. 2-xatda: war in Paris"
-   ]
-  },
-  "p162_2": {
-   "section": "lesen",
-   "accept": [
-    "Das Wetter ist schön.",
-    "Das Wetter ist schön"
-   ]
-  },
   "p162_3": {
    "section": "lesen",
    "accept": [
@@ -175,31 +158,10 @@
     "Sie trinkt Kaffee"
    ]
   },
-  "p162_5": {
-   "section": "lesen",
-   "accept": [
-    "Sie besucht den Eiffelturm.",
-    "Sie besucht den Eiffelturm"
-   ]
-  },
-  "p162_6": {
-   "section": "lesen",
-   "accept": [
-    "Sie geht spazieren und macht Fotos.",
-    "Sie geht spazieren und macht Fotos"
-   ]
-  },
   "p162_7": {
    "section": "lesen",
    "accept": [
     "Sie kauft Souvenirs"
-   ]
-  },
-  "p162_8": {
-   "section": "lesen",
-   "accept": [
-    "Sie war gestern in Paris.",
-    "Sie war gestern in Paris"
    ]
   },
   "p165_1": {
