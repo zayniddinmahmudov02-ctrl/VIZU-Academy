@@ -9,6 +9,7 @@ import { useTranslation } from "@/lib/i18n/use-translation";
 
 import { useB1Answers } from "./b1-answers";
 import { PageCell } from "./book-cells";
+import { GermanChars } from "./german-chars";
 
 interface Ctx { lessonId: string; size: B1Layout["page_size"] }
 
@@ -89,10 +90,12 @@ export function AudioBar({ ctx, file }: { ctx: Ctx; file: string }) {
 export function BookNotes({ block }: { block: Extract<B1Block, { type: "notes" }> }) {
   const { t } = useTranslation();
   const { answers, setAnswer, locked } = useB1Answers();
+  const field = useRef<HTMLTextAreaElement>(null);
   return (
     <label className="block rounded-xl border border-[var(--lv)]/30 bg-white p-3 shadow-sm" data-testid="b1-notes">
       <span className="mb-1 block text-sm font-bold text-[var(--lv)]">{t("weg.b1NotesTitle")}</span>
-      <textarea value={answers[block.id] ?? ""} onChange={(e) => setAnswer(block.id, e.target.value)} readOnly={locked.has(block.id)} rows={5} maxLength={4000}
+      {!locked.has(block.id) && <GermanChars target={field} value={answers[block.id] ?? ""} onChange={(v) => setAnswer(block.id, v)} maxLength={4000} className="mb-2 flex-wrap" />}
+      <textarea ref={field} value={answers[block.id] ?? ""} onChange={(e) => setAnswer(block.id, e.target.value)} readOnly={locked.has(block.id)} rows={5} maxLength={4000}
                 data-cell={block.id} className="w-full rounded-lg border border-[#d5ddee] p-2 text-base text-[#14203f] focus:outline-none focus:ring-2 focus:ring-[var(--lv)]/40" />
     </label>
   );

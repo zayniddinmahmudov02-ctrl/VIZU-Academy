@@ -4,7 +4,8 @@
 - All keyed sections are `confirmed` (students see right / wrong). L1 Lesen accepts Deshalb/Deswegen and Da/Weil. Grammatik of L6, L7, L9 is now auto-graded instead of a teacher hand-in.
 - Still teacher / free: L16 Grammatik (no blanks in the book), Schreiben, Sprechen, crosswords and "mark the words" (`notes` blocks marked `keyless`), open-sentence Hören gaps of L6 / L8.
 - Checks: every placed cell viewed on the page overlays; backend `test_b1_book` + `test_lms_weg` + `test_route_protection` 21 OK; E2E b1-book 14 passed.
-- Data only (layout + keys JSON, tests): no migration, no frontend change. Old `b1b-Lxx-gram` task rows of L6 / L7 / L9 stay unused. Not checked: real student / real phone. Not pushed (owner commits).
+- 2026-12-25 later (owner): option boxes redrawn white / blue, umlaut bar, AI check of Schreiben / Sprechen / Frage. After a deploy run on the server `python -m app.scripts.b1_book_tasks plan`, then `apply --confirm <id>` (switches AI on, 120 rows). Grammatik free sentences and Wortschatz lines have no key: still teacher / free.
+- Data only (layout + keys JSON, tests): no migration, no frontend change. Old `b1b-Lxx-gram` task rows of L6 / L7 / L9 stay unused. Not checked: real student / real phone. DEPLOYED 2026-12-25 as `606777a6` (server HEAD, smoke OK). Not pushed (owner commits).
 
 ## One click map -> lesson (DEPLOYED 2026-12-25 as `c39d2994`, slot .next-b; first frontend build failed on a Google Fonts fetch, `deploy-frontend.sh` rerun fixed it)
 ## Mein Weg sheets as book slides (DEPLOYED as `52ba24b9`, overlay f, backup `pre-deploy-52ba24b9-20261224-133910`; worktree branch `weg-slides` = D:\vz_tmp\work\wt, based on play-store-release 5e404a39; NOT committed)

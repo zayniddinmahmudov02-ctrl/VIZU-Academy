@@ -4,8 +4,8 @@ export interface B1Rect { x: number; y: number; w: number; h: number }
 
 export type B1Cell =
   | { id: string; type: "text" | "gap"; rect: B1Rect }
-  | { id: string; type: "tf"; options: Record<"R" | "F", B1Rect> }
-  | { id: string; type: "choice"; options: Record<"a" | "b" | "c", B1Rect> };
+  | { id: string; type: "tf"; options: Record<"R" | "F", B1Rect>; labels?: Record<string, string> }
+  | { id: string; type: "choice"; options: Record<"a" | "b" | "c", B1Rect>; labels?: Record<string, string> };
 
 export type B1Block =
   | { type: "page"; page: number; cells: B1Cell[] }
@@ -36,7 +36,7 @@ export interface B1Layout {
 /** What the server knows about the caller's work in a lesson (GET /api/v1/b1-book/{lessonId}/state). `cells` (right / wrong) only exist for a
  * handed-in closed section whose key the owner confirmed. */
 export interface B1ClosedState { submitted: boolean; graded: boolean; total?: number; correct?: number; cells?: Record<string, boolean> }
-export interface B1TaskState { kind: "writing" | "speaking"; id: string; submitted: boolean }
+export interface B1TaskState { kind: "writing" | "speaking"; id: string; submitted: boolean; ai?: boolean }
 export interface B1State {
   answers: Record<string, string>;
   closed: Partial<Record<string, B1ClosedState>>;

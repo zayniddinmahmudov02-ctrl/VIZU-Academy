@@ -4,7 +4,7 @@
 * Lesen / Hören are closed (richtig-falsch, gaps): graded here against the server-only keys. A section whose keys are still "unconfirmed"
   (the owner has not checked them) is NEVER shown as right / wrong to the student and counts as "pending"; once the owner sets the status to
   "confirmed" in the keys file the saved answers are graded on the next read, no student action needed.
-* Grammatik free sentences, Schreiben, Sprechen and Frage are teacher work: they are handed in through the existing Writing / Speaking tables
+* Grammatik free sentences are teacher work; Schreiben, Sprechen and Frage are checked by the AI (teacher may correct). All are handed in through the existing Writing / Speaking tables
   (rows with content_id `b1b-LNN-<task>`, created by app.scripts.b1_book_tasks), so the teacher panel, notifications and the 100-point
   result of Mein Weg need no second pipeline."""
 
@@ -157,9 +157,9 @@ def task_rows(db: Session, lesson_id: UUID, number: int, data: dict) -> dict[str
     wanted = {b1_book.task_content_id(number, t): (t, kind) for t, kind in b1_book.task_ids(data).items()}
     out: dict[str, dict] = {}
     for w in db.scalars(select(Writing).where(Writing.lesson_id == lesson_id, Writing.content_id.in_(wanted), Writing.is_published.is_(True))):
-        out[wanted[w.content_id][0]] = {"kind": "writing", "id": str(w.id)}
+        out[wanted[w.content_id][0]] = {"kind": "writing", "id": str(w.id), "ai": bool(w.ai_evaluation_enabled)}
     for s in db.scalars(select(Speaking).where(Speaking.lesson_id == lesson_id, Speaking.content_id.in_(wanted), Speaking.is_published.is_(True))):
-        out[wanted[s.content_id][0]] = {"kind": "speaking", "id": str(s.id)}
+        out[wanted[s.content_id][0]] = {"kind": "speaking", "id": str(s.id), "ai": bool(s.ai_evaluation_enabled)}
     return out
 
 

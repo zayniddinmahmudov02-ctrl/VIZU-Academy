@@ -2,14 +2,17 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Mic, RotateCcw, Square, Upload } from "lucide-react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 
+import AiEvaluationCard, { type AiEvaluationResult } from "@/components/lesson-player/common/ai-evaluation-card";
 import { useWegLayout } from "@/components/lesson-player/common/weg-context";
-import { submitSpeakingRecording } from "@/features/lessons/services/speaking-submission-service";
-import { submitWriting } from "@/features/lessons/services/writing-submission-service";
-import type { B1Block } from "@/features/b1-book/types";
+import { getMySpeakingSubmission, retrySpeakingEvaluation, submitSpeakingRecording } from "@/features/lessons/services/speaking-submission-service";
+import { getMyWritingSubmission, retryWritingEvaluation, submitWriting } from "@/features/lessons/services/writing-submission-service";
+import type { B1Block, B1TaskState } from "@/features/b1-book/types";
 import { useTranslation } from "@/lib/i18n/use-translation";
 
 import { useB1Answers } from "./b1-answers";
+import { GermanChars } from "./german-chars";
 
 export const wordCount = (text: string) => (text.trim() ? text.trim().split(/\s+/).length : 0);
 
@@ -90,6 +93,31 @@ function VoiceRecorder({ id, disabled, onChange }: { id: string; disabled: boole
   );
 }
 
+/** Score and error analysis of a handed-in task that the AI checks: polled until the background evaluation has finished. */
+function AiResult({ task }: { task: B1TaskState }) {
+  const queryClient = useQueryClient();
+  const [retrying, setRetrying] = useState(false);
+  const writing = task.kind === "writing";
+  const key = [writing ? "writing-submission" : "speaking-submission", task.id];
+  const { data } = useQuery<{ status: string; score: number | null; ai_score?: number | null; ai_evaluation?: AiEvaluationResult | null; teacher_reviewed?: boolean } | null>({
+    queryKey: key,
+    queryFn: () => (writing ? getMyWritingSubmission(task.id) : getMySpeakingSubmission(task.id)),
+    refetchInterval: (query) => (["SUBMITTED", "EVALUATING"].includes(query.state.data?.status ?? "") ? 3000 : false),
+  });
+  async function retry() {
+    setRetrying(true);
+    try {
+      await (writing ? retryWritingEvaluation(task.id) : retrySpeakingEvaluation(task.id));
+    } finally {
+      await queryClient.invalidateQueries({ queryKey: key });
+      setRetrying(false);
+    }
+  }
+  if (!data) return null;
+  return <AiEvaluationCard status={data.status} score={data.score} aiScore={data.ai_score ?? null} evaluation={data.ai_evaluation ?? null}
+                           onRetry={() => void retry()} retrying={retrying} showTranscript={!writing} teacherReviewed={data.teacher_reviewed} />;
+}
+
 /** The small panel next to a book page: voice (Frage, Sprechen) and / or text, word counter, Yuborish. The hand-in goes through the existing
  * writing / speaking pipeline (teacher panel, notification, 100 points); the Musterlösung opens only after the server knows about it. */
 export function ResponsePanel({ block, section, renderModel }: {
@@ -105,6 +133,8 @@ export function ResponsePanel({ block, section, renderModel }: {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const words = wordCount(text);
+  const field = useRef<HTMLTextAreaElement>(null);
+  const queryClient = useQueryClient();
 
   async function send() {
     if (!task) return;
@@ -115,6 +145,7 @@ export function ResponsePanel({ block, section, renderModel }: {
     try {
       if (block.voice && recording) await submitSpeakingRecording(task.id, recording.blob, recording.seconds, recording.extension);
       else await submitWriting(task.id, text, true);
+      void queryClient.invalidateQueries({ queryKey: [block.voice ? "speaking-submission" : "writing-submission", task.id] });
       refresh();
       if (section === "schreiben" || section === "sprechen") onSubmitted?.(section);
     } catch {
@@ -128,8 +159,9 @@ export function ResponsePanel({ block, section, renderModel }: {
     <div className="space-y-3 rounded-2xl border border-[var(--lv)]/30 bg-white p-4 shadow-md" data-testid="b1-response" data-for={block.id} data-kind={block.kind} data-sent={sent ? "1" : "0"}>
       <h4 className="text-lg font-extrabold text-[var(--lv)]">{block.title}</h4>
       {block.voice && <VoiceRecorder id={block.id} disabled={sent || busy} onChange={setRecording} />}
+      {!sent && <GermanChars target={field} value={text} onChange={(v) => setAnswer(block.id, v)} className="flex-wrap" />}
       <label className="block text-sm font-semibold text-[#41506f]">{block.voice ? t("weg.b1Note") : t("weg.b1Answer")}
-        <textarea value={text} onChange={(e) => setAnswer(block.id, e.target.value)} rows={block.voice ? 4 : 12} disabled={sent} data-testid="b1-response-text"
+        <textarea ref={field} value={text} onChange={(e) => setAnswer(block.id, e.target.value)} rows={block.voice ? 4 : 12} disabled={sent} data-testid="b1-response-text"
                   className="mt-1 w-full rounded-xl border-2 border-[var(--lv)]/30 bg-white p-3 text-base font-normal text-[#14203f] outline-none focus:border-[var(--lv)] disabled:bg-[#f3f5fa]" />
       </label>
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -141,7 +173,8 @@ export function ResponsePanel({ block, section, renderModel }: {
       {error && <p className="text-sm font-semibold text-red-600" role="alert" data-testid="b1-error">{error}</p>}
       {sent && (
         <div className="space-y-2 border-t border-[var(--lv)]/20 pt-3" data-testid="b1-model">
-          <p className="font-bold text-emerald-700">{t("weg.b1Sent")}</p>
+          {!task?.ai && <p className="font-bold text-emerald-700">{t("weg.b1Sent")}</p>}
+          {task?.ai && <AiResult task={task} />}
           {block.model && block.model.length > 0 && (<>
             <h5 className="font-extrabold text-[var(--lv)]">{t("weg.b1Model")}</h5>
             {renderModel(block.model)}

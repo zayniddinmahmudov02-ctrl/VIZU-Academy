@@ -83,13 +83,14 @@ def _auto(skills: dict, key: str, skill_key: str) -> dict:
     return _section(key, True, DONE if s.get("status") == "completed" else OPEN, score / 100, score=int(score))
 
 
-def _teacher_graded(rows: list, subs: dict, key: str) -> dict:
+def _teacher_graded(rows: list, subs: dict, key: str, ai_counts: bool = False) -> dict:
+    """`ai_counts` (book-page lessons): an AI result of an AI-checked task gives the points without a teacher."""
     if not rows:
         return _section(key, False, NONE, None)
     scores, pending = [], 0
     for task in rows:
         sub = subs.get(str(task.id))
-        if sub is not None and sub.status == "GRADED" and sub.reviewed_by_id is not None and sub.score is not None:
+        if sub is not None and sub.status == "GRADED" and (sub.reviewed_by_id is not None or (ai_counts and task.ai_evaluation_enabled)) and sub.score is not None:
             scores.append(max(0, min(100, sub.score)))
         elif sub is not None and sub.submitted_at is not None:
             pending += 1
@@ -121,7 +122,7 @@ def _schreiben(db: Session, user_id: UUID, lesson_id: UUID, book=None) -> dict:
                                                  ).order_by(Writing.order_index)))
     subs = {str(s.writing_id): s for s in db.scalars(select(StudentWriting).where(StudentWriting.user_id == user_id,
                                                                                      StudentWriting.writing_id.in_([w.id for w in rows])))} if rows else {}
-    return _teacher_graded(rows, subs, "schreiben")
+    return _teacher_graded(rows, subs, "schreiben", ai_counts=bool(book))
 
 
 def _sprechen(db: Session, user_id: UUID, lesson_id: UUID, book=None) -> dict:
@@ -129,7 +130,7 @@ def _sprechen(db: Session, user_id: UUID, lesson_id: UUID, book=None) -> dict:
                                                   Speaking.task_kind == TASK_KIND_SPRECHEN, *_book_only(Speaking, book)).order_by(Speaking.order_index)))
     subs = {str(s.speaking_id): s for s in db.scalars(select(StudentSpeaking).where(StudentSpeaking.user_id == user_id,
                                                                                        StudentSpeaking.speaking_id.in_([s.id for s in rows])))} if rows else {}
-    return _teacher_graded(rows, subs, "sprechen")
+    return _teacher_graded(rows, subs, "sprechen", ai_counts=bool(book))
 
 
 def _book_grammatik(db: Session, user_id: UUID, lesson_id: UUID, book) -> dict:
