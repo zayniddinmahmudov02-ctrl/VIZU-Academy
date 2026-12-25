@@ -12,18 +12,23 @@ export function rectStyle(r: B1Rect, size: { w: number; h: number }) {
 }
 
 export function PageCell({ cell, size }: { cell: B1Cell; size: { w: number; h: number } }) {
-  const { answers, setAnswer, check } = useB1Answers();
+  const { answers, setAnswer, check, locked, closed } = useB1Answers();
+  const isLocked = locked.has(cell.id);
+  // right / wrong only exists for a handed-in section whose key the owner confirmed
+  const verdict = Object.values(closed).map((c) => c?.cells?.[cell.id]).find((v) => v !== undefined);
+  const tint = verdict === undefined ? "" : verdict ? "bg-emerald-500/25 ring-2 ring-emerald-600" : "bg-red-500/20 ring-2 ring-red-600";
   const outline = check ? "outline outline-1 outline-red-500/80" : "";
-  if (cell.type === "tf") {
+  if (cell.type === "tf" || cell.type === "choice") {
+    const opts = cell.options as Record<string, B1Rect>;
     return (
       <>
-        {(["R", "F"] as const).map((v) => {
+        {Object.keys(opts).map((v) => {
           const on = answers[cell.id] === v;
           return (
-            <button key={v} type="button" role="radio" aria-checked={on} aria-label={`${cell.id} ${v === "R" ? "richtig" : "falsch"}`}
-                    data-testid="b1-tf" data-cell={cell.id} data-value={v} onClick={() => setAnswer(cell.id, on ? "" : v)}
-                    className={`absolute grid place-items-center rounded-[3px] border-0 p-0 ${outline} ${on ? "bg-[var(--lv)]/20" : "bg-transparent hover:bg-[var(--lv)]/10"}`}
-                    style={rectStyle(cell.options[v], size)}>
+            <button key={v} type="button" role="radio" aria-checked={on} aria-label={`${cell.id} ${v === "R" ? "richtig" : v === "F" ? "falsch" : v}`}
+                    data-testid={cell.type === "tf" ? "b1-tf" : "b1-choice"} data-cell={cell.id} data-value={v} disabled={isLocked} onClick={() => setAnswer(cell.id, on ? "" : v)}
+                    className={`absolute grid place-items-center rounded-[3px] border-0 p-0 ${outline} ${on ? `bg-[var(--lv)]/20 ${tint}` : "bg-transparent hover:bg-[var(--lv)]/10"}`}
+                    style={rectStyle(opts[v], size)}>
               {on && <Check className="h-[80%] w-[80%] text-[var(--lv)]" strokeWidth={4} aria-hidden />}
             </button>
           );
@@ -32,9 +37,9 @@ export function PageCell({ cell, size }: { cell: B1Cell; size: { w: number; h: n
     );
   }
   return (
-    <input type="text" value={answers[cell.id] ?? ""} onChange={(e) => setAnswer(cell.id, e.target.value)} autoComplete="off" autoCapitalize="off" spellCheck={false}
+    <input type="text" value={answers[cell.id] ?? ""} onChange={(e) => setAnswer(cell.id, e.target.value)} autoComplete="off" autoCapitalize="off" spellCheck={false} readOnly={isLocked}
            aria-label={cell.id} data-testid={cell.type === "gap" ? "b1-gap" : "b1-text"} data-cell={cell.id}
-           className={`absolute rounded-[3px] border-0 border-b-2 border-dotted border-[var(--lv)]/60 bg-[var(--lv)]/5 px-[0.3em] font-semibold text-[#14203f] focus:outline-none focus:border-solid focus:bg-white ${outline}`}
+           className={`absolute rounded-[3px] border-0 border-b-2 border-dotted border-[var(--lv)]/60 bg-[var(--lv)]/5 px-[0.3em] font-semibold text-[#14203f] focus:outline-none focus:border-solid focus:bg-white ${outline} ${tint}`}
            style={{ ...rectStyle(cell.rect, size), fontSize: "1.45cqw" }} />
   );
 }

@@ -1,0 +1,290 @@
+{
+ "lesson": 4,
+ "level": "B1",
+ "source": "VIZU-Deutsch B1 kalit.pdf",
+ "sections": {
+  "lesen": {
+   "status": "confirmed",
+   "confirmed_on": "2026-12-25",
+   "basis": "cell positions checked on the book pages (overlay); answers from VIZU-Deutsch B1 kalit.pdf; section complete (every key has a cell)"
+  },
+  "hoeren": {
+   "status": "confirmed",
+   "confirmed_on": "2026-12-25",
+   "basis": "cell positions checked on the book pages (overlay); answers from VIZU-Deutsch B1 kalit.pdf; section complete (every key has a cell)"
+  }
+ },
+ "check": [],
+ "answers": {
+  "g81_1": {
+   "section": "lesen",
+   "accept": [
+    "musste"
+   ]
+  },
+  "g81_2": {
+   "section": "lesen",
+   "accept": [
+    "entschieden"
+   ]
+  },
+  "g81_3": {
+   "section": "lesen",
+   "accept": [
+    "wollte"
+   ]
+  },
+  "g81_4": {
+   "section": "lesen",
+   "accept": [
+    "teilgenommen"
+   ]
+  },
+  "g81_5": {
+   "section": "lesen",
+   "accept": [
+    "gemacht"
+   ]
+  },
+  "g81_6": {
+   "section": "lesen",
+   "accept": [
+    "gegangen"
+   ]
+  },
+  "g81_7": {
+   "section": "lesen",
+   "accept": [
+    "empfohlen"
+   ]
+  },
+  "g81_8": {
+   "section": "lesen",
+   "accept": [
+    "getroffen"
+   ]
+  },
+  "g81_9": {
+   "section": "lesen",
+   "accept": [
+    "war"
+   ]
+  },
+  "g81_10": {
+   "section": "lesen",
+   "accept": [
+    "hatte"
+   ]
+  },
+  "g81_11": {
+   "section": "lesen",
+   "accept": [
+    "vorgestellt"
+   ]
+  },
+  "g81_12": {
+   "section": "lesen",
+   "accept": [
+    "unterhalten"
+   ]
+  },
+  "g82_1": {
+   "section": "lesen",
+   "accept": [
+    "besichtigt"
+   ]
+  },
+  "g82_2": {
+   "section": "lesen",
+   "accept": [
+    "gelaufen"
+   ]
+  },
+  "g82_3": {
+   "section": "lesen",
+   "accept": [
+    "heruntergeladen"
+   ]
+  },
+  "g82_4": {
+   "section": "lesen",
+   "accept": [
+    "geführt"
+   ]
+  },
+  "g82_5": {
+   "section": "lesen",
+   "accept": [
+    "fand"
+   ]
+  },
+  "g82_6": {
+   "section": "lesen",
+   "accept": [
+    "wiedergesehen"
+   ]
+  },
+  "g82_7": {
+   "section": "lesen",
+   "accept": [
+    "gegessen"
+   ]
+  },
+  "g82_8": {
+   "section": "lesen",
+   "accept": [
+    "getrunken"
+   ]
+  },
+  "g82_9": {
+   "section": "lesen",
+   "accept": [
+    "gedauert"
+   ]
+  },
+  "g82_10": {
+   "section": "lesen",
+   "accept": [
+    "eingestiegen"
+   ]
+  },
+  "g82_11": {
+   "section": "lesen",
+   "accept": [
+    "kennengelernt"
+   ]
+  },
+  "q84_1": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "q84_2": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "q84_3": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "q84_4": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "q84_5": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "q84_6": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "g85_1": {
+   "section": "hoeren",
+   "accept": [
+    "Land"
+   ]
+  },
+  "g85_2": {
+   "section": "hoeren",
+   "accept": [
+    "müde"
+   ]
+  },
+  "g85_3": {
+   "section": "hoeren",
+   "accept": [
+    "Wein"
+   ]
+  },
+  "g85_4": {
+   "section": "hoeren",
+   "accept": [
+    "Hund"
+   ]
+  },
+  "g85_5": {
+   "section": "hoeren",
+   "accept": [
+    "Tierhaarallergie"
+   ]
+  },
+  "g85_6": {
+   "section": "hoeren",
+   "accept": [
+    "Hühner"
+   ]
+  },
+  "g85_7": {
+   "section": "hoeren",
+   "accept": [
+    "Parks"
+   ]
+  },
+  "g85_8": {
+   "section": "hoeren",
+   "accept": [
+    "allein"
+   ]
+  },
+  "g86_1": {
+   "section": "hoeren",
+   "accept": [
+    "Zivilisation"
+   ]
+  },
+  "g86_2": {
+   "section": "hoeren",
+   "accept": [
+    "Garten"
+   ]
+  },
+  "g86_3": {
+   "section": "hoeren",
+   "accept": [
+    "Komposthaufen"
+   ]
+  },
+  "g86_4": {
+   "section": "hoeren",
+   "accept": [
+    "Urlaub"
+   ]
+  },
+  "g86_5": {
+   "section": "hoeren",
+   "accept": [
+    "Nachbarn"
+   ]
+  },
+  "g86_6": {
+   "section": "hoeren",
+   "accept": [
+    "Miete"
+   ]
+  },
+  "g86_7": {
+   "section": "hoeren",
+   "accept": [
+    "shoppen"
+   ]
+  },
+  "g86_8": {
+   "section": "hoeren",
+   "accept": [
+    "Jeans"
+   ]
+  }
+ }
+}

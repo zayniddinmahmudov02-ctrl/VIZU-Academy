@@ -248,6 +248,7 @@ from .speaking_evaluation import SpeakingEvaluation
 # Notifications
 from .notification import Notification
 from .lesson_feedback import LessonFeedback
+from .b1_book import B1BookAnswers
 from .account_deletion_request import AccountDeletionRequest
 
 

@@ -1,0 +1,555 @@
+{
+ "lesson": 19,
+ "level": "B1",
+ "source": "VIZU-Deutsch B1 kalit.pdf",
+ "sections": {
+  "grammatik": {
+   "status": "confirmed",
+   "confirmed_on": "2026-12-25",
+   "basis": "cell positions checked on the book pages (overlay); answers from VIZU-Deutsch B1 kalit.pdf; section complete (every key has a cell)"
+  },
+  "lesen": {
+   "status": "unconfirmed"
+  },
+  "hoeren": {
+   "status": "unconfirmed"
+  }
+ },
+ "check": [
+  "Lesen: 2 Schlüsselpunkte ohne Zelle (Nr. 7…)",
+  "Hoeren S.502: Zellen nicht platziert (Anzahl passt nicht zum Schlüssel) – nur Buchseite + Notizfeld",
+  "Hoeren: 10 Schlüsselpunkte ohne Zelle (Nr. 1…)",
+  "Schreiben: 3 Seiten, 3 Aufgaben (Anzahl aus dem Schlüssel / Standard abgeleitet) – bitte prüfen",
+  "Sprechen: 3 Seiten, 2 Aufgaben (Anzahl aus dem Schlüssel / Standard abgeleitet) – bitte prüfen"
+ ],
+ "answers": {
+  "g485_1": {
+   "section": "grammatik",
+   "accept": [
+    "sei"
+   ]
+  },
+  "g485_2": {
+   "section": "grammatik",
+   "accept": [
+    "habe"
+   ]
+  },
+  "g485_3": {
+   "section": "grammatik",
+   "accept": [
+    "lerne"
+   ]
+  },
+  "g485_4": {
+   "section": "grammatik",
+   "accept": [
+    "wohne"
+   ]
+  },
+  "g485_5": {
+   "section": "grammatik",
+   "accept": [
+    "komme"
+   ]
+  },
+  "g485_6": {
+   "section": "grammatik",
+   "accept": [
+    "müsse"
+   ]
+  },
+  "g485_7": {
+   "section": "grammatik",
+   "accept": [
+    "könne"
+   ]
+  },
+  "g485_8": {
+   "section": "grammatik",
+   "accept": [
+    "werde"
+   ]
+  },
+  "g486_1": {
+   "section": "grammatik",
+   "accept": [
+    "hätte"
+   ]
+  },
+  "g486_2": {
+   "section": "grammatik",
+   "accept": [
+    "wohnte"
+   ]
+  },
+  "g486_3": {
+   "section": "grammatik",
+   "accept": [
+    "hätten"
+   ]
+  },
+  "g486_4": {
+   "section": "grammatik",
+   "accept": [
+    "komme"
+   ]
+  },
+  "g486_5": {
+   "section": "grammatik",
+   "accept": [
+    "könne"
+   ]
+  },
+  "g486_6": {
+   "section": "grammatik",
+   "accept": [
+    "sei"
+   ]
+  },
+  "g486_7": {
+   "section": "grammatik",
+   "accept": [
+    "heiße"
+   ]
+  },
+  "g486_8": {
+   "section": "grammatik",
+   "accept": [
+    "werde"
+   ]
+  },
+  "g486_9": {
+   "section": "grammatik",
+   "accept": [
+    "beginne"
+   ]
+  },
+  "g486_10": {
+   "section": "grammatik",
+   "accept": [
+    "hätte"
+   ]
+  },
+  "g486_11": {
+   "section": "grammatik",
+   "accept": [
+    "habe"
+   ]
+  },
+  "g486_12": {
+   "section": "grammatik",
+   "accept": [
+    "arbeiteten"
+   ]
+  },
+  "g486_13": {
+   "section": "grammatik",
+   "accept": [
+    "müsse"
+   ]
+  },
+  "g486_14": {
+   "section": "grammatik",
+   "accept": [
+    "lebten"
+   ]
+  },
+  "g486_15": {
+   "section": "grammatik",
+   "accept": [
+    "verstünden"
+   ]
+  },
+  "g486_16": {
+   "section": "grammatik",
+   "accept": [
+    "abfahre"
+   ]
+  },
+  "g487_1": {
+   "section": "grammatik",
+   "accept": [
+    "seien"
+   ]
+  },
+  "g487_2": {
+   "section": "grammatik",
+   "accept": [
+    "habe"
+   ]
+  },
+  "g487_3": {
+   "section": "grammatik",
+   "accept": [
+    "müsse"
+   ]
+  },
+  "g487_4": {
+   "section": "grammatik",
+   "accept": [
+    "sei"
+   ]
+  },
+  "g487_5": {
+   "section": "grammatik",
+   "accept": [
+    "werde"
+   ]
+  },
+  "g487_6": {
+   "section": "grammatik",
+   "accept": [
+    "zeigten"
+   ]
+  },
+  "g487_7": {
+   "section": "grammatik",
+   "accept": [
+    "habe"
+   ]
+  },
+  "g487_8": {
+   "section": "grammatik",
+   "accept": [
+    "könnten"
+   ]
+  },
+  "g488_1": {
+   "section": "grammatik",
+   "accept": [
+    "würden"
+   ]
+  },
+  "g488_2": {
+   "section": "grammatik",
+   "accept": [
+    "wollten"
+   ]
+  },
+  "g488_3": {
+   "section": "grammatik",
+   "accept": [
+    "wisse"
+   ]
+  },
+  "g488_4": {
+   "section": "grammatik",
+   "accept": [
+    "seien"
+   ]
+  },
+  "g488_5": {
+   "section": "grammatik",
+   "accept": [
+    "müssten"
+   ]
+  },
+  "g488_6": {
+   "section": "grammatik",
+   "accept": [
+    "habe"
+   ]
+  },
+  "g488_7": {
+   "section": "grammatik",
+   "accept": [
+    "werde"
+   ]
+  },
+  "g488_8": {
+   "section": "grammatik",
+   "accept": [
+    "hätten"
+   ]
+  },
+  "q490_1": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "q490_2": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "q490_3": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "q490_4": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "q490_5": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "q490_6": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "q492_1": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "q493_1": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "q493_2": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "q493_3": {
+   "section": "lesen",
+   "accept": [
+    "c"
+   ]
+  },
+  "g494_1": {
+   "section": "lesen",
+   "accept": [
+    "G"
+   ]
+  },
+  "g494_2": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "g494_3": {
+   "section": "lesen",
+   "accept": [
+    "I"
+   ]
+  },
+  "g494_4": {
+   "section": "lesen",
+   "accept": [
+    "B"
+   ]
+  },
+  "g494_5": {
+   "section": "lesen",
+   "accept": [
+    "0"
+   ]
+  },
+  "g494_6": {
+   "section": "lesen",
+   "accept": [
+    "A"
+   ]
+  },
+  "g494_7": {
+   "section": "lesen",
+   "accept": [
+    "J"
+   ]
+  },
+  "q497_1": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "q497_2": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "q497_3": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "q497_4": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "q497_5": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "q497_6": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "q497_7": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "q501_1": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "q501_2": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "q501_3": {
+   "section": "lesen",
+   "accept": [
+    "c"
+   ]
+  },
+  "q501_4": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "q503_1": {
+   "section": "hoeren",
+   "accept": [
+    "c"
+   ]
+  },
+  "q503_2": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "q503_3": {
+   "section": "hoeren",
+   "accept": [
+    "a"
+   ]
+  },
+  "q503_4": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "q503_5": {
+   "section": "hoeren",
+   "accept": [
+    "c"
+   ]
+  },
+  "q504_1": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "q504_2": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "q504_3": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "q504_4": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "q504_5": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "q504_6": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "q504_7": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "q505_1": {
+   "section": "hoeren",
+   "accept": [
+    "c"
+   ]
+  },
+  "q505_2": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "q505_3": {
+   "section": "hoeren",
+   "accept": [
+    "a"
+   ]
+  },
+  "q505_4": {
+   "section": "hoeren",
+   "accept": [
+    "a"
+   ]
+  },
+  "q505_5": {
+   "section": "hoeren",
+   "accept": [
+    "c"
+   ]
+  },
+  "q505_6": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "q505_7": {
+   "section": "hoeren",
+   "accept": [
+    "c"
+   ]
+  },
+  "q505_8": {
+   "section": "hoeren",
+   "accept": [
+    "c"
+   ]
+  }
+ }
+}

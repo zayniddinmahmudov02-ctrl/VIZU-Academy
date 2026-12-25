@@ -1,0 +1,537 @@
+{
+ "lesson": 9,
+ "level": "B1",
+ "source": "VIZU-Deutsch B1 kalit.pdf",
+ "sections": {
+  "grammatik": {
+   "status": "unconfirmed"
+  },
+  "lesen": {
+   "status": "unconfirmed"
+  },
+  "hoeren": {
+   "status": "confirmed",
+   "confirmed_on": "2026-12-25",
+   "basis": "cell positions checked on the book pages (overlay); answers from VIZU-Deutsch B1 kalit.pdf; section complete (every key has a cell)"
+  },
+  "wiederholung": {
+   "status": "unconfirmed"
+  }
+ },
+ "check": [
+  "Grammatik: 1 Schlüsselpunkte ohne Zelle (Nr. 12…)",
+  "Lesen S.182: Zellen nicht platziert (Anzahl passt nicht zum Schlüssel) – nur Buchseite + Notizfeld",
+  "Lesen S.184: Zellen nicht platziert (Anzahl passt nicht zum Schlüssel) – nur Buchseite + Notizfeld",
+  "Lesen: 1 Schlüsselpunkte ohne Zelle (Nr. 4…)",
+  "Lesen: freie / nicht automatisch prüfbare Aufgabe (Kreuzworträtsel, Zuordnung ohne Lücke o. Ä.) – Notizfeld",
+  "Schreiben: 2 Seiten, 1 Aufgaben (Anzahl aus dem Schlüssel / Standard abgeleitet) – bitte prüfen",
+  "Sprechen: 2 Seiten, 2 Aufgaben (Anzahl aus dem Schlüssel / Standard abgeleitet) – bitte prüfen",
+  "Wiederholung 3 S.193: Zellen nicht platziert",
+  "Wiederholung 3 S.194: Zellen nicht platziert",
+  "Wiederholung 3: 19 Schlüsselpunkte ohne Zelle"
+ ],
+ "answers": {
+  "g176_1": {
+   "section": "grammatik",
+   "accept": [
+    "während"
+   ]
+  },
+  "g176_2": {
+   "section": "grammatik",
+   "accept": [
+    "wegen"
+   ]
+  },
+  "g176_3": {
+   "section": "grammatik",
+   "accept": [
+    "während"
+   ]
+  },
+  "g176_4": {
+   "section": "grammatik",
+   "accept": [
+    "wegen"
+   ]
+  },
+  "g176_5": {
+   "section": "grammatik",
+   "accept": [
+    "wegen"
+   ]
+  },
+  "g176_6": {
+   "section": "grammatik",
+   "accept": [
+    "während"
+   ]
+  },
+  "g176_7": {
+   "section": "grammatik",
+   "accept": [
+    "wegen"
+   ]
+  },
+  "g176_8": {
+   "section": "grammatik",
+   "accept": [
+    "wegen"
+   ]
+  },
+  "g176_9": {
+   "section": "grammatik",
+   "accept": [
+    "wegen"
+   ]
+  },
+  "g176_10": {
+   "section": "grammatik",
+   "accept": [
+    "wegen"
+   ]
+  },
+  "g176_11": {
+   "section": "grammatik",
+   "accept": [
+    "wegen"
+   ]
+  },
+  "g176_12": {
+   "section": "grammatik",
+   "accept": [
+    "wegen"
+   ]
+  },
+  "g177_1": {
+   "section": "grammatik",
+   "accept": [
+    "trotz"
+   ]
+  },
+  "g177_2": {
+   "section": "grammatik",
+   "accept": [
+    "statt"
+   ]
+  },
+  "g177_3": {
+   "section": "grammatik",
+   "accept": [
+    "trotz"
+   ]
+  },
+  "g177_4": {
+   "section": "grammatik",
+   "accept": [
+    "statt"
+   ]
+  },
+  "g177_5": {
+   "section": "grammatik",
+   "accept": [
+    "trotz"
+   ]
+  },
+  "g177_6": {
+   "section": "grammatik",
+   "accept": [
+    "statt"
+   ]
+  },
+  "g177_7": {
+   "section": "grammatik",
+   "accept": [
+    "trotz"
+   ]
+  },
+  "g177_8": {
+   "section": "grammatik",
+   "accept": [
+    "trotz"
+   ]
+  },
+  "g177_9": {
+   "section": "grammatik",
+   "accept": [
+    "statt"
+   ]
+  },
+  "g177_10": {
+   "section": "grammatik",
+   "accept": [
+    "statt"
+   ]
+  },
+  "g177_11": {
+   "section": "grammatik",
+   "accept": [
+    "trotz"
+   ]
+  },
+  "g177_12": {
+   "section": "grammatik",
+   "accept": [
+    "statt"
+   ]
+  },
+  "g178_1": {
+   "section": "grammatik",
+   "accept": [
+    "außerhalb"
+   ]
+  },
+  "g178_2": {
+   "section": "grammatik",
+   "accept": [
+    "außerhalb"
+   ]
+  },
+  "g178_3": {
+   "section": "grammatik",
+   "accept": [
+    "innerhalb"
+   ]
+  },
+  "g178_4": {
+   "section": "grammatik",
+   "accept": [
+    "außerhalb"
+   ]
+  },
+  "g178_5": {
+   "section": "grammatik",
+   "accept": [
+    "außerhalb"
+   ]
+  },
+  "g178_6": {
+   "section": "grammatik",
+   "accept": [
+    "innerhalb"
+   ]
+  },
+  "g178_7": {
+   "section": "grammatik",
+   "accept": [
+    "außerhalb"
+   ]
+  },
+  "g178_8": {
+   "section": "grammatik",
+   "accept": [
+    "außerhalb"
+   ]
+  },
+  "g178_9": {
+   "section": "grammatik",
+   "accept": [
+    "innerhalb"
+   ]
+  },
+  "g178_10": {
+   "section": "grammatik",
+   "accept": [
+    "innerhalb"
+   ]
+  },
+  "g178_11": {
+   "section": "grammatik",
+   "accept": [
+    "innerhalb yoki außerhalb"
+   ]
+  },
+  "g178_12": {
+   "section": "grammatik",
+   "accept": [
+    "außerhalb"
+   ]
+  },
+  "g179_1": {
+   "section": "grammatik",
+   "accept": [
+    "wegen",
+    "aufgrund"
+   ]
+  },
+  "g179_2": {
+   "section": "grammatik",
+   "accept": [
+    "trotz"
+   ]
+  },
+  "g179_3": {
+   "section": "grammatik",
+   "accept": [
+    "während"
+   ]
+  },
+  "g179_4": {
+   "section": "grammatik",
+   "accept": [
+    "statt"
+   ]
+  },
+  "g179_5": {
+   "section": "grammatik",
+   "accept": [
+    "wegen",
+    "aufgrund"
+   ]
+  },
+  "g179_6": {
+   "section": "grammatik",
+   "accept": [
+    "außerhalb"
+   ]
+  },
+  "g179_7": {
+   "section": "grammatik",
+   "accept": [
+    "innerhalb"
+   ]
+  },
+  "g179_8": {
+   "section": "grammatik",
+   "accept": [
+    "trotz"
+   ]
+  },
+  "g179_9": {
+   "section": "grammatik",
+   "accept": [
+    "wegen",
+    "aufgrund"
+   ]
+  },
+  "g179_10": {
+   "section": "grammatik",
+   "accept": [
+    "trotz"
+   ]
+  },
+  "g179_11": {
+   "section": "grammatik",
+   "accept": [
+    "wegen",
+    "aufgrund"
+   ]
+  },
+  "q180_1": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "q180_2": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "q180_3": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "q180_4": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "q181_1": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "q181_2": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "q181_3": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "g186_1": {
+   "section": "hoeren",
+   "accept": [
+    "tun"
+   ]
+  },
+  "g186_2": {
+   "section": "hoeren",
+   "accept": [
+    "sprechen"
+   ]
+  },
+  "g186_3": {
+   "section": "hoeren",
+   "accept": [
+    "ausrichten"
+   ]
+  },
+  "g186_4": {
+   "section": "hoeren",
+   "accept": [
+    "Arbeitsverträge"
+   ]
+  },
+  "g186_5": {
+   "section": "hoeren",
+   "accept": [
+    "zurückruft"
+   ]
+  },
+  "g186_6": {
+   "section": "hoeren",
+   "accept": [
+    "Verträgen"
+   ]
+  },
+  "g186_7": {
+   "section": "hoeren",
+   "accept": [
+    "Bescheid"
+   ]
+  },
+  "g195_1": {
+   "section": "wiederholung",
+   "accept": [
+    "xabar"
+   ]
+  },
+  "g195_2": {
+   "section": "wiederholung",
+   "accept": [
+    "yuklab olmoq"
+   ]
+  },
+  "g195_3": {
+   "section": "wiederholung",
+   "accept": [
+    "harakat"
+   ]
+  },
+  "g195_4": {
+   "section": "wiederholung",
+   "accept": [
+    "sug‘urta kassasi"
+   ]
+  },
+  "g195_5": {
+   "section": "wiederholung",
+   "accept": [
+    "ijara haqi"
+   ]
+  },
+  "g195_6": {
+   "section": "wiederholung",
+   "accept": [
+    "ko‘chib o‘tmoq"
+   ]
+  },
+  "g195_7": {
+   "section": "wiederholung",
+   "accept": [
+    "das Netz"
+   ]
+  },
+  "g195_8": {
+   "section": "wiederholung",
+   "accept": [
+    "der Journalist"
+   ]
+  },
+  "g195_9": {
+   "section": "wiederholung",
+   "accept": [
+    "der Schmerz"
+   ]
+  },
+  "g195_10": {
+   "section": "wiederholung",
+   "accept": [
+    "das Medikament"
+   ]
+  },
+  "g195_11": {
+   "section": "wiederholung",
+   "accept": [
+    "das Gebäude"
+   ]
+  },
+  "g195_12": {
+   "section": "wiederholung",
+   "accept": [
+    "der Balkon"
+   ]
+  },
+  "q196_1": {
+   "section": "wiederholung",
+   "accept": [
+    "R"
+   ]
+  },
+  "q196_2": {
+   "section": "wiederholung",
+   "accept": [
+    "F"
+   ]
+  },
+  "q196_3": {
+   "section": "wiederholung",
+   "accept": [
+    "F"
+   ]
+  },
+  "q196_4": {
+   "section": "wiederholung",
+   "accept": [
+    "R"
+   ]
+  },
+  "q196_5": {
+   "section": "wiederholung",
+   "accept": [
+    "F"
+   ]
+  },
+  "q197_1": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "q197_2": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "q197_3": {
+   "section": "wiederholung",
+   "accept": [
+    "c"
+   ]
+  },
+  "q197_4": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "q197_5": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  }
+ }
+}

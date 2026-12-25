@@ -1,0 +1,62 @@
+{
+ "lesson": 8,
+ "level": "B1",
+ "source": "VIZU-Deutsch B1 kalit.pdf",
+ "sections": {
+  "lesen": {
+   "status": "unconfirmed"
+  }
+ },
+ "check": [
+  "Lesen S.164: Zellen nicht platziert (Anzahl passt nicht zum Schlüssel) – nur Buchseite + Notizfeld",
+  "Lesen: 15 Schlüsselpunkte ohne Zelle (Nr. 1…)",
+  "Hoeren S.166: Zellen nicht platziert (Anzahl passt nicht zum Schlüssel) – nur Buchseite + Notizfeld",
+  "Hoeren: 18 Schlüsselpunkte ohne Zelle (Nr. 1…)",
+  "Schreiben: 3 Seiten, 2 Aufgaben (Anzahl aus dem Schlüssel / Standard abgeleitet) – bitte prüfen",
+  "Sprechen: 2 Seiten, 2 Aufgaben (Anzahl aus dem Schlüssel / Standard abgeleitet) – bitte prüfen"
+ ],
+ "answers": {
+  "q163_1": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "q163_2": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "q163_3": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "q163_4": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "q163_5": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "q163_6": {
+   "section": "lesen",
+   "accept": [
+    "c"
+   ]
+  },
+  "q163_7": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  }
+ }
+}

@@ -1,0 +1,298 @@
+{
+ "lesson": 2,
+ "level": "B1",
+ "source": "VIZU-Deutsch B1 kalit.pdf",
+ "sections": {
+  "lesen": {
+   "status": "confirmed",
+   "confirmed_on": "2026-12-25",
+   "basis": "cell positions checked on the book pages (overlay); answers from VIZU-Deutsch B1 kalit.pdf; section complete (every key has a cell)"
+  },
+  "hoeren": {
+   "status": "confirmed",
+   "confirmed_on": "2026-12-25",
+   "basis": "cell positions checked on the book pages (overlay); answers from VIZU-Deutsch B1 kalit.pdf; section complete (every key has a cell)"
+  }
+ },
+ "check": [
+  "Hören 3 / 13: im Schlüssel 'Schule' (das Wort 'Stelle' ist überflüssig)."
+ ],
+ "answers": {
+  "p32_1": {
+   "section": "lesen",
+   "accept": [
+    "Dinge"
+   ]
+  },
+  "p32_2": {
+   "section": "lesen",
+   "accept": [
+    "Fähigkeiten"
+   ]
+  },
+  "p32_3": {
+   "section": "lesen",
+   "accept": [
+    "Arbeitsplatz"
+   ]
+  },
+  "p32_4": {
+   "section": "lesen",
+   "accept": [
+    "Berufsentscheidung"
+   ]
+  },
+  "p32_5": {
+   "section": "lesen",
+   "accept": [
+    "Studien"
+   ]
+  },
+  "p32_6": {
+   "section": "lesen",
+   "accept": [
+    "Ausbildung"
+   ]
+  },
+  "p32_7": {
+   "section": "lesen",
+   "accept": [
+    "Arbeitsmarkt"
+   ]
+  },
+  "p32_8": {
+   "section": "lesen",
+   "accept": [
+    "Personal"
+   ]
+  },
+  "p32_9": {
+   "section": "lesen",
+   "accept": [
+    "Arbeit"
+   ]
+  },
+  "p32_10": {
+   "section": "lesen",
+   "accept": [
+    "Verbrechen"
+   ]
+  },
+  "p32_11": {
+   "section": "lesen",
+   "accept": [
+    "Fächern"
+   ]
+  },
+  "p33_1": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "p33_2": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "p33_3": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "p33_4": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "p33_5": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "p34_1": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "p34_2": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "p34_3": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "p34_4": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "p34_5": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "p35_1": {
+   "section": "hoeren",
+   "accept": [
+    "Wochenende"
+   ]
+  },
+  "p35_2": {
+   "section": "hoeren",
+   "accept": [
+    "eingeladen"
+   ]
+  },
+  "p35_3": {
+   "section": "hoeren",
+   "accept": [
+    "eifersüchtig"
+   ]
+  },
+  "p35_4": {
+   "section": "hoeren",
+   "accept": [
+    "Egoismus"
+   ]
+  },
+  "p35_5": {
+   "section": "hoeren",
+   "accept": [
+    "Mountainbike-Touren"
+   ]
+  },
+  "p35_6": {
+   "section": "hoeren",
+   "accept": [
+    "Freund"
+   ]
+  },
+  "p36_1": {
+   "section": "hoeren",
+   "accept": [
+    "Schwiegereltern"
+   ]
+  },
+  "p36_2": {
+   "section": "hoeren",
+   "accept": [
+    "vertrauen"
+   ]
+  },
+  "p36_3": {
+   "section": "hoeren",
+   "accept": [
+    "enttäuscht"
+   ]
+  },
+  "p36_4": {
+   "section": "hoeren",
+   "accept": [
+    "Ruhe"
+   ]
+  },
+  "p36_5": {
+   "section": "hoeren",
+   "accept": [
+    "liebe"
+   ]
+  },
+  "p36_6": {
+   "section": "hoeren",
+   "accept": [
+    "Problem"
+   ]
+  },
+  "p37_1": {
+   "section": "hoeren",
+   "accept": [
+    "Karrieremöglichkeiten"
+   ]
+  },
+  "p37_2": {
+   "section": "hoeren",
+   "accept": [
+    "Arbeit"
+   ]
+  },
+  "p37_3": {
+   "section": "hoeren",
+   "accept": [
+    "Nachteil"
+   ]
+  },
+  "p37_4": {
+   "section": "hoeren",
+   "accept": [
+    "Urlaubstage"
+   ]
+  },
+  "p37_5": {
+   "section": "hoeren",
+   "accept": [
+    "Dienstreisen"
+   ]
+  },
+  "p37_6": {
+   "section": "hoeren",
+   "accept": [
+    "Dienstreisen"
+   ]
+  },
+  "p37_7": {
+   "section": "hoeren",
+   "accept": [
+    "Meeting"
+   ]
+  },
+  "p37_8": {
+   "section": "hoeren",
+   "accept": [
+    "Messe"
+   ]
+  },
+  "p37_9": {
+   "section": "hoeren",
+   "accept": [
+    "Präsentation"
+   ]
+  },
+  "p37_10": {
+   "section": "hoeren",
+   "accept": [
+    "Englischkurs"
+   ]
+  },
+  "p37_11": {
+   "section": "hoeren",
+   "accept": [
+    "Fremdsprachenkenntnisse"
+   ]
+  },
+  "p37_12": {
+   "section": "hoeren",
+   "accept": [
+    "Besprechungen"
+   ]
+  },
+  "p37_13": {
+   "section": "hoeren",
+   "accept": [
+    "Schule"
+   ]
+  }
+ }
+}

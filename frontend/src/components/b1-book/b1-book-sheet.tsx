@@ -6,8 +6,9 @@ import { Minus, Plus } from "lucide-react";
 import type { B1Block, B1Layout, B1SectionItem, B1SectionKey } from "@/features/b1-book/types";
 import { useTranslation } from "@/lib/i18n/use-translation";
 
-import { AudioBar, BookCrop, BookPage, LearnedTick } from "./book-blocks";
+import { AudioBar, BookCrop, BookNotes, BookPage, LearnedTick } from "./book-blocks";
 import { ResponsePanel } from "./book-response";
+import { SubmitBar } from "./book-submit";
 
 const ZOOMS = [100, 150, 200] as const;
 
@@ -23,9 +24,11 @@ export default function B1BookSheet({ lessonId, layout, section }: { lessonId: s
     switch (b.type) {
       case "page": return <BookPage key={`${b.page}-${i}`} ctx={ctx} block={b} />;
       case "crop": return <BookCrop key={`${b.page}-${i}`} ctx={ctx} block={b} />;
-      case "audio": return <AudioBar key={b.file} ctx={ctx} file={b.file} />;
+      case "audio": return <AudioBar key={`${b.file}-${i}`} ctx={ctx} file={b.file} />;
       case "learned": return <LearnedTick key={b.id} block={b} />;
-      case "response": return <ResponsePanel key={b.id} block={b} renderModel={(m) => m.map(block)} />;
+      case "notes": return <BookNotes key={b.id} block={b} />;
+      case "response": return <ResponsePanel key={b.id} block={b} section={section} renderModel={(m) => m.map(block)} />;
+      case "submit": return <SubmitBar key={`${b.section}-submit`} block={b} />;
     }
   };
   const run = (blocks: B1Block[] | undefined) => <div className="space-y-4">{(blocks ?? []).map(block)}</div>;
@@ -35,7 +38,7 @@ export default function B1BookSheet({ lessonId, layout, section }: { lessonId: s
         {it.head && it.head.length > 0 && run(it.head)}
         <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]" data-testid="b1-side">
           <div className="min-w-0">{run(it.left)}</div>
-          <div className="min-w-0 lg:sticky lg:top-20">{run(it.right)}</div>
+          <div className="min-w-0 lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto">{run(it.right)}</div>
         </div>
       </div>
     );

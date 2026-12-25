@@ -54,11 +54,19 @@ export function BookPage({ ctx, block }: { ctx: Ctx; block: Extract<B1Block, { t
 /** A cut-out of a page (the task of Schreiben, the model answer): CSS crop of the same image, nothing is redrawn. */
 export function BookCrop({ ctx, block }: { ctx: Ctx; block: Extract<B1Block, { type: "crop" }> }) {
   const { w, h, x, y } = block.rect;
+  // the server cuts the piece out: the rest of the page (it also holds the Musterlösung) never reaches the browser
+  const spec = `${block.page}/${Math.round(x)}/${Math.round(y)}/${Math.round(w)}/${Math.round(h)}`;
+  const { t } = useTranslation();
+  const { ref, near } = useNear<HTMLDivElement>();
+  const { data, isError } = useB1Blob(ctx.lessonId, "crops", spec, near);
   return (
     <div className="relative w-full overflow-hidden rounded-lg bg-white shadow-md ring-1 ring-[var(--lv)]/25" style={{ aspectRatio: `${w} / ${h}` }}
          data-testid="b1-crop" data-page={block.page}>
-      <Img lessonId={ctx.lessonId} page={block.page} alt={`Seite ${block.page}`} className="absolute select-none"
-           style={{ maxWidth: "none", width: `${(ctx.size.w / w) * 100}%`, left: `${(-x / w) * 100}%`, top: `${(-y / h) * 100}%` }} />
+      <div ref={ref} className="absolute inset-0">
+        {/* eslint-disable-next-line @next/next/no-img-element -- a protected blob URL, not optimisable by next/image */}
+        {data ? <img src={data} alt={`Seite ${block.page}`} draggable={false} className="h-full w-full" />
+          : <span className="absolute inset-0 grid place-items-center text-sm text-[#6b7694]">{isError ? t("weg.b1PageError") : t("weg.b1Loading")}</span>}
+      </div>
     </div>
   );
 }
@@ -74,6 +82,19 @@ export function AudioBar({ ctx, file }: { ctx: Ctx; file: string }) {
         : data ? <audio controls preload="metadata" src={data} className="h-10 min-w-[220px] flex-1" controlsList="nodownload" />
         : <span className="text-sm text-[#6b7694]">{t("weg.b1Loading")}</span>}
     </div>
+  );
+}
+
+/** A free answer box under pages whose cells could not be placed exactly: the student types the answers here (saved like every cell). */
+export function BookNotes({ block }: { block: Extract<B1Block, { type: "notes" }> }) {
+  const { t } = useTranslation();
+  const { answers, setAnswer, locked } = useB1Answers();
+  return (
+    <label className="block rounded-xl border border-[var(--lv)]/30 bg-white p-3 shadow-sm" data-testid="b1-notes">
+      <span className="mb-1 block text-sm font-bold text-[var(--lv)]">{t("weg.b1NotesTitle")}</span>
+      <textarea value={answers[block.id] ?? ""} onChange={(e) => setAnswer(block.id, e.target.value)} readOnly={locked.has(block.id)} rows={5} maxLength={4000}
+                data-cell={block.id} className="w-full rounded-lg border border-[#d5ddee] p-2 text-base text-[#14203f] focus:outline-none focus:ring-2 focus:ring-[var(--lv)]/40" />
+    </label>
   );
 }
 

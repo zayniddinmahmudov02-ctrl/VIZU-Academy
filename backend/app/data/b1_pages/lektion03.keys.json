@@ -1,0 +1,788 @@
+{
+ "lesson": 3,
+ "level": "B1",
+ "source": "VIZU-Deutsch B1 kalit.pdf",
+ "sections": {
+  "grammatik": {
+   "status": "confirmed",
+   "confirmed_on": "2026-12-25",
+   "basis": "cell positions checked on the book pages (overlay); answers from VIZU-Deutsch B1 kalit.pdf; section complete (every key has a cell)"
+  },
+  "lesen": {
+   "status": "confirmed",
+   "confirmed_on": "2026-12-25",
+   "basis": "cell positions checked on the book pages (overlay); answers from VIZU-Deutsch B1 kalit.pdf; section complete (every key has a cell)"
+  },
+  "hoeren": {
+   "status": "confirmed",
+   "confirmed_on": "2026-12-25",
+   "basis": "cell positions checked on the book pages (overlay); answers from VIZU-Deutsch B1 kalit.pdf; section complete (every key has a cell)"
+  },
+  "wiederholung": {
+   "status": "unconfirmed"
+  }
+ },
+ "check": [
+  "Lesen 3 (S. 53): Schlüssel nennt nur 'um / Statt … zu / um … zu / ohne … zu' für 7 Lücken; Zuordnung (um, Statt, zu, ohne, zu, ohne, zu) aus dem Satzsinn abgeleitet – bitte prüfen.",
+  "Wiederholung 1 / Wortschatz (S. 67): die Übersetzungen ins Usbekische (Teil A) haben oft mehrere richtige Formen; der Schlüssel nennt nur eine – bitte prüfen.",
+  "Wiederholung 1 / D (S. 66): freie Sätze – nicht automatisch bewertet (Muster im Schlüssel: 'Ich mache Sport, um gesund zu bleiben.' u. a.)."
+ ],
+ "answers": {
+  "g47_1": {
+   "section": "grammatik",
+   "accept": [
+    "zu reisen"
+   ]
+  },
+  "g47_2": {
+   "section": "grammatik",
+   "accept": [
+    "zu machen"
+   ]
+  },
+  "g47_3": {
+   "section": "grammatik",
+   "accept": [
+    "zu fahren"
+   ]
+  },
+  "g47_4": {
+   "section": "grammatik",
+   "accept": [
+    "zu lernen"
+   ]
+  },
+  "g47_5": {
+   "section": "grammatik",
+   "accept": [
+    "anzurufen"
+   ]
+  },
+  "g47_6": {
+   "section": "grammatik",
+   "accept": [
+    "zu helfen"
+   ]
+  },
+  "g47_7": {
+   "section": "grammatik",
+   "accept": [
+    "zu kaufen"
+   ]
+  },
+  "g47_8": {
+   "section": "grammatik",
+   "accept": [
+    "zu lesen"
+   ]
+  },
+  "g48_1": {
+   "section": "grammatik",
+   "accept": [
+    "um Deutsch zu verbessern"
+   ]
+  },
+  "g48_2": {
+   "section": "grammatik",
+   "accept": [
+    "um pünktlich zu sein"
+   ]
+  },
+  "g48_3": {
+   "section": "grammatik",
+   "accept": [
+    "um gesund zu bleiben"
+   ]
+  },
+  "g48_4": {
+   "section": "grammatik",
+   "accept": [
+    "um Geld zu sparen"
+   ]
+  },
+  "g48_5": {
+   "section": "grammatik",
+   "accept": [
+    "um Fehler zu vermeiden"
+   ]
+  },
+  "g48_6": {
+   "section": "grammatik",
+   "accept": [
+    "um besser zu verstehen"
+   ]
+  },
+  "g48_7": {
+   "section": "grammatik",
+   "accept": [
+    "um erfolgreich zu sein"
+   ]
+  },
+  "g48_8": {
+   "section": "grammatik",
+   "accept": [
+    "um abzunehmen"
+   ]
+  },
+  "g49_1": {
+   "section": "grammatik",
+   "accept": [
+    "statt auszugehen"
+   ]
+  },
+  "g49_2": {
+   "section": "grammatik",
+   "accept": [
+    "statt fernzusehen"
+   ]
+  },
+  "g49_3": {
+   "section": "grammatik",
+   "accept": [
+    "statt mit dem Auto zu fahren"
+   ]
+  },
+  "g49_4": {
+   "section": "grammatik",
+   "accept": [
+    "statt Fleisch zu essen"
+   ]
+  },
+  "g49_5": {
+   "section": "grammatik",
+   "accept": [
+    "statt Süßigkeiten zu essen"
+   ]
+  },
+  "g49_6": {
+   "section": "grammatik",
+   "accept": [
+    "statt lange zu schlafen"
+   ]
+  },
+  "g49_7": {
+   "section": "grammatik",
+   "accept": [
+    "statt Kaffee zu trinken"
+   ]
+  },
+  "g49_8": {
+   "section": "grammatik",
+   "accept": [
+    "statt zu Hause zu bleiben"
+   ]
+  },
+  "g50_1": {
+   "section": "grammatik",
+   "accept": [
+    "übersetze"
+   ]
+  },
+  "g50_2": {
+   "section": "grammatik",
+   "accept": [
+    "zu fragen"
+   ]
+  },
+  "g50_3": {
+   "section": "grammatik",
+   "accept": [
+    "zu gehen"
+   ]
+  },
+  "g50_4": {
+   "section": "grammatik",
+   "accept": [
+    "nachzudenken"
+   ]
+  },
+  "g50_5": {
+   "section": "grammatik",
+   "accept": [
+    "zu stören"
+   ]
+  },
+  "g50_6": {
+   "section": "grammatik",
+   "accept": [
+    "zu überlegen"
+   ]
+  },
+  "g50_7": {
+   "section": "grammatik",
+   "accept": [
+    "essen"
+   ]
+  },
+  "g50_8": {
+   "section": "grammatik",
+   "accept": [
+    "zu schauen"
+   ]
+  },
+  "p51_1": {
+   "section": "lesen",
+   "accept": [
+    "d"
+   ]
+  },
+  "p51_2": {
+   "section": "lesen",
+   "accept": [
+    "f"
+   ]
+  },
+  "p51_3": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "p51_4": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p51_5": {
+   "section": "lesen",
+   "accept": [
+    "c"
+   ]
+  },
+  "p51_6": {
+   "section": "lesen",
+   "accept": [
+    "g"
+   ]
+  },
+  "p51_7": {
+   "section": "lesen",
+   "accept": [
+    "e"
+   ]
+  },
+  "p52_1": {
+   "section": "lesen",
+   "accept": [
+    "zu Hause"
+   ]
+  },
+  "p52_2": {
+   "section": "lesen",
+   "accept": [
+    "Kühlschrank"
+   ]
+  },
+  "p52_3": {
+   "section": "lesen",
+   "accept": [
+    "Essen"
+   ]
+  },
+  "p52_4": {
+   "section": "lesen",
+   "accept": [
+    "anderen"
+   ]
+  },
+  "p53_1": {
+   "section": "lesen",
+   "accept": [
+    "um"
+   ]
+  },
+  "p53_2": {
+   "section": "lesen",
+   "accept": [
+    "Statt"
+   ]
+  },
+  "p53_3": {
+   "section": "lesen",
+   "accept": [
+    "zu"
+   ]
+  },
+  "p53_4": {
+   "section": "lesen",
+   "accept": [
+    "ohne"
+   ]
+  },
+  "p53_5": {
+   "section": "lesen",
+   "accept": [
+    "zu"
+   ]
+  },
+  "p53_6": {
+   "section": "lesen",
+   "accept": [
+    "ohne"
+   ]
+  },
+  "p53_7": {
+   "section": "lesen",
+   "accept": [
+    "zu"
+   ]
+  },
+  "p54_1": {
+   "section": "hoeren",
+   "accept": [
+    "umziehen"
+   ]
+  },
+  "p54_2": {
+   "section": "hoeren",
+   "accept": [
+    "Teilzeitstelle"
+   ]
+  },
+  "p54_3": {
+   "section": "hoeren",
+   "accept": [
+    "bekommen"
+   ]
+  },
+  "p54_4": {
+   "section": "hoeren",
+   "accept": [
+    "genommen"
+   ]
+  },
+  "p54_5": {
+   "section": "hoeren",
+   "accept": [
+    "Worum geht’s"
+   ]
+  },
+  "p54_6": {
+   "section": "hoeren",
+   "accept": [
+    "übernehmen"
+   ]
+  },
+  "p54_7": {
+   "section": "hoeren",
+   "accept": [
+    "Lebenslauf"
+   ]
+  },
+  "p54_8": {
+   "section": "hoeren",
+   "accept": [
+    "Herausforderung"
+   ]
+  },
+  "p54_9": {
+   "section": "hoeren",
+   "accept": [
+    "auf keinen Fall"
+   ]
+  },
+  "p54_10": {
+   "section": "hoeren",
+   "accept": [
+    "in die Schule gekommen"
+   ]
+  },
+  "p54_11": {
+   "section": "hoeren",
+   "accept": [
+    "mieten"
+   ]
+  },
+  "p55_1": {
+   "section": "hoeren",
+   "accept": [
+    "Strecke"
+   ]
+  },
+  "p55_2": {
+   "section": "hoeren",
+   "accept": [
+    "weder"
+   ]
+  },
+  "p55_3": {
+   "section": "hoeren",
+   "accept": [
+    "noch"
+   ]
+  },
+  "p55_4": {
+   "section": "hoeren",
+   "accept": [
+    "von zu Hause aus"
+   ]
+  },
+  "p55_5": {
+   "section": "hoeren",
+   "accept": [
+    "vorgeschlagen"
+   ]
+  },
+  "p55_6": {
+   "section": "hoeren",
+   "accept": [
+    "Besprechungen"
+   ]
+  },
+  "p55_7": {
+   "section": "hoeren",
+   "accept": [
+    "Lösung"
+   ]
+  },
+  "p55_8": {
+   "section": "hoeren",
+   "accept": [
+    "Familienleben"
+   ]
+  },
+  "p55_9": {
+   "section": "hoeren",
+   "accept": [
+    "schau mal"
+   ]
+  },
+  "p55_10": {
+   "section": "hoeren",
+   "accept": [
+    "viel zu tun"
+   ]
+  },
+  "p55_11": {
+   "section": "hoeren",
+   "accept": [
+    "Gute-Nacht-Kuss"
+   ]
+  },
+  "p55_12": {
+   "section": "hoeren",
+   "accept": [
+    "unterhältst"
+   ]
+  },
+  "p56_1": {
+   "section": "hoeren",
+   "accept": [
+    "Kosten"
+   ]
+  },
+  "p56_2": {
+   "section": "hoeren",
+   "accept": [
+    "bräuchte"
+   ]
+  },
+  "p56_3": {
+   "section": "hoeren",
+   "accept": [
+    "Fahrgeld"
+   ]
+  },
+  "p56_4": {
+   "section": "hoeren",
+   "accept": [
+    "sich lohnt"
+   ]
+  },
+  "p56_5": {
+   "section": "hoeren",
+   "accept": [
+    "Zuschuss"
+   ]
+  },
+  "p56_6": {
+   "section": "hoeren",
+   "accept": [
+    "ausprobieren"
+   ]
+  },
+  "p56_7": {
+   "section": "hoeren",
+   "accept": [
+    "Vorteile"
+   ]
+  },
+  "p56_8": {
+   "section": "hoeren",
+   "accept": [
+    "Nachteile"
+   ]
+  },
+  "p56_9": {
+   "section": "hoeren",
+   "accept": [
+    "entscheidet"
+   ]
+  },
+  "p56_10": {
+   "section": "hoeren",
+   "accept": [
+    "Erfahrung"
+   ]
+  },
+  "p56_11": {
+   "section": "hoeren",
+   "accept": [
+    "Lebenslauf"
+   ]
+  },
+  "p56_12": {
+   "section": "hoeren",
+   "accept": [
+    "Angst"
+   ]
+  },
+  "p56_13": {
+   "section": "hoeren",
+   "accept": [
+    "Rat"
+   ]
+  },
+  "w1_65_1": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "w1_65_2": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "w1_65_3": {
+   "section": "wiederholung",
+   "accept": [
+    "c"
+   ]
+  },
+  "w1_65_4": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "w1_65_5": {
+   "section": "wiederholung",
+   "accept": [
+    "c"
+   ]
+  },
+  "w1b_65_1": {
+   "section": "wiederholung",
+   "accept": [
+    "weil"
+   ]
+  },
+  "w1b_65_2": {
+   "section": "wiederholung",
+   "accept": [
+    "denn"
+   ]
+  },
+  "w1b_65_3": {
+   "section": "wiederholung",
+   "accept": [
+    "deshalb"
+   ]
+  },
+  "w1b_65_4": {
+   "section": "wiederholung",
+   "accept": [
+    "weil"
+   ]
+  },
+  "w1b_65_5": {
+   "section": "wiederholung",
+   "accept": [
+    "deshalb"
+   ]
+  },
+  "w1_66_1": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "w1_66_2": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "w1_66_3": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "w1_66_4": {
+   "section": "wiederholung",
+   "accept": [
+    "c"
+   ]
+  },
+  "w1_66_5": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "w1_67_1": {
+   "section": "wiederholung",
+   "accept": [
+    "bo‘sh vaqt",
+    "bo'sh vaqt",
+    "bo`sh vaqt",
+    "boʻsh vaqt"
+   ]
+  },
+  "w1_67_2": {
+   "section": "wiederholung",
+   "accept": [
+    "dam olmoq",
+    "dam olmoq",
+    "dam olmoq",
+    "dam olmoq"
+   ]
+  },
+  "w1_67_3": {
+   "section": "wiederholung",
+   "accept": [
+    "maqsad",
+    "maqsad",
+    "maqsad",
+    "maqsad"
+   ]
+  },
+  "w1_67_4": {
+   "section": "wiederholung",
+   "accept": [
+    "erishmoq",
+    "erishmoq",
+    "erishmoq",
+    "erishmoq"
+   ]
+  },
+  "w1_67_5": {
+   "section": "wiederholung",
+   "accept": [
+    "ovqatlanish",
+    "ovqatlanish",
+    "ovqatlanish",
+    "ovqatlanish"
+   ]
+  },
+  "w1_67_6": {
+   "section": "wiederholung",
+   "accept": [
+    "ozmoq",
+    "ozmoq",
+    "ozmoq",
+    "ozmoq"
+   ]
+  },
+  "w1_67_7": {
+   "section": "wiederholung",
+   "accept": [
+    "der Traum"
+   ]
+  },
+  "w1_67_8": {
+   "section": "wiederholung",
+   "accept": [
+    "das Hobby"
+   ]
+  },
+  "w1_67_9": {
+   "section": "wiederholung",
+   "accept": [
+    "die Zukunft"
+   ]
+  },
+  "w1_67_10": {
+   "section": "wiederholung",
+   "accept": [
+    "das Gemüse"
+   ]
+  },
+  "w1_67_11": {
+   "section": "wiederholung",
+   "accept": [
+    "die Gewohnheit"
+   ]
+  },
+  "w1_67_12": {
+   "section": "wiederholung",
+   "accept": [
+    "die Gesundheit"
+   ]
+  },
+  "w1_68_1": {
+   "section": "wiederholung",
+   "accept": [
+    "R"
+   ]
+  },
+  "w1_68_2": {
+   "section": "wiederholung",
+   "accept": [
+    "F"
+   ]
+  },
+  "w1_68_3": {
+   "section": "wiederholung",
+   "accept": [
+    "R"
+   ]
+  },
+  "w1_68_4": {
+   "section": "wiederholung",
+   "accept": [
+    "F"
+   ]
+  },
+  "w1_68_5": {
+   "section": "wiederholung",
+   "accept": [
+    "F"
+   ]
+  },
+  "w1_69_1": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "w1_69_2": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "w1_69_3": {
+   "section": "wiederholung",
+   "accept": [
+    "c"
+   ]
+  },
+  "w1_69_4": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "w1_69_5": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  }
+ }
+}

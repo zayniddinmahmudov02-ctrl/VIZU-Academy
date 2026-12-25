@@ -1,0 +1,192 @@
+{
+ "lesson": 5,
+ "level": "B1",
+ "source": "VIZU-Deutsch B1 kalit.pdf",
+ "sections": {
+  "lesen": {
+   "status": "unconfirmed"
+  },
+  "hoeren": {
+   "status": "confirmed",
+   "confirmed_on": "2026-12-25",
+   "basis": "cell positions checked on the book pages (overlay); answers from VIZU-Deutsch B1 kalit.pdf; section complete (every key has a cell)"
+  }
+ },
+ "check": [
+  "Lesen S.100: Zellen nicht platziert (Anzahl passt nicht zum Schlüssel) – nur Buchseite + Notizfeld",
+  "Lesen: 3 Schlüsselpunkte ohne Zelle (Nr. 2…)",
+  "Lesen: freie / nicht automatisch prüfbare Aufgabe (Kreuzworträtsel, Zuordnung ohne Lücke o. Ä.) – Notizfeld",
+  "Schreiben: 3 Seiten, 2 Aufgaben (Anzahl aus dem Schlüssel / Standard abgeleitet) – bitte prüfen",
+  "Sprechen: 2 Seiten, 2 Aufgaben (Anzahl aus dem Schlüssel / Standard abgeleitet) – bitte prüfen"
+ ],
+ "answers": {
+  "q99_1": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "q99_2": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "q99_3": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "q99_4": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "q99_5": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "q99_6": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "q99_7": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "q101_1": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "g102_1": {
+   "section": "hoeren",
+   "accept": [
+    "Prüfungen"
+   ]
+  },
+  "g102_2": {
+   "section": "hoeren",
+   "accept": [
+    "Durchschnitt"
+   ]
+  },
+  "g102_3": {
+   "section": "hoeren",
+   "accept": [
+    "Beruf"
+   ]
+  },
+  "g102_4": {
+   "section": "hoeren",
+   "accept": [
+    "hart"
+   ]
+  },
+  "g102_5": {
+   "section": "hoeren",
+   "accept": [
+    "Ausland"
+   ]
+  },
+  "g102_6": {
+   "section": "hoeren",
+   "accept": [
+    "Südamerika"
+   ]
+  },
+  "g102_7": {
+   "section": "hoeren",
+   "accept": [
+    "Latein"
+   ]
+  },
+  "g102_8": {
+   "section": "hoeren",
+   "accept": [
+    "Erfahrung"
+   ]
+  },
+  "g102_9": {
+   "section": "hoeren",
+   "accept": [
+    "Pädagogik"
+   ]
+  },
+  "g102_10": {
+   "section": "hoeren",
+   "accept": [
+    "Assistenzzeit"
+   ]
+  },
+  "g103_1": {
+   "section": "hoeren",
+   "accept": [
+    "Schwerpunkt"
+   ]
+  },
+  "g103_2": {
+   "section": "hoeren",
+   "accept": [
+    "Kunstzweig"
+   ]
+  },
+  "g103_3": {
+   "section": "hoeren",
+   "accept": [
+    "BWL"
+   ]
+  },
+  "g103_4": {
+   "section": "hoeren",
+   "accept": [
+    "Grafik"
+   ]
+  },
+  "g103_5": {
+   "section": "hoeren",
+   "accept": [
+    "Praktikum"
+   ]
+  },
+  "g103_6": {
+   "section": "hoeren",
+   "accept": [
+    "freiwilliges"
+   ]
+  },
+  "g103_7": {
+   "section": "hoeren",
+   "accept": [
+    "Berufsberatung"
+   ]
+  },
+  "g103_8": {
+   "section": "hoeren",
+   "accept": [
+    "Prüfungen"
+   ]
+  },
+  "g103_9": {
+   "section": "hoeren",
+   "accept": [
+    "Daumen"
+   ]
+  },
+  "g103_10": {
+   "section": "hoeren",
+   "accept": [
+    "feiern"
+   ]
+  }
+ }
+}

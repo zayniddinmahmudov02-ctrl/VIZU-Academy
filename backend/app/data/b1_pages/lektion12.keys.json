@@ -1,0 +1,407 @@
+{
+ "lesson": 12,
+ "level": "B1",
+ "source": "VIZU-Deutsch B1 kalit.pdf",
+ "sections": {
+  "lesen": {
+   "status": "unconfirmed"
+  },
+  "hoeren": {
+   "status": "unconfirmed"
+  },
+  "wiederholung": {
+   "status": "unconfirmed"
+  }
+ },
+ "check": [
+  "Lesen S.254: Zellen nicht platziert (Anzahl passt nicht zum Schlüssel) – nur Buchseite + Notizfeld",
+  "Lesen: 5 Schlüsselpunkte ohne Zelle (Nr. 1…)",
+  "Hoeren: 16 Schlüsselpunkte ohne Zelle (Nr. 1…)",
+  "Schreiben: 2 Seiten, 2 Aufgaben (Anzahl aus dem Schlüssel / Standard abgeleitet) – bitte prüfen",
+  "Sprechen: 3 Seiten, 2 Aufgaben (Anzahl aus dem Schlüssel / Standard abgeleitet) – bitte prüfen",
+  "Wiederholung 4 S.276: Zellen nicht platziert",
+  "Wiederholung 4 S.277: Zellen nicht platziert",
+  "Wiederholung 4: 16 Schlüsselpunkte ohne Zelle"
+ ],
+ "answers": {
+  "q255_1": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "q255_2": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "q255_3": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "q255_4": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "q256_1": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "q256_2": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "q256_3": {
+   "section": "lesen",
+   "accept": [
+    "c"
+   ]
+  },
+  "g257_1": {
+   "section": "lesen",
+   "accept": [
+    "D"
+   ]
+  },
+  "g257_2": {
+   "section": "lesen",
+   "accept": [
+    "J"
+   ]
+  },
+  "g257_3": {
+   "section": "lesen",
+   "accept": [
+    "A"
+   ]
+  },
+  "g257_4": {
+   "section": "lesen",
+   "accept": [
+    "0"
+   ]
+  },
+  "g257_5": {
+   "section": "lesen",
+   "accept": [
+    "B"
+   ]
+  },
+  "g257_6": {
+   "section": "lesen",
+   "accept": [
+    "H"
+   ]
+  },
+  "g257_7": {
+   "section": "lesen",
+   "accept": [
+    "G"
+   ]
+  },
+  "q260_1": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "q260_2": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "q260_3": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "q260_4": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "q260_5": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "q260_6": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "q260_7": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "q263_1": {
+   "section": "lesen",
+   "accept": [
+    "c"
+   ]
+  },
+  "q263_2": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "q263_3": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "q263_4": {
+   "section": "lesen",
+   "accept": [
+    "c"
+   ]
+  },
+  "q264_1": {
+   "section": "hoeren",
+   "accept": [
+    "c"
+   ]
+  },
+  "q264_2": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "q264_3": {
+   "section": "hoeren",
+   "accept": [
+    "a"
+   ]
+  },
+  "q265_1": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "q265_2": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "q265_3": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "q265_4": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "q265_5": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "q265_6": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "q265_7": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "q266_1": {
+   "section": "hoeren",
+   "accept": [
+    "c"
+   ]
+  },
+  "q266_2": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "q266_3": {
+   "section": "hoeren",
+   "accept": [
+    "c"
+   ]
+  },
+  "q266_4": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "q275_1": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "q275_2": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "q275_3": {
+   "section": "wiederholung",
+   "accept": [
+    "c"
+   ]
+  },
+  "q275_4": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "q275_5": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "g275_1": {
+   "section": "wiederholung",
+   "accept": [
+    "Weder"
+   ]
+  },
+  "g275_2": {
+   "section": "wiederholung",
+   "accept": [
+    "sondern"
+   ]
+  },
+  "g275_3": {
+   "section": "wiederholung",
+   "accept": [
+    "als"
+   ]
+  },
+  "g275_4": {
+   "section": "wiederholung",
+   "accept": [
+    "desto",
+    "umso"
+   ]
+  },
+  "g275_5": {
+   "section": "wiederholung",
+   "accept": [
+    "turar joy"
+   ]
+  },
+  "g275_6": {
+   "section": "wiederholung",
+   "accept": [
+    "bron qilmoq"
+   ]
+  },
+  "g275_7": {
+   "section": "wiederholung",
+   "accept": [
+    "atrof-muhit muhofazasi"
+   ]
+  },
+  "g275_8": {
+   "section": "wiederholung",
+   "accept": [
+    "ifloslantirmoq"
+   ]
+  },
+  "g275_9": {
+   "section": "wiederholung",
+   "accept": [
+    "raqamlashtirish"
+   ]
+  },
+  "q278_1": {
+   "section": "wiederholung",
+   "accept": [
+    "F"
+   ]
+  },
+  "q278_2": {
+   "section": "wiederholung",
+   "accept": [
+    "R"
+   ]
+  },
+  "q278_3": {
+   "section": "wiederholung",
+   "accept": [
+    "R"
+   ]
+  },
+  "q278_4": {
+   "section": "wiederholung",
+   "accept": [
+    "F"
+   ]
+  },
+  "q278_5": {
+   "section": "wiederholung",
+   "accept": [
+    "F"
+   ]
+  },
+  "q279_1": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "q279_2": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "q279_3": {
+   "section": "wiederholung",
+   "accept": [
+    "c"
+   ]
+  },
+  "q279_4": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "q279_5": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  }
+ }
+}

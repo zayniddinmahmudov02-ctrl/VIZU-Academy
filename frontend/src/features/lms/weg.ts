@@ -9,7 +9,7 @@ import type { CompetencyKind, WegSectionKey } from "./types";
 export const WEG_COLOR: Record<string, string> = { A1: "#1565d8", A2: "#16874a", B1: "#f26a00", B2: "#800f2f", C1: "#5b2a9d" };
 export const WEG_LEVELS = ["A1", "A2", "B1", "B2", "C1"] as const;
 
-export type WegSheet = "video" | "frage" | "wortschatz" | "grammatik" | "lesen" | "hoeren" | "schreiben" | "sprechen" | "natijalar";
+export type WegSheet = "video" | "frage" | "wortschatz" | "grammatik" | "lesen" | "hoeren" | "schreiben" | "sprechen" | "natijalar" | "wiederholung";
 
 /** Sheet order: A1 has no "Frage des Themas"; A2-C1 add it after Wortschatz (owner's rule). */
 export function wegSheets(level: string | null | undefined): WegSheet[] {
@@ -40,6 +40,7 @@ export const SHEET_TITLE: Record<WegSheet, string> = {
   schreiben: "Schreiben",
   sprechen: "Sprechen",
   natijalar: "Natijalar",
+  wiederholung: "★ Wiederholung",
 };
 
 /** Points of the 100: Frage des Themas has none. */

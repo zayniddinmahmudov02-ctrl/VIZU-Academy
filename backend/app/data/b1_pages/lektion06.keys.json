@@ -1,0 +1,530 @@
+{
+ "lesson": 6,
+ "level": "B1",
+ "source": "VIZU-Deutsch B1 kalit.pdf",
+ "sections": {
+  "grammatik": {
+   "status": "unconfirmed"
+  },
+  "lesen": {
+   "status": "confirmed",
+   "confirmed_on": "2026-12-25",
+   "basis": "cell positions checked on the book pages (overlay); answers from VIZU-Deutsch B1 kalit.pdf; section complete (every key has a cell)"
+  },
+  "wiederholung": {
+   "status": "unconfirmed"
+  }
+ },
+ "check": [
+  "Grammatik: 1 Schlüsselpunkte ohne Zelle (Nr. 30…)",
+  "Hoeren S.120: Zellen nicht platziert (Anzahl passt nicht zum Schlüssel) – nur Buchseite + Notizfeld",
+  "Hoeren S.121: Zellen nicht platziert (Anzahl passt nicht zum Schlüssel) – nur Buchseite + Notizfeld",
+  "Hoeren: 6 Schlüsselpunkte ohne Zelle (Nr. 1…)",
+  "Hoeren: freie / nicht automatisch prüfbare Aufgabe (Kreuzworträtsel, Zuordnung ohne Lücke o. Ä.) – Notizfeld",
+  "Schreiben: 2 Seiten, 2 Aufgaben (Anzahl aus dem Schlüssel / Standard abgeleitet) – bitte prüfen",
+  "Sprechen: 1 Seiten, 2 Aufgaben (Anzahl aus dem Schlüssel / Standard abgeleitet) – bitte prüfen",
+  "Wiederholung 2 S.128: Zellen nicht platziert",
+  "Wiederholung 2 S.130: Zellen nicht platziert",
+  "Wiederholung 2: 10 Schlüsselpunkte ohne Zelle"
+ ],
+ "answers": {
+  "g115_1": {
+   "section": "grammatik",
+   "accept": [
+    "mich"
+   ]
+  },
+  "g115_2": {
+   "section": "grammatik",
+   "accept": [
+    "dir"
+   ]
+  },
+  "g115_3": {
+   "section": "grammatik",
+   "accept": [
+    "sich"
+   ]
+  },
+  "g115_4": {
+   "section": "grammatik",
+   "accept": [
+    "sich"
+   ]
+  },
+  "g115_5": {
+   "section": "grammatik",
+   "accept": [
+    "uns"
+   ]
+  },
+  "g115_6": {
+   "section": "grammatik",
+   "accept": [
+    "euch"
+   ]
+  },
+  "g115_7": {
+   "section": "grammatik",
+   "accept": [
+    "mich"
+   ]
+  },
+  "g115_8": {
+   "section": "grammatik",
+   "accept": [
+    "dich"
+   ]
+  },
+  "g115_9": {
+   "section": "grammatik",
+   "accept": [
+    "sich"
+   ]
+  },
+  "g115_10": {
+   "section": "grammatik",
+   "accept": [
+    "sich"
+   ]
+  },
+  "g115_11": {
+   "section": "grammatik",
+   "accept": [
+    "uns"
+   ]
+  },
+  "g115_12": {
+   "section": "grammatik",
+   "accept": [
+    "euch"
+   ]
+  },
+  "g115_13": {
+   "section": "grammatik",
+   "accept": [
+    "mich"
+   ]
+  },
+  "g115_14": {
+   "section": "grammatik",
+   "accept": [
+    "dich"
+   ]
+  },
+  "g115_15": {
+   "section": "grammatik",
+   "accept": [
+    "sich"
+   ]
+  },
+  "g115_16": {
+   "section": "grammatik",
+   "accept": [
+    "sich"
+   ]
+  },
+  "g115_17": {
+   "section": "grammatik",
+   "accept": [
+    "uns"
+   ]
+  },
+  "g115_18": {
+   "section": "grammatik",
+   "accept": [
+    "euch"
+   ]
+  },
+  "g115_19": {
+   "section": "grammatik",
+   "accept": [
+    "sich"
+   ]
+  },
+  "g115_20": {
+   "section": "grammatik",
+   "accept": [
+    "sich"
+   ]
+  },
+  "g115_21": {
+   "section": "grammatik",
+   "accept": [
+    "mich"
+   ]
+  },
+  "g115_22": {
+   "section": "grammatik",
+   "accept": [
+    "dich"
+   ]
+  },
+  "g115_23": {
+   "section": "grammatik",
+   "accept": [
+    "uns"
+   ]
+  },
+  "g115_24": {
+   "section": "grammatik",
+   "accept": [
+    "euch"
+   ]
+  },
+  "g115_25": {
+   "section": "grammatik",
+   "accept": [
+    "sich"
+   ]
+  },
+  "g115_26": {
+   "section": "grammatik",
+   "accept": [
+    "sich"
+   ]
+  },
+  "g115_27": {
+   "section": "grammatik",
+   "accept": [
+    "mich"
+   ]
+  },
+  "g115_28": {
+   "section": "grammatik",
+   "accept": [
+    "dir"
+   ]
+  },
+  "g115_29": {
+   "section": "grammatik",
+   "accept": [
+    "uns"
+   ]
+  },
+  "q117_1": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "q117_2": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "q117_3": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "q117_4": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "q117_5": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "q117_6": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "g118_1": {
+   "section": "lesen",
+   "accept": [
+    "passiert"
+   ]
+  },
+  "g118_2": {
+   "section": "lesen",
+   "accept": [
+    "bestanden"
+   ]
+  },
+  "g118_3": {
+   "section": "lesen",
+   "accept": [
+    "gemacht"
+   ]
+  },
+  "g118_4": {
+   "section": "lesen",
+   "accept": [
+    "gefahren"
+   ]
+  },
+  "g118_5": {
+   "section": "lesen",
+   "accept": [
+    "gesegelt"
+   ]
+  },
+  "g118_6": {
+   "section": "lesen",
+   "accept": [
+    "verbracht"
+   ]
+  },
+  "g118_7": {
+   "section": "lesen",
+   "accept": [
+    "erholt"
+   ]
+  },
+  "g118_8": {
+   "section": "lesen",
+   "accept": [
+    "gelesen"
+   ]
+  },
+  "g118_9": {
+   "section": "lesen",
+   "accept": [
+    "besichtigt"
+   ]
+  },
+  "g118_10": {
+   "section": "lesen",
+   "accept": [
+    "geflogen"
+   ]
+  },
+  "g119_1": {
+   "section": "lesen",
+   "accept": [
+    "kam"
+   ]
+  },
+  "g119_2": {
+   "section": "lesen",
+   "accept": [
+    "waren"
+   ]
+  },
+  "g119_3": {
+   "section": "lesen",
+   "accept": [
+    "nahm"
+   ]
+  },
+  "g119_4": {
+   "section": "lesen",
+   "accept": [
+    "teil"
+   ]
+  },
+  "g119_5": {
+   "section": "lesen",
+   "accept": [
+    "jobbte"
+   ]
+  },
+  "g119_6": {
+   "section": "lesen",
+   "accept": [
+    "begann"
+   ]
+  },
+  "g119_7": {
+   "section": "lesen",
+   "accept": [
+    "spielte"
+   ]
+  },
+  "g119_8": {
+   "section": "lesen",
+   "accept": [
+    "studierte"
+   ]
+  },
+  "g119_9": {
+   "section": "lesen",
+   "accept": [
+    "promovierte"
+   ]
+  },
+  "g119_10": {
+   "section": "lesen",
+   "accept": [
+    "gab"
+   ]
+  },
+  "g119_11": {
+   "section": "lesen",
+   "accept": [
+    "auf"
+   ]
+  },
+  "q127_1": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "q127_2": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "q127_3": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "q127_4": {
+   "section": "wiederholung",
+   "accept": [
+    "c"
+   ]
+  },
+  "q127_5": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "g127_5": {
+   "section": "wiederholung",
+   "accept": [
+    "uns"
+   ]
+  },
+  "g127_6": {
+   "section": "wiederholung",
+   "accept": [
+    "sich"
+   ]
+  },
+  "g127_7": {
+   "section": "wiederholung",
+   "accept": [
+    "wäre"
+   ]
+  },
+  "g127_8": {
+   "section": "wiederholung",
+   "accept": [
+    "solltest"
+   ]
+  },
+  "g127_9": {
+   "section": "wiederholung",
+   "accept": [
+    "mich"
+   ]
+  },
+  "g129_1": {
+   "section": "wiederholung",
+   "accept": [
+    "rivojlanish"
+   ]
+  },
+  "g129_2": {
+   "section": "wiederholung",
+   "accept": [
+    "aholi"
+   ]
+  },
+  "g129_3": {
+   "section": "wiederholung",
+   "accept": [
+    "ishga ariza"
+   ]
+  },
+  "g129_4": {
+   "section": "wiederholung",
+   "accept": [
+    "ish suhbati"
+   ]
+  },
+  "g129_5": {
+   "section": "wiederholung",
+   "accept": [
+    "malaka oshirish"
+   ]
+  },
+  "g129_6": {
+   "section": "wiederholung",
+   "accept": [
+    "imtihondan o‘tmoq"
+   ]
+  },
+  "g129_7": {
+   "section": "wiederholung",
+   "accept": [
+    "der Beruf"
+   ]
+  },
+  "g129_8": {
+   "section": "wiederholung",
+   "accept": [
+    "das Gehalt"
+   ]
+  },
+  "g129_9": {
+   "section": "wiederholung",
+   "accept": [
+    "die Wirtschaft"
+   ]
+  },
+  "g129_10": {
+   "section": "wiederholung",
+   "accept": [
+    "die Erfahrung"
+   ]
+  },
+  "g129_11": {
+   "section": "wiederholung",
+   "accept": [
+    "der Kollege"
+   ]
+  },
+  "g129_12": {
+   "section": "wiederholung",
+   "accept": [
+    "die Ausbildung"
+   ]
+  },
+  "q131_1": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "q131_2": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "q131_3": {
+   "section": "wiederholung",
+   "accept": [
+    "c"
+   ]
+  },
+  "q131_4": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "q131_5": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  }
+ }
+}
