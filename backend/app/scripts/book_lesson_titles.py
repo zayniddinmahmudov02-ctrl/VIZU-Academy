@@ -1,10 +1,10 @@
-"""Brings lesson titles / descriptions up to the contents pages of the owner's new books (VIZU-Deutsch A1 / A2 / B2, 2026-12).
+"""Brings lesson titles / descriptions up to the contents pages of the owner's new books (VIZU-Deutsch A1 / A2 / B2 / C1, 2026-12).
 
-    python -m app.scripts.book_lesson_titles plan [--reverse]
-    python -m app.scripts.book_lesson_titles apply --confirm <plan id> [--reverse]
+    python -m app.scripts.book_lesson_titles plan [--level A1|A2|B2|C1] [--reverse]
+    python -m app.scripts.book_lesson_titles apply --confirm <plan id> [--level A1|A2|B2|C1] [--reverse]
 
 Only `lessons.title` / `lessons.description`: no ids, numbers, content or progress. A row is changed only while it still holds the old value
-listed here (a text edited in the admin since then is left alone and reported). `--reverse` puts the old values back. `plan` is read-only;
+listed here (a text edited in the admin since then is left alone and reported). `--reverse` puts the old values back (`--level` limits it to one level). `plan` is read-only;
 `apply` writes one audit log entry."""
 
 import argparse
@@ -96,6 +96,34 @@ for _number, (_old, _title, _grammar) in enumerate(B2, 1):
     CHANGES += [("B2", _number, "title", _old, _title),
                 ("B2", _number, "description", None, f"Thema: {_title} · Grammatik: {_grammar}")]
 
+# C1 had placeholder titles and no descriptions: (old title, book title, book grammar topic) of lessons 1..22
+C1_BOOK = [
+    ("Akademisches Schreiben", "Sprache und Identität", "Nominalisierung und Verbalisierung"),
+    ("Wissenschaftliche Sprache", "Arbeitswelt im Wandel", "Passiv und Passiversatzformen"),
+    ("Fachtexte", "Lebenslanges Lernen", "Alternative Modalverben"),
+    ("Diskussion", "Digitalisierung und künstliche Intelligenz", "Konjunktiv II"),
+    ("Debatte", "Medien und Meinungsbildung", "Indirekte Rede, Konjunktiv I"),
+    ("Analyse", "Gesundheit und Stress", "Modalverben in subjektiver Bedeutung"),
+    ("Interpretation", "Klima und Energie", "Hochstufige Konnektoren"),
+    ("Literatur", "Stadt und Wohnen", "Komplexe Satzverbindungen"),
+    ("Politik", "Migration und Integration", "Erweiterte Relativsätze"),
+    ("Wirtschaft", "Wissenschaft und Forschung", "Nomen-Verb-Verbindungen"),
+    ("Recht", "Wirtschaft und Globalisierung", "Eine überzeugende Antwort aufbauen"),
+    ("Philosophie", "Konsum und Werbung", "Partizipialattribute"),
+    ("Ethik", "Psychologie und Glück", "Modalpartikeln"),
+    ("Kultur", "Kunst und Kultur", "Adjektive mit Präpositionen"),
+    ("Medien", "Mobilität der Zukunft", "Futur I und II, Vermutungen"),
+    ("Rhetorik", "Gesellschaft und Ehrenamt", "Präpositionen mit Genitiv"),
+    ("Vortrag", "Generationen und Familie", "als ob, je … desto"),
+    ("Forschung", "Politik und Demokratie", "Verweiswörter und Textkohärenz"),
+    ("Projekt", "Ethik und Verantwortung", "Konditionale Angaben: sofern, falls"),
+    ("Zusammenfassung", "Ernährung und Nachhaltigkeit", "Wortbildung: Präfixe und Suffixe"),
+    ("Argumentation", "Interkulturelle Kommunikation", "Register und Stilebenen"),
+    ("Prüfungsvorbereitung", "Prüfungstraining C1", "Wiederholung wichtiger Strukturen"),
+]
+CHANGES += [("C1", number, "title", old, new) for number, (old, new, _) in enumerate(C1_BOOK, 1)]
+CHANGES += [("C1", number, "description", None, f"Thema: {title} · Grammatik: {grammar}") for number, (_, title, grammar) in enumerate(C1_BOOK, 1)]
+
 
 def _lessons(db, level: str) -> dict:
     course = structure.level_course(db, level)
@@ -103,10 +131,12 @@ def _lessons(db, level: str) -> dict:
     return {lesson.number: lesson for lesson in structure.level_lessons(db, module)} if module else {}
 
 
-def build_plan(db, reverse: bool = False) -> dict:
+def build_plan(db, reverse: bool = False, only: str | None = None) -> dict:
     todo, done, other = [], [], []
     lessons: dict[str, dict] = {}
     for level, number, column, old, new in CHANGES:
+        if only and level != only:
+            continue
         if reverse:
             old, new = new, old
         if level not in lessons:
@@ -147,10 +177,11 @@ def main() -> int:
     ap.add_argument("stage", choices=("plan", "apply"))
     ap.add_argument("--confirm")
     ap.add_argument("--reverse", action="store_true")
+    ap.add_argument("--level", choices=("A1", "A2", "B2", "C1"))
     args = ap.parse_args()
     db = SessionLocal()
     try:
-        plan = build_plan(db, args.reverse)
+        plan = build_plan(db, args.reverse, args.level)
         print_plan(plan)
         if args.stage == "apply":
             if args.confirm != plan["id"]:

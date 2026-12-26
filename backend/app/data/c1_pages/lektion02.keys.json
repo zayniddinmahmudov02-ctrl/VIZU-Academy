@@ -1,0 +1,206 @@
+{
+ "lesson": 2,
+ "level": "C1",
+ "source": "VIZU-Deutsch_C1_Kalitlar.pdf",
+ "sections": {
+  "grammatik": {
+   "status": "confirmed"
+  },
+  "lesen": {
+   "status": "confirmed"
+  },
+  "hoeren": {
+   "status": "confirmed"
+  }
+ },
+ "answers": {
+  "p25_6": {
+   "section": "grammatik",
+   "accept": [
+    "Zustand",
+    "Zustandspassiv"
+   ]
+  },
+  "p25_7": {
+   "section": "grammatik",
+   "accept": [
+    "Vorgang",
+    "Vorgangspassiv"
+   ]
+  },
+  "p28_1": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p28_2": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "p28_3": {
+   "section": "lesen",
+   "accept": [
+    "c"
+   ]
+  },
+  "p28_4": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p28_5": {
+   "section": "lesen",
+   "accept": [
+    "c"
+   ]
+  },
+  "p29_1": {
+   "section": "lesen",
+   "accept": [
+    "B"
+   ]
+  },
+  "p29_2": {
+   "section": "lesen",
+   "accept": [
+    "D"
+   ]
+  },
+  "p29_3": {
+   "section": "lesen",
+   "accept": [
+    "A"
+   ]
+  },
+  "p29_4": {
+   "section": "lesen",
+   "accept": [
+    "C"
+   ]
+  },
+  "p29_5": {
+   "section": "lesen",
+   "accept": [
+    "D"
+   ]
+  },
+  "p29_6": {
+   "section": "lesen",
+   "accept": [
+    "A"
+   ]
+  },
+  "p30_1": {
+   "section": "lesen",
+   "accept": [
+    "d"
+   ]
+  },
+  "p30_2": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "p30_3": {
+   "section": "lesen",
+   "accept": [
+    "c"
+   ]
+  },
+  "p30_4": {
+   "section": "lesen",
+   "accept": [
+    "e"
+   ]
+  },
+  "p31_1": {
+   "section": "hoeren",
+   "accept": [
+    "a"
+   ]
+  },
+  "p31_2": {
+   "section": "hoeren",
+   "accept": [
+    "c"
+   ]
+  },
+  "p31_3": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "p31_4": {
+   "section": "hoeren",
+   "accept": [
+    "a"
+   ]
+  },
+  "p31_5": {
+   "section": "hoeren",
+   "accept": [
+    "c"
+   ]
+  },
+  "p31_6": {
+   "section": "hoeren",
+   "accept": [
+    "a"
+   ]
+  },
+  "p32_1": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "p32_2": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "p32_3": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "p32_4": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "p32_5": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "p32_6": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "p32_7": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "p32_8": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  }
+ }
+}

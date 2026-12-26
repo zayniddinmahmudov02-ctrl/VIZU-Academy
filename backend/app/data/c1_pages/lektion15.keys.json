@@ -1,0 +1,412 @@
+{
+ "lesson": 15,
+ "level": "C1",
+ "source": "VIZU-Deutsch_C1_Kalitlar.pdf",
+ "sections": {
+  "grammatik": {
+   "status": "confirmed"
+  },
+  "lesen": {
+   "status": "confirmed"
+  },
+  "hoeren": {
+   "status": "confirmed"
+  },
+  "wiederholung": {
+   "status": "confirmed"
+  }
+ },
+ "answers": {
+  "p266_1": {
+   "section": "grammatik",
+   "accept": [
+    "werden"
+   ]
+  },
+  "p266_2": {
+   "section": "grammatik",
+   "accept": [
+    "fahren"
+   ]
+  },
+  "p266_3": {
+   "section": "grammatik",
+   "accept": [
+    "wird"
+   ]
+  },
+  "p266_4": {
+   "section": "grammatik",
+   "accept": [
+    "repariert haben"
+   ]
+  },
+  "p266_5": {
+   "section": "grammatik",
+   "accept": [
+    "werde"
+   ]
+  },
+  "p266_6": {
+   "section": "grammatik",
+   "accept": [
+    "abholen"
+   ]
+  },
+  "p266_7": {
+   "section": "grammatik",
+   "accept": [
+    "wird"
+   ]
+  },
+  "p266_8": {
+   "section": "grammatik",
+   "accept": [
+    "ändern",
+    "geändert haben"
+   ]
+  },
+  "p266_9": {
+   "section": "grammatik",
+   "accept": [
+    "wird"
+   ]
+  },
+  "p266_10": {
+   "section": "grammatik",
+   "accept": [
+    "zurückgekehrt sein"
+   ]
+  },
+  "p266_11": {
+   "section": "grammatik",
+   "accept": [
+    "werden"
+   ]
+  },
+  "p266_12": {
+   "section": "grammatik",
+   "accept": [
+    "steigen"
+   ]
+  },
+  "p269_1": {
+   "section": "lesen",
+   "accept": [
+    "c"
+   ]
+  },
+  "p269_2": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "p269_3": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p269_4": {
+   "section": "lesen",
+   "accept": [
+    "c"
+   ]
+  },
+  "p269_5": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "p270_1": {
+   "section": "lesen",
+   "accept": [
+    "D"
+   ]
+  },
+  "p270_2": {
+   "section": "lesen",
+   "accept": [
+    "A"
+   ]
+  },
+  "p270_3": {
+   "section": "lesen",
+   "accept": [
+    "B"
+   ]
+  },
+  "p270_4": {
+   "section": "lesen",
+   "accept": [
+    "C"
+   ]
+  },
+  "p270_5": {
+   "section": "lesen",
+   "accept": [
+    "D"
+   ]
+  },
+  "p270_6": {
+   "section": "lesen",
+   "accept": [
+    "A"
+   ]
+  },
+  "p271_1": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p271_2": {
+   "section": "lesen",
+   "accept": [
+    "e"
+   ]
+  },
+  "p271_3": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "p271_4": {
+   "section": "lesen",
+   "accept": [
+    "d"
+   ]
+  },
+  "p272_1": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "p272_2": {
+   "section": "hoeren",
+   "accept": [
+    "a"
+   ]
+  },
+  "p272_3": {
+   "section": "hoeren",
+   "accept": [
+    "c"
+   ]
+  },
+  "p272_4": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "p272_5": {
+   "section": "hoeren",
+   "accept": [
+    "a"
+   ]
+  },
+  "p272_6": {
+   "section": "hoeren",
+   "accept": [
+    "c"
+   ]
+  },
+  "p273_1": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "p273_2": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "p273_3": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "p273_4": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "p273_5": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "p273_6": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "p273_7": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "p273_8": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "p280_1": {
+   "section": "wiederholung",
+   "accept": [
+    "D"
+   ]
+  },
+  "p280_2": {
+   "section": "wiederholung",
+   "accept": [
+    "C"
+   ]
+  },
+  "p280_3": {
+   "section": "wiederholung",
+   "accept": [
+    "I"
+   ]
+  },
+  "p280_4": {
+   "section": "wiederholung",
+   "accept": [
+    "B"
+   ]
+  },
+  "p280_5": {
+   "section": "wiederholung",
+   "accept": [
+    "H"
+   ]
+  },
+  "p280_6": {
+   "section": "wiederholung",
+   "accept": [
+    "J"
+   ]
+  },
+  "p280_7": {
+   "section": "wiederholung",
+   "accept": [
+    "L"
+   ]
+  },
+  "p280_8": {
+   "section": "wiederholung",
+   "accept": [
+    "A"
+   ]
+  },
+  "p280_9": {
+   "section": "wiederholung",
+   "accept": [
+    "K"
+   ]
+  },
+  "p280_10": {
+   "section": "wiederholung",
+   "accept": [
+    "F"
+   ]
+  },
+  "p280_11": {
+   "section": "wiederholung",
+   "accept": [
+    "G"
+   ]
+  },
+  "p280_12": {
+   "section": "wiederholung",
+   "accept": [
+    "E"
+   ]
+  },
+  "p281_1": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "p281_2": {
+   "section": "wiederholung",
+   "accept": [
+    "c"
+   ]
+  },
+  "p281_3": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p281_4": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p281_5": {
+   "section": "wiederholung",
+   "accept": [
+    "c"
+   ]
+  },
+  "p281_6": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "p282_1": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p282_2": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p282_3": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p282_4": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "p282_5": {
+   "section": "wiederholung",
+   "accept": [
+    "c"
+   ]
+  },
+  "p282_6": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  }
+ }
+}

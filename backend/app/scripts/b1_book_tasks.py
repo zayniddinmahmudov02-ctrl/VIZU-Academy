@@ -1,10 +1,10 @@
-"""Creates the hand-in task rows of the A1 / A2 / B1 book-page lessons, so the existing teacher panel, notifications and 100-point result work for them.
+"""Creates the hand-in task rows of the A1 / A2 / B1 / C1 book-page lessons, so the existing teacher panel, notifications and 100-point result work for them.
 
-    python -m app.scripts.b1_book_tasks plan [--level A1|A2|B1|B2] [--lessons 1,2]
-    python -m app.scripts.b1_book_tasks apply --confirm <plan id> [--level A1|A2|B1|B2] [--lessons 1,2]
+    python -m app.scripts.b1_book_tasks plan [--level A1|A2|B1|B2|C1] [--lessons 1,2]
+    python -m app.scripts.b1_book_tasks apply --confirm <plan id> [--level A1|A2|B1|B2|C1] [--lessons 1,2]
 
 For every lesson that has `app/data/<level>_pages/lektionNN.layout.json` (default level B1), one row per hand-in task of the layout (Schreiben s1 / s2 -> Writing, grammar
-sentences "gram" -> Writing competency GRAMMATIK, Sprechen p1 / p2 -> Speaking SPRECHEN, Frage f1 -> Speaking FRAGE), published, with the stable
+sentences "gram" -> Writing competency GRAMMATIK, C1 Wiederholung transforms "wN_s" -> Writing, Sprechen p1 / p2 -> Speaking SPRECHEN, Frage f1 -> Speaking FRAGE), published, with the stable
 content_id `<level>b-LNN-<task>`. The task text itself is the book page: the row only carries a title and a pointer. Existing rows are never changed,
 nothing is deleted; the first edition's rows are hidden by the separate archive step.
 Schreiben, Sprechen, Frage and the free Grammatik sentences are also switched to AI evaluation, with the task text of the book page (`app/data/<level>_pages/task_texts.json`,
@@ -37,7 +37,8 @@ def _titles(data: dict) -> dict[str, str]:
         if block.get("type") == "response":
             found[block["id"]] = block.get("title") or block["id"]
         elif block.get("type") == "submit" and block.get("task"):
-            found[block["task"]] = f"Grammatik · Lektion {data['lesson']}"
+            unit = re.match(r"w(\d+)_", block["task"])
+            found[block["task"]] = f"Wiederholung {unit.group(1)} · Umformen" if unit else f"Grammatik · Lektion {data['lesson']}"
 
     b1_book._walk(data.get("sections", {}), visit)
     return found

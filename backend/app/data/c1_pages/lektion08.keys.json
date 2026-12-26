@@ -1,0 +1,223 @@
+{
+ "lesson": 8,
+ "level": "C1",
+ "source": "VIZU-Deutsch_C1_Kalitlar.pdf",
+ "sections": {
+  "grammatik": {
+   "status": "confirmed"
+  },
+  "lesen": {
+   "status": "confirmed"
+  },
+  "hoeren": {
+   "status": "confirmed"
+  }
+ },
+ "answers": {
+  "p139_1": {
+   "section": "grammatik",
+   "accept": [
+    "sondern auch"
+   ]
+  },
+  "p139_2": {
+   "section": "grammatik",
+   "accept": [
+    "andererseits"
+   ]
+  },
+  "p139_3": {
+   "section": "grammatik",
+   "accept": [
+    "Zwar"
+   ]
+  },
+  "p139_4": {
+   "section": "grammatik",
+   "accept": [
+    "noch"
+   ]
+  },
+  "p139_5": {
+   "section": "grammatik",
+   "accept": [
+    "desto",
+    "umso"
+   ]
+  },
+  "p140_1": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p140_2": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "p140_3": {
+   "section": "lesen",
+   "accept": [
+    "c"
+   ]
+  },
+  "p140_4": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p140_5": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "p141_1": {
+   "section": "lesen",
+   "accept": [
+    "B"
+   ]
+  },
+  "p141_2": {
+   "section": "lesen",
+   "accept": [
+    "A"
+   ]
+  },
+  "p141_3": {
+   "section": "lesen",
+   "accept": [
+    "C"
+   ]
+  },
+  "p141_4": {
+   "section": "lesen",
+   "accept": [
+    "D"
+   ]
+  },
+  "p141_5": {
+   "section": "lesen",
+   "accept": [
+    "B"
+   ]
+  },
+  "p141_6": {
+   "section": "lesen",
+   "accept": [
+    "A"
+   ]
+  },
+  "p142_1": {
+   "section": "lesen",
+   "accept": [
+    "c"
+   ]
+  },
+  "p142_2": {
+   "section": "lesen",
+   "accept": [
+    "d"
+   ]
+  },
+  "p142_3": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "p142_4": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p143_1": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "p143_2": {
+   "section": "hoeren",
+   "accept": [
+    "a"
+   ]
+  },
+  "p143_3": {
+   "section": "hoeren",
+   "accept": [
+    "c"
+   ]
+  },
+  "p143_4": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "p143_5": {
+   "section": "hoeren",
+   "accept": [
+    "a"
+   ]
+  },
+  "p143_6": {
+   "section": "hoeren",
+   "accept": [
+    "c"
+   ]
+  },
+  "p144_1": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "p144_2": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "p144_3": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "p144_4": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "p144_5": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "p144_6": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "p144_7": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "p144_8": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  }
+ }
+}

@@ -96,14 +96,15 @@ export function B1AnswersProvider({ children, lessonId, layout }: { children: Re
         if (Array.isArray(n)) n.forEach(walk);
         else if (n && typeof n === "object") {
           const o = n as { type?: string; cells?: { id: string; type: string }[] } & Record<string, unknown>;
-          if (o.type === "page") (o.cells ?? []).forEach((c) => ids.add(c.id));
+          // as on the server only the graded cells lock: a free sentence on the same page is handed in separately
+          if (o.type === "page") (o.cells ?? []).filter((c) => c.type !== "text").forEach((c) => ids.add(c.id));
           else Object.values(o).forEach(walk);
         }
       };
       walk(layout.sections[sec]);
     }
-    if (tasks.gram?.submitted) for (const b of (layout?.sections.grammatik ?? []).flatMap((i) => (i.layout === "stack" ? i.blocks : []))) {
-      if (b.type === "submit") (b.cells ?? []).forEach((c) => ids.add(c));
+    for (const b of Object.values(layout?.sections ?? {}).flat().flatMap((i) => (i.layout === "stack" ? i.blocks : []))) {
+      if (b.type === "submit" && b.task && tasks[b.task]?.submitted) (b.cells ?? []).forEach((c) => ids.add(c));
     }
     return ids;
   }, [closed, tasks, layout]);

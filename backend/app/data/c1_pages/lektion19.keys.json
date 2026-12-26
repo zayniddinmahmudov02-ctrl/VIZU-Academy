@@ -1,0 +1,257 @@
+{
+ "lesson": 19,
+ "level": "C1",
+ "source": "VIZU-Deutsch_C1_Kalitlar.pdf",
+ "sections": {
+  "grammatik": {
+   "status": "confirmed"
+  },
+  "lesen": {
+   "status": "confirmed"
+  },
+  "hoeren": {
+   "status": "confirmed"
+  }
+ },
+ "answers": {
+  "p344_1": {
+   "section": "grammatik",
+   "accept": [
+    "Falls",
+    "Sofern"
+   ]
+  },
+  "p344_2": {
+   "section": "grammatik",
+   "accept": [
+    "Ohne"
+   ]
+  },
+  "p344_3": {
+   "section": "grammatik",
+   "accept": [
+    "Bei"
+   ]
+  },
+  "p344_4": {
+   "section": "grammatik",
+   "accept": [
+    "es sei denn"
+   ]
+  },
+  "p344_5": {
+   "section": "grammatik",
+   "accept": [
+    "andernfalls",
+    "sonst"
+   ]
+  },
+  "p344_6": {
+   "section": "grammatik",
+   "accept": [
+    "sofern",
+    "falls"
+   ]
+  },
+  "p344_7": {
+   "section": "grammatik",
+   "accept": [
+    "Falls",
+    "Sofern"
+   ]
+  },
+  "p344_8": {
+   "section": "grammatik",
+   "accept": [
+    "Bei"
+   ]
+  },
+  "p344_9": {
+   "section": "grammatik",
+   "accept": [
+    "es sei denn"
+   ]
+  },
+  "p344_10": {
+   "section": "grammatik",
+   "accept": [
+    "andernfalls",
+    "sonst"
+   ]
+  },
+  "p347_1": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p347_2": {
+   "section": "lesen",
+   "accept": [
+    "c"
+   ]
+  },
+  "p347_3": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "p347_4": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p347_5": {
+   "section": "lesen",
+   "accept": [
+    "c"
+   ]
+  },
+  "p348_1": {
+   "section": "lesen",
+   "accept": [
+    "B"
+   ]
+  },
+  "p348_2": {
+   "section": "lesen",
+   "accept": [
+    "A"
+   ]
+  },
+  "p348_3": {
+   "section": "lesen",
+   "accept": [
+    "C"
+   ]
+  },
+  "p348_4": {
+   "section": "lesen",
+   "accept": [
+    "C"
+   ]
+  },
+  "p348_5": {
+   "section": "lesen",
+   "accept": [
+    "D"
+   ]
+  },
+  "p348_6": {
+   "section": "lesen",
+   "accept": [
+    "A"
+   ]
+  },
+  "p349_1": {
+   "section": "lesen",
+   "accept": [
+    "c"
+   ]
+  },
+  "p349_2": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "p349_3": {
+   "section": "lesen",
+   "accept": [
+    "e"
+   ]
+  },
+  "p349_4": {
+   "section": "lesen",
+   "accept": [
+    "d"
+   ]
+  },
+  "p350_1": {
+   "section": "hoeren",
+   "accept": [
+    "a"
+   ]
+  },
+  "p350_2": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "p350_3": {
+   "section": "hoeren",
+   "accept": [
+    "c"
+   ]
+  },
+  "p350_4": {
+   "section": "hoeren",
+   "accept": [
+    "a"
+   ]
+  },
+  "p350_5": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "p350_6": {
+   "section": "hoeren",
+   "accept": [
+    "c"
+   ]
+  },
+  "p351_1": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "p351_2": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "p351_3": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "p351_4": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "p351_5": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "p351_6": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "p351_7": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "p351_8": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  }
+ }
+}

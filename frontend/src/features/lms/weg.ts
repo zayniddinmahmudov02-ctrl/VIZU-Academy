@@ -70,7 +70,7 @@ const WEG_UNITS: Record<string, WegUnit[]> = { A1: units(14, 12), A2: units(14, 
 export const wegUnits = (level: string | null | undefined): WegUnit[] => WEG_UNITS[(level ?? "").toUpperCase()] ?? [];
 
 /** Levels whose lessons are book pages, so their units can be opened; the units of the other levels are listed as in preparation. */
-export const WEG_BOOK_LEVELS: readonly string[] = ["A1", "A2", "B1", "B2"];
+export const WEG_BOOK_LEVELS: readonly string[] = ["A1", "A2", "B1", "B2", "C1"];
 
 export const unitQuery = (unit: WegUnit) => `?sheet=${unit.sheet ?? "wiederholung"}`;
 export const unitHref = (lessonId: string, unit: WegUnit) => `${wegHref(lessonId)}${unitQuery(unit)}`;

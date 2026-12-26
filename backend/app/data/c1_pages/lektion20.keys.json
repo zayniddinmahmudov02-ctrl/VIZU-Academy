@@ -1,0 +1,310 @@
+{
+ "lesson": 20,
+ "level": "C1",
+ "source": "VIZU-Deutsch_C1_Kalitlar.pdf",
+ "sections": {
+  "grammatik": {
+   "status": "confirmed"
+  },
+  "lesen": {
+   "status": "confirmed"
+  },
+  "hoeren": {
+   "status": "confirmed"
+  }
+ },
+ "answers": {
+  "p361_1": {
+   "section": "grammatik",
+   "accept": [
+    "essbar"
+   ]
+  },
+  "p361_2": {
+   "section": "grammatik",
+   "accept": [
+    "fleischlos",
+    "fleischfrei"
+   ]
+  },
+  "p361_3": {
+   "section": "grammatik",
+   "accept": [
+    "vitaminreich"
+   ]
+  },
+  "p361_4": {
+   "section": "grammatik",
+   "accept": [
+    "kalorienarm"
+   ]
+  },
+  "p361_5": {
+   "section": "grammatik",
+   "accept": [
+    "haltbar"
+   ]
+  },
+  "p361_6": {
+   "section": "grammatik",
+   "accept": [
+    "geschmacklos"
+   ]
+  },
+  "p361_7": {
+   "section": "grammatik",
+   "accept": [
+    "zuckerhaltig"
+   ]
+  },
+  "p361_8": {
+   "section": "grammatik",
+   "accept": [
+    "trinkbar"
+   ]
+  },
+  "p361_9": {
+   "section": "grammatik",
+   "accept": [
+    "ballaststoffreich"
+   ]
+  },
+  "p361_10": {
+   "section": "grammatik",
+   "accept": [
+    "sorglos",
+    "sorgenfrei"
+   ]
+  },
+  "p362_1": {
+   "section": "grammatik",
+   "accept": [
+    "ent",
+    "entsorgen"
+   ]
+  },
+  "p362_3": {
+   "section": "grammatik",
+   "accept": [
+    "ver",
+    "verdirbt"
+   ]
+  },
+  "p362_5": {
+   "section": "grammatik",
+   "accept": [
+    "über",
+    "überdüngt"
+   ]
+  },
+  "p362_7": {
+   "section": "grammatik",
+   "accept": [
+    "unter",
+    "unterernährt"
+   ]
+  },
+  "p362_9": {
+   "section": "grammatik",
+   "accept": [
+    "zer",
+    "zerkleinern"
+   ]
+  },
+  "p362_11": {
+   "section": "grammatik",
+   "accept": [
+    "un",
+    "ungesund"
+   ]
+  },
+  "p362_13": {
+   "section": "grammatik",
+   "accept": [
+    "Miss",
+    "Misserfolg"
+   ]
+  },
+  "p362_15": {
+   "section": "grammatik",
+   "accept": [
+    "ver",
+    "verschwenden"
+   ]
+  },
+  "p364_1": {
+   "section": "lesen",
+   "accept": [
+    "c"
+   ]
+  },
+  "p364_2": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "p364_3": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p364_4": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p364_5": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "p365_1": {
+   "section": "lesen",
+   "accept": [
+    "A"
+   ]
+  },
+  "p365_2": {
+   "section": "lesen",
+   "accept": [
+    "D"
+   ]
+  },
+  "p365_3": {
+   "section": "lesen",
+   "accept": [
+    "C"
+   ]
+  },
+  "p365_4": {
+   "section": "lesen",
+   "accept": [
+    "B"
+   ]
+  },
+  "p365_5": {
+   "section": "lesen",
+   "accept": [
+    "A"
+   ]
+  },
+  "p365_6": {
+   "section": "lesen",
+   "accept": [
+    "D"
+   ]
+  },
+  "p366_1": {
+   "section": "lesen",
+   "accept": [
+    "c"
+   ]
+  },
+  "p366_2": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "p366_3": {
+   "section": "lesen",
+   "accept": [
+    "e"
+   ]
+  },
+  "p366_4": {
+   "section": "lesen",
+   "accept": [
+    "d"
+   ]
+  },
+  "p367_1": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "p367_2": {
+   "section": "hoeren",
+   "accept": [
+    "a"
+   ]
+  },
+  "p367_3": {
+   "section": "hoeren",
+   "accept": [
+    "c"
+   ]
+  },
+  "p367_4": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "p367_5": {
+   "section": "hoeren",
+   "accept": [
+    "a"
+   ]
+  },
+  "p367_6": {
+   "section": "hoeren",
+   "accept": [
+    "c"
+   ]
+  },
+  "p368_1": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "p368_2": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "p368_3": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "p368_4": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "p368_5": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "p368_6": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "p368_7": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "p368_8": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  }
+ }
+}

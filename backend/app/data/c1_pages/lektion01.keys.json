@@ -1,0 +1,252 @@
+{
+ "lesson": 1,
+ "level": "C1",
+ "source": "VIZU-Deutsch_C1_Kalitlar.pdf",
+ "sections": {
+  "grammatik": {
+   "status": "confirmed"
+  },
+  "lesen": {
+   "status": "confirmed"
+  },
+  "hoeren": {
+   "status": "confirmed"
+  }
+ },
+ "answers": {
+  "p8_1": {
+   "section": "grammatik",
+   "accept": [
+    "der Erwerb"
+   ]
+  },
+  "p8_2": {
+   "section": "grammatik",
+   "accept": [
+    "die Entscheidung"
+   ]
+  },
+  "p8_3": {
+   "section": "grammatik",
+   "accept": [
+    "die Zugehörigkeit"
+   ]
+  },
+  "p8_4": {
+   "section": "grammatik",
+   "accept": [
+    "die Wahrnehmung"
+   ]
+  },
+  "p8_5": {
+   "section": "grammatik",
+   "accept": [
+    "der Verlust"
+   ]
+  },
+  "p8_6": {
+   "section": "grammatik",
+   "accept": [
+    "die Vielfalt"
+   ]
+  },
+  "p8_7": {
+   "section": "grammatik",
+   "accept": [
+    "die Anpassung"
+   ]
+  },
+  "p8_8": {
+   "section": "grammatik",
+   "accept": [
+    "die Vermittlung"
+   ]
+  },
+  "p8_9": {
+   "section": "grammatik",
+   "accept": [
+    "das Bewusstsein"
+   ]
+  },
+  "p8_10": {
+   "section": "grammatik",
+   "accept": [
+    "die Prägung"
+   ]
+  },
+  "p11_1": {
+   "section": "lesen",
+   "accept": [
+    "c"
+   ]
+  },
+  "p11_2": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "p11_3": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p11_4": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "p11_5": {
+   "section": "lesen",
+   "accept": [
+    "c"
+   ]
+  },
+  "p12_1": {
+   "section": "lesen",
+   "accept": [
+    "D"
+   ]
+  },
+  "p12_2": {
+   "section": "lesen",
+   "accept": [
+    "A"
+   ]
+  },
+  "p12_3": {
+   "section": "lesen",
+   "accept": [
+    "C"
+   ]
+  },
+  "p12_4": {
+   "section": "lesen",
+   "accept": [
+    "B"
+   ]
+  },
+  "p12_5": {
+   "section": "lesen",
+   "accept": [
+    "A"
+   ]
+  },
+  "p12_6": {
+   "section": "lesen",
+   "accept": [
+    "C"
+   ]
+  },
+  "p13_1": {
+   "section": "lesen",
+   "accept": [
+    "c"
+   ]
+  },
+  "p13_2": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "p13_3": {
+   "section": "lesen",
+   "accept": [
+    "e"
+   ]
+  },
+  "p13_4": {
+   "section": "lesen",
+   "accept": [
+    "d"
+   ]
+  },
+  "p14_1": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "p14_2": {
+   "section": "hoeren",
+   "accept": [
+    "a"
+   ]
+  },
+  "p14_3": {
+   "section": "hoeren",
+   "accept": [
+    "c"
+   ]
+  },
+  "p14_4": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "p14_5": {
+   "section": "hoeren",
+   "accept": [
+    "c"
+   ]
+  },
+  "p14_6": {
+   "section": "hoeren",
+   "accept": [
+    "a"
+   ]
+  },
+  "p15_1": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "p15_2": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "p15_3": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "p15_4": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "p15_5": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "p15_6": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "p15_7": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "p15_8": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  }
+ }
+}

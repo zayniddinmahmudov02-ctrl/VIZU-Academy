@@ -1,4 +1,4 @@
-"""Student endpoints of the A1 / A2 / B1 book-page lessons: layout (no answer keys), page images, cut-outs, audio, the saved answers and the hand-in of the
+"""Student endpoints of the A1 / A2 / B1 / C1 book-page lessons: layout (no answer keys), page images, cut-outs, audio, the saved answers and the hand-in of the
 closed sections.
 
 Every route needs the lesson gate (`require_lesson_access`: free preview / purchase / staff + LMS lock rules). Pages, cut-outs and audio are only

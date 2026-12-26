@@ -1,0 +1,287 @@
+{
+ "lesson": 16,
+ "level": "C1",
+ "source": "VIZU-Deutsch_C1_Kalitlar.pdf",
+ "sections": {
+  "grammatik": {
+   "status": "confirmed"
+  },
+  "lesen": {
+   "status": "confirmed"
+  },
+  "hoeren": {
+   "status": "confirmed"
+  }
+ },
+ "answers": {
+  "p288_1": {
+   "section": "grammatik",
+   "accept": [
+    "Dank"
+   ]
+  },
+  "p288_2": {
+   "section": "grammatik",
+   "accept": [
+    "Trotz"
+   ]
+  },
+  "p288_3": {
+   "section": "grammatik",
+   "accept": [
+    "Mangels"
+   ]
+  },
+  "p288_4": {
+   "section": "grammatik",
+   "accept": [
+    "Während"
+   ]
+  },
+  "p288_5": {
+   "section": "grammatik",
+   "accept": [
+    "Angesichts"
+   ]
+  },
+  "p288_6": {
+   "section": "grammatik",
+   "accept": [
+    "Unweit"
+   ]
+  },
+  "p288_7": {
+   "section": "grammatik",
+   "accept": [
+    "Innerhalb"
+   ]
+  },
+  "p288_8": {
+   "section": "grammatik",
+   "accept": [
+    "Anlässlich"
+   ]
+  },
+  "p288_9": {
+   "section": "grammatik",
+   "accept": [
+    "Statt"
+   ]
+  },
+  "p288_10": {
+   "section": "grammatik",
+   "accept": [
+    "Zwecks"
+   ]
+  },
+  "p289_1": {
+   "section": "grammatik",
+   "accept": [
+    "trotz der großen Belastung",
+    "der großen Belastung"
+   ]
+  },
+  "p289_2": {
+   "section": "grammatik",
+   "accept": [
+    "während des letzten Winters",
+    "des letzten Winters"
+   ]
+  },
+  "p289_3": {
+   "section": "grammatik",
+   "accept": [
+    "aufgrund eines technischen Fehlers",
+    "eines technischen Fehlers"
+   ]
+  },
+  "p289_4": {
+   "section": "grammatik",
+   "accept": [
+    "außerhalb der üblichen Öffnungszeiten",
+    "der üblichen Öffnungszeiten"
+   ]
+  },
+  "p289_5": {
+   "section": "grammatik",
+   "accept": [
+    "angesichts der steigenden Mieten",
+    "der steigenden Mieten"
+   ]
+  },
+  "p291_1": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p291_2": {
+   "section": "lesen",
+   "accept": [
+    "c"
+   ]
+  },
+  "p291_3": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "p291_4": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p291_5": {
+   "section": "lesen",
+   "accept": [
+    "c"
+   ]
+  },
+  "p292_1": {
+   "section": "lesen",
+   "accept": [
+    "C"
+   ]
+  },
+  "p292_2": {
+   "section": "lesen",
+   "accept": [
+    "D"
+   ]
+  },
+  "p292_3": {
+   "section": "lesen",
+   "accept": [
+    "B"
+   ]
+  },
+  "p292_4": {
+   "section": "lesen",
+   "accept": [
+    "A"
+   ]
+  },
+  "p292_5": {
+   "section": "lesen",
+   "accept": [
+    "D"
+   ]
+  },
+  "p292_6": {
+   "section": "lesen",
+   "accept": [
+    "C"
+   ]
+  },
+  "p293_1": {
+   "section": "lesen",
+   "accept": [
+    "c"
+   ]
+  },
+  "p293_2": {
+   "section": "lesen",
+   "accept": [
+    "e"
+   ]
+  },
+  "p293_3": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "p293_4": {
+   "section": "lesen",
+   "accept": [
+    "d"
+   ]
+  },
+  "p294_1": {
+   "section": "hoeren",
+   "accept": [
+    "c"
+   ]
+  },
+  "p294_2": {
+   "section": "hoeren",
+   "accept": [
+    "a"
+   ]
+  },
+  "p294_3": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "p294_4": {
+   "section": "hoeren",
+   "accept": [
+    "c"
+   ]
+  },
+  "p294_5": {
+   "section": "hoeren",
+   "accept": [
+    "a"
+   ]
+  },
+  "p294_6": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "p295_1": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "p295_2": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "p295_3": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "p295_4": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "p295_5": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "p295_6": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "p295_7": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "p295_8": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  }
+ }
+}

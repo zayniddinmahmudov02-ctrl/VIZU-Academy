@@ -1,0 +1,240 @@
+{
+ "lesson": 4,
+ "level": "C1",
+ "source": "VIZU-Deutsch_C1_Kalitlar.pdf",
+ "sections": {
+  "grammatik": {
+   "status": "confirmed"
+  },
+  "lesen": {
+   "status": "confirmed"
+  },
+  "hoeren": {
+   "status": "confirmed"
+  }
+ },
+ "answers": {
+  "p64_1": {
+   "section": "grammatik",
+   "accept": [
+    "hätte"
+   ]
+  },
+  "p64_2": {
+   "section": "grammatik",
+   "accept": [
+    "würde"
+   ]
+  },
+  "p64_3": {
+   "section": "grammatik",
+   "accept": [
+    "sollte"
+   ]
+  },
+  "p64_4": {
+   "section": "grammatik",
+   "accept": [
+    "Könnten"
+   ]
+  },
+  "p64_5": {
+   "section": "grammatik",
+   "accept": [
+    "hätte"
+   ]
+  },
+  "p64_6": {
+   "section": "grammatik",
+   "accept": [
+    "wäre"
+   ]
+  },
+  "p64_7": {
+   "section": "grammatik",
+   "accept": [
+    "wäre"
+   ]
+  },
+  "p64_8": {
+   "section": "grammatik",
+   "accept": [
+    "liefe"
+   ]
+  },
+  "p67_1": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "p67_2": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p67_3": {
+   "section": "lesen",
+   "accept": [
+    "c"
+   ]
+  },
+  "p67_4": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p67_5": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "p68_1": {
+   "section": "lesen",
+   "accept": [
+    "D"
+   ]
+  },
+  "p68_2": {
+   "section": "lesen",
+   "accept": [
+    "A"
+   ]
+  },
+  "p68_3": {
+   "section": "lesen",
+   "accept": [
+    "B"
+   ]
+  },
+  "p68_4": {
+   "section": "lesen",
+   "accept": [
+    "C"
+   ]
+  },
+  "p68_5": {
+   "section": "lesen",
+   "accept": [
+    "D"
+   ]
+  },
+  "p68_6": {
+   "section": "lesen",
+   "accept": [
+    "C"
+   ]
+  },
+  "p69_1": {
+   "section": "lesen",
+   "accept": [
+    "c"
+   ]
+  },
+  "p69_2": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "p69_3": {
+   "section": "lesen",
+   "accept": [
+    "e"
+   ]
+  },
+  "p69_4": {
+   "section": "lesen",
+   "accept": [
+    "d"
+   ]
+  },
+  "p70_1": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "p70_2": {
+   "section": "hoeren",
+   "accept": [
+    "c"
+   ]
+  },
+  "p70_3": {
+   "section": "hoeren",
+   "accept": [
+    "a"
+   ]
+  },
+  "p70_4": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "p70_5": {
+   "section": "hoeren",
+   "accept": [
+    "c"
+   ]
+  },
+  "p70_6": {
+   "section": "hoeren",
+   "accept": [
+    "a"
+   ]
+  },
+  "p71_1": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "p71_2": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "p71_3": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "p71_4": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "p71_5": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "p71_6": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "p71_7": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "p71_8": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  }
+ }
+}

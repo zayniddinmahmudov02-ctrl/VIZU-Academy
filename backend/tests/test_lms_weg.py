@@ -54,7 +54,8 @@ class TestMeinWegResult(unittest.TestCase):
         module = Module(course_id=course.id, number=1, title="Modul 1", order_index=1, is_active=True)
         s.add(module)
         s.flush()
-        cls.lesson = Lesson(module_id=module.id, number=1, title="Meine Familie", duration=10, is_published=True)
+        # number 40: every level has book pages now, this lesson is one without (the content below is all of it)
+        cls.lesson = Lesson(module_id=module.id, number=40, title="Meine Familie", duration=10, is_published=True)
         s.add(cls.lesson)
         s.flush()
         lid = cls.lesson.id

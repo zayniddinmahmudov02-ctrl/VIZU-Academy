@@ -11,15 +11,16 @@ import { useTranslation } from "@/lib/i18n/use-translation";
 import AiResult from "./ai-result";
 import { useB1Answers } from "./b1-answers";
 
-/** End of Lesen / Hören (closed questions, graded on the server) and of Grammatik (free sentences, checked by the AI): the hand-in button. */
+/** End of Lesen / Hören (closed questions, graded on the server) and of written answers (Grammatik sentences, Wiederholung transforms;
+ * checked by the AI): the hand-in button. */
 export function SubmitBar({ block }: { block: Extract<B1Block, { type: "submit" }> }) {
   const { t } = useTranslation();
   const { lessonId, answers, closed, tasks, refresh, saveNow, saving } = useB1Answers();
   const queryClient = useQueryClient();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  // a Grammatik of free sentences is a written hand-in (has a task); every other submit block closes a section that is graded on the server
-  const isGrammar = block.section === "grammatik" && Boolean(block.task);
+  // a block with a task is a written hand-in; every other submit block closes a section that is graded on the server
+  const isGrammar = Boolean(block.task);
   const state = isGrammar ? undefined : closed[block.section];
   const task = isGrammar ? tasks[block.task as string] : undefined;
   const sent = isGrammar ? Boolean(task?.submitted) : Boolean(state?.submitted);

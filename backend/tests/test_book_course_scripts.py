@@ -110,6 +110,17 @@ class TestBookCourseScripts(unittest.TestCase):
             script.apply(self.db, script.build_plan(self.db, reverse=True))
             self.assertEqual(six.title, "Alt")
 
+    def test_c1_titles_are_the_ones_of_the_book_pages_and_can_be_planned_alone(self):
+        from app.scripts import book_lesson_titles as script
+        from app.services import b1_book
+
+        self.assertEqual([title for _, title, _ in script.C1_BOOK], [b1_book.layout(n, "C1")["title"] for n in range(1, 23)])
+        rows = [c for c in script.CHANGES if c[0] == "C1"]
+        self.assertEqual((len(rows), {c[2] for c in rows}), (44, {"title", "description"}))
+        with mock.patch.object(script, "_lessons", lambda db, level: self.lessons):
+            plan = script.build_plan(self.db, only="C1")
+        self.assertEqual({r["level"] for part in ("todo", "done", "other") for r in plan[part]}, {"C1"})
+
 
 if __name__ == "__main__":
     unittest.main()

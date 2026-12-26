@@ -1,0 +1,228 @@
+{
+ "lesson": 7,
+ "level": "C1",
+ "source": "VIZU-Deutsch_C1_Kalitlar.pdf",
+ "sections": {
+  "grammatik": {
+   "status": "confirmed"
+  },
+  "lesen": {
+   "status": "confirmed"
+  },
+  "hoeren": {
+   "status": "confirmed"
+  }
+ },
+ "answers": {
+  "p120_1": {
+   "section": "grammatik",
+   "accept": [
+    "Wenngleich"
+   ]
+  },
+  "p120_2": {
+   "section": "grammatik",
+   "accept": [
+    "infolgedessen"
+   ]
+  },
+  "p120_3": {
+   "section": "grammatik",
+   "accept": [
+    "Sofern"
+   ]
+  },
+  "p120_4": {
+   "section": "grammatik",
+   "accept": [
+    "wohingegen"
+   ]
+  },
+  "p120_5": {
+   "section": "grammatik",
+   "accept": [
+    "zumal"
+   ]
+  },
+  "p120_6": {
+   "section": "grammatik",
+   "accept": [
+    "Angesichts"
+   ]
+  },
+  "p123_1": {
+   "section": "lesen",
+   "accept": [
+    "c"
+   ]
+  },
+  "p123_2": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "p123_3": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p123_4": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p123_5": {
+   "section": "lesen",
+   "accept": [
+    "c"
+   ]
+  },
+  "p124_1": {
+   "section": "lesen",
+   "accept": [
+    "B"
+   ]
+  },
+  "p124_2": {
+   "section": "lesen",
+   "accept": [
+    "A"
+   ]
+  },
+  "p124_3": {
+   "section": "lesen",
+   "accept": [
+    "C"
+   ]
+  },
+  "p124_4": {
+   "section": "lesen",
+   "accept": [
+    "D"
+   ]
+  },
+  "p124_5": {
+   "section": "lesen",
+   "accept": [
+    "C"
+   ]
+  },
+  "p124_6": {
+   "section": "lesen",
+   "accept": [
+    "A"
+   ]
+  },
+  "p125_1": {
+   "section": "lesen",
+   "accept": [
+    "d"
+   ]
+  },
+  "p125_2": {
+   "section": "lesen",
+   "accept": [
+    "c"
+   ]
+  },
+  "p125_3": {
+   "section": "lesen",
+   "accept": [
+    "e"
+   ]
+  },
+  "p125_4": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "p126_1": {
+   "section": "hoeren",
+   "accept": [
+    "a"
+   ]
+  },
+  "p126_2": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "p126_3": {
+   "section": "hoeren",
+   "accept": [
+    "c"
+   ]
+  },
+  "p126_4": {
+   "section": "hoeren",
+   "accept": [
+    "a"
+   ]
+  },
+  "p126_5": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "p126_6": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "p127_1": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "p127_2": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "p127_3": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "p127_4": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "p127_5": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "p127_6": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "p127_7": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "p127_8": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  }
+ }
+}

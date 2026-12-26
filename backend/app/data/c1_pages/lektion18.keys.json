@@ -1,0 +1,433 @@
+{
+ "lesson": 18,
+ "level": "C1",
+ "source": "VIZU-Deutsch_C1_Kalitlar.pdf",
+ "sections": {
+  "grammatik": {
+   "status": "confirmed"
+  },
+  "lesen": {
+   "status": "confirmed"
+  },
+  "hoeren": {
+   "status": "confirmed"
+  },
+  "wiederholung": {
+   "status": "confirmed"
+  }
+ },
+ "answers": {
+  "p322_1": {
+   "section": "grammatik",
+   "accept": [
+    "Diese"
+   ]
+  },
+  "p322_2": {
+   "section": "grammatik",
+   "accept": [
+    "darauf"
+   ]
+  },
+  "p322_3": {
+   "section": "grammatik",
+   "accept": [
+    "Dennoch"
+   ]
+  },
+  "p322_4": {
+   "section": "grammatik",
+   "accept": [
+    "deren"
+   ]
+  },
+  "p322_5": {
+   "section": "grammatik",
+   "accept": [
+    "Darüber"
+   ]
+  },
+  "p322_6": {
+   "section": "grammatik",
+   "accept": [
+    "Dies"
+   ]
+  },
+  "p322_7": {
+   "section": "grammatik",
+   "accept": [
+    "Letztere"
+   ]
+  },
+  "p322_8": {
+   "section": "grammatik",
+   "accept": [
+    "zudem"
+   ]
+  },
+  "p322_9": {
+   "section": "grammatik",
+   "accept": [
+    "folglich"
+   ]
+  },
+  "p322_10": {
+   "section": "grammatik",
+   "accept": [
+    "davon"
+   ]
+  },
+  "p323_1": {
+   "section": "grammatik",
+   "accept": [
+    "der neue Radweg",
+    "der Radweg",
+    "Radweg",
+    "den neuen Radweg",
+    "einen neuen Radweg",
+    "ein neuer Radweg"
+   ]
+  },
+  "p323_2": {
+   "section": "grammatik",
+   "accept": [
+    "die Abgeordnete",
+    "Abgeordnete",
+    "der Abgeordneten"
+   ]
+  },
+  "p323_3": {
+   "section": "grammatik",
+   "accept": [
+    "die Erhöhung der Beiträge",
+    "dass die Beiträge steigen sollen",
+    "die Beiträge sollen steigen"
+   ]
+  },
+  "p323_4": {
+   "section": "grammatik",
+   "accept": [
+    "die Opposition",
+    "Opposition"
+   ]
+  },
+  "p325_1": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "p325_2": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p325_3": {
+   "section": "lesen",
+   "accept": [
+    "c"
+   ]
+  },
+  "p325_4": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p325_5": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "p326_1": {
+   "section": "lesen",
+   "accept": [
+    "D"
+   ]
+  },
+  "p326_2": {
+   "section": "lesen",
+   "accept": [
+    "C"
+   ]
+  },
+  "p326_3": {
+   "section": "lesen",
+   "accept": [
+    "A"
+   ]
+  },
+  "p326_4": {
+   "section": "lesen",
+   "accept": [
+    "B"
+   ]
+  },
+  "p326_5": {
+   "section": "lesen",
+   "accept": [
+    "D"
+   ]
+  },
+  "p326_6": {
+   "section": "lesen",
+   "accept": [
+    "C"
+   ]
+  },
+  "p327_1": {
+   "section": "lesen",
+   "accept": [
+    "c"
+   ]
+  },
+  "p327_2": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "p327_3": {
+   "section": "lesen",
+   "accept": [
+    "e"
+   ]
+  },
+  "p327_4": {
+   "section": "lesen",
+   "accept": [
+    "d"
+   ]
+  },
+  "p328_1": {
+   "section": "hoeren",
+   "accept": [
+    "c"
+   ]
+  },
+  "p328_2": {
+   "section": "hoeren",
+   "accept": [
+    "a"
+   ]
+  },
+  "p328_3": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "p328_4": {
+   "section": "hoeren",
+   "accept": [
+    "c"
+   ]
+  },
+  "p328_5": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "p328_6": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "p329_1": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "p329_2": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "p329_3": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "p329_4": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "p329_5": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "p329_6": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "p329_7": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "p329_8": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "p336_1": {
+   "section": "wiederholung",
+   "accept": [
+    "A"
+   ]
+  },
+  "p336_2": {
+   "section": "wiederholung",
+   "accept": [
+    "L"
+   ]
+  },
+  "p336_3": {
+   "section": "wiederholung",
+   "accept": [
+    "F"
+   ]
+  },
+  "p336_4": {
+   "section": "wiederholung",
+   "accept": [
+    "H"
+   ]
+  },
+  "p336_5": {
+   "section": "wiederholung",
+   "accept": [
+    "I"
+   ]
+  },
+  "p336_6": {
+   "section": "wiederholung",
+   "accept": [
+    "G"
+   ]
+  },
+  "p336_7": {
+   "section": "wiederholung",
+   "accept": [
+    "C"
+   ]
+  },
+  "p336_8": {
+   "section": "wiederholung",
+   "accept": [
+    "B"
+   ]
+  },
+  "p336_9": {
+   "section": "wiederholung",
+   "accept": [
+    "D"
+   ]
+  },
+  "p336_10": {
+   "section": "wiederholung",
+   "accept": [
+    "J"
+   ]
+  },
+  "p336_11": {
+   "section": "wiederholung",
+   "accept": [
+    "K"
+   ]
+  },
+  "p336_12": {
+   "section": "wiederholung",
+   "accept": [
+    "E"
+   ]
+  },
+  "p337_1": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p337_2": {
+   "section": "wiederholung",
+   "accept": [
+    "c"
+   ]
+  },
+  "p337_3": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "p337_4": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p337_5": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p337_6": {
+   "section": "wiederholung",
+   "accept": [
+    "c"
+   ]
+  },
+  "p338_1": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "p338_2": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p338_3": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "p338_4": {
+   "section": "wiederholung",
+   "accept": [
+    "c"
+   ]
+  },
+  "p338_5": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p338_6": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  }
+ }
+}

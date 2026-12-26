@@ -170,7 +170,8 @@ class TestB1BookEndpoints(unittest.TestCase):
             module = Module(course_id=course.id, number=1, title="Modul 1", order_index=1, is_active=True)
             s.add(module)
             s.flush()
-            cls.lessons[level] = Lesson(module_id=module.id, number=1, title="L1", duration=10, is_published=True)
+            number = 40 if level == "C1" else 1  # every level has a book now: lesson 40 is one without book pages
+            cls.lessons[level] = Lesson(module_id=module.id, number=number, title="L1", duration=10, is_published=True)
             s.add(cls.lessons[level])
             if level == "B1":
                 cls.lessons["B1-3"] = Lesson(module_id=module.id, number=3, title="L3", duration=10, is_published=True)
@@ -234,7 +235,7 @@ class TestB1BookEndpoints(unittest.TestCase):
         self.assertEqual(r.status_code, 200, r.text)
         self.assertEqual(r.json()["lesson"], 1)
         self.assertNotIn("accept", r.text)
-        self.assertEqual(self.client.get(self.url("C1", "layout")).status_code, 404)  # no book for this level
+        self.assertEqual(self.client.get(self.url("C1", "layout")).status_code, 404)  # no book pages for this lesson
         a1 = self.client.get(self.url("A1", "layout"))
         self.assertEqual((a1.status_code, a1.json()["level"]), (200, "A1"), a1.text)
         self.assertNotIn('"accept"', a1.text)
@@ -440,14 +441,14 @@ def test_13_every_ai_checked_task_has_its_task_text():
             assert ai_instructions(n, task, task), (n, task)
 
 
-def test_14_a1_and_a2_books_are_complete_and_consistent():
-    """A1 / A2 (14 lessons each): keys cover exactly the graded cells, the student layout has no key, every option has its wording, every
+def test_14_a1_a2_and_c1_books_are_complete_and_consistent():
+    """A1 / A2 (14 lessons each) and C1 (22): keys cover exactly the graded cells, the student layout has no key, every option has its wording, every
     page / audio name is inside the lesson's own level, a confirmed section has no unchecked box and every hand-in task has its task text."""
     from app.scripts.b1_book_tasks import ai_instructions
     from app.services import b1_book
 
-    for level in ("A1", "A2"):
-        for n in range(1, 15):
+    for level, count in (("A1", 14), ("A2", 14), ("C1", 22)):
+        for n in range(1, count + 1):
             data = b1_book.layout(n, level)
             assert data and data["level"] == level and data["lesson"] == n, (level, n)
             assert '"accept"' not in json.dumps(data, ensure_ascii=False)
@@ -482,3 +483,22 @@ def next_cell(data, cid):
     for items in data["sections"].values():
         b1_book._walk(items, lambda block, _m: found.extend(c for c in block.get("cells", []) if c["id"] == cid) if block.get("type") == "page" else None)
     return found[0]
+
+
+def test_15_c1_wiederholung_transforms_are_a_written_hand_in_after_every_third_lesson():
+    """C1: tests after lessons 3, 6 … 21 and the closing one on lesson 22; their free transforms are one AI-checked writing task each."""
+    from app.scripts.b1_book_tasks import _titles
+    from app.services import b1_book
+
+    units = {3: 1, 6: 2, 9: 3, 12: 4, 15: 5, 18: 6, 21: 7, 22: 8}
+    for n in range(1, 23):
+        data = b1_book.layout(n, "C1")
+        tasks = b1_book.task_ids(data)
+        assert {"f1", "s1", "s2", "p1", "p2", "gram"} <= set(tasks), n
+        assert ("wiederholung" in data["sections"]) == (n in units), n
+        if n in units:
+            task = f"w{units[n]}_s"
+            assert tasks[task] == "writing" and b1_book.task_content_id(n, task, "C1") == f"c1b-W0{units[n]}-s", n
+            assert _titles(data)[task] == f"Wiederholung {units[n]} · Umformen", n
+        assert b1_book.layout_audio(data) == {f"C1-{n:02d}.1.mp3", f"C1-{n:02d}.2.mp3"}, n
+

@@ -1,0 +1,336 @@
+{
+ "lesson": 21,
+ "level": "C1",
+ "source": "VIZU-Deutsch_C1_Kalitlar.pdf",
+ "sections": {
+  "lesen": {
+   "status": "confirmed"
+  },
+  "hoeren": {
+   "status": "confirmed"
+  },
+  "wiederholung": {
+   "status": "confirmed"
+  }
+ },
+ "answers": {
+  "p381_1": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "p381_2": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p381_3": {
+   "section": "lesen",
+   "accept": [
+    "c"
+   ]
+  },
+  "p381_4": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "p381_5": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "p382_1": {
+   "section": "lesen",
+   "accept": [
+    "D"
+   ]
+  },
+  "p382_2": {
+   "section": "lesen",
+   "accept": [
+    "B"
+   ]
+  },
+  "p382_3": {
+   "section": "lesen",
+   "accept": [
+    "C"
+   ]
+  },
+  "p382_4": {
+   "section": "lesen",
+   "accept": [
+    "B"
+   ]
+  },
+  "p382_5": {
+   "section": "lesen",
+   "accept": [
+    "A"
+   ]
+  },
+  "p382_6": {
+   "section": "lesen",
+   "accept": [
+    "D"
+   ]
+  },
+  "p383_1": {
+   "section": "lesen",
+   "accept": [
+    "c"
+   ]
+  },
+  "p383_2": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "p383_3": {
+   "section": "lesen",
+   "accept": [
+    "e"
+   ]
+  },
+  "p383_4": {
+   "section": "lesen",
+   "accept": [
+    "d"
+   ]
+  },
+  "p384_1": {
+   "section": "hoeren",
+   "accept": [
+    "a"
+   ]
+  },
+  "p384_2": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "p384_3": {
+   "section": "hoeren",
+   "accept": [
+    "c"
+   ]
+  },
+  "p384_4": {
+   "section": "hoeren",
+   "accept": [
+    "a"
+   ]
+  },
+  "p384_5": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "p384_6": {
+   "section": "hoeren",
+   "accept": [
+    "c"
+   ]
+  },
+  "p385_1": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "p385_2": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "p385_3": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "p385_4": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "p385_5": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "p385_6": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "p385_7": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "p385_8": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "p392_1": {
+   "section": "wiederholung",
+   "accept": [
+    "E"
+   ]
+  },
+  "p392_2": {
+   "section": "wiederholung",
+   "accept": [
+    "J"
+   ]
+  },
+  "p392_3": {
+   "section": "wiederholung",
+   "accept": [
+    "L"
+   ]
+  },
+  "p392_4": {
+   "section": "wiederholung",
+   "accept": [
+    "A"
+   ]
+  },
+  "p392_5": {
+   "section": "wiederholung",
+   "accept": [
+    "H"
+   ]
+  },
+  "p392_6": {
+   "section": "wiederholung",
+   "accept": [
+    "K"
+   ]
+  },
+  "p392_7": {
+   "section": "wiederholung",
+   "accept": [
+    "D"
+   ]
+  },
+  "p392_8": {
+   "section": "wiederholung",
+   "accept": [
+    "C"
+   ]
+  },
+  "p392_9": {
+   "section": "wiederholung",
+   "accept": [
+    "I"
+   ]
+  },
+  "p392_10": {
+   "section": "wiederholung",
+   "accept": [
+    "G"
+   ]
+  },
+  "p392_11": {
+   "section": "wiederholung",
+   "accept": [
+    "F"
+   ]
+  },
+  "p392_12": {
+   "section": "wiederholung",
+   "accept": [
+    "B"
+   ]
+  },
+  "p393_1": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p393_2": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "p393_3": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "p393_4": {
+   "section": "wiederholung",
+   "accept": [
+    "c"
+   ]
+  },
+  "p393_5": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p393_6": {
+   "section": "wiederholung",
+   "accept": [
+    "c"
+   ]
+  },
+  "p394_1": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "p394_2": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p394_3": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "p394_4": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "p394_5": {
+   "section": "wiederholung",
+   "accept": [
+    "c"
+   ]
+  },
+  "p394_6": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  }
+ }
+}
