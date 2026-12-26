@@ -3,7 +3,7 @@
 export const wegTranslations: Record<string, { de: string; uz: string }> = {
   mapTitle: { de: "Mein Weg nach Deutschland", uz: "Mein Weg nach Deutschland" },
   mapAria: { de: "Wegkarte von zu Hause nach Deutschland", uz: "Uydan Germaniyaga yo‘l xaritasi" },
-  home: { de: "Zuhause · Uzbekistan", uz: "Uy · Uzbekistan" },
+  home: { de: "Zuhause · Usbekistan", uz: "Uy · Uzbekistan" },
   berlin: { de: "Deutschland", uz: "Deutschland" },
   welcome: { de: "Willkommen!", uz: "Willkommen!" },
   stat: { de: "{done} / {total} Lektionen", uz: "{done} / {total} dars" },

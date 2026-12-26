@@ -160,7 +160,7 @@ export default function WegMap({ levels }: { levels: LmsLevelSummary[] }) {
   const castleG = (
     <>
           <g transform="translate(620,565)" stroke="#4a3f8f" strokeWidth={3} fill="#ece9ff"><path d="M0 130 30 90h170l40 40Z" /><path d="M45 90V45h25v45M70 90V60h70v30M140 90V30h28v60" /><path d="M40 45 57 8l18 37ZM65 60l40-28 40 28ZM135 30 154-12l19 42Z" fill="#dd0000" /></g>
-          <text x={800} y={722} textAnchor="middle" fontSize={16} fontWeight={700} fill="#2b3558">Neuschwanstein</text>
+          <text x={855} y={722} textAnchor="middle" fontSize={16} fontWeight={700} fill="#2b3558">Neuschwanstein</text>
     </>
   );
   const pretzelG = (
