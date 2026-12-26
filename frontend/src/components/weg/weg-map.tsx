@@ -54,6 +54,7 @@ const STYLE = `
 `;
 
 interface Layout {
+  start: Point;
   levels: Point[];
   dots: Point[][];
 }
@@ -75,9 +76,10 @@ function starPoint(dots: Point[], after: number, off: number, final: boolean): P
 }
 const STAR_PATH = "M0 -13 3.8 -4.6 13 -4 5.9 2.2 8.2 11 0 6.3 -8.2 11 -5.9 2.2 -13 -4 -3.8 -4.6Z";
 
-/** "Mein Weg nach Deutschland": the course map — a road from home (Namangan) to the Brandenburger Tor with the five level circles
- * (A1 blue ... C1 violet) and one numbered dot per lesson. Every number (lessons per level, done) comes from the server (`levels` =
- * GET /lms/levels, the lesson cards = GET /lms/levels/{level}); a big or a small circle opens the level panel. */
+/** "Mein Weg nach Deutschland": the course map — a road from home (Uzbekistan) to the Brandenburger Tor with a "Start" circle, one numbered
+ * dot per lesson and, after each level's lessons, that level's circle (A1 blue ... C1 violet). Every number (lessons per level, done) comes
+ * from the server (`levels` = GET /lms/levels, the lesson cards = GET /lms/levels/{level}); a big or a small circle opens the level panel
+ * ("Start" opens the first level). */
 export default function WegMap({ levels }: { levels: LmsLevelSummary[] }) {
   const { t } = useTranslation();
   const vertical = useSyncExternalStore(subscribePhone, isPhone, () => false);
@@ -145,7 +147,8 @@ export default function WegMap({ levels }: { levels: LmsLevelSummary[] }) {
   const berlinG = (
     <>
           <g transform="translate(1000,60)" stroke="#b8860b" strokeWidth={3} fill="#ffe7a3"><path d="M60 0 75 22H45Z" /><rect x={5} y={30} width={110} height={18} /><rect x={0} y={22} width={120} height={8} /><g><rect x={10} y={48} width={12} height={70} /><rect x={33} y={48} width={12} height={70} /><rect x={54} y={48} width={12} height={70} /><rect x={75} y={48} width={12} height={70} /><rect x={98} y={48} width={12} height={70} /></g><rect x={-6} y={118} width={132} height={10} /></g>
-          <text x={1060} y={214} textAnchor="middle" fontSize={16} fontWeight={700} fill="#2b3558">{t("weg.berlin")}</text>
+          {/* above the gate: the road and the closing C1 circle run below it */}
+          <text x={1060} y={46} textAnchor="middle" fontSize={20} fontWeight={800} fill="#2b3558">{t("weg.berlin")}</text>
     </>
   );
   const tvG = (
@@ -209,6 +212,17 @@ export default function WegMap({ levels }: { levels: LmsLevelSummary[] }) {
           {cloudsG}
           {flagG}
           </>)}
+
+          {layout && levels.length > 0 && (
+            <g className="weg-lv" tabIndex={0} role="button" aria-label="Start" data-testid="weg-start" style={{ cursor: "pointer", outline: "none" }}
+               onClick={() => setOpen({ level: levels[0].level, lesson: null })}
+               onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && setOpen({ level: levels[0].level, lesson: null })}>
+              <circle className="weg-spin" cx={layout.start.x} cy={layout.start.y} r={60} fill="none" stroke="#141c36" strokeWidth={2} strokeDasharray="14 8" opacity={0.5} pointerEvents="none" />
+              <circle cx={layout.start.x} cy={layout.start.y} r={52} fill="none" stroke="#e4e9f6" strokeWidth={6} />
+              <circle className="weg-core" cx={layout.start.x} cy={layout.start.y} r={40} fill="#141c36" />
+              <text x={layout.start.x} y={layout.start.y + 8} textAnchor="middle" fontSize={23} fontWeight={800} fill="#fff" pointerEvents="none">Start</text>
+            </g>
+          )}
 
           {layout && levels.map((lv, li) => {
             const color = WEG_COLOR[lv.level] ?? WEG_COLOR.A1;

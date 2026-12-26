@@ -88,22 +88,23 @@ export interface Point {
   y: number;
 }
 
-/** Positions of the level circles and the lesson dots along the road. `at(d)` gives the point at distance d (SVG getPointAtLength).
- * The road is cut into one stretch per level in proportion to its lesson count; every stretch starts with the level circle and then
- * carries one dot per lesson, evenly spaced. */
+/** Positions of the circles and the lesson dots along the road. `at(d)` gives the point at distance d (SVG getPointAtLength).
+ * The road is cut into one stretch per level in proportion to its lesson count, with one dot per lesson, evenly spaced. A level's circle
+ * stands where its stretch ends (the level is reached after its lessons); `start` is the "Start" circle in front of the first stretch. */
 export function layoutRoad(total: number, counts: number[], at: (d: number) => Point, from = 0.05, to = 0.97, circleGap = 78, endGap = 78) {
   const sum = counts.reduce((a, b) => a + b, 0) || 1;
   const span = total * (to - from);
   let start = total * from;
+  const startPoint = at(start);
   const levels: Point[] = [];
   const dots: Point[][] = [];
   counts.forEach((n) => {
     const len = (span * n) / sum;
-    levels.push(at(start));
     const first = start + circleGap;
     const last = Math.max(first, start + len - endGap); // a very short road keeps the order, the dots just crowd
     dots.push(Array.from({ length: n }, (_, i) => at(n === 1 ? first : first + ((last - first) * i) / (n - 1))));
     start += len;
+    levels.push(at(start));
   });
-  return { levels, dots };
+  return { start: startPoint, levels, dots };
 }

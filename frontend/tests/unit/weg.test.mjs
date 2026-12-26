@@ -35,11 +35,13 @@ test("level colours of the design", () => {
 
 test("layoutRoad gives one dot per lesson, in order, inside the road", () => {
   const at = (d) => ({ x: d, y: 0 });
-  const { levels, dots } = layoutRoad(3500, [14, 14, 20, 30, 22], at);
+  const { start, levels, dots } = layoutRoad(3500, [14, 14, 20, 30, 22], at);
   assert.deepEqual(dots.map((d) => d.length), [14, 14, 20, 30, 22]);
   assert.equal(levels.length, 5);
   const flat = dots.flat().map((p) => p.x);
   assert.deepEqual([...flat].sort((a, b) => a - b), flat);
-  assert.ok(flat[0] > levels[0].x && flat.at(-1) <= 3500 * 0.97);
-  for (let i = 1; i < 5; i++) assert.ok(levels[i].x > dots[i - 1].at(-1).x);
+  assert.ok(flat[0] > start.x && flat.at(-1) <= 3500 * 0.97);
+  // every level's circle stands after its own lessons and before the next level's
+  for (let i = 0; i < 5; i++) assert.ok(levels[i].x > dots[i].at(-1).x && (i === 4 || levels[i].x < dots[i + 1][0].x));
+  assert.ok(Math.abs(levels[4].x - 3500 * 0.97) < 1e-6);
 });
