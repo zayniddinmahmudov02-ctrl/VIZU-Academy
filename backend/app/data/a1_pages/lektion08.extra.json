@@ -1,0 +1,87 @@
+{
+ "sections": {
+  "lesen": [
+   {
+    "type": "quiz",
+    "id": "quiz-lesen",
+    "title": "Matnni o‘qing va javob bering.",
+    "items": [
+     {
+      "id": "xl1",
+      "type": "tf",
+      "text": "Die Person war letzten Winter in Spanien."
+     },
+     {
+      "id": "xl2",
+      "type": "tf",
+      "text": "Das Hotel war am Strand."
+     },
+     {
+      "id": "xl3",
+      "type": "tf",
+      "text": "Das Wetter war kalt."
+     },
+     {
+      "id": "xl4",
+      "type": "choice",
+      "text": "Welches spanische Gericht hat die Person probiert?",
+      "options": {
+       "a": "Paella",
+       "b": "Pizza",
+       "c": "Schnitzel"
+      }
+     },
+     {
+      "id": "xl5",
+      "type": "choice",
+      "text": "Welchen Sport hat sie manchmal am Strand gespielt?",
+      "options": {
+       "a": "Fußball",
+       "b": "Volleyball",
+       "c": "Tennis"
+      }
+     },
+     {
+      "id": "xl6",
+      "type": "tf",
+      "text": "Die Person hat ein Museum besucht."
+     },
+     {
+      "id": "xl7",
+      "type": "choice",
+      "text": "Was hat die Person gekauft?",
+      "options": {
+       "a": "Souvenirs",
+       "b": "Schuhe",
+       "c": "Bücher"
+      }
+     },
+     {
+      "id": "xl8",
+      "type": "gap",
+      "text": "Letzten Sommer ___ ich nach Spanien gereist."
+     },
+     {
+      "id": "xl9",
+      "type": "gap",
+      "text": "Ich habe in einem Hotel am Strand ___."
+     },
+     {
+      "id": "xl10",
+      "type": "gap",
+      "text": "Jeden Abend bin ich spazieren ___."
+     },
+     {
+      "id": "xl11",
+      "type": "gap",
+      "text": "Ich ___ viele nette Leute getroffen."
+     }
+    ]
+   },
+   {
+    "type": "submit",
+    "section": "lesen"
+   }
+  ]
+ }
+}

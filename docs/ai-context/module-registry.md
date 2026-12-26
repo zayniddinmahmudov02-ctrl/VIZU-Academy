@@ -117,7 +117,7 @@ API prefixes are listed without `/api/v1` (every router is mounted bare and unde
   to change a published set, edit it in the admin or archive it first). Wortschatz points: the "learned" tick still gives
   full 10, otherwise best scores of the sets.
 - **Added A1 questions:** book sections without a task of their own get a `quiz` block from
-  `be/app/data/a1_pages/lektionNN.extra.json` (keys `…extra-keys.json`, server only; L1, 3, 4, 12, 13), merged by
+  `be/app/data/a1_pages/lektionNN.extra.json` (keys `…extra-keys.json`, server only; L1, 3, 4, 7, 8, 12, 13, 14; the sheet shows a jump button `b1-to-tasks` above the pages), merged by
   `services/b1_book`, drawn by `fe/components/b1-book/book-quiz.tsx`. Tests: `test_book_wortschatz`, E2E `weg-wortschatz-test`.
 - **Backend:** content arrives through the import: item `skill: "wortschatz"` (`words`, `exercises`,
   `auto_practice`) in `be/services/content_import/service.py` (preview ~l.508, `practice_sets()` builds the

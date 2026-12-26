@@ -1,0 +1,82 @@
+{
+ "sections": {
+  "lesen": [
+   {
+    "type": "quiz",
+    "id": "quiz-lesen",
+    "title": "Matnni o‘qing va javob bering.",
+    "items": [
+     {
+      "id": "xl1",
+      "type": "tf",
+      "text": "Früher gab es viele kleine Königreiche und Fürstentümer."
+     },
+     {
+      "id": "xl2",
+      "type": "tf",
+      "text": "1871 wird Deutschland ein Kaiserreich."
+     },
+     {
+      "id": "xl3",
+      "type": "tf",
+      "text": "1949 ist Deutschland wieder ein Land."
+     },
+     {
+      "id": "xl4",
+      "type": "choice",
+      "text": "Seit wann ist Deutschland wieder ein Land?",
+      "options": {
+       "a": "seit 1914",
+       "b": "seit 1949",
+       "c": "seit 1990"
+      }
+     },
+     {
+      "id": "xl5",
+      "type": "tf",
+      "text": "Lili schreibt die Briefe an Anna."
+     },
+     {
+      "id": "xl6",
+      "type": "tf",
+      "text": "Im ersten Brief ist das Wetter in Paris schlecht."
+     },
+     {
+      "id": "xl7",
+      "type": "choice",
+      "text": "Was sieht Lili beim Spazieren?",
+      "options": {
+       "a": "viele schöne Gebäude",
+       "b": "viele Tiere",
+       "c": "das Meer"
+      }
+     },
+     {
+      "id": "xl8",
+      "type": "tf",
+      "text": "Im zweiten Brief war Lili gestern in Paris."
+     },
+     {
+      "id": "xl9",
+      "type": "gap",
+      "text": "Brief 2: Ich ___ spazieren und sah viele schöne Gebäude."
+     },
+     {
+      "id": "xl10",
+      "type": "gap",
+      "text": "Brief 2: Ich ___ Croissants und trank Kaffee."
+     },
+     {
+      "id": "xl11",
+      "type": "gap",
+      "text": "Brief 2: Ich ___ auch Souvenirs für dich."
+     }
+    ]
+   },
+   {
+    "type": "submit",
+    "section": "lesen"
+   }
+  ]
+ }
+}

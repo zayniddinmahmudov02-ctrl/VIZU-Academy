@@ -1,0 +1,71 @@
+{
+ "answers": {
+  "xl1": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "xl2": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "xl3": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "xl4": {
+   "section": "lesen",
+   "accept": [
+    "c"
+   ]
+  },
+  "xl5": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "xl6": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "xl7": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "xl8": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "xl9": {
+   "section": "lesen",
+   "accept": [
+    "ging"
+   ]
+  },
+  "xl10": {
+   "section": "lesen",
+   "accept": [
+    "aß",
+    "ass"
+   ]
+  },
+  "xl11": {
+   "section": "lesen",
+   "accept": [
+    "kaufte"
+   ]
+  }
+ }
+}

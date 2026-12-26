@@ -64,6 +64,7 @@ export const wegTranslations: Record<string, { de: string; uz: string }> = {
   b1Loading: { de: "Seite wird geladen …", uz: "Sahifa yuklanmoqda …" },
   b1PageError: { de: "Die Seite konnte nicht geladen werden.", uz: "Sahifani yuklab bo‘lmadi." },
   b1Zoom: { de: "Zoom", uz: "Kattalashtirish" },
+  b1Tasks: { de: "Aufgaben ({n})", uz: "Topshiriqlar ({n})" },
   starsTitle: { de: "Wiederholungs-Sterne", uz: "Takrorlash yulduzchalari" },
   starsHint: { de: "Zeigt auf der Karte die Sterne für Wiederholung und Abschluss-Wiederholung (zählen nicht als Lektionen).", uz: "Xaritada takrorlash va yakuniy test yulduzchalarini ko‘rsatadi (dars hisobiga kirmaydi)." },
   starsOn: { de: "Sterne auf der Karte: an", uz: "Xaritada yulduzchalar: yoqilgan" },

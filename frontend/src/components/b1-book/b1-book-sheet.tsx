@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Minus, Plus } from "lucide-react";
 
 import type { B1Block, B1Layout, B1SectionItem, B1SectionKey } from "@/features/b1-book/types";
@@ -19,6 +19,10 @@ export default function B1BookSheet({ lessonId, layout, section }: { lessonId: s
   const { t } = useTranslation();
   const [zoom, setZoom] = useState<(typeof ZOOMS)[number]>(100);
   const items = layout.sections[section] ?? [];
+  // added questions sit under all the book pages of the sheet: say so at the top and jump there
+  const tasks = items.flatMap((it) => (it.layout === "stack" ? it.blocks : [])).reduce((n, b) => n + (b.type === "quiz" ? b.items.length : 0), 0);
+  const sheet = useRef<HTMLDivElement>(null);
+  const toTasks = () => sheet.current?.querySelector('[data-testid="b1-quiz"]')?.scrollIntoView({ behavior: "smooth", block: "start" });
   const ctx = { lessonId, size: layout.page_size };
 
   const block = (b: B1Block, i: number): React.ReactNode => {
@@ -47,8 +51,13 @@ export default function B1BookSheet({ lessonId, layout, section }: { lessonId: s
 
   if (items.length === 0) return null;
   return (
-    <div data-testid="b1-sheet" data-section={section} className="space-y-3">
+    <div ref={sheet} data-testid="b1-sheet" data-section={section} className="space-y-3">
       <div className="flex items-center justify-end gap-1 text-sm font-semibold text-[#41506f]" role="group" aria-label={t("weg.b1Zoom")}>
+        {tasks > 0 && (
+          <button type="button" onClick={toTasks} data-testid="b1-to-tasks" className="mr-auto min-h-10 rounded-lg bg-[var(--lv)] px-4 py-2 text-sm font-extrabold text-white shadow-sm">
+            {t("weg.b1Tasks").replace("{n}", String(tasks))} ↓
+          </button>
+        )}
         <Minus className="h-4 w-4" aria-hidden />
         {ZOOMS.map((z) => (
           <button key={z} type="button" onClick={() => setZoom(z)} data-testid="b1-zoom" data-zoom={z} aria-pressed={zoom === z}

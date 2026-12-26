@@ -18,7 +18,7 @@ from app.services.lesson_skills import book_wortschatz, skill_tests
 
 DB_URL = os.environ.get("VIZU_WB_TEST_DB_URL")
 LESSONS = {"A1": 14, "A2": 14, "B1": 20, "B2": 30, "C1": 22}
-ADDED = {1: ("grammatik", "lesen", "hoeren"), 3: ("lesen", "hoeren"), 4: ("lesen",), 12: ("lesen",), 13: ("lesen",)}
+ADDED = {1: ("grammatik", "lesen", "hoeren"), 3: ("lesen", "hoeren"), 4: ("lesen",), 7: ("lesen",), 8: ("lesen",), 12: ("lesen",), 13: ("lesen",), 14: ("lesen",)}
 
 
 def fake(question: dict, i: int):

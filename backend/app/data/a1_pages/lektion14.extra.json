@@ -1,0 +1,92 @@
+{
+ "sections": {
+  "lesen": [
+   {
+    "type": "quiz",
+    "id": "quiz-lesen",
+    "title": "Matnni o‘qing va javob bering.",
+    "items": [
+     {
+      "id": "xl1",
+      "type": "tf",
+      "text": "Text 1: Die Person steht jeden Morgen um sieben Uhr auf."
+     },
+     {
+      "id": "xl2",
+      "type": "tf",
+      "text": "Text 1: Sie trinkt gern süße Getränke."
+     },
+     {
+      "id": "xl3",
+      "type": "choice",
+      "text": "Text 1: Was isst sie zum Frühstück?",
+      "options": {
+       "a": "Obst, Eier und Brot",
+       "b": "Pizza und Cola",
+       "c": "nur einen Salat"
+      }
+     },
+     {
+      "id": "xl4",
+      "type": "choice",
+      "text": "Text 1: Wie lange schläft sie jeden Tag?",
+      "options": {
+       "a": "sechs Stunden",
+       "b": "acht Stunden",
+       "c": "zehn Stunden"
+      }
+     },
+     {
+      "id": "xl5",
+      "type": "gap",
+      "text": "Text 1: Am Morgen macht die Person zehn Minuten ___."
+     },
+     {
+      "id": "xl6",
+      "type": "tf",
+      "text": "Text 2: Die Person hat seit einer Woche Husten, Schnupfen und Fieber."
+     },
+     {
+      "id": "xl7",
+      "type": "tf",
+      "text": "Text 2: Sie geht heute zur Arbeit."
+     },
+     {
+      "id": "xl8",
+      "type": "choice",
+      "text": "Text 2: Wer kauft die Medikamente?",
+      "options": {
+       "a": "die Mutter",
+       "b": "der Bruder",
+       "c": "der Arzt"
+      }
+     },
+     {
+      "id": "xl9",
+      "type": "choice",
+      "text": "Text 2: Was trinkt die Person viel?",
+      "options": {
+       "a": "Tee mit Honig und Zitrone",
+       "b": "kaltes Wasser",
+       "c": "Kaffee mit Milch"
+      }
+     },
+     {
+      "id": "xl10",
+      "type": "gap",
+      "text": "Text 2: Die Mutter kocht ___."
+     },
+     {
+      "id": "xl11",
+      "type": "tf",
+      "text": "Text 2: Die Person war vor zwei Tagen beim Arzt."
+     }
+    ]
+   },
+   {
+    "type": "submit",
+    "section": "lesen"
+   }
+  ]
+ }
+}

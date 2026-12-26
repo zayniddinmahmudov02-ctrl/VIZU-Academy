@@ -50,6 +50,10 @@ test.describe("Wortschatz-Test and the added A1 questions", () => {
     await tab(page, "lesen").click();
     const quiz = page.getByTestId("b1-quiz");
     await expect(quiz.getByTestId("b1-quiz-item")).toHaveCount(8);
+    // the questions are under the book pages: the button at the top says how many there are and jumps to them
+    await expect(page.getByTestId("b1-to-tasks")).toContainText("(8)");
+    await page.getByTestId("b1-to-tasks").click();
+    await expect(quiz.getByTestId("b1-quiz-item").first()).toBeInViewport();
     const pick = (cell: string, value: string) => quiz.locator(`button[data-cell="${cell}"][data-value="${value}"]`).click();
     for (const [cell, value] of [["xl1", "R"], ["xl2", "F"], ["xl3", "R"], ["xl4", "F"], ["xl5", "R"], ["xl6", "b"], ["xl7", "b"]] as const) await pick(cell, value); // xl7 is wrong on purpose
     await quiz.locator('input[data-cell="xl8"]').fill("9");

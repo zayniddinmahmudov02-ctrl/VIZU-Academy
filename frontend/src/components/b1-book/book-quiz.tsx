@@ -11,7 +11,7 @@ import { GermanChars } from "./german-chars";
  * as they are chosen, handed in with the section's button and graded on the server. */
 export function BookQuiz({ block }: { block: Extract<B1Block, { type: "quiz" }> }) {
   return (
-    <div className="space-y-3 rounded-xl border border-[var(--lv)]/30 bg-white p-4 text-[#14203f] shadow-sm" data-testid="b1-quiz">
+    <div className="scroll-mt-24 space-y-3 rounded-xl border border-[var(--lv)]/30 bg-white p-4 text-[#14203f] shadow-sm" data-testid="b1-quiz">
       <p className="text-base font-extrabold text-[var(--lv)]">{block.title}</p>
       <ol className="space-y-3">
         {block.items.map((item, i) => <QuizItem key={item.id} item={item} number={i + 1} />)}
