@@ -30,7 +30,7 @@ from app.models.user import User
 from app.services.auth.rate_limit import RateLimited, _check
 from app.services.study_groups import notify
 from app.services.study_groups.access import audit, display_name, is_manager, now, require_manage
-from app.services.study_groups.codes import user_key
+from app.services.study_groups.links import user_key
 
 MAX_MESSAGE = 2000
 MAX_ANNOUNCEMENT = 5000

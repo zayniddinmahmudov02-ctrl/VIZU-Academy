@@ -129,7 +129,7 @@ function InvitationRow({ invitation: inv, onChanged }: { invitation: Invitation;
       {usable && (
         <div className="flex flex-wrap items-center gap-2">
           <input readOnly value={url} onFocus={(e) => e.currentTarget.select()} aria-label={t("videoInvite.links")}
-                 className={cn(input, "min-w-0 flex-1 text-xs")} data-testid="invite-link" />
+                 className={cn(input, "min-w-0 flex-1 basis-56 text-xs")} data-testid="invite-link" />
           <button type="button" className={secondaryBtn} onClick={() => void copy()} data-testid="invite-copy">
             {copied ? <Check size={15} /> : <Copy size={15} />} {t(copied ? "videoInvite.copied" : "videoInvite.copy")}
           </button>

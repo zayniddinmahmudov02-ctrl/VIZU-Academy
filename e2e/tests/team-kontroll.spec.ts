@@ -40,13 +40,14 @@ test.beforeAll(async () => {
     body: JSON.stringify({ full_name: "Kontroll Talaba", identifier: STUDENT.email, password: STUDENT.password, password_confirm: STUDENT.password }),
   });
   expect(reg.status, await reg.clone().text()).toBe(200);
-  // a group of the Super Admin with the student in it (joined with the real code)
+  // a group of the Super Admin with the student in it (joined through the real invite link)
   const admin = await apiToken(ADMIN.email, ADMIN.password);
   const created = await api("POST", "/groups", admin, { name: `Kontroll ${TAG}`, level: "A2" });
   expect(created.status, JSON.stringify(created.json)).toBe(201);
   groupId = created.json.group.id;
   const student = await apiToken(STUDENT.email, STUDENT.password);
-  expect((await api("POST", "/groups/join", student, { code: created.json.code })).status).toBe(200);
+  const invite = (created.json.invite.path as string).split("/").pop();
+  expect((await api("POST", "/groups/invite/accept", student, { token: invite })).status).toBe(200);
 });
 
 test("admin creates a teacher with a temporary password (Kontroll: Nein by default)", async ({ page, isMobile }) => {

@@ -1,5 +1,5 @@
 """Groups & Classroom against PostgreSQL (set VIZU_WB_TEST_DB_URL to a migrated
-test database): permissions per role, join codes, chat, announcements, tasks,
+test database): permissions per role, invite links, deleting, chat, announcements, tasks,
 monitoring from LMS data and grading through a group."""
 
 import os
@@ -27,25 +27,32 @@ class TestApiContract(unittest.TestCase):
                 self.assertIn(get_current_user, [d.call for d in route.dependant.dependencies])
 
     def test_bodies_cannot_smuggle_user_or_role(self):
-        from app.api.study_groups.router import JoinIn, MessageIn, TaskIn
+        from app.api.study_groups.router import InviteIn, MessageIn, TaskIn
 
         with self.assertRaises(ValidationError):
             MessageIn(body="hi", user_id=str(uuid.uuid4()))
         with self.assertRaises(ValidationError):
-            JoinIn(code="ABCD-EFGH", role="TEACHER")
+            InviteIn(token="a" * 43, role="TEACHER")
         with self.assertRaises(ValidationError):
             TaskIn(lesson_id=uuid.uuid4(), teacher_id=uuid.uuid4())
 
-    def test_codes_are_random_readable_and_only_hashed(self):
-        from app.services.study_groups import codes
+    def test_link_tokens_are_long_url_safe_and_only_hashed(self):
+        from app.services.study_groups import links
 
-        made = {codes.generate() for _ in range(200)}
+        made = {links.token_for(uuid.uuid4()) for _ in range(200)}
         self.assertEqual(len(made), 200)
-        for c in made:
-            self.assertRegex(c, r"^[A-Z2-9]{4}-[A-Z2-9]{4}$")
-            self.assertFalse(set(c.replace("-", "")) & set("ILO01"))
-        self.assertEqual(codes.code_hash("abcd efgh"), codes.code_hash("ABCD-EFGH"))
-        self.assertNotIn("ABCDEFGH", codes.code_hash("ABCD-EFGH"))
+        for token in made:
+            self.assertRegex(token, r"^[A-Za-z0-9_-]{43}$")
+            self.assertNotIn(token, links.token_hash(token))
+        one = uuid.uuid4()
+        self.assertEqual(links.token_for(one), links.token_for(one))  # the teacher can copy the same link again
+
+    def test_code_joining_is_gone(self):
+        from app.api.study_groups.router import router
+
+        paths = {route.path for route in router.routes}
+        self.assertFalse({p for p in paths if p.endswith(("/join", "/join/preview", "/code"))})
+        self.assertIn("/groups/invite/accept", paths)
 
 
 @unittest.skipUnless(DB_URL, "integration test: set VIZU_WB_TEST_DB_URL to a migrated test database")
@@ -147,7 +154,7 @@ class TestGroups(unittest.TestCase):
                                       {"name": "xx", "level": "A1", "teacher_id": self.ids["teacher2"]})[0], 403)
         self.assertEqual(self._status(groups.create, self.db, self.user["teacher"],
                                       {"name": "xx", "level": "A1", "course_ids": [self.course_b1_id]})[1], "course_level_mismatch")
-        g, code = groups.create(self.db, self.user["admin"], {"name": "Admin group", "level": "A1", "teacher_id": self.ids["teacher2"]})
+        g, _ = groups.create(self.db, self.user["admin"], {"name": "Admin group", "level": "A1", "teacher_id": self.ids["teacher2"]})
         self.assertEqual(g["teacher"]["id"], self.ids["teacher2"])
         # teacher 1 cannot manage teacher 2's group, not even see it
         self.assertEqual(self._status(groups.update, self.db, self.user["teacher"], g["id"], {"name": "hijack"})[0], 404)
@@ -156,55 +163,150 @@ class TestGroups(unittest.TestCase):
         mine = groups.list_groups(self.db, self.user["teacher"], "teaching", page_size=100)["items"]
         self.assertNotIn(g["id"], [i["id"] for i in mine])
 
-    # 9-11: codes
-    def test_join_codes(self):
+    # 9-11: invite links
+    def test_invite_links(self):
         from sqlalchemy import func, select
 
         from app.models.study_group import StudyGroupJoinCode, StudyGroupMember
         from app.services.study_groups import groups
 
-        g, code = self._group(capacity=2)
+        g, token = self._group(capacity=2)
         stored = self.db.scalars(select(StudyGroupJoinCode.code_hash)).all()
-        self.assertNotIn(code, stored)
-        self.assertNotIn(code.replace("-", ""), stored)
-        self.assertEqual(self._status(self._join, "s1", "ZZZZ-ZZZZ"), (404, "invalid_code"))
-        preview = groups.preview(self.db, self.user["s1"], code, "10.0.0.1")
-        self.assertEqual((preview["name"], preview["already_member"]), (g["name"], False))
-        self.assertFalse(self._join("s1", code.lower().replace("-", " "))["already_member"])
-        self.assertTrue(self._join("s1", code)["already_member"])  # same code again: no second row
+        self.assertNotIn(token, stored)
+        info = groups.invite_info(self.db, self.user["teacher"], g["id"])
+        self.assertEqual((info["path"], info["usable"]), (f"/group-invite/{token}", True))  # shown again later
+        self.assertEqual(self._status(groups.invite_info, self.db, self.user["s1"], g["id"])[0], 404)
+        self.assertEqual(self._status(groups.new_invite, self.db, self.user["teacher2"], g["id"])[0], 404)
+        self.assertEqual(self._status(self._join, "s1", "x" * 43), (404, "invalid_link"))
+        preview = groups.preview(self.db, self.user["s1"], token, "10.0.0.1")
+        self.assertEqual((preview["name"], preview["already_member"], preview["own_group"]), (g["name"], False, False))
+        self.assertFalse(self._join("s1", token)["already_member"])
+        self.assertIn(g["id"], [i["id"] for i in groups.my_groups(self.db, self.user["s1"])])  # listed at once
+        self.assertTrue(self._join("s1", token)["already_member"])  # same link again: no second row
         count = self.db.scalar(select(func.count()).select_from(StudyGroupMember).where(
             StudyGroupMember.group_id == g["id"], StudyGroupMember.user_id == self.ids["s1"]))
         self.assertEqual(count, 1)
-        self.assertEqual(self._status(self._join, "teacher", code), (409, "own_group"))
-        self._join("s2", code)
-        self.assertEqual(self._status(self._join, "s3", code), (409, "group_full"))  # capacity 2
-        # regenerating revokes the old code
-        new = groups.regenerate_code(self.db, self.user["teacher"], g["id"])["code"]
-        self.assertEqual(self._status(self._join, "s3", code), (404, "invalid_code"))
+        self.assertEqual(self._status(self._join, "teacher", token), (409, "own_group"))
+        self._join("s2", token)
+        self.assertEqual(self._status(self._join, "s3", token), (409, "group_full"))  # capacity 2
+        # a new link revokes the old one
+        new = groups.new_invite(self.db, self.user["teacher"], g["id"])["path"].rsplit("/", 1)[1]
+        self.assertNotEqual(new, token)
+        self.assertEqual(self._status(self._join, "s3", token), (404, "invalid_link"))
         groups.update(self.db, self.user["teacher"], g["id"], {"capacity": 5})
-        groups.change_code(self.db, self.user["teacher"], g["id"], {"paused": True})
-        self.assertEqual(self._status(self._join, "s3", new), (409, "code_paused"))
-        groups.change_code(self.db, self.user["teacher"], g["id"], {"paused": False, "expires_at": _now() - timedelta(minutes=1)})
-        self.assertEqual(self._status(self._join, "s3", new), (410, "code_expired"))
-        groups.change_code(self.db, self.user["teacher"], g["id"], {"expires_at": None, "max_uses": 1})
+        groups.change_invite(self.db, self.user["teacher"], g["id"], {"paused": True})
+        self.assertEqual(self._status(self._join, "s3", new), (409, "link_paused"))
+        groups.change_invite(self.db, self.user["teacher"], g["id"], {"paused": False, "expires_at": _now() - timedelta(minutes=1)})
+        self.assertEqual(self._status(self._join, "s3", new), (410, "link_expired"))
+        groups.change_invite(self.db, self.user["teacher"], g["id"], {"expires_at": None, "max_uses": 1})
         self._join("s3", new)  # the one allowed use
         self._fresh("late")
-        self.assertEqual(self._status(self._join, "late", new), (409, "code_used_up"))
-        # a removed student cannot come back with a code
+        self.assertEqual(self._status(self._join, "late", new), (409, "link_used_up"))
+        # a removed student cannot come back with a link
         groups.update_member(self.db, self.user["teacher"], g["id"], self.ids["s2"], {"remove": True})
-        newest = groups.regenerate_code(self.db, self.user["teacher"], g["id"])["code"]
+        newest = groups.new_invite(self.db, self.user["teacher"], g["id"])["path"].rsplit("/", 1)[1]
         self.assertEqual(self._status(self._join, "s2", newest), (403, "removed_by_teacher"))
         # a closed group takes nobody
         groups.update(self.db, self.user["teacher"], g["id"], {"status": "paused"})
         self.assertEqual(self._status(self._join, "s3", newest), (409, "group_closed"))
+        # revoked: the group has no link any more
+        groups.change_invite(self.db, self.user["teacher"], g["id"], {"revoke": True})
+        self.assertIsNone(groups.invite_info(self.db, self.user["teacher"], g["id"]))
+        self.assertEqual(self._status(self._join, "s3", newest), (404, "invalid_link"))
 
-    def test_wrong_codes_are_rate_limited(self):
-        from app.services.study_groups import codes, groups
+    def test_an_old_join_code_row_opens_nothing_and_is_not_shown_as_a_link(self):
+        import hashlib
+        import hmac
+
+        from app.core.config import settings
+        from app.models.study_group import StudyGroupJoinCode
+        from app.services.study_groups import groups, links
+
+        g, _ = self._group()
+        links.revoke_all(self.db, g["id"])
+        old = hmac.new(settings.SECRET_KEY.encode(), f"group-join:{uuid.uuid4().hex[:8].upper()}".encode(), hashlib.sha256).hexdigest()
+        self.db.add(StudyGroupJoinCode(group_id=g["id"], code_hash=old, status="active"))
+        self.db.commit()
+        self.assertIsNone(groups.invite_info(self.db, self.user["teacher"], g["id"]))
+        listed = groups.list_groups(self.db, self.user["admin"], "all", search=g["name"])["items"][0]
+        self.assertIsNone(listed["invite"])
+
+    def test_wrong_links_are_rate_limited(self):
+        from app.services.study_groups import groups, links
 
         guesser = self._fresh("guesser")
-        for _ in range(codes.MAX_FAILED_JOINS_PER_USER):
-            self.assertEqual(self._status(groups.join, self.db, guesser, "QQQQ-QQQQ", None)[1], "invalid_code")
-        self.assertEqual(self._status(groups.join, self.db, guesser, "QQQQ-QQQQ", None), (429, "too_many_attempts"))
+        wrong = "q" * 43
+        for _ in range(links.MAX_FAILED_JOINS_PER_USER):
+            self.assertEqual(self._status(groups.join, self.db, guesser, wrong, None)[1], "invalid_link")
+        self.assertEqual(self._status(groups.join, self.db, guesser, wrong, None), (429, "too_many_attempts"))
+
+    # deleting (owner 2026-12-26): the group's teacher or a SUPER_ADMIN, blocked groups too
+    def test_delete_removes_the_group_and_everything_in_it_but_no_lms_data(self):
+        from sqlalchemy import func, select
+
+        from app.models.audit_log import AuditLog
+        from app.models.student_writing import StudentWriting
+        from app.models.study_group import (StudyGroup, StudyGroupJoinCode, StudyGroupMember, StudyGroupMessage,
+                                            StudyGroupTask)
+        from app.models.video_room import VideoRoom
+        from app.services.study_groups import chat, groups
+        from app.services.study_groups.access import require_view
+
+        g, token = self._group()
+        student = self._fresh("gone")
+        self._join("gone", token)
+        group, member = require_view(self.db, student, g["id"])
+        chat.post_message(self.db, student, group, member, "Hallo")
+        groups.save_task(self.db, self.user["teacher"], g["id"], {"lesson_id": self.lesson_ids[0]})
+        self.db.add(VideoRoom(group_id=g["id"], room_name=f"vizu-{uuid.uuid4().hex}", title="Dars", created_by=self.ids["teacher"]))
+        work = StudentWriting(user_id=str(student.id), writing_id=str(self.writing_id), answer_text="Text", status="SUBMITTED",
+                              submitted_at=_now(), attempt_count=1)
+        self.db.add(work)
+        self.db.commit()
+        work_id = work.id
+        for outsider in ("teacher2", "s1"):
+            self.assertEqual(self._status(groups.delete, self.db, self.user[outsider], g["id"])[0], 404)
+        self.assertEqual(self._status(groups.delete, self.db, student, g["id"])[0], 404)  # a member is not a manager
+
+        groups.delete(self.db, self.user["teacher"], g["id"])
+        self.assertIsNone(self.db.scalar(select(StudyGroup.id).where(StudyGroup.id == g["id"])))
+        for model in (StudyGroupMember, StudyGroupJoinCode, StudyGroupMessage, StudyGroupTask, VideoRoom):
+            self.assertEqual(self.db.scalar(select(func.count()).select_from(model).where(model.group_id == g["id"])), 0, model.__name__)
+        self.assertIsNotNone(self.db.scalar(select(StudentWriting.id).where(StudentWriting.id == work_id)))
+        self.assertNotIn(g["id"], [i["id"] for i in groups.my_groups(self.db, student)])
+        self.assertEqual(self._status(self._join, "s1", token), (404, "invalid_link"))
+        entry = self.db.scalar(select(AuditLog).where(AuditLog.action == "study_group_deleted", AuditLog.details.contains(str(g["id"]))))
+        self.assertEqual(str(entry.actor_id), str(self.ids["teacher"]))
+        self.assertEqual(self._status(groups.delete, self.db, self.user["teacher"], g["id"])[0], 404)
+
+    def test_a_blocked_group_can_be_deleted_by_its_teacher_and_by_the_script(self):
+        import json
+        import tempfile
+        from pathlib import Path
+
+        from sqlalchemy import select
+
+        from app.models.study_group import StudyGroup
+        from app.scripts import blocked_groups_delete as script
+        from app.services.study_groups import groups
+
+        mine, _ = self._group()
+        other, _ = self._group()
+        for g in (mine, other):
+            groups.update(self.db, self.user["admin"], g["id"], {"status": "blocked"})
+        groups.delete(self.db, self.user["teacher"], mine["id"])
+
+        plan = script.build_plan(self.db)
+        self.assertIn(str(other["id"]), [i["group_id"] for i in plan["groups"]])
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaises(RuntimeError):
+                script.apply_plan(self.db, "wrong-id", Path(tmp))
+            result = script.apply_plan(self.db, plan["plan_id"], Path(tmp))
+            saved = json.loads(Path(result["backup"]).read_text(encoding="utf-8"))
+        self.assertIn(str(other["id"]), [row["id"] for row in saved["study_groups"]])
+        self.assertTrue(saved["study_group_members"])
+        self.assertIsNone(self.db.scalar(select(StudyGroup.id).where(StudyGroup.id == other["id"])))
+        self.assertEqual(script.build_plan(self.db)["to_delete"], 0)
 
     # 4, 12: chat access
     def test_chat_permissions_moderation_and_unread(self):
@@ -350,8 +452,8 @@ class TestGroups(unittest.TestCase):
         g, _ = self._group()
         res = groups.list_groups(self.db, self.user["admin"], "all", search=g["name"], level="A1", teacher_id=self.ids["teacher"])
         self.assertEqual([i["id"] for i in res["items"]], [g["id"]])
-        self.assertTrue(res["items"][0]["code"]["usable"])
-        self.assertNotIn("code_hash", res["items"][0]["code"])
+        self.assertTrue(res["items"][0]["invite"]["usable"])
+        self.assertNotIn("code_hash", res["items"][0]["invite"])
         stats = groups.admin_stats(self.db, self.user["admin"])
         self.assertGreaterEqual(stats["groups"], 1)
         self.assertEqual(self._status(groups.admin_stats, self.db, self.user["teacher"])[0], 403)

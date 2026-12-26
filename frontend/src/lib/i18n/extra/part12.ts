@@ -88,6 +88,7 @@ export const part12: Record<string, Record<string, [string, string]>> = {
     leave: ["Leave", "Выйти"],
     close: ["Close", "Закрыть"],
     startAudio: ["Turn sound on", "Включить звук"],
+    invite: ["Invite", "Пригласить"],
     chatPlaceholder: ["Message to everyone…", "Сообщение всем…"],
     chatSend: ["Send", "Отправить"],
     chatEmpty: ["No messages yet. Messages are not stored.", "Сообщений пока нет. Сообщения не сохраняются."],

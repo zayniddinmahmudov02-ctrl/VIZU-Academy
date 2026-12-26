@@ -42,7 +42,7 @@ from app.models.video_room import (
 from app.services.auth.rate_limit import RateLimited, _check, ip_key
 from app.services.study_groups import notify
 from app.services.study_groups.access import audit, display_name, now
-from app.services.study_groups.codes import user_key
+from app.services.study_groups.links import user_key
 from app.services.video_rooms import livekit_service as lk
 from app.services.video_rooms.permissions import (
     can_chat,

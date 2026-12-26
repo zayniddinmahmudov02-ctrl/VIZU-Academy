@@ -7,7 +7,7 @@ import { Loader2 } from "lucide-react";
 
 import { AdminButton, AdminCard, AdminInput, AdminLabel, AdminPageHeader, AdminSelect } from "@/components/admin/admin-ui";
 import { apiErrorMessage } from "@/features/admin/services/lesson-skills-admin-service";
-import { getAdminStats, getAllGroups, getGroupOptions, LEVELS, updateGroup, type GroupStatus } from "@/features/groups/groups-service";
+import { deleteGroup, getAdminStats, getAllGroups, getGroupOptions, LEVELS, updateGroup, type GroupStatus } from "@/features/groups/groups-service";
 
 const STATUS_LABEL: Record<string, string> = { active: "Aktiv", paused: "Pausiert", archived: "Archiviert", blocked: "Gesperrt" };
 const fmt = (iso: string | null) => (iso ? new Date(iso).toLocaleString("de-DE", { dateStyle: "short", timeStyle: "short" }) : "—");
@@ -15,7 +15,7 @@ const fmt = (iso: string | null) => (iso ? new Date(iso).toLocaleString("de-DE",
 type Filters = { search?: string; level?: string; status?: string; teacher_id?: string; course_id?: string; created_from?: string; created_to?: string; page: number };
 
 /** Admin -> Gruppen: every group with server-side filters, statistics and the
- *  administrator-only actions (block / unblock, archive). A group itself is
+ *  administrator-only actions (block / unblock, archive, delete). A group itself is
  *  opened in the Teacher Panel view, where a SUPER_ADMIN has full access. */
 export default function AdminGroupsPage() {
   const qc = useQueryClient();
@@ -27,6 +27,22 @@ export default function AdminGroupsPage() {
   const [busy, setBusy] = useState<string | null>(null);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const pages = list.data ? Math.max(1, Math.ceil(list.data.total / list.data.page_size)) : 1;
+
+  async function remove(id: string, name: string) {
+    if (!window.confirm(`„${name}" endgültig löschen? Chat, Aufgaben, Abgaben in der Gruppe, Ankündigungen und Video-Lektionen werden entfernt. Der Lernfortschritt der Schüler bleibt erhalten.`)) return;
+    setBusy(id);
+    setMsg(null);
+    try {
+      await deleteGroup(id);
+      await qc.invalidateQueries({ queryKey: ["admin", "groups"] });
+      setMsg({ ok: true, text: `„${name}" wurde gelöscht.` });
+    } catch (err) {
+      const text = apiErrorMessage(err, "Löschen fehlgeschlagen.");
+      setMsg({ ok: false, text: text === "group_has_course_students" ? "Diese Gruppe gehört zu einem Online-Kurs mit Teilnehmern und kann nicht gelöscht werden." : text });
+    } finally {
+      setBusy(null);
+    }
+  }
 
   async function setStatus(id: string, status: GroupStatus) {
     setBusy(id);
@@ -44,7 +60,7 @@ export default function AdminGroupsPage() {
 
   return (
     <div className="space-y-6" data-testid="admin-groups">
-      <AdminPageHeader title="Gruppen / Guruhlar" description="Alle Lerngruppen, ihre Lehrkräfte und Aktivität. Gruppen werden archiviert, nie gelöscht." />
+      <AdminPageHeader title="Gruppen / Guruhlar" description="Alle Lerngruppen, ihre Lehrkräfte und Aktivität. Gruppen lassen sich archivieren oder endgültig löschen." />
 
       <div className="grid grid-cols-2 gap-3 md:grid-cols-5">
         {[["Gruppen", stats.data?.groups], ["Aktiv", stats.data?.by_status?.active ?? 0], ["Schüler", stats.data?.students], ["Lehrkräfte", stats.data?.teachers], ["Nachrichten (7 T.)", stats.data?.messages_7d]].map(([label, value]) => (
@@ -85,7 +101,7 @@ export default function AdminGroupsPage() {
         ) : (list.data?.items ?? []).length === 0 ? <p className="p-6 text-sm text-[var(--admin-text-muted)]">Keine Gruppen.</p> : (
           <table className="w-full min-w-[900px] text-left text-sm">
             <thead className="text-[11px] uppercase tracking-wide text-[var(--admin-text-muted)]">
-              <tr className="border-b border-[var(--admin-border)]">{["Gruppe", "Lehrkraft", "Niveau", "Schüler", "Code", "Status", "Beginn", "Letzte Aktivität", "Aktionen"].map((h) => <th key={h} className="px-3 py-2.5">{h}</th>)}</tr>
+              <tr className="border-b border-[var(--admin-border)]">{["Gruppe", "Lehrkraft", "Niveau", "Schüler", "Einladungslink", "Status", "Beginn", "Letzte Aktivität", "Aktionen"].map((h) => <th key={h} className="px-3 py-2.5">{h}</th>)}</tr>
             </thead>
             <tbody>
               {list.data!.items.map((g) => (
@@ -98,7 +114,7 @@ export default function AdminGroupsPage() {
                   <td className="px-3 py-2.5 text-xs text-[var(--admin-text-secondary)]">{g.teacher.name}</td>
                   <td className="px-3 py-2.5 text-xs text-[var(--admin-text-secondary)]">{g.level}</td>
                   <td className="px-3 py-2.5 text-xs text-[var(--admin-text-secondary)]">{g.student_count}{g.capacity ? `/${g.capacity}` : ""}</td>
-                  <td className="px-3 py-2.5 text-xs text-[var(--admin-text-secondary)]">{g.code ? `${g.code.usable ? "aktiv" : "nicht nutzbar"} · ${g.code.use_count}×` : "—"}</td>
+                  <td className="px-3 py-2.5 text-xs text-[var(--admin-text-secondary)]">{g.invite ? `${g.invite.usable && g.status === "active" ? "aktiv" : "nicht nutzbar"} · ${g.invite.use_count}×` : "—"}</td>
                   <td className="px-3 py-2.5 text-xs font-semibold text-[var(--admin-text-primary)]">{STATUS_LABEL[g.status]}</td>
                   <td className="px-3 py-2.5 text-xs text-[var(--admin-text-secondary)]">{g.start_date ?? "—"}</td>
                   <td className="px-3 py-2.5 text-xs text-[var(--admin-text-secondary)]">{fmt(g.last_activity_at)}</td>
@@ -112,6 +128,7 @@ export default function AdminGroupsPage() {
                       {g.status !== "archived" && (
                         <AdminButton size="sm" variant="secondary" disabled={busy === g.id} onClick={() => window.confirm(`„${g.name}" archivieren?`) && setStatus(g.id, "archived")}>Archivieren</AdminButton>
                       )}
+                      <AdminButton size="sm" variant="danger" disabled={busy === g.id} onClick={() => void remove(g.id, g.name)} data-testid="admin-group-delete">Löschen</AdminButton>
                     </div>
                   </td>
                 </tr>

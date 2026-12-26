@@ -42,8 +42,8 @@ class GroupCreate(_In):
     course_ids: list[UUID] = Field(default_factory=list, max_length=10)
     teacher_id: UUID | None = None  # SUPER_ADMIN only
     mock_exam_level_id: UUID | None = None  # SUPER_ADMIN only: Multilevel group (opens the level's Modelltests for the members)
-    code_expires_at: datetime | None = None
-    code_max_uses: int | None = Field(None, ge=1, le=10000)
+    link_expires_at: datetime | None = None  # the group's invite link
+    link_max_uses: int | None = Field(None, ge=1, le=10000)
 
 
 class GroupUpdate(_In):
@@ -60,20 +60,20 @@ class GroupUpdate(_In):
     mock_exam_level_id: UUID | None = None  # SUPER_ADMIN only; null unlinks
 
 
-class CodeCreate(_In):
+class LinkCreate(_In):
     expires_at: datetime | None = None
     max_uses: int | None = Field(None, ge=1, le=10000)
 
 
-class CodeChange(_In):
+class LinkChange(_In):
     paused: bool | None = None
     revoke: bool = False
     expires_at: datetime | None = None
     max_uses: int | None = Field(None, ge=1, le=10000)
 
 
-class JoinIn(_In):
-    code: str = Field(min_length=4, max_length=20)
+class InviteIn(_In):
+    token: str = Field(min_length=20, max_length=128)
 
 
 class MessageIn(_In):
@@ -155,8 +155,8 @@ def admin_stats(db: Session = Depends(get_db), user: User = Depends(get_current_
 
 @router.post("", status_code=201)
 def create_group(data: GroupCreate, db: Session = Depends(get_db), user: User = Depends(get_current_user)):
-    group, code = groups.create(db, user, data.model_dump())
-    return {"group": group, "code": code}
+    group, _ = groups.create(db, user, data.model_dump())
+    return {"group": group, "invite": groups.invite_info(db, user, group["id"])}
 
 
 # ---------- student ----------
@@ -166,14 +166,15 @@ def my_groups(db: Session = Depends(get_db), user: User = Depends(get_current_us
     return groups.my_groups(db, user)
 
 
-@router.post("/join/preview")
-def join_preview(data: JoinIn, request: Request, db: Session = Depends(get_db), user: User = Depends(get_current_user)):
-    return groups.preview(db, user, data.code, _ip(request))
+# the invite link (/group-invite/<token>): the only way to join a group by oneself, and only when signed in
+@router.post("/invite/preview")
+def invite_preview(data: InviteIn, request: Request, db: Session = Depends(get_db), user: User = Depends(get_current_user)):
+    return groups.preview(db, user, data.token, _ip(request))
 
 
-@router.post("/join")
-def join(data: JoinIn, request: Request, db: Session = Depends(get_db), user: User = Depends(get_current_user)):
-    return groups.join(db, user, data.code, _ip(request))
+@router.post("/invite/accept")
+def invite_accept(data: InviteIn, request: Request, db: Session = Depends(get_db), user: User = Depends(get_current_user)):
+    return groups.join(db, user, data.token, _ip(request))
 
 
 # ---------- one group ----------
@@ -186,7 +187,7 @@ def group_detail(group_id: UUID, db: Session = Depends(get_db), user: User = Dep
     out["viewer"] = {"is_manager": manager, "can_post": chat.can_post(group, user, member),
                      "unread": chat.unread_count(db, group.id, user.id, member.last_read_at) if member else 0}
     if manager:
-        out["code"] = groups.code_info(db, user, group.id)
+        out["invite"] = groups.invite_info(db, user, group.id)
     return out
 
 
@@ -195,19 +196,24 @@ def update_group(group_id: UUID, data: GroupUpdate, db: Session = Depends(get_db
     return groups.update(db, user, group_id, _fields(data))
 
 
+@router.delete("/{group_id}", status_code=204)
+def delete_group(group_id: UUID, request: Request, db: Session = Depends(get_db), user: User = Depends(get_current_user)):
+    groups.delete(db, user, group_id, _ip(request))
+
+
 @router.post("/{group_id}/leave", status_code=204)
 def leave_group(group_id: UUID, db: Session = Depends(get_db), user: User = Depends(get_current_user)):
     groups.leave(db, user, group_id)
 
 
-@router.post("/{group_id}/code")
-def regenerate_code(group_id: UUID, data: CodeCreate, db: Session = Depends(get_db), user: User = Depends(get_current_user)):
-    return groups.regenerate_code(db, user, group_id, data.expires_at, data.max_uses)
+@router.post("/{group_id}/invite-link")
+def new_invite_link(group_id: UUID, data: LinkCreate, db: Session = Depends(get_db), user: User = Depends(get_current_user)):
+    return groups.new_invite(db, user, group_id, data.expires_at, data.max_uses)
 
 
-@router.patch("/{group_id}/code")
-def change_code(group_id: UUID, data: CodeChange, db: Session = Depends(get_db), user: User = Depends(get_current_user)):
-    return groups.change_code(db, user, group_id, _fields(data))
+@router.patch("/{group_id}/invite-link")
+def change_invite_link(group_id: UUID, data: LinkChange, db: Session = Depends(get_db), user: User = Depends(get_current_user)):
+    return groups.change_invite(db, user, group_id, _fields(data))
 
 
 @router.get("/{group_id}/members")

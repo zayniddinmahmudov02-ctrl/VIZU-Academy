@@ -14,7 +14,7 @@ import {
   useTracks,
 } from "@livekit/components-react";
 import { ConnectionState, ParticipantEvent, RoomEvent, Track, type TrackPublication } from "livekit-client";
-import { Users, X } from "lucide-react";
+import { UserPlus, Users, X } from "lucide-react";
 
 import { useTranslation } from "@/lib/i18n/use-translation";
 import { cn } from "@/lib/utils";
@@ -22,6 +22,7 @@ import { raiseHand, reportConnection, type JoinInfo } from "../video-rooms-servi
 import { ATTR_HAND, clockOffset, errorKey, FIVE_MINUTES_MS, formatDuration, handsInOrder, parseRoomMeta, remainingMs, SOURCE } from "../video-room-utils";
 import ConnectionStatus, { QualityBars } from "./connection-status";
 import DeviceSettings from "./device-settings";
+import InvitationDialog from "./invitation-dialog";
 import MeetingChat from "./meeting-chat";
 import MeetingControls, { type Panel } from "./meeting-controls";
 import ParticipantList, { allows } from "./participant-list";
@@ -77,7 +78,7 @@ function TimeLeft({ endsAt, offset, onFiveMinutes }: { endsAt: string; offset: n
   );
 }
 
-/** Everything inside the LiveKit room: top bar, video stage, side panels, controls, toasts. */
+/** Everything inside the LiveKit room: top bar (the host invites people by link from here), video stage, side panels, controls, toasts. */
 export default function MeetingView({ join, onLeave, onEnd }: { join: JoinInfo; onLeave: () => void; onEnd: () => void }) {
   const { t } = useTranslation();
   const room = useRoomContext();
@@ -104,6 +105,8 @@ export default function MeetingView({ join, onLeave, onEnd }: { join: JoinInfo; 
   const [pinned, setPinned] = useState<string | null>(null);
   const [volume, setVolume] = useState(1);
   const [settings, setSettings] = useState(false);
+  const [inviting, setInviting] = useState(false);
+  const closeInvite = useCallback(() => setInviting(false), []);
   const [seen, setSeen] = useState(0);
   const [toasts, push] = useToasts();
   const selfMute = useRef(false);
@@ -205,6 +208,12 @@ export default function MeetingView({ join, onLeave, onEnd }: { join: JoinInfo; 
           : <span data-testid="meeting-duration" className="shrink-0 text-xs tabular-nums text-neutral-300"><Duration startedAt={join.room.started_at} /></span>}
         <span data-testid="meeting-count" className="flex shrink-0 items-center gap-1 text-xs text-neutral-300"><Users size={14} /> {participants.length}</span>
         <QualityBars participant={localParticipant} className="shrink-0" />
+        {isHost && (
+          <button type="button" onClick={() => setInviting(true)} data-testid="meeting-invite" aria-label={t("videoRoom.invite")} title={t("videoRoom.invite")}
+                  className="flex min-h-9 shrink-0 items-center gap-1.5 rounded-lg bg-sky-600 px-2.5 text-xs font-semibold text-white hover:bg-sky-500">
+            <UserPlus size={16} /> <span className="hidden sm:inline">{t("videoRoom.invite")}</span>
+          </button>
+        )}
       </header>
 
       <div className="relative flex min-h-0 flex-1">
@@ -247,6 +256,7 @@ export default function MeetingView({ join, onLeave, onEnd }: { join: JoinInfo; 
         ))}
       </div>
       {settings && <DeviceSettings onClose={() => setSettings(false)} />}
+      {inviting && <InvitationDialog roomId={roomId} onClose={closeInvite} />}
       <RoomAudioRenderer volume={volume} />
     </div>
   );

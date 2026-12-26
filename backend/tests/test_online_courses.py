@@ -365,6 +365,11 @@ class TestIntegration(unittest.TestCase):
         self.assertEqual(seen(), (2, 1, 3))
         self.assertIn(course["id"], self._ids(viewer))  # a place is free again: the course is listed
 
+        # the classroom of a course with students is not deleted from the Teacher panel
+        from app.services.study_groups import groups
+
+        self.assertEqual(self._err(groups.delete, self.db, teacher, group_id).detail, "group_has_course_students")
+
     # ---------- teacher ----------
 
     def test_teacher_manages_only_own_course(self):

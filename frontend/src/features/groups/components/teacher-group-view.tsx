@@ -2,19 +2,20 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { keepPreviousData, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ArrowLeft, Loader2, Trash2 } from "lucide-react";
 
 import { useTranslation } from "@/lib/i18n/use-translation";
 import { cn } from "@/lib/utils";
 import {
-  changeCode, deleteTask, getAuditLog, getDashboard, getGroup, getGroupLessons, getMembers, getStudents, getTaskBoard,
-  regenerateCode, saveTask, setChatMode, updateGroup, updateMember, type ChatMode, type GroupDetail,
+  changeInviteLink, deleteGroup, deleteTask, getAuditLog, getDashboard, getGroup, getGroupLessons, getMembers, getStudents, getTaskBoard,
+  newInviteLink, saveTask, setChatMode, updateGroup, updateMember, type ChatMode, type GroupDetail,
 } from "../groups-service";
 import Announcements from "./announcements";
 import GroupChat from "./group-chat";
-import GroupForm, { CodeReveal } from "./group-form";
+import GroupForm from "./group-form";
+import InviteLink, { CopyLinkButton } from "./invite-link";
 import { TeacherMultilevelTab } from "./multilevel-results";
 import { card, ErrorBox, fmtDate, input, LevelPill, Loading, primaryBtn, secondaryBtn, Stat, StatusPill, Tabs, TaskBadge, textarea, useErrorText } from "./ui";
 
@@ -201,13 +202,31 @@ function StudentsTab({ groupId }: { groupId: string }) {
 function SettingsTab({ group, onChanged }: { group: GroupDetail; onChanged: () => Promise<unknown> }) {
   const { t } = useTranslation();
   const errorText = useErrorText();
+  const router = useRouter();
+  const qc = useQueryClient();
   const members = useQuery({ queryKey: ["groups", group.id, "members"], queryFn: () => getMembers(group.id) });
-  const [code, setCode] = useState<string | null>(null);
   const [expires, setExpires] = useState("");
   const [maxUses, setMaxUses] = useState("");
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const blocked = group.status === "blocked";
+  const invite = group.invite;
+
+  // not through run(): reloading a deleted group would only answer "not found"
+  async function remove() {
+    if (!window.confirm(t("groups.deleteGroupConfirm", { name: group.name }))) return;
+    setBusy(true);
+    setMsg(null);
+    try {
+      await deleteGroup(group.id);
+      router.replace("/teacher/groups");
+      void qc.invalidateQueries({ queryKey: ["groups", "teaching"] });
+      void qc.invalidateQueries({ queryKey: ["admin", "groups"] });
+    } catch (err) {
+      setMsg({ ok: false, text: errorText(err) });
+      setBusy(false);
+    }
+  }
 
   async function run(fn: () => Promise<unknown>, ok = t("groups.saved")) {
     setBusy(true);
@@ -228,31 +247,33 @@ function SettingsTab({ group, onChanged }: { group: GroupDetail; onChanged: () =
     <div className="space-y-6">
       <GroupForm key={group.id + group.status} group={group} onSubmit={async (data) => { await updateGroup(group.id, data); await onChanged(); setMsg({ ok: true, text: t("groups.saved") }); }} />
 
-      <div className={cn(card, "space-y-3 p-5")} data-testid="code-settings">
-        <p className="text-base font-bold text-text-primary">{t("groups.code")}</p>
-        {code && <CodeReveal code={code} onClose={() => setCode(null)} />}
-        {group.code ? (
-          <p className="text-sm text-text-secondary">
-            {group.code.usable ? t("groups.codeUsable") : t("groups.codeNotUsable")} · {t("groups.uses", { n: group.code.use_count })}{group.code.max_uses ? `/${group.code.max_uses}` : ""}
-            {group.code.expires_at && <> · {t("groups.expiresAt")}: {fmtDate(group.code.expires_at, true)}</>}
-          </p>
-        ) : <p className="text-sm text-text-muted">{t("groups.noCode")}</p>}
+      <div className={cn(card, "space-y-3 p-5")} data-testid="invite-settings">
+        <p className="text-base font-bold text-text-primary">{t("groups.inviteLink")}</p>
+        <p className="text-xs text-text-secondary">{t("groups.inviteHint")}</p>
+        {invite ? (
+          <>
+            <InviteLink path={invite.path} name={group.name} />
+            <p className="text-sm text-text-secondary">
+              {invite.usable && group.status === "active" ? t("groups.linkUsable") : t("groups.linkNotUsable")} · {t("groups.uses", { n: invite.use_count })}{invite.max_uses ? `/${invite.max_uses}` : ""}
+              {invite.expires_at && <> · {t("groups.expiresAt")}: {fmtDate(invite.expires_at, true)}</>}
+            </p>
+          </>
+        ) : <p className="text-sm text-text-muted">{t("groups.noLink")}</p>}
         <div className="grid gap-2 sm:grid-cols-3">
           <input type="datetime-local" className={input} value={expires} onChange={(e) => setExpires(e.target.value)} aria-label={t("groups.expiresAt")} title={t("groups.expiresAt")} />
           <input type="number" min={1} className={input} value={maxUses} placeholder={t("groups.maxUses")} onChange={(e) => setMaxUses(e.target.value)} />
-          <button type="button" className={primaryBtn} disabled={busy || blocked}
-                  onClick={() => window.confirm(t("groups.newCodeHint")) && run(async () => {
-                    const res = await regenerateCode(group.id, { expires_at: expires ? new Date(expires).toISOString() : null, max_uses: maxUses ? Number(maxUses) : null });
-                    setCode(res.code);
-                  })}>{t("groups.newCode")}</button>
+          <button type="button" className={primaryBtn} disabled={busy || blocked} data-testid="group-link-new"
+                  onClick={() => (!invite || window.confirm(t("groups.newLinkHint"))) && run(async () => {
+                    await newInviteLink(group.id, { expires_at: expires ? new Date(expires).toISOString() : null, max_uses: maxUses ? Number(maxUses) : null });
+                  })}>{invite ? t("groups.newLink") : t("groups.createLink")}</button>
         </div>
-        {group.code && (
+        {invite && (
           <div className="flex flex-wrap gap-2">
-            <button type="button" className={secondaryBtn} disabled={busy || blocked} onClick={() => run(() => changeCode(group.id, { paused: group.code!.status !== "paused" }))}>
-              {group.code.status === "paused" ? t("groups.resumeCode") : t("groups.pauseCode")}
+            <button type="button" className={secondaryBtn} disabled={busy || blocked} onClick={() => run(() => changeInviteLink(group.id, { paused: invite.status !== "paused" }))}>
+              {invite.status === "paused" ? t("groups.resumeLink") : t("groups.pauseLink")}
             </button>
-            <button type="button" className={secondaryBtn} disabled={busy || blocked} onClick={() => window.confirm(t("groups.revokeCode") + "?") && run(() => changeCode(group.id, { revoke: true }))}>
-              {t("groups.revokeCode")}
+            <button type="button" className={secondaryBtn} disabled={busy || blocked} onClick={() => window.confirm(t("groups.revokeLink") + "?") && run(() => changeInviteLink(group.id, { revoke: true }))}>
+              {t("groups.revokeLink")}
             </button>
           </div>
         )}
@@ -298,6 +319,14 @@ function SettingsTab({ group, onChanged }: { group: GroupDetail; onChanged: () =
             ))}
           </ul>
         )}
+      </div>
+      <div className={cn(card, "space-y-3 p-5 ring-danger/30")}>
+        <p className="text-base font-bold text-text-primary">{t("groups.deleteGroup")}</p>
+        <p className="text-sm text-text-secondary">{t("groups.deleteGroupHint")}</p>
+        <button type="button" disabled={busy} onClick={() => void remove()} data-testid="group-delete"
+                className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-danger px-4 py-2 text-sm font-semibold text-white disabled:opacity-60">
+          <Trash2 size={15} /> {t("groups.deleteGroup")}
+        </button>
       </div>
       {msg && <p role="status" className={cn("text-sm", msg.ok ? "text-success" : "text-danger")}>{msg.text}</p>}
     </div>
@@ -358,7 +387,10 @@ export default function TeacherGroupView({ groupId }: { groupId: string }) {
           <h1 className="text-xl font-bold text-text-primary">{g.name}</h1>
           <p className="text-sm text-text-secondary">{t("groups.teacher")}: {g.teacher.name} · {g.student_count}{g.capacity ? `/${g.capacity}` : ""} {t("groups.students")} · {g.multilevel ? <span data-testid="group-ml-badge">{t("groups.ml_linked", { title: g.multilevel.title })}</span> : g.courses.map((c) => c.title).join(", ") || t("groups.noCourses")}{g.multilevel && g.courses.length > 0 ? ` · ${g.courses.map((c) => c.title).join(", ")}` : ""}</p>
         </div>
-        <div className="flex gap-2"><StatusPill status={g.status} /><LevelPill level={g.level} /></div>
+        <div className="flex flex-wrap items-center gap-2">
+          {g.invite?.usable && g.status === "active" && <CopyLinkButton path={g.invite.path} className="min-h-9 px-3 py-1 text-xs" testId="group-header-link" />}
+          <StatusPill status={g.status} /><LevelPill level={g.level} />
+        </div>
       </div>
 
       {tab !== "video" && <LiveBanner groupId={groupId} />}

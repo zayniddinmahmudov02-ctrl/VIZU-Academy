@@ -1,4 +1,4 @@
-"""Groups & Classroom: a teacher's study group, its members, join codes,
+"""Groups & Classroom: a teacher's study group, its members, invite links,
 chat, announcements, lesson tasks with deadlines and an audit log.
 
 Only group data lives here. Learning progress, submissions and grades stay
@@ -113,8 +113,9 @@ class StudyGroupMember(BaseModel):
 
 
 class StudyGroupJoinCode(BaseModel):
-    """Only a keyed hash of the code is stored (HMAC-SHA256 with SECRET_KEY);
-    the plain code is shown once, when it is generated."""
+    """A group's invite link (services/study_groups/links.py): only the token's
+    hash is stored. Rows from before 2026-12-26 are the former join codes and no
+    longer open anything."""
 
     __tablename__ = "study_group_join_codes"
 
@@ -175,7 +176,7 @@ class StudyGroupTask(BaseModel):
 
 
 class StudyGroupAuditLog(BaseModel):
-    """Who did what in a group. Never holds a join code, token or password."""
+    """Who did what in a group. Never holds a join token or password."""
 
     __tablename__ = "study_group_audit_logs"
     __table_args__ = (Index("ix_study_group_audit_logs_group_created", "group_id", "created_at"),)

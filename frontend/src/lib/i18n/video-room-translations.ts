@@ -91,6 +91,7 @@ export const videoRoomTranslations: Record<string, { de: string; uz: string }> =
   leave: { de: "Verlassen", uz: "Chiqish" },
   close: { de: "Schließen", uz: "Yopish" },
   startAudio: { de: "Ton einschalten", uz: "Ovozni yoqish" },
+  invite: { de: "Einladen", uz: "Taklif qilish" },
 
   chatPlaceholder: { de: "Nachricht an alle…", uz: "Hammaga xabar…" },
   chatSend: { de: "Senden", uz: "Yuborish" },

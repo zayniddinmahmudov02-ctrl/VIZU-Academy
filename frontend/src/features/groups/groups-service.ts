@@ -14,7 +14,10 @@ export type SubmissionStatus = "in_progress" | "under_review" | "needs_revision"
 
 export interface CourseRef { id: string; title: string; level: string }
 
-export interface CodeInfo {
+/** The group's invite link; only its managers receive it. */
+export interface InviteInfo {
+  /** "/group-invite/<token>" */
+  path: string;
   status: "active" | "paused" | "revoked";
   expires_at: string | null;
   max_uses: number | null;
@@ -43,7 +46,7 @@ export interface GroupSummary {
   multilevel?: { id: string; title: string } | null;
   last_activity_at: string | null;
   created_at: string;
-  code?: CodeInfo | null;
+  invite?: InviteInfo | null;
 }
 
 export interface MyGroup extends GroupSummary {
@@ -275,8 +278,8 @@ export interface GroupInput {
   /** SUPER_ADMIN only; null unlinks */
   mock_exam_level_id?: string | null;
   chat_mode?: ChatMode;
-  code_expires_at?: string | null;
-  code_max_uses?: number | null;
+  link_expires_at?: string | null;
+  link_max_uses?: number | null;
 }
 
 export interface JoinPreview {
@@ -288,6 +291,7 @@ export interface JoinPreview {
   student_count: number;
   capacity: number | null;
   already_member: boolean;
+  own_group: boolean;
 }
 
 /** The backend's error code (detail / message), e.g. "invalid_code". */
@@ -310,18 +314,20 @@ export const getAdminStats = async () =>
 export const getGroupOptions = async () => (await api.get<GroupOptions>(`${BASE}/options`)).data;
 
 // group
-export const createGroup = async (data: GroupInput) => (await api.post<{ group: GroupSummary; code: string }>(BASE, data)).data;
+export const createGroup = async (data: GroupInput) => (await api.post<{ group: GroupSummary; invite: InviteInfo }>(BASE, data)).data;
 export const getGroup = async (id: string) => (await api.get<GroupDetail>(`${BASE}/${id}`)).data;
 export const updateGroup = async (id: string, data: Partial<GroupInput>) => (await api.patch<GroupSummary>(`${BASE}/${id}`, data)).data;
 export const leaveGroup = async (id: string) => api.post(`${BASE}/${id}/leave`);
+/** removes the group with its chat, tasks and video lessons (lesson progress stays) */
+export const deleteGroup = async (id: string) => api.delete(`${BASE}/${id}`);
 
-// codes and joining
-export const regenerateCode = async (id: string, data: { expires_at?: string | null; max_uses?: number | null }) =>
-  (await api.post<CodeInfo & { code: string }>(`${BASE}/${id}/code`, clean(data))).data;
-export const changeCode = async (id: string, data: { paused?: boolean; revoke?: boolean; expires_at?: string | null; max_uses?: number | null }) =>
-  (await api.patch<CodeInfo | null>(`${BASE}/${id}/code`, data)).data;
-export const previewJoin = async (code: string) => (await api.post<JoinPreview>(`${BASE}/join/preview`, { code })).data;
-export const joinGroup = async (code: string) => (await api.post<{ group: GroupSummary; already_member: boolean }>(`${BASE}/join`, { code })).data;
+// invite link and joining
+export const newInviteLink = async (id: string, data: { expires_at?: string | null; max_uses?: number | null }) =>
+  (await api.post<InviteInfo>(`${BASE}/${id}/invite-link`, clean(data))).data;
+export const changeInviteLink = async (id: string, data: { paused?: boolean; revoke?: boolean }) =>
+  (await api.patch<InviteInfo | null>(`${BASE}/${id}/invite-link`, data)).data;
+export const previewInvite = async (token: string) => (await api.post<JoinPreview>(`${BASE}/invite/preview`, { token })).data;
+export const acceptInvite = async (token: string) => (await api.post<{ group: GroupSummary; already_member: boolean }>(`${BASE}/invite/accept`, { token })).data;
 
 // members
 export const getMembers = async (id: string) => (await api.get<Member[]>(`${BASE}/${id}/members`)).data ?? [];

@@ -1,4 +1,4 @@
-"""Groups: create / edit / list, join by code, members, lesson tasks."""
+"""Groups: create / edit / delete / list, join by invite link, members, lesson tasks."""
 
 from collections import defaultdict
 from datetime import date, datetime, timedelta
@@ -12,6 +12,7 @@ from app.models.course import Course
 from app.models.lesson import Lesson
 from app.models.mock_exam_level import MockExamLevel
 from app.models.module import Module
+from app.core.audit import write_audit
 from app.models.study_group import (
     CODE_ACTIVE,
     CODE_PAUSED,
@@ -32,8 +33,10 @@ from app.models.study_group import (
     StudyGroupMessage,
     StudyGroupTask,
 )
+from app.models.teacher_market import EN_ACTIVE, EN_PENDING_PAYMENT, TeacherCourse, TeacherCourseEnrollment
 from app.models.user import User
-from app.services.study_groups import codes, level_access, notify
+from app.models.video_room import ROOM_LIVE, VideoRoom
+from app.services.study_groups import level_access, links, notify
 from app.services.study_groups.access import (
     TEACHER_ROLES,
     audit,
@@ -41,6 +44,7 @@ from app.services.study_groups.access import (
     is_manager,
     is_super_admin,
     membership,
+    not_found,
     now,
     require_manage,
     require_teacher_role,
@@ -172,18 +176,18 @@ def create(db: Session, actor: User, data: dict) -> tuple[dict, str]:
     _validate_courses(db, course_ids, data["level"])
     if data.get("status") not in (None, *TEACHER_SETTABLE):
         raise _bad("invalid_status")
-    expires_at, max_uses = data.pop("code_expires_at", None), data.pop("code_max_uses", None)
+    expires_at, max_uses = data.pop("link_expires_at", None), data.pop("link_max_uses", None)
     group = StudyGroup(**data, teacher_id=teacher_id, created_by=actor.id, last_activity_at=now())
     db.add(group)
     db.flush()
     for cid in course_ids:
         db.add(StudyGroupCourse(group_id=group.id, course_id=cid))
     _set_teacher_member(db, group)
-    plain = codes.create(db, group, actor.id, expires_at=expires_at, max_uses=max_uses)
+    token = links.create(db, group, actor.id, expires_at=expires_at, max_uses=max_uses)
     audit(db, group.id, actor.id, "group.create", "group", group.id, {"name": group.name, "teacher_id": str(teacher_id)})
     db.commit()
     db.refresh(group)
-    return summary(db, group), plain
+    return summary(db, group), token
 
 
 def update(db: Session, actor: User, group_id: UUID, data: dict) -> dict:
@@ -270,9 +274,10 @@ def list_groups(db: Session, actor: User, scope: str, *, search: str | None = No
     items = summaries(db, groups)
     if is_super_admin(actor) or scope == "teaching":
         current = {c.group_id: c for c in db.scalars(select(StudyGroupJoinCode).where(
-            StudyGroupJoinCode.group_id.in_([g.id for g in groups] or [None]), StudyGroupJoinCode.status.in_((CODE_ACTIVE, CODE_PAUSED))))}
+            StudyGroupJoinCode.group_id.in_([g.id for g in groups] or [None]), StudyGroupJoinCode.status.in_((CODE_ACTIVE, CODE_PAUSED))))
+                   if links.is_link(c)}
         for item in items:
-            item["code"] = codes.describe(current.get(item["id"]))
+            item["invite"] = links.describe(current.get(item["id"]))
     return {"items": items, "total": total, "page": page, "page_size": page_size}
 
 
@@ -319,70 +324,74 @@ def options(db: Session, actor: User) -> dict:
     return {"levels": list(LEVELS), "courses": courses, "teachers": teachers, "multilevel_levels": multilevel}
 
 
-# ---------- join codes ----------
+# ---------- invite links ----------
 
-def code_info(db: Session, actor: User, group_id: UUID) -> dict | None:
+def invite_info(db: Session, actor: User, group_id: UUID) -> dict | None:
     group = require_manage(db, actor, group_id, write=False)
-    return codes.describe(codes.current(db, group.id))
+    return links.describe(links.current(db, group.id))
 
 
-def regenerate_code(db: Session, actor: User, group_id: UUID, expires_at=None, max_uses: int | None = None) -> dict:
+def new_invite(db: Session, actor: User, group_id: UUID, expires_at=None, max_uses: int | None = None) -> dict:
+    """A new link; the previous one stops working."""
     group = require_manage(db, actor, group_id)
-    plain = codes.create(db, group, actor.id, expires_at=expires_at, max_uses=max_uses)
-    audit(db, group.id, actor.id, "code.regenerate", "group", group.id, {"expires_at": str(expires_at) if expires_at else None, "max_uses": max_uses})
+    links.create(db, group, actor.id, expires_at=expires_at, max_uses=max_uses)
+    audit(db, group.id, actor.id, "invite.create", "group", group.id, {"expires_at": str(expires_at) if expires_at else None, "max_uses": max_uses})
     db.commit()
-    return {"code": plain, **(codes.describe(codes.current(db, group.id)) or {})}
+    return links.describe(links.current(db, group.id))
 
 
-def change_code(db: Session, actor: User, group_id: UUID, data: dict) -> dict | None:
+def change_invite(db: Session, actor: User, group_id: UUID, data: dict) -> dict | None:
     group = require_manage(db, actor, group_id)
-    code = codes.current(db, group.id)
-    if code is None:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="No active code")
+    link = links.current(db, group.id)
+    if link is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="No active link")
     if data.get("revoke"):
-        codes.revoke_all(db, group.id)
-        audit(db, group.id, actor.id, "code.revoke", "group", group.id)
+        links.revoke_all(db, group.id)
+        audit(db, group.id, actor.id, "invite.revoke", "group", group.id)
     else:
         kwargs = {k: data[k] for k in ("expires_at", "max_uses") if k in data}
-        codes.set_state(code, paused=data.get("paused"), **kwargs)
-        audit(db, group.id, actor.id, "code.update", "group", group.id, {"paused": data.get("paused"), **{k: str(v) for k, v in kwargs.items()}})
+        links.set_state(link, paused=data.get("paused"), **kwargs)
+        audit(db, group.id, actor.id, "invite.update", "group", group.id, {"paused": data.get("paused"), **{k: str(v) for k, v in kwargs.items()}})
     db.commit()
-    return codes.describe(codes.current(db, group.id))
+    return links.describe(links.current(db, group.id))
 
 
-def _resolve_code(db: Session, user: User, code: str, ip: str | None, lock: bool = False) -> tuple[StudyGroup, StudyGroupJoinCode]:
-    codes.check_rate(db, user.id, ip)
-    jc = codes.lookup(db, code)
-    if jc is None or jc.status == "revoked":
-        codes.record_failure(db, user.id, ip)
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="invalid_code")
-    # the row lock serialises joins of one group (capacity, code use count)
-    group = (db.scalar(select(StudyGroup).where(StudyGroup.id == jc.group_id).with_for_update(of=StudyGroup)) if lock
-             else db.get(StudyGroup, jc.group_id))
+def _resolve_link(db: Session, user: User, token: str, ip: str | None, lock: bool = False) -> tuple[StudyGroup, StudyGroupJoinCode]:
+    links.check_rate(db, user.id, ip)
+    link = links.lookup(db, token)
+    if link is None or link.status == "revoked":
+        links.record_failure(db, user.id, ip)
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="invalid_link")
+    # the row lock serialises joins of one group (capacity, link use count)
+    group = (db.scalar(select(StudyGroup).where(StudyGroup.id == link.group_id).with_for_update(of=StudyGroup)) if lock
+             else db.get(StudyGroup, link.group_id))
+    if group is None:  # deleted in the meantime
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="invalid_link")
     if lock:
-        db.refresh(jc, with_for_update=True)
-    if jc.status == CODE_PAUSED:
-        raise _bad("code_paused", status.HTTP_409_CONFLICT)
-    if jc.expires_at is not None and jc.expires_at <= now():
-        raise _bad("code_expired", status.HTTP_410_GONE)
-    if jc.max_uses is not None and jc.use_count >= jc.max_uses:
-        raise _bad("code_used_up", status.HTTP_409_CONFLICT)
+        db.refresh(link, with_for_update=True)
+    if link.status == CODE_PAUSED:
+        raise _bad("link_paused", status.HTTP_409_CONFLICT)
+    if link.expires_at is not None and link.expires_at <= now():
+        raise _bad("link_expired", status.HTTP_410_GONE)
+    if link.max_uses is not None and link.use_count >= link.max_uses:
+        raise _bad("link_used_up", status.HTTP_409_CONFLICT)
     if group.status != GROUP_ACTIVE:
         raise _bad("group_closed", status.HTTP_409_CONFLICT)
-    return group, jc
+    return group, link
 
 
-def preview(db: Session, user: User, code: str, ip: str | None) -> dict:
-    group, _ = _resolve_code(db, user, code, ip)
+def preview(db: Session, user: User, token: str, ip: str | None) -> dict:
+    group, _ = _resolve_link(db, user, token, ip)
     item = summary(db, group)
     m = membership(db, group.id, user.id)
     return {"id": group.id, "name": group.name, "level": group.level, "teacher": item["teacher"], "courses": item["courses"],
             "student_count": item["student_count"], "capacity": group.capacity,
-            "already_member": m is not None and m.status == MEMBER_ACTIVE and m.role == MEMBER_STUDENT}
+            "already_member": m is not None and m.status == MEMBER_ACTIVE and m.role == MEMBER_STUDENT,
+            "own_group": group.teacher_id == user.id}
 
 
-def join(db: Session, user: User, code: str, ip: str | None) -> dict:
-    group, jc = _resolve_code(db, user, code, ip, lock=True)
+def join(db: Session, user: User, token: str, ip: str | None) -> dict:
+    group, link = _resolve_link(db, user, token, ip, lock=True)
     if group.teacher_id == user.id:
         raise _bad("own_group", status.HTTP_409_CONFLICT)
     m = membership(db, group.id, user.id)
@@ -397,7 +406,7 @@ def join(db: Session, user: User, code: str, ip: str | None) -> dict:
         db.add(StudyGroupMember(group_id=group.id, user_id=user.id, role=MEMBER_STUDENT, status=MEMBER_ACTIVE, joined_at=now(), last_read_at=now()))
     else:
         m.status, m.left_at, m.joined_at, m.role = MEMBER_ACTIVE, None, now(), MEMBER_STUDENT
-    jc.use_count += 1
+    link.use_count += 1
     level_access.grant_member(db, group, user.id)  # the group's level opens for the usual term (owner 2026-12-09)
     group.last_activity_at = now()
     db.add(StudyGroupMessage(group_id=group.id, sender_id=None, kind=MESSAGE_SYSTEM, body=f"{display_name(user)} guruhga qo‘shildi."))
@@ -405,6 +414,55 @@ def join(db: Session, user: User, code: str, ip: str | None) -> dict:
     notify.to_teacher(db, group, f"{group.name}: yangi a’zo / neues Mitglied", f"{display_name(user)} guruhga qo‘shildi.", "students")
     db.commit()
     return {"group": summary(db, group), "already_member": False}
+
+
+# ---------- delete ----------
+
+def has_course_students(db: Session, group_id) -> bool:
+    """The classroom of an online course that still has (or is taking in) students."""
+    return db.scalar(select(TeacherCourseEnrollment.id).join(TeacherCourse, TeacherCourse.id == TeacherCourseEnrollment.course_id)
+                     .where(TeacherCourse.group_id == group_id,
+                            TeacherCourseEnrollment.status.in_((EN_PENDING_PAYMENT, EN_ACTIVE))).limit(1)) is not None
+
+
+def delete(db: Session, actor: User, group_id: UUID, ip: str | None = None) -> None:
+    """The group's teacher or a SUPER_ADMIN, blocked groups included (owner 2026-12-26)."""
+    group = db.scalar(select(StudyGroup).where(StudyGroup.id == group_id).with_for_update(of=StudyGroup))
+    if group is None or not is_manager(actor, group):
+        raise not_found()
+    remove(db, group, actor.id, ip)
+
+
+def remove(db: Session, group: StudyGroup, actor_id, ip: str | None = None) -> None:
+    """Removes the group for good: members, link, chat, announcements, tasks, level windows and video lessons go with it (FK
+    cascade). Lesson progress and submissions live in the LMS tables and stay. Refused while its online course has students."""
+    if has_course_students(db, group.id):
+        raise _bad("group_has_course_students", status.HTTP_409_CONFLICT)
+    live_rooms = list(db.scalars(select(VideoRoom.room_name).where(VideoRoom.group_id == group.id, VideoRoom.status == ROOM_LIVE)))
+    counts = {
+        "students": _student_counts(db, [group.id]).get(group.id, 0),
+        "messages": db.scalar(select(func.count()).select_from(StudyGroupMessage).where(StudyGroupMessage.group_id == group.id)),
+        "video_rooms": db.scalar(select(func.count()).select_from(VideoRoom).where(VideoRoom.group_id == group.id)),
+    }
+    info = f"group={group.id} {group.name}, level={group.level}, status={group.status}, " + ", ".join(f"{k}={v}" for k, v in counts.items())
+    teacher_id = group.teacher_id
+    db.execute(StudyGroup.__table__.delete().where(StudyGroup.id == group.id))  # the database cascades; no ORM bookkeeping
+    db.commit()
+    write_audit(db, actor_id=actor_id, action="study_group_deleted", target_user_id=teacher_id, details=info, ip_address=ip)
+    _close_rooms(live_rooms)
+
+
+def _close_rooms(room_names: list[str]) -> None:
+    """Lessons that were running when their group was deleted: disconnect everyone in LiveKit."""
+    from app.services.video_rooms import livekit_service as lk
+
+    if not room_names or not lk.configured():
+        return
+    for name in room_names:
+        try:
+            lk.gateway.delete_room(name)
+        except lk.LiveKitUnavailable:
+            pass  # LiveKit closes an empty room by itself; a new token is never issued (the room row is gone)
 
 
 # ---------- members ----------

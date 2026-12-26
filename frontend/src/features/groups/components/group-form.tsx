@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Check, Copy, Loader2 } from "lucide-react";
+import { Loader2 } from "lucide-react";
 
 import { useTranslation } from "@/lib/i18n/use-translation";
 import { cn } from "@/lib/utils";
@@ -35,8 +35,8 @@ export default function GroupForm({ group, onSubmit, onCancel }: {
     teacher_id: group?.teacher.id ?? "",
     mock_exam_level_id: group?.multilevel?.id ?? "",
     chat_mode: group?.chat_mode ?? "open",
-    code_expires_at: "",
-    code_max_uses: null,
+    link_expires_at: "",
+    link_max_uses: null,
   });
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -58,13 +58,13 @@ export default function GroupForm({ group, onSubmit, onCancel }: {
       teacher_id: form.teacher_id || null,
       mock_exam_level_id: form.mock_exam_level_id || null,
       course_ids: form.course_ids.filter((id) => courses.some((c) => c.id === id)),
-      code_expires_at: form.code_expires_at ? new Date(form.code_expires_at).toISOString() : null,
+      link_expires_at: form.link_expires_at ? new Date(form.link_expires_at).toISOString() : null,
     };
     if (!mlLevels.length) delete data.mock_exam_level_id;
     if (group) {
       delete data.chat_mode;
-      delete data.code_expires_at;
-      delete data.code_max_uses;
+      delete data.link_expires_at;
+      delete data.link_max_uses;
       if (!teachers.length) delete data.teacher_id;
       if (data.status === group.status) delete data.status;
     } else if (!teachers.length) {
@@ -144,9 +144,9 @@ export default function GroupForm({ group, onSubmit, onCancel }: {
                 {(["open", "teacher_only", "closed"] as const).map((m) => <option key={m} value={m}>{t(`groups.chat_${m}`)}</option>)}
               </select></div>
             <div><label className={label}>{t("groups.expiresAt")}</label>
-              <input type="datetime-local" className={input} value={form.code_expires_at ?? ""} onChange={(e) => set({ code_expires_at: e.target.value })} /></div>
+              <input type="datetime-local" className={input} value={form.link_expires_at ?? ""} onChange={(e) => set({ link_expires_at: e.target.value })} /></div>
             <div><label className={label}>{t("groups.maxUses")}</label>
-              <input type="number" min={1} className={input} value={form.code_max_uses ?? ""} onChange={(e) => set({ code_max_uses: e.target.value ? Number(e.target.value) : null })} /></div>
+              <input type="number" min={1} className={input} value={form.link_max_uses ?? ""} onChange={(e) => set({ link_max_uses: e.target.value ? Number(e.target.value) : null })} /></div>
           </>
         )}
       </div>
@@ -158,24 +158,5 @@ export default function GroupForm({ group, onSubmit, onCancel }: {
         </button>
       </div>
     </form>
-  );
-}
-
-/** The plain join code exists only in this response — shown once. */
-export function CodeReveal({ code, onClose }: { code: string; onClose?: () => void }) {
-  const { t } = useTranslation();
-  const [copied, setCopied] = useState(false);
-  return (
-    <div className="space-y-3 rounded-card bg-success/10 p-5 ring-1 ring-success/30" role="status" data-testid="code-reveal">
-      <p className="text-sm font-bold text-text-primary">{t("groups.code")}</p>
-      <div className="flex flex-wrap items-center gap-3">
-        <code className="rounded-xl bg-surface-card px-4 py-2 font-mono text-2xl font-bold tracking-[0.2em] text-text-primary ring-1 ring-surface-border">{code}</code>
-        <button type="button" className={secondaryBtn} onClick={() => { navigator.clipboard?.writeText(code).then(() => setCopied(true)).catch(() => undefined); }}>
-          {copied ? <Check size={14} /> : <Copy size={14} />} {copied ? t("groups.copied") : t("groups.copy")}
-        </button>
-        {onClose && <button type="button" className={secondaryBtn} onClick={onClose}>OK</button>}
-      </div>
-      <p className="text-xs text-text-secondary">{t("groups.codeOnce")}</p>
-    </div>
   );
 }
