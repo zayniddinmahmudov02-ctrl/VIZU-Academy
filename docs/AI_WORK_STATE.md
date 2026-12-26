@@ -1,25 +1,32 @@
-# AI work state (2026-12-25, overwrite each session)
-## Book pages A1 / A2 / B1 (worktree `D:\vz_tmp\work\wt3`, branch `a12-pages`)
-- 2026-12-25 (owner: "A1 va A2 ni ham b1 kabi yangila, eski nashrni olib tashla, deploy qil"): DEPLOYED (`14a15a32`), tasks created (84 A1, 82 A2), old editions removed (backup `pre-cleanup-a12-20261225-170237`). Production not checked with a real student login.
-- Not graded on purpose: whole-sentence answers (grammar ones go to AI). Lesen of A1 L7 / L8 and Hören of A2 L6 have only open questions, so they are not counted in completion.
-- Students' old A1 / A2 Lesen / Hören results are kept in the DB but do not show in the new book lessons.
-- B1 (all 20 lessons) deployed earlier (`606777a6`, `7a6158cc`, `0e4cb89b`). Open for all levels: no real student / real phone check.
+# AI work state (2026-12-26, overwrite each session)
+## Wortschatz-Test A1-C1 (deployed `8579cd75`, current server HEAD)
+- Ref `refs/vizu/deploy-20261226i`, slot `.next-b`, backup `pre-deploy-8579cd75-20261226-110548`; 684 sets / 5134 questions applied, all 100 lessons have them; A1 L1/3/4/12/13 got graded questions.
+- Checked: related backend 54, tsc / eslint, unit 220, local E2E `weg-wortschatz-test` 4 + `weg-slides` 8 (`b1-book` skipped: no local page images); live: anonymous 401, no keys in the A1 layout, 0 log errors.
+- Not checked: real student / phone; word lists and A2 L5-7 translations (written by AI, the book has none) are not proofread by a person.
+- 6 backend tests fail on the server code already (`test_a2_core_completion` 4, `test_teacher_exams` 2).
 
-## One click map -> lesson (DEPLOYED 2026-12-25 as `c39d2994`, slot .next-b; first frontend build failed on a Google Fonts fetch, `deploy-frontend.sh` rerun fixed it)
-## Mein Weg sheets as book slides (DEPLOYED as `52ba24b9`, overlay f, backup `pre-deploy-52ba24b9-20261224-133910`; worktree branch `weg-slides` = D:\vz_tmp\work\wt, based on play-store-release 5e404a39; NOT committed)
+## C1 book pages (deployed)
+- DEPLOYED `54145b40` (ref `refs/vizu/deploy-20261226e`, slot `.next-b`, backup `pre-deploy-54145b40-20261226-022754`); titles + 140 tasks applied; store `c1-book` uploaded.
+- Checked: backend 73 tests, tsc / eslint, unit 220, local E2E (C1 flow, weg-slides, dashboard-nav); live: every page / audio ref exists, anonymous 401, 0 log errors.
+- Not checked: real student / phone, AI grading of a real C1 answer; Lesen / Hören overlays of lessons 4-20 were count-checked, not viewed one by one.
+- C1 deploy tree = ref `refs/vizu/deploy-20261226e` (temp worktree `D:\vz_tmp\work\wtc`, has junctions to `wt3` node_modules). `wt3` copies of files B2 also changed are PRE-merge: do not ship them. Tooling `D:\vz_tmp\work\c1`.
 
-- Owner: Wortschatz / Grammatik / Natijalar without pictures, the rest as in the design, bigger text, book-slide look. Done: `.weg-slide` (globals.css), `WegLayout.slide`, `weg-illustration.tsx`, status chip in the level panel. Checked: desktop + phone screenshots, tsc, eslint, unit 219/219, E2E (23 tests) pass. Owner's checkout is on `main` (no Mein Weg files): the work lives only in the worktree until committed.
+## B2 book pages (deployed `603d5075`, other session)
+- 30 lessons + W1-W10, 180 hand-in tasks. Not verified with a real student / phone, nor AI grading of a real B2 answer.
+- Lesson 1 cell fix deployed as `6b690fda` (ref `…20261226g`); source file in `wt4`.
+- Kalit notes: book page 15 word box does not fit its dialog; page 16 has no gap (5). Contents page 3: "interkulturele".
 
-## Google Play preparation (`517bcc68` deployed 2026-12-24)
-- Waiting on the owner: Play account verification, tester group, console steps in `play-store/README.md`.
+## Mein Weg map signs (deployed `86669569`)
+- Start, A1-C1 circles after their lessons, "Uzbekistan" / "Usbekistan", "Deutschland". Not checked with a logged-in browser on production.
 
-## Mein Weg (`74777aa7`, slides `52ba24b9` + `c39d2994` deployed)
-- Not verified with real students / phones.
+## Groups: invite link + delete (deployed `bc21bddf`)
+- Ref `refs/vizu/deploy-20261226h`, slot `.next-a`, backup `pre-deploy-bc21bddf-20261226-024608`. 3 blocked groups deleted with a JSON copy in the backup dir.
+- Local: backend 204, tsc / eslint, unit 220, E2E `group-invites` + `video-rooms`. Not checked with a real teacher / student on production.
+- Existing groups have no invite link yet: the teacher creates it in the group settings (old codes are dead).
+- Inventory 2026-12-26: no committed or uncommitted work on any worktree / GitHub branch is missing from the server except the superseded `b1-buch-edition` text edition, `design/` and `play-store/`.
 
-## B1 book edition (PAUSED by the owner, branch `b1-buch-edition`, commit `03f8f8e5`, not pushed)
-
-- Lessons 1-3 + Wiederholung 1 built locally only; B1 videos 9-16 deployed (B1 has videos for lessons 1-16; 6-dars and 7-dars files are identical, owner must supply the right one); ZIP audio staged in `/var/tmp/b1_audio` on the server, not attached. Details: memory `b1-book-edition-partial-2026-12-24`.
-
-## Earlier work (all deployed, see `recent-changes.md` and `current-state.md`)
-
-- A1 book edition `0af85dfd` (2026-12-24), E-books `ff6b3b09`, dashboard cards, VIZU Dialog removed `d48e041c`, VIZU-Teacher voice chat `95464158` + DE/UZ switch `09d044fc`. SSH: `C:\Windows\System32\OpenSSH\ssh.exe` with the agent (passphrase key).
+## Open
+- B2 / C1 videos; B2 Musterlösung pages do not exist in the book.
+- Owner: commit / push from GitHub Desktop; local `main` and `origin/main` are far behind the server.
+- Google Play: waiting on account verification and tester group (`play-store/README.md`).
+- C: drive cleanup asked for on 2026-12-15 was never run.
