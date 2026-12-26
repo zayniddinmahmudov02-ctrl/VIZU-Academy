@@ -165,7 +165,7 @@ export default function MapView() {
                       className={cn("flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left ring-1 transition-colors",
                         selected?.number === r.number ? "bg-[var(--bt-gold)]/15 ring-[var(--bt-gold)]/50" : "bg-white/5 ring-white/10 hover:bg-white/10", r.state === "locked" && "opacity-70")}>
                 <span className={cn("grid h-9 w-9 shrink-0 place-items-center rounded-full text-sm font-black",
-                  r.state === "completed" ? "bg-emerald-500 text-white" : r.state === "current" ? "bg-[var(--bt-gold)] text-[#1c1300]" : r.state === "locked" ? "bg-slate-600 text-white" : "bg-blue-500 text-white")}>
+                  r.state === "completed" ? "bt-on-color bg-emerald-500" : r.state === "current" ? "bg-[var(--bt-gold)] text-[#1c1300]" : r.state === "locked" ? "bt-on-color bg-slate-600" : "bt-on-color bg-blue-500")}>
                   {r.state === "locked" ? <Lock size={14} aria-hidden="true" /> : r.state === "completed" ? <Check size={16} aria-hidden="true" /> : r.index}
                 </span>
                 <span className="min-w-0 flex-1">

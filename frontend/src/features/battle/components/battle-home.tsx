@@ -12,7 +12,6 @@ import { API_URL } from "@/constants/api";
 import AvatarPicker from "@/features/battle/components/avatar-picker";
 import LevelPanel from "@/features/battle/components/level-panel";
 import PlayerAvatar from "@/features/battle/components/player-avatar";
-import BattleScene from "@/features/battle/components/battle-scene";
 import { useBattleLowFx } from "@/features/battle/components/battle-shell";
 import { ErrorState, FlagStripe, GermanFlag, GlassPanel, LoadingState, PointsChip, ProgressBar, RankBadge, SectionTitle, StageChip } from "@/features/battle/components/battle-ui";
 import { useBattleHome } from "@/features/battle/hooks/use-battle-home";
@@ -57,8 +56,8 @@ export default function BattleHome() {
     return () => window.clearTimeout(id);
   }, [data]);
 
-  if (isLoading) return <><BattleScene theme={null} lowFx={lowFx} /><LoadingState /></>;
-  if (isError || !data) return <><BattleScene theme={null} lowFx={lowFx} /><ErrorState onRetry={() => refetch()} /></>;
+  if (isLoading) return <LoadingState />;
+  if (isError || !data) return <ErrorState onRetry={() => refetch()} />;
 
   const { player, rank, stats, theme } = data;
   const closePicker = () => {
@@ -72,7 +71,6 @@ export default function BattleHome() {
 
   return (
     <>
-      <BattleScene theme={theme} lowFx={lowFx} />
       <div className="space-y-5 sm:space-y-6" data-testid="battle-home">
         {/* HERO */}
         <section className="relative grid items-center gap-6 pt-2 lg:min-h-[480px] lg:grid-cols-[1.15fr_0.85fr]">
@@ -83,7 +81,7 @@ export default function BattleHome() {
                 <GermanFlag size={16} /> {theme.title}
               </span>
             </div>
-            <h1 className="bt-display mt-4 text-[clamp(2.4rem,7vw,5.2rem)] drop-shadow-[0_6px_30px_rgba(0,0,0,0.6)]">
+            <h1 className="bt-display mt-4 text-[clamp(2.4rem,7vw,5.2rem)]">
               VIZU <span className="text-[var(--bt-blue)]">DEUTSCH</span>
               <br />
               <span className="bt-gold-text">BATTLE</span>
@@ -227,7 +225,7 @@ export default function BattleHome() {
             <SectionTitle>{t("battle.privateRoom")}</SectionTitle>
             <p className="text-sm text-white/70">{t("battle.roomHint")}</p>
             <button type="button" disabled={busy || !data.playable || !!data.open_match_id} onClick={() => { setError(null); room.mutate(); }} data-testid="battle-create-room"
-                    className="mt-4 inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-[var(--bt-blue)] text-sm font-black shadow-[var(--bt-glow-blue)] hover:brightness-110 disabled:opacity-50">
+                    className="mt-4 inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bt-on-color bg-[var(--bt-blue)] text-sm font-black shadow-[var(--bt-glow-blue)] hover:brightness-110 disabled:opacity-50">
               <DoorOpen size={17} aria-hidden="true" /> {t("battle.createRoom")}
             </button>
             <form onSubmit={onJoin} className="mt-3 flex gap-2">
@@ -277,7 +275,7 @@ function StageRoad({ data }: { data: Home }) {
           const reached = i <= current;
           const ranks = data.ladder.filter((r) => r.stage === th.stage);
           return (
-            <div key={th.stage} className={cn("relative h-44 overflow-hidden rounded-2xl ring-1", i === current ? "ring-2 ring-[var(--bt-gold)] shadow-[var(--bt-glow-gold)]" : "ring-white/10")}>
+            <div key={th.stage} className={cn("bt-on-color relative h-44 overflow-hidden rounded-2xl ring-1", i === current ? "ring-2 ring-[var(--bt-gold)] shadow-[var(--bt-glow-gold)]" : "ring-white/10")}>
               {src && (
                 // eslint-disable-next-line @next/next/no-img-element -- small pre-sized WebP card
                 <img src={src} alt="" loading="lazy" decoding="async" className={cn("absolute inset-0 h-full w-full object-cover", !reached && "grayscale")} />
@@ -293,6 +291,26 @@ function StageRoad({ data }: { data: Home }) {
           );
         })}
       </div>
+      <PhotoCredits themes={data.themes} />
     </GlassPanel>
+  );
+}
+
+/** The city pictures are licensed (a theme cannot go live without author and licence): name them under the cards that show them. */
+function PhotoCredits({ themes }: { themes: Home["themes"] }) {
+  const { t } = useTranslation();
+  const credited = themes.filter((th) => (th.mobile_image ?? th.desktop_image) && th.attribution?.author);
+  if (!credited.length) return null;
+  const link = (href: string | undefined, text: string) => (href ? <a href={href} target="_blank" rel="noopener noreferrer" className="underline hover:text-white">{text}</a> : text);
+  return (
+    <p className="mt-3 break-words text-[10px] leading-relaxed text-white/55" data-testid="battle-photo-credit">
+      {t("battle.photo")}:{" "}
+      {credited.map((th, i) => (
+        <span key={th.stage}>
+          {i > 0 && "; "}{th.city} · {link(th.attribution.source_url, th.attribution.author ?? "")}
+          {th.attribution.license && <> · {link(th.attribution.license_url, th.attribution.license)}</>}
+        </span>
+      ))}
+    </p>
   );
 }

@@ -298,7 +298,7 @@ export default function RoomPlay({ data, sound, onRestart, restarting }: {
         <div className="h-full rounded-full bg-[var(--bt-gold)] transition-[width] duration-300" style={{ width: `${progress}%` }} />
       </div>
 
-      <div className="cw-scene p-3 sm:p-5">
+      <div className="cw-scene bt-on-color p-3 sm:p-5">
         {/* eslint-disable-next-line @next/next/no-img-element -- admin uploads and SVG scenes: the image is decoration, served as is */}
         {room.background && <img src={room.background} alt="" className="cw-scene-img" fetchPriority="high" decoding="async" data-testid="cw-scene" />}
         <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] lg:items-start">

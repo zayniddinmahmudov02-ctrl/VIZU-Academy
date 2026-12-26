@@ -39,7 +39,7 @@ function Fighter({ player, side, searching = false }: { player: MatchPlayer | nu
 
 function VsMark({ big = false }: { big?: boolean }) {
   return (
-    <div className={cn("relative grid place-items-center", big ? "h-28 w-28 sm:h-36 sm:w-36" : "h-20 w-20 sm:h-28 sm:w-28")} aria-hidden="true">
+    <div className={cn("bt-on-color relative grid place-items-center", big ? "h-28 w-28 sm:h-36 sm:w-36" : "h-20 w-20 sm:h-28 sm:w-28")} aria-hidden="true">
       <span className="bt-holo-ring absolute inset-0 rounded-full border-2 border-dashed border-[var(--bt-gold)]/60" />
       <span className="absolute inset-3 rounded-full bg-gradient-to-br from-[var(--bt-blue)] via-[#5a2a6e] to-[var(--bt-red)] shadow-[var(--bt-glow-gold)]" />
       <span className={cn("relative bt-display bt-gold-text", big ? "text-5xl sm:text-6xl" : "text-4xl sm:text-5xl")}>VS</span>
@@ -82,7 +82,7 @@ export function Matchmaking({ match, offsetMs, now, onCancel, onBot, busy }: { m
       <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
         {!isPrivate && waited >= 15 && (
           <button type="button" onClick={onBot} disabled={busy} data-testid="lobby-bot"
-                  className="inline-flex h-12 items-center gap-2 rounded-2xl bg-[var(--bt-blue)] px-5 text-sm font-black shadow-[var(--bt-glow-blue)] disabled:opacity-50">
+                  className="bt-on-color inline-flex h-12 items-center gap-2 rounded-2xl bg-[var(--bt-blue)] px-5 text-sm font-black shadow-[var(--bt-glow-blue)] disabled:opacity-50">
             <Bot size={18} aria-hidden="true" /> {t("battle.botInstead")}
           </button>
         )}

@@ -60,7 +60,7 @@ export default function RoomView({ number }: { number: number }) {
         <SoundControls prefs={sound.prefs} onToggleSfx={sound.toggleSfx} onToggleMusic={sound.toggleMusic} musicAvailable={(room.data.music.tracks.length ?? 0) > 0} />
       </div>
 
-      <div className="cw-scene flex min-h-[22rem] flex-col justify-end p-5 sm:min-h-[26rem] sm:p-8">
+      <div className="cw-scene bt-on-color flex min-h-[22rem] flex-col justify-end p-5 sm:min-h-[26rem] sm:p-8">
         {/* eslint-disable-next-line @next/next/no-img-element -- admin uploads and SVG scenes: decoration, served as is */}
         {info.background && <img src={info.background} alt="" className="cw-scene-img" fetchPriority="high" decoding="async" data-testid="cw-scene" />}
         <p className="text-xs font-black uppercase tracking-[0.2em] text-[var(--bt-gold)]">{t("games.cwRoomNo", { n: info.index, total: info.part_total })}</p>

@@ -47,7 +47,7 @@ export default function BattleShell({ children }: { children: ReactNode }) {
 
   return (
     <LowFxContext.Provider value={lowFx}>
-      <div className={cn("battle-root relative isolate", lowFx && "bt-lowfx")} data-lowfx={lowFx || undefined}>
+      <div className={cn("battle-root bt-plain relative isolate", lowFx && "bt-lowfx")} data-lowfx={lowFx || undefined}>
         <BattleNav />
         <main className="relative mx-auto w-full max-w-[1440px] px-3 pb-28 pt-4 sm:px-5 md:pb-10">{children}</main>
       </div>

@@ -7,8 +7,6 @@ import { useMutation } from "@tanstack/react-query";
 import { Flag, Home, WifiOff } from "lucide-react";
 
 import { PlayerPanel, QuestionCard, RoundDots, TimerRing } from "@/features/battle/components/arena-parts";
-import BattleScene from "@/features/battle/components/battle-scene";
-import { useBattleLowFx } from "@/features/battle/components/battle-shell";
 import { GlassPanel, LoadingState, StageChip } from "@/features/battle/components/battle-ui";
 import { Matchmaking, VersusCountdown } from "@/features/battle/components/lobby";
 import { MatchResult, RankUpOverlay } from "@/features/battle/components/result";
@@ -24,7 +22,6 @@ import { useTranslation } from "@/lib/i18n/use-translation";
 export default function MatchView({ matchId }: { matchId: string }) {
   const { t } = useTranslation();
   const router = useRouter();
-  const lowFx = useBattleLowFx();
   const home = useBattleHome();
   const { data: m, isLoading, isError, error, offset, answer, leave, isFetching, failureCount } = useMatch(matchId);
   const live = m?.status === "waiting" || m?.status === "active";
@@ -77,12 +74,11 @@ export default function MatchView({ matchId }: { matchId: string }) {
 
   const theme = home.data?.themes.find((th) => th.stage === m?.stage) ?? home.data?.theme ?? null;
 
-  if (isLoading) return <><BattleScene theme={theme} arena lowFx={lowFx} /><LoadingState /></>;
+  if (isLoading) return <LoadingState />;
   if (isError || !m) {
     const status = (error as { response?: { status?: number } } | null)?.response?.status;
     return (
       <>
-        <BattleScene theme={theme} lowFx={lowFx} />
         <GlassPanel className="mx-auto mt-16 max-w-md p-6 text-center" data-testid="battle-match-missing">
           <p className="font-bold">{status === 404 ? t("battle.cancelled") : t("battle.loadError")}</p>
           <Link href="/battle" prefetch={false} className="mt-4 inline-flex items-center gap-2 rounded-xl bg-white/10 px-4 py-2 text-sm font-bold ring-1 ring-white/20"><Home size={15} />{t("battle.backHome")}</Link>
@@ -95,9 +91,8 @@ export default function MatchView({ matchId }: { matchId: string }) {
 
   return (
     <>
-      <BattleScene theme={theme} arena={m.status === "active"} lowFx={lowFx} showCredit={m.status !== "active"} />
       {reconnecting && (
-        <p className="fixed left-1/2 top-3 z-50 flex -translate-x-1/2 items-center gap-2 rounded-full bg-[var(--bt-red)] px-4 py-1.5 text-xs font-bold shadow-lg" role="status">
+        <p className="bt-on-color fixed left-1/2 top-3 z-50 flex -translate-x-1/2 items-center gap-2 rounded-full bg-[var(--bt-red)] px-4 py-1.5 text-xs font-bold shadow-lg" role="status">
           <WifiOff size={14} /> {t("battle.reconnecting")}
         </p>
       )}

@@ -3,7 +3,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Gamepad2, LayoutDashboard, Trophy } from "lucide-react";
+import { Gamepad2, Trophy } from "lucide-react";
 
 import BattleIcon from "@/components/icons/battle-icon";
 import { CrosswordIcon, ShashkaIcon } from "@/features/games/components/game-icons";
@@ -11,7 +11,6 @@ import { useTranslation } from "@/lib/i18n/use-translation";
 import { cn } from "@/lib/utils";
 
 const ITEMS = [
-  { href: "/dashboard", key: "navDashboard", icon: LayoutDashboard },
   { href: "/spiele", key: "navHub", icon: Gamepad2 },
   { href: "/battle", key: "navBattle", icon: BattleIcon },
   { href: "/spiele/shashka", key: "navShashka", icon: ShashkaIcon },
@@ -25,7 +24,7 @@ function isActive(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-/** Frame of the Spiele pages: the Battle look (navy / gold glass) with its own navigation — glass bar on desktop, thumb tab bar on phones.
+/** Frame of the Spiele pages: a plain light page (follows the site theme) with its own navigation between the games — top bar on desktop, thumb tab bar on phones.
  * Pages inside a running game hide the tab bar to leave room for the board. */
 export default function GamesShell({ children }: { children: ReactNode }) {
   const { t } = useTranslation();
@@ -33,7 +32,7 @@ export default function GamesShell({ children }: { children: ReactNode }) {
   const inMatch = pathname.startsWith("/spiele/shashka/match");
 
   return (
-    <div className="battle-root games-root relative isolate" data-testid="games-root">
+    <div className="battle-root bt-plain games-root relative isolate" data-testid="games-root">
       <header className="sticky top-0 z-40 px-3 pt-3 sm:px-5">
         <div className="bt-glass-strong mx-auto flex h-14 max-w-[1440px] items-center gap-3 rounded-2xl px-3 sm:h-16 sm:px-4">
           <Link href="/spiele" prefetch={false} className="flex shrink-0 items-center gap-2" aria-label="VIZU DEUTSCH Spiele">
@@ -60,7 +59,7 @@ export default function GamesShell({ children }: { children: ReactNode }) {
       <main className="relative mx-auto w-full max-w-[1440px] px-3 pb-28 pt-4 sm:px-5 md:pb-10">{children}</main>
 
       {!inMatch && (
-        <nav className="bt-glass-strong fixed inset-x-2 bottom-2 z-40 grid grid-cols-6 rounded-2xl px-1 py-1.5 md:hidden" aria-label="Spiele mobil" data-testid="games-tabbar"
+        <nav className="bt-glass-strong fixed inset-x-2 bottom-2 z-40 grid grid-cols-5 rounded-2xl px-1 py-1.5 md:hidden" aria-label="Spiele mobil" data-testid="games-tabbar"
              style={{ paddingBottom: "max(0.375rem, env(safe-area-inset-bottom))" }}>
           {ITEMS.map(({ href, key, icon: Icon }) => {
             const active = isActive(pathname, href);

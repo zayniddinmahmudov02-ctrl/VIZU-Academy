@@ -425,7 +425,8 @@ test.describe("Shashka — Uzbek names, game length, bot, daily limit", () => {
     await expect(page.locator('[data-testid="game-card"][data-game="shashka"] h2')).toHaveText("Shashka");
     await expect(page.getByTestId("games-hub")).not.toContainText("Dame");
     const nav = isMobile ? page.getByTestId("games-tabbar") : page.getByTestId("games-nav");
-    await expect(nav).toContainText("Bosh sahifa");
+    await expect(nav).not.toContainText("Bosh sahifa"); // 2026-12-26: no dashboard button on the game pages
+    await expect(nav.locator('a[href="/dashboard"]')).toHaveCount(0);
     await expect(nav).toContainText("Shashka");
     await expect(nav).toContainText("Reyting");
   });

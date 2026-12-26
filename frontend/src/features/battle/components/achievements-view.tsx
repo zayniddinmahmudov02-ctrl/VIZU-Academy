@@ -4,8 +4,6 @@ import { Lock } from "lucide-react";
 
 import BattleIcon from "@/components/icons/battle-icon";
 
-import BattleScene from "@/features/battle/components/battle-scene";
-import { useBattleLowFx } from "@/features/battle/components/battle-shell";
 import { ErrorState, GlassPanel, LoadingState, ProgressBar, RankBadge, SectionTitle } from "@/features/battle/components/battle-ui";
 import { useBattleHome } from "@/features/battle/hooks/use-battle-home";
 import { winRate } from "@/features/battle/lib/battle-utils";
@@ -14,15 +12,13 @@ import { cn } from "@/lib/utils";
 
 export default function AchievementsView() {
   const { t, language } = useTranslation();
-  const lowFx = useBattleLowFx();
   const { data, isLoading, isError, refetch } = useBattleHome();
-  if (isLoading) return <><BattleScene theme={null} lowFx={lowFx} /><LoadingState /></>;
-  if (isError || !data) return <><BattleScene theme={null} lowFx={lowFx} /><ErrorState onRetry={() => refetch()} /></>;
+  if (isLoading) return <LoadingState />;
+  if (isError || !data) return <ErrorState onRetry={() => refetch()} />;
   const unlocked = data.achievements.filter((a) => a.unlocked).length;
 
   return (
     <>
-      <BattleScene theme={data.theme} lowFx={lowFx} />
       <div className="mx-auto max-w-5xl space-y-5" data-testid="battle-erfolge">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <h1 className="bt-display text-4xl sm:text-5xl">{t("battle.navAchievements")}</h1>

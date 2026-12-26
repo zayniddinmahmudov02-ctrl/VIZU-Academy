@@ -51,7 +51,7 @@ export function TimerRing({ msLeft, totalMs, size = 64 }: { msLeft: number; tota
   const urgent = msLeft <= 3000;
   const warn = msLeft > 0 && msLeft <= 5000; // last 5 s: ring pulses (matches the intensifying tick)
   return (
-    <div className={cn("relative grid place-items-center", warn && "bt-timer-warn")} style={{ width: size, height: size }} role="timer" aria-label={`${Math.ceil(msLeft / 1000)} s`} data-testid="arena-timer">
+    <div className={cn("bt-on-color relative grid place-items-center", warn && "bt-timer-warn")} style={{ width: size, height: size }} role="timer" aria-label={`${Math.ceil(msLeft / 1000)} s`} data-testid="arena-timer">
       <svg viewBox="0 0 64 64" width={size} height={size} className="-rotate-90">
         <circle cx="32" cy="32" r={r} fill="rgba(16,29,53,0.7)" stroke="rgba(255,255,255,0.15)" strokeWidth="5" />
         <circle cx="32" cy="32" r={r} fill="none" stroke={urgent ? "#D83B43" : "#F2C45B"} strokeWidth="5" strokeLinecap="round" strokeDasharray={c}

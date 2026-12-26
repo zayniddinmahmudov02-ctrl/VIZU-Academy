@@ -146,7 +146,7 @@ export default function Lobby() {
               <div className="flex items-center gap-2"><Users className="text-[var(--bt-gold)]" size={20} aria-hidden="true" /><h2 className="text-lg font-black">{t("games.friendRoom")}</h2></div>
               <p className="text-sm text-white/70">{t("games.friendRoomDesc")}</p>
               <button type="button" onClick={() => room.mutate()} disabled={room.isPending || searching || limited} data-testid="room-create"
-                      className="w-full rounded-xl bg-[var(--bt-blue)] px-4 py-2.5 text-sm font-black text-white hover:brightness-110 disabled:opacity-50">{t("games.createRoom")}</button>
+                      className="bt-on-color w-full rounded-xl bg-[var(--bt-blue)] px-4 py-2.5 text-sm font-black text-white hover:brightness-110 disabled:opacity-50">{t("games.createRoom")}</button>
               <form className="flex gap-2" onSubmit={(e) => { e.preventDefault(); if (code.trim().length >= 4) join.mutate(); }}>
                 <input value={code} onChange={(e) => setCode(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 8))} placeholder={t("games.roomCodePlaceholder")}
                        aria-label={t("games.roomCode")} data-testid="room-code-input" autoComplete="off" inputMode="text" maxLength={8}

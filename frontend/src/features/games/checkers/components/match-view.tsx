@@ -93,7 +93,7 @@ export default function MatchView({ id }: { id: string }) {
               <div className="rounded-xl bg-[var(--bt-blue)]/20 p-3" data-testid="draw-incoming">
                 <p className="text-sm font-bold">{t("games.drawIncoming")}</p>
                 <div className="mt-2 flex gap-2">
-                  <button type="button" disabled={busy} onClick={() => live.draw.mutate("accept")} data-testid="draw-accept" className="flex-1 rounded-lg bg-emerald-500/90 px-3 py-2 text-sm font-black text-white disabled:opacity-50">
+                  <button type="button" disabled={busy} onClick={() => live.draw.mutate("accept")} data-testid="draw-accept" className="bt-on-color flex-1 rounded-lg bg-emerald-500/90 px-3 py-2 text-sm font-black text-white disabled:opacity-50">
                     <Check size={14} className="mr-1 inline" aria-hidden="true" />{t("games.accept")}
                   </button>
                   <button type="button" disabled={busy} onClick={() => live.draw.mutate("decline")} data-testid="draw-decline" className="flex-1 rounded-lg bg-white/15 px-3 py-2 text-sm font-bold disabled:opacity-50">
@@ -113,7 +113,7 @@ export default function MatchView({ id }: { id: string }) {
             {confirmResign ? (
               <div className="flex gap-2">
                 <button type="button" disabled={busy} onClick={() => { setConfirmResign(false); live.giveUp.mutate(); }} data-testid="resign-confirm"
-                        className="flex-1 rounded-xl bg-[var(--bt-red)] px-3 py-2.5 text-sm font-black text-white disabled:opacity-50">{t("games.resignYes")}</button>
+                        className="bt-on-color flex-1 rounded-xl bg-[var(--bt-red)] px-3 py-2.5 text-sm font-black text-white disabled:opacity-50">{t("games.resignYes")}</button>
                 <button type="button" onClick={() => setConfirmResign(false)} className="rounded-xl bg-white/10 px-3 py-2.5 text-sm font-bold">{t("games.cancel")}</button>
               </div>
             ) : (

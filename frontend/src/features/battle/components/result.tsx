@@ -120,7 +120,7 @@ export function RankUpOverlay({ match, theme, onClose }: { match: MatchState; th
   }, [onClose]);
 
   return (
-    <div className="fixed inset-0 z-50 grid place-items-center overflow-hidden p-4" role="dialog" aria-modal="true" aria-label={t("battle.rankUp")} data-testid="rank-up">
+    <div className="bt-on-color fixed inset-0 z-50 grid place-items-center overflow-hidden p-4" role="dialog" aria-modal="true" aria-label={t("battle.rankUp")} data-testid="rank-up">
       {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized WebP background */}
       {bg && <img src={bg} alt="" className="absolute inset-0 h-full w-full scale-110 object-cover" />}
       <div className={cn("absolute inset-0", legend ? "bg-[radial-gradient(circle_at_center,rgba(80,30,120,0.55),rgba(5,8,18,0.94)_70%)]" : "bg-[radial-gradient(circle_at_center,rgba(16,29,53,0.45),rgba(5,8,18,0.92)_70%)]")} />

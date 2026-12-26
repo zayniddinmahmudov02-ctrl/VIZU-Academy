@@ -74,11 +74,11 @@ export default function AvatarPicker({ avatars, accent, player, onClose }: { ava
           <div className="mt-4 flex flex-col items-center gap-4 sm:flex-row sm:items-start">
             {preview ? <PhotoCropper src={preview.url} onChange={onCrop} /> : <PlayerAvatar player={player} size={120} accent={accent} animated={false} />}
             <div className="flex flex-col gap-2">
-              {photoError && <p role="alert" className="text-sm font-semibold text-[#ff8a8f]" data-testid="battle-photo-error">{photoError}</p>}
+              {photoError && <p role="alert" className="text-sm font-semibold text-red-300" data-testid="battle-photo-error">{photoError}</p>}
               {preview ? (
                 <div className="flex flex-wrap gap-2">
                   <button type="button" onClick={onSave} disabled={upload.isPending} data-testid="battle-photo-save"
-                          className="inline-flex h-10 items-center gap-2 rounded-xl bg-[var(--bt-blue)] px-4 text-sm font-black disabled:opacity-60">
+                          className="bt-on-color inline-flex h-10 items-center gap-2 rounded-xl bg-[var(--bt-blue)] px-4 text-sm font-black disabled:opacity-60">
                     <Upload size={15} />{upload.isPending ? t("profile.saving") : t("profile.save")}
                   </button>
                   <button type="button" onClick={() => setPreview(null)} className="h-10 rounded-xl px-4 text-sm font-bold hover:bg-white/10">{t("profile.cancel")}</button>

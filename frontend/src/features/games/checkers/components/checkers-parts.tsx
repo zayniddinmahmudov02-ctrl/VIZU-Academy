@@ -63,7 +63,7 @@ export function PlayerBar({ player, ms, running, isMe, connected, testid }: {
         </span>
       )}
       <span className={cn("inline-flex min-w-[4.5rem] items-center justify-center gap-1 rounded-xl px-2.5 py-1.5 font-mono text-lg font-black tabular-nums",
-        running ? (low ? "bg-[var(--bt-red)] text-white" : "bg-[var(--bt-gold)] text-[var(--bt-navy)]") : "bg-white/10 text-white/80")} data-testid={`${testid}-clock`} aria-label={t("games.moves")}>
+        running ? (low ? "bt-on-color bg-[var(--bt-red)]" : "bg-[var(--bt-gold)] text-[var(--bt-navy)]") : "bg-white/10 text-white/80")} data-testid={`${testid}-clock`} aria-label={t("games.moves")}>
         <Clock3 size={14} aria-hidden="true" /> {formatClock(ms)}
       </span>
     </div>

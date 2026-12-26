@@ -5,29 +5,22 @@ import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { Crown } from "lucide-react";
 
 import PlayerAvatar from "@/features/battle/components/player-avatar";
-import BattleScene from "@/features/battle/components/battle-scene";
-import { useBattleLowFx } from "@/features/battle/components/battle-shell";
 import { ErrorState, GermanFlag, GlassPanel, LoadingState, PointsChip, RankBadge } from "@/features/battle/components/battle-ui";
-import { useBattleHome } from "@/features/battle/hooks/use-battle-home";
 import { getLeaderboard, STAGES, type BoardPeriod, type Stage } from "@/features/battle/services/battle-service";
 import { useTranslation } from "@/lib/i18n/use-translation";
 import { cn } from "@/lib/utils";
 
 export default function LeaderboardView() {
   const { t } = useTranslation();
-  const lowFx = useBattleLowFx();
-  const home = useBattleHome();
   const [stage, setStage] = useState<Stage | "">("");
   const [page, setPage] = useState(1);
   const [period, setPeriod] = useState<BoardPeriod>("all");
   const q = useQuery({ queryKey: ["battle-leaderboard", stage, page, period], queryFn: () => getLeaderboard(stage, page, period), placeholderData: keepPreviousData });
-  const theme = home.data?.themes.find((th) => th.stage === (stage || home.data?.rank.stage)) ?? null;
   const pages = q.data ? Math.max(1, Math.ceil(q.data.total / q.data.page_size)) : 1;
   const podium = page === 1 ? (q.data?.items.slice(0, 3) ?? []) : [];
 
   return (
     <>
-      <BattleScene theme={theme} lowFx={lowFx} />
       <div className="mx-auto max-w-4xl space-y-5" data-testid="battle-leaderboard">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <h1 className="bt-display text-4xl sm:text-5xl">{t("battle.navLeaderboard")}</h1>
@@ -36,7 +29,7 @@ export default function LeaderboardView() {
         <div className="flex gap-2 overflow-x-auto pb-1" role="tablist" aria-label="period">
           {([["all", "battle.periodAll"], ["week", "battle.periodWeek"], ["month", "battle.periodMonth"]] as const).map(([id, key]) => (
             <button key={id} type="button" role="tab" aria-selected={period === id} onClick={() => { setPeriod(id); setPage(1); }} data-testid={`leaderboard-period-${id}`}
-                    className={cn("shrink-0 rounded-xl px-4 py-2 text-sm font-black ring-1 transition", period === id ? "bg-white text-[var(--bt-navy)] ring-white" : "bt-glass ring-white/10 hover:bg-white/10")}>
+                    className={cn("shrink-0 rounded-xl px-4 py-2 text-sm font-black ring-1 transition", period === id ? "bt-on-color bg-[var(--bt-blue)] ring-[var(--bt-blue)]" : "bt-glass ring-white/10 hover:bg-white/10")}>
               {t(key)}
             </button>
           ))}
