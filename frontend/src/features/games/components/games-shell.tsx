@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { Gamepad2, Trophy } from "lucide-react";
 
 import BattleIcon from "@/components/icons/battle-icon";
+import BackButton from "@/features/games/components/back-button";
 import { CrosswordIcon, ShashkaIcon } from "@/features/games/components/game-icons";
 import { useTranslation } from "@/lib/i18n/use-translation";
 import { cn } from "@/lib/utils";
@@ -35,6 +36,7 @@ export default function GamesShell({ children }: { children: ReactNode }) {
     <div className="battle-root bt-plain games-root relative isolate" data-testid="games-root">
       <header className="sticky top-0 z-40 px-3 pt-3 sm:px-5">
         <div className="bt-glass-strong mx-auto flex h-14 max-w-[1440px] items-center gap-3 rounded-2xl px-3 sm:h-16 sm:px-4">
+          <BackButton />
           <Link href="/dashboard" prefetch={false} className="flex shrink-0 items-center gap-2" aria-label="VIZU DEUTSCH Dashboard" data-testid="games-logo">
             <Gamepad2 className="text-[var(--bt-gold)]" size={26} aria-hidden="true" />
             <span className="hidden text-sm font-black leading-none tracking-wider sm:block">

@@ -112,6 +112,7 @@ test("dashboard: O'yinlar tile instead of the Battle banner, no 'Lernwerkzeuge' 
   // 2026-12-26: the Battle menu has no dashboard / learning buttons; the logo leads back to the dashboard
   await expect(page.locator('[data-testid="battle-nav"] nav a[href="/dashboard"], [data-testid="battle-nav"] nav a[href="/kurse"]')).toHaveCount(0);
   await expect(page.getByTestId("battle-logo")).toHaveAttribute("href", "/dashboard");
+  await expect(page.getByTestId("battle-nav").getByTestId("games-back")).toHaveAttribute("href", "/dashboard");
   await expect(page.locator('link[rel="icon"][href*="battle-icon.svg"]')).toHaveCount(1);
 });
 

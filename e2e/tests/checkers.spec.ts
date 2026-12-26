@@ -429,7 +429,7 @@ test.describe("Shashka — Uzbek names, game length, bot, daily limit", () => {
     await expect(nav.locator('a[href="/dashboard"]')).toHaveCount(0);
     await expect(nav).toContainText("Shashka");
     await expect(nav).toContainText("Reyting");
-    await page.getByTestId("games-logo").click(); // the one way back to the dashboard
+    await page.getByTestId("games-back").click(); // the back button leads to the dashboard
     await expect(page).toHaveURL(/\/dashboard$/);
   });
 
