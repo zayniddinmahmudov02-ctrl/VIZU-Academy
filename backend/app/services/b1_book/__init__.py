@@ -3,7 +3,9 @@
 Per lesson one layout file `app/data/<level>_pages/lektionNN.layout.json` (pages, cells in px of a 1754-wide page, audio names) that
 students may read, and one KEYS file `lektionNN.keys.json` that never leaves the server. Page images and audio live in the private
 storage `app/protected_storage/<level>-book/{pages,audio}` (copyrighted paid content: not in git, only through access-checked endpoints).
-The level defaults to B1 everywhere (the first book); the hand-in rows of a level carry content ids `<level>b-LNN-…`."""
+The level defaults to B1 everywhere (the first book); the hand-in rows of a level carry content ids `<level>b-LNN-…`.
+Where a book section has no task of its own, `lektionNN.extra.json` adds a `quiz` block under its pages (the keys in `lektionNN.extra-keys.json`);
+they are separate files so that rebuilding a lesson from the book does not drop them."""
 
 import json
 import re
@@ -45,14 +47,36 @@ def lesson_book(db: Session, lesson: Lesson) -> tuple[str, int] | None:
     return (course.level, lesson.number) if course is not None and course.level in LEVELS else None
 
 
+@lru_cache(maxsize=128)
+def _layout(folder: Path, number: int) -> dict | None:
+    data = _read(folder / f"lektion{number:02d}.layout.json")
+    extra = _read(folder / f"lektion{number:02d}.extra.json")
+    if data is None or extra is None:
+        return data
+    sections = dict(data.get("sections") or {})
+    for name, blocks in extra["sections"].items():
+        sections[name] = [*sections.get(name, []), {"layout": "stack", "blocks": blocks}]
+    return {**data, "sections": sections}
+
+
+@lru_cache(maxsize=128)
+def _keys(folder: Path, number: int) -> dict | None:
+    data = _read(folder / f"lektion{number:02d}.keys.json")
+    extra = _read(folder / f"lektion{number:02d}.extra-keys.json")
+    if data is None or extra is None:
+        return data
+    confirmed = {a["section"]: {"status": "confirmed"} for a in extra["answers"].values()}
+    return {**data, "sections": {**(data.get("sections") or {}), **confirmed}, "answers": {**(data.get("answers") or {}), **extra["answers"]}}
+
+
 def layout(number: int, level: str = "B1") -> dict | None:
     """The student-safe layout of lesson `number` (no answer keys), None while it has not been built yet."""
-    return _read(data_dir(level) / f"lektion{number:02d}.layout.json")
+    return _layout(data_dir(level), number)
 
 
 def keys(number: int, level: str = "B1") -> dict | None:
     """Answer keys of the lesson (server only)."""
-    return _read(data_dir(level) / f"lektion{number:02d}.keys.json")
+    return _keys(data_dir(level), number)
 
 
 def _walk(node, visit, model_of: str | None = None) -> None:

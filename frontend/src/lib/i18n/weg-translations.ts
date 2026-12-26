@@ -34,6 +34,8 @@ export const wegTranslations: Record<string, { de: string; uz: string }> = {
   schreibenHint: { de: "Schreibe und sende ab", uz: "Yozing va yuboring" },
   sprechenHint: { de: "Sprich und sende ab", uz: "Gapiring va yuboring" },
   wortschatzHint: { de: "Wörter der Lektion", uz: "Dars lug‘ati" },
+  wtestHint: { de: "Teste die Wörter dieser Lektion", uz: "Shu darsning so‘zlari bo‘yicha testlar" },
+  wtestProgress: { de: "{done} von {total} Aufgaben gelöst", uz: "{total} ta topshiriqdan {done} tasi bajarildi" },
   resultTitle: { de: "Ergebnisse", uz: "Natijalar" },
   resultHint: { de: "Ende der Lektion", uz: "Dars yakuni" },
   wiederholungHint: { de: "Wiederholung nach den Lektionen", uz: "Darslardan keyingi takrorlash (ball berilmaydi)" },

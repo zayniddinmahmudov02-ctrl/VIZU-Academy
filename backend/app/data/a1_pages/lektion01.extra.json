@@ -1,0 +1,248 @@
+{
+ "sections": {
+  "grammatik": [
+   {
+    "type": "quiz",
+    "id": "quiz-grammatik",
+    "title": "To‘g‘ri javobni tanlang.",
+    "items": [
+     {
+      "id": "xg1",
+      "type": "choice",
+      "text": "„Z“ harfi qanday o‘qiladi?",
+      "options": {
+       "a": "[z]",
+       "b": "[ts]",
+       "c": "[s]"
+      }
+     },
+     {
+      "id": "xg2",
+      "type": "choice",
+      "text": "„Wasser“ so‘zidagi „W“ qanday o‘qiladi?",
+      "options": {
+       "a": "[v]",
+       "b": "[u]",
+       "c": "[f]"
+      }
+     },
+     {
+      "id": "xg3",
+      "type": "choice",
+      "text": "„Vater“ so‘zidagi „V“ qanday o‘qiladi?",
+      "options": {
+       "a": "[v]",
+       "b": "[f]",
+       "c": "[p]"
+      }
+     },
+     {
+      "id": "xg4",
+      "type": "choice",
+      "text": "„Schule“ so‘zidagi „sch“ qanday o‘qiladi?",
+      "options": {
+       "a": "[sk]",
+       "b": "[s]",
+       "c": "[sh]"
+      }
+     },
+     {
+      "id": "xg5",
+      "type": "choice",
+      "text": "„Sport“ so‘zi boshidagi „sp“ qanday o‘qiladi?",
+      "options": {
+       "a": "[shp]",
+       "b": "[sp]",
+       "c": "[zp]"
+      }
+     },
+     {
+      "id": "xg6",
+      "type": "choice",
+      "text": "„mein“ so‘zidagi „ei“ qanday o‘qiladi?",
+      "options": {
+       "a": "[i:]",
+       "b": "[ay]",
+       "c": "[ey]"
+      }
+     },
+     {
+      "id": "xg7",
+      "type": "choice",
+      "text": "„Liebe“ so‘zidagi „ie“ qanday o‘qiladi?",
+      "options": {
+       "a": "cho‘ziq [i:]",
+       "b": "[ay]",
+       "c": "[e]"
+      }
+     },
+     {
+      "id": "xg8",
+      "type": "choice",
+      "text": "„neu“ so‘zidagi „eu“ qanday o‘qiladi?",
+      "options": {
+       "a": "[eu]",
+       "b": "[u]",
+       "c": "[oy]"
+      }
+     },
+     {
+      "id": "xg9",
+      "type": "tf",
+      "text": "Nemis alifbosida 26 ta harf va yana Ä, Ö, Ü, ß harflari bor."
+     },
+     {
+      "id": "xg10",
+      "type": "tf",
+      "text": "„Jahr“ so‘zidagi „J“ o‘zbekcha „j“ kabi o‘qiladi."
+     },
+     {
+      "id": "xg11",
+      "type": "gap",
+      "text": "„Ko‘cha“ nemischa: die Stra___e (yetishmayotgan harfni yozing)."
+     }
+    ]
+   },
+   {
+    "type": "submit",
+    "section": "grammatik"
+   }
+  ],
+  "lesen": [
+   {
+    "type": "quiz",
+    "id": "quiz-lesen",
+    "title": "Matnni o‘qing va javob bering.",
+    "items": [
+     {
+      "id": "xl1",
+      "type": "tf",
+      "text": "Tom ist 10 Jahre alt."
+     },
+     {
+      "id": "xl2",
+      "type": "tf",
+      "text": "Tom wohnt in Samarkand."
+     },
+     {
+      "id": "xl3",
+      "type": "tf",
+      "text": "Anna mag Malen und Musik."
+     },
+     {
+      "id": "xl4",
+      "type": "tf",
+      "text": "Anna ist 10 Jahre alt."
+     },
+     {
+      "id": "xl5",
+      "type": "tf",
+      "text": "Tom und Anna lernen Deutsch."
+     },
+     {
+      "id": "xl6",
+      "type": "choice",
+      "text": "Woher kommen Tom und Anna?",
+      "options": {
+       "a": "aus Deutschland",
+       "b": "aus Usbekistan",
+       "c": "aus Österreich"
+      }
+     },
+     {
+      "id": "xl7",
+      "type": "choice",
+      "text": "Text 1: Was mag Tom?",
+      "options": {
+       "a": "Fußball",
+       "b": "Musik",
+       "c": "Malen"
+      }
+     },
+     {
+      "id": "xl8",
+      "type": "gap",
+      "text": "Anna ist ___ Jahre alt."
+     }
+    ]
+   },
+   {
+    "type": "submit",
+    "section": "lesen"
+   }
+  ],
+  "hoeren": [
+   {
+    "type": "quiz",
+    "id": "quiz-hoeren",
+    "title": "Audioni tinglang va javob bering.",
+    "items": [
+     {
+      "id": "xh1",
+      "type": "tf",
+      "text": "Es ist Samstag."
+     },
+     {
+      "id": "xh2",
+      "type": "tf",
+      "text": "Es ist kalt."
+     },
+     {
+      "id": "xh3",
+      "type": "tf",
+      "text": "Tom liest ein Buch."
+     },
+     {
+      "id": "xh4",
+      "type": "tf",
+      "text": "Anna liest ein Buch."
+     },
+     {
+      "id": "xh5",
+      "type": "choice",
+      "text": "Wohin gehen Tom und Anna?",
+      "options": {
+       "a": "in die Schule",
+       "b": "in den Park",
+       "c": "ins Kino"
+      }
+     },
+     {
+      "id": "xh6",
+      "type": "choice",
+      "text": "Wer kommt zu ihnen?",
+      "options": {
+       "a": "eine Katze",
+       "b": "ein Hund",
+       "c": "ein Freund"
+      }
+     },
+     {
+      "id": "xh7",
+      "type": "choice",
+      "text": "Wann gehen sie nach Hause?",
+      "options": {
+       "a": "nach einer Stunde",
+       "b": "nach zwei Stunden",
+       "c": "um acht Uhr"
+      }
+     },
+     {
+      "id": "xh8",
+      "type": "choice",
+      "text": "Wie sind Tom und Anna am Ende?",
+      "options": {
+       "a": "müde, aber glücklich",
+       "b": "traurig",
+       "c": "hungrig"
+      }
+     }
+    ]
+   },
+   {
+    "type": "submit",
+    "section": "hoeren"
+   }
+  ]
+ }
+}

@@ -1,0 +1,82 @@
+{
+ "sections": {
+  "lesen": [
+   {
+    "type": "quiz",
+    "id": "quiz-lesen",
+    "title": "Matnni o‘qing va javob bering.",
+    "items": [
+     {
+      "id": "xl1",
+      "type": "tf",
+      "text": "Im Winter sind die Tage lang."
+     },
+     {
+      "id": "xl2",
+      "type": "tf",
+      "text": "In Nürnberg gibt es einen großen Weihnachtsmarkt."
+     },
+     {
+      "id": "xl3",
+      "type": "tf",
+      "text": "Im Frühling wird das Wetter langsam wärmer."
+     },
+     {
+      "id": "xl4",
+      "type": "tf",
+      "text": "In Bonn sind die Kirschblüten sehr bekannt."
+     },
+     {
+      "id": "xl5",
+      "type": "tf",
+      "text": "Im Herbst werden die Blätter gelb, rot und braun."
+     },
+     {
+      "id": "xl6",
+      "type": "tf",
+      "text": "Im Herbst werden die Tage länger."
+     },
+     {
+      "id": "xl7",
+      "type": "choice",
+      "text": "Warum fahren im Sommer viele Leute nach Berlin?",
+      "options": {
+       "a": "Es gibt dort viele Feste, Parks und Seen.",
+       "b": "Dort schneit es viel.",
+       "c": "Dort blühen die Kirschbäume."
+      }
+     },
+     {
+      "id": "xl8",
+      "type": "choice",
+      "text": "Welche Stadt ist im Herbst ruhig und romantisch?",
+      "options": {
+       "a": "Hamburg",
+       "b": "Heidelberg",
+       "c": "Dresden"
+      }
+     },
+     {
+      "id": "xl9",
+      "type": "choice",
+      "text": "Was gibt es in Hamburg?",
+      "options": {
+       "a": "die Alpen",
+       "b": "den Hafen und die Alster",
+       "c": "das Oktoberfest"
+      }
+     },
+     {
+      "id": "xl10",
+      "type": "gap",
+      "text": "Im Winter ist es in Deutschland sehr ___."
+     }
+    ]
+   },
+   {
+    "type": "submit",
+    "section": "lesen"
+   }
+  ]
+ }
+}

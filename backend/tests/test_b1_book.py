@@ -464,14 +464,21 @@ def test_14_a1_a2_and_c1_books_are_complete_and_consistent():
                             graded.add(cell["id"])
                         if cell["type"] in ("tf", "choice"):
                             assert set(cell["labels"]) == set(cell["options"]), (level, n, cell["id"])
+                    for item in block.get("items", []) if block.get("type") == "quiz" else []:  # added questions (lektionNN.extra.json)
+                        ids.append(item["id"])
+                        graded.add(item["id"])
+                        assert item["type"] in ("tf", "gap", "choice") and item["text"], (level, n, item["id"])
+                        assert (item["type"] == "gap") == (item["text"].count("___") == 1), (level, n, item["id"])
                 b1_book._walk(items, visit)
             assert len(ids) == len(set(ids)), (level, n)
             keyed = b1_book.keys(n, level)
             assert set(keyed["answers"]) == graded, (level, n, set(keyed["answers"]) ^ graded)
             for cid, item in keyed["answers"].items():
                 assert item["accept"] and item["section"] in keyed["sections"], (level, n, cid)
-                if "options" in next_cell(data, cid):
-                    assert set(item["accept"]) <= set(next_cell(data, cid)["options"]), (level, n, cid, item["accept"])
+                cell = next_cell(data, cid)
+                options = ["R", "F"] if cell["type"] == "tf" else cell.get("options")
+                if options:
+                    assert set(item["accept"]) <= set(options), (level, n, cid, item["accept"])
             for task in b1_book.task_ids(data):
                 assert ai_instructions(n, task, task, level), (level, n, task)
 
@@ -481,7 +488,8 @@ def next_cell(data, cid):
 
     found: list[dict] = []
     for items in data["sections"].values():
-        b1_book._walk(items, lambda block, _m: found.extend(c for c in block.get("cells", []) if c["id"] == cid) if block.get("type") == "page" else None)
+        b1_book._walk(items, lambda block, _m: found.extend(
+            c for c in block.get("cells" if block["type"] == "page" else "items", []) if c["id"] == cid) if block.get("type") in ("page", "quiz") else None)
     return found[0]
 
 

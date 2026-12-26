@@ -95,9 +95,10 @@ export function B1AnswersProvider({ children, lessonId, layout }: { children: Re
       const walk = (n: unknown) => {
         if (Array.isArray(n)) n.forEach(walk);
         else if (n && typeof n === "object") {
-          const o = n as { type?: string; cells?: { id: string; type: string }[] } & Record<string, unknown>;
+          const o = n as { type?: string; cells?: { id: string; type: string }[]; items?: { id: string }[] } & Record<string, unknown>;
           // as on the server only the graded cells lock: a free sentence on the same page is handed in separately
           if (o.type === "page") (o.cells ?? []).filter((c) => c.type !== "text").forEach((c) => ids.add(c.id));
+          else if (o.type === "quiz") (o.items ?? []).forEach((c) => ids.add(c.id));
           else Object.values(o).forEach(walk);
         }
       };

@@ -1,0 +1,725 @@
+# A2 Wortschatz-Test. Words = the lesson's own Wortschatz pages of the book (VIZU-Deutsch A2); lessons 5-7 are printed without a
+# translation, those translations and all sentences are written by VIZU. Format: see a1.txt.
+
+== 1
+der Architekt | arxitektor
+die Ärztin | shifokor (ayol)
+der Arzt | shifokor
+der Lehrer | o‘qituvchi
+die Lehrerin | o‘qituvchi (ayol)
+der Ingenieur | muhandis
+der Koch | oshpaz
+die Köchin | oshpaz (ayol)
+der Fußballspieler | futbolchi
+der Polizist | politsiyachi
+die Polizistin | politsiyachi (ayol)
+der Journalist | jurnalist
+die Journalistin | jurnalist (ayol)
+der Fahrer | haydovchi
+der Verkäufer | sotuvchi
+die Verkäuferin | sotuvchi (ayol)
+der Manager | menejer
+der Student | talaba
+die Studentin | talaba (ayol)
+der Pilot | uchuvchi
+der Mechaniker | mexanik
+die Krankenschwester | hamshira
+der Zahnarzt | tish shifokori
+der Schauspieler | aktyor
+die Schauspielerin | aktrisa
+der Programmierer | dasturchi
+der Bäcker | novvoy
+der Friseur | sartarosh
+der Fotograf | fotograf
+der Elektriker | elektrik
+die Berufswahl | kasb tanlash
+die Erfahrung | tajriba
+erfolgreich | muvaffaqiyatli
+motiviert | motivatsiyali
+unterstützen | qo‘llab-quvvatlamoq
+planen | rejalashtirmoq
+entwickeln | rivojlantirmoq
+die Zukunft | kelajak
+das Projekt | loyiha
+das Studium | oliy ta’lim
+abschließen | tamomlamoq
+teilnehmen | qatnashmoq
+die Mannschaft | jamoa
+trainieren | mashq qilmoq
+bewundern | hayratlanmoq
+behandeln | davolamoq
+zeichnen | chizmoq
+beenden | tugatmoq
+interessant | qiziqarli
+schwierig | qiyin
+helfen | yordam bermoq
+arbeiten | ishlamoq
+lernen | o‘rganmoq
+studieren | oliygohda o‘qimoq
+verdienen | pul topmoq
+empfehlen | tavsiya qilmoq
+entscheiden | qaror qilmoq
+vielleicht | balki
+früher | ilgari
+heutzutage | hozirgi kunda
+* Der {Arzt} untersucht den Patienten. | Shifokor bemorni tekshiryapti.
+* Die {Lehrerin} erklärt die Grammatik. | O‘qituvchi (ayol) grammatikani tushuntiryapti.
+* Der {Bäcker} backt frisches Brot. | Novvoy yangi non yopadi.
+* Als {Programmierer} arbeite ich viel am Computer. | Dasturchi sifatida kompyuterda ko‘p ishlayman.
+* Ich möchte Medizin {studieren}. | Men tibbiyot o‘qimoqchiman.
+* Viele Menschen {verdienen} heute gutes Geld. | Bugun ko‘p odamlar yaxshi pul topadi.
+* Meine Eltern {unterstützen} mich beim Studium. | Ota-onam o‘qishimda meni qo‘llab-quvvatlaydi.
+* In der {Zukunft} möchte ich Ingenieur werden. | Kelajakda muhandis bo‘lmoqchiman.
++ Mein Bruder arbeitet als Koch in einem Restaurant. | Akam restoranda oshpaz bo‘lib ishlaydi.
++ Die Berufswahl ist oft sehr schwierig. | Kasb tanlash ko‘pincha juda qiyin.
++ Nach der Schule möchte ich studieren. | Maktabdan keyin o‘qishga kirmoqchiman. | Ich möchte nach der Schule studieren
++ Der Fußballspieler trainiert jeden Tag. | Futbolchi har kuni mashq qiladi.
++ Was möchtest du später werden? | Keyinchalik kim bo‘lmoqchisan?
++ Meine Schwester hat ihr Studium abgeschlossen. | Opam o‘qishini tamomladi.
+
+== 2
+das soziale Netzwerk | ijtimoiy tarmoq
+das Internet | internet
+die Nachricht | xabar
+die Information | ma’lumot
+der Benutzer | foydalanuvchi
+der Account | akkaunt
+das Profil | profil
+das Foto | rasm
+das Video | video
+der Kommentar | izoh
+posten | joylashtirmoq
+teilen | ulashmoq
+liken | layk bosmoq
+folgen | kuzatmoq
+der Freund | do‘st
+die Freundschaft | do‘stlik
+der Chat | chat
+schreiben | yozmoq
+sprechen | gaplashmoq
+telefonieren | telefon qilmoq
+online | onlayn
+offline | oflayn
+die App | ilova
+herunterladen | yuklab olmoq
+hochladen | yuklamoq
+das Passwort | parol
+die Sicherheit | xavfsizlik
+die Zeit | vaqt
+die Unterhaltung | ko‘ngilocharlik
+die Kommunikation | muloqot
+die Gruppe | guruh
+der Beitrag | post
+der Link | havola
+suchen | qidirmoq
+finden | topmoq
+lernen | o‘rganmoq
+informieren | ma’lumot bermoq
+das Problem | muammo
+der Vorteil | afzallik
+der Nachteil | kamchilik
+* Ich habe die App auf mein Handy {heruntergeladen}. | Ilovani telefonimga yuklab oldim.
+* Du musst ein sicheres {Passwort} wählen. | Ishonchli parol tanlashing kerak.
+* Meine Freundin {postet} jeden Tag ein Foto. | Dugonam har kuni rasm joylaydi.
+* Unter dem Video stehen viele {Kommentare}. | Video ostida ko‘p izohlar bor.
+* Ich {telefoniere} abends mit meinen Eltern. | Kechqurunlari ota-onam bilan telefonda gaplashaman.
+* Ein {Vorteil} vom Internet ist die schnelle Information. | Internetning bir afzalligi — tez ma’lumot.
+* Ohne Internet bin ich {offline}. | Internetsiz men oflaynman.
+* Schick mir bitte den {Link}. | Iltimos, menga havolani yubor.
++ Soziale Netzwerke haben Vorteile und Nachteile. | Ijtimoiy tarmoqlarning afzalligi va kamchiligi bor.
++ Ich suche Informationen im Internet. | Internetdan ma’lumot qidiraman.
++ Er teilt das Video mit seinen Freunden. | U videoni do‘stlari bilan ulashadi.
++ Wie viele Stunden bist du online? | Necha soat onlayn bo‘lasan?
++ Diese App hilft mir beim Lernen. | Bu ilova menga o‘qishda yordam beradi.
++ Ich habe mein Passwort vergessen. | Parolimni unutib qo‘ydim.
+
+== 3
+die Gesundheit | sog‘liq
+gesund | sog‘lom
+krank | kasal
+der Körper | tana
+die Energie | energiya
+die Gewohnheit | odat
+die Ernährung | ovqatlanish
+das Lebensmittel | oziq-ovqat
+das Obst | meva
+das Gemüse | sabzavot
+die Vitamine (Pl.) | vitaminlar
+der Zucker | shakar
+das Fast Food | tez tayyor ovqat
+das Wasser | suv
+die Bewegung | harakat
+der Spaziergang | sayr
+das Radfahren | velosiped haydash
+die Gymnastik | gimnastika
+der Schlaf | uyqu
+die Ruhe | dam olish
+die Erkältung | shamollash
+der Husten | yo‘tal
+das Fieber | isitma
+die Kopfschmerzen (Pl.) | bosh og‘rig‘i
+die Halsschmerzen (Pl.) | tomoq og‘rig‘i
+die Rückenschmerzen (Pl.) | bel og‘rig‘i
+die Tablette | tabletka
+das Medikament | dori
+die Apotheke | dorixona
+der Arzt | shifokor
+der Patient | bemor
+die Untersuchung | tekshiruv
+die Behandlung | davolash
+die Krankheit | kasallik
+die Flüssigkeit | suyuqlik
+der Ingwer | zanjabil
+der Honig | asal
+die Zitrone | limon
+die Suppe | sho‘rva
+der Tee | choy
+der Stress | stress
+sich entspannen | hordiq chiqarmoq
+sich ausruhen | dam olmoq
+vermeiden | oldini olmoq
+verbessern | yaxshilamoq
+achten auf | e’tibor bermoq
+konzentriert | diqqatli
+aktiv | faol
+stark | kuchli
+gesund bleiben | sog‘lom qolmoq
+genug | yetarli
+täglich | har kuni
+wichtig | muhim
+helfen | yordam bermoq
+trinken | ichmoq
+essen | yemoq
+schlafen | uxlamoq
+laufen | yugurmoq
+trainieren | mashq qilmoq
+fit bleiben | formani saqlamoq
+* Obst und Gemüse haben viele {Vitamine}. | Meva va sabzavotlarda vitamin ko‘p.
+* Bei Erkältung trinke ich Tee mit {Honig}. | Shamollaganda asalli choy ichaman.
+* Ich habe {Kopfschmerzen} und nehme eine Tablette. | Boshim og‘riyapti va tabletka ichaman.
+* Man sollte {genug} Wasser trinken. | Yetarlicha suv ichish kerak.
+* Zu viel {Zucker} ist nicht gesund. | Ortiqcha shakar sog‘lom emas.
+* Am Wochenende möchte ich mich {entspannen}. | Hafta oxirida hordiq chiqarmoqchiman.
+* Die {Apotheke} ist neben der Praxis. | Dorixona qabulxona yonida.
+* Regelmäßige Bewegung ist gut für den {Körper}. | Muntazam harakat tana uchun foydali.
++ Ich mache jeden Tag einen Spaziergang. | Men har kuni sayr qilaman. | Jeden Tag mache ich einen Spaziergang
++ Wer viel schläft, bleibt gesund. | Ko‘p uxlagan sog‘lom qoladi.
++ Du solltest weniger Fast Food essen. | Tez tayyor ovqatni kamroq yeyishing kerak.
++ Der Arzt gibt dem Patienten ein Medikament. | Shifokor bemorga dori beradi.
++ Ich möchte meine Ernährung verbessern. | Ovqatlanishimni yaxshilamoqchiman.
++ Hast du heute Fieber? | Bugun isitmang bormi?
+
+== 4
+der Tagesablauf | kun tartibi
+die Zeit | vaqt
+der Morgen | tong
+der Vormittag | tushgacha vaqt
+der Nachmittag | tushdan keyin
+der Abend | kechqurun
+die Nacht | tun
+aufstehen | (o‘rindan) turmoq
+frühstücken | nonushta qilmoq
+das Frühstück | nonushta
+zur Schule gehen | maktabga bormoq
+arbeiten | ishlamoq
+lernen | o‘rganmoq
+studieren | universitetda o‘qimoq
+der Unterricht | dars
+die Hausaufgaben (Pl.) | uy vazifasi
+die Pause | tanaffus
+die Freizeit | bo‘sh vaqt
+das Hobby | xobbi
+Sport machen | sport bilan shug‘ullanmoq
+spazieren gehen | sayr qilmoq
+Freunde treffen | do‘stlar bilan uchrashmoq
+Musik hören | musiqa tinglamoq
+fernsehen | televizor ko‘rmoq
+lesen | o‘qimoq
+schlafen | uxlamoq
+planen | rejalashtirmoq
+der Plan | reja
+organisieren | tashkil qilmoq
+die Aufgabe | vazifa
+wichtig | muhim
+pünktlich | o‘z vaqtida
+die Arbeit | ish
+das Büro | ofis
+der Student | talaba
+der Schüler | o‘quvchi
+der Architekt | arxitektor
+das Projekt | loyiha
+der Kunde | mijoz
+der Termin | uchrashuv vaqti
+der Kalender | kalendar
+die Liste | ro‘yxat
+die Gewohnheit | odat
+produktiv | samarali
+sich ausruhen | dam olmoq
+der Alltag | kundalik hayot
+die Familie | oila
+das Wochenende | hafta oxiri
+einkaufen | xarid qilmoq
+vorbereiten | tayyorlamoq
+* Ich {stehe} jeden Morgen um sechs Uhr auf. | Men har kuni ertalab soat oltida turaman.
+* Nach der Schule mache ich die {Hausaufgaben}. | Maktabdan keyin uy vazifasini qilaman.
+* In der {Pause} trinke ich Kaffee. | Tanaffusda qahva ichaman.
+* Am Abend {höre} ich gern Musik. | Kechqurun musiqa tinglashni yaxshi ko‘raman.
+* Ich schreibe alle Termine in meinen {Kalender}. | Barcha uchrashuvlarni kalendarimga yozaman.
+* Wir müssen das Fest {organisieren}. | Biz bayramni tashkil qilishimiz kerak.
+* Sei bitte {pünktlich} um acht Uhr hier. | Iltimos, soat sakkizda o‘z vaqtida shu yerda bo‘l.
+* Mein {Hobby} ist Lesen. | Mening xobbim — kitob o‘qish.
++ Am Vormittag habe ich Unterricht. | Tushgacha darsim bor. | Ich habe am Vormittag Unterricht
++ Ich frühstücke immer mit meiner Familie. | Men doim oilam bilan nonushta qilaman.
++ Am Wochenende treffe ich meine Freunde. | Hafta oxirida do‘stlarim bilan uchrashaman. | Ich treffe am Wochenende meine Freunde
++ Mein Tagesablauf ist sehr produktiv. | Kun tartibim juda samarali.
++ Wann gehst du heute schlafen? | Bugun qachon uxlagani yotasan?
++ Wir planen eine Reise im Sommer. | Yozga sayohat rejalashtiryapmiz.
+
+== 5
+wohnen | yashamoq
+die Wohnung | kvartira
+das Haus | uy
+das Zimmer | xona
+die Miete | ijara haqi
+der Vermieter | uy egasi
+der Nachbar | qo‘shni
+die Stadt | shahar
+das Dorf | qishloq
+auf dem Land | qishloqda
+die Natur | tabiat
+ruhig | tinch
+laut | shovqinli
+modern | zamonaviy
+groß | katta
+klein | kichik
+sauber | toza
+gemütlich | shinam
+teuer | qimmat
+günstig | arzon
+die Familie | oila
+die Freunde (Pl.) | do‘stlar
+zusammen leben | birga yashamoq
+der Verkehr | transport harakati
+die U-Bahn | metro
+der Bus | avtobus
+die Schule | maktab
+das Krankenhaus | kasalxona
+ich möchte leben | men yashamoqchiman
+der Lebensstil | turmush tarzi
+* Unsere {Wohnung} hat drei Zimmer. | Kvartiramiz uch xonali.
+* Die {Miete} ist in der Stadt sehr hoch. | Shaharda ijara haqi juda yuqori.
+* Auf dem {Land} ist die Luft sauber. | Qishloqda havo toza.
+* Es gibt viel {Verkehr} in der Stadt. | Shaharda transport harakati juda ko‘p.
+* Mit der {U-Bahn} bin ich schnell im Zentrum. | Metroda markazga tez yetib boraman.
+* Unser {Nachbar} hilft uns oft. | Qo‘shnimiz bizga tez-tez yordam beradi.
+* Im Dorf ist es {ruhig} und schön. | Qishloqda tinch va chiroyli.
+* Die neue Wohnung ist klein, aber {gemütlich}. | Yangi kvartira kichik, lekin shinam.
++ Ich wohne lieber in der Stadt. | Men shaharda yashashni afzal ko‘raman.
++ Der Vermieter ist sehr freundlich. | Uy egasi juda xushmuomala.
++ Meine Familie lebt in einem großen Haus. | Oilam katta uyda yashaydi.
++ Neben unserem Haus ist eine Schule. | Uyimiz yonida maktab bor. | Eine Schule ist neben unserem Haus
++ Möchtest du auf dem Land leben? | Qishloqda yashamoqchimisan?
++ Die Mieten sind hier nicht günstig. | Bu yerda ijara arzon emas.
+
+== 6
+die Beziehung | munosabat
+das Missverständnis | tushunmovchilik
+die Freundschaft | do‘stlik
+zusammenleben | birga yashamoq
+sich verstehen | bir-birini tushunmoq
+erklären | tushuntirmoq
+hoffen | umid qilmoq
+vermissen | sog‘inmoq
+unterstützen | qo‘llab-quvvatlamoq
+respektieren | hurmat qilmoq
+ehrlich | rostgo‘y
+schwierig | qiyin
+die Veränderung | o‘zgarish
+sich gewöhnen | ko‘nikmoq
+die Erfahrungen (Pl.) | tajribalar
+im Ausland | chet elda
+das Studium | universitet ta’limi
+arbeiten | ishlamoq
+der Alltag | kundalik hayot
+die Nachricht | xabar
+die E-Mail | elektron xat
+schreiben | yozmoq
+antworten | javob bermoq
+sich treffen | uchrashmoq
+verbringen | (vaqt) o‘tkazmoq
+allein | yolg‘iz
+zusammen | birga
+oft | tez-tez
+selten | kamdan-kam
+verstehen | tushunmoq
+* Gute Freunde {unterstützen} sich immer. | Yaxshi do‘stlar doim bir-birini qo‘llab-quvvatlaydi.
+* Seit ich im Ausland bin, {vermisse} ich meine Familie. | Chet elda bo‘lganimdan beri oilamni sog‘inaman.
+* Entschuldigung, das war ein {Missverständnis}. | Kechirasiz, bu tushunmovchilik edi.
+* Ich {hoffe}, du kommst bald. | Tez orada kelasan, deb umid qilaman.
+* Sag mir bitte die Wahrheit und sei {ehrlich}. | Iltimos, menga haqiqatni ayt, rostgo‘y bo‘l.
+* Ich habe deine {E-Mail} gelesen. | Elektron xatingni o‘qidim.
+* Am Anfang war es schwer, mich an die Stadt zu {gewöhnen}. | Boshida shaharga ko‘nikish qiyin edi.
+* Wir {verbringen} das Wochenende zusammen. | Hafta oxirini birga o‘tkazamiz.
++ Meine Schwester studiert jetzt im Ausland. | Opam hozir chet elda o‘qiydi.
++ Wir treffen uns leider nur selten. | Afsuski, kamdan-kam uchrashamiz.
++ Kannst du mir das bitte erklären? | Iltimos, menga buni tushuntirib bera olasanmi?
++ Ich antworte dir morgen auf die Nachricht. | Xabaringga ertaga javob beraman.
++ In der Freundschaft ist Respekt sehr wichtig. | Do‘stlikda hurmat juda muhim.
++ Die beiden verstehen sich sehr gut. | Ikkalasi bir-birini juda yaxshi tushunadi.
+
+== 7
+der Flughafen | aeroport
+das Ticket | chipta
+buchen | bron qilmoq
+ankommen | yetib kelmoq
+abfahren | jo‘nab ketmoq
+warten | kutmoq
+der Fahrplan | qatnov jadvali
+die Reisezeit | sayohat mavsumi
+die Unterkunft | turar joy
+das Hotel | mehmonxona
+reservieren | oldindan band qilmoq
+die Sehenswürdigkeit | diqqatga sazovor joy
+das Museum | muzey
+die Kirche | cherkov
+das Foto | surat
+fotografieren | suratga olmoq
+die Kultur | madaniyat
+das Essen | ovqat
+probieren | tatib ko‘rmoq
+kaufen | sotib olmoq
+die Reisegruppe | sayyohlar guruhi
+allein | yolg‘iz
+zusammen | birga
+erleben | boshdan kechirmoq
+das Wetter | ob-havo
+schön | chiroyli
+interessant | qiziqarli
+teuer | qimmat
+schnell | tez
+bequem | qulay
+* Der Zug {fährt} um neun Uhr ab. | Poyezd soat to‘qqizda jo‘naydi.
+* Wir sind um zehn Uhr am {Flughafen}. | Soat o‘nda aeroportdamiz.
+* Ich habe das Zimmer online {gebucht}. | Xonani onlayn bron qildim.
+* Laut {Fahrplan} kommt der Bus in fünf Minuten. | Jadval bo‘yicha avtobus besh daqiqada keladi.
+* Unsere {Unterkunft} liegt nah am Meer. | Turar joyimiz dengizga yaqin.
+* Ich möchte das lokale Essen {probieren}. | Mahalliy taomni tatib ko‘rmoqchiman.
+* Die {Reisegruppe} besucht heute die alte Kirche. | Sayyohlar guruhi bugun eski cherkovga boradi.
+* Im Zug sitzt man sehr {bequem}. | Poyezdda juda qulay o‘tiriladi.
++ Wir haben zwei Tickets nach Berlin gekauft. | Berlinga ikkita chipta sotib oldik.
++ Der Zug kommt leider zu spät an. | Afsuski, poyezd kech keladi. | Leider kommt der Zug zu spät an
++ Ich reise gern allein. | Men yolg‘iz sayohat qilishni yaxshi ko‘raman.
++ Hast du ein Hotel reserviert? | Mehmonxonani band qildingmi?
++ Auf der Reise haben wir viel erlebt. | Sayohatda ko‘p narsani boshdan kechirdik. | Wir haben auf der Reise viel erlebt
++ Bitte warten Sie hier auf den Bus. | Iltimos, avtobusni shu yerda kuting.
+
+== 8
+kaufen | sotib olmoq
+der Preis | narx
+günstig | arzon, qulay narxli
+vergleichen | solishtirmoq
+online | onlayn, internetda
+der Rabatt | chegirma
+die Werbung | reklama
+beeinflussen | ta’sir qilmoq
+überzeugen | ishontirmoq
+das Angebot | taklif
+die Entscheidung | qaror
+auswählen | tanlamoq
+das Geschäft | do‘kon
+anprobieren | kiyib ko‘rmoq
+die Qualität | sifat
+unterscheiden | farqlamoq
+sofort | darhol
+die Erfahrung | tajriba
+bestellen | buyurtma bermoq
+die Lieferung | yetkazib berish
+dauern | davom etmoq
+zurückgeben | qaytarib bermoq
+erhalten | qabul qilib olmoq
+bequem | qulay
+teuer | qimmat
+sparen | tejamoq
+das Budget | byudjet
+planen | rejalashtirmoq
+notwendig | zarur
+verzichten | voz kechmoq
+* Heute gibt es im Geschäft 20 Prozent {Rabatt}. | Bugun do‘konda 20 foiz chegirma bor.
+* Ich {bestelle} die Schuhe im Internet. | Poyabzalni internetdan buyurtma qilaman.
+* Die {Lieferung} dauert drei Tage. | Yetkazib berish uch kun davom etadi.
+* Wenn die Hose nicht passt, kann ich sie {zurückgeben}. | Shim to‘g‘ri kelmasa, qaytarib bera olaman.
+* Vor dem Kauf {vergleiche} ich die Preise. | Sotib olishdan oldin narxlarni solishtiraman.
+* Die {Werbung} im Fernsehen ist sehr laut. | Televizordagi reklama juda shovqinli.
+* Ich möchte für den Urlaub Geld {sparen}. | Ta’til uchun pul tejamoqchiman.
+* Die {Qualität} ist gut, aber der Preis ist hoch. | Sifati yaxshi, lekin narxi baland.
++ Online einkaufen ist sehr bequem. | Onlayn xarid qilish juda qulay.
++ Ich kann mich nicht entscheiden. | Qaror qila olmayapman.
++ Kann ich die Jacke anprobieren? | Kurtkani kiyib ko‘rsam bo‘ladimi?
++ Wir müssen auf teure Sachen verzichten. | Qimmat narsalardan voz kechishimiz kerak.
++ Das Angebot gilt nur diese Woche. | Taklif faqat shu hafta amal qiladi.
++ Ich habe mein Paket heute erhalten. | Jo‘natmamni bugun oldim.
+
+== 9
+lesen | o‘qimoq
+die Nachrichten (Pl.) | yangiliklar
+online | onlayn, internetda
+informieren | xabardor qilmoq
+wichtig | muhim
+die Information | ma’lumot
+die Medien (Pl.) | ommaviy axborot vositalari
+benutzen | foydalanmoq
+das Smartphone | smartfon
+schnell | tez
+modern | zamonaviy
+die App | ilova
+das Fernsehen | televideniye
+sehen | ko‘rmoq
+die Sendung | ko‘rsatuv
+interessant | qiziqarli
+berichten | xabar bermoq
+hören | tinglamoq
+das Radio | radio
+die Musik | musiqa
+täglich | har kuni
+unterwegs | yo‘lda
+die Meinung | fikr
+schreiben | yozmoq
+kommentieren | izoh yozmoq
+diskutieren | muhokama qilmoq
+das Internet | internet
+* Die Zeitung {berichtet} über das Wetter. | Gazeta ob-havo haqida xabar beradi.
+* Im Auto höre ich oft {Radio}. | Mashinada ko‘pincha radio eshitaman.
+* Diese {Sendung} läuft jeden Freitag. | Bu ko‘rsatuv har juma efirga chiqadi.
+* {Unterwegs} lese ich Nachrichten auf dem Handy. | Yo‘lda telefonda yangiliklar o‘qiyman.
+* Was ist deine {Meinung} zu diesem Thema? | Bu mavzu bo‘yicha fikring qanday?
+* Wir {diskutieren} im Kurs über die Medien. | Kursda ommaviy axborot vositalarini muhokama qilamiz.
+* Ich {benutze} das Internet jeden Tag. | Internetdan har kuni foydalanaman.
+* Das neue {Smartphone} ist sehr schnell. | Yangi smartfon juda tez.
++ Ich lese jeden Morgen die Nachrichten. | Har kuni ertalab yangiliklarni o‘qiyman. | Jeden Morgen lese ich die Nachrichten
++ Am Abend sieht mein Vater fern. | Kechqurun otam televizor ko‘radi. | Mein Vater sieht am Abend fern
++ Viele Leute kommentieren die Beiträge online. | Ko‘p odamlar postlarga internetda izoh yozadi.
++ Welche Musik hörst du gern? | Qanday musiqa tinglashni yaxshi ko‘rasan?
++ Die App informiert mich über neue Nachrichten. | Ilova meni yangi xabarlar haqida xabardor qiladi.
++ Das Fernsehen ist nicht mehr so wichtig. | Televideniye endi unchalik muhim emas.
+
+== 10
+lernen | o‘qimoq, o‘rganmoq
+der Kurs | kurs
+die Aufgabe | vazifa
+das Lehrbuch | darslik
+der Test | test
+die Hausaufgaben (Pl.) | uy vazifalari
+der Lehrer | o‘qituvchi
+erklären | tushuntirmoq
+sich erinnern | eslamoq
+die Sprache | til
+das Wörterbuch | lug‘at
+verbessern | yaxshilamoq
+die Schule | maktab
+die Prüfung | imtihon
+die Note | baho
+die Klassenarbeit | nazorat ishi
+die Wiederholung | takrorlash
+bestehen | (imtihondan) o‘tmoq
+die Weiterbildung | malaka oshirish
+der Kursleiter | kurs rahbari
+das Seminar | seminar
+teilnehmen | qatnashmoq
+sich anmelden | ro‘yxatdan o‘tmoq
+das Zertifikat | sertifikat
+die Universität | universitet
+die Ausbildung | kasbiy ta’lim
+das Praktikum | amaliyot
+die Prüfung bestehen | imtihondan o‘tmoq
+der Beruf | kasb
+die Karriere | martaba, karyera
+* Ich suche das Wort im {Wörterbuch}. | So‘zni lug‘atdan qidiraman.
+* Nächste Woche habe ich eine wichtige {Prüfung}. | Keyingi hafta muhim imtihonim bor.
+* Ich habe in Mathe eine gute {Note}. | Matematikadan bahom yaxshi.
+* Für den Kurs muss man sich online {anmelden}. | Kursga internet orqali ro‘yxatdan o‘tish kerak.
+* Nach dem Kurs bekommt man ein {Zertifikat}. | Kursdan keyin sertifikat beriladi.
+* Im Sommer mache ich ein {Praktikum} in einer Firma. | Yozda firmada amaliyot o‘tayman.
+* Der Lehrer {erklärt} die neue Regel. | O‘qituvchi yangi qoidani tushuntiryapti.
+* Ich kann mich nicht an seinen Namen {erinnern}. | Uning ismini eslay olmayapman.
++ Ich möchte mein Deutsch verbessern. | Nemis tilimni yaxshilamoqchiman.
++ Er hat die Prüfung gut bestanden. | U imtihondan yaxshi o‘tdi.
++ Nimmst du an dem Seminar teil? | Seminarda qatnashasanmi?
++ Nach der Ausbildung möchte ich arbeiten. | Kasbiy ta’limdan keyin ishlamoqchiman. | Ich möchte nach der Ausbildung arbeiten
++ Eine Weiterbildung ist gut für die Karriere. | Malaka oshirish karyera uchun foydali.
++ Die Wiederholung hilft beim Lernen. | Takrorlash o‘rganishda yordam beradi.
+
+== 11
+die Umwelt | atrof-muhit
+schützen | himoya qilmoq
+die Natur | tabiat
+die Erde | yer
+der Müll | axlat
+recyceln | qayta ishlamoq
+trennen | saralamoq
+der Müllberg | axlat uyumi
+der Müllcontainer | axlat konteyneri
+der Abfall | chiqindi
+das Klima | iqlim
+das Wetter | ob-havo
+sich verändern | o‘zgarmoq
+die Klimakatastrophe | iqlim halokati
+die Erderwärmung | global isish
+das Energiesparen | energiya tejash
+die Fahrt | safar, yurish
+zu Fuß | piyoda
+das Fahrrad | velosiped
+die öffentlichen Verkehrsmittel (Pl.) | jamoat transporti
+erneuerbar | qayta tiklanadigan
+sparen | tejamoq
+der Strom | elektr toki
+die Energie | energiya
+das Wasser | suv
+* Wir müssen die {Umwelt} schützen. | Biz atrof-muhitni himoya qilishimiz kerak.
+* In Deutschland {trennt} man den Müll. | Germaniyada axlat saralanadi.
+* Wirf das Papier in den {Müllcontainer}. | Qog‘ozni axlat konteyneriga tashla.
+* Ich gehe zur Arbeit {zu Fuß}. | Ishga piyoda boraman.
+* Mach das Licht aus und spare {Strom}. | Chiroqni o‘chir va elektrni teja.
+* Die {Erderwärmung} ist ein großes Problem. | Global isish — katta muammo.
+* Solarenergie ist {erneuerbar}. | Quyosh energiyasi qayta tiklanadi.
+* Mit dem {Fahrrad} fahre ich zur Schule. | Maktabga velosipedda boraman.
++ Wir sollten weniger Müll produzieren. | Biz kamroq axlat chiqarishimiz kerak.
++ Das Klima verändert sich sehr schnell. | Iqlim juda tez o‘zgaryapti.
++ Ich benutze oft öffentliche Verkehrsmittel. | Men jamoat transportidan tez-tez foydalanaman.
++ Man kann alte Flaschen recyceln. | Eski shishalarni qayta ishlash mumkin.
++ Jeder kann Wasser und Energie sparen. | Har kim suv va energiyani tejay oladi.
++ Wie schützt du die Natur? | Tabiatni qanday himoya qilasan?
+
+== 12
+das Fest | bayram
+die Tradition | an’ana
+die Bräuche (Pl.) | urf-odatlar
+die Kultur | madaniyat
+die Gesellschaft | jamiyat
+die Werte (Pl.) | qadriyatlar
+feiern | nishonlamoq
+bewahren | asrab qolmoq
+weitergeben | (avlodga) yetkazmoq
+teilnehmen | qatnashmoq
+respektieren | hurmat qilmoq
+verbinden | birlashtirmoq
+die Familie | oila
+die Gemeinschaft | jamoa
+die Freundschaft | do‘stlik
+die Nachbarn (Pl.) | qo‘shnilar
+das Zusammenleben | birga yashash
+die Hilfe | yordam
+die Vielfalt | xilma-xillik
+die Integration | jamiyatga moslashuv
+die Sprache | til
+die Identität | o‘zlik
+die Unterschiede (Pl.) | farqlar
+der Zusammenhalt | hamjihatlik
+das Ehrenamt | ko‘ngillilik ishi
+das Engagement | faollik
+die Verantwortung | mas’uliyat
+die Toleranz | bag‘rikenglik
+die Gleichberechtigung | teng huquqlilik
+die Zukunft | kelajak
+* Nawruz ist ein schönes {Fest} im Frühling. | Navro‘z — bahordagi go‘zal bayram.
+* Wir {feiern} den Geburtstag mit der Familie. | Tug‘ilgan kunni oila bilan nishonlaymiz.
+* Die Eltern sollten ihre Traditionen an die Kinder {weitergeben}. | Ota-onalar an’analarini farzandlariga yetkazishi kerak.
+* Viele Menschen arbeiten freiwillig im {Ehrenamt}. | Ko‘p odamlar ko‘ngilli ish bilan shug‘ullanadi.
+* In einer Gesellschaft braucht man {Toleranz}. | Jamiyatda bag‘rikenglik kerak.
+* Unsere {Nachbarn} helfen uns bei dem Fest. | Qo‘shnilarimiz bayramda bizga yordam beradi.
+* Die {Sprache} ist wichtig für die Integration. | Jamiyatga moslashuv uchun til muhim.
+* Sport kann Menschen {verbinden}. | Sport odamlarni birlashtira oladi.
++ Jedes Land hat eigene Bräuche. | Har bir mamlakatning o‘z urf-odatlari bor.
++ Wir müssen andere Kulturen respektieren. | Boshqa madaniyatlarni hurmat qilishimiz kerak.
++ Ich möchte an dem Fest teilnehmen. | Bayramda qatnashmoqchiman.
++ Jeder trägt Verantwortung für die Zukunft. | Har kim kelajak uchun mas’ul.
++ Die Vielfalt macht eine Gesellschaft stark. | Xilma-xillik jamiyatni kuchli qiladi.
++ Welche Traditionen gibt es bei euch? | Sizlarda qanday an’analar bor?
+
+== 13
+das Geld | pul
+der Preis | narx
+der Einkauf | xarid
+der Supermarkt | supermarket
+die Rechnung | hisob (chek)
+das Angebot | chegirmali taklif
+bezahlen | to‘lamoq
+sparen | tejamoq
+kaufen | sotib olmoq
+verkaufen | sotmoq
+kosten | turmoq (narx)
+verdienen | ishlab topmoq
+das Konto | bank hisobi
+die Bank | bank
+die Karte | karta
+das Bargeld | naqd pul
+die Überweisung | pul o‘tkazmasi
+der Automat | bankomat, avtomat
+das Budget | budjet
+die Ausgaben (Pl.) | chiqimlar
+die Einnahmen (Pl.) | kirimlar
+die Miete | ijara haqi
+die Kosten (Pl.) | xarajatlar
+das Einkommen | daromad
+der Job | ish
+das Taschengeld | cho‘ntak puli
+die Zukunft | kelajak
+die Planung | rejalashtirish
+die Sicherheit | xavfsizlik
+* Kann ich mit Karte {bezahlen}? | Karta bilan to‘lasam bo‘ladimi?
+* Ich habe ein {Konto} bei der Bank. | Bankda hisob raqamim bor.
+* Ich hole Geld am {Automaten}. | Bankomatdan pul yechaman.
+* Wie viel {kostet} das Brot? | Non qancha turadi?
+* Die Kinder bekommen jede Woche {Taschengeld}. | Bolalar har hafta cho‘ntak puli oladi.
+* Ich habe keine Karte und zahle mit {Bargeld}. | Kartam yo‘q, naqd to‘layman.
+* Er möchte sein altes Auto {verkaufen}. | U eski mashinasini sotmoqchi.
+* Meine {Ausgaben} sind in diesem Monat zu hoch. | Bu oy chiqimlarim juda ko‘p.
++ Ich spare jeden Monat ein bisschen Geld. | Har oy biroz pul tejayman. | Jeden Monat spare ich ein bisschen Geld
++ Die Miete bezahle ich per Überweisung. | Ijara haqini pul o‘tkazmasi bilan to‘layman. | Ich bezahle die Miete per Überweisung
++ Mit meinem Job verdiene ich genug. | Ishim bilan yetarlicha pul topaman. | Ich verdiene mit meinem Job genug
++ Kann ich bitte die Rechnung bekommen? | Hisobni olsam bo‘ladimi?
++ Ohne Planung reicht das Geld nicht. | Rejasiz pul yetmaydi.
++ Die Kosten für das Studium sind hoch. | O‘qish xarajatlari katta.
+
+== 14
+der Beruf | kasb
+die Erfahrung | tajriba
+die Nachricht | xabar
+herunterladen | yuklab olmoq
+die Gesundheit | sog‘liq
+sich ausruhen | dam olmoq
+der Termin | uchrashuv vaqti
+aufstehen | o‘rnidan turmoq
+die Wohnung | kvartira
+die Miete | ijara haqi
+der Nachbar | qo‘shni
+das Gespräch | suhbat
+die Reise | sayohat
+der Bahnhof | vokzal
+das Angebot | chegirmali taklif
+die Werbung | reklama
+die Meinung | fikr
+die Zeitung | gazeta
+die Weiterbildung | malaka oshirish
+die Prüfung | imtihon
+die Umwelt | atrof-muhit
+der Müll | axlat
+die Tradition | an’ana
+die Gesellschaft | jamiyat
+das Konto | bank hisobi
+sparen | tejamoq
+das Einkommen | daromad
+die Zukunft | kelajak
+* Der Zug kommt am {Bahnhof} an. | Poyezd vokzalga yetib keladi.
+* Nach der Arbeit möchte ich mich {ausruhen}. | Ishdan keyin dam olmoqchiman.
+* Ich habe viel {Erfahrung} in meinem Beruf. | Kasbimda tajribam ko‘p.
+* Wir hatten ein langes {Gespräch}. | Biz uzoq suhbatlashdik.
+* Mein {Einkommen} ist in diesem Jahr höher. | Bu yil daromadim yuqoriroq.
+* Du kannst die Datei hier {herunterladen}. | Faylni shu yerdan yuklab olishing mumkin.
+* Ich lese die {Zeitung} beim Frühstück. | Nonushta paytida gazeta o‘qiyman.
+* Eine gute {Gesundheit} ist das Wichtigste. | Yaxshi sog‘liq — eng muhimi.
++ Meine Meinung ist anders. | Mening fikrim boshqacha.
++ Die Reise nach Samarkand war toll. | Samarqandga sayohat zo‘r bo‘ldi.
++ Ich habe morgen um zehn einen Termin. | Ertaga soat o‘nda uchrashuvim bor. | Morgen habe ich um zehn einen Termin
++ Wir wollen den Müll richtig trennen. | Axlatni to‘g‘ri saralamoqchimiz.
++ Wann musst du morgen aufstehen? | Ertaga qachon turishing kerak?
++ Die Werbung verspricht immer zu viel. | Reklama doim ortiqcha va’da beradi.

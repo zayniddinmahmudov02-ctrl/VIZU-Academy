@@ -3,7 +3,8 @@
 Points (owner's table, 2026-12-24): Video 5, Wortschatz 10, Grammatik 15, Lesen 15, Hören 15, Schreiben 20, Sprechen 20 = 100.
 "Frage des Themas" has no points. Rules:
 * Video = share of the lesson's videos the student finished (VideoProgress.completed or watch_percent >= 90).
-* Wortschatz = share of the lesson's published words marked "learned" (vocabulary_user_words).
+* Wortschatz = share of the lesson's published words marked "learned" (vocabulary_user_words). Book-page lessons: the "learned" tick gives all
+  points; without it the points are the best scores of the lesson's Wortschatz tests, a test not done yet counting 0.
 * Grammatik / Lesen / Hören = best score (0-100) of the existing auto-graded skills (`results.lesson_skill_results`), checked on the server.
 * Schreiben / Sprechen = mean score of the tasks a TEACHER graded (`reviewed_by_id` set); AI-only grades and drafts do not count, a task
   waiting for the teacher is `pending_teacher`, never 0.
@@ -165,9 +166,13 @@ def _book_closed(key: str, book, row) -> dict:
     return _section(key, True, {"completed": DONE, "pending_teacher": PENDING}.get(status, OPEN), ratio)
 
 
-def _book_wortschatz(book, row) -> dict:
+def _book_wortschatz(book, row, tests: dict) -> dict:
+    """The "learned" tick keeps giving all points (as before the tests existed); the tests can only add to them."""
     ticked = bool(row and (row.answers or {}).get("learn") == "1")
-    return _section("wortschatz", True, DONE if ticked else OPEN, 1.0 if ticked else 0.0, done=int(ticked), total=1)
+    tasks = tests.get("tasks") or []
+    share = sum(t["best_score"] or 0 for t in tasks) / (100 * len(tasks)) if tasks else 0.0
+    done = ticked or (bool(tasks) and tests.get("status") == "completed")
+    return _section("wortschatz", True, DONE if done else OPEN, 1.0 if ticked else share, done=int(done), total=1)
 
 
 def feedback_of(db: Session, user_id: UUID, lesson_id: UUID) -> dict:
@@ -182,7 +187,7 @@ def lesson_result(db: Session, user_id: UUID, lesson_id: UUID) -> dict:
     has = (lambda key: bool(book and b1_answers.cells_of(book[1], key)))  # noqa: E731 - the book layout decides what a section is made of
     sections = [
         _video(db, user_id, lesson_id),
-        _book_wortschatz(book, brow) if has("wortschatz") else _wortschatz(db, user_id, lesson_id),
+        _book_wortschatz(book, brow, skills.get("wortschatz") or {}) if has("wortschatz") else _wortschatz(db, user_id, lesson_id),
         _book_grammar(db, user_id, lesson_id, book, brow) if has("grammatik") else _auto(skills, "grammatik", "grammatik"),
         _book_closed("lesen", book, brow) if has("lesen") else _auto(skills, "lesen", "lesen"),
         _book_closed("hoeren", book, brow) if has("hoeren") else _auto(skills, "hoeren", "hoeren"),

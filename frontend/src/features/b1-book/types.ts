@@ -7,8 +7,14 @@ export type B1Cell =
   | { id: string; type: "tf"; options: Record<"R" | "F", B1Rect>; labels?: Record<string, string> }
   | { id: string; type: "choice"; options: Partial<Record<"a" | "b" | "c" | "d", B1Rect>>; labels?: Record<string, string> };
 
+/** A question added under the book pages (no key here). `gap` text holds one "___". */
+export type B1QuizItem =
+  | { id: string; type: "tf" | "gap"; text: string }
+  | { id: string; type: "choice"; text: string; options: Partial<Record<"a" | "b" | "c" | "d", string>> };
+
 export type B1Block =
   | { type: "page"; page: number; cells: B1Cell[] }
+  | { type: "quiz"; id: string; title: string; items: B1QuizItem[] }
   | { type: "crop"; page: number; rect: B1Rect }
   | { type: "audio"; file: string }
   | { type: "learned"; id: string; label: string }

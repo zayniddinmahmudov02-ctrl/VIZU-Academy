@@ -1,0 +1,81 @@
+{
+ "sections": {
+  "lesen": [
+   {
+    "type": "quiz",
+    "id": "quiz-lesen",
+    "title": "Matnlarni o‘qing, mos sarlavhani tanlang va savollarga javob bering.",
+    "items": [
+     {
+      "id": "xl1",
+      "type": "choice",
+      "text": "Text A: welche Überschrift passt?",
+      "options": {
+       "a": "Bewerbungsgespräch – Dank für das Gespräch",
+       "b": "Verpasster Arzttermin – Bitte um neuen Termin",
+       "c": "Geschäftstreffen – Erfolgreiche Zusammenarbeit",
+       "d": "Termin verschoben – Neuer Termin gewünscht"
+      }
+     },
+     {
+      "id": "xl2",
+      "type": "choice",
+      "text": "Text B: welche Überschrift passt?",
+      "options": {
+       "a": "Bewerbungsgespräch – Dank für das Gespräch",
+       "b": "Verpasster Arzttermin – Bitte um neuen Termin",
+       "c": "Geschäftstreffen – Erfolgreiche Zusammenarbeit",
+       "d": "Termin verschoben – Neuer Termin gewünscht"
+      }
+     },
+     {
+      "id": "xl3",
+      "type": "choice",
+      "text": "Text C: welche Überschrift passt?",
+      "options": {
+       "a": "Bewerbungsgespräch – Dank für das Gespräch",
+       "b": "Verpasster Arzttermin – Bitte um neuen Termin",
+       "c": "Geschäftstreffen – Erfolgreiche Zusammenarbeit",
+       "d": "Termin verschoben – Neuer Termin gewünscht"
+      }
+     },
+     {
+      "id": "xl4",
+      "type": "choice",
+      "text": "Text D: welche Überschrift passt?",
+      "options": {
+       "a": "Bewerbungsgespräch – Dank für das Gespräch",
+       "b": "Verpasster Arzttermin – Bitte um neuen Termin",
+       "c": "Geschäftstreffen – Erfolgreiche Zusammenarbeit",
+       "d": "Termin verschoben – Neuer Termin gewünscht"
+      }
+     },
+     {
+      "id": "xl5",
+      "type": "tf",
+      "text": "Anna Weber war krank."
+     },
+     {
+      "id": "xl6",
+      "type": "tf",
+      "text": "Julia Fischer hatte eine wichtige Besprechung."
+     },
+     {
+      "id": "xl7",
+      "type": "tf",
+      "text": "Lukas Müller hat keine Dokumente geschickt."
+     },
+     {
+      "id": "xl8",
+      "type": "tf",
+      "text": "Thomas Schneider möchte nicht mehr zusammenarbeiten."
+     }
+    ]
+   },
+   {
+    "type": "submit",
+    "section": "lesen"
+   }
+  ]
+ }
+}

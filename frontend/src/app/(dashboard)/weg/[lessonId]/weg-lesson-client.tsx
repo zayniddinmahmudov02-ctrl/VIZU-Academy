@@ -14,7 +14,9 @@ import LmsSkeleton from "@/components/lms/lms-skeleton";
 import LmsVideos from "@/components/lms/lms-video";
 import { B1AnswersProvider } from "@/components/b1-book/b1-answers";
 import B1BookSheet from "@/components/b1-book/b1-book-sheet";
+import { useExercises } from "@/components/lesson-player/skill-test/exercise-sets";
 import WegResultSheet from "@/components/weg/weg-result-sheet";
+import WegWortschatzTest from "@/components/weg/weg-wortschatz-test";
 import { useB1Layout } from "@/features/b1-book/hooks/use-b1-book";
 import type { B1SectionKey } from "@/features/b1-book/types";
 import { lessonHref } from "@/features/lms/competencies";
@@ -29,6 +31,7 @@ const HINT: Record<WegSheet, string> = {
   video: "weg.videoHint",
   frage: "weg.frageHint",
   wortschatz: "weg.wortschatzHint",
+  wtest: "weg.wtestHint",
   grammatik: "weg.grammatikHint",
   lesen: "weg.lesenHint",
   hoeren: "weg.hoerenHint",
@@ -54,13 +57,15 @@ export default function WegLessonClient({ lessonId }: { lessonId: string }) {
   const { data: b1 } = useB1Layout(lessonId, WEG_BOOK_LEVELS.includes(data?.lesson.level ?? "") && Boolean(data?.access.unlocked));
   // a Wiederholung that follows this lesson (book edition) is one more tab after the results; a book with a "Frage des Themas" page gets
   // that sheet even on a level whose plain lesson has none (A1)
+  const { data: wordSets } = useExercises(lessonId, "wortschatz", Boolean(data?.access.unlocked));
+  const hasWordTest = Boolean(wordSets?.length);
   const hasRepeat = Boolean(b1?.sections.wiederholung?.length);
   const hasFrage = Boolean(b1?.sections.frage?.length);
   const sheets = useMemo(() => {
-    const base = wegSheets(data?.lesson.level);
-    if (hasFrage && !base.includes("frage")) base.splice(2, 0, "frage");
+    const base = wegSheets(data?.lesson.level).filter((s) => s !== "wtest" || hasWordTest);
+    if (hasFrage && !base.includes("frage")) base.splice(base.indexOf("wortschatz") + (hasWordTest ? 2 : 1), 0, "frage");
     return hasRepeat ? [...base, "wiederholung" as WegSheet] : base;
-  }, [data?.lesson.level, hasRepeat, hasFrage]);
+  }, [data?.lesson.level, hasRepeat, hasFrage, hasWordTest]);
   // the sheet is kept in the URL hash (#lesen) so a reload or a shared link opens the same sheet; the page is data-driven, so the first
   // render is the skeleton and reading the hash here causes no hydration difference
   const [wanted, setCurrent] = useState<WegSheet>(() => (typeof window === "undefined" ? "video" : (window.location.hash.replace("#", "") as WegSheet) || (initialSheet as WegSheet) || "video"));
@@ -110,6 +115,7 @@ export default function WegLessonClient({ lessonId }: { lessonId: string }) {
   const reloadVideos = async () => (await refetch()).data?.videos;
   const reloadResources = async () => (await refetch()).data?.resources;
   const done = (s: WegSheet) => {
+    if (s === "wtest") return hasWordTest && (wordSets ?? []).every((set) => set.summary.best_score !== null);
     const k = SHEET_KIND[s];
     return k ? data.competencies.find((c) => c.kind === k)?.progress_status === "completed" : s === "video" ? data.videos.length > 0 && data.videos.every((v) => v.progress?.completed) : false;
   };
@@ -118,6 +124,7 @@ export default function WegLessonClient({ lessonId }: { lessonId: string }) {
   let body;
   if (!data.access.unlocked) body = <LmsLessonLock data={data} />;
   else if (current === "natijalar") body = <WegResultSheet lessonId={lessonId} />;
+  else if (current === "wtest") body = <WegWortschatzTest lessonId={lessonId} sets={wordSets ?? []} />;
   else if (current === "video") {
     body = data.videos.length ? <div data-testid="lms-video-lesson"><LmsVideos lessonId={lessonId} videos={data.videos} onReload={reloadVideos} /></div>
       : level === "B2" // the B2 book is online before its videos

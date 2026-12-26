@@ -1,0 +1,58 @@
+{
+ "answers": {
+  "xl1": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "xl2": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "xl3": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "xl4": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "xl5": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "xl6": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "xl7": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "xl8": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "xl9": {
+   "section": "lesen",
+   "accept": [
+    "Stuhl"
+   ]
+  }
+ }
+}

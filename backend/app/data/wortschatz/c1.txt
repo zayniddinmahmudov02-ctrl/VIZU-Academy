@@ -1,0 +1,752 @@
+# C1 Wortschatz-Test. Words = the lesson's own Wortschatz pages of the book (VIZU-Deutsch C1); sentences written by VIZU with those words.
+# Format: see a1.txt.
+
+== 1
+die Zugehörigkeit | mansublik
+der Spracherwerb | til o‘zlashtirish
+die Mehrsprachigkeit | ko‘p tillilik
+die Mundart | sheva
+prägen | iz qoldirmoq, shakllantirmoq
+schlagfertig | hozirjavob
+zurückhaltend | bosiq, tortinchoq
+heikel | nozik, qaltis
+der Zwischenton | nozik ma’no
+das Vorurteil | noto‘g‘ri tasavvur
+die Herkunft | kelib chiqish
+unbestritten | shubhasiz
+aussterben | yo‘qolib ketmoq
+weitergeben | o‘tkazmoq (avlodga)
+bewahren | asrab qolmoq
+der Zusammenhalt | jipslik
+außer Acht lassen | e’tibordan chetda qoldirmoq
+zurückzuführen sein auf | … bilan izohlanmoq
+beipflichten | fikriga qo‘shilmoq
+die Wertschätzung | qadrlash
+* Die Kindheit auf dem Land hat ihn stark {geprägt}. | Qishloqdagi bolalik unda chuqur iz qoldirgan.
+* Auf freche Fragen antwortet sie stets {schlagfertig}. | Qo‘pol savollarga u doim hozirjavoblik bilan javob beradi.
+* Das Gehalt ist in vielen Familien ein {heikles} Thema. | Maosh ko‘p oilalarda nozik mavzu.
+* Die Großeltern {geben} Sprache und Bräuche an die Enkel {weiter}. | Bobo-buvilar til va urf-odatlarni nevaralarga o‘tkazadi.
+* Man sollte die Risiken nicht außer {Acht} lassen. | Xavflarni e’tibordan chetda qoldirmaslik kerak.
+* Ich kann deiner Einschätzung nur {beipflichten}. | Bahoingga to‘liq qo‘shilaman.
+* Viele kleine Dialekte drohen {auszusterben}. | Ko‘p kichik shevalar yo‘qolib ketish xavfi ostida.
++ Der Spracherwerb beginnt schon vor der Geburt. | Til o‘zlashtirish tug‘ilishdan oldin boshlanadi.
++ Seine Herkunft spielt für ihn eine große Rolle. | Kelib chiqishi u uchun katta ahamiyatga ega.
++ Wir müssen unsere Mundarten unbedingt bewahren. | Shevalarimizni albatta asrab qolishimiz kerak.
++ Das ist auf ein altes Vorurteil zurückzuführen. | Bu eski noto‘g‘ri tasavvur bilan izohlanadi.
++ Unbestritten stärkt eine gemeinsame Sprache den Zusammenhalt. | Shubhasiz, umumiy til jipslikni mustahkamlaydi.
+
+== 2
+der Wandel | o‘zgarish
+die Belegschaft | jamoa, xodimlar
+die Weiterbildung | malaka oshirish
+die Erreichbarkeit | aloqada bo‘lish
+der Arbeitsablauf | ish jarayoni
+erproben | sinab ko‘rmoq
+anschaffen | sotib olmoq (jihoz)
+entlassen | ishdan bo‘shatmoq
+einbeziehen | jalb qilmoq
+anlernen | ishga o‘rgatmoq
+die Einarbeitung | ishga ko‘niktirish
+aufgeschlossen | yangilikka ochiq
+die Anforderung | talab
+der Fachkräftemangel | malakali kadrlar yetishmasligi
+die Führungskraft | rahbar xodim
+der Ausgleich | o‘rnini qoplash, muvozanat
+verlockend | jozibali
+zu kurz greifen | yetarli bo‘lmaslik
+von etwas keine Rede sein | haqida gap bo‘lishi mumkin emas
+die Zumutung | og‘ir, adolatsiz talab
+* Die gesamte {Belegschaft} wurde über die Pläne informiert. | Butun jamoa rejalardan xabardor qilindi.
+* Neue Mitarbeiter brauchen eine gründliche {Einarbeitung}. | Yangi xodimlarni ishga puxta ko‘niktirish kerak.
+* Wegen der Krise musste die Firma zehn Leute {entlassen}. | Inqiroz sabab firma o‘n kishini ishdan bo‘shatishga majbur bo‘ldi.
+* Der {Fachkräftemangel} macht vielen Betrieben zu schaffen. | Malakali kadr yetishmasligi ko‘p korxonalarni qiynayapti.
+* Das Angebot klingt wirklich sehr {verlockend}. | Taklif chindan juda jozibali eshitiladi.
+* Von Kündigungen kann keine {Rede} sein. | Ishdan bo‘shatishlar haqida gap bo‘lishi ham mumkin emas.
+* Diese Erklärung {greift} leider zu {kurz}. | Afsuski, bu tushuntirish yetarli emas.
++ Wir wollen alle Kollegen in die Entscheidung einbeziehen. | Barcha hamkasblarni qarorga jalb qilmoqchimiz.
++ Der Wandel stellt neue Anforderungen an jede Führungskraft. | O‘zgarish har bir rahbarga yangi talablar qo‘yadi.
++ Ständige Erreichbarkeit ist für viele eine Zumutung. | Doimiy aloqada bo‘lish ko‘pchilik uchun og‘ir talab.
++ Der neue Arbeitsablauf wird zunächst erprobt. | Yangi ish jarayoni avval sinab ko‘riladi.
++ Die Firma will neue Computer anschaffen. | Firma yangi kompyuterlar sotib olmoqchi.
+
+== 3
+die Fortbildung | malaka oshirish kursi
+der Quereinstieg | boshqa sohadan kirib kelish
+die Umschulung | qayta kasb o‘rganish
+die Freistellung | ishdan ozod qilib turish
+das Gedächtnis | xotira
+die Neugier | qiziquvchanlik
+die Hürde | to‘siq
+scheitern | muvaffaqiyatsizlikka uchramoq
+sich etwas zutrauen | o‘ziga ishonib uddalamoq
+anknüpfen an | … ga bog‘lamoq
+durchhalten | oxirigacha chidamoq
+abrufen | yodga olmoq, yuklab olmoq
+festigen | mustahkamlamoq
+der Nachweis | tasdiqlovchi hujjat
+anerkennen | tan olmoq
+beiläufig | yo‘l-yo‘lakay
+berechtigt sein | haqli bo‘lmoq
+beabsichtigen | niyat qilmoq
+imstande sein | qodir bo‘lmoq
+Rücksicht nehmen auf | … ni inobatga olmoq
+* Ihm gelang der {Quereinstieg} in die IT-Branche. | U boshqa sohadan IT sohasiga muvaffaqiyatli kirib bordi.
+* Viele Projekte {scheitern} an fehlender Planung. | Ko‘p loyihalar rejalashtirish yo‘qligidan muvaffaqiyatsizlikka uchraydi.
+* Ich {traue} mir diese Aufgabe durchaus {zu}. | Bu vazifani uddalay olishimga ishonaman.
+* Durch Wiederholen kann man sein Wissen {festigen}. | Takrorlash bilan bilimni mustahkamlash mumkin.
+* Wir sollten auf die Bedürfnisse anderer {Rücksicht} nehmen. | Boshqalarning ehtiyojini inobatga olishimiz kerak.
+* Allein ist er nicht {imstande}, die Arbeit zu schaffen. | Yolg‘iz o‘zi ishni bajarishga qodir emas.
+* Vieles lernt man ganz {beiläufig} im Alltag. | Ko‘p narsa kundalik hayotda yo‘l-yo‘lakay o‘rganiladi.
++ Die Neugier ist der beste Motor des Lernens. | Qiziquvchanlik — o‘rganishning eng yaxshi harakatlantiruvchi kuchi.
++ Mit fünfzig begann er eine Umschulung. | Ellik yoshida u qayta kasb o‘rganishni boshladi.
++ Der Kurs knüpft an mein Vorwissen an. | Kurs oldingi bilimimga tayanadi.
++ Welchen Nachweis muss ich dafür vorlegen? | Buning uchun qaysi tasdiqlovchi hujjatni taqdim etishim kerak?
++ Die Firma erkennt auch ausländische Abschlüsse an. | Firma chet el diplomlarini ham tan oladi.
+
+== 4
+die künstliche Intelligenz | sun’iy intellekt
+der Datenschutz | ma’lumotlar himoyasi
+die Sicherungskopie | zaxira nusxa
+der Ausfall | ishdan chiqish, uzilish
+sichten | ko‘zdan kechirmoq
+ableiten aus | … dan keltirib chiqarmoq
+aufdecken | fosh qilmoq
+unvoreingenommen | xolis
+voreilig | shoshma-shosharlik bilan
+vertraulich | maxfiy
+die Vorkehrung | ehtiyot chorasi
+der Ernstfall | favqulodda holat
+ins Stocken geraten | to‘xtab qolmoq
+nachahmen | taqlid qilmoq
+fälschen | soxtalashtirmoq
+der Betrug | firibgarlik
+kennzeichnen | belgilab qo‘ymoq
+vorbehalten bleiben | faqat … ga tegishli bo‘lib qolmoq
+bedenklich | xavotirli
+die Rohfassung | qoralama
+* Vor dem Update sollte man eine {Sicherungskopie} anlegen. | Yangilashdan oldin zaxira nusxa olish kerak.
+* Wegen des {Ausfalls} der Server ging nichts mehr. | Serverlar ishdan chiqqani uchun hech narsa ishlamay qoldi.
+* Plötzlich {geriet} die Arbeit ins {Stocken}. | To‘satdan ish to‘xtab qoldi.
+* Journalisten konnten den Skandal {aufdecken}. | Jurnalistlar janjalni fosh qila oldi.
+* Diese Informationen sind streng {vertraulich}. | Bu ma’lumotlar qat’iy maxfiy.
+* Man sollte keine {voreiligen} Schlüsse ziehen. | Shoshma-shosharlik bilan xulosa chiqarmaslik kerak.
+* Künstlich erzeugte Bilder sollte man deutlich {kennzeichnen}. | Sun’iy yaratilgan rasmlarni aniq belgilab qo‘yish kerak.
++ Die künstliche Intelligenz kann menschliche Stimmen nachahmen. | Sun’iy intellekt inson ovozini taqlid qila oladi.
++ Wer Dokumente fälscht, begeht einen Betrug. | Hujjat soxtalashtirgan firibgarlik qiladi.
++ Die Rohfassung muss noch gründlich gesichtet werden. | Qoralamani hali puxta ko‘zdan kechirish kerak.
++ Wir haben Vorkehrungen für den Ernstfall getroffen. | Favqulodda holat uchun ehtiyot choralarini ko‘rdik.
++ Aus diesen Daten lässt sich ein Muster ableiten. | Bu ma’lumotlardan qonuniyat keltirib chiqarsa bo‘ladi.
+
+== 5
+die Meinungsbildung | fikr shakllanishi
+die Berichterstattung | yangiliklarni yoritish
+die Redaktion | tahririyat
+die Quelle | manba
+die Falschmeldung | yolg‘on xabar
+die Behauptung | da’vo
+die Schlagzeile | sarlavha
+recherchieren | surishtirib o‘rganmoq
+richtigstellen | to‘g‘rilab, aniqlik kiritmoq
+verbreiten | tarqatmoq
+beeinflussen | ta’sir qilmoq
+die Empörung | g‘azab, norozilik
+zugespitzt | keskinlashtirilgan
+glaubwürdig | ishonchli
+verschweigen | yashirmoq, aytmaslik
+innehalten | bir zum to‘xtab olmoq
+differenziert | har tomonlama, farqlab
+die Auskunft | ma’lumot
+sich ein Urteil bilden | o‘z xulosasiga kelmoq
+zufolge | … ga ko‘ra
+* Vor dem Schreiben muss man gründlich {recherchieren}. | Yozishdan oldin puxta surishtirib o‘rganish kerak.
+* Die Nachricht hat große {Empörung} ausgelöst. | Xabar katta norozilik keltirib chiqardi.
+* Die Redaktion hat den Fehler rasch {richtiggestellt}. | Tahririyat xatoni tez to‘g‘rilab, aniqlik kiritdi.
+* Der Politiker {verschweigt} die wichtigsten Zahlen. | Siyosatchi eng muhim raqamlarni yashiryapti.
+* Soziale Medien {beeinflussen} die Meinungsbildung stark. | Ijtimoiy tarmoqlar fikr shakllanishiga kuchli ta’sir qiladi.
+* Einem Bericht {zufolge} nehmen Falschmeldungen zu. | Bir hisobotga ko‘ra yolg‘on xabarlar ko‘paymoqda.
+* Die {Schlagzeile} war bewusst {zugespitzt}. | Sarlavha ataylab keskinlashtirilgan edi.
++ Eine glaubwürdige Quelle ist unverzichtbar. | Ishonchli manba juda zarur.
++ Man sollte kurz innehalten, bevor man etwas verbreitet. | Biror narsani tarqatishdan oldin bir zum to‘xtab olish kerak.
++ Jeder sollte sich selbst ein Urteil bilden. | Har kim o‘zi xulosaga kelishi kerak.
++ Die Berichterstattung über das Ereignis war sehr differenziert. | Voqea juda har tomonlama yoritildi.
++ Für diese Behauptung gibt es keinen Beleg. | Bu da’voga dalil yo‘q.
+
+== 6
+die Anspannung | zo‘riqish
+die Erholung | dam olish, kuch tiklash
+die Belastung | yuklama, bosim
+die Vorbeugung | oldini olish
+der Betriebsarzt | korxona shifokori
+die Beschwerden (Pl.) | shikoyatlar (sog‘liqda)
+anfällig für | … ga moyil
+reizbar | jizzaki
+erschöpft | holdan toygan
+abschalten | xayolan tinchimoq, uzilmoq
+nachlassen | susaymoq
+mildern | yengillashtirmoq
+sich schonen | o‘zini ehtiyot qilmoq
+sich anstecken | yuqtirib olmoq
+das Sättigungsgefühl | to‘qlik hissi
+ausgewogen | muvozanatli
+der Bewegungsmangel | kamharakatlik
+der Anreiz | rag‘bat
+angeblich | go‘yoki
+offenbar | aftidan
+* Ständige {Anspannung} schadet auf Dauer der Gesundheit. | Doimiy zo‘riqish vaqt o‘tishi bilan sog‘liqqa zarar.
+* Wer zu wenig schläft, ist oft {reizbar}. | Kam uxlaydigan ko‘pincha jizzaki bo‘ladi.
+* Nach der Operation muss er sich noch {schonen}. | Operatsiyadan keyin u hali o‘zini ehtiyot qilishi kerak.
+* Im Winter {steckt} man sich leicht {an}. | Qishda oson yuqtirib olinadi.
+* Gegen Abend {lässt} die Konzentration {nach}. | Kechga yaqin diqqat susayadi.
+* Langes Sitzen und {Bewegungsmangel} machen krank. | Uzoq o‘tirish va kamharakatlik kasal qiladi.
+* Diese Tabletten {mildern} die Beschwerden. | Bu dorilar shikoyatlarni yengillashtiradi.
++ Nach der Arbeit kann ich schlecht abschalten. | Ishdan keyin xayolan uzila olmayman.
++ Kinder sind besonders anfällig für Erkältungen. | Bolalar shamollashga ayniqsa moyil.
++ Offenbar ist er nach der Schicht völlig erschöpft. | Aftidan, smenadan keyin u butunlay holdan toygan.
++ Eine ausgewogene Ernährung dient der Vorbeugung. | Muvozanatli ovqatlanish kasallikning oldini olishga xizmat qiladi.
++ Der Betriebsarzt berät uns zu Belastung und Erholung. | Korxona shifokori bizga yuklama va dam olish bo‘yicha maslahat beradi.
+
+== 7
+die Energiewende | energetik o‘tish (yashil energiyaga)
+erneuerbar | qayta tiklanadigan
+der Treibhauseffekt | issiqxona effekti
+der Ausstoß | chiqindi gazlar chiqarilishi
+die Dürre | qurg‘oqchilik
+die Dämmung | issiqlik izolyatsiyasi
+der Verbrauch | iste’mol, sarf
+der Speicher | saqlash qurilmasi
+überschüssig | ortiqcha
+unerschöpflich | tuganmas
+nachhaltig | barqaror
+die Vorgabe | belgilangan talab
+fördern | qo‘llab-quvvatlamoq
+abschalten | o‘chirmoq
+ausgleichen | muvozanatlamoq
+entlasten | yukini yengillatmoq
+schwinden | kamayib bormoq
+angesichts | … ni hisobga olib
+ungeachtet | … ga qaramay
+infolgedessen | shu sababli, oqibatda
+* Die {Energiewende} erfordert hohe Investitionen. | Yashil energiyaga o‘tish katta sarmoya talab qiladi.
+* Eine gute {Dämmung} senkt den Verbrauch deutlich. | Yaxshi izolyatsiya sarfni sezilarli kamaytiradi.
+* Der {überschüssige} Strom wird in Batterien geladen. | Ortiqcha tok batareyalarga yig‘iladi.
+* Sonne und Wind sind praktisch {unerschöpflich}. | Quyosh va shamol amalda tuganmas.
+* {Angesichts} der Dürre muss Wasser gespart werden. | Qurg‘oqchilikni hisobga olib, suvni tejash kerak.
+* Die Vorräte {schwinden} von Jahr zu Jahr. | Zaxiralar yildan yilga kamayib bormoqda.
+* Der Ausstoß steigt; {infolgedessen} erwärmt sich das Klima. | Chiqindi gazlar ko‘paymoqda; shu sababli iqlim isimoqda.
++ Der Staat will erneuerbare Energien stärker fördern. | Davlat qayta tiklanadigan energiyani kuchliroq qo‘llab-quvvatlamoqchi.
++ Alte Kraftwerke sollen bald abgeschaltet werden. | Eski elektr stansiyalar tez orada o‘chirilishi kerak.
++ Ungeachtet der Kritik bleibt die Regierung bei ihren Vorgaben. | Tanqidga qaramay, hukumat belgilangan talablarida qolmoqda.
++ Neue Speicher sollen die Schwankungen ausgleichen. | Yangi saqlash qurilmalari tebranishlarni muvozanatlashi kerak.
++ Der Treibhauseffekt verstärkt sich immer weiter. | Issiqxona effekti tobora kuchaymoqda.
+
+== 8
+der Wohnraum | turar joy maydoni
+die Wohnungsnot | uy-joy tanqisligi
+bezahlbar | hamyonbop
+die Sanierung | kapital ta’mirlash
+der Leerstand | bo‘sh turgan binolar
+das Viertel | mahalla, daha
+pendeln | qatnab ishlamoq
+verdrängen | siqib chiqarmoq
+der Vermieter | ijaraga beruvchi
+die Frist | muddat
+beseitigen | bartaraf etmoq
+der Unmut | norozilik
+vorab | oldindan
+sich bewähren | o‘zini oqlamoq
+aufstocken | qavat qo‘shib qurmoq
+der Einwand | e’tiroz
+überschaubar | unchalik katta bo‘lmagan
+zuteilwerden | nasib etmoq, ko‘rsatilmoq
+vorausgesetzt, dass | … sharti bilan
+einerseits … andererseits | bir tomondan … boshqa tomondan
+* In Großstädten ist {bezahlbarer} Wohnraum knapp. | Katta shaharlarda hamyonbop uy-joy kam.
+* Teure Neubauten {verdrängen} die alten Mieter. | Qimmat yangi uylar eski ijarachilarni siqib chiqarmoqda.
+* Der {Vermieter} hat die Miete schon wieder erhöht. | Ijaraga beruvchi ijara haqini yana oshirdi.
+* Der Plan stieß bei den Anwohnern auf {Unmut}. | Reja aholida norozilik uyg‘otdi.
+* Das Konzept hat sich in der Praxis {bewährt}. | Konsepsiya amalda o‘zini oqladi.
+* Bitte informieren Sie uns {vorab} über Ihren Besuch. | Tashrifingiz haqida bizni oldindan xabardor qiling.
+* Die Kosten der Arbeiten bleiben {überschaubar}. | Ish xarajatlari unchalik katta bo‘lmaydi.
++ Die Wohnungsnot ist in vielen Städten sehr groß. | Ko‘p shaharlarda uy-joy tanqisligi juda katta.
++ Man könnte die alten Häuser aufstocken. | Eski uylarga qavat qo‘shib qurish mumkin.
++ Der Leerstand im Viertel wurde endlich beseitigt. | Mahalladagi bo‘sh binolar muammosi nihoyat bartaraf etildi.
++ Gegen das Projekt gibt es einen berechtigten Einwand. | Loyihaga qarshi asosli e’tiroz bor.
++ Einerseits ist die Stadt teuer, andererseits bietet sie Chancen. | Bir tomondan shahar qimmat, boshqa tomondan imkoniyat beradi.
++ Die Sanierung muss innerhalb der Frist erfolgen. | Kapital ta’mirlash muddat ichida amalga oshirilishi kerak.
+
+== 9
+die Zuwanderung | ko‘chib kelish
+auswandern | chet elga ko‘chib ketmoq
+der Neuankömmling | yangi kelgan kishi
+die Anerkennung | tan olinish (diplom)
+der Abschluss | bitiruv hujjati, ma’lumot
+die Staatsbürgerschaft | fuqarolik
+ehrenamtlich | beg‘araz, ko‘ngilli
+der Begleiter | hamroh, yo‘l ko‘rsatuvchi
+Anschluss finden | davraga qo‘shilmoq
+sich zugehörig fühlen | o‘zini bir qismi deb his qilmoq
+die Einarbeitung | ishga o‘rgatish
+überfordern | kuchidan ortiq talab qilmoq
+verzahnen | uzviy bog‘lamoq
+beschleunigen | tezlashtirmoq
+sich hinziehen | cho‘zilib ketmoq
+einräumen | tan olmoq
+händeringend | nihoyatda zor bo‘lib
+die Bringschuld | bir tomonlama majburiyat
+der Zugezogene | ko‘chib kelgan kishi
+abbauen | kamaytirmoq, yo‘qotmoq
+* Die {Zuwanderung} von Fachkräften soll erleichtert werden. | Mutaxassislarning ko‘chib kelishi osonlashtirilishi kerak.
+* Nach acht Jahren hat er die deutsche {Staatsbürgerschaft} beantragt. | Sakkiz yildan keyin u Germaniya fuqaroligiga ariza berdi.
+* Manche Verfahren {ziehen} sich monatelang {hin}. | Ba’zi jarayonlar oylab cho‘zilib ketadi.
+* Der Minister musste {einräumen}, dass Fehler passiert sind. | Vazir xatolar bo‘lganini tan olishga majbur bo‘ldi.
+* Viele Betriebe suchen {händeringend} Personal. | Ko‘p korxonalar xodimlarni nihoyatda zor bo‘lib qidirmoqda.
+* Im Sportverein hat sie schnell {Anschluss} gefunden. | Sport klubida u tezda davraga qo‘shildi.
+* Durch Begegnungen lassen sich Vorurteile {abbauen}. | Uchrashuvlar orqali noto‘g‘ri tasavvurlarni kamaytirish mumkin.
++ Integration ist keine Bringschuld der Neuankömmlinge allein. | Moslashuv faqat yangi kelganlarning bir tomonlama majburiyati emas.
++ Die Anerkennung ausländischer Abschlüsse sollte beschleunigt werden. | Chet el diplomlarini tan olish tezlashtirilishi kerak.
++ Ein ehrenamtlicher Begleiter hilft den Zugezogenen bei Behörden. | Ko‘ngilli hamroh ko‘chib kelganlarga idoralarda yordam beradi.
++ Sprachkurs und Einarbeitung sollte man eng verzahnen. | Til kursi bilan ishga o‘rgatishni uzviy bog‘lash kerak.
++ Viele wollen sich in der neuen Heimat zugehörig fühlen. | Ko‘pchilik yangi vatanida o‘zini uning bir qismi deb his qilishni istaydi.
+
+== 10
+die Erkenntnis | ilmiy xulosa, bilim
+die Vermutung | taxmin
+die Studie | tadqiqot
+der Fehlschlag | muvaffaqiyatsizlik
+die Messung | o‘lchov
+verlässlich | ishonchli
+die Stichprobe | tanlanma, tasodifiy namuna
+die Grundlagenforschung | fundamental tadqiqot
+befristet | muddatli
+vertretbar | oqlasa bo‘ladigan
+das Erbgut | irsiy material
+der Laie | mutaxassis bo‘lmagan kishi
+die Ursache | sabab
+vergeuden | behuda sarflamoq
+mitwirken | ishtirok etmoq
+erfassen | qamrab olmoq, qayd etmoq
+in Betracht ziehen | e’tiborga olmoq
+in Frage stellen | shubha ostiga olmoq
+Anwendung finden | qo‘llanilmoq
+in Kraft treten | kuchga kirmoq
+* Die Ergebnisse beruhen nur auf einer kleinen {Stichprobe}. | Natijalar faqat kichik tanlanmaga asoslangan.
+* Auch ein {Laie} kann diese Erklärung verstehen. | Bu tushuntirishni mutaxassis bo‘lmagan odam ham tushunadi.
+* Diese Methode {findet} in der Medizin {Anwendung}. | Bu usul tibbiyotda qo‘llaniladi.
+* Das neue Gesetz {tritt} im Januar in {Kraft}. | Yangi qonun yanvarda kuchga kiradi.
+* Man sollte auch andere Erklärungen in {Betracht} ziehen. | Boshqa izohlarni ham e’tiborga olish kerak.
+* Die {Grundlagenforschung} braucht langfristiges Geld. | Fundamental tadqiqotga uzoq muddatli mablag‘ kerak.
+* Jeder {Fehlschlag} liefert neue {Erkenntnisse}. | Har bir muvaffaqiyatsizlik yangi bilim beradi.
++ Die Studie stellt eine alte Vermutung in Frage. | Tadqiqot eski taxminni shubha ostiga qo‘yadi.
++ Viele Stellen an der Universität sind befristet. | Universitetdagi ko‘p o‘rinlar muddatli.
++ Die Messungen müssen absolut verlässlich sein. | O‘lchovlar mutlaqo ishonchli bo‘lishi kerak.
++ Ist ein Eingriff ins Erbgut ethisch vertretbar? | Irsiy materialga aralashishni axloqan oqlasa bo‘ladimi?
++ An dem Projekt wirken viele junge Forscher mit. | Loyihada ko‘p yosh tadqiqotchilar ishtirok etadi.
+
+== 11
+die Lieferkette | yetkazib berish zanjiri
+der Lieferant | ta’minotchi
+der Zulieferer | butlovchi qism yetkazuvchi
+der Zoll | boj
+der Wettbewerb | raqobat
+der Wohlstand | farovonlik
+der Außenhandel | tashqi savdo
+die Abschottung | o‘zini chetga olish, yopiqlik
+der Erzeuger | ishlab chiqaruvchi
+verlagern | boshqa joyga ko‘chirmoq
+rentabel | daromadli
+die Arbeitsteilung | mehnat taqsimoti
+die Umschulung | qayta o‘qitish
+die Erstattung | pulni qaytarish
+haften | javobgar bo‘lmoq
+überfällig | allaqachon vaqti kelgan
+vorbehalten sein | faqat … ga xos bo‘lmoq
+mithilfe | … yordamida
+auf diese Weise | shu tarzda
+beziehungsweise | yoki, aniqrog‘i
+* Die Pandemie hat viele {Lieferketten} unterbrochen. | Pandemiya ko‘p yetkazib berish zanjirlarini uzib qo‘ydi.
+* Auf importierte Waren wird {Zoll} erhoben. | Import tovarlariga boj solinadi.
+* Die Firma will die Produktion ins Ausland {verlagern}. | Firma ishlab chiqarishni chet elga ko‘chirmoqchi.
+* Das Geschäft ist auf Dauer nicht {rentabel}. | Biznes uzoq muddatda daromadli emas.
+* Der Hersteller muss für den Schaden {haften}. | Ishlab chiqaruvchi zarar uchun javobgar bo‘lishi kerak.
+* Diese Reform ist längst {überfällig}. | Bu islohotning vaqti allaqachon kelgan.
+* {Mithilfe} moderner Technik sinken die Kosten. | Zamonaviy texnika yordamida xarajatlar kamayadi.
++ Der Wettbewerb unter den Zulieferern ist sehr hart. | Butlovchi qism yetkazuvchilar o‘rtasidagi raqobat juda keskin.
++ Der Außenhandel schafft Wohlstand für viele Länder. | Tashqi savdo ko‘p mamlakatga farovonlik keltiradi.
++ Abschottung schadet langfristig der Wirtschaft. | Yopiqlik uzoq muddatda iqtisodiyotga zarar yetkazadi.
++ Die Arbeitsteilung macht die Länder voneinander abhängig. | Mehnat taqsimoti mamlakatlarni bir-biriga bog‘liq qiladi.
++ Der Kunde verlangt die Erstattung des Kaufpreises. | Mijoz xarid narxini qaytarishni talab qiladi.
+
+== 12
+der Verbraucher | iste’molchi
+die Kaufentscheidung | xarid qarori
+werben für | reklama qilmoq
+die Marke | brend, tamg‘a
+verleiten zu | … ga undamoq
+der Schnäppchenpreis | juda arzon narx
+die Knappheit | tanqislik, kamlik
+abwägen | mulohaza qilib solishtirmoq
+das Kleingedruckte | mayda yozilgan shartlar
+kennzeichnen | belgilab qo‘ymoq
+durchschauen | asl mohiyatini anglamoq
+die Übertreibung | mubolag‘a
+der Umsatz | savdo aylanmasi
+die Erstattung | pulni qaytarish
+reklamieren | shikoyat (e’tiroz) bildirmoq
+das Ersatzteil | ehtiyot qism
+nachhaltig | barqaror, tabiatga zararsiz
+sich leisten können | qurbi yetmoq
+ins Gewicht fallen | katta ahamiyatga ega bo‘lmoq
+über etwas schlafen | o‘ylab olish uchun kutmoq
+* Vor dem Kauf sollte man Vor- und Nachteile {abwägen}. | Xariddan oldin afzallik va kamchiliklarni solishtirish kerak.
+* Rabatte {verleiten} uns oft zu unnötigen Käufen. | Chegirmalar bizni ko‘pincha keraksiz xaridga undaydi.
+* Bitte lesen Sie auch das {Kleingedruckte}. | Mayda yozilgan shartlarni ham o‘qing.
+* Bei diesem {Schnäppchenpreis} musste ich zugreifen. | Bunday arzon narxda olmaslik mumkin emas edi.
+* Defekte Ware kann man selbstverständlich {reklamieren}. | Buzuq tovar yuzasidan albatta e’tiroz bildirish mumkin.
+* Der {Umsatz} ist im letzten Quartal gestiegen. | So‘nggi chorakda savdo aylanmasi oshdi.
+* Darüber möchte ich erst einmal {schlafen}. | Buni avval bir o‘ylab olmoqchiman.
++ Der Preis fällt bei der Entscheidung stark ins Gewicht. | Qaror qabul qilishda narx katta ahamiyatga ega.
++ Viele Verbraucher durchschauen die Tricks der Werbung nicht. | Ko‘p iste’molchilar reklama hiylalarining asl mohiyatini anglamaydi.
++ Die Marke wirbt für nachhaltige Produkte. | Brend tabiatga zararsiz mahsulotlarni reklama qiladi.
++ Nicht jeder kann sich teure Geräte leisten. | Har kimning ham qimmat qurilmaga qurbi yetmaydi.
++ Künstliche Knappheit beeinflusst die Kaufentscheidung. | Sun’iy tanqislik xarid qaroriga ta’sir qiladi.
+
+== 13
+die Zufriedenheit | qoniqish, mamnunlik
+das Wohlbefinden | o‘zini yaxshi his qilish
+die Anpassung | moslashuv
+der Anspruch | talab, da’vo
+der Rückschlag | muvaffaqiyatsizlik
+sich erholen von | … dan o‘ziga kelmoq
+ersehnt | orziqib kutilgan
+ernüchternd | hafsalani pir qiladigan
+die Gewohnheit | odat
+der Vorsatz | ahd, niyat
+sich etwas vornehmen | o‘z oldiga maqsad qo‘ymoq
+überfordern | kuchidan ortiq talab qilmoq
+die Dankbarkeit | minnatdorlik
+die Gelassenheit | xotirjamlik
+niedergeschlagen | ruhi tushgan
+verlässlich | ishonchli
+sich vergleichen mit | o‘zini … bilan taqqoslamoq
+unter Druck setzen | bosim ostiga qo‘ymoq
+der Reiz | joziba
+zunichtemachen | puchga chiqarmoq
+* Von der Krankheit hat er sich nur langsam {erholt}. | U kasallikdan asta-sekin o‘ziga keldi.
+* Endlich kam der lang {ersehnte} Urlaub. | Nihoyat orziqib kutilgan ta’til keldi.
+* Das Ergebnis der Prüfung war ziemlich {ernüchternd}. | Imtihon natijasi ancha hafsalani pir qildi.
+* Nach der Absage war sie sehr {niedergeschlagen}. | Rad javobidan keyin uning ruhi juda tushdi.
+* Der Regen hat unsere Pläne {zunichtegemacht}. | Yomg‘ir rejalarimizni puchga chiqardi.
+* Man sollte sich nicht ständig unter {Druck} setzen. | O‘zini doim bosim ostiga qo‘ymaslik kerak.
+* Für das neue Jahr habe ich gute {Vorsätze}. | Yangi yil uchun yaxshi niyatlarim bor.
++ Dankbarkeit steigert das eigene Wohlbefinden. | Minnatdorlik o‘zini yaxshi his qilishni kuchaytiradi.
++ Wer sich ständig vergleicht, verliert die Zufriedenheit. | O‘zini doim taqqoslagan qoniqishni yo‘qotadi.
++ Gelassenheit kann man tatsächlich lernen. | Xotirjamlikni haqiqatan o‘rganish mumkin.
++ Die Anpassung an neue Gewohnheiten braucht Zeit. | Yangi odatlarga moslashish vaqt talab qiladi.
++ Zu hohe Ansprüche können einen Menschen überfordern. | Haddan yuqori talablar odamga og‘irlik qilishi mumkin.
+
+== 14
+das Kulturerbe | madaniy meros
+die Aufführung | spektakl, ijro
+die Inszenierung | sahnalashtirish
+das Gemälde | rasm, kartina
+die Deutung | talqin
+der Zuschuss | subsidiya, moliyaviy yordam
+die Förderung | qo‘llab-quvvatlash
+der Brauch | urf-odat
+überliefern | avloddan avlodga yetkazmoq
+mitwirken | ishtirok etmoq
+empfänglich für | … ga moyil, ta’sirchan
+angewiesen auf | … ga muhtoj, bog‘liq
+vertraut mit | … bilan yaxshi tanish
+reich an | … ga boy
+erschwinglich | hamyonbop
+haften bleiben | xotirada qolmoq
+der Nachwuchs | yosh avlod, yosh kadrlar
+die Ermäßigung | chegirma
+beeindrucken | taassurot qoldirmoq
+überflüssig | ortiqcha
+* Die Altstadt gehört zum {Kulturerbe} der Welt. | Eski shahar dunyo madaniy merosiga kiradi.
+* Die {Inszenierung} des Stücks wurde stark kritisiert. | Asarning sahnalashtirilishi qattiq tanqid qilindi.
+* Das kleine Theater ist auf Zuschüsse {angewiesen}. | Kichik teatr subsidiyaga muhtoj.
+* Diese Melodie ist mir lange im Gedächtnis {haften} geblieben. | Bu kuy uzoq vaqt xotiramda qoldi.
+* Die Karten sind auch für Studierende {erschwinglich}. | Biletlar talabalar uchun ham hamyonbop.
+* Viele Märchen wurden nur mündlich {überliefert}. | Ko‘p ertaklar faqat og‘zaki avloddan avlodga yetkazilgan.
+* Das Orchester sucht dringend {Nachwuchs}. | Orkestr zudlik bilan yosh kadrlar qidirmoqda.
++ Die Region ist reich an alten Bräuchen. | Bu hudud qadimiy urf-odatlarga boy.
++ Das Gemälde lässt verschiedene Deutungen zu. | Rasm turli talqinlarga imkon beradi.
++ Mit Ermäßigung kostet die Aufführung nur zehn Euro. | Chegirma bilan spektakl atigi o‘n yevro turadi.
++ Ich bin mit seinen Werken gut vertraut. | Uning asarlari bilan yaxshi tanishman.
++ Kinder sind besonders empfänglich für Musik. | Bolalar musiqaga ayniqsa ta’sirchan.
++ Die Förderung junger Künstler ist keineswegs überflüssig. | Yosh ijodkorlarni qo‘llab-quvvatlash aslo ortiqcha emas.
+
+== 15
+die Fortbewegung | harakatlanish
+der Nahverkehr | shahar va tuman transporti
+das Fahrzeug | transport vositasi
+autonom fahren | haydovchisiz harakatlanmoq
+der Stau | tirbandlik
+die Infrastruktur | infratuzilma
+umsteigen auf | … ga o‘tmoq
+in Kauf nehmen | rozi bo‘lib chidamoq
+zurücklegen | (masofa) bosib o‘tmoq
+bewältigen | uddalamoq
+verlässlich | ishonchli
+der Verzicht | voz kechish
+die Entschädigung | kompensatsiya
+ausfallen | bekor bo‘lmoq
+das Tempolimit | tezlik chegarasi
+der Verbrauch | sarf, iste’mol
+ausbauen | kengaytirmoq, rivojlantirmoq
+verdrängen | siqib chiqarmoq
+der Anwohner | shu hududda yashovchi
+absehbar | oldindan ko‘rinib turgan
+* Auf der Autobahn soll bald ein {Tempolimit} gelten. | Avtomagistralda tez orada tezlik chegarasi joriy qilinishi kerak.
+* Wegen des Streiks {fällt} der Zug {aus}. | Ish tashlash sabab poyezd bekor bo‘ldi.
+* Bei Verspätungen hat man Anspruch auf {Entschädigung}. | Kechikishda kompensatsiya talab qilish huquqi bor.
+* Dafür muss man längere Wege in {Kauf} nehmen. | Buning uchun uzoqroq yo‘lga rozi bo‘lish kerak.
+* Diese Strecke kann man kaum zu Fuß {zurücklegen}. | Bu masofani piyoda bosib o‘tish deyarli mumkin emas.
+* Ein Ende der Bauarbeiten ist nicht {absehbar}. | Qurilish ishlarining oxiri ko‘rinmayapti.
+* Viele wollen auf das Fahrrad {umsteigen}. | Ko‘pchilik velosipedga o‘tmoqchi.
++ Die Stadt will den Nahverkehr weiter ausbauen. | Shahar transportni yanada kengaytirmoqchi.
++ Autonom fahrende Fahrzeuge sind noch selten. | Haydovchisiz yuradigan transport vositalari hali kam.
++ Der Verzicht auf das Auto fällt vielen schwer. | Mashinadan voz kechish ko‘pchilikka qiyin.
++ Die Anwohner leiden unter dem ständigen Stau. | Aholi doimiy tirbandlikdan aziyat chekadi.
++ Wie können wir den Verkehr der Zukunft bewältigen? | Kelajak transportini qanday uddalaymiz?
+
+== 16
+das Ehrenamt | jamoatchilik asosidagi ish
+sich engagieren | faol qatnashmoq
+der Gemeinsinn | jamoatparvarlik
+unentgeltlich | tekinga, bepul
+die Spende | xayriya
+der Verein | jamiyat, klub
+bedürftig | muhtoj
+die Anerkennung | e’tirof
+die Einrichtung | muassasa
+die Einsamkeit | yolg‘izlik
+mit anpacken | yordamga qo‘l cho‘zmoq
+einarbeiten | ishga o‘rgatmoq
+die Bereitschaft | tayyorlik, rozilik
+die Zuverlässigkeit | ishonchlilik, mas’uliyatlilik
+der Pate | homiy, murabbiy
+ungeachtet | … ga qaramasdan
+angesichts | … ni hisobga olib
+mangels | … yo‘qligi sababli
+die Allgemeinheit | keng jamoatchilik
+auf der Hand liegen | o‘z-o‘zidan ravshan bo‘lmoq
+* Sie übt seit Jahren ein {Ehrenamt} aus. | U yillardan beri jamoatchilik asosidagi ish bilan shug‘ullanadi.
+* Die Helfer arbeiten völlig {unentgeltlich}. | Yordamchilar butunlay tekinga ishlaydi.
+* Viele alte Menschen leiden unter {Einsamkeit}. | Ko‘p keksalar yolg‘izlikdan aziyat chekadi.
+* {Mangels} Personals musste das Heim schließen. | Xodim yo‘qligi sababli uy yopilishga majbur bo‘ldi.
+* Dass Helfer gebraucht werden, liegt auf der {Hand}. | Yordamchilar kerakligi o‘z-o‘zidan ravshan.
+* Beim Umzug haben alle mit {angepackt}. | Ko‘chishda hamma yordamga qo‘l cho‘zdi.
+* Die Arbeit des Vereins nützt der {Allgemeinheit}. | Jamiyat ishi keng jamoatchilikka foyda keltiradi.
++ Immer mehr Jugendliche engagieren sich in Vereinen. | Tobora ko‘proq yoshlar jamiyatlarda faol qatnashmoqda.
++ Die Spenden kommen bedürftigen Familien zugute. | Xayriyalar muhtoj oilalarga yordam bo‘ladi.
++ Ein Pate arbeitet die neuen Helfer ein. | Murabbiy yangi yordamchilarni ishga o‘rgatadi.
++ Anerkennung motiviert viele mehr als Geld. | E’tirof ko‘pchilikni puldan ko‘ra ko‘proq rag‘batlantiradi.
++ Gemeinsinn lässt sich nicht einfach verordnen. | Jamoatparvarlikni buyruq bilan yaratib bo‘lmaydi.
+
+== 17
+die Angehörigen (Pl.) | yaqin qarindoshlar
+der Pflegefall | parvarishga muhtoj kishi
+die Zuneigung | mehr, iliqlik
+sich verausgaben | holdan toymoq
+vorsorgen | oldindan g‘am yemoq
+zur Last fallen | ortiqcha yuk bo‘lmoq
+zurückstecken | o‘z manfaatidan kechmoq
+in Kauf nehmen | rozi bo‘lmoq, ko‘nmoq
+aushandeln | kelishib olmoq
+entschärfen | yumshatmoq (nizoni)
+der Rückzug | chekinish, yolg‘iz qolish
+die Betreuung | qarov, parvarish
+die Einsamkeit | yolg‘izlik
+der Ratschlag | maslahat
+unerbeten | so‘ralmagan
+übertrieben | bo‘rttirilgan
+die Begegnung | uchrashuv, muloqot
+verwandt | qarindosh
+die Absprache | kelishuv
+nüchtern | xolis, quruq (hisob-kitobli)
+* Die Pflege der {Angehörigen} kostet viel Kraft. | Yaqin qarindoshlarni parvarishlash ko‘p kuch oladi.
+* Nach dem Unfall wurde er zum {Pflegefall}. | Baxtsiz hodisadan keyin u parvarishga muhtoj bo‘lib qoldi.
+* Sie will ihren Kindern nicht zur {Last} fallen. | U bolalariga ortiqcha yuk bo‘lishni istamaydi.
+* Wer sich ständig {verausgabt}, wird irgendwann krank. | O‘zini doim holdan toydirgan oxiri kasal bo‘ladi.
+* Oft müssen Eltern beruflich {zurückstecken}. | Ota-onalar ko‘pincha kasbiy manfaatidan voz kechishga majbur.
+* {Unerbetene} Ratschläge führen leicht zu Streit. | So‘ralmagan maslahat oson janjalga olib keladi.
+* Ein ruhiges Gespräch kann den Konflikt {entschärfen}. | Tinch suhbat nizoni yumshatishi mumkin.
++ Man sollte rechtzeitig für das Alter vorsorgen. | Qarilik haqida o‘z vaqtida g‘am yeyish kerak.
++ Die Geschwister haben eine klare Absprache getroffen. | Aka-uka va opa-singillar aniq kelishuvga keldi.
++ Die Einsamkeit im Alter wird oft unterschätzt. | Keksalikdagi yolg‘izlik ko‘pincha yetarlicha baholanmaydi.
++ Nüchtern betrachtet ist die Sorge übertrieben. | Xolis qaraganda, bu xavotir bo‘rttirilgan.
++ Die Betreuung der Enkel muss man gut planen. | Nevaralar qarovini yaxshi rejalashtirish kerak.
+
+== 18
+die Abstimmung | ovoz berish
+die Wahlbeteiligung | saylovda qatnashish darajasi
+der Abgeordnete | deputat
+der Gemeinderat | mahalliy kengash
+der Haushalt | byudjet
+das Anliegen | dolzarb masala, iltimos
+sich einsetzen für | … uchun jon kuydirmoq
+mitbestimmen | qaror qabulida qatnashmoq
+auslosen | qur’a tashlab tanlamoq
+bindend | majburiy
+der Verdruss | hafsala pirligi, norozilik
+die Mehrheit | ko‘pchilik
+umstritten | bahsli
+vertagen | keyinga qoldirmoq
+die Falschmeldung | yolg‘on xabar
+die Quelle | manba
+täuschen | aldamoq
+gegensteuern | qarshi chora ko‘rmoq
+die Hürde | to‘siq
+die Mitsprache | fikr bildirish huquqi
+* Die {Wahlbeteiligung} ist in diesem Jahr gesunken. | Bu yil saylovda qatnashish darajasi pasaydi.
+* Der {Gemeinderat} entscheidet über den neuen Spielplatz. | Mahalliy kengash yangi o‘yin maydonchasi haqida qaror qiladi.
+* Die Sitzung wurde auf nächste Woche {vertagt}. | Majlis keyingi haftaga qoldirildi.
+* Die Bürger möchten bei großen Projekten {mitbestimmen}. | Fuqarolar katta loyihalarda qaror qabuliga qatnashmoqchi.
+* Die Teilnehmer wurden per Zufall {ausgelost}. | Ishtirokchilar qur’a bilan tanlandi.
+* Das Ergebnis der Abstimmung ist rechtlich {bindend}. | Ovoz berish natijasi huquqan majburiy.
+* Der {Verdruss} über die Politik wächst. | Siyosatdan hafsala pirligi ortmoqda.
++ Die Mehrheit der Abgeordneten stimmte dagegen. | Deputatlarning ko‘pchiligi qarshi ovoz berdi.
++ Wir setzen uns für mehr Mitsprache ein. | Biz ko‘proq fikr bildirish huquqi uchun kurashamiz.
++ Die Regierung muss rechtzeitig gegensteuern. | Hukumat o‘z vaqtida qarshi chora ko‘rishi kerak.
++ Der Haushalt ist in diesem Jahr besonders umstritten. | Bu yilgi byudjet ayniqsa bahsli.
++ Falschmeldungen können die Wähler leicht täuschen. | Yolg‘on xabarlar saylovchilarni osongina aldashi mumkin.
+
+== 19
+die Verantwortung | mas’uliyat
+das Gewissen | vijdon
+die Einwilligung | rozilik
+der Missstand | kamchilik, noqonuniy holat
+der Hinweisgeber | xabar beruvchi shaxs
+die Benachteiligung | kamsitish
+vertraulich | maxfiy
+haften für | … uchun javobgar bo‘lmoq
+vertretbar | oqlasa bo‘ladigan
+zulässig | ruxsat etilgan
+abwägen | taroziga solib ko‘rmoq
+rechtfertigen | oqlamoq
+die Versuchung | vasvasa
+die Nachsicht | kechirimlilik
+der Verrat | xiyonat, sotqinlik
+mitschuldig | aybga sherik
+der Nutzen | foyda
+widerrufen | bekor qilmoq (rozilikni)
+die Selbstbestimmung | o‘z taqdirini o‘zi belgilash
+auf taube Ohren stoßen | e’tiborsiz qolmoq
+* Ohne die {Einwilligung} der Patienten darf man nicht forschen. | Bemorlar roziligisiz tadqiqot o‘tkazib bo‘lmaydi.
+* Der Hinweisgeber hat den {Missstand} öffentlich gemacht. | Xabar beruvchi noqonuniy holatni oshkor qildi.
+* Seine Zustimmung kann man jederzeit {widerrufen}. | Rozilikni istalgan vaqtda bekor qilish mumkin.
+* Wer schweigt, macht sich {mitschuldig}. | Jim turgan aybga sherik bo‘ladi.
+* Unsere Warnungen stießen auf taube {Ohren}. | Ogohlantirishlarimiz e’tiborsiz qoldi.
+* Er konnte der {Versuchung} nicht widerstehen. | U vasvasaga qarshi tura olmadi.
+* Nichts kann einen solchen {Verrat} {rechtfertigen}. | Bunday xiyonatni hech narsa oqlay olmaydi.
++ Sein Gewissen ließ ihm keine Ruhe. | Vijdoni unga tinchlik bermadi.
++ Die Selbstbestimmung des Patienten hat Vorrang. | Bemorning o‘z taqdirini o‘zi belgilashi ustuvor.
++ Man muss Nutzen und Risiken sorgfältig abwägen. | Foyda va xavfni diqqat bilan taroziga solib ko‘rish kerak.
++ Ist eine solche Benachteiligung überhaupt zulässig? | Bunday kamsitish umuman ruxsat etilganmi?
++ Der Arzt haftet für seine Fehler. | Shifokor o‘z xatolari uchun javobgar.
+
+== 20
+die Nachhaltigkeit | barqarorlik
+die Verschwendung | isrofgarchilik
+die Haltbarkeit | saqlanish muddati
+verderblich | tez buziladigan
+der Vorrat | zaxira
+der Abfall | chiqindi
+entsorgen | chiqindiga tashlamoq
+der Anbau | yetishtirish, ekish
+die Ernte | hosil
+der Ackerboden | haydaladigan yer
+fruchtbar | unumdor
+die Weide | yaylov
+saisonal | mavsumiy
+die Zutat | masalliq
+zubereiten | tayyorlamoq (ovqat)
+die Abgabe | yig‘im, soliq
+belasten | og‘irlik qilmoq
+der Kreislauf | aylanma sikl
+die Überproduktion | ortiqcha ishlab chiqarish
+Wert legen auf | … ga ahamiyat bermoq
+* Frischer Fisch ist leicht {verderblich}. | Yangi baliq tez buziladi.
+* Die {Haltbarkeit} von frischer Milch ist begrenzt. | Yangi sutning saqlanish muddati cheklangan.
+* Alte Batterien darf man nicht im Hausmüll {entsorgen}. | Eski batareyalarni uy chiqindisiga tashlab bo‘lmaydi.
+* Auf diesem {fruchtbaren} Boden wächst fast alles. | Bu unumdor yerda deyarli hamma narsa o‘sadi.
+* Die Kühe stehen den ganzen Sommer auf der {Weide}. | Sigirlar butun yoz yaylovda turadi.
+* Ich lege großen {Wert} auf regionale Produkte. | Mahalliy mahsulotlarga katta ahamiyat beraman.
+* Die {Überproduktion} führt zu enormer {Verschwendung}. | Ortiqcha ishlab chiqarish katta isrofga olib keladi.
++ Saisonales Gemüse belastet die Umwelt weniger. | Mavsumiy sabzavot atrof-muhitga kamroq yuk bo‘ladi.
++ Aus wenigen Zutaten lässt sich viel zubereiten. | Oz masalliqdan ko‘p narsa tayyorlash mumkin.
++ Die Ernte fiel in diesem Jahr sehr gut aus. | Bu yil hosil juda yaxshi bo‘ldi.
++ Abfälle sollten wieder in den Kreislauf gelangen. | Chiqindilar yana aylanma siklga qaytishi kerak.
++ Über eine Abgabe auf Zucker wird diskutiert. | Shakarga yig‘im joriy etish muhokama qilinmoqda.
+
+== 21
+die Verständigung | o‘zaro tushunish
+das Missverständnis | anglashilmovchilik
+die Umgangssprache | so‘zlashuv tili
+die Anrede | murojaat shakli
+duzen | sensirab gapirmoq
+die Sitte | urf-odat
+üblich | odatiy
+aufdringlich | xiralik qiluvchi
+behutsam | ehtiyotkorlik bilan
+die Grobheit | qo‘pollik
+mitschwingen | ohangda sezilib turmoq
+bloßstellen | izza qilmoq
+die Geste | imo-ishora
+der Blickkontakt | ko‘z bilan aloqa
+das Gespür | sezgi, farosat
+das Gegenüber | suhbatdosh
+belanglos | ahamiyatsiz
+das Bedauern | afsuslanish
+dolmetschen | og‘zaki tarjima qilmoq
+die Schublade | (bu yerda) qolip, tamg‘a
+* Durch ein {Missverständnis} kam es zum Streit. | Anglashilmovchilik sabab janjal chiqdi.
+* In vielen Firmen {duzen} sich heute die Kollegen. | Bugun ko‘p firmalarda hamkasblar bir-birini sensiraydi.
+* Der Verkäufer war mir etwas zu {aufdringlich}. | Sotuvchi menga biroz xiralik qildi.
+* In Japan ist es {üblich}, sich zu verbeugen. | Yaponiyada ta’zim qilish odatiy hol.
+* Er wollte niemanden vor der Gruppe {bloßstellen}. | U hech kimni guruh oldida izza qilishni istamadi.
+* In ihrer Stimme {schwang} leises Bedauern {mit}. | Uning ovozida yengil afsus sezilib turdi.
+* Man sollte Menschen nicht in {Schubladen} stecken. | Odamlarga tamg‘a bosmaslik kerak.
++ Blickkontakt wird nicht überall gleich verstanden. | Ko‘z bilan aloqa hamma joyda bir xil tushunilmaydi.
++ Die Anrede sollte man sehr behutsam wählen. | Murojaat shaklini juda ehtiyotkorlik bilan tanlash kerak.
++ Sie hat ein gutes Gespür für ihr Gegenüber. | U suhbatdoshini yaxshi his qiladi.
++ Wer dolmetschen will, muss auch die Sitten kennen. | Tarjima qilmoqchi bo‘lgan urf-odatlarni ham bilishi kerak.
++ Eine kleine Geste kann die Verständigung erleichtern. | Kichik imo-ishora o‘zaro tushunishni osonlashtiradi.
+
+== 22
+die Vorbereitung | tayyorgarlik
+das Zertifikat | sertifikat
+die Aufgabenstellung | topshiriq sharti
+nachweisen | isbotlamoq, tasdiqlamoq
+bewerten | baholamoq
+der Maßstab | o‘lchov, mezon
+die Rückmeldung | fikr-mulohaza (javob)
+die Gliederung | reja, tuzilish
+auswendig | yoddan
+die Aufregung | hayajon
+scheitern | muvaffaqiyatsizlikka uchramoq
+vorbeugen | oldini olmoq
+sich abfragen | o‘zini tekshirmoq
+festigen | mustahkamlamoq
+der Stoff | o‘quv materiali
+das Attest | tibbiy ma’lumotnoma
+die Gebühr | to‘lov
+ausschlaggebend | hal qiluvchi
+eingehen auf | … ga e’tibor berib javob qaytarmoq
+zur Verfügung stehen | xizmatida bo‘lmoq
+* Lesen Sie zuerst die {Aufgabenstellung} genau durch. | Avval topshiriq shartini diqqat bilan o‘qing.
+* Ein guter Text braucht eine klare {Gliederung}. | Yaxshi matnga aniq reja kerak.
+* Nach dem Test erhalten Sie eine ausführliche {Rückmeldung}. | Testdan keyin batafsil fikr-mulohaza olasiz.
+* Wer krank ist, muss ein {Attest} vorlegen. | Kasal bo‘lgan tibbiy ma’lumotnoma taqdim etishi kerak.
+* Den ganzen {Stoff} kann man nicht an einem Tag lernen. | Butun o‘quv materialini bir kunda o‘rganib bo‘lmaydi.
+* In der Diskussion sollte man auf den Partner {eingehen}. | Bahsda sherikning fikriga e’tibor berib javob qaytarish kerak.
+* Für die Note ist die mündliche Prüfung {ausschlaggebend}. | Bahoda og‘zaki imtihon hal qiluvchi.
++ Auswendig gelernte Sätze klingen oft unnatürlich. | Yodlab olingan gaplar ko‘pincha g‘ayritabiiy eshitiladi.
++ Die Prüfer bewerten nach festen Maßstäben. | Imtihon oluvchilar qat’iy mezonlar bo‘yicha baholaydi.
++ Gegen die Aufregung hilft eine gute Vorbereitung. | Hayajonga yaxshi tayyorgarlik yordam beradi.
++ Vor der Prüfung kann man sich gegenseitig abfragen. | Imtihondan oldin bir-birini tekshirish mumkin.
++ Für Fragen stehen wir Ihnen gern zur Verfügung. | Savollar bo‘yicha bajonidil xizmatingizdamiz.

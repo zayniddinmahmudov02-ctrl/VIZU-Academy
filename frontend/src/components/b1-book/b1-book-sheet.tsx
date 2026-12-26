@@ -7,6 +7,7 @@ import type { B1Block, B1Layout, B1SectionItem, B1SectionKey } from "@/features/
 import { useTranslation } from "@/lib/i18n/use-translation";
 
 import { AudioBar, BookCrop, BookNotes, BookPage, LearnedTick } from "./book-blocks";
+import { BookQuiz } from "./book-quiz";
 import { ResponsePanel } from "./book-response";
 import { SubmitBar } from "./book-submit";
 
@@ -27,6 +28,7 @@ export default function B1BookSheet({ lessonId, layout, section }: { lessonId: s
       case "audio": return <AudioBar key={`${b.file}-${i}`} ctx={ctx} file={b.file} />;
       case "learned": return <LearnedTick key={b.id} block={b} />;
       case "notes": return <BookNotes key={b.id} block={b} />;
+      case "quiz": return <BookQuiz key={b.id} block={b} />;
       case "response": return <ResponsePanel key={b.id} block={b} section={section} renderModel={(m) => m.map(block)} />;
       case "submit": return <SubmitBar key={`${b.section}-submit`} block={b} />;
     }

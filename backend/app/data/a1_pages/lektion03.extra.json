@@ -1,0 +1,150 @@
+{
+ "sections": {
+  "lesen": [
+   {
+    "type": "quiz",
+    "id": "quiz-lesen",
+    "title": "Matnni o‘qing va javob bering.",
+    "items": [
+     {
+      "id": "xl1",
+      "type": "tf",
+      "text": "Tom ist Koch."
+     },
+     {
+      "id": "xl2",
+      "type": "tf",
+      "text": "Anna arbeitet in einem anderen Restaurant."
+     },
+     {
+      "id": "xl3",
+      "type": "tf",
+      "text": "Heute ist das Restaurant leer."
+     },
+     {
+      "id": "xl4",
+      "type": "tf",
+      "text": "Tom hat Gemüse und Fleisch vorbereitet."
+     },
+     {
+      "id": "xl5",
+      "type": "tf",
+      "text": "Anna ist schnell und freundlich."
+     },
+     {
+      "id": "xl6",
+      "type": "choice",
+      "text": "Was ist Anna von Beruf?",
+      "options": {
+       "a": "Köchin",
+       "b": "Kellnerin",
+       "c": "Lehrerin"
+      }
+     },
+     {
+      "id": "xl7",
+      "type": "choice",
+      "text": "Warum ist Tom zufrieden?",
+      "options": {
+       "a": "Er hat heute frei.",
+       "b": "Die Gäste mögen das Essen.",
+       "c": "Das Restaurant ist leer."
+      }
+     },
+     {
+      "id": "xl8",
+      "type": "gap",
+      "text": "Am Ende des Tages ist Anna ___, aber sie hat alles gut gemacht."
+     }
+    ]
+   },
+   {
+    "type": "submit",
+    "section": "lesen"
+   }
+  ],
+  "hoeren": [
+   {
+    "type": "quiz",
+    "id": "quiz-hoeren",
+    "title": "Audioni tinglang va javob bering.",
+    "items": [
+     {
+      "id": "xh1",
+      "type": "choice",
+      "text": "Für wie viele Personen ist der Tisch?",
+      "options": {
+       "a": "für zwei",
+       "b": "für drei",
+       "c": "für vier"
+      }
+     },
+     {
+      "id": "xh2",
+      "type": "choice",
+      "text": "Was möchte der erste Gast trinken?",
+      "options": {
+       "a": "einen Apfelsaft",
+       "b": "ein Glas Wasser",
+       "c": "einen Kaffee"
+      }
+     },
+     {
+      "id": "xh3",
+      "type": "choice",
+      "text": "Worauf hat der zweite Gast Lust?",
+      "options": {
+       "a": "auf einen Apfelsaft",
+       "b": "auf eine Cola",
+       "c": "auf einen Tee"
+      }
+     },
+     {
+      "id": "xh4",
+      "type": "choice",
+      "text": "Was nimmt der erste Gast?",
+      "options": {
+       "a": "eine Pizza",
+       "b": "das Schnitzel mit Pommes",
+       "c": "einen Salat"
+      }
+     },
+     {
+      "id": "xh5",
+      "type": "choice",
+      "text": "Welche Pizza nimmt der zweite Gast?",
+      "options": {
+       "a": "Salami",
+       "b": "Margherita",
+       "c": "Funghi"
+      }
+     },
+     {
+      "id": "xh6",
+      "type": "tf",
+      "text": "Die Gäste haben Allergien."
+     },
+     {
+      "id": "xh7",
+      "type": "tf",
+      "text": "Das Essen war sehr lecker."
+     },
+     {
+      "id": "xh8",
+      "type": "tf",
+      "text": "Die Gäste möchten noch ein Dessert."
+     },
+     {
+      "id": "xh9",
+      "type": "tf",
+      "text": "Der Kellner bringt die Rechnung."
+     }
+    ]
+   },
+   {
+    "type": "submit",
+    "section": "hoeren"
+   }
+  ]
+ }
+}

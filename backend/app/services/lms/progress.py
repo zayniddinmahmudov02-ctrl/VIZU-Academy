@@ -232,7 +232,12 @@ def _book_parts(db: Session, user_id, lesson: Lesson) -> dict[str, dict] | None:
         if kind == "GRAMMATIK":
             parts[kind]["with_task"] = book_answers.has_grammar_task(data)
     if book_answers.cells_of(data, "wortschatz"):
-        parts["WORTSCHATZ"] = {"status": PROGRESS_COMPLETED if answers.get("learn") == "1" else PROGRESS_NOT_STARTED, "score": None, "detail": None}
+        # the "learned" tick or every Wortschatz test done once; the tests' score is shown either way
+        tests = _wortschatz_tests_part(db, user_id, lesson.id)
+        status = tests["status"] if tests else PROGRESS_NOT_STARTED
+        if answers.get("learn") == "1":
+            status = PROGRESS_COMPLETED
+        parts["WORTSCHATZ"] = {"status": status, "score": tests["score"] if tests else None, "detail": None}
     return parts
 
 

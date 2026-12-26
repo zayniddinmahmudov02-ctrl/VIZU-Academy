@@ -16,8 +16,8 @@ import SkillTest from "./skill-test";
 
 export const exercisesKey = (lessonId: string, skill: ExerciseSkill) => ["lesson-exercises", lessonId, skill];
 
-export function useExercises(lessonId: string, skill: ExerciseSkill) {
-  return useQuery({ queryKey: exercisesKey(lessonId, skill), queryFn: () => getExercises(lessonId, skill) });
+export function useExercises(lessonId: string, skill: ExerciseSkill, enabled = true) {
+  return useQuery({ queryKey: exercisesKey(lessonId, skill), queryFn: () => getExercises(lessonId, skill), enabled });
 }
 
 /** Every published exercise set of one skill, each a server-graded test

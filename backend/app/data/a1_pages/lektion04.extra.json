@@ -1,0 +1,77 @@
+{
+ "sections": {
+  "lesen": [
+   {
+    "type": "quiz",
+    "id": "quiz-lesen",
+    "title": "Matnni o‘qing va javob bering.",
+    "items": [
+     {
+      "id": "xl1",
+      "type": "tf",
+      "text": "Nikos Zimmer ist klein, aber gemütlich."
+     },
+     {
+      "id": "xl2",
+      "type": "tf",
+      "text": "Nikos Fenster ist klein."
+     },
+     {
+      "id": "xl3",
+      "type": "tf",
+      "text": "Maria ist Nikos Schwester."
+     },
+     {
+      "id": "xl4",
+      "type": "tf",
+      "text": "An Marias Wand hängen Fotos."
+     },
+     {
+      "id": "xl5",
+      "type": "tf",
+      "text": "Albert hat keinen Computer."
+     },
+     {
+      "id": "xl6",
+      "type": "choice",
+      "text": "Wo steht Nikos Lampe?",
+      "options": {
+       "a": "neben dem Bett",
+       "b": "auf dem Schrank",
+       "c": "unter dem Tisch"
+      }
+     },
+     {
+      "id": "xl7",
+      "type": "choice",
+      "text": "Wie ist Marias Zimmer?",
+      "options": {
+       "a": "klein und dunkel",
+       "b": "schön und sauber",
+       "c": "groß und modern"
+      }
+     },
+     {
+      "id": "xl8",
+      "type": "choice",
+      "text": "Was macht Albert in seinem Zimmer?",
+      "options": {
+       "a": "Er macht seine Hausaufgaben.",
+       "b": "Er kocht.",
+       "c": "Er spielt Gitarre."
+      }
+     },
+     {
+      "id": "xl9",
+      "type": "gap",
+      "text": "In Nikos Zimmer gibt es ein Bett, einen Tisch und einen ___."
+     }
+    ]
+   },
+   {
+    "type": "submit",
+    "section": "lesen"
+   }
+  ]
+ }
+}

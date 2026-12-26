@@ -18,12 +18,12 @@ test("a Wiederholung after every third lesson and the closing test after the las
   assert.deepEqual(wegUnits(null), []);
 });
 
-test("A1 has no Frage des Themas, A2-C1 get it right after Wortschatz", () => {
-  assert.deepEqual(wegSheets("A1"), ["video", "wortschatz", "grammatik", "lesen", "hoeren", "schreiben", "sprechen", "natijalar"]);
+test("A1 has no Frage des Themas, A2-C1 get it after Wortschatz and its test", () => {
+  assert.deepEqual(wegSheets("A1"), ["video", "wortschatz", "wtest", "grammatik", "lesen", "hoeren", "schreiben", "sprechen", "natijalar"]);
   for (const level of ["A2", "B1", "B2", "C1"]) {
     const s = wegSheets(level);
-    assert.equal(s.length, 9);
-    assert.equal(s[s.indexOf("wortschatz") + 1], "frage");
+    assert.equal(s.length, 10);
+    assert.deepEqual(s.slice(1, 4), ["wortschatz", "wtest", "frage"]);
   }
 });
 

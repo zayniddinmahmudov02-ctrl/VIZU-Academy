@@ -9,13 +9,14 @@ import type { CompetencyKind, WegSectionKey } from "./types";
 export const WEG_COLOR: Record<string, string> = { A1: "#1565d8", A2: "#16874a", B1: "#f26a00", B2: "#800f2f", C1: "#5b2a9d" };
 export const WEG_LEVELS = ["A1", "A2", "B1", "B2", "C1"] as const;
 
-export type WegSheet = "video" | "frage" | "wortschatz" | "grammatik" | "lesen" | "hoeren" | "schreiben" | "sprechen" | "natijalar" | "wiederholung";
+export type WegSheet = "video" | "frage" | "wortschatz" | "wtest" | "grammatik" | "lesen" | "hoeren" | "schreiben" | "sprechen" | "natijalar" | "wiederholung";
 
-/** Sheet order: A1 has no "Frage des Themas"; A2-C1 add it after Wortschatz (owner's rule). */
+/** Sheet order: A1 has no "Frage des Themas"; A2-C1 add it after Wortschatz (owner's rule). The Wortschatz test belongs to Wortschatz and stands right after it; the lesson view
+ * hides it for a lesson without test sets. */
 export function wegSheets(level: string | null | undefined): WegSheet[] {
-  const base: WegSheet[] = ["video", "wortschatz", "grammatik", "lesen", "hoeren", "schreiben", "sprechen", "natijalar"];
+  const base: WegSheet[] = ["video", "wortschatz", "wtest", "grammatik", "lesen", "hoeren", "schreiben", "sprechen", "natijalar"];
   if ((level ?? "").toUpperCase() === "A1") return base;
-  base.splice(2, 0, "frage");
+  base.splice(base.indexOf("wtest") + 1, 0, "frage");
   return base;
 }
 
@@ -34,6 +35,7 @@ export const SHEET_TITLE: Record<WegSheet, string> = {
   video: "Video dars",
   frage: "Frage des Themas",
   wortschatz: "Wortschatz",
+  wtest: "Wortschatz-Test",
   grammatik: "Grammatik",
   lesen: "Lesen",
   hoeren: "Hören",

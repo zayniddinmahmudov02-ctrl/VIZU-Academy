@@ -1,0 +1,168 @@
+{
+ "answers": {
+  "xg1": {
+   "section": "grammatik",
+   "accept": [
+    "b"
+   ]
+  },
+  "xg2": {
+   "section": "grammatik",
+   "accept": [
+    "a"
+   ]
+  },
+  "xg3": {
+   "section": "grammatik",
+   "accept": [
+    "b"
+   ]
+  },
+  "xg4": {
+   "section": "grammatik",
+   "accept": [
+    "c"
+   ]
+  },
+  "xg5": {
+   "section": "grammatik",
+   "accept": [
+    "a"
+   ]
+  },
+  "xg6": {
+   "section": "grammatik",
+   "accept": [
+    "b"
+   ]
+  },
+  "xg7": {
+   "section": "grammatik",
+   "accept": [
+    "a"
+   ]
+  },
+  "xg8": {
+   "section": "grammatik",
+   "accept": [
+    "c"
+   ]
+  },
+  "xg9": {
+   "section": "grammatik",
+   "accept": [
+    "R"
+   ]
+  },
+  "xg10": {
+   "section": "grammatik",
+   "accept": [
+    "F"
+   ]
+  },
+  "xg11": {
+   "section": "grammatik",
+   "accept": [
+    "ß",
+    "ss"
+   ]
+  },
+  "xl1": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "xl2": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "xl3": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "xl4": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "xl5": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "xl6": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "xl7": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "xl8": {
+   "section": "lesen",
+   "accept": [
+    "9",
+    "neun"
+   ]
+  },
+  "xh1": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "xh2": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "xh3": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "xh4": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "xh5": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "xh6": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "xh7": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "xh8": {
+   "section": "hoeren",
+   "accept": [
+    "a"
+   ]
+  }
+ }
+}

@@ -1,6 +1,6 @@
 """Answers of the A1 / A2 / B1 / B2 book-page lessons: saving the cells, handing in the closed sections, grading them on the server, the hand-in tasks.
 
-* Cells (`tf`, `gap`, `choice`, `text`), the Wortschatz tick and the notes are saved in `B1BookAnswers.answers` (cell id -> text).
+* Cells (`tf`, `gap`, `choice`, `text`) on a page or items of an added `quiz` block, the Wortschatz tick and the notes are saved in `B1BookAnswers.answers` (cell id -> text).
 * Lesen / Hören are closed (richtig-falsch, gaps): graded here against the server-only keys. A section whose keys are still "unconfirmed"
   (the owner has not checked them) is NEVER shown as right / wrong to the student and counts as "pending"; once the owner sets the status to
   "confirmed" in the keys file the saved answers are graded on the next read, no student action needed.
@@ -31,7 +31,7 @@ MAX_CELLS = 400
 
 
 def cells_of(data: dict, section: str | None = None) -> dict[str, str]:
-    """cell id -> cell type for one section (or all): tf / gap / text cells, the Wortschatz tick ("learned") and the notes of responses."""
+    """cell id -> cell type for one section (or all): tf / gap / text cells and quiz items, the Wortschatz tick ("learned") and the notes of responses."""
     found: dict[str, str] = {}
     sections = data.get("sections") or {}
     for name, items in sections.items():
@@ -39,8 +39,8 @@ def cells_of(data: dict, section: str | None = None) -> dict[str, str]:
             continue
 
         def visit(block: dict, _m: str | None) -> None:
-            if block.get("type") == "page":
-                for cell in block.get("cells", []):
+            if block.get("type") in ("page", "quiz"):
+                for cell in block.get("cells" if block["type"] == "page" else "items", []):
                     found[cell["id"]] = cell["type"]
             elif block.get("type") == "learned":
                 found[block["id"]] = "learned"

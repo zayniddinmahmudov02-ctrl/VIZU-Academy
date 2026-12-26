@@ -1,0 +1,107 @@
+{
+ "answers": {
+  "xl1": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "xl2": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "xl3": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "xl4": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "xl5": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "xl6": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "xl7": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "xl8": {
+   "section": "lesen",
+   "accept": [
+    "müde",
+    "muede"
+   ]
+  },
+  "xh1": {
+   "section": "hoeren",
+   "accept": [
+    "a"
+   ]
+  },
+  "xh2": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "xh3": {
+   "section": "hoeren",
+   "accept": [
+    "a"
+   ]
+  },
+  "xh4": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "xh5": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "xh6": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "xh7": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "xh8": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "xh9": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  }
+ }
+}

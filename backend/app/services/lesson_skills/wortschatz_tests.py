@@ -265,7 +265,7 @@ def _dedupe(questions: list[dict]) -> list[dict]:
     return out
 
 
-def build_sets(words: list) -> list[dict]:
+def build_sets(words: list, limit: int = MAX_QUESTIONS) -> list[dict]:
     """The lesson's Wortschatz test sets: [{"key", "title", "instruction",
     "source": "vizu", "questions": [...]}] — a type with fewer than
     MIN_QUESTIONS possible questions is left out."""
@@ -274,13 +274,13 @@ def build_sets(words: list) -> list[dict]:
     half_a, half_b = meaning[0::2], meaning[1::2]
     with_sentence = [w for w in words if _sentence_gap(w)]
     built = {
-        "bedeutung": _bedeutung(_spread(half_a), words),
-        "uebersetzung": _uebersetzung(_spread(half_b), words),
-        "artikel": _spread(_artikel(words)),
-        "plural": _spread(_plural(words)),
-        "verbformen": _spread(_verbformen(words)),
-        "luecke": _spread(_luecke(with_sentence[0::2])),
-        "kontext": _spread(_kontext(with_sentence[1::2], words)),
+        "bedeutung": _bedeutung(_spread(half_a, limit), words),
+        "uebersetzung": _uebersetzung(_spread(half_b, limit), words),
+        "artikel": _spread(_artikel(words), limit),
+        "plural": _spread(_plural(words), limit),
+        "verbformen": _spread(_verbformen(words), limit),
+        "luecke": _spread(_luecke(with_sentence[0::2]), limit),
+        "kontext": _spread(_kontext(with_sentence[1::2], words), limit),
     }
     out = []
     for key in ORDER:

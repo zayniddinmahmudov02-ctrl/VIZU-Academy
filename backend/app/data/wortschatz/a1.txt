@@ -1,0 +1,912 @@
+# A1 Wortschatz-Test. Words = the lesson's own Wortschatz pages of the book (VIZU-Deutsch A1); sentences written by VIZU with those words.
+# Format: "== <lesson>" / "word | translation" / "* sentence with {gap} | translation" / "+ sentence to build | translation [| other order]"
+# "(Pl.)" after a word = plural form (no article question). Checked by app/scripts/book_wortschatz_tests.py and tests/test_book_wortschatz.py.
+
+== 1
+ich | men
+du | sen
+er | u (o‘g‘il/erkak)
+sie | u (qiz/ayol)
+wir | biz
+ihr | sizlar
+sie | ular
+die Schule | maktab
+lernen | o‘rganmoq
+der Deutschunterricht | nemis tili darsi
+das Buch | kitob
+das Heft | daftar
+der Stift | ruchka
+die Mutter | ona
+der Vater | ota
+der Bruder | aka / uka
+die Schwester | opa / singil
+die Familie | oila
+der Freund | do‘st (o‘g‘il bola)
+die Freundin | do‘st (qiz bola)
+Fußball spielen | futbol o‘ynamoq
+malen | rasm chizmoq
+Musik hören | musiqa tinglamoq
+lesen | o‘qimoq
+schwimmen | suzmoq
+Rad fahren | velosiped haydamoq
+der Morgen | tong
+der Tag | kun
+der Abend | kechqurun
+die Nacht | tun
+der Montag | dushanba
+der Dienstag | seshanba
+der Mittwoch | chorshanba
+der Donnerstag | payshanba
+der Freitag | juma
+der Samstag | shanba
+der Sonntag | yakshanba
+sonnig | quyoshli
+warm | iliq
+kalt | sovuq
+regnerisch | yomg‘irli
+windig | shamolli
+der Frühling | bahor
+der Sommer | yoz
+der Herbst | kuz
+der Winter | qish
+kommen | kelmoq
+wohnen | yashamoq
+gehen | bormoq
+mögen | yoqtirmoq
+danke | rahmat
+bitte | iltimos
+ja | ha
+nein | yo‘q
+* Ich {gehe} in die Schule. | Men maktabga boraman.
+* Wir {lernen} Deutsch. | Biz nemis tilini o‘rganamiz.
+* Meine {Mutter} heißt Malika. | Onamning ismi Malika.
+* Mein {Bruder} spielt gern Fußball. | Akam futbol o‘ynashni yaxshi ko‘radi.
+* Im {Winter} ist es sehr kalt. | Qishda havo juda sovuq.
+* Heute ist es {sonnig}. | Bugun havo quyoshli.
+* Ich {komme} aus Usbekistan. | Men O‘zbekistondanman.
+* Anna liest ein {Buch}. | Anna kitob o‘qiyapti.
+* Wir {wohnen} in Taschkent. | Biz Toshkentda yashaymiz.
++ Ich lerne Deutsch in der Schule. | Men maktabda nemis tilini o‘rganaman.
++ Meine Schwester hört gern Musik. | Opam musiqa tinglashni yaxshi ko‘radi.
++ Am Sonntag spiele ich Fußball. | Yakshanba kuni futbol o‘ynayman. | Ich spiele am Sonntag Fußball
++ Er hat ein Heft und einen Stift. | Uning daftari va ruchkasi bor.
++ Wir mögen den Sommer. | Biz yozni yoqtiramiz.
++ Kommst du aus Usbekistan? | Sen O‘zbekistondanmisan?
+
+== 2
+wohnen | yashamoq
+gehen | bormoq, yurmoq
+kommen | kelmoq
+arbeiten | ishlamoq
+lernen | o‘rganmoq
+lesen | o‘qimoq
+spielen | o‘ynamoq
+essen | yemoq
+trinken | ichmoq
+kochen | pishirmoq
+schlafen | uxlamoq
+sehen | ko‘rmoq
+sprechen | gapirmoq
+lieben | sevmoq
+helfen | yordam bermoq
+tanzen | raqsga tushmoq
+der Vater | ota
+die Mutter | ona
+der Sohn | o‘g‘il (farzand)
+die Tochter | qiz (farzand)
+der Bruder | aka / uka
+die Schwester | opa / singil
+der Großvater | bobo
+die Großmutter | buvi
+der Onkel | amaki / tog‘a
+die Tante | xola / amma
+der Cousin | amakivachcha, xolavachcha (o‘g‘il)
+die Cousine | amakivachcha, xolavachcha (qiz)
+der Neffe | jiyan (o‘g‘il)
+die Nichte | jiyan (qiz)
+der Ehemann | er (turmush o‘rtog‘i)
+die Ehefrau | xotin
+die Schwiegermutter | qaynona
+der Schwiegervater | qaynota
+die Schwägerin | qaynopa / qaynsingil
+der Schwager | qaynog‘a / qayni
+der Enkel | nabira (o‘g‘il)
+die Enkelin | nabira (qiz)
+* Mein Vater {arbeitet} in einer Schule. | Otam maktabda ishlaydi.
+* Meine Mutter {kocht} das Essen. | Onam ovqat pishiryapti.
+* Die {Großmutter} erzählt eine Geschichte. | Buvi ertak aytib beryapti.
+* Ich {trinke} gern Tee. | Men choy ichishni yaxshi ko‘raman.
+* Das Baby {schläft} schon. | Chaqaloq allaqachon uxlayapti.
+* Mein {Onkel} ist der Bruder von meinem Vater. | Amakim otamning akasi.
+* Wir {sprechen} zu Hause Usbekisch. | Biz uyda o‘zbekcha gaplashamiz.
+* Die {Tochter} meiner Schwester ist meine Nichte. | Opamning qizi mening jiyanim.
++ Ich helfe meiner Mutter. | Men onamga yordam beraman.
++ Mein Großvater liest die Zeitung. | Bobom gazeta o‘qiyapti.
++ Die Kinder spielen im Garten. | Bolalar bog‘da o‘ynayapti.
++ Wo wohnt deine Tante? | Xolang qayerda yashaydi?
++ Meine Cousine tanzt sehr gern. | Xolavachcham raqsga tushishni juda yaxshi ko‘radi.
++ Ich liebe meine Familie. | Men oilamni yaxshi ko‘raman.
+
+== 3
+der Mann | erkak, odam
+die Frau | ayol
+das Kind | bola
+der Vater | ota
+die Mutter | ona
+der Freund | do‘st (erkak)
+die Freundin | do‘st (ayol)
+die Kinder (Pl.) | bolalar
+der Kellner | ofitsiant
+die Kellnerin | ofitsiant ayol
+das Buch | kitob
+das Handy | telefon
+der Stift | ruchka
+die Lampe | chiroq
+das Auto | mashina
+der Schlüssel | kalit
+das Spielzeug | o‘yinchoq
+das Kleid | ko‘ylak
+haben | ega bo‘lmoq
+sein | bo‘lmoq
+lesen | o‘qimoq
+sehen | ko‘rmoq
+geben | bermoq
+nehmen | olmoq
+arbeiten | ishlamoq
+kochen | pishirmoq
+trinken | ichmoq
+essen | yemoq
+bezahlen | to‘lamoq
+finden | topmoq
+schlafen | uxlamoq
+lernen | o‘rganmoq
+mögen | yoqtirmoq
+brauchen | kerak bo‘lmoq
+es gibt | bor (mavjud)
+gut | yaxshi
+lecker | mazali
+frisch | yangi (uzilgan)
+groß | katta
+klein | kichik
+schön | chiroyli
+sauber | toza
+freundlich | muloyim, samimiy
+beschäftigt | band
+müde | charchagan
+zufrieden | mamnun
+hungrig | qorni och
+durstig | chanqagan
+glücklich | baxtli
+voll | to‘la, gavjum
+schnell | tez
+manchmal | ba’zan
+das Restaurant | restoran
+der Tisch | stol
+der Stuhl | stul
+die Speisekarte | menyu
+das Essen | taom
+das Getränk | ichimlik
+die Rechnung | hisob
+der Kaffee | qahva
+der Saft | sharbat
+das Wasser | suv
+das Brot | non
+die Pizza | pitsa
+das Schnitzel | shnitsel
+die Pommes (Pl.) | kartoshka fri
+* Der {Kellner} bringt die Speisekarte. | Ofitsiant menyuni olib keladi.
+* Ich {nehme} das Schnitzel mit Pommes. | Men kartoshka fri bilan shnitsel olaman.
+* Die Pizza ist sehr {lecker}. | Pitsa juda mazali.
+* Ich bin {durstig} und trinke ein Glas Wasser. | Men chanqaganman va bir stakan suv ichyapman.
+* Wir möchten die {Rechnung} bitte. | Hisobni bersangiz.
+* Ich {habe} heute viel Arbeit. | Bugun ishim ko‘p.
+* Das Restaurant ist heute sehr {voll}. | Restoran bugun juda gavjum.
+* Sie {bezahlt} das Essen. | U ovqat uchun to‘layapti.
++ Wir haben einen Tisch für zwei Personen. | Bizda ikki kishilik stol bor.
++ Ich trinke gern Apfelsaft. | Men olma sharbatini ichishni yaxshi ko‘raman.
++ Die Kellnerin ist sehr freundlich. | Ofitsiant ayol juda muloyim.
++ Es gibt frisches Brot. | Yangi non bor.
++ Die Kinder sind müde und hungrig. | Bolalar charchagan va qorni och.
++ Hast du meinen Schlüssel gesehen? | Kalitimni ko‘rdingmi?
+
+== 4
+das Schlafzimmer | yotoqxona
+das Wohnzimmer | mehmonxona
+die Küche | oshxona
+das Badezimmer | hammom
+das Kinderzimmer | bolalar xonasi
+das Arbeitszimmer | ish xonasi
+der Flur | yo‘lak
+das Esszimmer | ovqatlanish xonasi
+der Balkon | balkon
+der Garten | bog‘
+das Bett | karavot
+der Tisch | stol
+der Stuhl | stul
+der Schrank | shkaf
+der Kleiderschrank | kiyim shkafi
+der Schreibtisch | yozuv stoli
+das Regal | javon
+das Sofa | divan
+der Sessel | kreslo
+die Lampe | chiroq
+der Teppich | gilam
+der Spiegel | ko‘zgu
+die Kommode | komod
+das Fenster | deraza
+die Tür | eshik
+der Vorhang | parda
+die Wand | devor
+das Bild | rasm
+die Uhr | soat
+der Fernseher | televizor
+der Kühlschrank | muzlatkich
+der Herd | plita
+die Waschmaschine | kir yuvish mashinasi
+das Waschbecken | qo‘l yuvgich
+schön | chiroyli
+sauber | toza
+groß | katta
+klein | kichik
+hell | yorug‘
+gemütlich | shinam, qulay
+* Die Milch ist im {Kühlschrank}. | Sut muzlatkichda.
+* Ich schlafe im {Schlafzimmer}. | Men yotoqxonada uxlayman.
+* Wir kochen in der {Küche}. | Biz oshxonada ovqat pishiramiz.
+* Das Bild hängt an der {Wand}. | Rasm devorda osilib turibdi.
+* Die Bücher stehen im {Regal}. | Kitoblar javonda turibdi.
+* Mein Zimmer ist klein, aber {gemütlich}. | Xonam kichik, lekin shinam.
+* Bitte mach die {Tür} zu. | Iltimos, eshikni yop.
+* Ich sehe mich im {Spiegel}. | Men o‘zimni ko‘zguda ko‘ryapman.
++ Auf meinem Tisch steht eine Lampe. | Stolimda chiroq turibdi. | Eine Lampe steht auf meinem Tisch
++ Das Wohnzimmer ist groß und hell. | Mehmonxona katta va yorug‘.
++ Der Teppich liegt vor dem Sofa. | Gilam divanning oldida yotibdi. | Vor dem Sofa liegt der Teppich
++ Mein Bett steht neben dem Fenster. | Karavotim derazaning yonida turibdi. | Neben dem Fenster steht mein Bett
++ Wo ist das Badezimmer? | Hammom qayerda?
++ Wir haben einen kleinen Garten. | Bizning kichkina bog‘imiz bor.
+
+== 5
+lernen | o‘rganmoq
+arbeiten | ishlamoq
+wohnen | yashamoq
+schlafen | uxlamoq
+spielen | o‘ynamoq
+tanzen | raqsga tushmoq
+lesen | o‘qimoq
+schreiben | yozmoq
+essen | yemoq
+trinken | ichmoq
+gehen | bormoq
+um … Uhr | soat … da
+morgens | ertalab
+mittags | tush payti
+nachmittags | tushdan keyin
+abends | kechqurun
+nachts | tunda
+heute | bugun
+am Wochenende | hafta oxirida
+das Haus | uy
+die Straße | ko‘cha
+das Büro | idora
+das Café | kafe
+der Park | park
+die Bibliothek | kutubxona
+die Schule | maktab
+die Universität | universitet
+aufstehen | uyg‘onib turmoq
+frühstücken | nonushta qilmoq
+zu Mittag essen | tushlik qilmoq
+zu Abend essen | kechki ovqat yemoq
+fernsehen | televizor ko‘rmoq
+Musik hören | musiqa tinglamoq
+ins Kino gehen | kinoga bormoq
+Hausaufgaben machen | uy vazifasini qilmoq
+spazieren gehen | sayr qilmoq
+einkaufen gehen | xaridga bormoq
+wer | kim
+was | nima
+wo | qayerda
+wann | qachon
+warum | nima uchun
+mit wem | kim bilan
+welche | qaysi
+wie | qanday
+wohin | qayerga
+ja | ha
+nein | yo‘q
+gern | yoqtirib, bajonidil
+viel Spaß | yaxshi vaqt o‘tkazing
+interessant | qiziqarli
+zu Hause | uyda
+* Ich {stehe} um sieben Uhr auf. | Men soat yettida turaman.
+* {Wann} gehst du in die Schule? | Maktabga qachon borasan?
+* {Wo} wohnst du? | Qayerda yashaysan?
+* Abends {sehe} ich fern. | Kechqurun televizor ko‘raman.
+* Am {Wochenende} gehe ich ins Kino. | Hafta oxirida kinoga boraman.
+* Die Studenten lernen in der {Bibliothek}. | Talabalar kutubxonada o‘qishadi.
+* {Morgens} trinke ich Tee. | Ertalab choy ichaman.
+* Heute bleibe ich zu {Hause}. | Bugun uyda qolaman.
++ Ich mache am Nachmittag Hausaufgaben. | Tushdan keyin uy vazifasini qilaman. | Am Nachmittag mache ich Hausaufgaben
++ Wir gehen heute im Park spazieren. | Bugun parkda sayr qilamiz. | Heute gehen wir im Park spazieren
++ Mein Vater arbeitet in einem Büro. | Otam idorada ishlaydi.
++ Mit wem gehst du einkaufen? | Kim bilan xaridga borasan?
++ Um acht Uhr frühstücke ich. | Soat sakkizda nonushta qilaman. | Ich frühstücke um acht Uhr
++ Was machst du heute Abend? | Bugun kechqurun nima qilasan?
+
+== 6
+deftig | to‘yimli, quyuq
+frisch | yangi, toza
+das Gericht | taom
+das Frühstück | nonushta
+das Mittagessen | tushlik
+das Abendessen | kechki ovqat
+der Salat | salat
+das Brot | non
+das Brötchen | bulochka
+das Croissant | kruassan
+die Butter | sariyog‘
+die Margarine | margarin
+der Käse | pishloq
+der Joghurt | yogurt
+die Milch | sut
+die Marmelade | murabbo
+die Schokolade | shokolad
+der Kuchen | pirog
+der Keks | pechenye
+das Eis | muzqaymoq
+die Praline | pralin (konfet)
+die Torte | tort
+die Wurst | kolbasa
+das Huhn | tovuq
+das Rindfleisch | mol go‘shti
+das Schweinefleisch | cho‘chqa go‘shti
+der Fisch | baliq
+der Lachs | losos
+der Thunfisch | tunets
+die Forelle | forel
+die Sardine | sardina
+die Garnele | krevetka
+die Karotte | sabzi
+die Paprika | bulg‘or qalampiri
+die Tomate | pomidor
+die Gurke | bodring
+der Brokkoli | brokkoli
+der Apfel | olma
+die Banane | banan
+die Orange | apelsin
+die Traube | uzum
+die Birne | nok
+die Kirsche | gilos
+das Wasser | suv
+der Tee | choy
+der Kaffee | qahva
+der Saft | sharbat
+die Limonade | limonad
+das Bier | pivo
+die Suppe | sho‘rva
+die Nudeln (Pl.) | makaron
+der Reis | guruch
+die Kartoffel | kartoshka
+* Zum {Frühstück} esse ich Brot mit Butter. | Nonushtaga sariyog‘li non yeyman.
+* Die {Suppe} ist heiß. | Sho‘rva issiq.
+* Ich trinke {Tee} mit Milch. | Men sutli choy ichaman.
+* Der {Apfel} ist rot und frisch. | Olma qizil va yangi.
+* Zum Geburtstag gibt es eine {Torte}. | Tug‘ilgan kunga tort bo‘ladi.
+* Im Sommer essen die Kinder gern {Eis}. | Yozda bolalar muzqaymoq yeyishni yaxshi ko‘radi.
+* Der {Lachs} ist ein Fisch. | Losos — baliq.
+* Die {Karotte} ist ein Gemüse. | Sabzi — sabzavot.
++ Ich esse gern Reis mit Huhn. | Men tovuqli guruch yeyishni yaxshi ko‘raman.
++ Möchtest du ein Glas Orangensaft? | Bir stakan apelsin sharbati ichasanmi?
++ Wir kaufen Käse und Wurst. | Biz pishloq va kolbasa sotib olamiz.
++ Zum Mittagessen gibt es Nudeln. | Tushlikka makaron bor. | Es gibt zum Mittagessen Nudeln
++ Der Salat mit Tomaten ist lecker. | Pomidorli salat mazali.
++ Trinkst du Kaffee oder Tee? | Qahva ichasanmi yoki choy?
+
+== 7
+die Stadt | shahar
+das Gebäude | bino
+der Eiffelturm | Eyfel minorasi
+der Amir-Temur-Platz | Amir Temur maydoni
+die Großeltern (Pl.) | bobo va buvi
+der Hund | it
+das Eis | muzqaymoq
+der Saft | sharbat
+das Restaurant | restoran
+der Tag | kun
+die Woche | hafta
+die Kindheit | bolalik
+gestern | kecha
+heute | bugun
+morgen | ertaga
+am Morgen | ertalab
+am Abend | kechqurun
+letzte Woche | o‘tgan hafta
+letztes Jahr | o‘tgan yil
+am Wochenende | hafta oxirida
+vorher | oldin
+danach | keyin
+Montag | dushanba
+Dienstag | seshanba
+Mittwoch | chorshanba
+Donnerstag | payshanba
+Freitag | juma
+Samstag | shanba
+Sonntag | yakshanba
+Januar | yanvar
+Februar | fevral
+März | mart
+April | aprel
+Mai | may
+Juni | iyun
+Juli | iyul
+August | avgust
+September | sentyabr
+Oktober | oktyabr
+November | noyabr
+Dezember | dekabr
+* {Gestern} war ich im Restaurant. | Kecha restoranda edim.
+* Letzte {Woche} habe ich meine Großeltern besucht. | O‘tgan hafta bobom va buvimnikiga bordim.
+* Der {Eiffelturm} ist in Paris. | Eyfel minorasi Parijda.
+* Nach Dienstag kommt {Mittwoch}. | Seshanbadan keyin chorshanba keladi.
+* Der erste Monat im Jahr ist der {Januar}. | Yilning birinchi oyi — yanvar.
+* In meiner {Kindheit} hatte ich einen Hund. | Bolaligimda itim bor edi.
+* Am {Wochenende} schlafe ich lange. | Hafta oxirida uzoq uxlayman.
+* Zuerst lerne ich und {danach} spiele ich. | Avval o‘qiyman, keyin o‘ynayman.
++ Gestern habe ich ein Eis gegessen. | Kecha muzqaymoq yedim. | Ich habe gestern ein Eis gegessen
++ Mein Geburtstag ist im Mai. | Tug‘ilgan kunim may oyida.
++ Letztes Jahr war ich in Samarkand. | O‘tgan yili Samarqandda edim. | Ich war letztes Jahr in Samarkand
++ Die Stadt hat viele alte Gebäude. | Shaharda ko‘p eski binolar bor.
++ Was hast du am Sonntag gemacht? | Yakshanbada nima qilding?
++ Am Abend trinke ich einen Saft. | Kechqurun sharbat ichaman. | Ich trinke am Abend einen Saft
+
+== 8
+der Urlaub | ta’til
+reisen | sayohat qilmoq
+reisen nach | …ga sayohat qilmoq
+letzten Sommer | o‘tgan yozda
+wohnen | yashamoq, qolmoq
+das Hotel | mehmonxona
+am Strand | plyajda
+das Wetter | ob-havo
+schön | chiroyli, yaxshi
+warm | issiq
+baden | cho‘milmoq
+Sonne tanken | quyoshda toblanmoq
+Volleyball spielen | voleybol o‘ynamoq
+essen | yemoq
+die Tapas (Pl.) | tapas (ispan taomi)
+die Paella | paelya (ispan taomi)
+abends | kechqurun
+spazieren gehen | sayr qilmoq
+Fotos machen | suratga olmoq
+nette Leute | yoqimli odamlar
+lachen | kulmoq
+die Stadtbesichtigung | shahar bo‘ylab ekskursiya
+interessant | qiziqarli
+die Gebäude (Pl.) | binolar
+Souvenirs kaufen | sovg‘a sotib olmoq
+das Museum | muzey
+die Geschichte | tarix
+gefallen | yoqmoq
+sich entspannen | dam olmoq
+Spaß haben | zavqlanmoq
+neue Freunde finden | yangi do‘stlar topmoq
+Erinnerungen sammeln | xotiralar to‘plamoq
+die Alpen (Pl.) | Alp tog‘lari
+das Matterhorn | Matterhorn tog‘i
+die Natur | tabiat
+bewundern | hayratlanib tomosha qilmoq
+die Wanderung | piyoda sayr
+die frische Luft | toza havo
+Schokolade probieren | shokolad tatib ko‘rmoq
+Käse probieren | pishloq tatib ko‘rmoq
+zusammen lachen | birga kulmoq
+hinfahren | (o‘sha joyga) bormoq
+möchten | xohlamoq, istamoq
+zuerst | avval
+weiterreisen | sayohatni davom ettirmoq
+klein | kichik
+überall | hamma joyda
+die Stadt | shahar
+sehr gut | juda yaxshi
+besonders | ayniqsa, maxsus
+* Im {Urlaub} fahren wir ans Meer. | Ta’tilda dengizga boramiz.
+* Wir wohnen in einem {Hotel}. | Biz mehmonxonada turamiz.
+* Die Kinder {baden} im Meer. | Bolalar dengizda cho‘milishyapti.
+* Ich mache viele {Fotos}. | Men ko‘p suratga olaman.
+* Das {Museum} ist sehr interessant. | Muzey juda qiziqarli.
+* Die Stadt {gefällt} mir. | Shahar menga yoqadi.
+* In den Bergen ist die {Luft} frisch. | Tog‘larda havo toza.
+* Ich {möchte} nach Spanien reisen. | Men Ispaniyaga sayohat qilmoqchiman.
++ Letzten Sommer war ich in Spanien. | O‘tgan yozda Ispaniyada edim. | Ich war letzten Sommer in Spanien
++ Am Strand spielen wir Volleyball. | Plyajda voleybol o‘ynaymiz. | Wir spielen am Strand Volleyball
++ Abends gehen wir spazieren. | Kechqurun sayr qilamiz. | Wir gehen abends spazieren
++ Das Wetter war warm und schön. | Ob-havo issiq va yaxshi edi.
++ Ich kaufe Souvenirs für meine Familie. | Oilam uchun sovg‘alar sotib olaman.
++ Wir haben nette Leute getroffen. | Biz yoqimli odamlarni uchratdik.
+
+== 9
+die Reise | sayohat
+reisen | sayohat qilmoq
+der Tourist | sayyoh
+der Tourismus | turizm
+das Land | mamlakat
+die Stadt | shahar
+das Zentrum | markaz
+das Hotel | mehmonxona
+das Hostel | xostel
+die Gastfamilie | mezbon oila
+wohnen | yashamoq, qolmoq
+fahren | (transportda) bormoq
+gehen | piyoda bormoq
+ankommen | yetib kelmoq
+bleiben | qolmoq
+besuchen | tashrif buyurmoq
+besichtigen | tomosha qilmoq
+das Museum | muzey
+der Markt | bozor
+der Park | park
+die Straße | ko‘cha
+das Café | kafe
+das Kino | kino
+das Meer | dengiz
+die Berge (Pl.) | tog‘lar
+spazieren gehen | sayr qilmoq
+Fotos machen | suratga olmoq
+essen | yemoq
+trinken | ichmoq
+das Essen | ovqat
+der Tee | choy
+der Kaffee | qahva
+die Pizza | pitsa
+die Pasta | pasta
+das Wetter | ob-havo
+sonnig | quyoshli
+warm | iliq
+schön | chiroyli
+ruhig | tinch
+lebendig | jonli, gavjum
+lernen | o‘rganmoq
+kennenlernen | tanishmoq
+erleben | boshdan kechirmoq
+die Kultur | madaniyat
+die Party | bazm
+die Messe | ko‘rgazma
+der Zug | poyezd
+die Sehenswürdigkeit | diqqatga sazovor joy
+der Urlaub | ta’til
+die Erinnerung | xotira
+* Der {Zug} kommt um zehn Uhr an. | Poyezd soat o‘nda yetib keladi.
+* Wir {besuchen} das Museum. | Biz muzeyga boramiz.
+* Die {Touristen} machen viele Fotos. | Sayyohlar ko‘p suratga tushishadi.
+* Das Hotel liegt im {Zentrum}. | Mehmonxona markazda joylashgan.
+* Im Urlaub {bleiben} wir eine Woche am Meer. | Ta’tilda dengiz bo‘yida bir hafta qolamiz.
+* Auf dem {Markt} gibt es frisches Obst. | Bozorda yangi mevalar bor.
+* Der Registan ist eine bekannte {Sehenswürdigkeit}. | Registon — mashhur diqqatga sazovor joy.
+* Ich möchte neue Leute {kennenlernen}. | Yangi odamlar bilan tanishmoqchiman.
++ Wir fahren mit dem Zug nach Buchara. | Biz poyezdda Buxoroga boramiz.
++ Die Reise war sehr schön. | Sayohat juda ajoyib edi.
++ Ich wohne bei einer Gastfamilie. | Men mezbon oilada yashayman.
++ Am Abend gehen wir ins Kino. | Kechqurun kinoga boramiz. | Wir gehen am Abend ins Kino
++ Heute ist das Wetter sonnig. | Bugun havo quyoshli. | Das Wetter ist heute sonnig
++ Kommst du zu meiner Party? | Bazmimga kelasanmi?
+
+== 10
+der Supermarkt | supermarket
+der Laden | do‘kon
+der Verkäufer | sotuvchi
+die Verkäuferin | sotuvchi ayol
+der Kunde | mijoz
+die Kundin | mijoz ayol
+einkaufen | xarid qilmoq
+der Einkaufswagen | xarid aravachasi
+die Tasche | sumka
+das Brot | non
+das Weißbrot | oq non
+das Vollkornbrot | to‘liq donli non
+die Milch | sut
+die Butter | sariyog‘
+der Käse | pishloq
+die Eier (Pl.) | tuxumlar
+das Obst | meva
+der Apfel | olma
+die Banane | banan
+die Tomate | pomidor
+die Gurke | bodring
+das Gemüse | sabzavot
+der Reis | guruch
+die Nudeln (Pl.) | makaron
+das Fleisch | go‘sht
+das Wasser | suv
+der Saft | sharbat
+die Cola | kola
+der Snack | yengil gazak
+das Angebot | aksiya, taklif
+die Kasse | kassa
+bezahlen | to‘lamoq
+die Karte | karta (to‘lov)
+der Preis | narx
+das Produkt | mahsulot
+frisch | yangi (mahsulot)
+alt | eski
+groß | katta
+klein | kichik
+blau | ko‘k
+schwarz | qora
+rot | qizil
+die Jacke | kurtka
+die Hose | shim
+das T-Shirt | futbolka
+die Schuhe (Pl.) | poyabzal
+anprobieren | kiyib ko‘rmoq
+die Umkleidekabine | kiyinish xonasi
+gesund | sog‘lom
+lecker | mazali
+* Ich bezahle an der {Kasse}. | Kassada to‘layman.
+* Der {Verkäufer} hilft dem Kunden. | Sotuvchi mijozga yordam beradi.
+* Kann ich die Hose {anprobieren}? | Shimni kiyib ko‘rsam bo‘ladimi?
+* Die Jacke ist im {Angebot}. | Kurtka aksiyada.
+* Ich bezahle mit {Karte}. | Karta bilan to‘layman.
+* Obst und Gemüse sind {gesund}. | Meva va sabzavotlar sog‘lom.
+* Die {Umkleidekabine} ist dort links. | Kiyinish xonasi u yerda, chapda.
+* Wir nehmen einen {Einkaufswagen}. | Xarid aravachasini olamiz.
++ Ich kaufe Milch und Eier. | Men sut va tuxum sotib olaman.
++ Die Äpfel sind heute sehr frisch. | Olmalar bugun juda yangi. | Heute sind die Äpfel sehr frisch
++ Was kostet das blaue T-Shirt? | Ko‘k futbolka qancha turadi?
++ Die Schuhe sind mir zu klein. | Poyabzal menga kichik. | Mir sind die Schuhe zu klein
++ Am Samstag kaufe ich im Supermarkt ein. | Shanba kuni supermarketda xarid qilaman. | Ich kaufe am Samstag im Supermarkt ein
++ Der Preis ist sehr gut. | Narxi juda yaxshi.
+
+== 11
+groß | katta
+klein | kichik
+teuer | qimmat
+billig | arzon
+ruhig | tinch
+laut | shovqinli
+sauber | toza
+alt | eski
+neu | yangi
+modern | zamonaviy
+gemütlich | shinam
+hell | yorug‘
+dunkel | qorong‘i
+großzügig | keng
+nah | yaqin
+fern | uzoq
+hoch | baland
+niedrig | past
+warm | iliq
+kalt | sovuq
+schön | chiroyli
+hässlich | xunuk
+bequem | qulay
+ordentlich | tartibli
+freundlich | xushmuomala
+die Wohnung | kvartira
+das Haus | uy
+das Zimmer | xona
+die Miete | ijara haqi
+der Balkon | balkon
+die Küche | oshxona
+das Bad | hammom
+das Wohnzimmer | mehmonxona
+der Vermieter | uy egasi
+der Mieter | ijarachi
+wohnen | yashamoq, turmoq
+leben | yashamoq, hayot kechirmoq
+mieten | ijaraga olmoq
+bezahlen | to‘lamoq
+suchen | qidirmoq
+finden | topmoq
+der Nachbar | qo‘shni
+die Stadt | shahar
+das Dorf | qishloq
+das Gebäude | bino
+der Aufzug | lift
+die Heizung | isitish tizimi
+das Fenster | deraza
+die Tür | eshik
+der Boden | pol
+* Die Wohnung ist nicht billig, sie ist {teuer}. | Kvartira arzon emas, u qimmat.
+* Ich {suche} eine Wohnung in der Stadt. | Shaharda kvartira qidiryapman.
+* Die {Miete} ist 300 Euro im Monat. | Ijara haqi oyiga 300 yevro.
+* Der {Aufzug} ist kaputt. | Lift buzilgan.
+* Im Winter macht man die {Heizung} an. | Qishda isitish yoqiladi.
+* Mein {Nachbar} ist sehr freundlich. | Qo‘shnim juda xushmuomala.
+* Im Dorf ist es {ruhig}. | Qishloqda tinch.
+* Nachts ist es draußen {dunkel}. | Tunda tashqari qorong‘i.
++ Wir möchten eine neue Wohnung mieten. | Yangi kvartira ijaraga olmoqchimiz.
++ Das Zimmer ist klein, aber gemütlich. | Xona kichik, lekin shinam.
++ Die Wohnung hat einen großen Balkon. | Kvartirada katta balkon bor.
++ Der Supermarkt ist ganz nah. | Supermarket juda yaqin.
++ Wie hoch ist die Miete? | Ijara haqi qancha?
++ Meine Eltern leben auf dem Dorf. | Ota-onam qishloqda yashashadi.
+
+== 12
+regnen | yomg‘ir yog‘moq
+schneien | qor yog‘moq
+scheinen | porlamoq (quyosh)
+wehen | esmoq (shamol)
+frieren | sovqotmoq
+schwitzen | terlamoq
+steigen | ko‘tarilmoq
+sinken | pasaymoq
+blitzen | chaqmoq chaqnamoq
+donnern | momaqaldiroq gumburlamoq
+bewölkt sein | bulutli bo‘lmoq
+aufklaren | ochilmoq (osmon)
+hageln | do‘l yog‘moq
+tauen | erimoq
+sich ändern | o‘zgarmoq
+der Regen | yomg‘ir
+der Schnee | qor
+die Sonne | quyosh
+der Wind | shamol
+die Kälte | sovuq
+die Hitze | jazirama, issiq
+die Temperatur | harorat
+die Wolke | bulut
+das Gewitter | momaqaldiroq
+der Sturm | bo‘ron
+der Nebel | tuman
+der Himmel | osmon
+der Hagel | do‘l
+das Eis | muz
+das Klima | iqlim
+kalt | sovuq
+warm | iliq
+heiß | issiq
+kühl | salqin
+sonnig | quyoshli
+windig | shamolli
+regnerisch | yomg‘irli
+neblig | tumanli
+trocken | quruq
+nass | ho‘l
+bewölkt | bulutli
+stürmisch | bo‘ronli
+angenehm | yoqimli
+mild | mayin (ob-havo)
+wechselhaft | o‘zgaruvchan
+heute | bugun
+morgen | ertaga
+gestern | kecha
+draußen | tashqarida
+drinnen | ichkarida
+überall | hamma joyda
+manchmal | ba’zan
+oft | tez-tez
+selten | kamdan-kam
+plötzlich | to‘satdan
+langsam | sekin
+schnell | tez
+abends | kechqurunlari
+tagsüber | kunduzi
+nachts | tunda
+* Im Winter {schneit} es oft. | Qishda tez-tez qor yog‘adi.
+* Die Sonne {scheint} heute. | Bugun quyosh charaqlayapti.
+* Nimm einen Regenschirm, es {regnet}! | Soyabon ol, yomg‘ir yog‘yapti!
+* Am {Himmel} sind viele Wolken. | Osmonda bulutlar ko‘p.
+* Im Sommer ist es sehr {heiß}. | Yozda juda issiq bo‘ladi.
+* Die {Temperatur} sinkt in der Nacht. | Kechasi harorat pasayadi.
+* Die Kinder spielen {draußen}. | Bolalar tashqarida o‘ynashyapti.
+* Bei {Nebel} sieht man nicht gut. | Tumanda yaxshi ko‘rinmaydi.
++ Heute ist es kalt und windig. | Bugun sovuq va shamolli.
++ Im Frühling ist das Wetter mild. | Bahorda ob-havo mayin. | Das Wetter ist im Frühling mild
++ Morgen wird es wieder sonnig. | Ertaga yana quyoshli bo‘ladi. | Es wird morgen wieder sonnig
++ Nach dem Gewitter klart es auf. | Momaqaldiroqdan keyin havo ochiladi. | Es klart nach dem Gewitter auf
++ Wie ist das Wetter heute? | Bugun ob-havo qanday?
++ Bei Sturm bleiben wir drinnen. | Bo‘ronda ichkarida qolamiz. | Wir bleiben bei Sturm drinnen
+
+== 13
+der Termin | uchrashuv, belgilangan vaqt
+das Büro | ofis
+der Chef | boshliq
+der Mitarbeiter | xodim
+die Firma | firma
+die Besprechung | yig‘ilish
+das Projekt | loyiha
+die Zusammenarbeit | hamkorlik
+der Arzt | shifokor
+die Praxis | shifokor qabulxonasi
+das Krankenhaus | kasalxona
+krank | kasal
+das Fieber | isitma
+die Kopfschmerzen (Pl.) | bosh og‘rig‘i
+der Anruf | qo‘ng‘iroq
+vereinbaren | kelishib olmoq
+verschieben | boshqa vaqtga ko‘chirmoq
+absagen | bekor qilmoq
+pünktlich | o‘z vaqtida
+spät | kech
+die Arbeit | ish
+arbeiten | ishlamoq
+helfen | yordam bermoq
+bleiben | qolmoq
+kommen | kelmoq
+gehen | bormoq
+sprechen | gaplashmoq
+warten | kutmoq
+planen | rejalashtirmoq
+teilnehmen | qatnashmoq
+informieren | xabardor qilmoq
+entschuldigen | uzr so‘ramoq
+der Kalender | taqvim
+der Kunde | mijoz
+die Einladung | taklifnoma
+bestätigen | tasdiqlamoq
+ändern | o‘zgartirmoq
+wichtig | muhim
+dringend | shoshilinch
+frei | bo‘sh
+* Ich habe morgen einen {Termin} beim Arzt. | Ertaga shifokor qabuliga yozilganman.
+* Ich bin {krank} und habe Fieber. | Men kasalman, isitmam bor.
+* Die {Besprechung} beginnt um neun Uhr. | Yig‘ilish soat to‘qqizda boshlanadi.
+* Leider muss ich den Termin {absagen}. | Afsuski, uchrashuvni bekor qilishim kerak.
+* Der {Chef} ist heute nicht im Büro. | Boshliq bugun ofisda yo‘q.
+* Bitte kommen Sie {pünktlich}. | Iltimos, o‘z vaqtida keling.
+* Können wir den Termin auf Freitag {verschieben}? | Uchrashuvni jumaga ko‘chira olamizmi?
+* Vielen Dank für die {Einladung}. | Taklif uchun katta rahmat.
++ Ich möchte einen Termin vereinbaren. | Uchrashuv belgilamoqchiman.
++ Am Montag habe ich keine Zeit. | Dushanbada vaqtim yo‘q. | Ich habe am Montag keine Zeit
++ Wir arbeiten zusammen an einem Projekt. | Biz bitta loyiha ustida birga ishlaymiz.
++ Bitte warten Sie einen Moment. | Iltimos, bir oz kuting.
++ Er nimmt an der Besprechung teil. | U yig‘ilishda qatnashadi.
++ Haben Sie am Freitag frei? | Juma kuni bo‘shmisiz?
+
+== 14
+die Gesundheit | sog‘liq
+gesund | sog‘lom
+krank | kasal
+die Krankheit | kasallik
+das Fieber | isitma
+der Husten | yo‘tal
+der Schnupfen | tumov
+die Kopfschmerzen (Pl.) | bosh og‘rig‘i
+die Halsschmerzen (Pl.) | tomoq og‘rig‘i
+müde | charchagan
+der Arzt | shifokor
+die Ärztin | ayol shifokor
+die Praxis | shifokor qabulxonasi
+das Krankenhaus | shifoxona
+die Tablette | tabletka
+das Medikament | dori
+die Apotheke | dorixona
+der Patient | bemor
+die Patientin | ayol bemor
+der Termin | uchrashuv, qabul vaqti
+das Rezept | retsept
+untersuchen | tekshirmoq
+helfen | yordam bermoq
+bleiben | qolmoq
+schlafen | uxlamoq
+trinken | ichmoq
+essen | yemoq
+spazieren gehen | sayr qilmoq
+Sport machen | sport bilan shug‘ullanmoq
+das Fitnessstudio | sport zali
+stark | kuchli
+schwach | kuchsiz
+sich fühlen | o‘zini his qilmoq
+die Erkältung | shamollash
+zu Hause bleiben | uyda qolmoq
+gesund bleiben | sog‘lom qolmoq
+das Leben | hayot
+lange leben | uzoq yashamoq
+die frische Luft | toza havo
+die Suppe | sho‘rva
+* Ich habe Husten und {Schnupfen}. | Yo‘talim va tumovim bor.
+* Die Ärztin {untersucht} den Patienten. | Shifokor ayol bemorni tekshiryapti.
+* Ich kaufe das Medikament in der {Apotheke}. | Dorini dorixonadan sotib olaman.
+* Nehmen Sie dreimal am Tag eine {Tablette}. | Kuniga uch marta bittadan tabletka iching.
+* Wie {fühlst} du dich heute? | Bugun o‘zingni qanday his qilyapsan?
+* Sport ist gut für die {Gesundheit}. | Sport sog‘liq uchun foydali.
+* Er hat eine {Erkältung} und bleibt im Bett. | U shamollagan va o‘rnidan turmayapti.
+* Der Arzt schreibt mir ein {Rezept}. | Shifokor menga retsept yozib beradi.
++ Ich bin krank und bleibe zu Hause. | Men kasalman va uyda qolaman.
++ Du musst viel Wasser trinken. | Ko‘p suv ichishing kerak.
++ Am Abend gehe ich oft spazieren. | Kechqurun tez-tez sayr qilaman. | Ich gehe am Abend oft spazieren
++ Ich habe starke Kopfschmerzen. | Boshim qattiq og‘riyapti.
++ Wann haben Sie einen Termin frei? | Qachon bo‘sh qabul vaqtingiz bor?
++ Die frische Luft ist sehr gesund. | Toza havo juda foydali.
