@@ -30,8 +30,8 @@ export default function DashboardPage() {
             <AdvertisementBanner />
           </div>
 
-          {/* All entries as cards of one size: A1–C1 Kurse, Online-Kurse, Mein Lehrer/in, Wörterbuch, Medien, Vorbereitung, KI-Lehrer,
-              Frag deinen Lehrer, Spiele, Stufe Bestimmung, Medaillen, Kauf-Center (the wallet card is gone: the VC chip in the header opens it) */}
+          {/* All entries as cards of one size: A1–C1 Kurse, Kauf-Center, Online-Kurse, Mein Lehrer/in, Wörterbuch, Medien, Vorbereitung, KI-Lehrer,
+              Frag deinen Lehrer, Spiele, Stufe Bestimmung, Medaillen (the wallet card is gone: the VC chip in the header opens it) */}
           <DashboardHub />
 
           <div data-testid="dashboard-stats">

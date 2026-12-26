@@ -25,6 +25,8 @@ import { cn } from "@/lib/utils";
 const CARDS = [
   { id: "courses", href: "/kurse", title: "hub.coursesTitle", desc: "hub.coursesDesc", cta: "hub.open", variant: "primary",
     tint: "from-blue-500/25 to-sky-400/10", ink: "group-hover:bg-brand-700" },
+  { id: "purchase", href: "/purchases", title: "hub.buyTitle", desc: "hub.buyDesc", cta: "hub.open", variant: "success",
+    tint: "from-emerald-500/25 to-lime-400/10", ink: "group-hover:bg-emerald-400" },
   { id: "online-courses", href: "/online-kurse", title: "hub.onlineTitle", desc: "hub.onlineDesc", cta: "hub.open", variant: "primary",
     tint: "from-indigo-500/25 to-blue-400/10", ink: "group-hover:bg-brand-700" },
   // E-books took the place of "Mein Lehrer/in" (owner 2026-12-23; the teacher marketplace stays in the sidebar)
@@ -46,8 +48,6 @@ const CARDS = [
     tint: "from-violet-500/25 to-emerald-400/10", ink: "group-hover:bg-violet-700" },
   { id: "medals", href: "/achievements", title: "hub.medalsTitle", desc: "hub.medalsDesc", cta: "hub.open", variant: "gold",
     tint: "from-yellow-400/30 to-amber-300/10", ink: "group-hover:bg-[#e2c35a]" },
-  { id: "purchase", href: "/purchases", title: "hub.buyTitle", desc: "hub.buyDesc", cta: "hub.open", variant: "success",
-    tint: "from-emerald-500/25 to-lime-400/10", ink: "group-hover:bg-emerald-400" },
 ] as const;
 
 type Card = (typeof CARDS)[number];

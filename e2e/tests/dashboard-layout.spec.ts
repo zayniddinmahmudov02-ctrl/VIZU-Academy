@@ -16,7 +16,7 @@ async function login(page: Page) {
 }
 
 const top = async (page: Page, id: string) => (await page.getByTestId(id).first().boundingBox())!.y;
-const CARDS = ["courses", "online-courses", "ebooks", "dictionary", "media", "prep", "ai-teacher", "ask-teacher", "games", "multilevel", "medals", "purchase"];
+const CARDS = ["courses", "purchase", "online-courses", "ebooks", "dictionary", "media", "prep", "ai-teacher", "ask-teacher", "games", "multilevel", "medals"];
 
 test("order, compact banner, twelve equal hub cards (no level buttons, no wallet card), links, stats", async ({ page, isMobile }) => {
   await login(page);

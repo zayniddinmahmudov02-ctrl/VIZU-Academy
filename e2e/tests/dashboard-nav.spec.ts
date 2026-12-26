@@ -20,12 +20,12 @@ function sql(q: string) {
 }
 
 const NAMES: Record<string, string[]> = {
-  uz: ["A1–C1 Kurslar", "Online Kurslar", "E-books", "Lug'at", "Medien", "Tayyorlov", "AI Ustoz", "Ustozga savol", "O‘yinlar", "Daraja Aniqlash", "Medallar", "Sotuv bo'limi"],
-  de: ["A1–C1 Kurse", "Online-Kurse", "E-Books", "Wörterbuch", "Medien", "Vorbereitung", "KI-Lehrer", "Frag deinen Lehrer", "Spiele", "Stufe Bestimmung", "Medaillen", "Kauf-Center"],
-  en: ["A1–C1 Courses", "Online courses", "E-books", "Dictionary", "Media", "Preparation", "AI Teacher", "Ask your teacher", "Games", "Level check", "Medals", "Purchase center"],
-  ru: ["A1–C1 Курсы", "Онлайн-курсы", "E-books", "Словарь", "Медиа", "Подготовка", "ИИ-учитель", "Спроси учителя", "Игры", "Определение уровня", "Медали", "Центр покупок"],
+  uz: ["A1–C1 Kurslar", "Sotuv bo'limi", "Online Kurslar", "E-books", "Lug'at", "Medien", "Tayyorlov", "AI Ustoz", "Ustozga savol", "O‘yinlar", "Daraja Aniqlash", "Medallar"],
+  de: ["A1–C1 Kurse", "Kauf-Center", "Online-Kurse", "E-Books", "Wörterbuch", "Medien", "Vorbereitung", "KI-Lehrer", "Frag deinen Lehrer", "Spiele", "Stufe Bestimmung", "Medaillen"],
+  en: ["A1–C1 Courses", "Purchase center", "Online courses", "E-books", "Dictionary", "Media", "Preparation", "AI Teacher", "Ask your teacher", "Games", "Level check", "Medals"],
+  ru: ["A1–C1 Курсы", "Центр покупок", "Онлайн-курсы", "E-books", "Словарь", "Медиа", "Подготовка", "ИИ-учитель", "Спроси учителя", "Игры", "Определение уровня", "Медали"],
 };
-const CARDS = ["courses", "online-courses", "ebooks", "dictionary", "media", "prep", "ai-teacher", "ask-teacher", "games", "multilevel", "medals", "purchase"];
+const CARDS = ["courses", "purchase", "online-courses", "ebooks", "dictionary", "media", "prep", "ai-teacher", "ask-teacher", "games", "multilevel", "medals"];
 
 /** Default language (German) — no init script, so a chosen language survives reloads like for a real user. */
 async function login(page: Page) {
