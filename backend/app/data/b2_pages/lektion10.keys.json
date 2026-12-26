@@ -1,0 +1,229 @@
+{
+ "lesson": 10,
+ "level": "B2",
+ "source": "VIZU-Deutsch_B2_Loesungen_1-30.pdf",
+ "sections": {
+  "grammatik": {
+   "status": "confirmed",
+   "confirmed_on": "2026-12-26",
+   "basis": "every key answer has a cell; cell order checked against the printed numbers / on review overlays; answers from the Loesungen PDF"
+  },
+  "hoeren": {
+   "status": "confirmed",
+   "confirmed_on": "2026-12-26",
+   "basis": "every key answer has a cell; cell order checked against the printed numbers / on review overlays; answers from the Loesungen PDF"
+  },
+  "lesen": {
+   "status": "confirmed",
+   "confirmed_on": "2026-12-26",
+   "basis": "every key answer has a cell; cell order checked against the printed numbers / on review overlays; answers from the Loesungen PDF"
+  }
+ },
+ "check": [],
+ "answers": {
+  "g178_1": {
+   "section": "grammatik",
+   "accept": [
+    "a"
+   ]
+  },
+  "g178_2": {
+   "section": "grammatik",
+   "accept": [
+    "b"
+   ]
+  },
+  "g178_3": {
+   "section": "grammatik",
+   "accept": [
+    "a"
+   ]
+  },
+  "g178_4": {
+   "section": "grammatik",
+   "accept": [
+    "b"
+   ]
+  },
+  "g178_5": {
+   "section": "grammatik",
+   "accept": [
+    "c"
+   ]
+  },
+  "g178_6": {
+   "section": "grammatik",
+   "accept": [
+    "a"
+   ]
+  },
+  "g178_7": {
+   "section": "grammatik",
+   "accept": [
+    "a"
+   ]
+  },
+  "g178_8": {
+   "section": "grammatik",
+   "accept": [
+    "a"
+   ]
+  },
+  "l181_1": {
+   "section": "lesen",
+   "accept": [
+    "c"
+   ]
+  },
+  "l181_2": {
+   "section": "lesen",
+   "accept": [
+    "c"
+   ]
+  },
+  "l181_3": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "l181_4": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "l182_1": {
+   "section": "lesen",
+   "accept": [
+    "wann"
+   ]
+  },
+  "l182_2": {
+   "section": "lesen",
+   "accept": [
+    "wer"
+   ]
+  },
+  "l182_3": {
+   "section": "lesen",
+   "accept": [
+    "ob"
+   ]
+  },
+  "l182_4": {
+   "section": "lesen",
+   "accept": [
+    "wie"
+   ]
+  },
+  "l182_5": {
+   "section": "lesen",
+   "accept": [
+    "warum"
+   ]
+  },
+  "l182_6": {
+   "section": "lesen",
+   "accept": [
+    "wo"
+   ]
+  },
+  "l183_1": {
+   "section": "lesen",
+   "accept": [
+    "was"
+   ]
+  },
+  "l183_2": {
+   "section": "lesen",
+   "accept": [
+    "ob"
+   ]
+  },
+  "l183_3": {
+   "section": "lesen",
+   "accept": [
+    "wann"
+   ]
+  },
+  "l183_4": {
+   "section": "lesen",
+   "accept": [
+    "wie"
+   ]
+  },
+  "l183_5": {
+   "section": "lesen",
+   "accept": [
+    "wer"
+   ]
+  },
+  "l183_6": {
+   "section": "lesen",
+   "accept": [
+    "welche"
+   ]
+  },
+  "l183_7": {
+   "section": "lesen",
+   "accept": [
+    "warum"
+   ]
+  },
+  "l183_8": {
+   "section": "lesen",
+   "accept": [
+    "wohin"
+   ]
+  },
+  "h184_1": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "h184_2": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "h184_3": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "h184_4": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "h185_1": {
+   "section": "hoeren",
+   "accept": [
+    "a"
+   ]
+  },
+  "h185_2": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "h185_3": {
+   "section": "hoeren",
+   "accept": [
+    "c"
+   ]
+  },
+  "h185_4": {
+   "section": "hoeren",
+   "accept": [
+    "a"
+   ]
+  }
+ }
+}

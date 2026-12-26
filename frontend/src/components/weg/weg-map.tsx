@@ -8,7 +8,7 @@ import { retryUnlessClientError } from "@/features/lms/errors";
 import { lmsKeys } from "@/features/lms/hooks/use-lms";
 import { getLmsLevel } from "@/features/lms/services/lms-service";
 import type { LmsLevel, LmsLevelSummary } from "@/features/lms/types";
-import { WEG_COLOR, layoutRoad, wegHref, type Point } from "@/features/lms/weg";
+import { WEG_COLOR, layoutRoad, unitQuery, wegHref, type Point } from "@/features/lms/weg";
 import { WEG_STARS, useWegStars } from "@/features/lms/weg-stars";
 import { useTranslation } from "@/lib/i18n/use-translation";
 
@@ -270,13 +270,13 @@ export default function WegMap({ levels }: { levels: LmsLevelSummary[] }) {
             const pt = starPoint(layout.dots[li], s.after, vertical ? 30 : 25, !!s.final);
             const label = s.final ? t("weg.starFinal") : s.id;
             const aria = s.final ? t("weg.starFinalAria") : t("weg.starAria", { n: s.after });
-            const busy = going === `${lv.level}-${s.after}?sheet=wiederholung`;
+            const busy = going === `${lv.level}-${s.after}${unitQuery(s)}`;
             return (
               <g key={`${lv.level}-${s.id}`} className="weg-star" tabIndex={0} role="button" aria-label={`${lv.level} ${aria}`} data-testid="weg-star"
                  data-level={lv.level} data-after={s.after} data-kind={s.final ? "final" : "unit"} aria-busy={busy}
                  style={{ cursor: going ? "progress" : "pointer", outline: "none" }}
-                 onClick={() => void openLesson(lv.level, s.after, "?sheet=wiederholung")}
-                 onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), void openLesson(lv.level, s.after, "?sheet=wiederholung"))}>
+                 onClick={() => void openLesson(lv.level, s.after, unitQuery(s))}
+                 onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), void openLesson(lv.level, s.after, unitQuery(s)))}>
                 <circle cx={pt.x} cy={pt.y} r={vertical ? 20 : 17} fill="transparent" stroke="none" />
                 <path d={STAR_PATH} transform={`translate(${pt.x} ${pt.y}) scale(${vertical ? 1.15 : 1})`} fill="#ffce00" stroke={color} strokeWidth={2} strokeLinejoin="round" />
                 {/* the phone road starts at the left edge of the drawing: keep the label inside it */}

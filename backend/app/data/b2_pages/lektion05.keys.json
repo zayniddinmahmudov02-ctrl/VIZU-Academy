@@ -1,0 +1,265 @@
+{
+ "lesson": 5,
+ "level": "B2",
+ "source": "VIZU-Deutsch_B2_Loesungen_1-30.pdf",
+ "sections": {
+  "grammatik": {
+   "status": "confirmed",
+   "confirmed_on": "2026-12-26",
+   "basis": "every key answer has a cell; cell order checked against the printed numbers / on review overlays; answers from the Loesungen PDF"
+  },
+  "hoeren": {
+   "status": "confirmed",
+   "confirmed_on": "2026-12-26",
+   "basis": "every key answer has a cell; cell order checked against the printed numbers / on review overlays; answers from the Loesungen PDF"
+  },
+  "lesen": {
+   "status": "confirmed",
+   "confirmed_on": "2026-12-26",
+   "basis": "every key answer has a cell; cell order checked against the printed numbers / on review overlays; answers from the Loesungen PDF"
+  }
+ },
+ "check": [],
+ "answers": {
+  "g89_1": {
+   "section": "grammatik",
+   "accept": [
+    "c"
+   ]
+  },
+  "g89_2": {
+   "section": "grammatik",
+   "accept": [
+    "c"
+   ]
+  },
+  "g89_3": {
+   "section": "grammatik",
+   "accept": [
+    "c"
+   ]
+  },
+  "g89_4": {
+   "section": "grammatik",
+   "accept": [
+    "b"
+   ]
+  },
+  "g89_5": {
+   "section": "grammatik",
+   "accept": [
+    "c"
+   ]
+  },
+  "g89_6": {
+   "section": "grammatik",
+   "accept": [
+    "b"
+   ]
+  },
+  "g89_7": {
+   "section": "grammatik",
+   "accept": [
+    "a"
+   ]
+  },
+  "g89_8": {
+   "section": "grammatik",
+   "accept": [
+    "a"
+   ]
+  },
+  "l92_1": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "l92_2": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "l92_3": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "l92_4": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "l92_5": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "l92_6": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "l93_1": {
+   "section": "lesen",
+   "accept": [
+    "gesammelt"
+   ]
+  },
+  "l93_2": {
+   "section": "lesen",
+   "accept": [
+    "getrennt"
+   ]
+  },
+  "l93_3": {
+   "section": "lesen",
+   "accept": [
+    "Fremdstoffe"
+   ]
+  },
+  "l93_4": {
+   "section": "lesen",
+   "accept": [
+    "zerkleinert"
+   ]
+  },
+  "l93_5": {
+   "section": "lesen",
+   "accept": [
+    "geschmolzen"
+   ]
+  },
+  "l93_6": {
+   "section": "lesen",
+   "accept": [
+    "Masse"
+   ]
+  },
+  "l93_7": {
+   "section": "lesen",
+   "accept": [
+    "geformt"
+   ]
+  },
+  "l94_1": {
+   "section": "lesen",
+   "accept": [
+    "Zeichnung"
+   ]
+  },
+  "l94_2": {
+   "section": "lesen",
+   "accept": [
+    "zugeschnitten"
+   ]
+  },
+  "l94_3": {
+   "section": "lesen",
+   "accept": [
+    "werden"
+   ]
+  },
+  "l94_4": {
+   "section": "lesen",
+   "accept": [
+    "gebohrt"
+   ]
+  },
+  "l94_5": {
+   "section": "lesen",
+   "accept": [
+    "muss"
+   ]
+  },
+  "l94_6": {
+   "section": "lesen",
+   "accept": [
+    "geschützt"
+   ]
+  },
+  "l94_7": {
+   "section": "lesen",
+   "accept": [
+    "wird"
+   ]
+  },
+  "l94_8": {
+   "section": "lesen",
+   "accept": [
+    "Kunden"
+   ]
+  },
+  "h95_1": {
+   "section": "hoeren",
+   "accept": [
+    "Sauerteig"
+   ]
+  },
+  "h95_2": {
+   "section": "hoeren",
+   "accept": [
+    "ruhen"
+   ]
+  },
+  "h95_3": {
+   "section": "hoeren",
+   "accept": [
+    "hinzugefügt"
+   ]
+  },
+  "h95_4": {
+   "section": "hoeren",
+   "accept": [
+    "Portionen"
+   ]
+  },
+  "h95_5": {
+   "section": "hoeren",
+   "accept": [
+    "Ofen"
+   ]
+  },
+  "h95_6": {
+   "section": "hoeren",
+   "accept": [
+    "Filialen"
+   ]
+  },
+  "h96_1": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "h96_2": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "h96_3": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "h96_4": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "h96_5": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  }
+ }
+}

@@ -1,0 +1,235 @@
+{
+ "lesson": 7,
+ "level": "B2",
+ "source": "VIZU-Deutsch_B2_Loesungen_1-30.pdf",
+ "sections": {
+  "grammatik": {
+   "status": "confirmed",
+   "confirmed_on": "2026-12-26",
+   "basis": "every key answer has a cell; cell order checked against the printed numbers / on review overlays; answers from the Loesungen PDF"
+  },
+  "hoeren": {
+   "status": "confirmed",
+   "confirmed_on": "2026-12-26",
+   "basis": "every key answer has a cell; cell order checked against the printed numbers / on review overlays; answers from the Loesungen PDF"
+  },
+  "lesen": {
+   "status": "confirmed",
+   "confirmed_on": "2026-12-26",
+   "basis": "every key answer has a cell; cell order checked against the printed numbers / on review overlays; answers from the Loesungen PDF"
+  }
+ },
+ "check": [],
+ "answers": {
+  "g125_1": {
+   "section": "grammatik",
+   "accept": [
+    "a"
+   ]
+  },
+  "g125_2": {
+   "section": "grammatik",
+   "accept": [
+    "a"
+   ]
+  },
+  "g125_3": {
+   "section": "grammatik",
+   "accept": [
+    "a"
+   ]
+  },
+  "g125_4": {
+   "section": "grammatik",
+   "accept": [
+    "c"
+   ]
+  },
+  "g125_5": {
+   "section": "grammatik",
+   "accept": [
+    "b"
+   ]
+  },
+  "g125_6": {
+   "section": "grammatik",
+   "accept": [
+    "c"
+   ]
+  },
+  "g125_7": {
+   "section": "grammatik",
+   "accept": [
+    "c"
+   ]
+  },
+  "g125_8": {
+   "section": "grammatik",
+   "accept": [
+    "b"
+   ]
+  },
+  "l128_1": {
+   "section": "lesen",
+   "accept": [
+    "c"
+   ]
+  },
+  "l128_2": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "l128_3": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "l128_4": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "l129_1": {
+   "section": "lesen",
+   "accept": [
+    "D"
+   ]
+  },
+  "l129_2": {
+   "section": "lesen",
+   "accept": [
+    "E"
+   ]
+  },
+  "l129_3": {
+   "section": "lesen",
+   "accept": [
+    "A"
+   ]
+  },
+  "l129_4": {
+   "section": "lesen",
+   "accept": [
+    "B"
+   ]
+  },
+  "l129_5": {
+   "section": "lesen",
+   "accept": [
+    "C"
+   ]
+  },
+  "l130_1": {
+   "section": "lesen",
+   "accept": [
+    "man"
+   ]
+  },
+  "l130_2": {
+   "section": "lesen",
+   "accept": [
+    "lassen"
+   ]
+  },
+  "l130_3": {
+   "section": "lesen",
+   "accept": [
+    "sondern"
+   ]
+  },
+  "l130_4": {
+   "section": "lesen",
+   "accept": [
+    "zurückzugeben"
+   ]
+  },
+  "l130_5": {
+   "section": "lesen",
+   "accept": [
+    "reparierbar"
+   ]
+  },
+  "l130_6": {
+   "section": "lesen",
+   "accept": [
+    "umsetzbar"
+   ]
+  },
+  "l130_7": {
+   "section": "lesen",
+   "accept": [
+    "fehlt"
+   ]
+  },
+  "l130_8": {
+   "section": "lesen",
+   "accept": [
+    "Nachbarn"
+   ]
+  },
+  "h131_1": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "h131_2": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "h131_3": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "h131_4": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "h132_1": {
+   "section": "hoeren",
+   "accept": [
+    "vermeiden"
+   ]
+  },
+  "h132_2": {
+   "section": "hoeren",
+   "accept": [
+    "Kühlschrank"
+   ]
+  },
+  "h132_3": {
+   "section": "hoeren",
+   "accept": [
+    "verwendbar"
+   ]
+  },
+  "h132_4": {
+   "section": "hoeren",
+   "accept": [
+    "Verfallsdatum"
+   ]
+  },
+  "h132_5": {
+   "section": "hoeren",
+   "accept": [
+    "riecht"
+   ]
+  },
+  "h132_6": {
+   "section": "hoeren",
+   "accept": [
+    "einfrieren"
+   ]
+  }
+ }
+}

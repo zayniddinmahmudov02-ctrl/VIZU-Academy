@@ -1,0 +1,235 @@
+{
+ "lesson": 11,
+ "level": "B2",
+ "source": "VIZU-Deutsch_B2_Loesungen_1-30.pdf",
+ "sections": {
+  "grammatik": {
+   "status": "confirmed",
+   "confirmed_on": "2026-12-26",
+   "basis": "every key answer has a cell; cell order checked against the printed numbers / on review overlays; answers from the Loesungen PDF"
+  },
+  "hoeren": {
+   "status": "confirmed",
+   "confirmed_on": "2026-12-26",
+   "basis": "every key answer has a cell; cell order checked against the printed numbers / on review overlays; answers from the Loesungen PDF"
+  },
+  "lesen": {
+   "status": "confirmed",
+   "confirmed_on": "2026-12-26",
+   "basis": "every key answer has a cell; cell order checked against the printed numbers / on review overlays; answers from the Loesungen PDF"
+  }
+ },
+ "check": [],
+ "answers": {
+  "g195_1": {
+   "section": "grammatik",
+   "accept": [
+    "c"
+   ]
+  },
+  "g195_2": {
+   "section": "grammatik",
+   "accept": [
+    "b"
+   ]
+  },
+  "g195_3": {
+   "section": "grammatik",
+   "accept": [
+    "c"
+   ]
+  },
+  "g195_4": {
+   "section": "grammatik",
+   "accept": [
+    "a"
+   ]
+  },
+  "g195_5": {
+   "section": "grammatik",
+   "accept": [
+    "a"
+   ]
+  },
+  "g195_6": {
+   "section": "grammatik",
+   "accept": [
+    "a"
+   ]
+  },
+  "g195_7": {
+   "section": "grammatik",
+   "accept": [
+    "b"
+   ]
+  },
+  "g195_8": {
+   "section": "grammatik",
+   "accept": [
+    "c"
+   ]
+  },
+  "l198_1": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "l198_2": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "l198_3": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "l198_4": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "l199_1": {
+   "section": "lesen",
+   "accept": [
+    "A"
+   ]
+  },
+  "l199_2": {
+   "section": "lesen",
+   "accept": [
+    "B"
+   ]
+  },
+  "l199_3": {
+   "section": "lesen",
+   "accept": [
+    "E"
+   ]
+  },
+  "l199_4": {
+   "section": "lesen",
+   "accept": [
+    "D"
+   ]
+  },
+  "l199_5": {
+   "section": "lesen",
+   "accept": [
+    "C"
+   ]
+  },
+  "l200_1": {
+   "section": "lesen",
+   "accept": [
+    "der"
+   ]
+  },
+  "l200_2": {
+   "section": "lesen",
+   "accept": [
+    "denen"
+   ]
+  },
+  "l200_3": {
+   "section": "lesen",
+   "accept": [
+    "deren"
+   ]
+  },
+  "l200_4": {
+   "section": "lesen",
+   "accept": [
+    "was"
+   ]
+  },
+  "l200_5": {
+   "section": "lesen",
+   "accept": [
+    "dessen"
+   ]
+  },
+  "l200_6": {
+   "section": "lesen",
+   "accept": [
+    "das"
+   ]
+  },
+  "l200_7": {
+   "section": "lesen",
+   "accept": [
+    "in"
+   ]
+  },
+  "l200_8": {
+   "section": "lesen",
+   "accept": [
+    "die"
+   ]
+  },
+  "h201_1": {
+   "section": "hoeren",
+   "accept": [
+    "Lehrerin"
+   ]
+  },
+  "h201_2": {
+   "section": "hoeren",
+   "accept": [
+    "Hausaufgabenhilfe"
+   ]
+  },
+  "h201_3": {
+   "section": "hoeren",
+   "accept": [
+    "Unterstützung"
+   ]
+  },
+  "h201_4": {
+   "section": "hoeren",
+   "accept": [
+    "Laden"
+   ]
+  },
+  "h201_5": {
+   "section": "hoeren",
+   "accept": [
+    "Geduld"
+   ]
+  },
+  "h201_6": {
+   "section": "hoeren",
+   "accept": [
+    "Schüler"
+   ]
+  },
+  "h202_1": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "h202_2": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "h202_3": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "h202_4": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  }
+ }
+}

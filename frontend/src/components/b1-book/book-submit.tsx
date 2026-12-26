@@ -14,7 +14,7 @@ import { useB1Answers } from "./b1-answers";
 /** End of Lesen / Hören (closed questions, graded on the server) and of Grammatik (free sentences, checked by the AI): the hand-in button. */
 export function SubmitBar({ block }: { block: Extract<B1Block, { type: "submit" }> }) {
   const { t } = useTranslation();
-  const { lessonId, answers, closed, tasks, refresh, saving } = useB1Answers();
+  const { lessonId, answers, closed, tasks, refresh, saveNow, saving } = useB1Answers();
   const queryClient = useQueryClient();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -35,6 +35,8 @@ export function SubmitBar({ block }: { block: Extract<B1Block, { type: "submit" 
         await submitWriting(task.id, lines.join("\n"), true);
         void queryClient.invalidateQueries({ queryKey: ["writing-submission", task.id] });
       } else {
+        // the server grades the saved cells and then locks them: the last answers have to arrive first
+        if (!(await saveNow())) throw new Error("B1_NOT_SAVED");
         await submitB1Section(lessonId, block.section);
       }
       refresh();

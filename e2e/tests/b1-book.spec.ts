@@ -61,8 +61,11 @@ test.describe("B1 book pages", () => {
     await expect(page.locator('[data-testid="b1-gap"][data-cell="b1"]')).toHaveValue("Da");
     await expect(page.locator('[data-testid="b1-tf"][data-cell="a1"][data-value="R"]')).toHaveAttribute("aria-checked", "true");
 
+    // an answer given right before the hand-in is graded too (it is saved only after a short pause otherwise)
+    await page.locator('[data-testid="b1-tf"][data-cell="a2"][data-value="F"]').click();
     await page.locator('[data-testid="b1-submit-bar"][data-section="lesen"]').getByTestId("b1-section-submit").click();
     await expect(page.getByTestId("b1-closed-score")).toBeVisible(); // confirmed key: the server result replaces the "handed in" note
+    expect((await (await fetch(`${API_URL}/api/v1/b1-book/${lessonId}/state`, { headers: { Authorization: `Bearer ${token}` } })).json()).answers.a2).toBe("F");
     await expect(page.locator('[data-testid="b1-gap"][data-cell="b1"]')).toHaveAttribute("readonly", "");
     await expect(page.locator('[data-testid="b1-tf"][data-cell="a1"][data-value="F"]')).toBeDisabled();
   });
@@ -151,7 +154,7 @@ test.describe("B1 book pages", () => {
     // the W1 star of the map (after lesson 3) opens this lesson on its Wiederholung tab
     await sp.goto("/kurse");
     await sp.getByTestId("weg-map").waitFor();
-    await sp.locator('[data-testid="weg-star"][data-after="3"]').dispatchEvent("click");
+    await sp.locator('[data-testid="weg-star"][data-level="B1"][data-after="3"]').dispatchEvent("click");
     await expect(sp).toHaveURL(/\/weg\/.+\?sheet=wiederholung/);
     await expect(sp.locator('[data-testid="weg-tab"][data-sheet="wiederholung"]')).toHaveAttribute("aria-current", "page", { timeout: 20_000 });
     await staff.close();

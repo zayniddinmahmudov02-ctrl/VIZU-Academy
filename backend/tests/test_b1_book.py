@@ -107,6 +107,26 @@ class TestB1BookService(unittest.TestCase):
         self.assertEqual(b1_book.task_ids(data), {"f1": "speaking_frage", "s1": "writing", "s2": "writing", "p1": "speaking", "p2": "speaking", "gram": "writing"})
         self.assertEqual(b1_book.layout_audio(data), {"B1-01.1.mp3", "B1-01.2-3.mp3"})
 
+    def test_b2_lessons_keys_match_their_graded_cells(self):
+        """B2 (30 lessons): every graded cell has a key and the other way round, the layout holds no answers, audio names are B2 names."""
+        from app.services import b1_book
+        from app.services.b1_book import answers as book_answers
+
+        for number in range(1, 31):
+            data = b1_book.layout(number, "B2")
+            keyed = b1_book.keys(number, "B2")
+            self.assertEqual((data["level"], data["lesson"]), ("B2", number))
+            self.assertNotIn('"accept"', json.dumps(data, ensure_ascii=False))
+            graded = {cid for sec in data["sections"] for cid in book_answers.graded_ids(data, sec)}
+            self.assertEqual(set(keyed["answers"]), graded, number)
+            self.assertTrue(all(keyed["answers"][cid]["accept"] for cid in graded), number)
+            for name in b1_book.layout_audio(data):
+                self.assertIsNotNone(b1_book.audio_file(name, "B2"), name)
+                self.assertIsNone(b1_book.audio_file(name, "B1"), name)
+            self.assertLessEqual({"f1", "s1", "s2", "p1", "p2"}, set(b1_book.task_ids(data)), number)
+        # a Wiederholung follows lessons 3, 6, ... 30
+        self.assertEqual([n for n in range(1, 31) if "wiederholung" in b1_book.layout(n, "B2")["sections"]], list(range(3, 31, 3)))
+
     def test_audio_names_cannot_leave_the_folder(self):
         from app.services import b1_book
 
@@ -143,7 +163,7 @@ class TestB1BookEndpoints(unittest.TestCase):
         s.add(lang)
         s.flush()
         cls.lessons = {}
-        for level in ("A1", "B2", "B1"):
+        for level in ("A1", "C1", "B1"):
             course = Course(language_id=lang.id, level=level, title=f"{level} b1book {tag}", order_index=1, is_active=True)
             s.add(course)
             s.flush()
@@ -214,7 +234,7 @@ class TestB1BookEndpoints(unittest.TestCase):
         self.assertEqual(r.status_code, 200, r.text)
         self.assertEqual(r.json()["lesson"], 1)
         self.assertNotIn("accept", r.text)
-        self.assertEqual(self.client.get(self.url("B2", "layout")).status_code, 404)  # no book for this level
+        self.assertEqual(self.client.get(self.url("C1", "layout")).status_code, 404)  # no book for this level
         a1 = self.client.get(self.url("A1", "layout"))
         self.assertEqual((a1.status_code, a1.json()["level"]), (200, "A1"), a1.text)
         self.assertNotIn('"accept"', a1.text)
@@ -227,7 +247,7 @@ class TestB1BookEndpoints(unittest.TestCase):
         self.assertIn("private", ok.headers["cache-control"])
         self.assertEqual(self.client.get(self.url("B1", "pages/30")).status_code, 404)  # lesson 2's page
         self.assertEqual(self.client.get(self.url("B1", "pages/6")).status_code, 404)  # in the layout, file not rendered
-        self.assertEqual(self.client.get(self.url("B2", "pages/5")).status_code, 404)
+        self.assertEqual(self.client.get(self.url("C1", "pages/5")).status_code, 404)
 
     def test_04_audio_whitelist_and_no_store(self):
         self.as_(self.student)
@@ -261,7 +281,7 @@ class TestB1BookEndpoints(unittest.TestCase):
         self.assertEqual(self.client.put(self.url("B1", "answers"), json={"answers": {"a1": "R"}, "other": 1}).status_code, 422)
         self.as_(other)  # IDOR: another student sees none of it
         self.assertEqual(self.client.get(self.url("B1", "state")).json()["answers"], {})
-        self.assertEqual(self.client.get(self.url("B2", "state")).status_code, 404)
+        self.assertEqual(self.client.get(self.url("C1", "state")).status_code, 404)
 
     def test_06_closed_section_is_graded_on_the_server_but_hidden_until_the_key_is_confirmed(self):
         from unittest import mock

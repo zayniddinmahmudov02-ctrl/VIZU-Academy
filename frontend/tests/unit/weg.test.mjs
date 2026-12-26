@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { SECTION_MAX, layoutRoad, wegColor, wegSheets, wegUnits } from "../../src/features/lms/weg.ts";
+import { SECTION_MAX, layoutRoad, unitHref, wegColor, wegSheets, wegUnits } from "../../src/features/lms/weg.ts";
 
 test("a Wiederholung after every third lesson and the closing test after the last one, as in the books", () => {
   const after = (level) => wegUnits(level).map((u) => `${u.id}:${u.from}-${u.after}`);
@@ -10,6 +10,10 @@ test("a Wiederholung after every third lesson and the closing test after the las
   assert.deepEqual(after("B1"), ["W1:1-3", "W2:4-6", "W3:7-9", "W4:10-12", "W5:13-15", "W6:16-18", "Y:1-20"]);
   assert.deepEqual(after("B2").slice(-2), ["W10:28-30", "Y:1-30"]);
   assert.equal(wegUnits("B2").length, 11);
+  // the B2 closing test is the Modelltest of lesson 30 (its Lesen sheet), the other tests are Wiederholung sheets
+  assert.equal(unitHref("x", wegUnits("B2").at(-1)), "/weg/x?sheet=lesen");
+  assert.equal(unitHref("x", wegUnits("B2").at(-2)), "/weg/x?sheet=wiederholung");
+  assert.equal(unitHref("x", wegUnits("B1").at(-1)), "/weg/x?sheet=wiederholung");
   assert.deepEqual(after("C1").slice(-2), ["W7:19-21", "Y:1-22"]);
   assert.deepEqual(wegUnits(null), []);
 });

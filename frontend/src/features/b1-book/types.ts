@@ -1,9 +1,9 @@
-/** Layout of an A1 / A2 / B1 book-page lesson (backend: GET /api/v1/b1-book/{lessonId}/layout). Coordinates are px of a page image that is
+/** Layout of an A1 / A2 / B1 / B2 book-page lesson (backend: GET /api/v1/b1-book/{lessonId}/layout). Coordinates are px of a page image that is
  * `page_size.w` wide; the components convert them to %. It carries no answer keys. */
 export interface B1Rect { x: number; y: number; w: number; h: number }
 
 export type B1Cell =
-  | { id: string; type: "text" | "gap"; rect: B1Rect }
+  | { id: string; type: "text" | "gap"; rect: B1Rect; hint?: string } // hint: the blank's printed number, e.g. "(2)"
   | { id: string; type: "tf"; options: Record<"R" | "F", B1Rect>; labels?: Record<string, string> }
   | { id: string; type: "choice"; options: Partial<Record<"a" | "b" | "c" | "d", B1Rect>>; labels?: Record<string, string> };
 
@@ -24,7 +24,7 @@ export type B1SectionKey = "video" | "wortschatz" | "frage" | "grammatik" | "les
 
 export interface B1Layout {
   lesson: number;
-  level: "A1" | "A2" | "B1";
+  level: "A1" | "A2" | "B1" | "B2";
   title: string;
   cover_page: number;
   first_page: number;

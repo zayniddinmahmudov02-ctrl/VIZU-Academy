@@ -26,6 +26,7 @@ export const wegTranslations: Record<string, { de: string; uz: string }> = {
   videoTitle: { de: "Videounterricht", uz: "Video dars" },
   videoHint: { de: "Sieh dir das Video an", uz: "Videoni tomosha qiling" },
   noVideo: { de: "Zu dieser Lektion gibt es noch kein Video.", uz: "Bu dars uchun hali video yo‘q." },
+  videoSoon: { de: "Die Videolektionen werden bald hochgeladen.", uz: "Video darslar tez orada yuklanadi." },
   frageHint: { de: "Frage zum Thema", uz: "Mavzu savoli" },
   grammatikHint: { de: "Buchseite und Übungen", uz: "Kitob sahifasi va mashqlar" },
   lesenHint: { de: "Lies den Text und kreuze an", uz: "Matnni o‘qing va belgilang" },

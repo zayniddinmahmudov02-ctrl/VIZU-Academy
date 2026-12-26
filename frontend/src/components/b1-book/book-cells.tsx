@@ -56,8 +56,8 @@ function TextCell({ cell, size, readOnly, className }: { cell: Extract<B1Cell, {
   return (
     <>
       <input ref={ref} type="text" value={value} onChange={(e) => setAnswer(cell.id, e.target.value)} onFocus={() => setFocused(true)} onBlur={() => setFocused(false)}
-             autoComplete="off" autoCapitalize="off" spellCheck={false} readOnly={readOnly} aria-label={cell.id} data-testid={cell.type === "gap" ? "b1-gap" : "b1-text"} data-cell={cell.id}
-             className={`absolute rounded-[3px] border-0 border-b-2 border-blue-600/70 bg-white px-[0.3em] font-semibold text-[#14203f] focus:outline-none focus:ring-2 focus:ring-blue-600 ${className}`}
+             autoComplete="off" autoCapitalize="off" spellCheck={false} readOnly={readOnly} aria-label={cell.id} placeholder={cell.hint} data-testid={cell.type === "gap" ? "b1-gap" : "b1-text"} data-cell={cell.id}
+             className={`absolute rounded-[3px] border-0 border-b-2 border-blue-600/70 bg-white px-[0.3em] font-semibold text-[#14203f] placeholder:text-[1.45cqw] focus:outline-none focus:ring-2 focus:ring-blue-600 ${className}`}
              style={{ ...rectStyle(r, size), fontSize: "1.45cqw" }} />
       {focused && !readOnly && (
         <GermanChars target={ref} value={value} onChange={(next) => setAnswer(cell.id, next)} className="absolute z-20 w-max rounded-lg bg-white p-1 shadow-lg ring-1 ring-blue-600/40"

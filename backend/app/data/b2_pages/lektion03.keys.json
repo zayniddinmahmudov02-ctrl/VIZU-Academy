@@ -1,0 +1,342 @@
+{
+ "lesson": 3,
+ "level": "B2",
+ "source": "VIZU-Deutsch_B2_Loesungen_1-30.pdf",
+ "sections": {
+  "grammatik": {
+   "status": "confirmed",
+   "confirmed_on": "2026-12-26",
+   "basis": "every key answer has a cell; cell order checked against the printed numbers / on review overlays; answers from the Loesungen PDF"
+  },
+  "hoeren": {
+   "status": "confirmed",
+   "confirmed_on": "2026-12-26",
+   "basis": "every key answer has a cell; cell order checked against the printed numbers / on review overlays; answers from the Loesungen PDF"
+  },
+  "lesen": {
+   "status": "confirmed",
+   "confirmed_on": "2026-12-26",
+   "basis": "every key answer has a cell; cell order checked against the printed numbers / on review overlays; answers from the Loesungen PDF"
+  },
+  "wiederholung": {
+   "status": "confirmed",
+   "confirmed_on": "2026-12-26",
+   "basis": "every key answer has a cell; cell order checked against the printed numbers / on review overlays; answers from the Loesungen PDF"
+  }
+ },
+ "check": [],
+ "answers": {
+  "g53_1": {
+   "section": "grammatik",
+   "accept": [
+    "a"
+   ]
+  },
+  "g53_2": {
+   "section": "grammatik",
+   "accept": [
+    "b"
+   ]
+  },
+  "g53_3": {
+   "section": "grammatik",
+   "accept": [
+    "b"
+   ]
+  },
+  "g53_4": {
+   "section": "grammatik",
+   "accept": [
+    "c"
+   ]
+  },
+  "g53_5": {
+   "section": "grammatik",
+   "accept": [
+    "a"
+   ]
+  },
+  "g53_6": {
+   "section": "grammatik",
+   "accept": [
+    "c"
+   ]
+  },
+  "g53_7": {
+   "section": "grammatik",
+   "accept": [
+    "b"
+   ]
+  },
+  "g53_8": {
+   "section": "grammatik",
+   "accept": [
+    "b"
+   ]
+  },
+  "l56_1": {
+   "section": "lesen",
+   "accept": [
+    "c"
+   ]
+  },
+  "l56_2": {
+   "section": "lesen",
+   "accept": [
+    "c"
+   ]
+  },
+  "l56_3": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "l56_4": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "l57_1": {
+   "section": "lesen",
+   "accept": [
+    "Ziel"
+   ]
+  },
+  "l57_2": {
+   "section": "lesen",
+   "accept": [
+    "Schritte"
+   ]
+  },
+  "l57_3": {
+   "section": "lesen",
+   "accept": [
+    "notieren"
+   ]
+  },
+  "l57_4": {
+   "section": "lesen",
+   "accept": [
+    "Motivation"
+   ]
+  },
+  "l57_5": {
+   "section": "lesen",
+   "accept": [
+    "Rückschlag"
+   ]
+  },
+  "l57_6": {
+   "section": "lesen",
+   "accept": [
+    "Pläne"
+   ]
+  },
+  "l57_7": {
+   "section": "lesen",
+   "accept": [
+    "durchhält"
+   ]
+  },
+  "l58_1": {
+   "section": "lesen",
+   "accept": [
+    "vergangen"
+   ]
+  },
+  "l58_2": {
+   "section": "lesen",
+   "accept": [
+    "hast"
+   ]
+  },
+  "l58_3": {
+   "section": "lesen",
+   "accept": [
+    "eine"
+   ]
+  },
+  "l58_4": {
+   "section": "lesen",
+   "accept": [
+    "bist"
+   ]
+  },
+  "l58_5": {
+   "section": "lesen",
+   "accept": [
+    "schlimm"
+   ]
+  },
+  "l58_6": {
+   "section": "lesen",
+   "accept": [
+    "daran"
+   ]
+  },
+  "l58_7": {
+   "section": "lesen",
+   "accept": [
+    "bleib"
+   ]
+  },
+  "h59_1": {
+   "section": "hoeren",
+   "accept": [
+    "Betrieb"
+   ]
+  },
+  "h59_2": {
+   "section": "hoeren",
+   "accept": [
+    "Erfahrung"
+   ]
+  },
+  "h59_3": {
+   "section": "hoeren",
+   "accept": [
+    "Praktikum"
+   ]
+  },
+  "h59_4": {
+   "section": "hoeren",
+   "accept": [
+    "Vergütung"
+   ]
+  },
+  "h59_5": {
+   "section": "hoeren",
+   "accept": [
+    "Unterlagen"
+   ]
+  },
+  "h59_6": {
+   "section": "hoeren",
+   "accept": [
+    "gemeinsam"
+   ]
+  },
+  "h60_1": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "h60_2": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "h60_3": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "h60_4": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "w1_66_1": {
+   "section": "wiederholung",
+   "accept": [
+    "hatte"
+   ]
+  },
+  "w1_66_2": {
+   "section": "wiederholung",
+   "accept": [
+    "werde"
+   ]
+  },
+  "w1_66_3": {
+   "section": "wiederholung",
+   "accept": [
+    "konnte"
+   ]
+  },
+  "w1_66_4": {
+   "section": "wiederholung",
+   "accept": [
+    "müssen"
+   ]
+  },
+  "w1_66_5": {
+   "section": "wiederholung",
+   "accept": [
+    "hätte"
+   ]
+  },
+  "w1_66_6": {
+   "section": "wiederholung",
+   "accept": [
+    "würde"
+   ]
+  },
+  "w1_66_7": {
+   "section": "wiederholung",
+   "accept": [
+    "Könnten"
+   ]
+  },
+  "w1_66_8": {
+   "section": "wiederholung",
+   "accept": [
+    "geblieben"
+   ]
+  },
+  "w1_67_1": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "w1_67_2": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "w1_67_3": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "w1_67_4": {
+   "section": "wiederholung",
+   "accept": [
+    "c"
+   ]
+  },
+  "w1_67_5": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "w1_67_6": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  },
+  "w1_67_7": {
+   "section": "wiederholung",
+   "accept": [
+    "c"
+   ]
+  },
+  "w1_67_8": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  }
+ }
+}

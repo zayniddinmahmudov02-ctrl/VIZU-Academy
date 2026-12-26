@@ -1,0 +1,253 @@
+{
+ "lesson": 13,
+ "level": "B2",
+ "source": "VIZU-Deutsch_B2_Loesungen_1-30.pdf",
+ "sections": {
+  "grammatik": {
+   "status": "confirmed",
+   "confirmed_on": "2026-12-26",
+   "basis": "every key answer has a cell; cell order checked against the printed numbers / on review overlays; answers from the Loesungen PDF"
+  },
+  "hoeren": {
+   "status": "confirmed",
+   "confirmed_on": "2026-12-26",
+   "basis": "every key answer has a cell; cell order checked against the printed numbers / on review overlays; answers from the Loesungen PDF"
+  },
+  "lesen": {
+   "status": "confirmed",
+   "confirmed_on": "2026-12-26",
+   "basis": "every key answer has a cell; cell order checked against the printed numbers / on review overlays; answers from the Loesungen PDF"
+  }
+ },
+ "check": [],
+ "answers": {
+  "g231_1": {
+   "section": "grammatik",
+   "accept": [
+    "c"
+   ]
+  },
+  "g231_2": {
+   "section": "grammatik",
+   "accept": [
+    "a"
+   ]
+  },
+  "g231_3": {
+   "section": "grammatik",
+   "accept": [
+    "a"
+   ]
+  },
+  "g231_4": {
+   "section": "grammatik",
+   "accept": [
+    "b"
+   ]
+  },
+  "g231_5": {
+   "section": "grammatik",
+   "accept": [
+    "a"
+   ]
+  },
+  "g231_6": {
+   "section": "grammatik",
+   "accept": [
+    "c"
+   ]
+  },
+  "g231_7": {
+   "section": "grammatik",
+   "accept": [
+    "a"
+   ]
+  },
+  "g231_8": {
+   "section": "grammatik",
+   "accept": [
+    "a"
+   ]
+  },
+  "l234_1": {
+   "section": "lesen",
+   "accept": [
+    "Unterbrechung"
+   ]
+  },
+  "l234_2": {
+   "section": "lesen",
+   "accept": [
+    "erholsamer"
+   ]
+  },
+  "l234_3": {
+   "section": "lesen",
+   "accept": [
+    "flimmernde"
+   ]
+  },
+  "l234_4": {
+   "section": "lesen",
+   "accept": [
+    "belebend"
+   ]
+  },
+  "l234_5": {
+   "section": "lesen",
+   "accept": [
+    "geplante"
+   ]
+  },
+  "l234_6": {
+   "section": "lesen",
+   "accept": [
+    "verlorene"
+   ]
+  },
+  "l234_7": {
+   "section": "lesen",
+   "accept": [
+    "lohnende"
+   ]
+  },
+  "l235_1": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "l235_2": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "l235_3": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "l235_4": {
+   "section": "lesen",
+   "accept": [
+    "b"
+   ]
+  },
+  "l236_1": {
+   "section": "lesen",
+   "accept": [
+    "schmerzenden"
+   ]
+  },
+  "l236_2": {
+   "section": "lesen",
+   "accept": [
+    "leuchtende"
+   ]
+  },
+  "l236_3": {
+   "section": "lesen",
+   "accept": [
+    "ausgeschaltete"
+   ]
+  },
+  "l236_4": {
+   "section": "lesen",
+   "accept": [
+    "gekochte"
+   ]
+  },
+  "l236_5": {
+   "section": "lesen",
+   "accept": [
+    "beruhigende"
+   ]
+  },
+  "l236_6": {
+   "section": "lesen",
+   "accept": [
+    "beleuchteten"
+   ]
+  },
+  "l236_7": {
+   "section": "lesen",
+   "accept": [
+    "geliehenen"
+   ]
+  },
+  "l236_8": {
+   "section": "lesen",
+   "accept": [
+    "ausgeschlafen"
+   ]
+  },
+  "h237_1": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "h237_2": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "h237_3": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "h237_4": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "h237_5": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "h238_1": {
+   "section": "hoeren",
+   "accept": [
+    "anstrengenden"
+   ]
+  },
+  "h238_2": {
+   "section": "hoeren",
+   "accept": [
+    "erschöpft"
+   ]
+  },
+  "h238_3": {
+   "section": "hoeren",
+   "accept": [
+    "laufenden"
+   ]
+  },
+  "h238_4": {
+   "section": "hoeren",
+   "accept": [
+    "befreundete"
+   ]
+  },
+  "h238_5": {
+   "section": "hoeren",
+   "accept": [
+    "quälend"
+   ]
+  },
+  "h238_6": {
+   "section": "hoeren",
+   "accept": [
+    "gut gelaunt"
+   ]
+  }
+ }
+}

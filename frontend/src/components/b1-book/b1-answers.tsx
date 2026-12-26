@@ -20,6 +20,8 @@ interface B1AnswersValue {
   locked: Set<string>;
   /** the state changed on the server (a hand-in): reload it */
   refresh: () => void;
+  /** sends what is still waiting and waits for it (before a hand-in); false while something could not be saved */
+  saveNow: () => Promise<boolean>;
   saving: boolean;
   check: boolean;
 }
@@ -37,6 +39,7 @@ export function B1AnswersProvider({ children, lessonId, layout }: { children: Re
   const hydrated = useRef(false);
   const dirty = useRef<Record<string, string>>({});
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const sending = useRef<Promise<void>>(Promise.resolve()); // the saves run one after another: waiting for the last waits for all
 
   // the saved cells fill the page once (a reload on another device continues where the student stopped)
   useEffect(() => {
@@ -45,19 +48,22 @@ export function B1AnswersProvider({ children, lessonId, layout }: { children: Re
     setAnswers((local) => ({ ...server.answers, ...local }));
   }, [server]);
 
-  const flush = useCallback(async () => {
+  const flush = useCallback(() => {
     timer.current = null;
     const batch = dirty.current;
     dirty.current = {};
-    if (Object.keys(batch).length === 0) return;
+    if (Object.keys(batch).length === 0) return sending.current;
     setSaving(true);
-    try {
-      await putB1Answers(lessonId, batch);
-    } catch {
-      dirty.current = { ...batch, ...dirty.current }; // try again with the next change
-    } finally {
-      setSaving(false);
-    }
+    sending.current = sending.current.then(async () => {
+      try {
+        await putB1Answers(lessonId, batch);
+      } catch {
+        dirty.current = { ...batch, ...dirty.current }; // try again with the next change
+      } finally {
+        setSaving(false);
+      }
+    });
+    return sending.current;
   }, [lessonId]);
 
   const setAnswer = useCallback((id: string, value: string) => {
@@ -73,6 +79,12 @@ export function B1AnswersProvider({ children, lessonId, layout }: { children: Re
   const refresh = useCallback(() => {
     void flush().then(() => queryClient.invalidateQueries({ queryKey: b1Keys.state(lessonId) }));
   }, [flush, queryClient, lessonId]);
+
+  const saveNow = useCallback(async () => {
+    if (timer.current) clearTimeout(timer.current);
+    await flush();
+    return Object.keys(dirty.current).length === 0;
+  }, [flush]);
 
   const closed = useMemo(() => server?.closed ?? {}, [server]);
   const tasks = useMemo(() => server?.tasks ?? {}, [server]);
@@ -96,8 +108,8 @@ export function B1AnswersProvider({ children, lessonId, layout }: { children: Re
     return ids;
   }, [closed, tasks, layout]);
 
-  const value = useMemo(() => ({ lessonId, answers, setAnswer, closed, tasks, locked, refresh, saving, check }),
-    [lessonId, answers, setAnswer, closed, tasks, locked, refresh, saving, check]);
+  const value = useMemo(() => ({ lessonId, answers, setAnswer, closed, tasks, locked, refresh, saveNow, saving, check }),
+    [lessonId, answers, setAnswer, closed, tasks, locked, refresh, saveNow, saving, check]);
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
 

@@ -1,0 +1,282 @@
+{
+ "lesson": 12,
+ "level": "B2",
+ "source": "VIZU-Deutsch_B2_Loesungen_1-30.pdf",
+ "sections": {
+  "grammatik": {
+   "status": "confirmed",
+   "confirmed_on": "2026-12-26",
+   "basis": "every key answer has a cell; cell order checked against the printed numbers / on review overlays; answers from the Loesungen PDF"
+  },
+  "hoeren": {
+   "status": "confirmed",
+   "confirmed_on": "2026-12-26",
+   "basis": "every key answer has a cell; cell order checked against the printed numbers / on review overlays; answers from the Loesungen PDF"
+  },
+  "lesen": {
+   "status": "confirmed",
+   "confirmed_on": "2026-12-26",
+   "basis": "every key answer has a cell; cell order checked against the printed numbers / on review overlays; answers from the Loesungen PDF"
+  },
+  "wiederholung": {
+   "status": "confirmed",
+   "confirmed_on": "2026-12-26",
+   "basis": "every key answer has a cell; cell order checked against the printed numbers / on review overlays; answers from the Loesungen PDF"
+  }
+ },
+ "check": [],
+ "answers": {
+  "g212_1": {
+   "section": "grammatik",
+   "accept": [
+    "a"
+   ]
+  },
+  "g212_2": {
+   "section": "grammatik",
+   "accept": [
+    "a"
+   ]
+  },
+  "g212_3": {
+   "section": "grammatik",
+   "accept": [
+    "a"
+   ]
+  },
+  "g212_4": {
+   "section": "grammatik",
+   "accept": [
+    "b"
+   ]
+  },
+  "g212_5": {
+   "section": "grammatik",
+   "accept": [
+    "a"
+   ]
+  },
+  "g212_6": {
+   "section": "grammatik",
+   "accept": [
+    "b"
+   ]
+  },
+  "g212_7": {
+   "section": "grammatik",
+   "accept": [
+    "c"
+   ]
+  },
+  "g212_8": {
+   "section": "grammatik",
+   "accept": [
+    "b"
+   ]
+  },
+  "l215_1": {
+   "section": "lesen",
+   "accept": [
+    "D"
+   ]
+  },
+  "l215_2": {
+   "section": "lesen",
+   "accept": [
+    "C"
+   ]
+  },
+  "l215_3": {
+   "section": "lesen",
+   "accept": [
+    "A"
+   ]
+  },
+  "l215_4": {
+   "section": "lesen",
+   "accept": [
+    "B"
+   ]
+  },
+  "l216_1": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "l216_2": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "l216_3": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "l216_4": {
+   "section": "lesen",
+   "accept": [
+    "F"
+   ]
+  },
+  "l216_5": {
+   "section": "lesen",
+   "accept": [
+    "R"
+   ]
+  },
+  "l217_1": {
+   "section": "lesen",
+   "accept": [
+    "in"
+   ]
+  },
+  "l217_2": {
+   "section": "lesen",
+   "accept": [
+    "dem"
+   ]
+  },
+  "l217_3": {
+   "section": "lesen",
+   "accept": [
+    "denen"
+   ]
+  },
+  "l217_4": {
+   "section": "lesen",
+   "accept": [
+    "die"
+   ]
+  },
+  "l217_5": {
+   "section": "lesen",
+   "accept": [
+    "dessen"
+   ]
+  },
+  "l217_6": {
+   "section": "lesen",
+   "accept": [
+    "worüber"
+   ]
+  },
+  "l217_7": {
+   "section": "lesen",
+   "accept": [
+    "auf"
+   ]
+  },
+  "l217_8": {
+   "section": "lesen",
+   "accept": [
+    "den"
+   ]
+  },
+  "h218_1": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "h218_2": {
+   "section": "hoeren",
+   "accept": [
+    "c"
+   ]
+  },
+  "h218_3": {
+   "section": "hoeren",
+   "accept": [
+    "a"
+   ]
+  },
+  "h218_4": {
+   "section": "hoeren",
+   "accept": [
+    "b"
+   ]
+  },
+  "h219_1": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "h219_2": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "h219_3": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "h219_4": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "w4_225_1": {
+   "section": "wiederholung",
+   "accept": [
+    "ob"
+   ]
+  },
+  "w4_225_2": {
+   "section": "wiederholung",
+   "accept": [
+    "wann"
+   ]
+  },
+  "w4_225_3": {
+   "section": "wiederholung",
+   "accept": [
+    "deren"
+   ]
+  },
+  "w4_225_4": {
+   "section": "wiederholung",
+   "accept": [
+    "dem"
+   ]
+  },
+  "w4_225_5": {
+   "section": "wiederholung",
+   "accept": [
+    "denen"
+   ]
+  },
+  "w4_226_1": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "w4_226_2": {
+   "section": "wiederholung",
+   "accept": [
+    "b"
+   ]
+  },
+  "w4_226_3": {
+   "section": "wiederholung",
+   "accept": [
+    "c"
+   ]
+  },
+  "w4_226_4": {
+   "section": "wiederholung",
+   "accept": [
+    "a"
+   ]
+  }
+ }
+}

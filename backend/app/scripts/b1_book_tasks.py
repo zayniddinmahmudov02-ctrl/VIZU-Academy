@@ -1,7 +1,7 @@
 """Creates the hand-in task rows of the A1 / A2 / B1 book-page lessons, so the existing teacher panel, notifications and 100-point result work for them.
 
-    python -m app.scripts.b1_book_tasks plan [--level A1|A2|B1] [--lessons 1,2]
-    python -m app.scripts.b1_book_tasks apply --confirm <plan id> [--level A1|A2|B1] [--lessons 1,2]
+    python -m app.scripts.b1_book_tasks plan [--level A1|A2|B1|B2] [--lessons 1,2]
+    python -m app.scripts.b1_book_tasks apply --confirm <plan id> [--level A1|A2|B1|B2] [--lessons 1,2]
 
 For every lesson that has `app/data/<level>_pages/lektionNN.layout.json` (default level B1), one row per hand-in task of the layout (Schreiben s1 / s2 -> Writing, grammar
 sentences "gram" -> Writing competency GRAMMATIK, Sprechen p1 / p2 -> Speaking SPRECHEN, Frage f1 -> Speaking FRAGE), published, with the stable

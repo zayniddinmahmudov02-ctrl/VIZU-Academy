@@ -144,7 +144,7 @@ export default function WegLevelPanel({
               </div>
             </div>
             {unit ? unitLesson && (
-              <Link href={unitHref(unitLesson.id)} data-testid="weg-open-unit"
+              <Link href={unitHref(unitLesson.id, unit)} data-testid="weg-open-unit"
                     style={{ color: "#fff" }} className="mt-3 block w-full rounded-[10px] bg-[var(--c)] px-4 py-3 text-center text-[15px] font-semibold hover:opacity-90">
                 {t("weg.openUnit")}
               </Link>

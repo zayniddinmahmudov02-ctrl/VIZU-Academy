@@ -1,4 +1,4 @@
-"""Answers of the A1 / A2 / B1 book-page lessons: saving the cells, handing in the closed sections, grading them on the server, the hand-in tasks.
+"""Answers of the A1 / A2 / B1 / B2 book-page lessons: saving the cells, handing in the closed sections, grading them on the server, the hand-in tasks.
 
 * Cells (`tf`, `gap`, `choice`, `text`), the Wortschatz tick and the notes are saved in `B1BookAnswers.answers` (cell id -> text).
 * Lesen / Hören are closed (richtig-falsch, gaps): graded here against the server-only keys. A section whose keys are still "unconfirmed"

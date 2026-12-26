@@ -40,7 +40,7 @@ test.describe("Mein Weg sheets", () => {
       await openMapLevel(page, level);
       await expect(units).toHaveCount(count);
       await expect(page.locator('[data-testid="weg-unit"][data-unit="Y"]')).toHaveCount(1);
-      if (level === "B2" || level === "C1") {
+      if (level === "C1") {
         await units.first().click();
         await expect(page.getByTestId("weg-preview-soon")).toBeVisible();
         await expect(page.getByTestId("weg-open-unit")).toHaveCount(0);
@@ -59,16 +59,16 @@ test.describe("Mein Weg sheets", () => {
     await expect(page.getByTestId("lms-purchase-modal")).toBeVisible();
   });
 
-  test("map: Wiederholung / Abschluss stars on the A1, A2 and B1 stretches (not lessons), a click opens the lesson's Wiederholung tab, the setting hides them", async ({ page }) => {
+  test("map: Wiederholung / Abschluss stars on the A1-B2 stretches (not lessons), a click opens the lesson's Wiederholung tab, the setting hides them", async ({ page }) => {
     const email = await createStudent();
     await loginViaForm(page, email, PASSWORD);
     await expect(page).toHaveURL(/\/dashboard/);
     await page.goto("/kurse");
     await page.getByTestId("weg-map").waitFor();
     const stars = page.getByTestId("weg-star");
-    await expect(stars).toHaveCount(17); // A1 / A2: W1-W4 + the closing test; B1: W1-W6 + the closing test
-    for (const [level, count] of [["A1", 5], ["A2", 5], ["B1", 7]] as const) await expect(page.locator(`[data-testid="weg-star"][data-level="${level}"]`)).toHaveCount(count);
-    await expect(page.locator('[data-testid="weg-star"][data-kind="final"]')).toHaveCount(3);
+    await expect(stars).toHaveCount(28); // A1 / A2: W1-W4 + the closing test; B1: W1-W6 + it; B2: W1-W10 + it
+    for (const [level, count] of [["A1", 5], ["A2", 5], ["B1", 7], ["B2", 11]] as const) await expect(page.locator(`[data-testid="weg-star"][data-level="${level}"]`)).toHaveCount(count);
+    await expect(page.locator('[data-testid="weg-star"][data-kind="final"]')).toHaveCount(4);
     await expect(page.locator('[data-testid="weg-dot"][data-level="B1"]')).toHaveCount(20); // the stars are not lesson dots
     await page.locator('[data-testid="weg-star"][data-level="B1"]').nth(1).dispatchEvent("click"); // W2 follows lesson 6 (closed without a purchase: the lesson opens with its purchase sheet)
     await expect(page).toHaveURL(/\/weg\/.+\?sheet=wiederholung/);

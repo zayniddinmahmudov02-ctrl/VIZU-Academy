@@ -1,4 +1,4 @@
-"""A1 / A2 / B1 "book pages" course (2026-12): the lesson is the scanned book page with the cells laid ON TOP of it.
+"""A1 / A2 / B1 / B2 "book pages" course (2026-12): the lesson is the scanned book page with the cells laid ON TOP of it.
 
 Per lesson one layout file `app/data/<level>_pages/lektionNN.layout.json` (pages, cells in px of a 1754-wide page, audio names) that
 students may read, and one KEYS file `lektionNN.keys.json` that never leaves the server. Page images and audio live in the private
@@ -17,8 +17,8 @@ from app.services.lms.structure import lesson_level
 
 DATA_DIR = Path(__file__).resolve().parents[2] / "data" / "b1_pages"
 STORAGE_ROOT = Path("app/protected_storage/b1-book")
-LEVELS = ("A1", "A2", "B1")
-AUDIO_NAME = re.compile(r"^(A1|A2|B1)-[A-Za-z0-9.\-]{1,40}\.mp3$")
+LEVELS = ("A1", "A2", "B1", "B2")
+AUDIO_NAME = re.compile(r"^(A1|A2|B1|B2)-[A-Za-z0-9.\-]{1,40}\.mp3$")
 
 
 def data_dir(level: str = "B1") -> Path:
@@ -40,7 +40,7 @@ def level_of(data: dict) -> str:
 
 
 def lesson_book(db: Session, lesson: Lesson) -> tuple[str, int] | None:
-    """(level, lesson number) of a lesson whose level has a book, or None (B2 / C1 and unknown lessons)."""
+    """(level, lesson number) of a lesson whose level has a book, or None (C1 and unknown lessons)."""
     course, _ = lesson_level(db, lesson)
     return (course.level, lesson.number) if course is not None and course.level in LEVELS else None
 

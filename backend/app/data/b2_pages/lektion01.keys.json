@@ -1,0 +1,332 @@
+{
+ "lesson": 1,
+ "level": "B2",
+ "source": "VIZU-Deutsch_B2_Loesungen_1-30.pdf",
+ "sections": {
+  "hoeren": {
+   "status": "confirmed",
+   "confirmed_on": "2026-12-26",
+   "basis": "every key answer has a cell; cell order checked against the printed numbers / on review overlays; answers from the Loesungen PDF"
+  },
+  "lesen": {
+   "status": "confirmed",
+   "confirmed_on": "2026-12-26",
+   "basis": "every key answer has a cell; cell order checked against the printed numbers / on review overlays; answers from the Loesungen PDF"
+  }
+ },
+ "check": [],
+ "answers": {
+  "l23_1": {
+   "section": "lesen",
+   "accept": [
+    "feiern"
+   ]
+  },
+  "l23_2": {
+   "section": "lesen",
+   "accept": [
+    "führen"
+   ]
+  },
+  "l23_3": {
+   "section": "lesen",
+   "accept": [
+    "tun"
+   ]
+  },
+  "l23_4": {
+   "section": "lesen",
+   "accept": [
+    "treiben"
+   ]
+  },
+  "l23_5": {
+   "section": "lesen",
+   "accept": [
+    "treffen"
+   ]
+  },
+  "l23_6": {
+   "section": "lesen",
+   "accept": [
+    "bewältigen"
+   ]
+  },
+  "l23_7": {
+   "section": "lesen",
+   "accept": [
+    "besuchen"
+   ]
+  },
+  "l23_8": {
+   "section": "lesen",
+   "accept": [
+    "arbeiten"
+   ]
+  },
+  "l23_9": {
+   "section": "lesen",
+   "accept": [
+    "trinken"
+   ]
+  },
+  "l23_10": {
+   "section": "lesen",
+   "accept": [
+    "warten"
+   ]
+  },
+  "l23_11": {
+   "section": "lesen",
+   "accept": [
+    "lernen"
+   ]
+  },
+  "l23_12": {
+   "section": "lesen",
+   "accept": [
+    "stehen"
+   ]
+  },
+  "l23_13": {
+   "section": "lesen",
+   "accept": [
+    "verbringen"
+   ]
+  },
+  "l23_14": {
+   "section": "lesen",
+   "accept": [
+    "gehen"
+   ]
+  },
+  "l23_15": {
+   "section": "lesen",
+   "accept": [
+    "nachdenken"
+   ]
+  },
+  "l23_16": {
+   "section": "lesen",
+   "accept": [
+    "aufräumen"
+   ]
+  },
+  "l23_17": {
+   "section": "lesen",
+   "accept": [
+    "essen"
+   ]
+  },
+  "l24_1": {
+   "section": "lesen",
+   "accept": [
+    "Gesellschaft"
+   ]
+  },
+  "l24_2": {
+   "section": "lesen",
+   "accept": [
+    "Statistik"
+   ]
+  },
+  "l24_3": {
+   "section": "lesen",
+   "accept": [
+    "Einfluss"
+   ]
+  },
+  "l24_4": {
+   "section": "lesen",
+   "accept": [
+    "Zeitgefühl"
+   ]
+  },
+  "l24_5": {
+   "section": "lesen",
+   "accept": [
+    "Ergebnis"
+   ]
+  },
+  "l24_6": {
+   "section": "lesen",
+   "accept": [
+    "Zeit"
+   ]
+  },
+  "l24_7": {
+   "section": "lesen",
+   "accept": [
+    "Uhren"
+   ]
+  },
+  "l24_8": {
+   "section": "lesen",
+   "accept": [
+    "Abständen"
+   ]
+  },
+  "l24_9": {
+   "section": "lesen",
+   "accept": [
+    "Grundlage"
+   ]
+  },
+  "l24_10": {
+   "section": "lesen",
+   "accept": [
+    "Entscheidung"
+   ]
+  },
+  "l24_11": {
+   "section": "lesen",
+   "accept": [
+    "Verantwortlichen"
+   ]
+  },
+  "l24_12": {
+   "section": "lesen",
+   "accept": [
+    "Weg"
+   ]
+  },
+  "l24_13": {
+   "section": "lesen",
+   "accept": [
+    "Beschwerden"
+   ]
+  },
+  "h25_1": {
+   "section": "hoeren",
+   "accept": [
+    "sprechen"
+   ]
+  },
+  "h25_2": {
+   "section": "hoeren",
+   "accept": [
+    "vereinbaren"
+   ]
+  },
+  "h25_3": {
+   "section": "hoeren",
+   "accept": [
+    "gibt"
+   ]
+  },
+  "h25_4": {
+   "section": "hoeren",
+   "accept": [
+    "liegt"
+   ]
+  },
+  "h25_5": {
+   "section": "hoeren",
+   "accept": [
+    "ausgefallen"
+   ]
+  },
+  "h25_6": {
+   "section": "hoeren",
+   "accept": [
+    "einarbeiten"
+   ]
+  },
+  "h25_7": {
+   "section": "hoeren",
+   "accept": [
+    "umsetzen"
+   ]
+  },
+  "h25_8": {
+   "section": "hoeren",
+   "accept": [
+    "zeigen"
+   ]
+  },
+  "h25_9": {
+   "section": "hoeren",
+   "accept": [
+    "entstanden"
+   ]
+  },
+  "h25_10": {
+   "section": "hoeren",
+   "accept": [
+    "schaue"
+   ]
+  },
+  "h25_11": {
+   "section": "hoeren",
+   "accept": [
+    "habe"
+   ]
+  },
+  "h25_12": {
+   "section": "hoeren",
+   "accept": [
+    "treffen"
+   ]
+  },
+  "h25_13": {
+   "section": "hoeren",
+   "accept": [
+    "überlegt"
+   ]
+  },
+  "h25_14": {
+   "section": "hoeren",
+   "accept": [
+    "einigen"
+   ]
+  },
+  "h25_15": {
+   "section": "hoeren",
+   "accept": [
+    "stehen"
+   ]
+  },
+  "h25_16": {
+   "section": "hoeren",
+   "accept": [
+    "schaffen"
+   ]
+  },
+  "h26_1": {
+   "section": "hoeren",
+   "accept": [
+    "mit dem Auto"
+   ]
+  },
+  "h26_2": {
+   "section": "hoeren",
+   "accept": [
+    "Zu meinen Patienten"
+   ]
+  },
+  "h26_3": {
+   "section": "hoeren",
+   "accept": [
+    "Im Vergleich"
+   ]
+  },
+  "h26_4": {
+   "section": "hoeren",
+   "accept": [
+    "für den einzelnen Patienten"
+   ]
+  },
+  "h26_5": {
+   "section": "hoeren",
+   "accept": [
+    "aus der Spätschicht"
+   ]
+  },
+  "h26_6": {
+   "section": "hoeren",
+   "accept": [
+    "für unsere wichtige und verantwortungsvolle Arbeit"
+   ]
+  }
+ }
+}

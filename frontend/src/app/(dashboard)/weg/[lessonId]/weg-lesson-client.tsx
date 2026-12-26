@@ -49,7 +49,7 @@ export default function WegLessonClient({ lessonId }: { lessonId: string }) {
   const initialSheet = useSearchParams().get("sheet");
   const { data, isLoading, error, refetch } = useLmsLesson(lessonId);
   useLmsLessonSync(lessonId);
-  // A1 / A2 / B1 lessons that have a book-page edition show the scanned book pages with the cells on top (the layout endpoint answers 404 -> null
+  // A1 / A2 / B1 / B2 lessons that have a book-page edition show the scanned book pages with the cells on top (the layout endpoint answers 404 -> null
   // for the others, which keep the existing sheets)
   const { data: b1 } = useB1Layout(lessonId, WEG_BOOK_LEVELS.includes(data?.lesson.level ?? "") && Boolean(data?.access.unlocked));
   // a Wiederholung that follows this lesson (book edition) is one more tab after the results; a book with a "Frage des Themas" page gets
@@ -120,7 +120,9 @@ export default function WegLessonClient({ lessonId }: { lessonId: string }) {
   else if (current === "natijalar") body = <WegResultSheet lessonId={lessonId} />;
   else if (current === "video") {
     body = data.videos.length ? <div data-testid="lms-video-lesson"><LmsVideos lessonId={lessonId} videos={data.videos} onReload={reloadVideos} /></div>
-      : <p className="text-[#6b7694]" data-testid="weg-empty">{t("weg.noVideo")}</p>;
+      : level === "B2" // the B2 book is online before its videos
+        ? <p className="rounded-xl border border-[color-mix(in_srgb,var(--lv)_35%,#fff)] bg-[color-mix(in_srgb,var(--lv)_8%,#fff)] px-4 py-6 text-center font-semibold text-[var(--lv)]" data-testid="weg-video-soon">{t("weg.videoSoon")}</p>
+        : <p className="text-[#6b7694]" data-testid="weg-empty">{t("weg.noVideo")}</p>;
   } else if (b1 && b1.sections[current as B1SectionKey]?.length) {
     body = <B1BookSheet lessonId={lessonId} layout={b1} section={current as B1SectionKey} />;
   } else if (competency && competency.available) {

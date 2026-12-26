@@ -49,29 +49,31 @@ export const SECTION_MAX: Record<WegSectionKey, number> = { video: 5, wortschatz
 export const wegHref = (lessonId: string) => `/weg/${lessonId}`;
 
 /** A Wiederholung (`W1` …) or the closing test (`Y`). It is not a lesson: it repeats lessons `from`…`after`, and its pages are the
- * "Wiederholung" sheet of lesson `after`. */
+ * "Wiederholung" sheet of lesson `after` (or `sheet`, where the closing test is part of that lesson itself). */
 export interface WegUnit {
   id: string;
   from: number;
   after: number;
   final?: boolean;
+  sheet?: WegSheet;
 }
 
-const units = (lessons: number, last: number): WegUnit[] => [
+const units = (lessons: number, last: number, finalSheet?: WegSheet): WegUnit[] => [
   ...Array.from({ length: last / 3 }, (_, i) => ({ id: `W${i + 1}`, from: i * 3 + 1, after: i * 3 + 3 })),
-  { id: "Y", from: 1, after: lessons, final: true },
+  { id: "Y", from: 1, after: lessons, final: true, sheet: finalSheet },
 ];
 
 /** As in the books' contents pages: a Wiederholung after every third lesson and a closing test after the last one (B2 has a 10th
- * Wiederholung for lessons 28-30 in front of its closing Modelltest). */
-const WEG_UNITS: Record<string, WegUnit[]> = { A1: units(14, 12), A2: units(14, 12), B1: units(20, 18), B2: units(30, 30), C1: units(22, 21) };
+ * Wiederholung for lessons 28-30 in front of its closing test: the Modelltest of lesson 30, which starts on its Lesen sheet). */
+const WEG_UNITS: Record<string, WegUnit[]> = { A1: units(14, 12), A2: units(14, 12), B1: units(20, 18), B2: units(30, 30, "lesen"), C1: units(22, 21) };
 
 export const wegUnits = (level: string | null | undefined): WegUnit[] => WEG_UNITS[(level ?? "").toUpperCase()] ?? [];
 
 /** Levels whose lessons are book pages, so their units can be opened; the units of the other levels are listed as in preparation. */
-export const WEG_BOOK_LEVELS: readonly string[] = ["A1", "A2", "B1"];
+export const WEG_BOOK_LEVELS: readonly string[] = ["A1", "A2", "B1", "B2"];
 
-export const unitHref = (lessonId: string) => `${wegHref(lessonId)}?sheet=wiederholung`;
+export const unitQuery = (unit: WegUnit) => `?sheet=${unit.sheet ?? "wiederholung"}`;
+export const unitHref = (lessonId: string, unit: WegUnit) => `${wegHref(lessonId)}${unitQuery(unit)}`;
 
 export function wegColor(level: string | null | undefined): string {
   return WEG_COLOR[(level ?? "").toUpperCase()] ?? WEG_COLOR.A1;

@@ -1,0 +1,235 @@
+{
+ "lesson": 19,
+ "level": "B2",
+ "source": "VIZU-Deutsch_B2_Loesungen_1-30.pdf",
+ "sections": {
+  "grammatik": {
+   "status": "confirmed",
+   "confirmed_on": "2026-12-26",
+   "basis": "every key answer has a cell; cell order checked against the printed numbers / on review overlays; answers from the Loesungen PDF"
+  },
+  "hoeren": {
+   "status": "confirmed",
+   "confirmed_on": "2026-12-26",
+   "basis": "every key answer has a cell; cell order checked against the printed numbers / on review overlays; answers from the Loesungen PDF"
+  },
+  "lesen": {
+   "status": "confirmed",
+   "confirmed_on": "2026-12-26",
+   "basis": "every key answer has a cell; cell order checked against the printed numbers / on review overlays; answers from the Loesungen PDF"
+  }
+ },
+ "check": [],
+ "answers": {
+  "g337_1": {
+   "section": "grammatik",
+   "accept": [
+    "b"
+   ]
+  },
+  "g337_2": {
+   "section": "grammatik",
+   "accept": [
+    "c"
+   ]
+  },
+  "g337_3": {
+   "section": "grammatik",
+   "accept": [
+    "a"
+   ]
+  },
+  "g337_4": {
+   "section": "grammatik",
+   "accept": [
+    "c"
+   ]
+  },
+  "g337_5": {
+   "section": "grammatik",
+   "accept": [
+    "b"
+   ]
+  },
+  "g337_6": {
+   "section": "grammatik",
+   "accept": [
+    "c"
+   ]
+  },
+  "g337_7": {
+   "section": "grammatik",
+   "accept": [
+    "c"
+   ]
+  },
+  "g337_8": {
+   "section": "grammatik",
+   "accept": [
+    "c"
+   ]
+  },
+  "l340_1": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "l340_2": {
+   "section": "lesen",
+   "accept": [
+    "c"
+   ]
+  },
+  "l340_3": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "l340_4": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "l341_1": {
+   "section": "lesen",
+   "accept": [
+    "B"
+   ]
+  },
+  "l341_2": {
+   "section": "lesen",
+   "accept": [
+    "C"
+   ]
+  },
+  "l341_3": {
+   "section": "lesen",
+   "accept": [
+    "D"
+   ]
+  },
+  "l341_4": {
+   "section": "lesen",
+   "accept": [
+    "A"
+   ]
+  },
+  "l341_5": {
+   "section": "lesen",
+   "accept": [
+    "E"
+   ]
+  },
+  "l342_1": {
+   "section": "lesen",
+   "accept": [
+    "von"
+   ]
+  },
+  "l342_2": {
+   "section": "lesen",
+   "accept": [
+    "für"
+   ]
+  },
+  "l342_3": {
+   "section": "lesen",
+   "accept": [
+    "zum"
+   ]
+  },
+  "l342_4": {
+   "section": "lesen",
+   "accept": [
+    "über"
+   ]
+  },
+  "l342_5": {
+   "section": "lesen",
+   "accept": [
+    "an"
+   ]
+  },
+  "l342_6": {
+   "section": "lesen",
+   "accept": [
+    "um"
+   ]
+  },
+  "l342_7": {
+   "section": "lesen",
+   "accept": [
+    "auf"
+   ]
+  },
+  "l342_8": {
+   "section": "lesen",
+   "accept": [
+    "daran"
+   ]
+  },
+  "h343_1": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "h343_2": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "h343_3": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "h343_4": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "h344_1": {
+   "section": "hoeren",
+   "accept": [
+    "Zielen"
+   ]
+  },
+  "h344_2": {
+   "section": "hoeren",
+   "accept": [
+    "entdecken"
+   ]
+  },
+  "h344_3": {
+   "section": "hoeren",
+   "accept": [
+    "Einheimischen"
+   ]
+  },
+  "h344_4": {
+   "section": "hoeren",
+   "accept": [
+    "Pensionen"
+   ]
+  },
+  "h344_5": {
+   "section": "hoeren",
+   "accept": [
+    "Region"
+   ]
+  },
+  "h344_6": {
+   "section": "hoeren",
+   "accept": [
+    "Sitten"
+   ]
+  }
+ }
+}

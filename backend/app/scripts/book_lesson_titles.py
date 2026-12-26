@@ -1,4 +1,4 @@
-"""Brings lesson titles / descriptions up to the contents pages of the owner's new books (VIZU-Deutsch A1 / A2, 2026-12).
+"""Brings lesson titles / descriptions up to the contents pages of the owner's new books (VIZU-Deutsch A1 / A2 / B2, 2026-12).
 
     python -m app.scripts.book_lesson_titles plan [--reverse]
     python -m app.scripts.book_lesson_titles apply --confirm <plan id> [--reverse]
@@ -28,6 +28,73 @@ CHANGES = [
     ("A1", 13, "description", "Thema: Termine und Alltag in Deutschland · Grammatik: Modalverben im Präteritum", "Thema: Termine und Alltag · Grammatik: Modalverben im Präteritum"),
     ("A2", 14, "description", "Wiederholung — im Buch (Inhaltsverzeichnis) ohne eigene Seiten.", "Thema: Wiederholung · Grammatik: Alle grammatischen Themen"),
 ]
+
+# B2 had placeholder titles and no descriptions: (production title, title, grammar) per lesson, from the contents pages of the B2 book
+B2 = [
+    ("Wiederholung B1", "Zeit und Lebensplanung",
+     "Zeitformen der Verben – Aktiv (Präsens, Präteritum, Perfekt, Plusquamperfekt, Futur I, Futur II)"),
+    ("Wissenschaft", "Persönlichkeit und soziale Beziehungen",
+     "Modalverben – Präsens, Präteritum und Perfekt"),
+    ("Forschung", "Wünsche, Ziele und Perspektiven",
+     "Konjunktiv II – Wünsche, Vorstellungen und Höflichkeit"),
+    ("Digitalisierung", "Bedingungen und Möglichkeiten",
+     "Irreale Bedingungen – Konditionalsätze (wenn, falls, sofern)"),
+    ("Globalisierung", "Vorgänge und Prozesse beschreiben",
+     "Passiv I – Vorgangspassiv und Zustandspassiv"),
+    ("Arbeitswelt", "Maßnahmen, Regeln und Anweisungen",
+     "Passiv II – Passiv mit Modalverben"),
+    ("Migration", "Allgemeine Aussagen und Alternativen",
+     "Passiv-Alternativen – man, sich lassen, sein + zu + Infinitiv"),
+    ("Integration", "Informationen wiedergeben",
+     "Indirekte Rede – Konjunktiv I"),
+    ("Recht", "Meinungen und Aussagen aus zweiter Hand",
+     "Indirekte Rede – Konjunktiv I und II"),
+    ("Medizin", "Fragen und Berichte",
+     "Indirekte Fragesätze (ob, wann, wo, warum …)"),
+    ("Psychologie", "Personen und Dinge genauer beschreiben",
+     "Relativsätze – Erweiterte Relativsätze"),
+    ("Klimawandel", "Orts- und Sachbezüge",
+     "Relativsätze mit Präpositionen"),
+    ("Nachhaltigkeit", "Eigenschaften und Zustände differenziert darstellen",
+     "Partizip I und II als Adjektive"),
+    ("Innovation", "Komplexe Beschreibungen und Zusammenhänge",
+     "Erweiterte Partizipialattribute"),
+    ("Literatur", "Personen, Dinge und Situationen charakterisieren",
+     "Adjektivdeklination – Nominativ, Akkusativ und Dativ"),
+    ("Philosophie", "Umweltschutz und Nachhaltigkeit",
+     "Adjektivsteigerung und Vergleichssätze"),
+    ("Kunst", "Digitalisierung und neue Technologien",
+     "Präpositionen mit Genitiv"),
+    ("Debatte", "Elektroautos und nachhaltige Mobilität",
+     "Präpositionen mit festem Kasus"),
+    ("Analyse", "Reisen, Tourismus und interkulturelle Erfahrungen",
+     "Verben mit Präpositionen"),
+    ("Bericht", "Sport, Freizeit und Hobbys",
+     "Pronominaladverbien – wo(r)- und da(r)-Komposita"),
+    ("Zusammenfassung", "Geld, Finanzen und Vorsorge",
+     "Nominalisierung und Verbalisierung"),
+    ("Erörterung", "Innovation, Wissenschaft und Forschung",
+     "Nomen-Verb-Verbindungen und Funktionsverbgefüge"),
+    ("Statistik", "Zukunft, Technik und Künstliche Intelligenz",
+     "Infinitivkonstruktionen mit zu"),
+    ("Grafikbeschreibung", "Ziele, Projekte und Vorhaben",
+     "Infinitivkonstruktionen – um … zu, ohne … zu, statt … zu"),
+    ("Interview", "Ehrenamt, Engagement und Verantwortung",
+     "Finalsätze – damit und um … zu"),
+    ("Projektarbeit", "Recht, Werte und Gerechtigkeit",
+     "Konsekutivsätze – sodass und so … dass"),
+    ("Präsentation", "Migration, Integration und Vielfalt",
+     "Konzessivsätze – obwohl, trotzdem, dennoch"),
+    ("Diskussion", "Natur, Klima und Ressourcen",
+     "Temporalsätze – während, bevor, nachdem, solange"),
+    ("Argumentation", "Aktuelle Themen und Diskussionen",
+     "Konditionalsätze und Kausalsätze – wenn, falls, sofern, weil, da"),
+    ("Prüfungsvorbereitung", "Bilanz, Wiederholung und Prüfungsvorbereitung",
+     "Komplexe Satzverbindungen und Konnektoren – B2-Grammatik-Review"),
+]
+for _number, (_old, _title, _grammar) in enumerate(B2, 1):
+    CHANGES += [("B2", _number, "title", _old, _title),
+                ("B2", _number, "description", None, f"Thema: {_title} · Grammatik: {_grammar}")]
 
 
 def _lessons(db, level: str) -> dict:

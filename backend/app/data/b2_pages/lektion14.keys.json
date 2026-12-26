@@ -1,0 +1,241 @@
+{
+ "lesson": 14,
+ "level": "B2",
+ "source": "VIZU-Deutsch_B2_Loesungen_1-30.pdf",
+ "sections": {
+  "grammatik": {
+   "status": "confirmed",
+   "confirmed_on": "2026-12-26",
+   "basis": "every key answer has a cell; cell order checked against the printed numbers / on review overlays; answers from the Loesungen PDF"
+  },
+  "hoeren": {
+   "status": "confirmed",
+   "confirmed_on": "2026-12-26",
+   "basis": "every key answer has a cell; cell order checked against the printed numbers / on review overlays; answers from the Loesungen PDF"
+  },
+  "lesen": {
+   "status": "confirmed",
+   "confirmed_on": "2026-12-26",
+   "basis": "every key answer has a cell; cell order checked against the printed numbers / on review overlays; answers from the Loesungen PDF"
+  }
+ },
+ "check": [],
+ "answers": {
+  "g248_1": {
+   "section": "grammatik",
+   "accept": [
+    "c"
+   ]
+  },
+  "g248_2": {
+   "section": "grammatik",
+   "accept": [
+    "b"
+   ]
+  },
+  "g248_3": {
+   "section": "grammatik",
+   "accept": [
+    "a"
+   ]
+  },
+  "g248_4": {
+   "section": "grammatik",
+   "accept": [
+    "c"
+   ]
+  },
+  "g248_5": {
+   "section": "grammatik",
+   "accept": [
+    "a"
+   ]
+  },
+  "g248_6": {
+   "section": "grammatik",
+   "accept": [
+    "c"
+   ]
+  },
+  "g248_7": {
+   "section": "grammatik",
+   "accept": [
+    "b"
+   ]
+  },
+  "g248_8": {
+   "section": "grammatik",
+   "accept": [
+    "c"
+   ]
+  },
+  "l251_1": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "l251_2": {
+   "section": "lesen",
+   "accept": [
+    "c"
+   ]
+  },
+  "l251_3": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "l251_4": {
+   "section": "lesen",
+   "accept": [
+    "a"
+   ]
+  },
+  "l252_1": {
+   "section": "lesen",
+   "accept": [
+    "B"
+   ]
+  },
+  "l252_2": {
+   "section": "lesen",
+   "accept": [
+    "C"
+   ]
+  },
+  "l252_3": {
+   "section": "lesen",
+   "accept": [
+    "D"
+   ]
+  },
+  "l252_4": {
+   "section": "lesen",
+   "accept": [
+    "A"
+   ]
+  },
+  "l252_5": {
+   "section": "lesen",
+   "accept": [
+    "E"
+   ]
+  },
+  "l253_1": {
+   "section": "lesen",
+   "accept": [
+    "geplante"
+   ]
+  },
+  "l253_2": {
+   "section": "lesen",
+   "accept": [
+    "befestigten"
+   ]
+  },
+  "l253_3": {
+   "section": "lesen",
+   "accept": [
+    "verbrauchte"
+   ]
+  },
+  "l253_4": {
+   "section": "lesen",
+   "accept": [
+    "wachsende"
+   ]
+  },
+  "l253_5": {
+   "section": "lesen",
+   "accept": [
+    "hängender"
+   ]
+  },
+  "l253_6": {
+   "section": "lesen",
+   "accept": [
+    "klärende"
+   ]
+  },
+  "l253_7": {
+   "section": "lesen",
+   "accept": [
+    "gestellte"
+   ]
+  },
+  "l253_8": {
+   "section": "lesen",
+   "accept": [
+    "dimensionierten"
+   ]
+  },
+  "h254_1": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "h254_2": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "h254_3": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "h254_4": {
+   "section": "hoeren",
+   "accept": [
+    "F"
+   ]
+  },
+  "h254_5": {
+   "section": "hoeren",
+   "accept": [
+    "R"
+   ]
+  },
+  "h255_1": {
+   "section": "hoeren",
+   "accept": [
+    "geplante"
+   ]
+  },
+  "h255_2": {
+   "section": "hoeren",
+   "accept": [
+    "aufgestellte"
+   ]
+  },
+  "h255_3": {
+   "section": "hoeren",
+   "accept": [
+    "montierenden"
+   ]
+  },
+  "h255_4": {
+   "section": "hoeren",
+   "accept": [
+    "versprochene"
+   ]
+  },
+  "h255_5": {
+   "section": "hoeren",
+   "accept": [
+    "eingereichte"
+   ]
+  },
+  "h255_6": {
+   "section": "hoeren",
+   "accept": [
+    "tropfenden"
+   ]
+  }
+ }
+}
