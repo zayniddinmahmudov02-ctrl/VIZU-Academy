@@ -4,6 +4,7 @@ Newest first, about 10 entries (one row, ≤ 600 characters); move older ones to
 
 | Date | Change | Modules | Key files / docs |
 |---|---|---|---|
+| 2026-12-26 | **Sales card second on the dashboard (owner)**: "Kauf-Center" / "Sotuv bo'limi" comes right after "A1–C1 Kurse"; the other cards keep their order. Deployed `f5e13b62` together with the back button in the game headers. | dashboard, games | `components/dashboard/home/dashboard-hub.tsx`, E2E `dashboard-layout`, `dashboard-nav` |
 | 2026-12-26 | **Plain light game pages (owner)**: Spiele and Battle follow the site's light / dark theme; dashboard and learning buttons removed from both navigations; Battle's full-screen city background removed. Deployed (ref `deploy-20261226l`, frontend only). | games, battle | `battle.css` (`.bt-plain`), module-registry 26 |
 | 2026-12-26 | **A1 / A2 / B1 old edition switched off (owner)**: the "Alle Aufgaben" button is gone from the book lesson, and every `/lektion/...` link of these levels opens `/weg/...` on the same section. B2 / C1 unchanged. Frontend only. | LMS | `weg.ts` (`isClassicOff`), `lms-lesson-client.tsx`, `weg-lesson-client.tsx`, `classic-view-off.spec.ts` |
 | 2026-12-26 | **A1 questions, part 2 (owner)**: graded Lesen questions for L7, L8, L14 (the book has only unchecked open questions there); sheets with added questions get a "Topshiriqlar (n)" button at the top that jumps below the book pages. No migration. Deployed `4aacf352`. | LMS / A1 | `a1_pages/*.extra*.json`, `b1-book-sheet.tsx` |

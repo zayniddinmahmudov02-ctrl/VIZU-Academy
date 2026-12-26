@@ -1,7 +1,7 @@
 # AI work state (2026-12-26, overwrite each session)
-## Plain light game pages (deployed `6aaf218f`, current server HEAD; next ref letter -m)
-- Spiele + Battle plain light, no dashboard / learning buttons (module-registry 26). Not checked: logged-in view on production, real phone, rank-up and crossword-completion windows.
-- Open for the owner: game pages now have no button back to the dashboard (offered: link the logo to it).
+## Sales card after the courses (deployed `f5e13b62`, current server HEAD; next ref letter -p)
+- Dashboard: Kauf-Center is the 2nd card. Same release: back button in the Spiele / Battle headers (`f543613f`). Slot `.next-a`.
+- Checked: tsc / eslint, E2E dashboard-layout + dashboard-nav 31 passed (17 skipped), live dashboard loads the new chunk. Not seen logged in on production.
 
 ## Wortschatz-Test + A1 questions (deployed `4aacf352`)
 - `8579cd75` = Wortschatz-Test (684 sets applied) + A1 questions L1/3/4/12/13; `4aacf352` (ref `refs/vizu/deploy-20261226j`, slot `.next-a`, backup `pre-deploy-4aacf352-20261226-112556`) = graded Lesen for L7/8/14 + jump button. Committed on `weg-signs` (wt3), not pushed.
