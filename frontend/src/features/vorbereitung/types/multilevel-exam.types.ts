@@ -62,7 +62,7 @@ export interface AttemptSummary {
   cefr_level: ResultLevel | null;
   certificate: ModelltestCertificate;
   /** Goethe A1 only: 60 points, passed from `pass_points` with all four parts taken */
-  exam?: "GOETHE_A1" | "GOETHE_A2";
+  exam?: "GOETHE_A1" | "GOETHE_A2" | "GOETHE_B1";
   passed?: boolean;
   pass_points?: number;
   /** Goethe A2 only: 100 points, the three pass conditions (total 60, written 45, spoken 15) with the exact points — computed on the server */
@@ -214,8 +214,8 @@ export interface SectionPaper {
   remaining_seconds: number;
   deadline_at: string;
   started_at?: string;
-  /** "GOETHE_A2": the paper of the Goethe A2 Modelltest (picture options, one-time audio) */
-  format?: "GOETHE_A2" | null;
+  /** "GOETHE_A2" / "GOETHE_B1": the Goethe paper (letters a, b, c, one-time audio; A2 also picture options) */
+  format?: "GOETHE_A2" | "GOETHE_B1" | null;
   teile: PaperTeil[];
   shared_audio?: SharedAudio | null;
   answers: Record<string, string[]>;

@@ -13,7 +13,7 @@ import {
 } from "@/features/admin/services/vizu-pay-service";
 import type { AdminOrderItem, PromoRequestItem } from "@/features/admin/types/vizu-pay.types";
 
-const CATEGORY_LABEL: Record<string, string> = { MULTILEVEL: "Multilevel Premium", GOETHE_A1: "Goethe A1 Modelltest", GOETHE_A2: "Goethe A2 Modelltest", COURSES: "Kurs", PACKAGES: "Paket", LEGACY: "Premium (alt)", TEACHER_COURSES: "My Teacher Kurs" };
+const CATEGORY_LABEL: Record<string, string> = { MULTILEVEL: "Multilevel Premium", GOETHE_A1: "Goethe A1 Modelltest", GOETHE_A2: "Goethe A2 Modelltest", GOETHE_B1: "Goethe B1 Modelltest", COURSES: "Kurs", PACKAGES: "Paket", LEGACY: "Premium (alt)", TEACHER_COURSES: "My Teacher Kurs" };
 
 const money = (v: number) => `${new Intl.NumberFormat("de-DE").format(v)} UZS`;
 const date = (v: string | null) => (v ? new Date(v).toLocaleString("de-DE", { dateStyle: "short", timeStyle: "short" }) : "—");

@@ -62,6 +62,14 @@ def is_goethe_a2_model_test(model_test) -> bool:
                 and getattr(provider, "code", None) == "GOETHE")
 
 
+def is_goethe_b1_model_test(model_test) -> bool:
+    """A Modelltest of the Goethe B1 preparation level."""
+    level = getattr(model_test, "level", None)
+    provider = getattr(level, "provider", None) if level is not None else None
+    return bool(level is not None and level.level == "B1"
+                and getattr(provider, "code", None) == "GOETHE")
+
+
 def has_free_goethe_or_multilevel_attempt(model_test, user: User | None) -> bool:
     """Modelltest 1 may be started once without payment. An already running first
     attempt stays open, while a completed, submitted or second start is paid."""
@@ -157,6 +165,30 @@ def has_goethe_a2_entitlement(user: User | None) -> bool:
     return cache[key]
 
 
+def has_goethe_b1_entitlement(user: User | None) -> bool:
+    """An active "Goethe B1 Modelltest" purchase (approved by the Super Admin) — see vizu_pay/goethe_b1_product.py. An owned B1 course opens the tests too
+    (can_access_model_test)."""
+    if user is None:
+        return False
+    cache = _session_cache(user, "gb1_entitlement")
+    key = str(user.id)
+    if key not in cache:
+        session = object_session(user)
+        if session is None:
+            return False
+        from app.models.user_entitlement import PRODUCT_GOETHE_B1, UserEntitlement
+
+        now = datetime.now(timezone.utc)
+        row = session.execute(
+            select(UserEntitlement.id).where(
+                UserEntitlement.user_id == user.id, UserEntitlement.product == PRODUCT_GOETHE_B1, UserEntitlement.revoked_at.is_(None),
+                (UserEntitlement.expires_at.is_(None)) | (UserEntitlement.expires_at > now),
+            ).limit(1)
+        ).first()
+        cache[key] = row is not None
+    return cache[key]
+
+
 def mock_reward_products(user: User | None) -> set:
     """Mock Modelltest products opened for free by the student's completed courses ("Free Course Completion Reward", services/mock_rewards.py):
     an ACTIVE, unexpired reward row whose medal the student still owns (a manual Super-Admin grant has no medal). Never a payment. Cached per session."""
@@ -232,6 +264,14 @@ def can_access_model_test(model_test, user: User | None) -> bool:
             or owns_level(user, "A2")
             or has_goethe_a2_entitlement(user)
             or has_mock_reward_access(model_test, user)  # or the free A2 course-completion reward
+        )
+    if is_goethe_b1_model_test(model_test):
+        # Modelltest 1: only the first attempt is free; 2–10: the B1 course or the separate Goethe B1 Modelltest purchase (29 000 UZS). No medal
+        # reward opens these (the B1 medal is mapped to the Multilevel tests).
+        return user is not None and (
+            has_free_goethe_or_multilevel_attempt(model_test, user)
+            or owns_level(user, "B1")
+            or has_goethe_b1_entitlement(user)
         )
     if is_multilevel_model_test(model_test):
         # Modelltest 1: only the student's first attempt is free.

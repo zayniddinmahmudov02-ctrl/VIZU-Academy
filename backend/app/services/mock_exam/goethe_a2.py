@@ -28,6 +28,7 @@ from app.models.model_test import ModelTest
 PROVIDER_CODE = "GOETHE"
 LEVEL_CODE = "A2"
 RULE = "GA2"  # mock_test_attempts.result_rule of these attempts
+EXAM_CODE, AREA = "GOETHE_A2", "goethe-a2"  # the `exam` value of a result, the /vorbereitung/<area> pages
 EXAM_NAME = "Goethe-Zertifikat A2"
 RAW_MAX = 20
 SECTION_POINTS = 25
@@ -54,6 +55,11 @@ TASK_CAP = {0: 0, 1: 2, 2: 4, 3: 5}  # Aufgabenbewältigung by the number of ans
 # The footer texts of the material (vizu_a2_tests.json `disclaimer` / `credits`; the import script refuses a JSON that differs) — public, no answers.
 DISCLAIMER = "Unabhängiges Übungsmaterial der VIZU Academy – kein offizielles Material des Goethe-Instituts."
 CREDITS = "Bildsymbole: Twemoji, CC BY 4.0. Sprecherstimmen: computererzeugt (Supertonic)."
+
+
+def auto_score(raw: int, raw_max: int) -> int:
+    """Lesen / Hören: the section score is the raw count of right answers."""
+    return min(raw, RAW_MAX)
 
 
 def level_ids(db: Session) -> list[UUID]:

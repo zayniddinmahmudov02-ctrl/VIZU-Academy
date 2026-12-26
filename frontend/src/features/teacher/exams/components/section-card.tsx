@@ -142,7 +142,7 @@ function SpeakingBody({ attemptId, section }: { attemptId: string; section: Spea
           <ul className="mt-1.5 space-y-1 text-text-secondary">
             {history.map((h) => (
               <li key={h.id}>
-                {formatDateTime(h.created_at, language)} · {h.actor ?? (h.source === "AI" ? t("texam.by_AI") : "—")} · {h.raw !== null ? `${formatPoints(h.raw, language)} / ${formatPoints(h.raw_max, language)} → ` : ""}{h.cleared ? "—" : formatPoints(h.new_score ?? h.score, language)} / 75
+                {formatDateTime(h.created_at, language)} · {h.actor ?? (h.source === "AI" ? t("texam.by_AI") : "—")} · {h.raw !== null ? `${formatPoints(h.raw, language)} / ${formatPoints(h.raw_max, language)} → ` : ""}{h.cleared ? "—" : formatPoints(h.new_score ?? h.score, language)} / {section.max}
               </li>
             ))}
           </ul>

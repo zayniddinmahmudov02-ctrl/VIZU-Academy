@@ -22,6 +22,7 @@ export const teacherExamTranslations: T = {
   kind_MULTILEVEL: { de: "Multilevel", uz: "Multilevel" },
   kind_GOETHE_A1: { de: "Goethe", uz: "Goethe" },
   kind_GOETHE_A2: { de: "Goethe", uz: "Goethe" },
+  kind_GOETHE_B1: { de: "Goethe", uz: "Goethe" },
   kind_VIZU_LEVEL_CHECK: { de: "Einstufungstest", uz: "Daraja aniqlash testi" },
   legacyTitle: { de: "Weitere Bewertungsseiten", uz: "Boshqa baholash sahifalari" },
   legacyHint: { de: "Schreiben und Sprechen aus Lektionen, Vorbereitung und dem Einstufungstest bewertest du weiterhin hier:", uz: "Darslar, Vorbereitung va daraja aniqlash testidagi yozish va gapirish ishlarini avvalgidek shu yerda baholaysiz:" },

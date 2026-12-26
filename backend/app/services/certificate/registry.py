@@ -15,7 +15,7 @@ Three real sources, nothing copied, nothing invented:
     services/mock_exam/multilevel_certificate), source VORBEREITUNG.
 Item ids are prefixed ("c:" certificate row, "ml:" multilevel attempt, "mt:"
 Modelltest attempt, "ga1:" passed Goethe A1 Modelltest attempt — services/mock_exam/goethe_a1_certificate, "ga2:" passed Goethe A2 Modelltest attempt —
-goethe_a2_certificate) so the id spaces never clash."""
+goethe_a2_certificate, "gb1:" Goethe B1 Modelltest attempt with a passed module — goethe_b1_certificate) so the id spaces never clash."""
 
 from __future__ import annotations
 
@@ -33,6 +33,7 @@ from app.models.vizu_multilevel_attempt import STATUS_COMPLETED, VizuMultilevelA
 from app.models.vizu_multilevel_discarded import REASON_BELOW_A1
 from app.services.mock_exam import goethe_a1_certificate as goethe_certificates
 from app.services.mock_exam import goethe_a2_certificate as goethe_a2_certificates
+from app.services.mock_exam import goethe_b1_certificate as goethe_b1_certificates
 from app.services.mock_exam import multilevel_certificate as modelltest_certificates
 from app.services.vizu_multilevel.service import LEVEL_BELOW_A1
 
@@ -122,6 +123,15 @@ def _from_goethe_a2(item: dict, user: User | None) -> dict:
     }
 
 
+def _from_goethe_b1(item: dict, user: User | None) -> dict:
+    a = item["attempt"]
+    return {
+        "id": f"gb1:{a.id}", "source": SOURCE_VORBEREITUNG, "type_label": GOETHE_LABEL, "level": "B1", "level_label": "B1",
+        "certificate_number": item["number"], "issued_at": _aware(a.submitted_at), "status": ISSUED, "score": item["total"], "score_max": goethe_b1_certificates.goethe.TOTAL_MAX,
+        "course": None, "exam_title": item["title"], "user": _user_ref(user), "pdf_available": True, "attempt_id": str(a.id),
+    }
+
+
 def _final_attempts():
     return select(VizuMultilevelAttempt).where(
         VizuMultilevelAttempt.status == STATUS_COMPLETED,
@@ -139,7 +149,8 @@ def collect(db: Session, user_id: UUID | None = None) -> list[dict]:
     modelltests = modelltest_certificates.collect(db, user_id)
     goethe = goethe_certificates.collect(db, user_id)
     goethe_a2 = goethe_a2_certificates.collect(db, user_id)
-    user_ids = {r.user_id for r in rows} | {a.user_id for a in attempts} | {m["attempt"].user_id for m in modelltests + goethe + goethe_a2}
+    goethe_b1 = goethe_b1_certificates.collect(db, user_id)
+    user_ids = {r.user_id for r in rows} | {a.user_id for a in attempts} | {m["attempt"].user_id for m in modelltests + goethe + goethe_a2 + goethe_b1}
     users = {u.id: u for u in db.scalars(select(User).where(User.id.in_(user_ids)))} if user_ids else {}
     course_ids = {r.course_id for r in rows if r.course_id}
     courses = {c.id: c for c in db.scalars(select(Course).where(Course.id.in_(course_ids)))} if course_ids else {}
@@ -148,6 +159,7 @@ def collect(db: Session, user_id: UUID | None = None) -> list[dict]:
     items += [_from_modelltest(m, users.get(m["attempt"].user_id)) for m in modelltests]
     items += [_from_goethe(m, users.get(m["attempt"].user_id)) for m in goethe]
     items += [_from_goethe_a2(m, users.get(m["attempt"].user_id)) for m in goethe_a2]
+    items += [_from_goethe_b1(m, users.get(m["attempt"].user_id)) for m in goethe_b1]
     epoch = datetime.min.replace(tzinfo=timezone.utc)
     items.sort(key=lambda i: i["issued_at"] or epoch, reverse=True)
     return items
@@ -212,4 +224,4 @@ def count_all(db: Session) -> int:
 
     rows = int(db.scalar(select(func.count()).select_from(Certificate)) or 0)
     attempts = int(db.scalar(select(func.count()).select_from(_final_attempts().subquery())) or 0)
-    return rows + attempts + len(modelltest_certificates.collect(db)) + len(goethe_certificates.collect(db)) + len(goethe_a2_certificates.collect(db))
+    return rows + attempts + len(modelltest_certificates.collect(db)) + len(goethe_certificates.collect(db)) + len(goethe_a2_certificates.collect(db)) + len(goethe_b1_certificates.collect(db))

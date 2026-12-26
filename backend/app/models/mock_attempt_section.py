@@ -26,9 +26,10 @@ class MockAttemptSection(BaseModel):
     __tablename__ = "mock_attempt_sections"
     __table_args__ = (
         UniqueConstraint("attempt_id", "section_type", name="uq_mock_attempt_sections_attempt_type"),
-        CheckConstraint("score IS NULL OR (score >= 0 AND score <= 75)", name="ck_mock_attempt_sections_score_0_75"),
-        CheckConstraint("auto_score IS NULL OR (auto_score >= 0 AND auto_score <= 75)", name="ck_mock_attempt_sections_auto_score_0_75"),
-        CheckConstraint("override_score IS NULL OR (override_score >= 0 AND override_score <= 75)", name="ck_mock_attempt_sections_override_0_75"),
+        # 0–100 since b1f7c3a9d2e5 (a Goethe B1 module); the "0_75" of the names is historic
+        CheckConstraint("score IS NULL OR (score >= 0 AND score <= 100)", name="ck_mock_attempt_sections_score_0_75"),
+        CheckConstraint("auto_score IS NULL OR (auto_score >= 0 AND auto_score <= 100)", name="ck_mock_attempt_sections_auto_score_0_75"),
+        CheckConstraint("override_score IS NULL OR (override_score >= 0 AND override_score <= 100)", name="ck_mock_attempt_sections_override_0_75"),
         Index("ix_mock_attempt_sections_ai_status", "ai_status"),
     )
 

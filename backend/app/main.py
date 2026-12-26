@@ -120,6 +120,8 @@ from app.api.mock_exam.goethe_a1_router import admin_router as goethe_a1_admin_r
 from app.api.mock_exam.goethe_a1_router import router as goethe_a1_router
 from app.api.mock_exam.goethe_a2_router import admin_router as goethe_a2_admin_router
 from app.api.mock_exam.goethe_a2_router import router as goethe_a2_router
+from app.api.mock_exam.goethe_b1_router import admin_router as goethe_b1_admin_router
+from app.api.mock_exam.goethe_b1_router import router as goethe_b1_router
 from app.api.mock_exam.multilevel_exam_router import admin_router as multilevel_exam_admin_router
 from app.api.mock_exam.multilevel_exam_router import router as multilevel_exam_router
 from app.api.audio_files.router import files_router as audio_files_router
@@ -387,6 +389,8 @@ _ALL_ROUTERS = [
     goethe_a1_admin_router,
     goethe_a2_router,
     goethe_a2_admin_router,
+    goethe_b1_router,
+    goethe_b1_admin_router,
     audio_files_router,
     multilevel_audio_router,
     multilevel_audio_stream_router,

@@ -27,7 +27,7 @@ Settings live in app_settings["multilevel_scoring"]; changing them recomputes th
 
 Goethe A1 Modelltests (goethe_a1, 2026-11-30) run on the same engine (same attempts, sections, timers, saving, AI worker, overrides). Only the
 scoring differs there: a section score is the raw 0–12, the total 0–60 with Hören / Sprechen × 1.5, passed from 30 → certificate
-(goethe_a1_certificate / goethe_a2_certificate). The Multilevel settings never apply to them."""
+(goethe_a1_certificate / goethe_a2_certificate / goethe_b1_certificate). Goethe B1 (goethe_b1, 2026-12-26) is the same engine. The Multilevel settings never apply to them."""
 
 import json
 import re
@@ -72,6 +72,7 @@ from app.models.writing_task import WritingTask
 from app.services.mock_exam import goethe_a1 as goethe
 from app.services.mock_exam import goethe_a1_certificate
 from app.services.mock_exam import goethe_a2, goethe_a2_certificate
+from app.services.mock_exam import goethe_b1, goethe_b1_certificate
 from app.services.mock_exam import multilevel_certificate
 from app.services.mock_exam import multilevel_scoring as scoring
 from app.services.mock_exam.multilevel_service import LEVEL_TITLE
@@ -190,8 +191,8 @@ def is_multilevel_test(db: Session, model_test: ModelTest) -> bool:
 
 
 def _exam_level_ids(db: Session) -> list[UUID]:
-    """Every level whose Modelltests run in exam mode: Multilevel, Goethe A1 and Goethe A2."""
-    return _multilevel_level_ids(db) + goethe.level_ids(db) + goethe_a2.level_ids(db)
+    """Every level whose Modelltests run in exam mode: Multilevel and Goethe A1 / A2 / B1."""
+    return _multilevel_level_ids(db) + goethe.level_ids(db) + goethe_a2.level_ids(db) + goethe_b1.level_ids(db)
 
 
 def is_exam_mode_test(db: Session, model_test: ModelTest) -> bool:
@@ -199,11 +200,11 @@ def is_exam_mode_test(db: Session, model_test: ModelTest) -> bool:
 
 
 def goethe_module(db: Session, model_test_id: UUID):
-    """The scoring module of a Goethe Modelltest (goethe_a1 / goethe_a2, same interface), None for every other exam."""
+    """The scoring module of a Goethe Modelltest (goethe_a1 / goethe_a2 / goethe_b1, same interface), None for every other exam."""
     test = db.get(ModelTest, model_test_id)
     if goethe.is_goethe_test(db, test):
         return goethe
-    return goethe_a2 if goethe_a2.is_goethe_test(db, test) else None
+    return next((g for g in (goethe_a2, goethe_b1) if g.is_goethe_test(db, test)), None)
 
 
 def _is_goethe(db: Session, model_test_id: UUID) -> bool:
@@ -488,11 +489,15 @@ def section_paper(db: Session, user: User, attempt_id: UUID, section_type: str) 
                   db.scalars(select(MockSpeakingSubmission).where(MockSpeakingSubmission.attempt_id == attempt.id))}
     return {"attempt_id": attempt.id, "section_type": section_type, "title": k.title, "remaining_seconds": _remaining(s),
             "deadline_at": s.deadline_at, "started_at": s.started_at, "teile": _paper(db, k, user_id=user.id),
-            "format": "GOETHE_A2" if goethe_module(db, attempt.model_test_id) is goethe_a2 else None,  # the page shows the A2 paper (picture options, one-time audio)
+            "format": _paper_format(goethe_module(db, attempt.model_test_id)),  # the page shows the Goethe A2 / B1 paper (letters, one-time audio)
             "shared_audio": _section_audio(db, k, user.id, attempt.id),
             "answers": {str(q): [str(v) for v in ids] for q, ids in answers.items()},
             "writings": {str(t): v for t, v in writings.items()},
             "recordings": {str(t): v for t, v in recordings.items()}}
+
+
+def _paper_format(g) -> str | None:
+    return g.EXAM_CODE if g in (goethe_a2, goethe_b1) else None
 
 
 def admin_preview(db: Session, model_test_id: UUID, user_id: UUID | None = None) -> dict:
@@ -652,8 +657,8 @@ def _grade_auto(db: Session, attempt: MockTestAttempt, s: MockAttemptSection, se
         raw += a.points_earned
     s.raw_points, s.raw_max = raw, raw_max
     g = goethe_module(db, attempt.model_test_id)
-    if g is not None:  # Goethe: the section score is the raw count itself (A1 0–12, A2 0–20)
-        s.auto_score = min(raw, g.RAW_MAX) if raw_max else None
+    if g is not None:  # Goethe: A1 / A2 keep the raw count (0–12 / 0–20), B1 its Punkte (0–100)
+        s.auto_score = g.auto_score(raw, raw_max) if raw_max else None
         _settle(s, SOURCE_AUTO)
         s.level = None
     else:
@@ -805,17 +810,20 @@ def _recompute_goethe(attempt: MockTestAttempt, secs: dict[str, MockAttemptSecti
     attempt.status = STATUS_GRADED
 
 
+_CERTIFICATES = {"GOETHE_A1": goethe_a1_certificate, "GOETHE_A2": goethe_a2_certificate, "GOETHE_B1": goethe_b1_certificate}
+
+
 def _goethe_summary(attempt: MockTestAttempt, secs: dict[str, MockAttemptSection], g=goethe) -> dict:
     graded = attempt.status == STATUS_GRADED
     out = {"attempt_id": attempt.id, "status": attempt.status, "started_at": attempt.started_at, "submitted_at": attempt.submitted_at,
-           "total_score": attempt.total_score, "max_score": g.TOTAL_MAX, "result_level": attempt.result_level, "exam": "GOETHE_A2" if g is goethe_a2 else "GOETHE_A1",
+           "total_score": attempt.total_score, "max_score": g.TOTAL_MAX, "result_level": attempt.result_level, "exam": g.EXAM_CODE,
            "pass_points": g.PASS_POINTS, "passed": graded and attempt.result_level not in (g.NICHT_BESTANDEN, PENDING, None),
            "sections": {t: ({"score": secs[t].score, "level": None, "status": secs[t].status, "no_key": _unscorable(secs[t]),
                              "points": g.points(t, secs[t].score), "points_max": g.POINTS_MAX[t], "taken": _taken(secs[t]),
                              "passed": _taken(secs[t]) and g.section_passed(t, secs[t].score)}
                             if t in secs else None) for t in SECTIONS},
            "final_score": attempt.total_score if graded else None, "final_max": g.TOTAL_MAX, "cefr_level": None,
-           "certificate": goethe_a1_certificate.view(attempt, secs) if g is goethe else goethe_a2_certificate.view(attempt, secs)}
+           "certificate": _CERTIFICATES[g.EXAM_CODE].view(attempt, secs)}
     if g is goethe_a2:  # the three pass conditions with the exact (decimal) points, computed on the server
         raws = {t: secs[t].score if t in secs and secs[t].score is not None else None for t in SECTIONS}
         done = graded and all(v is not None for v in raws.values())
@@ -908,7 +916,7 @@ def _result_detail(db: Session, attempt: MockTestAttempt, include_review: bool, 
                                # Goethe A2: the transcript of the question's audio part (only after the exam is finished — this is the results view)
                                "explanation": q.explanation if g is goethe_a2 else None}
                               for q in _questions(db, komps[t].id)]
-            if g is goethe_a2 and t == "HOEREN":
+            if g in (goethe_a2, goethe_b1) and t == "HOEREN":
                 item["transcripts"] = [{"teil": teil.title, "text": teil.listening_content.transcript} for teil in
                                        db.scalars(select(Teil).where(Teil.kompetenz_id == komps[t].id).order_by(Teil.sort_order))
                                        if teil.listening_content is not None and (teil.listening_content.transcript or "").strip()]
@@ -997,7 +1005,7 @@ def admin_attempt_detail(db: Session, attempt_id: UUID) -> dict:
         item["ai_runs"] = s.ai_runs if s else 0
         item["history"] = _history(db, s.id) if s else []
         item["evaluation_full"] = (_latest_ai(db, s.id) or {}).get("result") if s and item["type"] in GRADED_SECTIONS else None
-        item["conversion_missing"] = bool(s and item["type"] == "SCHREIBEN" and s.ai_raw is not None and detail.get("exam") not in ("GOETHE_A1", "GOETHE_A2")
+        item["conversion_missing"] = bool(s and item["type"] == "SCHREIBEN" and s.ai_raw is not None and detail.get("exam") not in ("GOETHE_A1", "GOETHE_A2", "GOETHE_B1")
                                           and scoring.schreiben_score(s.ai_raw, settings["schreiben_table"]) is None)
     return detail
 

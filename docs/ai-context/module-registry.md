@@ -784,6 +784,16 @@ notifications, support, advertisements ("Werbung-Banner"), achievements.
 - **Not built:** admin A2 overview page (publish via `--publish` or the generic mock-exam admin), admin audio page for `exam=goethe-a2`, A2 cards in Ma'lumot statistics.
 - **Tests:** `tests/test_goethe_a2.py` (13: scoring, validators, certificate rules + PDF, data + not public, 401 / 403, import, audio token binding, all-correct 100 / all-wrong 0 / override boundaries 58-62-77, certificate + Coin Shop checks in the flow), `tests/test_goethe_a2_product.py` (7), `tests/test_mock_rewards.py` (A2 case), `tests/test_mock_reward_a2_migration.py`, `e2e/tests/goethe-a2.spec.ts` (free all-correct run + certificate download + Coin Shop + purchase + all-wrong run, audio plays / seek snaps back, 24 pictures load, no key / transcript in any API answer during the exam with a positive control, no horizontal scroll; desktop + Pixel 7).
 
+## 33. Vorbereitung Goethe B1 Modelltests (2026-12-26, migration `b1f7c3a9d2e5`)
+- **Content:** owner's book "VIZU-Academy Vorbereitung zum Goethe B1" (PDF, keys inside) + 10 MP3, parsed once into `backend/app/data/goethe_b1/` (JSON = the only source, 600 keys; 20 pictures; never served). Audio stays outside git.
+- **Engine = Goethe A1 / A2 engine:** provider GOETHE, level B1, `multilevel_exam_service.goethe_module` -> `services/mock_exam/goethe_b1.py`. Four modules of 0-100, pass from 60: Lesen / Hören 30 items (right / 30 x 100), Schreiben 40 + 40 + 20, Sprechen 28 + 40 + 16 + 16 Aussprache (no audio observations -> Super Admin decides). Total = average rounded down; grades 90 / 80 / 70 / 60; passed = all four taken and >= 60; certificate `VIZU-GB1-…` (`gb1:<attempt id>`) lists the passed modules. Times Lesen 65, Hören = audio + 5, Schreiben 60, Sprechen 30.
+- **Database:** section score CHECKs widened to 0-100 (the constraint names still say `0_75`); downgrade restores 75 and fails while a B1 score above 75 exists.
+- **Import:** `app/scripts/goethe_b1_import.py plan / apply --confirm <id>`, then `goethe_b1_audio.py plan / apply --dir <folder> --confirm <id> [--publish]`.
+- **Access / payment:** Modelltest 1 first attempt free; 2-10 = B1 course owner or product `GB1_MODELLTEST` / entitlement `GOETHE_B1_MODELLTEST` 29 000 UZS (`services/vizu_pay/goethe_b1_product.py`, settings key `goethe_b1_modelltest`). No medal reward opens it.
+- **Routes / frontend:** `api/mock_exam/goethe_b1_router.py`, `/vizu-pay/goethe-b1[/quote|/orders]`; pages `(dashboard)/vorbereitung/goethe-b1/…`, `features/vorbereitung/lib/goethe-b1.ts`, Coin Shop `product:goethe_b1`, purchase list, admin payment settings, teacher exam kind `GOETHE_B1`.
+- **Not built:** admin B1 overview / audio page, medal reward, B1 cards in Ma'lumot statistics beyond certificates.
+- **Tests:** `tests/test_goethe_b1.py`, `tests/test_goethe_b1_product.py`, `e2e/tests/goethe-b1.spec.ts`.
+
 ## 27. Medal -> free Mock Modelltest rewards (2026-12-06, migration `e1f6b3a9c8d4`) — deployed (overlay 58, 2026-12-06; production: all medals inactive, all rules disabled, 0 entitlements)
 
 - **Backend:** models `be/models/mock_reward.py` (`mock_reward_rules` / `_entitlements` / `_events`), service `be/services/mock_rewards.py` (grant / reconcile / revoke / backfill / admin),

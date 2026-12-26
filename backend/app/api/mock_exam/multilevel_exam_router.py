@@ -46,7 +46,8 @@ class GradeIn(BaseModel):
     """Super Admin override of one section score; `score` null clears the override (the rule / AI score counts again)."""
 
     model_config = ConfigDict(extra="forbid")
-    score: int | None = Field(default=None, ge=0, le=svc.SECTION_MAX)
+    # 100 = the largest section maximum of any exam (Goethe B1); override_section checks the exam own maximum (Multilevel 75, Goethe A1 12, A2 20)
+    score: int | None = Field(default=None, ge=0, le=100)
     # Schreiben 0–36 / Sprechen 0–21: converted by the official table on the server (convert_raw); the final score is then not needed
     raw_score: float | None = Field(default=None, ge=0, le=36)
     reason: str = Field(min_length=3, max_length=1000)

@@ -15,7 +15,7 @@ from sqlalchemy.orm import Session
 
 from app.models.subscription_order import SubscriptionOrder
 from app.services.coin import checkout, config
-from app.services.vizu_pay import goethe_a1_product, goethe_a2_product, multilevel_premium
+from app.services.vizu_pay import goethe_a1_product, goethe_a2_product, goethe_b1_product, multilevel_premium
 from app.services.vizu_pay import offers as offer_config
 from app.services.vizu_pay import plans as plan_config
 from app.services.vizu_pay.access import owned_levels
@@ -85,6 +85,15 @@ def catalog(db: Session, user) -> dict:
         status = "AVAILABLE" if gb["purchasable"] else "UNAVAILABLE"
     items.append(_item("product:goethe_a2", "GOETHE", gb["label"], "A2", gb["price"], status, HREF_MOCK, None, pct))
 
+    g1 = goethe_b1_product.product(db)
+    if goethe_b1_product.active_entitlement(db, user.id) is not None or goethe_b1_product.included_with_b1(user):
+        status = "OWNED"
+    elif offer_config.GB1_PLAN in pending:
+        status = "PENDING"
+    else:
+        status = "AVAILABLE" if g1["purchasable"] else "UNAVAILABLE"
+    items.append(_item("product:goethe_b1", "GOETHE", g1["label"], "B1", g1["price"], status, HREF_MOCK, None, pct))
+
     present = [c for c in CATEGORIES if any(i["category"] == c for i in items)]  # only categories that hold a product
     return {"items": items, "categories": present, "rate_uzs": config.VC_TO_UZS, "vc_percent": pol["percent"], "vc_enabled": pol["enabled"], "full_vc_payment": False}
 
@@ -99,6 +108,8 @@ def _plan_info(plan: str) -> tuple[str, str, str]:
         return "GOETHE", HREF_MOCK, offer_config.GA1_LABEL
     if plan == offer_config.GA2_PLAN:
         return "GOETHE", HREF_MOCK, offer_config.GA2_LABEL
+    if plan == offer_config.GB1_PLAN:
+        return "GOETHE", HREF_MOCK, offer_config.GB1_LABEL
     if offer_config.is_offer(plan):
         return "VIDEO_COURSES", "/kurse", plan_config.plan_label(plan)
     return "", "", ""
@@ -148,6 +159,10 @@ def my_products(db: Session, user) -> dict:
     if gb is not None or goethe_a2_product.included_with_a2(user):
         active.append({"key": "product:goethe_a2", "name": offer_config.GA2_LABEL, "category": "GOETHE", "href": "/vorbereitung/goethe-a2", "source": gb.source if gb is not None else "A2_COURSE",
                        "access_start": gb.granted_at if gb is not None else None, "access_end": gb.expires_at if gb is not None else None, "levels": ["A2"]})
+    g1 = goethe_b1_product.active_entitlement(db, user.id)
+    if g1 is not None or goethe_b1_product.included_with_b1(user):
+        active.append({"key": "product:goethe_b1", "name": offer_config.GB1_LABEL, "category": "GOETHE", "href": "/vorbereitung/goethe-b1", "source": g1.source if g1 is not None else "B1_COURSE",
+                       "access_start": g1.granted_at if g1 is not None else None, "access_end": g1.expires_at if g1 is not None else None, "levels": ["B1"]})
     return {"owned": bought, "active": active}
 
 
@@ -156,4 +171,6 @@ def _entitled(db: Session, user, plan: str) -> bool:
         return multilevel_premium.active_entitlement(db, user.id) is not None
     if plan == offer_config.GA2_PLAN:
         return goethe_a2_product.active_entitlement(db, user.id) is not None or goethe_a2_product.included_with_a2(user)
+    if plan == offer_config.GB1_PLAN:
+        return goethe_b1_product.active_entitlement(db, user.id) is not None or goethe_b1_product.included_with_b1(user)
     return goethe_a1_product.active_entitlement(db, user.id) is not None or goethe_a1_product.included_with_a1(user)

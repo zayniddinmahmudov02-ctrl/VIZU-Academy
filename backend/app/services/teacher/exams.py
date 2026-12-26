@@ -48,6 +48,7 @@ from app.models.vizu_multilevel_attempt import VizuMultilevelAttempt
 from app.models.writing_task import WritingTask
 from app.services.mock_exam import goethe_a1 as goethe
 from app.services.mock_exam import goethe_a2
+from app.services.mock_exam import goethe_b1
 from app.services.mock_exam import multilevel_exam_service as exam
 from app.services.mock_exam import multilevel_scoring as scoring
 from app.services.mock_exam import multilevel_speaking_eval as speaking_eval
@@ -61,6 +62,7 @@ SECTION_STATUSES = (ST_NOT_STARTED, ST_IN_PROGRESS, ST_SUBMITTED, ST_AWAITING, S
 SORTS = ("newest", "oldest", "name", "score")
 KIND_MULTILEVEL, KIND_GOETHE, KIND_VIZU = "MULTILEVEL", "GOETHE_A1", "VIZU_LEVEL_CHECK"
 KIND_GOETHE_A2 = "GOETHE_A2"
+KIND_GOETHE_B1 = "GOETHE_B1"
 VIZU_KEY = "vizu"
 VIZU_MAX = 100
 GRADED = tuple(sorted(exam.GRADED_SECTIONS))
@@ -124,11 +126,12 @@ def exam_types(db: Session) -> list[dict]:
         return []
     goethe_ids = set(goethe.level_ids(db))
     goethe_a2_ids = set(goethe_a2.level_ids(db))
+    goethe_b1_ids = set(goethe_b1.level_ids(db))
     rows = db.execute(select(MockExamLevel, CertificationProvider).join(CertificationProvider, MockExamLevel.provider_id == CertificationProvider.id)
                       .where(MockExamLevel.id.in_(ids)).order_by(CertificationProvider.sort_order, CertificationProvider.name, MockExamLevel.sort_order))
-    return [{"key": f"level:{lv.id}", "kind": KIND_GOETHE if lv.id in goethe_ids else KIND_GOETHE_A2 if lv.id in goethe_a2_ids else KIND_MULTILEVEL, "level_id": lv.id,
+    return [{"key": f"level:{lv.id}", "kind": KIND_GOETHE if lv.id in goethe_ids else KIND_GOETHE_A2 if lv.id in goethe_a2_ids else KIND_GOETHE_B1 if lv.id in goethe_b1_ids else KIND_MULTILEVEL, "level_id": lv.id,
              "name": f"{p.name} · {lv.level}", "provider": p.name, "level": lv.level,
-             "max_section": goethe.RAW_MAX if lv.id in goethe_ids or lv.id in goethe_a2_ids else exam.SECTION_MAX}
+             "max_section": goethe.RAW_MAX if lv.id in goethe_ids or lv.id in goethe_a2_ids else goethe_b1.RAW_MAX if lv.id in goethe_b1_ids else exam.SECTION_MAX}
             for lv, p in rows]
 
 
@@ -524,7 +527,7 @@ def _modelltest_detail(db: Session, vis: Visibility, attempt: MockTestAttempt, t
     user = db.get(User, attempt.user_id)
     secs = exam._sections(db, attempt)
     komps = exam._kompetenzen(db, attempt.model_test_id)
-    is_goethe = t["kind"] in (KIND_GOETHE, KIND_GOETHE_A2)
+    is_goethe = t["kind"] in (KIND_GOETHE, KIND_GOETHE_A2, KIND_GOETHE_B1)
     maximum = t["max_section"]
     summary = exam._summary(db, attempt)
     awaiting = any(section_state(secs.get(k)) == ST_AWAITING for k in exam.SECTIONS)

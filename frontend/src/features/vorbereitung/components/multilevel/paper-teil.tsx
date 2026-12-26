@@ -31,8 +31,8 @@ interface Props {
   onAnswer?: (question: PaperQuestion, optionIds: string[]) => void;
   disabled?: boolean;
   savingState?: Record<string, "saving" | "saved" | "error">;
-  /** "GOETHE_A2": the paper of the Goethe A2 Modelltest (letters a, b, c · picture options · Hören Teil 2 picture list with every letter once) */
-  format?: "GOETHE_A2" | null;
+  /** "GOETHE_A2" / "GOETHE_B1": the Goethe paper (letters a, b, c · short letter answers as chips; A2 also picture options and the Hören Teil 2 picture list) */
+  format?: "GOETHE_A2" | "GOETHE_B1" | null;
   /** Rendered below the prompt of a Schreiben / Sprechen Teil (editor / recorder). */
   children?: React.ReactNode;
 }
@@ -41,9 +41,9 @@ interface Props {
  * questions. Keys exist only in the admin preview payload; the student paper never contains them. */
 export default function PaperTeilView({ teil, mode, answers = {}, onAnswer, disabled, savingState = {}, format = null, children }: Props) {
   const { t } = useTranslation();
-  const a2 = format === "GOETHE_A2";
+  const goethe = format === "GOETHE_A2" || format === "GOETHE_B1";
   // Hören Teil 2 (A2): the same nine pictures for every question → the pictures are shown ONCE, each question picks a letter, and a letter can be used once
-  const grid = a2 && teil.questions.length > 1 && teil.questions.every((q) => q.options.length > 3 && q.options.every(isPictureOption)) &&
+  const grid = goethe && teil.questions.length > 1 && teil.questions.every((q) => q.options.length > 3 && q.options.every(isPictureOption)) &&
     teil.questions.every((q) => q.options.every((o, i) => o.option_text === teil.questions[0].options[i].option_text));
   const used = (q: PaperQuestion): Set<number> => {
     const taken = new Set<number>();
@@ -124,7 +124,7 @@ export default function PaperTeilView({ teil, mode, answers = {}, onAnswer, disa
               selected={answers[q.id] ?? []}
               disabled={disabled}
               state={savingState[q.id]}
-              a2={a2}
+              goethe={goethe}
               grid={grid}
               takenIndexes={grid ? used(q) : undefined}
               onSelect={(ids) => onAnswer?.(q, ids)}
@@ -142,7 +142,7 @@ function QuestionItem({
   selected,
   disabled,
   state,
-  a2,
+  goethe,
   grid,
   takenIndexes,
   onSelect,
@@ -152,17 +152,17 @@ function QuestionItem({
   selected: string[];
   disabled?: boolean;
   state?: "saving" | "saved" | "error";
-  a2: boolean;
+  goethe: boolean;
   grid: boolean;
   /** option positions another question of the Teil already uses (every letter only once) */
   takenIndexes?: Set<number>;
   onSelect: (ids: string[]) => void;
 }) {
   const { t } = useTranslation();
-  const pictures = a2 && !grid && question.options.length > 0 && question.options.every(isPictureOption);
-  // Goethe A2: short options (a–f / X of Lesen Teil 4) and the picture letters are chips; Ja / Nein are plain buttons without a letter
-  const chips = LETTER_ONLY.has(question.question_type) || grid || (a2 && !pictures && question.options.every((o) => o.option_text.length <= 2));
-  const plainAnswers = a2 && question.question_type === "TRUE_FALSE";
+  const pictures = goethe && !grid && question.options.length > 0 && question.options.every(isPictureOption);
+  // Goethe: short options (the advert letters of the matching Teil) and the picture letters are chips; Ja / Nein, Richtig / Falsch are plain buttons
+  const chips = LETTER_ONLY.has(question.question_type) || grid || (goethe && !pictures && question.options.every((o) => o.option_text.length <= 2));
+  const plainAnswers = goethe && question.question_type === "TRUE_FALSE";
   const multi = question.question_type === "MULTIPLE_CHOICE";
   const toggle = (id: string) => {
     if (mode !== "exam" || disabled) return;
@@ -171,7 +171,7 @@ function QuestionItem({
   };
   const letterOf = (i: number) => {
     const base = LETTERS[i] ?? String(i + 1);
-    return a2 ? base.toLowerCase() : base;
+    return goethe ? base.toLowerCase() : base;
   };
   return (
     <li className="rounded-xl bg-surface-hover/50 p-3 ring-1 ring-surface-border sm:p-4" data-testid="exam-question">
@@ -198,7 +198,7 @@ function QuestionItem({
               aria-pressed={isSelected}
               aria-label={pictures ? letter : undefined}
               data-testid="exam-option"
-              data-letter={a2 ? letter : undefined}
+              data-letter={goethe ? letter : undefined}
               className={cn(
                 "flex items-center gap-2 rounded-lg text-left text-sm ring-1 transition-colors",
                 chips ? "h-9 min-w-9 justify-center px-2 font-bold" : pictures ? "flex-col justify-center gap-1 px-2 py-2" : plainAnswers ? "min-w-24 justify-center px-4 py-2 font-semibold" : "w-full px-3 py-2",

@@ -31,18 +31,25 @@ export interface GoetheStatus {
   tests: { total: number; available: number; free: number; locked: number };
 }
 
-export const goetheKeys = { status: ["vizu-pay", "goethe-a1"] as const, statusA2: ["vizu-pay", "goethe-a2"] as const };
+export const goetheKeys = { status: ["vizu-pay", "goethe-a1"] as const, statusA2: ["vizu-pay", "goethe-a2"] as const, statusB1: ["vizu-pay", "goethe-b1"] as const };
 
 export async function getGoetheStatus(): Promise<GoetheStatus> {
   return (await api.get<GoetheStatus>("/api/v1/vizu-pay/goethe-a1")).data;
 }
 
 /** Goethe A2 Modelltest product (backend services/vizu_pay/goethe_a2_product.py): same shape, the A2 course owner gets it free. */
-export type GoetheLevel = "A1" | "A2";
+export type GoetheLevel = "A1" | "A2" | "B1";
 export type GoetheA2Status = Omit<GoetheStatus, "included_with_a1"> & { included_with_a2: boolean };
 
 export async function getGoetheA2Status(): Promise<GoetheA2Status> {
   return (await api.get<GoetheA2Status>("/api/v1/vizu-pay/goethe-a2")).data;
+}
+
+/** Goethe B1 Modelltest product (backend services/vizu_pay/goethe_b1_product.py): same shape, the B1 course owner gets it free. */
+export type GoetheB1Status = Omit<GoetheStatus, "included_with_a1"> & { included_with_b1: boolean };
+
+export async function getGoetheB1Status(): Promise<GoetheB1Status> {
+  return (await api.get<GoetheB1Status>("/api/v1/vizu-pay/goethe-b1")).data;
 }
 
 const base = (level: GoetheLevel) => `/api/v1/vizu-pay/goethe-${level.toLowerCase()}`;
@@ -91,6 +98,7 @@ export function goetheErrorKey(message: string | null | undefined): string {
     case "ALREADY_ENTITLED": return "buy.gErrEntitled";
     case "INCLUDED_WITH_A1": return "buy.gErrIncluded";
     case "INCLUDED_WITH_A2": return "buy.g2ErrIncluded";
+    case "INCLUDED_WITH_B1": return "buy.g3ErrIncluded";
     case "PRODUCT_NOT_AVAILABLE": return "buy.gErrUnavailable";
     case "PAYMENT_REQUEST_BLOCKED": return "buy.gErrBlocked";
     default: {

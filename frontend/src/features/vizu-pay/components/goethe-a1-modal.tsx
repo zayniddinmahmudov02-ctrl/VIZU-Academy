@@ -20,7 +20,7 @@ const INPUT = "w-full rounded-xl border border-surface-border bg-surface-hover p
 
 interface Props {
   open: boolean;
-  /** only the card and the price are used: the same dialog serves the A1 and the A2 product */
+  /** only the card and the price are used: the same dialog serves the A1, A2 and B1 product */
   status: Pick<GoetheStatus, "cards" | "product"> | undefined;
   level?: GoetheLevel;
   onClose: () => void;
@@ -35,7 +35,7 @@ export default function GoetheA1Modal(props: Props) {
 
 function GoetheDialog({ status, level = "A1", onClose, onChanged }: Props) {
   const { t } = useTranslation();
-  const k = level === "A2" ? "g2" : "g"; // buy.gTitle / gIntro / gSent (A1) · buy.g2Title / g2Intro / g2Sent (A2)
+  const k = level === "B1" ? "g3" : level === "A2" ? "g2" : "g"; // buy.gTitle / gIntro / gSent (A1) · g2… (A2) · g3… (B1)
   const [sent, setSent] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);

@@ -27,6 +27,7 @@ from app.models.mock_exam_level import MockExamLevel
 from app.models.model_test import ModelTest
 
 PROVIDER_CODE = "GOETHE"
+EXAM_CODE, AREA = "GOETHE_A1", "goethe-a1"  # the `exam` value of a result, the /vorbereitung/<area> pages
 LEVEL_CODE = "A1"
 RULE = "FIT1"  # mock_test_attempts.result_rule of these attempts
 EXAM_NAME = "Goethe-Zertifikat A1: Fit in Deutsch 1"
@@ -45,6 +46,11 @@ SCHREIBEN_CRITERIA = (("inhalt", "Kommunikative Gestaltung, Inhalt, Umfang"), ("
 SPRECHEN_TASKS = (("1", "Teil 1 – Sich vorstellen", 2), ("2", "Teil 2 – Fragen stellen und beantworten", 4),
                   ("3", "Teil 3 – Bitten und reagieren", 4))
 PRONUNCIATION_MAX = 2
+
+
+def auto_score(raw: int, raw_max: int) -> int:
+    """Lesen / Hören: the section score is the raw count of right answers."""
+    return min(raw, RAW_MAX)
 
 
 def level_ids(db: Session) -> list[UUID]:

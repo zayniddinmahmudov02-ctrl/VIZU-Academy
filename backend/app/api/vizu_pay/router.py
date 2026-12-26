@@ -21,7 +21,7 @@ from app.schemas.vizu_pay import (
     PromoValidateResponse,
 )
 from app.services.vizu_pay import VizuPayService
-from app.services.vizu_pay import goethe_a1_product, goethe_a2_product, multilevel_premium, webhooks
+from app.services.vizu_pay import goethe_a1_product, goethe_a2_product, goethe_b1_product, multilevel_premium, webhooks
 
 router = APIRouter(
     prefix="/vizu-pay",
@@ -229,6 +229,40 @@ async def goethe_a2_create_order(
 ):
     """Manual card payment request (PENDING until the Super Admin approves). The amount is computed on the server — never sent."""
     return await goethe_a2_product.create_order(db, current_user, no_receipt=no_receipt, paid_date=paid_date, paid_time=paid_time, note=note, proof=proof,
+                                                ip=_client_ip(request), vc_amount=vc_amount)
+
+
+# ----------------------------------------------------------------------
+# Goethe B1 Modelltest (Modelltests 2-10, one purchase, 29 000 UZS; free with the B1 course) — services/vizu_pay/goethe_b1_product.py
+# ----------------------------------------------------------------------
+
+
+@router.get("/goethe-b1")
+def goethe_b1_status(db: Session = Depends(get_db), current_user: User = Depends(get_current_user)):
+    """Price (the server's), card, the caller's own access (purchase / B1 course) / pending request / last rejection."""
+    return goethe_b1_product.status(db, current_user)
+
+
+@router.get("/goethe-b1/quote")
+def goethe_b1_quote(vc_amount: int | None = None, db: Session = Depends(get_db), current_user: User = Depends(get_current_user)):
+    """The Goethe B1 price with the VIZU Coin part payment (at most 50 %) for the wanted `vc_amount`."""
+    return goethe_b1_product.quote(db, current_user, vc_amount)
+
+
+@router.post("/goethe-b1/orders", response_model=OrderItem)
+async def goethe_b1_create_order(
+    request: Request,
+    vc_amount: int = Form(0),
+    no_receipt: bool = Form(False),
+    paid_date: str | None = Form(None),
+    paid_time: str | None = Form(None),
+    note: str | None = Form(None),
+    proof: UploadFile | None = File(None),
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    """Manual card payment request (PENDING until the Super Admin approves). The amount is computed on the server — never sent."""
+    return await goethe_b1_product.create_order(db, current_user, no_receipt=no_receipt, paid_date=paid_date, paid_time=paid_time, note=note, proof=proof,
                                                 ip=_client_ip(request), vc_amount=vc_amount)
 
 

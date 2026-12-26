@@ -9,6 +9,7 @@ const CATEGORY_LABEL: Record<string, string> = {
   MULTILEVEL: "Multilevel Modelltest Premium",
   GOETHE_A1: "Goethe A1 Modelltest",
   GOETHE_A2: "Goethe A2 Modelltest",
+  GOETHE_B1: "Goethe B1 Modelltest",
   COURSES: "Kurs",
   PACKAGES: "Paket",
   LEGACY: "Premium (alt)",

@@ -68,7 +68,7 @@ export default function GoetheA2ResultPage() {
             {inGoetheA2Order(result.sections).map((s) => <SectionCard key={s.type} s={s} />)}
           </div>
 
-          {inGoetheA2Order(result.sections).filter((s) => s.review?.length).map((s) => <AnswerReview key={s.type} section={s} a2 />)}
+          {inGoetheA2Order(result.sections).filter((s) => s.review?.length).map((s) => <AnswerReview key={s.type} section={s} goethe />)}
           {inGoetheA2Order(result.sections).filter((s) => s.transcripts?.length).map((s) => (
             <details key={s.type} className="rounded-2xl bg-surface-card p-4 ring-1 ring-surface-border sm:p-5" data-testid="transcripts">
               <summary className="cursor-pointer text-sm font-semibold text-text-primary">{t("goetheA2.transcripts")}</summary>
