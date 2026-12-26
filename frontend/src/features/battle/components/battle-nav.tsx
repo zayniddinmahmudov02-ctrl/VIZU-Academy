@@ -36,7 +36,7 @@ export default function BattleNav() {
     <>
       <header className={cn("sticky top-0 z-40 px-3 pt-3 sm:px-5", inMatch && "max-md:hidden landscape-short:hidden")} data-testid="battle-nav">
         <div className="bt-glass-strong mx-auto flex h-14 max-w-[1440px] items-center gap-3 rounded-2xl px-3 sm:h-16 sm:px-4">
-          <Link href="/battle" prefetch={false} className="flex shrink-0 items-center gap-2" aria-label="VIZU DEUTSCH Battle">
+          <Link href="/dashboard" prefetch={false} className="flex shrink-0 items-center gap-2" aria-label="VIZU DEUTSCH Dashboard" data-testid="battle-logo">
             <BattleIcon size={32} title="VIZU DEUTSCH BATTLE" />
             <span className="hidden text-sm font-black leading-none tracking-wider sm:block">
               VIZU <span className="text-[var(--bt-gold)]">DEUTSCH</span>

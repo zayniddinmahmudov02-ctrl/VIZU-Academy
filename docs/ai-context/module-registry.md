@@ -722,7 +722,7 @@ notifications, support, advertisements ("Werbung-Banner"), achievements.
 - **Frontend:** route group `fe/app/(games)/` (`/spiele`, `/spiele/shashka`, `…/match/[id]`, `…/rangliste`, `…/verlauf/[id]`), `fe/features/games/` (hub, checkers
   board / lobby / match / leaderboard / replay / profile card, admin), `lib/i18n/games-translations.ts`, `app/admin/games/checkers`; sidebar "Spiele".
 - **Look (2026-12-26):** `/spiele*` and `/battle*` carry `.bt-plain` (`fe/features/battle/battle.css`): plain page that follows the light / dark theme; inside it `white`
-  utilities mean theme ink, so anything on a colour or picture needs `.bt-on-color`. No dashboard / learning buttons in either navigation; Battle has no full-screen
+  utilities mean theme ink, so anything on a colour or picture needs `.bt-on-color`. No dashboard / learning buttons in either navigation (the top-left logo leads to `/dashboard`); Battle has no full-screen
   city background (photo credits sit under the city cards on `/battle`). Dashboard Battle tile and admin theme preview stay navy.
 - **Tests:** `test_checkers_rules`, `test_checkers`, `test_checkers_migration`; unit `checkers-board.test.mjs`; E2E `checkers.spec.ts` (two contexts, desktop + Pixel 7).
 - **Details / decisions / limitations:** `docs/GAMES_CHECKERS.md`.

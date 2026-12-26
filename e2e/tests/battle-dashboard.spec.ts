@@ -109,8 +109,9 @@ test("dashboard: O'yinlar tile instead of the Battle banner, no 'Lernwerkzeuge' 
   await expect(page).toHaveURL(/\/battle$/);
   await expect(page.getByTestId("battle-home")).toBeVisible({ timeout: 15_000 });
   await expect(page.getByTestId("battle-nav").locator('svg[data-icon="battle"]').first()).toBeVisible();
-  // 2026-12-26: the Battle navigation has no dashboard / learning buttons
-  await expect(page.locator('[data-testid="battle-nav"] a[href="/dashboard"], [data-testid="battle-nav"] a[href="/kurse"]')).toHaveCount(0);
+  // 2026-12-26: the Battle menu has no dashboard / learning buttons; the logo leads back to the dashboard
+  await expect(page.locator('[data-testid="battle-nav"] nav a[href="/dashboard"], [data-testid="battle-nav"] nav a[href="/kurse"]')).toHaveCount(0);
+  await expect(page.getByTestId("battle-logo")).toHaveAttribute("href", "/dashboard");
   await expect(page.locator('link[rel="icon"][href*="battle-icon.svg"]')).toHaveCount(1);
 });
 

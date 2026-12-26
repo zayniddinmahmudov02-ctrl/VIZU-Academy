@@ -429,6 +429,8 @@ test.describe("Shashka — Uzbek names, game length, bot, daily limit", () => {
     await expect(nav.locator('a[href="/dashboard"]')).toHaveCount(0);
     await expect(nav).toContainText("Shashka");
     await expect(nav).toContainText("Reyting");
+    await page.getByTestId("games-logo").click(); // the one way back to the dashboard
+    await expect(page).toHaveURL(/\/dashboard$/);
   });
 
   test("bot game: 3 rows of 4 pieces on the 8×8 board, chosen length and level, the bot answers every move, nothing is rated", async ({ page, isMobile }) => {
