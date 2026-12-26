@@ -1,5 +1,9 @@
 # AI work state (2026-12-26, overwrite each session)
-## Wortschatz-Test + A1 questions (deployed `4aacf352`, current server HEAD)
+## Plain light game pages (deployed `6aaf218f`, current server HEAD; next ref letter -m)
+- Spiele + Battle plain light, no dashboard / learning buttons (module-registry 26). Not checked: logged-in view on production, real phone, rank-up and crossword-completion windows.
+- Open for the owner: game pages now have no button back to the dashboard (offered: link the logo to it).
+
+## Wortschatz-Test + A1 questions (deployed `4aacf352`)
 - `8579cd75` = Wortschatz-Test (684 sets applied) + A1 questions L1/3/4/12/13; `4aacf352` (ref `refs/vizu/deploy-20261226j`, slot `.next-a`, backup `pre-deploy-4aacf352-20261226-112556`) = graded Lesen for L7/8/14 + jump button. Committed on `weg-signs` (wt3), not pushed.
 - Without auto-graded items: A1 L8 / L12 Grammatik (AI-checked writing only); A1 L6 Lesen has one graded gap.
 - Not checked: real student / phone; word lists and A2 L5-7 translations (written by AI) not proofread.
