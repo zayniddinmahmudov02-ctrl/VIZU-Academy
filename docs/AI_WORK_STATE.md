@@ -1,8 +1,8 @@
 # AI work state (2026-12-26, overwrite each session)
-## Wortschatz-Test A1-C1 (deployed `8579cd75`, current server HEAD)
-- Ref `refs/vizu/deploy-20261226i`, slot `.next-b`, backup `pre-deploy-8579cd75-20261226-110548`; 684 sets / 5134 questions applied, all 100 lessons have them; A1 L1/3/4/12/13 got graded questions.
-- Checked: related backend 54, tsc / eslint, unit 220, local E2E `weg-wortschatz-test` 4 + `weg-slides` 8 (`b1-book` skipped: no local page images); live: anonymous 401, no keys in the A1 layout, 0 log errors.
-- Not checked: real student / phone; word lists and A2 L5-7 translations (written by AI, the book has none) are not proofread by a person.
+## Wortschatz-Test + A1 questions (deployed `4aacf352`, current server HEAD)
+- `8579cd75` = Wortschatz-Test (684 sets applied) + A1 questions L1/3/4/12/13; `4aacf352` (ref `refs/vizu/deploy-20261226j`, slot `.next-a`, backup `pre-deploy-4aacf352-20261226-112556`) = graded Lesen for L7/8/14 + jump button. Committed on `weg-signs` (wt3), not pushed.
+- Without auto-graded items: A1 L8 / L12 Grammatik (AI-checked writing only); A1 L6 Lesen has one graded gap.
+- Not checked: real student / phone; word lists and A2 L5-7 translations (written by AI) not proofread.
 - 6 backend tests fail on the server code already (`test_a2_core_completion` 4, `test_teacher_exams` 2).
 
 ## C1 book pages (deployed)
