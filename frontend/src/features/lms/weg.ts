@@ -74,6 +74,10 @@ export const wegUnits = (level: string | null | undefined): WegUnit[] => WEG_UNI
 /** Levels whose lessons are book pages, so their units can be opened; the units of the other levels are listed as in preparation. */
 export const WEG_BOOK_LEVELS: readonly string[] = ["A1", "A2", "B1", "B2", "C1"];
 
+/** Levels whose classic `/lektion` pages are switched off (owner, 2026-12-26): they showed the old edition. Their lessons open on `/weg` only. */
+export const CLASSIC_OFF_LEVELS: readonly string[] = ["A1", "A2", "B1"];
+export const isClassicOff = (level: string | null | undefined) => CLASSIC_OFF_LEVELS.includes((level ?? "").toUpperCase());
+
 export const unitQuery = (unit: WegUnit) => `?sheet=${unit.sheet ?? "wiederholung"}`;
 export const unitHref = (lessonId: string, unit: WegUnit) => `${wegHref(lessonId)}${unitQuery(unit)}`;
 

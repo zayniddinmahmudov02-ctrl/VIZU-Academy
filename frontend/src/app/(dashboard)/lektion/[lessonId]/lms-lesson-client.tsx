@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
 import { ArrowLeft, ArrowRight, ChevronRight, Clock, PlayCircle, Video } from "lucide-react";
 
@@ -20,6 +21,7 @@ import { lmsKeys, useLmsLesson } from "@/features/lms/hooks/use-lms";
 import { useLmsLessonSync } from "@/features/lms/hooks/use-lms-sync";
 import { visitCompetency } from "@/features/lms/services/lms-service";
 import type { LmsCompetency, LmsLesson } from "@/features/lms/types";
+import { SHEET_KIND, isClassicOff, wegHref } from "@/features/lms/weg";
 import { useTranslation } from "@/lib/i18n/use-translation";
 import { cn } from "@/lib/utils";
 
@@ -141,7 +143,17 @@ export default function LmsLessonClient({ lessonId, kompetenz }: { lessonId: str
   const videoPage = kompetenz?.toLowerCase() === VIDEO_SLUG;
   const kind = kompetenz && !videoPage ? kindFromSlug(kompetenz) : null;
   const competency = data && kind ? data.competencies.find((c) => c.kind === kind) : undefined;
-  const visitable = Boolean(data?.access.unlocked && competency?.available);
+  const classicOff = isClassicOff(data?.lesson.level);
+  const visitable = Boolean(!classicOff && data?.access.unlocked && competency?.available);
+  const router = useRouter();
+
+  // A1 / A2 / B1: this page was the old edition, so every link to it lands on the book lesson, on the same section.
+  // `?sheet=`, not a hash: the lesson view reads the address on its first render, before a client navigation has set the hash.
+  useEffect(() => {
+    if (!classicOff) return;
+    const sheet = videoPage ? "video" : Object.entries(SHEET_KIND).find(([, k]) => k === kind)?.[0];
+    router.replace(sheet ? `${wegHref(lessonId)}?sheet=${sheet}` : wegHref(lessonId));
+  }, [classicOff, videoPage, kind, lessonId, router]);
 
   // Opening a competency is recorded on the server (completes only text /
   // resource competencies there); the answer is the server's new state.
@@ -166,7 +178,7 @@ export default function LmsLessonClient({ lessonId, kompetenz }: { lessonId: str
     };
   }, [visitable, kind, lessonId, queryClient]);
 
-  if (isLoading) return <LmsSkeleton variant="lesson" />;
+  if (isLoading || classicOff) return <LmsSkeleton variant="lesson" />;
   if (error || !data) return <LmsErrorCard error={error} onRetry={() => refetch()} backHref="/kurse" backLabelKey="lms.levelsTitle" />;
 
   const ordered = [...data.competencies].sort((a, b) => a.position - b.position);

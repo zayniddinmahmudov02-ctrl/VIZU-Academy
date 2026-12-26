@@ -24,7 +24,7 @@ import { lmsKeys, useLmsLesson } from "@/features/lms/hooks/use-lms";
 import { useLmsLessonSync } from "@/features/lms/hooks/use-lms-sync";
 import { notifyWegTeacher, visitCompetency } from "@/features/lms/services/lms-service";
 import type { LmsLesson } from "@/features/lms/types";
-import { SHEET_KIND, SHEET_TITLE, WEG_BOOK_LEVELS, wegHref, wegSheets, wegStyle, wegUnits, type WegSheet } from "@/features/lms/weg";
+import { SHEET_KIND, SHEET_TITLE, WEG_BOOK_LEVELS, isClassicOff, wegHref, wegSheets, wegStyle, wegUnits, type WegSheet } from "@/features/lms/weg";
 import { useTranslation } from "@/lib/i18n/use-translation";
 
 const HINT: Record<WegSheet, string> = {
@@ -150,9 +150,11 @@ export default function WegLessonClient({ lessonId }: { lessonId: string }) {
           </button>
         ))}
         <span className="flex-1" />
-        <Link href={lessonHref(lessonId)} data-testid="weg-classic" className="inline-flex items-center gap-1 rounded-[9px] border border-[#d5ddee] bg-white px-3 py-2 text-[13px] font-semibold text-[#141c36]">
-          <LayoutList size={14} aria-hidden /> {t("weg.allTasks")}
-        </Link>
+        {!isClassicOff(level) && (
+          <Link href={lessonHref(lessonId)} data-testid="weg-classic" className="inline-flex items-center gap-1 rounded-[9px] border border-[#d5ddee] bg-white px-3 py-2 text-[13px] font-semibold text-[#141c36]">
+            <LayoutList size={14} aria-hidden /> {t("weg.allTasks")}
+          </Link>
+        )}
       </nav>
 
       <section className={`mx-auto flex w-full ${b1Book ? "max-w-[1500px]" : "max-w-[1123px]"} flex-col overflow-hidden bg-white text-[#141c36] shadow-[0_8px_30px_#1b2a5520] lg:min-h-[794px]`} style={{ borderBottom: "8px solid var(--lv)" }}

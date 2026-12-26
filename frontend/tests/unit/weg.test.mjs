@@ -1,7 +1,11 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { SECTION_MAX, layoutRoad, unitHref, wegColor, wegSheets, wegUnits } from "../../src/features/lms/weg.ts";
+import { SECTION_MAX, isClassicOff, layoutRoad, unitHref, wegColor, wegSheets, wegUnits } from "../../src/features/lms/weg.ts";
+
+test("the classic /lektion pages (old edition) are off for A1, A2 and B1 only", () => {
+  assert.deepEqual(["A1", "a2", "B1", "B2", "C1", "", null, undefined].map(isClassicOff), [true, true, true, false, false, false, false, false]);
+});
 
 test("a Wiederholung after every third lesson and the closing test after the last one, as in the books", () => {
   const after = (level) => wegUnits(level).map((u) => `${u.id}:${u.from}-${u.after}`);
