@@ -2622,12 +2622,6 @@ export const translations: Record<string, Namespace> = {
     },
     a1c1Confirm: { de: "Verstanden, weiter zur Zahlung", uz: "Tushundim, to'lovga o'tish" },
     cancel: { de: "Abbrechen", uz: "Bekor qilish" },
-    requestStatusPENDING_APPROVAL: { de: "In Prüfung", uz: "Tekshirilmoqda" },
-    requestStatusAPPROVED: { de: "Freigegeben", uz: "Tasdiqlandi" },
-    requestStatusREJECTED: { de: "Abgelehnt", uz: "Rad etildi" },
-    requestStatusUSED: { de: "Verwendet", uz: "Ishlatilgan" },
-    requestStatusEXPIRED: { de: "Abgelaufen", uz: "Muddati tugagan" },
-    requestStatusDISABLED: { de: "Deaktiviert", uz: "O'chirilgan" },
     checkingPrice: { de: "Preis wird geprüft…", uz: "Narx tekshirilmoqda…" },
     priceError: {
       de: "Serverpreis konnte nicht geladen werden. Bitte erneut versuchen.",
@@ -2672,6 +2666,10 @@ export const translations: Record<string, Namespace> = {
     },
 
     promoRedeemTitle: { de: "Promocode verwenden", uz: "Promokod ishlatish" },
+    promoPageHint: {
+      de: "Codes für freien Zugang oder Premium löst du hier ein. Rabatt-Codes gibst du beim Kauf im Bezahlfenster ein.",
+      uz: "Bepul kirish yoki Premium beradigan kodlar shu yerda faollashtiriladi. Chegirma kodini esa kurs sotib olayotganda to'lov oynasiga kiriting.",
+    },
     promoRedeemPlaceholder: { de: "Code eingeben", uz: "Kodni kiriting" },
     promoRedeemButton: { de: "Einlösen", uz: "Faollashtirish" },
     promoRedeemSuccess: {

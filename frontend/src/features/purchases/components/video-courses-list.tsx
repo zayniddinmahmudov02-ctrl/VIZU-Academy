@@ -18,12 +18,12 @@ import { useLmsLevels } from "@/features/lms/hooks/use-lms";
 import { useTranslation } from "@/lib/i18n/use-translation";
 import { ErrorBox, ListSkeleton } from "./purchase-ui";
 
-/** Video-Kurslar: every course offer (A1–C1 and the packages) as a compact row, plus what the former "Angebote" page held (status + promo code,
- * order history). Price, duration, "owned" and "pending" are the server's (/vizu-pay/offers + /vizu-pay/status);
+/** Video-Kurslar: every course offer (A1–C1 and the packages) as a compact row, plus what the former "Angebote" page held (status,
+ * order history; its promo code field is the own page /purchases/promo-code). Price, duration, "owned" and "pending" are the server's (/vizu-pay/offers + /vizu-pay/status);
  * buying goes through the existing checkout (manual card payment, receipt, admin approval). `?offer=A1` (from a course card) opens that checkout. */
 export default function VideoCoursesList() {
   const { t, language } = useTranslation();
-  const { offers, paymentCards, status, orders, loading, error, refetch, submitOrder, redeemPromo, cancelOrder } = useVizuPay();
+  const { offers, paymentCards, status, orders, loading, error, refetch, submitOrder, cancelOrder } = useVizuPay();
   const levels = useLmsLevels();
   const router = useRouter();
   const [picked, setPicked] = useState<Offer | null>(null);
@@ -67,7 +67,7 @@ export default function VideoCoursesList() {
 
   return (
     <div className="mx-auto w-full max-w-5xl space-y-6" data-testid="purchase-video-list">
-      {status && <SubscriptionStatusCard status={status} onRedeemPromo={redeemPromo} />}
+      {status && <SubscriptionStatusCard status={status} />}
       {status?.hasPendingOrder && !status.isBlocked && (
         <div className="rounded-card bg-warning/10 p-4 text-center text-sm font-medium text-warning ring-1 ring-warning/20">{t("vizuPay.pendingNotice")}</div>
       )}

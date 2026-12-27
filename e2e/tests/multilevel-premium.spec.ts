@@ -69,12 +69,14 @@ test.describe.serial("multilevel modelltest premium", () => {
     c = await createStudent();
   });
 
-  test("student: all 10 Modelltests locked, the 99 000 so'm modal, card copy, receipt upload -> PENDING", async ({ page, context }) => {
+  test("student: Modelltest 1 free, 2-10 locked, the 99 000 so'm modal, card copy, receipt upload -> PENDING", async ({ page, context }) => {
     await context.grantPermissions(["clipboard-read", "clipboard-write"]);
     await studentOn(page, a);
     const cards = page.locator('[data-testid^="multilevel-exam-"]');
     await expect(cards).toHaveCount(10);
-    for (let n = 1; n <= 10; n++) { // every Modelltest 1–10 needs the Premium (owner, 2026-11-19)
+    // Modelltest 1's first attempt is free (FREE_TEST_NUMBERS, owner 2026-12-01)
+    await expect(page.getByTestId("multilevel-exam-1")).toHaveAttribute("data-access", "OPEN");
+    for (let n = 2; n <= 10; n++) { // every Modelltest 2–10 needs the Premium
       const card = page.getByTestId(`multilevel-exam-${n}`);
       await expect(card.getByTestId("exam-description")).toHaveText("To'liq B1–C1 imtihon: Lesen, Hören, Schreiben, Sprechen."); // no import note
       await expect(card).toHaveAttribute("data-access", "LOCKED");
@@ -83,14 +85,13 @@ test.describe.serial("multilevel modelltest premium", () => {
       await expect(card.getByTestId("start-exam")).toHaveCount(0);
     }
     await expect(page.getByTestId("ml-premium-banner")).toHaveAttribute("data-status", "LOCKED");
-    await expect(page.getByTestId("ml-free-note")).toHaveCount(0); // nothing is free any more
-    await expect(page.getByTestId("ml-premium-banner")).toContainText("10 ta Modelltest hali yopiq");
+    await expect(page.getByTestId("ml-free-note")).toBeVisible();
     // the server agrees
     const bearer = await apiToken(a, PASSWORD);
     const exams = (await api("GET", "/multilevel-exam/exams", bearer)).json as { model_test_id: string; number: number; is_locked: boolean }[];
-    expect(exams.filter((e) => e.is_locked).map((e) => e.number)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
-    const start1 = await api("POST", "/multilevel-exam/attempts", bearer, { model_test_id: exams.find((e) => e.number === 1)!.model_test_id });
-    expect(start1.status).toBe(403); // Modelltest 1 too: PREMIUM_REQUIRED
+    expect(exams.filter((e) => e.is_locked).map((e) => e.number)).toEqual([2, 3, 4, 5, 6, 7, 8, 9, 10]);
+    const start2 = await api("POST", "/multilevel-exam/attempts", bearer, { model_test_id: exams.find((e) => e.number === 2)!.model_test_id });
+    expect(start2.status).toBe(403); // PREMIUM_REQUIRED
 
     await page.getByTestId("multilevel-exam-8").getByTestId("unlock-exam").click();
     const modal = page.getByTestId("ml-premium-modal");
@@ -186,7 +187,7 @@ test.describe.serial("multilevel modelltest premium", () => {
     await studentOn(page, b);
     await expect(page.getByTestId("ml-status-rejected")).toContainText("Zahlung konnte nicht verifiziert werden");
     await expect(page.getByTestId("ml-open-buy")).toContainText("Qayta to'lov so'rovi yuborish");
-    for (const n of [1, 7]) await expect(page.getByTestId(`multilevel-exam-${n}`)).toHaveAttribute("data-access", "LOCKED");
+    for (const n of [2, 7]) await expect(page.getByTestId(`multilevel-exam-${n}`)).toHaveAttribute("data-access", "LOCKED");
   });
 
   test("promo: a new Multilevel code is PENDING and does nothing; after the approval it opens everything; a course code never does", async ({ page }) => {

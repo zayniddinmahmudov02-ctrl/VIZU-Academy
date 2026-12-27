@@ -164,7 +164,8 @@ test.describe("purchase center (Xarid qilish)", () => {
     await loginStudent(page);
     await page.goto("/purchases");
     await expect(page).toHaveURL(/\/purchases\/video-courses$/);
-    await expect(page.getByTestId("purchase-tabs").locator("a")).toHaveCount(3);
+    await expect(page.getByTestId("purchase-tabs").locator("a")).toHaveCount(4);
+    await expect(page.getByTestId("purchase-video-list").getByTestId("promo-input")).toHaveCount(0); // the code field has its own page
     await expect(page.getByTestId("purchase-video-row").first()).toBeVisible({ timeout: 20_000 });
     for (const sel of ["purchase-video-row"]) expect(await page.getByTestId(sel).count()).toBeGreaterThan(0);
 
@@ -194,6 +195,37 @@ test.describe("purchase center (Xarid qilish)", () => {
     await expect(page).toHaveURL(/\/purchases\/online-courses$/);
     await expect(page.getByTestId("purchase-online-list")).toBeVisible({ timeout: 20_000 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
+  });
+
+  test("the promo code page: a wrong code is refused, a free-access code opens the course", async ({ page }) => {
+    test.setTimeout(90_000);
+    await loginStudent(page);
+    await page.goto("/purchases");
+    await page.getByTestId("purchase-tab-promo").click();
+    await expect(page).toHaveURL(/\/purchases\/promo-code$/);
+    await expect(page.getByTestId("purchase-tab-promo")).toHaveAttribute("aria-current", "page");
+    await expect(page.getByTestId("promo-submit")).toBeDisabled();
+    await page.getByTestId("promo-input").fill(`nope${RUN}`);
+    await page.getByTestId("promo-submit").click();
+    await expect(page.getByTestId("promo-result")).toHaveAttribute("role", "alert", { timeout: 15_000 });
+
+    const admin = await apiToken(ADMIN.email, ADMIN.password);
+    const adminPost = (path: string, body: unknown) => fetch(`${API_URL}/api/v1/admin/vizu-pay${path}`, {
+      method: "POST", headers: { Authorization: `Bearer ${admin}`, "Content-Type": "application/json" }, body: JSON.stringify(body),
+    });
+    const code = `E2EPC${RUN}`.toUpperCase();
+    const created = await adminPost("/promo-codes", { code, discount_type: "FREE_ACCESS", discount_value: 100,
+      applicable_course_ids: [], applicable_package_codes: ["A1_B1"], product_category: "PACKAGES", max_uses: 1, max_uses_per_user: 1 });
+    expect(created.status, await created.clone().text()).toBe(200);
+    expect((await adminPost(`/promo-codes/${(await created.json()).id}/review`, { action: "approve_activate" })).status).toBe(200);
+
+    await page.getByTestId("promo-input").fill(code.toLowerCase()); // typed in small letters, sent in capitals
+    await page.getByTestId("promo-input").press("Enter");
+    await expect(page.getByTestId("promo-result")).toHaveAttribute("role", "status", { timeout: 15_000 });
+    await expect(page.getByTestId("promo-input")).toHaveValue("");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
+    await page.getByTestId("purchase-tab-video").click();
+    await expect(page.locator('[data-testid="purchase-video-row"][data-offer="A1_B1"]')).toHaveAttribute("data-state", "owned", { timeout: 20_000 });
   });
 
   test("a Super Admin approves the Goethe A1 order; the student then owns the product", async ({ page }) => {

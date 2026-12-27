@@ -198,6 +198,7 @@ export const purchaseTranslations: T = {
   tabVideo: { de: "Video-Kurse", uz: "Video-Kurslar" },
   tabMock: { de: "Mock-Tests", uz: "Mock-Testlar" },
   tabOnline: { de: "Online-Kurse", uz: "Online-Kurslar" },
+  tabPromo: { de: "Promo-Code", uz: "Promo kod" },
   loadError: { de: "Die Daten konnten nicht geladen werden.", uz: "Ma'lumotlarni yuklab bo'lmadi." },
   retry: { de: "Erneut versuchen", uz: "Qayta urinish" },
   empty: { de: "Hier gibt es noch nichts zu kaufen.", uz: "Hozircha xarid qilish uchun hech narsa yo'q." },

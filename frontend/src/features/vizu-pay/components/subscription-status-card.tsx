@@ -1,11 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { isAxiosError } from "axios";
-import { AlertTriangle, CheckCircle2, Crown, Loader2, Lock, Ticket } from "lucide-react";
+import { AlertTriangle, CheckCircle2, Crown, Lock } from "lucide-react";
 
 import { useTranslation } from "@/lib/i18n/use-translation";
-import type { PromoRedeemResult, SubscriptionStatus } from "../types";
+import type { SubscriptionStatus } from "../types";
 
 function formatDate(value: string | null): string {
   if (!value) return "—";
@@ -21,68 +20,9 @@ function formatDate(value: string | null): string {
 
 interface Props {
   status: SubscriptionStatus;
-  onRedeemPromo: (code: string) => Promise<PromoRedeemResult>;
 }
 
-function PromoRedeemBlock({ onRedeemPromo }: { onRedeemPromo: (code: string) => Promise<PromoRedeemResult> }) {
-  const { t } = useTranslation();
-  const [code, setCode] = useState("");
-  const [pending, setPending] = useState(false);
-  const [result, setResult] = useState<{ ok: boolean; message: string } | null>(null);
-
-  async function handleRedeem() {
-    if (!code.trim()) return;
-    setPending(true);
-    setResult(null);
-    try {
-      const redeemed = await onRedeemPromo(code.trim());
-      setResult({
-        ok: true,
-        message: redeemed.grantedOffers.length > 0 ? t("vizuPay.promoRedeemFreeAccessSuccess") : t("vizuPay.promoRedeemSuccess"),
-      });
-      setCode("");
-    } catch (err: unknown) {
-      const message = isAxiosError<{ message?: string }>(err) ? err.response?.data?.message : undefined;
-      setResult({ ok: false, message: message ?? t("vizuPay.promoRedeemError") });
-    } finally {
-      setPending(false);
-    }
-  }
-
-  return (
-    <div className="mt-4 border-t border-surface-border pt-4">
-      <div className="flex items-center gap-2 text-accent-blue">
-        <Ticket size={18} />
-        <span className="text-sm font-bold">{t("vizuPay.promoRedeemTitle")}</span>
-      </div>
-
-      <div className="mt-2.5 flex gap-2">
-        <input
-          value={code}
-          onChange={(e) => {
-            setCode(e.target.value.toUpperCase());
-            setResult(null);
-          }}
-          placeholder={t("vizuPay.promoRedeemPlaceholder")}
-          className="w-full rounded-xl border border-surface-border bg-surface-hover p-3 text-sm text-text-primary outline-none focus:border-accent-blue/60"
-        />
-        <button
-          type="button"
-          onClick={handleRedeem}
-          disabled={!code.trim() || pending}
-          className="flex shrink-0 items-center gap-1.5 rounded-xl bg-accent-blue px-4 text-sm font-semibold text-white transition-opacity hover:opacity-90 disabled:opacity-50"
-        >
-          {pending && <Loader2 size={14} className="animate-spin" />}
-          {t("vizuPay.promoRedeemButton")}
-        </button>
-      </div>
-
-      {result && <p className={`mt-2 text-xs ${result.ok ? "text-success" : "text-danger"}`}>{result.message}</p>}
-    </div>
-  );
-}
-
-export default function SubscriptionStatusCard({ status, onRedeemPromo }: Props) {
+export default function SubscriptionStatusCard({ status }: Props) {
   const { t } = useTranslation();
   const [now, setNow] = useState(() => Date.now());
 
@@ -190,8 +130,6 @@ export default function SubscriptionStatusCard({ status, onRedeemPromo }: Props)
             </p>
           </div>
         )}
-
-        <PromoRedeemBlock onRedeemPromo={onRedeemPromo} />
       </div>
     </div>
   );

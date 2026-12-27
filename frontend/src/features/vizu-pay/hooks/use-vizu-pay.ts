@@ -39,12 +39,6 @@ export function useVizuPay() {
     load();
   }, [load]);
 
-  async function redeemPromo(code: string) {
-    const result = await vizuPayService.redeemPromo(code);
-    await load();
-    return result;
-  }
-
   async function submitOrder(input: vizuPayService.CreateOrderInput) {
     await vizuPayService.createOrder(input);
     await load();
@@ -55,5 +49,5 @@ export function useVizuPay() {
     await load();
   }
 
-  return { offers, paymentCards, status, orders, loading, error, refetch: load, redeemPromo, submitOrder, cancelOrder };
+  return { offers, paymentCards, status, orders, loading, error, refetch: load, submitOrder, cancelOrder };
 }

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { MonitorPlay, PlayCircle, ClipboardCheck } from "lucide-react";
+import { MonitorPlay, PlayCircle, ClipboardCheck, Ticket } from "lucide-react";
 
 import { useTranslation } from "@/lib/i18n/use-translation";
 import { cn } from "@/lib/utils";
@@ -11,14 +11,15 @@ const TABS = [
   { href: "/purchases/video-courses", key: "buy.tabVideo", icon: PlayCircle, id: "video" },
   { href: "/purchases/mock-tests", key: "buy.tabMock", icon: ClipboardCheck, id: "mock" },
   { href: "/purchases/online-courses", key: "buy.tabOnline", icon: MonitorPlay, id: "online" },
+  { href: "/purchases/promo-code", key: "buy.tabPromo", icon: Ticket, id: "promo" },
 ] as const;
 
-/** The three sub-pages of the purchase center. */
+/** The sub-pages of the purchase center. */
 export default function PurchaseTabs() {
   const { t } = useTranslation();
   const path = usePathname();
   return (
-    <nav aria-label={t("buy.navLabel")} data-testid="purchase-tabs" className="mx-auto mb-6 flex w-full max-w-5xl gap-2 overflow-x-auto pb-1">
+    <nav aria-label={t("buy.navLabel")} data-testid="purchase-tabs" className="mx-auto mb-6 flex w-full max-w-5xl flex-wrap gap-2 pb-1">
       {TABS.map(({ href, key, icon: Icon, id }) => {
         const active = path === href || path?.startsWith(`${href}/`);
         return (
