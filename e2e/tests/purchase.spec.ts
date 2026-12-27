@@ -36,6 +36,8 @@ test.describe.serial("purchase", () => {
     await expect(page.locator('[data-offer="A1_C1"]')).toBeVisible();
     await expect(page.getByTestId("course-promo-request")).toHaveCount(0);
     await expect(page.getByTestId("promo-requests")).toHaveCount(0);
+    // the selected tab: white text on the blue pill (the global `a { color: inherit }` used to win over text-white)
+    await expect(page.getByTestId("purchase-tab-video")).toHaveCSS("color", "rgb(255, 255, 255)");
 
     for (const code of ["B2", "C1", "B2_C1"]) {
       const card = page.locator(`[data-offer="${code}"]`);
