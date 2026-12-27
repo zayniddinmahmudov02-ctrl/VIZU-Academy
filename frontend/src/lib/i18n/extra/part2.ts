@@ -177,7 +177,6 @@ export const part2: Record<string, Record<string, [string, string]>> = {
     subtitle: ["Manage your preferences and notifications", "Управляйте настройками и уведомлениями"],
     notifications: ["Notifications", "Уведомления"],
     emailNotifications: ["Email notifications", "Уведомления по e-mail"],
-    dailyReminders: ["Daily study reminders", "Ежедневные напоминания о занятиях"],
     appearance: ["Appearance", "Оформление"],
     appearanceBody: ["You can change the colour scheme with the switch in the top bar.", "Цветовую схему можно сменить переключателем в верхней панели."],
     language: ["Language", "Язык"],

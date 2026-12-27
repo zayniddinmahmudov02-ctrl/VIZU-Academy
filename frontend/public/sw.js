@@ -77,6 +77,45 @@ self.addEventListener("message", (event) => {
   }
 });
 
+// Daily study reminders (Web Push, backend services/reminders). Every push shows a notification (the browser requires it);
+// a tap opens one of our own pages — an open window with work in it is never navigated away.
+const REMINDER_PAGES = /^\/(erinnerung\/(kurs|wortschatz|media)|settings(#eslatmalar)?)$/;
+
+function reminderPath(value) {
+  return typeof value === "string" && REMINDER_PAGES.test(value) ? value : "/erinnerung/kurs";
+}
+
+self.addEventListener("push", (event) => {
+  let data = {};
+  try {
+    data = (event.data && event.data.json()) || {};
+  } catch {
+    data = {};
+  }
+  event.waitUntil(
+    self.registration.showNotification(data.title || "VIZU DEUTSCH", {
+      body: data.body || "",
+      icon: data.icon || "/reminders/kurs.png",
+      image: data.image,
+      badge: data.badge || "/reminders/badge.png",
+      tag: data.tag || "vizu-reminder",
+      renotify: true,
+      data: { url: reminderPath(data.url) },
+    }),
+  );
+});
+
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  const target = new URL(reminderPath(event.notification.data && event.notification.data.url), self.location.origin).href;
+  event.waitUntil(
+    self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((windows) => {
+      const open = windows.find((client) => client.url === target);
+      return open ? open.focus() : self.clients.openWindow(target);
+    }),
+  );
+});
+
 // Pauses (ms) before each further attempt of a request that failed at the
 // network level: an immediate retry first (the dead connection is already
 // dropped), then growing waits.

@@ -14,6 +14,8 @@ import { usePlayBuild } from "@/features/mobile-app/hooks/use-play-build";
 import { isPlayHiddenPath } from "@/features/mobile-app/utils/play-build";
 import GlobalChatWidget from "@/features/global-chat/components/global-chat-widget";
 import GlobalAudioPlayer from "@/features/medien/components/global-audio-player";
+import ReminderPrompt from "@/features/reminders/components/reminder-prompt";
+import ReminderSync from "@/features/reminders/components/reminder-sync";
 import { cn } from "@/lib/utils";
 
 interface Props {
@@ -58,6 +60,9 @@ export default function DashboardLayout({ children }: Props) {
 
       <GlobalChatWidget />
       <ActivityTracker />
+      {/* daily study reminders: the offer on the dashboard only, the silent refresh everywhere */}
+      {home && <ReminderPrompt />}
+      <ReminderSync />
     </div>
     </MotionConfig>
   );

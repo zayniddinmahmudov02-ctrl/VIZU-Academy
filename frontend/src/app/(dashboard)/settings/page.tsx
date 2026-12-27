@@ -5,6 +5,8 @@ import { AlertCircle, Bell, Globe, Settings as SettingsIcon } from "lucide-react
 
 import PageHeader from "@/components/dashboard/page-header";
 import Skeleton from "@/components/ui/skeleton";
+import ToggleRow from "@/components/ui/toggle-row";
+import ReminderSettingsCard from "@/features/reminders/components/reminder-settings-card";
 import { languages } from "@/constants/languages";
 import PanelSwitcher from "@/features/auth/components/panel-switcher";
 import { useCurrentUser } from "@/features/auth/hooks/use-current-user";
@@ -31,7 +33,6 @@ export default function SettingsPage() {
   const { t, language } = useTranslation();
   const { user, loading, error } = useCurrentUser();
   const [emailNotif, setEmailNotif] = useState(true);
-  const [reminders, setReminders] = useState(true);
   const currentLanguage = languages.find((item) => item.code === language) ?? languages[0];
 
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -168,20 +169,17 @@ export default function SettingsPage() {
       <section className="rounded-card bg-surface-card p-7 shadow-[var(--shadow-md)] ring-1 ring-surface-border">
         <h2 className="text-lg font-bold text-text-primary">{t("settings.notifications")}</h2>
         <div className="mt-5 space-y-2">
-          <Toggle
+          <ToggleRow
             icon={<Bell size={18} />}
             label={t("settings.emailNotifications")}
             checked={emailNotif}
             onChange={setEmailNotif}
           />
-          <Toggle
-            icon={<Bell size={18} />}
-            label={t("settings.dailyReminders")}
-            checked={reminders}
-            onChange={setReminders}
-          />
         </div>
       </section>
+
+      {/* daily study reminders (push): switches, times, test message */}
+      <ReminderSettingsCard />
 
       <section className="rounded-card bg-surface-card p-7 shadow-[var(--shadow-md)] ring-1 ring-surface-border">
         <h2 className="text-lg font-bold text-text-primary">{t("settings.appearance")}</h2>
@@ -219,43 +217,6 @@ function ProfileSkeleton() {
           <Skeleton className="h-32 rounded-card" />
         </div>
       </div>
-    </div>
-  );
-}
-
-function Toggle({
-  icon,
-  label,
-  checked,
-  onChange,
-}: {
-  icon: React.ReactNode;
-  label: string;
-  checked: boolean;
-  onChange: (v: boolean) => void;
-}) {
-  return (
-    <div className="flex items-center justify-between rounded-2xl bg-surface-hover p-4">
-      <span className="flex items-center gap-3 text-sm font-medium text-text-primary">
-        {icon}
-        {label}
-      </span>
-      <button
-        type="button"
-        role="switch"
-        aria-checked={checked}
-        aria-label={label}
-        onClick={() => onChange(!checked)}
-        className={`relative h-6 w-11 rounded-full transition-colors ${
-          checked ? "bg-accent-blue" : "bg-surface-border"
-        }`}
-      >
-        <span
-          className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-all ${
-            checked ? "left-[22px]" : "left-0.5"
-          }`}
-        />
-      </button>
     </div>
   );
 }

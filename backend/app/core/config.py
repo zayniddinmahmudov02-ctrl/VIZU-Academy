@@ -318,6 +318,11 @@ class Settings(BaseSettings):
     SPECIAL_LESSON_MAX_PARTICIPANTS: int = Field(default=100, ge=2, le=500)
     # background round that closes special-lesson rooms at their time limit and sends the reminders
     TEACHER_MARKET_SCHEDULER_ENABLED: bool = True
+    # daily study reminders (Web Push). The private key lives only in the server's .env (python -m app.scripts.reminders_vapid)
+    REMINDERS_ENABLED: bool = True
+    VAPID_PUBLIC_KEY: str = ""
+    VAPID_PRIVATE_KEY: str = ""
+    VAPID_SUBJECT: str = "https://vizu-deutsch.com"
     # Multilevel Modelltest: AI grading of Schreiben / Sprechen in a background thread (mock_exam/multilevel_ai.py; off in APP_ENV=test)
     MULTILEVEL_AI_ENABLED: bool = True
 

@@ -1,13 +1,8 @@
 # Mobile notifications
 
-Status 2026-11-05: **no push**. In-app notifications (bell, `/notifications`, backend `notifications` + admin
-`/admin/notifications`) work unchanged in the Android app and the iOS PWA.
+Status 2026-12-27: **study reminders** reach closed sites and the closed app (details: module-registry §34). Web = Web Push with VAPID
+(`sw.js`); Android app = alarms scheduled on the phone from the server's plan (the WebView has no Web Push); iPhone = Home-Screen app only.
 
-What push would need (owner input, then build):
-- **Android:** a Firebase project → `mobile/android/app/google-services.json` (build.gradle applies the plugin when present),
-  `@capacitor/push-notifications`, a FCM service-account key on the server (setting name only in docs), a device-token table
-  (user, token, platform, created/last seen; delete on logout / token refresh), sending from the notification service.
-- **iOS (16.4+, Home-Screen app only):** Web Push with VAPID keys (server settings), a push handler in `sw.js`, permission asked
-  only after an explicit user tap, subscription table as above.
-- Types planned: new lesson, course update, Battle invitation / opponent found, rank up, certificate ready, account notices;
-  per-type opt-out in Settings. Devices without push keep the in-app list.
+In-app notifications (bell, `/notifications`, backend `notifications` + admin `/admin/notifications`) are unchanged and are **not** pushed.
+Server push into the Android app (announcements, new lesson, Battle, certificate) would still need: a Firebase project from the owner →
+`google-services.json`, `@capacitor/push-notifications`, a FCM service-account key on the server, a device-token table.

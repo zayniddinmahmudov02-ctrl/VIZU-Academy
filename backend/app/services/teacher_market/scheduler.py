@@ -23,6 +23,7 @@ _guard = threading.Lock()
 
 
 def _jobs():
+    from app.services.reminders import scheduler as study_reminders
     from app.services.teacher_market import special_lessons
     from app.services.verification import retention
     from app.services.vizu_pay import expiry_reminders
@@ -32,6 +33,7 @@ def _jobs():
         ("special lessons", special_lessons.tick),
         ("course access reminders", expiry_reminders.tick),
         ("phone verification retention", retention.tick),  # hourly, idempotent (2026-12-11)
+        ("study reminders", study_reminders.tick),  # daily push reminders (services/reminders)
     )
 
 

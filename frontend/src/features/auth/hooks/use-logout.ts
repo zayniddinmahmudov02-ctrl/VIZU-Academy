@@ -3,7 +3,8 @@
 import { useRouter } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
 
-import { getRefreshToken, removeRefreshToken, removeToken } from "@/lib/token";
+import { forgetDevice } from "@/features/reminders/utils/device";
+import { getRefreshToken, getToken, removeRefreshToken, removeToken } from "@/lib/token";
 
 import { logoutService } from "../services/auth.service";
 import { CURRENT_USER_QUERY_KEY } from "./use-current-user";
@@ -18,6 +19,8 @@ export function useLogout() {
 
   return async function logout() {
     const refreshToken = getRefreshToken();
+    // this browser / phone stops getting the account's reminders (uses the token before it is cleared)
+    const forgotten = forgetDevice(getToken());
 
     removeToken();
     removeRefreshToken();
@@ -25,6 +28,8 @@ export function useLogout() {
     router.replace("/login");
 
     if (refreshToken) {
+      // the server closes the session after the reminders of this device are gone (never waits long)
+      await Promise.race([forgotten, new Promise((resolve) => setTimeout(resolve, 3000))]);
       try {
         await logoutService(refreshToken);
       } catch {

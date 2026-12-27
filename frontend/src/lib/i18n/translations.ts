@@ -13,6 +13,7 @@ import { mobileAppTranslations } from "./mobile-app-translations";
 import { verificationTranslations } from "./verification-translations";
 import { videoRoomTranslations } from "./video-room-translations";
 import { videoInviteTranslations } from "./video-invite-translations";
+import { reminderTranslations } from "./reminder-translations";
 
 interface Entry {
   de: string;
@@ -2021,7 +2022,6 @@ export const translations: Record<string, Namespace> = {
     },
     notifications: { de: "Benachrichtigungen", uz: "Bildirishnomalar" },
     emailNotifications: { de: "E-Mail-Benachrichtigungen", uz: "Email bildirishnomalari" },
-    dailyReminders: { de: "Tägliche Lern-Erinnerungen", uz: "Kunlik o'qish eslatmalari" },
     appearance: { de: "Darstellung", uz: "Ko'rinish" },
     appearanceBody: {
       de: "Das Farbschema lässt sich über den Schalter in der oberen Leiste wechseln.",
@@ -3060,4 +3060,5 @@ export const translations: Record<string, Namespace> = {
   buy: purchaseTranslations,
   medalStrip: medalStripTranslations,
   coin: coinTranslations,
+  reminders: reminderTranslations,
 };

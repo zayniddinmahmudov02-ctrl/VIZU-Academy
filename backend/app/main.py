@@ -76,6 +76,9 @@ from app.api.notifications import (
     router as notifications_router,
 )
 
+# Daily study reminders (Web Push / Android app)
+from app.api.reminders import router as reminders_router
+
 # Enrollment
 from app.api.enrollment import (
     router as enrollment_router,
@@ -371,6 +374,7 @@ _ALL_ROUTERS = [
     homework_router,
     books_router,
     notifications_router,
+    reminders_router,
     account_router,
     enrollment_router,
     payment_router,

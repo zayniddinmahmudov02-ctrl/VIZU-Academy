@@ -1,0 +1,45 @@
+{
+  "kurs": {
+    "title": "VIZU-DEUTSCH · Kurs",
+    "bodies": [
+      "Hallo! Bugungi darsingiz sizni kutyapti 📘",
+      "Weiter so! To'xtagan joyingizdan davom eting ▶️",
+      "Schritt für Schritt! Bugun yana bir qadam oldinga 🚶",
+      "Du schaffst das! 10 daqiqa ajrating, dars tayyor 💪",
+      "Übung macht den Meister! Mashq qilish vaqti keldi ✍️",
+      "Bleib dran! Uzilmang, nemischa har kuni yaqinlashyapti 🔥",
+      "Auf geht's! Keyingi sahifa sizni kutyapti 📖",
+      "Nur kurz! Bitta bo'limni tugatsangiz ham g'alaba 🏅"
+    ]
+  },
+  "wortschatz": {
+    "title": "VIZU-DEUTSCH · Wortschatz",
+    "bodies": [
+      "5 ta yangi so'z, 3 daqiqa. Los geht's! 📚",
+      "Neue Wörter! Bugungi 5 so'z sizni kutyapti 🃏",
+      "Wort für Wort! Har bir so'z Germaniyaga bir qadam 🇩🇪",
+      "Kurz üben! Choy ichguncha 5 ta so'z yodlang ☕",
+      "Merk dir das! Kechagi so'zlar esingizdami? Tekshirib ko'ring 🧠",
+      "Wortschatz-Zeit! Lug'atingizni boyiting ✨",
+      "Jeden Tag ein bisschen! Oz-ozdan, lekin har kuni 🌱",
+      "Bist du bereit? 3 daqiqa so'z takrorlaymiz ✅"
+    ]
+  },
+  "media": {
+    "title": "VIZU-DEUTSCH · Musik & Filme",
+    "bodies": [
+      "Feierabend! Nemischa qo'shiq yoki film vaqti 🎬",
+      "Musik an! Bitta nemischa qo'shiq tinglab ko'ring 🎧",
+      "Filmabend! Kechki filmni nemis tilida tomosha qiling 🍿",
+      "Entspann dich! Dam oling va quloqni nemischaga o'rgating 🎶",
+      "Hör mal! Yangi qo'shiqni tinglab, so'zlarini ilg'ang 👂",
+      "Schönen Abend! Bir necha daqiqa nemis kinosi 🎥",
+      "Zeit für Spaß! O'rganish va hordiq bir vaqtda 😌",
+      "Gute Unterhaltung! VIZU Medienwelt sizni kutyapti 🎵"
+    ]
+  },
+  "test": {
+    "title": "VIZU-DEUTSCH · Sinov",
+    "body": "Es funktioniert! Sinov xabari: eslatmalar ishlayapti ✅"
+  }
+}

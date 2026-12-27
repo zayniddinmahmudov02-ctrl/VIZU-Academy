@@ -15,7 +15,8 @@
 - WebView: `server.url = https://vizu-deutsch.com`; other hosts open in the system browser (Capacitor default); `allowBackup=false`;
   debugging off; UA suffix `VIZU-DEUTSCH-Android`. Theme: navy status / navigation bar, Android 12+ splash = navy + the official logo.
 - Permissions: INTERNET, ACCESS_NETWORK_STATE, RECORD_AUDIO + MODIFY_AUDIO_SETTINGS (Sprechen), CAMERA (photo in the file picker),
-  FOREGROUND_SERVICE + FOREGROUND_SERVICE_MEDIA_PLAYBACK + POST_NOTIFICATIONS (music with the screen off).
+  FOREGROUND_SERVICE + FOREGROUND_SERVICE_MEDIA_PLAYBACK + POST_NOTIFICATIONS (music with the screen off, study reminders),
+  RECEIVE_BOOT_COMPLETED (reminder alarms after a restart).
 - Native code (`android/app/src/main/java/com/vizuacademy/vizudeutsch/`):
   - `MainActivity.java`: registers the two app plugins; https downloads go to the Android DownloadManager (notification; the user
     installs). http / blob downloads are ignored on purpose. No silent install.
@@ -33,6 +34,8 @@
   first press shows "Zum Beenden erneut drücken", a second one within 2 s closes the app.
 - Offline: `www/offline.html` when the site cannot load; a connection that drops while a page is open shows
   `fe/components/pwa/network-status.tsx` (every platform; refetches when back, no reload, login kept).
+  - `RemindersPlugin` / `ReminderScheduler` / `ReminderReceiver` (1.1.0): study reminders scheduled on the phone from the plan the
+    site hands over (module-registry §34); two inexact alarms per time (no exact-alarm permission); a tap opens `/erinnerung/{kind}`.
 - App Links: intent filter for `https://vizu-deutsch.com` (`autoVerify`) + `frontend/public/.well-known/assetlinks.json`
   (package + release certificate SHA-256).
 - Gradle wrapper must stay 8.14.x (AGP 8.13 breaks on Gradle ≥ 9.6).
@@ -73,3 +76,5 @@
 - E2E test APKs use a throwaway key in `D:\vz_tmp\work\apk-test` (`build_test_apks.ps1`; never production).
 - Releases: 1.0.0 (code 1, 2026-11-24), 1.0.1 (code 2, 2026-11-24: new launcher icon + splash = official logo; installed over 1.0.0
   on the emulator with the same key, data kept). Deliverables `D:\vz_tmp\work\apk-release\` (+ `SHA256SUMS.txt`).
+- 1.1.0 (code 5, 2026-12-27, study reminders): built **unsigned** APK + Play AAB in `D:\vz_tmp\work\push-release\`; the owner signs both
+  with `sign-release.ps1` there (copy of `mobile/sign-release.ps1`), then uploads the APK in Admin → App Management and the AAB in Play.

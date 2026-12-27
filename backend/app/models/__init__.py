@@ -170,6 +170,9 @@ from .battle import (
 )
 from .app_release import AppRelease
 
+# Daily study reminders
+from .reminder import PushSubscription, ReminderSetting, ReminderSend
+
 # Certificate
 from .certificate import Certificate
 
@@ -373,4 +376,9 @@ __all__ = [
 
     # Mobile app
     "AppRelease",
+
+    # Daily study reminders
+    "PushSubscription",
+    "ReminderSetting",
+    "ReminderSend",
 ]

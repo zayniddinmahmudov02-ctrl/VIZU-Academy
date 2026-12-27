@@ -2,6 +2,7 @@ package com.vizuacademy.vizudeutsch;
 
 import android.app.DownloadManager;
 import android.content.Context;
+import android.content.Intent;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -12,6 +13,8 @@ import android.webkit.WebView;
 import android.widget.Toast;
 
 import com.getcapacitor.BridgeActivity;
+
+import java.util.regex.Pattern;
 
 /**
  * VIZU-DEUTSCH Android shell (package com.vizuacademy.vizudeutsch). The UI is the live site (capacitor.config.json server.url); Capacitor keeps
@@ -39,6 +42,30 @@ public class MainActivity extends BridgeActivity {
         }
     }
 
+    /** Pages a tapped study reminder may open (the activity is exported: nothing else is accepted from an intent). */
+    private static final Pattern REMINDER_PAGE = Pattern.compile("^/(erinnerung/(kurs|wortschatz|media)|settings#eslatmalar)$");
+
+    private void openReminder(Intent intent) {
+        if (intent == null || getBridge() == null || (intent.getFlags() & Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) != 0) {
+            return;
+        }
+        String path = intent.getStringExtra(ReminderScheduler.EXTRA_PATH);
+        if (path == null || !REMINDER_PAGE.matcher(path).matches()) {
+            return;
+        }
+        intent.removeExtra(ReminderScheduler.EXTRA_PATH);
+        String site = getBridge().getServerUrl();
+        if (site != null) {
+            getBridge().getWebView().loadUrl(site.replaceAll("/+$", "") + path);
+        }
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        openReminder(intent);
+    }
+
     @Override
     public void onStart() {
         super.onStart();
@@ -54,12 +81,15 @@ public class MainActivity extends BridgeActivity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         // app plugins (before super.onCreate, which creates the bridge and loads the site):
-        // VizuSession = login session in Keystore-encrypted storage, VizuMedia = lock-screen music controls
+        // VizuSession = login session in Keystore-encrypted storage, VizuMedia = lock-screen music controls,
+        // VizuReminders = the daily study reminders scheduled on the phone
         registerPlugin(SecureSessionPlugin.class);
         registerPlugin(MediaSessionPlugin.class);
+        registerPlugin(RemindersPlugin.class);
         super.onCreate(savedInstanceState);
         WebView webView = getBridge().getWebView();
         markPlayBuild();
+        openReminder(getIntent());
         webView.setDownloadListener((url, userAgent, contentDisposition, mimeType, contentLength) -> {
             if (url == null || !url.startsWith("https://")) {
                 return; // blob:/data: downloads are handled by the page itself; no plain http

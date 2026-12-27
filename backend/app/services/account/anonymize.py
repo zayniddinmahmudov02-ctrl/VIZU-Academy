@@ -23,6 +23,7 @@ from app.models.login_history import LoginHistory
 from app.models.notification import Notification
 from app.models.phone_verification_challenge import PhoneVerificationChallenge
 from app.models.refresh_token import RefreshToken
+from app.models.reminder import PushSubscription, ReminderSend, ReminderSetting
 from app.models.speaking_submission import SpeakingSubmission
 from app.models.student_speaking import StudentSpeaking
 from app.models.user import User
@@ -106,6 +107,8 @@ def _anonymise(db: Session, user: User) -> None:
     db.execute(delete(LoginHistory).where(LoginHistory.user_id == uid))
     db.execute(delete(PhoneVerificationChallenge).where(PhoneVerificationChallenge.user_id == uid))
     db.execute(delete(Notification).where(Notification.user_id == uid))
+    for model in (PushSubscription, ReminderSetting, ReminderSend):
+        db.execute(delete(model).where(model.user_id == uid))
     user.email = f"deleted-{tag}@deleted.invalid"
     user.username = f"deleted-{tag}"
     user.password_hash = hash_password(secrets.token_urlsafe(32))

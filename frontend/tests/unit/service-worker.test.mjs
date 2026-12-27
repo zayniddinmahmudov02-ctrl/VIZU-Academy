@@ -171,3 +171,46 @@ test("HTTP error statuses are not retried and API requests are left alone", asyn
   assert.equal(calls, 1);
   assert.equal(dispatchFetch(worker.handlers.get("fetch"), new Request("https://vizu.test/api/v1/users/me")), undefined);
 });
+
+function reminderWorker({ windows = [] } = {}) {
+  const shown = [];
+  const opened = [];
+  const handlers = new Map();
+  const self = {
+    location: new URL("https://vizu.test/"),
+    addEventListener: (name, handler) => handlers.set(name, handler),
+    registration: { showNotification: async (title, options) => shown.push({ title, options }) },
+    clients: { matchAll: async () => windows, openWindow: async (url) => opened.push(url), claim: async () => {} },
+  };
+  runInNewContext(source, { self, URL, Response, setTimeout, caches: {}, fetch: globalThis.fetch, console });
+  const dispatch = async (name, event) => {
+    let done;
+    handlers.get(name)({ ...event, waitUntil: (promise) => { done = promise; } });
+    await done;
+  };
+  return { dispatch, shown, opened };
+}
+
+test("a reminder push shows the sticker, the big picture and the badge", async () => {
+  const worker = reminderWorker();
+  await worker.dispatch("push", { data: { json: () => ({ title: "Kurs", body: "Hallo!", icon: "/reminders/kurs.png",
+    image: "/reminders/kurs-big.png", badge: "/reminders/badge.png", url: "/erinnerung/kurs", tag: "vizu-reminder-kurs" }) } });
+  const [{ title, options }] = worker.shown;
+  assert.equal(title, "Kurs");
+  assert.equal(options.image, "/reminders/kurs-big.png");
+  assert.equal(options.data.url, "/erinnerung/kurs");
+});
+
+test("a broken push still shows something", async () => {
+  const worker = reminderWorker();
+  await worker.dispatch("push", { data: { json: () => { throw new Error("not json"); } } });
+  assert.equal(worker.shown[0].title, "VIZU DEUTSCH");
+});
+
+test("a tap opens only our own reminder pages and never navigates an open window", async () => {
+  const worker = reminderWorker({ windows: [{ url: "https://vizu.test/vorbereitung/x", focus: async () => {} }] });
+  for (const url of ["/erinnerung/media", "https://evil.example/", "/admin"]) {
+    await worker.dispatch("notificationclick", { notification: { close: () => {}, data: { url } } });
+  }
+  assert.deepEqual(worker.opened, ["https://vizu.test/erinnerung/media", "https://vizu.test/erinnerung/kurs", "https://vizu.test/erinnerung/kurs"]);
+});

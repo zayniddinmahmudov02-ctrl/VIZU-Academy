@@ -13,9 +13,11 @@ import { part9 } from "../../src/lib/i18n/extra/part9.ts";
 import { part10 } from "../../src/lib/i18n/extra/part10.ts";
 import { part13 } from "../../src/lib/i18n/extra/part13.ts";
 import { part14 } from "../../src/lib/i18n/extra/part14.ts";
+import { part16 } from "../../src/lib/i18n/extra/part16.ts";
+import { reminderTranslations } from "../../src/lib/i18n/reminder-translations.ts";
 import { onlineTranslations } from "../../src/lib/i18n/online-translations.ts";
 
-const parts = [part1, part2, part3, part4, part5, part6, part7, part8, part9, part10, part13, part14];
+const parts = [part1, part2, part3, part4, part5, part6, part7, part8, part9, part10, part13, part14, part16];
 const placeholders = (s) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort().join(",");
 
 test("every English / Russian text is filled and both use the same {placeholders}", () => {
@@ -51,4 +53,11 @@ test("every Online Kurslar text exists in uz, de, en and ru with the same {place
 
 test("sidebar purchase label per language", () => {
   assert.deepEqual(part1.sidebar.angebote, ["Purchase", "Покупка"]);
+});
+
+test("every reminder text exists in uz, de, en and ru with the same {placeholders}", () => {
+  assert.deepEqual(Object.keys(part16.reminders).sort(), Object.keys(reminderTranslations).sort());
+  for (const [key, value] of Object.entries(reminderTranslations)) {
+    for (const text of [value.uz, ...part16.reminders[key]]) assert.equal(placeholders(text), placeholders(value.de), key);
+  }
 });

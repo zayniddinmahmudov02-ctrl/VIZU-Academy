@@ -795,6 +795,14 @@ notifications, support, advertisements ("Werbung-Banner"), achievements.
 - **Tests:** `tests/test_goethe_b1.py`, `tests/test_goethe_b1_product.py`, `e2e/tests/goethe-b1.spec.ts`.
 - **Exam bar (2026-12-27, `f838066f`):** shared by all pruefung pages; `dashboard-layout.tsx` gives their `<main>` `overflow-x-clip` (no scroll container), so `sticky top-[82px]` in `multilevel/exam-section.tsx` holds. Do not put `overflow-y-auto` back on those routes.
 
+## 34. Study reminders (web push + Android app; 2026-12-27, migration `c9a5e2d7f4b8`)
+- **What:** 5 reminders a day in the student's zone (default Asia/Tashkent): 08:00 Kurs, 12:00 Wortschatz, 16:00 Kurs, 19:00 Wortschatz, 21:00 Music & films. Each kind and time changeable, master switch, test message. Texts: `backend/app/data/reminder_texts.json` (8 per kind, never the same twice in a row).
+- **Backend:** `services/reminders/` (`slots`, `texts`, `webpush` = VAPID + aes128gcm with `cryptography` + urllib, push hosts allow-listed; `service`, `scheduler`), `api/reminders/router.py` (all `get_current_user`): `GET /reminders`, `PUT /settings`, `POST|DELETE /subscriptions`, `POST /test`, `POST /app-sync`, `GET /resume`. The round runs in the existing 30 s loop (`services/teacher_market/scheduler.py`, off when `APP_ENV=test`), catch-up 30 min, once per (user, day, slot); 404 / 410 delete the subscription.
+- **Settings:** `VAPID_PUBLIC_KEY` / `VAPID_PRIVATE_KEY` (create once: `python -m app.scripts.reminders_vapid --env-file .env --apply`; a new key cuts off every browser), `VAPID_SUBJECT`, `REMINDERS_ENABLED`. Without keys nothing is offered or sent.
+- **Frontend:** `features/reminders/` (offer on the dashboard: "Keyinroq" = 3 days; `ReminderSettingsCard` = Settings `#eslatmalar`), `(dashboard)/erinnerung/[kind]` (Kurs -> last lesson, Wortschatz -> `/woerterbuch?tab=random`, media -> `/medien`), `public/sw.js` `push` / `notificationclick`, pictures `public/reminders/` (`scripts/generate-reminder-art.mjs`).
+- **Android app:** no Web Push in a WebView: `VizuReminders` plugin, `ReminderScheduler` / `ReminderReceiver` schedule the server's plan on the phone (two inexact alarms per time: 10 min window + allow-while-idle backup; no exact-alarm permission; no Firebase). While the app reports it can notify (`app_synced_at`, 30 days), Android browsers get no push (no doubles). iPhone: Home-Screen site only.
+- **Tests:** `tests/test_reminders.py`, `test_reminders_migration.py`, `frontend/tests/unit/reminders.test.mjs`, `e2e/tests/reminders.spec.ts` (push service stubbed; needs VAPID keys on the local backend).
+
 ## 27. Medal -> free Mock Modelltest rewards (2026-12-06, migration `e1f6b3a9c8d4`) — deployed (overlay 58, 2026-12-06; production: all medals inactive, all rules disabled, 0 entitlements)
 
 - **Backend:** models `be/models/mock_reward.py` (`mock_reward_rules` / `_entitlements` / `_events`), service `be/services/mock_rewards.py` (grant / reconcile / revoke / backfill / admin),
