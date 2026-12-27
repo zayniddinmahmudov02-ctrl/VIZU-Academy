@@ -358,8 +358,29 @@ def _call(prompt: str) -> tuple[dict, str]:
     return call_gemini_json(prompt)
 
 
+# The outside services take minutes. Nothing may wait for them inside a transaction: the database closes such a connection
+# (idle_in_transaction_session_timeout) and the grading was lost. What was read stays usable (expire_on_commit=False).
+def _listen(db: Session, parts: list[dict]) -> None:
+    db.commit()
+    _transcribe(parts)
+
+
+def _ask(db: Session, prompt: str) -> tuple[dict, str]:
+    db.commit()
+    return _call(prompt)
+
+
 def evaluate(db: Session, s: MockAttemptSection) -> tuple[dict, str | None]:
     """(validated result, model). Raises InvalidAIResult / AIServiceError / SpeechToTextError on failure."""
+    try:
+        return _grade(db, s)
+    finally:
+        # the transaction was ended before the outside calls: the caller must see the rows as they are now (the Super Admin may
+        # have scored or re-queued the section meanwhile)
+        db.expire_all()
+
+
+def _grade(db: Session, s: MockAttemptSection) -> tuple[dict, str | None]:
     attempt = db.get(MockTestAttempt, s.attempt_id)
     test = db.get(ModelTest, attempt.model_test_id)
     if goethe_a2.is_goethe_test(db, test):
@@ -372,13 +393,13 @@ def evaluate(db: Session, s: MockAttemptSection) -> tuple[dict, str | None]:
         parts = _writing_parts(db, s)
         if not any(p["answer"] for p in parts):
             return validate_schreiben({"teile": []}, parts), None
-        raw, model = _call(schreiben_prompt(parts))
+        raw, model = _ask(db, schreiben_prompt(parts))
         return validate_schreiben(raw, parts), model
     parts = _speaking_parts(db, s)
-    _transcribe(parts)
+    _listen(db, parts)
     if not any(p["transcript"] for p in parts):
         return validate_sprechen({"tasks": []}, parts), None
-    raw, model = _call(sprechen_prompt(parts))
+    raw, model = _ask(db, sprechen_prompt(parts))
     return validate_sprechen(raw, parts), model
 
 
@@ -396,16 +417,16 @@ def _evaluate_goethe(db: Session, s: MockAttemptSection) -> tuple[dict, str | No
         task, answer = _goethe_writing(db, s)
         if not goethe.count_words(answer):
             return goethe.validate_schreiben(None, answer), None
-        raw, model = _call(goethe.schreiben_prompt(task, answer))
+        raw, model = _ask(db, goethe.schreiben_prompt(task, answer))
         return goethe.validate_schreiben(raw, answer), model
     parts = _speaking_parts(db, s)
     for key, p in zip((k for k, _, _ in goethe.SPRECHEN_TASKS), parts):  # the Teile are stored in the official order 1–3
         p["key"] = key
-    _transcribe(parts)
+    _listen(db, parts)
     spoken = [p for p in parts if p["transcript"]]
     if not spoken:
         return goethe.validate_sprechen({"tasks": []}, parts), None
-    raw, model = _call(goethe.sprechen_prompt(spoken))
+    raw, model = _ask(db, goethe.sprechen_prompt(spoken))
     return goethe.validate_sprechen(raw, parts), model
 
 
@@ -422,16 +443,16 @@ def _evaluate_goethe_a2(db: Session, s: MockAttemptSection) -> tuple[dict, str |
                           "answer": "\n".join(answers.get(t.id, "") for t in tasks).strip()[:6000]})
         if not any(goethe_a2.count_words(p["answer"]) for p in parts):
             return goethe_a2.validate_schreiben(None, parts), None
-        raw, model = _call(goethe_a2.schreiben_prompt([p for p in parts if goethe_a2.count_words(p["answer"])]))
+        raw, model = _ask(db, goethe_a2.schreiben_prompt([p for p in parts if goethe_a2.count_words(p["answer"])]))
         return goethe_a2.validate_schreiben(raw, parts), model
     parts = _speaking_parts(db, s)
     for (key, _), p in zip(goethe_a2.SPRECHEN_TASKS, parts):  # the Teile are stored in the official order 1–3
         p["key"] = key
-    _transcribe(parts)
+    _listen(db, parts)
     spoken = [p for p in parts if p["transcript"]]
     if not spoken:
         return goethe_a2.validate_sprechen(None, parts), None
-    raw, model = _call(goethe_a2.sprechen_prompt(spoken))
+    raw, model = _ask(db, goethe_a2.sprechen_prompt(spoken))
     return goethe_a2.validate_sprechen(raw, parts), model
 
 
@@ -449,16 +470,16 @@ def _evaluate_goethe_b1(db: Session, s: MockAttemptSection) -> tuple[dict, str |
         answered = [p for p in parts if goethe_b1.count_words(p["answer"])]
         if not answered:
             return goethe_b1.validate_schreiben(None, parts), None
-        raw, model = _call(goethe_b1.schreiben_prompt(answered))
+        raw, model = _ask(db, goethe_b1.schreiben_prompt(answered))
         return goethe_b1.validate_schreiben(raw, parts), model
     parts = _speaking_parts(db, s)
     for (key, _), p in zip(goethe_b1.SPRECHEN_TASKS, parts):
         p["key"] = key
-    _transcribe(parts)
+    _listen(db, parts)
     spoken = [p for p in parts if p["transcript"]]
     if not spoken:
         return goethe_b1.validate_sprechen(None, parts), None
-    raw, model = _call(goethe_b1.sprechen_prompt(spoken))
+    raw, model = _ask(db, goethe_b1.sprechen_prompt(spoken))
     return goethe_b1.validate_sprechen(raw, parts), model
 
 

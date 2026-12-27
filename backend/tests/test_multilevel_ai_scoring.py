@@ -9,6 +9,7 @@ import io
 import json
 import os
 import tempfile
+import time
 import unittest
 import uuid
 from datetime import datetime, timedelta, timezone
@@ -275,6 +276,48 @@ class TestAiFlow(unittest.TestCase):
     def fake_stt(parts):
         for p in parts:
             p["transcript"], p["observations"] = ("Ich heiße Ali.", {"pronunciation": "deutlich", "fluency": "ruhig"}) if p["submission"] else ("", None)
+
+    def test_no_transaction_stays_open_while_the_ai_works(self):
+        """Production closes a connection that sits idle inside a transaction; transcription and grading take minutes."""
+        from sqlalchemy import create_engine
+        from sqlalchemy.orm import sessionmaker
+
+        from app.services.speech.speech_to_text_service import TranscriptionResult
+
+        from app.services.mock_exam import multilevel_exam_service as svc
+
+        fake = self.fake_ai({"teile": [{"teil": "1.1", "score": 4.5}, {"teil": "2", "score": 20}]})
+
+        def slow_model(prompt):
+            time.sleep(1.2)
+            if "Schreiben" in prompt:  # the Super Admin scores the section while the model is still thinking
+                with self.Session() as other:
+                    svc.override_section(other, self.user(other, "sa"), aid, "SCHREIBEN", 70, "während der Bewertung")
+            return fake(prompt)
+
+        class SlowSpeechToText:
+            def transcribe(self, *args, **kwargs):
+                time.sleep(1.2)
+                return TranscriptionResult(text="Ich heiße Ali.", language="de", duration_seconds=5, confidence=0.9, provider="test",
+                                           observations={"pronunciation": "deutlich"})
+
+        with self.Session() as db:
+            aid = self.exam_until_ai(db)
+            sections = [self.section(db, aid, kind).id for kind in ("SCHREIBEN", "SPRECHEN")]
+        strict = create_engine(DB_URL, connect_args={"options": "-c idle_in_transaction_session_timeout=500"})
+        try:
+            # like the worker's sessions (app.db.session.WorkerSessionLocal); only the outside services are faked
+            with sessionmaker(bind=strict, autoflush=False, expire_on_commit=False)() as db, \
+                    patch("app.services.lesson_skills.ai_evaluation.call_gemini_json", slow_model), \
+                    patch("app.services.speech.speech_to_text_service.SpeechToTextService", SlowSpeechToText):
+                for section_id in sections:
+                    self.assertEqual(ai.claim(db, section_id), section_id)
+                    self.assertEqual(ai.run_claimed(db, section_id), "DONE")
+        finally:
+            strict.dispose()
+        with self.Session() as db:  # the result arrived and did not overwrite what the Super Admin set meanwhile
+            w = self.section(db, aid, "SCHREIBEN")
+            self.assertEqual((w.auto_score, w.score, w.score_source, w.override_score), (58, 70, "MANUAL", 70))
 
     def test_full_ai_flow_override_rerun_failure(self):
         from sqlalchemy import select

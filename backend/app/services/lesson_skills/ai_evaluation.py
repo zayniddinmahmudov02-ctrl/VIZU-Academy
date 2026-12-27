@@ -461,9 +461,11 @@ def evaluate_writing(db: Session, submission_id: UUID) -> None:
         return
     level = levels.lesson_level(db, task.lesson_id)
     rubric = task_rubric(db, task)
+    prompt = writing_prompt(task, sub.answer_text, rubric, level, lesen_source_text(db, task))
+    db.commit()  # the model may take minutes: no transaction may wait for it (idle_in_transaction_session_timeout)
     model = None
     try:
-        raw, model = call_gemini_json(writing_prompt(task, sub.answer_text, rubric, level, lesen_source_text(db, task)))
+        raw, model = call_gemini_json(prompt)
         result = validate_result(raw, rubric, sub.answer_text, {c["key"] for c in rubric}, task.feedback_language)
     except (AIServiceError, InvalidAIResult) as exc:
         _fail(db, EVAL_KIND_WRITING, sub, f"{type(exc).__name__}: {exc}", model)
@@ -488,6 +490,7 @@ def evaluate_speaking(db: Session, submission_id: UUID, audio_root: Path) -> Non
     previous = sub.ai_evaluation or {}
     observations = previous.get("stt_observations") if isinstance(previous, dict) else None
     if not sub.transcript:
+        db.commit()  # transcription may take minutes: no transaction may wait for it
         try:
             stt = SpeechToTextService().transcribe(audio_root / sub.storage_path, sub.content_type, "de", sub.duration_seconds)
         except (SpeechToTextError, OSError, TypeError) as exc:
@@ -510,7 +513,9 @@ def evaluate_speaking(db: Session, submission_id: UUID, audio_root: Path) -> Non
                 "summary": "Yozuvda nemischa nutq aniqlanmadi. Iltimos, javobni qayta yozib yuboring.",
             }
         else:
-            raw, model = call_gemini_json(speaking_prompt(task, transcript, observations, rubric, assessed, level))
+            prompt = speaking_prompt(task, transcript, observations, rubric, assessed, level)
+            db.commit()  # and none while the model answers
+            raw, model = call_gemini_json(prompt)
         result = validate_result(raw, rubric, transcript, assessed, task.feedback_language)
     except (AIServiceError, InvalidAIResult) as exc:
         _fail(db, EVAL_KIND_SPEAKING, sub, f"{type(exc).__name__}: {exc}", model)
