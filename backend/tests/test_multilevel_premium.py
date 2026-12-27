@@ -1,11 +1,11 @@
-"""Multilevel Modelltest Premium + promo approval + course promo requests (2026-11-16).
+"""Multilevel Modelltest Premium + promo code approval (2026-11-16).
 
 Pure: route protection (401 without login, 403 for students / staff on every admin route), the amount never comes from the client.
 Against PostgreSQL (VIZU_WB_TEST_DB_URL): all 10 Modelltests locked without the Premium (also through the service), 99 000 UZS from the
 server, receipt upload / "Chek mavjud emas" with date + time, PENDING until the Super Admin approves, approve opens all 10 (once — a second
 approval is refused), reject keeps them closed and allows a new request, refund revokes; promo codes start PENDING and work only when
 approved + ACTIVE, product categories never mix (course <-> Multilevel), 100 % Multilevel code opens everything, usage limit, expiry,
-personal codes; course promo requests (create / attach a code, reject) open nothing by themselves; overview figures; payment settings."""
+overview figures; payment settings. Promo requests were removed (2026-12-27): their routes answer 404."""
 
 import asyncio
 import io
@@ -34,15 +34,20 @@ ADMIN_ROUTES = [
     ("PATCH", "/api/v1/admin/vizu-pay/orders/00000000-0000-0000-0000-000000000000/note"),
     ("POST", "/api/v1/admin/vizu-pay/orders/00000000-0000-0000-0000-000000000000/approve"),
     ("POST", "/api/v1/admin/vizu-pay/promo-codes/00000000-0000-0000-0000-000000000000/review"),
-    ("POST", "/api/v1/admin/vizu-pay/promo-requests/00000000-0000-0000-0000-000000000000/course-review"),
-    ("GET", "/api/v1/admin/vizu-pay/promo-requests?kind=COURSE_REQUEST"),
 ]
 STUDENT_ROUTES = [
     ("GET", "/api/v1/vizu-pay/multilevel"),
     ("GET", "/api/v1/vizu-pay/multilevel/quote"),
     ("POST", "/api/v1/vizu-pay/multilevel/orders"),
     ("POST", "/api/v1/vizu-pay/multilevel/redeem"),
+]
+REMOVED_ROUTES = [  # "Promo so'rovi" and the code approval requests
+    ("GET", "/api/v1/vizu-pay/promo/requests"),
+    ("POST", "/api/v1/vizu-pay/promo/requests"),
     ("POST", "/api/v1/vizu-pay/promo/course-requests"),
+    ("GET", "/api/v1/admin/vizu-pay/promo-requests"),
+    ("POST", "/api/v1/admin/vizu-pay/promo-requests/00000000-0000-0000-0000-000000000000/review"),
+    ("POST", "/api/v1/admin/vizu-pay/promo-requests/00000000-0000-0000-0000-000000000000/course-review"),
 ]
 
 
@@ -60,6 +65,11 @@ class TestRoutes(unittest.TestCase):
 
     def tearDown(self):
         self.app.dependency_overrides.clear()
+
+    def test_promo_request_routes_are_gone(self):
+        for method, url in REMOVED_ROUTES:
+            with self.subTest(url=url):
+                self.assertEqual(self.client.request(method, url).status_code, 404)
 
     def test_anonymous_gets_401_everywhere(self):
         for method, url in ADMIN_ROUTES + STUDENT_ROUTES:
@@ -351,49 +361,6 @@ class TestMultilevelPremiumAgainstDatabase(unittest.TestCase):
             with self.assertRaises(VizuPayError):  # switching it on again needs an approval
                 admin_svc.update_promo(pct["id"], {"is_active": True}, admin)
 
-    def test_3_course_promo_request(self):
-        from app.models.subscription_order import SubscriptionOrder
-        from app.services.vizu_pay.admin_service import AdminVizuPayService
-        from app.services.vizu_pay.service import VizuPayService
-
-        with self.Session() as db:
-            a, b, c, d, admin = self.users(db)
-            pay, admin_svc = VizuPayService(db), AdminVizuPayService(db)
-            req = pay.create_course_request(b, "A1_B1", "Talaba, chegirma kerak", None)
-            self.assertEqual((req["kind"], req["status"], req["code"]), ("COURSE_REQUEST", "PENDING_APPROVAL", ""))
-            self.assertEqual(pay.create_course_request(b, "A1_B1", None, None)["id"], req["id"])  # idempotent
-            with self.assertRaises(HTTPException):
-                pay.create_course_request(b, "ML_PREMIUM", None, None)  # courses / packages only
-            listed = admin_svc.list_promo_requests(kind="COURSE_REQUEST", status="PENDING_APPROVAL", search="mlp_b_")["items"]
-            self.assertEqual([r["id"] for r in listed], [req["id"]])
-            orders_before = db.query(SubscriptionOrder).filter(SubscriptionOrder.user_id == b.id).count()
-            done = admin_svc.review_course_request(req["id"], True, "ok", admin, None, mode="create", discount_type="PERCENT", discount_value=50)
-            self.assertEqual(done["status"], "APPROVED")
-            code = done["code"]
-            self.assertTrue(code.startswith("REQ-"))
-            mine = [r for r in pay.my_promo_requests(b) if r["id"] == req["id"]][0]
-            self.assertEqual((mine["code"], mine["discount"]["type"], mine["discount"]["value"]), (code, "PERCENT", 50))
-            # approval opens / buys nothing
-            self.assertEqual(db.query(SubscriptionOrder).filter(SubscriptionOrder.user_id == b.id).count(), orders_before)
-            # the personal code works for this student and this package only
-            self.assertEqual(pay.quote(b, "A1_B1", code)["promo_discount"], 100_000)
-            self.assertEqual(pay.quote(d, "A1_B1", code)["promo_error"], "Promo code not found.")
-            self.assertEqual(pay.quote(b, "A1_C1", code)["promo_discount"], 0)
-            from app.services.vizu_pay import multilevel_premium as ml
-
-            self.assertEqual(ml.quote(db, b, code)["promo_error"], "PROMO_WRONG_PRODUCT")
-            # reject, and the student may ask again; attach an existing approved code
-            req2 = pay.create_course_request(d, "A1_B1", None, None)
-            admin_svc.review_course_request(req2["id"], False, "Hozircha yo'q", admin, None)
-            self.assertEqual([r for r in pay.my_promo_requests(d) if r["id"] == req2["id"]][0]["status"], "REJECTED")
-            req3 = pay.create_course_request(d, "A1_B1", "yana", None)
-            shared = self.promo(db, admin, self.code("SHR"), "PACKAGES", "PERCENT", 15, packages=["A1_B1"])
-            wrong = self.promo(db, admin, self.code("WRG"), "MULTILEVEL", "PERCENT", 15)
-            with self.assertRaises(Exception):
-                admin_svc.review_course_request(req3["id"], True, None, admin, None, mode="attach", promo_code_id=wrong["id"])
-            attached = admin_svc.review_course_request(req3["id"], True, None, admin, None, mode="attach", promo_code_id=shared["id"])
-            self.assertEqual(attached["code"], shared["code"])
-
     def test_4_overview_and_settings(self):
         from app.services.vizu_pay import multilevel_premium as ml
         from app.services.vizu_pay.admin_service import AdminVizuPayService
@@ -402,7 +369,7 @@ class TestMultilevelPremiumAgainstDatabase(unittest.TestCase):
             a, b, c, d, admin = self.users(db)
             ov = AdminVizuPayService(db).payments_overview()
             for key in ("payments", "pending", "course_purchases", "multilevel_purchases", "multilevel_active", "promo_accesses", "revenue",
-                        "promo_codes", "promo_requests_open"):
+                        "promo_codes"):
                 self.assertIn(key, ov)
             self.assertEqual(ov["payments"]["total"], sum(ov["payments"][k] for k in ("approved", "pending", "rejected", "expired", "refunded")))
             prod = ml.update_settings(db, admin, {"price": 120_000, "status": "ACTIVE"}, None)

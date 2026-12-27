@@ -11,8 +11,7 @@ from app.models.audit_log import AuditLog
 from app.models.course import Course
 from app.models.promo_code import (APPROVAL_ACTIVE, APPROVAL_APPROVED, APPROVAL_DISABLED, APPROVAL_PENDING, APPROVAL_REJECTED, CATEGORIES,
                                    CATEGORY_COURSES, CATEGORY_MULTILEVEL, CATEGORY_PACKAGES, PromoCode)
-from app.models.promo_code_request import (KIND_CODE_APPROVAL, KIND_COURSE_REQUEST, REQUEST_APPROVED, REQUEST_PENDING, REQUEST_REJECTED,
-                                           REQUEST_USED, PromoCodeRequest)
+from app.models.promo_code_request import PromoCodeRequest
 from app.models.student_progress import StudentProgress
 from app.models.subscription_order import SubscriptionOrder
 from app.models.user import User
@@ -521,9 +520,6 @@ class AdminVizuPayService:
             "review_note": promo.review_note,
             "assigned_user_id": str(promo.assigned_user_id) if promo.assigned_user_id else None,
             "assigned_user_email": getattr(getattr(promo, "assigned_user", None), "email", None),
-            "requires_approval": bool(getattr(promo, "requires_approval", False)),
-            "pending_requests": self.db.query(PromoCodeRequest)
-            .filter(PromoCodeRequest.promo_code_id == promo.id, PromoCodeRequest.status == REQUEST_PENDING).count(),
             "created_by_email": getattr(getattr(promo, "created_by", None), "email", None),
             "created_at": promo.created_at,
         }
@@ -531,160 +527,6 @@ class AdminVizuPayService:
     def list_promos(self) -> list[dict]:
         rows = self.db.query(PromoCode).order_by(PromoCode.created_at.desc()).all()
         return [self._serialize_promo(p) for p in rows]
-
-    # ------------------------------------------------------------------
-    # Promo approval requests (codes with requires_approval)
-    # ------------------------------------------------------------------
-
-    def list_promo_requests(self, status: str | None = None, promo_id: str | None = None, search: str | None = None,
-                            plan: str | None = None, page: int = 1, page_size: int = 20, kind: str | None = None) -> dict:
-        query = self.db.query(PromoCodeRequest).join(User, PromoCodeRequest.user_id == User.id)
-        if kind:
-            query = query.filter(PromoCodeRequest.kind == kind)
-        if status:
-            query = query.filter(PromoCodeRequest.status == status)
-        if promo_id:
-            try:
-                query = query.filter(PromoCodeRequest.promo_code_id == UUID(promo_id))
-            except ValueError:
-                raise NotFoundError("Promo code not found") from None
-        if plan:
-            query = query.filter(PromoCodeRequest.plan == plan)
-        if search:
-            like = f"%{search.strip()}%"
-            query = query.filter(or_(User.email.ilike(like), User.username.ilike(like)))
-        total = query.count()
-        page, page_size = clamp_page_params(page, page_size)
-        rows = query.order_by(PromoCodeRequest.created_at.desc()).offset((page - 1) * page_size).limit(page_size).all()
-        return paginated_response([self._request_item(req) for req in rows], total, page, page_size)
-
-    def review_promo_request(self, request_id: str, approve: bool, reason: str | None, actor: User, ip: str | None) -> dict:
-        try:
-            req_uuid = UUID(request_id)
-        except ValueError:
-            raise NotFoundError("Promo request not found") from None
-        req = self.db.query(PromoCodeRequest).filter(PromoCodeRequest.id == req_uuid).with_for_update().first()
-        if req is None:
-            raise NotFoundError("Promo request not found")
-        if (req.kind or KIND_CODE_APPROVAL) != KIND_CODE_APPROVAL:
-            raise VizuPayError("Course promo requests are reviewed with /course-review.")
-        if req.status != REQUEST_PENDING:
-            raise VizuPayError(f"This request was already reviewed (current status: {req.status}).")
-        if approve and req.promo_code is not None and (not req.promo_code.is_active or (req.promo_code.expires_at and req.promo_code.expires_at <= _now())):
-            raise VizuPayError("The promo code is disabled or expired — it cannot be approved.")
-        req.status = REQUEST_APPROVED if approve else REQUEST_REJECTED
-        req.reason = (reason or "").strip() or None
-        req.reviewed_by_id = actor.id
-        req.reviewed_at = datetime.now(timezone.utc)
-        self.db.commit()
-        write_audit(self.db, actor_id=actor.id, action="promo_request_approved" if approve else "promo_request_rejected",
-                    target_user_id=req.user_id, details=f"{req.promo_code.code if req.promo_code else ''} -> {req.plan}"
-                    + (f"; {req.reason}" if req.reason else ""), ip_address=ip)
-        self.db.refresh(req)
-        return self.pay._serialize_request(req)
-
-    def review_course_request(self, request_id: str, approve: bool, reason: str | None, actor: User, ip: str | None, *,
-                              mode: str = "create", discount_type: str | None = None, discount_value: int | None = None,
-                              expires_at: datetime | None = None, promo_code_id: str | None = None) -> dict:
-        """"Promo so'rovi" review (Super Admin, row-locked, audited). Reject: REJECTED with an optional reason (the student may ask again).
-        Approve, mode "create": a new personal code for this student only (category of the package, scope = this package / its course,
-        1 use) — approved and ACTIVE at once, because this approval IS the Super Admin's approval. Mode "attach": an existing code that is
-        already approved + ACTIVE, fits the package and is not someone else's personal code. Neither buys or opens anything: the student
-        still has to check out (or redeem a 100 % code)."""
-        try:
-            req_uuid = UUID(request_id)
-        except ValueError:
-            raise NotFoundError("Promo request not found") from None
-        req = self.db.query(PromoCodeRequest).filter(PromoCodeRequest.id == req_uuid).with_for_update().first()
-        if req is None or req.kind != KIND_COURSE_REQUEST:
-            raise NotFoundError("Promo request not found")
-        if req.status != REQUEST_PENDING:
-            raise VizuPayError(f"This request was already reviewed (current status: {req.status}).")
-        note = (reason or "").strip()[:500] or None
-        now = datetime.now(timezone.utc)
-        if not approve:
-            req.status, req.reason, req.reviewed_by_id, req.reviewed_at = REQUEST_REJECTED, note, actor.id, now
-            self.db.commit()
-            write_audit(self.db, actor_id=actor.id, action="promo_course_request_reviewed", target_user_id=req.user_id,
-                        details=f"{req.plan}: REJECTED" + (f"; {note}" if note else ""), ip_address=ip)
-            self.db.refresh(req)
-            return self._request_item(req)
-
-        if not offer_config.is_offer(req.plan):
-            raise VizuPayError("The requested package does not exist any more.")
-        offer = offer_config.offer(req.plan) or {}
-        is_package = offer.get("kind") == offer_config.KIND_PACKAGE
-        category = CATEGORY_PACKAGES if is_package else CATEGORY_COURSES
-        if mode == "attach":
-            try:
-                promo = self.db.query(PromoCode).filter(PromoCode.id == UUID(str(promo_code_id))).with_for_update().first()
-            except ValueError:
-                promo = None
-            if promo is None:
-                raise NotFoundError("Promo code not found")
-            if promo.approval_status != APPROVAL_ACTIVE or promo.approved_at is None or not promo.is_active:
-                raise VizuPayError("Only an approved, ACTIVE code can be attached.")
-            if promo.assigned_user_id is not None and str(promo.assigned_user_id) != str(req.user_id):
-                raise VizuPayError("This code belongs to another student.")
-            if not self.pay.promo_category_fits(promo, req.plan) or (
-                    (promo.applicable_course_ids or promo.applicable_package_codes) and not self.pay._promo_applies_to_plan(promo, req.plan)):
-                raise VizuPayError("This code does not apply to the requested package.")
-            if promo.expires_at and promo.expires_at <= _now():
-                raise VizuPayError("This code has expired.")
-        elif mode == "create":
-            if discount_type not in ("PERCENT", "FIXED", "FREE_ACCESS"):
-                raise VizuPayError("Pricing type: PERCENT, FIXED or FREE_ACCESS.")
-            value = 100 if discount_type == "FREE_ACCESS" else int(discount_value or 0)
-            if discount_type == "PERCENT" and not 1 <= value <= 100:
-                raise VizuPayError("Percent discount must be 1–100.")
-            price = offer.get("sale_price") or 0
-            if discount_type == "FIXED" and not 1 <= value <= max(price, 1):
-                raise VizuPayError("The fixed discount must be positive and not above the price.")
-            expires = _utc_naive(expires_at)
-            if expires is not None and expires <= _now():
-                raise VizuPayError("The end date must be in the future.")
-            course_ids = [] if is_package else [str(cid) for (cid,) in self.db.query(Course.id).filter(
-                Course.level == (offer.get("levels") or [None])[0], Course.is_active.is_(True)).all()]
-            if not is_package and not course_ids:
-                raise VizuPayError("No active course for this level.")
-            import secrets
-
-            code = None
-            for _ in range(5):
-                candidate = "REQ-" + "".join(secrets.choice("ABCDEFGHJKLMNPQRSTUVWXYZ23456789") for _ in range(8))
-                if self.db.query(PromoCode.id).filter(PromoCode.code == candidate).first() is None:
-                    code = candidate
-                    break
-            if code is None:
-                raise VizuPayError("Could not generate a unique code — try again.")
-            promo = PromoCode(code=code, campaign=f"Promo so'rovi {req.plan}", discount_type=discount_type, discount_value=value,
-                              applicable_course_ids=course_ids, applicable_package_codes=[req.plan] if is_package else [], max_uses=1,
-                              max_uses_per_user=1, expires_at=expires, product_category=category, assigned_user_id=req.user_id,
-                              approval_status=APPROVAL_ACTIVE, is_active=True, approved_by_id=actor.id, approved_at=now,
-                              review_note=f"Freigegeben mit der Promo-Anfrage {req.id}", created_by_id=actor.id)
-            self.db.add(promo)
-            self.db.flush()
-        else:
-            raise VizuPayError("mode must be create or attach.")
-        req.status, req.reason, req.reviewed_by_id, req.reviewed_at, req.promo_code_id = REQUEST_APPROVED, note, actor.id, now, promo.id
-        self.db.commit()
-        write_audit(self.db, actor_id=actor.id, action="promo_course_request_reviewed", target_user_id=req.user_id,
-                    details=f"{req.plan}: APPROVED, {mode} {promo.code} ({promo.discount_type} {promo.discount_value})", ip_address=ip)
-        self.db.refresh(req)
-        return self._request_item(req)
-
-    def _request_item(self, req: PromoCodeRequest) -> dict:
-        item = self.pay._serialize_request(req)
-        if req.promo_code is not None:
-            item["code"] = req.promo_code.code  # the admin always sees the attached code
-        user = req.user
-        item.update({"user_id": str(req.user_id), "user_email": user.email if user else "",
-                     "user_username": user.username if user else "",
-                     "user_name": (" ".join(filter(None, [user.first_name, user.last_name])) or user.username) if user else "",
-                     "discount_type": req.promo_code.discount_type if req.promo_code else None,
-                     "discount_value": req.promo_code.discount_value if req.promo_code else None,
-                     "reviewed_by_email": self.db.get(User, req.reviewed_by_id).email if req.reviewed_by_id and self.db.get(User, req.reviewed_by_id) else None})
-        return item
 
     def discount_statistics(self) -> dict:
         """Discount figures over APPROVED orders (the same purchase rule as revenue)."""
@@ -704,11 +546,9 @@ class AdminVizuPayService:
                                  func.coalesce(func.sum(SubscriptionOrder.discount_amount), 0),
                                  func.coalesce(func.sum(SubscriptionOrder.final_amount), 0))
                    .filter(*approved).group_by(SubscriptionOrder.plan).all())
-        requests = dict(self.db.query(PromoCodeRequest.status, func.count(PromoCodeRequest.id)).group_by(PromoCodeRequest.status).all())
         return {
             "total_discount": int(total_discount), "promo_discount": int(promo_discount), "reward_discount": int(reward_discount),
             "orders_with_promo": int(orders_with_promo),
-            "requests": {k: int(requests.get(k, 0)) for k in (REQUEST_PENDING, REQUEST_APPROVED, REQUEST_REJECTED, REQUEST_USED)},
             "by_code": sorted(({"code": c or "", "orders": int(n), "discount": int(d), "revenue": int(r)} for c, n, d, r in by_code),
                               key=lambda x: -x["discount"]),
             "by_package": sorted(({"plan": p, "label": plan_config.plan_label(p), "orders": int(n), "discount": int(d), "revenue": int(r)}
@@ -817,8 +657,6 @@ class AdminVizuPayService:
         revenue = lambda *flt: int(self.db.query(func.coalesce(func.sum(SubscriptionOrder.final_amount), 0))  # noqa: E731
                                    .filter(*purchases.revenue_conditions(), *flt).scalar() or 0)
         promo_status = dict(self.db.query(PromoCode.approval_status, func.count(PromoCode.id)).group_by(PromoCode.approval_status).all())
-        open_requests = dict(self.db.query(PromoCodeRequest.kind, func.count(PromoCodeRequest.id))
-                             .filter(PromoCodeRequest.status == REQUEST_PENDING).group_by(PromoCodeRequest.kind).all())
         return {
             "payments": {"total": int(sum(by_status.values())), **{s.lower(): int(by_status.get(s, 0)) for s in (
                 plan_config.STATUS_APPROVED, plan_config.STATUS_PENDING, plan_config.STATUS_REJECTED, plan_config.STATUS_EXPIRED,
@@ -833,8 +671,6 @@ class AdminVizuPayService:
                         "course": revenue(SubscriptionOrder.plan.in_(list(offer_config.offer_codes())))},
             "promo_codes": {s: int(promo_status.get(s, 0)) for s in (APPROVAL_PENDING, APPROVAL_APPROVED, APPROVAL_ACTIVE, APPROVAL_REJECTED,
                                                                      APPROVAL_DISABLED)},
-            "promo_requests_open": {"code_approval": int(open_requests.get(KIND_CODE_APPROVAL, 0)),
-                                    "course_request": int(open_requests.get(KIND_COURSE_REQUEST, 0))},
         }
 
     def _validate_promo_fields(
@@ -947,7 +783,6 @@ class AdminVizuPayService:
         expires_at: datetime | None,
         actor: User,
         is_active: bool = True,
-        requires_approval: bool = False,
         product_category: str = CATEGORY_COURSES,
         assigned_user_id=None,
         ip: str | None = None,
@@ -955,8 +790,6 @@ class AdminVizuPayService:
         """A new code always starts PENDING (not usable) — `is_active` is ignored: only review_promo (approve, then activate) makes a code
         work. Kept in the signature for older clients."""
         code = code.strip().upper()
-        if requires_approval and (discount_type not in {"PERCENT", "FIXED", "SPECIAL_PRICE"} or product_category == CATEGORY_MULTILEVEL):
-            raise VizuPayError("Approval can only be required for course checkout discounts (percent, fixed, special price).")
         if not code or len(code) > 40 or not all(char.isalnum() or char in "-_" for char in code):
             raise VizuPayError("Code must contain only letters, numbers, hyphens, or underscores (max 40).")
         if campaign and len(campaign) > 120:
@@ -989,7 +822,6 @@ class AdminVizuPayService:
             approval_status=APPROVAL_PENDING,
             product_category=product_category,
             assigned_user_id=assigned_user_id,
-            requires_approval=requires_approval,
             created_by_id=actor.id,
         )
         self.db.add(promo)
@@ -1085,7 +917,7 @@ class AdminVizuPayService:
             and "applicable_course_ids" not in changes
             and "applicable_package_codes" not in changes
             and set(changes).issubset(
-                {"code", "campaign", "starts_at", "expires_at", "max_uses", "max_uses_per_user", "is_active", "requires_approval"}
+                {"code", "campaign", "starts_at", "expires_at", "max_uses", "max_uses_per_user", "is_active"}
             )
         )
         course_ids, package_codes = self._validate_promo_fields(
@@ -1132,10 +964,6 @@ class AdminVizuPayService:
             promo.approval_status, promo.is_active = APPROVAL_ACTIVE, True
         elif changes.get("is_active") is False and before_status in (APPROVAL_ACTIVE, APPROVAL_APPROVED):
             promo.approval_status, promo.is_active = APPROVAL_DISABLED, False
-        if changes.get("requires_approval") is not None:
-            if changes["requires_approval"] and (updated_type not in {"PERCENT", "FIXED", "SPECIAL_PRICE"} or category == CATEGORY_MULTILEVEL):
-                raise VizuPayError("Approval can only be required for course checkout discounts (percent, fixed, special price).")
-            promo.requires_approval = changes["requires_approval"]
 
         try:
             self.db.commit()
@@ -1158,7 +986,7 @@ class AdminVizuPayService:
         if promo.used_count > 0 or self.db.query(SubscriptionOrder).filter(SubscriptionOrder.promo_code_id == promo.id).count():
             raise VizuPayError("Cannot delete a promo code that has been used. Deactivate it instead.")
         if self.db.query(PromoCodeRequest).filter(PromoCodeRequest.promo_code_id == promo.id).count():
-            raise VizuPayError("Cannot delete a promo code with approval requests. Deactivate it instead.")
+            raise VizuPayError("Cannot delete a promo code with a request history. Deactivate it instead.")
 
         code = promo.code
         self.db.delete(promo)

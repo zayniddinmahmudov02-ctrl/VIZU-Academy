@@ -1,16 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Check, ChevronLeft, ChevronRight, Loader2, X } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
+import { ChevronLeft, ChevronRight, Loader2 } from "lucide-react";
 
-import { AdminButton, AdminInput, AdminLabel, AdminSelect } from "@/components/admin/admin-ui";
+import { AdminButton, AdminInput, AdminSelect } from "@/components/admin/admin-ui";
 import DataTable, { DataTableColumn } from "@/components/admin/data-table";
-import FormDialog from "@/components/admin/form-dialog";
-import { apiErrorMessage } from "@/features/admin/services/lesson-skills-admin-service";
-import {
-  getDiscountStatistics, listOrders,
-} from "@/features/admin/services/vizu-pay-service";
+import { getDiscountStatistics, listOrders } from "@/features/admin/services/vizu-pay-service";
 import type { AdminOrderItem } from "@/features/admin/types/vizu-pay.types";
 
 const CATEGORY_LABEL: Record<string, string> = { MULTILEVEL: "Multilevel Premium", GOETHE_A1: "Goethe A1 Modelltest", GOETHE_A2: "Goethe A2 Modelltest", GOETHE_B1: "Goethe B1 Modelltest", COURSES: "Kurs", PACKAGES: "Paket", LEGACY: "Premium (alt)", TEACHER_COURSES: "My Teacher Kurs" };

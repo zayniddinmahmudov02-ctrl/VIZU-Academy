@@ -256,10 +256,10 @@ API prefixes are listed without `/api/v1` (every router is mounted bare and unde
   "Tayyorlanmoqda" for DRAFT tests).
 - **Promo codes (2026-11-16):** `product_category` COURSES / PACKAGES / MULTILEVEL (never mixed: `VizuPayService.promo_category_fits`);
   every code starts PENDING and works only when a Super Admin approved + activated it (`AdminVizuPayService.review_promo`; a changed
-  type / value / category / scope sends it back to PENDING); personal codes (`assigned_user_id`). "Promo so'rovi" = `promo_code_requests`
-  kind COURSE_REQUEST (student picks a package; admin approves with a new personal code or an existing ACTIVE one —
-  `review_course_request`; nothing is bought by it). Admin `/admin/payments`: Overview, Payment Requests, Course Payments, Multilevel
-  Modelltest Payments (+ Premium holders), Promo Codes, Promo Requests, Purchase History, Payment Settings
+  type / value / category / scope sends it back to PENDING); personal codes (`assigned_user_id`). "Promo so'rovi" and the code
+  approval requests were removed 2026-12-27 (no API, no UI); `promo_code_requests` keeps the old rows, and a code that still
+  has `requires_approval` counts as not active. Admin `/admin/payments`: Overview, Payment Requests, Course Payments, Multilevel
+  Modelltest Payments (+ Premium holders), Promo Codes, Purchase History, Payment Settings
   (`fe/features/admin/components/payments/{payments-sections,payment-tabs,buyer-card}.tsx`).
 - **Course access expiry (2026-11-28, owner: "Muddat qoladi + tushuntirish", migration `a4c9e1f7b2d6`):** access stays time-limited and an
   expired order is never reopened. `access.level_access_window` → `lms.progress.level_sale` adds `access_until` (end of the active order) and

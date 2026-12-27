@@ -2,8 +2,8 @@ import { expect, test, type Page } from "@playwright/test";
 
 import { ADMIN, PASSWORD, createStudent, loginViaForm } from "./helpers";
 
-// Purchase page ("Xarid qilish"), packages, A1–C1 warning, promo code that needs an admin's approval, four interface
-// languages, admin packages + payments tabs. Local stack only; promo E2EAPPROVE comes from D:\vz_tmp\work\purchase_e2e_seed.py.
+// Purchase page ("Xarid qilish"), packages, A1–C1 warning, no promo request anywhere, four interface languages, admin packages +
+// payments tabs. Local stack only.
 
 async function noHorizontalScroll(page: Page) {
   expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1);
@@ -32,6 +32,10 @@ test.describe.serial("purchase", () => {
     await setLang(page, "uz");
     await page.goto("/purchases/video-courses");
     await expect(page.getByRole("heading", { name: "Sotuv bo'limi" })).toBeVisible();
+    // "Promo so'rovi" was removed: neither the request box nor the request list
+    await expect(page.locator('[data-offer="A1_C1"]')).toBeVisible();
+    await expect(page.getByTestId("course-promo-request")).toHaveCount(0);
+    await expect(page.getByTestId("promo-requests")).toHaveCount(0);
 
     for (const code of ["B2", "C1", "B2_C1"]) {
       const card = page.locator(`[data-offer="${code}"]`);
@@ -57,23 +61,7 @@ test.describe.serial("purchase", () => {
     await expect(page.getByRole("dialog")).toContainText("400.000 UZS");
   });
 
-  test("promo code that needs approval: request → pending", async ({ page, isMobile }) => {
-    test.skip(isMobile, "approval flow runs once (desktop)");
-    await loginViaForm(page, student, PASSWORD);
-    await expect(page).toHaveURL(/\/dashboard/);
-    await setLang(page, "uz");
-    await page.goto("/purchases/video-courses");
-    await page.locator('[data-offer="A1_B1"]').getByTestId("offer-buy").click();
-    const dialog = page.getByRole("dialog");
-    await dialog.getByLabel("Chegirma kodi (ixtiyoriy)").fill("E2EAPPROVE");
-    await dialog.getByRole("button", { name: "Qo'llash" }).click();
-    await expect(dialog.getByTestId("promo-status")).toContainText("admin tomonidan tasdiqlanishi kerak");
-    await dialog.getByTestId("promo-request-approval").click();
-    await expect(dialog.getByTestId("promo-status")).toContainText("ko'rib chiqilmoqda");
-    await expect(dialog).toContainText("200.000 UZS"); // no discount while pending
-  });
-
-  test("admin: packages, payments tabs without Telegram, approve the request", async ({ page, isMobile }) => {
+  test("admin: packages, payments tabs without Telegram and without promo requests", async ({ page, isMobile }) => {
     test.skip(isMobile, "admin checks run on desktop");
     await adminLogin(page);
     await page.goto("/admin/angebote");
@@ -86,32 +74,14 @@ test.describe.serial("purchase", () => {
 
     await page.goto("/admin/payments");
     await expect(page.getByRole("tab", { name: "Telegram" })).toHaveCount(0);
-    // the eight sections of Admin -> Payments (2026-11-16)
-    for (const tab of ["Overview", "Payment Requests", "Course Payments", "Multilevel Modelltest Payments", "Promo Codes", "Promo Requests",
+    // the sections of Admin -> Payments
+    for (const tab of ["Overview", "Payment Requests", "Course Payments", "Multilevel Modelltest Payments", "Promo Codes",
       "Purchase History", "Payment Settings"]) {
       await expect(page.getByRole("tab", { name: tab, exact: true })).toBeVisible();
     }
     await expect(page.getByTestId("discount-stats-tab")).toBeVisible(); // the discount figures are part of the overview
-    await page.getByRole("tab", { name: "Promo Requests", exact: true }).click();
-    const row = page.locator("tr", { hasText: student }).first();
-    await expect(row).toContainText("E2EAPPROVE");
-    await row.getByTestId("promo-request-approve").click();
-    await expect(page.locator("tr", { hasText: student })).toHaveCount(0); // gone from the pending list
+    await expect(page.getByRole("tab", { name: "Promo Requests" })).toHaveCount(0);
     await page.screenshot({ path: "test-results/purchase-admin.png", fullPage: true });
-  });
-
-  test("approved promo: the server applies the discount", async ({ page, isMobile }) => {
-    test.skip(isMobile, "approval flow runs once (desktop)");
-    await loginViaForm(page, student, PASSWORD);
-    await expect(page).toHaveURL(/\/dashboard/);
-    await setLang(page, "uz");
-    await page.goto("/purchases/video-courses");
-    await page.locator('[data-offer="A1_B1"]').getByTestId("offer-buy").click();
-    const dialog = page.getByRole("dialog");
-    await dialog.getByLabel("Chegirma kodi (ixtiyoriy)").fill("E2EAPPROVE");
-    await dialog.getByRole("button", { name: "Qo'llash" }).click();
-    await expect(dialog.getByTestId("promo-status")).toContainText("Tasdiqlandi");
-    await expect(dialog).toContainText("180.000 UZS");
   });
 
   test("four interface languages", async ({ page, isMobile }) => {

@@ -404,7 +404,6 @@ function PromoCodesTab() {
   }
 
   function toPayload(): PromoCodeCreateRequest {
-    const multilevel = form.product_category === "MULTILEVEL";
     const payload: PromoCodeCreateRequest = {
       ...form,
       campaign: form.campaign.trim() || null,

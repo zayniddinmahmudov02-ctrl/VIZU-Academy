@@ -15,11 +15,8 @@ KIND_COURSE_REQUEST = "COURSE_REQUEST"  # the student asks for a promo for a cou
 
 
 class PromoCodeRequest(BaseModel):
-    """Two kinds of student requests, reviewed by a Super Admin (Admin -> Payments -> Promo Requests):
-    * CODE_APPROVAL: a student's request to use a promo code that `requires_approval` for one package. The discount applies only
-      after an admin approved it (VizuPayService.request_promo / AdminVizuPayService.review_promo_request).
-    * COURSE_REQUEST: "Promo so'rovi" — the student picks a course or package and writes why. Approving creates a personal code for
-      that student (or attaches an existing approved one); it never buys or opens anything by itself (review_course_request)."""
+    """History only: the promo request feature ("Promo so'rovi" and code approval requests) was removed 2026-12-27.
+    Nothing creates, lists or reviews these rows any more; the table and its data are kept."""
 
     __tablename__ = "promo_code_requests"
     __table_args__ = (

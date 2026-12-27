@@ -159,73 +159,44 @@ class TestCoursePackages(unittest.TestCase):
         self.db.info.clear()
         self.assertEqual(owned_levels(self.users()[0]), set())
 
-    def test_3_promo_code_needs_approval(self):
+    def test_3_promo_discount_and_legacy_approval_flag(self):
         from app.models.promo_code import PromoCode
-        from app.models.promo_code_request import PromoCodeRequest
         from app.services.vizu_pay.admin_service import AdminVizuPayService
         from app.services.vizu_pay.service import VizuPayError, VizuPayService
 
-        _, s2, s3, admin = self.users()
-        code = f"APR{uuid.uuid4().hex[:6].upper()}"
-        promo = AdminVizuPayService(self.db).create_promo(code=code, campaign=None, discount_type="PERCENT", discount_value=10,
-                                                          applicable_course_ids=[], applicable_package_codes=["A1_B1"], starts_at=None,
-                                                          max_uses=1, max_uses_per_user=1, expires_at=None, actor=admin, requires_approval=True,
-                                                          product_category="PACKAGES")
+        _, s2, _, admin = self.users()
+        admin_svc = AdminVizuPayService(self.db)
+        code = f"PRM{uuid.uuid4().hex[:6].upper()}"
+        promo = admin_svc.create_promo(code=code, campaign=None, discount_type="PERCENT", discount_value=10, applicable_course_ids=[],
+                                       applicable_package_codes=["A1_B1"], starts_at=None, max_uses=1, max_uses_per_user=1, expires_at=None,
+                                       actor=admin, product_category="PACKAGES")
         self.promo_ids.append(uuid.UUID(promo["id"]))
         pay = VizuPayService(self.db)
         # a new code is PENDING: it does nothing until a Super Admin approves and activates it
         self.assertEqual((promo["approval_status"], promo["is_active"]), ("PENDING", False))
         self.assertEqual(pay.quote(s2, "A1_B1", code)["promo_error"], "PROMO_NOT_ACTIVE")
-        AdminVizuPayService(self.db).review_promo(promo["id"], "approve_activate", None, admin, None)
-        self.assertEqual(pay.quote(s2, "A1_B1", code)["promo_error"], "PROMO_APPROVAL_REQUIRED")
-        self.assertEqual(pay.validate_promo(code, s2, "A1_B1")["approval_status"], "PROMO_APPROVAL_REQUIRED")
-        req = pay.request_promo(s2, code, "A1_B1", None)
-        self.assertEqual(req["status"], "PENDING_APPROVAL")
-        self.assertEqual(pay.request_promo(s2, code, "A1_B1", None)["id"], req["id"])  # idempotent
-        q = pay.quote(s2, "A1_B1", code)
-        self.assertEqual((q["promo_error"], q["promo_discount"], q["final_amount"]), ("PROMO_APPROVAL_PENDING", 0, 200_000))
-        with self.assertRaises(HTTPException) as ctx:  # no discount while pending, also not via the API directly
-            self.order(s2, "A1_B1", promo=code)
-        self.assertEqual(ctx.exception.detail, "PROMO_APPROVAL_PENDING")
-        with self.assertRaises(VizuPayError):  # wrong package for this code
-            pay.request_promo(s2, code, "A1", None)
-        with self.assertRaises(VizuPayError):  # unknown code
-            pay.request_promo(s2, "NOPE-" + code, "A1_B1", None)
+        admin_svc.review_promo(promo["id"], "approve_activate", None, admin, None)
 
-        admin_svc = AdminVizuPayService(self.db)
-        self.assertEqual(admin_svc.list_promo_requests(status="PENDING_APPROVAL", promo_id=promo["id"])["total"], 1)
-        admin_svc.review_promo_request(req["id"], True, None, admin, None)
+        # the approval requests were removed: nobody can approve a code that still has the old flag, so it gives no discount
+        row = self.db.get(PromoCode, uuid.UUID(promo["id"]))
+        row.requires_approval = True
+        self.db.commit()
+        q = pay.quote(self.users()[1], "A1_B1", code)
+        self.assertEqual((q["promo_error"], q["promo_discount"], q["final_amount"]), ("PROMO_NOT_ACTIVE", 0, 200_000))
         with self.assertRaises(VizuPayError):
-            admin_svc.review_promo_request(req["id"], False, "x", admin, None)  # already reviewed
+            self.order(self.users()[1], "A1_B1", promo=code)
+        row = self.db.get(PromoCode, uuid.UUID(promo["id"]))
+        row.requires_approval = False
+        self.db.commit()
+
         q = pay.quote(self.users()[1], "A1_B1", code)
         self.assertEqual((q["promo_error"], q["promo_discount"], q["final_amount"]), (None, 20_000, 180_000))
         out = self.order(self.users()[1], "A1_B1", promo=code)
         self.assertEqual((out["final_amount"], out["discount_amount"]), (180_000, 20_000))
-        self.db.expire_all()
-        self.assertEqual(self.db.get(PromoCodeRequest, uuid.UUID(req["id"])).status, "USED")
-
-        # limit reached (max_uses 1): another student cannot use it
+        # limit reached (max_uses 1): another student cannot use it; a used code cannot be deleted
         self.assertIn("limit", pay.validate_promo(code, self.users()[2], "A1_B1")["message"])
-        # rejected request: no discount
-        code2 = f"REJ{uuid.uuid4().hex[:6].upper()}"
-        p2 = admin_svc.create_promo(code=code2, campaign=None, discount_type="FIXED", discount_value=5_000, applicable_course_ids=[],
-                                    applicable_package_codes=["A1_B1"], starts_at=None, max_uses=None, max_uses_per_user=1,
-                                    expires_at=None, actor=admin, requires_approval=True, product_category="PACKAGES")
-        self.promo_ids.append(uuid.UUID(p2["id"]))
-        admin_svc.review_promo(p2["id"], "approve_activate", None, admin, None)
-        r2 = VizuPayService(self.db).request_promo(self.users()[2], code2, "A1_B1", None)
-        AdminVizuPayService(self.db).review_promo_request(r2["id"], False, "nicht berechtigt", admin, None)
-        self.assertEqual(VizuPayService(self.db).quote(self.users()[2], "A1_B1", code2)["promo_error"], "PROMO_REJECTED")
-        # expired code
-        promo2 = self.db.get(PromoCode, uuid.UUID(p2["id"]))
-        promo2.expires_at = datetime.now(timezone.utc).replace(tzinfo=None) - timedelta(minutes=1)
-        self.db.commit()
-        self.assertIn("expired", VizuPayService(self.db).validate_promo(code2, self.users()[2], "A1_B1")["message"])
-        stats = AdminVizuPayService(self.db).discount_statistics()
-        self.assertGreaterEqual(stats["requests"]["REJECTED"], 1)
-        # a used code cannot be deleted
         with self.assertRaises(VizuPayError):
-            AdminVizuPayService(self.db).delete_promo(promo["id"], admin)
+            admin_svc.delete_promo(promo["id"], admin)
 
     def test_4_admin_package_edits(self):
         from app.models.audit_log import AuditLog

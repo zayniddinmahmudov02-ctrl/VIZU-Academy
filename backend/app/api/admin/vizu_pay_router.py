@@ -10,12 +10,10 @@ from app.schemas.vizu_pay import (
     AdminOrderItem,
     AdminOrderListResponse,
     BlockedUserItem,
-    CourseRequestReview,
     ExtendOrderAccessRequest,
     OrderNoteRequest,
     PackageWrite,
     PaymentSettingsUpdate,
-    PromoReviewRequest,
     PromoCodeCreateRequest,
     PromoCodeItem,
     PromoCodeReviewRequest,
@@ -132,32 +130,8 @@ def update_package(code: str, data: PackageWrite, request: Request, db: Session 
 
 
 # ----------------------------------------------------------------------
-# Promo codes that need approval, discount statistics
+# Discount statistics
 # ----------------------------------------------------------------------
-
-
-@router.get("/promo-requests")
-def list_promo_requests(
-    status: str | None = Query(None, pattern="^(PENDING_APPROVAL|APPROVED|REJECTED|USED)$"),
-    promo_id: str | None = None,
-    search: str | None = None,
-    plan: str | None = None,
-    kind: str | None = Query(None, pattern="^(CODE_APPROVAL|COURSE_REQUEST)$"),
-    page: int = Query(default=1, ge=1),
-    page_size: int = Query(default=20, ge=1, le=100),
-    db: Session = Depends(get_db),
-    current_user: User = Depends(require_super_admin),
-):
-    return AdminVizuPayService(db).list_promo_requests(status, promo_id, search, plan, page, page_size, kind=kind)
-
-
-@router.post("/promo-requests/{request_id}/course-review")
-def review_course_promo_request(request_id: str, data: CourseRequestReview, request: Request, db: Session = Depends(get_db),
-                                current_user: User = Depends(require_super_admin)):
-    """"Promo so'rovi": reject, or approve with a new personal code (mode create) / an existing approved code (mode attach)."""
-    return AdminVizuPayService(db).review_course_request(
-        request_id, data.approve, data.reason, current_user, _client_ip(request), mode=data.mode, discount_type=data.discount_type,
-        discount_value=data.discount_value, expires_at=data.expires_at, promo_code_id=data.promo_code_id)
 
 
 # ----------------------------------------------------------------------
@@ -195,12 +169,6 @@ def put_payment_settings(data: PaymentSettingsUpdate, request: Request, db: Sess
 def list_multilevel_entitlements(search: str | None = None, include_revoked: bool = False, db: Session = Depends(get_db),
                                  current_user: User = Depends(require_super_admin)):
     return multilevel_premium.list_entitlements(db, search, include_revoked)
-
-
-@router.post("/promo-requests/{request_id}/review")
-def review_promo_request(request_id: str, data: PromoReviewRequest, request: Request, db: Session = Depends(get_db),
-                         current_user: User = Depends(require_super_admin)):
-    return AdminVizuPayService(db).review_promo_request(request_id, data.approve, data.reason, current_user, _client_ip(request))
 
 
 @router.get("/discount-statistics")
@@ -406,7 +374,6 @@ def create_promo_code(
         max_uses_per_user=data.max_uses_per_user,
         expires_at=data.expires_at,
         is_active=data.is_active,
-        requires_approval=data.requires_approval,
         product_category=data.product_category,
         actor=current_user,
         ip=_client_ip(request),

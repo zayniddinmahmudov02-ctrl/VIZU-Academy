@@ -80,14 +80,10 @@ class TestNewEndpointsAuth(unittest.TestCase):
         from app.main import app
 
         client = TestClient(app)
-        rid = uuid.uuid4()
         admin_calls = [("get", "/api/v1/admin/vizu-pay/packages", None), ("post", "/api/v1/admin/vizu-pay/packages", {"code": "X"}),
                        ("put", "/api/v1/admin/vizu-pay/packages/A1", {"price": 1}),
-                       ("get", "/api/v1/admin/vizu-pay/promo-requests", None),
-                       ("post", f"/api/v1/admin/vizu-pay/promo-requests/{rid}/review", {"approve": True}),
                        ("get", "/api/v1/admin/vizu-pay/discount-statistics", None)]
-        student_calls = [("get", "/api/v1/vizu-pay/promo/requests", None), ("post", "/api/v1/vizu-pay/promo/requests", {"code": "A", "plan": "A1"})]
-        for method, url, body in admin_calls + student_calls:
+        for method, url, body in admin_calls:
             self.assertEqual(getattr(client, method)(url, **({"json": body} if body else {})).status_code, 401, url)
         for role in ("ADMIN", "CONTENT_MANAGER", "PAYMENT_MANAGER", "STUDENT"):
             app.dependency_overrides[get_current_user] = lambda role=role: SimpleNamespace(id=uuid.uuid4(), role=role)

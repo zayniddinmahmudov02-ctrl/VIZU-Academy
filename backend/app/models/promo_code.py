@@ -82,7 +82,7 @@ class PromoCode(BaseModel):
 
     applicable_package_codes: Mapped[list] = mapped_column(JSONB, default=list, server_default="[]", nullable=False)
 
-    # an admin must approve each student's use (promo_code_requests) before the discount applies
+    # no longer settable (the approval requests were removed); a code that still has it is treated as not active
     requires_approval: Mapped[bool] = mapped_column(Boolean, default=False, server_default="false", nullable=False)
     is_active: Mapped[bool] = mapped_column(
         Boolean,
@@ -103,7 +103,7 @@ class PromoCode(BaseModel):
                                                        nullable=True)
     approved_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     review_note: Mapped[str | None] = mapped_column(Text, nullable=True)
-    # a personal code (made for one student's course promo request): nobody else can use it
+    # a personal code (made for one student): nobody else can use it
     assigned_user_id: Mapped[str | None] = mapped_column(ForeignKey("users.id", ondelete="CASCADE", name="fk_promo_codes_assigned_user_id"),
                                                          nullable=True, index=True)
 

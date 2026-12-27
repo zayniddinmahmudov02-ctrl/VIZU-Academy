@@ -214,8 +214,6 @@ class PromoCodeItem(BaseSchema):
     review_note: str | None = None
     assigned_user_id: str | None = None
     assigned_user_email: str | None = None
-    requires_approval: bool = False
-    pending_requests: int = 0
     created_by_email: str | None = None
     created_at: datetime
 
@@ -237,7 +235,6 @@ class PromoCodeCreateRequest(BaseSchema):
     expires_at: datetime | None = None
     # ignored: a new code is always PENDING until a Super Admin approves it (POST /promo-codes/{id}/review)
     is_active: bool = True
-    requires_approval: bool = False
     product_category: str = Field(default="COURSES", pattern="^(COURSES|PACKAGES|MULTILEVEL)$")
 
 
@@ -253,7 +250,6 @@ class PromoCodeUpdateRequest(BaseSchema):
     max_uses_per_user: int | None = Field(default=None, ge=1, le=1000)
     is_active: bool | None = None
     expires_at: datetime | None = None
-    requires_approval: bool | None = None
     product_category: str | None = Field(default=None, pattern="^(COURSES|PACKAGES|MULTILEVEL)$")
 
 
@@ -266,22 +262,6 @@ class PromoCodeReviewRequest(BaseSchema):
 
 class OrderNoteRequest(BaseSchema):
     note: str | None = Field(default=None, max_length=1000)
-
-
-class CourseRequestCreate(BaseSchema):
-    plan: str = Field(min_length=1, max_length=20)
-    message: str | None = Field(default=None, max_length=1000)
-
-
-class CourseRequestReview(BaseSchema):
-    approve: bool
-    reason: str | None = Field(default=None, max_length=500)
-    # approve: "create" a personal code for the student, or "attach" an existing approved ACTIVE code
-    mode: str = Field(default="create", pattern="^(create|attach)$")
-    discount_type: str | None = Field(default=None, pattern="^(PERCENT|FIXED|FREE_ACCESS)$")
-    discount_value: int | None = Field(default=None, ge=0, le=100_000_000)
-    expires_at: datetime | None = None
-    promo_code_id: str | None = Field(default=None, max_length=40)
 
 
 class MultilevelRedeemRequest(BaseSchema):
@@ -308,19 +288,6 @@ class PromoValidateResponse(BaseSchema):
     message: str | None = None
     discount_amount: int | None = None
     final_amount: int | None = None
-    requires_approval: bool = False
-    # APPROVED / PROMO_APPROVAL_REQUIRED / PROMO_APPROVAL_PENDING / PROMO_REJECTED (codes that need an admin)
-    approval_status: str | None = None
-
-
-class PromoRequestCreate(BaseSchema):
-    code: str = Field(min_length=1, max_length=40)
-    plan: str = Field(min_length=1, max_length=20)
-
-
-class PromoReviewRequest(BaseSchema):
-    approve: bool
-    reason: str | None = Field(default=None, max_length=500)
 
 
 class PackageWrite(BaseSchema):

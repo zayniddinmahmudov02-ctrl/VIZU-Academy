@@ -7,7 +7,6 @@ from app.api.dependencies.auth import get_current_user
 from app.db.session import get_db, release_db
 from app.models.user import User
 from app.schemas.vizu_pay import (
-    CourseRequestCreate,
     MultilevelRedeemRequest,
     MySubscriptionStatus,
     OfferItem,
@@ -17,7 +16,6 @@ from app.schemas.vizu_pay import (
     PlanOption,
     PromoRedeemRequest,
     PromoRedeemResponse,
-    PromoRequestCreate,
     PromoValidateResponse,
 )
 from app.services.vizu_pay import VizuPayService
@@ -92,34 +90,6 @@ def validate_promo(
     current_user: User = Depends(get_current_user),
 ):
     return VizuPayService(db).validate_promo(code, current_user, plan)
-
-
-@router.post("/promo/requests")
-def request_promo(
-    data: PromoRequestCreate,
-    request: Request,
-    db: Session = Depends(get_db),
-    current_user: User = Depends(get_current_user),
-):
-    """A code that needs an admin's approval: creates (or returns) the student's request for this package.
-    Codes without approval answer {"status": "NOT_REQUIRED"}."""
-    return VizuPayService(db).request_promo(current_user, data.code, data.plan, _client_ip(request))
-
-
-@router.get("/promo/requests")
-def my_promo_requests(db: Session = Depends(get_db), current_user: User = Depends(get_current_user)):
-    return VizuPayService(db).my_promo_requests(current_user)
-
-
-@router.post("/promo/course-requests")
-def create_course_promo_request(
-    data: CourseRequestCreate,
-    request: Request,
-    db: Session = Depends(get_db),
-    current_user: User = Depends(get_current_user),
-):
-    """"Promo so'rovi": the student asks the admin for a promo for one course / package. Only a request — it opens nothing."""
-    return VizuPayService(db).create_course_request(current_user, data.plan, data.message, _client_ip(request))
 
 
 # ----------------------------------------------------------------------

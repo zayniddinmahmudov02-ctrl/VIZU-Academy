@@ -5,7 +5,7 @@ import { ADMIN, API_URL, PASSWORD, apiToken, createStudent, loginViaForm } from 
 // Multilevel Modelltest Premium (local stack only): all 10 Modelltests locked until the Premium, 99 000 so'm from the server, card
 // payment with receipt / "Chek mavjud emas" + date and time, PENDING until the Super Admin approves (approve opens all 10, reject keeps
 // them locked with the reason), admin note; promo codes start PENDING and work only after approval, a course code never works for the
-// Multilevel Premium; "Promo so'rovi" for a course gets a personal code from the admin. Phone layout without horizontal scroll.
+// Multilevel Premium. Phone layout without horizontal scroll.
 
 const PNG = Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), Buffer.alloc(64)]);
 
@@ -236,42 +236,6 @@ test.describe.serial("multilevel modelltest premium", () => {
     await expect(page.locator('[data-access="LOCKED"]')).toHaveCount(0);
     // and the Multilevel code is no course discount
     expect((await api("GET", `/vizu-pay/quote?plan=A1_B1&promo_code=${code}`, student)).json.promo_error).toBe("PROMO_WRONG_PRODUCT");
-  });
-
-  test("course promo request: student asks, admin creates a personal code, the student sees it (nothing is opened by it)", async ({ page }) => {
-    await studentLogin(page, b);
-    await page.goto("/purchases/video-courses");
-    const box = page.getByTestId("course-promo-request");
-    await expect(box).toContainText("Promo so'rovi");
-    await box.getByTestId("course-request-plan").selectOption("A1_B1");
-    await box.getByTestId("course-request-message").fill("Talabaman, chegirma so'rayman");
-    await box.getByTestId("course-request-send").click();
-    await expect(box.getByTestId("course-request-sent")).toBeVisible();
-    await expect(page.locator('[data-testid="promo-request-row"][data-kind="COURSE_REQUEST"]').first()).toHaveAttribute("data-status", "PENDING_APPROVAL");
-    await noHorizontalScroll(page);
-
-    await signOut(page);
-    await adminLogin(page);
-    await paymentsTab(page, "Promo Requests");
-    await page.getByTestId("promo-requests-kind").selectOption("COURSE_REQUEST");
-    const row = page.locator("tr", { hasText: b }).first();
-    await expect(row.getByTestId("promo-request-message")).toContainText("Talabaman");
-    await row.getByTestId("promo-request-approve").click();
-    const dialog = page.getByTestId("course-review-dialog");
-    await dialog.getByTestId("course-review-type").selectOption("PERCENT");
-    await dialog.getByTestId("course-review-value").fill("50");
-    await page.getByTestId("course-review-submit").click();
-    await expect(page.locator("tr", { hasText: b })).toHaveCount(0); // left the pending list
-
-    await signOut(page);
-    await studentLogin(page, b);
-    await page.goto("/purchases/video-courses");
-    const approved = page.locator('[data-testid="promo-request-row"][data-kind="COURSE_REQUEST"][data-status="APPROVED"]').first();
-    await expect(approved.getByTestId("promo-request-code")).toContainText("REQ-");
-    await expect(approved.getByTestId("promo-request-code")).toContainText("50% chegirma");
-    // the approval bought nothing
-    const bearer = await apiToken(b, PASSWORD);
-    expect(((await api("GET", "/vizu-pay/status", bearer)).json.owned_levels as string[]).length).toBe(0);
   });
 });
 
