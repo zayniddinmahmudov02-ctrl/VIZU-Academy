@@ -793,6 +793,7 @@ notifications, support, advertisements ("Werbung-Banner"), achievements.
 - **Routes / frontend:** `api/mock_exam/goethe_b1_router.py`, `/vizu-pay/goethe-b1[/quote|/orders]`; pages `(dashboard)/vorbereitung/goethe-b1/…`, `features/vorbereitung/lib/goethe-b1.ts`, Coin Shop `product:goethe_b1`, purchase list, admin payment settings, teacher exam kind `GOETHE_B1`.
 - **Not built:** admin B1 overview / audio page, medal reward, B1 cards in Ma'lumot statistics beyond certificates.
 - **Tests:** `tests/test_goethe_b1.py`, `tests/test_goethe_b1_product.py`, `e2e/tests/goethe-b1.spec.ts`.
+- **Exam bar (2026-12-27, `f838066f`):** shared by all pruefung pages; `dashboard-layout.tsx` gives their `<main>` `overflow-x-clip` (no scroll container), so `sticky top-[82px]` in `multilevel/exam-section.tsx` holds. Do not put `overflow-y-auto` back on those routes.
 
 ## 27. Medal -> free Mock Modelltest rewards (2026-12-06, migration `e1f6b3a9c8d4`) — deployed (overlay 58, 2026-12-06; production: all medals inactive, all rules disabled, 0 entitlements)
 

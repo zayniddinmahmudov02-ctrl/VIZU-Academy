@@ -1,13 +1,14 @@
 # AI work state (2026-12-27, overwrite each session)
-## Promo code page + promo requests removed (deployed `486e5a84`, current server HEAD)
+## Server now: `f838066f` (2026-12-27), slot `.next-a`, ref `refs/vizu/deploy-20261226s`, next letter -t
+## Promo code page + promo requests removed (deployed `486e5a84`)
 - `/purchases/promo-code` (4th Kauf-Center tab); slot `.next-a`; backup `pre-deploy-486e5a84-20261227-035315`; ref `refs/vizu/deploy-20261226q`; branch `promo-request-off` (wt2), not pushed.
 - Checked: tsc, unit 221, local E2E purchase / promo / multilevel-premium 19 passed, 9 skipped by design; production smoke. Not seen logged in on production.
 - Open: active Kauf-Center tab has dark text on blue (older than this change); the `buy.*` texts have no en / ru (German shown).
 
-## Goethe B1 Modelltests (deployed `b553db69`, current server HEAD; next ref letter after -p)
-- 10 tests published under Vorbereitung -> Goethe B1, price 29 000, slot `.next-b`. Branch `goethe-b1` (worktree `D:\vz_tmp\work\wt6`), tooling `D:\vz_tmp\work\b1g`.
+## Goethe B1 Modelltests (deployed `b553db69`; exam timer bar + MT7 typo fixed in `f838066f`)
+- 10 tests published under Vorbereitung -> Goethe B1, price 29 000. Branch `goethe-b1` (worktree `D:\vz_tmp\work\wt6`), tooling `D:\vz_tmp\work\b1g`.
 - Checked: backend 2279 passed / 9 known or flaky failures, B1 E2E desktop + phone (local, AI off), production counts / audio / pictures / price.
-- Not checked: a real student or phone; AI grading of a real B1 Schreiben / Sprechen answer. Kalit note: MT7 Lesen Teil 4 says "für ein vegetarischer Pflichttag" (book).
+- Not checked: a real student or phone; AI grading of a real B1 Schreiben / Sprechen answer. Timer bar seen locally only (desktop + Pixel 7).
 - Not built: admin B1 overview / audio page. B1 course owners get the tests free (default, to confirm).
 
 ## Wortschatz-Test + A1 questions (deployed `4aacf352`)
