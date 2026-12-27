@@ -34,21 +34,6 @@ export interface Offer {
   currency: string;
 }
 
-export interface PromoRequest {
-  id: string;
-  code: string;
-  plan: string;
-  planLabel: string;
-  status: "PENDING_APPROVAL" | "APPROVED" | "REJECTED" | "USED" | "EXPIRED" | "DISABLED" | "NOT_REQUIRED";
-  reason: string | null;
-  createdAt: string | null;
-  /** CODE_APPROVAL (a code that needs approval) or COURSE_REQUEST ("Promo so'rovi": the admin attaches a code on approval) */
-  kind: "CODE_APPROVAL" | "COURSE_REQUEST";
-  message: string | null;
-  /** a course request's approved personal code (shown only once approved) */
-  discount: { type: string; value: number; expiresAt: string | null; used: boolean } | null;
-}
-
 export interface SubscriptionStatus {
   isPremium: boolean;
   premiumUntil: string | null;
@@ -123,9 +108,6 @@ export interface PromoValidation {
   message: string | null;
   discountAmount?: number | null;
   finalAmount?: number | null;
-  requiresApproval?: boolean;
-  /** APPROVED or PROMO_APPROVAL_REQUIRED / PROMO_APPROVAL_PENDING / PROMO_REJECTED */
-  approvalStatus?: string | null;
 }
 
 export const PAYMENT_METHODS = ["UZCARD", "HUMO", "TELEGRAM"] as const;

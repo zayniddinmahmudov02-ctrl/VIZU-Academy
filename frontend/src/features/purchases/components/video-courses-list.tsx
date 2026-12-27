@@ -7,7 +7,6 @@ import { Check, Clock3, Lock, PlayCircle } from "lucide-react";
 
 import { useVizuPay } from "@/features/vizu-pay/hooks/use-vizu-pay";
 import CheckoutModal from "@/features/vizu-pay/components/checkout-modal";
-import CoursePromoRequest from "@/features/vizu-pay/components/course-promo-request";
 import OrderHistoryList from "@/features/vizu-pay/components/order-history-list";
 import PackageWarningModal from "@/features/vizu-pay/components/package-warning-modal";
 import SubscriptionStatusCard from "@/features/vizu-pay/components/subscription-status-card";
@@ -18,10 +17,9 @@ import type { Offer, PlanOption } from "@/features/vizu-pay/types";
 import { useLmsLevels } from "@/features/lms/hooks/use-lms";
 import { useTranslation } from "@/lib/i18n/use-translation";
 import { ErrorBox, ListSkeleton } from "./purchase-ui";
-import PromoRequests from "./promo-requests";
 
 /** Video-Kurslar: every course offer (A1–C1 and the packages) as a compact row, plus what the former "Angebote" page held (status + promo code,
- * price request, request list, order history). Price, duration, "owned" and "pending" are the server's (/vizu-pay/offers + /vizu-pay/status);
+ * order history). Price, duration, "owned" and "pending" are the server's (/vizu-pay/offers + /vizu-pay/status);
  * buying goes through the existing checkout (manual card payment, receipt, admin approval). `?offer=A1` (from a course card) opens that checkout. */
 export default function VideoCoursesList() {
   const { t, language } = useTranslation();
@@ -128,8 +126,6 @@ export default function VideoCoursesList() {
         })}
       </div>
 
-      {status && <CoursePromoRequest offers={offers} ownedLevels={status.ownedLevels} />}
-      <PromoRequests />
       <section>
         <h2 className="mb-4 text-lg font-bold text-text-primary">{t("vizuPay.historyTitle")}</h2>
         <OrderHistoryList orders={orders?.items ?? []} onCancel={cancelOrder} onRetry={retry} />

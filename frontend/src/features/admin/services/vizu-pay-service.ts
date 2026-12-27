@@ -11,8 +11,6 @@ import type {
   PaymentSettings,
   PaymentsOverview,
   PromoReviewAction,
-  PromoRequestItem,
-  PromoRequestList,
   PlanBreakdown,
   PromoCodeCreateRequest,
   PromoCodeItem,
@@ -130,19 +128,6 @@ export async function listPromoCodeOrders(id: string, page = 1, pageSize = 20, f
   return response.data;
 }
 
-export async function listPromoRequests(params: { status?: string; promo_id?: string; search?: string; plan?: string; kind?: string; page?: number; page_size?: number } = {}): Promise<PromoRequestList> {
-  const response = await api.get<PromoRequestList>(`${ADMIN_ENDPOINTS.adminVizuPay}/promo-requests`, { params });
-  return { ...response.data, items: ensureArray<PromoRequestItem>(response.data?.items) };
-}
-
-/** "Promo so'rovi": reject, or approve with a new personal code (create) / an existing approved ACTIVE code (attach). */
-export async function reviewCourseRequest(id: string, body: {
-  approve: boolean; reason?: string | null; mode?: "create" | "attach"; discount_type?: "PERCENT" | "FIXED" | "FREE_ACCESS";
-  discount_value?: number | null; expires_at?: string | null; promo_code_id?: string | null;
-}): Promise<PromoRequestItem> {
-  return (await api.post<PromoRequestItem>(`${ADMIN_ENDPOINTS.adminVizuPay}/promo-requests/${id}/course-review`, body)).data;
-}
-
 /** The approval every promo code needs before it works. */
 export async function reviewPromoCode(id: string, action: PromoReviewAction, note?: string): Promise<PromoCodeItem> {
   return (await api.post<PromoCodeItem>(`${ADMIN_ENDPOINTS.adminVizuPay}/promo-codes/${id}/review`, { action, note: note || null })).data;
@@ -171,10 +156,6 @@ export async function updatePaymentSettings(body: {
 export async function listMlEntitlements(params: { search?: string; include_revoked?: boolean } = {}): Promise<MlEntitlementItem[]> {
   const response = await api.get<MlEntitlementItem[]>(`${ADMIN_ENDPOINTS.adminVizuPay}/multilevel-entitlements`, { params });
   return ensureArray<MlEntitlementItem>(response.data);
-}
-
-export async function reviewPromoRequest(id: string, approve: boolean, reason?: string) {
-  return (await api.post(`${ADMIN_ENDPOINTS.adminVizuPay}/promo-requests/${id}/review`, { approve, reason: reason || null })).data;
 }
 
 export async function getDiscountStatistics(): Promise<DiscountStatistics> {

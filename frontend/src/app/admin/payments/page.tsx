@@ -16,7 +16,7 @@ import FormDialog from "@/components/admin/form-dialog";
 import BuyerCard from "@/features/admin/components/payments/buyer-card";
 import EnrollmentsTab from "@/features/admin/components/payments/enrollments-tab";
 import HistoryDialog from "@/features/admin/components/payments/history-dialog";
-import { OrdersHistoryTab, PromoRequestsTab } from "@/features/admin/components/payments/payment-tabs";
+import { OrdersHistoryTab } from "@/features/admin/components/payments/payment-tabs";
 import { MlEntitlementsList, PaymentSettingsTab, PaymentsOverviewTab } from "@/features/admin/components/payments/payments-sections";
 import ReceiptViewer from "@/features/admin/components/payments/receipt-viewer";
 import RejectDialog from "@/features/admin/components/payments/reject-dialog";
@@ -359,12 +359,10 @@ function PromoCodesTab() {
     expires_at: string;
     max_uses: number | null;
     is_active: boolean;
-    requires_approval: boolean;
     product_category: ProductCategory;
   };
   const EMPTY_FORM: PromoForm = {
     product_category: "COURSES",
-    requires_approval: false,
     code: "",
     campaign: "",
     discount_type: "PERCENT",
@@ -416,7 +414,6 @@ function PromoCodesTab() {
       // a category names only its own products (the server checks it again)
       applicable_course_ids: form.product_category === "COURSES" ? form.applicable_course_ids : [],
       applicable_package_codes: form.product_category === "PACKAGES" ? form.applicable_package_codes : [],
-      requires_approval: !multilevel && ["PERCENT", "FIXED", "SPECIAL_PRICE"].includes(form.discount_type) && form.requires_approval,
     };
     // on/off is the approval workflow (review buttons), never part of a save; a new code always starts PENDING
     delete payload.is_active;
@@ -483,7 +480,6 @@ function PromoCodesTab() {
       max_uses_per_user: item.max_uses_per_user,
       expires_at: localDateTime(item.expires_at),
       is_active: item.is_active,
-      requires_approval: !!item.requires_approval,
       product_category: item.product_category ?? "COURSES",
     });
     setSaveError(null);
@@ -673,11 +669,6 @@ function PromoCodesTab() {
             {item.approved_by_email && item.approval_status !== "PENDING" && (
               <span className="whitespace-nowrap text-[11px] text-[var(--admin-text-muted)]">Tasdiqlagan: {item.approved_by_email}</span>
             )}
-            {item.requires_approval && (
-              <span className="whitespace-nowrap rounded-full bg-[var(--admin-warning)]/15 px-2 py-0.5 text-[11px] font-semibold text-[var(--admin-warning)]">
-                Tasdiq kerak{item.pending_requests ? ` · ${item.pending_requests} so‘rov` : ""}
-              </span>
-            )}
           </div>
         );
       },
@@ -834,15 +825,6 @@ function PromoCodesTab() {
                 ? "Chegirma turi, qiymati, kategoriya yoki mahsulotlar o‘zgarsa, kod yana «Tasdiqlash kutilmoqda» holatiga o‘tadi va qayta tasdiqlanmaguncha ishlamaydi."
                 : "Yangi promokod «Tasdiqlash kutilmoqda» (PENDING) holatida yaratiladi: Super Admin jadvaldagi ✓ tugmasi bilan tasdiqlab faollashtirmaguncha hech qayerda ishlamaydi."}
             </p>
-            {!isMultilevel && ["PERCENT", "FIXED", "SPECIAL_PRICE"].includes(form.discount_type) && (
-              <label className="flex items-start gap-2 text-sm text-[var(--admin-text-secondary)]" data-testid="promo-requires-approval">
-                <input type="checkbox" className="mt-1" checked={form.requires_approval} onChange={(event) => setForm({ ...form, requires_approval: event.target.checked })} />
-                <span>
-                  Admin tasdig‘i talab qilinsin (requires_approval)
-                  <span className="block text-xs text-[var(--admin-text-muted)]">Talaba kodni kiritganda so‘rov yuboriladi; chegirma faqat “Promo-Freigaben” bo‘limida tasdiqlangandan keyin qo‘llanadi.</span>
-                </span>
-              </label>
-            )}
           </section>
           <section className="space-y-3">
             <h3 className="text-sm font-semibold text-[var(--admin-text-primary)]">Chegirma shartlari</h3>
@@ -857,7 +839,7 @@ function PromoCodesTab() {
                 const type = TYPES_BY_CATEGORY[category].includes(form.discount_type) ? form.discount_type : "PERCENT";
                 setFieldErrors((current) => ({ ...current, scope: undefined }));
                 setForm({ ...form, product_category: category, discount_type: type, discount_value: type === "FREE_ACCESS" ? 100 : form.discount_value,
-                  applicable_course_ids: [], applicable_package_codes: [], requires_approval: category === "MULTILEVEL" ? false : form.requires_approval });
+                  applicable_course_ids: [], applicable_package_codes: [] });
               }}
             >
               <option value="COURSES">Kurslar (A1, A2, B1 …)</option>
@@ -1132,7 +1114,7 @@ export default function PaymentsPage() {
   return (
     <div>
       <AdminPageHeader title="Payments"
-        description="Übersicht, Zahlungsanfragen, Kurs- und Multilevel-Modelltest-Zahlungen, Promo-Codes mit Freigabe, Promo-Anfragen, Kaufhistorie und Einstellungen." />
+        description="Übersicht, Zahlungsanfragen, Kurs- und Multilevel-Modelltest-Zahlungen, Promo-Codes mit Freigabe, Kaufhistorie und Einstellungen." />
       <DateFilterBar filter={dateFilter} onChange={setDateFilter} />
       <AdminTabs
         defaultValue="overview"
@@ -1151,7 +1133,6 @@ export default function PaymentsPage() {
           },
           { value: "enrollments", label: "Course Enrollments", content: <EnrollmentsTab /> },
           { value: "promos", label: "Promo Codes", content: <PromoCodesTab /> },
-          { value: "promo-requests", label: "Promo Requests", content: <PromoRequestsTab /> },
           { value: "history", label: "Purchase History", content: <OrdersHistoryTab dateFilter={dateFilter} /> },
           { value: "settings", label: "Payment Settings", content: <PaymentSettingsTab /> },
         ]}

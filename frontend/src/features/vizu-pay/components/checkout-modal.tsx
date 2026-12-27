@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { isAxiosError } from "axios";
-import { keepPreviousData, useQuery, useQueryClient } from "@tanstack/react-query";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { Dialog } from "@base-ui/react/dialog";
 import { Check, Copy, Loader2, UploadCloud, X } from "lucide-react";
 
@@ -11,7 +11,7 @@ import VcPartPay from "@/features/coin/components/vc-part-pay";
 import { clampVc } from "@/features/coin/lib/checkout-vc";
 import { updateProfile } from "@/features/profile/services/profile-service";
 import { useTranslation } from "@/lib/i18n/use-translation";
-import { getCheckoutQuote, requestPromo, validatePromo } from "../services/vizu-pay-service";
+import { getCheckoutQuote, validatePromo } from "../services/vizu-pay-service";
 import { PAYMENT_METHODS } from "../types";
 import type { PaymentCard, PlanOption } from "../types";
 import { CardCopyFallback, useCardCopy } from "./receiving-card";
@@ -72,10 +72,7 @@ function CheckoutModalContent({ plan, paymentCards, onClose, onSubmit, user }: P
     discountType: string | null;
     discountValue: number | null;
     plan: string;
-    approvalStatus?: string | null;
   } | null>(null);
-  const [requesting, setRequesting] = useState(false);
-  const queryClient = useQueryClient();
   const [checkingPromo, setCheckingPromo] = useState(false);
   const [file, setFile] = useState<File | null>(null);
   const [submitting, setSubmitting] = useState(false);
@@ -108,38 +105,19 @@ function CheckoutModalContent({ plan, paymentCards, onClose, onSubmit, user }: P
   const vcDiscount = vcUsed > 0 ? quote?.vc?.discount_uzs ?? 0 : 0;
   const finalPrice = quote ? (vcUsed > 0 ? quote.payable_amount ?? quote.final_amount : quote.final_amount) : plan.price;
 
-  // codes that need an admin's approval: the server answers with a state, never with a discount before approval
-  const APPROVAL_TEXT: Record<string, string> = {
-    PROMO_APPROVAL_REQUIRED: t("angebote.promoNeedsApproval"),
-    PROMO_APPROVAL_PENDING: t("angebote.promoPending"),
-    PROMO_REJECTED: t("angebote.promoRejected"),
+  // server codes that have their own text; anything else is shown as it came
+  const PROMO_TEXT: Record<string, string> = {
     PROMO_NOT_ACTIVE: t("angebote.promoNotActive"),
     PROMO_WRONG_PRODUCT: t("angebote.promoWrongProduct"),
   };
-  const promoMessage = (message: string | null | undefined) => (message ? APPROVAL_TEXT[message] ?? message : null);
-
-  async function handleRequestApproval() {
-    setRequesting(true);
-    try {
-      const req = await requestPromo(promoCode.trim(), plan!.plan);
-      const state = req.status === "APPROVED" ? null : req.status === "REJECTED" ? "PROMO_REJECTED" : "PROMO_APPROVAL_PENDING";
-      setPromoResult({ valid: req.status === "APPROVED", message: state, discountType: null, discountValue: null, plan: plan!.plan,
-        approvalStatus: state ?? "APPROVED" });
-      await queryClient.invalidateQueries({ queryKey: ["vizu-pay", "promo-requests"] });
-    } catch (err) {
-      const code = isAxiosError<{ message?: string; detail?: string }>(err) ? err.response?.data?.message ?? err.response?.data?.detail : undefined;
-      setPromoResult({ valid: false, message: code ?? t("vizuPay.checkoutSubmitError"), discountType: null, discountValue: null, plan: plan!.plan });
-    } finally {
-      setRequesting(false);
-    }
-  }
+  const promoMessage = (message: string | null | undefined) => (message ? PROMO_TEXT[message] ?? message : null);
 
   async function handleCheckPromo() {
     if (!promoCode.trim()) return;
     setCheckingPromo(true);
     try {
       const result = await validatePromo(promoCode.trim(), plan!.plan);
-      setPromoResult({ ...result, plan: plan!.plan, approvalStatus: result.approvalStatus });
+      setPromoResult({ ...result, plan: plan!.plan });
     } catch {
       setPromoResult({
         valid: false,
@@ -297,23 +275,11 @@ function CheckoutModalContent({ plan, paymentCards, onClose, onSubmit, user }: P
               {quoteError && <p className="mt-1.5 text-xs text-danger" role="alert">{t("angebote.priceError")}</p>}
               {promoResult && promoIsForSelectedPlan && (
                 <div data-testid="promo-status">
-                  <p className={`mt-1.5 text-xs ${promoResult.valid ? "text-success" : promoResult.approvalStatus === "PROMO_APPROVAL_PENDING" ? "text-warning" : "text-danger"}`}>
+                  <p className={`mt-1.5 text-xs ${promoResult.valid ? "text-success" : "text-danger"}`}>
                     {promoResult.valid && !quote?.promo_error
-                      ? promoResult.approvalStatus === "APPROVED" ? t("angebote.promoApproved") : t("vizuPay.checkoutPromoApplied")
+                      ? t("vizuPay.checkoutPromoApplied")
                       : promoMessage(quote?.promo_error) ?? promoMessage(promoResult.message)}
                   </p>
-                  {promoResult.approvalStatus === "PROMO_APPROVAL_REQUIRED" && (
-                    <button
-                      type="button"
-                      onClick={handleRequestApproval}
-                      disabled={requesting}
-                      data-testid="promo-request-approval"
-                      className="mt-2 inline-flex items-center gap-1.5 rounded-xl bg-warning/15 px-3 py-2 text-xs font-bold text-warning ring-1 ring-warning/30 transition-colors hover:bg-warning/25 disabled:opacity-50"
-                    >
-                      {requesting && <Loader2 size={13} className="animate-spin" />}
-                      {t("angebote.promoRequest")}
-                    </button>
-                  )}
                 </div>
               )}
             </div>

@@ -56,13 +56,12 @@ export function PaymentsOverviewTab() {
       </section>
       <section>
         <h3 className="mb-2 text-sm font-semibold text-[var(--admin-text-primary)]">Umsatz und offene Aufgaben</h3>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-5">
           <Tile label="Umsatz gesamt" value={money(data.revenue.total)} />
           <Tile label="Umsatz Kurse" value={money(data.revenue.course)} />
           <Tile label="Umsatz Modelltest Premium" value={money(data.revenue.multilevel)} />
           <Tile label="Wartend: Kurse / Multilevel" value={`${data.pending.course} / ${data.pending.multilevel}`} tone="warning" />
           <Tile label="Promo-Codes zur Freigabe" value={data.promo_codes.PENDING} tone="warning" testId="ov-promo-pending" />
-          <Tile label="Offene Promo-Anfragen" value={data.promo_requests_open.code_approval + data.promo_requests_open.course_request} tone="warning" />
         </div>
       </section>
       <section>

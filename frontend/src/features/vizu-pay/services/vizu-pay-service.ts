@@ -54,7 +54,6 @@ import type {
   PaymentCard,
   PlanOption,
   PromoRedeemResult,
-  PromoRequest,
   PromoValidation,
   SubscriptionStatus,
 } from "../types";
@@ -199,52 +198,7 @@ export async function validatePromo(code: string, plan: string): Promise<PromoVa
     message: data.message,
     discountAmount: data.discount_amount,
     finalAmount: data.final_amount,
-    requiresApproval: !!data.requires_approval,
-    approvalStatus: data.approval_status ?? null,
   };
-}
-
-interface PromoRequestPayload {
-  id?: string;
-  code: string;
-  plan: string;
-  plan_label?: string;
-  status: PromoRequest["status"];
-  reason?: string | null;
-  created_at?: string | null;
-  kind?: PromoRequest["kind"];
-  message?: string | null;
-  discount?: { type: string; value: number; expires_at: string | null; used: boolean } | null;
-}
-
-function mapPromoRequest(raw: PromoRequestPayload): PromoRequest {
-  return {
-    id: raw.id ?? "",
-    code: raw.code,
-    plan: raw.plan,
-    planLabel: raw.plan_label ?? raw.plan,
-    status: raw.status,
-    reason: raw.reason ?? null,
-    createdAt: raw.created_at ?? null,
-    kind: raw.kind ?? "CODE_APPROVAL",
-    message: raw.message ?? null,
-    discount: raw.discount ? { type: raw.discount.type, value: raw.discount.value, expiresAt: raw.discount.expires_at, used: raw.discount.used } : null,
-  };
-}
-
-/** "Promo so'rovi": ask the admin for a promo for one course / package (opens nothing by itself). */
-export async function createCourseRequest(plan: string, message?: string): Promise<PromoRequest> {
-  return mapPromoRequest((await api.post<PromoRequestPayload>("/api/v1/vizu-pay/promo/course-requests", { plan, message: message || null })).data);
-}
-
-/** A code that needs an admin's approval: creates (or returns) this student's request for the package. */
-export async function requestPromo(code: string, plan: string): Promise<PromoRequest> {
-  return mapPromoRequest((await api.post<PromoRequestPayload>("/api/v1/vizu-pay/promo/requests", { code, plan })).data);
-}
-
-export async function getMyPromoRequests(): Promise<PromoRequest[]> {
-  const response = await api.get<PromoRequestPayload[]>("/api/v1/vizu-pay/promo/requests");
-  return (Array.isArray(response.data) ? response.data : []).map(mapPromoRequest);
 }
 
 export async function redeemPromo(code: string): Promise<PromoRedeemResult> {
