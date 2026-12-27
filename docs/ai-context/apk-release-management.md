@@ -36,4 +36,6 @@
 
 Production: 1.0.0 (versionCode 1, 3 289 594 bytes, SHA-256 `96939a72…58574`, signer `EF:1E:4A:05…`) published 2026-11-24 through the
 script (plan `16fb3e19b202`); **1.0.1** (versionCode 2, 4 378 784 bytes, SHA-256 `0d5ee536…09c5b`, same signer; new launcher icon + splash =
-the official logo) published the same day (plan `14d86c2ac48a`), 1.0.0 kept as history. Public address: `https://vizu-deutsch.com/downloads/vizu-deutsch.apk`.
+the official logo) published the same day (plan `14d86c2ac48a`), 1.0.0 kept as history. **1.1.0** (versionCode 5, 4 730 872 bytes, SHA-256
+`688af72a…1dddf2`, same signer; study reminders) published 2026-12-27 (plan `d9e0819d4f88`), 1.0.1 kept as history.
+Public address: `https://vizu-deutsch.com/downloads/vizu-deutsch.apk`.

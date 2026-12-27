@@ -76,5 +76,6 @@
 - E2E test APKs use a throwaway key in `D:\vz_tmp\work\apk-test` (`build_test_apks.ps1`; never production).
 - Releases: 1.0.0 (code 1, 2026-11-24), 1.0.1 (code 2, 2026-11-24: new launcher icon + splash = official logo; installed over 1.0.0
   on the emulator with the same key, data kept). Deliverables `D:\vz_tmp\work\apk-release\` (+ `SHA256SUMS.txt`).
-- 1.1.0 (code 5, 2026-12-27, study reminders): built **unsigned** APK + Play AAB in `D:\vz_tmp\work\push-release\`; the owner signs both
-  with `sign-release.ps1` there (copy of `mobile/sign-release.ps1`), then uploads the APK in Admin → App Management and the AAB in Play.
+- 1.1.0 (code 5, 2026-12-27, study reminders): built unsigned in `D:\vz_tmp\work\push-release\`, signed by the owner with
+  `sign-release.ps1` there (copy of `mobile/sign-release.ps1`; result in `sign-release.log`, window waits for Enter). APK published on the
+  site the same day; the signed AAB still has to be uploaded to Play by the owner.
