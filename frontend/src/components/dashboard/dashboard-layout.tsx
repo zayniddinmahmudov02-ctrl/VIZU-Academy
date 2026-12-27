@@ -26,6 +26,8 @@ export default function DashboardLayout({ children }: Props) {
   const pathname = usePathname() ?? "";
   const lms = /^\/(kurse|lektion)(\/|$)/.test(pathname);
   const home = pathname === "/dashboard";
+  // a running exam section: <main> must not be a scroll container, else the sticky timer bar scrolls away with the page
+  const exam = /^\/vorbereitung\/[^/]+\/pruefung\//.test(pathname);
   // Google Play build: the purchase / VC-shop pages do not exist (Play Payments policy, see features/mobile-app/utils/play-build.ts)
   const router = useRouter();
   const hidden = usePlayBuild() && isPlayHiddenPath(pathname);
@@ -42,7 +44,7 @@ export default function DashboardLayout({ children }: Props) {
       <div className="flex min-w-0 flex-1 flex-col">
         <Header onMenuClick={() => setMobileNavOpen(true)} />
 
-        <main className="relative flex-1 overflow-x-hidden overflow-y-auto">
+        <main className={cn("relative flex-1", exam ? "overflow-x-clip" : "overflow-x-hidden overflow-y-auto")}>
           {/* pb-24: the end of every page can scroll clear of the floating buttons (Global Chat on /dashboard only, the music disc) */}
           {/* the dashboard uses the whole width, in line with the header's edges; reading pages keep their centred column */}
           <section className={cn("relative z-10 mx-auto w-full pb-24", home ? "px-3 pt-3 sm:px-4" : "max-w-[1440px] px-4 pt-6 sm:px-6 lg:px-8 lg:pt-8")}>

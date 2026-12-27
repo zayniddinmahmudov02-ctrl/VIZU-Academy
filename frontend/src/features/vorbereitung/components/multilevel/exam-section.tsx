@@ -84,7 +84,8 @@ export default function ExamSection({ paper, onClosed }: { paper: SectionPaper; 
 
   return (
     <div className={paper.shared_audio ? "space-y-5 pb-44 sm:pb-28" : "space-y-5"} data-testid="exam-section">
-      <div className="sticky top-0 z-20 -mx-4 flex flex-wrap items-center justify-between gap-3 border-b border-surface-border bg-surface-card/95 px-4 py-3 backdrop-blur sm:mx-0 sm:rounded-2xl sm:border sm:px-5">
+      {/* stays under the top bar (12px + 62px high) while the Teile scroll: the time and the hand-in button are always reachable */}
+      <div className="sticky top-[82px] z-20 -mx-4 flex flex-wrap items-center justify-between gap-3 border-b border-surface-border bg-surface-card/95 px-4 py-2 backdrop-blur sm:mx-0 sm:rounded-2xl sm:border sm:px-5 sm:py-3" data-testid="exam-bar">
         <h1 className="text-lg font-bold text-text-primary sm:text-xl">{paper.title}</h1>
         <div className="flex items-center gap-2">
           <VizuMultilevelTimer initialSeconds={paper.remaining_seconds} onExpire={expire} />

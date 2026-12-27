@@ -16,6 +16,7 @@ from unittest.mock import patch
 
 from fastapi import HTTPException
 
+from app.scripts import goethe_b1_text_fix as text_fix
 from app.services.mock_exam import goethe_b1 as goethe
 from app.services.mock_exam import goethe_b1_import as importer
 from app.services.mock_exam import multilevel_ai as ai
@@ -135,6 +136,8 @@ class TestData(unittest.TestCase):
             self.assertEqual([x["words"] for x in built["SCHREIBEN"]["teile"]], [80, 80, 40])
             self.assertEqual(len(built["SPRECHEN"]["teile"]), 3)
         self.assertEqual(correct_total, 600)
+        self.assertNotIn(text_fix.OLD, str(doc))  # the grammar slip of the book (Modelltest 7, Lesen Teil 4) is corrected
+        self.assertIn(text_fix.NEW, doc["tests"][6]["lesen"]["teil4"]["instructions"])
 
     def test_data_is_not_public(self):
         self.assertNotIn("public", importer.DATA_DIR.parts)
@@ -340,6 +343,7 @@ class TestGoetheB1Flow(unittest.TestCase):
         from app.models.kompetenz import Kompetenz
         from app.models.model_test import ModelTest
         from app.models.notification import Notification
+        from app.models.teil import Teil
         from app.models.user_entitlement import PRODUCT_GOETHE_B1, SOURCE_PAYMENT, UserEntitlement
         from app.services.certificate import pdf_access, registry
         from app.services.coin import catalog
@@ -357,6 +361,19 @@ class TestGoetheB1Flow(unittest.TestCase):
                 importer.apply(db, "wrong")
             self.assertEqual(importer.apply(db, plan["plan_id"])["filled"], list(range(1, 11)))
             self.assertEqual([i["action"] for i in importer.plan(db)["items"]], ["skip"] * 10)
+            # ---- the one-text correction script: finds only a test that still has the old wording
+            self.assertEqual(text_fix.plan(db)["items"], [])
+            teil = db.scalar(select(Teil).where(Teil.instructions.contains(text_fix.NEW)))
+            teil.instructions = teil.instructions.replace(text_fix.NEW, text_fix.OLD)
+            db.commit()
+            fix = text_fix.plan(db)
+            self.assertEqual([i["teil_id"] for i in fix["items"]], [str(teil.id)])
+            with self.assertRaises(RuntimeError):
+                text_fix.apply(db, "wrong")
+            self.assertEqual(text_fix.apply(db, fix["plan_id"])["changed"], 1)
+            self.assertEqual(text_fix.plan(db)["items"], [])
+            db.refresh(teil)
+            self.assertIn(text_fix.NEW, teil.instructions)
             tests = {t.sort_order: t for t in db.scalars(select(ModelTest).where(ModelTest.level_id.in_(goethe.level_ids(db))))}
             first, second = tests[1], tests[2]
             komps = {k.type: k for k in db.scalars(select(Kompetenz).where(Kompetenz.model_test_id == first.id))}

@@ -4574,7 +4574,7 @@
      ]
     },
     "teil4": {
-     "instructions": "Lesen Sie die Texte 20 bis 26. Ist die Person für ein vegetarischer Pflichttag pro Woche in allen Kantinen? Wählen Sie Ja oder Nein.",
+     "instructions": "Lesen Sie die Texte 20 bis 26. Ist die Person für einen vegetarischen Pflichttag pro Woche in allen Kantinen? Wählen Sie Ja oder Nein.",
      "example": {
       "person": "Heike, 45, Celle",
       "text": "Ein Tag ohne Fleisch schadet niemandem und hilft dem Klima. Das kann man ruhig überall so machen.",
