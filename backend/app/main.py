@@ -267,6 +267,7 @@ from app.api.health import (
 @asynccontextmanager
 async def _lifespan(_app):
     # AI subtitle jobs of Medienwelt films and the song metadata queue continue after a restart (never blocks the start)
+    from app.core import stall_watch
     from app.services.medien import song_processing, subtitle_jobs
     from app.services.mock_exam import multilevel_ai
     from app.services.teacher_market import scheduler as special_lesson_scheduler
@@ -277,6 +278,9 @@ async def _lifespan(_app):
     special_lesson_scheduler.on_startup()
     # Multilevel Modelltest: AI grading of Schreiben / Sprechen (one worker over all processes, advisory lock)
     multilevel_ai.on_startup()
+    # a worker that stops responding writes its stacks to the journal (uvicorn would only say "Child process died")
+    if settings.APP_ENV != "test":
+        stall_watch.start()
     yield
 
 
