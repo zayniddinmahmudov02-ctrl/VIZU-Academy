@@ -1,11 +1,11 @@
-# AI work state (2026-12-27, overwrite each session)
+# AI work state (2026-12-29, overwrite each session)
 ## Server now: `5b4d80e6` (2026-12-27), slot `.next-b` (frontend = `9c569d48`), ref `refs/vizu/deploy-20261227u`, next letter -v, Alembic `c9a5e2d7f4b8`
 ## Study reminders (deployed, this session; branch `push-reminders` in wt2, pushed by the owner, not in `main`)
 - Module-registry §34. Web Push live (VAPID keys on the server; 1 real subscription seen right after deploy).
 - Checked: backend 24 new tests, unit 229, tsc / eslint, E2E `reminders` 12/12, real push in desktop Chrome and Android Chrome (emulator, browser closed), app on emulator (permission, test, closed app, Doze, restart, tap targets).
 - App 1.1.0 (code 5) signed by the owner and **published on the site** 2026-12-27 (release script, plan `d9e0819d4f88`). Open (owner): upload `D:\vz_tmp\work\push-release\VIZU-DEUTSCH-1.1.0-play-SIGNED.aab` to Google Play.
-- `mobile/sign-release.ps1` (pause, log, signer check; tested with a throwaway key) is in `de390054`; the docs of the app release are uncommitted in wt2.
-- Not checked: a real phone, iPhone. First scheduled push on production OK (2026-12-27 21:00 Tashkent: 3 students, 3 devices). Privacy page does not mention push subscriptions.
+- `mobile/sign-release.ps1` (pause, log, signer check; tested with a throwaway key) is in `de390054`.
+- Not checked: a real phone, iPhone. Scheduled pushes on production OK: all 5 slots of 2026-12-28 went out (20 sends, 24 devices). Privacy page does not mention push subscriptions.
 - App server push (announcements etc.) still needs a Firebase project.
 
 ## Goethe B1 Modelltests (deployed `b553db69`; exam timer bar + MT7 typo fixed in `f838066f`)
@@ -17,7 +17,8 @@
 - Groups invite link (`bc21bddf`): existing groups have no link until the teacher creates one.
 
 ## Open
-- AI-check timeout **fixed and deployed** (`5b4d80e6`): no DB transaction is open while STT / the model answer (multilevel worker 7 of 8 cases, lesson Sprechen 1). One lesson Sprechen answer of 2026-12-27 is still stuck in `EVALUATING` (no retry in the UI); owner asked whether to re-run it (`ai_evaluation.run_speaking_evaluation(id)`). Also 1 old FAILED exam section (3 runs).
+- AI-check timeout **fixed, deployed** (`5b4d80e6`) and checked 2026-12-29: 0 errors and 13 AI evaluations done since the deploy, nothing stuck; the one answer lost on 2026-12-27 was re-graded (owner asked). 1 old FAILED exam section remains (Super Admin can re-run it). Deploy closed: no undeployed code in any worktree.
+- Backend workers die and are respawned 1-5 times a day since at least 2026-12-09 (`Child process [..] died`, no kernel OOM / segfault): cause unknown, not investigated. A background AI check in that worker stays in `EVALUATING`.
 - Owner: commit / push from GitHub Desktop; local `main` and `origin/main` are far behind the server.
 - Google Play: waiting on account verification and tester group (`play-store/README.md`).
 - C: drive cleanup asked for on 2026-12-15 was never run.
