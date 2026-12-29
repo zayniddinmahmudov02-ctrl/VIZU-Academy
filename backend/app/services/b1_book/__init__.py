@@ -20,6 +20,8 @@ from app.services.lms.structure import lesson_level
 DATA_DIR = Path(__file__).resolve().parents[2] / "data" / "b1_pages"
 STORAGE_ROOT = Path("app/protected_storage/b1-book")
 LEVELS = ("A1", "A2", "B1", "B2", "C1")
+# longest spoken answer of a book-page Sprechen / Frage task: the task rows carry it as `speaking_time` and the page recorder stops there
+RECORDING_SECONDS = 300
 AUDIO_NAME = re.compile(r"^(A1|A2|B1|B2|C1)-[A-Za-z0-9.\-]{1,40}\.mp3$")
 
 

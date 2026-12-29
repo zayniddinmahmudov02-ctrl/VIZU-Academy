@@ -5,8 +5,9 @@
 
 For every lesson that has `app/data/<level>_pages/lektionNN.layout.json` (default level B1), one row per hand-in task of the layout (Schreiben s1 / s2 -> Writing, grammar
 sentences "gram" -> Writing competency GRAMMATIK, C1 Wiederholung transforms "wN_s" -> Writing, Sprechen p1 / p2 -> Speaking SPRECHEN, Frage f1 -> Speaking FRAGE), published, with the stable
-content_id `<level>b-LNN-<task>`. The task text itself is the book page: the row only carries a title and a pointer. Existing rows are never changed,
-nothing is deleted; the first edition's rows are hidden by the separate archive step.
+content_id `<level>b-LNN-<task>`. The task text itself is the book page: the row only carries a title and a pointer. Nothing is deleted; the first
+edition's rows are hidden by the separate archive step. A spoken answer may last `b1_book.RECORDING_SECONDS`: rows still carrying the model default
+of 90 seconds (the server refused every longer recording) are raised to it, a length set by hand in the admin panel stays.
 Schreiben, Sprechen, Frage and the free Grammatik sentences are also switched to AI evaluation, with the task text of the book page (`app/data/<level>_pages/task_texts.json`,
 OCR) as the server-only instruction of the evaluator. `plan` is read-only; `apply` writes one audit log entry.
 Run `apply` only after a verified backup."""
@@ -49,6 +50,7 @@ def available_numbers(level: str = "B1") -> list[int]:
 
 
 AI_ATTEMPTS = 3
+DEFAULT_SECONDS = 90  # Speaking.speaking_time when nobody set it
 
 
 def _lessons(db, level: str) -> dict:
@@ -88,6 +90,24 @@ def ai_updates(db, numbers: list[int], level: str = "B1") -> list[dict]:
     return found
 
 
+def limit_updates(db, numbers: list[int], level: str = "B1") -> list[dict]:
+    """Existing Sprechen / Frage rows whose answer limit is still the default (too short for the book's tasks)."""
+    found = []
+    lessons = _lessons(db, level)
+    for n in numbers:
+        data, lesson = b1_book.layout(n, level), lessons.get(n)
+        if data is None or lesson is None:
+            continue
+        for task, kind in b1_book.task_ids(data).items():
+            if kind == "writing":
+                continue
+            cid = b1_book.task_content_id(n, task, level)
+            row = db.scalar(select(Speaking).where(Speaking.lesson_id == lesson.id, Speaking.content_id == cid))
+            if row is not None and row.speaking_time == DEFAULT_SECONDS:
+                found.append({"lesson_id": lesson.id, "content_id": cid})
+    return found
+
+
 def build_plan(db, numbers: list[int], level: str = "B1") -> dict:
     lessons = _lessons(db, level)
     todo, missing = [], []
@@ -103,8 +123,9 @@ def build_plan(db, numbers: list[int], level: str = "B1") -> dict:
             if db.scalar(select(model.id).where(model.lesson_id == lesson.id, model.content_id == cid)) is None:
                 todo.append({"lesson": n, "lesson_id": str(lesson.id), "task": task, "kind": kind, "content_id": cid, "title": titles.get(task, task)})
     ai = ai_updates(db, numbers, level)
-    key = json.dumps([[t["content_id"], t["lesson_id"]] for t in todo] + [missing] + [[a["content_id"], a["text"]] for a in ai])
-    return {"id": hashlib.sha256(key.encode()).hexdigest()[:12], "todo": todo, "missing_lessons": missing, "ai": ai}
+    limits = limit_updates(db, numbers, level)
+    key = json.dumps([[t["content_id"], t["lesson_id"]] for t in todo] + [missing] + [[a["content_id"], a["text"]] for a in ai] + [[r["content_id"], str(r["lesson_id"])] for r in limits])
+    return {"id": hashlib.sha256(key.encode()).hexdigest()[:12], "todo": todo, "missing_lessons": missing, "ai": ai, "limits": limits}
 
 
 def apply(db, plan: dict) -> None:
@@ -114,13 +135,17 @@ def apply(db, plan: dict) -> None:
         if t["kind"] == "writing":
             db.add(Writing(**common, competency="GRAMMATIK" if t["task"] == "gram" else None, min_words=None, max_words=None))
         else:
-            db.add(Speaking(**common, topic=t["title"][:255], task_kind=TASK_KIND_FRAGE if t["kind"] == "speaking_frage" else TASK_KIND_SPRECHEN))
+            db.add(Speaking(**common, topic=t["title"][:255], task_kind=TASK_KIND_FRAGE if t["kind"] == "speaking_frage" else TASK_KIND_SPRECHEN,
+                            speaking_time=b1_book.RECORDING_SECONDS))
     db.flush()
     for a in plan["ai"]:
         row = db.scalar(select(a["model"]).where(a["model"].lesson_id == a["lesson_id"], a["model"].content_id == a["content_id"]))
         row.ai_evaluation_enabled, row.ai_instructions, row.max_attempts = True, a["text"], AI_ATTEMPTS
+    for r in plan["limits"]:
+        db.scalar(select(Speaking).where(Speaking.lesson_id == r["lesson_id"], Speaking.content_id == r["content_id"])).speaking_time = b1_book.RECORDING_SECONDS
     db.commit()
-    write_audit(db, None, AUDIT_ACTION, details=f"plan {plan['id']}: {len(plan['todo'])} task rows created, AI evaluation on {len(plan['ai'])} rows")
+    write_audit(db, None, AUDIT_ACTION, details=f"plan {plan['id']}: {len(plan['todo'])} task rows created, AI evaluation on {len(plan['ai'])} rows, "
+                                                f"answer limit {b1_book.RECORDING_SECONDS} s on {len(plan['limits'])} rows")
 
 
 def main() -> int:
@@ -134,7 +159,7 @@ def main() -> int:
     db = SessionLocal()
     try:
         plan = build_plan(db, numbers, args.level)
-        print(f"plan {plan['id']}: {len(plan['todo'])} task rows to create, lessons without layout / lesson row: {plan['missing_lessons']}, AI evaluation to switch on: {len(plan['ai'])}")
+        print(f"plan {plan['id']}: {len(plan['todo'])} task rows to create, lessons without layout / lesson row: {plan['missing_lessons']}, AI evaluation to switch on: {len(plan['ai'])}, answer limit to raise: {len(plan['limits'])}")
         for t in plan["todo"]:
             print(f"  lesson {t['lesson']:>2}  {t['kind']:<15} {t['content_id']}  {t['title']}")
         if args.stage == "apply":

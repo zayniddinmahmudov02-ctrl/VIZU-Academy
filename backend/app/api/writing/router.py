@@ -18,7 +18,7 @@ from app.schemas.writing import (
     WritingResponse,
     WritingAdminResponse,
 )
-from app.services.lesson_skills.ai_evaluation import STATUS_EVALUATION_FAILED, STATUS_SUBMITTED, run_writing_evaluation
+from app.services.lesson_skills.ai_evaluation import STATUS_EVALUATION_FAILED, STATUS_SUBMITTED, is_lost, run_writing_evaluation
 from app.schemas.student_writing import StudentWritingOwnResponse, WritingSubmitRequest
 
 from app.services.writing import WritingService
@@ -172,10 +172,14 @@ def retry_my_writing_evaluation(
 @router.get("/{writing_id}/submissions/me", response_model=StudentWritingOwnResponse | None)
 def get_my_writing_submission(
     writing_id: UUID,
+    background_tasks: BackgroundTasks,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ):
-    return StudentWritingService(db).get_own(current_user.id, writing_id)
+    item = StudentWritingService(db).get_own(current_user.id, writing_id)
+    if item is not None and is_lost(item, item.writing):
+        background_tasks.add_task(run_writing_evaluation, item.id)
+    return item
 
 
 @router.get("/{writing_id}/submissions/me/history")

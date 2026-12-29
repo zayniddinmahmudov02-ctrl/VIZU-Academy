@@ -24,6 +24,8 @@ from app.schemas.student_speaking import (
 from app.services.assessment_engine.audio_service import resolve_audio_format
 
 MAX_AUDIO_SIZE_BYTES = 25 * 1024 * 1024  # 25MB — generous for a single spoken answer
+# what some browsers call an audio FILE the student picks (the page's own recordings arrive as audio/webm, audio/mp4 or audio/ogg)
+PICKED_FILE_TYPES = {"video/webm": "webm", "video/ogg": "ogg", "application/ogg": "ogg", "video/mp4": "m4a"}
 
 storage = ProtectedLegacySpeakingStorage()
 
@@ -116,7 +118,7 @@ class StudentSpeakingService:
                 detail="This submission has already been graded and can no longer be re-recorded.",
             )
 
-        audio_format = resolve_audio_format(file.content_type)
+        audio_format = resolve_audio_format(file.content_type) or PICKED_FILE_TYPES.get((file.content_type or "").split(";")[0].strip())
         if audio_format not in ALL_AUDIO_FORMATS:
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,

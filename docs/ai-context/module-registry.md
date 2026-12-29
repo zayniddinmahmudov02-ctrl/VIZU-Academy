@@ -197,7 +197,10 @@ API prefixes are listed without `/api/v1` (every router is mounted bare and unde
 - **Backend:** `speakings` (`/speakings`, `task_kind` SPRECHEN/FRAGE), `student_speakings` (`/student-speakings`),
   AI evaluation as Schreiben; speech-to-text `be/services/speech/speech_to_text_service.py`.
 - **Frontend:** `fe/components/lesson-player/speaking/`, teacher `fe/app/teacher/sprechen`, admin `fe/app/admin/speaking`.
-- **Rules:** recorder cap 300 s (`vizu_deutsch_a2_buch.RECORDER_CAP_SECONDS`); recordings are private uploads.
+- **Rules:** recorder cap 300 s (`vizu_deutsch_a2_buch.RECORDER_CAP_SECONDS`, book pages `b1_book.RECORDING_SECONDS`); recordings are private uploads.
+  The server refuses a recording longer than the task's `speaking_time` + 5 s (model default 90): book-page rows carry 300 (`b1_book_tasks`
+  plan / apply), the state endpoint sends it as `max_seconds` and the page recorder stops there. A hand-in whose AI evaluation never finished
+  (restart) is evaluated again on the student's next `GET …/submissions/me` (`ai_evaluation.is_lost`, Schreiben too).
 
 ## 10. Media Management
 

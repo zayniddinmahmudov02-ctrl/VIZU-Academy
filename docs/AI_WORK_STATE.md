@@ -1,5 +1,9 @@
 # AI work state (2026-12-29, overwrite each session)
-## Server now: `5b4d80e6` (2026-12-27), slot `.next-b` (frontend = `9c569d48`), ref `refs/vizu/deploy-20261227u`, next letter -v, Alembic `c9a5e2d7f4b8`
+## Server now: `32e926cf` (2026-12-29), slot `.next-a`, ref `refs/vizu/deploy-20261229a`, Alembic `c9a5e2d7f4b8` (check the server HEAD: another session deploys too)
+## Sprechen limit fix (2026-12-29): DEPLOYED, data applied
+- Cause and change: module-registry §9. All 306 book-page Sprechen rows now 300 s; no unfinished answers after the deploy. Code uncommitted in wt2 (owner commits / pushes).
+- Not checked: a real student or phone on production. Owner informed: book pages offer no re-send (one student sent a 10 s answer after 9 refusals; a teacher's NEEDS_REVISION cannot be answered there either).
+
 ## Study reminders (deployed, this session; branch `push-reminders` in wt2, pushed by the owner, not in `main`)
 - Module-registry §34. Web Push live (VAPID keys on the server; 1 real subscription seen right after deploy).
 - Checked: backend 24 new tests, unit 229, tsc / eslint, E2E `reminders` 12/12, real push in desktop Chrome and Android Chrome (emulator, browser closed), app on emulator (permission, test, closed app, Doze, restart, tap targets).
@@ -17,7 +21,7 @@
 - Groups invite link (`bc21bddf`): existing groups have no link until the teacher creates one.
 
 ## Open
-- AI-check timeout **fixed, deployed** (`5b4d80e6`) and checked 2026-12-29: 0 errors and 13 AI evaluations done since the deploy, nothing stuck; the one answer lost on 2026-12-27 was re-graded (owner asked). 1 old FAILED exam section remains (Super Admin can re-run it). Deploy closed: no undeployed code in any worktree.
+- AI-check timeout **fixed, deployed** (`5b4d80e6`) and checked 2026-12-29: 0 errors and 13 AI evaluations done since the deploy, nothing stuck; the one answer lost on 2026-12-27 was re-graded (owner asked). 1 old FAILED exam section remains (Super Admin can re-run it).
 - Backend workers die and are respawned 1-5 times a day since at least 2026-12-09 (`Child process [..] died`, no kernel OOM / segfault): cause unknown, not investigated. A background AI check in that worker stays in `EVALUATING`.
 - Owner: commit / push from GitHub Desktop; local `main` and `origin/main` are far behind the server.
 - Google Play: waiting on account verification and tester group (`play-store/README.md`).

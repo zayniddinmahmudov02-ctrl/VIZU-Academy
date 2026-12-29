@@ -18,10 +18,24 @@ export const wordCount = (text: string) => (text.trim() ? text.trim().split(/\s+
 
 export interface Recording { blob: Blob; seconds: number; extension: string }
 
-const EXTENSIONS = ["mp3", "m4a", "wav", "ogg", "webm", "aac"];
+const EXTENSIONS = ["mp3", "m4a", "wav", "ogg", "webm"]; // what the server stores
+const MAX_SECONDS = 300; // when the task does not say (the server's limit of a book task)
+
+const clock = (seconds: number) => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+
+/** Why the server refused a hand-in, as a translation key. */
+function sendErrorKey(err: unknown): string {
+  const message = String((err as { response?: { data?: { message?: unknown } } })?.response?.data?.message ?? "");
+  if (message === "RECORDING_TOO_LONG") return "lessons.recordingTooLong";
+  if (message === "MAX_ATTEMPTS_REACHED") return "lessons.maxAttemptsReached";
+  if (message === "EVALUATION_IN_PROGRESS") return "lessons.aiPending";
+  if (message.startsWith("Unsupported audio type")) return "weg.b1FileType";
+  if (message.startsWith("Audio exceeds")) return "weg.b1FileTooBig";
+  return "weg.b1SendError";
+}
 
 /** Microphone recording or an audio file of the student; the hand-in itself is done by the panel. */
-function VoiceRecorder({ id, disabled, onChange }: { id: string; disabled: boolean; onChange: (r: Recording | null) => void }) {
+function VoiceRecorder({ id, disabled, maxSeconds, onChange }: { id: string; disabled: boolean; maxSeconds: number; onChange: (r: Recording | null) => void }) {
   const { t } = useTranslation();
   const [state, setState] = useState<"idle" | "rec" | "done" | "denied">("idle");
   const [url, setUrl] = useState<string | null>(null);
@@ -54,7 +68,8 @@ function VoiceRecorder({ id, disabled, onChange }: { id: string; disabled: boole
       mr.start();
       elapsed.current = 0;
       setSecs(0);
-      timer.current = setInterval(() => { elapsed.current += 1; setSecs(elapsed.current); }, 1000);
+      // the recording ends by itself at the longest length the server accepts
+      timer.current = setInterval(() => { elapsed.current += 1; setSecs(elapsed.current); if (elapsed.current >= maxSeconds) stop(); }, 1000);
       setState("rec");
     } catch {
       setState("denied");
@@ -69,12 +84,11 @@ function VoiceRecorder({ id, disabled, onChange }: { id: string; disabled: boole
     if (!file || !EXTENSIONS.includes(ext)) return;
     show(file, 0, ext);
   }
-  const mmss = `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}`;
   return (
     <div className="rounded-xl border border-[var(--lv)]/30 bg-[color-mix(in_srgb,var(--lv)_6%,#fff)] p-3" data-testid="b1-voice" data-for={id}>
       <div className="flex flex-wrap items-center gap-3">
         {state === "rec" ? (
-          <button type="button" onClick={stop} data-testid="b1-voice-stop" className="inline-flex items-center gap-2 rounded-lg bg-red-600 px-4 py-2 font-bold text-white"><Square className="h-4 w-4" aria-hidden />{t("weg.b1RecStop")} · {mmss}</button>
+          <button type="button" onClick={stop} data-testid="b1-voice-stop" className="inline-flex items-center gap-2 rounded-lg bg-red-600 px-4 py-2 font-bold text-white"><Square className="h-4 w-4" aria-hidden />{t("weg.b1RecStop")} · <span className="whitespace-nowrap">{clock(secs)} / {clock(maxSeconds)}</span></button>
         ) : (
           <button type="button" onClick={start} disabled={disabled} data-testid="b1-voice-start" className="inline-flex items-center gap-2 rounded-lg bg-[var(--lv)] px-4 py-2 font-bold text-white disabled:opacity-60">
             {state === "done" ? <RotateCcw className="h-4 w-4" aria-hidden /> : <Mic className="h-4 w-4" aria-hidden />}{state === "done" ? t("weg.b1RecAgain") : t("weg.b1RecStart")}
@@ -83,7 +97,7 @@ function VoiceRecorder({ id, disabled, onChange }: { id: string; disabled: boole
         {state !== "rec" && (
           <label className={`inline-flex cursor-pointer items-center gap-2 rounded-lg border-2 border-[var(--lv)] px-3 py-2 text-sm font-bold text-[var(--lv)] ${disabled ? "pointer-events-none opacity-60" : ""}`}>
             <Upload className="h-4 w-4" aria-hidden />{t("weg.b1UploadAudio")}
-            <input type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg,.webm,.aac" className="sr-only" data-testid="b1-voice-file" onChange={(e) => { pick(e.target.files?.[0]); e.target.value = ""; }} />
+            <input type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg,.webm" className="sr-only" data-testid="b1-voice-file" onChange={(e) => { pick(e.target.files?.[0]); e.target.value = ""; }} />
           </label>
         )}
         {state === "denied" && <span className="text-sm text-red-600">{t("weg.b1RecDenied")}</span>}
@@ -123,8 +137,8 @@ export function ResponsePanel({ block, section, renderModel }: {
       void queryClient.invalidateQueries({ queryKey: [block.voice ? "speaking-submission" : "writing-submission", task.id] });
       refresh();
       if (section === "schreiben" || section === "sprechen") onSubmitted?.(section);
-    } catch {
-      setError(t("weg.b1SendError"));
+    } catch (err) {
+      setError(t(sendErrorKey(err)));
     } finally {
       setBusy(false);
     }
@@ -133,7 +147,7 @@ export function ResponsePanel({ block, section, renderModel }: {
   return (
     <div className="space-y-3 rounded-2xl border border-[var(--lv)]/30 bg-white p-4 shadow-md" data-testid="b1-response" data-for={block.id} data-kind={block.kind} data-sent={sent ? "1" : "0"}>
       <h4 className="text-lg font-extrabold text-[var(--lv)]">{block.title}</h4>
-      {block.voice && <VoiceRecorder id={block.id} disabled={sent || busy} onChange={setRecording} />}
+      {block.voice && <VoiceRecorder id={block.id} disabled={sent || busy} maxSeconds={task?.max_seconds || MAX_SECONDS} onChange={setRecording} />}
       {!sent && <GermanChars target={field} value={text} onChange={(v) => setAnswer(block.id, v)} className="flex-wrap" />}
       <label className="block text-sm font-semibold text-[#41506f]">{block.voice ? t("weg.b1Note") : t("weg.b1Answer")}
         <textarea ref={field} value={text} onChange={(e) => setAnswer(block.id, e.target.value)} rows={block.voice ? 4 : 12} disabled={sent} data-testid="b1-response-text"
