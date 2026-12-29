@@ -94,6 +94,8 @@ export const wegTranslations: Record<string, { de: string; uz: string }> = {
   b1NoTask: { de: "Diese Aufgabe ist noch nicht freigeschaltet.", uz: "Bu topshiriq hali ochilmagan." },
   b1Sent: { de: "Abgeschickt. Deine Lehrkraft prüft die Arbeit.", uz: "Yuborildi. O‘qituvchi tekshiradi." },
   b1SendError: { de: "Senden fehlgeschlagen. Bitte versuche es erneut.", uz: "Yuborib bo‘lmadi. Qayta urinib ko‘ring." },
+  b1FileType: { de: "Dieses Audioformat wird nicht unterstützt. Erlaubt: MP3, M4A, WAV, OGG, WebM.", uz: "Bu audio formati qabul qilinmaydi. Ruxsat etilgan: MP3, M4A, WAV, OGG, WebM." },
+  b1FileTooBig: { de: "Die Datei ist zu groß (höchstens 25 MB).", uz: "Fayl juda katta (ko‘pi bilan 25 MB)." },
   b1NeedAudio: { de: "Nimm zuerst deine Antwort auf oder lade eine Audiodatei hoch.", uz: "Avval javobingizni yozing yoki audio fayl yuklang." },
   b1UploadAudio: { de: "Audiodatei hochladen", uz: "Audio fayl yuklash" },
   b1Sending: { de: "Wird gesendet …", uz: "Yuborilmoqda …" },

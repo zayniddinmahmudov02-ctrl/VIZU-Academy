@@ -16,7 +16,7 @@ from app.schemas.speaking import (
     SpeakingUpdate,
 )
 from app.schemas.student_speaking import StudentSpeakingOwnResponse
-from app.services.lesson_skills.ai_evaluation import STATUS_EVALUATION_FAILED, STATUS_SUBMITTED, run_speaking_evaluation
+from app.services.lesson_skills.ai_evaluation import STATUS_EVALUATION_FAILED, STATUS_SUBMITTED, is_lost, run_speaking_evaluation
 from app.services.speaking import SpeakingService
 from app.services.student_speaking import StudentSpeakingService
 from app.services.lms.access import ensure_lesson_open
@@ -169,10 +169,14 @@ def retry_my_speaking_evaluation(
 @router.get("/{speaking_id}/submissions/me", response_model=StudentSpeakingOwnResponse | None)
 def get_my_speaking_submission(
     speaking_id: UUID,
+    background_tasks: BackgroundTasks,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ):
-    return StudentSpeakingService(db).get_own(current_user.id, speaking_id)
+    item = StudentSpeakingService(db).get_own(current_user.id, speaking_id)
+    if item is not None and is_lost(item, item.speaking):
+        background_tasks.add_task(run_speaking_evaluation, item.id)
+    return item
 
 
 @router.get("/submissions/{submission_id}/audio")

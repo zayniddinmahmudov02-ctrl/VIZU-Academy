@@ -525,6 +525,13 @@ def evaluate_speaking(db: Session, submission_id: UUID, audio_root: Path) -> Non
     _succeed(db, EVAL_KIND_SPEAKING, sub, result, model)
 
 
+def is_lost(submission, task) -> bool:
+    """A hand-in of an AI-checked task still waiting long after its evaluation should have finished: the background run died (restart, crash).
+    Running it again is safe (the claim above)."""
+    return bool(task is not None and task.ai_evaluation_enabled and submission.status in (STATUS_SUBMITTED, STATUS_EVALUATING)
+                and submission.updated_at < _now() - STALE_AFTER)
+
+
 # ---- background entry points (own DB session) ----
 
 
