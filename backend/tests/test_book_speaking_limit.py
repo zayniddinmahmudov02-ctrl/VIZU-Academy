@@ -71,8 +71,9 @@ class TestBookSpeakingLimit(unittest.TestCase):
             mock.patch.object(storage, "ROOT", Path(self.tmp.name)),
             mock.patch.object(b1_book_tasks, "_lessons", return_value={1: self.lesson}),  # not the shared test DB's own B1 course
             mock.patch("app.api.speaking.router.run_speaking_evaluation"),
+            mock.patch("app.api.writing.router.run_writing_evaluation"),
         ]
-        _, _, self.evaluation = [p.start() for p in self.patches]
+        _, _, self.evaluation, _ = [p.start() for p in self.patches]
 
     def tearDown(self):
         from sqlalchemy import delete
@@ -132,6 +133,35 @@ class TestBookSpeakingLimit(unittest.TestCase):
 
         state = self.client.get(f"/api/v1/b1-book/{self.lesson.id}/state").json()["tasks"]
         self.assertEqual(sorted(t["max_seconds"] for t in state.values() if t["kind"] == "speaking"), sorted(r.speaking_time for r in rows.values()))
+
+    def test_a_task_may_be_sent_three_times(self):
+        from sqlalchemy import select, update
+
+        from app.models.student_speaking import StudentSpeaking
+        from app.models.student_writing import StudentWriting
+        from app.models.writing import Writing
+
+        self.script.apply(self.db, self.script.build_plan(self.db, [1]))
+        spoken = next(iter(self.rows().values()))
+        written = self.db.scalar(select(Writing).where(Writing.lesson_id == self.lesson.id, Writing.content_id == "b1b-L01-s1"))
+
+        def graded(model):  # the (mocked) evaluation has finished
+            self.db.execute(update(model).where(model.user_id == self.user.id).values(status="GRADED"))
+            self.db.commit()
+
+        def write(n):
+            return self.client.post(f"/api/v1/writings/{written.id}/submissions", json={"answer_text": f"Hallo Anna, Versuch {n}.", "submit": True})
+
+        for n in (1, 2, 3):
+            said, sent = self.upload(spoken.id, 20), write(n)
+            self.assertEqual((said.status_code, said.json()["attempt_count"]), (201, n), said.text)
+            self.assertEqual((sent.status_code, sent.json()["attempt_count"]), (200, n), sent.text)
+            graded(StudentSpeaking)
+            graded(StudentWriting)
+        for refused in (self.upload(spoken.id, 20), write(4)):
+            self.assertEqual((refused.status_code, refused.json()["message"]), (409, "MAX_ATTEMPTS_REACHED"), refused.text)
+        state = self.client.get(f"/api/v1/b1-book/{self.lesson.id}/state").json()["tasks"]
+        self.assertEqual({t["max_attempts"] for t in state.values()}, {3})
 
     def test_a_picked_webm_file_that_the_browser_calls_video_is_accepted(self):
         self.script.apply(self.db, self.script.build_plan(self.db, [1]))

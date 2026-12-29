@@ -159,14 +159,15 @@ def student_state(db: Session, user_id: UUID, lesson_id: UUID, number: int, data
 
 
 def task_rows(db: Session, lesson_id: UUID, number: int, data: dict) -> dict[str, dict]:
-    """The Writing / Speaking rows of the lesson's hand-in tasks: task id -> {"kind", "id", "ai"}, a spoken one with `max_seconds`
+    """The Writing / Speaking rows of the lesson's hand-in tasks: task id -> {"kind", "id", "ai", "max_attempts"}, a spoken one with `max_seconds`
     (missing rows = tasks not created yet)."""
     wanted = {b1_book.task_content_id(number, t, b1_book.level_of(data)): (t, kind) for t, kind in b1_book.task_ids(data).items()}
     out: dict[str, dict] = {}
     for w in db.scalars(select(Writing).where(Writing.lesson_id == lesson_id, Writing.content_id.in_(wanted), Writing.is_published.is_(True))):
-        out[wanted[w.content_id][0]] = {"kind": "writing", "id": str(w.id), "ai": bool(w.ai_evaluation_enabled)}
+        out[wanted[w.content_id][0]] = {"kind": "writing", "id": str(w.id), "ai": bool(w.ai_evaluation_enabled), "max_attempts": w.max_attempts}
     for s in db.scalars(select(Speaking).where(Speaking.lesson_id == lesson_id, Speaking.content_id.in_(wanted), Speaking.is_published.is_(True))):
-        out[wanted[s.content_id][0]] = {"kind": "speaking", "id": str(s.id), "ai": bool(s.ai_evaluation_enabled), "max_seconds": s.speaking_time}
+        out[wanted[s.content_id][0]] = {"kind": "speaking", "id": str(s.id), "ai": bool(s.ai_evaluation_enabled), "max_attempts": s.max_attempts,
+                                          "max_seconds": s.speaking_time}
     return out
 
 

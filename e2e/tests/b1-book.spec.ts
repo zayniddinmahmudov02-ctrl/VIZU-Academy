@@ -106,6 +106,27 @@ test.describe("B1 book pages", () => {
     await expect(panel.locator('[data-testid="b1-crop"] img')).toBeVisible({ timeout: 20_000 });
   });
 
+  test("Schreiben: a new version can be sent up to three times", async ({ page }) => {
+    test.setTimeout(150_000);
+    await openB1Lesson1(page);
+    await page.getByTestId("weg-tab").filter({ hasText: "Schreiben" }).click();
+    const panel = page.locator('[data-testid="b1-response"][data-for="s1"]');
+    const text = panel.getByTestId("b1-response-text");
+    await text.fill("Liebe Anna, ich habe einen neuen Laptop.");
+    await panel.getByTestId("b1-submit").click();
+    for (const attempt of [1, 2, 3]) {
+      // without an AI key the check fails quickly, with one it grades: a new version is offered either way
+      await expect(panel.getByTestId("b1-attempts")).toHaveText(new RegExp(`Versuch ${attempt} von 3|3 tadan ${attempt}-urinish`), { timeout: 30_000 });
+      if (attempt === 3) break;
+      await panel.getByTestId("b1-again").click({ timeout: 30_000 });
+      await expect(panel.getByTestId("b1-again-hint")).toBeVisible();
+      await text.fill(`Liebe Anna, das ist mein Text Nummer ${attempt + 1}.`);
+      await panel.getByTestId("b1-submit").click();
+    }
+    await expect(panel.getByTestId("b1-again")).toHaveCount(0);
+    await expect(text).toBeDisabled();
+  });
+
   test("phone: no sideways scroll, the zoom buttons widen the page inside its own scroll box", async ({ page }) => {
     await page.setViewportSize({ width: 412, height: 915 });
     await openB1Lesson1(page);

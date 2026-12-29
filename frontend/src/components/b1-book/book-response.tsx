@@ -10,7 +10,7 @@ import { submitWriting } from "@/features/lessons/services/writing-submission-se
 import type { B1Block } from "@/features/b1-book/types";
 import { useTranslation } from "@/lib/i18n/use-translation";
 
-import AiResult from "./ai-result";
+import AiResult, { submissionKey, useOwnSubmission } from "./ai-result";
 import { useB1Answers } from "./b1-answers";
 import { GermanChars } from "./german-chars";
 
@@ -25,7 +25,9 @@ const clock = (seconds: number) => `${Math.floor(seconds / 60)}:${String(seconds
 
 /** Why the server refused a hand-in, as a translation key. */
 function sendErrorKey(err: unknown): string {
-  const message = String((err as { response?: { data?: { message?: unknown } } })?.response?.data?.message ?? "");
+  // recordings go through axios (`response.data`), texts through fetch (`data`)
+  const failed = err as { data?: { message?: unknown }; response?: { data?: { message?: unknown } } };
+  const message = String(failed?.response?.data?.message ?? failed?.data?.message ?? "");
   if (message === "RECORDING_TOO_LONG") return "lessons.recordingTooLong";
   if (message === "MAX_ATTEMPTS_REACHED") return "lessons.maxAttemptsReached";
   if (message === "EVALUATION_IN_PROGRESS") return "lessons.aiPending";
@@ -108,7 +110,8 @@ function VoiceRecorder({ id, disabled, maxSeconds, onChange }: { id: string; dis
 }
 
 /** The small panel next to a book page: voice (Frage, Sprechen) and / or text, word counter, Yuborish. The hand-in goes through the existing
- * writing / speaking pipeline (teacher panel, notification, 100 points); the Musterlösung opens only after the server knows about it. */
+ * writing / speaking pipeline (teacher panel, notification, 100 points); the Musterlösung opens only after the server knows about it.
+ * A new version may be sent while the task has attempts left (3 for an AI-checked one); it replaces the previous result. */
 export function ResponsePanel({ block, section, renderModel }: {
   block: Extract<B1Block, { type: "response" }>; section: string; renderModel: (blocks: B1Block[]) => React.ReactNode;
 }) {
@@ -124,6 +127,28 @@ export function ResponsePanel({ block, section, renderModel }: {
   const words = wordCount(text);
   const field = useRef<HTMLTextAreaElement>(null);
   const queryClient = useQueryClient();
+  const { data: own } = useOwnSubmission(task);
+  const [again, setAgain] = useState(false);
+  const [round, setRound] = useState(0); // a new round starts with an empty recorder
+  const used = own?.attempt_count ?? 0;
+  const allowed = task?.max_attempts ?? 1;
+  // as the server allows it: an AI-checked task after its result (or a failed check) while attempts remain, a teacher-graded one only when sent back
+  const canSendAgain = sent && Boolean(own) && (task?.ai
+    ? ["GRADED", "EVALUATION_FAILED", "NEEDS_REVISION"].includes(own?.status ?? "") && used < allowed
+    : own?.status === "NEEDS_REVISION");
+  const open = !sent || again;
+
+  function startAgain() {
+    setRecording(null);
+    setError(null);
+    setRound((n) => n + 1);
+    setAgain(true);
+  }
+  function cancelAgain() {
+    if (!block.voice && own?.answer_text !== undefined) setAnswer(block.id, own.answer_text); // back to what was sent
+    setError(null);
+    setAgain(false);
+  }
 
   async function send() {
     if (!task) return;
@@ -132,9 +157,11 @@ export function ResponsePanel({ block, section, renderModel }: {
     if (!block.voice && !text.trim()) { setError(t("weg.b1EmptyText")); return; }
     setBusy(true);
     try {
-      if (block.voice && recording) await submitSpeakingRecording(task.id, recording.blob, recording.seconds, recording.extension);
-      else await submitWriting(task.id, text, true);
-      void queryClient.invalidateQueries({ queryKey: [block.voice ? "speaking-submission" : "writing-submission", task.id] });
+      const result = block.voice && recording
+        ? await submitSpeakingRecording(task.id, recording.blob, recording.seconds, recording.extension)
+        : await submitWriting(task.id, text, true);
+      queryClient.setQueryData(submissionKey(task), result);
+      setAgain(false);
       refresh();
       if (section === "schreiben" || section === "sprechen") onSubmitted?.(section);
     } catch (err) {
@@ -147,16 +174,20 @@ export function ResponsePanel({ block, section, renderModel }: {
   return (
     <div className="space-y-3 rounded-2xl border border-[var(--lv)]/30 bg-white p-4 shadow-md" data-testid="b1-response" data-for={block.id} data-kind={block.kind} data-sent={sent ? "1" : "0"}>
       <h4 className="text-lg font-extrabold text-[var(--lv)]">{block.title}</h4>
-      {block.voice && <VoiceRecorder id={block.id} disabled={sent || busy} maxSeconds={task?.max_seconds || MAX_SECONDS} onChange={setRecording} />}
-      {!sent && <GermanChars target={field} value={text} onChange={(v) => setAnswer(block.id, v)} className="flex-wrap" />}
+      {block.voice && <VoiceRecorder key={round} id={block.id} disabled={!open || busy} maxSeconds={task?.max_seconds || MAX_SECONDS} onChange={setRecording} />}
+      {open && <GermanChars target={field} value={text} onChange={(v) => setAnswer(block.id, v)} className="flex-wrap" />}
       <label className="block text-sm font-semibold text-[#41506f]">{block.voice ? t("weg.b1Note") : t("weg.b1Answer")}
-        <textarea ref={field} value={text} onChange={(e) => setAnswer(block.id, e.target.value)} rows={block.voice ? 4 : 12} disabled={sent} data-testid="b1-response-text"
+        <textarea ref={field} value={text} onChange={(e) => setAnswer(block.id, e.target.value)} rows={block.voice ? 4 : 12} disabled={!open} data-testid="b1-response-text"
                   className="mt-1 w-full rounded-xl border-2 border-[var(--lv)]/30 bg-white p-3 text-base font-normal text-[#14203f] outline-none focus:border-[var(--lv)] disabled:bg-[#f3f5fa]" />
       </label>
+      {again && <p className="text-sm font-semibold text-amber-700" data-testid="b1-again-hint">{t("weg.b1AgainHint")}</p>}
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="text-sm font-semibold text-[#6b7694]" data-testid="b1-words">{t("weg.b1Words", { n: words })}</span>
-        <button type="button" onClick={() => void send()} disabled={sent || busy || !task} data-testid="b1-submit"
-                className="rounded-lg bg-[var(--lv)] px-5 py-2 font-bold text-white disabled:opacity-60">{busy ? t("weg.b1Sending") : t("weg.b1Submit")}</button>
+        <div className="flex flex-wrap gap-2">
+          {again && <button type="button" onClick={cancelAgain} disabled={busy} data-testid="b1-again-cancel" className="rounded-lg border-2 border-[var(--lv)] px-4 py-2 text-sm font-bold text-[var(--lv)] disabled:opacity-60">{t("lessons.confirmNo")}</button>}
+          <button type="button" onClick={() => void send()} disabled={!open || busy || !task} data-testid="b1-submit"
+                  className="rounded-lg bg-[var(--lv)] px-5 py-2 font-bold text-white disabled:opacity-60">{busy ? t("weg.b1Sending") : t("weg.b1Submit")}</button>
+        </div>
       </div>
       {!task && <p className="text-sm text-[#6b7694]" data-testid="b1-no-task">{t("weg.b1NoTask")}</p>}
       {error && <p className="text-sm font-semibold text-red-600" role="alert" data-testid="b1-error">{error}</p>}
@@ -164,6 +195,15 @@ export function ResponsePanel({ block, section, renderModel }: {
         <div className="space-y-2 border-t border-[var(--lv)]/20 pt-3" data-testid="b1-model">
           {!task?.ai && <p className="font-bold text-emerald-700">{t("weg.b1Sent")}</p>}
           {task?.ai && <AiResult task={task} />}
+          {own?.status === "NEEDS_REVISION" && own.feedback && <p className="text-sm font-semibold text-amber-700" data-testid="b1-feedback">{own.feedback}</p>}
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            {task?.ai && used > 0 && <span className="text-sm font-semibold text-[#6b7694]" data-testid="b1-attempts">{t("lessons.attemptOf", { n: used, max: allowed })}</span>}
+            {canSendAgain && !again && (
+              <button type="button" onClick={startAgain} data-testid="b1-again" className="inline-flex items-center gap-2 rounded-lg border-2 border-[var(--lv)] px-4 py-2 text-sm font-bold text-[var(--lv)]">
+                <RotateCcw className="h-4 w-4" aria-hidden />{t("weg.b1SendAgain")}
+              </button>
+            )}
+          </div>
           {block.model && block.model.length > 0 && (<>
             <h5 className="font-extrabold text-[var(--lv)]">{t("weg.b1Model")}</h5>
             {renderModel(block.model)}

@@ -42,7 +42,7 @@ export interface B1Layout {
 /** What the server knows about the caller's work in a lesson (GET /api/v1/b1-book/{lessonId}/state). `cells` (right / wrong) only exist for a
  * handed-in closed section whose key the owner confirmed. */
 export interface B1ClosedState { submitted: boolean; graded: boolean; total?: number; correct?: number; cells?: Record<string, boolean> }
-export interface B1TaskState { kind: "writing" | "speaking"; id: string; submitted: boolean; ai?: boolean; max_seconds?: number }
+export interface B1TaskState { kind: "writing" | "speaking"; id: string; submitted: boolean; ai?: boolean; max_attempts?: number; max_seconds?: number }
 export interface B1State {
   answers: Record<string, string>;
   closed: Partial<Record<string, B1ClosedState>>;
