@@ -14,6 +14,7 @@ import { verificationTranslations } from "./verification-translations";
 import { videoRoomTranslations } from "./video-room-translations";
 import { videoInviteTranslations } from "./video-invite-translations";
 import { reminderTranslations } from "./reminder-translations";
+import { saleTranslations } from "./sale-translations";
 
 interface Entry {
   de: string;
@@ -3061,4 +3062,5 @@ export const translations: Record<string, Namespace> = {
   medalStrip: medalStripTranslations,
   coin: coinTranslations,
   reminders: reminderTranslations,
+  sale: saleTranslations,
 };

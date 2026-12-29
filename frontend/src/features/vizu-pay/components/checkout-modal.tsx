@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { isAxiosError } from "axios";
-import { keepPreviousData, useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Dialog } from "@base-ui/react/dialog";
 import { Check, Copy, Loader2, UploadCloud, X } from "lucide-react";
 
@@ -20,7 +20,7 @@ interface Props {
   plan: PlanOption | null;
   paymentCards: PaymentCard[];
   onClose: () => void;
-  onSubmit: (paymentMethod: string, promoCode: string | undefined, proofFile: File, vcAmount: number) => Promise<void>;
+  onSubmit: (paymentMethod: string, promoCode: string | undefined, proofFile: File, vcAmount: number, expectedPrice?: number) => Promise<void>;
 }
 
 // Mirrors the backend's MAX_PROOF_SIZE_BYTES (vizu_pay/service.py) — checked
@@ -63,6 +63,8 @@ export default function CheckoutModal(props: Props) {
 
 function CheckoutModalContent({ plan, paymentCards, onClose, onSubmit, user }: Props & { user: CheckoutUser }) {
   const { t, language } = useTranslation();
+  const queryClient = useQueryClient();
+  const [openedPrice] = useState(() => plan?.price ?? null); // what the student saw on opening
 
   const [paymentMethod, setPaymentMethod] = useState<string>(PAYMENT_METHODS[0]);
   const [promoCode, setPromoCode] = useState("");
@@ -98,6 +100,8 @@ function CheckoutModalContent({ plan, paymentCards, onClose, onSubmit, user }: P
   if (!plan) return null;
 
   const subtotal = quote?.base_amount ?? plan.price;
+  // the price changed while this window was open (an offer ended or began): say so, the amount below is the new one
+  const priceMoved = openedPrice !== null && !!quote && quote.base_amount !== openedPrice;
   const discount = quote?.promo_discount ?? 0;
   const rewardDiscount = quote?.reward_discount ?? 0;
   const rewardName = quote?.reward_name ? (language === "uz" ? quote.reward_name.uz : quote.reward_name.de) : "";
@@ -109,6 +113,7 @@ function CheckoutModalContent({ plan, paymentCards, onClose, onSubmit, user }: P
   const PROMO_TEXT: Record<string, string> = {
     PROMO_NOT_ACTIVE: t("angebote.promoNotActive"),
     PROMO_WRONG_PRODUCT: t("angebote.promoWrongProduct"),
+    PROMO_NOT_IN_ACTION: t("sale.noDiscounts"),
   };
   const promoMessage = (message: string | null | undefined) => (message ? PROMO_TEXT[message] ?? message : null);
 
@@ -152,6 +157,7 @@ function CheckoutModalContent({ plan, paymentCards, onClose, onSubmit, user }: P
         promoResult?.valid && promoIsForSelectedPlan ? promoCode.trim() : undefined,
         file,
         vcUsed,
+        quote?.base_amount, // what the student was shown (and transferred): the server refuses if the price changed
       );
       onClose();
     } catch (err: unknown) {
@@ -164,6 +170,9 @@ function CheckoutModalContent({ plan, paymentCards, onClose, onSubmit, user }: P
         setError(t("vizuPay.checkoutPendingError"));
       } else if (code === "OFFER_NOT_AVAILABLE") {
         setError(t("angebote.notAvailable"));
+      } else if (code === "PRICE_CHANGED") {
+        setError(t("sale.priceChanged"));
+        void queryClient.invalidateQueries({ queryKey: ["vizu-pay"] });
       } else {
         setError(promoMessage(code) ?? t("vizuPay.checkoutSubmitError"));
       }
@@ -239,50 +248,54 @@ function CheckoutModalContent({ plan, paymentCards, onClose, onSubmit, user }: P
               </select>
             </div>
 
-            <div>
-              <label className="mb-1.5 block text-xs font-semibold text-text-secondary">{t("vizuPay.checkoutPromoCode")}</label>
-              <div className="flex gap-2">
-                <input
-                  aria-label={t("vizuPay.checkoutPromoCode")}
-                  value={promoCode}
-                  onChange={(e) => {
-                    setPromoCode(e.target.value.toUpperCase());
-                    setPromoResult(null);
-                  }}
-                  placeholder={t("vizuPay.checkoutPromoPlaceholder")}
-                  className="w-full rounded-xl border border-surface-border bg-surface-hover p-3 text-sm text-text-primary outline-none focus:border-accent-blue/60"
-                />
-                {promoResult?.valid && promoIsForSelectedPlan && (
+            {quote?.action ? (
+              <p className="rounded-xl bg-warning/10 px-3 py-2 text-xs font-medium text-warning ring-1 ring-warning/20" data-testid="checkout-action-note">{t("sale.noDiscounts")}</p>
+            ) : (
+              <div>
+                <label className="mb-1.5 block text-xs font-semibold text-text-secondary">{t("vizuPay.checkoutPromoCode")}</label>
+                <div className="flex gap-2">
+                  <input
+                    aria-label={t("vizuPay.checkoutPromoCode")}
+                    value={promoCode}
+                    onChange={(e) => {
+                      setPromoCode(e.target.value.toUpperCase());
+                      setPromoResult(null);
+                    }}
+                    placeholder={t("vizuPay.checkoutPromoPlaceholder")}
+                    className="w-full rounded-xl border border-surface-border bg-surface-hover p-3 text-sm text-text-primary outline-none focus:border-accent-blue/60"
+                  />
+                  {promoResult?.valid && promoIsForSelectedPlan && (
+                    <button
+                      type="button"
+                      onClick={() => { setPromoCode(""); setPromoResult(null); }}
+                      className="shrink-0 rounded-xl border border-surface-border px-3 text-xs font-semibold text-text-secondary transition-colors hover:bg-surface-hover"
+                      aria-label={t("angebote.removePromo")}
+                    >
+                      <X size={14} />
+                    </button>
+                  )}
                   <button
                     type="button"
-                    onClick={() => { setPromoCode(""); setPromoResult(null); }}
-                    className="shrink-0 rounded-xl border border-surface-border px-3 text-xs font-semibold text-text-secondary transition-colors hover:bg-surface-hover"
-                    aria-label={t("angebote.removePromo")}
+                    onClick={handleCheckPromo}
+                    disabled={!promoCode.trim() || checkingPromo || quoteLoading}
+                    className="shrink-0 rounded-xl border border-surface-border px-3 text-xs font-semibold text-text-secondary transition-colors hover:bg-surface-hover disabled:opacity-40"
                   >
-                    <X size={14} />
+                    {checkingPromo || quoteLoading ? <Loader2 size={14} className="animate-spin" /> : t("vizuPay.checkoutApply")}
                   </button>
-                )}
-                <button
-                  type="button"
-                  onClick={handleCheckPromo}
-                  disabled={!promoCode.trim() || checkingPromo || quoteLoading}
-                  className="shrink-0 rounded-xl border border-surface-border px-3 text-xs font-semibold text-text-secondary transition-colors hover:bg-surface-hover disabled:opacity-40"
-                >
-                  {checkingPromo || quoteLoading ? <Loader2 size={14} className="animate-spin" /> : t("vizuPay.checkoutApply")}
-                </button>
-              </div>
-              {quoteLoading && <p className="mt-1.5 text-xs text-text-muted" role="status">{t("angebote.checkingPrice")}</p>}
-              {quoteError && <p className="mt-1.5 text-xs text-danger" role="alert">{t("angebote.priceError")}</p>}
-              {promoResult && promoIsForSelectedPlan && (
-                <div data-testid="promo-status">
-                  <p className={`mt-1.5 text-xs ${promoResult.valid ? "text-success" : "text-danger"}`}>
-                    {promoResult.valid && !quote?.promo_error
-                      ? t("vizuPay.checkoutPromoApplied")
-                      : promoMessage(quote?.promo_error) ?? promoMessage(promoResult.message)}
-                  </p>
                 </div>
-              )}
-            </div>
+                {quoteLoading && <p className="mt-1.5 text-xs text-text-muted" role="status">{t("angebote.checkingPrice")}</p>}
+                {quoteError && <p className="mt-1.5 text-xs text-danger" role="alert">{t("angebote.priceError")}</p>}
+                {promoResult && promoIsForSelectedPlan && (
+                  <div data-testid="promo-status">
+                    <p className={`mt-1.5 text-xs ${promoResult.valid ? "text-success" : "text-danger"}`}>
+                      {promoResult.valid && !quote?.promo_error
+                        ? t("vizuPay.checkoutPromoApplied")
+                        : promoMessage(quote?.promo_error) ?? promoMessage(promoResult.message)}
+                    </p>
+                  </div>
+                )}
+              </div>
+            )}
 
             <VcPartPay vc={quote?.vc} value={vcWanted} onChange={setVcWanted} disabled={submitting} />
 
@@ -350,7 +363,10 @@ function CheckoutModalContent({ plan, paymentCards, onClose, onSubmit, user }: P
               </div>
             </div>
 
-            {error && <p className="text-xs text-danger">{error}</p>}
+            {priceMoved && (
+              <p role="alert" className="rounded-xl bg-warning/10 px-3 py-2 text-xs font-semibold text-warning ring-1 ring-warning/20" data-testid="checkout-price-changed">{t("sale.priceChanged")}</p>
+            )}
+            {error && !(priceMoved && error === t("sale.priceChanged")) && <p className="text-xs text-danger">{error}</p>}
 
             <button
               type="button"

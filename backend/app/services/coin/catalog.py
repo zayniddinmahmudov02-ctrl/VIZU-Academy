@@ -18,6 +18,7 @@ from app.services.coin import checkout, config
 from app.services.vizu_pay import goethe_a1_product, goethe_a2_product, goethe_b1_product, multilevel_premium
 from app.services.vizu_pay import offers as offer_config
 from app.services.vizu_pay import plans as plan_config
+from app.services.vizu_pay import sale_action
 from app.services.vizu_pay.access import owned_levels
 from app.services.vizu_pay.purchases import course_access_is_active
 
@@ -56,7 +57,8 @@ def catalog(db: Session, user) -> dict:
             status = "COMING_SOON" if offer["status"] == offer_config.STATUS_COMING_SOON else "UNAVAILABLE"
         else:
             status = "AVAILABLE"
-        items.append(_item(f"offer:{code}", "VIDEO_COURSES", offer["label"], level, offer["sale_price"], status, HREF_VIDEO, description, pct))
+        offer_pct = 0 if sale_action.applies_to(code) else pct  # no VC on an action price
+        items.append(_item(f"offer:{code}", "VIDEO_COURSES", offer["label"], level, offer["sale_price"], status, HREF_VIDEO, description, offer_pct))
 
     ml = multilevel_premium.product(db)
     if multilevel_premium.active_entitlement(db, user.id) is not None:

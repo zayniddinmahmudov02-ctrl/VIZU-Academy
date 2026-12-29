@@ -6,6 +6,7 @@ import DashboardWelcome from "@/components/dashboard/home/dashboard-welcome";
 import LearningLeaderboard from "@/components/dashboard/home/learning-leaderboard";
 import LearningStreakCard from "@/components/dashboard/home/learning-streak-card";
 import PhoneVerificationBanner from "@/features/verification/components/phone-verification-banner";
+import SaleActionBanner from "@/features/vizu-pay/components/sale-action-banner";
 
 // This page's content is 100% client-fetched (React Query) — forcing
 // dynamic rendering just drops the default 1-year static-shell cache
@@ -23,6 +24,9 @@ export default function DashboardPage() {
 
           {/* reminder to verify the phone number (hidden when verified, unavailable or dismissed) */}
           <PhoneVerificationBanner />
+
+          {/* time-limited course offer with its countdown (nothing when none runs) */}
+          <SaleActionBanner showBuy />
 
           {/* Werbung-Banner (admin-managed): low, right under the welcome.
               mt-[68px] sm:mt-16 = stage for the New Year penguin that rises from behind the banner (advertisement-banner.tsx) */}

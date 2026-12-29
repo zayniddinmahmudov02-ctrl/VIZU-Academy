@@ -295,9 +295,11 @@ def _usable_reward(db: Session, user_id, plan: str, with_promo: bool, lock: bool
 
 def quote(db: Session, user_id, plan: str, base_amount: int, promo_discount: int, *, lock: bool = False) -> dict:
     """The server-side price of one order: sale price - promo - medal reward
-    (one reward per order, only for the offers it names)."""
+    (one reward per order, only for the offers it names; none on an action price - the reward stays for later)."""
+    from app.services.vizu_pay import sale_action
+
     rest = max(base_amount - promo_discount, 0)
-    ua = _usable_reward(db, user_id, plan, promo_discount > 0, lock)
+    ua = None if sale_action.applies_to(plan) else _usable_reward(db, user_id, plan, promo_discount > 0, lock)
     reward = min(ua.reward_value, rest) if ua else 0
     return {
         "base_amount": base_amount, "promo_discount": promo_discount, "reward_discount": reward,

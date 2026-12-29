@@ -99,6 +99,7 @@ PUBLIC_ALLOWLIST = {
     ("GET", "/public/statistics/about"),  # aggregate counts only, no personal data (services/about_statistics.py)
     ("GET", "/vizu-pay/offers"),
     ("GET", "/vizu-pay/plans"),
+    ("GET", "/vizu-pay/action"),  # the price banner of a time-limited offer: price, deadline and server time only (tests/test_sale_action.py)
     ("GET", "/vizu-pay/payment-cards"),
 }
 

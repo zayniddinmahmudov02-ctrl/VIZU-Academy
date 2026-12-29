@@ -13,6 +13,7 @@ import SubscriptionStatusCard from "@/features/vizu-pay/components/subscription-
 import { OfferBadges, OfferPrice, durationLabel, laterLevels } from "@/features/vizu-pay/components/offer-card";
 import type { OfferState } from "@/features/vizu-pay/components/offer-card";
 import { offerState } from "@/features/vizu-pay/offer-state";
+import SaleActionBanner from "@/features/vizu-pay/components/sale-action-banner";
 import type { Offer, PlanOption } from "@/features/vizu-pay/types";
 import { useLmsLevels } from "@/features/lms/hooks/use-lms";
 import { useTranslation } from "@/lib/i18n/use-translation";
@@ -23,7 +24,7 @@ import { ErrorBox, ListSkeleton } from "./purchase-ui";
  * buying goes through the existing checkout (manual card payment, receipt, admin approval). `?offer=A1` (from a course card) opens that checkout. */
 export default function VideoCoursesList() {
   const { t, language } = useTranslation();
-  const { offers, paymentCards, status, orders, loading, error, refetch, submitOrder, cancelOrder } = useVizuPay();
+  const { offers, paymentCards, status, orders, loading, error, refetch, reload, submitOrder, cancelOrder } = useVizuPay();
   const levels = useLmsLevels();
   const router = useRouter();
   const [picked, setPicked] = useState<Offer | null>(null);
@@ -67,6 +68,7 @@ export default function VideoCoursesList() {
 
   return (
     <div className="mx-auto w-full max-w-5xl space-y-6" data-testid="purchase-video-list">
+      <SaleActionBanner onEnd={() => void reload()} />
       {status && <SubscriptionStatusCard status={status} />}
       {status?.hasPendingOrder && !status.isBlocked && (
         <div className="rounded-card bg-warning/10 p-4 text-center text-sm font-medium text-warning ring-1 ring-warning/20">{t("vizuPay.pendingNotice")}</div>
@@ -133,7 +135,7 @@ export default function VideoCoursesList() {
 
       <PackageWarningModal offer={warnFor} onCancel={() => setWarnFor(null)} onConfirm={() => { setPicked(warnFor); setWarnFor(null); }} />
       <CheckoutModal plan={checkoutPlan} paymentCards={paymentCards} onClose={closeCheckout}
-        onSubmit={async (paymentMethod, promoCode, proofFile, vcAmount) => { await submitOrder({ plan: selected!.code, paymentMethod, promoCode, proofFile, vcAmount }); }} />
+        onSubmit={async (paymentMethod, promoCode, proofFile, vcAmount, expectedPrice) => { await submitOrder({ plan: selected!.code, paymentMethod, promoCode, proofFile, vcAmount, expectedPrice }); }} />
     </div>
   );
 }

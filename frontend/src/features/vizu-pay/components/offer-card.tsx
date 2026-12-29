@@ -4,6 +4,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { Check, Gift, Lock, Sparkles } from "lucide-react";
 
 import { useTranslation } from "@/lib/i18n/use-translation";
+import { useSaleAction } from "../hooks/use-sale-action";
 import type { Offer } from "../types";
 
 export type OfferState = "available" | "owned" | "pending" | "blocked" | "inactive";
@@ -39,11 +40,12 @@ export function OfferPrice({ offer, size = "lg" }: { offer: Offer; size?: "lg" |
 
 export function OfferBadges({ offer }: { offer: Offer }) {
   const { t } = useTranslation();
+  const { data: action } = useSaleAction();
   return (
     <div className="flex flex-wrap gap-1.5">
       {offer.purchasable && offer.discountPercent != null && (
         <span className="rounded-full bg-orange-500 px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wide text-white shadow-sm">
-          {t("angebote.discountBadge", { percent: offer.discountPercent })}
+          {action?.plan === offer.code ? `-${offer.discountPercent}%` : t("angebote.discountBadge", { percent: offer.discountPercent })}
         </span>
       )}
       {offer.purchasable && (

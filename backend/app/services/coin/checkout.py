@@ -3,6 +3,7 @@
 * The 50 % rule (owner 2026-12-08, Shop): a student may cover at most half of the price that is still due (after promo and medal reward) with VC; at least the other half is paid
   in UZS through the normal manual payment (receipt, Super Admin approval). A full VC payment is impossible here: the ceiling `config.CHECKOUT_VC_MAX_PERCENT` is a constant, the
   admin setting `checkout_vc_max_percent` can only lower it, and the server REFUSES (it does not clamp) a larger amount, whatever the browser sent.
+* While a time-limited action runs, no VC at all on its package (vizu_pay/sale_action.py, owner 2026-12-29); afterwards the 50 % rule applies again.
 * The SERVER decides everything: the due amount comes from the order computation, the VC amount is only a request. 1 VC = `config.VC_TO_UZS` so'm, integers only (no floats):
   the VC limit rounds DOWN (the student never pays more than half in VC).
 * One transaction: the VC are debited (origins from `shop_spend_categories`, promotional first) in the same database transaction that creates the order; the order carries
@@ -44,11 +45,14 @@ def vc_of(discount_uzs: int) -> int:
     return int(discount_uzs) // config.VC_TO_UZS
 
 
-def preview(db: Session, user, due_uzs: int, requested_vc: int | None = None) -> dict:
+def preview(db: Session, user, due_uzs: int, requested_vc: int | None = None, plan: str | None = None) -> dict:
     """What the student sees at checkout (read only): balance, the 50 % limit, the chosen amount (shown clamped to what is possible) and the UZS still to pay."""
     from app.services.coin.course_vc import spendable
+    from app.services.vizu_pay import sale_action
 
     pol = policy(db)
+    if sale_action.applies_to(plan):  # the action price is paid in UZS only
+        pol = {**pol, "enabled": False, "percent": 0}
     balance = spendable(db, user.id, pol["categories"])
     limit = max_vc(due_uzs, pol["percent"]) if pol["enabled"] else 0
     usable = min(limit, balance)
@@ -73,6 +77,10 @@ def settle(db: Session, user, order_id, due_uzs: int, vc_amount, plan: str) -> i
         return 0
     if vc < 0:
         raise _err(422, "VC_AMOUNT_INVALID")
+    from app.services.vizu_pay import sale_action
+
+    if sale_action.applies_to(plan):
+        raise _err(409, "VC_NOT_ALLOWED_IN_ACTION")
     fraud.throttle(user.id, "checkout_vc", 10, 60)
     pol = policy(db)
     if not pol["enabled"]:

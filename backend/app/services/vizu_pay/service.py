@@ -22,6 +22,7 @@ from app.services import achievements
 
 from . import offers as offer_config
 from . import plans as plan_config
+from . import sale_action
 from .access import owned_levels
 from . import purchases
 from .purchases import course_access_is_active
@@ -126,6 +127,15 @@ class VizuPayService:
 
     def list_payment_cards(self) -> list[dict]:
         return plan_config.PAYMENT_CARDS
+
+    def sale_action_state(self) -> dict:
+        """The running time-limited offer, for the site banner; `server_now` lets the countdown ignore the device clock."""
+        if not (sale_action.active() and offer_config.is_purchasable(sale_action.PLAN)):
+            return {"active": False}
+        return {
+            "active": True, "plan": sale_action.PLAN, "price": sale_action.PRICE, "original_price": sale_action.ORIGINAL_PRICE,
+            "discount_percent": sale_action.DISCOUNT_PERCENT, "ends_at": sale_action.ends_at().isoformat(), "server_now": datetime.now(timezone.utc).isoformat(),
+        }
 
     # ------------------------------------------------------------------
     # Status
@@ -254,6 +264,8 @@ class VizuPayService:
             return "Promo code not found."
         if promo.assigned_user_id is not None and str(promo.assigned_user_id) != str(user.id):
             return "Promo code not found."  # someone else's personal code looks like a missing one
+        if sale_action.applies_to(plan):
+            return "PROMO_NOT_IN_ACTION"  # the action price is final; the code stays unused for later
         if not promo.is_active or promo.approval_status != APPROVAL_ACTIVE or promo.approved_at is None:
             return "PROMO_NOT_ACTIVE"
         if promo.requires_approval:
@@ -580,9 +592,9 @@ class VizuPayService:
         priced = achievements.quote(self.db, user.id, plan, base_amount, promo_discount)
         from app.services.coin import checkout as coin_checkout
 
-        vc = coin_checkout.preview(self.db, user, priced["final_amount"], vc_amount)
+        vc = coin_checkout.preview(self.db, user, priced["final_amount"], vc_amount, plan)
         return {
-            "plan": plan, "currency": "UZS", "original_price": offer_config.offer(plan)["original_price"],
+            "plan": plan, "currency": "UZS", "original_price": offer_config.offer(plan)["original_price"], "action": sale_action.applies_to(plan),
             "base_amount": base_amount, "promo_discount": promo_discount, "promo_error": promo_error,
             "reward_discount": priced["reward_discount"], "reward_name": priced["reward_name"], "final_amount": priced["final_amount"],
             "vc": vc, "payable_amount": vc["payable_uzs"],
@@ -608,6 +620,7 @@ class VizuPayService:
         proof_file: UploadFile,
         ip: str | None,
         vc_amount: int = 0,
+        expected_price: int | None = None,
     ) -> dict:
         if not offer_config.is_offer(plan):
             raise VizuPayError("Invalid plan.")
@@ -646,6 +659,9 @@ class VizuPayService:
 
         # the price in force (admin settings over the code defaults) — never from the client
         base_amount = offer_config.offer(plan)["sale_price"]
+        # the student has transferred what the checkout showed: never record another price silently (an action may have ended or begun meanwhile)
+        if expected_price is not None and expected_price != base_amount:
+            raise HTTPException(status_code=409, detail="PRICE_CHANGED")
         discount_amount = 0
         promo: PromoCode | None = None
 

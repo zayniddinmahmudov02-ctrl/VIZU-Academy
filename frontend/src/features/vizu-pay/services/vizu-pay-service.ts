@@ -132,12 +132,39 @@ export async function getOffers(): Promise<Offer[]> {
   }));
 }
 
+/** A time-limited offer that runs right now (server: services/vizu_pay/sale_action.py). */
+export interface SaleAction {
+  plan: string;
+  price: number;
+  originalPrice: number;
+  discountPercent: number;
+  /** ISO time: the first moment without the offer */
+  endsAt: string;
+  /** server clock minus the device clock (ms), so the countdown follows the server */
+  clockOffset: number;
+}
+
+export async function getSaleAction(): Promise<SaleAction | null> {
+  const { data } = await api.get("/api/v1/vizu-pay/action");
+  if (!data?.active) return null;
+  return {
+    plan: data.plan,
+    price: data.price,
+    originalPrice: data.original_price,
+    discountPercent: data.discount_percent,
+    endsAt: data.ends_at,
+    clockOffset: Date.parse(data.server_now) - Date.now(),
+  };
+}
+
 /** The caller's checkout price (sale price, promo, medal reward) — computed
  * by the server exactly like the order itself; only displayed here. */
 export interface CheckoutQuote {
   plan: string;
   currency: string;
   original_price: number | null;
+  /** a time-limited offer price: no promo code, medal reward or VC on it */
+  action?: boolean;
   base_amount: number;
   promo_discount: number;
   promo_error: string | null;
@@ -213,6 +240,8 @@ export interface CreateOrderInput {
   promoCode?: string;
   /** VC the student wants to pay with (the server limits it to half of the price and recomputes everything) */
   vcAmount?: number;
+  /** the price the checkout showed; the server refuses the order when it has changed meanwhile */
+  expectedPrice?: number;
   proofFile: File;
 }
 
@@ -222,6 +251,7 @@ export async function createOrder(input: CreateOrderInput): Promise<OrderItem> {
   formData.append("payment_method", input.paymentMethod);
   if (input.promoCode) formData.append("promo_code", input.promoCode);
   if (input.vcAmount && input.vcAmount > 0) formData.append("vc_amount", String(Math.floor(input.vcAmount)));
+  if (input.expectedPrice != null) formData.append("expected_price", String(input.expectedPrice));
   formData.append("proof", input.proofFile);
 
   const response = await api.post("/api/v1/vizu-pay/orders", formData, {

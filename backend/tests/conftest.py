@@ -7,3 +7,7 @@ switch is turned OFF for the whole test session; tests that check the enforcemen
 from app.core.config import settings
 
 settings.PHONE_VERIFICATION_REQUIRED = False
+
+# A time-limited sale action (services/vizu_pay/sale_action.py) would change prices and close packages while it runs: the other tests are about the configured
+# offers. tests/test_sale_action.py switches it on itself, with a fixed clock.
+settings.SALE_ACTION_ENDS_AT = ""

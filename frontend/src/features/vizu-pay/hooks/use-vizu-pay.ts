@@ -13,8 +13,9 @@ export function useVizuPay() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
 
-  const load = useCallback(async () => {
-    setLoading(true);
+  // quiet: reload in place (no skeleton, so an open checkout keeps what the student typed and picked)
+  const load = useCallback(async (quiet = false) => {
+    if (!quiet) setLoading(true);
     setError(false);
     try {
       const [offersRes, cardsRes, statusRes, ordersRes] = await Promise.all([
@@ -29,7 +30,7 @@ export function useVizuPay() {
       setOrders(ordersRes);
     } catch (err) {
       console.warn("Failed to load Angebote data:", err);
-      setError(true);
+      if (!quiet) setError(true);
     } finally {
       setLoading(false);
     }
@@ -49,5 +50,7 @@ export function useVizuPay() {
     await load();
   }
 
-  return { offers, paymentCards, status, orders, loading, error, refetch: load, submitOrder, cancelOrder };
+  const reload = useCallback(() => load(true), [load]);
+
+  return { offers, paymentCards, status, orders, loading, error, refetch: load, reload, submitOrder, cancelOrder };
 }

@@ -12,7 +12,10 @@ for its buyers automatically once the admin releases it — no new payment (acce
 
 Status: ACTIVE = sold; COMING_SOON = shown as "Tez orada" without price or buy button; DISABLED = hidden from sale.
 The server refuses an order for anything that is not purchasable (VizuPayService.create_order).
+A time-limited action (sale_action.py) may change price and status for a while, without touching the table.
 """
+
+from . import sale_action
 
 KIND_LEVEL = "LEVEL"
 KIND_PACKAGE = "PACKAGE"
@@ -176,6 +179,7 @@ def effective() -> dict:
     settings = _read_overrides()
     source = _read_packages() or OFFERS
     offers = {code: dict(cfg, levels=list(cfg["levels"]), description=dict(cfg.get("description") or {})) for code, cfg in source.items()}
+    sale_action.apply(offers)  # the time-limited offer, if one runs right now
     levels = dict(LEVEL_AVAILABLE_DEFAULT)
     levels.update({k: bool(v) for k, v in (settings.get("levels") or {}).items() if k in levels})
     sales = dict(LEVEL_SALES_DEFAULT)

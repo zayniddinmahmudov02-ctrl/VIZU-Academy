@@ -55,6 +55,12 @@ def list_offers(db: Session = Depends(get_db)):
     return VizuPayService(db).list_offers()
 
 
+@router.get("/action")
+def get_sale_action(db: Session = Depends(get_db)):
+    """The running time-limited offer (services/vizu_pay/sale_action.py) for the banner on the sign-in page and in the site: public, like /offers."""
+    return VizuPayService(db).sale_action_state()
+
+
 @router.get("/quote")
 def get_quote(
     plan: str,
@@ -253,6 +259,7 @@ async def create_order(
     payment_method: str = Form(...),
     promo_code: str | None = Form(None),
     vc_amount: int = Form(0),
+    expected_price: int | None = Form(None),
     proof: UploadFile = File(...),
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
@@ -265,6 +272,7 @@ async def create_order(
         proof_file=proof,
         ip=_client_ip(request),
         vc_amount=vc_amount,
+        expected_price=expected_price,
     )
 
 
