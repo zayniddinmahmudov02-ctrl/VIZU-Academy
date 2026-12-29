@@ -8,10 +8,11 @@ import styles from "./new-year-penguin.module.css";
 
 /** New Year promo: a transparent, layered vector penguin (Santa hat, "Deutsch B1" certificate) that rises from BEHIND the
  * dashboard Werbung banner, waves, blinks and sinks back again (loop ~10.7 s, ~5 s pause). The lower part of the box lies
- * behind the opaque banner (this overlay is z-0, the banner wrapper z-10). The promo line is plain HTML, not part of the
+ * behind the opaque banner (this overlay is z-0, the banner wrapper z-10); without a banner (`standalone`) the box is
+ * clipped at its lower edge instead. The promo line is plain HTML, not part of the
  * artwork. No background of any kind; pure CSS transforms; pupils follow the pointer (rAF-throttled). Mounted lazily after
  * idle by advertisement-banner.tsx; frozen while the tab is hidden or the overlay is off screen. */
-export default function NewYearPenguin() {
+export default function NewYearPenguin({ standalone = false }: { /** no banner to hide behind: cut at the edge itself */ standalone?: boolean }) {
   const { t } = useTranslation();
   const rootRef = useRef<HTMLDivElement>(null);
   const [ready, setReady] = useState(false);
@@ -76,7 +77,7 @@ export default function NewYearPenguin() {
   if (!ready) return <div ref={rootRef} className={styles.root} aria-hidden="true" />;
 
   return (
-    <div ref={rootRef} className={styles.root} aria-hidden="true" data-testid="new-year-penguin">
+    <div ref={rootRef} className={styles.root} aria-hidden="true" data-testid="new-year-penguin" data-standalone={standalone}>
       <p className={styles.text} data-testid="new-year-penguin-text">
         {t("dashboard.newYearPromoA")} <span className={styles.gold}>{t("dashboard.newYearPromoGold")}</span>{" "}
         {t("dashboard.newYearPromoB")}

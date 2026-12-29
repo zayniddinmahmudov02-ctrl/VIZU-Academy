@@ -1,14 +1,18 @@
 import { expect, test, type Page } from "@playwright/test";
 
-import { createStudent, loginViaForm, PASSWORD, useLanguage } from "./helpers";
+import { createStudent, loginViaForm, mockAdvertisements, PASSWORD, useLanguage } from "./helpers";
 
 // Dashboard order (2026-11-15): welcome → compact Werbung banner → hub with the main cards → Lernwerkzeuge → compact Lernserie;
 // the A1–C1 levels are no longer separate buttons here (they live behind "A1–C1 Kurse"); no Erfolge / Zertifikate cards.
 // 2026-11-29 (owner): the quick buttons "Mein Lehrer/in" (My Teacher), "Online Kurslar" and "Wörterbuch / Lug'at" sit directly under the
 // Werbung banner (the hub stays one row of five on xl); the Wörterbuch is no longer a card of the Lernwerkzeuge row.
+// 2026-12-29 (owner): the banner exists only while an advertisement is active.
 // Checked at the brief's viewports. Local stack only.
 
-async function login(page: Page) {
+test.use({ serviceWorkers: "block" }); // the PWA worker would answer before page.route()
+
+async function login(page: Page, ads?: unknown[]) {
+  await mockAdvertisements(page, ads);
   const email = await createStudent();
   await useLanguage(page, "de");
   await loginViaForm(page, email, PASSWORD);
@@ -126,20 +130,29 @@ for (const [width, height] of [[1920, 1080], [1919, 868], [1366, 768], [3838, 17
   });
 }
 
-test.describe("banner picture", () => {
-  test.use({ serviceWorkers: "block" }); // the PWA worker would answer before page.route()
+test("without an active advertisement there is no banner: only the penguin, above the cards", async ({ page }) => {
+  await login(page, []);
+  await expect(page.getByTestId("dashboard-hub")).toBeVisible();
+  await expect(page.getByTestId("dashboard-ad")).toHaveCount(0);
+  const stage = page.getByTestId("dashboard-penguin-stage");
+  await expect(stage.getByTestId("new-year-penguin")).toBeAttached({ timeout: 8_000 });
+  await expect(stage.locator("a")).toHaveCount(0);
+  // the stage takes no height of its own: the cards begin at the line the penguin rises from (polled: entrance animations)
+  await expect.poll(async () => Math.abs((await top(page, "dashboard-penguin-stage")) - (await top(page, "dashboard-hub")))).toBeLessThanOrEqual(2);
+  expect((await stage.boundingBox())?.height ?? 0).toBe(0);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
+});
 
+test.describe("banner picture", () => {
   // 2026-11-29: one picture, shown whole and in its own proportions on every screen; across the banner on a phone, as high as the
   // low banner (150–190 px) from 640 px on, with the button always beside or under it
   for (const [shape, w, h] of [["wide", 1600, 600], ["landscape", 1280, 720], ["tall", 800, 1000]] as const) {
     test(`${shape} banner picture fits the screen without cropping`, async ({ page, isMobile }) => {
       test.skip(isMobile, "viewport sweep runs once (desktop project)");
-      await page.route("**/api/v1/advertisements/active-list", (r) => r.fulfill({ json: [{ id: "00000000-0000-0000-0000-000000000001", title: "Yangi kurs",
-        description: "Qisqa tavsif", image_url: "https://banner.test/p.svg", cta_text: "Batafsil", click_path: "/x", link_type: "INTERNAL", internal_path: "/kurse" }] }));
-      await page.route("**/advertisements/*/impression", (r) => r.fulfill({ json: { counted: false } }));
       await page.route("https://banner.test/**", (r) => r.fulfill({ contentType: "image/svg+xml",
         body: `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><rect width="100%" height="100%" fill="#1d4ed8"/><rect x="8" y="8" width="${w - 16}" height="${h - 16}" fill="none" stroke="#f59e0b" stroke-width="16"/></svg>` }));
-      await login(page);
+      await login(page, [{ id: "00000000-0000-0000-0000-000000000001", title: "Yangi kurs", description: "Qisqa tavsif",
+        image_url: "https://banner.test/p.svg", cta_text: "Batafsil", click_path: "/x", link_type: "INTERNAL", internal_path: "/kurse" }]);
       const widths: number[] = [];
       for (const [vw, vh] of [[360, 800], [820, 1180], [1366, 768], [1920, 1080]]) {
         await page.setViewportSize({ width: vw, height: vh });

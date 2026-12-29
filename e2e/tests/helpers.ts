@@ -60,6 +60,14 @@ export async function grantMultilevelPremium(studentEmail: string): Promise<void
   expect(redeemed.json.entitled).toBe(true);
 }
 
+/** The dashboard shows a banner only while an advertisement is active: this stands in one (or none with `[]`).
+ * The spec needs `serviceWorkers: "block"` — the PWA worker would answer before page.route(). */
+export async function mockAdvertisements(page: Page, ads: unknown[] = [{ id: "00000000-0000-0000-0000-000000000001", title: "Yangi kurs",
+  description: "Qisqa tavsif", image_url: null, cta_text: "Batafsil", click_path: "/x", link_type: "INTERNAL", internal_path: "/kurse" }]) {
+  await page.route("**/api/v1/advertisements/active-list", (r) => r.fulfill({ json: ads }));
+  await page.route("**/advertisements/*/impression", (r) => r.fulfill({ json: { counted: false } }));
+}
+
 export async function useLanguage(page: Page, language: "de" | "uz") {
   await page.addInitScript((lang) => {
     localStorage.setItem("vizu-language", JSON.stringify({ state: { language: lang }, version: 0 }));

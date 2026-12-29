@@ -34,6 +34,12 @@
   transform: translateY(-97%);
 }
 
+/* no banner in front: end exactly at the edge and cut there (top and sides stay open for the rise overshoot) */
+.root[data-standalone="true"] .stage {
+  transform: translateY(-100%);
+  clip-path: inset(-20% -20% 0 -20%);
+}
+
 .rise {
   width: 100%;
   height: 100%;

@@ -340,7 +340,7 @@ export default function WerbungBannerManager() {
           </p>
         </AdminCard>
       ) : !ads || ads.length === 0 ? (
-        <AdminEmptySection icon={Megaphone} title="Noch keine Werbung" description="Lege die erste Werbung an. Ohne aktive Werbung sehen Studenten ein neutrales VIZU-Banner." />
+        <AdminEmptySection icon={Megaphone} title="Noch keine Werbung" description="Lege die erste Werbung an. Ohne aktive Werbung wird Studenten kein Banner angezeigt." />
       ) : (
         <AdminCard className="overflow-x-auto p-0">
           <table className="w-full min-w-[860px] text-left text-sm">

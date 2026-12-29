@@ -28,11 +28,9 @@ export default function DashboardPage() {
           {/* time-limited course offer with its countdown (nothing when none runs) */}
           <SaleActionBanner showBuy />
 
-          {/* Werbung-Banner (admin-managed): low, right under the welcome.
-              mt-[68px] sm:mt-16 = stage for the New Year penguin that rises from behind the banner (advertisement-banner.tsx) */}
-          <div data-testid="dashboard-ad" className="mt-[68px] min-w-0 sm:mt-16">
-            <AdvertisementBanner />
-          </div>
+          {/* Werbung-Banner (admin-managed): low, right under the welcome; only while an advertisement is active.
+              Brings its own margins (stage for the New Year penguin, see advertisement-banner.tsx) */}
+          <AdvertisementBanner />
 
           {/* All entries as cards of one size: A1–C1 Kurse, Kauf-Center, Online-Kurse, Mein Lehrer/in, Wörterbuch, Medien, Vorbereitung, KI-Lehrer,
               Frag deinen Lehrer, Spiele, Stufe Bestimmung, Medaillen (the wallet card is gone: the VC chip in the header opens it) */}

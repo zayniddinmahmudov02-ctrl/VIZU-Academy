@@ -1,11 +1,14 @@
 import { expect, test, type Page } from "@playwright/test";
 
-import { loginViaForm, PASSWORD, useLanguage } from "./helpers";
+import { loginViaForm, mockAdvertisements, PASSWORD, useLanguage } from "./helpers";
 
 // New Year penguin behind the dashboard Werbung banner (local stack only).
 const SHOTS = process.env.PENGUIN_SHOTS; // optional folder for screenshots
 
+test.use({ serviceWorkers: "block" }); // the PWA worker would answer before page.route()
+
 async function openDashboard(page: Page) {
+  await mockAdvertisements(page);
   await useLanguage(page, "uz");
   await loginViaForm(page, "gc-student1@example.com", PASSWORD);
   await page.waitForURL(/\/dashboard/);

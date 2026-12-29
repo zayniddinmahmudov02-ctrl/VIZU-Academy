@@ -227,8 +227,7 @@ API prefixes are listed without `/api/v1` (every router is mounted bare and unde
 - **Time-limited A1–C1 action (2026-12-29):** `services/vizu_pay/sale_action.py` overlays the configured offers in `offers.effective()` until `SALE_ACTION_ENDS_AT`
   (server clock; default `2027-01-02T00:00:00+05:00` = first moment without it, empty = off): only A1–C1 is sold, 200 000 (struck 1 000 000, -80 %), no promo code /
   medal / VIZU Coin on that price, `POST /orders` takes `expected_price` (409 `PRICE_CHANGED`). Nothing is written to the database, so the old offers return by themselves.
-  Public `GET /vizu-pay/action` drives `sale-action-banner.tsx` (welcome, dashboard, purchases). The bot `telegram-cours2026` announces the same offer
-  (`services/sale_action.py`, its own copy of the deadline: change both together).
+  Public `GET /vizu-pay/action` drives `sale-action-banner.tsx` (welcome, dashboard, purchases). Site only: the Telegram bot was not changed (owner, 2026-12-29).
 - **Reject an approved payment (2026-12-09, deployed as overlay 91):** `POST /admin/vizu-pay/orders/{id}/reject` (SUPER_ADMIN) takes PENDING (as before) **or APPROVED** orders
   (`admin_service._reject_approved`, `lifecycle.reject_approved`): reason >= 3 characters, manual grants refused (use revoke), row-locked so a repeat is refused,
   only this order's entitlement / access ends (progress stays), promo + medal reservation freed, VIZU Coin paid on it return via the idempotent ledger
@@ -530,7 +529,7 @@ See `deployment-map.md`, skill `vizu-deploy`, `docs/deploy-frontend.md`, `docs/l
 - **Frontend:** `fe/app/(battle)/battle/*`, `fe/features/battle/*`, admin `fe/app/admin/battle` (Übersicht, Wörter & Bilder,
   Design & Themes); entry points: dashboard tile `fe/components/dashboard/home/battle-banner.tsx` (`GET /battle/summary`), first card of
   "Lernwerkzeuge" (`learning-tools.tsx`, with Stufe Bestimmung; the Wörterbuch became a quick button 2026-11-25; dashboard order:
-  welcome → compact Werbung banner + quick buttons → hub of five cards (`dashboard-hub.tsx`) → Lernwerkzeuge → compact Lernserie →
+  welcome → compact Werbung banner (only while an advertisement is active; without one just the New Year penguin, since 2026-12-29) + quick buttons → hub of five cards (`dashboard-hub.tsx`) → Lernwerkzeuge → compact Lernserie →
   collapsible "Top 15" learning-time panel (`learning-leaderboard.tsx`, `GET /dashboard/learning-leaderboard?period=week|all`,
   `activity.stats.usage_leaderboard` = the Kontroll usage numbers (`student_sessions.active_seconds`, week = Tashkent Monday on): students only, no blocked / test accounts, name + photo + seconds, own card always; 2026-12-06);
   uz names since 2026-12-06: Vorbereitung = "Tayyorlov", Kauf-Center = "Sotuv bo'limi"; phone header button shows "Menyu" beside the bars;

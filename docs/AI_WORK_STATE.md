@@ -1,5 +1,13 @@
-# AI work state (2026-12-27, overwrite each session)
-## Server now: `9c569d48` (2026-12-27), slot `.next-b`, ref `refs/vizu/deploy-20261227t`, next letter -u, Alembic `c9a5e2d7f4b8`
+# AI work state (2026-12-29, overwrite each session)
+## Server now: `929a12ee` (2026-12-29), slot `.next-a`, ref `refs/vizu/deploy-20261229d`, next letter -e, Alembic `c9a5e2d7f4b8`
+## Werbung banner only with an active ad (deploy ref `20261229e`, owner approved 2026-12-29)
+- wt8, uncommitted on top of `929a12ee`. Production has 3 advertisements, 0 active (2026-12-29). Checked: tsc, eslint, unit 232, E2E `dashboard-layout` + `new-year-penguin` 21 passed, screenshots without an ad.
+
+## 4-day A1-C1 action (live on the site since 2026-12-29, ends 2027-01-01 23:59:59 Tashkent)
+- Module-registry §11; worktree `D:\vz_tmp\work\wt8` (branch `aksiya-a1c1`), nothing pushed; these doc updates are not on the server yet.
+- Bot: not changed (owner: site only). The unused local bot changes were removed (copy: `D:\vz_tmp\work\aksiya\bot.diff`).
+- Not checked: a real purchase / receipt review, a real phone inside Telegram. After the deadline: check the old prices are back.
+
 ## Study reminders (deployed, this session; branch `push-reminders` in wt2, not pushed)
 - Module-registry §34. Web Push live (VAPID keys on the server; 1 real subscription seen right after deploy).
 - Checked: backend 24 new tests, unit 229, tsc / eslint, E2E `reminders` 12/12, real push in desktop Chrome and Android Chrome (emulator, browser closed), app on emulator (permission, test, closed app, Doze, restart, tap targets).
