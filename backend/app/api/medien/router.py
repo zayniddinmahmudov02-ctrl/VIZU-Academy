@@ -1,5 +1,5 @@
 """VIZU Medienwelt — student API (`/medien`). Every route needs a logged-in user (`get_current_user`) except the by-design
-public ones: covers/posters (`/cover/...`) and the token-authorized file streams (`/stream/...`, `/subtitles/...` incl.
+public ones: covers/posters (`/cover/...`) and the token-authorized file streams (`/stream/...`, `/track/...`, `/subtitles/...` incl.
 `/cues`, `/rendition/...`; the signed token is issued by an access-checked call and the access is checked again per
 request, so a PAID file is never reachable without a purchase). Business rules: app/services/medien/."""
 
@@ -15,7 +15,7 @@ from app.api.dependencies.auth import get_current_user
 from app.core.client_ip import client_ip
 from app.db.session import get_db, release_db
 from app.models.user import User
-from app.services.medien import book_payments, catalog, lookup, player
+from app.services.medien import book_payments, catalog, lookup, player, tracks
 from app.services.medien import common as medien_common
 
 router = APIRouter(prefix="/medien", tags=["Medienwelt"])
@@ -110,9 +110,19 @@ def stream(item_id: UUID, token: str, kind: str = Kind, db: Session = Depends(ge
 
 @router.get("/download/book/{book_id}")
 def download_book(book_id: UUID, token: str, db: Session = Depends(get_db)):
-    """The original PDF as a download (attachment) for a "download" token issued to someone who may read the whole book."""
+    """The original file (PDF / EPUB) as a download (attachment) for a "download" token issued to someone who may read the whole book."""
     path, filename = catalog.download_target(db, book_id, token)
-    file_response = FileResponse(path, media_type="application/pdf", filename=filename, content_disposition_type="attachment", headers=PRIVATE)
+    media_type = medien_common.CONTENT_TYPES[path.suffix.lstrip(".")]
+    file_response = FileResponse(path, media_type=media_type, filename=filename, content_disposition_type="attachment", headers=PRIVATE)
+    release_db(db)  # the pooled DB connection goes back now; get_db would hold it until the whole download has finished
+    return file_response
+
+
+@router.get("/track/{track_id}")
+def stream_track(track_id: UUID, token: str, db: Session = Depends(get_db)):
+    """A book's audio track (HTTP Range supported) for a valid signed token whose user still has access to the book."""
+    path, media_type = tracks.stream_target(db, track_id, token)
+    file_response = FileResponse(path, media_type=media_type, headers=PRIVATE)
     release_db(db)  # the pooled DB connection goes back now; get_db would hold it until the whole download has finished
     return file_response
 
@@ -189,6 +199,26 @@ def open_book(book_id: UUID, db: Session = Depends(get_db), user: User = Depends
 def book_download_link(book_id: UUID, db: Session = Depends(get_db), user: User = Depends(get_current_user)):
     """A short-lived download URL of the original PDF; 403 PURCHASE_REQUIRED unless the student may read the whole book."""
     return catalog.download_link(db, user, book_id)
+
+
+@router.post("/books/{book_id}/epub")
+def open_epub(book_id: UUID, response: Response, db: Session = Depends(get_db), user: User = Depends(get_current_user)):
+    """Opens an EPUB book: its chapter list. 403 PURCHASE_REQUIRED unless the student may read the whole book."""
+    response.headers.update(PRIVATE)
+    return catalog.open_epub(db, user, book_id)
+
+
+@router.get("/books/{book_id}/epub/{index}")
+def epub_chapter(book_id: UUID, response: Response, index: int = Path(ge=0, le=100_000), db: Session = Depends(get_db), user: User = Depends(get_current_user)):
+    """One chapter as sanitised HTML (same access check on every request)."""
+    response.headers.update(PRIVATE)
+    return catalog.epub_chapter(db, user, book_id, index)
+
+
+@router.post("/books/{book_id}/tracks/{track_id}/play")
+def play_track(book_id: UUID, track_id: UUID, db: Session = Depends(get_db), user: User = Depends(get_current_user)):
+    """The signed URL of one audio track; 403 PURCHASE_REQUIRED unless the student may read the whole book."""
+    return tracks.play_url(db, user, book_id, track_id)
 
 
 # ---------------- book payments (manual card transfer, checked by the Super Admin) ----------------

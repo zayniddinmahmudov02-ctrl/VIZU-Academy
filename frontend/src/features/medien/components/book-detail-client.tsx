@@ -8,8 +8,10 @@ import { ArrowLeft, BookOpen, Lock } from "lucide-react";
 import { useTranslation } from "@/lib/i18n/use-translation";
 import { usePlayBuild } from "@/features/mobile-app/hooks/use-play-build";
 
+import BookAudio from "./book-audio";
 import { BookBuyButton } from "./book-payment";
 import DownloadPdfButton from "./download-pdf-button";
+import EpubReader from "./epub-reader";
 import { errorCode, getBook } from "../services/medien-service";
 import { Cover, EmptyState, PriceTag, StatusBadge } from "./media-ui";
 import PdfReader from "./pdf-reader";
@@ -30,7 +32,10 @@ export default function BookDetailClient({ bookId }: { bookId: string }) {
 
   const page = book.progress?.position ?? 0;
   const isCourseBook = book.access_type === "COURSE";
-  const meta = [book.level, book.category?.name, book.year, book.file_format?.toUpperCase()].filter(Boolean);
+  const isEpub = book.file_format === "epub";
+  const audioOnly = !book.has_file && book.tracks.length > 0;
+  const closeReader = () => { setReading(false); void queryClient.invalidateQueries({ queryKey: ["medien-book", bookId] }); void queryClient.invalidateQueries({ queryKey: ["medien-overview"] }); };
+  const meta = [book.level, book.category?.name, book.year, book.file_format?.toUpperCase(), book.tracks.length > 0 ? "Audio" : null].filter(Boolean);
 
   return (
     <div className="space-y-6" data-testid="book-detail">
@@ -74,11 +79,13 @@ export default function BookDetailClient({ bookId }: { bookId: string }) {
               </>
             ) : (
               <>
-                <button type="button" disabled={!book.has_file} onClick={() => setReading(true)} data-testid="book-read"
-                        className="inline-flex items-center gap-2 rounded-xl bg-accent-blue px-5 py-2.5 text-sm font-semibold text-white transition hover:opacity-90 disabled:opacity-50">
-                  <BookOpen size={16} /> {page > 1 ? t("medien.readContinue", { page }) : t("medien.read")}
-                </button>
-                {book.can_download && <DownloadPdfButton bookId={book.id} />}
+                {!audioOnly && (
+                  <button type="button" disabled={!book.has_file} onClick={() => setReading(true)} data-testid="book-read"
+                          className="inline-flex items-center gap-2 rounded-xl bg-accent-blue px-5 py-2.5 text-sm font-semibold text-white transition hover:opacity-90 disabled:opacity-50">
+                    <BookOpen size={16} /> {page > 1 ? t(isEpub ? "medien.readContinueChapter" : "medien.readContinue", { page }) : t("medien.read")}
+                  </button>
+                )}
+                {book.can_download && <DownloadPdfButton bookId={book.id} format={book.file_format} />}
               </>
             )}
           </div>
@@ -87,9 +94,10 @@ export default function BookDetailClient({ bookId }: { bookId: string }) {
           )}
         </div>
       </article>
-      {reading && (
-        <PdfReader bookId={book.id} title={book.title} onBuy={book.locked && !play ? () => { setReading(false); setPaying(true); } : undefined}
-                   onClose={() => { setReading(false); void queryClient.invalidateQueries({ queryKey: ["medien-book", bookId] }); void queryClient.invalidateQueries({ queryKey: ["medien-overview"] }); }} />
+      {book.tracks.length > 0 && <BookAudio bookId={book.id} tracks={book.tracks} locked={book.locked} />}
+      {reading && isEpub && <EpubReader bookId={book.id} title={book.title} onClose={closeReader} />}
+      {reading && !isEpub && (
+        <PdfReader bookId={book.id} title={book.title} onBuy={book.locked && !play ? () => { setReading(false); setPaying(true); } : undefined} onClose={closeReader} />
       )}
     </div>
   );

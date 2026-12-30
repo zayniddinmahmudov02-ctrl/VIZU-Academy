@@ -16,7 +16,7 @@ from app.models.medien import (ACCESS_COURSE, ACCESS_FREE, ACCESS_PAID, KIND_BOO
                                PlaylistSong, Song, UserFavoriteSong)
 from app.models.user import User
 from app.services.medien import common as c
-from app.services.medien import pdf_tools, player, subtitles
+from app.services.medien import epub, pdf_tools, player, subtitles, tracks
 
 log = logging.getLogger("vizu.medien.books")
 MAX_PAGE_SIZE = 60
@@ -59,9 +59,10 @@ def _category(db: Session, cache: dict, category_id) -> dict | None:
     return cache[category_id]
 
 
-def book_card(db: Session, user: User | None, book: MediaBook, owned: set, cats: dict) -> dict:
+def book_card(db: Session, user: User | None, book: MediaBook, owned: set, cats: dict, track_counts: dict | None = None) -> dict:
+    counts = track_counts if track_counts is not None else tracks.counts(db, [book.id])
     return {**c.base_card(KIND_BOOK, book, owned, c.is_staff(user)), "author": book.author, "category": _category(db, cats, book.category_id),
-            "year": book.year, "file_format": book.file_format, "has_file": bool(book.file_key)}
+            "year": book.year, "file_format": book.file_format, "has_file": bool(book.file_key), "track_count": counts.get(book.id, 0)}
 
 
 def song_card(db: Session, user: User | None, song: Song, owned: set, favs: set) -> dict:
@@ -118,7 +119,8 @@ def list_books(db: Session, user: User | None, *, category=None, level=None, q=N
         stmt = stmt.where(MediaBook.is_featured.is_(True))
     rows, meta = _paginate(db, stmt.order_by(*_order(MediaBook, sort, MediaBook.view_count)), page, page_size)
     owned, cats = c.owned_ids(db, user, KIND_BOOK), {}
-    return {"items": [book_card(db, user, b, owned, cats) for b in rows], **meta}
+    audio = tracks.counts(db, [b.id for b in rows])
+    return {"items": [book_card(db, user, b, owned, cats, audio) for b in rows], **meta}
 
 
 def list_songs(db: Session, user: User, *, q=None, sort="new", featured=False, favorites=False, playlist_id=None, genre=None, level=None,
@@ -190,7 +192,8 @@ def ebooks_shelf(db: Session, user: User) -> dict:
 
 def previewable(book: MediaBook) -> bool:
     """A published PAID book with a PDF and a preview of at least one page: its first pages may be read without buying."""
-    return bool(book.status == STATUS_PUBLISHED and book.access_type == ACCESS_PAID and (book.preview_pages_count or 0) > 0 and book.file_key)
+    return bool(book.status == STATUS_PUBLISHED and book.access_type == ACCESS_PAID and (book.preview_pages_count or 0) > 0 and book.file_key
+                and not book.file_key.endswith(".epub"))  # the preview is a cut-down PDF
 
 
 def preview_limit(book: MediaBook) -> int:
@@ -206,7 +209,7 @@ def ensure_page_count(db: Session, book: MediaBook) -> int | None:
     if book.page_count:
         return book.page_count
     path = c.file_path(book.file_key)
-    count = pdf_tools.page_count(path) if path else None
+    count = (epub.chapter_count(path) if path.suffix == ".epub" else pdf_tools.page_count(path)) if path else None
     if count:
         book.page_count = count
         db.commit()
@@ -253,7 +256,8 @@ def book_detail(db: Session, user: User, book_id: UUID) -> dict:
         ensure_page_count(db, book)  # books from before the preview feature have no page count yet; read once, kept
     limit = preview_limit(book) if card["locked"] else 0
     return {**card, "progress": progress(db, user, KIND_BOOK, book.id), "preview_pages_count": limit or book.preview_pages_count, "page_count": book.page_count,
-            "preview_available": limit > 0, "can_download": bool(book.file_key) and not card["locked"], "my_payment": _latest_payment(db, user, book.id)}
+            "preview_available": limit > 0, "can_download": bool(book.file_key) and not card["locked"], "my_payment": _latest_payment(db, user, book.id),
+            "tracks": [tracks.card(t) for t in tracks.of_book(db, book.id)]}
 
 
 def subtitles_of(db: Session, film_id: UUID) -> list[FilmSubtitle]:
@@ -326,13 +330,48 @@ def open_book(db: Session, user: User, book_id: UUID) -> dict:
             "total_pages": total, "can_download": full and bool(book.file_key)}
 
 
+def _epub_book(db: Session, user: User, book_id: UUID) -> tuple[MediaBook, Path]:
+    """An EPUB book the user may read, with its file. No preview: a locked book gives nothing."""
+    book = c.item_or_404(db, KIND_BOOK, book_id, user)
+    c.require_access(db, user, KIND_BOOK, book)
+    path = c.file_path(book.file_key)
+    if path is None or path.suffix != ".epub":
+        raise c.err(404, "FILE_MISSING")
+    return book, path
+
+
+def open_epub(db: Session, user: User, book_id: UUID) -> dict:
+    """Opening an EPUB: the chapter list (position in the reading progress = chapter number, total = chapters)."""
+    book, path = _epub_book(db, user, book_id)
+    try:
+        chapters = epub.chapters(path)
+    except epub.EpubUnreadable:
+        raise c.err(422, "FILE_UNREADABLE") from None
+    _touch_opened(db, user, KIND_BOOK, book.id)
+    db.execute(update(MediaBook).where(MediaBook.id == book.id).values(view_count=MediaBook.view_count + 1))
+    db.commit()
+    return {"title": book.title, "chapters": chapters, "progress": progress(db, user, KIND_BOOK, book.id)}
+
+
+def epub_chapter(db: Session, user: User, book_id: UUID, index: int) -> dict:
+    """One chapter as sanitised HTML."""
+    _, path = _epub_book(db, user, book_id)
+    try:
+        html = epub.chapter_html(path, index)
+    except epub.EpubUnreadable:
+        raise c.err(422, "FILE_UNREADABLE") from None
+    if html is None:
+        raise c.err(404, "NOT_FOUND")
+    return {"index": index, "html": html}
+
+
 def download_link(db: Session, user: User, book_id: UUID) -> dict:
-    """A short-lived download URL for the ORIGINAL PDF — only for who may read the whole book (free, bought, staff); a preview reader gets 403."""
+    """A short-lived download URL for the ORIGINAL file (PDF or EPUB) — only for who may read the whole book (free, bought, staff); a preview reader gets 403."""
     book = c.item_or_404(db, KIND_BOOK, book_id, user)
     c.require_access(db, user, KIND_BOOK, book)
     if not c.file_path(book.file_key):
         raise c.err(404, "FILE_MISSING")
-    filename = c.safe_filename(book.title)
+    filename = c.safe_filename(book.title, book.file_format or "pdf")
     log.info("book download link issued for book %s", book.id)
     return {"url": c.signed_url(f"/api/v1/medien/download/book/{book.id}", book.id, user, "download"), "filename": filename}
 
@@ -345,7 +384,7 @@ def download_target(db: Session, book_id: UUID, token: str):
     path = c.file_path(book.file_key)
     if path is None:
         raise c.err(404, "FILE_MISSING")
-    return path, c.safe_filename(book.title)
+    return path, c.safe_filename(book.title, book.file_format or "pdf")
 
 
 def play_song(db: Session, user: User, song_id: UUID, *, count: bool = True) -> dict:

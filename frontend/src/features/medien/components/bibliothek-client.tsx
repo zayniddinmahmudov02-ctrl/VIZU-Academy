@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowLeft, Check, Lock, Search } from "lucide-react";
+import { ArrowLeft, Check, Headphones, Lock, Search } from "lucide-react";
 
 import { useTranslation } from "@/lib/i18n/use-translation";
 import { cn } from "@/lib/utils";
@@ -58,6 +58,9 @@ function BookOnShelf({ book }: { book: BookCard }) {
         <Cover src={book.cover_url} kind="BOOK" alt={book.title} className="aspect-[2/3] w-full rounded-r-md rounded-l-[3px] shadow-[4px_6px_14px_rgba(0,0,0,0.5)] ring-1 ring-black/20" />
         <span className="pointer-events-none absolute inset-y-0 left-0 w-2.5 rounded-l-[3px] bg-gradient-to-r from-black/50 via-white/10 to-transparent" />
         <span className="absolute right-1 top-1.5"><AccessSign book={book} /></span>
+        {!!book.track_count && (
+          <span className="absolute bottom-1.5 right-1 flex h-6 w-6 items-center justify-center rounded-full bg-black/70 text-white shadow" title="Audio" data-testid="book-sign-audio"><Headphones size={13} aria-label="Audio" /></span>
+        )}
       </div>
     </Link>
   );

@@ -832,7 +832,13 @@ notifications, support, advertisements ("Werbung-Banner"), achievements.
   wired into `common.can_access` / `owned_ids`; COURSE books are hidden from `/medien/books` lists and offers. Admin: Bibliothek dialog access "Mit Kurs (VIZU-Books Regal)"; PDF up to 1 GB
   via chunked upload `POST/PUT/POST/DELETE /admin/medien/books/{id}/file/init|{upload_id}/{i}|complete` (files > 50 MB go chunked in the UI). Migration `e5b7c9d1f3a2`.
   Tests: `test_ebooks.py`, `test_ebooks_migration.py`, `e2e/tests/ebooks.spec.ts`.
-- **Purpose:** student media centre (`/medien`) + admin management (`/admin/medien`). Content: books (PDF), songs, films
+- **EPUB books + book audio (2026-12-30, migration `f3a9c1d7e2b4`, table `media_book_tracks`):** a book file is a PDF or an EPUB (`services/medien/epub.py`, stdlib only; EPUBs have no preview,
+  `page_count` = chapters). Reader `features/medien/components/epub-reader.tsx`: `POST /medien/books/{id}/epub` (chapter list + progress), `GET …/epub/{index}` = one chapter as
+  **server-sanitised** HTML (tag allowlist, no attributes / links / scripts, own pictures inlined). Audio of a book (listening CD / audio book, a book may have audio only):
+  `services/medien/tracks.py`, `book_detail.tracks`, `POST …/tracks/{id}/play` (book access rule) → signed `GET /medien/track/{id}?token=`; admin `GET|POST|DELETE
+  /admin/medien/books/{id}/tracks`; player `book-audio.tsx`. Bulk import: `app/scripts/medien_books_import.py` (manifest folder; `plan` / `apply --confirm <plan id>`,
+  skips same file or title, no deletes). Tests: `test_medien_epub_tracks.py`, `test_book_tracks_migration.py`, `test_medien_books_import.py`.
+- **Purpose:** student media centre (`/medien`) + admin management (`/admin/medien`). Content: books (PDF / EPUB), songs, films
   with categories, FREE / PAID (+ old price, special offer, featured), Published / Draft / Hidden. Separate from the course
   `books` and lesson `videos` (those are level-gated course material).
 - **Backend:** `be/api/medien/{router,admin_router}.py` (`/medien`, `/admin/medien`), services `be/services/medien/{common,catalog,admin,subtitles,player,lookup}.py`,

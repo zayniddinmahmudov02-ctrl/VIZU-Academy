@@ -24,7 +24,7 @@ from app.models.medien import (ACCESS_COURSE, ACCESS_FREE, ACCESS_PAID, ACCESS_T
                                MediaCategory, MediaPlayHistory, MediaProgress, MediaPurchase, Playlist, PlaylistSong, Song, UserFavoriteSong)
 from app.models.user import User
 from app.services.audio_files import service as audio
-from app.services.medien import audio_meta, book_payments, pdf_tools, song_processing
+from app.services.medien import audio_meta, book_payments, epub, pdf_tools, song_processing, tracks
 from app.services.medien import common as c
 from app.services.medien import subtitles as subs
 
@@ -202,19 +202,19 @@ def admin_card(kind: str, item, db: Session) -> dict:
     if kind == KIND_BOOK:
         out.update(author=item.author, category_id=item.category_id, year=item.year, file_format=item.file_format, file_size=item.file_size,
                    original_name=item.original_name, file_status=_file_status(item.file_key), views=item.view_count,
-                   preview_pages_count=item.preview_pages_count, page_count=item.page_count)
+                   preview_pages_count=item.preview_pages_count, page_count=item.page_count, track_count=tracks.counts(db, [item.id]).get(item.id, 0))
     elif kind == KIND_SONG:
         out.update(artist=item.artist, album=item.album, genre=item.genre, duration_ms=item.duration_ms, file_size=item.file_size,
                    original_name=item.original_name, file_status=_file_status(item.file_key), plays=item.play_count, audio_format=item.audio_format,
                    bitrate_kbps=item.bitrate_kbps, metadata_status=item.metadata_status, metadata_note=item.metadata_note)
     else:
-        tracks = db.scalars(select(FilmSubtitle).where(FilmSubtitle.film_id == item.id).order_by(FilmSubtitle.language)).all()
+        subtitle_rows = db.scalars(select(FilmSubtitle).where(FilmSubtitle.film_id == item.id).order_by(FilmSubtitle.language)).all()
         renditions = db.scalars(select(FilmRendition).where(FilmRendition.film_id == item.id)).all()
         out.update(category_id=item.category_id, genre=item.genre, year=item.year, duration_minutes=item.duration_minutes, video_size=item.video_size,
                    video_duration_ms=item.video_duration_ms, original_name=item.original_name, external_url=item.external_url,
                    processing_status=item.processing_status, file_status=_file_status(item.video_key), views=item.view_count,
                    video_format=Path(item.video_key).suffix.lstrip(".") if item.video_key else None,
-                   subtitles=[_subtitle_card(s) for s in tracks],
+                   subtitles=[_subtitle_card(s) for s in subtitle_rows],
                    renditions=[{"id": r.id, "label": r.label, "height": r.height, "size": r.size, "original_name": r.original_name,
                                 "file_status": _file_status(r.file_key)} for r in sorted(renditions, key=lambda r: -(r.height or 0))])
     return out
@@ -302,6 +302,7 @@ async def delete_item(db: Session, user: User, kind: str, item) -> None:
     item_id, title = item.id, item.title
     if kind == KIND_BOOK:
         drop_previews(item_id)
+        keys += [t.file_key for t in tracks.of_book(db, item_id)]  # the rows go with the book (ON DELETE CASCADE)
     db.execute(delete(MediaPurchase).where(MediaPurchase.content_type == kind, MediaPurchase.content_id == item_id))
     if kind in (KIND_BOOK, KIND_FILM):
         db.execute(delete(MediaProgress).where(MediaProgress.content_type == kind, MediaProgress.content_id == item_id))
@@ -315,9 +316,14 @@ async def delete_item(db: Session, user: User, kind: str, item) -> None:
 # ---------------- books ----------------
 
 
+def book_pages(path: Path) -> int | None:
+    """Pages of a PDF, chapters of an EPUB; None = unreadable."""
+    return epub.chapter_count(path) if path.suffix == ".epub" else pdf_tools.page_count(path)
+
+
 async def set_book_file(db: Session, user: User, book: MediaBook, file: UploadFile) -> MediaBook:
-    key, ext, size = await c.save_upload(file, "books", c.sniff_pdf, c.MAX_BOOK, "The book file (PDF)")
-    pages = await asyncio.to_thread(pdf_tools.page_count, c.storage.ROOT / key)  # None = unreadable: the file is kept, a preview is then unavailable
+    key, ext, size = await c.save_upload(file, "books", c.sniff_book, c.MAX_BOOK, "The book file (PDF or EPUB)")
+    pages = await asyncio.to_thread(book_pages, c.storage.ROOT / key)  # None = unreadable: the file is kept, a preview is then unavailable
     old = book.file_key
     book.file_key, book.file_format, book.file_size, book.page_count = key, ext, size, pages
     book.original_name = (file.filename or "")[:255] or None
@@ -333,8 +339,8 @@ async def book_file_init(db: Session, user: User, book: MediaBook, filename: str
     """Starts a chunked book upload (a PDF up to 1 GB; the Cloudflare request limit rules out one request). Same chunk flow as the films."""
     if not 0 < size <= c.MAX_BOOK_LARGE:
         raise c.err(422, f"INVALID_SIZE: 1 byte – {c.MAX_BOOK_LARGE // (1024 * c.MB)} GB.")
-    if not (filename or "").lower().endswith(".pdf"):
-        raise c.err(422, "UNSUPPORTED_FILE: the book must be a PDF.")
+    if not (filename or "").lower().endswith((".pdf", ".epub")):
+        raise c.err(422, "UNSUPPORTED_FILE: the book must be a PDF or an EPUB.")
     upload_id = uuid4().hex
     folder = _chunk_dir(upload_id)
     folder.mkdir(parents=True, exist_ok=True)
@@ -375,18 +381,19 @@ async def book_file_complete(db: Session, user: User, book: MediaBook, upload_id
     missing = [i for i in range(total) if not (folder / f"part_{i:06d}").is_file()]
     if missing:
         raise c.err(409, f"MISSING_CHUNKS: {len(missing)} of {total} chunks are missing (first: {missing[0]}).")
-    if c.sniff_pdf((folder / "part_000000").read_bytes()[:16]) is None:
+    ext = c.sniff_book((folder / "part_000000").read_bytes()[:64])
+    if ext is None:
         shutil.rmtree(folder, ignore_errors=True)
-        raise c.err(400, "UNSUPPORTED_FILE: the book file (PDF) has an unsupported or unreadable format.")
-    key = f"books/{uuid4().hex}.pdf"
+        raise c.err(400, "UNSUPPORTED_FILE: the book file (PDF or EPUB) has an unsupported or unreadable format.")
+    key = f"books/{uuid4().hex}.{ext}"
     size = await asyncio.to_thread(_assemble, folder, total, meta["size"], key)
     shutil.rmtree(folder, ignore_errors=True)
     if size != meta["size"]:
         await c.remove_file(key)
         raise c.err(422, "SIZE_MISMATCH: the assembled file does not have the announced size.")
-    pages = await asyncio.to_thread(pdf_tools.page_count, c.storage.ROOT / key)
+    pages = await asyncio.to_thread(book_pages, c.storage.ROOT / key)
     old = book.file_key
-    book.file_key, book.file_format, book.file_size, book.page_count = key, "pdf", size, pages
+    book.file_key, book.file_format, book.file_size, book.page_count = key, ext, size, pages
     book.original_name = (meta["name"] or "")[:255] or None
     db.commit()
     drop_previews(book.id)

@@ -3,7 +3,7 @@ import { getToken } from "@/src/lib/token";
 import { api } from "@/src/services/api";
 
 import type {
-  BookCard, BookDetail, BookPayment, Category, ContinueItem, CueList, EbookSlot, FilmCard, LookupResult, MediaKind, OpenBookInfo, Overview, Page, PaymentInfo, Playlist,
+  BookCard, BookDetail, BookPayment, Category, ContinueItem, CueList, EbookSlot, EpubInfo, FilmCard, LookupResult, MediaKind, OpenBookInfo, Overview, Page, PaymentInfo, Playlist,
   PlaylistDetail, PlayerState, Progress, PurchaseInfo, SongCard, SubtitlePrefs, WatchInfo, AnyCard,
 } from "../types";
 
@@ -47,6 +47,18 @@ export async function getBook(id: string) {
 /** The reader's PDF: the whole book for owners, the preview PDF (first pages only) for a PAID book that is not owned. */
 export async function openBook(id: string) {
   return (await api.post<OpenBookInfo>(`${BASE}/books/${id}/open`)).data;
+}
+/** An EPUB book: its chapter list (403 PURCHASE_REQUIRED unless the whole book is open to the student). */
+export async function openEpub(id: string) {
+  return (await api.post<EpubInfo>(`${BASE}/books/${id}/epub`)).data;
+}
+/** One chapter as HTML the server has already sanitised. */
+export async function getEpubChapter(id: string, index: number) {
+  return (await api.get<{ index: number; html: string }>(`${BASE}/books/${id}/epub/${index}`)).data;
+}
+/** The short-lived signed URL of one audio track of a book. */
+export async function playBookTrack(bookId: string, trackId: string) {
+  return (await api.post<{ id: string; url: string }>(`${BASE}/books/${bookId}/tracks/${trackId}/play`)).data;
 }
 /** A short-lived download URL of the original PDF (403 PURCHASE_REQUIRED unless the whole book is open to the student). */
 export async function getBookDownloadLink(id: string) {

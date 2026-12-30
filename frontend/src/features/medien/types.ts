@@ -51,8 +51,14 @@ export interface BookCard extends MediaCard {
   year: number | null;
   file_format: string | null;
   has_file: boolean;
+  /** audio tracks of the book (the listening CD of a reader, or an audio book) */
+  track_count?: number;
   progress?: Progress | null;
 }
+
+export interface BookTrack { id: string; position: number; title: string; duration_ms: number | null; file_size: number | null }
+
+export interface EpubInfo { title: string; chapters: { title: string | null }[]; progress: Progress | null }
 
 export interface SongCard extends MediaCard {
   artist: string | null;
@@ -88,6 +94,7 @@ export interface BookDetail extends BookCard {
   preview_available: boolean;
   can_download: boolean;
   my_payment: MyPayment | null;
+  tracks: BookTrack[];
 }
 
 /** `POST /medien/books/{id}/open`: "full" = the whole PDF, "preview" = a separate PDF with only the first `preview_pages` pages. */

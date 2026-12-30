@@ -200,6 +200,16 @@ export const uploadBookFile = async (id: string, file: File, onProgress?: Progre
   return (await api.post<AdminItem>(`${BASE}/books/${id}/file`, form, multipart(onProgress))).data;
 };
 
+export interface AdminBookTrack { id: string; position: number; title: string; duration_ms: number | null; file_size: number | null }
+export const getBookTracks = async (id: string) => (await api.get<AdminBookTrack[]>(`${BASE}/books/${id}/tracks`)).data;
+/** One audio file per request (≤ 100 MB); it is appended after the existing tracks. */
+export const addBookTrack = async (id: string, file: File, onProgress?: Progress) => {
+  const form = new FormData();
+  form.append("file", file);
+  return (await api.post<AdminBookTrack>(`${BASE}/books/${id}/tracks`, form, multipart(onProgress))).data;
+};
+export const deleteBookTrack = async (id: string, trackId: string) => { await api.delete(`${BASE}/books/${id}/tracks/${trackId}`); };
+
 /** A book PDF up to 1 GB: bigger than `BOOK_SINGLE_LIMIT` goes in chunks (the single request is limited by the proxy), same flow as the film video. */
 export const BOOK_SINGLE_LIMIT = 50 * 1024 * 1024;
 export const BOOK_MAX_BYTES = 1024 * 1024 * 1024;

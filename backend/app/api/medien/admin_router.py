@@ -17,7 +17,7 @@ from app.models.medien import KIND_BOOK, KIND_FILM, KIND_SONG, MediaCategory
 from app.models.user import User
 from app.core.client_ip import client_ip
 from app.services.medien import admin as svc
-from app.services.medien import book_payments
+from app.services.medien import book_payments, tracks
 from app.services.medien import common as c
 
 router = APIRouter(prefix="/admin/medien", tags=["Medien (staff)"])
@@ -265,7 +265,24 @@ def book_file_abort(book_id: UUID, upload_id: str, db: Session = Depends(get_db)
 
 @router.get("/books/{book_id}/file")
 def book_preview(book_id: UUID, db: Session = Depends(get_db), _: User = Depends(require_admin_panel_access)):
-    return _file_response(c.file_path(svc.get_item(db, BOOK_KIND, book_id).file_key), "application/pdf")
+    path = c.file_path(svc.get_item(db, BOOK_KIND, book_id).file_key)
+    return _file_response(path, c.CONTENT_TYPES["epub" if path and path.suffix == ".epub" else "pdf"])
+
+
+@router.get("/books/{book_id}/tracks")
+def list_tracks(book_id: UUID, db: Session = Depends(get_db), _: User = Depends(require_admin_panel_access)):
+    return [tracks.card(t) for t in tracks.of_book(db, svc.get_item(db, BOOK_KIND, book_id).id)]
+
+
+@router.post("/books/{book_id}/tracks")
+async def add_track(book_id: UUID, file: UploadFile = File(...), db: Session = Depends(get_db), user: User = Depends(require_content_editor)):
+    """One audio file per request; the track is appended at the end, its title comes from the file name."""
+    return tracks.card(await tracks.add(db, user, svc.get_item(db, BOOK_KIND, book_id), file))
+
+
+@router.delete("/books/{book_id}/tracks/{track_id}", status_code=204)
+async def delete_track(book_id: UUID, track_id: UUID, db: Session = Depends(get_db), user: User = Depends(require_content_editor)):
+    await tracks.delete(db, user, svc.get_item(db, BOOK_KIND, book_id), track_id)
 
 
 # ---------------- book payments (Super Admin: money-related, like the other payment approvals) ----------------

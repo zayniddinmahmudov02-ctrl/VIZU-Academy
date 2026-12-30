@@ -90,6 +90,20 @@ class MediaBook(_Content, BaseModel):
     page_count: Mapped[int | None] = mapped_column(Integer, nullable=True)
 
 
+class MediaBookTrack(BaseModel):
+    """One audio track of a book: the listening CD of a reader, or an audio book (a book without a text file). Access = the book's access."""
+
+    __tablename__ = "media_book_tracks"
+
+    book_id: Mapped[UUID] = _uuid_fk("media_books", "fk_media_book_tracks_book_id", null=False, on_delete="CASCADE")
+    position: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    title: Mapped[str] = mapped_column(String(255), nullable=False)
+    file_key: Mapped[str] = mapped_column(String(300), nullable=False)
+    content_type: Mapped[str] = mapped_column(String(100), nullable=False)
+    file_size: Mapped[int | None] = mapped_column(BigInteger, nullable=True)
+    duration_ms: Mapped[int | None] = mapped_column(Integer, nullable=True)
+
+
 class Song(_Content, BaseModel):
     __tablename__ = "songs"
     __table_args__ = _common_checks("songs")

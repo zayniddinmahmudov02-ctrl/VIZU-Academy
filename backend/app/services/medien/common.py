@@ -23,6 +23,7 @@ from app.core.storage.protected_local import ProtectedMedienStorage
 from app.models.medien import (ACCESS_COURSE, ACCESS_FREE, ACCESS_PAID, KIND_BOOK, KIND_FILM, KIND_SONG, PURCHASE_GRANTED, STATUS_PUBLISHED, Film, MediaBook,
                                MediaPurchase, Song)
 from app.models.user import User
+from app.services.medien import epub
 from app.services.vizu_pay.access import can_access_level_content
 
 storage = ProtectedMedienStorage()
@@ -61,6 +62,11 @@ def sniff_pdf(head: bytes) -> str | None:
     return "pdf" if head[:5] == b"%PDF-" else None
 
 
+def sniff_book(head: bytes) -> str | None:
+    """A book file of the Bibliothek: PDF or EPUB, by content."""
+    return sniff_pdf(head) or ("epub" if epub.is_epub(head) else None)
+
+
 def sniff_audio(head: bytes) -> str | None:
     """MP3, WAV, M4A, AAC (raw ADTS), OGG, FLAC — by content, never by the file name."""
     if head[:3] == b"ID3":
@@ -93,7 +99,7 @@ def sniff_video(head: bytes) -> str | None:
 
 CONTENT_TYPES = {"jpg": "image/jpeg", "png": "image/png", "webp": "image/webp", "pdf": "application/pdf", "mp3": "audio/mpeg",
                  "wav": "audio/wav", "m4a": "audio/mp4", "ogg": "audio/ogg", "flac": "audio/flac", "aac": "audio/aac", "mp4": "video/mp4",
-                 "mov": "video/quicktime", "webm": "video/webm", "vtt": "text/vtt"}
+                 "mov": "video/quicktime", "webm": "video/webm", "vtt": "text/vtt", "epub": "application/epub+zip"}
 # headers for private files: never cached, never sniffed into another type
 PRIVATE_HEADERS = {"Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff"}
 
@@ -108,7 +114,7 @@ def safe_filename(title: str | None, ext: str = "pdf") -> str:
 
 async def save_upload(file: UploadFile, folder: str, sniff, max_bytes: int, what: str) -> tuple[str, str, int]:
     """Validate by content and store under a random name; returns (storage key, extension, size)."""
-    head = await file.read(16)
+    head = await file.read(64)  # enough for the EPUB signature, the other formats need far less
     await file.seek(0)
     ext = sniff(head)
     if ext is None:

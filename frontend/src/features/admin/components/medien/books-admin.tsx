@@ -11,7 +11,8 @@ import ConfirmDialog from "@/components/admin/confirm-dialog";
 import FormDialog from "@/components/admin/form-dialog";
 import { mediaUrl } from "@/features/medien/services/medien-service";
 import {
-  createItem, deleteItem, getCategories, getStats, listItems, medienError, updateItem, BOOK_MAX_BYTES, uploadBookFileLarge, uploadCover, type AdminItem,
+  addBookTrack, createItem, deleteBookTrack, deleteItem, getBookTracks, getCategories, getStats, listItems, medienError, updateItem, BOOK_MAX_BYTES, uploadBookFileLarge, uploadCover,
+  type AdminItem,
 } from "@/features/admin/services/medien-admin-service";
 
 import BookPaymentsAdmin from "./book-payments-admin";
@@ -27,7 +28,7 @@ export default function BooksAdmin() {
   const pendingPayments = stats.data?.pending_book_payments ?? 0;
   return (
     <div data-testid="books-admin">
-      <AdminPageHeader title="Medien · Bibliothek" description="Bücher hochladen und verwalten: Cover, PDF, Kategorie, Niveau, kostenlos oder kostenpflichtig, Leseprobe, Sonderangebote — und die Zahlungsanfragen der Studenten." />
+      <AdminPageHeader title="Medien · Bibliothek" description="Bücher hochladen und verwalten: Cover, PDF / EPUB, Audio, Kategorie, Niveau, kostenlos oder kostenpflichtig, Leseprobe, Sonderangebote — und die Zahlungsanfragen der Studenten." />
       <MedienTabs />
       <div className="mb-5 flex flex-wrap gap-2" role="tablist" aria-label="Bibliothek">
         <button type="button" role="tab" aria-selected={view === "books"} onClick={() => setView("books")} data-testid="books-tab-books"
@@ -121,6 +122,51 @@ function BooksPanel() {
   );
 }
 
+/** The book's audio (listening CD / audio book): add several files at once (in their name order), remove single tracks. */
+function BookTracks({ bookId }: { bookId: string }) {
+  const queryClient = useQueryClient();
+  const key = ["admin-medien-tracks", bookId];
+  const list = useQuery({ queryKey: key, queryFn: () => getBookTracks(bookId) });
+  const [busy, setBusy] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const refresh = () => void queryClient.invalidateQueries({ queryKey: key });
+
+  async function add(files: FileList | null) {
+    if (!files?.length) return;
+    setError(null);
+    const ordered = [...files].sort((a, b) => a.name.localeCompare(b.name, "de", { numeric: true }));
+    try {
+      for (const [i, file] of ordered.entries()) {
+        setBusy(`Audio ${i + 1} / ${ordered.length} wird hochgeladen …`);
+        await addBookTrack(bookId, file);
+      }
+    } catch (err) {
+      setError(medienError(err));
+    } finally {
+      setBusy(null);
+      refresh();
+    }
+  }
+  const remove = useMutation({ mutationFn: (id: string) => deleteBookTrack(bookId, id), onSuccess: refresh, onError: (e) => setError(medienError(e)) });
+
+  return (
+    <div data-testid="book-tracks">
+      <AdminLabel htmlFor="f-tracks">Audio ({list.data?.length ?? 0})</AdminLabel>
+      <ul className="mb-2 max-h-40 space-y-1 overflow-y-auto text-sm">
+        {(list.data ?? []).map((tr) => (
+          <li key={tr.id} className="flex items-center justify-between gap-2" data-testid="book-track-row">
+            <span className="truncate">{tr.position}. {tr.title}</span>
+            <AdminButton size="sm" variant="danger" onClick={() => remove.mutate(tr.id)} disabled={!!busy} aria-label={`${tr.title} löschen`} title="Löschen"><Trash2 size={13} /></AdminButton>
+          </li>
+        ))}
+      </ul>
+      <input id="f-tracks" type="file" multiple accept="audio/*" disabled={!!busy} onChange={(e) => { void add(e.target.files); e.target.value = ""; }} className="block text-sm" data-testid="book-track-file" />
+      {busy && <p className="mt-1 text-sm text-[var(--admin-text-muted)]">{busy}</p>}
+      {error && <p role="alert" className="mt-1 text-sm text-[var(--admin-danger)]">{error}</p>}
+    </div>
+  );
+}
+
 function BookDialog({ initial, categories, onClose }: { initial: AdminItem | null; categories: { id: string; name: string }[]; onClose: () => void }) {
   const [item, setItem] = useState<AdminItem | null>(initial);
   const [values, setValues] = useState<ContentValues>(initial ? contentFrom(initial) : emptyContent());
@@ -175,8 +221,9 @@ function BookDialog({ initial, categories, onClose }: { initial: AdminItem | nul
         </div>
         <div className="grid gap-3 sm:grid-cols-2">
           <FilePick label={item?.has_cover ? "Cover ersetzen" : "Cover (JPG, PNG, WebP)"} accept="image/jpeg,image/png,image/webp" file={cover} onFile={setCover} testId="book-cover-file" />
-          <FilePick label={item?.file_status === "ok" ? "PDF ersetzen" : "Buchdatei (PDF)"} accept="application/pdf" file={pdf} onFile={setPdf} testId="book-pdf-file" hint={item ? `Aktuell: ${FILE_DE[item.file_status]}${item.file_size ? ` · ${fileSize(item.file_size)}` : ""}` : "max. 1 GB (große Dateien werden in Teilen hochgeladen)"} />
+          <FilePick label={item?.file_status === "ok" ? "Buchdatei ersetzen" : "Buchdatei (PDF oder EPUB)"} accept="application/pdf,application/epub+zip,.epub" file={pdf} onFile={setPdf} testId="book-pdf-file" hint={item ? `Aktuell: ${FILE_DE[item.file_status]}${item.file_size ? ` · ${fileSize(item.file_size)}` : ""}` : "max. 1 GB (große Dateien werden in Teilen hochgeladen)"} />
         </div>
+        {item && <BookTracks bookId={item.id} />}
         {busy && busy.includes("hochgeladen") && <ProgressBar percent={percent} />}
         {note && <p role="status" className={`text-sm ${note.ok ? "text-[var(--admin-success)]" : "text-[var(--admin-danger)]"}`} data-testid="book-note">{note.text}</p>}
       </div>
