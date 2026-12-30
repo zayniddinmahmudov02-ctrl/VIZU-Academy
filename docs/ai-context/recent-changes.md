@@ -4,6 +4,7 @@ Newest first, about 10 entries (one row, ≤ 600 characters); move older ones to
 
 | Date | Change | Modules | Key files / docs |
 |---|---|---|---|
+| 2026-12-30 | **Intro: cartoon voice (owner)**: the penguin's line is now the cartoon take (`penguin-hello-2.mp3`). DEPLOYED `4720bbb0`. | Entry | `features/intro/intro-sound.ts`, `public/intro/`, E2E `intro` |
 | 2026-12-30 | **Intro with voice and snow (owner)**: penguin says its line, hop sounds, real winter photo of Neuschwanstein, falling snow, powder where it lands, penguin stands higher, speaker button. DEPLOYED `6357cf77`. | Entry | `features/intro/*`, `public/intro/`, E2E `intro`, module-registry §35 |
 | 2026-12-30 | **No welcome page; intro on every entry (owner)** — DEPLOYED `b8fef0b6`: after the intro a session opens its panel, any other device `/login` (which now offers the app). | Entry, Auth | `app/page.tsx`, `features/intro/*`, `home-redirect.tsx`, `login-card.tsx` |
 | 2026-12-30 | **Level page speed-up** — DEPLOYED `b8fef0b6`: each table is read once for the whole level (`services/lms/lesson_batch.py`); 1722 -> 44 queries, identical on real data. | LMS | `lms/progress.py`, `lesson_skills/*`, `test_level_page_batch` |
