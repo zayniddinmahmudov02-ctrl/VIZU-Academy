@@ -76,6 +76,14 @@ function starPoint(dots: Point[], after: number, off: number, final: boolean): P
 }
 const STAR_PATH = "M0 -13 3.8 -4.6 13 -4 5.9 2.2 8.2 11 0 6.3 -8.2 11 -5.9 2.2 -13 -4 -3.8 -4.6Z";
 
+/** "/kurse?level=A1" (the buttons of the intro screen on "/") opens the map with that level's panel. */
+function linkedPanel(levels: LmsLevelSummary[]): { level: string; lesson: number | null } | null {
+  if (typeof window === "undefined") return null;
+  const wanted = new URLSearchParams(window.location.search).get("level")?.toUpperCase();
+  const found = levels.find((l) => l.level === wanted);
+  return found ? { level: found.level, lesson: null } : null;
+}
+
 /** "Mein Weg nach Deutschland": the course map — a road from home (Uzbekistan) to the Brandenburger Tor with a "Start" circle, one numbered
  * dot per lesson and, after each level's lessons, that level's circle (A1 blue ... C1 violet). Every number (lessons per level, done) comes
  * from the server (`levels` = GET /lms/levels, the lesson cards = GET /lms/levels/{level}); a big or a small circle opens the level panel
@@ -86,7 +94,7 @@ export default function WegMap({ levels }: { levels: LmsLevelSummary[] }) {
   const road = vertical ? ROAD_V : ROAD;
   const roadRef = useRef<SVGPathElement>(null);
   const [layout, setLayout] = useState<Layout | null>(null);
-  const [open, setOpen] = useState<{ level: string; lesson: number | null } | null>(null);
+  const [open, setOpen] = useState<{ level: string; lesson: number | null } | null>(() => linkedPanel(levels));
   const router = useRouter();
   const queryClient = useQueryClient();
   const [going, setGoing] = useState<string | null>(null); // "A1-3": the lesson dot that is being opened

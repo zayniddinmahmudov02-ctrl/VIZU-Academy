@@ -4,7 +4,7 @@ import { existsSync, readFileSync } from "node:fs";
 
 import { expect, test, type Page } from "@playwright/test";
 
-import { ADMIN, API_URL, loginViaForm, useLanguage } from "./helpers";
+import { ADMIN, API_URL, loginViaForm, skipIntro, useLanguage } from "./helpers";
 
 // VIZU DEUTSCH APP: public /download page (Android APK card, iPhone install guide, desktop QR), Super Admin
 // App Management (upload → refuse debug build → publish → download + checksum), and the in-app update prompt
@@ -211,6 +211,7 @@ test("installed Android app 1.0.0 is offered the 1.0.1 update; browsers are not"
   const latest = await page.request.get(`${API_URL}/api/v1/app/releases/latest`);
   test.skip(latest.status() !== 200, "needs the published release from the previous test");
   await useLanguage(page, "de");
+  await skipIntro(page);
   await page.goto("/");
   await expect(page.getByTestId("app-update-prompt")).toHaveCount(0);
   await expect(page.getByTestId("app-download-link")).toBeVisible();

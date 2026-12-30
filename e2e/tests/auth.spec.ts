@@ -1,8 +1,10 @@
 import { expect, test } from "@playwright/test";
 
-import { API_URL, PASSWORD, createStudent, loginViaForm, useLanguage } from "./helpers";
+import { API_URL, PASSWORD, createStudent, loginViaForm, skipIntro, useLanguage } from "./helpers";
 
 test.describe("welcome page", () => {
+  test.beforeEach(({ page }) => skipIntro(page));
+
   test("shows both choices and the first goes to Login", async ({ page }) => {
     await page.goto("/");
     await expect(page.getByRole("heading", { name: "Willkommen bei VIZU-DEUTSCH" })).toBeVisible();

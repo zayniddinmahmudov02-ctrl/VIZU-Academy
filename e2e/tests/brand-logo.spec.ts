@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 
-import { ADMIN, API_URL, apiToken, createStudent, loginViaForm, PASSWORD, useLanguage } from "./helpers";
+import { ADMIN, API_URL, apiToken, createStudent, loginViaForm, PASSWORD, skipIntro, useLanguage } from "./helpers";
 
 /** The official VIZU-DEUTSCH logo (owner's file, 2026-11-24) is the only logo: every place shows the /branding image — square,
  * not stretched, not cut by its container, sharp enough for the screen — never the old hand-drawn mark; favicon,
@@ -75,6 +75,7 @@ async function eachSize(page: Page, isMobile: boolean, run: (size: string) => Pr
 test("public pages: login, register, forgot password, welcome, download, offline", async ({ page, isMobile }) => {
   test.setTimeout(180_000);
   await useLanguage(page, "de");
+  await skipIntro(page);
   await eachSize(page, isMobile, async (size) => {
     for (const path of ["/", "/login", "/register", "/forgot-password", "/download", "/download/android", "/offline"]) {
       await page.goto(path);

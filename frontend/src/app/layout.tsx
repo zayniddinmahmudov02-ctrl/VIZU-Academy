@@ -13,6 +13,7 @@ import NetworkStatus from "@/components/pwa/network-status";
 import TelegramWebAppInit from "@/components/telegram/telegram-webapp-init";
 import TelegramWebAppScript from "@/components/telegram/telegram-webapp-script";
 import { ASSET_RECOVERY_SCRIPT } from "@/components/pwa/asset-recovery-script";
+import { INTRO_BOOT_SCRIPT } from "@/features/intro/intro-boot";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -76,6 +77,8 @@ export default function RootLayout({
       <head>
         {/* first visit (no service worker yet): build files that fail at the network level are requested again */}
         <script dangerouslySetInnerHTML={{ __html: ASSET_RECOVERY_SCRIPT }} />
+        {/* decides before the first paint whether a guest on "/" gets the opening screen (no flash of the page behind) */}
+        <script dangerouslySetInnerHTML={{ __html: INTRO_BOOT_SCRIPT }} />
       </head>
       <body>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
