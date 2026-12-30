@@ -145,7 +145,7 @@ export default function IntroScreen() {
       <div className="intro-hero" id="intro-hero">
         <picture>
           <source media={INTRO_PHONE_QUERY} srcSet="/intro/castle-tall-1.webp" />
-          {/* eslint-disable-next-line @next/next/no-img-element -- two hand-cut crops of one photograph, served as they are */}
+          {/* two hand-cut crops of one CC0 photograph (Haitao Zeng, Wikimedia Commons), served as they are */}
           <img className="intro-photo" src="/intro/castle-wide-1.webp" alt="Qorli Alp togʻlari orasida Noyshvanshtayn qasri" fetchPriority="high" />
         </picture>
         <canvas id="intro-ground" className="intro-canvas intro-ground" aria-hidden="true" />

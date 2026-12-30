@@ -37,9 +37,11 @@ export function createIntroSnow(root: HTMLElement, moving: boolean): IntroSnow {
 
   const flake = dot([[0, "rgba(255,255,255,1)"], [0.55, "rgba(255,255,255,.9)"], [1, "rgba(255,255,255,0)"]]);
   const near = dot([[0, "rgba(255,255,255,.85)"], [0.4, "rgba(255,255,255,.55)"], [1, "rgba(255,255,255,0)"]]);
-  const powder = dot([[0, "#fff"], [0.55, "rgba(240,247,255,.95)"], [0.8, "rgba(160,190,228,.6)"], [1, "rgba(160,190,228,0)"]]);
+  // thrown snow: white all through, no rim (a rim reads as bubbles or water)
+  const crumb = dot([[0, "rgba(255,255,255,1)"], [0.5, "rgba(255,255,255,.95)"], [0.75, "rgba(236,244,255,.6)"], [1, "rgba(225,236,252,0)"]]);
+  const mist = dot([[0, "rgba(255,255,255,.95)"], [0.35, "rgba(240,247,255,.6)"], [0.7, "rgba(214,229,249,.22)"], [1, "rgba(214,229,249,0)"]]);
 
-  let w = 0, h = 0, frame = 0, last = 0, clock = 0;
+  let w = 0, h = 0, frame = 0, last = 0, clock = 0; // last = 0: no frame drawn yet
   let far: Flake[] = [], close: Flake[] = [];
   let grains: Grain[] = [];
   let puffs: Puff[] = [];
@@ -71,7 +73,7 @@ export function createIntroSnow(root: HTMLElement, moving: boolean): IntroSnow {
       fill.addColorStop(0.35, colours[1]);
       fill.addColorStop(1, colours[2]);
       ground.shadowColor = colours[0];
-      ground.shadowBlur = 16;
+      ground.shadowBlur = 9;
       ground.fillStyle = fill;
       ground.fill();
       ground.shadowBlur = 0;
@@ -118,10 +120,10 @@ export function createIntroSnow(root: HTMLElement, moving: boolean): IntroSnow {
     if (!moving) return;
     const area = w * h;
     far = [
-      ...Array.from({ length: Math.min(150, Math.round(area / 7000)) }, () => newFlake(between(0.8, 1.9), between(22, 45), between(0.5, 0.85))),
-      ...Array.from({ length: Math.min(60, Math.round(area / 20000)) }, () => newFlake(between(1.9, 3.3), between(45, 75), between(0.75, 1))),
+      ...Array.from({ length: Math.min(220, Math.round(area / 3800)) }, () => newFlake(between(0.9, 2.1), between(24, 48), between(0.6, 0.95))),
+      ...Array.from({ length: Math.min(90, Math.round(area / 11000)) }, () => newFlake(between(2.2, 3.8), between(48, 80), between(0.8, 1))),
     ];
-    close = Array.from({ length: Math.min(16, Math.round(area / 70000) + 4) }, () => newFlake(between(4, 8), between(80, 130), between(0.45, 0.75)));
+    close = Array.from({ length: Math.min(22, Math.round(area / 45000) + 6) }, () => newFlake(between(4.5, 9.5), between(85, 140), between(0.5, 0.8)));
   }
 
   function fall(g: CanvasRenderingContext2D, flakes: Flake[], sprite: HTMLCanvasElement, dt: number) {
@@ -152,16 +154,23 @@ export function createIntroSnow(root: HTMLElement, moving: boolean): IntroSnow {
         const t = p.age / p.life;
         const r = p.from + (p.to - p.from) * Math.sqrt(t);
         p.x += p.vx * dt;
-        front.globalAlpha = 0.75 * (1 - t);
-        front.drawImage(powder, p.x - r, p.y - r * 0.6, r * 2, r * 1.2);
+        p.y -= r * 0.35 * dt; // the cloud lifts as it spreads
+        front.globalAlpha = 0.85 * (1 - t);
+        front.drawImage(mist, p.x - r, p.y - r * 0.7, r * 2, r * 1.4);
       }
       grains = grains.filter((p) => (p.age += dt) < p.life && (p.vy < 0 || p.y < floor));
       for (const p of grains) {
-        p.vy += 850 * k * dt;
+        p.vy += 900 * k * dt;
         p.x += p.vx * dt;
         p.y += p.vy * dt;
+        // stretched along the flight, as a fast grain looks
+        const long = p.r * Math.min(1.7, 1 + Math.hypot(p.vx, p.vy) / (700 * k));
         front.globalAlpha = Math.min(1, 2.2 * (1 - p.age / p.life));
-        front.drawImage(powder, p.x - p.r, p.y - p.r, p.r * 2, p.r * 2);
+        front.save();
+        front.translate(p.x, p.y);
+        front.rotate(Math.atan2(p.vy, p.vx));
+        front.drawImage(crumb, -long, -p.r, long * 2, p.r * 2);
+        front.restore();
       }
       fall(front, close, near, dt);
     }
@@ -184,18 +193,18 @@ export function createIntroSnow(root: HTMLElement, moving: boolean): IntroSnow {
       const x = box.left - hero.getBoundingClientRect().left + size / 2;
       const y = mover.offsetTop + size * FEET;
       const landing = kind === "landing";
-      for (let i = 0; i < (landing ? 90 : 45); i++) {
+      for (let i = 0; i < (landing ? 260 : 140); i++) {
         const side = Math.random() < 0.5 ? -1 : 1;
         grains.push({
-          x: x + side * size * between(0.05, 0.3), y: y - between(0, size * 0.03),
-          vx: side * between(20, landing ? 300 : 200) * k, vy: -between(60, landing ? 340 : 270) * k,
-          r: between(1.6, 6) * k + 0.6, age: 0, life: between(0.45, 1),
+          x: x + side * size * between(0.08, 0.4), y: y - between(0, size * 0.06),
+          vx: side * (landing ? 420 : 270) * k * Math.random() ** 0.6, vy: -(landing ? 700 : 560) * k * between(0.15, 1) * Math.random() ** 0.35,
+          r: (0.7 + 3.4 * Math.random() ** 3) * k + 0.4, age: 0, life: between(0.55, 1.3),
         });
       }
-      for (let i = 0; i < (landing ? 12 : 7); i++) {
+      for (let i = 0; i < (landing ? 22 : 12); i++) {
         const side = i % 2 ? 1 : -1;
-        puffs.push({ x: x + side * size * between(0.08, 0.34), y: y - size * between(0, 0.05), vx: side * between(15, 90) * k,
-                     from: size * 0.04, to: size * between(0.1, 0.19), age: 0, life: between(0.4, 0.75) });
+        puffs.push({ x: x + side * size * between(0.12, 0.46), y: y - size * between(0, 0.16), vx: side * between(30, 170) * k,
+                     from: size * 0.07, to: size * between(0.16, 0.3), age: 0, life: between(0.5, 0.95) });
       }
     },
     stop: () => {

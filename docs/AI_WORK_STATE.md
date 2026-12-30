@@ -1,5 +1,8 @@
 # AI work state (2026-12-30, overwrite each session)
-## Server now: `b8fef0b6` (2026-12-30), slot `.next-b`, ref `refs/vizu/deploy-20261230d`, next ref 20261230e, Alembic `e4b7a1c9d3f5`
+## Server now: `6357cf77` (2026-12-30), slot `.next-a`, ref `refs/vizu/deploy-20261230e`, next ref 20261230f, Alembic `e4b7a1c9d3f5`
+## Intro: voice, hop sounds, photo, snow (DEPLOYED 2026-12-30 `6357cf77`, owner: "ha deploy qil")
+- Server now `6357cf77`, slot `.next-a`, next ref `20261230f`. wt2 branch `intro-screen`: uncommitted / half pushed (`8380b680` lacks `public/intro/castle-*.webp`): owner commits the rest.
+- Checked: tsc / eslint, unit 234, E2E intro + auth + mobile-app 66, live guest (phone + desktop). Not checked: the voice by ear (assistant), a real phone / iPhone / the app.
 ## No welcome page + intro on every entry + level page speed-up (DEPLOYED 2026-12-30, owner: "deploy it all")
 - Checked: full backend 2274 passed / 25 failed (24 also in the earlier run; `test_coin_rewards` seeded-rule test fails on the previous code too), unit 234, tsc / eslint, E2E 91 + 15 passed (`lesson-gating` only with `SALE_ACTION_ENDS_AT` empty: the action hides the single-level price).
 - Checked live as a guest (phone + desktop): intro on each entry -> `/login`, 0 console errors. Not checked: signed-in path on production (tested locally), a real phone / the app.

@@ -159,6 +159,7 @@ export function createIntroSound({ onAudible, onSpeak }: IntroSoundEvents): Intr
       if (muted) {
         waiting = false;
         hush();
+        onSpeak(0); // the beak stops with the voice
       } else {
         waiting = true;
         wake();

@@ -2,9 +2,9 @@ import { expect, test, type Page } from "@playwright/test";
 
 import { ADMIN, apiToken, createStudent, loginViaForm, openMapLevel, PASSWORD } from "./helpers";
 
-/** The opening screen of "/" (features/intro), on every entry: the penguin, its line and one button. "Saytni ochish" =
- * one hop, the screen goes away; a device with a session lands in the student panel (admin too), any other on the sign-in
- * page. Local stack only. */
+/** The opening screen of "/" (features/intro), on every entry: in the falling snow the penguin, its line, one button and a
+ * speaker button. "Saytni ochish" = one hop, the screen goes away; a device with a session lands in the student panel
+ * (admin too), any other on the sign-in page. Local stack only. */
 
 const LINE = "Men nemis tilini VIZU bilan oʻrganyapman.";
 
@@ -40,7 +40,9 @@ const hops = (page: Page) => page.evaluate(() => {
   return seen.filter((y, i) => y > 40 && (seen[i - 1] ?? 0) <= 40).length;
 });
 
-test("guest: only the penguin, its line and one button; it opens the sign-in page, on every entry", async ({ page }) => {
+const speaker = (page: Page) => page.getByTestId("intro-sound");
+
+test("guest: the penguin, its line and one button (plus the speaker); it opens the sign-in page, on every entry", async ({ page }) => {
   const errors = watchErrors(page);
   await page.goto("/");
   await expect(intro(page)).toBeVisible();
@@ -50,15 +52,18 @@ test("guest: only the penguin, its line and one button; it opens the sign-in pag
   await expect(line(page)).toContainText(LINE);
   await expect(line(page)).toContainText("Sen ham oʻrgan!");
   await expect(page.locator("#intro-jumper")).toHaveClass(/intro-wave/);
-  // nothing else to read or press
-  await expect(intro(page).locator("button, a, img, header, h1, audio")).toHaveCount(1);
+  // nothing else to read or press: the button, the speaker and the photograph behind
+  await expect(intro(page).locator("button")).toHaveCount(2);
+  await expect(intro(page).locator("a, header, h1, audio")).toHaveCount(0);
+  await expect(intro(page).locator("img")).toHaveCount(1);
+  expect(await page.locator(".intro-photo").evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
   expect((await intro(page).innerText()).replace(/\s+/g, " ").trim()).toBe(`${LINE} Sen ham oʻrgan! Saytni ochish`);
 
   await expect(page.locator("body > main")).toHaveAttribute("inert", "");
   expect(await page.evaluate(() => getComputedStyle(document.body).overflow)).toBe("hidden");
-  for (const key of ["Tab", "Tab", "Shift+Tab"]) {
+  for (const [key, on] of [["Tab", button], ["Tab", speaker], ["Tab", button], ["Shift+Tab", speaker], ["Shift+Tab", button]] as const) {
     await page.keyboard.press(key);
-    await expect(button(page)).toBeFocused();
+    await expect(on(page)).toBeFocused();
   }
   expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
 
@@ -134,10 +139,32 @@ test.describe("before the page's scripts arrive", () => {
     });
     await page.goto("/", { waitUntil: "commit" });
     await expect(intro(page)).toBeVisible();
-    if (isMobile) await expect(page.locator("#intro-scene")).toHaveAttribute("viewBox", "638 -300 540 1200");
+    const photo = isMobile ? /castle-tall-1\.webp$/ : /castle-wide-1\.webp$/; // picked without any script
+    await expect.poll(() => page.locator(".intro-photo").evaluate((img: HTMLImageElement) => img.currentSrc)).toMatch(photo);
     await expect(intro(page)).toBeHidden({ timeout: 12_000 });
     await expect(page.getByRole("link", { name: "Kirish" })).toBeVisible();
   });
+});
+
+test("the speaker button turns the penguin's voice and hop sounds off, also for the next visits", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/");
+  await arrived(page);
+  expect((await page.request.get("/intro/penguin-hello-1.mp3")).ok()).toBe(true);
+  // whether the browser allows sound before a touch is its own choice; the press makes it "on" either way
+  if ((await speaker(page).getAttribute("aria-pressed")) !== "true") await speaker(page).click();
+  await expect(speaker(page)).toHaveAttribute("aria-pressed", "true");
+  await speaker(page).click();
+  await expect(speaker(page)).toHaveAttribute("aria-pressed", "false");
+  await expect(speaker(page)).toHaveAttribute("aria-label", "Ovozni yoqish");
+  await page.reload();
+  await arrived(page);
+  await page.mouse.click(200, 120); // a touch does not switch it on again
+  await expect(speaker(page)).toHaveAttribute("aria-pressed", "false");
+  await speaker(page).click();
+  await expect(speaker(page)).toHaveAttribute("aria-pressed", "true");
+  await expect(intro(page)).toBeVisible();
+  expect(errors).toEqual([]);
 });
 
 /** Signs the browser in without the form (the tokens the login page would store). */

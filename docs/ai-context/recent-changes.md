@@ -4,6 +4,7 @@ Newest first, about 10 entries (one row, ≤ 600 characters); move older ones to
 
 | Date | Change | Modules | Key files / docs |
 |---|---|---|---|
+| 2026-12-30 | **Intro with voice and snow (owner)**: penguin says its line, hop sounds, real winter photo of Neuschwanstein, falling snow, powder where it lands, penguin stands higher, speaker button. DEPLOYED `6357cf77`. | Entry | `features/intro/*`, `public/intro/`, E2E `intro`, module-registry §35 |
 | 2026-12-30 | **No welcome page; intro on every entry (owner)** — DEPLOYED `b8fef0b6`: after the intro a session opens its panel, any other device `/login` (which now offers the app). | Entry, Auth | `app/page.tsx`, `features/intro/*`, `home-redirect.tsx`, `login-card.tsx` |
 | 2026-12-30 | **Level page speed-up** — DEPLOYED `b8fef0b6`: each table is read once for the whole level (`services/lms/lesson_batch.py`); 1722 -> 44 queries, identical on real data. | LMS | `lms/progress.py`, `lesson_skills/*`, `test_level_page_batch` |
 | 2026-12-30 | **Sign-in through @vizu_academy_bot; verification left the site (owner)** — DEPLOYED `19c5796c` (with the course bot; the Android app now opens the bot's link on its sign-in page): bot asks for a name and sends a one-time link; login / register are two pages with a switch, white / orange design with the penguin, Uzbek. New table `telegram_logins` (`e4b7a1c9d3f5`). Bot code changed locally, not on the server. | auth, verification, course bot | module-registry §1 |
