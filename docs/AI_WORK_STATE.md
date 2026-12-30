@@ -7,7 +7,8 @@
 - Checked: medien / books tests 172 passed, unit 237, tsc / eslint, build, E2E read-along + library + e-books 20 passed (desktop + Pixel 7); server row and file checksums.
 - Not checked: the signed-in reader on production, a real phone / iPhone. Timing comes from speech recognition, not checked by ear.
 ## German books in the Bibliothek (`989b7215`)
-- **Owner:** 44 drafts are in copyright or the translator is unknown; publish only with the rights. Not checked: signed-in Bibliothek on production, real iPhone.
+- Later the same day (owner: an audio book without a text does not open) the Grimm audio book got a 42-page PDF and the textless draft `Haifische` was removed: 72 new books (29 published, 43 DRAFT); backup `pre-grimm-pdf-20261230-193758`.
+- **Owner:** 43 drafts are in copyright or the translator is unknown; publish only with the rights. Not checked: signed-in Bibliothek on production, real iPhone.
 ## Intro screen / Telegram bot sign-in (deployed 2026-12-30)
 - Not checked: the voice by ear, a real sign-in in Telegram, the installed Android app. wt7: do not deploy from it.
 - **Owner:** bot token is public on GitHub (bot repo `.env`): revoke in BotFather, update bot + site `TELEGRAM_BOT_TOKEN`.
