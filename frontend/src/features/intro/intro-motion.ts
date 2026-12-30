@@ -1,12 +1,21 @@
 // The penguin's movements, taken from the owner's sample: three hops in (0.8 s each, after 0.6 s), squash and stretch on
 // landing with the shadow following, then the wing waves, the beak moves and the speech bubble appears. One more hop on the
-// spot when the site is opened. The background never moves.
+// spot when the site is opened. Takeoffs, landings and the arrival are called out (sound and snow hang on them).
 
-import { INTRO_PHONE_QUERY, INTRO_VIEWBOX } from "./intro-boot";
+import { INTRO_PHONE_QUERY } from "./intro-boot";
 
 export const INTRO_HELLO = "Men nemis tilini VIZU bilan oʻrganyapman.\nSen ham oʻrgan!";
 
+export interface IntroCues {
+  takeoff: () => void;
+  landing: () => void;
+  /** It stands in its place and has something to say. */
+  arrived: () => void;
+}
+
 export interface IntroMotion {
+  /** Moves the beak for this long. */
+  talk: (ms?: number) => void;
   /** Plays the entrance. */
   run: () => void;
   /** One hop on the spot; done when the penguin has landed. Still on its way in, it hurries first. */
@@ -18,10 +27,9 @@ const pose = (y: number, r: number, sx: number, sy: number) => `translateY(${y}p
 const RISE = "cubic-bezier(.2,.7,.5,1)";
 const FALL = "cubic-bezier(.5,0,.8,.35)";
 
-export function createIntroMotion(root: HTMLElement): IntroMotion {
+export function createIntroMotion(root: HTMLElement, cues: IntroCues): IntroMotion {
   const el = <T extends Element = HTMLElement>(name: string) => root.querySelector(`#intro-${name}`) as unknown as T;
   const hero = el("hero");
-  const scene = el<SVGSVGElement>("scene");
   const mover = el("mover");
   const jumper = el("jumper");
   const shade = el("shade");
@@ -30,21 +38,38 @@ export function createIntroMotion(root: HTMLElement): IntroMotion {
   const still = window.matchMedia("(prefers-reduced-motion: reduce)");
   let anims: Animation[] = [];
   let talkTimer = 0;
+  let due: { anim: Animation; at: number; run: () => void }[] = [];
+  let frame = 0;
 
-  const fit = () => scene.setAttribute("viewBox", narrow.matches ? INTRO_VIEWBOX.phone : INTRO_VIEWBOX.wide);
-  narrow.addEventListener("change", fit);
-  fit();
+  /** Calls `run` when the animation gets to `at` (its own time, so a hurried hop is called out in step too). */
+  function when(anim: Animation, at: number, run: () => void) {
+    due.push({ anim, at, run });
+    if (!frame) frame = requestAnimationFrame(watch);
+  }
+  function watch() {
+    due = due.filter((c) => {
+      const late = Number(c.anim.currentTime ?? 0) - c.at;
+      if (late < 0) return true;
+      if (late < 300) c.run(); // a tab that was in the background does not get the missed noises all at once
+      return false;
+    });
+    frame = due.length ? requestAnimationFrame(watch) : 0;
+  }
 
-  function talk() {
+  function talk(ms = 1500) {
     bubble.classList.remove("intro-wait");
     if (still.matches) return;
+    window.clearTimeout(talkTimer);
     jumper.classList.add("intro-talk");
-    talkTimer = window.setTimeout(() => jumper.classList.remove("intro-talk"), 1500);
+    talkTimer = window.setTimeout(() => jumper.classList.remove("intro-talk"), ms);
   }
 
   function reset() {
     anims.forEach((a) => a.cancel());
     anims = [];
+    due = [];
+    cancelAnimationFrame(frame);
+    frame = 0;
     window.clearTimeout(talkTimer);
     jumper.classList.remove("intro-talk", "intro-wave");
   }
@@ -54,6 +79,7 @@ export function createIntroMotion(root: HTMLElement): IntroMotion {
     if (still.matches || !jumper.animate) {
       mover.classList.add("intro-here");
       talk();
+      cues.arrived();
       return;
     }
     bubble.classList.add("intro-wait");
@@ -76,10 +102,15 @@ export function createIntroMotion(root: HTMLElement): IntroMotion {
     anims.push(shade.animate(sh, opt));
     const j = jumper.animate(k, opt);
     anims.push(j);
+    for (let i = 0; i < 3; i++) {
+      when(j, delay + i * hop, cues.takeoff);
+      when(j, delay + (i + 1) * hop, cues.landing);
+    }
     mover.classList.add("intro-here"); // shown only now: the animation already holds it outside the screen
     j.onfinish = () => {
       jumper.classList.add("intro-wave");
       talk();
+      cues.arrived();
     };
   }
 
@@ -102,6 +133,8 @@ export function createIntroMotion(root: HTMLElement): IntroMotion {
         { offset: 0.5, transform: "scale(.5)", opacity: 0.5 },
         { offset: 0.82, transform: "scale(1)", opacity: 1 },
       ], { duration: 850 }));
+      when(up, 0.18 * 850, cues.takeoff);
+      when(up, 0.82 * 850, cues.landing);
       await up.finished;
     } catch {
       // stopped on the way (the page was left): nothing to wait for
@@ -109,11 +142,9 @@ export function createIntroMotion(root: HTMLElement): IntroMotion {
   }
 
   return {
+    talk,
     run,
     hop,
-    stop: () => {
-      reset();
-      narrow.removeEventListener("change", fit);
-    },
+    stop: reset,
   };
 }

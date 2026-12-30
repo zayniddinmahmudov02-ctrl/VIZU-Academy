@@ -1,9 +1,10 @@
 "use client";
 
-import { useLayoutEffect, useRef, type CSSProperties } from "react";
+import { useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { useRouter } from "next/navigation";
 import { Montserrat } from "next/font/google";
 import { useQueryClient } from "@tanstack/react-query";
+import { Volume2, VolumeX } from "lucide-react";
 
 import { sessionHome } from "@/features/auth/components/session-redirect";
 import { CURRENT_USER_QUERY_KEY } from "@/features/auth/hooks/use-current-user";
@@ -11,18 +12,20 @@ import type { CurrentUser } from "@/features/auth/types/user";
 import { setActivePanel } from "@/lib/active-panel";
 import { getToken } from "@/lib/token";
 
-import { INTRO_VIEWBOX } from "./intro-boot";
-import { createIntroMotion, INTRO_HELLO } from "./intro-motion";
+import { INTRO_PHONE_QUERY } from "./intro-boot";
+import { createIntroMotion, INTRO_HELLO, type IntroMotion } from "./intro-motion";
 import { INTRO_PENGUIN_SVG } from "./intro-penguin";
-import { INTRO_SCENE_SVG } from "./intro-scene";
+import { createIntroSnow } from "./intro-snow";
+import { createIntroSound } from "./intro-sound";
 import "./intro.css";
 
 const montserrat = Montserrat({ subsets: ["latin"], weight: ["700", "800"], display: "swap" });
 
 const FADE_MS = 400;
 
-/** The opening screen, on every entry through "/": the penguin, its line and one button. The button (also Escape and the
- * Android back button) makes the penguin hop once and fades the screen out — a device with a session goes to the student
+/** The opening screen, on every entry through "/": in the falling snow the penguin hops in, says its line (a speaker button
+ * turns the sound off) and waits beside one button. That button (also Escape and the Android back button) makes the penguin
+ * hop once and fades the screen out — a device with a session goes to the student
  * panel (admins too; teachers to theirs), any other to the sign-in page. It is part of the server's HTML and hidden unless
  * <html class="intro-open"> (set before the first paint by intro-boot.ts). */
 export default function IntroScreen() {
@@ -31,6 +34,8 @@ export default function IntroScreen() {
   const rootRef = useRef<HTMLDivElement>(null);
   const openSite = useRef<(() => void) | null>(null);
   const showing = useRef(false);
+  const toggleSound = useRef<(() => void) | null>(null);
+  const [audible, setAudible] = useState(false);
 
   useLayoutEffect(() => {
     const root = rootRef.current;
@@ -46,8 +51,22 @@ export default function IntroScreen() {
     behind.forEach((el) => (el.inert = true));
     root.focus({ preventScroll: true });
 
-    const motion = createIntroMotion(root);
+    let motion: IntroMotion | null = null;
+    const sound = createIntroSound({ onAudible: setAudible, onSpeak: (ms) => motion?.talk(ms) });
+    const snow = createIntroSnow(root, !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    motion = createIntroMotion(root, {
+      takeoff: () => {
+        sound.jump();
+        snow.splash("takeoff");
+      },
+      landing: () => {
+        sound.land();
+        snow.splash("landing");
+      },
+      arrived: sound.say,
+    });
     motion.run();
+    toggleSound.current = sound.toggle;
 
     let timer = 0;
     let gone = false;
@@ -66,8 +85,9 @@ export default function IntroScreen() {
         home = sessionHome(queryClient.getQueryData<CurrentUser>(CURRENT_USER_QUERY_KEY)?.role);
       }
       router.prefetch(home);
+      sound.leave(); // still inside the press: a browser that was silent so far lets the last hop be heard
       html.classList.add("intro-leaving");
-      await motion.hop();
+      await motion?.hop();
       if (gone) return;
       root.classList.add("intro-out");
       timer = window.setTimeout(() => {
@@ -86,7 +106,10 @@ export default function IntroScreen() {
         void open();
       } else if (e.key === "Tab") {
         e.preventDefault();
-        root.querySelector("button")?.focus();
+        const buttons = Array.from(root.querySelectorAll("button"));
+        const at = buttons.indexOf(document.activeElement as HTMLButtonElement);
+        const next = at < 0 ? 0 : (at + (e.shiftKey ? buttons.length - 1 : 1)) % buttons.length;
+        buttons[next]?.focus();
       }
     };
     // back from a full page load restored from the browser's cache: no faded-out intro over a hidden page
@@ -99,7 +122,10 @@ export default function IntroScreen() {
       document.removeEventListener("keydown", onKey);
       window.removeEventListener("pageshow", onShow);
       openSite.current = null;
-      motion.stop();
+      toggleSound.current = null;
+      motion?.stop();
+      snow.stop();
+      sound.close();
       release();
     };
   }, [router, queryClient]);
@@ -117,9 +143,13 @@ export default function IntroScreen() {
       style={{ "--intro-font-head": montserrat.style.fontFamily } as CSSProperties}
     >
       <div className="intro-hero" id="intro-hero">
-        {/* the phone crop of the picture is set before the first paint, so the server's viewBox may differ */}
-        <svg id="intro-scene" className="intro-scene" viewBox={INTRO_VIEWBOX.wide} preserveAspectRatio="xMidYMax slice" role="img"
-             aria-label="Qorli Alp togʻlari orasida Noyshvanshtayn qasri" suppressHydrationWarning dangerouslySetInnerHTML={{ __html: INTRO_SCENE_SVG }} />
+        <picture>
+          <source media={INTRO_PHONE_QUERY} srcSet="/intro/castle-tall-1.webp" />
+          {/* eslint-disable-next-line @next/next/no-img-element -- two hand-cut crops of one photograph, served as they are */}
+          <img className="intro-photo" src="/intro/castle-wide-1.webp" alt="Qorli Alp togʻlari orasida Noyshvanshtayn qasri" fetchPriority="high" />
+        </picture>
+        <canvas id="intro-ground" className="intro-canvas intro-ground" aria-hidden="true" />
+        <canvas id="intro-snow-back" className="intro-canvas intro-snow-back" aria-hidden="true" />
 
         <div id="intro-mover" className="intro-mover">
           <div id="intro-shade" className="intro-shade" />
@@ -129,12 +159,20 @@ export default function IntroScreen() {
           </div>
         </div>
 
+        <canvas id="intro-snow-front" className="intro-canvas intro-snow-front" aria-hidden="true" />
+
         <div className="intro-side">
           <div id="intro-bubble" className="intro-bubble intro-wait">
             <p id="intro-say" className="intro-say" aria-live="polite">{INTRO_HELLO}</p>
           </div>
-          <button type="button" id="intro-open" data-testid="intro-open" onClick={() => openSite.current?.()}>Saytni ochish</button>
+          <button type="button" id="intro-open" data-testid="intro-open" data-intro-button onClick={() => openSite.current?.()}>Saytni ochish</button>
         </div>
+
+        <button type="button" id="intro-sound" data-testid="intro-sound" data-intro-button aria-pressed={audible}
+                aria-label={audible ? "Ovozni oʻchirish" : "Ovozni yoqish"} title={audible ? "Ovozni oʻchirish" : "Ovozni yoqish"}
+                onClick={() => toggleSound.current?.()}>
+          {audible ? <Volume2 aria-hidden="true" /> : <VolumeX aria-hidden="true" />}
+        </button>
       </div>
     </div>
   );

@@ -11,6 +11,7 @@ html.intro-leaving body > main { visibility: hidden; }
   --intro-navy: #0f2547;
   --intro-left: 6%;
   --intro-penguin: clamp(210px, 25vw, 380px);
+  --intro-lift: clamp(48px, 11vh, 130px); /* how high above the bottom edge the penguin stands */
   position: fixed;
   inset: 0;
   z-index: 60; /* under the app update sheet (70) and the network notice (90) */
@@ -19,7 +20,7 @@ html.intro-leaving body > main { visibility: hidden; }
   overscroll-behavior: contain;
   color-scheme: light;
   color: var(--intro-navy);
-  background: #eaf3fc;
+  background: #b9d3ec;
   font-family: var(--font-inter), Inter, system-ui, sans-serif;
   font-feature-settings: normal;
   line-height: normal;
@@ -29,27 +30,32 @@ html.intro-leaving body > main { visibility: hidden; }
 .intro-overlay.intro-out { opacity: 0; pointer-events: none; }
 
 .intro-hero { position: relative; overflow: hidden; min-height: max(100%, 340px); }
-.intro-scene { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* bottom to top: the photograph, the drift, far flakes, the penguin, powder and near flakes, the words and buttons */
+.intro-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+.intro-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.intro-ground { z-index: 1; }
+.intro-snow-back { z-index: 2; }
+.intro-snow-front { z-index: 5; }
 
 /* the penguin stands on the left, its line and the button beside it */
 .intro-mover {
   position: absolute;
   z-index: 4;
   left: var(--intro-left);
-  bottom: calc(10px + env(safe-area-inset-bottom));
+  bottom: calc(var(--intro-lift) + env(safe-area-inset-bottom));
   width: var(--intro-penguin);
   visibility: hidden;
 }
 .intro-mover.intro-here { visibility: visible; }
 .intro-jumper { position: relative; transform-origin: 50% 100%; }
-.intro-jumper svg { display: block; width: 100%; }
-.intro-shade { position: absolute; left: 18%; right: 18%; bottom: 1%; height: 6%; border-radius: 50%; background: rgba(15, 37, 71, .18); }
+.intro-jumper svg { display: block; width: 100%; filter: drop-shadow(0 4px 10px rgba(15, 37, 71, .3)); }
+.intro-shade { position: absolute; left: 10%; right: 10%; bottom: -1%; height: 10%; background: radial-gradient(closest-side, rgba(36, 66, 112, .5), rgba(36, 66, 112, .28) 55%, rgba(36, 66, 112, 0)); }
 
 .intro-side {
   position: absolute;
-  z-index: 5;
+  z-index: 6;
   left: calc(var(--intro-left) + var(--intro-penguin));
-  bottom: calc(var(--intro-penguin) * .16 + env(safe-area-inset-bottom));
+  bottom: calc(var(--intro-lift) - 10px + var(--intro-penguin) * .16 + env(safe-area-inset-bottom));
   width: 340px;
   display: grid;
   gap: 16px;
@@ -80,7 +86,7 @@ html.intro-leaving body > main { visibility: hidden; }
 }
 .intro-say { font: 700 20px/1.4 var(--intro-font-head), Montserrat, sans-serif; margin: 0; white-space: pre-line; text-wrap: balance; }
 
-.intro-overlay button {
+#intro-open {
   font: 800 19px var(--intro-font-head), Montserrat, sans-serif;
   cursor: pointer;
   min-height: 58px;
@@ -91,8 +97,25 @@ html.intro-leaving body > main { visibility: hidden; }
   color: #fff;
   box-shadow: 0 6px 18px rgba(15, 37, 71, .28);
 }
-.intro-overlay button:hover { background: #1b3a6b; }
+#intro-open:hover { background: #1b3a6b; }
 .intro-overlay button:focus-visible { outline: 3px solid #e0a000; outline-offset: 2px; }
+
+#intro-sound {
+  position: absolute;
+  z-index: 6;
+  top: calc(12px + env(safe-area-inset-top));
+  right: calc(12px + env(safe-area-inset-right));
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  cursor: pointer;
+  border: 2px solid var(--intro-navy);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .9);
+  color: var(--intro-navy);
+}
 
 .intro-wave #intro-wing { animation: intro-wave .7s ease-in-out 3; }
 #intro-wing { transform-origin: 175px 320px; }
@@ -103,12 +126,12 @@ html.intro-leaving body > main { visibility: hidden; }
 @keyframes intro-talk { 50% { transform: translateY(13px); } }
 
 @media (max-width: 760px) {
-  .intro-overlay { --intro-left: 4px; --intro-penguin: clamp(132px, 42vw, 210px); }
+  .intro-overlay { --intro-left: 4px; --intro-penguin: clamp(132px, 42vw, 210px); --intro-lift: clamp(56px, 13vh, 130px); }
   .intro-side { right: 12px; width: auto; max-width: 340px; gap: 12px; }
   .intro-bubble { padding: 12px 10px; }
   .intro-bubble::after { bottom: 22px; }
   .intro-say { font-size: clamp(14px, 4.1vw, 18px); }
-  .intro-overlay button { font-size: 17px; min-height: 52px; padding: 0 12px; }
+  #intro-open { font-size: 17px; min-height: 52px; padding: 0 12px; }
 }
 
 /* reduced motion: the finished picture at once — no hops, no waiting for the script to show the penguin and its line */
