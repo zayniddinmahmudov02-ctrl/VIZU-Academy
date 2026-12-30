@@ -15,7 +15,7 @@ from app.api.dependencies.auth import get_current_user
 from app.core.client_ip import client_ip
 from app.db.session import get_db, release_db
 from app.models.user import User
-from app.services.medien import book_payments, catalog, lookup, player, tracks
+from app.services.medien import book_payments, catalog, lookup, player, readalong, tracks
 from app.services.medien import common as medien_common
 
 router = APIRouter(prefix="/medien", tags=["Medienwelt"])
@@ -219,6 +219,13 @@ def epub_chapter(book_id: UUID, response: Response, index: int = Path(ge=0, le=1
 def play_track(book_id: UUID, track_id: UUID, db: Session = Depends(get_db), user: User = Depends(get_current_user)):
     """The signed URL of one audio track; 403 PURCHASE_REQUIRED unless the student may read the whole book."""
     return tracks.play_url(db, user, book_id, track_id)
+
+
+@router.post("/books/{book_id}/readalong")
+def open_readalong(book_id: UUID, response: Response, db: Session = Depends(get_db), user: User = Depends(get_current_user)):
+    """A read-along audio book: the signed audio URL and the box of every spoken word; 403 PURCHASE_REQUIRED unless the student may read the whole book."""
+    response.headers.update(PRIVATE)
+    return readalong.open_book(db, user, book_id)
 
 
 # ---------------- book payments (manual card transfer, checked by the Super Admin) ----------------

@@ -838,6 +838,12 @@ notifications, support, advertisements ("Werbung-Banner"), achievements.
   `services/medien/tracks.py`, `book_detail.tracks`, `POST …/tracks/{id}/play` (book access rule) → signed `GET /medien/track/{id}?token=`; admin `GET|POST|DELETE
   /admin/medien/books/{id}/tracks`; player `book-audio.tsx`. Bulk import: `app/scripts/medien_books_import.py` (manifest folder; `plan` / `apply --confirm <plan id>`,
   skips same file or title, no deletes). Tests: `test_medien_epub_tracks.py`, `test_book_tracks_migration.py`, `test_medien_books_import.py`.
+- **Read-along audio books (2026-12-30, no migration):** a PDF book with one audio track and a sync file in private storage `readalong/<book id>.json`
+  (word boxes on the PDF pages with their times + chapters, no text; `services/medien/readalong.py` checks it; ignored when its track is gone, removed
+  with the book or a replaced PDF). `book_detail.readalong` → button "Tinglab o'qish" → `components/readalong-reader.tsx` (pdf.js page, blue line + word
+  mark by `lib/readalong.ts`, pages turn with the voice, tap a word to play from there). Import: manifest entry `"readalong": "sync/x.json"`
+  (`medien_books_import.py`). Making a sync file is local tooling outside git (`D:\vz_tmp\work\hoerbuch`: Windows German OCR for the word boxes,
+  faster-whisper for the times, `tools/align.py`). Tests: `test_medien_readalong.py`, `tests/unit/medien-readalong.test.mjs`.
 - **Purpose:** student media centre (`/medien`) + admin management (`/admin/medien`). Content: books (PDF / EPUB), songs, films
   with categories, FREE / PAID (+ old price, special offer, featured), Published / Draft / Hidden. Separate from the course
   `books` and lesson `videos` (those are level-gated course material).

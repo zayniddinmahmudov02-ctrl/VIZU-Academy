@@ -11,6 +11,7 @@ import { usePlayBuild } from "@/features/mobile-app/hooks/use-play-build";
 
 import { errorCode, mediaUrl, openBook, saveProgress, saveProgressKeepalive } from "../services/medien-service";
 import BookView, { type BookViewHandle } from "./book-view";
+import { loadPdf } from "../lib/pdf";
 import DownloadPdfButton from "./download-pdf-button";
 
 type PdfDoc = import("pdfjs-dist").PDFDocumentProxy;
@@ -77,10 +78,12 @@ interface PageViewProps {
   active: boolean;
   onMeasured: (n: number, ratio: number) => void;
   setEl: (n: number, el: HTMLDivElement | null) => void;
+  /** drawn over the page (the read-along highlight) */
+  children?: React.ReactNode;
 }
 
 /** One page of the scroll mode: a white box of the exact size (so the scroll height is right before anything is drawn) and a canvas drawn lazily by pdf.js. */
-const PageView = memo(function PageView({ doc, n, width, ratio, active, onMeasured, setEl }: PageViewProps) {
+export const PageView = memo(function PageView({ doc, n, width, ratio, active, onMeasured, setEl, children }: PageViewProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const spinRef = useRef<HTMLDivElement>(null);
   const busy = useRef<Promise<unknown>>(Promise.resolve());
@@ -130,6 +133,7 @@ const PageView = memo(function PageView({ doc, n, width, ratio, active, onMeasur
     <div ref={(el) => setEl(n, el)} data-page={n} data-testid="reader-page-view" className="relative mx-auto bg-white shadow-xl" style={{ width, aspectRatio: String(ratio), marginBottom: PAD }}>
       <canvas ref={canvasRef} data-testid="reader-canvas" className="absolute inset-0 h-full w-full" />
       <div ref={spinRef} className="absolute inset-0 flex items-center justify-center text-stone-400" aria-hidden="true"><Loader2 className="animate-spin" size={22} /></div>
+      {children}
     </div>
   );
 });
@@ -221,11 +225,7 @@ export default function PdfReader({ bookId, title, onClose, onBuy: onBuyProp, ex
     (async () => {
       try {
         const info = await openBook(bookId);
-        // the "legacy" build of the same pdf.js version: it carries the polyfills (Uint8Array toHex / fromBase64 …) that older
-        // Android WebViews and phone browsers lack — the modern build fails there with an unreadable error
-        const pdfjs = await import("pdfjs-dist/legacy/build/pdf.mjs");
-        pdfjs.GlobalWorkerOptions.workerSrc = new URL("pdfjs-dist/legacy/build/pdf.worker.min.mjs", import.meta.url).toString();
-        const loaded = await pdfjs.getDocument({ url: mediaUrl(info.url), withCredentials: false }).promise;
+        const loaded = await loadPdf(mediaUrl(info.url));
         if (cancelled) { void loaded.destroy(); return; }
         docRef.current = loaded;
         const first = await loaded.getPage(1);

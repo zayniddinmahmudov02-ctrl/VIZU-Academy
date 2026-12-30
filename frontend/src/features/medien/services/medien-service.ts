@@ -4,7 +4,7 @@ import { api } from "@/src/services/api";
 
 import type {
   BookCard, BookDetail, BookPayment, Category, ContinueItem, CueList, EbookSlot, EpubInfo, FilmCard, LookupResult, MediaKind, OpenBookInfo, Overview, Page, PaymentInfo, Playlist,
-  PlaylistDetail, PlayerState, Progress, PurchaseInfo, SongCard, SubtitlePrefs, WatchInfo, AnyCard,
+  PlaylistDetail, PlayerState, Progress, PurchaseInfo, ReadalongInfo, SongCard, SubtitlePrefs, WatchInfo, AnyCard,
 } from "../types";
 
 const BASE = "/api/v1/medien";
@@ -59,6 +59,10 @@ export async function getEpubChapter(id: string, index: number) {
 /** The short-lived signed URL of one audio track of a book. */
 export async function playBookTrack(bookId: string, trackId: string) {
   return (await api.post<{ id: string; url: string }>(`${BASE}/books/${bookId}/tracks/${trackId}/play`)).data;
+}
+/** A read-along audio book: the signed audio URL and the box of every spoken word. */
+export async function openReadalong(id: string) {
+  return (await api.post<ReadalongInfo>(`${BASE}/books/${id}/readalong`)).data;
 }
 /** A short-lived download URL of the original PDF (403 PURCHASE_REQUIRED unless the whole book is open to the student). */
 export async function getBookDownloadLink(id: string) {

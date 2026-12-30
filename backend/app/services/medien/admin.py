@@ -24,7 +24,7 @@ from app.models.medien import (ACCESS_COURSE, ACCESS_FREE, ACCESS_PAID, ACCESS_T
                                MediaCategory, MediaPlayHistory, MediaProgress, MediaPurchase, Playlist, PlaylistSong, Song, UserFavoriteSong)
 from app.models.user import User
 from app.services.audio_files import service as audio
-from app.services.medien import audio_meta, book_payments, epub, pdf_tools, song_processing, tracks
+from app.services.medien import audio_meta, book_payments, epub, pdf_tools, readalong, song_processing, tracks
 from app.services.medien import common as c
 from app.services.medien import subtitles as subs
 
@@ -302,6 +302,7 @@ async def delete_item(db: Session, user: User, kind: str, item) -> None:
     item_id, title = item.id, item.title
     if kind == KIND_BOOK:
         drop_previews(item_id)
+        readalong.remove(item_id)
         keys += [t.file_key for t in tracks.of_book(db, item_id)]  # the rows go with the book (ON DELETE CASCADE)
     db.execute(delete(MediaPurchase).where(MediaPurchase.content_type == kind, MediaPurchase.content_id == item_id))
     if kind in (KIND_BOOK, KIND_FILM):
@@ -329,6 +330,7 @@ async def set_book_file(db: Session, user: User, book: MediaBook, file: UploadFi
     book.original_name = (file.filename or "")[:255] or None
     db.commit()
     drop_previews(book.id)
+    readalong.remove(book.id)  # its word boxes belong to the old PDF
     await c.remove_file(old)
     db.refresh(book)
     _audit(db, user, "medien_book_file", f"{book.id} {size} bytes {pages} pages")
@@ -397,6 +399,7 @@ async def book_file_complete(db: Session, user: User, book: MediaBook, upload_id
     book.original_name = (meta["name"] or "")[:255] or None
     db.commit()
     drop_previews(book.id)
+    readalong.remove(book.id)
     await c.remove_file(old)
     db.refresh(book)
     _audit(db, user, "medien_book_file", f"{book.id} {size} bytes {pages} pages (chunked)")

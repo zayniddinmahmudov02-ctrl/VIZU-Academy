@@ -16,7 +16,7 @@ from app.models.medien import (ACCESS_COURSE, ACCESS_FREE, ACCESS_PAID, KIND_BOO
                                PlaylistSong, Song, UserFavoriteSong)
 from app.models.user import User
 from app.services.medien import common as c
-from app.services.medien import epub, pdf_tools, player, subtitles, tracks
+from app.services.medien import epub, pdf_tools, player, readalong, subtitles, tracks
 
 log = logging.getLogger("vizu.medien.books")
 MAX_PAGE_SIZE = 60
@@ -257,7 +257,7 @@ def book_detail(db: Session, user: User, book_id: UUID) -> dict:
     limit = preview_limit(book) if card["locked"] else 0
     return {**card, "progress": progress(db, user, KIND_BOOK, book.id), "preview_pages_count": limit or book.preview_pages_count, "page_count": book.page_count,
             "preview_available": limit > 0, "can_download": bool(book.file_key) and not card["locked"], "my_payment": _latest_payment(db, user, book.id),
-            "tracks": [tracks.card(t) for t in tracks.of_book(db, book.id)]}
+            "tracks": [tracks.card(t) for t in tracks.of_book(db, book.id)], "readalong": readalong.current(db, book) is not None}
 
 
 def subtitles_of(db: Session, film_id: UUID) -> list[FilmSubtitle]:

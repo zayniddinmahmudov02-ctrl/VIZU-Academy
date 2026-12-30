@@ -3,10 +3,11 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { ArrowLeft, BookOpen, Lock } from "lucide-react";
+import { ArrowLeft, BookOpen, Headphones, Lock } from "lucide-react";
 
 import { useTranslation } from "@/lib/i18n/use-translation";
 import { usePlayBuild } from "@/features/mobile-app/hooks/use-play-build";
+import { cn } from "@/lib/utils";
 
 import BookAudio from "./book-audio";
 import { BookBuyButton } from "./book-payment";
@@ -15,6 +16,7 @@ import EpubReader from "./epub-reader";
 import { errorCode, getBook } from "../services/medien-service";
 import { Cover, EmptyState, PriceTag, StatusBadge } from "./media-ui";
 import PdfReader from "./pdf-reader";
+import ReadalongReader from "./readalong-reader";
 
 /** Book details: cover, text, level, category and price — and "Lesen" (opens the PDF reader, resuming where the student stopped), "PDF herunterladen"
  * once the whole book is theirs, or — for a PAID book that is not owned — the buy button (payment form) and the free preview. The file itself is only
@@ -25,6 +27,7 @@ export default function BookDetailClient({ bookId }: { bookId: string }) {
   const queryClient = useQueryClient();
   const [reading, setReading] = useState(false);
   const [paying, setPaying] = useState(false);
+  const [listening, setListening] = useState(false);
   const { data: book, isLoading, error } = useQuery({ queryKey: ["medien-book", bookId], queryFn: () => getBook(bookId), retry: false });
 
   if (isLoading) return <p className="py-16 text-center text-sm text-text-secondary">{t("medien.loading")}</p>;
@@ -34,7 +37,7 @@ export default function BookDetailClient({ bookId }: { bookId: string }) {
   const isCourseBook = book.access_type === "COURSE";
   const isEpub = book.file_format === "epub";
   const audioOnly = !book.has_file && book.tracks.length > 0;
-  const closeReader = () => { setReading(false); void queryClient.invalidateQueries({ queryKey: ["medien-book", bookId] }); void queryClient.invalidateQueries({ queryKey: ["medien-overview"] }); };
+  const closeReader = () => { setReading(false); setListening(false); void queryClient.invalidateQueries({ queryKey: ["medien-book", bookId] }); void queryClient.invalidateQueries({ queryKey: ["medien-overview"] }); };
   const meta = [book.level, book.category?.name, book.year, book.file_format?.toUpperCase(), book.tracks.length > 0 ? "Audio" : null].filter(Boolean);
 
   return (
@@ -79,9 +82,16 @@ export default function BookDetailClient({ bookId }: { bookId: string }) {
               </>
             ) : (
               <>
+                {book.readalong && (
+                  <button type="button" onClick={() => setListening(true)} data-testid="book-readalong"
+                          className="inline-flex items-center gap-2 rounded-xl bg-accent-blue px-5 py-2.5 text-sm font-semibold text-white transition hover:opacity-90">
+                    <Headphones size={16} /> {t("medien.readalong")}
+                  </button>
+                )}
                 {!audioOnly && (
                   <button type="button" disabled={!book.has_file} onClick={() => setReading(true)} data-testid="book-read"
-                          className="inline-flex items-center gap-2 rounded-xl bg-accent-blue px-5 py-2.5 text-sm font-semibold text-white transition hover:opacity-90 disabled:opacity-50">
+                          className={cn("inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition hover:opacity-90 disabled:opacity-50",
+                                        book.readalong ? "bg-surface-hover text-text-primary ring-1 ring-surface-border" : "bg-accent-blue text-white")}>
                     <BookOpen size={16} /> {page > 1 ? t(isEpub ? "medien.readContinueChapter" : "medien.readContinue", { page }) : t("medien.read")}
                   </button>
                 )}
@@ -94,7 +104,9 @@ export default function BookDetailClient({ bookId }: { bookId: string }) {
           )}
         </div>
       </article>
-      {book.tracks.length > 0 && <BookAudio bookId={book.id} tracks={book.tracks} locked={book.locked} />}
+      {/* a read-along book plays inside its pages */}
+      {book.tracks.length > 0 && !(book.readalong && !book.locked) && <BookAudio bookId={book.id} tracks={book.tracks} locked={book.locked} />}
+      {listening && <ReadalongReader bookId={book.id} title={book.title} onClose={closeReader} />}
       {reading && isEpub && <EpubReader bookId={book.id} title={book.title} onClose={closeReader} />}
       {reading && !isEpub && (
         <PdfReader bookId={book.id} title={book.title} onBuy={book.locked && !play ? () => { setReading(false); setPaying(true); } : undefined} onClose={closeReader} />

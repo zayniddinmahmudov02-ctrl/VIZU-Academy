@@ -10,7 +10,8 @@ completely or not at all. Updates of existing books move them to a category and 
 manifest.json — every path is relative to the folder:
     {"categories": [{"name": "Dramen", "sort_order": 14}],
      "books": [{"title", "author", "description", "level", "year", "language", "category": <category name>, "status": "PUBLISHED"|"DRAFT",
-                "file": "books/x.pdf" | null, "cover": "covers/x.jpg" | null, "tracks": [{"file": "audio/x/01.mp3", "title": "Track 1"}]}],
+                "file": "books/x.pdf" | null, "cover": "covers/x.jpg" | null, "tracks": [{"file": "audio/x/01.mp3", "title": "Track 1"}],
+                "readalong": "sync/x.json"}],   # optional: a PDF with exactly one track (services/medien/readalong.py)
      "updates": [{"title": <existing book>, "category", "level", "author", "year", "description"}]}
 
 Take a backup first (database + medien storage)."""
@@ -32,7 +33,7 @@ from sqlalchemy.orm import Session
 from app.core.audit import write_audit
 from app.db.session import SessionLocal
 from app.models.medien import KIND_BOOK, MediaBook, MediaBookTrack, MediaCategory
-from app.services.medien import admin, common as c, tracks
+from app.services.medien import admin, common as c, readalong, tracks
 
 BOOK_FIELDS = ("title", "author", "description", "level", "year", "language", "status")
 FILL_FIELDS = ("level", "author", "year", "description")
@@ -66,6 +67,19 @@ def _source(folder: Path, name: str, sniff, max_bytes: int) -> tuple[Path, str]:
     if ext is None:
         raise ManifestError(f"unsupported file format: {name}")
     return path, ext
+
+
+def _readalong(folder: Path, item: dict) -> dict:
+    """The checked sync file of a manifest entry; it needs the PDF whose pages it marks and the one track it was timed on."""
+    path = (folder / item["readalong"]).resolve()
+    if not path.is_relative_to(folder.resolve()) or not path.is_file():
+        raise ManifestError(f"missing file: {item['readalong']}")
+    if not str(item.get("file") or "").lower().endswith(".pdf") or len(item.get("tracks", [])) != 1:
+        raise ManifestError(f"a read-along book needs a PDF and exactly one track: {item['title']}")
+    try:
+        return readalong.parse(path.read_bytes())
+    except ValueError as exc:
+        raise ManifestError(f"bad sync file {item['readalong']}: {exc}") from None
 
 
 def _load(folder: Path) -> dict:
@@ -126,6 +140,9 @@ def build_plan(db: Session, folder: Path) -> dict:
             files["cover"] = _sha256(_source(folder, item["cover"], c.sniff_image, c.MAX_COVER)[0])
         for track in item.get("tracks", []):
             files["tracks"].append(_sha256(_source(folder, track["file"], c.sniff_audio, c.MAX_AUDIO)[0]))
+        if item.get("readalong"):
+            _readalong(folder, item)
+            files["readalong"] = _sha256(folder / item["readalong"])
         create.append({"item": item, "sha": files})
 
     for change in manifest.get("updates", []):
@@ -178,11 +195,16 @@ def _create_book(db: Session, folder: Path, item: dict, category_id) -> MediaBoo
             book.cover_key, _ = _store(path, "covers", ext, written)
         db.add(book)
         db.flush()
+        rows = []
         for position, track in enumerate(item.get("tracks", []), start=1):
             path, ext = _source(folder, track["file"], c.sniff_audio, c.MAX_AUDIO)
             key, size = _store(path, "tracks", ext, written)
-            db.add(MediaBookTrack(book_id=book.id, position=position, title=(track.get("title") or f"Track {position}")[:255], file_key=key,
-                                  content_type=c.CONTENT_TYPES[ext], file_size=size, duration_ms=tracks.duration_of(c.storage.ROOT / key)))
+            rows.append(MediaBookTrack(book_id=book.id, position=position, title=(track.get("title") or f"Track {position}")[:255], file_key=key,
+                                       content_type=c.CONTENT_TYPES[ext], file_size=size, duration_ms=tracks.duration_of(c.storage.ROOT / key)))
+            db.add(rows[-1])
+        if item.get("readalong"):
+            db.flush()  # the track id goes into the sync file
+            written.append(readalong.write(book.id, rows[0].id, _readalong(folder, item)))
         db.commit()
     except Exception:
         db.rollback()
@@ -227,6 +249,7 @@ def _print(plan: dict) -> None:
         item = entry["item"]
         print(f"create    + {item.get('status', 'DRAFT'):9} [{item.get('category') or '-'} {item.get('level') or ''}] {item['title']}"
               f"{'' if item.get('file') else ' (audio only)'}{' +%d tracks' % len(item['tracks']) if item.get('tracks') else ''}"
+              f"{' (read-along)' if item.get('readalong') else ''}"
               f"{'' if item.get('cover') else ' (NO COVER)'}")
     for change in plan["updates"]:
         print(f"update    ~ {change['title']}: {', '.join(sorted(change['fields']))}")

@@ -1,5 +1,6 @@
 import type { WordBrief, WordCard } from "@/features/woerterbuch/woerterbuch-service";
 
+import type { ReadChapter, ReadWord } from "./lib/readalong";
 import type { Cue, PlayerState, SubtitlePrefs } from "./lib/subtitles";
 
 export type { Cue, PlayerState, SubtitlePrefs };
@@ -95,7 +96,11 @@ export interface BookDetail extends BookCard {
   can_download: boolean;
   my_payment: MyPayment | null;
   tracks: BookTrack[];
+  /** the pages light up while the audio plays (services/medien/readalong.py) */
+  readalong?: boolean;
 }
+
+export interface ReadalongInfo { audio_url: string; duration_ms: number; words: ReadWord[]; chapters: ReadChapter[] }
 
 /** `POST /medien/books/{id}/open`: "full" = the whole PDF, "preview" = a separate PDF with only the first `preview_pages` pages. */
 export interface OpenBookInfo {
