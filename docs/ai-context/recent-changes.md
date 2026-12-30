@@ -4,6 +4,7 @@ Newest first, about 10 entries (one row, ≤ 600 characters); move older ones to
 
 | Date | Change | Modules | Key files / docs |
 |---|---|---|---|
+| 2026-12-30 | **German books in the Bibliothek (owner)** — DEPLOYED `989b7215`: EPUB reader, audio tracks per book, bulk import; 73 books from the owner's folder (29 published, 44 draft: in copyright / translator unknown), 150 tracks, new categories Lektüren, Märchen & Kinderbücher, Dramen, Comics. | Medien | `services/medien/{epub,tracks}.py`, `scripts/medien_books_import.py`, `book-audio.tsx`, `epub-reader.tsx`, registry §22 |
 | 2026-12-30 | **Intro: cartoon voice (owner)**: the penguin's line is now the cartoon take (`penguin-hello-2.mp3`). DEPLOYED `4720bbb0`. | Entry | `features/intro/intro-sound.ts`, `public/intro/`, E2E `intro` |
 | 2026-12-30 | **Intro with voice and snow (owner)**: penguin says its line, hop sounds, real winter photo of Neuschwanstein, falling snow, powder where it lands, penguin stands higher, speaker button. DEPLOYED `6357cf77`. | Entry | `features/intro/*`, `public/intro/`, E2E `intro`, module-registry §35 |
 | 2026-12-30 | **No welcome page; intro on every entry (owner)** — DEPLOYED `b8fef0b6`: after the intro a session opens its panel, any other device `/login` (which now offers the app). | Entry, Auth | `app/page.tsx`, `features/intro/*`, `home-redirect.tsx`, `login-card.tsx` |
