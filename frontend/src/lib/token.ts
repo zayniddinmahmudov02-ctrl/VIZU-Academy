@@ -1,5 +1,5 @@
-export const TOKEN_KEY = "vizu_access_token";
-export const REFRESH_TOKEN_KEY = "vizu_refresh_token";
+const TOKEN_KEY = "vizu_access_token";
+const REFRESH_TOKEN_KEY = "vizu_refresh_token";
 
 /* ── Android app: the session lives in the app's Keystore-encrypted storage ─────────────────────────────────────────
  * The installed app (mobile/, SecureSessionPlugin) hands the session to the page before any script runs, as

@@ -1,13 +1,13 @@
 import { expect, test, type Page } from "@playwright/test";
 
-import { createStudent, loginViaForm, openMapLevel, PASSWORD } from "./helpers";
+import { ADMIN, apiToken, createStudent, loginViaForm, openMapLevel, PASSWORD } from "./helpers";
 
-/** The opening screen of "/" (features/intro): guests only, once in 24 hours, skippable, every button leads to an existing
+/** The opening screen of "/" (features/intro), once in 24 hours: the penguin, its line and one button. "Saytni ochish" =
+ * one hop, the screen goes away; a device with a session lands in the student panel (admin too), a guest on the welcome
  * page. Local stack only. */
 
 const KEY = "vizu_intro_seen_at";
-const C1_LINE = "Zoʻr! Unda C1 sari";
-const A1_LINE = "Hech gap emas!";
+const LINE = "Men nemis tilini VIZU bilan oʻrganyapman.";
 
 function watchErrors(page: Page): string[] {
   const errors: string[] = [];
@@ -17,40 +17,59 @@ function watchErrors(page: Page): string[] {
 }
 
 const intro = (page: Page) => page.getByTestId("intro");
-const question = (page: Page) => page.locator("#intro-bubble");
-const answerReady = (page: Page) => expect(page.locator("#intro-yes")).toBeVisible({ timeout: 10_000 });
+const line = (page: Page) => page.locator("#intro-bubble");
+const button = (page: Page) => page.getByTestId("intro-open");
+const arrived = (page: Page) => expect(line(page)).toBeVisible({ timeout: 10_000 });
 
-test("guest: the penguin hops in and asks; the page behind is locked; skip closes for 24 hours", async ({ page }) => {
+/** Records how high the penguin gets (px above the ground), from now on. */
+async function watchHop(page: Page) {
+  await page.evaluate(() => {
+    const w = window as unknown as { __hop: number[] };
+    w.__hop = [];
+    const look = () => {
+      const el = document.getElementById("intro-jumper");
+      if (!el) return;
+      w.__hop.push(-new DOMMatrix(getComputedStyle(el).transform).m42);
+      requestAnimationFrame(look);
+    };
+    look();
+  });
+}
+/** Number of times the penguin left the ground. */
+const hops = (page: Page) => page.evaluate(() => {
+  const seen = (window as unknown as { __hop: number[] }).__hop;
+  return seen.filter((y, i) => y > 40 && (seen[i - 1] ?? 0) <= 40).length;
+});
+
+test("guest: only the penguin, its line and one button; it opens the welcome page for 24 hours", async ({ page }) => {
   const errors = watchErrors(page);
   await page.goto("/");
   await expect(intro(page)).toBeVisible();
-  await expect(question(page)).toBeHidden(); // still hopping
-  await answerReady(page);
-  await expect(question(page)).toContainText("Menda B2 sertifikati bor!");
+  await expect(button(page)).toBeVisible(); // at once, without waiting for the penguin
+  await expect(line(page)).toBeHidden(); // still hopping in
+  await arrived(page);
+  await expect(line(page)).toContainText(LINE);
+  await expect(line(page)).toContainText("Sen ham oʻrgan!");
   await expect(page.locator("#intro-jumper")).toHaveClass(/intro-wave/);
-  await expect(intro(page)).not.toContainText("Namuna");
-  await expect(intro(page).locator("nav")).toHaveCount(0);
-  await expect(intro(page).getByAltText("VIZU Academy logosi")).toHaveAttribute("src", /\/branding\/vizu-logo-128\.png/);
-  await expect(page.locator("#intro-sound")).toHaveCount(0); // no pingvin.mp3 in the project
+  // nothing else to read or press
+  await expect(intro(page).locator("button, a, img, header, h1, audio")).toHaveCount(1);
+  expect((await intro(page).innerText()).replace(/\s+/g, " ").trim()).toBe(`${LINE} Sen ham oʻrgan! Saytni ochish`);
+
   await expect(page.locator("body > main")).toHaveAttribute("inert", "");
   expect(await page.evaluate(() => getComputedStyle(document.body).overflow)).toBe("hidden");
-  for (let i = 0; i < 12; i++) {
-    await page.keyboard.press("Tab");
-    expect(await page.evaluate(() => !!document.activeElement?.closest("[data-testid=intro]")), `Tab ${i}`).toBe(true);
-  }
-  for (let i = 0; i < 4; i++) {
-    await page.keyboard.press("Shift+Tab");
-    expect(await page.evaluate(() => !!document.activeElement?.closest("[data-testid=intro]")), `Shift+Tab ${i}`).toBe(true);
+  for (const key of ["Tab", "Tab", "Shift+Tab"]) {
+    await page.keyboard.press(key);
+    await expect(button(page)).toBeFocused();
   }
   expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
 
-  await page.locator("#intro-again").click();
-  await expect(question(page)).toBeHidden();
-  await answerReady(page);
-
-  await page.locator("#intro-skip").click();
+  await watchHop(page);
+  await button(page).click();
   await expect(intro(page)).toBeHidden();
+  expect(await hops(page), "one hop on the spot").toBe(1);
+  await expect(page).toHaveURL(/\/$/);
   await expect(page.locator("body > main")).not.toHaveAttribute("inert", "");
+  expect(await page.evaluate(() => document.documentElement.className)).not.toContain("intro-");
   await page.getByRole("link", { name: /Ich habe bereits ein Konto/ }).click();
   await expect(page).toHaveURL(/\/login$/);
   await page.goBack();
@@ -64,10 +83,14 @@ test("guest: the penguin hops in and asks; the page behind is locked; skip close
   expect(errors).toEqual([]);
 });
 
-test("Escape closes; a later visit inside the same day shows nothing", async ({ page }) => {
+test("pressed while the penguin is still coming: it hurries in, hops, and the site opens; Escape does the same", async ({ page }) => {
   const errors = watchErrors(page);
   await page.goto("/");
-  await answerReady(page);
+  await button(page).click();
+  await expect(intro(page)).toBeHidden({ timeout: 4000 });
+  await page.evaluate((key) => localStorage.removeItem(key), KEY);
+  await page.goto("/");
+  await arrived(page);
   await page.keyboard.press("Escape");
   await expect(intro(page)).toBeHidden();
   await page.goto("/");
@@ -75,25 +98,12 @@ test("Escape closes; a later visit inside the same day shows nothing", async ({ 
   expect(errors).toEqual([]);
 });
 
-for (const [name, button, line, url] of [
-  ["Menda ham bor -> C1", "#intro-yes", C1_LINE, "/login?next=%2Fkurse%3Flevel%3DC1"],
-  ["Hali yo'q -> A1", "#intro-no", A1_LINE, "/login?next=%2Fkurse%3Flevel%3DA1"],
-  ["0 dan boshlash -> A1", "#intro-start", "", "/login?next=%2Fkurse%3Flevel%3DA1"],
-  ["Darajamni aniqlash -> level test", "#intro-test", "", "/login?next=%2Fvizu-multilevel"],
-] as const) {
-  test(name, async ({ page }) => {
-    const errors = watchErrors(page);
+for (const height of [360, 560]) {
+  test(`low window (${height}px): the button and the line are inside the screen`, async ({ page }) => {
+    await page.setViewportSize({ width: height === 360 ? 780 : 360, height });
     await page.goto("/");
-    await answerReady(page);
-    const clicked = Date.now();
-    await page.locator(button).click();
-    if (line) await expect(question(page)).toContainText(line);
-    await page.waitForURL((u) => u.pathname === "/login");
-    if (line) expect(Date.now() - clicked, "waits 1.5 s on the answer").toBeGreaterThanOrEqual(1500);
-    expect(new URL(page.url()).pathname + new URL(page.url()).search).toBe(url);
-    await expect(intro(page)).toHaveCount(0);
-    expect(await page.evaluate(() => document.documentElement.className)).not.toContain("intro-");
-    expect(errors).toEqual([]);
+    await arrived(page);
+    for (const part of [button(page), line(page), page.locator("#intro-jumper")]) await expect(part).toBeInViewport({ ratio: 0.99 });
   });
 }
 
@@ -101,9 +111,11 @@ test("reduced motion: the finished picture at once", async ({ page }) => {
   const errors = watchErrors(page);
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  await expect(page.locator("#intro-yes")).toBeVisible({ timeout: 2000 });
+  await expect(line(page)).toBeVisible({ timeout: 2000 });
   await expect(page.locator("#intro-mover")).toBeVisible();
   expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
+  await button(page).click();
+  await expect(intro(page)).toBeHidden();
   expect(errors).toEqual([]);
 });
 
@@ -114,7 +126,7 @@ test("Android app: the back button closes the intro", async ({ page }) => {
     w.Capacitor = { isNativePlatform: () => true, getPlatform: () => "android", Plugins: { App: app } };
   });
   await page.goto("/");
-  await answerReady(page);
+  await arrived(page);
   await page.waitForFunction(() => "__back" in window);
   await page.evaluate(() => (window as unknown as { __back: (e: { canGoBack: boolean }) => void }).__back({ canGoBack: false }));
   await expect(intro(page)).toBeHidden();
@@ -137,23 +149,62 @@ test.describe("before the page's scripts arrive", () => {
   });
 });
 
-test("signed in (browser or Android app): no intro; the level link opens that level on the map", async ({ page, browser }) => {
-  const app = await browser.newContext();
-  const appPage = await app.newPage();
-  await appPage.addInitScript(() => { (window as unknown as Record<string, unknown>).__VIZU_SESSION__ = { access: "x", refresh: "y" }; });
-  await appPage.goto("/", { waitUntil: "commit" });
-  await expect(appPage.getByTestId("intro")).toHaveCount(1);
-  await expect(appPage.getByTestId("intro")).toBeHidden();
-  await app.close();
+/** Signs the browser in without the form (the tokens the login page would store). */
+async function signIn(page: Page, email: string, password: string) {
+  const token = await apiToken(email, password);
+  await page.addInitScript((t) => localStorage.setItem("vizu_access_token", t), token);
+}
 
+test("a device that is signed in: the intro stays until the button is pressed, then the student panel opens, never /login", async ({ page }) => {
   const errors = watchErrors(page);
-  const email = await createStudent();
-  await loginViaForm(page, email, PASSWORD);
-  await expect(page).toHaveURL(/\/dashboard/);
+  const visited: string[] = [];
+  page.on("framenavigated", (f) => f === page.mainFrame() && visited.push(new URL(f.url()).pathname));
+  await signIn(page, await createStudent(), PASSWORD);
   await page.goto("/");
-  await expect(page).toHaveURL(/\/dashboard/);
-  expect(await page.evaluate((key) => localStorage.getItem(key), KEY)).toBeNull();
+  await arrived(page);
+  await page.waitForTimeout(1000); // the session is known by now: it must not cut the intro off
+  await expect(intro(page)).toBeVisible();
+  await button(page).click();
+  await expect(page).toHaveURL(/\/dashboard$/);
+  await expect(intro(page)).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: /Willkommen zurück/ })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.className)).not.toContain("intro-");
+  expect([...new Set(visited)]).toEqual(["/", "/dashboard"]);
 
+  await page.goto("/"); // the same day: straight on
+  await expect(page).toHaveURL(/\/dashboard$/);
+  expect(visited).not.toContain("/login");
+  expect(errors).toEqual([]);
+});
+
+test("a signed-in admin gets the student panel too", async ({ page }) => {
+  await signIn(page, ADMIN.email, ADMIN.password);
+  await page.goto("/");
+  await arrived(page);
+  await button(page).click();
+  await expect(page).toHaveURL(/\/dashboard$/);
+  await page.waitForTimeout(1500); // the panel guard does not send the admin on
+  await expect(page).toHaveURL(/\/dashboard$/);
+  await page.goto("/");
+  await expect(page).toHaveURL(/\/dashboard$/);
+  // the admin panel chosen last on this device is kept as before
+  await page.evaluate(() => localStorage.setItem("vizu-active-panel", "admin"));
+  await page.goto("/");
+  await expect(page).toHaveURL(/\/admin/);
+});
+
+test("an ended session: the button leads to the sign-in page, nothing hangs", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("vizu_access_token", "x.y.z"));
+  await page.goto("/");
+  await arrived(page);
+  await button(page).click();
+  await expect(page).toHaveURL(/\/login\?next=%2Fdashboard$/);
+});
+
+test("a level link opens that level on the map", async ({ page }) => {
+  const errors = watchErrors(page);
+  await loginViaForm(page, await createStudent(), PASSWORD);
+  await expect(page).toHaveURL(/\/dashboard/);
   await page.goto("/kurse?level=C1");
   await expect(page.getByTestId("weg-level-panel")).toBeVisible();
   await expect(page.getByTestId("weg-level-panel")).toContainText("C1");

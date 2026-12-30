@@ -1,14 +1,16 @@
-/* Opening screen for guests on "/". The look is the owner's sample; every class, id and keyframe starts with "intro-". */
+/* Opening screen on "/". The look is the owner's sample; every class, id and keyframe starts with "intro-". */
 
 .intro-overlay { display: none; }
 html.intro-open .intro-overlay { display: block; }
 html.intro-open,
 html.intro-open body { overflow: hidden; }
-/* while a button's page loads, the welcome page must not show through the fading intro */
+/* on the way to the student panel the welcome page must not show through the fading intro */
 html.intro-leaving body > main { visibility: hidden; }
 
 .intro-overlay {
   --intro-navy: #0f2547;
+  --intro-left: 6%;
+  --intro-penguin: clamp(210px, 25vw, 380px);
   position: fixed;
   inset: 0;
   z-index: 60; /* under the app update sheet (70) and the network notice (90) */
@@ -26,61 +28,16 @@ html.intro-leaving body > main { visibility: hidden; }
 }
 .intro-overlay.intro-out { opacity: 0; pointer-events: none; }
 
-.intro-overlay button {
-  font: 600 15px var(--font-inter), Inter, system-ui, sans-serif;
-  cursor: pointer;
-  min-height: 44px;
-  border-radius: 12px;
-  padding: 0 18px;
-  border: 2px solid var(--intro-navy);
-  background: #fff;
-  color: var(--intro-navy);
-}
-.intro-overlay button.intro-btn-main { background: var(--intro-navy); color: #fff; }
-.intro-overlay button:focus-visible { outline: 3px solid #e0a000; outline-offset: 2px; }
-
-.intro-hero { position: relative; overflow: hidden; min-height: max(100%, 660px); }
+.intro-hero { position: relative; overflow: hidden; min-height: max(100%, 340px); }
 .intro-scene { position: absolute; inset: 0; width: 100%; height: 100%; }
 
-.intro-header {
-  position: relative;
-  z-index: 3;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: calc(16px + env(safe-area-inset-top)) 6% 16px;
-}
-.intro-brand { display: flex; align-items: center; gap: 10px; font: 800 20px var(--intro-font-head), Montserrat, sans-serif; }
-.intro-brand img { width: 44px; height: 44px; object-fit: contain; }
-.intro-tools { position: relative; }
-.intro-overlay .intro-tools button { font-size: 14px; padding: 0 14px; white-space: nowrap; }
-.intro-overlay .intro-tools .intro-sound { position: absolute; top: calc(100% + 8px); right: 0; }
-
-.intro-copy { position: relative; z-index: 2; box-sizing: content-box; padding: 3vh 6% 0; max-width: 500px; }
-.intro-copy h1 { font: 800 clamp(32px, 4.2vw, 56px)/1.12 var(--intro-font-head), Montserrat, sans-serif; margin: 0 0 14px; }
-.intro-copy .intro-hallo { font: 700 16px var(--intro-font-head), Montserrat, sans-serif; color: #a30f22; margin: 0 0 8px; }
-.intro-copy .intro-sub { font-size: 17px; line-height: 1.55; margin: 0 0 20px; }
-.intro-row { display: flex; flex-wrap: wrap; gap: 10px; }
-.intro-levels { display: flex; gap: 8px; margin-top: 18px; }
-.intro-levels span {
-  box-sizing: content-box;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  color: #fff;
-  font: 700 13px var(--intro-font-head), Montserrat, sans-serif;
-  border: 2px solid #fff;
-}
-
+/* the penguin stands on the left, its line and the button beside it */
 .intro-mover {
   position: absolute;
   z-index: 4;
-  right: 4%;
+  left: var(--intro-left);
   bottom: calc(10px + env(safe-area-inset-bottom));
-  width: clamp(180px, 19vw, 280px);
+  width: var(--intro-penguin);
   visibility: hidden;
 }
 .intro-mover.intro-here { visibility: visible; }
@@ -88,48 +45,54 @@ html.intro-leaving body > main { visibility: hidden; }
 .intro-jumper svg { display: block; width: 100%; }
 .intro-shade { position: absolute; left: 18%; right: 18%; bottom: 1%; height: 6%; border-radius: 50%; background: rgba(15, 37, 71, .18); }
 
-.intro-bubble {
+.intro-side {
   position: absolute;
   z-index: 5;
-  right: 4%;
-  bottom: calc(clamp(180px, 19vw, 280px) + 28px + env(safe-area-inset-bottom));
-  width: 300px;
-  max-width: calc(100% - 32px);
+  left: calc(var(--intro-left) + var(--intro-penguin));
+  bottom: calc(var(--intro-penguin) * .16 + env(safe-area-inset-bottom));
+  width: 340px;
+  display: grid;
+  gap: 16px;
+}
+.intro-bubble {
+  position: relative;
   box-sizing: border-box;
   background: #fff;
   border: 3px solid var(--intro-navy);
   border-radius: 20px;
-  padding: 14px;
+  padding: 18px 16px;
   text-align: center;
   transition: opacity .3s, transform .35s cubic-bezier(.3, 1.6, .5, 1);
-  transform-origin: 80% 100%;
+  transform-origin: 0 70%;
 }
 .intro-bubble.intro-wait { opacity: 0; transform: scale(.5); visibility: hidden; }
 .intro-bubble::after {
   content: "";
   position: absolute;
-  bottom: -11px;
-  right: 60px;
+  left: -11px;
+  bottom: 28px;
   width: 16px;
   height: 16px;
   background: #fff;
   border-right: 3px solid var(--intro-navy);
   border-bottom: 3px solid var(--intro-navy);
-  transform: rotate(45deg);
+  transform: rotate(135deg);
 }
-.intro-say { font: 700 19px/1.4 var(--intro-font-head), Montserrat, sans-serif; margin: 0 0 10px; white-space: pre-line; }
-.intro-bubble .intro-row { justify-content: center; gap: 8px; }
-.intro-overlay .intro-bubble button { font-size: 14px; padding: 0 12px; }
+.intro-say { font: 700 20px/1.4 var(--intro-font-head), Montserrat, sans-serif; margin: 0; white-space: pre-line; text-wrap: balance; }
 
-.intro-overlay button.intro-again {
-  position: absolute;
-  z-index: 5;
-  left: 50%;
-  bottom: calc(14px + env(safe-area-inset-bottom));
-  transform: translateX(-50%);
-  font-size: 14px;
-  white-space: nowrap;
+.intro-overlay button {
+  font: 800 19px var(--intro-font-head), Montserrat, sans-serif;
+  cursor: pointer;
+  min-height: 58px;
+  border: 0;
+  border-radius: 16px;
+  padding: 0 20px;
+  background: var(--intro-navy);
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(15, 37, 71, .28);
 }
+.intro-overlay button:hover { background: #1b3a6b; }
+.intro-overlay button:focus-visible { outline: 3px solid #e0a000; outline-offset: 2px; }
 
 .intro-wave #intro-wing { animation: intro-wave .7s ease-in-out 3; }
 #intro-wing { transform-origin: 175px 320px; }
@@ -140,33 +103,15 @@ html.intro-leaving body > main { visibility: hidden; }
 @keyframes intro-talk { 50% { transform: translateY(13px); } }
 
 @media (max-width: 760px) {
-  .intro-hero { min-height: max(100%, 600px); } /* the sample's 720px cut the penguin and its question off a 640px-high phone */
-  .intro-brand { white-space: nowrap; }
-  .intro-header { gap: 10px; }
-  .intro-overlay .intro-tools button { font-size: 13px; padding: 0 10px; }
-  .intro-levels { display: none; }
-  .intro-copy h1 { font-size: 28px; }
-  .intro-copy .intro-sub { font-size: 15px; margin-bottom: 14px; }
-  .intro-overlay .intro-copy button { font-size: 14px; padding: 0 12px; }
-  .intro-mover { left: 4px; right: auto; width: 144px; }
-  .intro-bubble { right: 8px; bottom: calc(62px + env(safe-area-inset-bottom)); width: calc(100% - 162px); padding: 10px 8px; }
-  .intro-overlay .intro-bubble button { font-size: 13px; padding: 0 8px; }
-  .intro-bubble::after { left: -10px; right: auto; bottom: 40px; transform: rotate(135deg); }
-  .intro-say { font-size: 14px; }
-  .intro-overlay button.intro-again { left: auto; right: 12px; bottom: calc(8px + env(safe-area-inset-bottom)); transform: none; }
+  .intro-overlay { --intro-left: 4px; --intro-penguin: clamp(132px, 42vw, 210px); }
+  .intro-side { right: 12px; width: auto; max-width: 340px; gap: 12px; }
+  .intro-bubble { padding: 12px 10px; }
+  .intro-bubble::after { bottom: 22px; }
+  .intro-say { font-size: clamp(14px, 4.1vw, 18px); }
+  .intro-overlay button { font-size: 17px; min-height: 52px; padding: 0 12px; }
 }
 
-/* the narrowest phones (360px): a slightly smaller penguin, so the two answers stay on one line */
-@media (max-width: 380px) {
-  .intro-header { padding-left: 4%; padding-right: 4%; }
-  .intro-brand { font-size: 18px; gap: 8px; }
-  .intro-mover { width: 124px; }
-  .intro-bubble { width: calc(100% - 140px); padding: 8px 6px; }
-  .intro-bubble::after { bottom: 34px; }
-  .intro-overlay .intro-bubble button { font-size: 12.5px; padding: 0 6px; }
-}
-
-/* reduced motion: the finished picture at once — no hops, no waiting for the script to show the penguin and its question */
+/* reduced motion: the finished picture at once — no hops, no waiting for the script to show the penguin and its line */
 @media (prefers-reduced-motion: reduce) {
   .intro-overlay *,
   .intro-overlay *::before,
