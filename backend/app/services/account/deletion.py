@@ -25,7 +25,7 @@ class DeletionError(Exception):
 
 def needs_password(user: User) -> bool:
     """Telegram-created accounts have a generated password nobody knows: for them the signed-in session plus the typed confirmation is the check."""
-    return not (user.telegram_id and (user.email or "").lower().endswith("@" + TELEGRAM_EMAIL_DOMAIN))
+    return not (user.email or "").lower().endswith("@" + TELEGRAM_EMAIL_DOMAIN)  # Mini App and bot sign-in accounts
 
 
 def pending_for(db: Session, user_id) -> AccountDeletionRequest | None:

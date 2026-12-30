@@ -50,6 +50,7 @@ from .advertisement import Advertisement, AdvertisementEvent
 from .auth_rate_limit_event import AuthRateLimitEvent
 from .phone_verification_challenge import PhoneVerificationChallenge
 from .phone_verification_override import PhoneVerificationOverride
+from .telegram_login import TelegramLogin
 from .lesson_skill import (
     AiEvaluation,
     LessonSkillAttempt,
@@ -381,4 +382,7 @@ __all__ = [
     "PushSubscription",
     "ReminderSetting",
     "ReminderSend",
+
+    # Sign-in through the Telegram bot
+    "TelegramLogin",
 ]

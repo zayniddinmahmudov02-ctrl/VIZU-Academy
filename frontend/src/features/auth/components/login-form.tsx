@@ -20,7 +20,6 @@ import { useLogin } from "../hooks/use-login";
 import { verifyAdminPasswordService } from "../services/auth.service";
 import type { JwtPayload } from "../types/auth.types";
 import { getAuthErrorKey } from "../utils/get-error-message";
-import { RegisterLink } from "./auth-links";
 
 import {
   loginSchema,
@@ -236,25 +235,20 @@ export default function LoginForm() {
         )}
       </div>
 
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
         <label className="flex cursor-pointer items-center gap-2.5 select-none">
           <Checkbox checked={rememberMe} onCheckedChange={setRememberMe} aria-label={t("auth.rememberMe")} />
           <span className="text-sm text-text-secondary">{t("auth.rememberMe")}</span>
         </label>
 
-        <Link href="/forgot-password" className="text-sm font-medium text-accent-blue hover:text-accent-blue-hover">
-          {t("auth.forgotPassword")}
+        <Link href="/forgot-password" className="text-sm font-semibold">
+          <span className="text-accent-blue hover:text-accent-blue-hover">{t("auth.forgotPassword")}</span>
         </Link>
       </div>
 
       <Button type="submit" fullWidth disabled={loginMutation.isPending}>
         {loginMutation.isPending ? t("auth.loggingIn") : t("auth.login")}
       </Button>
-
-      <p className="text-center text-sm text-text-secondary">
-        {t("auth.noAccount")}{" "}
-        <RegisterLink label={t("auth.toRegister")} />
-      </p>
     </form>
   );
 }

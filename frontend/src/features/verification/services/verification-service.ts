@@ -14,6 +14,8 @@ export interface PendingChallenge {
 }
 
 export interface VerificationStatus {
+  /** the server switch: false = verification is not part of the site */
+  required: boolean;
   verified: boolean;
   phone_masked: string | null;
   method: string | null;

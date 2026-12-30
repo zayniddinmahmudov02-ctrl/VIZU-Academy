@@ -2763,10 +2763,10 @@ export const translations: Record<string, Namespace> = {
     featureCourses: { de: "Zertifizierte Kurse", uz: "Sertifikatlangan kurslar" },
     featureLessons: { de: "Interaktive Lektionen", uz: "Interaktiv darslar" },
     featureLearners: { de: "Tausende Lernende", uz: "Minglab o'quvchilar" },
-    registerTitle: { de: "Konto erstellen", uz: "Ro'yxatdan o'tish" },
+    registerTitle: { de: "Konto erstellen", uz: "Saytga yangi ro'yxatdan o'ting" },
     registerSubtitle: {
       de: "Starte deine Deutschlernreise mit VIZU Academy.",
-      uz: "VIZU Academy bilan nemis tilini o'rganishni boshlang.",
+      uz: "Tasdiqlash kerak emas: hisob darhol ochiladi.",
     },
     password: { de: "Passwort", uz: "Parol" },
     passwordConfirm: { de: "Passwort wiederholen", uz: "Parolni tasdiqlash" },
@@ -2784,6 +2784,19 @@ export const translations: Record<string, Namespace> = {
     haveAccount: { de: "Bereits ein Konto?", uz: "Hisobingiz bormi?" },
     toLogin: { de: "Zum Login", uz: "Tizimga kirish" },
     telegramChecking: { de: "Telegram-Authentifizierung läuft...", uz: "Telegram orqali tekshirilmoqda..." },
+    telegramLogin: { de: "Mit Telegram anmelden", uz: "Telegram orqali kirish" },
+    telegramLoginHint: { de: "Keine Registrierung und keine Bestätigung: Der Bot fragt nur nach deinem Namen.", uz: "Ro'yxatdan o'tish va tasdiqlash shart emas: botga faqat ismingizni yozasiz." },
+    orPassword: { de: "oder mit Passwort", uz: "yoki parol bilan" },
+    orForm: { de: "oder mit dem Formular", uz: "yoki forma orqali" },
+    tabsLabel: { de: "Anmelden oder registrieren", uz: "Kirish yoki ro'yxatdan o'tish" },
+    telegramHello: { de: "Hallo, {name}!", uz: "Salom, {name}!" },
+    telegramConfirmText: { de: "Tippe auf den Button, um dich mit diesem Namen anzumelden.", uz: "Saytga shu ism bilan kirish uchun tugmani bosing." },
+    telegramConfirm: { de: "Zur Website anmelden", uz: "Saytga kirish" },
+    telegramSeparateHint: { de: "Hast du dich früher mit E-Mail oder Telefon registriert, melde dich dort mit Passwort an: Das Telegram-Konto ist ein eigenes Konto.", uz: "Avval elektron pochta yoki telefon bilan ro'yxatdan o'tgan bo'lsangiz, o'sha hisobingizga parol bilan kiring: Telegram hisobi alohida." },
+    telegramLinkInvalid: { de: "Der Link ist abgelaufen oder schon benutzt. Hole dir im Bot einen neuen.", uz: "Havola eskirgan yoki allaqachon ishlatilgan. Botdan yangi havola oling." },
+    telegramNewLink: { de: "Neuen Link holen", uz: "Yangi havola olish" },
+    telegramLinkBlocked: { de: "Dieses Konto ist gesperrt. Bitte wende dich an den Administrator.", uz: "Bu hisob bloklangan. Administratorga murojaat qiling." },
+    telegramLinkStaff: { de: "Mitarbeitende melden sich mit Passwort an.", uz: "Xodimlar saytga parol bilan kiradi." },
     telegramFailed: {
       de: "Telegram-Anmeldung nicht möglich. Bitte melde dich unten manuell an.",
       uz: "Telegram orqali kirib bo'lmadi. Iltimos, quyida qo'lda kiring.",
@@ -2818,8 +2831,8 @@ export const translations: Record<string, Namespace> = {
     helpLoginTitle: { de: "So meldest du dich an", uz: "Qanday qilib akkauntga kirasiz?" },
     helpLoginStep1: { de: "Öffne die Login-Seite.", uz: "Kirish sahifasini oching." },
     helpLoginStep2: {
-      de: "Gib deine registrierte E-Mail-Adresse oder deinen Benutzernamen ein.",
-      uz: "Ro'yxatdan o'tgan elektron pochta yoki telefon raqamingizni kiriting.",
+      de: "Tippe auf „Mit Telegram anmelden“ oder gib deine registrierte E-Mail-Adresse bzw. Telefonnummer ein.",
+      uz: "„Telegram orqali kirish“ tugmasini bosing yoki ro'yxatdan o'tgan elektron pochta / telefon raqamingizni kiriting.",
     },
     helpLoginStep3: { de: "Gib dein Passwort ein.", uz: "Parolingizni kiriting." },
     helpLoginStep4: {
@@ -2838,8 +2851,8 @@ export const translations: Record<string, Namespace> = {
     helpRegisterStep4: { de: "Prüfe deine Angaben.", uz: "Ma'lumotlaringizni tekshiring." },
     helpRegisterStep5: { de: "Klicke auf „Registrieren“.", uz: "„Ro'yxatdan o'tish“ tugmasini bosing." },
     helpRegisterStep6: {
-      de: "Folge den Anweisungen zur Bestätigung deines Kontos, falls erforderlich.",
-      uz: "Agar talab qilinsa, akkauntingizni tasdiqlash bo'yicha ko'rsatmalarga amal qiling.",
+      de: "Eine Bestätigung ist nicht nötig: Dein Konto ist sofort aktiv.",
+      uz: "Tasdiqlash talab qilinmaydi: hisobingiz darhol ochiladi.",
     },
 
     // Validation

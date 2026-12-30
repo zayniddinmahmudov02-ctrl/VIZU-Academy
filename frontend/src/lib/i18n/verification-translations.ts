@@ -104,10 +104,10 @@ export const verificationTranslations: Record<string, { de: string; uz: string }
   privacyLink: { de: "Datenschutz: Telefonnummer", uz: "Maxfiylik: telefon raqami" },
   privacyBack: { de: "Zurück", uz: "Orqaga" },
   privacyTitle: { de: "Datenschutz: Telefonnummer und Verifizierung", uz: "Maxfiylik: telefon raqami va tasdiqlash" },
-  privacyUpdated: { de: "Stand: 11. Dezember 2026", uz: "Yangilangan: 2026-yil 11-dekabr" },
+  privacyUpdated: { de: "Stand: 30. Dezember 2026", uz: "Yangilangan: 2026-yil 30-dekabr" },
   privacyIntro: {
-    de: "Diese Seite erklärt, wie VIZU Academy deine Telefonnummer erhebt, prüft und schützt. Die Bestätigung einer eigenen, einmaligen Telefonnummer ist freiwillig und jederzeit in den Einstellungen möglich. Aktueller Bestätigungsweg ist Telegram.",
-    uz: "Bu sahifa VIZU Academy telefon raqamingizni qanday yig‘ishi, tekshirishi va himoya qilishini tushuntiradi. Shaxsiy va noyob telefon raqamni tasdiqlash ixtiyoriy va istalgan vaqt Sozlamalardan amalga oshiriladi. Hozirgi tasdiqlash usuli — Telegram.",
+    de: "Die Telefonbestätigung wird auf der Website nicht mehr angeboten. Die folgenden Abschnitte gelten für Nummern, die früher bestätigt wurden.",
+    uz: "Telefon raqamini tasdiqlash saytdan olib tashlangan. Quyidagi bo‘limlar avval tasdiqlangan raqamlarga tegishli.",
   },
   privacyWhyH: { de: "Warum wir die Nummer brauchen", uz: "Raqam nima uchun kerak" },
   privacyWhyB: {
@@ -136,8 +136,8 @@ export const verificationTranslations: Record<string, { de: string; uz: string }
   },
   privacyRightsH: { de: "Deine Möglichkeiten", uz: "Sizning huquqlaringiz" },
   privacyRightsB: {
-    de: "Die Bestätigung ist freiwillig und jederzeit in den Einstellungen möglich. Wenn du deine Nummer ändern musst oder Probleme mit der Bestätigung hast, wende dich an den Support von VIZU Academy (Telegram oder die auf der Website genannte Telefonnummer). Für Auskunft, Berichtigung oder Löschung deiner Daten und Löschung deines Kontos wende dich ebenfalls an den Support; die Löschung der Nummer wird zusammen mit der Kontolöschung bearbeitet.",
-    uz: "Tasdiqlash ixtiyoriy va istalgan vaqt Sozlamalardan amalga oshiriladi. Raqamni o‘zgartirish kerak bo‘lsa yoki tasdiqlashda muammo bo‘lsa, VIZU Academy yordam xizmatiga murojaat qiling (Telegram yoki saytdagi telefon raqami). Ma’lumotlaringizni ko‘rish, tuzatish yoki o‘chirish hamda akkauntni o‘chirish uchun ham yordam xizmatiga murojaat qiling; raqamni o‘chirish akkauntni o‘chirish bilan birga ko‘riladi.",
+    de: "Für Auskunft, Berichtigung oder Löschung deiner Nummer und deiner Daten wende dich an den Support von VIZU Academy (Telegram oder die auf der Website genannte Telefonnummer); die Löschung der Nummer wird zusammen mit der Kontolöschung bearbeitet.",
+    uz: "Raqamingiz va ma’lumotlaringizni ko‘rish, tuzatish yoki o‘chirish uchun VIZU Academy yordam xizmatiga murojaat qiling (Telegram yoki saytdagi telefon raqami); raqamni o‘chirish akkauntni o‘chirish bilan birga ko‘riladi.",
   },
   privacySecurityH: { de: "Schutz", uz: "Himoya" },
   privacySecurityB: {

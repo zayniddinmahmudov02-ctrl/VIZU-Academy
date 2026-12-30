@@ -37,6 +37,17 @@ export async function telegramLoginService(
   return response.data;
 }
 
+// Sign-in through the Telegram bot: the one-time code of the address the bot sent (backend /auth/telegram-bot/*)
+export async function telegramLinkPreviewService(code: string): Promise<{ first_name: string }> {
+  const response = await api.post<{ first_name: string }>("/auth/telegram-bot/preview", { code });
+  return response.data;
+}
+
+export async function telegramLinkExchangeService(code: string): Promise<TokenResponse> {
+  const response = await api.post<TokenResponse>("/auth/telegram-bot/exchange", { code });
+  return response.data;
+}
+
 /** Creates an active account right away (no confirmation code). The form
  * then logs in with the same credentials. */
 export async function registerService(

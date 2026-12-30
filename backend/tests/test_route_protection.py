@@ -28,6 +28,11 @@ PUBLIC_ALLOWLIST = {
     ("POST", "/auth/refresh"),
     ("POST", "/auth/logout"),
     ("POST", "/auth/telegram"),
+    # sign-in through the bot: /link needs the shared secret header (none configured -> 404, wrong -> 403), /preview and /exchange need a
+    # one-time code that only that Telegram user received (tests/test_telegram_bot_login.py, 2026-12-30)
+    ("POST", "/auth/telegram-bot/link"),
+    ("POST", "/auth/telegram-bot/preview"),
+    ("POST", "/auth/telegram-bot/exchange"),
     # Telegram calls this itself: guarded by the shared webhook secret header (no secret configured -> 404, wrong -> 403)
     ("POST", "/telegram/verification-webhook"),
     # Play Mobile calls this itself (no documented authentication on their side): a secret path segment we chose decides, no secret configured or a wrong

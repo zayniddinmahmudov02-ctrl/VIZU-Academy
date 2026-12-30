@@ -123,6 +123,12 @@ export default function VerifyPhoneView() {
     },
   });
 
+  // verification is off the site (owner 2026-12-30): an old link or bookmark leads on to the page wanted or the dashboard
+  const switchedOff = data?.required === false;
+  useEffect(() => {
+    if (switchedOff) router.replace(readNextParam() ?? (user?.role === "TEACHER" ? "/teacher" : "/dashboard"));
+  }, [switchedOff, router, user?.role]);
+
   // a Telegram verification completed in the bot shows up through the poll
   useEffect(() => {
     if (data?.verified && deepLink) {

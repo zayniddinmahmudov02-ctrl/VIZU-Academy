@@ -101,16 +101,13 @@ test.describe("sign-in pages are Uzbek only", () => {
     await page.getByPlaceholder("Ism", { exact: true }).fill("Ali");
     await page.getByPlaceholder("Familiya", { exact: true }).fill("Valiyev");
     await page.getByPlaceholder("Elektron pochta yoki +998 90 123 45 67").fill(`uz-reg-${Date.now()}@example.com`);
-    // the phone number of an e-mail account is optional: left empty here
     await page.getByPlaceholder("Parol", { exact: true }).fill(PASSWORD);
     await page.getByPlaceholder("Parolni qayta kiriting").fill("boshqa-parol");
     await page.getByRole("button", { name: "Hisob yaratish" }).click();
     await expect(page.getByText("Parollar bir-biriga mos kelmaydi.")).toBeVisible();
     await page.getByPlaceholder("Parolni qayta kiriting").fill(PASSWORD);
     await page.getByRole("button", { name: "Hisob yaratish" }).click();
-    // a new account is offered the phone verification once; "skip" continues to the page the visitor came for
-    await expect(page).toHaveURL(/\/verify-phone/);
-    await page.getByTestId("verify-skip").click();
+    // no verification: straight to the page the visitor came for
     await expect(page).toHaveURL(/\/settings/);
   });
 });
@@ -142,6 +139,7 @@ test.describe("login", () => {
     // a new context only gets persistent storage (localStorage), like a reopened browser
     const reopened = await browser.newContext({ storageState: await page.context().storageState() });
     const again = await reopened.newPage();
+    await skipIntro(again); // the opening screen of "/" holds the automatic redirect until it is closed
     await again.goto("/");
     await expect(again).toHaveURL(/\/dashboard/);
     await reopened.close();

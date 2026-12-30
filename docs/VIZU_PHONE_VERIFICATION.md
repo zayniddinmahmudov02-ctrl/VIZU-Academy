@@ -1,5 +1,7 @@
 # VIZU phone verification (Telegram + SMS), optional since 2026-12-12 (was mandatory 2026-12-11)
 
+**2026-12-30 (owner: "verification saytdan olib tashlansin"), local, not deployed:** the site no longer shows any verification UI (register phone field, dashboard banner, Settings card removed; `/verify-phone` forwards while the switch is off). Backend, tables and the admin page stay, dormant. Turning the switch on again needs the register phone field back.
+
 **2026-12-12 (owner: "Telegram orqali tasdiqlashni majburiy qilma, o'tkazib yuborish tugmasi bo'lsin, sozlamalarga ko'chsin"): verification is OPTIONAL. DEPLOYED as overlay 107 (backup `pre-phoneopt-20261212-195441`, switch set to `false` 19:57 CET, frontend slot `.next-a`); production behaviour below is the OFF state.**
 `PHONE_VERIFICATION_REQUIRED` defaults to `false` (config) and is set to `false` in the server `.env`; nobody gets 403. `/verify-phone` shows a "O'tkazib yuborish"
 button (`verify-skip`, hidden again while the switch is true); a NEW registration is sent to that page once; the dashboard banner stays; Settings has a card

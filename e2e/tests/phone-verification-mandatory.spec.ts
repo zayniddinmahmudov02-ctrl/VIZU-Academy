@@ -114,23 +114,8 @@ test.describe("mandatory phone verification", () => {
     await expect(page.getByTestId("verify-done")).toBeVisible();
   });
 
-  // 3
-  test("new registration requires a phone number, then leads to verification", async ({ page }) => {
-    await page.goto("/register");
-    await page.getByPlaceholder("Ism", { exact: true }).fill("Test");
-    await page.getByPlaceholder("Familiya", { exact: true }).fill("Student");
-    const email = `pv_reg_${Date.now()}@example.com`;
-    await page.getByPlaceholder("Elektron pochta yoki +998 90 123 45 67").fill(email);
-    await page.getByPlaceholder("Parol", { exact: true }).fill(PASSWORD);
-    await page.getByPlaceholder("Parolni qayta kiriting").fill(PASSWORD);
-    await expect(page.getByTestId("register-phone-field")).toBeVisible();
-    await page.getByRole("button", { name: "Hisob yaratish" }).click();
-    await expect(page.getByTestId("register-phone-field").getByRole("alert")).toBeVisible(); // phone missing: nothing was created
-    await page.getByTestId("register-phone").fill(national(newPhone()));
-    await page.getByRole("button", { name: "Hisob yaratish" }).click();
-    await openVerifyPage(page);
-    expect(pv("state", email).verified).toBe(false);
-  });
+  // 3 removed 2026-12-30: the register page has no phone field any more (verification left the site). Switching the enforcement on again
+  // needs that field back: the backend answers PHONE_REQUIRED to an e-mail registration without a number.
 
   // 4 + 5
   test("account without a phone enters one and verifies with the correct SMS code", async ({ page }) => {

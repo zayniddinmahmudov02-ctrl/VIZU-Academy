@@ -1,9 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useForm, useWatch, type FieldErrors } from "react-hook-form";
+import { useForm, type FieldErrors } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { AlertCircle, Eye, EyeOff } from "lucide-react";
 
@@ -16,7 +15,6 @@ import { saveRefreshToken, saveToken } from "@/lib/token";
 
 import { useLogin } from "../hooks/use-login";
 import { useRegister } from "../hooks/use-register";
-import { COUNTRY_CODES, composePhone } from "@/features/verification/utils/verification-utils";
 
 import { getAuthErrorKey } from "../utils/get-error-message";
 import { registerSchema, RegisterFormData } from "../validation/register.schema";
@@ -30,21 +28,14 @@ export default function RegisterForm() {
   const [formError, setFormError] = useState<string | null>(null);
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
-  const [country, setCountry] = useState("998");
-  const [nationalPhone, setNationalPhone] = useState("");
-  const [phoneErrorKey, setPhoneErrorKey] = useState<string | null>(null);
 
   const {
     register,
     handleSubmit,
-    control,
     formState: { errors },
   } = useForm<RegisterFormData>({
     resolver: zodResolver(registerSchema),
   });
-
-  // An e-mail account may give its phone number now (optional; a phone number as login already is one)
-  const needsPhone = (useWatch({ control, name: "identifier" }) ?? "").includes("@");
 
   /** A required field left empty: one summary line above the fields too. */
   function onInvalid(fields: FieldErrors<RegisterFormData>) {
@@ -53,31 +44,17 @@ export default function RegisterForm() {
 
   async function onSubmit(data: RegisterFormData) {
     setFormError(null);
-    setPhoneErrorKey(null);
 
     const identifier = data.identifier.trim();
-    let phone: string | undefined;
-    // the phone number of an e-mail account is optional (verification can be skipped); when given it must be valid
-    if (identifier.includes("@") && nationalPhone.trim()) {
-      const composed = composePhone(country, nationalPhone);
-      if (!composed) {
-        setPhoneErrorKey("verify.errPhoneInvalid");
-        return;
-      }
-      phone = composed;
-    }
     try {
       await registerMutation.mutateAsync({
         full_name: `${data.firstName.trim()} ${data.lastName.trim()}`,
         identifier,
         password: data.password,
         password_confirm: data.confirmPassword,
-        ...(phone ? { phone_number: phone } : {}),
       });
     } catch (error) {
-      const key = getAuthErrorKey(error, "auth.errRegisterFailed");
-      if (key === "verify.errPhoneRequired" || key === "verify.errPhoneInvalid") setPhoneErrorKey(key);
-      else setFormError(key);
+      setFormError(getAuthErrorKey(error, "auth.errRegisterFailed"));
       return;
     }
 
@@ -88,8 +65,8 @@ export default function RegisterForm() {
       saveRefreshToken(tokens.refresh_token, true);
       // back to the page that sent the visitor here (?next=, e.g. a video invitation), else the dashboard
       const next = readNextParam();
-      // a new account is offered the verification page once (it has a skip button); no verification is mandatory
-      router.push(tokens.phone_verification_required || tokens.phone_verified === false ? verifyPhoneUrl(next) : (next ?? "/dashboard"));
+      // no verification after registration (owner 2026-12-30); only a server that demands it sends the account to /verify-phone
+      router.push(tokens.phone_verification_required ? verifyPhoneUrl(next) : (next ?? "/dashboard"));
     } catch {
       const next = readNextParam();
       router.push(next ? loginUrl(next) : "/login");
@@ -136,49 +113,6 @@ export default function RegisterForm() {
           <p className="mt-2 text-xs text-text-muted">{t("auth.identifierHint")}</p>
         )}
       </div>
-
-      {needsPhone && (
-        <div data-testid="register-phone-field">
-          <label htmlFor="register-phone-input" className="mb-2 block text-sm font-medium text-text-primary">{t("verify.regPhoneLabel")}</label>
-          <div className="flex gap-2">
-            <select
-              aria-label={t("verify.countryCode")}
-              value={country}
-              onChange={(e) => setCountry(e.target.value)}
-              className="h-11 w-[8.5rem] shrink-0 rounded-input bg-surface-card px-2 text-sm text-text-primary shadow-sm ring-1 ring-surface-border outline-none focus:ring-2 focus:ring-accent-blue/50"
-              data-testid="register-country"
-            >
-              {COUNTRY_CODES.map((c) => (
-                <option key={c.code} value={c.code}>
-                  {c.label}
-                </option>
-              ))}
-            </select>
-            <Input
-              id="register-phone-input"
-              type="tel"
-              inputMode="tel"
-              autoComplete="tel-national"
-              placeholder={t("verify.phonePlaceholder")}
-              value={nationalPhone}
-              onChange={(e) => setNationalPhone(e.target.value)}
-              error={!!phoneErrorKey}
-              className="min-w-0 flex-1"
-              data-testid="register-phone"
-            />
-          </div>
-          {phoneErrorKey ? (
-            <p className="mt-2 text-sm text-danger" role="alert">{t(phoneErrorKey)}</p>
-          ) : (
-            <p className="mt-2 text-xs text-text-muted">
-              {t("verify.regPhoneHint")}{" "}
-              <Link href="/privacy" className="underline hover:text-text-primary" data-testid="register-privacy-link">
-                {t("verify.privacyLink")}
-              </Link>
-            </p>
-          )}
-        </div>
-      )}
 
       <div>
         <label className="mb-2 block text-sm font-medium text-text-primary">{t("auth.password")}</label>

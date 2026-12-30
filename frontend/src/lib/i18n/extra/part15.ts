@@ -115,10 +115,10 @@ export const part15: Record<string, Record<string, [string, string]>> = {
     privacyLink: ["Privacy: phone number", "Конфиденциальность: номер телефона"],
     privacyBack: ["Back", "Назад"],
     privacyTitle: ["Privacy: phone number and verification", "Конфиденциальность: номер телефона и подтверждение"],
-    privacyUpdated: ["Updated: 11 December 2026", "Обновлено: 11 декабря 2026"],
+    privacyUpdated: ["Updated: 30 December 2026", "Обновлено: 30 декабря 2026"],
     privacyIntro: [
-      "This page explains how VIZU Academy collects, checks and protects your phone number. Verifying your own, unique phone number is optional and available at any time in Settings. The current verification channel is Telegram.",
-      "На этой странице объясняется, как VIZU Academy собирает, проверяет и защищает ваш номер телефона. Подтверждение собственного уникального номера необязательно и доступно в любое время в настройках. Сейчас подтверждение выполняется через Telegram.",
+      "Phone verification is no longer offered on the site. The sections below apply to numbers that were verified earlier.",
+      "Подтверждение телефона на сайте больше не предлагается. Разделы ниже относятся к номерам, подтверждённым ранее.",
     ],
     privacyWhyH: ["Why we need the number", "Зачем нужен номер"],
     privacyWhyB: [
@@ -147,8 +147,8 @@ export const part15: Record<string, Record<string, [string, string]>> = {
     ],
     privacyRightsH: ["Your choices", "Ваши права"],
     privacyRightsB: [
-      "Verification is optional and available at any time in Settings. If you need to change your number or have problems verifying, contact VIZU Academy support (Telegram or the phone number on the website). For access, correction or deletion of your data and deletion of your account, contact support as well; deleting the number is handled together with deleting the account.",
-      "Подтверждение необязательно и доступно в любое время в настройках. Если нужно изменить номер или возникли проблемы с подтверждением, обратитесь в поддержку VIZU Academy (Telegram или телефон на сайте). Для доступа к данным, их исправления или удаления, а также удаления учётной записи также обратитесь в поддержку; удаление номера рассматривается вместе с удалением учётной записи.",
+      "For access, correction or deletion of your number and data, contact VIZU Academy support (Telegram or the phone number on the website); deleting the number is handled together with deleting the account.",
+      "Чтобы получить, исправить или удалить свой номер и данные, обратитесь в поддержку VIZU Academy (Telegram или телефон на сайте); удаление номера рассматривается вместе с удалением учётной записи.",
     ],
     privacySecurityH: ["Protection", "Защита"],
     privacySecurityB: [

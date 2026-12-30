@@ -53,15 +53,15 @@ export const accountTranslations: Record<string, { de: string; uz: string }> = {
   back: { de: "Zurück", uz: "Orqaga" },
   // general part of /privacy
   privTitle: { de: "Datenschutzerklärung VIZU-DEUTSCH", uz: "VIZU-DEUTSCH maxfiylik siyosati" },
-  privUpdated: { de: "Stand: 24. Dezember 2026", uz: "Yangilangan: 2026-yil 24-dekabr" },
+  privUpdated: { de: "Stand: 30. Dezember 2026", uz: "Yangilangan: 2026-yil 30-dekabr" },
   privIntro: {
     de: "VIZU-DEUTSCH (VIZU Academy) ist eine Lernplattform für Deutsch auf vizu-deutsch.com und als Android-App. Diese Erklärung nennt, welche Daten wir erheben, wofür wir sie nutzen, wer sie verarbeitet und wie du sie löschen lassen kannst. Die Seite ist ohne Anmeldung lesbar.",
     uz: "VIZU-DEUTSCH (VIZU Academy) — vizu-deutsch.com saytida va Android ilovasida nemis tilini o‘rgatuvchi platforma. Bu sahifada qaysi ma’lumotlar yig‘ilishi, nima uchun ishlatilishi, kim qayta ishlashi va uni qanday o‘chirtirish mumkinligi aytiladi. Sahifani tizimga kirmasdan o‘qish mumkin.",
   },
   privCollectH: { de: "Welche Daten wir erheben", uz: "Qaysi ma’lumotlar yig‘iladi" },
   privCollectB: {
-    de: "Konto: Vor- und Nachname, E-Mail oder Telefonnummer zum Anmelden, Benutzername, Passwort (nur als geschützter Hash), Land, Sprache, optional Profilfoto, bei Anmeldung über Telegram die Telegram-ID. Lernen: Fortschritt, Testergebnisse und Punkte, schriftliche Antworten, Sprachaufnahmen der Sprech-Aufgaben, Chat- und Gruppen-Nachrichten, Lernzeit (gezählt wird nur aktives Lernen), Spiel- und Coin-Daten. Zahlungen: Betrag, Datum, Status und das hochgeladene Zahlungsbeleg-Bild bei Überweisung auf die Karte. Technisch: IP-Adresse, Gerät, Betriebssystem und Browser beim Anmelden sowie Sitzungs-Token. Wir nutzen keine Werbe- oder Drittanbieter-Analyse-SDKs.",
-    uz: "Akkaunt: ism va familiya, kirish uchun email yoki telefon raqam, foydalanuvchi nomi, parol (faqat himoyalangan xesh ko‘rinishida), mamlakat, til, ixtiyoriy profil rasmi, Telegram orqali kirilganda Telegram ID. O‘qish: yutuqlar, test natijalari va ballar, yozma javoblar, gapirish topshiriqlarining ovozli yozuvlari, chat va guruh xabarlari, o‘qish vaqti (faqat faol o‘qish hisoblanadi), o‘yin va Coin ma’lumotlari. To‘lovlar: summa, sana, holat va kartaga o‘tkazilganda yuklangan to‘lov cheki rasmi. Texnik: kirishda IP manzil, qurilma, operatsion tizim va brauzer hamda sessiya tokenlari. Reklama yoki uchinchi tomon analitika SDK’laridan foydalanmaymiz.",
+    de: "Konto: Vor- und Nachname, E-Mail oder Telefonnummer zum Anmelden, Benutzername, Passwort (nur als geschützter Hash), Land, Sprache, optional Profilfoto, bei Anmeldung über Telegram die Telegram-ID, der Telegram-Benutzername und der im Bot eingegebene Name. Lernen: Fortschritt, Testergebnisse und Punkte, schriftliche Antworten, Sprachaufnahmen der Sprech-Aufgaben, Chat- und Gruppen-Nachrichten, Lernzeit (gezählt wird nur aktives Lernen), Spiel- und Coin-Daten. Zahlungen: Betrag, Datum, Status und das hochgeladene Zahlungsbeleg-Bild bei Überweisung auf die Karte. Technisch: IP-Adresse, Gerät, Betriebssystem und Browser beim Anmelden sowie Sitzungs-Token. Wir nutzen keine Werbe- oder Drittanbieter-Analyse-SDKs.",
+    uz: "Akkaunt: ism va familiya, kirish uchun email yoki telefon raqam, foydalanuvchi nomi, parol (faqat himoyalangan xesh ko‘rinishida), mamlakat, til, ixtiyoriy profil rasmi, Telegram orqali kirilganda Telegram ID, Telegram foydalanuvchi nomi va botga yozilgan ism. O‘qish: yutuqlar, test natijalari va ballar, yozma javoblar, gapirish topshiriqlarining ovozli yozuvlari, chat va guruh xabarlari, o‘qish vaqti (faqat faol o‘qish hisoblanadi), o‘yin va Coin ma’lumotlari. To‘lovlar: summa, sana, holat va kartaga o‘tkazilganda yuklangan to‘lov cheki rasmi. Texnik: kirishda IP manzil, qurilma, operatsion tizim va brauzer hamda sessiya tokenlari. Reklama yoki uchinchi tomon analitika SDK’laridan foydalanmaymiz.",
   },
   privUseH: { de: "Wofür wir die Daten nutzen", uz: "Ma’lumotlar nima uchun ishlatiladi" },
   privUseB: {
@@ -70,8 +70,8 @@ export const accountTranslations: Record<string, { de: string; uz: string }> = {
   },
   privShareH: { de: "Wer Daten verarbeitet", uz: "Ma’lumotni kim qayta ishlaydi" },
   privShareB: {
-    de: "Für KI-Rückmeldungen und Spracherkennung können Texte und Sprachaufnahmen an KI-Dienste gesendet werden (derzeit Google Gemini und Groq). Telegram verarbeitet den Kontakt bei der freiwilligen Telefonbestätigung. Cloudflare leitet den Datenverkehr der Website und schützt ihn; unser Hosting-Anbieter betreibt den Server. Lehrkräfte und Administratoren sehen die Ergebnisse und Abgaben, die für ihre Aufgabe nötig sind.",
-    uz: "Sun’iy intellekt fikrlari va ovozni tanish uchun matn va ovozli yozuvlar AI xizmatlariga yuborilishi mumkin (hozir Google Gemini va Groq). Telegram ixtiyoriy telefon tasdiqlashda kontaktni qayta ishlaydi. Cloudflare sayt trafigini o‘tkazadi va himoya qiladi; xosting provayderi serverni yuritadi. O‘qituvchi va administratorlar o‘z vazifasi uchun zarur natija va topshiriqlarni ko‘radi.",
+    de: "Für KI-Rückmeldungen und Spracherkennung können Texte und Sprachaufnahmen an KI-Dienste gesendet werden (derzeit Google Gemini und Groq). Telegram verarbeitet deine Nachrichten an unseren Bot, wenn du dich über Telegram anmeldest. Cloudflare leitet den Datenverkehr der Website und schützt ihn; unser Hosting-Anbieter betreibt den Server. Lehrkräfte und Administratoren sehen die Ergebnisse und Abgaben, die für ihre Aufgabe nötig sind.",
+    uz: "Sun’iy intellekt fikrlari va ovozni tanish uchun matn va ovozli yozuvlar AI xizmatlariga yuborilishi mumkin (hozir Google Gemini va Groq). Telegram orqali kirganingizda botimizga yozgan xabarlaringizni Telegram qayta ishlaydi. Cloudflare sayt trafigini o‘tkazadi va himoya qiladi; xosting provayderi serverni yuritadi. O‘qituvchi va administratorlar o‘z vazifasi uchun zarur natija va topshiriqlarni ko‘radi.",
   },
   privSecurityH: { de: "Sicherheit", uz: "Xavfsizlik" },
   privSecurityB: {
@@ -88,5 +88,5 @@ export const accountTranslations: Record<string, { de: string; uz: string }> = {
     de: "Fragen zum Datenschutz oder zu deinen Daten: schreibe dem Support in Telegram (Link unten) oder nutze das Formular auf /delete-account.",
     uz: "Maxfiylik yoki ma’lumotlaringiz bo‘yicha savollar: Telegramdagi supportga yozing (havola pastda) yoki /delete-account sahifasidagi formadan foydalaning.",
   },
-  privPhoneTitle: { de: "Telefonnummer und Verifizierung (freiwillig)", uz: "Telefon raqam va tasdiqlash (ixtiyoriy)" },
+  privPhoneTitle: { de: "Früher bestätigte Telefonnummern", uz: "Avval tasdiqlangan telefon raqamlar" },
 };

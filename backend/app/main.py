@@ -12,6 +12,7 @@ from app.core.request_id import RequestIdMiddleware
 
 # Authentication
 from app.api.auth.router import router as auth_router
+from app.api.auth.telegram_bot_login import router as telegram_bot_login_router
 from app.api.auth.phone_verification import router as phone_verification_router
 from app.api.auth.sms_callback import router as sms_callback_router
 from app.api.auth.telegram_webhook import router as telegram_verification_webhook_router
@@ -349,6 +350,7 @@ app.add_middleware(RequestIdMiddleware)
 
 _ALL_ROUTERS = [
     auth_router,
+    telegram_bot_login_router,
     phone_verification_router,
     telegram_verification_webhook_router,
     sms_callback_router,

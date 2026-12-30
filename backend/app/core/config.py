@@ -252,6 +252,10 @@ class Settings(BaseSettings):
     # Telegram BOT project issues a token.
     TELEGRAM_BOT_TOKEN: str = ""
 
+    # Sign-in through the bot @vizu_academy_bot (services/auth/telegram_bot_login.py): the secret the bot process sends with
+    # POST /auth/telegram-bot/link (header X-Vizu-Bot-Secret). Empty = that endpoint answers 404. Not the bot token.
+    TELEGRAM_LOGIN_SECRET: str = ""
+
     # ==================================================
     # PHONE VERIFICATION (services/verification, docs/VIZU_PHONE_VERIFICATION.md)
     # ==================================================
@@ -294,6 +298,8 @@ class Settings(BaseSettings):
     # except the verification / session endpoints answers. A server-side rollout switch only - no role, setting or request can turn it off.
     # Default False since 2026-12-12 (owner: verification is optional, skippable, started from Settings); True makes it mandatory again.
     # Tests that are not about verification set it to False (tests/conftest.py).
+    # Since 2026-12-30 the site has no verification UI and no register phone field: switching this on again needs that field back
+    # (an e-mail registration without a number would answer PHONE_REQUIRED).
     PHONE_VERIFICATION_REQUIRED: bool = False
     # Retention of verification challenge rows (services/verification/retention.py): hashes of dead challenges are cleared after 24 h, rows
     # are deleted after this many days (0 = keep). The verified number on the account and the override audit trail are never touched.

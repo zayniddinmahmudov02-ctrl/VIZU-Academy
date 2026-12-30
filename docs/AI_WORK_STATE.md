@@ -1,5 +1,15 @@
-# AI work state (2026-12-29, overwrite each session)
-## Server now: `929a12ee` (2026-12-29), slot `.next-a`, ref `refs/vizu/deploy-20261229d`, next letter -e, Alembic `c9a5e2d7f4b8`
+# AI work state (2026-12-30, overwrite each session)
+## Server now: `c119f367` (2026-12-30), slot `.next-b`, ref `refs/vizu/deploy-20261230b`, next ref 20261230c, Alembic `c9a5e2d7f4b8`
+## Telegram bot sign-in + new sign-in pages (built 2026-12-30, NOT deployed, waits for the owner)
+- Uncommitted in wt2 on `c119f367`; course bot changes uncommitted in `D:\Projects\telegram-cours2026` (server bot untouched). Module-registry §1.
+- Deploy needs: owner's yes incl. editing + restarting the course bot; `TELEGRAM_LOGIN_SECRET` (site) = `SITE_LOGIN_SECRET` (bot, outside git); migration `e4b7a1c9d3f5`; delete the 2 removed components on the server.
+- **Owner:** bot repo on GitHub is public and its tracked `.env` holds the live bot token → revoke it in BotFather, then update bot + site `TELEGRAM_BOT_TOKEN`.
+
+## Intro screen on `/`, second version (deployed 2026-12-30, owner: "ha, deploy qil"; `c119f367`, branch `intro-screen`, pushed to GitHub as a branch; `main` untouched: diverged 12 / 68, a push there deploys)
+- Penguin, new line, one button "Saytni ochish"; details module-registry §35. These doc updates are not on the server.
+- Checked live as a guest (390x750, 1440x800): one button, welcome page after it, 0 console errors. The signed-in / admin way was tested on the local stack only.
+- Checked: tsc, eslint, unit 232, E2E `intro` 22, `auth`, `mobile-app`, `brand-logo` panels, certificates. Not checked: a real phone, the installed Android app, iPhone.
+
 ## Werbung banner only with an active ad (deploy ref `20261229e`, owner approved 2026-12-29)
 - wt8, uncommitted on top of `929a12ee`. Production has 3 advertisements, 0 active (2026-12-29). Checked: tsc, eslint, unit 232, E2E `dashboard-layout` + `new-year-penguin` 21 passed, screenshots without an ad.
 

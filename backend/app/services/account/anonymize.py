@@ -26,6 +26,7 @@ from app.models.refresh_token import RefreshToken
 from app.models.reminder import PushSubscription, ReminderSend, ReminderSetting
 from app.models.speaking_submission import SpeakingSubmission
 from app.models.student_speaking import StudentSpeaking
+from app.models.telegram_login import TelegramLogin
 from app.models.user import User
 from app.services.auth.identifier import InvalidIdentifier, parse_identifier
 
@@ -106,6 +107,7 @@ def _anonymise(db: Session, user: User) -> None:
     db.execute(delete(RefreshToken).where(RefreshToken.user_id == uid))
     db.execute(delete(LoginHistory).where(LoginHistory.user_id == uid))
     db.execute(delete(PhoneVerificationChallenge).where(PhoneVerificationChallenge.user_id == uid))
+    db.execute(delete(TelegramLogin).where(TelegramLogin.user_id == uid))  # the bot sign-in no longer leads to the closed account
     db.execute(delete(Notification).where(Notification.user_id == uid))
     for model in (PushSubscription, ReminderSetting, ReminderSend):
         db.execute(delete(model).where(model.user_id == uid))

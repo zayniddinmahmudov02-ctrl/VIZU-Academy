@@ -8,6 +8,7 @@ from fastapi import (
     Request,
 )
 
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.api.dependencies.auth import require_super_admin
@@ -36,7 +37,7 @@ from app.schemas.auth.user import (
 )
 
 from app.services.verification import enforcement
-from app.services.auth import rate_limit
+from app.services.auth import rate_limit, telegram_bot_login
 from app.services.auth.identifier import InvalidIdentifier, parse_identifier
 from app.services.auth.rate_limit import RateLimited
 from app.services.auth.service import (
@@ -224,6 +225,11 @@ def telegram_login(
             status_code=401,
             detail="Invalid Telegram authentication data",
         )
+
+    # A Telegram account that signs in through the bot gets no second account from the Mini App (and the bot account is never
+    # opened by initData: its safety does not depend on the bot token).
+    if telegram_bot_login.is_linked(db, telegram_user["id"]) and not db.scalar(select(User.id).where(User.telegram_id == telegram_user["id"])):
+        raise HTTPException(status_code=401, detail="USE_BOT_LOGIN")
 
     user = get_or_create_telegram_user(db, telegram_user)
 

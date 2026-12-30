@@ -141,8 +141,6 @@ test.describe("video lesson invitations", () => {
     await vp.getByPlaceholder("Parol", { exact: true }).fill(PASSWORD);
     await vp.getByPlaceholder("Parolni qayta kiriting").fill(PASSWORD);
     await vp.getByRole("button", { name: "Hisob yaratish" }).click();
-    await expect(vp).toHaveURL(/\/verify-phone/); // phone verification is offered once and can be skipped
-    await vp.getByTestId("verify-skip").click();
     await expect(vp).toHaveURL(/\/video-invite\//);
     await expect(vp.getByTestId("invite-title")).toHaveText(title);
     await expect(vp.getByTestId("invite-teacher")).toContainText("Tara");

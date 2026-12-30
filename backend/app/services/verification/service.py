@@ -225,6 +225,7 @@ def status(db: Session, user: User) -> dict:
             "telegram_state": (("waiting_contact" if challenge.telegram_user_id else "waiting_start") if challenge.channel == "telegram" else None),
         }
     return {
+        "required": bool(env.PHONE_VERIFICATION_REQUIRED),  # off: the site shows no verification at all
         "verified": verified,
         "phone_masked": mask_phone(user.phone_verified_number) if verified else None,
         "method": user.phone_verification_method if verified else None,
