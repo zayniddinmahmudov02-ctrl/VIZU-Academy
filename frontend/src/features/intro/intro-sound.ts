@@ -1,8 +1,8 @@
-// The intro's sounds: the penguin's line (a file made with the project's offline Uzbek voice, pitched up) and the noises
+// The intro's sounds: the penguin's line (a file made with the project's offline Uzbek voice, pitched up like a cartoon) and the noises
 // of a hop, made here: a springy "boing" and a crunch in the snow. A browser keeps a page silent until it has been
 // touched: until then the line waits and the first tap anywhere says it. The Android app needs no tap.
 
-const VOICE_SRC = "/intro/penguin-hello-1.mp3"; // a new recording takes a new name (the CDN keeps the old one)
+const VOICE_SRC = "/intro/penguin-hello-2.mp3"; // a new recording takes a new name (the CDN keeps the old one)
 const MUTE_KEY = "vizu-intro-sound";
 
 export interface IntroSound {

@@ -150,7 +150,7 @@ test("the speaker button turns the penguin's voice and hop sounds off, also for 
   const errors = watchErrors(page);
   await page.goto("/");
   await arrived(page);
-  expect((await page.request.get("/intro/penguin-hello-1.mp3")).ok()).toBe(true);
+  expect((await page.request.get("/intro/penguin-hello-2.mp3")).ok()).toBe(true);
   // whether the browser allows sound before a touch is its own choice; the press makes it "on" either way
   if ((await speaker(page).getAttribute("aria-pressed")) !== "true") await speaker(page).click();
   await expect(speaker(page)).toHaveAttribute("aria-pressed", "true");
