@@ -1,51 +1,30 @@
 import { expect, test } from "@playwright/test";
 
-import { API_URL, PASSWORD, createStudent, loginViaForm, skipIntro, useLanguage } from "./helpers";
+import { API_URL, PASSWORD, createStudent, enterSite, loginViaForm, useLanguage } from "./helpers";
 
-test.describe("welcome page", () => {
-  test.beforeEach(({ page }) => skipIntro(page));
-
-  test("shows both choices and the first goes to Login", async ({ page }) => {
-    await page.goto("/");
-    await expect(page.getByRole("heading", { name: "Willkommen bei VIZU-DEUTSCH" })).toBeVisible();
-    await expect(page.getByText("Lerne Deutsch mit unserem digitalen Lernsystem.")).toBeVisible();
-    await page.getByRole("link", { name: /Ich habe bereits ein Konto/ }).click();
+test.describe("entering through /", () => {
+  test("a guest: the intro on every entry, then the sign-in page, which offers the app", async ({ page }) => {
+    await enterSite(page);
     await expect(page).toHaveURL(/\/login$/);
-  });
-
-  test("primary choice text is white on navy (readable)", async ({ page }) => {
+    await expect(page.getByTestId("auth-tab-login")).toHaveAttribute("aria-current", "page");
+    await expect(page.getByTestId("app-download-link")).toBeVisible();
     await page.goto("/");
-    const title = page.getByText("Ich habe bereits ein Konto", { exact: true });
-    await expect(title).toHaveCSS("color", "rgb(255, 255, 255)");
+    await expect(page.getByTestId("intro")).toBeVisible();
   });
 
-  test("the second choice goes to Registration", async ({ page }) => {
-    await page.goto("/");
-    await page.getByRole("link", { name: /Ich bin neu hier/ }).click();
-    await expect(page).toHaveURL(/\/register$/);
-  });
-
-  test("choices work with the keyboard", async ({ page }) => {
-    await page.goto("/");
-    const link = page.getByRole("link", { name: /Ich habe bereits ein Konto/ });
-    await link.focus();
-    await page.keyboard.press("Enter");
-    await expect(page).toHaveURL(/\/login$/);
-  });
-
-  test("Uzbek texts", async ({ page }) => {
-    await useLanguage(page, "uz");
-    await page.goto("/");
-    await expect(page.getByRole("link", { name: /Avvaldan akkauntingiz bormi\?/ })).toBeVisible();
-    await expect(page.getByRole("link", { name: /Birinchi marta kiryapsizmi\?/ })).toBeVisible();
-  });
-
-  test("an active session skips the welcome page", async ({ page }) => {
+  test("a signed-in device: the intro, then the dashboard", async ({ page }) => {
     const email = await createStudent();
     await loginViaForm(page, email, PASSWORD);
     await expect(page).toHaveURL(/\/dashboard/);
-    await page.goto("/");
+    await enterSite(page);
     await expect(page).toHaveURL(/\/dashboard/);
+  });
+
+  test("a link to / inside the site is no new entry: no intro", async ({ page }) => {
+    await page.goto("/privacy");
+    await page.locator('a[href="/"]').first().click();
+    await expect(page).toHaveURL(/\/login$/);
+    await expect(page.getByTestId("intro")).toHaveCount(0);
   });
 });
 
@@ -139,8 +118,7 @@ test.describe("login", () => {
     // a new context only gets persistent storage (localStorage), like a reopened browser
     const reopened = await browser.newContext({ storageState: await page.context().storageState() });
     const again = await reopened.newPage();
-    await skipIntro(again); // the opening screen of "/" holds the automatic redirect until it is closed
-    await again.goto("/");
+    await enterSite(again);
     await expect(again).toHaveURL(/\/dashboard/);
     await reopened.close();
   });

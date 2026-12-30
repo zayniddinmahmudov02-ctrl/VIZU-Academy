@@ -74,15 +74,14 @@ export async function useLanguage(page: Page, language: "de" | "uz") {
   }, language);
 }
 
-/** The intro on "/" (features/intro) counts as already seen, so it does not cover the welcome card. */
-export async function skipIntro(page: Page) {
-  await page.addInitScript(() => localStorage.setItem("vizu_intro_seen_at", String(Date.now())));
+/** Entering the site: "/" opens with the intro every time (features/intro), its button leads on to the dashboard or the sign-in page. */
+export async function enterSite(page: Page) {
+  await page.goto("/");
+  await page.getByTestId("intro-open").click();
 }
 
 export async function loginViaForm(page: Page, email: string, password: string, remember = true) {
   await page.goto("/login");
-  // "/" sends a signed-in user straight on, without the intro of the day (that one has its own spec)
-  await page.evaluate(() => localStorage.setItem("vizu_intro_seen_at", String(Date.now())));
   // the sign-in pages are Uzbek only (2026-11-29)
   await page.getByPlaceholder("Elektron pochta yoki +998 90 123 45 67").fill(email);
   await page.getByPlaceholder("Parol", { exact: true }).fill(password);

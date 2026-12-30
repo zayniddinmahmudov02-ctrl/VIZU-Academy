@@ -21,6 +21,7 @@ from app.models.student_speaking import StudentSpeaking
 from app.models.student_writing import StudentWriting
 from app.models.writing import Writing
 from app.services import b1_book
+from app.services.lms import lesson_batch
 
 # a section is closed (graded on the server) when it has cells with a printed answer: richtig / falsch, gaps, a / b / c. A Grammatik of
 # free sentences (only `text` cells) is teacher work; "wiederholung" is the Wiederholung page set that follows a few lessons (no points)
@@ -60,7 +61,8 @@ def is_closed(data: dict, section: str) -> bool:
 
 
 def row_of(db: Session, user_id: UUID, lesson_id: UUID, create: bool = False) -> B1BookAnswers | None:
-    row = db.scalar(select(B1BookAnswers).where(B1BookAnswers.user_id == user_id, B1BookAnswers.lesson_id == lesson_id))
+    mine = select(B1BookAnswers).where(B1BookAnswers.user_id == user_id)
+    row = next(iter(lesson_batch.rows(db, ("book_answers", user_id), mine, B1BookAnswers.lesson_id, lesson_id)), None)
     if row is None and create:
         row = B1BookAnswers(user_id=user_id, lesson_id=lesson_id, answers={}, submitted={})
         db.add(row)

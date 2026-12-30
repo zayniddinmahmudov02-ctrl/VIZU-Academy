@@ -9,6 +9,7 @@ import LanguageProvider from "@/providers/language-provider";
 import NativeAppUpdate from "@/components/pwa/native-app-update";
 import ServiceWorkerRegistration from "@/components/pwa/service-worker-registration";
 import NativeBackButton from "@/components/pwa/native-back-button";
+import NativeDeepLink from "@/components/pwa/native-deep-link";
 import NetworkStatus from "@/components/pwa/network-status";
 import TelegramWebAppInit from "@/components/telegram/telegram-webapp-init";
 import TelegramWebAppScript from "@/components/telegram/telegram-webapp-script";
@@ -89,6 +90,8 @@ export default function RootLayout({
               <NativeAppUpdate />
               {/* Android app only: back button (dialog first, start page = press twice to close) */}
               <NativeBackButton />
+              {/* Android app only: the Telegram sign-in link opened from outside */}
+              <NativeDeepLink />
               {/* every platform: a connection that drops while a page is open */}
               <NetworkStatus />
             </LanguageProvider>

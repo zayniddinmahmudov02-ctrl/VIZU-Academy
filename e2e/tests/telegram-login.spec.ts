@@ -90,3 +90,18 @@ test("registration with the form needs no verification", async ({ page }) => {
   await page.getByRole("button", { name: "Hisob yaratish" }).click();
   await expect(page).toHaveURL(/\/dashboard/);
 });
+
+test("the Android app opened with the bot's link goes to the sign-in, once", async ({ page }) => {
+  const code = await botLink(800_000_000 + Math.floor(Math.random() * 100_000_000), "Sardor");
+  await page.addInitScript((c) => {
+    const app = { getLaunchUrl: async () => ({ url: `${window.location.origin}/login/telegram#${c}` }), addListener: () => ({ remove: () => {} }) };
+    (window as unknown as { Capacitor: unknown }).Capacitor = { isNativePlatform: () => true, getPlatform: () => "android", Plugins: { App: app } };
+  }, code);
+  await page.goto("/register");
+  await expect(page.getByTestId("telegram-link-hello")).toHaveText("Salom, Sardor!");
+  await page.getByTestId("telegram-link-confirm").click();
+  // the launch link is still readable after the full load: it must not be opened a second time
+  await expect(page).toHaveURL(/\/dashboard/);
+  await page.waitForTimeout(1500);
+  await expect(page).toHaveURL(/\/dashboard/);
+});

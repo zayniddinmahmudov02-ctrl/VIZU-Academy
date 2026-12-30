@@ -2,11 +2,10 @@ import { expect, test, type Page } from "@playwright/test";
 
 import { ADMIN, apiToken, createStudent, loginViaForm, openMapLevel, PASSWORD } from "./helpers";
 
-/** The opening screen of "/" (features/intro), once in 24 hours: the penguin, its line and one button. "Saytni ochish" =
- * one hop, the screen goes away; a device with a session lands in the student panel (admin too), a guest on the welcome
+/** The opening screen of "/" (features/intro), on every entry: the penguin, its line and one button. "Saytni ochish" =
+ * one hop, the screen goes away; a device with a session lands in the student panel (admin too), any other on the sign-in
  * page. Local stack only. */
 
-const KEY = "vizu_intro_seen_at";
 const LINE = "Men nemis tilini VIZU bilan oʻrganyapman.";
 
 function watchErrors(page: Page): string[] {
@@ -41,7 +40,7 @@ const hops = (page: Page) => page.evaluate(() => {
   return seen.filter((y, i) => y > 40 && (seen[i - 1] ?? 0) <= 40).length;
 });
 
-test("guest: only the penguin, its line and one button; it opens the welcome page for 24 hours", async ({ page }) => {
+test("guest: only the penguin, its line and one button; it opens the sign-in page, on every entry", async ({ page }) => {
   const errors = watchErrors(page);
   await page.goto("/");
   await expect(intro(page)).toBeVisible();
@@ -66,18 +65,11 @@ test("guest: only the penguin, its line and one button; it opens the welcome pag
   await watchHop(page);
   await button(page).click();
   await expect(intro(page)).toBeHidden();
-  expect(await hops(page), "one hop on the spot").toBe(1);
-  await expect(page).toHaveURL(/\/$/);
-  await expect(page.locator("body > main")).not.toHaveAttribute("inert", "");
-  expect(await page.evaluate(() => document.documentElement.className)).not.toContain("intro-");
-  await page.getByRole("link", { name: /Ich habe bereits ein Konto/ }).click();
   await expect(page).toHaveURL(/\/login$/);
-  await page.goBack();
-  await expect(intro(page)).toBeHidden();
-  await page.reload();
-  await expect(intro(page)).toBeHidden();
-
-  await page.evaluate((key) => localStorage.setItem(key, String(Date.now() - 25 * 3600 * 1000)), KEY);
+  expect(await hops(page), "one hop on the spot").toBe(1); // same document: the sign-in page is a client-side step
+  expect(await page.evaluate(() => document.documentElement.className)).not.toContain("intro-");
+  await page.goto("/");
+  await expect(intro(page)).toBeVisible(); // again: every entry
   await page.reload();
   await expect(intro(page)).toBeVisible();
   expect(errors).toEqual([]);
@@ -87,14 +79,12 @@ test("pressed while the penguin is still coming: it hurries in, hops, and the si
   const errors = watchErrors(page);
   await page.goto("/");
   await button(page).click();
-  await expect(intro(page)).toBeHidden({ timeout: 4000 });
-  await page.evaluate((key) => localStorage.removeItem(key), KEY);
+  await expect(page).toHaveURL(/\/login$/, { timeout: 4000 });
   await page.goto("/");
   await arrived(page);
   await page.keyboard.press("Escape");
-  await expect(intro(page)).toBeHidden();
-  await page.goto("/");
-  await expect(intro(page)).toBeHidden();
+  await expect(page).toHaveURL(/\/login$/);
+  await expect(intro(page)).toHaveCount(0);
   expect(errors).toEqual([]);
 });
 
@@ -122,7 +112,7 @@ test("reduced motion: the finished picture at once", async ({ page }) => {
 test("Android app: the back button closes the intro", async ({ page }) => {
   await page.addInitScript(() => {
     const w = window as unknown as Record<string, unknown>;
-    const app = { addListener: (_: string, cb: unknown) => { w.__back = cb; return { remove: () => undefined }; }, getInfo: async () => ({ version: "99.0.0", build: "999" }) };
+    const app = { addListener: (name: string, cb: unknown) => { if (name === "backButton") w.__back = cb; return { remove: () => undefined }; }, getInfo: async () => ({ version: "99.0.0", build: "999" }) };
     w.Capacitor = { isNativePlatform: () => true, getPlatform: () => "android", Plugins: { App: app } };
   });
   await page.goto("/");
@@ -136,7 +126,7 @@ test("Android app: the back button closes the intro", async ({ page }) => {
 test.describe("before the page's scripts arrive", () => {
   test.use({ serviceWorkers: "block" });
 
-  test("the intro is already there, and gives the welcome page back when they never come", async ({ page, isMobile }) => {
+  test("the intro is already there, and gives the page underneath back when they never come", async ({ page, isMobile }) => {
     test.setTimeout(60_000);
     await page.route("**/_next/static/**/*.js", async (route) => {
       await new Promise((resolve) => setTimeout(resolve, 14_000));
@@ -146,6 +136,7 @@ test.describe("before the page's scripts arrive", () => {
     await expect(intro(page)).toBeVisible();
     if (isMobile) await expect(page.locator("#intro-scene")).toHaveAttribute("viewBox", "638 -300 540 1200");
     await expect(intro(page)).toBeHidden({ timeout: 12_000 });
+    await expect(page.getByRole("link", { name: "Kirish" })).toBeVisible();
   });
 });
 
@@ -171,7 +162,9 @@ test("a device that is signed in: the intro stays until the button is pressed, t
   expect(await page.evaluate(() => document.documentElement.className)).not.toContain("intro-");
   expect([...new Set(visited)]).toEqual(["/", "/dashboard"]);
 
-  await page.goto("/"); // the same day: straight on
+  await page.goto("/"); // the next entry: the intro again, then the panel
+  await arrived(page);
+  await button(page).click();
   await expect(page).toHaveURL(/\/dashboard$/);
   expect(visited).not.toContain("/login");
   expect(errors).toEqual([]);
@@ -185,12 +178,11 @@ test("a signed-in admin gets the student panel too", async ({ page }) => {
   await expect(page).toHaveURL(/\/dashboard$/);
   await page.waitForTimeout(1500); // the panel guard does not send the admin on
   await expect(page).toHaveURL(/\/dashboard$/);
-  await page.goto("/");
-  await expect(page).toHaveURL(/\/dashboard$/);
-  // the admin panel chosen last on this device is kept as before
+  // the same on the next entry, also after the admin panel was used last
   await page.evaluate(() => localStorage.setItem("vizu-active-panel", "admin"));
   await page.goto("/");
-  await expect(page).toHaveURL(/\/admin/);
+  await button(page).click();
+  await expect(page).toHaveURL(/\/dashboard$/);
 });
 
 test("an ended session: the button leads to the sign-in page, nothing hangs", async ({ page }) => {

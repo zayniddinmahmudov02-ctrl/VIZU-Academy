@@ -15,6 +15,7 @@ from app.models.course import Course
 from app.models.language import Language
 from app.models.lesson import Lesson
 from app.models.lms import COMPETENCY_ORDER, COMPETENCY_POSITION, LessonCompetency
+from app.services.lms import lesson_batch
 from app.models.module import Module
 
 LEVELS: tuple[str, ...] = ("A1", "A2", "B1", "B2", "C1")
@@ -64,7 +65,8 @@ def lesson_level(db: Session, lesson: Lesson) -> tuple[Course | None, Module | N
 def ensure_competencies(db: Session, lesson: Lesson, published: bool = False) -> list[LessonCompetency]:
     """The ten competency rows of a lesson, creating missing ones (new rows
     are drafts unless `published`). Never changes existing rows."""
-    rows = {c.kind: c for c in db.scalars(select(LessonCompetency).where(LessonCompetency.lesson_id == lesson.id))}
+    found = lesson_batch.rows(db, "competencies", select(LessonCompetency), LessonCompetency.lesson_id, lesson.id)
+    rows = {c.kind: c for c in found}
     for kind in COMPETENCY_ORDER:
         if kind not in rows:
             rows[kind] = LessonCompetency(lesson_id=lesson.id, kind=kind, position=COMPETENCY_POSITION[kind], is_published=published)

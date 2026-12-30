@@ -33,6 +33,7 @@ from app.models.student_speaking import StudentSpeaking
 from app.models.student_writing import StudentWriting
 from app.models.writing import WRITING_COMPETENCY_SCHREIBEN, Writing, writing_competency_filter
 from app.services.lesson_skills import skill_tests as tests
+from app.services.lms import lesson_batch
 
 NOT_AVAILABLE = "not_available"
 NOT_STARTED = "not_started"
@@ -199,18 +200,18 @@ def _graded_tasks(task_rows, subs_by_task: dict) -> dict:
     }
 
 
+def _submissions(db: Session, model, task_column, user_id: UUID, lesson_id: UUID, task_ids: list):
+    """The student's submissions for these tasks (a level page reads all of the student's submissions once)."""
+    every = lesson_batch.shared(db, ("submissions", model.__tablename__, user_id), lesson_id, lambda: list(db.scalars(select(model).where(model.user_id == user_id))))
+    if every is None:
+        return db.scalars(select(model).where(model.user_id == user_id, task_column.in_(task_ids)))
+    return every
+
+
 def _writing_tasks(db: Session, user_id: UUID, lesson_id: UUID, competency: str) -> dict:
-    rows = list(
-        db.scalars(
-            select(Writing)
-            .where(Writing.lesson_id == lesson_id, Writing.is_published.is_(True), writing_competency_filter(competency))
-            .order_by(Writing.order_index)
-        )
-    )
-    subs = {
-        str(s.writing_id): s
-        for s in db.scalars(select(StudentWriting).where(StudentWriting.user_id == user_id, StudentWriting.writing_id.in_([w.id for w in rows])))
-    } if rows else {}
+    statement = select(Writing).where(Writing.is_published.is_(True), writing_competency_filter(competency)).order_by(Writing.order_index)
+    rows = lesson_batch.rows(db, ("writings", competency), statement, Writing.lesson_id, lesson_id)
+    subs = {str(s.writing_id): s for s in _submissions(db, StudentWriting, StudentWriting.writing_id, user_id, lesson_id, [w.id for w in rows])} if rows else {}
     return _graded_tasks(rows, subs)
 
 
@@ -259,11 +260,9 @@ def _sprechen(db: Session, user_id: UUID, lesson_id: UUID) -> dict:
 
 
 def _speaking_kind(db: Session, user_id: UUID, lesson_id: UUID, kind: str) -> dict:
-    rows = list(db.scalars(select(Speaking).where(Speaking.lesson_id == lesson_id, Speaking.is_published.is_(True), Speaking.task_kind == kind).order_by(Speaking.order_index)))
-    subs = {
-        str(s.speaking_id): s
-        for s in db.scalars(select(StudentSpeaking).where(StudentSpeaking.user_id == user_id, StudentSpeaking.speaking_id.in_([s.id for s in rows])))
-    } if rows else {}
+    statement = select(Speaking).where(Speaking.is_published.is_(True), Speaking.task_kind == kind).order_by(Speaking.order_index)
+    rows = lesson_batch.rows(db, ("speakings", kind), statement, Speaking.lesson_id, lesson_id)
+    subs = {str(s.speaking_id): s for s in _submissions(db, StudentSpeaking, StudentSpeaking.speaking_id, user_id, lesson_id, [s.id for s in rows])} if rows else {}
     return _graded_tasks(rows, subs)
 
 

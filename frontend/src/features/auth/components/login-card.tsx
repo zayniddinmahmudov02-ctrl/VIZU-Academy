@@ -1,6 +1,7 @@
 "use client";
 
 import Logo from "@/components/common/logo";
+import AppDownloadLink from "@/features/mobile-app/components/app-download-link";
 import { useTranslation } from "@/lib/i18n/use-translation";
 import AuthShell from "./auth-shell";
 import AuthTabs from "./auth-tabs";
@@ -30,6 +31,10 @@ export default function LoginCard() {
       <TelegramLoginButton />
       <OrDivider label={t("auth.orPassword")} />
       <LoginForm />
+      {/* hidden inside the app itself */}
+      <div className="mt-5 flex justify-center empty:hidden">
+        <AppDownloadLink />
+      </div>
     </AuthShell>
   );
 }

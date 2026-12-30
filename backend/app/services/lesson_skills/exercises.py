@@ -26,6 +26,7 @@ from app.models.lesson_skill import (
 from app.models.vocabulary import Vocabulary
 from app.services.lesson_skills import admin as skill_admin
 from app.services.lesson_skills import skill_tests as tests
+from app.services.lms import lesson_batch
 
 # URL segment <-> skill
 SKILL_BY_SLUG = {"grammatik": "GRAMMATIK", "wortschatz": "WORTSCHATZ", "uebungen": "UEBUNGEN", "yakuniy": "YAKUNIY", "schreiben": "SCHREIBEN"}
@@ -57,13 +58,12 @@ def has_key(question) -> bool:
 
 
 def published_exercises(db: Session, lesson_id: UUID, skill: str) -> list[SkillExercise]:
-    return list(
-        db.scalars(
-            select(SkillExercise)
-            .where(SkillExercise.lesson_id == lesson_id, SkillExercise.skill == skill, SkillExercise.is_published.is_(True))
-            .order_by(SkillExercise.order_index, SkillExercise.created_at)
-        )
+    statement = (
+        select(SkillExercise)
+        .where(SkillExercise.skill == skill, SkillExercise.is_published.is_(True))
+        .order_by(SkillExercise.order_index, SkillExercise.created_at)
     )
+    return lesson_batch.rows(db, ("exercises", skill), statement, SkillExercise.lesson_id, lesson_id)
 
 
 def published_exercise(db: Session, lesson_id: UUID, skill: str, exercise_id: UUID) -> SkillExercise:

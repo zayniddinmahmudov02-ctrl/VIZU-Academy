@@ -11,7 +11,7 @@ import type { CurrentUser } from "@/features/auth/types/user";
 import { setActivePanel } from "@/lib/active-panel";
 import { getToken } from "@/lib/token";
 
-import { INTRO_SEEN_KEY, INTRO_VIEWBOX } from "./intro-boot";
+import { INTRO_VIEWBOX } from "./intro-boot";
 import { createIntroMotion, INTRO_HELLO } from "./intro-motion";
 import { INTRO_PENGUIN_SVG } from "./intro-penguin";
 import { INTRO_SCENE_SVG } from "./intro-scene";
@@ -21,10 +21,10 @@ const montserrat = Montserrat({ subsets: ["latin"], weight: ["700", "800"], disp
 
 const FADE_MS = 400;
 
-/** The opening screen of "/", once in 24 hours: the penguin, its line and one button. The button (also Escape and the
- * Android back button) makes the penguin hop once and fades the screen out — a device with a session goes straight to the
- * student panel (admins too; teachers to theirs), a guest gets the welcome page that lies underneath. It is part of the
- * server's HTML and hidden unless <html class="intro-open"> (set before the first paint by intro-boot.ts). */
+/** The opening screen, on every entry through "/": the penguin, its line and one button. The button (also Escape and the
+ * Android back button) makes the penguin hop once and fades the screen out — a device with a session goes to the student
+ * panel (admins too; teachers to theirs), any other to the sign-in page. It is part of the server's HTML and hidden unless
+ * <html class="intro-open"> (set before the first paint by intro-boot.ts). */
 export default function IntroScreen() {
   const router = useRouter();
   const queryClient = useQueryClient();
@@ -37,16 +37,9 @@ export default function IntroScreen() {
     if (!root) return;
     const html = document.documentElement;
     const gate = window.__vizuIntro;
-    if (!showing.current) {
-      // inside the site (a link to "/") only a guest gets it; a signed-in user is simply sent on by SessionRedirect
-      if (!html.classList.contains("intro-open") && (getToken() || !gate?.wanted())) return;
-      showing.current = true;
-      try {
-        localStorage.setItem(INTRO_SEEN_KEY, String(Date.now()));
-      } catch {
-        // storage blocked: the intro simply comes again next time
-      }
-    }
+    // not set for a visit to "/" from inside the site: HomeRedirect sends that one straight on
+    if (!showing.current && !html.classList.contains("intro-open")) return;
+    showing.current = true;
     if (gate) gate.ready = true;
     html.classList.add("intro-open");
     const behind = Array.from(root.parentElement?.querySelectorAll<HTMLElement>(":scope > main") ?? []);
@@ -67,25 +60,19 @@ export default function IntroScreen() {
     const open = async () => {
       if (leaving) return;
       leaving = true;
-      let home: string | null = null;
+      let home = "/login";
       if (getToken()) {
         setActivePanel("student"); // else the student panel sends an admin on to /admin (auth-guard.tsx)
         home = sessionHome(queryClient.getQueryData<CurrentUser>(CURRENT_USER_QUERY_KEY)?.role);
-        router.prefetch(home);
-        html.classList.add("intro-leaving");
       }
+      router.prefetch(home);
+      html.classList.add("intro-leaving");
       await motion.hop();
       if (gone) return;
       root.classList.add("intro-out");
       timer = window.setTimeout(() => {
-        gate?.off();
-        if (home) {
-          router.replace(home); // the intro goes away with the page
-        } else {
-          showing.current = false;
-          motion.stop();
-          release();
-        }
+        showing.current = false;
+        router.replace(home); // the intro goes away with the page
       }, FADE_MS);
     };
     openSite.current = open;

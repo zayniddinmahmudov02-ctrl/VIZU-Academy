@@ -15,7 +15,7 @@ from uuid import UUID
 
 from fastapi import HTTPException, status
 from sqlalchemy import func, select, text
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, selectinload
 
 from app.models.lesson_skill import (
     ATTEMPT_IN_PROGRESS,
@@ -29,6 +29,7 @@ from app.models.listening import Listening
 from app.models.reading import Reading
 from app.models.reading_question import ReadingQuestion
 from app.services.lesson_skills import question_types as qt
+from app.services.lms import lesson_batch
 
 
 def _now() -> datetime:
@@ -45,13 +46,13 @@ def round_half_up(value: float) -> int:
 
 
 def lesen_readings(db: Session, lesson_id: UUID) -> list[Reading]:
-    return list(
-        db.scalars(
-            select(Reading)
-            .where(Reading.lesson_id == lesson_id, Reading.is_published.is_(True))
-            .order_by(Reading.order_index, Reading.created_at)
-        )
+    statement = (
+        select(Reading)
+        .options(selectinload(Reading.questions))
+        .where(Reading.is_published.is_(True))
+        .order_by(Reading.order_index, Reading.created_at)
     )
+    return lesson_batch.rows(db, "readings", statement, Reading.lesson_id, lesson_id)
 
 
 def reading_questions(reading: Reading) -> list[ReadingQuestion]:
@@ -70,13 +71,8 @@ def published_listening(db: Session, lesson_id: UUID, listening_id: UUID) -> Lis
 
 
 def lesson_listenings(db: Session, lesson_id: UUID) -> list[Listening]:
-    return list(
-        db.scalars(
-            select(Listening)
-            .where(Listening.lesson_id == lesson_id, Listening.is_published.is_(True))
-            .order_by(Listening.order_index, Listening.created_at)
-        )
-    )
+    statement = select(Listening).where(Listening.is_published.is_(True)).order_by(Listening.order_index, Listening.created_at)
+    return lesson_batch.rows(db, "listenings", statement, Listening.lesson_id, lesson_id)
 
 
 def has_audio(listening: Listening) -> bool:
@@ -208,8 +204,14 @@ def _scope(query, user_id: UUID, lesson_id: UUID, skill: str, listening_id: UUID
 def attempts(
     db: Session, user_id: UUID, lesson_id: UUID, skill: str, listening_id: UUID | None = None, exercise_id: UUID | None = None
 ) -> list[LessonSkillAttempt]:
-    query = _scope(select(LessonSkillAttempt), user_id, lesson_id, skill, listening_id, exercise_id)
-    return list(db.scalars(query.order_by(LessonSkillAttempt.attempt_number)))
+    if not lesson_batch.active(db, lesson_id):
+        query = _scope(select(LessonSkillAttempt), user_id, lesson_id, skill, listening_id, exercise_id)
+        return list(db.scalars(query.order_by(LessonSkillAttempt.attempt_number)))
+    # a level page asks for every set of every lesson: the student's attempts of one skill are read once for all of them
+    statement = select(LessonSkillAttempt).where(LessonSkillAttempt.user_id == user_id, LessonSkillAttempt.skill == skill).order_by(LessonSkillAttempt.attempt_number)
+    found = lesson_batch.rows(db, ("attempts", user_id, skill), statement, LessonSkillAttempt.lesson_id, lesson_id)
+    return [a for a in found
+            if (listening_id is None or str(a.listening_id) == str(listening_id)) and (exercise_id is None or str(a.exercise_id) == str(exercise_id))]
 
 
 def start_attempt(

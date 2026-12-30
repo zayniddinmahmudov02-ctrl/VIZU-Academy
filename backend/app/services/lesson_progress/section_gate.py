@@ -66,6 +66,7 @@ student answering/submitting normally through that engine.
 
 from uuid import UUID
 
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.models.answer import Answer
@@ -91,6 +92,7 @@ from app.models.task_question import TaskQuestion
 from app.models.video import Video
 from app.models.vocabulary import Vocabulary
 from app.models.writing import WRITING_COMPETENCY_SCHREIBEN, Writing, writing_competency_filter
+from app.services.lms import lesson_batch
 
 # Student-facing order first (Video, Lesen, Hören, Schreiben, Sprechen,
 # Wortschatz Test, Yakuniy Test); the last three keys are no longer part
@@ -288,12 +290,8 @@ class SectionGateService:
         )
 
     def _quiz_applicable(self, lesson_id: UUID, quiz_type: str) -> bool:
-        return (
-            self.db.query(Quiz)
-            .filter(Quiz.lesson_id == str(lesson_id), Quiz.quiz_type == quiz_type, Quiz.is_published.is_(True))
-            .first()
-            is not None
-        )
+        published = select(Quiz).where(Quiz.quiz_type == quiz_type, Quiz.is_published.is_(True))
+        return bool(lesson_batch.rows(self.db, ("quizzes", quiz_type), published, Quiz.lesson_id, lesson_id, value=str))
 
     def _reading_applicable(self, lesson_id: UUID) -> bool:
         # Existence only, no is_published filter — matches how the

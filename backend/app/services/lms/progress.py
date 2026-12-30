@@ -54,7 +54,7 @@ from app.models.video import Video
 from app.models.video_progress import VideoProgress
 from app.models.vocabulary import Vocabulary
 from app.services.lesson_skills import results as skill_results
-from app.services.lms import structure
+from app.services.lms import lesson_batch, structure
 from app.services.lms.access import LessonAccess, lesson_access
 from app.services.vizu_pay.access import is_free_lesson
 
@@ -142,9 +142,8 @@ def published_videos(db: Session, lesson_id) -> dict[str, list[Video]]:
     from app.services.video.service import stored_file_path
 
     out: dict[str, list[Video]] = {}
-    for video in db.scalars(
-        select(Video).where(Video.lesson_id == lesson_id, Video.is_published.is_(True)).order_by(Video.order_index, Video.created_at)
-    ):
+    statement = select(Video).where(Video.is_published.is_(True)).order_by(Video.order_index, Video.created_at)
+    for video in lesson_batch.rows(db, "videos", statement, Video.lesson_id, lesson_id):
         if stored_file_path(video.storage_key) is None:
             continue
         out.setdefault(video.competency or "EINFUEHRUNG", []).append(video)
@@ -172,35 +171,21 @@ def _legacy_quiz_part(db: Session, user_id, lesson_id, quiz_type: str) -> dict |
     return {"status": PROGRESS_COMPLETED if done else PROGRESS_NOT_STARTED, "score": None, "detail": None}
 
 
-def _count(db: Session, model, lesson_id, *extra) -> int:
-    return db.scalar(select(func.count()).select_from(model).where(model.lesson_id == lesson_id, *extra)) or 0
-
-
 def content_counts(db: Session, lesson_id) -> dict:
     """Published content per competency (what an admin has filled in)."""
-    resources: dict[str | None, int] = {}
-    for comp, n in db.execute(
-        select(LearningResource.competency, func.count())
-        .where(LearningResource.lesson_id == lesson_id, LearningResource.is_published.is_(True))
-        .group_by(LearningResource.competency)
-    ):
-        resources[comp] = n
     return {
-        "resources": resources,
-        "vocabulary": _count(db, Vocabulary, lesson_id, Vocabulary.is_published.is_(True)),
-        "grammar": _count(db, Grammar, lesson_id, Grammar.is_published.is_(True)),
-        "readings": _count(db, Reading, lesson_id, Reading.is_published.is_(True)),
-        "listenings": _count(db, Listening, lesson_id, Listening.is_published.is_(True)),
+        "resources": lesson_batch.grouped_count(db, LearningResource, LearningResource.competency, lesson_id, LearningResource.is_published.is_(True)),
+        "vocabulary": lesson_batch.count(db, Vocabulary, lesson_id, Vocabulary.is_published.is_(True)),
+        "grammar": lesson_batch.count(db, Grammar, lesson_id, Grammar.is_published.is_(True)),
+        "readings": lesson_batch.count(db, Reading, lesson_id, Reading.is_published.is_(True)),
+        "listenings": lesson_batch.count(db, Listening, lesson_id, Listening.is_published.is_(True)),
     }
 
 
 def snapshot_rows(db: Session, user_id, lesson_id) -> dict[str, StudentCompetencyProgress]:
-    return {
-        row.competency: row
-        for row in db.scalars(
-            select(StudentCompetencyProgress).where(StudentCompetencyProgress.user_id == user_id, StudentCompetencyProgress.lesson_id == lesson_id)
-        )
-    }
+    statement = select(StudentCompetencyProgress).where(StudentCompetencyProgress.user_id == user_id)
+    found = lesson_batch.rows(db, ("competency_progress", user_id), statement, StudentCompetencyProgress.lesson_id, lesson_id)
+    return {row.competency: row for row in found}
 
 
 def _book_parts(db: Session, user_id, lesson: Lesson) -> dict[str, dict] | None:
@@ -252,10 +237,13 @@ def compute(db: Session, user: User, lesson: Lesson) -> dict:
     skills = skill_results.lesson_skill_results(db, user.id, lesson.id)["skills"]
     videos = published_videos(db, lesson.id)
     all_video_ids = [v.id for vs in videos.values() for v in vs]
-    vprog = {
-        row.video_id: row
-        for row in db.scalars(select(VideoProgress).where(VideoProgress.user_id == user.id, VideoProgress.video_id.in_(all_video_ids)))
-    } if all_video_ids else {}
+    vprog = {}
+    if all_video_ids:
+        mine = select(VideoProgress).where(VideoProgress.user_id == user.id)
+        watched = lesson_batch.shared(db, ("video_progress", user.id), lesson.id, lambda: list(db.scalars(mine)))
+        if watched is None:
+            watched = db.scalars(mine.where(VideoProgress.video_id.in_(all_video_ids)))
+        vprog = {row.video_id: row for row in watched}
     counts = content_counts(db, lesson.id)
     snap = snapshot_rows(db, user.id, lesson.id)
     book = _book_parts(db, user.id, lesson)
@@ -344,7 +332,12 @@ def compute(db: Session, user: User, lesson: Lesson) -> dict:
     completed = bool(counted) and done == len(counted)
     if not completed and book is not None:
         # a lesson finished before its book edition replaced the old tasks stays finished
-        completed = bool(db.scalar(select(StudentProgress.lesson_completed).where(StudentProgress.user_id == user.id, StudentProgress.lesson_id == lesson.id)))
+        mine = select(StudentProgress.lesson_id, StudentProgress.lesson_completed).where(StudentProgress.user_id == user.id)
+        finished = lesson_batch.shared(db, ("finished", user.id), lesson.id, lambda: {str(i) for i, done in db.execute(mine) if done})
+        if finished is None:
+            completed = any(done for _, done in db.execute(mine.where(StudentProgress.lesson_id == lesson.id)))
+        else:
+            completed = str(lesson.id) in finished
     if completed:
         lesson_status = PROGRESS_COMPLETED
     elif any(c["progress_status"] in (PROGRESS_IN_PROGRESS, PROGRESS_COMPLETED) for c in visible):
@@ -536,51 +529,53 @@ def level_overview(db: Session, user: User, level: str, *, include_drafts: bool 
     video_lessons = set(db.scalars(select(Video.lesson_id).where(Video.lesson_id.in_(ids), Video.is_published.is_(True)))) if ids else set()
 
     cards = []
-    for lesson in lessons:
-        access = lesson_access(db, user, lesson)
-        row = progress.get(lesson.id)
-        needs_state = (level == "A1" and row is not None) or (detail and (row is None or row.competencies_total is None))
-        state = compute(db, user, lesson) if needs_state else None
-        completed = state["completed"] if state is not None else bool(row and row.lesson_completed)
-        started = (
-            state["progress_status"] != PROGRESS_NOT_STARTED
-            if state is not None
-            else completed or comp_started.get(lesson.id, 0) > 0
-        )
-        status = STATUS_LOCKED if not access.unlocked else (PROGRESS_COMPLETED if completed else (PROGRESS_IN_PROGRESS if started else PROGRESS_NOT_STARTED))
-        if state is not None:
-            comp_total, comp_completed = state["competencies_total"], state["competencies_completed"]
-        elif row is not None and row.competencies_total is not None:
-            comp_total, comp_completed = row.competencies_total, row.competencies_completed or 0
-        else:
-            comp_total, comp_completed = None, None
-        if completed:
-            percent = 100
-        elif comp_total:
-            percent = round(100 * min(comp_completed, comp_total) / comp_total)
-        else:
-            percent = 0
-        cards.append(
-            {
-                "id": lesson.id,
-                "number": lesson.number,
-                "title": lesson.title,
-                "description": lesson.description,
-                "duration": lesson.duration,
-                "is_published": lesson.is_published,
-                "has_video": lesson.id in video_lessons,
-                "status": status,
-                "lock_reason": access.reason,
-                # the course's free lesson(s) ("Bepul" badge) — the same rule the access gate applies
-                "free": is_free_lesson(lesson),
-                "completed": completed,
-                "percent": percent,
-                "competencies_total": comp_total,
-                "competencies_completed": comp_completed,
-                "completed_at": row.completed_at if row else None,
-                "last_activity_at": row.last_activity_at if row else None,
-            }
-        )
+    # one query per table for the whole level instead of a few dozen per lesson
+    with lesson_batch.batch(db, ids):
+        for lesson in lessons:
+            access = lesson_access(db, user, lesson)
+            row = progress.get(lesson.id)
+            needs_state = (level == "A1" and row is not None) or (detail and (row is None or row.competencies_total is None))
+            state = compute(db, user, lesson) if needs_state else None
+            completed = state["completed"] if state is not None else bool(row and row.lesson_completed)
+            started = (
+                state["progress_status"] != PROGRESS_NOT_STARTED
+                if state is not None
+                else completed or comp_started.get(lesson.id, 0) > 0
+            )
+            status = STATUS_LOCKED if not access.unlocked else (PROGRESS_COMPLETED if completed else (PROGRESS_IN_PROGRESS if started else PROGRESS_NOT_STARTED))
+            if state is not None:
+                comp_total, comp_completed = state["competencies_total"], state["competencies_completed"]
+            elif row is not None and row.competencies_total is not None:
+                comp_total, comp_completed = row.competencies_total, row.competencies_completed or 0
+            else:
+                comp_total, comp_completed = None, None
+            if completed:
+                percent = 100
+            elif comp_total:
+                percent = round(100 * min(comp_completed, comp_total) / comp_total)
+            else:
+                percent = 0
+            cards.append(
+                {
+                    "id": lesson.id,
+                    "number": lesson.number,
+                    "title": lesson.title,
+                    "description": lesson.description,
+                    "duration": lesson.duration,
+                    "is_published": lesson.is_published,
+                    "has_video": lesson.id in video_lessons,
+                    "status": status,
+                    "lock_reason": access.reason,
+                    # the course's free lesson(s) ("Bepul" badge) — the same rule the access gate applies
+                    "free": is_free_lesson(lesson),
+                    "completed": completed,
+                    "percent": percent,
+                    "competencies_total": comp_total,
+                    "competencies_completed": comp_completed,
+                    "completed_at": row.completed_at if row else None,
+                    "last_activity_at": row.last_activity_at if row else None,
+                }
+            )
 
     published = [c for c in cards if c["is_published"]]
     completed_n = sum(c["completed"] for c in published)
