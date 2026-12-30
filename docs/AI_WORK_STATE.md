@@ -2,8 +2,8 @@
 ## Server now: `989b7215` (2026-12-30), slot `.next-a`, ref `refs/vizu/deploy-20261230g`, next ref 20261230h, Alembic `f3a9c1d7e2b4`
 ## German books in the Bibliothek (DEPLOYED 2026-12-30, owner: publish everything in `D:\German-books`)
 - Module-registry §22. Branch `german-books` (on `origin/intro-screen`), pushed; `main` untouched. Worktree `D:\vz_tmp\work\wt11`.
-- Data applied: 73 books (29 published, 44 DRAFT), 150 audio tracks, 8 older books sorted / described. Dump + manifest: `/var/backups/vizu/pre-books-import-20261230-190308`.
-- **Owner:** the 44 drafts are in copyright or the translator is unknown: publish in Admin -> Medien -> Bibliothek only with the rights. Some older free books are in copyright too.
+- Data applied: 73 books, then (owner: an audio book without a text does not open) the Grimm audio book got a 42-page PDF of the public-domain texts and the textless draft `Haifische` was removed: now 72 new books (29 published, 43 DRAFT). Backups `/var/backups/vizu/pre-books-import-20261230-190308`, `pre-grimm-pdf-20261230-193758`.
+- **Owner:** the 43 drafts are in copyright or the translator is unknown: publish in Admin -> Medien -> Bibliothek only with the rights. Some older free books are in copyright too.
 - Checked: 7 new backend tests, medien / payments / player set 52 passed, unit 234, tsc / eslint, build, E2E `books-epub-audio` 4/4; server files / covers / EPUB chapters / tracks (read-only), covers 200.
 - Not checked: the signed-in Bibliothek on production (tested locally), a real phone / iPhone (EPUB reader, FLAC). Full backend suite not run; `test_ebooks_migration` fails (known stale).
 ## Intro: voice, hop sounds, photo, snow (DEPLOYED 2026-12-30 `6357cf77`; cartoon voice `4720bbb0`, owner's choice)
