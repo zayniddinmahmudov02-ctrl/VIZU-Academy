@@ -700,7 +700,7 @@ function PromoCodesTab() {
             <button type="button" title="O‘chirib qo‘yish" aria-label={`${item.code} deaktivatsiya`} data-testid="promo-disable" disabled={toggleMutation.isPending}
               onClick={() => review(item, "disable")} className="rounded-lg p-2 text-[var(--admin-text-secondary)] hover:bg-white/5"><X size={15} /></button>
           )}
-          <button type="button" title="O‘chirish" aria-label={`${item.code} o‘chirish`} disabled={item.used_count > 0} onClick={() => setDeleteTarget(item)} className="rounded-lg p-2 text-[var(--admin-text-muted)] hover:bg-[var(--admin-danger)]/10 hover:text-[var(--admin-danger)] disabled:opacity-30"><Trash2 size={15} /></button>
+          <button type="button" title="O‘chirish" aria-label={`${item.code} o‘chirish`} data-testid="promo-delete" onClick={() => setDeleteTarget(item)} className="rounded-lg p-2 text-[var(--admin-text-muted)] hover:bg-[var(--admin-danger)]/10 hover:text-[var(--admin-danger)]"><Trash2 size={15} /></button>
         </div>
       ),
     },
@@ -1096,7 +1096,7 @@ function PromoCodesTab() {
         open={!!deleteTarget}
         onOpenChange={(open) => !open && setDeleteTarget(null)}
         title="Promokodni o‘chirish"
-        description={deleteTarget ? `${deleteTarget.code} promokodi o‘chiriladi. Bu amalni ortga qaytarib bo‘lmaydi.` : ""}
+        description={deleteTarget ? `${deleteTarget.code} promokodi o‘chiriladi${deleteTarget.used_count > 0 ? ` (${deleteTarget.used_count} marta ishlatilgan; buyurtmalar va ochilgan kirishlar saqlanadi)` : ""}. Bu amalni ortga qaytarib bo‘lmaydi.` : ""}
         confirmLabel="O‘chirish"
         pendingLabel="O‘chirilmoqda…"
         onConfirm={() => deleteTarget && deleteMutation.mutate(deleteTarget.id)}

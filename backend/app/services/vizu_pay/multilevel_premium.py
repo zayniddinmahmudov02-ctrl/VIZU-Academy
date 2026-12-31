@@ -406,5 +406,6 @@ def list_entitlements(db: Session, search: str | None = None, include_revoked: b
         out.append({"id": str(ent.id), "user_id": str(user.id), "user_email": user.email,
                     "user_name": " ".join(filter(None, [user.first_name, user.last_name])) or user.username, "source": ent.source,
                     "granted_at": ent.granted_at, "order_id": str(ent.order_id) if ent.order_id else None,
-                    "promo_code": ent.promo_code.code if ent.promo_code else None, "revoked_at": ent.revoked_at, "revoke_reason": ent.revoke_reason})
+                    "promo_code": ent.promo_code.code if ent.promo_code else ent.order.promo_code_snapshot if ent.order else None,
+                    "revoked_at": ent.revoked_at, "revoke_reason": ent.revoke_reason})
     return out

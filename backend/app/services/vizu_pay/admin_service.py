@@ -11,7 +11,6 @@ from app.models.audit_log import AuditLog
 from app.models.course import Course
 from app.models.promo_code import (APPROVAL_ACTIVE, APPROVAL_APPROVED, APPROVAL_DISABLED, APPROVAL_PENDING, APPROVAL_REJECTED, CATEGORIES,
                                    CATEGORY_COURSES, CATEGORY_MULTILEVEL, CATEGORY_PACKAGES, PromoCode)
-from app.models.promo_code_request import PromoCodeRequest
 from app.models.student_progress import StudentProgress
 from app.models.subscription_order import SubscriptionOrder
 from app.models.user import User
@@ -529,18 +528,19 @@ class AdminVizuPayService:
         return [self._serialize_promo(p) for p in rows]
 
     def discount_statistics(self) -> dict:
-        """Discount figures over APPROVED orders (the same purchase rule as revenue)."""
+        """Discount figures over APPROVED orders (the same purchase rule as revenue). Codes are counted by the order's snapshot, so a
+        deleted code stays in the figures."""
         approved = purchases.revenue_conditions()
         total_discount, promo_discount, reward_discount, orders_with_promo = (
             self.db.query(func.coalesce(func.sum(SubscriptionOrder.discount_amount), 0),
                           func.coalesce(func.sum(SubscriptionOrder.promo_discount_amount), 0),
                           func.coalesce(func.sum(SubscriptionOrder.reward_discount_amount), 0),
-                          func.count(SubscriptionOrder.promo_code_id))
+                          func.count(SubscriptionOrder.promo_code_snapshot))
             .filter(*approved).one())
         by_code = (self.db.query(SubscriptionOrder.promo_code_snapshot, func.count(SubscriptionOrder.id),
                                  func.coalesce(func.sum(SubscriptionOrder.promo_discount_amount), 0),
                                  func.coalesce(func.sum(SubscriptionOrder.final_amount), 0))
-                   .filter(*approved, SubscriptionOrder.promo_code_id.isnot(None))
+                   .filter(*approved, SubscriptionOrder.promo_code_snapshot.isnot(None))
                    .group_by(SubscriptionOrder.promo_code_snapshot).all())
         by_plan = (self.db.query(SubscriptionOrder.plan, func.count(SubscriptionOrder.id),
                                  func.coalesce(func.sum(SubscriptionOrder.discount_amount), 0),
@@ -980,19 +980,22 @@ class AdminVizuPayService:
         return self._serialize_promo(promo)
 
     def delete_promo(self, promo_id: str, actor: User) -> None:
-        promo = self.db.get(PromoCode, UUID(promo_id))
+        """Any code can be deleted, also a used one (owner, 2026-12-31). Orders keep their amounts and `promo_code_snapshot`, access granted
+        with the code stays (both links are SET NULL by the database); the code's redemption and request rows go with it (CASCADE)."""
+        try:
+            promo_uuid = UUID(promo_id)
+        except ValueError:
+            raise NotFoundError("Promo code not found") from None
+        promo = self.db.query(PromoCode).filter(PromoCode.id == promo_uuid).with_for_update().first()
         if promo is None:
             raise NotFoundError("Promo code not found")
-        if promo.used_count > 0 or self.db.query(SubscriptionOrder).filter(SubscriptionOrder.promo_code_id == promo.id).count():
-            raise VizuPayError("Cannot delete a promo code that has been used. Deactivate it instead.")
-        if self.db.query(PromoCodeRequest).filter(PromoCodeRequest.promo_code_id == promo.id).count():
-            raise VizuPayError("Cannot delete a promo code with a request history. Deactivate it instead.")
 
-        code = promo.code
+        orders = self.db.query(SubscriptionOrder).filter(SubscriptionOrder.promo_code_id == promo.id).count()
+        details = f"{promo.code}; status={promo.approval_status}, used={promo.used_count}, orders={orders}"
         self.db.delete(promo)
         self.db.commit()
 
-        write_audit(self.db, actor_id=actor.id, action="promo_code_deleted", details=code)
+        write_audit(self.db, actor_id=actor.id, action="promo_code_deleted", details=details)
 
     # ------------------------------------------------------------------
     # Revenue

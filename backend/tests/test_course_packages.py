@@ -161,6 +161,7 @@ class TestCoursePackages(unittest.TestCase):
 
     def test_3_promo_discount_and_legacy_approval_flag(self):
         from app.models.promo_code import PromoCode
+        from app.models.subscription_order import SubscriptionOrder
         from app.services.vizu_pay.admin_service import AdminVizuPayService
         from app.services.vizu_pay.service import VizuPayError, VizuPayService
 
@@ -193,10 +194,18 @@ class TestCoursePackages(unittest.TestCase):
         self.assertEqual((q["promo_error"], q["promo_discount"], q["final_amount"]), (None, 20_000, 180_000))
         out = self.order(self.users()[1], "A1_B1", promo=code)
         self.assertEqual((out["final_amount"], out["discount_amount"]), (180_000, 20_000))
-        # limit reached (max_uses 1): another student cannot use it; a used code cannot be deleted
+        # limit reached (max_uses 1): another student cannot use it
         self.assertIn("limit", pay.validate_promo(code, self.users()[2], "A1_B1")["message"])
-        with self.assertRaises(VizuPayError):
-            admin_svc.delete_promo(promo["id"], admin)
+        # a used code can be deleted (owner, 2026-12-31): the order keeps its amounts and the code's text, the statistics keep counting it
+        self.approve(out["id"], admin)
+        before = next(row for row in admin_svc.discount_statistics()["by_code"] if row["code"] == code)
+        admin_svc.delete_promo(promo["id"], admin)
+        self.db.expire_all()
+        order = self.db.get(SubscriptionOrder, uuid.UUID(out["id"]))
+        self.assertEqual((order.promo_code_id, order.promo_code_snapshot, order.final_amount), (None, code, 180_000))
+        self.assertEqual(next(row for row in admin_svc.discount_statistics()["by_code"] if row["code"] == code), before)
+        self.assertNotIn(promo["id"], [row["id"] for row in admin_svc.list_promos()])
+        self.assertIsNone(self.db.get(PromoCode, uuid.UUID(promo["id"])))
 
     def test_4_admin_package_edits(self):
         from app.models.audit_log import AuditLog
