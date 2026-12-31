@@ -8,7 +8,7 @@ import { Check, Copy, Flag, Handshake, Home, Loader2, RotateCcw, ShieldAlert, Sw
 
 import { useNow } from "@/features/battle/hooks/use-match";
 import CheckersBoard from "@/features/games/checkers/components/checkers-board";
-import { DailyLine, MoveList, PlayerBar } from "@/features/games/checkers/components/checkers-parts";
+import { DailyLine, PlayerBar, VocabCardLayer } from "@/features/games/checkers/components/checkers-parts";
 import { useCheckersMatch, type LiveMatch } from "@/features/games/checkers/hooks/use-checkers-match";
 import { clockMs, mustCapture, signed } from "@/features/games/checkers/lib/board";
 import { cancelRoom, checkersError, reportMatch } from "@/features/games/checkers/services/checkers-service";
@@ -125,13 +125,10 @@ export default function MatchView({ id }: { id: string }) {
           </div>
         )}
 
-        <div className="bt-glass rounded-2xl p-4">
-          <h2 className="mb-2 text-xs font-extrabold uppercase tracking-[0.18em] text-white/80">{t("games.moves")}</h2>
-          <MoveList moves={m.moves} />
-        </div>
-
         {over && m.mode !== "bot" && <ReportBox id={id} />}
       </aside>
+
+      <VocabCardLayer card={live.card} ms={m.settings.vocab_card_ms} onDone={live.nextCard} />
     </div>
   );
 }

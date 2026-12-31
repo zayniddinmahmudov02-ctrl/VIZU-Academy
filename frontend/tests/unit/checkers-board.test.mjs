@@ -118,6 +118,7 @@ test("moves merge by ply and a reload shows no card", () => {
   assert.deepEqual(freshMoves(known, 2), []); // first load passes the current ply: nothing to show
   assert.deepEqual(freshMoves([...known, move(3)], 2).map((m) => m.ply), [3]);
   assert.deepEqual(freshMoves([move(3, false)], 2), []);
+  assert.deepEqual(freshMoves([1, 2, 3, 4, 5, 6, 7].map((n) => move(n)), 0).map((m) => m.ply), [3, 6]); // a word after every 3rd move only
   assert.deepEqual(cardQueue([move(3), move(4), move(5)]).map((m) => m.ply), [4, 5]);
 });
 

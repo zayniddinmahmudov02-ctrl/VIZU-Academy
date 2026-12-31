@@ -12,7 +12,7 @@ export const CHECKERS_HOME_KEY = ["checkers-home"] as const;
 export type LiveMatch = MatchState & { received_at: number };
 
 /** Polls one match (the server is the judge and the clock). Moves arrive with `since=<last ply known>`, so a poll carries only new moves with their cards.
- * The word card of a move is queued exactly once, when its ply is first seen; the first load only records the current ply, so a refresh or a
+ * The word card of a move (every 3rd ply) is queued exactly once, when its ply is first seen;the first load only records the current ply, so a refresh or a
  * reconnect never replays old cards. Responses of the player's own actions go through the same path, so both players see the same cards. */
 export function useCheckersMatch(id: string) {
   const qc = useQueryClient();

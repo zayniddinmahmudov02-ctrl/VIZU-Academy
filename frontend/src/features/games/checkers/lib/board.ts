@@ -146,9 +146,12 @@ export function lastPly(moves: MoveRow[]): number {
   return moves.length ? moves[moves.length - 1].ply : 0;
 }
 
-/** Moves that arrived after `shown` (the last ply whose card was already handled). The first load passes the current ply, so a reload shows no card. */
+/** A word card is shown after every 3rd move of the game (both sides counted). */
+export const CARD_EVERY = 3;
+
+/** Moves with a card to show that arrived after `shown` (the last ply already handled). The first load passes the current ply, so a reload shows no card. */
 export function freshMoves(moves: MoveRow[], shown: number): MoveRow[] {
-  return moves.filter((m) => m.ply > shown && m.card);
+  return moves.filter((m) => m.ply > shown && m.card && m.ply % CARD_EVERY === 0);
 }
 
 /** Cards waiting to be shown: every new move has one, but a tab that was hidden for a long time only replays the newest few. */

@@ -70,7 +70,7 @@ export function PlayerBar({ player, ms, running, isMe, connected, testid }: {
   );
 }
 
-/** The German–Uzbek motivation card shown for ~2.5 s after every valid move. It never blocks the board (pointer events off) and is announced politely. */
+/** The German–Uzbek motivation card shown for ~2.5 s after every 3rd move (`CARD_EVERY`). It never blocks the board (pointer events off) and is announced politely. */
 export function VocabCardLayer({ card, ms, onDone }: { card: MoveRow | null; ms: number; onDone: () => void }) {
   const [leavingPly, setLeavingPly] = useState(-1);
   const done = useRef(onDone);

@@ -138,7 +138,7 @@ test.describe("Spiele — student pages", () => {
 test.describe("Shashka — two independent players", () => {
   test.skip(({ isMobile }) => isMobile, "two desktop browser contexts; the phone viewport has its own test below");
 
-  test("quick match → moves with one word card per move → rated result exactly once → leaderboard and replay", async ({ browser }) => {
+  test("quick match → a word card after every 3rd move → rated result exactly once → leaderboard and replay", async ({ browser }) => {
     test.setTimeout(240_000);
     const a = await player(browser);
     const b = await player(browser);
@@ -170,7 +170,7 @@ test.describe("Shashka — two independent players", () => {
       await expect(boardW).toHaveAttribute("data-ply", "1");
       await expect(boardB).toHaveAttribute("data-ply", "1", { timeout: 10_000 });
 
-      // no word card is shown any more (owner request: stop the words in Shashka)
+      // a word card comes only after every 3rd move
       const cardW = white.page.getByTestId("vocab-card");
       await expect(cardW).toHaveCount(0);
       await expect(black.page.getByTestId("turn-banner")).toHaveAttribute("data-my-turn", "1");
@@ -189,13 +189,16 @@ test.describe("Shashka — two independent players", () => {
       await expect(boardW).toHaveAttribute("data-my-color", "w"); // the same colour after a refresh
       await white.page.waitForTimeout(1500);
       await expect(cardW).toHaveCount(0);
-      await expect(white.page.getByTestId("move-row")).toHaveCount(1);
+      await expect(white.page.getByTestId("move-list")).toHaveCount(0); // no move history on the game screen
+
+      await apiMove(white, id); // the 3rd move: both players see the same word
+      for (const p of [white, black]) await expect(p.page.getByTestId("vocab-card")).toHaveAttribute("data-ply", "3", { timeout: 10_000 });
 
       // play on until the game counts for the rating (6+ plies), through the API (legal moves chosen by the server's own list)
-      for (let ply = 2; ply < 8; ply++) await apiMove(ply % 2 === 0 ? white : black, id);
+      for (let ply = 3; ply < 8; ply++) await apiMove(ply % 2 === 0 ? white : black, id);
       await expect(boardW).toHaveAttribute("data-ply", "8", { timeout: 10_000 });
       await expect(boardB).toHaveAttribute("data-ply", "8", { timeout: 10_000 });
-      await expect(white.page.getByTestId("move-row")).toHaveCount(4);
+      await expect(white.page.getByTestId("move-row")).toHaveCount(0);
 
       // draw: too early before 6 plies is not an issue now; Black declines White's offer
       await white.page.getByTestId("draw-offer").click();
@@ -359,7 +362,7 @@ test.describe("Shashka — admin", () => {
 test.describe("Shashka — phone viewport", () => {
   test.skip(({ isMobile }) => isMobile, "builds its own Pixel 7 contexts");
 
-  test("two phones: touch moves, board fits the screen, one card per move", async ({ browser }) => {
+  test("two phones: touch moves, board fits the screen, no card before the 3rd move", async ({ browser }) => {
     test.setTimeout(150_000);
     const a = await player(browser, { ...devices["Pixel 7"] });
     const b = await player(browser, { ...devices["Pixel 7"] });
@@ -377,7 +380,7 @@ test.describe("Shashka — phone viewport", () => {
       await tapSquare(white, 17, true);
       await expect(white.page.getByTestId("checkers-board")).toHaveAttribute("data-ply", "1");
       await expect(black.page.getByTestId("checkers-board")).toHaveAttribute("data-ply", "1", { timeout: 10_000 });
-      await expect(white.page.getByTestId("vocab-card")).toHaveCount(0); // the word cards are switched off
+      await expect(white.page.getByTestId("vocab-card")).toHaveCount(0); // a word card comes only after every 3rd move
       await tapSquare(black, 12, true);
       await tapSquare(black, 16, true);
       await expect(white.page.getByTestId("checkers-board")).toHaveAttribute("data-ply", "2", { timeout: 10_000 });
@@ -433,7 +436,7 @@ test.describe("Shashka — Uzbek names, game length, bot, daily limit", () => {
     await expect(page).toHaveURL(/\/dashboard$/);
   });
 
-  test("bot game: 3 rows of 4 pieces on the 8×8 board, chosen length and level, the bot answers every move, nothing is rated", async ({ page, isMobile }) => {
+  test("bot game: 3 rows of 4 pieces on the 8×8 board, chosen length and level, the bot answers every move after thinking, nothing is rated", async ({ page, isMobile }) => {
     test.setTimeout(120_000);
     await useLanguage(page, "de");
     const email = await createStudent();
@@ -465,13 +468,16 @@ test.describe("Shashka — Uzbek names, game length, bot, daily limit", () => {
     expect(box.x + box.width).toBeLessThanOrEqual(viewport.width + 1);
     if (isMobile) expect(box.y + box.height, "the whole board fits the phone screen").toBeLessThanOrEqual(viewport.height + 1);
 
-    // a3-b4 (21 → 17); the bot answers inside the same request, so it is White's turn again at ply 2
+    // a3-b4 (21 → 17); the bot thinks for at least 5 s, then it is White's turn again at ply 2
     await tapOn(page, 21, isMobile);
     await expect(page.getByTestId("sq-17")).toHaveAttribute("data-target", "1");
     await tapOn(page, 17, isMobile);
+    await expect(board).toHaveAttribute("data-ply", "1");
+    await page.waitForTimeout(3_500);
+    await expect(board).toHaveAttribute("data-ply", "1");
     await expect(board).toHaveAttribute("data-ply", "2", { timeout: 15_000 });
     await expect(page.getByTestId("turn-banner")).toHaveAttribute("data-my-turn", "1");
-    await expect(page.getByTestId("move-row")).toHaveCount(1);
+    await expect(page.getByTestId("move-list")).toHaveCount(0);
     await expect(board.locator('[data-piece="b"]')).toHaveCount(12);
 
     // the server agrees: an API game of this student is a bot game, black is the computer, nothing counts for the rating
@@ -482,7 +488,10 @@ test.describe("Shashka — Uzbek names, game length, bot, daily limit", () => {
     expect(current.json.rated).toBe(false);
 
     // three more rounds through the API (the server picks the first legal move; the bot answers each time) so the game is long enough to count
-    for (let i = 0; i < 3; i++) await apiMove({ token } as Player, current.json.id);
+    for (let i = 0; i < 3; i++) {
+      await apiMove({ token } as Player, current.json.id);
+      await expect.poll(async () => (await call("GET", `/matches/${current.json.id}`, token)).json.turn, { timeout: 15_000 }).toBe("w");
+    }
     await expect(board).toHaveAttribute("data-ply", "8", { timeout: 15_000 });
     await page.getByTestId("resign").click();
     await page.getByTestId("resign-confirm").click();

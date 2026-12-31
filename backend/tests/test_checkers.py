@@ -710,23 +710,49 @@ class TestCheckersDb(unittest.TestCase):
             self.assertEqual(self._status(matches.start_bot, self.db, self.user["bek"], 7), (422, "BOT_LEVEL_INVALID"))
         mid = uuid.UUID(s["id"])
         for i in range(6):
-            with self._at(1 + i):
+            with self._at(1 + 20 * i):
                 view = matches.state(self.db, mid, self.user["anna"])
                 self.assertEqual(view["turn"], "w")
                 view = matches.move(self.db, self.user["anna"], mid, view["ply"], view["legal"][0]["path"])
+            self.assertEqual((view["turn"], view["ply"] % 2, view["clock"]["running"]), ("b", 1, None))  # the bot is thinking
+            with self._at(1 + 20 * i + 10):
+                view = matches.state(self.db, mid, self.user["anna"])
             self.assertEqual((view["turn"], view["ply"] % 2), ("w", 0))  # the bot has replied: white to move again
             self.assertEqual(view["clock"]["black_ms"], 3 * 60 * 1000)  # the bot's clock never runs
         self.assertEqual(self.db.query(CheckersMove).filter_by(match_id=mid, color="b").count(), 6)
-        with self._at(20):
+        with self._at(130):
             self.assertEqual(self._status(matches.draw_action, self.db, self.user["anna"], mid, "offer"), (409, "DRAW_NOT_AVAILABLE"))
             res = matches.resign(self.db, self.user["anna"], mid)
         self.assertEqual((res["status"], res["result"]["outcome"], res["result"]["rated"]), ("finished", "loss", False))
         player = matches.get_player(self.db, self.ids["anna"])
         self.assertEqual((player.rating, player.games, player.rated_games), (1000, 0, 0))
         self.assertEqual(self.db.query(CheckersRatingHistory).count(), 0)
-        with self._at(21):
+        with self._at(131):
             self.assertIsNone(matches.current(self.db, self.user["anna"]))  # nothing is open any more
             self.assertEqual(self._status(matches.report_match, self.db, self.user["anna"], mid, "other", None), (404, "MATCH_NOT_FOUND"))
+
+    def test_bot_thinks_5_to_10_seconds_longer_for_a_stronger_level(self):
+        from app.services.games.checkers import config, matches
+
+        bands = [config.BOT_THINK_S[level] for level in config.BOT_LEVELS]
+        self.assertEqual(bands[0][0], 5.0)
+        self.assertTrue(all(low < high for low, high in bands) and all(a[1] <= b[0] for a, b in zip(bands, bands[1:])))
+        self.assertLessEqual(bands[-1][1] + 0.8 + 0.8, 10.2)  # plus one poll interval and the search: about 10 s at most
+        for level, (low, high) in zip(config.BOT_LEVELS, bands):
+            with self.subTest(level=level):
+                start = 100 * level
+                with self._at(start):
+                    s = matches.start_bot(self.db, self.user["anna"], level, 7)
+                    mid = uuid.UUID(s["id"])
+                    matches.move(self.db, self.user["anna"], mid, 0, s["legal"][0]["path"])
+                    self.assertEqual(self._status(matches.move, self.db, self.user["anna"], mid, 1, s["legal"][0]["path"]), (409, "NOT_YOUR_TURN"))
+                with self._at(start + low - 0.1):
+                    self.assertEqual(matches.state(self.db, mid, self.user["anna"])["ply"], 1)
+                with self._at(start + high):
+                    view = matches.state(self.db, mid, self.user["anna"])
+                    self.assertEqual((view["ply"], view["turn"], view["clock"]["running"]), (2, "w", "w"))
+                    self.assertEqual(view["clock"]["white_ms"], 7 * 60 * 1000 + 2000)  # the student's clock starts when the bot has moved
+                    matches.resign(self.db, self.user["anna"], mid)
 
     def test_bot_match_stranger_cannot_read_and_history_hides_it(self):
         from app.services.games.checkers import matches, stats
@@ -752,7 +778,9 @@ class TestCheckersDb(unittest.TestCase):
             self.assertEqual(view["daily"]["used_s"], 100)  # the running turn counts
             view = matches.move(self.db, self.user["anna"], mid, 0, view["legal"][0]["path"])
         self.assertEqual(self.db.query(CheckersMove).filter_by(match_id=mid, color="w").one().spent_ms, 100_000)
-        with self._at(130):  # 100 s stored + 30 s running = 130 s >= 120 s
+        with self._at(106):  # the bot answers; its thinking time is not the student's
+            self.assertEqual(matches.state(self.db, mid, self.user["anna"])["daily"]["used_s"], 100)
+        with self._at(130):  # 100 s stored + 24 s running = 124 s >= 120 s
             view = matches.state(self.db, mid, self.user["anna"])
             self.assertEqual((view["daily"]["reached"], view["daily"]["remaining_s"], view["status"]), (True, 0, "active"))  # the running game may be finished
             matches.resign(self.db, self.user["anna"], mid)

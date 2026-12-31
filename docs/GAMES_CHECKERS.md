@@ -16,11 +16,14 @@ length 3 / 5 / 7 min, 30 min per day per participant, bot with a selectable leve
 - **Daily limit:** setting `daily_limit_minutes` (30). Usage per user = own `spent_ms` of today's matches (UTC+5 day) + the last turn of a finished game + the running turn. At the limit a new
   game (queue / room / join / bot) is refused with 403 `DAILY_LIMIT_REACHED`; a running game can be finished. The match view and `/home` carry `daily` `{used_s, limit_s, remaining_s, limit_minutes, reached}`;
   the UI then says "endi asosiy darslarga qayting, nemis tili o'rganing" with a link to `/kurse`.
-- **Bot:** `POST /games/checkers/bot {level 1-3, minutes}` → match `mode='bot'`, human = white, `black_id` NULL, unrated, no Elo, no Battle points, not in history / replay / reports. The bot answers
-  synchronously inside `move()` (`bot.py`: alpha-beta, level 1 = shallow + 50 % random move, level 2 = depth 3 with tolerance, level 3 = depth ≤ 8, time-boxed). Its clock never runs; no draw offers.
+- **Bot:** `POST /games/checkers/bot {level 1-3, minutes}` → match `mode='bot'`, human = white, `black_id` NULL, unrated, no Elo, no Battle points, not in history / replay / reports.
+  `bot.py`: alpha-beta, level 1 = shallow + 50 % random move, level 2 = depth 3 with tolerance, level 3 = depth ≤ 8, time-boxed. Its clock never runs; no draw offers.
+- **Bot pause (2026-12-31, owner: 5–10 s by level):** `config.BOT_THINK_S` = 5–6 / 6.5–7.5 / 8–8.5 s for level 1 / 2 / 3 (on screen about 5–10 s with polling). No request
+  waits: `move()` stores only the student's move; the first poll after the pause plays the bot's move (`matches._bot_move`, inside `state()`). The daily limit does not count the pause.
 - **UI:** `/spiele/shashka` (+ `match/{id}`, `rangliste`, `verlauf/{id}`; `/spiele/dame/*` redirect in `next.config.ts`), board width capped by free height so it fits a phone without sideways scrolling.
 - **Database:** `checkers_matches.time_minutes`, `bot_level` (+ `ck_checkers_matches_bot_level`), `checkers_queue.minutes` (default 5); `ck_checkers_matches_mode` now `rated|friendly|bot`. Downgrade deletes bot matches first (`test_shashka_migration`).
-- **Word cards off (2026-12-06, owner: stop the words in Shashka):** the match screen no longer renders `VocabCardLayer` (frontend only; server still sends `card` per move, admin Wort-Karten unchanged; to bring them back re-add the layer in `match-view.tsx`). Deployed frontend-only, slot `.next-a`, backup `pre-shashka-nowords-20261206-102953`.
+- **Word cards (off 2026-12-06, on again 2026-12-31, owner):** shown after every 3rd ply only (`CARD_EVERY` in `lib/board.ts`, both sides counted); the server still stores one card per move.
+- **No move history on the match screen (2026-12-31, owner):** the move list stays only in the replay (`verlauf`) and the admin match view.
 - **Tests:** `test_checkers_rules` (Shashka engine), `test_checkers` (bot, lengths, daily limit), `test_shashka_migration`; unit `checkers-board.test.mjs`; E2E `checkers.spec.ts` (+ describe "Shashka — Uzbek names, game length, bot, daily limit").
 ## 1. What exists
 
@@ -107,7 +110,7 @@ Table `checkers_words` (60 curated cards seeded by the migration, e.g. Durchhalt
 Gewinnen, Denken; levels A1–C1; shipped fallback `backend/app/data/checkers/motivation_words.json`). **Every valid move stores exactly one card**
 (`checkers_moves.word_id`), chosen on the server (deterministic shuffle by match id, a full cycle before any repeat, never the previous card). Both
 players read the same stored card; a refresh / reconnect / duplicate request / invalid move never creates or shows one (the client records the current ply
-on its first load and only shows cards of plies it sees later). The card shows for `vocab_card_ms` (2.5 s), is non-blocking (pointer events off) and is
+on its first load and only shows cards of plies it sees later, every 3rd ply). The card shows for `vocab_card_ms` (2.5 s), is non-blocking (pointer events off) and is
 managed in the admin panel (add, edit, switch off; the last active card cannot be switched off).
 
 ## 7. Security and anti-cheat
@@ -130,7 +133,7 @@ unique `(match_id, ply)`, unique `(user_id, match_id)` history, unique room code
   admin), `test_checkers_migration`, `test_battle` (levels, scoring, anti-farming, leaderboards).
 - Frontend: unit `checkers-board.test.mjs` (geometry, tapping, multi-jump, cards, polling).
 - E2E `e2e/tests/checkers.spec.ts`: two independent authenticated browser contexts (desktop and Pixel 7 emulation) quick match → valid / invalid moves →
-  one card per move on both screens → reconnect → rated result exactly once → leaderboard → replay → IDOR; friend room; admin page + RBAC.
+  a card after every 3rd move on both screens → reconnect → rated result exactly once → leaderboard → replay → IDOR; friend room; admin page + RBAC.
   `battle.spec` / `battle-dashboard.spec` / `dashboard-nav.spec` updated for the Spiele sidebar entry and the current scoring.
 
 ## 10. Limitations / open items

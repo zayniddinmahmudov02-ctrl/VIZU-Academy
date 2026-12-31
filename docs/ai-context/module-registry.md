@@ -729,6 +729,8 @@ notifications, support, advertisements ("Werbung-Banner"), achievements.
   unique `(match_id, ply)`, Elo exactly once (`rating_applied` + unique history).
 - **Frontend:** route group `fe/app/(games)/` (`/spiele`, `/spiele/shashka`, `…/match/[id]`, `…/rangliste`, `…/verlauf/[id]`), `fe/features/games/` (hub, checkers
   board / lobby / match / leaderboard / replay / profile card, admin), `lib/i18n/games-translations.ts`, `app/admin/games/checkers`; sidebar "Spiele".
+- **Match screen (2026-12-31, owner):** no move list; a word card after every 3rd ply; the bot pauses 5–10 s by level before its move appears (played by the
+  student's poll, `matches._bot_move`; no request sleeps).
 - **Look (2026-12-26):** `/spiele*` and `/battle*` carry `.bt-plain` (`fe/features/battle/battle.css`): plain page that follows the light / dark theme; inside it `white`
   utilities mean theme ink, so anything on a colour or picture needs `.bt-on-color`. No dashboard / learning buttons in either navigation (a back button and the logo in the top-left lead to `/dashboard`); Battle has no full-screen
   city background (photo credits sit under the city cards on `/battle`). Dashboard Battle tile and admin theme preview stay navy.

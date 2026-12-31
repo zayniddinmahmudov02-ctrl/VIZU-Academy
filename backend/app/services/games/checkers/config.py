@@ -27,6 +27,9 @@ DEFAULTS = {k: v[0] for k, v in SETTINGS.items()}
 # the game lengths a student can choose (minutes on each clock) and the bot levels (1 easy, 2 medium, 3 hard)
 ALLOWED_MINUTES = (3, 5, 7)
 BOT_LEVELS = (1, 2, 3)
+# how long the bot "thinks" before its move appears, seconds (min, max) per level. The student sees 5–10 s: the screen polls every 0.8 s and the search
+# itself takes up to 0.8 s, so the upper ends stay below 10.
+BOT_THINK_S = {1: (5.0, 6.0), 2: (6.5, 7.5), 3: (8.0, 8.5)}
 # the learning day of the daily limit: Uzbekistan has no daylight saving time (UTC+5)
 DAY_OFFSET_HOURS = 5
 

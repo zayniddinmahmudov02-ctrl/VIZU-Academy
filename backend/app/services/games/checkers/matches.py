@@ -11,8 +11,9 @@ the truth (works with any worker count, survives restarts, a refreshed browser s
   re-runs the search on every poll, so two waiting players always meet and nobody is matched twice (an open match is returned instead).
 * Private room (`friendly`): 6 character code, never changes the rating.
 * Game length: the player picks 3, 5 or 7 minutes (`time_minutes`); quick match pairs only players who picked the same length.
-* Bot (`bot`): the student plays white against the computer (levels 1..3, services/games/checkers/bot.py); `black_id` is NULL, the bot answers inside the
-  student's move request (a few hundred ms), its clock never runs, nothing is rated and no win / loss counter changes.
+* Bot (`bot`): the student plays white against the computer (levels 1..3, services/games/checkers/bot.py); `black_id` is NULL. The bot "thinks" first
+  (config.BOT_THINK_S, longer for a stronger level): no request waits, the student's polls play its move once that time has passed. Its clock never runs,
+  nothing is rated and no win / loss counter changes.
 * Daily limit (`daily_limit_minutes`, default 30): the sum of a student's own thinking time (`checkers_moves.spent_ms` + the running turn) since midnight
   Asia/Tashkent. At the limit no new game can be started (403 DAILY_LIMIT_REACHED); a running game may be finished.
 * Disconnection: a player who has not polled for `reconnect_seconds` forfeits (the opponent's poll or the sweep settles it); a refresh inside the window just
@@ -21,6 +22,7 @@ the truth (works with any worker count, survives restarts, a refreshed browser s
   players get at most `rated_pair_daily_limit` rated results per day; an early resign / abandon / timeout cancels the game without any rating change."""
 
 import json
+import random
 import secrets
 import time
 import uuid
@@ -305,10 +307,14 @@ def cancel_room(db: Session, user: User, match_id) -> dict:
 # ── clocks, results, rating ──────────────────────────────────────────────────
 
 
+def _bot_to_move(m: CheckersMatch) -> bool:
+    return m.mode == "bot" and m.turn == "b"
+
+
 def _clock(m: CheckersMatch, now: datetime) -> tuple[int, int]:
-    """(white ms, black ms) left now; only the player to move is running."""
+    """(white ms, black ms) left now; only the player to move is running (never the bot)."""
     w, b = m.white_ms, m.black_ms
-    if m.status == "active" and m.turn_started_at is not None:
+    if m.status == "active" and m.turn_started_at is not None and not _bot_to_move(m):
         spent = max(0, _ms(now - m.turn_started_at))
         if m.turn == "w":
             w = max(0, w - spent)
@@ -442,12 +448,23 @@ def move(db: Session, user: User, match_id, expected_ply: int, path: list[int]) 
         db.commit()
         raise HTTPException(409, "MATCH_NOT_ACTIVE")
     _play(db, m, color, chosen, left + m.increment_seconds * 1000, spent, now, cfg)
-    if m.status == "active" and m.mode == "bot" and m.turn == "b":
-        reply = bot.choose(m.board, "b", m.bot_level or 2)
-        if reply is not None:  # (no reply = the bot has no move: `outcome` already ended the game)
-            _play(db, m, "b", reply, m.black_ms, 0, _now(), cfg)  # the bot's clock never runs and the student is not charged for its thinking
     db.commit()
     return _view(db, m, user, now, cfg, since=expected_ply)
+
+
+def _bot_think_s(m: CheckersMatch) -> float:
+    """The bot's pause before this move; the same for every poll of the same position."""
+    low, high = config.BOT_THINK_S[m.bot_level or 2]
+    return random.Random(f"{m.id}:{m.ply}").uniform(low, high)
+
+
+def _bot_move(db: Session, m: CheckersMatch, cfg: dict, now: datetime) -> None:
+    """The computer's answer, once it has thought long enough (the caller holds the match row lock and commits)."""
+    if m.status != "active" or not _bot_to_move(m) or (now - m.turn_started_at).total_seconds() < _bot_think_s(m):
+        return
+    reply = bot.choose(m.board, "b", m.bot_level or 2)
+    if reply is not None:  # (no reply = the bot has no move: `outcome` already ended the game)
+        _play(db, m, "b", reply, m.black_ms, 0, now, cfg)  # the bot's clock never runs and the student is not charged for its thinking
 
 
 def _play(db: Session, m: CheckersMatch, color: str, chosen: rules.Move, new_left_ms: int, spent_ms: int, now: datetime, cfg: dict) -> None:
@@ -568,6 +585,7 @@ def state(db: Session, match_id, user: User, since: int | None = None) -> dict:
     color = _color(m, user.id)
     _touch(m, color, now)
     _tick(db, m, cfg, now)
+    _bot_move(db, m, cfg, now)
     db.commit()
     return _view(db, m, user, now, cfg, since=since)
 
@@ -606,7 +624,7 @@ def _view(db: Session, m: CheckersMatch, user: User, now: datetime, cfg: dict, s
         "my_color": color, "turn": m.turn, "ply": m.ply, "board": m.board, "rated": m.mode == "rated",
         "me": _player_view(db, user.id, color, mine_ms), "opponent": bot_side if m.mode == "bot" else (_player_view(db, opp_id, other, their_ms) if opp_id else None),
         "size": rules.size_of(m.board), "time_minutes": m.time_minutes, "bot_level": m.bot_level, "daily": daily_usage(db, user.id, now, cfg),
-        "clock": {"white_ms": w_ms, "black_ms": b_ms, "running": m.turn if m.status == "active" else None, "increment_s": m.increment_seconds},
+        "clock": {"white_ms": w_ms, "black_ms": b_ms, "running": m.turn if m.status == "active" and not _bot_to_move(m) else None, "increment_s": m.increment_seconds},
         "draw_offer": None if not m.draw_offer_by else ("me" if (m.draw_offer_by == 1) == (color == "w") else "opponent"),
         "last_move": {"path": last.path, "captured": last.captured} if last else None,
         "moves": moves, "moves_since": since or 0,

@@ -1,5 +1,5 @@
-"""Shashka bot: picks a move for the computer side. Pure (no database); `matches.start_bot` / `matches.move` call it under the match row lock, so the time
-per move is capped (`TIME_BUDGET_S`).
+"""Shashka bot: picks a move for the computer side. Pure (no database); `matches._bot_move` calls it under the match row lock, so the search time per move
+is capped (`TIME_BUDGET_S`). The pause the student sees before the move is separate (`config.BOT_THINK_S`).
 
 Levels (the student chooses): 1 oson (easy) — often a random legal move, otherwise the best one-ply move; 2 o'rta (medium) — a 3-ply search that picks
 randomly among near-equal moves; 3 qiyin (hard) — iterative deepening alpha-beta up to 8 plies inside the time cap. Evaluation: material (king 3 men),
