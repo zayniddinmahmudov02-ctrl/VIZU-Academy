@@ -1,5 +1,9 @@
 # AI work state (2026-12-31, overwrite each session)
-## Server now: `5ab41225`, slot `.next-a`, ref `refs/vizu/deploy-20261231c`, next ref 20261231d, Alembic `f3a9c1d7e2b4`
+## Server now: `feacbb41`, slot `.next-b`, ref `refs/vizu/deploy-20261231d`, next ref 20261231e, Alembic `f3a9c1d7e2b4`
+## Promo codes (DEPLOYED 2026-12-31; branch `hoerbuch` in wt2, not pushed)
+- Admin deletes any code, also a used one; all 8 codes removed from production (backup `pre-deploy-feacbb41-20261231-112834`, `promo-codes-removed.json`). The promo code entry page and checkout field stay.
+- Checked: promo / payment tests 388 passed, rehearsal on a DB copy, tsc / eslint, live health / 401 / counts. Not checked: the signed-in admin page in a browser.
+- 17 older tests in `test_promo_code_rules` / `test_promo_free_access` fail: their fake promo has no `requires_approval` (since 2026-12-27).
 ## Shashka (DEPLOYED 2026-12-31; branch `hoerbuch` in wt2, not pushed)
 - No move list on the match screen (replay and admin keep it), bot pause 5-10 s by level, word card after every 3rd ply.
 - Checked: backend checkers tests, unit, tsc / eslint, build, E2E `checkers` desktop + Pixel 7, live health / 401 / page. Not checked: a signed-in game on production, a real phone.
