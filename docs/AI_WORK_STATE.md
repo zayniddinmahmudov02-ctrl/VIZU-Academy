@@ -1,5 +1,8 @@
 # AI work state (2026-12-31, overwrite each session)
-## Server now: `13282d0c`, slot `.next-b`, ref `refs/vizu/deploy-20261231a`, next ref 20261231b, Alembic `f3a9c1d7e2b4`
+## Server now: `5ab41225`, slot `.next-a`, ref `refs/vizu/deploy-20261231c`, next ref 20261231d, Alembic `f3a9c1d7e2b4`
+## Shashka (DEPLOYED 2026-12-31; branch `hoerbuch` in wt2, not pushed)
+- No move list on the match screen (replay and admin keep it), bot pause 5-10 s by level, word card after every 3rd ply.
+- Checked: backend checkers tests, unit, tsc / eslint, build, E2E `checkers` desktop + Pixel 7, live health / 401 / page. Not checked: a signed-in game on production, a real phone.
 ## Read-along audio books (DEPLOYED 2026-12-31; branch `hoerbuch` in wt2, not pushed)
 - Module-registry §22. "Kaltes Blut" is on production as **DRAFT** (id `ec5e435e-39eb-44c3-8002-f9a284172a82`), 34:35 audio, 3994 timed words.
 - Sync tooling and the import package (outside git): `D:\vz_tmp\work\hoerbuch` (`tools/`, `plan.json`, `package/`).

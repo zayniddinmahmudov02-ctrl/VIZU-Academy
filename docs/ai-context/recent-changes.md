@@ -4,6 +4,7 @@ Newest first, about 10 entries (one row, ≤ 600 characters); move older ones to
 
 | Date | Change | Modules | Key files / docs |
 |---|---|---|---|
+| 2026-12-31 | **Shashka (owner)** — DEPLOYED `5ab41225`: no move list during a game, the bot pauses 5–10 s by level (played by the student's poll, no request sleeps), word cards on again after every 3rd ply. No migration. The replay keeps its move list. | Games | `checkers/{matches,config}.py`, `match-view.tsx`, `lib/board.ts`, `docs/GAMES_CHECKERS.md` |
 | 2026-12-31 | **Read-along audio books (owner)** — DEPLOYED `13282d0c`: in a PDF book with one audio track a blue mark follows the voice, pages turn, a tap plays from the word; the bulk import writes the sync file. No migration. "Kaltes Blut" imported as **DRAFT** (Cornelsen copyright; no Kapitel 9 audio). | Medien | `services/medien/readalong.py`, `readalong-reader.tsx`, registry §22 |
 | 2026-12-30 | **German books in the Bibliothek (owner)** — DEPLOYED `989b7215`: EPUB reader, audio tracks per book, bulk import; 73 books from the owner's folder (29 published, 44 draft: in copyright / translator unknown), 150 tracks, new categories Lektüren, Märchen & Kinderbücher, Dramen, Comics. | Medien | `services/medien/{epub,tracks}.py`, `scripts/medien_books_import.py`, `book-audio.tsx`, `epub-reader.tsx`, registry §22 |
 | 2026-12-30 | **Intro: cartoon voice (owner)**: the penguin's line is now the cartoon take (`penguin-hello-2.mp3`). DEPLOYED `4720bbb0`. | Entry | `features/intro/intro-sound.ts`, `public/intro/`, E2E `intro` |
