@@ -898,8 +898,8 @@ notifications, support, advertisements ("Werbung-Banner"), achievements.
     The legacy generic request is refused for books (`409 BOOK_PAYMENT_REQUIRED`); songs / films keep it.
   - *Frontend:* `pdf-reader.tsx` (pdf.js; since 2026-11-19 **book mode** by default everywhere = `book-view.tsx`, else continuous scroll with lazy pages; zoom, fullscreen with
     phone fallback, progress line, resume page + position, download button, preview badge + "Das vollständige Buch freischalten!" dialog at page 11), `book-payment.tsx`
-    (payment window, buy button with pending / rejected states, "Meine Zahlungen"), `download-pdf-button.tsx`; admin `book-payments-admin.tsx` (Bibliothek → tab
-    Zahlungsanfragen: list, receipt check, "geprüft" box, approve / reject with reason, card settings), `preview_pages_count` field in the book dialog, song format / bitrate /
+    (payment window, buy button with pending / rejected states, "Meine Zahlungen"), `download-pdf-button.tsx`; admin `book-payments-admin.tsx` (Admin → Payments → tab
+    "Book Payments": list, receipt check, "geprüft" box, approve / reject with reason, card settings), `preview_pages_count` field in the book dialog, song format / bitrate /
     metadata warning in `songs-admin.tsx`. Texts: `medien.pay.*`, `medien.paywall*`, `medien.reader*`, `medien.err.<payment codes>`.
 - **Vinyl music player (2026-11-18, frontend only):** around the one `<audio>` of `GlobalAudioPlayer` (dashboard layout, never remounted):
   `vinyl-player.tsx` = large player (base-ui Dialog: turning record `vinyl-disc.tsx` with the cover as label + tone arm, title, artist, progress, prev /
