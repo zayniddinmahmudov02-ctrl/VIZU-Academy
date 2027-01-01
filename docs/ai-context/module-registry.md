@@ -294,7 +294,8 @@ API prefixes are listed without `/api/v1` (every router is mounted bare and unde
 
 - **Backend:** `be/api/admin/router.py` (`/admin`), page registry `be/api/admin/page_management_router.py`
   + `be/services/page_management.py`, notifications `/admin/notifications`,
-  advertisements `/admin/advertisements`, achievements `/admin/achievements`, books `/admin/books`,
+  advertisements `/admin/advertisements`, achievements `/admin/achievements`, books `/admin/books` (old level
+  PDFs; API only, its admin page "Bücher" was removed 2027-01-01 — books are managed in Medien · Bibliothek),
   certificates `/admin/zertifikate`, dashboard `be/services/admin/enterprise_dashboard_service.py`.
 - **Student statistics (2026-11-21):** ONE rule for every student number — `be/services/admin/student_stats.py` (docstring = the business
   rules: student = role STUDENT minus test accounts on reserved domains `example.com|net|org`, `*.test`, `*.invalid`, `*.localhost`, `*.example`;
