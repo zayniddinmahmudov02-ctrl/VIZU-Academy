@@ -11,34 +11,22 @@ import ConfirmDialog from "@/components/admin/confirm-dialog";
 import FormDialog from "@/components/admin/form-dialog";
 import { mediaUrl } from "@/features/medien/services/medien-service";
 import {
-  addBookTrack, createItem, deleteBookTrack, deleteItem, getBookTracks, getCategories, getStats, listItems, medienError, updateItem, BOOK_MAX_BYTES, uploadBookFileLarge, uploadCover,
+  addBookTrack, createItem, deleteBookTrack, deleteItem, getBookTracks, getCategories, listItems, medienError, updateItem, BOOK_MAX_BYTES, uploadBookFileLarge, uploadCover,
   type AdminItem,
 } from "@/features/admin/services/medien-admin-service";
 
-import BookPaymentsAdmin from "./book-payments-admin";
 import { CategoryManager, ContentFields, contentFrom, contentInput, emptyContent, FILE_DE, FilePick, fileSize, MedienTabs, ProgressBar, StatusPill, type ContentValues } from "./shared";
 
 const PAGE = 25;
 
 /** Admin → Medien → Bibliothek: books (cover, PDF, text, category, level, FREE / PAID with prices and the free preview pages, special offer, featured,
- * Published / Draft / Hidden), categories, the usual edit / replace / hide / delete — and the payment requests of students for paid books (second tab). */
+ * Published / Draft / Hidden), categories and the usual edit / replace / hide / delete. The payment requests for paid books are in Admin → Payments. */
 export default function BooksAdmin() {
-  const [view, setView] = useState<"books" | "payments">("books");
-  const stats = useQuery({ queryKey: ["admin-medien-stats"], queryFn: getStats, staleTime: 15_000 });
-  const pendingPayments = stats.data?.pending_book_payments ?? 0;
   return (
     <div data-testid="books-admin">
-      <AdminPageHeader title="Medien · Bibliothek" description="Bücher hochladen und verwalten: Cover, PDF / EPUB, Audio, Kategorie, Niveau, kostenlos oder kostenpflichtig, Leseprobe, Sonderangebote — und die Zahlungsanfragen der Studenten." />
+      <AdminPageHeader title="Medien · Bibliothek" description="Bücher hochladen und verwalten: Cover, PDF / EPUB, Audio, Kategorie, Niveau, kostenlos oder kostenpflichtig, Leseprobe, Sonderangebote." />
       <MedienTabs />
-      <div className="mb-5 flex flex-wrap gap-2" role="tablist" aria-label="Bibliothek">
-        <button type="button" role="tab" aria-selected={view === "books"} onClick={() => setView("books")} data-testid="books-tab-books"
-                className={`rounded-full px-4 py-1.5 text-sm font-semibold transition ${view === "books" ? "bg-[var(--admin-primary)] text-white" : "bg-[var(--admin-card)] text-[var(--admin-text-secondary)] ring-1 ring-[var(--admin-border)] hover:bg-[var(--admin-hover)]"}`}>Bücher</button>
-        <button type="button" role="tab" aria-selected={view === "payments"} onClick={() => setView("payments")} data-testid="books-tab-payments"
-                className={`rounded-full px-4 py-1.5 text-sm font-semibold transition ${view === "payments" ? "bg-[var(--admin-primary)] text-white" : "bg-[var(--admin-card)] text-[var(--admin-text-secondary)] ring-1 ring-[var(--admin-border)] hover:bg-[var(--admin-hover)]"}`}>
-          Zahlungsanfragen{pendingPayments > 0 && <span className="ml-1.5 rounded-full bg-[var(--admin-warning)] px-1.5 text-xs text-white" data-testid="payments-pending-count">{pendingPayments}</span>}
-        </button>
-      </div>
-      {view === "books" ? <BooksPanel /> : <BookPaymentsAdmin />}
+      <BooksPanel />
     </div>
   );
 }

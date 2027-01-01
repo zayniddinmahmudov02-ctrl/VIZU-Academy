@@ -5,7 +5,7 @@ import { Tabs } from "@base-ui/react/tabs";
 
 export interface AdminTab {
   value: string;
-  label: string;
+  label: ReactNode;
   content: ReactNode;
 }
 

@@ -182,7 +182,7 @@ function PaymentDialog({ id, onClose }: { id: string; onClose: () => void }) {
   );
 }
 
-/** Admin → Medien → Bibliothek → Zahlungsanfragen (Super Admin): student, book, amount, receipt, date and time, status; review, approve, reject. */
+/** Admin → Payments → Book Payments (Super Admin): student, book, amount, receipt, date and time, status; review, approve, reject. */
 export default function BookPaymentsAdmin() {
   const [status, setStatus] = useState<"" | PaymentStatus>("PENDING");
   const [q, setQ] = useState("");

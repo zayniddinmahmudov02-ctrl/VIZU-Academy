@@ -270,8 +270,7 @@ test.describe.serial("Medienwelt", () => {
     const ctx = await browser.newContext();
     const admin = await ctx.newPage();
     await adminLogin(admin);
-    await admin.goto("/admin/medien/bibliothek");
-    await admin.getByTestId("books-tab-payments").click();
+    await admin.goto("/admin/payments?tab=book-payments");
     const request = admin.getByTestId("payment-row").filter({ hasText: student });
     await expect(request).toContainText(`${TAG} Premium`);
     await request.getByTestId("payment-review").click();

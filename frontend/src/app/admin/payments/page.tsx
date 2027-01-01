@@ -1,7 +1,8 @@
 "use client";
 
 import { isAxiosError } from "axios";
-import { useMemo, useState } from "react";
+import { Suspense, useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   Ban, BarChart3, Calendar, Check, ChevronLeft, ChevronRight, CircleDollarSign, Clock3,
@@ -13,6 +14,7 @@ import AdminTabs from "@/components/admin/admin-tabs";
 import ConfirmDialog from "@/components/admin/confirm-dialog";
 import DataTable, { DataTableColumn } from "@/components/admin/data-table";
 import FormDialog from "@/components/admin/form-dialog";
+import BookPaymentsAdmin from "@/features/admin/components/medien/book-payments-admin";
 import BuyerCard from "@/features/admin/components/payments/buyer-card";
 import EnrollmentsTab from "@/features/admin/components/payments/enrollments-tab";
 import HistoryDialog from "@/features/admin/components/payments/history-dialog";
@@ -20,6 +22,7 @@ import { OrdersHistoryTab } from "@/features/admin/components/payments/payment-t
 import { MlEntitlementsList, PaymentSettingsTab, PaymentsOverviewTab } from "@/features/admin/components/payments/payments-sections";
 import ReceiptViewer from "@/features/admin/components/payments/receipt-viewer";
 import RejectDialog from "@/features/admin/components/payments/reject-dialog";
+import { getStats } from "@/features/admin/services/medien-admin-service";
 import {
   approveOrder,
   createPromoCode,
@@ -1107,16 +1110,20 @@ function PromoCodesTab() {
   );
 }
 
-export default function PaymentsPage() {
+function PaymentsContent() {
   const [dateFilter, setDateFilter] = useState<DateFilter>({});
+  // deep link from the Medien dashboard: ?tab=book-payments
+  const initialTab = useSearchParams().get("tab") === "book-payments" ? "book-payments" : "overview";
+  const stats = useQuery({ queryKey: ["admin-medien-stats"], queryFn: getStats, staleTime: 15_000 });
+  const pendingBookPayments = stats.data?.pending_book_payments ?? 0;
 
   return (
     <div>
       <AdminPageHeader title="Payments"
-        description="Übersicht, Zahlungsanfragen, Kurs- und Multilevel-Modelltest-Zahlungen, Promo-Codes mit Freigabe, Kaufhistorie und Einstellungen." />
+        description="Übersicht, Zahlungsanfragen, Kurs-, Multilevel-Modelltest- und Buch-Zahlungen, Promo-Codes mit Freigabe, Kaufhistorie und Einstellungen." />
       <DateFilterBar filter={dateFilter} onChange={setDateFilter} />
       <AdminTabs
-        defaultValue="overview"
+        defaultValue={initialTab}
         tabs={[
           { value: "overview", label: "Overview", content: <PaymentsOverviewTab /> },
           { value: "new-buyers", label: "Payment Requests", content: <NewBuyersSection dateFilter={dateFilter} /> },
@@ -1130,6 +1137,11 @@ export default function PaymentsPage() {
               </div>
             ),
           },
+          {
+            value: "book-payments",
+            label: <>Book Payments{pendingBookPayments > 0 && <span className="ml-1.5 rounded-full bg-[var(--admin-warning)] px-1.5 text-xs text-white" data-testid="payments-pending-count">{pendingBookPayments}</span>}</>,
+            content: <BookPaymentsAdmin />,
+          },
           { value: "enrollments", label: "Course Enrollments", content: <EnrollmentsTab /> },
           { value: "promos", label: "Promo Codes", content: <PromoCodesTab /> },
           { value: "history", label: "Purchase History", content: <OrdersHistoryTab dateFilter={dateFilter} /> },
@@ -1138,4 +1150,8 @@ export default function PaymentsPage() {
       />
     </div>
   );
+}
+
+export default function PaymentsPage() {
+  return <Suspense fallback={null}><PaymentsContent /></Suspense>;
 }

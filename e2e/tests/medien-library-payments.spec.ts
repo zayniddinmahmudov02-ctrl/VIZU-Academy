@@ -156,7 +156,7 @@ test.describe.serial("Bibliothek (desktop): preview, payment, approval, download
     await page.getByTestId("book-close").click();
     await expect(page.getByTestId("book-row").filter({ hasText: `${TAG} Paid` })).toContainText("Leseprobe: 10 Seiten");
 
-    await page.getByTestId("books-tab-payments").click();
+    await page.goto("/admin/payments?tab=book-payments");
     await page.getByTestId("card-number").fill("12345");
     await page.getByTestId("card-save").click();
     await expect(page.getByTestId("card-message")).toContainText("16 bis 19 Ziffern");
@@ -310,9 +310,9 @@ test.describe.serial("Bibliothek (desktop): preview, payment, approval, download
   test("admin: checks the receipt, rejects with a reason — the student sees it and asks again — admin approves — the full book is open", async ({ page, browser }) => {
     const adminPage = await (await browser.newContext()).newPage();
     await adminLogin(adminPage);
-    await adminPage.goto("/admin/medien/bibliothek");
+    await adminPage.goto("/admin/payments");
     await expect(adminPage.getByTestId("payments-pending-count")).toBeVisible();
-    await adminPage.getByTestId("books-tab-payments").click();
+    await adminPage.getByRole("tab", { name: /^Book Payments/ }).click();
     const row = adminPage.getByTestId("payment-row").filter({ hasText: studentA });
     await expect(row).toContainText(`${TAG} Paid`);
     await expect(row).toContainText("45.000 UZS");
@@ -354,7 +354,7 @@ test.describe.serial("Bibliothek (desktop): preview, payment, approval, download
 
     // the second request: no receipt, the transfer time is shown for the check; approval needs the "checked" box
     await adminPage.reload();
-    await adminPage.getByTestId("books-tab-payments").click();
+    await adminPage.getByRole("tab", { name: /^Book Payments/ }).click();
     await adminPage.getByTestId("payments-filter-ALL").click();
     await expect(adminPage.getByTestId("payment-row").filter({ hasText: studentA })).toHaveCount(2);
     await adminPage.getByTestId("payments-filter-PENDING").click();
