@@ -92,7 +92,6 @@ export const ADMIN_NAV_GROUPS: AdminNavGroup[] = [
       { label: "Battle (Game Management)", href: "/admin/battle", icon: Swords },
       { label: "Shashka (Game Management)", href: "/admin/games/checkers", icon: Crown },
       { label: "Kreuzworträtsel (Game Management)", href: "/admin/games/crossword", icon: Grid3x3 },
-      { label: "Bücher", href: "/admin/books", icon: BookOpen },
       { label: "VIZU Economy", href: "/admin/economy", icon: Coins },
       { label: "Payments", href: "/admin/payments", icon: CreditCard },
       { label: "Angebote & Preise", href: "/admin/angebote", icon: Tag },

@@ -17,7 +17,6 @@ export const ADMIN_ENDPOINTS = {
   listenings: "/api/v1/listenings",
   writings: "/api/v1/writings",
   speakings: "/api/v1/speakings",
-  adminBooks: "/api/v1/admin/books",
   adminTeacherAssignments: "/api/v1/admin/teacher-assignments",
   adminTeacherAssignmentCandidates: "/api/v1/admin/teacher-assignments/candidates",
   examProviders: "/api/v1/exam-providers",

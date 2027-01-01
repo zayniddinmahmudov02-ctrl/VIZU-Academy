@@ -75,7 +75,6 @@ _ROUTES = (
     ("/admin/certificates", "Zertifikate", "Certificates", "ADMIN_PAGE", "certificates", True, False),
     ("/admin/certificates/[userId]", "Certificate details", "Certificates", "ADMIN_PAGE", "certificates", False, False),
     ("/admin/achievements", "Achievements / Medals", "Achievements", "ADMIN_PAGE", "achievements", True, False),
-    ("/admin/books", "Bücher", "Books", "ADMIN_PAGE", "books", True, False),
     ("/admin/payments", "Payments", "Payments", "ADMIN_PAGE", "payments", True, False),
     ("/admin/angebote", "Angebote & Preise", "Payments", "ADMIN_PAGE", "payments", True, False),
     ("/admin/analytics", "Analytics", "Analytics", "ADMIN_PAGE", "analytics", True, False),
@@ -142,7 +141,6 @@ _DOMAIN_TABLES: dict[str, tuple[tuple[str, str], ...]] = {
     ),
     "certificates": (("Certificates", "certificates"),),
     "achievements": (("Achievements", "achievements"), ("User achievements", "user_achievements")),
-    "books": (("Books", "books"),),
     "analytics": (
         ("Users", "users"), ("Courses", "courses"), ("Learning progress", "student_progress"),
         ("Orders", "subscription_orders"), ("Exam attempts", "assessment_attempts"),
