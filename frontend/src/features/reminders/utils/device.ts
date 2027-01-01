@@ -41,9 +41,10 @@ export function currentMode(): ReminderMode {
 export const deviceTimezone = (): string => Intl.DateTimeFormat().resolvedOptions().timeZone || "Asia/Tashkent";
 
 // per account on this device (a shared phone keeps them apart)
-const storageKey = (name: "device" | "later" | "off", userId: string) => `vizu.reminders.${name}.${userId}`;
+type Flag = "device" | "later" | "off" | "alerts";
+const storageKey = (name: Flag, userId: string) => `vizu.reminders.${name}.${userId}`;
 
-export function readFlag(name: "device" | "later" | "off", userId: string): string | null {
+export function readFlag(name: Flag, userId: string): string | null {
   try {
     return window.localStorage.getItem(storageKey(name, userId));
   } catch {
@@ -51,7 +52,7 @@ export function readFlag(name: "device" | "later" | "off", userId: string): stri
   }
 }
 
-export function writeFlag(name: "device" | "later" | "off", userId: string, value: string | null): void {
+export function writeFlag(name: Flag, userId: string, value: string | null): void {
   try {
     if (value === null) window.localStorage.removeItem(storageKey(name, userId));
     else window.localStorage.setItem(storageKey(name, userId), value);
@@ -128,6 +129,21 @@ export async function enableOnDevice(userId: string, state: ReminderState): Prom
   writeFlag("off", userId, null);
   writeFlag("later", userId, null);
   return "on";
+}
+
+/** Web Push for this browser without switching the study reminders on (the Super Admin's payment messages). When the
+ * permission is not decided yet it must be called from a click; later calls re-send the subscription silently. */
+export async function subscribeOnly(publicKey: string): Promise<EnableResult> {
+  const permission = Notification.permission === "default" ? await Notification.requestPermission() : Notification.permission;
+  if (permission !== "granted") return permission === "denied" ? "denied" : "failed";
+  try {
+    const subscription = await subscribe(publicKey);
+    await saveSubscription(subscription.toJSON(), false, deviceTimezone());
+    return "on";
+  } catch (error) {
+    console.warn("[push] could not subscribe:", error);
+    return "failed";
+  }
 }
 
 /** Once per visit: an existing subscription is re-sent (accounts change, push services rotate), the app gets the plan. */

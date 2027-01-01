@@ -77,9 +77,10 @@ self.addEventListener("message", (event) => {
   }
 });
 
-// Daily study reminders (Web Push, backend services/reminders). Every push shows a notification (the browser requires it);
-// a tap opens one of our own pages — an open window with work in it is never navigated away.
-const REMINDER_PAGES = /^\/(erinnerung\/(kurs|wortschatz|media)|settings(#eslatmalar)?)$/;
+// Web Push: the daily study reminders (backend services/reminders) and the Super Admin's "new payment" messages
+// (services/vizu_pay/admin_alerts). Every push shows a notification (the browser requires it); a tap opens one of our
+// own pages — an open window with work in it is never navigated away.
+const REMINDER_PAGES = /^\/(erinnerung\/(kurs|wortschatz|media)|settings(#eslatmalar)?|admin\/payments(\?tab=(new-buyers|book-payments))?|admin\/economy)$/;
 
 function reminderPath(value) {
   return typeof value === "string" && REMINDER_PAGES.test(value) ? value : "/erinnerung/kurs";

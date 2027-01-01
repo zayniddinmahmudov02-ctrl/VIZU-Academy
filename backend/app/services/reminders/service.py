@@ -132,14 +132,14 @@ def targets(db: Session, row: ReminderSetting | None, user_id, now: datetime) ->
     return list(found)
 
 
-def post_all(jobs: list[tuple[PushSubscription, dict, str]]) -> list[int]:
+def post_all(jobs: list[tuple[PushSubscription, dict, str | None]], *, ttl: int = TTL_SECONDS, urgency: str = "normal") -> list[int]:
     """One HTTP status per (subscription, message, topic); the requests run side by side, the database is not touched."""
     plain = [(s.endpoint, s.p256dh, s.auth, message, topic) for s, message, topic in jobs]
 
     def one(job) -> int:
         endpoint, p256dh, auth, message, topic = job
         return webpush.send(endpoint, p256dh, auth, message, public_key=settings.VAPID_PUBLIC_KEY,
-                            private_key=settings.VAPID_PRIVATE_KEY, subject=settings.VAPID_SUBJECT, ttl=TTL_SECONDS, topic=topic)
+                            private_key=settings.VAPID_PRIVATE_KEY, subject=settings.VAPID_SUBJECT, ttl=ttl, topic=topic, urgency=urgency)
 
     if not plain:
         return []

@@ -36,7 +36,7 @@ from app.models.medien import (ACCESS_PAID, KIND_BOOK, PAYMENT_APPROVED, PAYMENT
 from app.models.user import User
 from app.services.auth import rate_limit
 from app.services.medien import common as c
-from app.services.vizu_pay import plans as vizu_pay_plans
+from app.services.vizu_pay import admin_alerts, plans as vizu_pay_plans
 
 log = logging.getLogger("vizu.medien.payments")
 
@@ -242,6 +242,7 @@ async def create_request(db: Session, user: User, book_id: UUID, *, receipt: Upl
         raise c.err(409, "PAYMENT_PENDING: your payment for this book is already being checked.") from None
     db.refresh(row)
     write_audit(db, actor_id=user.id, action="book_payment_requested", details=f"request {row.id} book {book.id} amount {row.amount} receipt={bool(key)}", ip_address=ip)
+    admin_alerts.new_payment(user, f"Kitob «{row.book_title}»", row.amount, admin_alerts.BOOKS_LINK)
     return serialize(row)
 
 

@@ -45,6 +45,11 @@ export async function listOrders(params: {
   return { ...response.data, items: ensureArray<AdminOrderItem>(response.data?.items) };
 }
 
+/** The "new payment" push to the signed-in Super Admin's own devices. */
+export async function sendPaymentPushTest(): Promise<{ sent: number; failed: number }> {
+  return (await api.post<{ sent: number; failed: number }>(`${ADMIN_ENDPOINTS.adminVizuPay}/push-test`)).data;
+}
+
 /** Open a course / package for a student by hand (0 UZS, audited; Super Admin). */
 export async function grantCourseAccess(data: { login: string; offer_code: string; days?: number; reason: string }): Promise<AdminOrderItem> {
   return (await api.post<AdminOrderItem>(`${ADMIN_ENDPOINTS.adminVizuPay}/enrollments`, data)).data;

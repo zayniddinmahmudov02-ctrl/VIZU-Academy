@@ -140,7 +140,7 @@ def checkout(db: Session, student: User, course_id) -> dict:
 
 async def create_order(db: Session, student: User, course_id, *, no_receipt: bool, paid_date: str | None, paid_time: str | None,
                        note: str | None, proof, ip: str | None) -> dict:
-    from app.services.vizu_pay import multilevel_premium, plans as plan_config
+    from app.services.vizu_pay import admin_alerts, multilevel_premium, plans as plan_config
     from app.services.vizu_pay.offers import TEACHER_COURSE_PLAN
     from app.services.vizu_pay.service import MAX_PROOF_SIZE_BYTES, VizuPayService
 
@@ -202,6 +202,7 @@ async def create_order(db: Session, student: User, course_id, *, no_receipt: boo
     write_audit(db, actor_id=student.id, action="order_created", target_user_id=student.id,
                 details=f"{TEACHER_COURSE_PLAN} course={course.id}, final={order.final_amount} UZS, receipt={'no' if no_receipt else 'yes'}",
                 ip_address=ip)
+    admin_alerts.new_payment(student, f"Kurs «{course.title}»", order.final_amount, bell=False)  # the bell row: notify_admins above
     return {"order": pay.serialize_order(order), "enrollment_id": e.id}
 
 

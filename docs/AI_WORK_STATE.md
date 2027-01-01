@@ -1,5 +1,8 @@
 # AI work state (2027-01-01, overwrite each session)
 ## Server now: `2937efa5`, slot `.next-b`, ref `refs/vizu/deploy-20270101a`, next ref 20270101b, Alembic `f3a9c1d7e2b4`
+## Push to admin for a new payment (2027-01-01; in wt2, NOT committed / deployed: waits for the owner)
+- Registry §34. Checked: 158 payment / reminder tests, unit 237, tsc / eslint, webpack build, real Chrome push on the local stack. Not checked: production, a real phone.
+- Commits on `hoerbuch` above server HEAD that are also undeployed (other sessions): Book Payments tab `d3a672a1`, Bücher page removal `ab1fefe2`.
 ## New payment card (DEPLOYED 2027-01-01; branch `hoerbuch` in wt2, not pushed)
 - `plans.PAYMENT_CARDS` changed; checked: 66 product / payment tests, public `payment-cards`. E2E specs updated, not run.
 - **Owner:** the Telegram bot keeps its own card text (not changed). Check the card holder name in Admin -> Medien -> book payments.

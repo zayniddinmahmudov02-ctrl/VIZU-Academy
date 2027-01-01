@@ -27,6 +27,7 @@ from app.models.subscription_order import SubscriptionOrder
 from app.models.user import User
 from app.models.user_entitlement import PRODUCT_MULTILEVEL_PREMIUM, SOURCE_PAYMENT, SOURCE_PROMO, UserEntitlement
 
+from . import admin_alerts
 from . import offers as offer_config
 from . import plans as plan_config
 
@@ -347,6 +348,7 @@ async def create_order(db: Session, user: User, *, promo_code: str | None, no_re
     write_audit(db, actor_id=user.id, action="order_created", target_user_id=user.id,
                 details=f"{PLAN}, final={order.final_amount} UZS, receipt={'no' if no_receipt else 'yes'}"
                         + (f", promo {promo.code}" if promo else ""), ip_address=ip)
+    admin_alerts.new_payment(user, plan_config.plan_label(PLAN), order.final_amount)
     return pay.serialize_order(order)
 
 

@@ -23,7 +23,7 @@ from app.schemas.vizu_pay import (
     RevenueOverview,
 )
 from app.services.vizu_pay import AdminVizuPayService
-from app.services.vizu_pay import goethe_a1_product, goethe_a2_product, goethe_b1_product, multilevel_premium, webhooks
+from app.services.vizu_pay import admin_alerts, goethe_a1_product, goethe_a2_product, goethe_b1_product, multilevel_premium, webhooks
 
 router = APIRouter(
     prefix="/admin/vizu-pay",
@@ -137,6 +137,12 @@ def update_package(code: str, data: PackageWrite, request: Request, db: Session 
 # ----------------------------------------------------------------------
 # Overview, payment settings, Multilevel Premium holders
 # ----------------------------------------------------------------------
+
+
+@router.post("/push-test")
+def push_test(db: Session = Depends(get_db), current_user: User = Depends(require_super_admin)):
+    """The "new payment" push to the caller's own devices (switched on through /reminders/subscriptions)."""
+    return admin_alerts.send_test(db, current_user.id)
 
 
 @router.get("/overview")

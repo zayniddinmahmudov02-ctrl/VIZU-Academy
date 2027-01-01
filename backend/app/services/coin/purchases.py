@@ -19,7 +19,7 @@ from sqlalchemy.orm import Session
 
 from app.models.coin import CoinPackage, CoinPaymentEvent, CoinPurchaseOrder
 from app.services.coin import audit, fraud, ledger, notify, settings, wallet
-from app.services.vizu_pay import gateways
+from app.services.vizu_pay import admin_alerts, gateways
 
 PAID_LIKE = ("PAID",)
 OPEN_STATUSES = ("PENDING", "AWAITING_REVIEW")
@@ -104,8 +104,11 @@ def submit_payment(db: Session, user, order_id, note: str) -> CoinPurchaseOrder:
         raise _err(409, "ORDER_NOT_MANUAL")
     if order.status not in OPEN_STATUSES:
         raise _err(409, "ORDER_NOT_OPEN")
+    first = order.status == "PENDING"  # a corrected note is not a new payment
     order.payer_note, order.status = note, "AWAITING_REVIEW"
     db.commit()
+    if first:
+        admin_alerts.new_payment(user, f"VIZU Coin: {order.package_name}", order.price_uzs, admin_alerts.COINS_LINK)
     return order
 
 
