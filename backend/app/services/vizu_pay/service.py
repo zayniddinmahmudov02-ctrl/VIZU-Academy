@@ -20,6 +20,7 @@ from app.models.user import User
 
 from app.services import achievements
 
+from . import admin_alerts
 from . import offers as offer_config
 from . import plans as plan_config
 from . import sale_action
@@ -739,6 +740,7 @@ class VizuPayService:
                     + (f", medal reward -{reward_discount} ({reward.achievement.key})" if reward is not None and reward_discount else ""),
             ip_address=ip,
         )
+        admin_alerts.new_payment(user, plan_config.plan_label(plan), final_amount)
 
         return self.serialize_order(order)
 

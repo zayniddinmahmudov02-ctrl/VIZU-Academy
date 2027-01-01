@@ -119,7 +119,7 @@ _opener = urllib.request.build_opener(_NoRedirect)
 
 
 def send(endpoint: str, p256dh: str, auth: str, message: dict, *, public_key: str, private_key: str, subject: str,
-         ttl: int, topic: str | None = None) -> int:
+         ttl: int, topic: str | None = None, urgency: str = "normal") -> int:
     """POSTs one message. Returns the push service's HTTP status, 0 when it could not be reached (or may not be contacted)."""
     if not endpoint_allowed(endpoint):
         return 0
@@ -129,7 +129,7 @@ def send(endpoint: str, p256dh: str, auth: str, message: dict, *, public_key: st
             "Content-Encoding": "aes128gcm",
             "Content-Type": "application/octet-stream",
             "TTL": str(ttl),
-            "Urgency": "normal",
+            "Urgency": urgency,
         }
         if topic:
             headers["Topic"] = topic

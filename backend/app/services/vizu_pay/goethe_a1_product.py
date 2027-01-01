@@ -23,6 +23,7 @@ from app.models.subscription_order import SubscriptionOrder
 from app.models.user import User
 from app.models.user_entitlement import PRODUCT_GOETHE_A1, SOURCE_PAYMENT, UserEntitlement
 
+from . import admin_alerts
 from . import offers as offer_config
 from . import plans as plan_config
 from .multilevel_premium import MAX_NOTE, MAX_PRICE, MIN_PRICE, PAYMENT_METHOD, STATUS_ACTIVE, STATUS_DISABLED, _paid_at
@@ -225,4 +226,5 @@ async def create_order(db: Session, user: User, *, no_receipt: bool, paid_date: 
     db.refresh(order)
     write_audit(db, actor_id=user.id, action="order_created", target_user_id=user.id,
                 details=f"{PLAN}, final={order.final_amount} UZS, receipt={'no' if no_receipt else 'yes'}", ip_address=ip)
+    admin_alerts.new_payment(user, plan_config.plan_label(PLAN), order.final_amount)
     return pay.serialize_order(order)

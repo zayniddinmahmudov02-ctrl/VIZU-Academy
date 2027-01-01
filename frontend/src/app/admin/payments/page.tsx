@@ -18,6 +18,7 @@ import BookPaymentsAdmin from "@/features/admin/components/medien/book-payments-
 import BuyerCard from "@/features/admin/components/payments/buyer-card";
 import EnrollmentsTab from "@/features/admin/components/payments/enrollments-tab";
 import HistoryDialog from "@/features/admin/components/payments/history-dialog";
+import PaymentPushCard from "@/features/admin/components/payments/payment-push-card";
 import { OrdersHistoryTab } from "@/features/admin/components/payments/payment-tabs";
 import { MlEntitlementsList, PaymentSettingsTab, PaymentsOverviewTab } from "@/features/admin/components/payments/payments-sections";
 import ReceiptViewer from "@/features/admin/components/payments/receipt-viewer";
@@ -1112,8 +1113,9 @@ function PromoCodesTab() {
 
 function PaymentsContent() {
   const [dateFilter, setDateFilter] = useState<DateFilter>({});
-  // deep link from the Medien dashboard: ?tab=book-payments
-  const initialTab = useSearchParams().get("tab") === "book-payments" ? "book-payments" : "overview";
+  // deep links: the Medien dashboard (?tab=book-payments) and the "new payment" push message
+  const tab = useSearchParams().get("tab");
+  const initialTab = tab === "book-payments" || tab === "new-buyers" ? tab : "overview";
   const stats = useQuery({ queryKey: ["admin-medien-stats"], queryFn: getStats, staleTime: 15_000 });
   const pendingBookPayments = stats.data?.pending_book_payments ?? 0;
 
@@ -1121,6 +1123,7 @@ function PaymentsContent() {
     <div>
       <AdminPageHeader title="Payments"
         description="Übersicht, Zahlungsanfragen, Kurs-, Multilevel-Modelltest- und Buch-Zahlungen, Promo-Codes mit Freigabe, Kaufhistorie und Einstellungen." />
+      <PaymentPushCard />
       <DateFilterBar filter={dateFilter} onChange={setDateFilter} />
       <AdminTabs
         defaultValue={initialTab}
