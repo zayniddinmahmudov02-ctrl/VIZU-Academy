@@ -225,7 +225,7 @@ class TestMultilevelPremiumAgainstDatabase(unittest.TestCase):
             mine = {k: status["tests"][k] for k in ("free", "premium_total", "premium_available")}
             self.assertEqual(mine["free"], 1)
             self.assertGreaterEqual(mine["premium_total"], 9)
-            self.assertEqual(status["cards"][0]["number"], "9860040114063742")
+            self.assertEqual(status["cards"][0]["number"], "5614684809819145")
             self.assertEqual(ml.quote(db, a, None)["final_amount"], 99_000)
 
             # receipt required unless "Chek mavjud emas"; then date + time are required and checked

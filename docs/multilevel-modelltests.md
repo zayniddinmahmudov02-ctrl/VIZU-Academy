@@ -76,7 +76,7 @@ Provider `NATIONAL` (National-Multilevel Zertifikat) → yangi daraja **„Multi
   (xodimlar uchun hammasi ochiq). Nashr qilinmagan (DRAFT) testlar «Tayyorlanmoqda» bo'lib turadi — ularni boshlab bo'lmaydi.
 - Premium: bir martalik to'lov, narxi serverda (standart 99 000 so'm, `offers.ML_PREMIUM_PRICE`; Admin → Payments → Payment Settings
   da o'zgartirish yoki sotuvni to'xtatish mumkin, audit), muddatsiz.
-- To'lov: karta 9860 0401 1406 3742 → chek (JPG/PNG/PDF) yoki «Chek mavjud emas» + sana va vaqt → PENDING → Super Admin
+- To'lov: karta 5614 6848 0981 9145 → chek (JPG/PNG/PDF) yoki «Chek mavjud emas» + sana va vaqt → PENDING → Super Admin
   (Admin → Payments → Multilevel Modelltest Payments) tasdiqlaydi yoki sabab bilan rad etadi. Tasdiq bir marta ishlaydi; refund
   Premiumni bekor qiladi.
 - Promo: Multilevel kategoriyasidagi kod (foiz yoki 100 % bepul) faqat Super Admin tasdiqlab faollashtirgandan keyin ishlaydi;

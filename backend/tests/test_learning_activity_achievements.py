@@ -159,8 +159,9 @@ class TestCard(unittest.TestCase):
         from app.services.vizu_pay import plans
 
         numbers = [c["number"] for c in plans.PAYMENT_CARDS]
-        self.assertIn("9860040114063742", numbers)
+        self.assertEqual(numbers, ["5614684809819145"])
         self.assertNotIn("9860350144907192", numbers)
+        self.assertNotIn("9860040114063742", numbers)
 
     def test_visa_mastercard_removed(self):
         from app.services.vizu_pay import plans

@@ -153,7 +153,7 @@ class TestGoetheA1Product(unittest.TestCase):
             st = ga1.status(db, a)
             self.assertEqual((st["product"]["price"], st["product"]["currency"], st["entitled"], st["included_with_a1"], st["has_access"]), (29_000, "UZS", False, False, False))
             self.assertEqual((st["tests"]["total"], st["tests"]["free"], st["tests"]["locked"]), (10, 1, 9))
-            self.assertEqual(st["cards"][0]["number"], "9860040114063742")  # the existing payment card, nothing invented
+            self.assertEqual(st["cards"][0]["number"], "5614684809819145")  # the existing payment card, nothing invented
             self.assertEqual(self.open_numbers(db, a), [1])  # Modelltest 1 is the free preview, 2-10 are locked
 
             for kwargs, detail in (({"receipt": False}, "RECEIPT_REQUIRED"), ({"receipt": False, "no_receipt": True}, "PAID_AT_REQUIRED"),

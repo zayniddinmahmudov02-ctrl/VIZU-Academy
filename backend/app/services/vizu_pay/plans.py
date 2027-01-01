@@ -41,8 +41,9 @@ PLAN_CONFIG = {
 # change without explicit instruction; must stay identical to what the
 # Telegram bot shows. 2026-10-20: 9860 3501 4490 7192 -> 9860 0401 1406 3742;
 # the Visa card was removed the same day.
+# 2027-01-01: 9860 0401 1406 3742 -> 5614 6848 0981 9145 (site only; the bot is a separate service).
 PAYMENT_CARDS = [
-    {"label": "UzCard", "number": "9860040114063742"},
+    {"label": "UzCard", "number": "5614684809819145"},
 ]
 
 # Methods a new order may be submitted with. VISA / MASTERCARD are no longer

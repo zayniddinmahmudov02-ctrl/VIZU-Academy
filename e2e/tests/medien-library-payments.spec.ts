@@ -9,7 +9,7 @@ import { ADMIN, API_URL, PASSWORD, createStudent, loginViaForm } from "./helpers
 // delivers only the free pages), the manual card payment (receipt or transfer time), the Super Admin's approval, the full book and the PDF download.
 // Real backend, real database, real files — local stack only. Everything created here is removed again through the admin API.
 const TAG = `L${Date.now().toString(36)}${Math.random().toString(36).slice(2, 5)}`;
-const CARD = "9860 0401 1406 3742";
+const CARD = "5614 6848 0981 9145";
 
 /** A real PDF: every page carries the uncompressed text `Seite <n>` (so a test can prove which pages a delivered file contains). */
 function pdf(pages: number): Buffer {
