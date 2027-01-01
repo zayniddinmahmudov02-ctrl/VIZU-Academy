@@ -1,5 +1,8 @@
-# AI work state (2026-12-31, overwrite each session)
-## Server now: `feacbb41`, slot `.next-b`, ref `refs/vizu/deploy-20261231d`, next ref 20261231e, Alembic `f3a9c1d7e2b4`
+# AI work state (2027-01-01, overwrite each session)
+## Server now: `2937efa5`, slot `.next-b`, ref `refs/vizu/deploy-20270101a`, next ref 20270101b, Alembic `f3a9c1d7e2b4`
+## New payment card (DEPLOYED 2027-01-01; branch `hoerbuch` in wt2, not pushed)
+- `plans.PAYMENT_CARDS` changed; checked: 66 product / payment tests, public `payment-cards`. E2E specs updated, not run.
+- **Owner:** the Telegram bot keeps its own card text (not changed). Check the card holder name in Admin -> Medien -> book payments.
 ## Promo codes (DEPLOYED 2026-12-31; branch `hoerbuch` in wt2, not pushed)
 - Admin deletes any code, also a used one; all 8 codes removed from production (backup `pre-deploy-feacbb41-20261231-112834`, `promo-codes-removed.json`). The promo code entry page and checkout field stay.
 - Checked: promo / payment tests 388 passed, rehearsal on a DB copy, tsc / eslint, live health / 401 / counts. Not checked: the signed-in admin page in a browser.
