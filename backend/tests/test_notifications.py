@@ -9,7 +9,7 @@ from fastapi import HTTPException
 
 from app.services.notification import admin, feed
 
-BASE = {"title_de": "Hallo", "title_uz": "Salom", "message_de": "Text", "message_uz": "Matn", "type": "INFO", "audience_type": "ALL"}
+BASE = {"title_uz": "Salom", "message_uz": "Matn", "type": "INFO", "audience_type": "ALL"}
 
 
 def actor(role):
@@ -42,8 +42,8 @@ class TestValidation(unittest.TestCase):
         self.assertEqual(self.ok(link_type="INTERNAL", internal_route="kurse_level", internal_params={"level": "a1"})["internal_params"], {"level": "a1"})
 
     def test_invalid(self):
-        for patch in ({"title_de": " "}, {"message_uz": ""}, {"title_de": "x" * 200}, {"type": "SPAM"}, {"audience_type": "EVERYONE"},
-                      {"audience_type": "LEVEL", "audience_value": "Z9"}, {"audience_type": "LANGUAGE", "audience_value": "en"},
+        for patch in ({"title_uz": " "}, {"message_uz": ""}, {"title_uz": "x" * 200}, {"type": "SPAM"}, {"audience_type": "EVERYONE"},
+                      {"audience_type": "LEVEL", "audience_value": "Z9"}, {"audience_type": "LANGUAGE", "audience_value": "fr"},
                       {"link_type": "EXTERNAL", "external_url": "javascript:alert(1)"}, {"link_type": "EXTERNAL", "external_url": "ftp://a.com"},
                       {"link_type": "INTERNAL", "internal_route": "admin"}, {"link_type": "WHATEVER"}, {"is_important": "yes"}):
             with self.subTest(patch=patch), self.assertRaises(ValueError):

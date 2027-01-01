@@ -124,4 +124,4 @@ class ChangePasswordRequest(BaseModel):
 
 
 class LanguageUpdateRequest(BaseModel):
-    language: Literal["de", "uz", "en", "ru"]
+    language: Literal["uz", "de", "en", "ru", "tr"]

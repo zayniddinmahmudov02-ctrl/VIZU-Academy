@@ -16,7 +16,7 @@ from app.db.session import get_db
 from app.models.broadcast_notification import AUD_USER, STATUSES, BroadcastNotification as B
 from app.models.user import User
 from app.services.notification import admin as service
-from app.services.notification import feed
+from app.services.notification import feed, translate
 
 router = APIRouter(prefix="/admin/notifications", tags=["Admin - Notifications"])
 
@@ -41,6 +41,7 @@ def _item(db: Session, b: B, reads: int | None = None, with_size: bool = True) -
         state = "SCHEDULED"
     return {
         "id": str(b.id), "title_de": b.title_de, "title_uz": b.title_uz, "message_de": b.message_de, "message_uz": b.message_uz,
+        "translations": b.translations or {}, "translations_missing": translate.missing(b.translations),
         "type": b.type, "audience_type": b.audience_type, "audience_value": b.audience_value, "audience_student": student,
         "link_type": b.link_type, "internal_route": b.internal_route, "internal_params": b.internal_params, "external_url": b.external_url,
         "link": feed._broadcast_link(b), "is_important": b.is_important, "status": b.status, "state": state,
@@ -91,7 +92,11 @@ def _validated(db: Session, payload: dict, user: User, current: B | None = None)
 
 @router.post("", status_code=201)
 def create(payload: dict, request: Request, db: Session = Depends(get_db), user: User = Depends(notification_admin)):
-    b = B(**_validated(db, payload, user), status="DRAFT", created_by_id=user.id)
+    data, actor_id = _validated(db, payload, user), user.id
+    db.commit()  # no transaction stays open while the translation is made
+    translations = translate.translate(data["title_uz"], data["message_uz"])
+    b = B(**data, status="DRAFT", created_by_id=actor_id)
+    service.set_translations(b, translations)
     db.add(b)
     db.commit()
     db.refresh(b)
@@ -105,8 +110,19 @@ def update(item_id: UUID, payload: dict, request: Request, db: Session = Depends
     if not service.editable(b):
         raise HTTPException(status_code=409, detail="NOTIFICATION_NOT_EDITABLE: bereits veröffentlicht — archivieren und neu anlegen")
     before = {k: getattr(b, k) for k in ("title_de", "title_uz", "audience_type", "audience_value")}
-    for field, value in _validated(db, payload, user, b).items():
+    data = _validated(db, payload, user, b)
+    # an unchanged Uzbek text keeps its translations; only the missing languages are made again
+    same_text = (data["title_uz"], data["message_uz"]) == (b.title_uz, b.message_uz)
+    kept = dict(b.translations or {}) if same_text else {}
+    wanted = translate.missing(kept)
+    db.commit()  # no transaction stays open while the translation is made
+    added = translate.translate(data["title_uz"], data["message_uz"], wanted) if wanted else {}
+    db.refresh(b)
+    if not service.editable(b):
+        raise HTTPException(status_code=409, detail="NOTIFICATION_NOT_EDITABLE: bereits veröffentlicht — archivieren und neu anlegen")
+    for field, value in data.items():
         setattr(b, field, value)
+    service.set_translations(b, {**kept, **added})
     db.commit()
     write_audit(db, str(user.id), "notification_updated", details=json.dumps({"id": str(b.id), "before": before}, default=str)[:2000], ip_address=_ip(request))
     return _item(db, b)
@@ -121,6 +137,19 @@ class PublishIn(BaseModel):
 def publish(item_id: UUID, data: PublishIn, request: Request, db: Session = Depends(get_db), user: User = Depends(notification_admin)):
     b = _get(db, user, item_id)
     _validated(db, {}, user, b)  # the audience must still be allowed for this role
+    service.check_publishable(b, data.confirm)
+    wanted = translate.missing(b.translations)
+    if wanted:  # a translation failed at saving time: try again before students see it
+        title, message, kept = b.title_uz, b.message_uz, dict(b.translations or {})
+        db.commit()  # no transaction stays open while the translation is made
+        added = translate.translate(title, message, wanted)
+        db.refresh(b)
+        if (b.title_uz, b.message_uz) != (title, message):
+            raise HTTPException(status_code=409, detail="NOTIFICATION_CHANGED: Der Text wurde gerade geändert — bitte erneut veröffentlichen.")
+        service.set_translations(b, {**kept, **added})
+        db.commit()
+        if translate.missing(b.translations):
+            raise HTTPException(status_code=503, detail="TRANSLATION_UNAVAILABLE: Die automatische Übersetzung ist gerade nicht erreichbar — bitte in einer Minute erneut versuchen.")
     service.publish(b, data.publish_at, data.confirm)
     db.commit()
     write_audit(db, str(user.id), "notification_published", details=f"{b.id} at {b.publish_at.isoformat()} {b.audience_type}:{b.audience_value or ''}",

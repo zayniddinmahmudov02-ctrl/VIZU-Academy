@@ -63,7 +63,7 @@ def audience_clause(db: Session, user: User):
         B.audience_type == AUD_ALL,
         and_(B.audience_type == AUD_USER, B.audience_value == str(user.id)),
         and_(B.audience_type == AUD_LEVEL, B.audience_value.in_(levels)) if levels else false(),
-        and_(B.audience_type == AUD_LANGUAGE, B.audience_value == (user.preferred_language or "de")),
+        and_(B.audience_type == AUD_LANGUAGE, B.audience_value == (user.preferred_language or "uz")),
     )
 
 
@@ -90,12 +90,13 @@ def _personal_link(p: P) -> dict | None:
 def _broadcast_item(b: B, read: bool) -> dict:
     return {"id": f"b:{b.id}", "kind": "broadcast", "type": b.type, "title": None, "message": None,
             "title_de": b.title_de, "title_uz": b.title_uz, "message_de": b.message_de, "message_uz": b.message_uz,
+            "translations": b.translations or {},
             "created_at": _aware(b.publish_at), "is_read": read, "is_important": b.is_important, "link": _broadcast_link(b), "audio_url": None}
 
 
 def _personal_item(p: P) -> dict:
     return {"id": f"p:{p.id}", "kind": "personal", "type": p.type, "title": p.title, "message": p.message,
-            "title_de": None, "title_uz": None, "message_de": None, "message_uz": None,
+            "title_de": None, "title_uz": None, "message_de": None, "message_uz": None, "translations": {},
             "created_at": _aware(p.created_at), "is_read": p.is_read, "is_important": False, "link": _personal_link(p), "audio_url": p.audio_url}
 
 
@@ -172,7 +173,7 @@ def audience_size(db: Session, b: B) -> int:
     elif b.audience_type == AUD_USER:
         q = students.where(User.id == _uuid_or_none(b.audience_value))
     elif b.audience_type == AUD_LANGUAGE:
-        q = students.where(func.coalesce(User.preferred_language, "de") == b.audience_value)
+        q = students.where(func.coalesce(User.preferred_language, "uz") == b.audience_value)
     else:
         q = None
     if q is not None:

@@ -31,7 +31,7 @@ from app.models.user import User
 # who may send what (checked on every write)
 BROADCAST_ROLES = {UserRole.SUPER_ADMIN, UserRole.ADMIN}  # every audience
 SINGLE_STUDENT_ROLES = BROADCAST_ROLES | {UserRole.SUPPORT, UserRole.CONTENT_MANAGER}  # one student only
-LANGUAGES = ("de", "uz")
+LANGUAGES = ("uz", "de", "en", "ru", "tr")  # interface languages
 TITLE_MAX, MESSAGE_MAX = 160, 2000
 
 
@@ -66,13 +66,11 @@ def validate(db: Session, data: dict, actor: User, current: BroadcastNotificatio
     from app.services.advertisement_validation import validate_target_url
     from app.services.lms import structure
 
-    merged = {f: getattr(current, f) for f in ("title_de", "title_uz", "message_de", "message_uz", "type", "audience_type", "audience_value",
+    merged = {f: getattr(current, f) for f in ("title_uz", "message_uz", "type", "audience_type", "audience_value",
                                                "link_type", "internal_route", "internal_params", "external_url", "is_important")} if current else {}
     merged.update({k: v for k, v in data.items()})
-    out = {
-        "title_de": _text(merged.get("title_de"), "title_de", TITLE_MAX), "title_uz": _text(merged.get("title_uz"), "title_uz", TITLE_MAX),
-        "message_de": _text(merged.get("message_de"), "message_de", MESSAGE_MAX), "message_uz": _text(merged.get("message_uz"), "message_uz", MESSAGE_MAX),
-    }
+    # only the Uzbek text is written by people; the other languages are translated (services/notification/translate.py)
+    out = {"title_uz": _text(merged.get("title_uz"), "title_uz", TITLE_MAX), "message_uz": _text(merged.get("message_uz"), "message_uz", MESSAGE_MAX)}
     ntype = merged.get("type") or "INFO"
     if ntype not in BROADCAST_TYPES:
         raise ValueError(f"type: {', '.join(BROADCAST_TYPES)}")
@@ -90,7 +88,7 @@ def validate(db: Session, data: dict, actor: User, current: BroadcastNotificatio
             raise ValueError(f"audience_value: {', '.join(structure.LEVELS)}")
     elif aud == AUD_LANGUAGE:
         if value not in LANGUAGES:
-            raise ValueError("audience_value: de / uz")
+            raise ValueError(f"audience_value: {', '.join(LANGUAGES)}")
     else:  # one student: by id or e-mail, resolved on the server
         student = resolve_student(db, value)
         if student is None:
@@ -125,12 +123,23 @@ def resolve_student(db: Session, value) -> User | None:
     return db.scalar(select(User).where(cond, User.role == UserRole.STUDENT))
 
 
-def publish(item: BroadcastNotification, publish_at: datetime | None, confirm: bool) -> None:
+def set_translations(item: BroadcastNotification, translations: dict) -> None:
+    """Stores translations of the item's current Uzbek text; without German the Uzbek text stands in."""
+    item.translations = dict(translations)
+    german = translations.get("de") or {"title": item.title_uz, "message": item.message_uz}
+    item.title_de, item.message_de = german["title"], german["message"]
+
+
+def check_publishable(item: BroadcastNotification, confirm: bool) -> None:
     if item.status == ST_ARCHIVED:
         raise HTTPException(status_code=409, detail="NOTIFICATION_ARCHIVED")
     if (item.is_important or item.audience_type != AUD_USER) and not confirm:
         # an important / mass notification is published only after the confirmation dialog
         raise HTTPException(status_code=409, detail="CONFIRMATION_REQUIRED")
+
+
+def publish(item: BroadcastNotification, publish_at: datetime | None, confirm: bool) -> None:
+    check_publishable(item, confirm)
     when = publish_at if publish_at is not None else _now()
     if when.tzinfo is None:
         when = when.replace(tzinfo=timezone.utc)

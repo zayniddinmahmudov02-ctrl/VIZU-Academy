@@ -14,7 +14,7 @@ BROADCAST_TYPES = (BTYPE_INFO, BTYPE_SUCCESS, BTYPE_WARNING, BTYPE_ANNOUNCEMENT)
 
 AUD_ALL = "ALL"  # every student
 AUD_LEVEL = "LEVEL"  # students active in / owning a level (A1 ... C1)
-AUD_LANGUAGE = "LANGUAGE"  # students by interface language (de / uz)
+AUD_LANGUAGE = "LANGUAGE"  # students by interface language (uz / de / en / ru / tr)
 AUD_USER = "USER"  # one student (audience_value = user id)
 AUDIENCES = (AUD_ALL, AUD_LEVEL, AUD_LANGUAGE, AUD_USER)
 
@@ -42,6 +42,9 @@ class BroadcastNotification(BaseModel):
     title_uz: Mapped[str] = mapped_column(String(160), nullable=False)
     message_de: Mapped[str] = mapped_column(Text, nullable=False)
     message_uz: Mapped[str] = mapped_column(Text, nullable=False)
+    # automatic translations of the Uzbek source: {"de"|"ru"|"en"|"tr": {"title", "message"}}.
+    # title_de / message_de mirror "de" (the Uzbek text while it could not be translated).
+    translations: Mapped[dict | None] = mapped_column(JSONB, nullable=True)
     type: Mapped[str] = mapped_column(String(20), nullable=False, default=BTYPE_INFO, server_default=BTYPE_INFO)
     audience_type: Mapped[str] = mapped_column(String(20), nullable=False, default=AUD_ALL, server_default=AUD_ALL)
     audience_value: Mapped[str | None] = mapped_column(String(64), nullable=True)

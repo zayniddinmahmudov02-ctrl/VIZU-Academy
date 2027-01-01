@@ -253,7 +253,7 @@ def create(db: Session, actor: User, data: dict, ip: str | None) -> tuple[dict, 
     password = check_password(data["password"]) if data.get("password") else generate_password()
     control = bool(data.get("can_access_student_control", False))
     user = User(email=email, username=username, first_name=first, last_name=last, password_hash=hash_password(password),
-                role=UserRole.TEACHER, is_active=True, is_verified=True, must_change_password=True, preferred_language="de")
+                role=UserRole.TEACHER, is_active=True, is_verified=True, must_change_password=True, preferred_language="uz")
     db.add(user)
     try:
         db.flush()

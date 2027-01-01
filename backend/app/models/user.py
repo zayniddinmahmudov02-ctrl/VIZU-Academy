@@ -127,8 +127,8 @@ class User(BaseModel):
 
     preferred_language: Mapped[str] = mapped_column(
         String(10),
-        default="de",
-        server_default="de",
+        default="uz",
+        server_default="uz",
         nullable=False,
     )
 
