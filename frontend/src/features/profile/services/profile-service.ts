@@ -5,6 +5,7 @@ import {
   mapCurrentUser,
   type CurrentUserPayload,
 } from "@/features/auth/services/user-service";
+import type { Language } from "@/store/language-store";
 import type { CurrentUser } from "@/features/auth/types/user";
 
 export interface UpdateProfileInput {
@@ -39,7 +40,7 @@ export async function changePassword(input: ChangePasswordInput): Promise<{ mess
   return response.data;
 }
 
-export async function updateLanguage(language: "de" | "uz" | "en" | "ru"): Promise<CurrentUser> {
+export async function updateLanguage(language: Language): Promise<CurrentUser> {
   const response = await api.put<CurrentUserPayload>("/api/v1/users/me/language", {
     language,
   });

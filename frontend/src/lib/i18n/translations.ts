@@ -372,6 +372,7 @@ export const translations: Record<string, Namespace> = {
     langCycle: { de: "Sprache wechseln", uz: "Tilni almashtirish" },
   },
   sidebar: {
+    changeLanguage: { de: "Sprache ändern", uz: "Tilni almashtirish" },
     dashboard: { de: "Dashboard", uz: "Boshqaruv paneli" },
     courses: { de: "A1–C1 Kurse", uz: "A1–C1 Kurslar" },
     vorbereitung: { de: "Vorbereitung", uz: "Tayyorlov" },

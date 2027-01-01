@@ -1,6 +1,10 @@
 /** [en, ru] — sidebar, header, common, levels, dashboard, courses, vorbereitung */
 export const part1: Record<string, Record<string, [string, string]>> = {
   sidebar: {
+    aiTeacher: ["AI teacher", "ИИ-учитель"],
+    askTeacher: ["Ask your teacher", "Спросить учителя"],
+    myTeacher: ["My Teacher", "Мой учитель"],
+    changeLanguage: ["Change language", "Сменить язык"],
     dashboard: ["Dashboard", "Главная"],
     courses: ["A1–C1 Courses", "A1–C1 Курсы"],
     onlineCourses: ["Online courses", "Онлайн-курсы"],

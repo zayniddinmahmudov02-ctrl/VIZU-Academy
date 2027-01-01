@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 import Logo from "@/components/common/logo";
-import LanguageSwitcher from "./languages/language-switcher";
+import LanguageMenu from "./languages/language-menu";
 import { sidebarItems } from "@/constants/sidebar";
 import { usePlayBuild } from "@/features/mobile-app/hooks/use-play-build";
 import { isPlayHiddenPath } from "@/features/mobile-app/utils/play-build";
@@ -47,9 +47,9 @@ export default function Sidebar() {
         </button>
 
         <div className="pattern-accent-corner relative flex h-full flex-col overflow-hidden rounded-card bg-surface-sidebar shadow-[var(--shadow-card)] ring-1 ring-accent-gold/15">
-          {/* Language switcher: the very top of the sidebar, always visible (collapsed: one cycling button) */}
+          {/* "Change language": the very top of the sidebar, always visible (collapsed: an icon button, the list opens beside it) */}
           <div className={`relative z-10 border-b border-white/10 ${collapsed ? "px-2 py-3" : "p-3"}`} data-testid="sidebar-language">
-            <LanguageSwitcher variant={collapsed ? "compact" : "sidebar"} />
+            <LanguageMenu tone="navy" collapsed={collapsed} />
           </div>
 
           {/* Logo: stacked on tall screens; on lower ones mark and name share one row, so the whole menu stays visible */}

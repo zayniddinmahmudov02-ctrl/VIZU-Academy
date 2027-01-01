@@ -6,6 +6,7 @@ import { useParams } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowLeft, Award, Download, Loader2 } from "lucide-react";
 
+import { localeFor } from "@/constants/languages";
 import { fetchMyCertificatePdf } from "@/features/certificates/services/my-certificates-service";
 import { levelLabel, levelTone, SECTION_LABEL_KEY } from "@/features/vorbereitung/lib/multilevel-labels";
 import { getHistory, getResult } from "@/features/vorbereitung/services/multilevel-exam-service";
@@ -21,7 +22,7 @@ import { openBlob } from "@/lib/save-blob";
 export default function MultilevelResultPage() {
   const { attemptId } = useParams<{ attemptId: string }>();
   const { t, language } = useTranslation();
-  const dateLocale = language === "uz" ? "uz-UZ" : language === "en" ? "en-US" : language === "ru" ? "ru-RU" : "de-DE";
+  const dateLocale = language === "en" ? "en-US" : localeFor(language);
   const { data: result, isError } = useQuery({
     queryKey: ["multilevel-result", attemptId],
     queryFn: () => getResult(attemptId),

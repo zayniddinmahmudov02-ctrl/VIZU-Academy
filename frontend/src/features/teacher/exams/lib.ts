@@ -13,7 +13,7 @@ export const SPEAKING_TEILE: readonly { key: string; max: number }[] = [
 export const SPEAKING_RAW_MAX = 21;
 export const SPEAKING_SCHEME = "TEIL_V2";
 
-const LOCALES: Record<string, string> = { uz: "uz-UZ", de: "de-DE", en: "en-GB", ru: "ru-RU" };
+const LOCALES: Record<string, string> = { uz: "uz-UZ", de: "de-DE", en: "en-GB", ru: "ru-RU", tr: "tr-TR" };
 
 /** "4", "4.5" or "4,5" → the number; an empty or non-numeric text → null. */
 export function parsePoints(text: string): number | null {

@@ -1,9 +1,13 @@
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
 
-export type Language = "de" | "uz" | "en" | "ru";
+export type Language = "uz" | "ru" | "de" | "en" | "tr";
 
-export const LANGUAGE_CODES: Language[] = ["uz", "de", "en", "ru"];
+/** Menu order (owner 2027-01-01): Uzbek, Russian, German, English, Turkish. */
+export const LANGUAGE_CODES: Language[] = ["uz", "ru", "de", "en", "tr"];
+
+/** The site's language until the visitor chooses another one. */
+export const DEFAULT_LANGUAGE: Language = "uz";
 
 export function isLanguage(value: unknown): value is Language {
   return typeof value === "string" && (LANGUAGE_CODES as string[]).includes(value);
@@ -18,7 +22,7 @@ interface LanguageState {
 export const useLanguageStore = create<LanguageState>()(
   persist(
     (set) => ({
-      language: "de",
+      language: DEFAULT_LANGUAGE,
 
       setLanguage: (language) => set({ language }),
     }),

@@ -5,7 +5,7 @@ export function toDateKey(date: Date): string {
   return `${y}-${m}-${d}`;
 }
 
-const LOCALES: Record<string, string> = { uz: "uz-UZ", de: "de-DE", en: "en-GB", ru: "ru-RU" };
+const LOCALES: Record<string, string> = { uz: "uz-UZ", de: "de-DE", en: "en-GB", ru: "ru-RU", tr: "tr-TR" };
 
 export function localeFor(language: string): string {
   return LOCALES[language] ?? "de-DE";

@@ -1,6 +1,7 @@
 "use client";
 
 /* eslint-disable @next/next/no-img-element -- teacher photos / course images are our own re-encoded WebP files in /uploads */
+import { localeFor } from "@/constants/languages";
 import { useEffect, useRef, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { BadgeCheck, Star, UserRound, X } from "lucide-react";
@@ -29,12 +30,12 @@ export function formatPrice(value: number) {
 export function formatDate(value: string | null | undefined, language: string) {
   if (!value) return "—";
   const d = new Date(value.length === 10 ? `${value}T00:00:00` : value);
-  return d.toLocaleDateString(language === "uz" ? "uz-UZ" : "de-DE", { day: "2-digit", month: "2-digit", year: "numeric" });
+  return d.toLocaleDateString(localeFor(language), { day: "2-digit", month: "2-digit", year: "numeric" });
 }
 
 export function formatDateTime(value: string | null | undefined, language: string) {
   if (!value) return "—";
-  return new Date(value).toLocaleString(language === "uz" ? "uz-UZ" : "de-DE", {
+  return new Date(value).toLocaleString(localeFor(language), {
     day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Tashkent",
   });
 }

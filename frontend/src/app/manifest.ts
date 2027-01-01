@@ -13,7 +13,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "VIZU DEUTSCH",
     short_name: "VIZU",
     description: "Lerne Deutsch. Überall. Jederzeit.",
-    lang: "de",
+    lang: "uz",
     start_url: "/",
     scope: "/",
     display: "standalone",

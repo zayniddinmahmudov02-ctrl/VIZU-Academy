@@ -8,6 +8,10 @@ export interface AdminBroadcast {
   title_uz: string;
   message_de: string;
   message_uz: string;
+  /** automatic translations of the Uzbek text */
+  translations: Partial<Record<string, { title: string; message: string }>>;
+  /** interface languages without a translation yet (the AI service did not answer) */
+  translations_missing: string[];
   type: "INFO" | "SUCCESS" | "WARNING" | "ANNOUNCEMENT";
   audience_type: "ALL" | "LEVEL" | "LANGUAGE" | "USER";
   audience_value: string | null;
@@ -37,7 +41,7 @@ export interface BroadcastMeta {
   internal_routes: { key: string; group: string; label: string; path: string; params: { name: string; choices: string[] }[] }[];
 }
 
-export type BroadcastPayload = Partial<Pick<AdminBroadcast, "title_de" | "title_uz" | "message_de" | "message_uz" | "type" | "audience_type" |
+export type BroadcastPayload = Partial<Pick<AdminBroadcast, "title_uz" | "message_uz" | "type" | "audience_type" |
   "audience_value" | "link_type" | "internal_route" | "internal_params" | "external_url" | "is_important">>;
 
 export const getBroadcastMeta = async () => (await api.get<BroadcastMeta>(`${BASE}/meta`)).data;

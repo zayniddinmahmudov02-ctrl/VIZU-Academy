@@ -5,7 +5,10 @@ const UNITS: Record<string, { h: string; m: string; s: string; none: string }> =
   de: { h: "Std.", m: "Min.", s: "Sek.", none: "0 Min." },
   en: { h: "h", m: "min", s: "s", none: "0 min" },
   ru: { h: "ч", m: "мин", s: "с", none: "0 мин" },
+  tr: { h: "sa.", m: "dk.", s: "sn.", none: "0 dk." },
 };
+
+const LOCALES: Record<string, string> = { uz: "uz-UZ", de: "de-DE", en: "en-GB", ru: "ru-RU", tr: "tr-TR" };
 
 /** 3725 -> "1 soat 2 daq" / "1 Std. 2 Min."; under a minute -> seconds; 0 -> "0 daq". */
 export function formatDuration(seconds: number | null | undefined, language = "uz"): string {
@@ -39,7 +42,7 @@ export function formatDateTime(iso: string | null | undefined, language = "uz"):
   if (!iso) return "—";
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return "—";
-  return d.toLocaleString(language === "uz" ? "uz-UZ" : language === "ru" ? "ru-RU" : language === "en" ? "en-GB" : "de-DE", {
+  return d.toLocaleString(LOCALES[language] ?? "de-DE", {
     day: "2-digit",
     month: "2-digit",
     year: "numeric",
@@ -53,7 +56,7 @@ export function formatDate(iso: string | null | undefined, language = "uz"): str
   if (!iso) return "—";
   const d = new Date(iso.length === 10 ? `${iso}T12:00:00Z` : iso);
   if (Number.isNaN(d.getTime())) return "—";
-  return d.toLocaleDateString(language === "uz" ? "uz-UZ" : language === "ru" ? "ru-RU" : language === "en" ? "en-GB" : "de-DE", {
+  return d.toLocaleDateString(LOCALES[language] ?? "de-DE", {
     day: "2-digit",
     month: "2-digit",
     year: "numeric",

@@ -10,7 +10,7 @@ import { isPlayHiddenPath } from "@/features/mobile-app/utils/play-build";
 import { useLogout } from "@/features/auth/hooks/use-logout";
 import { useTranslation } from "@/lib/i18n/use-translation";
 import NavItem from "../navigation/nav-item";
-import LanguageSwitcher from "./languages/language-switcher";
+import LanguageMenu from "./languages/language-menu";
 
 type Props = {
   open: boolean;
@@ -26,7 +26,7 @@ export default function MobileNav({ open, onOpenChange }: Props) {
     <Drawer open={open} onOpenChange={onOpenChange} side="left">
       <div className="flex h-full flex-col">
         <div className="border-b border-white/10 p-3" data-testid="mobile-language">
-          <LanguageSwitcher variant="drawer" />
+          <LanguageMenu tone="navy" />
         </div>
         <div className="flex h-20 items-center justify-between gap-2 border-b border-white/10 pl-4 pr-2">
           {/* the name stays on one line beside the 44 px close button */}

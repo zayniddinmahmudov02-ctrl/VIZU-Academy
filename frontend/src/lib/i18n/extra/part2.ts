@@ -1,6 +1,9 @@
 /** [en, ru] — multilevelExam, certificates, informationen, settings, assessment, calendar, notifications */
 export const part2: Record<string, Record<string, [string, string]>> = {
   multilevelExam: {
+    personEvaluation: ["Teacher's assessment", "Оценка преподавателя"],
+    evaluatedBy: ["Graded by {name}", "Оценил(а): {name}"],
+    supersededNote: ["An administrator changed the score afterwards; the original part scores are shown.", "Позже администратор изменил балл; показаны исходные баллы по частям."],
     start: ["Start exam", "Начать экзамен"],
     continue: ["Continue", "Продолжить"],
     retake: ["Take again", "Сдать снова"],

@@ -7,10 +7,12 @@ import { PLAY_TEXT_REPLACEMENTS } from "@/features/mobile-app/utils/play-build";
 import { isAuthPage } from "@/lib/auth-redirect";
 import { useLanguageStore } from "@/store/language-store";
 import { extraTranslations } from "./translations-extra";
+import { trTranslations } from "./translations-tr";
 import { translations } from "./translations";
 
-/** t("ns.key", vars): uz / de from translations.ts; en / ru from translations-extra.ts ([en, ru] per key). A missing
- * English or Russian text falls back to German, a missing key to the key itself. */
+/** t("ns.key", vars): uz / de from translations.ts; en / ru from translations-extra.ts ([en, ru] per key); tr from
+ * translations-tr.ts. A missing English or Russian text falls back to German, a missing Turkish one to English, a
+ * missing key to the key itself. */
 export function translate(language: string, path: string, vars?: Record<string, string | number>): string {
   const [ns, ...rest] = path.split(".");
   const key = rest.join("."); // keys may contain a dot (e.g. "err.GENERIC"); every older key has exactly one
@@ -19,6 +21,8 @@ export function translate(language: string, path: string, vars?: Record<string, 
   if (language === "en" || language === "ru") {
     const extra = extraTranslations[ns]?.[key];
     str = extra?.[language === "en" ? 0 : 1] || entry?.de;
+  } else if (language === "tr") {
+    str = trTranslations[ns]?.[key] || extraTranslations[ns]?.[key]?.[0] || entry?.de;
   } else {
     str = entry?.[language as "de" | "uz"];
   }

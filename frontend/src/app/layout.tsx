@@ -74,7 +74,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="de" className={inter.variable} suppressHydrationWarning>
+    <html lang="uz" className={inter.variable} suppressHydrationWarning>
       <head>
         {/* first visit (no service worker yet): build files that fail at the network level are requested again */}
         <script dangerouslySetInnerHTML={{ __html: ASSET_RECOVERY_SCRIPT }} />

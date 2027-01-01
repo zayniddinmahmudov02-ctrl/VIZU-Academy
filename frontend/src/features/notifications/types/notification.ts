@@ -29,6 +29,8 @@ export interface FeedItem {
   title_uz: string | null;
   message_de: string | null;
   message_uz: string | null;
+  /** automatic translations of an admin notification, by interface language */
+  translations?: Partial<Record<string, { title: string; message: string }>>;
   created_at: string;
   is_read: boolean;
   is_important: boolean;

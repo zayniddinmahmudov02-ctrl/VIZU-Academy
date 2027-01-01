@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 
 import Logo from "@/components/common/logo";
+import LanguageMenu from "@/components/dashboard/languages/language-menu";
 import Avatar from "@/components/ui/avatar";
 import { logoutService } from "@/features/auth/services/auth.service";
 import { CURRENT_USER_QUERY_KEY, useCurrentUser } from "@/features/auth/hooks/use-current-user";
@@ -135,6 +136,7 @@ export default function TeacherShell({ children }: { children: React.ReactNode }
       <div className="flex min-h-screen bg-surface-bg">
         <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-surface-border bg-surface-card lg:flex">
           <div className="border-b border-surface-border px-5 py-5">{brand}</div>
+          <div className="border-b border-surface-border p-3" data-testid="sidebar-language"><LanguageMenu /></div>
           <div className="flex-1 overflow-y-auto px-3 py-4"><Nav /></div>
         </aside>
 
@@ -147,6 +149,7 @@ export default function TeacherShell({ children }: { children: React.ReactNode }
                 {brand}
                 <button type="button" onClick={() => setDrawer(false)} aria-label={t("tpanel.closeMenu")} className="rounded-lg p-2 hover:bg-surface-hover"><X size={18} /></button>
               </div>
+              <div className="border-b border-surface-border p-3" data-testid="mobile-language"><LanguageMenu /></div>
               <div className="flex-1 overflow-y-auto px-3 py-4"><Nav onNavigate={() => setDrawer(false)} /></div>
             </div>
           </div>

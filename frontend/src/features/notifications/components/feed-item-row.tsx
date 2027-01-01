@@ -38,11 +38,13 @@ const ICON: Record<string, [ComponentType<{ size?: number; className?: string }>
   battle: [BattleIcon, "bg-[#101D35]/10"],
 };
 
-/** Title / text of the active UI language (broadcasts carry both). */
+/** Title / text in the active UI language: broadcasts are written in Uzbek and carry their translations.
+ * A language that could not be translated shows German (older notifications were written in it) or the Uzbek source. */
 export function itemTexts(item: FeedItem, language: string): { title: string; message: string } {
   if (item.kind === "personal") return { title: item.title ?? "", message: item.message ?? "" };
-  const uz = language === "uz";
-  return { title: (uz ? item.title_uz : item.title_de) ?? item.title_de ?? "", message: (uz ? item.message_uz : item.message_de) ?? item.message_de ?? "" };
+  const translated = language === "uz" ? { title: item.title_uz, message: item.message_uz }
+    : item.translations?.[language] ?? { title: item.title_de, message: item.message_de };
+  return { title: translated.title ?? item.title_uz ?? "", message: translated.message ?? item.message_uz ?? "" };
 }
 
 function safeExternal(url: string): boolean {

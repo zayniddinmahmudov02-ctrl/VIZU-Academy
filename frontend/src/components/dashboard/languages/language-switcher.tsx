@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { Check, ChevronDown } from "lucide-react";
 
 import Popover from "@/components/ui/popover";
@@ -10,9 +9,8 @@ import { useTranslation } from "@/lib/i18n/use-translation";
 import { cn } from "@/lib/utils";
 
 type Props = {
-  /** "sidebar" = compact UZ | DE | EN | RU control styled for the navy sidebar footer.
-   *  "segmented" = small language buttons (Registration / Anmeldung pages). */
-  variant?: "default" | "sidebar" | "drawer" | "compact" | "segmented";
+  /** "segmented" = small language buttons (public pages); the panels' sidebars use language-menu.tsx. */
+  variant?: "default" | "segmented";
   className?: string;
 };
 
@@ -42,57 +40,6 @@ export default function LanguageSwitcher({ variant = "default", className }: Pro
               )}
             >
               {item.code}
-            </button>
-          );
-        })}
-      </div>
-    );
-  }
-
-  if (variant === "compact") {
-    // collapsed sidebar (80 px): one button showing the active language, each press switches to the next one
-    const index = Math.max(0, languages.findIndex((item) => item.code === language));
-    const next = languages[(index + 1) % languages.length];
-    return (
-      <button type="button" onClick={() => setLanguage(next.code)} data-testid="sidebar-language-compact" data-lang={language} title={`${t("hub.langCycle")}: ${next.name}`}
-              aria-label={`${t("hub.langCycle")}: ${next.name}`}
-              className="mx-auto flex h-10 w-12 items-center justify-center rounded-xl bg-white text-[11px] font-bold uppercase tracking-wide text-brand-900 shadow-md transition-transform hover:scale-105">
-        {language}
-      </button>
-    );
-  }
-
-  if (variant === "sidebar" || variant === "drawer") {
-    // four languages: a compact segmented control in the navy sidebar footer (the active one slides)
-    return (
-      <div
-        role="group"
-        aria-label={t("sidebar.toggleLanguageAria")}
-        className="relative grid grid-cols-4 gap-0.5 rounded-2xl bg-white/[0.04] p-1 ring-1 ring-white/10"
-      >
-        {languages.map((item) => {
-          const active = language === item.code;
-          return (
-            <button
-              key={item.code}
-              type="button"
-              aria-pressed={active}
-              data-lang={item.code}
-              title={item.name}
-              onClick={() => setLanguage(item.code)}
-              className={cn(
-                variant === "drawer" ? "relative h-[44px] rounded-xl text-xs font-bold uppercase tracking-wide transition-colors" : "relative h-9 rounded-xl text-[11px] font-bold uppercase tracking-wide transition-colors",
-                active ? "text-brand-900" : "text-sidebar-muted hover:text-white",
-              )}
-            >
-              {active && (
-                <motion.span
-                  layoutId={`${variant}-language-pill`}
-                  className="absolute inset-0 rounded-xl bg-white shadow-md"
-                  transition={{ duration: 0.2, ease: "easeOut" }}
-                />
-              )}
-              <span className="relative">{item.code}</span>
             </button>
           );
         })}

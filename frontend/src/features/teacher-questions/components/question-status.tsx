@@ -1,5 +1,6 @@
 "use client";
 
+import { localeFor } from "@/constants/languages";
 import { useTranslation } from "@/lib/i18n/use-translation";
 import type { QuestionStatus } from "../services/teacher-questions-service";
 
@@ -20,5 +21,5 @@ export function StatusPill({ status }: { status: QuestionStatus }) {
 }
 
 export function formatDate(iso: string, language: string): string {
-  return new Date(iso).toLocaleString(language === "uz" ? "uz-UZ" : "de-DE", { dateStyle: "medium", timeStyle: "short" });
+  return new Date(iso).toLocaleString(localeFor(language), { dateStyle: "medium", timeStyle: "short" });
 }

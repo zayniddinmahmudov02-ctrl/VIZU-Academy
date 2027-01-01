@@ -6,6 +6,7 @@ import { ShieldCheck } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 
 import Logo from "@/components/common/logo";
+import LanguageMenu from "@/components/dashboard/languages/language-menu";
 import { ADMIN_NAV_GROUPS } from "@/features/admin/constants/nav";
 import { getManagedPageNavigation } from "@/features/admin/services/page-management-service";
 import { cn } from "@/lib/utils";
@@ -49,6 +50,10 @@ export default function AdminSidebar({ className }: { className?: string }) {
             Super Admin
           </p>
         </div>
+      </div>
+
+      <div className="border-b border-[var(--admin-border)] p-3" data-testid="sidebar-language">
+        <LanguageMenu tone="admin" />
       </div>
 
       <nav className="flex-1 space-y-5 overflow-y-auto px-3 py-5">
