@@ -144,6 +144,14 @@ test.describe("VIZU Shop looks", () => {
       await expect(page.getByTestId("sidebar-card")).toHaveAttribute("data-background", "1");
     }
     await page.screenshot({ path: `test-results/cosmetic-menu-${isMobile ? "phone" : "desktop"}.png` });
+    await page.goto("/dashboard");
+    await expect(page.locator("main[data-fon='dark']")).toBeVisible();
+    await expect(page.locator("main").getByTestId("cosmetic-effect")).toHaveCount(1);
+    await expect(page.getByTestId("dashboard-welcome").locator("h1")).toHaveCSS("color", "rgb(255, 255, 255)");
+    await noHorizontalScroll(page);
+    await page.screenshot({ path: `test-results/cosmetic-dashboard-${isMobile ? "phone" : "desktop"}.png` });
+    await page.goto("/kurse");
+    await expect(page.locator("main[data-fon]")).toHaveCount(0);
     await page.goto("/settings");
     await expect(page.getByTestId("profile-header")).toHaveAttribute("data-background", "1");
     await expect(page.getByTestId("profile-header").getByTestId("framed-avatar")).toBeVisible();

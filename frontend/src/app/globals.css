@@ -786,3 +786,17 @@ html:not(.dark) .lms-theme {
     animation: none;
   }
 }
+
+/* The dashboard wearing a bought background: what lies directly on it stays readable (cards keep their own surface). */
+main[data-fon="dark"] .on-fon,
+main[data-fon="dark"] .on-fon-link span {
+  color: #fff;
+}
+
+main[data-fon="dark"] .on-fon-link {
+  --tw-ring-color: rgb(255 255 255 / 0.5);
+}
+
+main[data-fon="light"] .on-fon {
+  color: #0f172a;
+}

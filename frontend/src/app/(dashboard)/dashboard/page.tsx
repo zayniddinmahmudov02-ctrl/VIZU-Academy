@@ -37,8 +37,8 @@ export default function DashboardPage() {
 
           {/* Footer */}
           <footer className="mt-1 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 border-t border-surface-border pt-3 text-center">
-            <AppDownloadLink />
-            <p className="text-sm font-semibold text-text-secondary">
+            <AppDownloadLink className="on-fon-link" />
+            <p className="on-fon text-sm font-semibold text-text-secondary">
               Author des Projekts{" "}
               <span className="ml-1 font-bold text-accent-gold">Zayniddinkhuja Makhmudov</span>
             </p>
