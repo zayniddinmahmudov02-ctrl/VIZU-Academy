@@ -1,10 +1,11 @@
-"""The time-limited A1–C1 action (owner 2026-12-29).
+"""The time-limited A1–C1 action (owner 2026-12-29; run again until 10 January, owner 2027-01-02).
 
-Until 2027-01-01 23:59:59 (Asia/Tashkent) the only course offer on sale is the A1–C1 package: 1 000 000 struck through, 200 000 so'm, "-80%".
+Until 2027-01-10 23:59:59 (Asia/Tashkent) the only course offer on sale is the A1–C1 package: 1 000 000 struck through, 200 000 so'm, "-80%".
 Nothing is written to the database: this is an overlay on the configured offers (offers.effective), decided by the SERVER clock on every call, so the previous
 prices and packages come back by themselves at the deadline. Orders keep the price and levels they were created with; access already bought is not touched.
 
-While it runs nothing else lowers the price of the action package: no promo code, no medal reward, no VIZU Coin. Afterwards VC pay at most half again
+While it runs nothing else lowers the price of the action package: no promo code, no medal reward, no VIZU Coin; course promo codes cannot be
+redeemed either (Multilevel codes are another product and stay). Afterwards VC pay at most half again
 (services/coin/checkout.py). settings.SALE_ACTION_ENDS_AT: the first moment without the action, ISO 8601 with offset; empty = no action (kill switch)."""
 
 from datetime import datetime, timezone

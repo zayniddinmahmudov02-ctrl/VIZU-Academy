@@ -226,9 +226,10 @@ API prefixes are listed without `/api/v1` (every router is mounted bare and unde
 ## 11. Payments & Promotions (VIZU Pay)
 
 - **Time-limited A1–C1 action (2026-12-29):** `services/vizu_pay/sale_action.py` overlays the configured offers in `offers.effective()` until `SALE_ACTION_ENDS_AT`
-  (server clock; default `2027-01-02T00:00:00+05:00` = first moment without it, empty = off): only A1–C1 is sold, 200 000 (struck 1 000 000, -80 %), no promo code /
+  (server clock; default `2027-01-11T00:00:00+05:00` (second run, owner 2027-01-02) = first moment without it, empty = off): only A1–C1 is sold, 200 000 (struck 1 000 000, -80 %), no promo code /
   medal / VIZU Coin on that price, `POST /orders` takes `expected_price` (409 `PRICE_CHANGED`). Nothing is written to the database, so the old offers return by themselves.
-  Public `GET /vizu-pay/action` drives `sale-action-banner.tsx` (welcome, dashboard, purchases). Site only: the Telegram bot was not changed (owner, 2026-12-29).
+  Public `GET /vizu-pay/action` drives `sale-action-banner.tsx`: purchase center only (course list + one line in the checkout, owner 2027-01-02). While it runs, course
+  promo codes cannot be redeemed (`PROMO_NOT_IN_ACTION`, Multilevel codes excluded) and the promo tab is hidden. Site only: the Telegram bot was not changed.
 - **Reject an approved payment (2026-12-09, deployed as overlay 91):** `POST /admin/vizu-pay/orders/{id}/reject` (SUPER_ADMIN) takes PENDING (as before) **or APPROVED** orders
   (`admin_service._reject_approved`, `lifecycle.reject_approved`): reason >= 3 characters, manual grants refused (use revoke), row-locked so a repeat is refused,
   only this order's entitlement / access ends (progress stays), promo + medal reservation freed, VIZU Coin paid on it return via the idempotent ledger

@@ -5,7 +5,6 @@ import DashboardMotion from "@/components/dashboard/home/dashboard-motion";
 import DashboardWelcome from "@/components/dashboard/home/dashboard-welcome";
 import LearningLeaderboard from "@/components/dashboard/home/learning-leaderboard";
 import LearningStreakCard from "@/components/dashboard/home/learning-streak-card";
-import SaleActionBanner from "@/features/vizu-pay/components/sale-action-banner";
 
 // This page's content is 100% client-fetched (React Query) — forcing
 // dynamic rendering just drops the default 1-year static-shell cache
@@ -20,9 +19,6 @@ export default function DashboardPage() {
         {/* one spacing step between all blocks, so that the main part fits one desktop screen */}
         <div className="flex flex-col gap-3 desk-short:gap-2 3xl:gap-5 wide-tall:gap-8">
           <DashboardWelcome />
-
-          {/* time-limited course offer with its countdown (nothing when none runs) */}
-          <SaleActionBanner showBuy />
 
           {/* Werbung-Banner (admin-managed): low, right under the welcome; only while an advertisement is active.
               Brings its own margins (stage for the New Year penguin, see advertisement-banner.tsx) */}

@@ -15,6 +15,7 @@ import { getCheckoutQuote, validatePromo } from "../services/vizu-pay-service";
 import { PAYMENT_METHODS } from "../types";
 import type { PaymentCard, PlanOption } from "../types";
 import { CardCopyFallback, useCardCopy } from "./receiving-card";
+import SaleActionBanner from "./sale-action-banner";
 
 interface Props {
   plan: PlanOption | null;
@@ -194,6 +195,7 @@ function CheckoutModalContent({ plan, paymentCards, onClose, onSubmit, user }: P
           </div>
 
           <div className="space-y-4">
+            {quote?.action && <SaleActionBanner compact />}
             <div>
               <p className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-text-muted">
                 {t("vizuPay.paymentCardsTitle")}

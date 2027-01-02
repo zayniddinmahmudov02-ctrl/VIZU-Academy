@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import { useQueryClient } from "@tanstack/react-query";
 import { Clock3 } from "lucide-react";
 
@@ -12,9 +11,10 @@ import { countdown, lastMinute } from "../lib/sale-countdown";
 
 const som = (value: number) => value.toLocaleString("ru-RU").replace(/\s/g, " ");
 
-/** Banner of the time-limited offer with a countdown on the server's clock. At zero it asks for the prices again (`onEnd` for a page that loads them by hand).
+/** Banner of the time-limited offer with a countdown on the server's clock, shown in the purchase center only (owner 2027-01-02): the course list, and as one
+ * line (`compact`) in the checkout window. At zero it asks for the prices again (`onEnd` for a page that loads them by hand).
  * Nothing in the Google Play build (no prices or purchase links there). */
-export default function SaleActionBanner({ showBuy = false, className = "", onEnd }: { showBuy?: boolean; className?: string; onEnd?: () => void }) {
+export default function SaleActionBanner({ compact = false, onEnd }: { compact?: boolean; onEnd?: () => void }) {
   const { t } = useTranslation();
   const play = usePlayBuild();
   const queryClient = useQueryClient();
@@ -40,9 +40,25 @@ export default function SaleActionBanner({ showBuy = false, className = "", onEn
 
   if (play || !action || ended) return null;
   const { days, clock } = countdown(msLeft);
+  const timer = (
+    <p className={`flex items-center gap-1.5 rounded-xl bg-black/20 px-3 py-2 font-bold tabular-nums ${compact ? "text-sm" : "text-lg"}`} data-testid={compact ? "checkout-sale-countdown" : "sale-countdown"} role="timer" aria-label={t("sale.left")}>
+      <Clock3 size={compact ? 14 : 18} aria-hidden="true" />
+      {days > 0 && <span>{t("sale.days", { n: days })}</span>}
+      <span>{clock}</span>
+    </p>
+  );
+
+  if (compact) {
+    return (
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-gradient-to-r from-orange-700 to-orange-600 px-3 py-2 text-white">
+        <p className="text-xs font-semibold">-{action.discountPercent}% · {t("sale.until", { date: lastMinute(action.endsAt) })}</p>
+        {timer}
+      </div>
+    );
+  }
 
   return (
-    <section className={`rounded-card bg-gradient-to-r from-orange-700 to-orange-600 p-4 text-white shadow-[var(--shadow-md)] sm:p-5 ${className}`} data-testid="sale-banner">
+    <section className="rounded-card bg-gradient-to-r from-orange-700 to-orange-600 p-4 text-white shadow-[var(--shadow-md)] sm:p-5" data-testid="sale-banner">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="min-w-0">
           <p className="flex flex-wrap items-center gap-2 text-base font-extrabold sm:text-lg">
@@ -56,20 +72,7 @@ export default function SaleActionBanner({ showBuy = false, className = "", onEn
           </p>
           <p className="mt-0.5 text-xs text-white/90">{t("sale.until", { date: lastMinute(action.endsAt) })}</p>
         </div>
-        <div className="flex flex-wrap items-center gap-3">
-          <p className="flex items-center gap-1.5 rounded-xl bg-black/20 px-3 py-2 text-lg font-bold tabular-nums" data-testid="sale-countdown" role="timer" aria-label={t("sale.left")}>
-            <Clock3 size={18} aria-hidden="true" />
-            {days > 0 && <span>{t("sale.days", { n: days })}</span>}
-            <span>{clock}</span>
-          </p>
-          {showBuy && (
-            <Link href={`/purchases/video-courses?offer=${encodeURIComponent(action.plan)}`} data-testid="sale-buy"
-              className="inline-flex min-h-[44px] items-center rounded-xl bg-white px-5 text-sm font-extrabold hover:bg-orange-50">
-              {/* the colour sits on the child: the unlayered `a { color: inherit }` in globals.css beats a utility on the link */}
-              <span className="text-orange-700">{t("sale.buy")}</span>
-            </Link>
-          )}
-        </div>
+        {timer}
       </div>
     </section>
   );

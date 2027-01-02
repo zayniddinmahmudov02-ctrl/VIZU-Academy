@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { MonitorPlay, PlayCircle, ClipboardCheck, Ticket } from "lucide-react";
 
+import { useSaleAction } from "@/features/vizu-pay/hooks/use-sale-action";
 import { useTranslation } from "@/lib/i18n/use-translation";
 import { cn } from "@/lib/utils";
 
@@ -14,13 +15,14 @@ const TABS = [
   { href: "/purchases/promo-code", key: "buy.tabPromo", icon: Ticket, id: "promo" },
 ] as const;
 
-/** The sub-pages of the purchase center. */
+/** The sub-pages of the purchase center. While a time-limited offer runs no promo code is entered: its tab is left out. */
 export default function PurchaseTabs() {
   const { t } = useTranslation();
   const path = usePathname();
+  const { data: action } = useSaleAction();
   return (
     <nav aria-label={t("buy.navLabel")} data-testid="purchase-tabs" className="mx-auto mb-6 flex w-full max-w-5xl flex-wrap gap-2 pb-1">
-      {TABS.map(({ href, key, icon: Icon, id }) => {
+      {TABS.filter((tab) => !(action && tab.id === "promo")).map(({ href, key, icon: Icon, id }) => {
         const active = path === href || path?.startsWith(`${href}/`);
         return (
           <Link key={href} href={href} data-testid={`purchase-tab-${id}`} aria-current={active ? "page" : undefined}
