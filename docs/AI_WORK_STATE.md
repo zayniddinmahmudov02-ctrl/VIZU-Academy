@@ -1,5 +1,8 @@
 # AI work state (2027-01-02, overwrite each session)
-## Server now: `9fa6bb9d`, slot `.next-a`, ref `refs/vizu/deploy-20270102a`, next free ref 20270102b, Alembic `f3a9c1d7e2b4`
+## Server now: `967adc4e`, slot `.next-b`, ref `refs/vizu/deploy-20270102b`, next free ref 20270102c, Alembic `f3a9c1d7e2b4`
+## Humo + Visa cards (DEPLOYED 2027-01-02, `967adc4e`)
+- `plans.PAYMENT_CARDS`: Humo (…9145) + Visa (…5445), holder Mahmudov Z; methods HUMO / VISA only. Backup `pre-deploy-967adc4e-20270102-094434`.
+- Checked: payment tests (13 failures, same on the old code), tsc / eslint, unit 237, build, E2E Multilevel card payment, live values. Not checked: a real transfer. Bot not changed.
 ## A1-C1 action until 10 January 23:59 Tashkent (DEPLOYED 2027-01-02)
 - 200 000, no VC / promo code / medal, course codes cannot be redeemed, countdown in the purchase center only. Package rows restored, so normal prices return on 11 January.
 - Checked: sale tests 12, unit 237, tsc / eslint, build, browser desktop + Pixel 7, live `/action` + `/offers`. Not checked: a real purchase. Bot not changed.
@@ -12,9 +15,6 @@
 ## Push to admin for a new payment + Bücher page removed (DEPLOYED 2027-01-01, `ddf320d9`)
 - Registry §34. Checked: 273 payment / reminder / admin tests (19 fail the same way on the previous live code), unit 237, tsc / eslint, build, live 401 / 404 / sw.js, push configured.
 - Not checked: a real payment push or a real phone on production, signed-in admin pages. Backup `pre-deploy-ddf320d9-20270101-043304`.
-## New payment card (DEPLOYED 2027-01-01; branch `hoerbuch` in wt2, not pushed)
-- `plans.PAYMENT_CARDS` changed; checked: 66 product / payment tests, public `payment-cards`. E2E specs updated, not run.
-- **Owner:** the Telegram bot keeps its own card text (not changed). Check the card holder name in Admin -> Payments -> Book Payments.
 ## Promo codes (DEPLOYED 2026-12-31; branch `hoerbuch` in wt2, not pushed)
 - Admin deletes any code, also a used one; all 8 codes removed from production (backup `pre-deploy-feacbb41-20261231-112834`, `promo-codes-removed.json`). The promo code entry page and checkout field stay.
 - Checked: promo / payment tests 388 passed, rehearsal on a DB copy, tsc / eslint, live health / 401 / counts. Not checked: the signed-in admin page in a browser.
