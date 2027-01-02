@@ -1,12 +1,11 @@
 # AI work state (2027-01-02, overwrite each session)
-## Server now: `967adc4e`, slot `.next-b`, ref `refs/vizu/deploy-20270102b`, next free ref 20270102c, Alembic `f3a9c1d7e2b4`
-## Humo + Visa cards (DEPLOYED 2027-01-02, `967adc4e`)
-- `plans.PAYMENT_CARDS`: Humo (…9145) + Visa (…5445), holder Mahmudov Z; methods HUMO / VISA only. Backup `pre-deploy-967adc4e-20270102-094434`.
-- Checked: payment tests (13 failures, same on the old code), tsc / eslint, unit 237, build, E2E Multilevel card payment, live values. Not checked: a real transfer. Bot not changed.
-## VIZU Shop looks (2027-01-02, committed `bf33fd2f` on `hoerbuch`, NOT DEPLOYED)
-- Auto mode blocked `server-deploy.sh --deploy`; waits for the owner's approval. Any deploy built on `hoerbuch` now includes it (migration `c7e1a4b9f2d6`).
-- Ready: ref `refs/vizu/deploy-20270102c` fetched on the server, `/tmp/sd.sh --check` = CHECK_OK (no conflicts); no server file changed.
-- Checked: coin / wallet / migration tests (only the old `test_route_protection` failure), unit, tsc, eslint, webpack build, E2E wallet + coin 40 passed (desktop + Pixel 7).
+## Server now: `f40be168`, slot `.next-a`, ref `refs/vizu/deploy-20270102e`, next free ref 20270102f, Alembic `c7e1a4b9f2d6`
+## UzCard + Visa cards (DEPLOYED 2027-01-02, `967adc4e`, then `f40be168`)
+- `plans.PAYMENT_CARDS`: UzCard (…9145) + Visa (…5445), holder Mahmudov Z. No method choice in the checkout: it sends UZCARD (also when paid to Visa).
+- Checked: payment tests, tsc / eslint, unit 239, live values. Not checked: the checkout window in a browser after the selector was removed, a real transfer. Bot not changed.
+## VIZU Shop looks + UzCard label (DEPLOYED 2027-01-02, `f40be168` = `bf33fd2f` + the card change)
+- 4 frames (10 VC), 4 backgrounds, 4 menu backgrounds (30 VC); 15 older looks off, not deleted. Backup `pre-deploy-f40be168-20270102-095943` (249 tables, 0 differing).
+- Checked: coin / wallet / migration tests, E2E wallet + coin 40 passed, live health / 401 / counts / new UI in the build, 0 log errors. Not checked: a signed-in purchase on production, a real phone.
 ## A1-C1 action until 10 January 23:59 Tashkent (DEPLOYED 2027-01-02)
 - 200 000, no VC / promo code / medal, course codes cannot be redeemed, countdown in the purchase center only. Package rows restored, so normal prices return on 11 January.
 - Checked: sale tests 12, unit 237, tsc / eslint, build, browser desktop + Pixel 7, live `/action` + `/offers`. Not checked: a real purchase. Bot not changed.
