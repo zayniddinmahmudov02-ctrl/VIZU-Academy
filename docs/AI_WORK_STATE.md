@@ -1,5 +1,6 @@
 # AI work state (2027-01-02, overwrite each session)
-## Server now: `f40be168`, slot `.next-a`, ref `refs/vizu/deploy-20270102e`, next free ref 20270102f, Alembic `c7e1a4b9f2d6`
+## Server now: `947577d2`, slot `.next-a`, ref `refs/vizu/deploy-20270102g`, next free ref 20270102h, Alembic `a7c3e9d2b5f8`
+- `947577d2` (on `dc329b5c`, translation deploy): the bought "Fon" also covers the dashboard. Backup `pre-deploy-947577d2-20270102-103158`; E2E looks test 4/4. Not checked: signed in on production.
 ## UzCard + Visa cards (DEPLOYED 2027-01-02, `967adc4e`, then `f40be168`)
 - `plans.PAYMENT_CARDS`: UzCard (…9145) + Visa (…5445), holder Mahmudov Z. No method choice in the checkout: it sends UZCARD (also when paid to Visa).
 - Checked: payment tests, tsc / eslint, unit 239, live values. Not checked: the checkout window in a browser after the selector was removed, a real transfer. Bot not changed.
