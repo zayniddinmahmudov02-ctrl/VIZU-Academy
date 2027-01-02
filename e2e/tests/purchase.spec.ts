@@ -88,6 +88,7 @@ test.describe.serial("purchase", () => {
 
   test("five interface languages", async ({ page, isMobile }) => {
     test.skip(isMobile, "sidebar language control is on desktop");
+    student ||= await createStudent(); // also when run on its own
     await loginViaForm(page, student, PASSWORD);
     await expect(page).toHaveURL(/\/dashboard/);
     await setLang(page, "uz");
@@ -106,7 +107,7 @@ test.describe.serial("purchase", () => {
     }
     await choose("ru");
     await page.goto("/purchases/video-courses");
-    await expect(page.locator('[data-offer="B2"]')).toContainText("Скоро");
+    await expect(page.getByRole("heading", { name: "Центр покупок" })).toBeVisible();
     await page.screenshot({ path: "test-results/purchase-ru.png", fullPage: true });
   });
 });

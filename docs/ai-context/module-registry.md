@@ -294,7 +294,9 @@ API prefixes are listed without `/api/v1` (every router is mounted bare and unde
 ## 12. Admin CMS
 
 - **Backend:** `be/api/admin/router.py` (`/admin`), page registry `be/api/admin/page_management_router.py`
-  + `be/services/page_management.py`, notifications `/admin/notifications`,
+  + `be/services/page_management.py`, notifications `/admin/notifications` (written in Uzbek only; `services/notification/translate.py` makes
+  de / ru / en / tr with the AI chain into `broadcast_notifications.translations`, outside any DB transaction; a missing language shows Uzbek
+  and is retried on the next save / publish),
   advertisements `/admin/advertisements`, achievements `/admin/achievements`, books `/admin/books` (old level
   PDFs; API only, its admin page "Bücher" was removed 2027-01-01 — books are managed in Medien · Bibliothek),
   certificates `/admin/zertifikate`, dashboard `be/services/admin/enterprise_dashboard_service.py`.
@@ -513,8 +515,12 @@ directly under the Werbung banner (`dashboard-quick-links.tsx`, since 2026-11-29
 "Mein Lehrer/in", online-courses → `/online-kurse`, dictionary → `/woerterbuch` "Lug'at / Wörterbuch"; the level
 buttons A1–C1 live only on `/kurse` (`components/lms/lms-level-card.tsx`, `data-status` from `features/lms/level-status.ts`: ACTIVE if owned
 / staff, COMING_SOON, LOCKED if no ACTIVE package sells it, else PURCHASE_REQUIRED — presentation only, access stays server-side).
-Language switcher: top of `sidebar.tsx` (variant `sidebar`, collapsed `compact` = one cycling button) and `mobile-nav.tsx` (variant `drawer`,
-44 px); persisted in `localStorage` key `vizu-language`. Texts: namespace `hub` (uz/de in `translations.ts`, en/ru in `extra/part10.ts`).
+**Interface languages (2027-01-02, owner):** uz (default) · ru · de · en · tr, `store/language-store.ts`; every sidebar (student, admin,
+teacher) has the "change language" button `components/dashboard/languages/language-menu.tsx`; persisted in `localStorage` key `vizu-language`.
+Student texts `t("ns.key")`: uz/de in `lib/i18n/translations.ts`, en/ru in `extra/part*.ts` (never split a namespace), tr in `tr/part*.ts`.
+**Admin / teacher texts:** `tx("German source", ...values)` (`lib/i18n/tx.ts`), dictionary `lib/i18n/panel/part*.ts` = source → `[uz, ru, en, tr, de?]`
+(a new text needs its entry: `tests/unit/panel-i18n.test.mjs`); the shells remount on a language change. Never wrap stored values / ids in `tx()`.
+Backend error messages and server-built labels in the panels stay as the server sends them. Hub texts: namespace `hub`.
 Certificates page `app/(dashboard)/certificates/page.tsx`: only non-revoked rows of `GET /my-certificates`, view / download / print
 (`lib/save-blob.ts:printBlob`). E2E `dashboard-nav.spec.ts` (needs `psql` for one seeded certificate + `serviceWorkers: "block"` for stubs).
 

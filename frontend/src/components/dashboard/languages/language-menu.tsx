@@ -59,7 +59,7 @@ function Options({ tone, onDone }: { tone: LanguageMenuTone; onDone: () => void 
               setLanguage(item.code);
               onDone();
             }}
-            className={cn("flex min-h-11 w-full items-center gap-2.5 rounded-xl px-3 text-left text-sm font-semibold transition-colors", style.item, active && style.active)}
+            className={cn("flex min-h-[44px] w-full items-center gap-2.5 rounded-xl px-3 text-left text-sm font-semibold transition-colors", style.item, active && style.active)}
           >
             <Flag src={item.flagSrc} />
             <span className="min-w-0 flex-1 truncate">{item.name}</span>
@@ -112,7 +112,7 @@ export default function LanguageMenu({ tone = "panel", collapsed = false }: { to
         aria-expanded={open}
         aria-controls={listId}
         onClick={() => setOpen((value) => !value)}
-        className={cn("flex min-h-11 w-full items-center gap-2.5 rounded-xl px-3 py-1.5 text-left transition-colors", style.button)}
+        className={cn("flex min-h-[44px] w-full items-center gap-2.5 rounded-xl px-3 py-1.5 text-left transition-colors", style.button)}
       >
         <Globe size={17} className="shrink-0" aria-hidden="true" />
         <span className="min-w-0 flex-1">

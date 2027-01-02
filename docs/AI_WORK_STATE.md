@@ -4,8 +4,10 @@
 - 200 000, no VC / promo code / medal, course codes cannot be redeemed, countdown in the purchase center only. Package rows restored, so normal prices return on 11 January.
 - Checked: sale tests 12, unit 237, tsc / eslint, build, browser desktop + Pixel 7, live `/action` + `/offers`. Not checked: a real purchase. Bot not changed.
 - Until 11 January the E2E "promo code page" test (`learning-assist.spec`) needs `SALE_ACTION_ENDS_AT=` on the test backend. `test_route_protection` misses `/medien/track/{track_id}` (signed token) in its allowlist (old).
-## Notification translation + language switch (OPEN: another session, wt-lang / `ui-5-lang`)
-- Not in this deploy (owner: do not wait for it). Has migration `a7c3e9d2b5f8`; must be merged with `ddf320d9` before it is deployed.
+## Five languages + Uzbek notifications (`ui-5-lang`, worktree `D:\vz_tmp\work\wt-lang`; NOT deployed)
+- Includes `hoerbuch` up to `9fa6bb9d` docs. The owner's combined-deploy session deploys it. Needs migration `a7c3e9d2b5f8`; no new packages / `.env` / data script.
+- Admin / teacher texts: `tx()` + `lib/i18n/panel/` (registry §1 / §12). Server-sent messages and labels are not translated.
+- Not checked: a real AI translation, a real phone, ru / tr wording by a native speaker.
 ## Book payments moved to Admin -> Payments (DEPLOYED 2027-01-01, `d3a672a1`)
 - Checked: tsc / eslint, build, E2E book payments (desktop) + approval via `?tab=book-payments`, live build. Not checked: signed-in on production, admin tab on a phone.
 - Old test `medien.spec` "paid book locked" fails (expects no read button; free preview pages exist).
