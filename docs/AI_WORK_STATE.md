@@ -1,5 +1,7 @@
 # AI work state (2027-01-02, overwrite each session)
-## Server now: `3cbde198`, slot `.next-a`, ref `refs/vizu/deploy-20270102h`, next free ref 20270102i, Alembic `a7c3e9d2b5f8`
+## Server now: `006e5282`, slot `.next-b`, ref `refs/vizu/deploy-20270102i`, next free ref 20270102j, Alembic `a7c3e9d2b5f8`
+## Karaoke read-along (DEPLOYED 2027-01-02, `006e5282`)
+- The spoken letters turn blue. Checked: unit, tsc / eslint, build, E2E read-along (desktop + Pixel 7), screenshots of the real book locally, live smoke. Not checked: signed in on production, real phone.
 - `947577d2` (on `dc329b5c`, translation deploy): the bought "Fon" also covers the dashboard. Backup `pre-deploy-947577d2-20270102-103158`; E2E looks test 4/4. Not checked: signed in on production.
 ## UzCard + Visa cards (DEPLOYED 2027-01-02, `967adc4e`, then `f40be168`)
 - `plans.PAYMENT_CARDS`: UzCard (…9145) + Visa (…5445), holder Mahmudov Z. No method choice in the checkout: it sends UZCARD (also when paid to Visa).
