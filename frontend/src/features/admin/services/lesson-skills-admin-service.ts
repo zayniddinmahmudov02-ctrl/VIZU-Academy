@@ -3,6 +3,7 @@ import type { LessonSkillResults } from "@/features/lessons/services/lesson-skil
 import { api } from "@/src/services/api";
 
 import type { Speaking, Writing } from "../types/content.types";
+import { tx } from "@/lib/i18n/tx";
 
 const BASE = "/api/v1/admin/lesson-skills";
 
@@ -344,10 +345,10 @@ export async function getSpeakingAudioBlobUrl(submissionId: string): Promise<str
 
 /** Server error code / message of an axios error ({success:false, message}). */
 const KNOWN_ERRORS: Record<string, string> = {
-  AUDIO_REQUIRED_TO_PUBLISH: "Zuerst das Audio hochladen — ohne Audio kann die Hören-Aufgabe nicht veröffentlicht werden.",
-  ANSWER_KEY_REQUIRED_TO_PUBLISH: "Zuerst für jede Frage die richtige Antwort festlegen (Fragen → nach dem Anhören des Audios).",
-  NO_QUESTIONS: "Ohne Fragen kann die Übung nicht veröffentlicht werden.",
-  KEY_REQUIRED: "Jede Frage braucht zuerst eine Lösung.",
+  get AUDIO_REQUIRED_TO_PUBLISH() { return tx("Zuerst das Audio hochladen — ohne Audio kann die Hören-Aufgabe nicht veröffentlicht werden."); },
+  get ANSWER_KEY_REQUIRED_TO_PUBLISH() { return tx("Zuerst für jede Frage die richtige Antwort festlegen (Fragen → nach dem Anhören des Audios)."); },
+  get NO_QUESTIONS() { return tx("Ohne Fragen kann die Übung nicht veröffentlicht werden."); },
+  get KEY_REQUIRED() { return tx("Jede Frage braucht zuerst eine Lösung."); },
 };
 
 export function apiErrorMessage(err: unknown, fallback: string): string {

@@ -12,6 +12,7 @@ import LanguageForm, {
   type LanguageFormValues,
 } from "@/features/admin/components/language/language-form";
 import { languageManagementApi } from "@/features/admin/services/language-management-service";
+import { tx } from "@/lib/i18n/tx";
 
 export default function NewLanguagePage() {
   const router = useRouter();
@@ -28,7 +29,7 @@ export default function NewLanguagePage() {
     } catch (err) {
       const message =
         (err as { response?: { data?: { message?: string } } })?.response?.data?.message ??
-        "Speichern fehlgeschlagen.";
+        tx("Speichern fehlgeschlagen.");
       setError(message);
     } finally {
       setSubmitting(false);
@@ -42,20 +43,20 @@ export default function NewLanguagePage() {
         className="mb-4 inline-flex items-center gap-1.5 text-sm text-[var(--admin-text-muted)] hover:text-[var(--admin-text-primary)]"
       >
         <ArrowLeft size={14} />
-        Languages
+        {tx("Languages")}
       </Link>
 
-      <AdminPageHeader title="Neue Sprache" description="Eine neue Sprache für die Plattform anlegen." />
+      <AdminPageHeader title={tx("Neue Sprache")} description={tx("Eine neue Sprache für die Plattform anlegen.")} />
 
       <AdminCard className="max-w-2xl">
         {error && <p className="mb-4 text-sm text-[var(--admin-danger)]">{error}</p>}
         <LanguageForm form={form} onChange={setForm} />
         <div className="mt-6 flex justify-end gap-3">
           <Link href="/admin/languages">
-            <AdminButton variant="ghost">Abbrechen</AdminButton>
+            <AdminButton variant="ghost">{tx("Abbrechen")}</AdminButton>
           </Link>
           <AdminButton onClick={handleSubmit} disabled={submitting || !form.code || !form.locale || !form.name}>
-            {submitting ? "Wird gespeichert..." : "Sprache anlegen"}
+            {submitting ? tx("Wird gespeichert...") : tx("Sprache anlegen")}
           </AdminButton>
         </div>
       </AdminCard>

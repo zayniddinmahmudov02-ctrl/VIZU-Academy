@@ -2,6 +2,10 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 
 import { A2_MAX_BYTES, classify, precheck, summarize } from "../../src/features/admin/components/media-management/a2-audio-import.ts";
+import { useLanguageStore } from "../../src/store/language-store.ts";
+
+// the messages are panel texts: the assertions below read the German source
+useLanguageStore.setState({ language: "de" });
 
 test("precheck lets real A2 names through", () => {
   for (const name of ["A2 1.Unterricht Hören.m4a", "A2 4.Unterricht Text 1.mp3", "A2 11.Unterricht Teil_1.M4A", "Aufnahme.mp3"]) {

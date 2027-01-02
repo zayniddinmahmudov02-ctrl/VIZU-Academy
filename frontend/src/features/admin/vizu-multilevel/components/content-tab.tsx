@@ -34,33 +34,34 @@ import type {
   VizuMultilevelContentTask,
   VizuMultilevelQuestionPayload,
 } from "@/features/admin/vizu-multilevel/types/vizu-multilevel-admin.types";
+import { tx } from "@/lib/i18n/tx";
 
 
 type ContentSkill = "lesen" | "hoeren";
 
 const LEVELS = ["A1", "A2", "B1", "B2", "C1"];
 const QUESTION_TYPES: { value: VizuMultilevelQuestionPayload["question_type"]; label: string }[] = [
-  { value: "MULTIPLE_CHOICE", label: "Multiple Choice" },
-  { value: "TRUE_FALSE", label: "Richtig / Falsch" },
-  { value: "CLOZE_TEXT", label: "Lückentext" },
-  { value: "HEADLINE_MATCH", label: "Überschrift zuordnen" },
-  { value: "AD_MATCH", label: "Anzeige zuordnen" },
-  { value: "STATEMENT_MATCH", label: "Aussage zuordnen" },
-  { value: "MAIN_IDEA", label: "Hauptaussage finden" },
-  { value: "DETAIL", label: "Detailinformation" },
-  { value: "INFO_MATCH", label: "Passende Information finden" },
-  { value: "COMPREHENSION", label: "Textverständnis" },
+  { value: "MULTIPLE_CHOICE", get label() { return tx("Multiple Choice"); } },
+  { value: "TRUE_FALSE", get label() { return tx("Richtig / Falsch"); } },
+  { value: "CLOZE_TEXT", get label() { return tx("Lückentext"); } },
+  { value: "HEADLINE_MATCH", get label() { return tx("Überschrift zuordnen"); } },
+  { value: "AD_MATCH", get label() { return tx("Anzeige zuordnen"); } },
+  { value: "STATEMENT_MATCH", get label() { return tx("Aussage zuordnen"); } },
+  { value: "MAIN_IDEA", get label() { return tx("Hauptaussage finden"); } },
+  { value: "DETAIL", get label() { return tx("Detailinformation"); } },
+  { value: "INFO_MATCH", get label() { return tx("Passende Information finden"); } },
+  { value: "COMPREHENSION", get label() { return tx("Textverständnis"); } },
 ];
 
 const COPY: Record<ContentSkill, { label: string; queryKey: string; emptyTitle: string }> = {
-  lesen: { label: "Lesen", queryKey: "vizu-multilevel-admin-lesen-content", emptyTitle: "Noch kein Lesen-Inhalt vorhanden" },
-  hoeren: { label: "Hören", queryKey: "vizu-multilevel-admin-hoeren-content", emptyTitle: "Noch kein Hören-Inhalt vorhanden" },
+  lesen: { get label() { return tx("Lesen"); }, queryKey: "vizu-multilevel-admin-lesen-content", get emptyTitle() { return tx("Noch kein Lesen-Inhalt vorhanden"); } },
+  hoeren: { get label() { return tx("Hören"); }, queryKey: "vizu-multilevel-admin-hoeren-content", get emptyTitle() { return tx("Noch kein Hören-Inhalt vorhanden"); } },
 };
 
 function errorMessage(error: unknown): string {
   const data = (error as { response?: { data?: { message?: unknown; detail?: unknown } } }).response?.data;
   const raw = data?.message ?? data?.detail;
-  return typeof raw === "string" ? raw : "Speichern fehlgeschlagen. Bitte Eingaben prüfen.";
+  return typeof raw === "string" ? raw : tx("Speichern fehlgeschlagen. Bitte Eingaben prüfen.");
 }
 
 // ============================================================
@@ -78,8 +79,8 @@ function HoerenJsonImport() {
         ok: true,
         text:
           res.status === "unchanged"
-            ? `Keine Änderung — ${res.aufgaben} Aufgaben / ${res.questions} Tests sind bereits aktuell.`
-            : `${res.aufgaben} Aufgaben / ${res.questions} Tests importiert (Hören-Inhalt ersetzt, Audio bleibt erhalten).`,
+            ? tx("Keine Änderung — {0} Aufgaben / {1} Tests sind bereits aktuell.", res.aufgaben, res.questions)
+            : tx("{0} Aufgaben / {1} Tests importiert (Hören-Inhalt ersetzt, Audio bleibt erhalten).", res.aufgaben, res.questions),
       });
       queryClient.invalidateQueries({ queryKey: [COPY.hoeren.queryKey] });
     },
@@ -88,15 +89,14 @@ function HoerenJsonImport() {
 
   return (
     <div>
-      <h3 className="text-sm font-semibold text-[var(--admin-text-primary)]">Hören-Inhalt aus hoeren.json laden</h3>
+      <h3 className="text-sm font-semibold text-[var(--admin-text-primary)]">{tx("Hören-Inhalt aus hoeren.json laden")}</h3>
       <p className="mt-1 text-xs text-[var(--admin-text-secondary)]">
-        5 Aufgaben mit je 4 Tests (je 1 Punkt = 20) inklusive Audio-Script. Ersetzt nur den Hören-Inhalt in einer Transaktion;
-        hochgeladene Audios bleiben erhalten. Lesen, Schreiben und Sprechen bleiben unberührt.
+        {tx("5 Aufgaben mit je 4 Tests (je 1 Punkt = 20) inklusive Audio-Script. Ersetzt nur den Hören-Inhalt in einer Transaktion; hochgeladene Audios bleiben erhalten. Lesen, Schreiben und Sprechen bleiben unberührt.")}
       </p>
       <div className="mt-3">
         <AdminButton size="sm" variant="secondary" onClick={() => importMutation.mutate()} disabled={importMutation.isPending}>
           <Upload size={14} />
-          {importMutation.isPending ? "Wird importiert..." : "Standard-hoeren.json laden"}
+          {importMutation.isPending ? tx("Wird importiert...") : tx("Standard-hoeren.json laden")}
         </AdminButton>
       </div>
       {message && (
@@ -122,8 +122,8 @@ function LesenJsonImport() {
         ok: true,
         text:
           res.status === "unchanged"
-            ? `Keine Änderung — ${res.aufgaben} Aufgaben / ${res.questions} Fragen sind bereits aktuell.`
-            : `${res.aufgaben} Aufgaben / ${res.questions} Fragen importiert (Lesen-Inhalt ersetzt).`,
+            ? tx("Keine Änderung — {0} Aufgaben / {1} Fragen sind bereits aktuell.", res.aufgaben, res.questions)
+            : tx("{0} Aufgaben / {1} Fragen importiert (Lesen-Inhalt ersetzt).", res.aufgaben, res.questions),
       });
       setFile(null);
       if (inputRef.current) inputRef.current.value = "";
@@ -134,10 +134,9 @@ function LesenJsonImport() {
 
   return (
     <div>
-      <h3 className="text-sm font-semibold text-[var(--admin-text-primary)]">Lesen-Inhalt aus lesen.json laden</h3>
+      <h3 className="text-sm font-semibold text-[var(--admin-text-primary)]">{tx("Lesen-Inhalt aus lesen.json laden")}</h3>
       <p className="mt-1 text-xs text-[var(--admin-text-secondary)]">
-        Ersetzt nur den Lesen-Inhalt (alles in einer Transaktion; bei einem Fehler bleibt alles unverändert). Ohne Datei wird
-        das mitgelieferte lesen.json (20 Aufgaben, je 1 Frage, 5 Punkte) geladen. Hören, Schreiben und Sprechen bleiben unberührt.
+        {tx("Ersetzt nur den Lesen-Inhalt (alles in einer Transaktion; bei einem Fehler bleibt alles unverändert). Ohne Datei wird das mitgelieferte lesen.json (20 Aufgaben, je 1 Frage, 5 Punkte) geladen. Hören, Schreiben und Sprechen bleiben unberührt.")}
       </p>
       <div className="mt-3 flex flex-wrap items-center gap-2">
         <input
@@ -149,7 +148,7 @@ function LesenJsonImport() {
         />
         <AdminButton size="sm" variant="secondary" onClick={() => importMutation.mutate()} disabled={importMutation.isPending}>
           <Upload size={14} />
-          {importMutation.isPending ? "Wird importiert..." : file ? "Datei importieren" : "Standard-lesen.json laden"}
+          {importMutation.isPending ? tx("Wird importiert...") : file ? tx("Datei importieren") : tx("Standard-lesen.json laden")}
         </AdminButton>
       </div>
       {message && (
@@ -232,15 +231,15 @@ function TaskDialog({
     <FormDialog
       open={open}
       onOpenChange={(o) => !o && onClose()}
-      title={isEdit ? `Aufgabe ${task!.order_index} bearbeiten` : `Neue ${COPY[skill].label}-Aufgabe`}
+      title={isEdit ? tx("Aufgabe {0} bearbeiten", task!.order_index) : tx("Neue {0}-Aufgabe", COPY[skill].label)}
       size="lg"
       footer={
         <>
           <AdminButton variant="ghost" onClick={onClose} disabled={saveMutation.isPending}>
-            Abbrechen
+            {tx("Abbrechen")}
           </AdminButton>
           <AdminButton onClick={() => saveMutation.mutate()} disabled={saveMutation.isPending}>
-            {saveMutation.isPending ? "Wird gespeichert..." : "Speichern"}
+            {saveMutation.isPending ? tx("Wird gespeichert...") : tx("Speichern")}
           </AdminButton>
         </>
       }
@@ -248,7 +247,7 @@ function TaskDialog({
       <div className="space-y-4">
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <AdminLabel>Niveau (nur intern — Studenten sehen es nicht)</AdminLabel>
+            <AdminLabel>{tx("Niveau (nur intern — Studenten sehen es nicht)")}</AdminLabel>
             <AdminSelect value={form.level} onChange={(e) => setForm({ ...form, level: e.target.value })}>
               {LEVELS.map((l) => (
                 <option key={l} value={l}>
@@ -258,7 +257,7 @@ function TaskDialog({
             </AdminSelect>
           </div>
           <div>
-            <AdminLabel>Reihenfolge</AdminLabel>
+            <AdminLabel>{tx("Reihenfolge")}</AdminLabel>
             <AdminInput
               type="number"
               min={1}
@@ -269,7 +268,7 @@ function TaskDialog({
         </div>
 
         <div>
-          <AdminLabel>{skill === "lesen" ? "Lesetext (gemeinsam für alle Fragen, optional)" : "Transkript (nur für Admins sichtbar)"}</AdminLabel>
+          <AdminLabel>{skill === "lesen" ? tx("Lesetext (gemeinsam für alle Fragen, optional)") : tx("Transkript (nur für Admins sichtbar)")}</AdminLabel>
           <AdminTextarea value={form.text} onChange={(e) => setForm({ ...form, text: e.target.value })} rows={8} />
         </div>
 
@@ -277,9 +276,9 @@ function TaskDialog({
           <AdminCheckbox
             checked={form.is_published}
             onCheckedChange={(checked) => setForm({ ...form, is_published: checked })}
-            aria-label="Veröffentlicht"
+            aria-label={tx("Veröffentlicht")}
           />
-          <span className="text-sm text-[var(--admin-text-primary)]">Veröffentlicht (für Studenten sichtbar)</span>
+          <span className="text-sm text-[var(--admin-text-primary)]">{tx("Veröffentlicht (für Studenten sichtbar)")}</span>
         </div>
 
         {error && <p className="text-sm text-[var(--admin-danger)]">{error}</p>}
@@ -390,15 +389,15 @@ function QuestionDialog({
     <FormDialog
       open={open}
       onOpenChange={(o) => !o && onClose()}
-      title={isEdit ? "Frage bearbeiten" : "Neue Frage"}
+      title={isEdit ? tx("Frage bearbeiten") : tx("Neue Frage")}
       size="xl"
       footer={
         <>
           <AdminButton variant="ghost" onClick={onClose} disabled={saveMutation.isPending}>
-            Abbrechen
+            {tx("Abbrechen")}
           </AdminButton>
           <AdminButton onClick={() => saveMutation.mutate()} disabled={saveMutation.isPending}>
-            {saveMutation.isPending ? "Wird gespeichert..." : "Speichern"}
+            {saveMutation.isPending ? tx("Wird gespeichert...") : tx("Speichern")}
           </AdminButton>
         </>
       }
@@ -406,7 +405,7 @@ function QuestionDialog({
       <div className="space-y-4">
         <div className="grid gap-4 sm:grid-cols-3">
           <div>
-            <AdminLabel>Fragetyp</AdminLabel>
+            <AdminLabel>{tx("Fragetyp")}</AdminLabel>
             <AdminSelect
               value={form.question_type}
               onChange={(e) => setForm({ ...form, question_type: e.target.value as QuestionForm["question_type"] })}
@@ -419,7 +418,7 @@ function QuestionDialog({
             </AdminSelect>
           </div>
           <div>
-            <AdminLabel>Reihenfolge</AdminLabel>
+            <AdminLabel>{tx("Reihenfolge")}</AdminLabel>
             <AdminInput
               type="number"
               min={1}
@@ -428,7 +427,7 @@ function QuestionDialog({
             />
           </div>
           <div>
-            <AdminLabel>Punkte</AdminLabel>
+            <AdminLabel>{tx("Punkte")}</AdminLabel>
             <AdminInput
               type="number"
               min={0}
@@ -441,7 +440,7 @@ function QuestionDialog({
 
         {skill === "lesen" && (
           <div>
-            <AdminLabel>Eigener Text für diese Frage (optional)</AdminLabel>
+            <AdminLabel>{tx("Eigener Text für diese Frage (optional)")}</AdminLabel>
             <AdminTextarea
               value={form.passage_text}
               onChange={(e) => setForm({ ...form, passage_text: e.target.value })}
@@ -451,12 +450,12 @@ function QuestionDialog({
         )}
 
         <div>
-          <AdminLabel>Frage</AdminLabel>
+          <AdminLabel>{tx("Frage")}</AdminLabel>
           <AdminTextarea value={form.prompt} onChange={(e) => setForm({ ...form, prompt: e.target.value })} rows={3} />
         </div>
 
         <div>
-          <AdminLabel>Antwortoptionen — richtige Antwort markieren</AdminLabel>
+          <AdminLabel>{tx("Antwortoptionen — richtige Antwort markieren")}</AdminLabel>
           <div className="space-y-2">
             {form.options.map((option, index) => (
               <div key={index} className="flex items-center gap-2">
@@ -465,12 +464,12 @@ function QuestionDialog({
                   name="correct-option"
                   checked={option.is_correct}
                   onChange={() => setCorrect(index)}
-                  aria-label={`Option ${index + 1} ist richtig`}
+                  aria-label={tx("Option {0} ist richtig", index + 1)}
                   className="h-4 w-4 shrink-0 accent-[var(--admin-primary)]"
                 />
                 <AdminInput
                   value={option.option_text}
-                  placeholder={`Option ${index + 1}`}
+                  placeholder={tx("Option {0}", index + 1)}
                   onChange={(e) =>
                     setForm({
                       ...form,
@@ -481,7 +480,7 @@ function QuestionDialog({
                 {form.options.length > 2 && (
                   <button
                     type="button"
-                    aria-label="Option entfernen"
+                    aria-label={tx("Option entfernen")}
                     onClick={() => {
                       const remaining = form.options.filter((_, i) => i !== index);
                       if (!remaining.some((o) => o.is_correct)) remaining[0] = { ...remaining[0], is_correct: true };
@@ -503,7 +502,7 @@ function QuestionDialog({
               onClick={() => setForm({ ...form, options: [...form.options, { option_text: "", is_correct: false }] })}
             >
               <Plus size={13} />
-              Option hinzufügen
+              {tx("Option hinzufügen")}
             </AdminButton>
           )}
         </div>
@@ -513,9 +512,9 @@ function QuestionDialog({
             <AdminCheckbox
               checked={form.is_active}
               onCheckedChange={(checked) => setForm({ ...form, is_active: checked })}
-              aria-label="Aktiv"
+              aria-label={tx("Aktiv")}
             />
-            <span className="text-sm text-[var(--admin-text-primary)]">Aktiv (inaktive Fragen werden weder gezeigt noch bewertet)</span>
+            <span className="text-sm text-[var(--admin-text-primary)]">{tx("Aktiv (inaktive Fragen werden weder gezeigt noch bewertet)")}</span>
           </div>
         )}
 
@@ -583,12 +582,11 @@ export default function VizuMultilevelContentTab({ skill }: { skill: ContentSkil
       <AdminCard>
         <div className="flex flex-wrap items-start justify-between gap-3">
           <p className="max-w-xl text-sm text-[var(--admin-text-secondary)]">
-            {copy.label}-Aufgaben mit Fragen, Antwortoptionen, richtiger Antwort, Reihenfolge und Punkten.
-            Unveröffentlichte Aufgaben sind für Studenten unsichtbar; das Niveau ist rein intern.
+            {tx("{0}-Aufgaben mit Fragen, Antwortoptionen, richtiger Antwort, Reihenfolge und Punkten. Unveröffentlichte Aufgaben sind für Studenten unsichtbar; das Niveau ist rein intern.", copy.label)}
           </p>
           <AdminButton onClick={() => setTaskDialog({ open: true, task: null })}>
             <Plus size={15} />
-            Neue Aufgabe
+            {tx("Neue Aufgabe")}
           </AdminButton>
         </div>
         <div className="mt-4 border-t border-[var(--admin-border)] pt-4">
@@ -606,7 +604,7 @@ export default function VizuMultilevelContentTab({ skill }: { skill: ContentSkil
         <AdminEmptySection
           icon={SkillIcon}
           title={copy.emptyTitle}
-          description="Der Inhalt ist bewusst leer. Lege oben die erste Aufgabe an oder importiere eine CSV-Datei."
+          description={tx("Der Inhalt ist bewusst leer. Lege oben die erste Aufgabe an oder importiere eine CSV-Datei.")}
         />
       )}
 
@@ -616,7 +614,7 @@ export default function VizuMultilevelContentTab({ skill }: { skill: ContentSkil
           <AdminCard key={task.id}>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex flex-wrap items-center gap-2">
-                <p className="text-sm font-semibold text-[var(--admin-text-primary)]">Aufgabe {task.order_index}</p>
+                <p className="text-sm font-semibold text-[var(--admin-text-primary)]">{tx("Aufgabe {0}", task.order_index)}</p>
                 <span className="rounded-full bg-[var(--admin-primary)]/10 px-2 py-0.5 text-xs font-semibold text-[var(--admin-primary)]">
                   {task.level}
                 </span>
@@ -627,24 +625,24 @@ export default function VizuMultilevelContentTab({ skill }: { skill: ContentSkil
                       : "rounded-full bg-[var(--admin-text-muted)]/15 px-2 py-0.5 text-[10px] font-semibold text-[var(--admin-text-muted)]"
                   }
                 >
-                  {task.is_published ? "Veröffentlicht" : "Entwurf"}
+                  {task.is_published ? tx("Veröffentlicht") : tx("Entwurf")}
                 </span>
                 <span className="text-xs text-[var(--admin-text-muted)]">
-                  {task.questions.length} Frage(n) · {points} Punkt(e)
+                  {tx("{0} Frage(n) · {1} Punkt(e)", task.questions.length, points)}
                 </span>
               </div>
               <div className="flex flex-wrap items-center gap-1.5">
                 <AdminButton size="sm" variant="secondary" onClick={() => publishMutation.mutate(task)} disabled={publishMutation.isPending}>
                   {task.is_published ? <EyeOff size={13} /> : <Eye size={13} />}
-                  {task.is_published ? "Zurückziehen" : "Veröffentlichen"}
+                  {task.is_published ? tx("Zurückziehen") : tx("Veröffentlichen")}
                 </AdminButton>
                 <AdminButton size="sm" variant="secondary" onClick={() => setTaskDialog({ open: true, task })}>
                   <Pencil size={13} />
-                  Bearbeiten
+                  {tx("Bearbeiten")}
                 </AdminButton>
                 <AdminButton size="sm" variant="secondary" onClick={() => setQuestionDialog({ open: true, task, question: null })}>
                   <Plus size={13} />
-                  Frage
+                  {tx("Frage")}
                 </AdminButton>
                 <AdminButton size="sm" variant="ghost" onClick={() => setDeleteTarget({ kind: "task", task })}>
                   <Trash2 size={13} />
@@ -658,10 +656,10 @@ export default function VizuMultilevelContentTab({ skill }: { skill: ContentSkil
             {skill === "hoeren" && (
               <div className="mt-3 space-y-1">
                 <p className="text-xs text-[var(--admin-text-muted)]">
-                  Audio: {audioNumbers.has(task.order_index) ? "hochgeladen" : "Noch kein Audio hochgeladen"} (Aufgabe {task.order_index})
+                  {tx("Audio: {0} (Aufgabe {1})", audioNumbers.has(task.order_index) ? tx("hochgeladen") : tx("Noch kein Audio hochgeladen"), task.order_index)}
                 </p>
                 {task.transcript && (
-                  <p className="line-clamp-4 text-xs text-[var(--admin-text-muted)]">Audio-Script (nur Admin): {task.transcript}</p>
+                  <p className="line-clamp-4 text-xs text-[var(--admin-text-muted)]">{tx("Audio-Script (nur Admin): {0}", task.transcript)}</p>
                 )}
               </div>
             )}
@@ -675,14 +673,13 @@ export default function VizuMultilevelContentTab({ skill }: { skill: ContentSkil
                         {q.order_index}. {q.prompt}
                       </p>
                       <p className="mt-0.5 text-xs text-[var(--admin-text-muted)]">
-                        Richtig: {q.options.find((o) => o.is_correct)?.option_text ?? "—"} · {q.points} Punkt(e)
-                        {skill === "lesen" && !q.is_active ? " · inaktiv" : ""}
+                        {tx("Richtig: {0} · {1} Punkt(e){2}", q.options.find((o) => o.is_correct)?.option_text ?? "—", q.points, skill === "lesen" && !q.is_active ? " " + tx("· inaktiv") : "")}
                       </p>
                     </div>
                     <div className="flex shrink-0 items-center gap-1">
                       <button
                         type="button"
-                        aria-label="Frage bearbeiten"
+                        aria-label={tx("Frage bearbeiten")}
                         onClick={() => setQuestionDialog({ open: true, task, question: q })}
                         className="flex h-8 w-8 items-center justify-center rounded-lg text-[var(--admin-text-secondary)] transition hover:bg-white/5"
                       >
@@ -690,7 +687,7 @@ export default function VizuMultilevelContentTab({ skill }: { skill: ContentSkil
                       </button>
                       <button
                         type="button"
-                        aria-label="Frage löschen"
+                        aria-label={tx("Frage löschen")}
                         onClick={() => setDeleteTarget({ kind: "question", id: q.id })}
                         className="flex h-8 w-8 items-center justify-center rounded-lg text-[var(--admin-text-secondary)] transition hover:bg-[var(--admin-danger)]/10 hover:text-[var(--admin-danger)]"
                       >
@@ -722,11 +719,11 @@ export default function VizuMultilevelContentTab({ skill }: { skill: ContentSkil
       <ConfirmDialog
         open={deleteTarget !== null}
         onOpenChange={(o) => !o && setDeleteTarget(null)}
-        title={deleteTarget?.kind === "task" ? "Aufgabe löschen" : "Frage löschen"}
+        title={deleteTarget?.kind === "task" ? tx("Aufgabe löschen") : tx("Frage löschen")}
         description={
           deleteTarget?.kind === "task"
-            ? `Aufgabe ${deleteTarget.task.order_index} mit allen Fragen wirklich löschen?`
-            : "Diese Frage wirklich löschen?"
+            ? tx("Aufgabe {0} mit allen Fragen wirklich löschen?", deleteTarget.task.order_index)
+            : tx("Diese Frage wirklich löschen?")
         }
         onConfirm={() => deleteMutation.mutate()}
         isPending={deleteMutation.isPending}

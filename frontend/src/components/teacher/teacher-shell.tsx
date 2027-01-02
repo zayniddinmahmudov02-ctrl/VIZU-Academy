@@ -18,10 +18,12 @@ import PanelSwitcherMenu from "@/features/auth/components/panel-switcher-menu";
 import GlobalChatWidget from "@/features/global-chat/components/global-chat-widget";
 import { useTeacherMe } from "@/features/teacher/hooks/use-teacher-me";
 import { getRefreshToken, removeRefreshToken, removeToken } from "@/lib/token";
+import { useLanguageStore } from "@/store/language-store";
 import { useTranslation } from "@/lib/i18n/use-translation";
 import { cn } from "@/lib/utils";
 
 import TeacherGuard from "./teacher-guard";
+import { tx } from "@/lib/i18n/tx";
 
 interface NavItem {
   href: string;
@@ -69,7 +71,7 @@ function Nav({ onNavigate }: { onNavigate?: () => void }) {
   const me = useTeacherMe();
   const items = TEACHER_NAV.filter((item) => !item.kontroll || me.data?.can_access_student_control);
   return (
-    <nav aria-label="Lehrer-Navigation" className="space-y-0.5" data-testid="teacher-nav">
+    <nav aria-label={tx("Lehrer-Navigation")} className="space-y-0.5" data-testid="teacher-nav">
       {items.map((item) => {
         const active = isNavActive(pathname, item);
         return (
@@ -95,6 +97,8 @@ function Nav({ onNavigate }: { onNavigate?: () => void }) {
 
 export default function TeacherShell({ children }: { children: React.ReactNode }) {
   const { t } = useTranslation();
+  // tx() reads the language without subscribing: a language change remounts the panel
+  const language = useLanguageStore((state) => state.language);
   const pathname = usePathname();
   const router = useRouter();
   const queryClient = useQueryClient();
@@ -133,7 +137,7 @@ export default function TeacherShell({ children }: { children: React.ReactNode }
 
   return (
     <TeacherGuard>
-      <div className="flex min-h-screen bg-surface-bg">
+      <div key={language} className="flex min-h-screen bg-surface-bg">
         <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-surface-border bg-surface-card lg:flex">
           <div className="border-b border-surface-border px-5 py-5">{brand}</div>
           <div className="border-b border-surface-border p-3" data-testid="sidebar-language"><LanguageMenu /></div>

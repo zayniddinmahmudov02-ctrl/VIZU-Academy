@@ -10,6 +10,7 @@ import type { HomeworkSubmission } from "@/features/teacher/panel-types";
 import { getHomeworkSubmissions, gradeHomework } from "@/features/teacher/services/teacher-panel.service";
 import { useTranslation } from "@/lib/i18n/use-translation";
 import { cn } from "@/lib/utils";
+import { tx } from "@/lib/i18n/tx";
 
 const FILTERS = [["", "homeworkAll"], ["SUBMITTED", "homeworkNew"], ["NEEDS_REVISION", "homeworkRevision"], ["GRADED", "homeworkGraded"]] as const;
 
@@ -30,7 +31,7 @@ function Grader({ item }: { item: HomeworkSubmission }) {
     <div className="space-y-3" data-testid="homework-grader">
       <div>
         <p className="font-semibold text-text-primary">{item.homework_title}</p>
-        <p className="text-xs text-text-muted">{item.student_name} · {item.course_level} · Lektion {item.lesson_number}: {item.lesson_title}</p>
+        <p className="text-xs text-text-muted">{tx("{0} · {1} · Lektion {2}: {3}", item.student_name, item.course_level, item.lesson_number, item.lesson_title)}</p>
       </div>
       <div>
         <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-text-muted">{t("tpanel.answer")}</p>
@@ -83,7 +84,7 @@ export default function TeacherHomeworkPage() {
                   <button type="button" onClick={() => setSelected(h.id)} data-testid="homework-item"
                           className={cn("w-full rounded-xl p-2.5 text-left transition", selected === h.id ? "bg-accent-blue/10 ring-1 ring-accent-blue/30" : "hover:bg-surface-hover")}>
                     <span className="block truncate text-sm font-medium text-text-primary">{h.student_name} · {h.homework_title}</span>
-                    <span className="block text-xs text-text-muted">{h.course_level} · Lektion {h.lesson_number} · {formatDateTime(h.submitted_at, language)} · {t(`tpanel.hwStatus_${h.status}`)}</span>
+                    <span className="block text-xs text-text-muted">{tx("{0} · Lektion {1} · {2} · {3}", h.course_level, h.lesson_number, formatDateTime(h.submitted_at, language), t(`tpanel.hwStatus_${h.status}`))}</span>
                   </button>
                 </li>
               ))}

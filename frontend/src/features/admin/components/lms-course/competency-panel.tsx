@@ -31,6 +31,7 @@ import type { CompetencyKind } from "@/features/lms/types";
 
 import ResourceManager from "./resource-manager";
 import { adminLmsKeys } from "./use-admin-lms";
+import { tx } from "@/lib/i18n/tx";
 
 const KINDS = Object.keys(COMPETENCY_META) as CompetencyKind[];
 
@@ -45,17 +46,17 @@ export function competencyIsEmpty(c: AdminCompetency): boolean {
 function contentSummary(c: AdminCompetency): string {
   const n = c.content;
   const parts = [
-    n.words ? `${n.words} Wörter` : null,
-    n.rules ? `${n.rules} Regeln` : null,
-    n.readings ? `${n.readings} Lesetexte` : null,
-    n.listenings ? `${n.listenings} Hörtexte` : null,
-    n.frage?.total ? `${n.frage.published}/${n.frage.total} Frage` : null,
-    n.tasks?.total ? `${n.tasks.published}/${n.tasks.total} Aufgaben` : null,
-    n.exercises?.total ? `${n.exercises.published}/${n.exercises.total} Übungssets` : null,
-    n.videos ? `${n.videos} Videos` : null,
-    n.resources ? `${n.resources} Materialien` : null,
+    n.words ? tx("{0} Wörter", n.words) : null,
+    n.rules ? tx("{0} Regeln", n.rules) : null,
+    n.readings ? tx("{0} Lesetexte", n.readings) : null,
+    n.listenings ? tx("{0} Hörtexte", n.listenings) : null,
+    n.frage?.total ? tx("{0}/{1} Frage", n.frage.published, n.frage.total) : null,
+    n.tasks?.total ? tx("{0}/{1} Aufgaben", n.tasks.published, n.tasks.total) : null,
+    n.exercises?.total ? tx("{0}/{1} Übungssets", n.exercises.published, n.exercises.total) : null,
+    n.videos ? tx("{0} Videos", n.videos) : null,
+    n.resources ? tx("{0} Materialien", n.resources) : null,
   ].filter(Boolean);
-  return parts.length ? parts.join(" · ") : "kein Inhalt";
+  return parts.length ? parts.join(" · ") : tx("kein Inhalt");
 }
 
 function ContentManager({ lessonId, kind }: { lessonId: string; kind: CompetencyKind }) {
@@ -64,11 +65,11 @@ function ContentManager({ lessonId, kind }: { lessonId: string; kind: Competency
       return (
         <div className="space-y-6">
           <section>
-            <h4 className="mb-3 text-sm font-bold uppercase tracking-wide text-[var(--admin-text-muted)]">Videos hochladen und verwalten (alle Videos der Lektion)</h4>
+            <h4 className="mb-3 text-sm font-bold uppercase tracking-wide text-[var(--admin-text-muted)]">{tx("Videos hochladen und verwalten (alle Videos der Lektion)")}</h4>
             <VideoManager lessonId={lessonId} />
           </section>
           <section>
-            <h4 className="mb-3 text-sm font-bold uppercase tracking-wide text-[var(--admin-text-muted)]">Frage des Themas</h4>
+            <h4 className="mb-3 text-sm font-bold uppercase tracking-wide text-[var(--admin-text-muted)]">{tx("Frage des Themas")}</h4>
             <SpeakingManager lessonId={lessonId} kind="FRAGE" />
           </section>
         </div>
@@ -79,7 +80,7 @@ function ContentManager({ lessonId, kind }: { lessonId: string; kind: Competency
         <div className="space-y-6">
           <WordManager lessonId={lessonId} />
           <section>
-            <h4 className="mb-3 text-sm font-bold uppercase tracking-wide text-[var(--admin-text-muted)]">Wortschatz-Aufgaben (schriftlich, Lehrer / KI bewertet)</h4>
+            <h4 className="mb-3 text-sm font-bold uppercase tracking-wide text-[var(--admin-text-muted)]">{tx("Wortschatz-Aufgaben (schriftlich, Lehrer / KI bewertet)")}</h4>
             <WritingManager lessonId={lessonId} competency="WORTSCHATZ" />
           </section>
         </div>
@@ -89,7 +90,7 @@ function ContentManager({ lessonId, kind }: { lessonId: string; kind: Competency
         <div className="space-y-6">
           <GrammarManager lessonId={lessonId} />
           <section>
-            <h4 className="mb-3 text-sm font-bold uppercase tracking-wide text-[var(--admin-text-muted)]">Grammatik-Aufgaben (schriftlich, Lehrer / KI bewertet)</h4>
+            <h4 className="mb-3 text-sm font-bold uppercase tracking-wide text-[var(--admin-text-muted)]">{tx("Grammatik-Aufgaben (schriftlich, Lehrer / KI bewertet)")}</h4>
             <WritingManager lessonId={lessonId} competency="GRAMMATIK" />
           </section>
         </div>
@@ -99,7 +100,7 @@ function ContentManager({ lessonId, kind }: { lessonId: string; kind: Competency
         <div className="space-y-6">
           <LesenManager lessonId={lessonId} />
           <section>
-            <h4 className="mb-3 text-sm font-bold uppercase tracking-wide text-[var(--admin-text-muted)]">Fragen zum Text (offene Antworten, Lehrer / KI bewertet)</h4>
+            <h4 className="mb-3 text-sm font-bold uppercase tracking-wide text-[var(--admin-text-muted)]">{tx("Fragen zum Text (offene Antworten, Lehrer / KI bewertet)")}</h4>
             <WritingManager lessonId={lessonId} competency="LESEN" />
           </section>
         </div>
@@ -112,21 +113,21 @@ function ContentManager({ lessonId, kind }: { lessonId: string; kind: Competency
       return (
         <div className="space-y-6">
           <section>
-            <h4 className="mb-3 text-sm font-bold uppercase tracking-wide text-[var(--admin-text-muted)]">Schreiben-Übungen (automatisch bewertet: Wortkasten, Lückentext, Sätze bauen)</h4>
-            <ExerciseManager lessonId={lessonId} skill="SCHREIBEN" label="Schreiben-Übung" />
+            <h4 className="mb-3 text-sm font-bold uppercase tracking-wide text-[var(--admin-text-muted)]">{tx("Schreiben-Übungen (automatisch bewertet: Wortkasten, Lückentext, Sätze bauen)")}</h4>
+            <ExerciseManager lessonId={lessonId} skill="SCHREIBEN" label={tx("Schreiben-Übung")} />
           </section>
           <section>
-            <h4 className="mb-3 text-sm font-bold uppercase tracking-wide text-[var(--admin-text-muted)]">Freie Schreibaufgaben (Lehrer / KI bewertet)</h4>
+            <h4 className="mb-3 text-sm font-bold uppercase tracking-wide text-[var(--admin-text-muted)]">{tx("Freie Schreibaufgaben (Lehrer / KI bewertet)")}</h4>
             <WritingManager lessonId={lessonId} competency="SCHREIBEN" />
           </section>
         </div>
       );
     case "UEBUNGEN":
-      return <ExerciseManager lessonId={lessonId} skill="UEBUNGEN" label="Übungen" />;
+      return <ExerciseManager lessonId={lessonId} skill="UEBUNGEN" label={tx("Übungen")} />;
     case "ABSCHLUSSTEST":
-      return <ExerciseManager lessonId={lessonId} skill="YAKUNIY" label="Abschlusstest" />;
+      return <ExerciseManager lessonId={lessonId} skill="YAKUNIY" label={tx("Abschlusstest")} />;
     case "ZUSAMMENFASSUNG":
-      return <p className="text-sm text-[var(--admin-text-secondary)]">Die Zusammenfassung zeigt dem Schüler automatisch seine Ergebnisse der Lektion; oben kann ein eigener Text ergänzt werden.</p>;
+      return <p className="text-sm text-[var(--admin-text-secondary)]">{tx("Die Zusammenfassung zeigt dem Schüler automatisch seine Ergebnisse der Lektion; oben kann ein eigener Text ergänzt werden.")}</p>;
   }
 }
 
@@ -152,28 +153,28 @@ function VideoRow({ video, canEdit, onDone }: { video: AdminLmsVideo; canEdit: b
       <div className="min-w-0 flex-1">
         <p className="truncate font-semibold text-[var(--admin-text-primary)]">{video.title}</p>
         <p className="text-xs text-[var(--admin-text-muted)]">
-          {video.file_status === "ok" ? "Datei vorhanden" : video.file_status === "missing" ? "Datei fehlt!" : "keine Datei"} ·{" "}
-          {video.has_subtitles ? (video.subtitle_status === "ok" ? "Untertitel ✓" : "Untertitel-Datei fehlt") : "keine Untertitel"}
+          {video.file_status === "ok" ? tx("Datei vorhanden") : video.file_status === "missing" ? tx("Datei fehlt!") : tx("keine Datei")} ·{" "}
+          {video.has_subtitles ? (video.subtitle_status === "ok" ? tx("Untertitel ✓") : tx("Untertitel-Datei fehlt")) : tx("keine Untertitel")}
         </p>
       </div>
       <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${video.is_published ? "bg-emerald-500/10 text-emerald-500" : "bg-[var(--admin-card)] text-[var(--admin-text-muted)]"}`}>
-        {video.is_published ? "sichtbar" : "Entwurf"}
+        {video.is_published ? tx("sichtbar") : tx("Entwurf")}
       </span>
       {canEdit && (
         <div className="flex flex-wrap items-center gap-1">
-          <AdminSelect value={video.competency} aria-label="Kompetenz des Videos" className="h-8 w-40 text-xs" disabled={busy}
+          <AdminSelect value={video.competency} aria-label={tx("Kompetenz des Videos")} className="h-8 w-40 text-xs" disabled={busy}
                        onChange={(e) => run(() => setVideoCompetency(video.id, e.target.value as CompetencyKind))}>
             {KINDS.map((k) => <option key={k} value={k}>{COMPETENCY_META[k].name}</option>)}
           </AdminSelect>
-          <AdminButton size="sm" variant="ghost" disabled={busy} title={video.is_published ? "Verbergen" : "Veröffentlichen"} aria-label={video.is_published ? "Verbergen" : "Veröffentlichen"}
+          <AdminButton size="sm" variant="ghost" disabled={busy} title={video.is_published ? tx("Verbergen") : tx("Veröffentlichen")} aria-label={video.is_published ? tx("Verbergen") : tx("Veröffentlichen")}
                        onClick={() => (video.is_published ? run(() => setVideoPublished(video.id, false)) : setConfirmPublish(true))}>
             {video.is_published ? <EyeOff size={14} /> : <Eye size={14} />}
           </AdminButton>
-          <AdminButton size="sm" variant="ghost" disabled={busy} title="WebVTT-Untertitel hochladen" aria-label="Untertitel hochladen" onClick={() => input.current?.click()} data-testid="admin-subtitle-upload">
+          <AdminButton size="sm" variant="ghost" disabled={busy} title={tx("WebVTT-Untertitel hochladen")} aria-label={tx("Untertitel hochladen")} onClick={() => input.current?.click()} data-testid="admin-subtitle-upload">
             <Captions size={14} />
           </AdminButton>
           {video.has_subtitles && (
-            <AdminButton size="sm" variant="ghost" disabled={busy} title="Untertitel entfernen" aria-label="Untertitel entfernen" onClick={() => run(() => deleteSubtitles(video.id))}>
+            <AdminButton size="sm" variant="ghost" disabled={busy} title={tx("Untertitel entfernen")} aria-label={tx("Untertitel entfernen")} onClick={() => run(() => deleteSubtitles(video.id))}>
               <Trash2 size={14} />
             </AdminButton>
           )}
@@ -181,8 +182,8 @@ function VideoRow({ video, canEdit, onDone }: { video: AdminLmsVideo; canEdit: b
                  onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ""; if (f) run(() => uploadSubtitles(video.id, f)); }} />
         </div>
       )}
-      <ConfirmDialog open={confirmPublish} onOpenChange={setConfirmPublish} title="Video veröffentlichen"
-        description={`„${video.title}“ wird für Schüler abspielbar.`} confirmLabel="Veröffentlichen" pendingLabel="Wird veröffentlicht..." variant="primary"
+      <ConfirmDialog open={confirmPublish} onOpenChange={setConfirmPublish} title={tx("Video veröffentlichen")}
+        description={tx("„{0}“ wird für Schüler abspielbar.", video.title)} confirmLabel={tx("Veröffentlichen")} pendingLabel={tx("Wird veröffentlicht...")} variant="primary"
         isPending={busy} onConfirm={() => { setConfirmPublish(false); run(() => setVideoPublished(video.id, true)); }} />
     </li>
   );
@@ -233,19 +234,19 @@ export default function CompetencyPanel({ data, competency, canEdit, onDirtyChan
           <div className="flex items-start gap-3">
             <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--admin-primary)]/10 text-[var(--admin-primary)]"><Icon size={18} /></span>
             <div>
-              <p className="text-xs font-semibold text-[var(--admin-text-muted)]">Kompetenz {competency.position} / 10</p>
+              <p className="text-xs font-semibold text-[var(--admin-text-muted)]">{tx("Kompetenz {0} / 10", competency.position)}</p>
               <h2 className="text-lg font-bold text-[var(--admin-text-primary)]">{meta.name}</h2>
               <p className="text-xs text-[var(--admin-text-secondary)]" data-testid="admin-competency-summary">{contentSummary(competency)}</p>
             </div>
           </div>
           <div className="flex items-center gap-2">
             <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${competency.is_published ? "bg-emerald-500/10 text-emerald-500" : "bg-[var(--admin-hover)] text-[var(--admin-text-muted)]"}`} data-testid="admin-competency-state">
-              {competency.is_published ? "Für Schüler sichtbar" : "Verborgen"}
+              {competency.is_published ? tx("Für Schüler sichtbar") : tx("Verborgen")}
             </span>
             {canEdit && (
               <AdminButton size="sm" variant={competency.is_published ? "secondary" : "primary"} disabled={busy} data-testid="admin-competency-publish"
                            onClick={() => setConfirm(competency.is_published ? "unpublish" : "publish")}>
-                {competency.is_published ? <><EyeOff size={14} /> Verbergen</> : <><Upload size={14} /> Veröffentlichen</>}
+                {competency.is_published ? <><EyeOff size={14} />{" "}{tx("Verbergen")}</> : <><Upload size={14} />{" "}{tx("Veröffentlichen")}</>}
               </AdminButton>
             )}
           </div>
@@ -253,22 +254,22 @@ export default function CompetencyPanel({ data, competency, canEdit, onDirtyChan
 
         {empty && (
           <p className="flex items-center gap-2 rounded-xl bg-amber-500/10 p-3 text-sm text-amber-600" data-testid="admin-competency-empty">
-            <AlertTriangle size={15} /> Diese Kompetenz hat noch keinen Inhalt — Schüler sehen sie als „Nicht verfügbar“.
+            <AlertTriangle size={15} />{" "}{tx("Diese Kompetenz hat noch keinen Inhalt — Schüler sehen sie als „Nicht verfügbar“.")}
           </p>
         )}
         {message && <p className={`text-sm ${message.ok ? "text-emerald-500" : "text-[var(--admin-danger)]"}`} role="status" data-testid="admin-competency-message">{message.text}</p>}
 
         <div className="space-y-2">
-          <p className="text-sm font-semibold text-[var(--admin-text-primary)]">Text {competency.kind === "EINFUEHRUNG" ? "(Thema und Ziele)" : competency.kind === "ZUSAMMENFASSUNG" ? "(Zusammenfassung)" : "(Erklärung, optional)"}</p>
+          <p className="text-sm font-semibold text-[var(--admin-text-primary)]">{tx("Text {0}", competency.kind === "EINFUEHRUNG" ? tx("(Thema und Ziele)") : competency.kind === "ZUSAMMENFASSUNG" ? tx("(Zusammenfassung)") : tx("(Erklärung, optional)"))}</p>
           {canEdit ? (
             <>
-              <div data-testid="admin-competency-body"><RichTextEditor value={body} onChange={setBody} placeholder="Text für die Schüler…" /></div>
+              <div data-testid="admin-competency-body"><RichTextEditor value={body} onChange={setBody} placeholder={tx("Text für die Schüler…")} /></div>
               <div className="flex items-center gap-3">
                 <AdminButton size="sm" disabled={busy || !dirty} data-testid="admin-competency-save"
-                             onClick={async () => { const ok = await run(() => updateCompetency(lessonId, competency.kind, { body: body.trim() ? body : null }), "Text gespeichert."); if (ok) setSaved(body); }}>
-                  <Save size={14} /> Text speichern
+                             onClick={async () => { const ok = await run(() => updateCompetency(lessonId, competency.kind, { body: body.trim() ? body : null }), tx("Text gespeichert.")); if (ok) setSaved(body); }}>
+                  <Save size={14} />{" "}{tx("Text speichern")}
                 </AdminButton>
-                {dirty && <span className="text-xs text-amber-500" data-testid="admin-unsaved">Ungespeicherte Änderungen</span>}
+                {dirty && <span className="text-xs text-amber-500" data-testid="admin-unsaved">{tx("Ungespeicherte Änderungen")}</span>}
               </div>
             </>
           ) : (
@@ -279,10 +280,10 @@ export default function CompetencyPanel({ data, competency, canEdit, onDirtyChan
       </AdminCard>
 
       <AdminCard className="space-y-3">
-        <h3 className="font-semibold text-[var(--admin-text-primary)]">Videos dieser Kompetenz</h3>
+        <h3 className="font-semibold text-[var(--admin-text-primary)]">{tx("Videos dieser Kompetenz")}</h3>
         {videos.length === 0 ? (
           <p className="text-sm text-[var(--admin-text-muted)]">
-            Keine Videos. {competency.kind === "EINFUEHRUNG" ? "Neue Videos unten hochladen." : "Videos werden unter „Einführung“ hochgeladen und hier per Auswahl zugeordnet."}
+            {tx("Keine Videos. {0}", competency.kind === "EINFUEHRUNG" ? tx("Neue Videos unten hochladen.") : tx("Videos werden unter „Einführung“ hochgeladen und hier per Auswahl zugeordnet."))}
           </p>
         ) : (
           <ul className="space-y-2">
@@ -293,7 +294,7 @@ export default function CompetencyPanel({ data, competency, canEdit, onDirtyChan
           </ul>
         )}
         {competency.kind !== "EINFUEHRUNG" && data.videos.some((v) => v.competency !== competency.kind) && canEdit && (
-          <p className="text-xs text-[var(--admin-text-muted)]">Andere Videos der Lektion: in ihrer Kompetenz unter „Kompetenz des Videos“ hierher verschieben.</p>
+          <p className="text-xs text-[var(--admin-text-muted)]">{tx("Andere Videos der Lektion: in ihrer Kompetenz unter „Kompetenz des Videos“ hierher verschieben.")}</p>
         )}
       </AdminCard>
 
@@ -308,18 +309,18 @@ export default function CompetencyPanel({ data, competency, canEdit, onDirtyChan
       <ConfirmDialog
         open={confirm !== null}
         onOpenChange={(o) => !o && setConfirm(null)}
-        title={confirm === "publish" ? `${meta.name} veröffentlichen` : `${meta.name} verbergen`}
+        title={confirm === "publish" ? tx("{0} veröffentlichen", meta.name) : tx("{0} verbergen", meta.name)}
         description={confirm === "publish"
-          ? (empty ? "Achtung: diese Kompetenz hat noch keinen Inhalt — Schüler sehen sie als „Nicht verfügbar“." : "Die Kompetenz wird für Schüler sichtbar (sofern die Lektion veröffentlicht ist).")
-          : "Schüler sehen diese Kompetenz nicht mehr; ihre Reihenfolge bleibt erhalten."}
-        confirmLabel={confirm === "publish" ? "Veröffentlichen" : "Verbergen"}
-        pendingLabel="Wird gespeichert..."
+          ? (empty ? tx("Achtung: diese Kompetenz hat noch keinen Inhalt — Schüler sehen sie als „Nicht verfügbar“.") : tx("Die Kompetenz wird für Schüler sichtbar (sofern die Lektion veröffentlicht ist)."))
+          : tx("Schüler sehen diese Kompetenz nicht mehr; ihre Reihenfolge bleibt erhalten.")}
+        confirmLabel={confirm === "publish" ? tx("Veröffentlichen") : tx("Verbergen")}
+        pendingLabel={tx("Wird gespeichert...")}
         variant={confirm === "publish" ? "primary" : "danger"}
         isPending={busy}
         onConfirm={async () => {
           const publish = confirm === "publish";
           setConfirm(null);
-          await run(() => updateCompetency(lessonId, competency.kind, { is_published: publish }), publish ? "Veröffentlicht." : "Verborgen.");
+          await run(() => updateCompetency(lessonId, competency.kind, { is_published: publish }), publish ? tx("Veröffentlicht.") : tx("Verborgen."));
         }}
       />
     </div>

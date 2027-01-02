@@ -25,6 +25,7 @@ import {
 
 import { AdminCard } from "@/components/admin/admin-ui";
 import type { AIStats, ContentCounts, PaymentsSummary } from "@/features/admin/types/enterprise-dashboard.types";
+import { tx } from "@/lib/i18n/tx";
 
 function formatCurrency(value: number): string {
   return `${value.toLocaleString("de-DE")} UZS`;
@@ -72,40 +73,40 @@ export function OperationsSkeleton() {
 function PaymentsPanel({ payments }: { payments: PaymentsSummary }) {
   return (
     <AdminCard>
-      <h3 className="mb-4 text-sm font-semibold text-[var(--admin-text-primary)]">Payments</h3>
+      <h3 className="mb-4 text-sm font-semibold text-[var(--admin-text-primary)]">{tx("Payments")}</h3>
       <div className="grid grid-cols-2 gap-2">
-        <StatTile icon={Wallet} label="Today" value={formatCurrency(payments.today_revenue)} />
-        <StatTile icon={Wallet} label="This Week" value={formatCurrency(payments.week_revenue)} />
-        <StatTile icon={Wallet} label="This Month" value={formatCurrency(payments.month_revenue)} />
-        <StatTile icon={Clock} label="Pending" value={payments.pending_payments} />
-        <StatTile icon={RotateCcw} label="Refunds" value={payments.refunds} />
-        <StatTile icon={Crown} label="Premium Sales" value={payments.premium_sales} />
+        <StatTile icon={Wallet} label={tx("Today")} value={formatCurrency(payments.today_revenue)} />
+        <StatTile icon={Wallet} label={tx("This Week")} value={formatCurrency(payments.week_revenue)} />
+        <StatTile icon={Wallet} label={tx("This Month")} value={formatCurrency(payments.month_revenue)} />
+        <StatTile icon={Clock} label={tx("Pending")} value={payments.pending_payments} />
+        <StatTile icon={RotateCcw} label={tx("Refunds")} value={payments.refunds} />
+        <StatTile icon={Crown} label={tx("Premium Sales")} value={payments.premium_sales} />
       </div>
     </AdminCard>
   );
 }
 
 const CONTENT_DEFS: { key: keyof ContentCounts; label: string; icon: LucideIcon }[] = [
-  { key: "languages", label: "Languages", icon: Globe },
-  { key: "levels", label: "Levels", icon: Gauge },
-  { key: "modules", label: "Modules", icon: Layers3 },
-  { key: "lessons", label: "Lessons", icon: BookOpen },
-  { key: "videos", label: "Videos", icon: Video },
-  { key: "vocabulary", label: "Vocabulary", icon: SpellCheck },
-  { key: "grammar", label: "Grammar", icon: FileText },
-  { key: "reading", label: "Reading", icon: BookOpen },
-  { key: "listening", label: "Listening", icon: Headphones },
-  { key: "writing", label: "Writing", icon: PenLine },
-  { key: "speaking", label: "Speaking", icon: Mic },
-  { key: "homework", label: "Homework", icon: FolderOpen },
-  { key: "quiz", label: "Quiz", icon: HelpCircle },
-  { key: "mock_tests", label: "Mock Tests", icon: CreditCard },
+  { key: "languages", get label() { return tx("Languages"); }, icon: Globe },
+  { key: "levels", get label() { return tx("Levels"); }, icon: Gauge },
+  { key: "modules", get label() { return tx("Modules"); }, icon: Layers3 },
+  { key: "lessons", get label() { return tx("Lessons"); }, icon: BookOpen },
+  { key: "videos", get label() { return tx("Videos"); }, icon: Video },
+  { key: "vocabulary", get label() { return tx("Vocabulary"); }, icon: SpellCheck },
+  { key: "grammar", get label() { return tx("Grammar"); }, icon: FileText },
+  { key: "reading", get label() { return tx("Reading"); }, icon: BookOpen },
+  { key: "listening", get label() { return tx("Listening"); }, icon: Headphones },
+  { key: "writing", get label() { return tx("Writing"); }, icon: PenLine },
+  { key: "speaking", get label() { return tx("Speaking"); }, icon: Mic },
+  { key: "homework", get label() { return tx("Homework"); }, icon: FolderOpen },
+  { key: "quiz", get label() { return tx("Quiz"); }, icon: HelpCircle },
+  { key: "mock_tests", get label() { return tx("Mock Tests"); }, icon: CreditCard },
 ];
 
 function ContentPanel({ content }: { content: ContentCounts }) {
   return (
     <AdminCard>
-      <h3 className="mb-4 text-sm font-semibold text-[var(--admin-text-primary)]">Content</h3>
+      <h3 className="mb-4 text-sm font-semibold text-[var(--admin-text-primary)]">{tx("Content")}</h3>
       <div className="grid grid-cols-2 gap-2">
         {CONTENT_DEFS.map((def) => (
           <StatTile key={def.key} icon={def.icon} label={def.label} value={content[def.key]} />
@@ -120,19 +121,19 @@ function AiPanel({ ai }: { ai: AIStats }) {
     <AdminCard>
       <h3 className="mb-4 text-sm font-semibold text-[var(--admin-text-primary)]">AI</h3>
       <div className="grid grid-cols-2 gap-2">
-        <StatTile icon={PenLine} label="Writing Checked Today" value={ai.writing_checked_today} />
-        <StatTile icon={Mic} label="Speaking Checked Today" value={ai.speaking_checked_today} />
-        <StatTile icon={Clock} label="Pending AI Reviews" value={ai.pending_ai_reviews} />
+        <StatTile icon={PenLine} label={tx("Writing Checked Today")} value={ai.writing_checked_today} />
+        <StatTile icon={Mic} label={tx("Speaking Checked Today")} value={ai.speaking_checked_today} />
+        <StatTile icon={Clock} label={tx("Pending AI Reviews")} value={ai.pending_ai_reviews} />
         <StatTile
           icon={Sparkles}
-          label="Average AI Score"
+          label={tx("Average AI Score")}
           value={ai.average_ai_score !== null ? `${ai.average_ai_score}%` : "—"}
         />
       </div>
       {ai.pending_ai_reviews === 0 && ai.writing_checked_today === 0 && ai.speaking_checked_today === 0 && (
         <p className="mt-3 flex items-center gap-1.5 text-xs text-[var(--admin-text-muted)]">
           <Brain size={13} />
-          Noch keine KI-Bewertungen durchgeführt.
+          {tx("Noch keine KI-Bewertungen durchgeführt.")}
         </p>
       )}
     </AdminCard>

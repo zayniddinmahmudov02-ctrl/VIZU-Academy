@@ -18,6 +18,7 @@ import { useCrudList, useCrudMutations } from "@/features/admin/hooks/use-crud";
 import { languagesApi } from "@/features/admin/services/languages-service";
 import { levelsApi } from "@/features/admin/services/levels-service";
 import type { Level } from "@/features/admin/types/content.types";
+import { tx } from "@/lib/i18n/tx";
 
 const EMPTY_FORM = {
   language_id: "",
@@ -80,18 +81,18 @@ export default function LevelsPage() {
       }
       setDialogOpen(false);
     } catch {
-      setError("Speichern fehlgeschlagen.");
+      setError(tx("Speichern fehlgeschlagen."));
     }
   }
 
   const columns: DataTableColumn<Level>[] = [
-    { key: "level", header: "Level", render: (item) => <span className="font-semibold">{item.level}</span> },
-    { key: "title", header: "Titel", render: (item) => item.title },
-    { key: "language", header: "Sprache", render: (item) => languageMap.get(item.language_id) ?? "—" },
-    { key: "order", header: "Reihenfolge", render: (item) => item.order_index },
+    { key: "level", header: tx("Level"), render: (item) => <span className="font-semibold">{item.level}</span> },
+    { key: "title", header: tx("Titel"), render: (item) => item.title },
+    { key: "language", header: tx("Sprache"), render: (item) => languageMap.get(item.language_id) ?? "—" },
+    { key: "order", header: tx("Reihenfolge"), render: (item) => item.order_index },
     {
       key: "is_active",
-      header: "Status",
+      header: tx("Status"),
       render: (item) => (
         <span
           className={`rounded-full px-2.5 py-1 text-xs font-semibold ${
@@ -100,7 +101,7 @@ export default function LevelsPage() {
               : "bg-white/5 text-[var(--admin-text-muted)]"
           }`}
         >
-          {item.is_active ? "Aktiv" : "Inaktiv"}
+          {item.is_active ? tx("Aktiv") : tx("Inaktiv")}
         </span>
       ),
     },
@@ -109,12 +110,12 @@ export default function LevelsPage() {
   return (
     <div>
       <AdminPageHeader
-        title="Levels"
-        description="Sprachniveaus (A1, A2, B1, ...) je Sprache."
+        title={tx("Levels")}
+        description={tx("Sprachniveaus (A1, A2, B1, ...) je Sprache.")}
         action={
           <AdminButton onClick={openCreate} disabled={!languages || languages.length === 0}>
             <Plus size={16} />
-            Neues Level
+            {tx("Neues Level")}
           </AdminButton>
         }
       />
@@ -128,25 +129,25 @@ export default function LevelsPage() {
         onDelete={setDeleting}
         emptyMessage={
           languages && languages.length === 0
-            ? "Lege zuerst eine Sprache an, bevor du Levels erstellst."
-            : "Noch keine Levels angelegt."
+            ? tx("Lege zuerst eine Sprache an, bevor du Levels erstellst.")
+            : tx("Noch keine Levels angelegt.")
         }
       />
 
       <FormDialog
         open={dialogOpen}
         onOpenChange={setDialogOpen}
-        title={editing ? "Level bearbeiten" : "Neues Level"}
+        title={editing ? tx("Level bearbeiten") : tx("Neues Level")}
         footer={
           <>
             <AdminButton variant="ghost" onClick={() => setDialogOpen(false)}>
-              Abbrechen
+              {tx("Abbrechen")}
             </AdminButton>
             <AdminButton
               onClick={handleSubmit}
               disabled={create.isPending || update.isPending || !form.level || !form.title}
             >
-              {create.isPending || update.isPending ? "Wird gespeichert..." : "Speichern"}
+              {create.isPending || update.isPending ? tx("Wird gespeichert...") : tx("Speichern")}
             </AdminButton>
           </>
         }
@@ -156,7 +157,7 @@ export default function LevelsPage() {
 
           {!editing && (
             <div>
-              <AdminLabel>Sprache</AdminLabel>
+              <AdminLabel>{tx("Sprache")}</AdminLabel>
               <AdminSelect
                 value={form.language_id}
                 onChange={(e) => setForm({ ...form, language_id: e.target.value })}
@@ -171,7 +172,7 @@ export default function LevelsPage() {
           )}
 
           <div>
-            <AdminLabel>Level (z. B. A1, B2)</AdminLabel>
+            <AdminLabel>{tx("Level (z. B. A1, B2)")}</AdminLabel>
             <AdminInput
               value={form.level}
               onChange={(e) => setForm({ ...form, level: e.target.value })}
@@ -180,16 +181,16 @@ export default function LevelsPage() {
           </div>
 
           <div>
-            <AdminLabel>Titel</AdminLabel>
+            <AdminLabel>{tx("Titel")}</AdminLabel>
             <AdminInput
               value={form.title}
               onChange={(e) => setForm({ ...form, title: e.target.value })}
-              placeholder="Grundlagen Deutsch A1"
+              placeholder={tx("Grundlagen Deutsch A1")}
             />
           </div>
 
           <div>
-            <AdminLabel>Beschreibung</AdminLabel>
+            <AdminLabel>{tx("Beschreibung")}</AdminLabel>
             <AdminInput
               value={form.description}
               onChange={(e) => setForm({ ...form, description: e.target.value })}
@@ -197,7 +198,7 @@ export default function LevelsPage() {
           </div>
 
           <div>
-            <AdminLabel>Reihenfolge</AdminLabel>
+            <AdminLabel>{tx("Reihenfolge")}</AdminLabel>
             <AdminInput
               type="number"
               value={form.order_index}
@@ -210,7 +211,7 @@ export default function LevelsPage() {
               checked={form.is_active}
               onCheckedChange={(checked) => setForm({ ...form, is_active: checked })}
             />
-            <span className="text-sm text-[var(--admin-text-secondary)]">Aktiv</span>
+            <span className="text-sm text-[var(--admin-text-secondary)]">{tx("Aktiv")}</span>
           </label>
         </div>
       </FormDialog>
@@ -218,8 +219,8 @@ export default function LevelsPage() {
       <ConfirmDialog
         open={!!deleting}
         onOpenChange={(open) => !open && setDeleting(null)}
-        title="Level löschen"
-        description={`"${deleting?.title}" wird dauerhaft gelöscht, inklusive aller Module und Lektionen.`}
+        title={tx("Level löschen")}
+        description={tx("\"{0}\" wird dauerhaft gelöscht, inklusive aller Module und Lektionen.", deleting?.title)}
         isPending={remove.isPending}
         onConfirm={async () => {
           if (!deleting) return;

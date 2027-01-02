@@ -8,14 +8,15 @@ import { AdminButton, AdminPageHeader, AdminSelect } from "@/components/admin/ad
 import ConfirmDialog from "@/components/admin/confirm-dialog";
 import { deleteMediaAsset, listMediaAssets, uploadMediaAsset } from "@/features/admin/lib/upload";
 import type { MediaAsset } from "@/features/admin/types/content.types";
+import { tx } from "@/lib/i18n/tx";
 
 const FOLDERS = [
-  { value: "", label: "Alle Ordner" },
-  { value: "videos", label: "Videos" },
-  { value: "audio", label: "Audio" },
-  { value: "images", label: "Bilder" },
-  { value: "documents", label: "Dokumente" },
-  { value: "thumbnails", label: "Thumbnails" },
+  { value: "", get label() { return tx("Alle Ordner"); } },
+  { value: "videos", get label() { return tx("Videos"); } },
+  { value: "audio", get label() { return tx("Audio"); } },
+  { value: "images", get label() { return tx("Bilder"); } },
+  { value: "documents", get label() { return tx("Dokumente"); } },
+  { value: "thumbnails", get label() { return tx("Thumbnails"); } },
 ];
 
 const MEDIA_ICONS: Record<string, typeof Film> = {
@@ -61,8 +62,8 @@ export default function MediaLibraryPage() {
   return (
     <div>
       <AdminPageHeader
-        title="Media Library"
-        description="Zentrale Ablage für Videos, Audio, Bilder und Dokumente."
+        title={tx("Media Library")}
+        description={tx("Zentrale Ablage für Videos, Audio, Bilder und Dokumente.")}
         action={
           <div className="flex items-center gap-2">
             <AdminSelect
@@ -70,15 +71,15 @@ export default function MediaLibraryPage() {
               onChange={(e) => setUploadFolder(e.target.value as typeof uploadFolder)}
               className="w-40"
             >
-              <option value="images">Bilder</option>
-              <option value="audio">Audio</option>
-              <option value="videos">Videos</option>
-              <option value="documents">Dokumente</option>
-              <option value="thumbnails">Thumbnails</option>
+              <option value="images">{tx("Bilder")}</option>
+              <option value="audio">{tx("Audio")}</option>
+              <option value="videos">{tx("Videos")}</option>
+              <option value="documents">{tx("Dokumente")}</option>
+              <option value="thumbnails">{tx("Thumbnails")}</option>
             </AdminSelect>
             <AdminButton onClick={() => fileInputRef.current?.click()} disabled={uploadMutation.isPending}>
               <Upload size={15} />
-              {uploadMutation.isPending ? "Wird hochgeladen..." : "Hochladen"}
+              {uploadMutation.isPending ? tx("Wird hochgeladen...") : tx("Hochladen")}
             </AdminButton>
             <input
               ref={fileInputRef}
@@ -118,7 +119,7 @@ export default function MediaLibraryPage() {
 
       {!isLoading && (!data || data.length === 0) && (
         <p className="rounded-2xl bg-[var(--admin-card)] p-10 text-center text-sm text-[var(--admin-text-muted)] ring-1 ring-[var(--admin-border)]">
-          Keine Dateien gefunden.
+          {tx("Keine Dateien gefunden.")}
         </p>
       )}
 
@@ -149,7 +150,7 @@ export default function MediaLibraryPage() {
                 </div>
                 <button
                   onClick={() => setDeleting(asset)}
-                  aria-label="Löschen"
+                  aria-label={tx("Löschen")}
                   className="absolute right-2 top-2 flex h-7 w-7 items-center justify-center rounded-lg bg-black/50 text-white opacity-0 transition group-hover:opacity-100 hover:bg-[var(--admin-danger)]"
                 >
                   <Trash2 size={13} />
@@ -163,8 +164,8 @@ export default function MediaLibraryPage() {
       <ConfirmDialog
         open={!!deleting}
         onOpenChange={(open) => !open && setDeleting(null)}
-        title="Datei löschen"
-        description={`"${deleting?.filename}" wird dauerhaft aus der Medienbibliothek entfernt.`}
+        title={tx("Datei löschen")}
+        description={tx("\"{0}\" wird dauerhaft aus der Medienbibliothek entfernt.", deleting?.filename)}
         isPending={deleteMutation.isPending}
         onConfirm={() => deleting && deleteMutation.mutate(deleting.id)}
       />

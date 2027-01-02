@@ -22,14 +22,14 @@ import AiTaskFields, { aiFormFrom, aiPayload, DEFAULT_WRITING_RUBRIC, EMPTY_AI_F
 import { useLevelDefaultRubric } from "../lesson-skills/shared";
 
 export const TEXT_TYPES: { value: WritingTextType; label: string }[] = [
-  { value: "message", label: "Nachricht" },
-  { value: "email", label: "E-Mail" },
-  { value: "letter", label: "Brief" },
-  { value: "description", label: "Beschreibung" },
-  { value: "opinion", label: "Meinung / Stellungnahme" },
-  { value: "essay", label: "Essay / Erörterung" },
-  { value: "report", label: "Bericht" },
-  { value: "other", label: "Andere" },
+  { value: "message", get label() { return tx("Nachricht"); } },
+  { value: "email", get label() { return tx("E-Mail"); } },
+  { value: "letter", get label() { return tx("Brief"); } },
+  { value: "description", get label() { return tx("Beschreibung"); } },
+  { value: "opinion", get label() { return tx("Meinung / Stellungnahme"); } },
+  { value: "essay", get label() { return tx("Essay / Erörterung"); } },
+  { value: "report", get label() { return tx("Bericht"); } },
+  { value: "other", get label() { return tx("Andere"); } },
 ];
 
 type Writing = AdminWritingTask;
@@ -47,6 +47,7 @@ function fromLocalInput(value: string): string | null {
 }
 
 import LessonPicker from "./lesson-picker";
+import { tx } from "@/lib/i18n/tx";
 
 const EMPTY_FORM = {
   lesson_id: "",
@@ -72,12 +73,12 @@ type WritingCompetency = "GRAMMATIK" | "WORTSCHATZ" | "LESEN";
 // "" = Schreiben. A written task of another competency is shown, counted and
 // analysed only there (backend writings.competency) — never under Schreiben.
 const COMPETENCIES: { value: WritingCompetency | ""; label: string }[] = [
-  { value: "", label: "Schreiben" },
-  { value: "WORTSCHATZ", label: "Wortschatz (Wortschatz-Aufgabe)" },
-  { value: "GRAMMATIK", label: "Grammatik (schriftliche Übung)" },
-  { value: "LESEN", label: "Lesen (Fragen zum Text)" },
+  { value: "", get label() { return tx("Schreiben"); } },
+  { value: "WORTSCHATZ", get label() { return tx("Wortschatz (Wortschatz-Aufgabe)"); } },
+  { value: "GRAMMATIK", get label() { return tx("Grammatik (schriftliche Übung)"); } },
+  { value: "LESEN", get label() { return tx("Lesen (Fragen zum Text)"); } },
 ];
-const COMPETENCY_LABEL: Record<string, string> = { SCHREIBEN: "Schreiben", WORTSCHATZ: "Wortschatz", GRAMMATIK: "Grammatik", LESEN: "Lesen" };
+const COMPETENCY_LABEL: Record<string, string> = { get SCHREIBEN() { return tx("Schreiben"); }, get WORTSCHATZ() { return tx("Wortschatz"); }, get GRAMMATIK() { return tx("Grammatik"); }, get LESEN() { return tx("Lesen"); } };
 
 /** `competency` (LMS competency panel): only that competency's written tasks,
  * and a new task is created in it. Without it (lesson page / global list):
@@ -143,7 +144,7 @@ export default function WritingManager({ lessonId, competency }: { lessonId?: st
       return;
     }
     if (form.min_words !== null && form.max_words !== null && form.min_words > form.max_words) {
-      setError("Min. Wörter darf nicht größer als Max. Wörter sein.");
+      setError(tx("Min. Wörter darf nicht größer als Max. Wörter sein."));
       return;
     }
     const { lesson_id, ai, helper_words, image_url, opens_at, closes_at, text_type, audience, time_limit_minutes, competency, ...rest } = form;
@@ -167,7 +168,7 @@ export default function WritingManager({ lessonId, competency }: { lessonId?: st
       }
       setDialogOpen(false);
     } catch (err) {
-      setError(apiErrorMessage(err, "Speichern fehlgeschlagen."));
+      setError(apiErrorMessage(err, tx("Speichern fehlgeschlagen.")));
     }
   }
 
@@ -183,10 +184,10 @@ export default function WritingManager({ lessonId, competency }: { lessonId?: st
   }
 
   const columns: DataTableColumn<Writing>[] = [
-    { key: "title", header: "Thema", render: (item) => item.title },
+    { key: "title", header: tx("Thema"), render: (item) => item.title },
     {
       key: "competency",
-      header: "Kompetenz",
+      header: tx("Kompetenz"),
       render: (item) => (
         <span className="text-xs font-semibold text-[var(--admin-text-secondary)]" data-testid="writing-competency">
           {COMPETENCY_LABEL[item.competency ?? "SCHREIBEN"]}
@@ -195,24 +196,24 @@ export default function WritingManager({ lessonId, competency }: { lessonId?: st
     },
     {
       key: "words",
-      header: "Wortanzahl",
-      render: (item) => wordRange(item.min_words, item.max_words) ?? "ohne Grenze",
+      header: tx("Wortanzahl"),
+      render: (item) => wordRange(item.min_words, item.max_words) ?? tx("ohne Grenze"),
     },
     {
       key: "ai",
-      header: "Bewertung",
+      header: tx("Bewertung"),
       render: (item) =>
         item.ai_evaluation_enabled ? (
           <span className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--admin-primary)]">
-            <Sparkles size={12} /> KI · {item.max_attempts} Versuche
+            <Sparkles size={12} />{" "}{tx("KI · {0} Versuche", item.max_attempts)}
           </span>
         ) : (
-          <span className="text-xs text-[var(--admin-text-muted)]">Lehrkraft</span>
+          <span className="text-xs text-[var(--admin-text-muted)]">{tx("Lehrkraft")}</span>
         ),
     },
     {
       key: "is_published",
-      header: "Status",
+      header: tx("Status"),
       render: (item) => (
         <span
           className={`rounded-full px-2.5 py-1 text-xs font-semibold ${
@@ -221,7 +222,7 @@ export default function WritingManager({ lessonId, competency }: { lessonId?: st
               : "bg-white/5 text-[var(--admin-text-muted)]"
           }`}
         >
-          {item.is_published ? "Veröffentlicht" : "Entwurf"}
+          {item.is_published ? tx("Veröffentlicht") : tx("Entwurf")}
         </span>
       ),
     },
@@ -234,9 +235,9 @@ export default function WritingManager({ lessonId, competency }: { lessonId?: st
           onClick={() => duplicate(item)}
           disabled={duplicating === item.id}
           className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--admin-text-secondary)] hover:text-[var(--admin-text-primary)]"
-          title="Duplizieren (Kopie ist verborgen)"
+          title={tx("Duplizieren (Kopie ist verborgen)")}
         >
-          <Copy size={13} /> Duplizieren
+          <Copy size={13} />{" "}{tx("Duplizieren")}
         </button>
       ),
     },
@@ -247,7 +248,7 @@ export default function WritingManager({ lessonId, competency }: { lessonId?: st
       <div className="mb-4 flex justify-end">
         <AdminButton onClick={openCreate}>
           <Plus size={16} />
-          Neues Schreib-Thema
+          {tx("Neues Schreib-Thema")}
         </AdminButton>
       </div>
 
@@ -258,24 +259,24 @@ export default function WritingManager({ lessonId, competency }: { lessonId?: st
         getRowId={(item) => item.id}
         onEdit={openEdit}
         onDelete={setDeleting}
-        emptyMessage="Noch keine Schreib-Themen angelegt."
+        emptyMessage={tx("Noch keine Schreib-Themen angelegt.")}
       />
 
       <FormDialog
         open={dialogOpen}
         onOpenChange={setDialogOpen}
-        title={editing ? "Schreib-Thema bearbeiten" : "Neues Schreib-Thema"}
+        title={editing ? tx("Schreib-Thema bearbeiten") : tx("Neues Schreib-Thema")}
         size="lg"
         footer={
           <>
             <AdminButton variant="ghost" onClick={() => setDialogOpen(false)}>
-              Abbrechen
+              {tx("Abbrechen")}
             </AdminButton>
             <AdminButton
               onClick={handleSubmit}
               disabled={create.isPending || update.isPending || !form.title || !form.lesson_id}
             >
-              {create.isPending || update.isPending ? "Wird gespeichert..." : "Speichern"}
+              {create.isPending || update.isPending ? tx("Wird gespeichert...") : tx("Speichern")}
             </AdminButton>
           </>
         }
@@ -292,21 +293,21 @@ export default function WritingManager({ lessonId, competency }: { lessonId?: st
 
           <div>
             <label className="mb-1.5 block text-sm font-medium text-[var(--admin-text-primary)]">
-              Thema
+              {tx("Thema")}
             </label>
             <AdminInput
               value={form.title}
               onChange={(e) => setForm({ ...form, title: e.target.value })}
-              placeholder="Schreib einen Brief an einen Freund"
+              placeholder={tx("Schreib einen Brief an einen Freund")}
             />
           </div>
 
           <div>
-            <label className="mb-1.5 block text-sm font-medium text-[var(--admin-text-primary)]">Kompetenz</label>
+            <label className="mb-1.5 block text-sm font-medium text-[var(--admin-text-primary)]">{tx("Kompetenz")}</label>
             <AdminSelect
               value={form.competency}
               onChange={(e) => setForm({ ...form, competency: e.target.value as WritingCompetency | "" })}
-              aria-label="Kompetenz"
+              aria-label={tx("Kompetenz")}
               data-testid="writing-competency-select"
             >
               {COMPETENCIES.map((c) => (
@@ -314,42 +315,42 @@ export default function WritingManager({ lessonId, competency }: { lessonId?: st
               ))}
             </AdminSelect>
             <p className="mt-1 text-xs text-[var(--admin-text-muted)]">
-              Erscheint nur in dieser Kompetenz. Bewertung: Schreiben mit dem Schreiben-Raster des Niveaus, sonst mit dem Raster der Kompetenz.
+              {tx("Erscheint nur in dieser Kompetenz. Bewertung: Schreiben mit dem Schreiben-Raster des Niveaus, sonst mit dem Raster der Kompetenz.")}
             </p>
           </div>
 
           <div>
             <label className="mb-1.5 block text-sm font-medium text-[var(--admin-text-primary)]">
-              Anweisungen
+              {tx("Anweisungen")}
             </label>
             <AdminTextarea
               rows={4}
               value={form.instruction}
               onChange={(e) => setForm({ ...form, instruction: e.target.value })}
-              placeholder="Beschreibe, was der Text enthalten soll..."
+              placeholder={tx("Beschreibe, was der Text enthalten soll...")}
             />
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <div>
               <label className="mb-1.5 block text-sm font-medium text-[var(--admin-text-primary)]">
-                Min. Wörter
+                {tx("Min. Wörter")}
               </label>
               <AdminInput
                 type="number"
                 value={form.min_words ?? ""}
-                placeholder="ohne Grenze"
+                placeholder={tx("ohne Grenze")}
                 onChange={(e) => setForm({ ...form, min_words: e.target.value === "" ? null : Number(e.target.value) })}
               />
             </div>
             <div>
               <label className="mb-1.5 block text-sm font-medium text-[var(--admin-text-primary)]">
-                Max. Wörter
+                {tx("Max. Wörter")}
               </label>
               <AdminInput
                 type="number"
                 value={form.max_words ?? ""}
-                placeholder="ohne Grenze"
+                placeholder={tx("ohne Grenze")}
                 onChange={(e) => setForm({ ...form, max_words: e.target.value === "" ? null : Number(e.target.value) })}
               />
             </div>
@@ -357,11 +358,11 @@ export default function WritingManager({ lessonId, competency }: { lessonId?: st
 
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
             <div>
-              <label className="mb-1.5 block text-sm font-medium text-[var(--admin-text-primary)]">Textsorte</label>
+              <label className="mb-1.5 block text-sm font-medium text-[var(--admin-text-primary)]">{tx("Textsorte")}</label>
               <AdminSelect
                 value={form.text_type}
                 onChange={(e) => setForm({ ...form, text_type: e.target.value as WritingTextType | "" })}
-                aria-label="Textsorte"
+                aria-label={tx("Textsorte")}
               >
                 <option value="">—</option>
                 {TEXT_TYPES.map((t) => (
@@ -372,17 +373,17 @@ export default function WritingManager({ lessonId, competency }: { lessonId?: st
               </AdminSelect>
             </div>
             <div className="sm:col-span-2">
-              <label className="mb-1.5 block text-sm font-medium text-[var(--admin-text-primary)]">Adressat / Situation (optional)</label>
+              <label className="mb-1.5 block text-sm font-medium text-[var(--admin-text-primary)]">{tx("Adressat / Situation (optional)")}</label>
               <AdminInput
                 value={form.audience}
                 onChange={(e) => setForm({ ...form, audience: e.target.value })}
-                placeholder="eine Freundin; der Vermieter; ein Forum …"
+                placeholder={tx("eine Freundin; der Vermieter; ein Forum …")}
               />
             </div>
           </div>
 
           <div className="w-56">
-            <label className="mb-1.5 block text-sm font-medium text-[var(--admin-text-primary)]">Empfohlene Zeit (Min., optional)</label>
+            <label className="mb-1.5 block text-sm font-medium text-[var(--admin-text-primary)]">{tx("Empfohlene Zeit (Min., optional)")}</label>
             <AdminInput
               type="number"
               min={1}
@@ -394,18 +395,18 @@ export default function WritingManager({ lessonId, competency }: { lessonId?: st
 
           <div>
             <label className="mb-1.5 block text-sm font-medium text-[var(--admin-text-primary)]">
-              Hilfswörter (optional)
+              {tx("Hilfswörter (optional)")}
             </label>
             <AdminInput
               value={form.helper_words}
               onChange={(e) => setForm({ ...form, helper_words: e.target.value })}
-              placeholder="heißen, kommen aus, wohnen in, sprechen"
+              placeholder={tx("heißen, kommen aus, wohnen in, sprechen")}
             />
           </div>
 
           <div>
             <label className="mb-1.5 block text-sm font-medium text-[var(--admin-text-primary)]">
-              Bild-URL (optional)
+              {tx("Bild-URL (optional)")}
             </label>
             <AdminInput
               value={form.image_url}
@@ -417,13 +418,13 @@ export default function WritingManager({ lessonId, competency }: { lessonId?: st
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div>
               <label className="mb-1.5 block text-sm font-medium text-[var(--admin-text-primary)]">
-                Geöffnet ab (optional)
+                {tx("Geöffnet ab (optional)")}
               </label>
               <AdminInput type="datetime-local" value={form.opens_at} onChange={(e) => setForm({ ...form, opens_at: e.target.value })} />
             </div>
             <div>
               <label className="mb-1.5 block text-sm font-medium text-[var(--admin-text-primary)]">
-                Geschlossen ab (optional)
+                {tx("Geschlossen ab (optional)")}
               </label>
               <AdminInput type="datetime-local" value={form.closes_at} onChange={(e) => setForm({ ...form, closes_at: e.target.value })} />
             </div>
@@ -436,7 +437,7 @@ export default function WritingManager({ lessonId, competency }: { lessonId?: st
               checked={form.is_published}
               onCheckedChange={(checked) => setForm({ ...form, is_published: checked })}
             />
-            <span className="text-sm text-[var(--admin-text-secondary)]">Veröffentlicht</span>
+            <span className="text-sm text-[var(--admin-text-secondary)]">{tx("Veröffentlicht")}</span>
           </label>
         </div>
       </FormDialog>
@@ -444,8 +445,8 @@ export default function WritingManager({ lessonId, competency }: { lessonId?: st
       <ConfirmDialog
         open={!!deleting}
         onOpenChange={(open) => !open && setDeleting(null)}
-        title="Schreib-Thema löschen"
-        description={`"${deleting?.title}" wird dauerhaft gelöscht.`}
+        title={tx("Schreib-Thema löschen")}
+        description={tx("\"{0}\" wird dauerhaft gelöscht.", deleting?.title)}
         isPending={remove.isPending}
         onConfirm={async () => {
           if (!deleting) return;

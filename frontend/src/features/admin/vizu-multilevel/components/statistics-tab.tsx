@@ -8,8 +8,9 @@ import { getVizuMultilevelStatistics } from "@/features/admin/vizu-multilevel/se
 
 import VizuMultilevelResultsTab from "./results-tab";
 import { ProgressBar, SKILL_LABELS, StatCard, StatsSkeleton } from "./shared";
+import { tx } from "@/lib/i18n/tx";
 
-const RESULT_LABELS: Record<string, string> = { BELOW_A1: "Below A1" };
+const RESULT_LABELS: Record<string, string> = { get BELOW_A1() { return tx("Below A1"); } };
 
 /** Real aggregates only — with no data every number is 0 (nothing is
  * faked). Below-A1 and abandoned attempts are not kept per student; they
@@ -29,18 +30,18 @@ export default function VizuMultilevelStatisticsTab() {
       ) : (
         <>
           <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-            <StatCard icon={Users} label="Versuche gesamt" value={String(stats.total_attempts)} />
-            <StatCard icon={CheckCircle2} label="Abgeschlossen" value={String(stats.completed_attempts)} />
-            <StatCard icon={UserX} label="Abgebrochen" value={String(stats.abandoned_attempts)} />
-            <StatCard icon={Clock} label="Laufend" value={String(stats.in_progress_attempts)} />
-            <StatCard icon={Hourglass} label="Wartet auf Bewertung" value={String(stats.pending_review_attempts)} />
-            <StatCard icon={TrendingUp} label="Ø Ergebnis" value={`${stats.average_score_percent}%`} />
-            <StatCard icon={Percent} label="Abschlussquote" value={`${stats.completion_rate_percent}%`} />
+            <StatCard icon={Users} label={tx("Versuche gesamt")} value={String(stats.total_attempts)} />
+            <StatCard icon={CheckCircle2} label={tx("Abgeschlossen")} value={String(stats.completed_attempts)} />
+            <StatCard icon={UserX} label={tx("Abgebrochen")} value={String(stats.abandoned_attempts)} />
+            <StatCard icon={Clock} label={tx("Laufend")} value={String(stats.in_progress_attempts)} />
+            <StatCard icon={Hourglass} label={tx("Wartet auf Bewertung")} value={String(stats.pending_review_attempts)} />
+            <StatCard icon={TrendingUp} label={tx("Ø Ergebnis")} value={`${stats.average_score_percent}%`} />
+            <StatCard icon={Percent} label={tx("Abschlussquote")} value={`${stats.completion_rate_percent}%`} />
           </div>
 
           <div className="grid gap-4 lg:grid-cols-2">
             <AdminCard>
-              <h3 className="mb-4 text-sm font-semibold text-[var(--admin-text-primary)]">Ergebnisse nach Niveau</h3>
+              <h3 className="mb-4 text-sm font-semibold text-[var(--admin-text-primary)]">{tx("Ergebnisse nach Niveau")}</h3>
               <div className="space-y-3.5">
                 {stats.results.map((r) => (
                   <ProgressBar
@@ -54,14 +55,14 @@ export default function VizuMultilevelStatisticsTab() {
             </AdminCard>
 
             <AdminCard>
-              <h3 className="mb-4 text-sm font-semibold text-[var(--admin-text-primary)]">Ø Ergebnis je Kompetenz</h3>
+              <h3 className="mb-4 text-sm font-semibold text-[var(--admin-text-primary)]">{tx("Ø Ergebnis je Kompetenz")}</h3>
               <div className="space-y-3.5">
                 {stats.competency_averages.map((c) => (
                   <ProgressBar
                     key={c.skill}
                     label={SKILL_LABELS[c.skill] ?? c.skill}
                     percent={c.average_percent}
-                    right={`${c.average_percent}% · ${c.finished_count} Versuch(e)`}
+                    right={tx("{0}% · {1} Versuch(e)", c.average_percent, c.finished_count)}
                   />
                 ))}
               </div>

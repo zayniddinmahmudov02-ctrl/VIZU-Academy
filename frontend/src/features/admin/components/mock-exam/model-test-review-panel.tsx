@@ -12,6 +12,7 @@ import {
 } from "@/features/admin/services/mock-exam-service";
 import { apiErrorMessage } from "@/features/admin/services/lesson-skills-admin-service";
 import type { ModelTest } from "@/features/admin/types/mock-exam.types";
+import { tx } from "@/lib/i18n/tx";
 
 // Status + publish/hide, source PDF, admin check-list and readiness (keys / audio) of one Modelltest.
 // Publishing is refused by the backend (MODEL_TEST_NOT_READY) while a key or a Hören audio is missing — except for Multilevel
@@ -33,7 +34,7 @@ export default function ModelTestReviewPanel({ modelTest }: { modelTest: ModelTe
       await mockExamModelTestsApi.update(modelTest.id, { status: published ? "DRAFT" : "PUBLISHED" });
       await queryClient.invalidateQueries({ queryKey: ["mock-exam-model-tests"] });
     } catch (err) {
-      setError(apiErrorMessage(err, "Status konnte nicht geändert werden."));
+      setError(apiErrorMessage(err, tx("Status konnte nicht geändert werden.")));
     } finally {
       setBusy(false);
     }
@@ -50,7 +51,7 @@ export default function ModelTestReviewPanel({ modelTest }: { modelTest: ModelTe
       setTimeout(() => URL.revokeObjectURL(url), 60_000);
     } catch (err) {
       tab?.close();
-      setError(apiErrorMessage(err, "PDF konnte nicht geladen werden."));
+      setError(apiErrorMessage(err, tx("PDF konnte nicht geladen werden.")));
     }
   }
 
@@ -64,21 +65,21 @@ export default function ModelTestReviewPanel({ modelTest }: { modelTest: ModelTe
             published ? "bg-[var(--admin-accent)]/15 text-[var(--admin-accent)]" : "bg-white/5 text-[var(--admin-text-muted)]"
           }`}
         >
-          {published ? "Veröffentlicht" : modelTest.status === "ARCHIVED" ? "Archiviert" : "Entwurf (für Schüler unsichtbar)"}
+          {published ? tx("Veröffentlicht") : modelTest.status === "ARCHIVED" ? tx("Archiviert") : tx("Entwurf (für Schüler unsichtbar)")}
         </span>
         <AdminButton size="sm" variant={published ? "secondary" : "primary"} onClick={toggleStatus} disabled={busy} data-testid="toggle-publish">
           {published ? <EyeOff size={14} /> : <Eye size={14} />}
-          {published ? "Verbergen" : "Veröffentlichen"}
+          {published ? tx("Verbergen") : tx("Veröffentlichen")}
         </AdminButton>
         {review?.has_source_pdf && (
           <AdminButton size="sm" variant="secondary" onClick={openPdf} data-testid="open-source-pdf">
             <FileText size={14} />
-            PDF ansehen
+            {tx("PDF ansehen")}
           </AdminButton>
         )}
         {review?.source_pdf_name && <span className="text-xs text-[var(--admin-text-muted)]">{review.source_pdf_name}</span>}
         {review?.origin === "vizu" && (
-          <span className="text-xs text-[var(--admin-text-muted)]">Von VIZU erstellt — kein offizielles Prüfungsmaterial</span>
+          <span className="text-xs text-[var(--admin-text-muted)]">{tx("Von VIZU erstellt — kein offizielles Prüfungsmaterial")}</span>
         )}
       </div>
 
@@ -88,31 +89,30 @@ export default function ModelTestReviewPanel({ modelTest }: { modelTest: ModelTe
         <div className="flex flex-wrap gap-x-6 gap-y-1 text-sm">
           <span className="flex items-center gap-1.5 text-[var(--admin-text-primary)]">
             {r.missing_keys.length ? <AlertTriangle size={14} className="text-[#f59e0b]" /> : <CheckCircle2 size={14} className="text-[var(--admin-accent)]" />}
-            Lösungen: {r.keys_set} / {r.questions}
+            {tx("Lösungen: {0} / {1}", r.keys_set, r.questions)}
           </span>
           <span className="flex items-center gap-1.5 text-[var(--admin-text-primary)]">
             {r.missing_audio.length ? <AlertTriangle size={14} className="text-[#f59e0b]" /> : <CheckCircle2 size={14} className="text-[var(--admin-accent)]" />}
-            Hören-Audio fehlt: {r.missing_audio.length ? r.missing_audio.join(", ") : "—"}
+            {tx("Hören-Audio fehlt: {0}", r.missing_audio.length ? r.missing_audio.join(", ") : "—")}
           </span>
           {r.missing_sections?.length > 0 && (
             <span className="flex items-center gap-1.5 text-[var(--admin-text-primary)]" data-testid="missing-sections">
               <AlertTriangle size={14} className="text-[#f59e0b]" />
-              Prüfung unvollständig: {r.missing_sections.join("; ")}
+              {tx("Prüfung unvollständig: {0}", r.missing_sections.join("; "))}
             </span>
           )}
         </div>
       )}
       {r?.warn_only && (r.warnings?.length ?? 0) > 0 && (
         <p className="rounded-lg bg-[#f59e0b]/10 px-3 py-2 text-xs text-[var(--admin-text-secondary)]" data-testid="publish-warnings">
-          <span className="font-semibold text-[#f59e0b]">Nur Warnungen — Veröffentlichen ist möglich: </span>
-          {r.warnings!.join(" · ")}. Fragen ohne Lösung werden nicht gewertet; Hören-Teile ohne Audio erscheinen ohne Player.
+          {tx("{0}{1}. Fragen ohne Lösung werden nicht gewertet; Hören-Teile ohne Audio erscheinen ohne Player.", <span className="font-semibold text-[#f59e0b]">{tx("Nur Warnungen — Veröffentlichen ist möglich:")}{" "}</span>, r.warnings!.join(" · "))}
         </p>
       )}
 
       {review && review.review.length > 0 && (
         <details open={review.review.length <= 6}>
           <summary className="cursor-pointer text-sm font-semibold text-[var(--admin-text-primary)]">
-            Prüfliste ({review.review.length})
+            {tx("Prüfliste ({0})", review.review.length)}
           </summary>
           <ul className="mt-2 space-y-1.5" data-testid="review-list">
             {review.review.map((item, i) => (

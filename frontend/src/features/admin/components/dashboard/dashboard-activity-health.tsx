@@ -18,6 +18,7 @@ import {
 
 import { AdminCard } from "@/components/admin/admin-ui";
 import type { DashboardActivityItem, ServerHealth as ServerHealthType } from "@/features/admin/types/enterprise-dashboard.types";
+import { tx } from "@/lib/i18n/tx";
 
 const ACTIVITY_ICONS: Record<string, LucideIcon> = {
   registration: UserPlus,
@@ -31,7 +32,7 @@ const ACTIVITY_ICONS: Record<string, LucideIcon> = {
 function timeAgo(timestamp: string): string {
   const diffMs = Date.now() - new Date(timestamp).getTime();
   const minutes = Math.floor(diffMs / 60000);
-  if (minutes < 1) return "just now";
+  if (minutes < 1) return tx("just now");
   if (minutes < 60) return `${minutes}m ago`;
   const hours = Math.floor(minutes / 60);
   if (hours < 24) return `${hours}h ago`;
@@ -59,9 +60,9 @@ export function ActivityHealthSkeleton() {
 function RecentActivity({ items }: { items: DashboardActivityItem[] }) {
   return (
     <AdminCard>
-      <h3 className="mb-4 text-sm font-semibold text-[var(--admin-text-primary)]">Recent Activity</h3>
+      <h3 className="mb-4 text-sm font-semibold text-[var(--admin-text-primary)]">{tx("Recent Activity")}</h3>
       {items.length === 0 ? (
-        <p className="py-10 text-center text-sm text-[var(--admin-text-muted)]">Noch keine Aktivitäten.</p>
+        <p className="py-10 text-center text-sm text-[var(--admin-text-muted)]">{tx("Noch keine Aktivitäten.")}</p>
       ) : (
         <div className="max-h-[380px] space-y-1.5 overflow-y-auto">
           {items.map((item, index) => {
@@ -125,40 +126,40 @@ function formatUptime(seconds: number): string {
 function ServerHealth({ health }: { health: ServerHealthType }) {
   return (
     <AdminCard>
-      <h3 className="mb-4 text-sm font-semibold text-[var(--admin-text-primary)]">Server Health</h3>
+      <h3 className="mb-4 text-sm font-semibold text-[var(--admin-text-primary)]">{tx("Server Health")}</h3>
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-        <HealthRow icon={Server} label="Backend" ok={health.backend} detail={health.backend ? "Operational" : "Down"} />
+        <HealthRow icon={Server} label={tx("Backend")} ok={health.backend} detail={health.backend ? tx("Operational") : tx("Down")} />
         <HealthRow
           icon={Database}
-          label="Postgres"
+          label={tx("Postgres")}
           ok={health.postgres}
-          detail={health.postgres ? `${health.postgres_latency_ms}ms latency` : "Unreachable"}
+          detail={health.postgres ? tx("{0}ms latency", health.postgres_latency_ms) : tx("Unreachable")}
         />
         <HealthRow
           icon={HardDrive}
-          label="Storage"
+          label={tx("Storage")}
           ok={health.storage_used_percent !== null ? health.storage_used_percent < 90 : null}
-          detail={health.storage_used_percent !== null ? `${health.storage_used_percent}% used` : "Unavailable"}
+          detail={health.storage_used_percent !== null ? tx("{0}% used", health.storage_used_percent) : tx("Unavailable")}
         />
         <HealthRow
           icon={HardDrive}
-          label="Disk"
+          label={tx("Disk")}
           ok={health.disk_used_percent !== null ? health.disk_used_percent < 90 : null}
-          detail={health.disk_used_percent !== null ? `${health.disk_used_percent}% used` : "Unavailable"}
+          detail={health.disk_used_percent !== null ? tx("{0}% used", health.disk_used_percent) : tx("Unavailable")}
         />
         <HealthRow
           icon={Cpu}
           label="CPU"
           ok={health.cpu_percent !== null ? health.cpu_percent < 90 : null}
-          detail={health.cpu_percent !== null ? `${health.cpu_percent}%` : "Unavailable on this host"}
+          detail={health.cpu_percent !== null ? `${health.cpu_percent}%` : tx("Unavailable on this host")}
         />
         <HealthRow
           icon={MemoryStick}
           label="RAM"
           ok={health.ram_percent !== null ? health.ram_percent < 90 : null}
-          detail={health.ram_percent !== null ? `${health.ram_percent}%` : "Unavailable on this host"}
+          detail={health.ram_percent !== null ? `${health.ram_percent}%` : tx("Unavailable on this host")}
         />
-        <HealthRow icon={Timer} label="Uptime" ok={null} detail={formatUptime(health.uptime_seconds)} />
+        <HealthRow icon={Timer} label={tx("Uptime")} ok={null} detail={formatUptime(health.uptime_seconds)} />
       </div>
     </AdminCard>
   );

@@ -1,6 +1,7 @@
 import { api } from "@/src/services/api";
 
 import type { CompetencyKind, ResourceType } from "@/features/lms/types";
+import { tx } from "@/lib/i18n/tx";
 
 /** VIZU LMS course editor — admin API (backend: app/api/lms/admin_router.py,
  * app/api/videos/router.py). Reads: any admin-panel role; changes: SUPER_ADMIN,
@@ -226,36 +227,36 @@ export const deleteSubtitles = async (videoId: string) => {
 };
 
 const ERROR_TEXT: Record<string, string> = {
-  "Content editor access required": "Keine Berechtigung: Inhalte dürfen nur Super-Admin, Admin und Content-Manager ändern.",
-  LESSON_NUMBER_TAKEN: "Diese Lektionsnummer ist in diesem Niveau schon vergeben.",
-  LESSON_NUMBER_REQUIRED: "Bitte eine Lektionsnummer angeben.",
-  UNKNOWN_COMPETENCY: "Unbekannte Kompetenz.",
-  UNKNOWN_RESOURCE_TYPE: "Unbekannter Dateityp.",
-  LINK_HAS_NO_FILE: "Ein Link hat keine Datei.",
-  REORDER_MUST_LIST_EVERY_LESSON_ONCE: "Die Reihenfolge muss jede Lektion genau einmal enthalten.",
-  RESOURCE_FILE_MISSING: "Die Datei fehlt auf dem Server.",
-  LANGUAGE_DE_MISSING: "Die Sprache „de“ ist nicht angelegt.",
-  LEVEL_NOT_SET_UP: "Dieses Niveau ist noch nicht angelegt — zuerst „Struktur anlegen“.",
+  get "Content editor access required"() { return tx("Keine Berechtigung: Inhalte dürfen nur Super-Admin, Admin und Content-Manager ändern."); },
+  get LESSON_NUMBER_TAKEN() { return tx("Diese Lektionsnummer ist in diesem Niveau schon vergeben."); },
+  get LESSON_NUMBER_REQUIRED() { return tx("Bitte eine Lektionsnummer angeben."); },
+  get UNKNOWN_COMPETENCY() { return tx("Unbekannte Kompetenz."); },
+  get UNKNOWN_RESOURCE_TYPE() { return tx("Unbekannter Dateityp."); },
+  get LINK_HAS_NO_FILE() { return tx("Ein Link hat keine Datei."); },
+  get REORDER_MUST_LIST_EVERY_LESSON_ONCE() { return tx("Die Reihenfolge muss jede Lektion genau einmal enthalten."); },
+  get RESOURCE_FILE_MISSING() { return tx("Die Datei fehlt auf dem Server."); },
+  get LANGUAGE_DE_MISSING() { return tx("Die Sprache „de“ ist nicht angelegt."); },
+  get LEVEL_NOT_SET_UP() { return tx("Dieses Niveau ist noch nicht angelegt — zuerst „Struktur anlegen“."); },
 };
 
 /** A backend error as text an editor understands (upload type / size errors
  * come from the server with the allowed formats). */
-export function lmsAdminError(err: unknown, fallback = "Aktion fehlgeschlagen."): string {
+export function lmsAdminError(err: unknown, fallback = tx("Aktion fehlgeschlagen.")): string {
   const res = (err as { response?: { status?: number; data?: { message?: unknown; detail?: unknown } } })?.response;
-  if (!res) return "Keine Verbindung zum Server — bitte erneut versuchen.";
+  if (!res) return tx("Keine Verbindung zum Server — bitte erneut versuchen.");
   const raw = res.data?.message ?? res.data?.detail;
   if (typeof raw === "string" && raw) {
     if (ERROR_TEXT[raw]) return ERROR_TEXT[raw];
-    if (raw.startsWith("UNSUPPORTED_FILE")) return `Dateityp nicht erlaubt (${raw.split(":").slice(1).join(":").trim()}).`;
-    if (raw.startsWith("FILE_TOO_LARGE")) return `Datei zu groß (${raw.split(":").slice(1).join(":").trim()}).`;
-    if (raw.startsWith("INVALID_URL")) return "Nur https://-Links sind erlaubt.";
-    if (raw.startsWith("LESSON_NUMBER_OUT_OF_RANGE")) return `Lektionsnummer außerhalb des Niveaus (${raw.split(":").slice(1).join(":").trim()}).`;
-    if (raw.startsWith("UNSUPPORTED_SUBTITLES")) return "Nur WebVTT-Untertitel (.vtt) sind erlaubt.";
-    if (raw.startsWith("SUBTITLES_TOO_LARGE")) return "Untertiteldatei zu groß (max. 2 MB).";
+    if (raw.startsWith("UNSUPPORTED_FILE")) return tx("Dateityp nicht erlaubt ({0}).", raw.split(":").slice(1).join(":").trim());
+    if (raw.startsWith("FILE_TOO_LARGE")) return tx("Datei zu groß ({0}).", raw.split(":").slice(1).join(":").trim());
+    if (raw.startsWith("INVALID_URL")) return tx("Nur https://-Links sind erlaubt.");
+    if (raw.startsWith("LESSON_NUMBER_OUT_OF_RANGE")) return tx("Lektionsnummer außerhalb des Niveaus ({0}).", raw.split(":").slice(1).join(":").trim());
+    if (raw.startsWith("UNSUPPORTED_SUBTITLES")) return tx("Nur WebVTT-Untertitel (.vtt) sind erlaubt.");
+    if (raw.startsWith("SUBTITLES_TOO_LARGE")) return tx("Untertiteldatei zu groß (max. 2 MB).");
     return raw;
   }
   if (res.status === 403) return ERROR_TEXT["Content editor access required"];
-  if (res.status === 413) return "Datei zu groß.";
-  if (res.status && res.status >= 500) return "Serverfehler — bitte erneut versuchen.";
+  if (res.status === 413) return tx("Datei zu groß.");
+  if (res.status && res.status >= 500) return tx("Serverfehler — bitte erneut versuchen.");
   return fallback;
 }

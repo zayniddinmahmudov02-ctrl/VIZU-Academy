@@ -20,6 +20,7 @@ import {
   type VerificationUserFilter,
 } from "@/features/admin/services/phone-verification-admin-service";
 import { apiErrorMessage } from "@/features/admin/services/lesson-skills-admin-service";
+import { tx } from "@/lib/i18n/tx";
 
 const OVERVIEW_KEY = ["admin-phone-verification"];
 const USERS_KEY = ["admin-phone-verification-users"];
@@ -27,28 +28,28 @@ const OVERRIDES_KEY = ["admin-phone-verification-overrides"];
 const PAGE_SIZE = 25;
 
 const ACTION_LABELS: Record<string, string> = {
-  phone_change: "Telefonnummer ändern",
-  account_recovery: "Konto-Wiederherstellung",
-  wallet: "Wallet-Vorgänge",
-  payment: "Zahlungen",
+  get phone_change() { return tx("Telefonnummer ändern"); },
+  get account_recovery() { return tx("Konto-Wiederherstellung"); },
+  get wallet() { return tx("Wallet-Vorgänge"); },
+  get payment() { return tx("Zahlungen"); },
 };
 const ERRORS: Record<string, string> = {
-  SETTING_OUT_OF_RANGE: "Wert außerhalb des erlaubten Bereichs.",
-  INVALID_CHANNEL: "Ungültiger Kanal.",
-  INVALID_FILTER: "Ungültiger Filter.",
-  REASON_REQUIRED: "Bitte einen Grund mit mindestens 10 Zeichen angeben.",
-  USER_NOT_FOUND: "Benutzer nicht gefunden.",
-  NO_PHONE: "Das Konto hat keine Telefonnummer.",
-  PHONE_ALREADY_VERIFIED: "Diese Nummer ist bereits bei einem anderen Konto bestätigt.",
-  CHANNEL_UNAVAILABLE: "Der SMS-Anbieter ist nicht konfiguriert.",
+  get SETTING_OUT_OF_RANGE() { return tx("Wert außerhalb des erlaubten Bereichs."); },
+  get INVALID_CHANNEL() { return tx("Ungültiger Kanal."); },
+  get INVALID_FILTER() { return tx("Ungültiger Filter."); },
+  get REASON_REQUIRED() { return tx("Bitte einen Grund mit mindestens 10 Zeichen angeben."); },
+  get USER_NOT_FOUND() { return tx("Benutzer nicht gefunden."); },
+  get NO_PHONE() { return tx("Das Konto hat keine Telefonnummer."); },
+  get PHONE_ALREADY_VERIFIED() { return tx("Diese Nummer ist bereits bei einem anderen Konto bestätigt."); },
+  get CHANNEL_UNAVAILABLE() { return tx("Der SMS-Anbieter ist nicht konfiguriert."); },
 };
 const INT_LABELS: Record<VerificationIntSetting, string> = {
-  resend_cooldown_seconds: "Wartezeit bis zum erneuten Senden (Sek.)",
-  expiry_seconds: "Gültigkeit eines Codes / Links (Sek.)",
-  max_attempts: "Falsche Eingaben pro Code",
-  max_sms_per_phone_per_hour: "SMS pro Nummer und Stunde",
-  max_starts_per_user_per_hour: "Starts pro Konto und Stunde",
-  max_starts_per_ip_per_hour: "Starts pro IP und Stunde",
+  get resend_cooldown_seconds() { return tx("Wartezeit bis zum erneuten Senden (Sek.)"); },
+  get expiry_seconds() { return tx("Gültigkeit eines Codes / Links (Sek.)"); },
+  get max_attempts() { return tx("Falsche Eingaben pro Code"); },
+  get max_sms_per_phone_per_hour() { return tx("SMS pro Nummer und Stunde"); },
+  get max_starts_per_user_per_hour() { return tx("Starts pro Konto und Stunde"); },
+  get max_starts_per_ip_per_hour() { return tx("Starts pro IP und Stunde"); },
 };
 const INT_TESTIDS: Partial<Record<VerificationIntSetting, string>> = { resend_cooldown_seconds: "verification-cooldown", expiry_seconds: "verification-expiry" };
 const INT_FIELDS = Object.keys(INT_LABELS) as VerificationIntSetting[];
@@ -63,14 +64,14 @@ function fmt(value: string | null | undefined): string {
 }
 
 function providerLabel(name: string | null | undefined): string {
-  if (!name) return "nicht gesetzt";
-  return ({ playmobile: "Play Mobile", eskiz: "Eskiz", mock: "Mock (nur Test)" } as Record<string, string>)[name] ?? name;
+  if (!name) return tx("nicht gesetzt");
+  return ({ playmobile: tx("Play Mobile"), eskiz: tx("Eskiz"), mock: tx("Mock (nur Test)") } as Record<string, string>)[name] ?? name;
 }
 
 function deliveryLabel(mode: string | null | undefined): string {
-  if (mode === "query") return "Zustellstatus: per Abfrage";
-  if (mode === "callback") return "Zustellstatus: per Callback des Anbieters";
-  return "Zustellstatus nicht verfügbar (Callback nicht eingerichtet)";
+  if (mode === "query") return tx("Zustellstatus: per Abfrage");
+  if (mode === "callback") return tx("Zustellstatus: per Callback des Anbieters");
+  return tx("Zustellstatus nicht verfügbar (Callback nicht eingerichtet)");
 }
 
 function Stat({ label, value, testId }: { label: string; value: number | string; testId: string }) {
@@ -110,26 +111,25 @@ function ProviderCard({ data }: { data: VerificationOverview }) {
       setMessage(
         res.mode
           ? { ok: res.mode === "callback", text: `${deliveryLabel(res.mode)}.` }
-          : { ok: res.provider_errors === 0, text: `${res.checked} Zustellstatus aktualisiert${res.provider_errors ? ", Anbieter nicht erreichbar" : ""}.` },
+          : { ok: res.provider_errors === 0, text: tx("{0} Zustellstatus aktualisiert{1}.", res.checked, res.provider_errors ? tx(", Anbieter nicht erreichbar") : "") },
       );
       queryClient.invalidateQueries({ queryKey: ["admin-phone-verification-challenges"] });
     },
-    onError: (err) => setMessage({ ok: false, text: errorText(err, "Prüfung fehlgeschlagen.") }),
+    onError: (err) => setMessage({ ok: false, text: errorText(err, tx("Prüfung fehlgeschlagen.")) }),
   });
   const h = health.data;
 
   return (
     <AdminCard>
-      <h2 className="text-base font-semibold text-[var(--admin-text-primary)]">Anbieter-Status</h2>
+      <h2 className="text-base font-semibold text-[var(--admin-text-primary)]">{tx("Anbieter-Status")}</h2>
       <ul className="mt-3 space-y-2 text-sm text-[var(--admin-text-primary)]" data-testid="verification-provider">
         <li className="flex flex-wrap items-center gap-2" data-testid="verification-active-channels">
-          Aktiver Kanal:{" "}
-          <strong>{data.available_channels.length ? data.available_channels.map((c) => (c === "telegram" ? "Telegram" : "SMS")).join(", ") : "keiner"}</strong>
-          {!data.available_channels.includes("sms") && <span className="text-xs text-[var(--admin-text-muted)]">SMS wird derzeit nicht verwendet und nicht angeboten.</span>}
+          {tx("Aktiver Kanal: {0}", <strong>{data.available_channels.length ? data.available_channels.map((c) => (c === "telegram" ? "Telegram" : "SMS")).join(", ") : tx("keiner")}</strong>)}
+          {!data.available_channels.includes("sms") && <span className="text-xs text-[var(--admin-text-muted)]">{tx("SMS wird derzeit nicht verwendet und nicht angeboten.")}</span>}
         </li>
         <li className="flex flex-wrap items-center gap-2">
-          SMS-Anbieter: <strong data-testid="verification-sms-provider">{providerLabel(data.provider.sms_provider)}</strong>
-          <Badge ok={data.provider.sms_configured} yes="konfiguriert" no="nicht konfiguriert" />
+          {tx("SMS-Anbieter: {0}", <strong data-testid="verification-sms-provider">{providerLabel(data.provider.sms_provider)}</strong>)}
+          <Badge ok={data.provider.sms_configured} yes="konfiguriert" no={tx("nicht konfiguriert")} />
           {data.provider.sms_provider && (
             <span className="text-xs text-[var(--admin-text-muted)]" data-testid="verification-delivery-capability">
               {deliveryLabel(data.provider.sms_delivery_reports)}
@@ -137,17 +137,17 @@ function ProviderCard({ data }: { data: VerificationOverview }) {
           )}
         </li>
         <li className="flex flex-wrap items-center gap-2">
-          Telegram-Bot: <strong>{data.provider.telegram_bot_username ? `@${data.provider.telegram_bot_username}` : "—"}</strong>
-          <Badge ok={data.provider.telegram_configured} yes="konfiguriert" no="nicht konfiguriert" />
+          {tx("Telegram-Bot: {0}", <strong>{data.provider.telegram_bot_username ? `@${data.provider.telegram_bot_username}` : "—"}</strong>)}
+          <Badge ok={data.provider.telegram_configured} yes="konfiguriert" no={tx("nicht konfiguriert")} />
         </li>
         <li className="flex flex-wrap items-center gap-2">
-          Aktive Kanäle: <strong>{data.available_channels.length ? data.available_channels.join(", ") : "keine"}</strong>
+          {tx("Aktive Kanäle: {0}", <strong>{data.available_channels.length ? data.available_channels.join(", ") : tx("keine")}</strong>)}
         </li>
       </ul>
 
       <div className="mt-4 flex flex-wrap items-center gap-3">
         <AdminButton variant="secondary" onClick={() => (enabled ? health.refetch() : setEnabled(true))} disabled={health.isFetching} data-testid="verification-health-check">
-          {health.isFetching ? "Wird geprüft…" : "Anbieter jetzt prüfen"}
+          {health.isFetching ? tx("Wird geprüft…") : tx("Anbieter jetzt prüfen")}
         </AdminButton>
         <AdminButton
           variant="secondary"
@@ -155,43 +155,42 @@ function ProviderCard({ data }: { data: VerificationOverview }) {
           disabled={delivery.isPending || !data.provider.sms_configured || (data.provider.sms_delivery_reports ?? "query") !== "query"}
           data-testid="verification-delivery-refresh"
         >
-          SMS-Zustellung aktualisieren
+          {tx("SMS-Zustellung aktualisieren")}
         </AdminButton>
         <Message message={message} />
       </div>
-      <p className="mt-2 text-xs text-[var(--admin-text-muted)]">Die Prüfung sendet keine SMS und keine Telegram-Nachricht und ändert keinen Webhook.</p>
+      <p className="mt-2 text-xs text-[var(--admin-text-muted)]">{tx("Die Prüfung sendet keine SMS und keine Telegram-Nachricht und ändert keinen Webhook.")}</p>
 
-      {health.isError && <p className="mt-3 text-sm text-[var(--admin-danger)]">Die Prüfung ist fehlgeschlagen.</p>}
+      {health.isError && <p className="mt-3 text-sm text-[var(--admin-danger)]">{tx("Die Prüfung ist fehlgeschlagen.")}</p>}
       {h && (
         <ul className="mt-3 space-y-2 text-sm text-[var(--admin-text-primary)]" data-testid="verification-health">
           <li className="flex flex-wrap items-center gap-2">
-            SMS: <Badge ok={h.sms.ok} yes={h.sms.credentials_checked === false ? "bereit" : "erreichbar"} no={h.sms.error ?? "Fehler"} />
-            {h.sms.balance !== null && h.sms.balance !== undefined && <span className="text-xs text-[var(--admin-text-muted)]">Guthaben: {String(h.sms.balance)}</span>}
+            {tx("SMS:")}{" "}<Badge ok={h.sms.ok} yes={h.sms.credentials_checked === false ? "bereit" : "erreichbar"} no={h.sms.error ?? tx("Fehler")} />
+            {h.sms.balance !== null && h.sms.balance !== undefined && <span className="text-xs text-[var(--admin-text-muted)]">{tx("Guthaben: {0}", String(h.sms.balance))}</span>}
           </li>
           {h.sms.credentials_checked === false && (
             <li className="space-y-1 text-xs text-[var(--admin-text-muted)]" data-testid="verification-sms-readiness">
               <div className="flex flex-wrap items-center gap-2">
-                <Badge ok={Boolean(h.sms.credentials_configured)} yes="Zugangsdaten gesetzt" no="Zugangsdaten fehlen" />
-                <Badge ok={Boolean(h.sms.originator_configured)} yes="Absender (Originator) gesetzt" no="Absender fehlt / ungültig" />
-                {h.sms.template_id_configured && <span>Template-ID gesetzt</span>}
+                <Badge ok={Boolean(h.sms.credentials_configured)} yes={tx("Zugangsdaten gesetzt")} no={tx("Zugangsdaten fehlen")} />
+                <Badge ok={Boolean(h.sms.originator_configured)} yes={tx("Absender (Originator) gesetzt")} no={tx("Absender fehlt / ungültig")} />
+                {h.sms.template_id_configured && <span>{tx("Template-ID gesetzt")}</span>}
               </div>
-              <div>Nur die Konfiguration wurde geprüft: der Anbieter bietet keine Prüfung der Zugangsdaten ohne Versand. Der erste echte Versand ist der Nachweis.</div>
+              <div>{tx("Nur die Konfiguration wurde geprüft: der Anbieter bietet keine Prüfung der Zugangsdaten ohne Versand. Der erste echte Versand ist der Nachweis.")}</div>
             </li>
           )}
           <li className="text-xs text-[var(--admin-text-muted)]" data-testid="verification-sms-activity">
-            Letzte akzeptierte SMS: {h.sms.last_accepted_at ? fmt(h.sms.last_accepted_at) : "—"} · Letzter Anbieterfehler:{" "}
-            {h.sms.last_error ? `${h.sms.last_error} (${fmt(h.sms.last_error_at ?? null)})` : "—"} · {deliveryLabel(h.sms.delivery_reports)}
+            {tx("Letzte akzeptierte SMS: {0} · Letzter Anbieterfehler: {1} · {2}", h.sms.last_accepted_at ? fmt(h.sms.last_accepted_at) : "—", h.sms.last_error ? `${h.sms.last_error} (${fmt(h.sms.last_error_at ?? null)})` : "—", deliveryLabel(h.sms.delivery_reports))}
           </li>
           <li className="flex flex-wrap items-center gap-2">
-            Telegram: <Badge ok={h.telegram.ok} yes="Bot erreichbar" no={h.telegram.error ?? "Fehler"} />
-            <Badge ok={h.telegram.webhook_set && h.telegram.webhook_path_ok} yes="Webhook gesetzt" no={h.telegram.webhook_set ? "Webhook-Pfad falsch" : "Webhook fehlt"} />
-            {h.telegram.pending_updates !== null && <span className="text-xs text-[var(--admin-text-muted)]">offene Updates: {h.telegram.pending_updates}</span>}
+            Telegram: <Badge ok={h.telegram.ok} yes={tx("Bot erreichbar")} no={h.telegram.error ?? tx("Fehler")} />
+            <Badge ok={h.telegram.webhook_set && h.telegram.webhook_path_ok} yes={tx("Webhook gesetzt")} no={h.telegram.webhook_set ? tx("Webhook-Pfad falsch") : tx("Webhook fehlt")} />
+            {h.telegram.pending_updates !== null && <span className="text-xs text-[var(--admin-text-muted)]">{tx("offene Updates: {0}", h.telegram.pending_updates)}</span>}
             {h.telegram.last_error && <span className="text-xs text-[var(--admin-danger)]">{h.telegram.last_error}</span>}
           </li>
-          <li className="text-xs text-[var(--admin-text-muted)]">Geprüft: {fmt(h.checked_at)}</li>
+          <li className="text-xs text-[var(--admin-text-muted)]">{tx("Geprüft: {0}", fmt(h.checked_at))}</li>
         </ul>
       )}
-      <p className="mt-3 text-xs text-[var(--admin-text-muted)]">Zugangsdaten stehen nur in den Server-Umgebungsvariablen (siehe docs/VIZU_PHONE_VERIFICATION.md).</p>
+      <p className="mt-3 text-xs text-[var(--admin-text-muted)]">{tx("Zugangsdaten stehen nur in den Server-Umgebungsvariablen (siehe docs/VIZU_PHONE_VERIFICATION.md).")}</p>
     </AdminCard>
   );
 }
@@ -213,32 +212,31 @@ function SettingsEditor({ data }: { data: VerificationOverview }) {
     mutationFn: () => updateVerificationSettings(values),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: OVERVIEW_KEY });
-      setMessage({ ok: true, text: "Gespeichert (im Audit-Log protokolliert)." });
+      setMessage({ ok: true, text: tx("Gespeichert (im Audit-Log protokolliert).") });
     },
-    onError: (err) => setMessage({ ok: false, text: errorText(err, "Speichern fehlgeschlagen.") }),
+    onError: (err) => setMessage({ ok: false, text: errorText(err, tx("Speichern fehlgeschlagen.")) }),
   });
   const set = (patch: Partial<VerificationAdminSettings>) => setValues((prev) => ({ ...prev, ...patch }));
 
   return (
     <AdminCard>
-      <h2 className="text-base font-semibold text-[var(--admin-text-primary)]">Einstellungen</h2>
+      <h2 className="text-base font-semibold text-[var(--admin-text-primary)]">{tx("Einstellungen")}</h2>
       <p className="mt-1 text-xs text-[var(--admin-text-muted)]">
-        Nur Super-Admins können ändern. Ein Kanal ist nutzbar, wenn er hier aktiviert UND auf dem Server konfiguriert ist (siehe Anbieter-Status). Die Pflicht zur Bestätigung selbst ist ein Server-Schalter
-        (PHONE_VERIFICATION_REQUIRED) und hier nicht abschaltbar.
+        {tx("Nur Super-Admins können ändern. Ein Kanal ist nutzbar, wenn er hier aktiviert UND auf dem Server konfiguriert ist (siehe Anbieter-Status). Die Pflicht zur Bestätigung selbst ist ein Server-Schalter (PHONE_VERIFICATION_REQUIRED) und hier nicht abschaltbar.")}
       </p>
       <div className="mt-4 grid gap-4 sm:grid-cols-2">
         <label className="flex cursor-pointer items-center gap-3 text-sm text-[var(--admin-text-primary)]">
-          <AdminCheckbox checked={values.telegram_enabled} onCheckedChange={(v) => set({ telegram_enabled: v })} aria-label="Telegram-Bestätigung aktiv" />
-          <span data-testid="verification-telegram-enabled">Telegram-Bestätigung aktiv</span>
+          <AdminCheckbox checked={values.telegram_enabled} onCheckedChange={(v) => set({ telegram_enabled: v })} aria-label={tx("Telegram-Bestätigung aktiv")} />
+          <span data-testid="verification-telegram-enabled">{tx("Telegram-Bestätigung aktiv")}</span>
         </label>
         <label className="flex cursor-pointer items-center gap-3 text-sm text-[var(--admin-text-primary)]">
-          <AdminCheckbox checked={values.sms_enabled} onCheckedChange={(v) => set({ sms_enabled: v })} aria-label="SMS-Bestätigung aktiv" />
-          <span data-testid="verification-sms-enabled">SMS-Bestätigung aktiv</span>
+          <AdminCheckbox checked={values.sms_enabled} onCheckedChange={(v) => set({ sms_enabled: v })} aria-label={tx("SMS-Bestätigung aktiv")} />
+          <span data-testid="verification-sms-enabled">{tx("SMS-Bestätigung aktiv")}</span>
         </label>
         <div>
-          <label htmlFor="pv-default" className="text-xs font-medium text-[var(--admin-text-secondary)]">Standardkanal</label>
+          <label htmlFor="pv-default" className="text-xs font-medium text-[var(--admin-text-secondary)]">{tx("Standardkanal")}</label>
           <AdminSelect id="pv-default" value={values.default_channel} onChange={(e) => set({ default_channel: e.target.value as "telegram" | "sms" })} className="mt-1">
-            <option value="sms">SMS</option>
+            <option value="sms">{tx("SMS")}</option>
             <option value="telegram">Telegram</option>
           </AdminSelect>
         </div>
@@ -261,9 +259,9 @@ function SettingsEditor({ data }: { data: VerificationOverview }) {
           );
         })}
       </div>
-      {!valid && <p className="mt-2 text-xs text-[var(--admin-danger)]">Bitte Werte im angegebenen Bereich eingeben.</p>}
+      {!valid && <p className="mt-2 text-xs text-[var(--admin-danger)]">{tx("Bitte Werte im angegebenen Bereich eingeben.")}</p>}
 
-      <p className="mt-5 text-xs font-medium text-[var(--admin-text-secondary)]">Bestätigte Nummer erforderlich für (Vorbereitung, noch an keinen Vorgang angeschlossen)</p>
+      <p className="mt-5 text-xs font-medium text-[var(--admin-text-secondary)]">{tx("Bestätigte Nummer erforderlich für (Vorbereitung, noch an keinen Vorgang angeschlossen)")}</p>
       <ul className="mt-2 grid gap-2 sm:grid-cols-2">
         {data.protectable_actions.map((action) => (
           <li key={action}>
@@ -281,7 +279,7 @@ function SettingsEditor({ data }: { data: VerificationOverview }) {
 
       <div className="mt-5 flex flex-wrap items-center gap-3">
         <AdminButton data-testid="verification-save" disabled={!valid || !changed || save.isPending} onClick={() => save.mutate()}>
-          Speichern
+          {tx("Speichern")}
         </AdminButton>
         <Message message={message} />
       </div>
@@ -297,7 +295,7 @@ function UserRow({ user }: { user: { id: string; username: string; name: string 
   const run = useMutation({
     mutationFn: () => overrideVerification(user.id, reason.trim()),
     onSuccess: (res) => {
-      setMessage({ ok: true, text: `Nummer ${res.phone_masked} als bestätigt markiert (Audit-Log).` });
+      setMessage({ ok: true, text: tx("Nummer {0} als bestätigt markiert (Audit-Log).", res.phone_masked) });
       setReason("");
       setOpen(false);
       queryClient.invalidateQueries({ queryKey: OVERVIEW_KEY });
@@ -305,7 +303,7 @@ function UserRow({ user }: { user: { id: string; username: string; name: string 
       queryClient.invalidateQueries({ queryKey: OVERRIDES_KEY });
       queryClient.invalidateQueries({ queryKey: ["admin-phone-verification-audit"] });
     },
-    onError: (err) => setMessage({ ok: false, text: errorText(err, "Fehlgeschlagen.") }),
+    onError: (err) => setMessage({ ok: false, text: errorText(err, tx("Fehlgeschlagen.")) }),
   });
   return (
     <>
@@ -317,13 +315,13 @@ function UserRow({ user }: { user: { id: string; username: string; name: string 
         <td className="pr-3">{user.role}</td>
         <td className="pr-3">{user.phone_masked ?? "—"}</td>
         <td className="pr-3">
-          <Badge ok={user.verified} yes="bestätigt" no="offen" />
+          <Badge ok={user.verified} yes={tx("bestätigt")} no="offen" />
           {user.verified && <span className="ml-2 text-xs text-[var(--admin-text-muted)]">{user.method} · {fmt(user.verified_at)}</span>}
         </td>
         <td className="text-right">
           {!user.verified && (
             <AdminButton variant="secondary" onClick={() => setOpen((v) => !v)} data-testid="verification-user-override-open">
-              Manuell bestätigen
+              {tx("Manuell bestätigen")}
             </AdminButton>
           )}
         </td>
@@ -333,9 +331,9 @@ function UserRow({ user }: { user: { id: string; username: string; name: string 
           <td colSpan={5} className="pb-3">
             {open && (
               <div className="flex flex-wrap items-center gap-2">
-                <AdminInput placeholder="Grund (mind. 10 Zeichen, wird protokolliert)" aria-label="Grund" value={reason} onChange={(e) => setReason(e.target.value)} className="min-w-[16rem] flex-1" data-testid="override-reason" />
+                <AdminInput placeholder={tx("Grund (mind. 10 Zeichen, wird protokolliert)")} aria-label={tx("Grund")} value={reason} onChange={(e) => setReason(e.target.value)} className="min-w-[16rem] flex-1" data-testid="override-reason" />
                 <AdminButton disabled={reason.trim().length < 10 || run.isPending} onClick={() => run.mutate()} data-testid="override-submit">
-                  Bestätigen
+                  {tx("Bestätigen")}
                 </AdminButton>
               </div>
             )}
@@ -360,8 +358,8 @@ function UsersCard() {
   const total = users.data?.total ?? 0;
   return (
     <AdminCard>
-      <h2 className="text-base font-semibold text-[var(--admin-text-primary)]">Konten</h2>
-      <p className="mt-1 text-xs text-[var(--admin-text-muted)]">Nummern sind maskiert. Eine manuelle Bestätigung braucht einen Grund und wird unveränderlich protokolliert (nur Super-Admin).</p>
+      <h2 className="text-base font-semibold text-[var(--admin-text-primary)]">{tx("Konten")}</h2>
+      <p className="mt-1 text-xs text-[var(--admin-text-muted)]">{tx("Nummern sind maskiert. Eine manuelle Bestätigung braucht einen Grund und wird unveränderlich protokolliert (nur Super-Admin).")}</p>
       <form
         className="mt-3 flex flex-wrap items-center gap-2"
         onSubmit={(e) => {
@@ -371,7 +369,7 @@ function UsersCard() {
         }}
       >
         <AdminSelect
-          aria-label="Filter"
+          aria-label={tx("Filter")}
           value={status}
           onChange={(e) => {
             setStatus(e.target.value as VerificationUserFilter);
@@ -379,19 +377,19 @@ function UsersCard() {
           }}
           data-testid="verification-users-filter"
         >
-          <option value="unverified">Nicht bestätigt</option>
-          <option value="no_phone">Ohne Telefonnummer</option>
-          <option value="verified">Bestätigt</option>
-          <option value="all">Alle</option>
+          <option value="unverified">{tx("Nicht bestätigt")}</option>
+          <option value="no_phone">{tx("Ohne Telefonnummer")}</option>
+          <option value="verified">{tx("Bestätigt")}</option>
+          <option value="all">{tx("Alle")}</option>
         </AdminSelect>
-        <AdminInput placeholder="Name, Benutzername oder Ziffern der Nummer" aria-label="Suche" value={q} onChange={(e) => setQ(e.target.value)} className="min-w-[14rem] flex-1" data-testid="verification-users-search" />
-        <AdminButton type="submit" variant="secondary">Suchen</AdminButton>
+        <AdminInput placeholder={tx("Name, Benutzername oder Ziffern der Nummer")} aria-label={tx("Suche")} value={q} onChange={(e) => setQ(e.target.value)} className="min-w-[14rem] flex-1" data-testid="verification-users-search" />
+        <AdminButton type="submit" variant="secondary">{tx("Suchen")}</AdminButton>
       </form>
-      {users.isError && <p className="mt-2 text-sm text-[var(--admin-text-muted)]">Nur für Super-Admins sichtbar.</p>}
+      {users.isError && <p className="mt-2 text-sm text-[var(--admin-text-muted)]">{tx("Nur für Super-Admins sichtbar.")}</p>}
       <div className="mt-3 overflow-x-auto">
         <table className="w-full min-w-[640px] text-left text-sm text-[var(--admin-text-primary)]" data-testid="verification-users">
           <thead className="text-xs text-[var(--admin-text-muted)]">
-            <tr><th className="py-1 pr-3 font-medium">Konto</th><th className="pr-3 font-medium">Rolle</th><th className="pr-3 font-medium">Nummer</th><th className="pr-3 font-medium">Status</th><th /></tr>
+            <tr><th className="py-1 pr-3 font-medium">{tx("Konto")}</th><th className="pr-3 font-medium">{tx("Rolle")}</th><th className="pr-3 font-medium">{tx("Nummer")}</th><th className="pr-3 font-medium">{tx("Status")}</th><th /></tr>
           </thead>
           <tbody>
             {(users.data?.items ?? []).map((u) => (
@@ -401,10 +399,10 @@ function UsersCard() {
         </table>
       </div>
       <div className="mt-3 flex items-center justify-between text-xs text-[var(--admin-text-muted)]">
-        <span data-testid="verification-users-total">{total} Konten</span>
+        <span data-testid="verification-users-total">{tx("{0} Konten", total)}</span>
         <span className="flex gap-2">
-          <AdminButton variant="secondary" disabled={page === 0} onClick={() => setPage((p) => Math.max(0, p - 1))}>Zurück</AdminButton>
-          <AdminButton variant="secondary" disabled={(page + 1) * PAGE_SIZE >= total} onClick={() => setPage((p) => p + 1)}>Weiter</AdminButton>
+          <AdminButton variant="secondary" disabled={page === 0} onClick={() => setPage((p) => Math.max(0, p - 1))}>{tx("Zurück")}</AdminButton>
+          <AdminButton variant="secondary" disabled={(page + 1) * PAGE_SIZE >= total} onClick={() => setPage((p) => p + 1)}>{tx("Weiter")}</AdminButton>
         </span>
       </div>
     </AdminCard>
@@ -420,19 +418,19 @@ function Tables() {
     <>
       <AdminCard>
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-base font-semibold text-[var(--admin-text-primary)]">Letzte Bestätigungsversuche (Nummern maskiert)</h2>
+          <h2 className="text-base font-semibold text-[var(--admin-text-primary)]">{tx("Letzte Bestätigungsversuche (Nummern maskiert)")}</h2>
           <label className="flex cursor-pointer items-center gap-2 text-xs text-[var(--admin-text-secondary)]">
-            <AdminCheckbox checked={problems} onCheckedChange={setProblems} aria-label="Nur Probleme" />
-            <span>Nur Probleme (fehlgeschlagen, Sendefehler, abgelaufen)</span>
+            <AdminCheckbox checked={problems} onCheckedChange={setProblems} aria-label={tx("Nur Probleme")} />
+            <span>{tx("Nur Probleme (fehlgeschlagen, Sendefehler, abgelaufen)")}</span>
           </label>
         </div>
-        {challenges.isError && <p className="mt-2 text-sm text-[var(--admin-text-muted)]">Nur für Super-Admins sichtbar.</p>}
+        {challenges.isError && <p className="mt-2 text-sm text-[var(--admin-text-muted)]">{tx("Nur für Super-Admins sichtbar.")}</p>}
         <div className="mt-3 overflow-x-auto">
           <table className="w-full min-w-[720px] text-left text-sm text-[var(--admin-text-primary)]" data-testid="verification-challenges">
             <thead className="text-xs text-[var(--admin-text-muted)]">
               <tr>
-                <th className="py-1 pr-3 font-medium">Zeit</th><th className="pr-3 font-medium">Kanal</th><th className="pr-3 font-medium">Nummer</th>
-                <th className="pr-3 font-medium">Status</th><th className="pr-3 font-medium">Zustellung</th><th className="pr-3 font-medium">Versuche</th><th className="font-medium">Grund</th>
+                <th className="py-1 pr-3 font-medium">{tx("Zeit")}</th><th className="pr-3 font-medium">{tx("Kanal")}</th><th className="pr-3 font-medium">{tx("Nummer")}</th>
+                <th className="pr-3 font-medium">{tx("Status")}</th><th className="pr-3 font-medium">{tx("Zustellung")}</th><th className="pr-3 font-medium">{tx("Versuche")}</th><th className="font-medium">{tx("Grund")}</th>
               </tr>
             </thead>
             <tbody>
@@ -448,12 +446,12 @@ function Tables() {
       </AdminCard>
 
       <AdminCard>
-        <h2 className="text-base font-semibold text-[var(--admin-text-primary)]">Manuelle Bestätigungen (unveränderlich)</h2>
-        {overrides.isError && <p className="mt-2 text-sm text-[var(--admin-text-muted)]">Nur für Super-Admins sichtbar.</p>}
+        <h2 className="text-base font-semibold text-[var(--admin-text-primary)]">{tx("Manuelle Bestätigungen (unveränderlich)")}</h2>
+        {overrides.isError && <p className="mt-2 text-sm text-[var(--admin-text-muted)]">{tx("Nur für Super-Admins sichtbar.")}</p>}
         <div className="mt-3 overflow-x-auto">
           <table className="w-full min-w-[640px] text-left text-sm text-[var(--admin-text-primary)]" data-testid="verification-overrides">
             <thead className="text-xs text-[var(--admin-text-muted)]">
-              <tr><th className="py-1 pr-3 font-medium">Zeit</th><th className="pr-3 font-medium">Nummer</th><th className="pr-3 font-medium">Admin</th><th className="font-medium">Grund</th></tr>
+              <tr><th className="py-1 pr-3 font-medium">{tx("Zeit")}</th><th className="pr-3 font-medium">{tx("Nummer")}</th><th className="pr-3 font-medium">{tx("Admin")}</th><th className="font-medium">{tx("Grund")}</th></tr>
             </thead>
             <tbody>
               {(overrides.data ?? []).map((r) => (
@@ -468,12 +466,12 @@ function Tables() {
       </AdminCard>
 
       <AdminCard>
-        <h2 className="text-base font-semibold text-[var(--admin-text-primary)]">Audit-Protokoll</h2>
-        {audit.isError && <p className="mt-2 text-sm text-[var(--admin-text-muted)]">Nur für Super-Admins sichtbar.</p>}
+        <h2 className="text-base font-semibold text-[var(--admin-text-primary)]">{tx("Audit-Protokoll")}</h2>
+        {audit.isError && <p className="mt-2 text-sm text-[var(--admin-text-muted)]">{tx("Nur für Super-Admins sichtbar.")}</p>}
         <div className="mt-3 overflow-x-auto">
           <table className="w-full min-w-[640px] text-left text-sm text-[var(--admin-text-primary)]" data-testid="verification-audit">
             <thead className="text-xs text-[var(--admin-text-muted)]">
-              <tr><th className="py-1 pr-3 font-medium">Zeit</th><th className="pr-3 font-medium">Aktion</th><th className="font-medium">Details</th></tr>
+              <tr><th className="py-1 pr-3 font-medium">{tx("Zeit")}</th><th className="pr-3 font-medium">{tx("Aktion")}</th><th className="font-medium">{tx("Details")}</th></tr>
             </thead>
             <tbody>
               {(audit.data ?? []).map((r) => (
@@ -495,8 +493,8 @@ export default function VerificationAdminPage() {
   return (
     <div>
       <AdminPageHeader
-        title="Authentication · Verifizierung"
-        description="Telefonnummern per Telegram-Kontakt oder SMS-Code bestätigen: Zahlen, Anbieter-Status, Einstellungen, Konten und Audit. Es werden nie Codes, Tokens, Zugangsdaten oder vollständige Nummern angezeigt."
+        title={tx("Authentication · Verifizierung")}
+        description={tx("Telefonnummern per Telegram-Kontakt oder SMS-Code bestätigen: Zahlen, Anbieter-Status, Einstellungen, Konten und Audit. Es werden nie Codes, Tokens, Zugangsdaten oder vollständige Nummern angezeigt.")}
       />
       {isLoading && (
         <div className="flex justify-center py-20">
@@ -505,37 +503,37 @@ export default function VerificationAdminPage() {
       )}
       {isError && (
         <AdminCard>
-          <p className="text-sm text-[var(--admin-danger)]">Die Übersicht konnte nicht geladen werden.</p>
-          <AdminButton className="mt-3" variant="secondary" onClick={() => refetch()}>Erneut versuchen</AdminButton>
+          <p className="text-sm text-[var(--admin-danger)]">{tx("Die Übersicht konnte nicht geladen werden.")}</p>
+          <AdminButton className="mt-3" variant="secondary" onClick={() => refetch()}>{tx("Erneut versuchen")}</AdminButton>
         </AdminCard>
       )}
       {data && (
         <div className="space-y-6">
           <AdminCard>
             <p className="flex flex-wrap items-center gap-2 text-sm text-[var(--admin-text-primary)]" data-testid="verification-enforcement">
-              Pflicht-Bestätigung für alle Konten:
+              {tx("Pflicht-Bestätigung für alle Konten:")}
               <Badge ok={data.enforcement_enabled} yes="aktiv" no="aus (Server-Schalter)" />
             </p>
             {data.enforcement_enabled && data.available_channels.length === 0 && (
               <p className="mt-2 text-sm text-[var(--admin-danger)]" role="alert" data-testid="verification-lockout-warning">
-                Achtung: Die Pflicht ist aktiv, aber kein Kanal ist nutzbar. Niemand kann sich bestätigen. Zugangsdaten konfigurieren oder die Pflicht serverseitig ausschalten.
+                {tx("Achtung: Die Pflicht ist aktiv, aber kein Kanal ist nutzbar. Niemand kann sich bestätigen. Zugangsdaten konfigurieren oder die Pflicht serverseitig ausschalten.")}
               </p>
             )}
           </AdminCard>
 
           <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-5">
-            <Stat label="Konten gesamt" value={data.users_total} testId="stat-users-total" />
-            <Stat label="Noch nicht bestätigt" value={data.users_unverified} testId="stat-users-unverified" />
-            <Stat label="Ohne Telefonnummer" value={data.users_without_phone} testId="stat-users-no-phone" />
-            <Stat label="Bestätigte Nummern" value={data.verified_total} testId="stat-verified-total" />
-            <Stat label="davon Telegram" value={data.verified_telegram} testId="stat-verified-telegram" />
-            <Stat label="davon SMS" value={data.verified_sms} testId="stat-verified-sms" />
-            <Stat label="davon manuell (Override)" value={data.verified_override} testId="stat-verified-override" />
-            <Stat label="Offen (wartet)" value={data.pending} testId="stat-pending" />
-            <Stat label={`Fehlgeschlagen (${data.period_days} T.)`} value={data.failed_challenges} testId="stat-failed" />
-            <Stat label={`Falsche Eingaben (${data.period_days} T.)`} value={data.wrong_attempts} testId="stat-wrong-attempts" />
-            <Stat label={`SMS-Sendefehler (${data.period_days} T.)`} value={data.sms_send_failures} testId="stat-sms-failures" />
-            <Stat label="Rate-Limit-Treffer (24 Std.)" value={data.rate_limit_events_24h} testId="stat-rate-limited" />
+            <Stat label={tx("Konten gesamt")} value={data.users_total} testId="stat-users-total" />
+            <Stat label={tx("Noch nicht bestätigt")} value={data.users_unverified} testId="stat-users-unverified" />
+            <Stat label={tx("Ohne Telefonnummer")} value={data.users_without_phone} testId="stat-users-no-phone" />
+            <Stat label={tx("Bestätigte Nummern")} value={data.verified_total} testId="stat-verified-total" />
+            <Stat label={tx("davon Telegram")} value={data.verified_telegram} testId="stat-verified-telegram" />
+            <Stat label={tx("davon SMS")} value={data.verified_sms} testId="stat-verified-sms" />
+            <Stat label={tx("davon manuell (Override)")} value={data.verified_override} testId="stat-verified-override" />
+            <Stat label={tx("Offen (wartet)")} value={data.pending} testId="stat-pending" />
+            <Stat label={tx("Fehlgeschlagen ({0} T.)", data.period_days)} value={data.failed_challenges} testId="stat-failed" />
+            <Stat label={tx("Falsche Eingaben ({0} T.)", data.period_days)} value={data.wrong_attempts} testId="stat-wrong-attempts" />
+            <Stat label={tx("SMS-Sendefehler ({0} T.)", data.period_days)} value={data.sms_send_failures} testId="stat-sms-failures" />
+            <Stat label={tx("Rate-Limit-Treffer (24 Std.)")} value={data.rate_limit_events_24h} testId="stat-rate-limited" />
           </div>
 
           <ProviderCard data={data} />

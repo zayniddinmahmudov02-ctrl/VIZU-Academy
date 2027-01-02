@@ -11,15 +11,16 @@ import Avatar from "@/components/ui/avatar";
 import { CoursePurchaseBadges, formatPurchaseDate } from "@/features/admin/components/course-purchase-badges";
 import { listUsers } from "@/features/admin/services/users-service";
 import type { UserListItem } from "@/features/admin/types/user.types";
+import { tx } from "@/lib/i18n/tx";
 
 const PAGE_SIZE = 50;
 
 type Filter = "paying" | "buyer" | "premium";
 
 const FILTER_LABELS: Record<Filter, string> = {
-  paying: "Alle zahlenden Nutzer",
-  buyer: "Nur Kurskäufer",
-  premium: "Nur Premium (Abo)",
+  get paying() { return tx("Alle zahlenden Nutzer"); },
+  get buyer() { return tx("Nur Kurskäufer"); },
+  get premium() { return tx("Nur Premium (Abo)"); },
 };
 
 function displayName(item: UserListItem): string {
@@ -60,7 +61,7 @@ export default function PremiumUsersPage() {
     },
     {
       key: "user",
-      header: "Nutzer",
+      header: tx("Nutzer"),
       render: (item) => (
         <div>
           <p className="font-medium">{displayName(item)}</p>
@@ -70,7 +71,7 @@ export default function PremiumUsersPage() {
     },
     {
       key: "courses",
-      header: "Kurs / Level",
+      header: tx("Kurs / Level"),
       render: (item) =>
         (item.course_purchases ?? []).length > 0 ? (
           <div className="space-y-0.5">
@@ -85,22 +86,22 @@ export default function PremiumUsersPage() {
     },
     {
       key: "purchased_at",
-      header: "Kaufdatum",
+      header: tx("Kaufdatum"),
       render: (item) => formatPurchaseDate(lastPurchaseAt(item)),
     },
     {
       key: "payment_status",
-      header: "Zahlungsstatus",
+      header: tx("Zahlungsstatus"),
       render: (item) => (
         <div className="flex flex-wrap gap-1">
           {(item.course_purchases ?? []).length > 0 && (
             <span className="rounded-full bg-[var(--admin-accent)]/15 px-2 py-0.5 text-[10px] font-semibold text-[var(--admin-accent)]">
-              Bestätigt
+              {tx("Bestätigt")}
             </span>
           )}
           {item.is_premium && (
             <span className="rounded-full bg-[var(--admin-primary)]/15 px-2 py-0.5 text-[10px] font-semibold text-[var(--admin-primary)]">
-              Premium aktiv
+              {tx("Premium aktiv")}
             </span>
           )}
           <CoursePurchaseBadges purchases={[]} pendingOrders={item.pending_orders ?? 0} />
@@ -109,13 +110,13 @@ export default function PremiumUsersPage() {
     },
     {
       key: "premium_until",
-      header: "Premium bis",
+      header: tx("Premium bis"),
       render: (item) =>
         item.is_premium && item.premium_until ? new Date(item.premium_until).toLocaleDateString("de-DE") : "—",
     },
     {
       key: "last_login",
-      header: "Letzter Login",
+      header: tx("Letzter Login"),
       render: (item) => (item.last_login ? new Date(item.last_login).toLocaleDateString("de-DE") : "—"),
     },
     {
@@ -123,7 +124,7 @@ export default function PremiumUsersPage() {
       header: "",
       render: () => (
         <Link href="/admin/users" className="text-xs font-medium text-[var(--admin-primary)] hover:underline">
-          In Users verwalten →
+          {tx("In Users verwalten →")}
         </Link>
       ),
     },
@@ -132,8 +133,8 @@ export default function PremiumUsersPage() {
   return (
     <div>
       <AdminPageHeader
-        title="Premium-Users"
-        description="Nutzer mit aktivem Premium oder einem bestätigten Kurskauf. Offene oder abgelehnte Bestellungen zählen nicht."
+        title={tx("Premium-Users")}
+        description={tx("Nutzer mit aktivem Premium oder einem bestätigten Kurskauf. Offene oder abgelehnte Bestellungen zählen nicht.")}
       />
 
       <div className="mb-4 flex flex-wrap gap-3">
@@ -145,7 +146,7 @@ export default function PremiumUsersPage() {
               setSearch(e.target.value);
               setPage(1);
             }}
-            placeholder="Suche nach Name oder Login..."
+            placeholder={tx("Suche nach Name oder Login...")}
             className="pl-9"
           />
         </div>
@@ -156,7 +157,7 @@ export default function PremiumUsersPage() {
             setPage(1);
           }}
           className="w-56"
-          aria-label="Filter"
+          aria-label={tx("Filter")}
         >
           {(Object.keys(FILTER_LABELS) as Filter[]).map((f) => (
             <option key={f} value={f}>
@@ -168,9 +169,9 @@ export default function PremiumUsersPage() {
 
       {isError ? (
         <AdminCard>
-          <p className="text-sm text-[var(--admin-danger)]">Nutzer konnten nicht geladen werden.</p>
+          <p className="text-sm text-[var(--admin-danger)]">{tx("Nutzer konnten nicht geladen werden.")}</p>
           <button onClick={() => refetch()} className="mt-1 text-xs text-[var(--admin-primary)] hover:underline">
-            Erneut versuchen
+            {tx("Erneut versuchen")}
           </button>
         </AdminCard>
       ) : (
@@ -179,14 +180,14 @@ export default function PremiumUsersPage() {
           data={data?.items}
           isLoading={isLoading}
           getRowId={(item) => item.id}
-          emptyMessage="Keine zahlenden Nutzer gefunden."
+          emptyMessage={tx("Keine zahlenden Nutzer gefunden.")}
         />
       )}
 
       {data && data.total_pages > 1 && (
         <div className="mt-4 flex items-center justify-between text-sm text-[var(--admin-text-secondary)]">
           <span>
-            Seite {data.page} von {data.total_pages} ({data.total} Nutzer)
+            {tx("Seite {0} von {1} ({2} Nutzer)", data.page, data.total_pages, data.total)}
           </span>
           <div className="flex gap-2">
             <button
@@ -207,7 +208,7 @@ export default function PremiumUsersPage() {
         </div>
       )}
       {data && data.total_pages <= 1 && data.total > 0 && (
-        <p className="mt-3 text-xs text-[var(--admin-text-muted)]">{data.total} Nutzer</p>
+        <p className="mt-3 text-xs text-[var(--admin-text-muted)]">{tx("{0} Nutzer", data.total)}</p>
       )}
     </div>
   );

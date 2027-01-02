@@ -13,6 +13,7 @@ import {
 } from "@/features/admin/services/mock-exam-service";
 import { apiErrorMessage } from "@/features/admin/services/lesson-skills-admin-service";
 import type { MockQuestion } from "@/features/admin/types/mock-exam.types";
+import { tx } from "@/lib/i18n/tx";
 
 const LETTERS = "ABCDEFGHIJ";
 
@@ -40,19 +41,19 @@ export default function QuestionKeyEditor({
       await queryClient.invalidateQueries({ queryKey });
       await queryClient.invalidateQueries({ queryKey: ["mock-exam-model-test-review", modelTestId] });
     } catch (err) {
-      setError(apiErrorMessage(err, "Speichern fehlgeschlagen."));
+      setError(apiErrorMessage(err, tx("Speichern fehlgeschlagen.")));
     }
   }
 
-  if (isLoading) return <p className="text-xs text-[var(--admin-text-muted)]">Fragen werden geladen…</p>;
-  if (questions.length === 0) return <p className="text-xs text-[var(--admin-text-muted)]">Keine Fragen in diesem Teil.</p>;
+  if (isLoading) return <p className="text-xs text-[var(--admin-text-muted)]">{tx("Fragen werden geladen…")}</p>;
+  if (questions.length === 0) return <p className="text-xs text-[var(--admin-text-muted)]">{tx("Keine Fragen in diesem Teil.")}</p>;
 
   const missing = questions.filter((q) => !q.options.some((o) => o.is_correct)).length;
 
   return (
     <div className="space-y-3" data-testid="question-key-editor">
       <p className={`text-xs font-semibold ${missing ? "text-[var(--admin-warning,#f59e0b)]" : "text-[var(--admin-accent)]"}`}>
-        {questions.length} Fragen · {questions.length - missing} mit Lösung{missing ? ` · ${missing} ohne Lösung` : ""}
+        {tx("{0} Fragen · {1} mit Lösung{2}", questions.length, questions.length - missing, missing ? " " + tx("· {0} ohne Lösung", missing) : "")}
       </p>
       {error && <p className="text-xs text-[var(--admin-danger)]">{error}</p>}
       {questions.map((q) => (
@@ -69,9 +70,9 @@ function QuestionRow({ question, run }: { question: MockQuestion; run: (a: () =>
     <div className="rounded-lg p-3 ring-1 ring-[var(--admin-border)]" data-testid="question-row">
       <div className="mb-2 flex items-start gap-2">
         {hasKey ? (
-          <CheckCircle2 size={15} className="mt-1 shrink-0 text-[var(--admin-accent)]" aria-label="Lösung gesetzt" />
+          <CheckCircle2 size={15} className="mt-1 shrink-0 text-[var(--admin-accent)]" aria-label={tx("Lösung gesetzt")} />
         ) : (
-          <AlertTriangle size={15} className="mt-1 shrink-0 text-[#f59e0b]" aria-label="Lösung fehlt" />
+          <AlertTriangle size={15} className="mt-1 shrink-0 text-[#f59e0b]" aria-label={tx("Lösung fehlt")} />
         )}
         {multiline ? (
           <textarea
@@ -95,7 +96,7 @@ function QuestionRow({ question, run }: { question: MockQuestion; run: (a: () =>
               type="button"
               onClick={() => run(() => setQuestionKey(question.id, o.is_correct ? [] : [o.id]))}
               aria-pressed={o.is_correct}
-              title={o.is_correct ? "Lösung entfernen" : "Als Lösung markieren"}
+              title={o.is_correct ? tx("Lösung entfernen") : tx("Als Lösung markieren")}
               data-testid="key-option"
               className={`flex h-7 min-w-7 shrink-0 items-center justify-center rounded-md px-1.5 text-xs font-bold ring-1 transition ${
                 o.is_correct

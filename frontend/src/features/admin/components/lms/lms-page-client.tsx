@@ -9,6 +9,7 @@ import { useCrudList } from "@/features/admin/hooks/use-crud";
 import { useLevelsWithLessonCounts } from "@/features/admin/hooks/use-levels-with-lesson-counts";
 import { languagesApi } from "@/features/admin/services/languages-service";
 import { LMS_LEVELS } from "@/features/admin/services/lms-service";
+import { tx } from "@/lib/i18n/tx";
 
 /** LMS -> Kurse -> A1 / A2 / B1 / B2 / C1. One level-agnostic structure:
  * Level -> Modul -> Lektion -> Lesen / Hören / Schreiben / Sprechen. */
@@ -29,25 +30,25 @@ export default function LmsPageClient() {
   return (
     <div>
       <AdminPageHeader
-        title="LMS A1–C1"
-        description="Kurse nach Niveau: Module, Lektionen und die vier Fertigkeiten Lesen, Hören, Schreiben, Sprechen."
+        title={tx("LMS A1–C1")}
+        description={tx("Kurse nach Niveau: Module, Lektionen und die vier Fertigkeiten Lesen, Hören, Schreiben, Sprechen.")}
         action={
           <div className="flex flex-wrap gap-2">
             <Link href="/admin/lms/loesung">
               <AdminButton variant="secondary" data-testid="lms-loesung-link">
-                <KeyRound size={16} /> Lösung
+                <KeyRound size={16} />{" "}{tx("Lösung")}
               </AdminButton>
             </Link>
             <Link href="/admin/lms/import">
               <AdminButton data-testid="lms-import-link">
-                <FileJson size={16} /> Inhalte importieren
+                <FileJson size={16} />{" "}{tx("Inhalte importieren")}
               </AdminButton>
             </Link>
           </div>
         }
       />
 
-      {isLoading && <p className="py-10 text-center text-sm text-[var(--admin-text-muted)]">Wird geladen...</p>}
+      {isLoading && <p className="py-10 text-center text-sm text-[var(--admin-text-muted)]">{tx("Wird geladen...")}</p>}
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {levelCourses.map((course) => (
@@ -65,7 +66,7 @@ export default function LmsPageClient() {
                 <p className="font-semibold text-[var(--admin-text-primary)]">{course.title}</p>
                 <p className="text-xs text-[var(--admin-text-muted)]">
                   {languageMap.get(course.language_id) ?? "—"}
-                  {!course.is_active && " · Inaktiv"}
+                  {!course.is_active && " " + tx("· Inaktiv")}
                 </p>
               </div>
             </div>
@@ -79,11 +80,9 @@ export default function LmsPageClient() {
 
       {!isLoading && missing.length > 0 && (
         <p className="mt-6 text-sm text-[var(--admin-text-muted)]">
-          Noch kein Kurs für {missing.join(", ")} — unter{" "}
-          <Link href="/admin/levels" className="font-semibold text-[var(--admin-primary)] hover:underline">
-            Levels
-          </Link>{" "}
-          anlegen. Der Import kann danach fehlende Module und Lektionen selbst anlegen.
+          {tx("Noch kein Kurs für {0} — unter {1} anlegen. Der Import kann danach fehlende Module und Lektionen selbst anlegen.", missing.join(", "), <Link href="/admin/levels" className="font-semibold text-[var(--admin-primary)] hover:underline">
+            {tx("Levels")}
+          </Link>)}
         </p>
       )}
     </div>

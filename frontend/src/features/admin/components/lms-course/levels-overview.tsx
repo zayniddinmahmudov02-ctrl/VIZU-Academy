@@ -10,6 +10,7 @@ import ConfirmDialog from "@/components/admin/confirm-dialog";
 import { ensureStructure, getStorageHealth, lmsAdminError, updateLevel, type AdminLevelSummary } from "@/features/admin/services/lms-course-service";
 
 import { adminLmsKeys, useAdminLevels, useCanEditCourses } from "./use-admin-lms";
+import { tx } from "@/lib/i18n/tx";
 
 function LevelCard({ level, canEdit }: { level: AdminLevelSummary; canEdit: boolean }) {
   const queryClient = useQueryClient();
@@ -36,26 +37,26 @@ function LevelCard({ level, canEdit }: { level: AdminLevelSummary; canEdit: bool
       <div className="flex items-start justify-between gap-3" data-testid="admin-lms-level" data-level={level.level}>
         <div>
           <p className="text-3xl font-bold text-[var(--admin-text-primary)]">{level.level}</p>
-          <p className="text-sm text-[var(--admin-text-secondary)]">{level.title ?? "Noch nicht angelegt"}</p>
+          <p className="text-sm text-[var(--admin-text-secondary)]">{level.title ?? tx("Noch nicht angelegt")}</p>
         </div>
         {complete ? (
-          <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2.5 py-1 text-xs font-semibold text-emerald-500"><CheckCircle2 size={13} /> Vollständig</span>
+          <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2.5 py-1 text-xs font-semibold text-emerald-500"><CheckCircle2 size={13} />{" "}{tx("Vollständig")}</span>
         ) : (
-          <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/10 px-2.5 py-1 text-xs font-semibold text-amber-500"><AlertTriangle size={13} /> Unvollständig</span>
+          <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/10 px-2.5 py-1 text-xs font-semibold text-amber-500"><AlertTriangle size={13} />{" "}{tx("Unvollständig")}</span>
         )}
       </div>
 
       <dl className="grid grid-cols-3 gap-2 text-center text-sm">
-        <div className="rounded-xl bg-[var(--admin-hover)] p-2"><dt className="text-[11px] text-[var(--admin-text-muted)]">Soll</dt><dd className="text-lg font-bold" data-testid="admin-level-target">{level.lessons_target}</dd></div>
-        <div className="rounded-xl bg-[var(--admin-hover)] p-2"><dt className="text-[11px] text-[var(--admin-text-muted)]">Angelegt</dt><dd className="text-lg font-bold" data-testid="admin-level-existing">{level.lessons_existing}</dd></div>
-        <div className="rounded-xl bg-[var(--admin-hover)] p-2"><dt className="text-[11px] text-[var(--admin-text-muted)]">Veröffentlicht</dt><dd className="text-lg font-bold">{level.lessons_published}</dd></div>
+        <div className="rounded-xl bg-[var(--admin-hover)] p-2"><dt className="text-[11px] text-[var(--admin-text-muted)]">{tx("Soll")}</dt><dd className="text-lg font-bold" data-testid="admin-level-target">{level.lessons_target}</dd></div>
+        <div className="rounded-xl bg-[var(--admin-hover)] p-2"><dt className="text-[11px] text-[var(--admin-text-muted)]">{tx("Angelegt")}</dt><dd className="text-lg font-bold" data-testid="admin-level-existing">{level.lessons_existing}</dd></div>
+        <div className="rounded-xl bg-[var(--admin-hover)] p-2"><dt className="text-[11px] text-[var(--admin-text-muted)]">{tx("Veröffentlicht")}</dt><dd className="text-lg font-bold">{level.lessons_published}</dd></div>
       </dl>
 
       {level.numbers_missing.length > 0 && (
-        <p className="text-xs text-[var(--admin-text-secondary)]">Fehlende Lektionsnummern: {level.numbers_missing.join(", ")}</p>
+        <p className="text-xs text-[var(--admin-text-secondary)]">{tx("Fehlende Lektionsnummern: {0}", level.numbers_missing.join(", "))}</p>
       )}
       {level.numbers_outside_range.length > 0 && (
-        <p className="text-xs text-amber-500">Lektionen außerhalb 1–{level.lessons_target}: {level.numbers_outside_range.join(", ")}</p>
+        <p className="text-xs text-amber-500">{tx("Lektionen außerhalb 1–{0}: {1}", level.lessons_target, level.numbers_outside_range.join(", "))}</p>
       )}
 
       <label className="flex cursor-pointer items-center gap-2.5 text-sm text-[var(--admin-text-secondary)]">
@@ -64,21 +65,21 @@ function LevelCard({ level, canEdit }: { level: AdminLevelSummary; canEdit: bool
           disabled={!canEdit || busy || !level.course_id}
           onCheckedChange={(checked) => run(async () => {
             await updateLevel(level.level, checked);
-            return checked ? "Lektionen öffnen sich jetzt nacheinander." : "Alle Lektionen sind wieder frei zugänglich (Premium-Regeln bleiben).";
+            return checked ? tx("Lektionen öffnen sich jetzt nacheinander.") : tx("Alle Lektionen sind wieder frei zugänglich (Premium-Regeln bleiben).");
           })}
         />
-        Lektionen nacheinander freischalten
+        {tx("Lektionen nacheinander freischalten")}
       </label>
 
       {message && <p className={`text-sm ${message.ok ? "text-emerald-500" : "text-[var(--admin-danger)]"}`} role="status">{message.text}</p>}
 
       <div className="mt-auto flex flex-wrap gap-2">
         <Link href={`/admin/kurse/${level.level.toLowerCase()}`} className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[var(--admin-primary)] px-4 py-2 text-sm font-semibold text-white hover:bg-[var(--admin-primary-hover)]">
-          Lektionen <ArrowRight size={14} />
+          {tx("Lektionen")}{" "}<ArrowRight size={14} />
         </Link>
         {canEdit && !complete && (
           <AdminButton variant="secondary" disabled={busy} onClick={() => setConfirm(true)} data-testid="admin-ensure-structure">
-            <Wand2 size={14} /> Struktur anlegen
+            <Wand2 size={14} />{" "}{tx("Struktur anlegen")}
           </AdminButton>
         )}
       </div>
@@ -86,17 +87,17 @@ function LevelCard({ level, canEdit }: { level: AdminLevelSummary; canEdit: bool
       <ConfirmDialog
         open={confirm}
         onOpenChange={setConfirm}
-        title={`${level.level}: fehlende Lektionen anlegen`}
-        description={`Legt die fehlenden Lektionen ${level.numbers_missing.length ? level.numbers_missing.join(", ") : ""} als Entwurf an (nicht sichtbar für Schüler). Vorhandene Lektionen werden weder gelöscht noch umnummeriert.`}
-        confirmLabel="Anlegen"
-        pendingLabel="Wird angelegt..."
+        title={tx("{0}: fehlende Lektionen anlegen", level.level)}
+        description={tx("Legt die fehlenden Lektionen {0} als Entwurf an (nicht sichtbar für Schüler). Vorhandene Lektionen werden weder gelöscht noch umnummeriert.", level.numbers_missing.length ? level.numbers_missing.join(", ") : "")}
+        confirmLabel={tx("Anlegen")}
+        pendingLabel={tx("Wird angelegt...")}
         variant="primary"
         isPending={busy}
         onConfirm={() => {
           setConfirm(false);
           run(async () => {
             const r = await ensureStructure(level.level);
-            return r.created.lessons.length ? `${r.created.lessons.length} Entwürfe angelegt.` : "Nichts zu tun — alles vorhanden.";
+            return r.created.lessons.length ? tx("{0} Entwürfe angelegt.", r.created.lessons.length) : tx("Nichts zu tun — alles vorhanden.");
           });
         }}
       />
@@ -111,27 +112,27 @@ function StorageHealthCard() {
     <AdminCard className="space-y-3" >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="font-semibold text-[var(--admin-text-primary)]">Dateien prüfen</h2>
-          <p className="text-sm text-[var(--admin-text-secondary)]">Videos, Untertitel, Materialien und Hören-Audios: liegt jede Datei auf dem Server?</p>
+          <h2 className="font-semibold text-[var(--admin-text-primary)]">{tx("Dateien prüfen")}</h2>
+          <p className="text-sm text-[var(--admin-text-secondary)]">{tx("Videos, Untertitel, Materialien und Hören-Audios: liegt jede Datei auf dem Server?")}</p>
         </div>
         <AdminButton variant="secondary" disabled={isFetching} onClick={() => (enabled ? refetch() : setEnabled(true))} data-testid="admin-storage-check">
-          <RefreshCw size={14} className={isFetching ? "animate-spin" : ""} /> {isFetching ? "Wird geprüft..." : "Jetzt prüfen"}
+          <RefreshCw size={14} className={isFetching ? "animate-spin" : ""} /> {isFetching ? tx("Wird geprüft...") : tx("Jetzt prüfen")}
         </AdminButton>
       </div>
       {error ? <p className="text-sm text-[var(--admin-danger)]">{lmsAdminError(error)}</p> : null}
       {data && (
         <div className="space-y-2 text-sm" data-testid="admin-storage-result">
           <p className={data.totals.missing ? "text-amber-500" : "text-emerald-500"}>
-            {data.totals.checked} Dateien geprüft · {data.totals.missing} fehlen
+            {tx("{0} Dateien geprüft · {1} fehlen", data.totals.checked, data.totals.missing)}
           </p>
           {data.lessons.map((l) => (
             <div key={l.lesson_id} className="rounded-xl bg-[var(--admin-hover)] p-3">
               <Link href={`/admin/kurse/lektion/${l.lesson_id}`} className="font-semibold text-[var(--admin-text-primary)] hover:underline">
-                {l.level} · Lektion {l.number}: {l.title}
+                {tx("{0} · Lektion {1}: {2}", l.level, l.number, l.title)}
               </Link>
               <ul className="mt-1 space-y-0.5 text-[var(--admin-text-secondary)]">
                 {l.problems.map((p) => (
-                  <li key={`${p.kind}-${p.id}`}>{p.kind}: „{p.title}“ — {p.status === "missing" ? "Datei fehlt" : "keine Datei"}{p.published ? " (veröffentlicht!)" : ""}</li>
+                  <li key={`${p.kind}-${p.id}`}>{p.kind}: „{p.title}“ — {p.status === "missing" ? tx("Datei fehlt") : tx("keine Datei")}{p.published ? " " + tx("(veröffentlicht!)") : ""}</li>
                 ))}
               </ul>
             </div>
@@ -148,16 +149,16 @@ export default function LevelsOverview() {
   return (
     <div className="space-y-6">
       <AdminPageHeader
-        title="Kurse A1–C1"
-        description={data ? `${data.total_lessons_target} Lektionen in fünf Niveaus — Struktur, Lektionen, Kompetenzen und Materialien.` : "Struktur, Lektionen, Kompetenzen und Materialien."}
+        title={tx("Kurse A1–C1")}
+        description={data ? tx("{0} Lektionen in fünf Niveaus — Struktur, Lektionen, Kompetenzen und Materialien.", data.total_lessons_target) : tx("Struktur, Lektionen, Kompetenzen und Materialien.")}
         action={<Layers size={22} className="text-[var(--admin-text-muted)]" />}
       />
-      {!canEdit && <p className="rounded-xl bg-amber-500/10 p-3 text-sm text-amber-600">Nur Lesezugriff — Inhalte ändern dürfen Super-Admin, Admin und Content-Manager.</p>}
-      {isLoading && <p className="text-sm text-[var(--admin-text-muted)]">Wird geladen...</p>}
+      {!canEdit && <p className="rounded-xl bg-amber-500/10 p-3 text-sm text-amber-600">{tx("Nur Lesezugriff — Inhalte ändern dürfen Super-Admin, Admin und Content-Manager.")}</p>}
+      {isLoading && <p className="text-sm text-[var(--admin-text-muted)]">{tx("Wird geladen...")}</p>}
       {error ? (
         <AdminCard>
-          <p className="text-sm text-[var(--admin-danger)]">{lmsAdminError(error, "Niveaus konnten nicht geladen werden.")}</p>
-          <AdminButton variant="secondary" className="mt-3" onClick={() => refetch()}>Erneut versuchen</AdminButton>
+          <p className="text-sm text-[var(--admin-danger)]">{lmsAdminError(error, tx("Niveaus konnten nicht geladen werden."))}</p>
+          <AdminButton variant="secondary" className="mt-3" onClick={() => refetch()}>{tx("Erneut versuchen")}</AdminButton>
         </AdminCard>
       ) : null}
       {data && (

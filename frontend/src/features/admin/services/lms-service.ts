@@ -1,6 +1,7 @@
 import { api } from "@/src/services/api";
 
 import type { AdminQuestion, RubricCriterion } from "./lesson-skills-admin-service";
+import { tx } from "@/lib/i18n/tx";
 
 /** LMS A1-C1: course (level) structure, overall-result configuration and the
  * Claude/JSON content import (backend: app/api/lesson_skills/admin_router.py,
@@ -12,29 +13,29 @@ export type LmsLevel = (typeof LMS_LEVELS)[number];
 export const SKILL_KEYS = ["frage", "grammatik", "lesen", "hoeren", "schreiben", "sprechen", "wortschatz", "yakuniy"] as const;
 export type SkillKey = (typeof SKILL_KEYS)[number];
 export const SKILL_LABELS: Record<SkillKey, string> = {
-  frage: "Frage des Themas",
-  grammatik: "Grammatik",
-  lesen: "Lesen",
-  hoeren: "Hören",
-  schreiben: "Schreiben",
-  sprechen: "Sprechen",
-  wortschatz: "Wortschatz",
-  yakuniy: "Yakuniy Test",
+  get frage() { return tx("Frage des Themas"); },
+  get grammatik() { return tx("Grammatik"); },
+  get lesen() { return tx("Lesen"); },
+  get hoeren() { return tx("Hören"); },
+  get schreiben() { return tx("Schreiben"); },
+  get sprechen() { return tx("Sprechen"); },
+  get wortschatz() { return tx("Wortschatz"); },
+  get yakuniy() { return tx("Yakuniy Test"); },
 };
 // content columns of the course structure (grammatik = rules, wortschatz =
 // words, uebungen = Grammatik / Wortschatz exercise sets)
 export const STRUCTURE_KEYS = ["frage", "grammatik", "lesen", "hoeren", "schreiben", "sprechen", "wortschatz", "uebungen", "yakuniy"] as const;
 export type StructureKey = (typeof STRUCTURE_KEYS)[number];
 export const STRUCTURE_LABELS: Record<StructureKey, string> = {
-  frage: "Frage",
-  grammatik: "Regeln",
-  lesen: "Lesen",
-  hoeren: "Hören",
-  schreiben: "Schreiben",
-  sprechen: "Sprechen",
-  wortschatz: "Wörter",
-  uebungen: "Übungen",
-  yakuniy: "Yakuniy",
+  get frage() { return tx("Frage"); },
+  get grammatik() { return tx("Regeln"); },
+  get lesen() { return tx("Lesen"); },
+  get hoeren() { return tx("Hören"); },
+  get schreiben() { return tx("Schreiben"); },
+  get sprechen() { return tx("Sprechen"); },
+  get wortschatz() { return tx("Wörter"); },
+  get uebungen() { return tx("Übungen"); },
+  get yakuniy() { return tx("Yakuniy"); },
 };
 
 export interface ResultConfig {

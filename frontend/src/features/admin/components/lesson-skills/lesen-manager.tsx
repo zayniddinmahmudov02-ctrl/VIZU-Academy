@@ -11,6 +11,7 @@ import { readingApi } from "@/features/admin/services/reading-service";
 
 import QuestionEditorDialog from "./question-editor-dialog";
 import { htmlToText, ItemCard, PublishBadge, textToHtml, useLessonSkillsOverview } from "./shared";
+import { tx } from "@/lib/i18n/tx";
 
 const EMPTY = { title: "", text: "", order_index: 1, is_published: false };
 
@@ -42,7 +43,7 @@ export default function LesenManager({ lessonId }: { lessonId: string }) {
     setFormOpen(true);
   }
 
-  async function run(action: () => Promise<unknown>, fallback = "Aktion fehlgeschlagen.") {
+  async function run(action: () => Promise<unknown>, fallback = tx("Aktion fehlgeschlagen.")) {
     setBusy(true);
     setError(null);
     try {
@@ -61,7 +62,7 @@ export default function LesenManager({ lessonId }: { lessonId: string }) {
     const payload = { title: form.title.trim(), content: textToHtml(form.text), order_index: form.order_index, is_published: form.is_published };
     const ok = await run(
       () => (editing ? readingApi.update(editing.id, payload) : readingApi.create({ ...payload, lesson_id: lessonId })),
-      "Speichern fehlgeschlagen.",
+      tx("Speichern fehlgeschlagen."),
     );
     if (ok) setFormOpen(false);
   }
@@ -73,19 +74,18 @@ export default function LesenManager({ lessonId }: { lessonId: string }) {
     <div className="space-y-4" data-testid="admin-lesen">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-sm text-[var(--admin-text-secondary)]">
-          {texts.length} Texte · {totalQuestions} Fragen · für Schüler sichtbar: {published.length} Texte /{" "}
-          {published.reduce((n, t) => n + t.questions.length, 0)} Fragen
+          {tx("{0} Texte · {1} Fragen · für Schüler sichtbar: {2} Texte / {3} Fragen", texts.length, totalQuestions, published.length, published.reduce((n, t) => n + t.questions.length, 0))}
         </p>
         <AdminButton onClick={openCreate} data-testid="lesen-new">
-          <Plus size={16} /> Neuer Lesetext
+          <Plus size={16} />{" "}{tx("Neuer Lesetext")}
         </AdminButton>
       </div>
 
       {error && !formOpen && <p className="text-sm text-[var(--admin-danger)]" role="alert">{error}</p>}
-      {isLoading && <p className="text-sm text-[var(--admin-text-muted)]">Wird geladen...</p>}
+      {isLoading && <p className="text-sm text-[var(--admin-text-muted)]">{tx("Wird geladen...")}</p>}
       {!isLoading && texts.length === 0 && (
         <p className="rounded-2xl bg-[var(--admin-card)] p-6 text-center text-sm text-[var(--admin-text-muted)] ring-1 ring-[var(--admin-border)]">
-          Noch keine Lesetexte in dieser Lektion.
+          {tx("Noch keine Lesetexte in dieser Lektion.")}
         </p>
       )}
 
@@ -95,13 +95,13 @@ export default function LesenManager({ lessonId }: { lessonId: string }) {
           testId="lesen-item"
           title={`${item.order_index}. ${item.title}`}
           badge={<PublishBadge published={item.is_published} />}
-          meta={`${item.questions.length} Fragen · ${item.questions.reduce((n, q) => n + q.points, 0)} Punkte`}
+          meta={tx("{0} Fragen · {1} Punkte", item.questions.length, item.questions.reduce((n, q) => n + q.points, 0))}
           actions={
             <>
               <AdminButton size="sm" variant="secondary" onClick={() => setQuestionsFor(item)} data-testid="lesen-questions">
-                <ListChecks size={14} /> Fragen
+                <ListChecks size={14} />{" "}{tx("Fragen")}
               </AdminButton>
-              <AdminButton size="sm" variant="ghost" onClick={() => openEdit(item)} aria-label="Bearbeiten">
+              <AdminButton size="sm" variant="ghost" onClick={() => openEdit(item)} aria-label={tx("Bearbeiten")}>
                 <Pencil size={14} />
               </AdminButton>
               <AdminButton
@@ -109,16 +109,16 @@ export default function LesenManager({ lessonId }: { lessonId: string }) {
                 variant="ghost"
                 disabled={busy}
                 onClick={() => run(() => readingApi.update(item.id, { is_published: !item.is_published }))}
-                aria-label={item.is_published ? "Verbergen" : "Veröffentlichen"}
-                title={item.is_published ? "Verbergen" : "Veröffentlichen"}
+                aria-label={item.is_published ? tx("Verbergen") : tx("Veröffentlichen")}
+                title={item.is_published ? tx("Verbergen") : tx("Veröffentlichen")}
                 data-testid="lesen-toggle-publish"
               >
                 {item.is_published ? <EyeOff size={14} /> : <Eye size={14} />}
               </AdminButton>
-              <AdminButton size="sm" variant="ghost" disabled={busy} onClick={() => run(() => duplicateItem("readings", item.id))} aria-label="Duplizieren" title="Duplizieren">
+              <AdminButton size="sm" variant="ghost" disabled={busy} onClick={() => run(() => duplicateItem("readings", item.id))} aria-label={tx("Duplizieren")} title={tx("Duplizieren")}>
                 <Copy size={14} />
               </AdminButton>
-              <AdminButton size="sm" variant="ghost" onClick={() => setDeleting(item)} aria-label="Löschen">
+              <AdminButton size="sm" variant="ghost" onClick={() => setDeleting(item)} aria-label={tx("Löschen")}>
                 <Trash2 size={14} />
               </AdminButton>
             </>
@@ -131,13 +131,13 @@ export default function LesenManager({ lessonId }: { lessonId: string }) {
       <FormDialog
         open={formOpen}
         onOpenChange={setFormOpen}
-        title={editing ? "Lesetext bearbeiten" : "Neuer Lesetext"}
+        title={editing ? tx("Lesetext bearbeiten") : tx("Neuer Lesetext")}
         size="lg"
         footer={
           <>
-            <AdminButton variant="ghost" onClick={() => setFormOpen(false)}>Abbrechen</AdminButton>
+            <AdminButton variant="ghost" onClick={() => setFormOpen(false)}>{tx("Abbrechen")}</AdminButton>
             <AdminButton onClick={save} disabled={busy || !form.title.trim() || !form.text.trim()} data-testid="lesen-save">
-              {busy ? "Wird gespeichert..." : "Speichern"}
+              {busy ? tx("Wird gespeichert...") : tx("Speichern")}
             </AdminButton>
           </>
         }
@@ -145,21 +145,21 @@ export default function LesenManager({ lessonId }: { lessonId: string }) {
         <div className="space-y-4">
           {error && <p className="text-sm text-[var(--admin-danger)]">{error}</p>}
           <div>
-            <label className="mb-1.5 block text-sm font-medium text-[var(--admin-text-primary)]">Titel</label>
-            <AdminInput value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} placeholder="Text 1: Tom" />
+            <label className="mb-1.5 block text-sm font-medium text-[var(--admin-text-primary)]">{tx("Titel")}</label>
+            <AdminInput value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} placeholder={tx("Text 1: Tom")} />
           </div>
           <div>
-            <label className="mb-1.5 block text-sm font-medium text-[var(--admin-text-primary)]">Text (Leerzeile = neuer Absatz)</label>
+            <label className="mb-1.5 block text-sm font-medium text-[var(--admin-text-primary)]">{tx("Text (Leerzeile = neuer Absatz)")}</label>
             <AdminTextarea rows={10} value={form.text} onChange={(e) => setForm({ ...form, text: e.target.value })} />
           </div>
           <div className="flex flex-wrap items-end gap-6">
             <div className="w-32">
-              <label className="mb-1.5 block text-sm font-medium text-[var(--admin-text-primary)]">Reihenfolge</label>
+              <label className="mb-1.5 block text-sm font-medium text-[var(--admin-text-primary)]">{tx("Reihenfolge")}</label>
               <AdminInput type="number" min={1} value={form.order_index} onChange={(e) => setForm({ ...form, order_index: Number(e.target.value) })} />
             </div>
             <label className="flex cursor-pointer items-center gap-2.5 pb-2">
               <AdminCheckbox checked={form.is_published} onCheckedChange={(checked) => setForm({ ...form, is_published: checked })} />
-              <span className="text-sm text-[var(--admin-text-secondary)]">Veröffentlicht</span>
+              <span className="text-sm text-[var(--admin-text-secondary)]">{tx("Veröffentlicht")}</span>
             </label>
           </div>
         </div>
@@ -181,12 +181,12 @@ export default function LesenManager({ lessonId }: { lessonId: string }) {
       <ConfirmDialog
         open={!!deleting}
         onOpenChange={(open) => !open && setDeleting(null)}
-        title="Lesetext löschen"
-        description={`"${deleting?.title}" und seine Fragen werden gelöscht. Bisherige Ergebnisse der Schüler bleiben gespeichert.`}
+        title={tx("Lesetext löschen")}
+        description={tx("\"{0}\" und seine Fragen werden gelöscht. Bisherige Ergebnisse der Schüler bleiben gespeichert.", deleting?.title)}
         isPending={busy}
         onConfirm={async () => {
           if (!deleting) return;
-          if (await run(() => readingApi.remove(deleting.id), "Löschen fehlgeschlagen.")) setDeleting(null);
+          if (await run(() => readingApi.remove(deleting.id), tx("Löschen fehlgeschlagen."))) setDeleting(null);
         }}
       />
     </div>

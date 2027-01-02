@@ -17,10 +17,11 @@ import { getGoetheAdminAttempts, getGoetheAdminTests, type GoetheAdminTest } fro
 import { getAdminAttempt } from "@/features/vorbereitung/services/multilevel-exam-service";
 import type { ExamSection } from "@/features/vorbereitung/types/multilevel-exam.types";
 import { openBlob } from "@/lib/save-blob";
+import { tx } from "@/lib/i18n/tx";
 
-const SECTION_DE: Record<ExamSection, string> = { HOEREN: "Hören", LESEN: "Lesen", SCHREIBEN: "Schreiben", SPRECHEN: "Sprechen" };
+const SECTION_DE: Record<ExamSection, string> = { get HOEREN() { return tx("Hören"); }, get LESEN() { return tx("Lesen"); }, get SCHREIBEN() { return tx("Schreiben"); }, get SPRECHEN() { return tx("Sprechen"); } };
 const GRADE_DE: Record<string, string> = {
-  SEHR_GUT: "sehr gut", GUT: "gut", BEFRIEDIGEND: "befriedigend", NICHT_BESTANDEN: "nicht bestanden", PENDING: "Bewertung ausstehend",
+  get SEHR_GUT() { return tx("sehr gut"); }, GUT: "gut", BEFRIEDIGEND: "befriedigend", get NICHT_BESTANDEN() { return tx("nicht bestanden"); }, get PENDING() { return tx("Bewertung ausstehend"); },
 };
 const grade = (v: string | null | undefined) => (v ? GRADE_DE[v] ?? v : "—");
 const muted = "text-xs text-[var(--admin-text-muted)]";
@@ -36,14 +37,14 @@ export default function GoetheA1AdminPage() {
   return (
     <div className="space-y-6" data-testid="goethe-a1-admin">
       <AdminPageHeader
-        title="Goethe A1 Modelltests · Fit in Deutsch 1"
-        description="60 Punkte (Hören 18 · Lesen 12 · Schreiben 12 · Sprechen 18), bestanden ab 30 mit allen vier Teilen → Zertifikat „VIZU-Academy Vorbereitung zum Goethe“. Veröffentlichen geht erst, wenn alle Hören-Lösungen und -Audios vorhanden sind."
+        title={tx("Goethe A1 Modelltests · Fit in Deutsch 1")}
+        description={tx("60 Punkte (Hören 18 · Lesen 12 · Schreiben 12 · Sprechen 18), bestanden ab 30 mit allen vier Teilen → Zertifikat „VIZU-Academy Vorbereitung zum Goethe“. Veröffentlichen geht erst, wenn alle Hören-Lösungen und -Audios vorhanden sind.")}
       />
 
       <AdminCard>
-        <h2 className="mb-3 text-sm font-semibold text-[var(--admin-text-primary)]">Modelltests</h2>
-        {tests.isError && <p className="text-sm text-[var(--admin-danger)]">{apiErrorMessage(tests.error, "Modelltests konnten nicht geladen werden.")}</p>}
-        {tests.data && rows.length === 0 && <p className={muted}>Das Level Goethe A1 hat noch keine Modelltests.</p>}
+        <h2 className="mb-3 text-sm font-semibold text-[var(--admin-text-primary)]">{tx("Modelltests")}</h2>
+        {tests.isError && <p className="text-sm text-[var(--admin-danger)]">{apiErrorMessage(tests.error, tx("Modelltests konnten nicht geladen werden."))}</p>}
+        {tests.data && rows.length === 0 && <p className={muted}>{tx("Das Level Goethe A1 hat noch keine Modelltests.")}</p>}
         <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
           {rows.map((t) => <TestCard key={t.model_test_id} test={t} />)}
         </div>
@@ -55,7 +56,7 @@ export default function GoetheA1AdminPage() {
 
       <AdminCard>
         <Link href="/admin/mock-exams/goethe-a1/illustrations" className="text-sm font-semibold text-[var(--admin-accent)] hover:underline" data-testid="goethe-illustrations-link">
-          Neue Illustrationen (Modelltests 1–10) prüfen →
+          {tx("Neue Illustrationen (Modelltests 1–10) prüfen →")}
         </Link>
       </AdminCard>
 
@@ -80,7 +81,7 @@ function TestCard({ test: t }: { test: GoetheAdminTest }) {
       await mockExamModelTestsApi.update(t.model_test_id, { status: published ? "DRAFT" : "PUBLISHED" });
       await queryClient.invalidateQueries({ queryKey: ["mock-exam-model-tests"] });
     } catch (err) {
-      setError(apiErrorMessage(err, "Fehlgeschlagen."));
+      setError(apiErrorMessage(err, tx("Fehlgeschlagen.")));
     } finally {
       setBusy(false);
     }
@@ -92,22 +93,20 @@ function TestCard({ test: t }: { test: GoetheAdminTest }) {
         <div>
           <p className="text-sm font-semibold text-[var(--admin-text-primary)]">{t.title}</p>
           <p className={`text-xs ${published ? "text-[var(--admin-accent)]" : "text-[var(--admin-text-muted)]"}`}>
-            {published ? "Veröffentlicht" : "Entwurf"} · {t.attempts} Versuche
+            {tx("{0} · {1} Versuche", published ? tx("Veröffentlicht") : tx("Entwurf"), t.attempts)}
           </p>
         </div>
         <div className="flex gap-1">
-          <Link href={base} title="Bearbeiten" className="flex h-8 w-8 items-center justify-center rounded-md text-[var(--admin-text-muted)] hover:bg-[var(--admin-hover)]"><Pencil size={14} /></Link>
-          <Link href={`${base}/preview`} title="Vorschau" className="flex h-8 w-8 items-center justify-center rounded-md text-[var(--admin-text-muted)] hover:bg-[var(--admin-hover)]"><Eye size={14} /></Link>
+          <Link href={base} title={tx("Bearbeiten")} className="flex h-8 w-8 items-center justify-center rounded-md text-[var(--admin-text-muted)] hover:bg-[var(--admin-hover)]"><Pencil size={14} /></Link>
+          <Link href={`${base}/preview`} title={tx("Vorschau")} className="flex h-8 w-8 items-center justify-center rounded-md text-[var(--admin-text-muted)] hover:bg-[var(--admin-hover)]"><Eye size={14} /></Link>
         </div>
       </div>
       <p className={muted} data-testid="goethe-admin-readiness">
-        Lösungen {r.keys_set} / {r.questions}
-        {r.missing_audio.length > 0 ? ` · ${r.missing_audio.length} Hören-Teile ohne Audio` : " · Audio vollständig"}
-        {r.missing_sections.length > 0 ? ` · unvollständig: ${r.missing_sections.join("; ")}` : ""}
+        {tx("Lösungen {0} / {1}{2}{3}", r.keys_set, r.questions, r.missing_audio.length > 0 ? " " + tx("· {0} Hören-Teile ohne Audio", r.missing_audio.length) : " " + tx("· Audio vollständig"), r.missing_sections.length > 0 ? " " + tx("· unvollständig: {0}", r.missing_sections.join("; ")) : "")}
       </p>
       <AdminButton size="sm" variant={published ? "secondary" : "primary"} disabled={busy || (!published && !r.ready)} onClick={() => void toggle()}
         data-testid="goethe-admin-publish">
-        {published ? "Zurück zum Entwurf" : "Veröffentlichen"}
+        {published ? tx("Zurück zum Entwurf") : tx("Veröffentlichen")}
       </AdminButton>
       {error && <p className="text-xs text-[var(--admin-danger)]">{error}</p>}
     </div>
@@ -119,13 +118,13 @@ function AttemptsCard({ onSelect, selected }: { onSelect: (id: string) => void; 
   const rows = query.data ?? [];
   return (
     <AdminCard>
-      <h2 className="mb-3 text-sm font-semibold text-[var(--admin-text-primary)]">Versuche</h2>
-      {query.isError ? <p className={muted}>{apiErrorMessage(query.error, "Versuche sind nur für Content-Editoren sichtbar.")}</p>
-        : rows.length === 0 ? <p className={muted}>Noch keine Versuche.</p> : (
+      <h2 className="mb-3 text-sm font-semibold text-[var(--admin-text-primary)]">{tx("Versuche")}</h2>
+      {query.isError ? <p className={muted}>{apiErrorMessage(query.error, tx("Versuche sind nur für Content-Editoren sichtbar."))}</p>
+        : rows.length === 0 ? <p className={muted}>{tx("Noch keine Versuche.")}</p> : (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[720px] text-left text-sm text-[var(--admin-text-primary)]">
               <thead className="text-xs text-[var(--admin-text-muted)]">
-                <tr><th className="py-2">Schüler</th><th>Test</th><th>Datum</th>{Object.values(SECTION_DE).map((s) => <th key={s}>{s} / 12</th>)}<th>Punkte</th><th>Prädikat</th></tr>
+                <tr><th className="py-2">{tx("Schüler")}</th><th>{tx("Test")}</th><th>{tx("Datum")}</th>{Object.values(SECTION_DE).map((s) => <th key={s}>{s} / 12</th>)}<th>{tx("Punkte")}</th><th>{tx("Prädikat")}</th></tr>
               </thead>
               <tbody>
                 {rows.map((r) => (
@@ -136,7 +135,7 @@ function AttemptsCard({ onSelect, selected }: { onSelect: (id: string) => void; 
                     <td>{new Date(r.started_at).toLocaleDateString("de-DE")}</td>
                     {(Object.keys(SECTION_DE) as ExamSection[]).map((k) => <td key={k}>{r.sections[k]?.score ?? "—"}</td>)}
                     <td className="font-semibold">{r.total_score ?? "—"} / {r.max_score}</td>
-                    <td>{r.status === "IN_PROGRESS" ? "läuft" : grade(r.result_level)}{r.certificate?.available ? " · Zertifikat" : ""}</td>
+                    <td>{r.status === "IN_PROGRESS" ? tx("läuft") : grade(r.result_level)}{r.certificate?.available ? " " + tx("· Zertifikat") : ""}</td>
                   </tr>
                 ))}
               </tbody>
@@ -157,10 +156,10 @@ function AttemptDetailCard({ attemptId }: { attemptId: string }) {
     <AdminCard>
       <h2 className="text-sm font-semibold text-[var(--admin-text-primary)]">{d.username ?? d.email} · {d.title}</h2>
       <p className={muted}>
-        {new Date(d.started_at).toLocaleString("de-DE")} · Status {d.status} · {d.total_score ?? "—"} / {d.max_score} Punkte · {grade(d.result_level)}
+        {tx("{0} · Status {1} · {2} / {3} Punkte · {4}", new Date(d.started_at).toLocaleString("de-DE"), d.status, d.total_score ?? "—", d.max_score, grade(d.result_level))}
       </p>
       <p className={`mb-4 mt-1 flex flex-wrap items-center gap-2 ${muted}`}>
-        Zertifikat:{" "}
+        {tx("Zertifikat:")}{" "}
         {cert?.available && cert.item_id ? (
           <>
             <span className="font-mono text-[var(--admin-text-primary)]">{cert.number}</span>
@@ -170,21 +169,21 @@ function AttemptDetailCard({ attemptId }: { attemptId: string }) {
                 try {
                   openBlob(await fetchZertifikatPdf(cert.item_id!));
                 } catch (e) {
-                  setError(apiErrorMessage(e, "Zertifikat konnte nicht geladen werden."));
+                  setError(apiErrorMessage(e, tx("Zertifikat konnte nicht geladen werden.")));
                 }
               }}>PDF</AdminButton>
           </>
-        ) : <span>{cert?.reason === "NOT_PASSED" ? "nicht bestanden — kein Zertifikat" : "noch nicht alle Teile bewertet"}</span>}
+        ) : <span>{cert?.reason === "NOT_PASSED" ? tx("nicht bestanden — kein Zertifikat") : tx("noch nicht alle Teile bewertet")}</span>}
         {error && <span className="text-red-500">{error}</span>}
       </p>
       <div className="grid gap-4 lg:grid-cols-2">
         {inGoetheOrder(d.sections).map((s) => (
           <div key={s.type} className="rounded-lg p-3 ring-1 ring-[var(--admin-border)]">
-            <p className="text-sm font-semibold text-[var(--admin-text-primary)]">{SECTION_DE[s.type]}: {s.score ?? "—"} / {s.max} → {s.points ?? "—"} / {s.points_max} Punkte</p>
-            <p className={muted}>{s.status}{s.raw_max ? ` · ${s.raw_points} / ${s.raw_max} richtig` : ""}</p>
+            <p className="text-sm font-semibold text-[var(--admin-text-primary)]">{tx("{0}: {1} / {2} → {3} / {4} Punkte", SECTION_DE[s.type], s.score ?? "—", s.max, s.points ?? "—", s.points_max)}</p>
+            <p className={muted}>{s.status}{s.raw_max ? " " + tx("· {0} / {1} richtig", s.raw_points, s.raw_max) : ""}</p>
             {s.type === "SCHREIBEN" && d.writings.map((w, i) => (
               <div key={i} className="mt-2 rounded-md bg-white/[0.02] p-2 text-xs">
-                <p className="font-semibold text-[var(--admin-text-primary)]">{w.teil} · {w.word_count} Wörter</p>
+                <p className="font-semibold text-[var(--admin-text-primary)]">{tx("{0} · {1} Wörter", w.teil, w.word_count)}</p>
                 <p className="mt-1 whitespace-pre-line text-[var(--admin-text-primary)]">{w.answer_text}</p>
               </div>
             ))}

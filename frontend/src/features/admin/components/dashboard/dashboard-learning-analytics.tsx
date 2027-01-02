@@ -4,6 +4,7 @@ import { BookOpen, CheckCircle2, PlayCircle, XCircle } from "lucide-react";
 
 import { AdminCard } from "@/components/admin/admin-ui";
 import type { LearningAnalytics, NamedCount } from "@/features/admin/types/enterprise-dashboard.types";
+import { tx } from "@/lib/i18n/tx";
 
 function NamedCountRow({ icon: Icon, label, item }: { icon: typeof BookOpen; label: string; item: NamedCount | null }) {
   return (
@@ -14,7 +15,7 @@ function NamedCountRow({ icon: Icon, label, item }: { icon: typeof BookOpen; lab
       <div className="min-w-0 flex-1">
         <p className="text-[11px] font-medium uppercase tracking-wide text-[var(--admin-text-muted)]">{label}</p>
         <p className="truncate text-sm font-semibold text-[var(--admin-text-primary)]">
-          {item ? item.title : "Noch keine Daten"}
+          {item ? item.title : tx("Noch keine Daten")}
         </p>
       </div>
       {item && (
@@ -57,19 +58,19 @@ export function LearningAnalyticsSkeleton() {
 export default function DashboardLearningAnalytics({ data }: { data: LearningAnalytics }) {
   return (
     <AdminCard>
-      <h3 className="mb-4 text-sm font-semibold text-[var(--admin-text-primary)]">Learning Analytics</h3>
+      <h3 className="mb-4 text-sm font-semibold text-[var(--admin-text-primary)]">{tx("Learning Analytics")}</h3>
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <NamedCountRow icon={BookOpen} label="Most Active Course" item={data.most_active_course} />
-        <NamedCountRow icon={PlayCircle} label="Most Viewed Lesson" item={data.most_viewed_lesson} />
-        <NamedCountRow icon={CheckCircle2} label="Most Solved Quiz" item={data.most_solved_quiz} />
-        <NamedCountRow icon={XCircle} label="Most Failed Quiz" item={data.most_failed_quiz} />
+        <NamedCountRow icon={BookOpen} label={tx("Most Active Course")} item={data.most_active_course} />
+        <NamedCountRow icon={PlayCircle} label={tx("Most Viewed Lesson")} item={data.most_viewed_lesson} />
+        <NamedCountRow icon={CheckCircle2} label={tx("Most Solved Quiz")} item={data.most_solved_quiz} />
+        <NamedCountRow icon={XCircle} label={tx("Most Failed Quiz")} item={data.most_failed_quiz} />
       </div>
       <div className="mt-3 flex gap-3">
-        <CompletionRing label="Lesson Completion" percent={data.course_completion_percent} />
-        <CompletionRing label="Student Completion" percent={data.student_completion_percent} />
+        <CompletionRing label={tx("Lesson Completion")} percent={data.course_completion_percent} />
+        <CompletionRing label={tx("Student Completion")} percent={data.student_completion_percent} />
       </div>
       <p className="mt-3 text-xs text-[var(--admin-text-muted)]">
-        {data.active_learners} Lernende mit Lektionsfortschritt · {data.lessons_completed} abgeschlossene Lektionen
+        {tx("{0} Lernende mit Lektionsfortschritt · {1} abgeschlossene Lektionen", data.active_learners, data.lessons_completed)}
       </p>
     </AdminCard>
   );

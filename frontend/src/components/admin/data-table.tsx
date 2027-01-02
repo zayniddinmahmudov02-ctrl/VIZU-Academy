@@ -4,6 +4,7 @@ import { ReactNode } from "react";
 import { Pencil, Trash2 } from "lucide-react";
 
 import { cn } from "@/lib/utils";
+import { tx } from "@/lib/i18n/tx";
 
 export interface DataTableColumn<T> {
   key: string;
@@ -37,7 +38,7 @@ export default function DataTable<T>({
   getRowId,
   onEdit,
   onDelete,
-  emptyMessage = "Keine Einträge vorhanden.",
+  emptyMessage = tx("Keine Einträge vorhanden."),
 }: Props<T>) {
   const hasActions = !!onEdit || !!onDelete;
 
@@ -60,7 +61,7 @@ export default function DataTable<T>({
               ))}
               {hasActions && (
                 <th className="px-4 py-3 text-right text-xs font-semibold uppercase tracking-wide text-[var(--admin-text-muted)]">
-                  Aktionen
+                  {tx("Aktionen")}
                 </th>
               )}
             </tr>
@@ -102,7 +103,7 @@ export default function DataTable<T>({
                         {onEdit && (
                           <button
                             onClick={() => onEdit(item)}
-                            aria-label="Bearbeiten"
+                            aria-label={tx("Bearbeiten")}
                             className="flex h-8 w-8 items-center justify-center rounded-lg text-[var(--admin-text-secondary)] transition hover:bg-[var(--admin-primary)]/10 hover:text-[var(--admin-primary)]"
                           >
                             <Pencil size={15} />
@@ -111,7 +112,7 @@ export default function DataTable<T>({
                         {onDelete && (
                           <button
                             onClick={() => onDelete(item)}
-                            aria-label="Löschen"
+                            aria-label={tx("Löschen")}
                             className="flex h-8 w-8 items-center justify-center rounded-lg text-[var(--admin-text-secondary)] transition hover:bg-[var(--admin-danger)]/10 hover:text-[var(--admin-danger)]"
                           >
                             <Trash2 size={15} />

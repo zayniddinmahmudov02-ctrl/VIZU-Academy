@@ -11,10 +11,11 @@ import {
   addAudioTrack, apiErrorMessage, clearAudioTrackFile, deleteAudioTrack, deleteListeningAudio, getAudioTrackBlobUrl, setMainAudioLabel, updateAudioTrack,
   uploadListeningAudio, type AudioSlot,
 } from "@/features/admin/services/lesson-skills-admin-service";
+import { tx } from "@/lib/i18n/tx";
 
 const AUDIO_ACCEPT = ".mp3,.wav,.m4a,audio/mpeg,audio/wav,audio/x-wav,audio/mp4,audio/x-m4a";
 const AUDIO_MAX = 100 * 1024 * 1024; // backend MAX_AUDIO_BYTES
-const STATUS: Record<AudioSlot["file_status"], string> = { ok: "Datei vorhanden", missing: "Datei fehlt auf dem Server", external: "Externer Link", none: "Keine Datei" };
+const STATUS: Record<AudioSlot["file_status"], string> = { get ok() { return tx("Datei vorhanden"); }, get missing() { return tx("Datei fehlt auf dem Server"); }, get external() { return tx("Externer Link"); }, get none() { return tx("Keine Datei"); } };
 
 function size(bytes: number | null) {
   if (!bytes) return "—";
@@ -75,8 +76,8 @@ export default function AudioSlotsPanel({ listeningId, slots, onChanged }: { lis
     if (input.current) input.current.value = "";
     const { slot, label, trim } = pending.current;
     if (!file) return;
-    if (!/\.(mp3|wav|m4a)$/i.test(file.name)) return setMsg({ ok: false, text: "Nur MP3, WAV oder M4A." });
-    if (file.size > AUDIO_MAX) return setMsg({ ok: false, text: "Die Datei ist größer als 100 MB." });
+    if (!/\.(mp3|wav|m4a)$/i.test(file.name)) return setMsg({ ok: false, text: tx("Nur MP3, WAV oder M4A.") });
+    if (file.size > AUDIO_MAX) return setMsg({ ok: false, text: tx("Die Datei ist größer als 100 MB.") });
     if (trim) return setTrimming({ file, slot, label }); // upload + trim dialog (reusable AudioTrimmerDialog)
     await upload(file, slot, label, await readDuration(file));
   }
@@ -84,12 +85,12 @@ export default function AudioSlotsPanel({ listeningId, slots, onChanged }: { lis
   async function upload(file: File, slot: string | null, label: string | null, duration: number | null) {
     setPercent(0);
     if (slot === null) {
-      await run("new", () => addAudioTrack(listeningId, label ?? "", file, duration, setPercent), `„${label}“ hochgeladen.`, "Upload fehlgeschlagen.");
+      await run("new", () => addAudioTrack(listeningId, label ?? "", file, duration, setPercent), tx("„{0}“ hochgeladen.", label), tx("Upload fehlgeschlagen."));
       setAdding(null);
     } else if (slot === "main") {
-      await run("main", () => uploadListeningAudio(listeningId, file, duration, setPercent), "Audio ersetzt.", "Upload fehlgeschlagen.");
+      await run("main", () => uploadListeningAudio(listeningId, file, duration, setPercent), tx("Audio ersetzt."), tx("Upload fehlgeschlagen."));
     } else {
-      await run(slot, () => updateAudioTrack(listeningId, slot, { file, durationSeconds: duration }, setPercent), "Audio ersetzt.", "Upload fehlgeschlagen.");
+      await run(slot, () => updateAudioTrack(listeningId, slot, { file, durationSeconds: duration }, setPercent), tx("Audio ersetzt."), tx("Upload fehlgeschlagen."));
     }
   }
 
@@ -99,7 +100,7 @@ export default function AudioSlotsPanel({ listeningId, slots, onChanged }: { lis
     try {
       setPlaying({ id: slot.id, url: await getAudioTrackBlobUrl(listeningId, slot.id) });
     } catch (err) {
-      setMsg({ ok: false, text: apiErrorMessage(err, "Audio konnte nicht geladen werden.") });
+      setMsg({ ok: false, text: apiErrorMessage(err, tx("Audio konnte nicht geladen werden.")) });
     }
   }
 
@@ -107,7 +108,7 @@ export default function AudioSlotsPanel({ listeningId, slots, onChanged }: { lis
     if (!editing) return;
     const { id, label } = editing;
     await run(id, () => (id === "main" ? setMainAudioLabel(listeningId, label.trim() || null) : updateAudioTrack(listeningId, id, { label: label.trim() })),
-      "Bezeichnung gespeichert.", "Speichern fehlgeschlagen.");
+      tx("Bezeichnung gespeichert."), tx("Speichern fehlgeschlagen."));
     setEditing(null);
   }
 
@@ -121,13 +122,13 @@ export default function AudioSlotsPanel({ listeningId, slots, onChanged }: { lis
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
               {editing?.id === s.id ? (
                 <span className="flex items-center gap-1.5">
-                  <AdminInput className="h-8 w-48" value={editing.label} maxLength={120} placeholder="z. B. Audio von Alisa" autoFocus
+                  <AdminInput className="h-8 w-48" value={editing.label} maxLength={120} placeholder={tx("z. B. Audio von Alisa")} autoFocus
                               onChange={(e) => setEditing({ id: s.id, label: e.target.value })} onKeyDown={(e) => e.key === "Enter" && saveLabel()} />
-                  <AdminButton size="sm" onClick={saveLabel} disabled={busy === s.id}>OK</AdminButton>
+                  <AdminButton size="sm" onClick={saveLabel} disabled={busy === s.id}>{tx("OK")}</AdminButton>
                   <AdminButton size="sm" variant="ghost" onClick={() => setEditing(null)}>✕</AdminButton>
                 </span>
               ) : (
-                <span className="min-w-[8rem] font-semibold text-[var(--admin-text-primary)]">{s.label ?? (s.id === "main" ? "Audio" : "Audio-Spur")}</span>
+                <span className="min-w-[8rem] font-semibold text-[var(--admin-text-primary)]">{s.label ?? (s.id === "main" ? tx("Audio") : tx("Audio-Spur"))}</span>
               )}
               <span className="max-w-[14rem] truncate text-xs text-[var(--admin-text-secondary)]" title={s.file_name ?? ""}>{s.file_name ?? "—"}</span>
               <span className="text-xs text-[var(--admin-text-secondary)]">{size(s.size_bytes)}</span>
@@ -136,19 +137,19 @@ export default function AudioSlotsPanel({ listeningId, slots, onChanged }: { lis
                 {!ok && <AlertTriangle size={11} className="mr-1 inline" />}{STATUS[s.file_status]}
               </span>
               <span className="ml-auto flex flex-wrap gap-1">
-                <AdminButton size="sm" variant="secondary" disabled={!ok} onClick={() => play(s)} title="Anhören" aria-label={`${s.label ?? "Audio"} anhören`}><Play size={13} /></AdminButton>
-                <AdminButton size="sm" variant="secondary" disabled={busy !== null || percent !== null} onClick={() => pick(s.id)} title={ok ? "Datei ersetzen" : "Datei hochladen"}
-                             aria-label={`${s.label ?? "Audio"} ${ok ? "ersetzen" : "hochladen"}`} data-testid="audio-slot-replace"><Upload size={13} /></AdminButton>
-                <AdminButton size="sm" variant="secondary" disabled={busy !== null || percent !== null} onClick={() => pick(s.id, null, true)} title="Hochladen und kürzen"
-                             aria-label={`${s.label ?? "Audio"}: hochladen und kürzen`} data-testid="audio-slot-trim"><Scissors size={13} /></AdminButton>
-                <AdminButton size="sm" variant="secondary" disabled={busy !== null} onClick={() => setEditing({ id: s.id, label: s.label ?? "" })} title="Bezeichnung ändern"
-                             aria-label="Bezeichnung ändern"><Pencil size={13} /></AdminButton>
+                <AdminButton size="sm" variant="secondary" disabled={!ok} onClick={() => play(s)} title={tx("Anhören")} aria-label={tx("{0} anhören", s.label ?? tx("Audio"))}><Play size={13} /></AdminButton>
+                <AdminButton size="sm" variant="secondary" disabled={busy !== null || percent !== null} onClick={() => pick(s.id)} title={ok ? tx("Datei ersetzen") : tx("Datei hochladen")}
+                             aria-label={`${s.label ?? tx("Audio")} ${ok ? tx("ersetzen") : tx("hochladen")}`} data-testid="audio-slot-replace"><Upload size={13} /></AdminButton>
+                <AdminButton size="sm" variant="secondary" disabled={busy !== null || percent !== null} onClick={() => pick(s.id, null, true)} title={tx("Hochladen und kürzen")}
+                             aria-label={tx("{0}: hochladen und kürzen", s.label ?? tx("Audio"))} data-testid="audio-slot-trim"><Scissors size={13} /></AdminButton>
+                <AdminButton size="sm" variant="secondary" disabled={busy !== null} onClick={() => setEditing({ id: s.id, label: s.label ?? "" })} title={tx("Bezeichnung ändern")}
+                             aria-label={tx("Bezeichnung ändern")}><Pencil size={13} /></AdminButton>
                 <AdminButton size="sm" variant="danger" disabled={busy !== null || s.file_status === "none" || s.file_status === "external"}
-                             onClick={() => setDeleting({ slot: s, mode: "file" })} title="Datei entfernen (Slot bleibt)" aria-label={`${s.label ?? "Audio"}: Datei entfernen`}
+                             onClick={() => setDeleting({ slot: s, mode: "file" })} title={tx("Datei entfernen (Slot bleibt)")} aria-label={tx("{0}: Datei entfernen", s.label ?? tx("Audio"))}
                              data-testid="audio-slot-delete"><Trash2 size={13} /></AdminButton>
                 {s.id !== "main" && s.file_status === "none" && (
-                  <AdminButton size="sm" variant="ghost" disabled={busy !== null} onClick={() => setDeleting({ slot: s, mode: "slot" })} title="Leeren Slot entfernen"
-                               aria-label={`Slot ${s.label ?? ""} entfernen`} data-testid="audio-slot-remove"><X size={13} /></AdminButton>
+                  <AdminButton size="sm" variant="ghost" disabled={busy !== null} onClick={() => setDeleting({ slot: s, mode: "slot" })} title={tx("Leeren Slot entfernen")}
+                               aria-label={tx("Slot {0} entfernen", s.label ?? "")} data-testid="audio-slot-remove"><X size={13} /></AdminButton>
                 )}
               </span>
             </div>
@@ -158,20 +159,20 @@ export default function AudioSlotsPanel({ listeningId, slots, onChanged }: { lis
       })}
       {adding !== null ? (
         <div className="flex flex-wrap items-center gap-2">
-          <AdminInput className="h-8 w-56" value={adding} maxLength={120} placeholder="Bezeichnung, z. B. Audio von Alex" autoFocus onChange={(e) => setAdding(e.target.value)} />
-          <AdminButton size="sm" disabled={!adding.trim() || percent !== null} onClick={() => pick(null, adding.trim())} data-testid="audio-slot-add-file"><Upload size={13} /> Datei wählen</AdminButton>
-          <AdminButton size="sm" variant="secondary" disabled={!adding.trim() || percent !== null} onClick={() => pick(null, adding.trim(), true)} data-testid="audio-slot-add-trim"><Scissors size={13} /> Wählen und kürzen</AdminButton>
-          <AdminButton size="sm" variant="ghost" onClick={() => setAdding(null)}>Abbrechen</AdminButton>
+          <AdminInput className="h-8 w-56" value={adding} maxLength={120} placeholder={tx("Bezeichnung, z. B. Audio von Alex")} autoFocus onChange={(e) => setAdding(e.target.value)} />
+          <AdminButton size="sm" disabled={!adding.trim() || percent !== null} onClick={() => pick(null, adding.trim())} data-testid="audio-slot-add-file"><Upload size={13} />{" "}{tx("Datei wählen")}</AdminButton>
+          <AdminButton size="sm" variant="secondary" disabled={!adding.trim() || percent !== null} onClick={() => pick(null, adding.trim(), true)} data-testid="audio-slot-add-trim"><Scissors size={13} />{" "}{tx("Wählen und kürzen")}</AdminButton>
+          <AdminButton size="sm" variant="ghost" onClick={() => setAdding(null)}>{tx("Abbrechen")}</AdminButton>
         </div>
       ) : (
-        <AdminButton size="sm" variant="ghost" onClick={() => setAdding("")} disabled={busy !== null} data-testid="audio-slot-add"><Plus size={13} /> Weitere Audiodatei (Spur) hinzufügen</AdminButton>
+        <AdminButton size="sm" variant="ghost" onClick={() => setAdding("")} disabled={busy !== null} data-testid="audio-slot-add"><Plus size={13} />{" "}{tx("Weitere Audiodatei (Spur) hinzufügen")}</AdminButton>
       )}
       {trimming && (
         <AudioTrimmerDialog
           key={`${trimming.file.name}-${trimming.file.size}`}
           file={trimming.file}
-          title="Audio hochladen und kürzen"
-          applyLabel="In Slot speichern"
+          title={tx("Audio hochladen und kürzen")}
+          applyLabel={tx("In Slot speichern")}
           onCancel={() => setTrimming(null)}
           onDone={async (info) => {
             // the cut (or the original, uncut) goes through the existing slot upload — nothing else changes
@@ -183,16 +184,16 @@ export default function AudioSlotsPanel({ listeningId, slots, onChanged }: { lis
           }}
         />
       )}
-      {percent !== null && <p className="text-xs text-[var(--admin-text-secondary)]">Wird hochgeladen … {percent}%</p>}
+      {percent !== null && <p className="text-xs text-[var(--admin-text-secondary)]">{tx("Wird hochgeladen … {0}%", percent)}</p>}
       {msg && <p role="status" className={`text-xs ${msg.ok ? "text-[var(--admin-success)]" : "text-[var(--admin-danger)]"}`}>{msg.text}</p>}
       <ConfirmDialog
         open={!!deleting}
         onOpenChange={(open) => !open && setDeleting(null)}
-        title={deleting?.mode === "slot" ? "Leeren Slot entfernen" : `Datei aus „${deleting?.slot.label ?? "Audio"}“ entfernen`}
+        title={deleting?.mode === "slot" ? tx("Leeren Slot entfernen") : tx("Datei aus „{0}“ entfernen", deleting?.slot.label ?? tx("Audio"))}
         description={deleting?.mode === "slot"
-          ? `Der leere Slot „${deleting?.slot.label}“ wird entfernt. Die übrigen Audiodateien und die Fragen bleiben.`
-          : `Die Datei von „${deleting?.slot.label ?? "Audio"}“ wird entfernt; der Slot bleibt für eine neue Datei. Fragen und Lösungen bleiben. `
-            + "Solange ein Slot leer ist, ist die Aufgabe für Lernende nicht sichtbar."}
+          ? tx("Der leere Slot „{0}“ wird entfernt. Die übrigen Audiodateien und die Fragen bleiben.", deleting?.slot.label)
+          : tx("Die Datei von „{0}“ wird entfernt; der Slot bleibt für eine neue Datei. Fragen und Lösungen bleiben.", deleting?.slot.label ?? tx("Audio")) + " "
+            + tx("Solange ein Slot leer ist, ist die Aufgabe für Lernende nicht sichtbar.")}
         isPending={!!deleting && busy === deleting.slot.id}
         onConfirm={async () => {
           const d = deleting;
@@ -200,7 +201,7 @@ export default function AudioSlotsPanel({ listeningId, slots, onChanged }: { lis
           const id = d.slot.id;
           const action = d.mode === "slot" ? () => deleteAudioTrack(listeningId, id)
             : id === "main" ? () => deleteListeningAudio(listeningId) : () => clearAudioTrackFile(listeningId, id);
-          await run(id, action, d.mode === "slot" ? "Slot entfernt." : "Datei entfernt — Slot bleibt.", "Löschen fehlgeschlagen.");
+          await run(id, action, d.mode === "slot" ? tx("Slot entfernt.") : tx("Datei entfernt — Slot bleibt."), tx("Löschen fehlgeschlagen."));
           setDeleting(null);
         }}
       />

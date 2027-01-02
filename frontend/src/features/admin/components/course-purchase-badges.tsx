@@ -3,6 +3,7 @@
 import { Clock, ShoppingBag } from "lucide-react";
 
 import type { CoursePurchaseItem } from "@/features/admin/types/user.types";
+import { tx } from "@/lib/i18n/tx";
 
 export function formatPurchaseDate(value: string | null): string {
   return value ? new Date(value).toLocaleDateString("de-DE") : "—";
@@ -26,21 +27,21 @@ export function CoursePurchaseBadges({
       {purchases.map((p) => (
         <span
           key={p.order_id}
-          title={`Kurs gekauft: ${p.label} (${p.levels.join(", ")}) · bestätigt am ${formatPurchaseDate(p.purchased_at)} · ${p.amount.toLocaleString("de-DE")} ${p.currency}`}
+          title={tx("Kurs gekauft: {0} ({1}) · bestätigt am {2} · {3} {4}", p.label, p.levels.join(", "), formatPurchaseDate(p.purchased_at), p.amount.toLocaleString("de-DE"), p.currency)}
           className="inline-flex items-center gap-1 rounded-full bg-[var(--admin-accent)]/15 px-2 py-0.5 text-[10px] font-semibold text-[var(--admin-accent)]"
         >
           <ShoppingBag size={10} />
-          Kurs {p.label}
+          {tx("Kurs {0}", p.label)}
           {showDate && <span className="font-normal opacity-80">· {formatPurchaseDate(p.purchased_at)}</span>}
         </span>
       ))}
       {pendingOrders > 0 && (
         <span
-          title="Bestellung wartet auf Bestätigung — zählt nicht als Kauf"
+          title={tx("Bestellung wartet auf Bestätigung — zählt nicht als Kauf")}
           className="inline-flex items-center gap-1 rounded-full bg-[var(--admin-warning)]/15 px-2 py-0.5 text-[10px] font-semibold text-[var(--admin-warning)]"
         >
           <Clock size={10} />
-          {pendingOrders} offen
+          {tx("{0} offen", pendingOrders)}
         </span>
       )}
     </div>

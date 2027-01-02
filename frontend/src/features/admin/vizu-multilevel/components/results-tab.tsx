@@ -11,16 +11,17 @@ import type { VizuMultilevelAdminAttemptItem } from "@/features/admin/vizu-multi
 import VizuMultilevelAttemptsTable from "./attempts-table";
 import CertificateAdminSection from "./certificate-admin-section";
 import SprechenAttemptDetail from "./sprechen-attempt-detail";
+import { tx } from "@/lib/i18n/tx";
 
 const PAGE_SIZE = 20;
 const LEVELS = ["A1", "A2", "B1", "B2", "C1"];
 
 const SKILL_ROWS: { key: keyof VizuMultilevelAdminAttemptItem; label: string }[] = [
-  { key: "lesen_level", label: "Lesen" },
-  { key: "hoeren_level", label: "Hören" },
-  { key: "schreiben_level", label: "Schreiben" },
-  { key: "sprechen_level", label: "Sprechen" },
-  { key: "overall_level", label: "Gesamt" },
+  { key: "lesen_level", get label() { return tx("Lesen"); } },
+  { key: "hoeren_level", get label() { return tx("Hören"); } },
+  { key: "schreiben_level", get label() { return tx("Schreiben"); } },
+  { key: "sprechen_level", get label() { return tx("Sprechen"); } },
+  { key: "overall_level", get label() { return tx("Gesamt"); } },
 ];
 
 function formatDateTime(value: string | null): string {
@@ -64,7 +65,7 @@ export default function VizuMultilevelResultsTab() {
               setSearch(e.target.value);
               setPage(1);
             }}
-            placeholder="Suche nach Benutzername oder E-Mail..."
+            placeholder={tx("Suche nach Benutzername oder E-Mail...")}
             className="pl-9"
           />
         </div>
@@ -76,7 +77,7 @@ export default function VizuMultilevelResultsTab() {
           }}
           className="w-40"
         >
-          <option value="">Alle Niveaus</option>
+          <option value="">{tx("Alle Niveaus")}</option>
           {LEVELS.map((l) => (
             <option key={l} value={l}>
               {l}
@@ -91,9 +92,9 @@ export default function VizuMultilevelResultsTab() {
           }}
           className="w-52"
         >
-          <option value="">Alle Status</option>
-          <option value="COMPLETED">Abgeschlossen</option>
-          <option value="IN_PROGRESS">In Bearbeitung</option>
+          <option value="">{tx("Alle Status")}</option>
+          <option value="COMPLETED">{tx("Abgeschlossen")}</option>
+          <option value="IN_PROGRESS">{tx("In Bearbeitung")}</option>
         </AdminSelect>
       </div>
 
@@ -101,13 +102,13 @@ export default function VizuMultilevelResultsTab() {
         items={data?.items}
         isLoading={isLoading}
         onSelect={setSelected}
-        emptyMessage="Keine Ergebnisse gefunden."
+        emptyMessage={tx("Keine Ergebnisse gefunden.")}
       />
 
       {data && data.total_pages > 1 && (
         <div className="mt-4 flex items-center justify-between text-sm text-[var(--admin-text-secondary)]">
           <span>
-            Seite {data.page} von {data.total_pages} ({data.total} Tests)
+            {tx("Seite {0} von {1} ({2} Tests)", data.page, data.total_pages, data.total)}
           </span>
           <div className="flex gap-2">
             <AdminButton variant="secondary" size="sm" disabled={page <= 1} onClick={() => setPage((p) => p - 1)}>
@@ -136,21 +137,21 @@ export default function VizuMultilevelResultsTab() {
           <div className="space-y-5">
             <div className="grid grid-cols-2 gap-4 text-sm">
               <div>
-                <p className="text-[var(--admin-text-muted)]">Gestartet</p>
+                <p className="text-[var(--admin-text-muted)]">{tx("Gestartet")}</p>
                 <p className="font-semibold text-[var(--admin-text-primary)]">{formatDateTime(selected.started_at)}</p>
               </div>
               <div>
-                <p className="text-[var(--admin-text-muted)]">Beendet</p>
+                <p className="text-[var(--admin-text-muted)]">{tx("Beendet")}</p>
                 <p className="font-semibold text-[var(--admin-text-primary)]">{formatDateTime(selected.completed_at)}</p>
               </div>
               <div>
-                <p className="text-[var(--admin-text-muted)]">Dauer</p>
+                <p className="text-[var(--admin-text-muted)]">{tx("Dauer")}</p>
                 <p className="font-semibold text-[var(--admin-text-primary)]">
-                  {selected.duration_minutes !== null ? `${selected.duration_minutes} Min.` : "—"}
+                  {selected.duration_minutes !== null ? tx("{0} Min.", selected.duration_minutes) : "—"}
                 </p>
               </div>
               <div>
-                <p className="text-[var(--admin-text-muted)]">Lesen-Punkte</p>
+                <p className="text-[var(--admin-text-muted)]">{tx("Lesen-Punkte")}</p>
                 <p className="font-semibold text-[var(--admin-text-primary)]">
                   {selected.lesen_score !== null ? `${selected.lesen_score}/100` : "—"}
                 </p>
@@ -173,12 +174,12 @@ export default function VizuMultilevelResultsTab() {
             </div>
 
             <div>
-              <p className="mb-2 text-sm font-semibold text-[var(--admin-text-primary)]">Zertifikat</p>
+              <p className="mb-2 text-sm font-semibold text-[var(--admin-text-primary)]">{tx("Zertifikat")}</p>
               <CertificateAdminSection attemptId={selected.id} />
             </div>
 
             <div>
-              <p className="mb-2 text-sm font-semibold text-[var(--admin-text-primary)]">Sprechen — Aufnahmen, Transkript & KI-Bewertung</p>
+              <p className="mb-2 text-sm font-semibold text-[var(--admin-text-primary)]">{tx("Sprechen — Aufnahmen, Transkript & KI-Bewertung")}</p>
               <SprechenAttemptDetail attemptId={selected.id} />
             </div>
           </div>

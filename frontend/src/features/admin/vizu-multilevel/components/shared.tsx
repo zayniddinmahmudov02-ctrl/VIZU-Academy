@@ -3,12 +3,13 @@
 import type { LucideIcon } from "lucide-react";
 
 import { AdminCard } from "@/components/admin/admin-ui";
+import { tx } from "@/lib/i18n/tx";
 
 export const SKILL_LABELS: Record<string, string> = {
-  LESEN: "Lesen",
-  HOEREN: "Hören",
-  SCHREIBEN: "Schreiben",
-  SPRECHEN: "Sprechen",
+  get LESEN() { return tx("Lesen"); },
+  get HOEREN() { return tx("Hören"); },
+  get SCHREIBEN() { return tx("Schreiben"); },
+  get SPRECHEN() { return tx("Sprechen"); },
 };
 
 export function StatCard({ icon: Icon, label, value }: { icon: LucideIcon; label: string; value: string }) {

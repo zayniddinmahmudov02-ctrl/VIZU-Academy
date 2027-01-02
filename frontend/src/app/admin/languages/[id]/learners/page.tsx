@@ -13,6 +13,7 @@ import {
   getLanguageLearners,
 } from "@/features/admin/services/language-management-service";
 import type { LanguageLearnerItem } from "@/features/admin/types/language.types";
+import { tx } from "@/lib/i18n/tx";
 
 export default function LanguageLearnersPage() {
   const { id } = useParams<{ id: string }>();
@@ -26,22 +27,22 @@ export default function LanguageLearnersPage() {
   });
 
   const columns: DataTableColumn<LanguageLearnerItem>[] = [
-    { key: "username", header: "Nutzername", render: (item) => item.username },
-    { key: "email", header: "E-Mail", render: (item) => item.email },
+    { key: "username", header: tx("Nutzername"), render: (item) => item.username },
+    { key: "email", header: tx("E-Mail"), render: (item) => item.email },
     {
       key: "is_primary",
-      header: "Primär",
+      header: tx("Primär"),
       render: (item) =>
         item.is_primary ? <Star size={14} className="fill-[var(--admin-primary)] text-[var(--admin-primary)]" /> : "—",
     },
     {
       key: "joined_at",
-      header: "Beigetreten",
+      header: tx("Beigetreten"),
       render: (item) => new Date(item.joined_at).toLocaleDateString("de-DE"),
     },
     {
       key: "last_activity",
-      header: "Letzte Aktivität",
+      header: tx("Letzte Aktivität"),
       render: (item) => (item.last_activity ? new Date(item.last_activity).toLocaleString("de-DE") : "—"),
     },
   ];
@@ -53,10 +54,10 @@ export default function LanguageLearnersPage() {
         className="mb-4 inline-flex items-center gap-1.5 text-sm text-[var(--admin-text-muted)] hover:text-[var(--admin-text-primary)]"
       >
         <ArrowLeft size={14} />
-        Languages
+        {tx("Languages")}
       </Link>
 
-      <AdminPageHeader title={`Learners — ${language?.name ?? ""}`} description="Alle Lerner dieser Sprache." />
+      <AdminPageHeader title={tx("Learners — {0}", language?.name ?? "")} description={tx("Alle Lerner dieser Sprache.")} />
 
       <div className="relative mb-6 max-w-sm">
         <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--admin-text-muted)]" />
@@ -66,7 +67,7 @@ export default function LanguageLearnersPage() {
             setSearch(e.target.value);
             setPage(1);
           }}
-          placeholder="Nach Nutzername oder E-Mail suchen..."
+          placeholder={tx("Nach Nutzername oder E-Mail suchen...")}
           className="pl-9"
         />
       </div>
@@ -76,13 +77,13 @@ export default function LanguageLearnersPage() {
         data={data?.items}
         isLoading={isLoading}
         getRowId={(item) => item.id}
-        emptyMessage="Keine Lerner gefunden."
+        emptyMessage={tx("Keine Lerner gefunden.")}
       />
 
       {data && data.total_pages > 1 && (
         <AdminCard className="mt-4 flex items-center justify-between py-3">
           <p className="text-xs text-[var(--admin-text-muted)]">
-            Seite {data.page} von {data.total_pages} ({data.total} Lerner)
+            {tx("Seite {0} von {1} ({2} Lerner)", data.page, data.total_pages, data.total)}
           </p>
           <div className="flex gap-2">
             <button

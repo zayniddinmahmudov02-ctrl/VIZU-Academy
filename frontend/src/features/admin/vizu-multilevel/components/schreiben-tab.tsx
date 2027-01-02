@@ -17,6 +17,7 @@ import {
 } from "@/features/admin/vizu-multilevel/services/vizu-multilevel-admin-service";
 import type { VizuMultilevelWritingTaskAdmin } from "@/features/admin/vizu-multilevel/types/vizu-multilevel-admin.types";
 import RubricCriteriaEditor from "./rubric-criteria-editor";
+import { tx } from "@/lib/i18n/tx";
 
 const LEVELS = ["A1", "A2", "B1", "B2", "C1"];
 
@@ -65,7 +66,7 @@ function emptyForm(order: number): FormState {
 
 function errorMessage(error: unknown): string {
   const data = (error as { response?: { data?: { message?: unknown } } }).response?.data;
-  return typeof data?.message === "string" ? data.message : "Speichern fehlgeschlagen. Bitte Eingaben prüfen.";
+  return typeof data?.message === "string" ? data.message : tx("Speichern fehlgeschlagen. Bitte Eingaben prüfen.");
 }
 
 export default function VizuMultilevelSchreibenTab() {
@@ -146,12 +147,11 @@ export default function VizuMultilevelSchreibenTab() {
       <AdminCard className="mb-4">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <p className="max-w-xl text-sm text-[var(--admin-text-secondary)]">
-            Schreiben-Aufgaben: Thema, Anleitung, Wortanzahl, Bild, Punkte, Bewertungsraster (Rubric) und Status. Eine
-            Lehrkraft bewertet die Texte im Teacher Panel. Das Niveau ist rein intern.
+            {tx("Schreiben-Aufgaben: Thema, Anleitung, Wortanzahl, Bild, Punkte, Bewertungsraster (Rubric) und Status. Eine Lehrkraft bewertet die Texte im Teacher Panel. Das Niveau ist rein intern.")}
           </p>
           <AdminButton onClick={openNew}>
             <Plus size={15} />
-            Neue Aufgabe
+            {tx("Neue Aufgabe")}
           </AdminButton>
         </div>
       </AdminCard>
@@ -159,8 +159,8 @@ export default function VizuMultilevelSchreibenTab() {
       {(!tasks || tasks.length === 0) && (
         <AdminEmptySection
           icon={PenLine}
-          title="Noch kein Schreiben-Inhalt vorhanden"
-          description="Der Inhalt ist bewusst leer. Lege oben die erste Schreiben-Aufgabe an."
+          title={tx("Noch kein Schreiben-Inhalt vorhanden")}
+          description={tx("Der Inhalt ist bewusst leer. Lege oben die erste Schreiben-Aufgabe an.")}
         />
       )}
 
@@ -170,14 +170,14 @@ export default function VizuMultilevelSchreibenTab() {
           return (
             <AdminCard key={task.id}>
               <div className="mb-2 flex items-center justify-between">
-                <p className="text-sm font-semibold text-[var(--admin-text-primary)]">Aufgabe {task.order_index}</p>
+                <p className="text-sm font-semibold text-[var(--admin-text-primary)]">{tx("Aufgabe {0}", task.order_index)}</p>
                 <span className="rounded-full bg-[var(--admin-primary)]/10 px-2 py-0.5 text-xs font-semibold text-[var(--admin-primary)]">
                   {task.level}
                 </span>
               </div>
               <p className="mb-1 truncate text-sm font-medium text-[var(--admin-text-primary)]">{task.title}</p>
               <p className="mb-3 text-xs text-[var(--admin-text-muted)]">
-                {task.min_words}–{task.max_words} Wörter · {task.points} Punkte · Rubric {rubricTotal}/20
+                {tx("{0}–{1} Wörter · {2} Punkte · Rubric {3}/20", task.min_words, task.max_words, task.points, rubricTotal)}
               </p>
               <div className="mb-3 flex items-center gap-2">
                 <span
@@ -187,22 +187,22 @@ export default function VizuMultilevelSchreibenTab() {
                       : "rounded-full bg-[var(--admin-text-muted)]/15 px-2 py-0.5 text-[10px] font-semibold text-[var(--admin-text-muted)]"
                   }
                 >
-                  {task.is_active ? "Veröffentlicht" : "Entwurf"}
+                  {task.is_active ? tx("Veröffentlicht") : tx("Entwurf")}
                 </span>
                 {task.image_url && (
                   <span className="rounded-full bg-[var(--admin-primary)]/10 px-2 py-0.5 text-[10px] font-semibold text-[var(--admin-primary)]">
-                    Bild vorhanden
+                    {tx("Bild vorhanden")}
                   </span>
                 )}
               </div>
               <div className="flex flex-wrap gap-1.5">
                 <AdminButton variant="secondary" size="sm" onClick={() => toggleMutation.mutate(task)} disabled={toggleMutation.isPending}>
                   {task.is_active ? <EyeOff size={13} /> : <Eye size={13} />}
-                  {task.is_active ? "Zurückziehen" : "Veröffentlichen"}
+                  {task.is_active ? tx("Zurückziehen") : tx("Veröffentlichen")}
                 </AdminButton>
                 <AdminButton variant="secondary" size="sm" onClick={() => openEdit(task)}>
                   <Pencil size={13} />
-                  Bearbeiten
+                  {tx("Bearbeiten")}
                 </AdminButton>
                 <AdminButton variant="ghost" size="sm" onClick={() => setDeleteTarget(task)}>
                   <Trash2 size={13} />
@@ -216,16 +216,16 @@ export default function VizuMultilevelSchreibenTab() {
       <FormDialog
         open={!!editing}
         onOpenChange={(open) => !open && closeDialog()}
-        title={editing === "new" ? "Neue Schreiben-Aufgabe" : editing ? `Aufgabe ${editing.order_index} bearbeiten` : ""}
+        title={editing === "new" ? tx("Neue Schreiben-Aufgabe") : editing ? tx("Aufgabe {0} bearbeiten", editing.order_index) : ""}
         size="xl"
         footer={
           form && (
             <>
               <AdminButton variant="ghost" onClick={closeDialog} disabled={updateMutation.isPending}>
-                Abbrechen
+                {tx("Abbrechen")}
               </AdminButton>
               <AdminButton onClick={() => updateMutation.mutate()} disabled={updateMutation.isPending || !form.title.trim()}>
-                {updateMutation.isPending ? "Wird gespeichert..." : "Speichern"}
+                {updateMutation.isPending ? tx("Wird gespeichert...") : tx("Speichern")}
               </AdminButton>
             </>
           )
@@ -235,11 +235,11 @@ export default function VizuMultilevelSchreibenTab() {
           <div className="space-y-4">
             <div className="grid gap-4 sm:grid-cols-[1fr_120px]">
               <div>
-                <AdminLabel>Titel</AdminLabel>
+                <AdminLabel>{tx("Titel")}</AdminLabel>
                 <AdminInput value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} />
               </div>
               <div>
-                <AdminLabel>Niveau (intern)</AdminLabel>
+                <AdminLabel>{tx("Niveau (intern)")}</AdminLabel>
                 <AdminSelect value={form.level} onChange={(e) => setForm({ ...form, level: e.target.value })}>
                   {LEVELS.map((l) => (
                     <option key={l} value={l}>
@@ -251,7 +251,7 @@ export default function VizuMultilevelSchreibenTab() {
             </div>
 
             <div>
-              <AdminLabel>Reihenfolge</AdminLabel>
+              <AdminLabel>{tx("Reihenfolge")}</AdminLabel>
               <AdminInput
                 type="number"
                 min={1}
@@ -261,7 +261,7 @@ export default function VizuMultilevelSchreibenTab() {
             </div>
 
             <div>
-              <AdminLabel>Anleitung</AdminLabel>
+              <AdminLabel>{tx("Anleitung")}</AdminLabel>
               <AdminTextarea
                 value={form.instruction}
                 onChange={(e) => setForm({ ...form, instruction: e.target.value })}
@@ -271,7 +271,7 @@ export default function VizuMultilevelSchreibenTab() {
 
             <div className="grid gap-4 sm:grid-cols-3">
               <div>
-                <AdminLabel>Minimum Wörter</AdminLabel>
+                <AdminLabel>{tx("Minimum Wörter")}</AdminLabel>
                 <AdminInput
                   type="number"
                   min={0}
@@ -280,7 +280,7 @@ export default function VizuMultilevelSchreibenTab() {
                 />
               </div>
               <div>
-                <AdminLabel>Maximum Wörter</AdminLabel>
+                <AdminLabel>{tx("Maximum Wörter")}</AdminLabel>
                 <AdminInput
                   type="number"
                   min={0}
@@ -289,7 +289,7 @@ export default function VizuMultilevelSchreibenTab() {
                 />
               </div>
               <div>
-                <AdminLabel>Punkte</AdminLabel>
+                <AdminLabel>{tx("Punkte")}</AdminLabel>
                 <AdminInput
                   type="number"
                   min={0}
@@ -300,7 +300,7 @@ export default function VizuMultilevelSchreibenTab() {
             </div>
 
             <FileUploadField
-              label="Bild (optional)"
+              label={tx("Bild (optional)")}
               value={form.image_url}
               onChange={(url) => setForm({ ...form, image_url: url })}
               folder="images"
@@ -308,7 +308,7 @@ export default function VizuMultilevelSchreibenTab() {
             />
 
             <div>
-              <AdminLabel>Rubric</AdminLabel>
+              <AdminLabel>{tx("Rubric")}</AdminLabel>
               <RubricCriteriaEditor
                 criteria={form.rubric_criteria}
                 onChange={(rubric_criteria) => setForm({ ...form, rubric_criteria })}
@@ -319,9 +319,9 @@ export default function VizuMultilevelSchreibenTab() {
               <AdminCheckbox
                 checked={form.is_active}
                 onCheckedChange={(checked) => setForm({ ...form, is_active: checked })}
-                aria-label="Aktiv"
+                aria-label={tx("Aktiv")}
               />
-              <span className="text-sm text-[var(--admin-text-primary)]">Veröffentlicht (für Studenten sichtbar)</span>
+              <span className="text-sm text-[var(--admin-text-primary)]">{tx("Veröffentlicht (für Studenten sichtbar)")}</span>
             </div>
             {error && <p className="text-sm text-[var(--admin-danger)]">{error}</p>}
           </div>
@@ -331,8 +331,8 @@ export default function VizuMultilevelSchreibenTab() {
       <ConfirmDialog
         open={deleteTarget !== null}
         onOpenChange={(o) => !o && setDeleteTarget(null)}
-        title="Aufgabe löschen"
-        description={deleteTarget ? `Schreiben-Aufgabe ${deleteTarget.order_index} wirklich löschen?` : ""}
+        title={tx("Aufgabe löschen")}
+        description={deleteTarget ? tx("Schreiben-Aufgabe {0} wirklich löschen?", deleteTarget.order_index) : ""}
         onConfirm={() => deleteMutation.mutate()}
         isPending={deleteMutation.isPending}
       />

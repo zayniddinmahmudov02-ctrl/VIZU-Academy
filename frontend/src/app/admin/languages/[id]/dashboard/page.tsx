@@ -28,24 +28,25 @@ import {
   getLanguageStatistics,
 } from "@/features/admin/services/language-management-service";
 import type { LanguageStatistics } from "@/features/admin/types/language.types";
+import { tx } from "@/lib/i18n/tx";
 
 const STAT_DEFS: { key: keyof LanguageStatistics; label: string; icon: LucideIcon }[] = [
-  { key: "learners", label: "Learners", icon: Users },
-  { key: "active_learners", label: "Active Learners", icon: UserCheck },
-  { key: "levels", label: "Levels", icon: Gauge },
-  { key: "modules", label: "Modules", icon: Layers3 },
-  { key: "lessons", label: "Lessons", icon: BookOpen },
-  { key: "videos", label: "Videos", icon: Video },
-  { key: "vocabulary", label: "Vocabulary", icon: SpellCheck },
-  { key: "grammar", label: "Grammar", icon: FileText },
-  { key: "reading", label: "Reading", icon: BookOpen },
-  { key: "listening", label: "Listening", icon: Headphones },
-  { key: "writing", label: "Writing", icon: PenLine },
-  { key: "speaking", label: "Speaking", icon: Mic },
-  { key: "homework", label: "Homework", icon: FolderOpen },
-  { key: "quiz", label: "Quiz", icon: HelpCircle },
-  { key: "mock_tests", label: "Mock Tests", icon: ClipboardCheck },
-  { key: "certificates", label: "Certificates", icon: Award },
+  { key: "learners", get label() { return tx("Learners"); }, icon: Users },
+  { key: "active_learners", get label() { return tx("Active Learners"); }, icon: UserCheck },
+  { key: "levels", get label() { return tx("Levels"); }, icon: Gauge },
+  { key: "modules", get label() { return tx("Modules"); }, icon: Layers3 },
+  { key: "lessons", get label() { return tx("Lessons"); }, icon: BookOpen },
+  { key: "videos", get label() { return tx("Videos"); }, icon: Video },
+  { key: "vocabulary", get label() { return tx("Vocabulary"); }, icon: SpellCheck },
+  { key: "grammar", get label() { return tx("Grammar"); }, icon: FileText },
+  { key: "reading", get label() { return tx("Reading"); }, icon: BookOpen },
+  { key: "listening", get label() { return tx("Listening"); }, icon: Headphones },
+  { key: "writing", get label() { return tx("Writing"); }, icon: PenLine },
+  { key: "speaking", get label() { return tx("Speaking"); }, icon: Mic },
+  { key: "homework", get label() { return tx("Homework"); }, icon: FolderOpen },
+  { key: "quiz", get label() { return tx("Quiz"); }, icon: HelpCircle },
+  { key: "mock_tests", get label() { return tx("Mock Tests"); }, icon: ClipboardCheck },
+  { key: "certificates", get label() { return tx("Certificates"); }, icon: Award },
 ];
 
 export default function LanguageDashboardPage() {
@@ -63,21 +64,21 @@ export default function LanguageDashboardPage() {
         href="/admin/languages"
         className="mb-4 inline-flex items-center gap-1.5 text-sm text-[var(--admin-text-muted)] hover:text-[var(--admin-text-primary)]"
       >
-        ← Languages
+        {tx("← Languages")}
       </Link>
 
       <AdminPageHeader
-        title={`Dashboard — ${language?.name ?? ""}`}
-        description="Live-Statistiken direkt aus PostgreSQL."
+        title={tx("Dashboard — {0}", language?.name ?? "")}
+        description={tx("Live-Statistiken direkt aus PostgreSQL.")}
       />
 
       {isError && (
         <AdminCard>
-          <p className="text-sm text-[var(--admin-danger)]">Statistiken konnten nicht geladen werden.</p>
+          <p className="text-sm text-[var(--admin-danger)]">{tx("Statistiken konnten nicht geladen werden.")}</p>
         </AdminCard>
       )}
 
-      {isLoading && <p className="text-sm text-[var(--admin-text-muted)]">Wird geladen...</p>}
+      {isLoading && <p className="text-sm text-[var(--admin-text-muted)]">{tx("Wird geladen...")}</p>}
 
       {stats && (
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">

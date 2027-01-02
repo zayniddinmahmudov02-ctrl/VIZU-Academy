@@ -3,6 +3,7 @@
 import { useState } from "react";
 
 import GlobalChatWidget from "@/features/global-chat/components/global-chat-widget";
+import { useLanguageStore } from "@/store/language-store";
 
 import AdminGuard from "./admin-guard";
 import AdminHeader from "./admin-header";
@@ -11,10 +12,12 @@ import AdminSidebar from "./admin-sidebar";
 
 export default function AdminShell({ children }: { children: React.ReactNode }) {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  // tx() reads the language without subscribing: a language change remounts the panel
+  const language = useLanguageStore((state) => state.language);
 
   return (
     <AdminGuard>
-      <div className="admin-shell flex min-h-screen">
+      <div key={language} className="admin-shell flex min-h-screen">
         <div className="sticky top-0 hidden h-screen shrink-0 border-r border-[var(--admin-border)] lg:block">
           <AdminSidebar />
         </div>

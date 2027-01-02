@@ -13,6 +13,7 @@ import { listeningApi } from "@/features/admin/services/listening-service";
 import type { Listening } from "@/features/admin/types/content.types";
 
 import LessonPicker from "./lesson-picker";
+import { tx } from "@/lib/i18n/tx";
 
 const EMPTY_FORM = {
   lesson_id: "",
@@ -71,20 +72,20 @@ export default function ListeningManager({ lessonId }: { lessonId?: string }) {
       }
       setDialogOpen(false);
     } catch {
-      setError("Speichern fehlgeschlagen.");
+      setError(tx("Speichern fehlgeschlagen."));
     }
   }
 
   const columns: DataTableColumn<Listening>[] = [
-    { key: "title", header: "Titel", render: (item) => item.title },
+    { key: "title", header: tx("Titel"), render: (item) => item.title },
     {
       key: "audio",
-      header: "Audio",
+      header: tx("Audio"),
       render: (item) => (item.audio_url ? "✓" : "—"),
     },
     {
       key: "is_published",
-      header: "Status",
+      header: tx("Status"),
       render: (item) => (
         <span
           className={`rounded-full px-2.5 py-1 text-xs font-semibold ${
@@ -93,7 +94,7 @@ export default function ListeningManager({ lessonId }: { lessonId?: string }) {
               : "bg-white/5 text-[var(--admin-text-muted)]"
           }`}
         >
-          {item.is_published ? "Veröffentlicht" : "Entwurf"}
+          {item.is_published ? tx("Veröffentlicht") : tx("Entwurf")}
         </span>
       ),
     },
@@ -104,7 +105,7 @@ export default function ListeningManager({ lessonId }: { lessonId?: string }) {
       <div className="mb-4 flex justify-end">
         <AdminButton onClick={openCreate}>
           <Plus size={16} />
-          Neue Hörübung
+          {tx("Neue Hörübung")}
         </AdminButton>
       </div>
 
@@ -115,18 +116,18 @@ export default function ListeningManager({ lessonId }: { lessonId?: string }) {
         getRowId={(item) => item.id}
         onEdit={openEdit}
         onDelete={setDeleting}
-        emptyMessage="Noch keine Hörübungen angelegt."
+        emptyMessage={tx("Noch keine Hörübungen angelegt.")}
       />
 
       <FormDialog
         open={dialogOpen}
         onOpenChange={setDialogOpen}
-        title={editing ? "Hörübung bearbeiten" : "Neue Hörübung"}
+        title={editing ? tx("Hörübung bearbeiten") : tx("Neue Hörübung")}
         size="lg"
         footer={
           <>
             <AdminButton variant="ghost" onClick={() => setDialogOpen(false)}>
-              Abbrechen
+              {tx("Abbrechen")}
             </AdminButton>
             <AdminButton
               onClick={handleSubmit}
@@ -138,7 +139,7 @@ export default function ListeningManager({ lessonId }: { lessonId?: string }) {
                 !form.lesson_id
               }
             >
-              {create.isPending || update.isPending ? "Wird gespeichert..." : "Speichern"}
+              {create.isPending || update.isPending ? tx("Wird gespeichert...") : tx("Speichern")}
             </AdminButton>
           </>
         }
@@ -155,17 +156,17 @@ export default function ListeningManager({ lessonId }: { lessonId?: string }) {
 
           <div>
             <label className="mb-1.5 block text-sm font-medium text-[var(--admin-text-primary)]">
-              Titel
+              {tx("Titel")}
             </label>
             <AdminInput
               value={form.title}
               onChange={(e) => setForm({ ...form, title: e.target.value })}
-              placeholder="Im Restaurant"
+              placeholder={tx("Im Restaurant")}
             />
           </div>
 
           <FileUploadField
-            label="Audio"
+            label={tx("Audio")}
             folder="audio"
             accept="audio/*"
             value={form.audio_url || null}
@@ -180,7 +181,7 @@ export default function ListeningManager({ lessonId }: { lessonId?: string }) {
 
           <div>
             <label className="mb-1.5 block text-sm font-medium text-[var(--admin-text-primary)]">
-              Transkript (optional)
+              {tx("Transkript (optional)")}
             </label>
             <AdminTextarea
               rows={4}
@@ -194,7 +195,7 @@ export default function ListeningManager({ lessonId }: { lessonId?: string }) {
               checked={form.is_published}
               onCheckedChange={(checked) => setForm({ ...form, is_published: checked })}
             />
-            <span className="text-sm text-[var(--admin-text-secondary)]">Veröffentlicht</span>
+            <span className="text-sm text-[var(--admin-text-secondary)]">{tx("Veröffentlicht")}</span>
           </label>
         </div>
       </FormDialog>
@@ -202,8 +203,8 @@ export default function ListeningManager({ lessonId }: { lessonId?: string }) {
       <ConfirmDialog
         open={!!deleting}
         onOpenChange={(open) => !open && setDeleting(null)}
-        title="Hörübung löschen"
-        description={`"${deleting?.title}" wird dauerhaft gelöscht.`}
+        title={tx("Hörübung löschen")}
+        description={tx("\"{0}\" wird dauerhaft gelöscht.", deleting?.title)}
         isPending={remove.isPending}
         onConfirm={async () => {
           if (!deleting) return;

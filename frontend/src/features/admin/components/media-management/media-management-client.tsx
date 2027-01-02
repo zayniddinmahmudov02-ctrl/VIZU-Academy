@@ -21,6 +21,7 @@ import { listeningApi } from "@/features/admin/services/listening-service";
 import { getMediaItems, getMediaTree, getVideoPreviewUrl, type MediaItem } from "@/features/admin/services/media-management-service";
 import { deleteVideo, updateVideo } from "@/features/admin/services/video-service";
 import { resolveMediaUrl } from "@/lib/media";
+import { tx } from "@/lib/i18n/tx";
 
 const VIDEO_ACCEPT = ".mp4,.webm,.mov,.m4v,video/mp4,video/webm,video/quicktime";
 const AUDIO_ACCEPT = ".mp3,.wav,.m4a,audio/mpeg,audio/wav,audio/x-wav,audio/mp4,audio/x-m4a";
@@ -45,7 +46,7 @@ function readDuration(file: File, kind: "video" | "audio"): Promise<number | nul
   });
 }
 
-const STATUS_LABEL: Record<MediaItem["file_status"], string> = { ok: "Datei vorhanden", missing: "Datei fehlt", external: "Externer Link", none: "Keine Datei" };
+const STATUS_LABEL: Record<MediaItem["file_status"], string> = { get ok() { return tx("Datei vorhanden"); }, get missing() { return tx("Datei fehlt"); }, get external() { return tx("Externer Link"); }, get none() { return tx("Keine Datei"); } };
 
 /** Media Management: videos and Hören audio of every lesson (A1–C1) in one
  * place. Uses the existing upload / replace / publish / delete endpoints;
@@ -121,11 +122,11 @@ export default function MediaManagementClient({ initialLevel = "" }: { initialLe
         lessonId: target, title: (videoTitle.trim() || file.name.replace(/\.[^.]+$/, "")).slice(0, 255),
         durationSeconds: duration ?? undefined, isPublished: replacing ? undefined : videoPublish, replaceVideoId: replacing,
       });
-      setMessage({ ok: true, text: replacing ? "Videodatei ersetzt." : "Video hochgeladen und der Lektion zugeordnet." });
+      setMessage({ ok: true, text: replacing ? tx("Videodatei ersetzt.") : tx("Video hochgeladen und der Lektion zugeordnet.") });
       setVideoTitle("");
       await refresh();
     } catch (err) {
-      setMessage({ ok: false, text: apiErrorMessage(err, "Video-Upload fehlgeschlagen.") });
+      setMessage({ ok: false, text: apiErrorMessage(err, tx("Video-Upload fehlgeschlagen.")) });
     }
   }
 
@@ -148,15 +149,15 @@ export default function MediaManagementClient({ initialLevel = "" }: { initialLe
     if (audioInput.current) audioInput.current.value = "";
     const id = audioTarget.current;
     if (!file || !id) return;
-    if (!/\.(mp3|wav|m4a)$/i.test(file.name)) return setMessage({ ok: false, text: "Nur MP3, WAV oder M4A." });
-    if (file.size > AUDIO_MAX) return setMessage({ ok: false, text: "Die Datei ist größer als 100 MB." });
+    if (!/\.(mp3|wav|m4a)$/i.test(file.name)) return setMessage({ ok: false, text: tx("Nur MP3, WAV oder M4A.") });
+    if (file.size > AUDIO_MAX) return setMessage({ ok: false, text: tx("Die Datei ist größer als 100 MB.") });
     if (audioTrim.current) return setTrimming({ file, id }); // upload + trim dialog (reusable AudioTrimmerDialog)
     await uploadAudio(id, file, await readDuration(file, "audio"));
   }
 
   async function uploadAudio(id: string, file: File, duration: number | null) {
     setAudioPercent(0);
-    await run(id, () => uploadListeningAudio(id, file, duration, setAudioPercent), "Audio hochgeladen.", "Audio-Upload fehlgeschlagen.");
+    await run(id, () => uploadListeningAudio(id, file, duration, setAudioPercent), tx("Audio hochgeladen."), tx("Audio-Upload fehlgeschlagen."));
     setAudioPercent(null);
   }
 
@@ -168,7 +169,7 @@ export default function MediaManagementClient({ initialLevel = "" }: { initialLe
       const url = item.kind === "VIDEO" ? resolveMediaUrl(await getVideoPreviewUrl(item.id)) ?? "" : await getListeningAudioBlobUrl(item.id);
       setPreview({ item, url });
     } catch (err) {
-      setMessage({ ok: false, text: apiErrorMessage(err, "Datei konnte nicht geladen werden.") });
+      setMessage({ ok: false, text: apiErrorMessage(err, tx("Datei konnte nicht geladen werden.")) });
     }
   }
   function closePreview() {
@@ -194,7 +195,7 @@ export default function MediaManagementClient({ initialLevel = "" }: { initialLe
   function togglePublish(item: MediaItem) {
     const next = !item.is_published;
     return run(item.id, () => (item.kind === "VIDEO" ? updateVideo(item.id, { is_published: next }) : listeningApi.update(item.id, { is_published: next })),
-      next ? "Veröffentlicht." : "Auf Entwurf gesetzt.", "Status konnte nicht geändert werden.");
+      next ? tx("Veröffentlicht.") : tx("Auf Entwurf gesetzt."), tx("Status konnte nicht geändert werden."));
   }
 
   const busyUpload = video.progress.state === "UPLOAD_STARTED" || video.progress.state === "UPLOADING" || audioPercent !== null;
@@ -202,10 +203,10 @@ export default function MediaManagementClient({ initialLevel = "" }: { initialLe
   return (
     <div className="space-y-6" data-testid="media-management">
       <div className="flex flex-wrap items-start justify-between gap-3">
-        <AdminPageHeader title="Media Management" description="Videos und Hören-Audio aller Lektionen (A1–C1) hochladen, zuordnen und verwalten." />
+        <AdminPageHeader title={tx("Media Management")} description={tx("Videos und Hören-Audio aller Lektionen (A1–C1) hochladen, zuordnen und verwalten.")} />
         <Link href="/admin/media-management/hoeren-a1" data-testid="mm-hoeren-a1-link"
               className="inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-[var(--admin-primary)] ring-1 ring-[var(--admin-border-strong)] hover:bg-[var(--admin-hover)]">
-          <FileText size={15} /> A1 Hören: Antwort-PDF & Veröffentlichung
+          <FileText size={15} />{" "}{tx("A1 Hören: Antwort-PDF & Veröffentlichung")}
         </Link>
       </div>
       <input ref={videoInput} type="file" accept={VIDEO_ACCEPT} className="hidden" onChange={(e) => onVideoFile(e.target.files?.[0])} data-testid="mm-video-file" />
@@ -213,23 +214,23 @@ export default function MediaManagementClient({ initialLevel = "" }: { initialLe
 
       {/* 1. lesson */}
       <section className={card}>
-        <h2 className="mb-3 text-sm font-bold uppercase tracking-wide text-[var(--admin-text-muted)]">1. Lektion wählen</h2>
+        <h2 className="mb-3 text-sm font-bold uppercase tracking-wide text-[var(--admin-text-muted)]">{tx("1. Lektion wählen")}</h2>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          <AdminSelect value="de" disabled aria-label="Sprache"><option value="de">Deutsch</option></AdminSelect>
-          <AdminSelect value={level} onChange={(e) => { setLevel(e.target.value); setModuleId(""); setLessonId(""); }} aria-label="Niveau" data-testid="mm-level">
-            <option value="">Niveau wählen</option>
+          <AdminSelect value="de" disabled aria-label={tx("Sprache")}><option value="de">{tx("Deutsch")}</option></AdminSelect>
+          <AdminSelect value={level} onChange={(e) => { setLevel(e.target.value); setModuleId(""); setLessonId(""); }} aria-label={tx("Niveau")} data-testid="mm-level">
+            <option value="">{tx("Niveau wählen")}</option>
             {tree.data?.map((l) => <option key={l.level} value={l.level}>{l.level}</option>)}
           </AdminSelect>
-          <AdminSelect value={moduleNode?.id ?? ""} onChange={(e) => { setModuleId(e.target.value); setLessonId(""); }} disabled={!levelNode} aria-label="Modul">
-            <option value="">Modul wählen</option>
-            {levelNode?.modules.map((m) => <option key={m.id} value={m.id}>Modul {m.number}{m.title ? ` — ${m.title}` : ""}</option>)}
+          <AdminSelect value={moduleNode?.id ?? ""} onChange={(e) => { setModuleId(e.target.value); setLessonId(""); }} disabled={!levelNode} aria-label={tx("Modul")}>
+            <option value="">{tx("Modul wählen")}</option>
+            {levelNode?.modules.map((m) => <option key={m.id} value={m.id}>{tx("Modul {0}{1}", m.number, m.title ? ` — ${m.title}` : "")}</option>)}
           </AdminSelect>
-          <AdminSelect value={lessonId} onChange={(e) => setLessonId(e.target.value)} disabled={!moduleNode} aria-label="Lektion" data-testid="mm-lesson">
-            <option value="">Lektion wählen</option>
+          <AdminSelect value={lessonId} onChange={(e) => setLessonId(e.target.value)} disabled={!moduleNode} aria-label={tx("Lektion")} data-testid="mm-lesson">
+            <option value="">{tx("Lektion wählen")}</option>
             {moduleNode?.lessons.map((l) => (
               <option key={l.id} value={l.id}>
                 {l.number}. {l.title}
-                {level === "A2" && items.isSuccess ? ` · ${audioTaskCounts.get(l.id) ?? 0} Aufgabe(n)` : ""}
+                {level === "A2" && items.isSuccess ? " " + tx("· {0} Aufgabe(n)", audioTaskCounts.get(l.id) ?? 0) : ""}
               </option>
             ))}
           </AdminSelect>
@@ -240,7 +241,7 @@ export default function MediaManagementClient({ initialLevel = "" }: { initialLe
         <>
           <Link href="/admin/media-management/a2/lesson-4/hoeren" data-testid="mm-a2-lesson4-hoeren-link"
                 className={`${card} flex flex-wrap items-center gap-2 text-sm font-semibold text-[var(--admin-primary)] hover:bg-[var(--admin-hover)]`}>
-            <FileText size={15} /> A2 → 4. Unterricht → Hören: Text 1, Text 2, Text 3 verwalten
+            <FileText size={15} />{" "}{tx("A2 → 4. Unterricht → Hören: Text 1, Text 2, Text 3 verwalten")}
           </Link>
           <A2AudioProcessing />
           <A2AudioManager />
@@ -251,52 +252,52 @@ export default function MediaManagementClient({ initialLevel = "" }: { initialLe
       {/* 2. upload */}
       <section className={`${card} space-y-5`}>
         <h2 className="text-sm font-bold uppercase tracking-wide text-[var(--admin-text-muted)]">
-          2. Medien hochladen {lessonNode && <>— {level} · Lektion {lessonNode.number}: {lessonNode.title}{level === "A2" && items.isSuccess ? ` · ${lessonTasks.length} Hören-Aufgaben` : ""}</>}
+          {tx("2. Medien hochladen")}{" "}{lessonNode && <>{tx("— {0} · Lektion {1}: {2}{3}", level, lessonNode.number, lessonNode.title, level === "A2" && items.isSuccess ? " " + tx("· {0} Hören-Aufgaben", lessonTasks.length) : "")}</>}
         </h2>
         {!lessonNode ? (
-          <p className="text-sm text-[var(--admin-text-muted)]">Zuerst eine Lektion wählen.</p>
+          <p className="text-sm text-[var(--admin-text-muted)]">{tx("Zuerst eine Lektion wählen.")}</p>
         ) : (
           <div className="grid gap-5 lg:grid-cols-2">
             <div className="space-y-3" data-testid="mm-video-upload">
-              <p className="flex items-center gap-2 font-semibold text-[var(--admin-text-primary)]"><Film size={16} /> Video (Video-Unterricht)</p>
-              <AdminInput placeholder="Titel (optional — sonst Dateiname)" value={videoTitle} onChange={(e) => setVideoTitle(e.target.value)} maxLength={255} />
+              <p className="flex items-center gap-2 font-semibold text-[var(--admin-text-primary)]"><Film size={16} />{" "}{tx("Video (Video-Unterricht)")}</p>
+              <AdminInput placeholder={tx("Titel (optional — sonst Dateiname)")} value={videoTitle} onChange={(e) => setVideoTitle(e.target.value)} maxLength={255} />
               <label className="flex items-center gap-2 text-sm text-[var(--admin-text-secondary)]">
-                <AdminCheckbox checked={videoPublish} onCheckedChange={(v) => setVideoPublish(Boolean(v))} /> Sofort veröffentlichen
+                <AdminCheckbox checked={videoPublish} onCheckedChange={(v) => setVideoPublish(Boolean(v))} />{" "}{tx("Sofort veröffentlichen")}
               </label>
               <AdminButton disabled={busyUpload} onClick={() => { replaceVideoId.current = null; videoInput.current?.click(); }} data-testid="mm-video-upload-btn">
-                <Upload size={15} /> Video auswählen und hochladen
+                <Upload size={15} />{" "}{tx("Video auswählen und hochladen")}
               </AdminButton>
-              <p className="text-xs text-[var(--admin-text-muted)]">MP4, WebM, MOV · in Teilen hochgeladen, Fortsetzung nach Abbruch möglich.</p>
+              <p className="text-xs text-[var(--admin-text-muted)]">{tx("MP4, WebM, MOV · in Teilen hochgeladen, Fortsetzung nach Abbruch möglich.")}</p>
             </div>
             <div className="space-y-3" data-testid="mm-audio-upload">
-              <p className="flex items-center gap-2 font-semibold text-[var(--admin-text-primary)]"><Music size={16} /> Audio (Hören-Aufgabe)</p>
+              <p className="flex items-center gap-2 font-semibold text-[var(--admin-text-primary)]"><Music size={16} />{" "}{tx("Audio (Hören-Aufgabe)")}</p>
               {lessonTasks.length === 0 ? (
-                <p className="text-sm text-[var(--admin-text-muted)]">Diese Lektion hat keine Hören-Aufgabe — Audio wird immer einer Aufgabe zugeordnet.</p>
+                <p className="text-sm text-[var(--admin-text-muted)]">{tx("Diese Lektion hat keine Hören-Aufgabe — Audio wird immer einer Aufgabe zugeordnet.")}</p>
               ) : (
                 <>
-                  <AdminSelect value={audioTask} onChange={(e) => setAudioTask(e.target.value)} aria-label="Hören-Aufgabe" data-testid="mm-audio-task">
-                    <option value="">Hören-Aufgabe wählen</option>
-                    {lessonTasks.map((t) => <option key={t.id} value={t.id}>{t.title}{t.file_status === "ok" ? " (hat Audio)" : ""}</option>)}
+                  <AdminSelect value={audioTask} onChange={(e) => setAudioTask(e.target.value)} aria-label={tx("Hören-Aufgabe")} data-testid="mm-audio-task">
+                    <option value="">{tx("Hören-Aufgabe wählen")}</option>
+                    {lessonTasks.map((t) => <option key={t.id} value={t.id}>{t.title}{t.file_status === "ok" ? " " + tx("(hat Audio)") : ""}</option>)}
                   </AdminSelect>
                   <AdminButton disabled={!audioTask || busyUpload} onClick={() => pickAudio(audioTask)} data-testid="mm-audio-upload-btn">
-                    <Upload size={15} /> Audio auswählen und hochladen
+                    <Upload size={15} />{" "}{tx("Audio auswählen und hochladen")}
                   </AdminButton>
                   <AdminButton variant="secondary" disabled={!audioTask || busyUpload} onClick={() => pickAudio(audioTask, true)} data-testid="mm-audio-trim-btn">
-                    <Scissors size={15} /> Audio auswählen, kürzen und hochladen
+                    <Scissors size={15} />{" "}{tx("Audio auswählen, kürzen und hochladen")}
                   </AdminButton>
                 </>
               )}
-              <p className="text-xs text-[var(--admin-text-muted)]">MP3, WAV, M4A · max. 100 MB · Inhalt wird serverseitig geprüft.</p>
+              <p className="text-xs text-[var(--admin-text-muted)]">{tx("MP3, WAV, M4A · max. 100 MB · Inhalt wird serverseitig geprüft.")}</p>
             </div>
           </div>
         )}
-        <UploadProgressPanel progress={video.progress} label="Video wird hochgeladen" onCancel={video.cancel} onRetry={video.reset} />
+        <UploadProgressPanel progress={video.progress} label={tx("Video wird hochgeladen")} onCancel={video.cancel} onRetry={video.reset} />
         {trimming && (
           <AudioTrimmerDialog
             key={`${trimming.file.name}-${trimming.file.size}`}
             file={trimming.file}
-            title="Audio hochladen und kürzen"
-            applyLabel="In Aufgabe speichern"
+            title={tx("Audio hochladen und kürzen")}
+            applyLabel={tx("In Aufgabe speichern")}
             onCancel={() => setTrimming(null)}
             onDone={async (info) => {
               // the cut (or the original uncut) goes through the existing task upload — nothing else changes
@@ -310,7 +311,7 @@ export default function MediaManagementClient({ initialLevel = "" }: { initialLe
         )}
         {audioPercent !== null && (
           <div className="space-y-1" data-testid="mm-audio-progress">
-            <p className="text-xs text-[var(--admin-text-secondary)]">Audio wird hochgeladen … {audioPercent}%</p>
+            <p className="text-xs text-[var(--admin-text-secondary)]">{tx("Audio wird hochgeladen … {0}%", audioPercent)}</p>
             <div className="h-1.5 overflow-hidden rounded-full bg-[var(--admin-border)]"><div className="h-full bg-[var(--admin-primary)]" style={{ width: `${audioPercent}%` }} /></div>
           </div>
         )}
@@ -326,35 +327,35 @@ export default function MediaManagementClient({ initialLevel = "" }: { initialLe
       {/* 3. library */}
       <section className={`${card} space-y-4`}>
         <div className="flex flex-wrap items-end gap-3">
-          <h2 className="mr-auto text-sm font-bold uppercase tracking-wide text-[var(--admin-text-muted)]">3. Medienbibliothek ({rows.length})</h2>
+          <h2 className="mr-auto text-sm font-bold uppercase tracking-wide text-[var(--admin-text-muted)]">{tx("3. Medienbibliothek ({0})", rows.length)}</h2>
           <div className="relative">
             <Search size={14} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[var(--admin-text-muted)]" />
-            <AdminInput className="w-56 pl-8" placeholder="Suchen …" value={query} onChange={(e) => setQuery(e.target.value)} data-testid="mm-search" />
+            <AdminInput className="w-56 pl-8" placeholder={tx("Suchen …")} value={query} onChange={(e) => setQuery(e.target.value)} data-testid="mm-search" />
           </div>
-          <AdminSelect className="w-36" value={fKind} onChange={(e) => setFKind(e.target.value)} aria-label="Typ" data-testid="mm-filter-kind">
-            <option value="">Alle Typen</option><option value="VIDEO">Video</option><option value="AUDIO">Audio</option>
+          <AdminSelect className="w-36" value={fKind} onChange={(e) => setFKind(e.target.value)} aria-label={tx("Typ")} data-testid="mm-filter-kind">
+            <option value="">{tx("Alle Typen")}</option><option value="VIDEO">{tx("Video")}</option><option value="AUDIO">{tx("Audio")}</option>
           </AdminSelect>
-          <AdminSelect className="w-44" value={fStatus} onChange={(e) => setFStatus(e.target.value)} aria-label="Status" data-testid="mm-filter-status">
-            <option value="">Alle Status</option><option value="published">Veröffentlicht</option><option value="draft">Entwurf</option>
-            <option value="ok">Datei vorhanden</option><option value="missing">Datei fehlt</option><option value="none">Keine Datei</option>
+          <AdminSelect className="w-44" value={fStatus} onChange={(e) => setFStatus(e.target.value)} aria-label={tx("Status")} data-testid="mm-filter-status">
+            <option value="">{tx("Alle Status")}</option><option value="published">{tx("Veröffentlicht")}</option><option value="draft">{tx("Entwurf")}</option>
+            <option value="ok">{tx("Datei vorhanden")}</option><option value="missing">{tx("Datei fehlt")}</option><option value="none">{tx("Keine Datei")}</option>
           </AdminSelect>
           {lessonId && (
             <label className="flex items-center gap-2 text-sm text-[var(--admin-text-secondary)]">
-              <AdminCheckbox checked={onlyLesson} onCheckedChange={(v) => setOnlyLesson(Boolean(v))} /> nur gewählte Lektion
+              <AdminCheckbox checked={onlyLesson} onCheckedChange={(v) => setOnlyLesson(Boolean(v))} />{" "}{tx("nur gewählte Lektion")}
             </label>
           )}
-          <AdminButton variant="ghost" size="sm" onClick={refresh} aria-label="Aktualisieren"><RefreshCw size={14} /></AdminButton>
+          <AdminButton variant="ghost" size="sm" onClick={refresh} aria-label={tx("Aktualisieren")}><RefreshCw size={14} /></AdminButton>
         </div>
 
         {items.isLoading ? (
-          <p className="py-10 text-center text-sm text-[var(--admin-text-muted)]">Lädt …</p>
+          <p className="py-10 text-center text-sm text-[var(--admin-text-muted)]">{tx("Lädt …")}</p>
         ) : rows.length === 0 ? (
-          <p className="py-10 text-center text-sm text-[var(--admin-text-muted)]">Keine Medien gefunden.</p>
+          <p className="py-10 text-center text-sm text-[var(--admin-text-muted)]">{tx("Keine Medien gefunden.")}</p>
         ) : (
           <div className="-mx-4 overflow-x-auto sm:mx-0">
             <table className="w-full min-w-[960px] text-left text-sm" data-testid="mm-table">
               <thead className="text-xs uppercase tracking-wide text-[var(--admin-text-muted)]">
-                <tr>{["Niveau", "Lektion", "Typ", "Titel / Aufgabe", "Datei", "Größe", "Geändert", "Status", "Aktionen"].map((h) => <th key={h} className="px-3 py-2 font-semibold">{h}</th>)}</tr>
+                <tr>{[tx("Niveau"), tx("Lektion"), tx("Typ"), tx("Titel / Aufgabe"), tx("Datei"), tx("Größe"), tx("Geändert"), tx("Status"), tx("Aktionen")].map((h) => <th key={h} className="px-3 py-2 font-semibold">{h}</th>)}</tr>
               </thead>
               <tbody>
                 {rows.map((i) => {
@@ -367,20 +368,20 @@ export default function MediaManagementClient({ initialLevel = "" }: { initialLe
                     <tr className="border-t border-[var(--admin-border)] align-top" data-testid="mm-row" data-kind={i.kind} data-file={i.file_status}>
                       <td className="px-3 py-2.5 font-semibold text-[var(--admin-text-primary)]">{i.level}</td>
                       <td className="px-3 py-2.5 text-[var(--admin-text-secondary)]">{i.lesson_number}. {i.lesson_title}</td>
-                      <td className="px-3 py-2.5">{i.kind === "VIDEO" ? <span className="inline-flex items-center gap-1"><Film size={14} /> Video</span> : <span className="inline-flex items-center gap-1"><Music size={14} /> Audio</span>}</td>
+                      <td className="px-3 py-2.5">{i.kind === "VIDEO" ? <span className="inline-flex items-center gap-1"><Film size={14} />{" "}{tx("Video")}</span> : <span className="inline-flex items-center gap-1"><Music size={14} />{" "}{tx("Audio")}</span>}</td>
                       <td className="px-3 py-2.5 text-[var(--admin-text-primary)]">
                         {i.title}
-                        <span className="block text-xs text-[var(--admin-text-muted)]">{i.kind === "VIDEO" ? `Bereich: ${i.task === "EINFUEHRUNG" ? "Video-Unterricht" : i.task}` : `${i.questions ?? 0} Fragen · ${i.has_key ? "Lösungen vollständig" : "Lösungen fehlen"}`}</span>
-                        {multi && <span className="block text-xs font-semibold text-[var(--admin-primary)]">{slots.length} Audiodateien: {slots.map((s) => s.label ?? "Audio").join(" · ")}</span>}
+                        <span className="block text-xs text-[var(--admin-text-muted)]">{i.kind === "VIDEO" ? tx("Bereich: {0}", i.task === "EINFUEHRUNG" ? tx("Video-Unterricht") : i.task) : tx("{0} Fragen · {1}", i.questions ?? 0, i.has_key ? tx("Lösungen vollständig") : tx("Lösungen fehlen"))}</span>
+                        {multi && <span className="block text-xs font-semibold text-[var(--admin-primary)]">{tx("{0} Audiodateien:", slots.length)}{" "}{slots.map((s) => s.label ?? tx("Audio")).join(" · ")}</span>}
                       </td>
                       <td className="px-3 py-2.5 text-xs">
                         {multi ? (
                           // several independent audio files: one status line per slot, no combined file
                           slots.map((s) => (
                             <span key={s.id} className="block max-w-[16rem] truncate" title={s.file_name ?? ""} data-testid="mm-slot-status">
-                              <span className="text-[var(--admin-text-secondary)]">{s.label ?? "Audio"}: </span>
+                              <span className="text-[var(--admin-text-secondary)]">{s.label ?? tx("Audio")}: </span>
                               <span className={s.file_status === "ok" ? "text-[var(--admin-success)]" : "text-[var(--admin-warning)]"}>
-                                {s.file_status === "ok" ? s.file_name ?? "Datei vorhanden" : STATUS_LABEL[s.file_status] ?? "Keine Datei"}
+                                {s.file_status === "ok" ? s.file_name ?? tx("Datei vorhanden") : STATUS_LABEL[s.file_status] ?? tx("Keine Datei")}
                               </span>
                             </span>
                           ))
@@ -397,28 +398,28 @@ export default function MediaManagementClient({ initialLevel = "" }: { initialLe
                       <td className="px-3 py-2.5 text-xs text-[var(--admin-text-secondary)]">{new Date(i.updated_at).toLocaleDateString("de-DE")}</td>
                       <td className="px-3 py-2.5">
                         <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${i.is_published ? "bg-[var(--admin-success)]/15 text-[var(--admin-success)]" : "bg-[var(--admin-hover)] text-[var(--admin-text-secondary)]"}`}>
-                          {i.is_published ? "Veröffentlicht" : "Entwurf"}
+                          {i.is_published ? tx("Veröffentlicht") : tx("Entwurf")}
                         </span>
                       </td>
                       <td className="px-3 py-2.5">
                         <div className="flex flex-wrap gap-1.5">
                           {/* several audio files: upload / listen / remove per slot in the panel below — the row buttons would only reach the first one */}
                           {!multi && (<>
-                          <AdminButton size="sm" variant="secondary" disabled={!hasFile} onClick={() => openPreview(i)} title={i.kind === "VIDEO" ? "Ansehen" : "Anhören"} data-testid="mm-preview"><Play size={13} /></AdminButton>
-                          <AdminButton size="sm" variant="secondary" disabled={busyUpload || busyId === i.id} title={hasFile ? "Datei ersetzen" : "Datei hochladen"} data-testid="mm-replace"
+                          <AdminButton size="sm" variant="secondary" disabled={!hasFile} onClick={() => openPreview(i)} title={i.kind === "VIDEO" ? tx("Ansehen") : tx("Anhören")} data-testid="mm-preview"><Play size={13} /></AdminButton>
+                          <AdminButton size="sm" variant="secondary" disabled={busyUpload || busyId === i.id} title={hasFile ? tx("Datei ersetzen") : tx("Datei hochladen")} data-testid="mm-replace"
                                        onClick={() => { if (i.kind === "VIDEO") { replaceVideoId.current = i.id; replaceVideoLesson.current = i.lesson_id; videoInput.current?.click(); } else pickAudio(i.id); }}>
                             <Upload size={13} />
                           </AdminButton>
                           </>)}
-                          <AdminButton size="sm" variant="secondary" disabled={busyId === i.id} onClick={() => togglePublish(i)} title={i.is_published ? "Auf Entwurf setzen" : "Veröffentlichen"} data-testid="mm-publish">
+                          <AdminButton size="sm" variant="secondary" disabled={busyId === i.id} onClick={() => togglePublish(i)} title={i.is_published ? tx("Auf Entwurf setzen") : tx("Veröffentlichen")} data-testid="mm-publish">
                             {i.is_published ? <EyeOff size={13} /> : <Eye size={13} />}
                           </AdminButton>
                           {!multi && (
                           <AdminButton size="sm" variant="danger" disabled={busyId === i.id || (i.kind === "AUDIO" && !hasFile && i.file_status !== "missing")} onClick={() => setDeleting(i)}
-                                       title={i.kind === "VIDEO" ? "Video löschen" : "Audio entfernen"} data-testid="mm-delete"><Trash2 size={13} /></AdminButton>
+                                       title={i.kind === "VIDEO" ? tx("Video löschen") : tx("Audio entfernen")} data-testid="mm-delete"><Trash2 size={13} /></AdminButton>
                           )}
                           {i.kind === "AUDIO" && (
-                            <AdminButton size="sm" variant={open ? "primary" : "secondary"} onClick={() => toggleSlots(i.id, open, multi)} title="Audiodateien (Spuren) verwalten"
+                            <AdminButton size="sm" variant={open ? "primary" : "secondary"} onClick={() => toggleSlots(i.id, open, multi)} title={tx("Audiodateien (Spuren) verwalten")}
                                          aria-expanded={open} data-testid="mm-slots"><ListMusic size={13} /></AdminButton>
                           )}
                         </div>
@@ -444,8 +445,8 @@ export default function MediaManagementClient({ initialLevel = "" }: { initialLe
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4" role="dialog" aria-modal="true" onClick={closePreview}>
           <div className={`${card} w-full max-w-3xl space-y-3`} onClick={(e) => e.stopPropagation()} data-testid="mm-preview-dialog">
             <div className="flex items-center justify-between gap-3">
-              <p className="font-semibold text-[var(--admin-text-primary)]">{preview.item.level} · Lektion {preview.item.lesson_number} · {preview.item.title}</p>
-              <AdminButton size="sm" variant="ghost" onClick={closePreview} aria-label="Schließen"><X size={15} /></AdminButton>
+              <p className="font-semibold text-[var(--admin-text-primary)]">{tx("{0} · Lektion {1} · {2}", preview.item.level, preview.item.lesson_number, preview.item.title)}</p>
+              <AdminButton size="sm" variant="ghost" onClick={closePreview} aria-label={tx("Schließen")}><X size={15} /></AdminButton>
             </div>
             {preview.item.kind === "VIDEO" ? (
               <video src={preview.url} controls playsInline controlsList="nodownload" className="aspect-video w-full rounded-xl bg-black" />
@@ -459,16 +460,16 @@ export default function MediaManagementClient({ initialLevel = "" }: { initialLe
       <ConfirmDialog
         open={!!deleting}
         onOpenChange={(open) => !open && setDeleting(null)}
-        title={deleting?.kind === "VIDEO" ? "Video löschen" : "Audio entfernen"}
+        title={deleting?.kind === "VIDEO" ? tx("Video löschen") : tx("Audio entfernen")}
         description={deleting?.kind === "VIDEO"
-          ? `„${deleting?.title}“ wird mit Datei gelöscht und verschwindet aus Video-Unterricht. Der Sehfortschritt der Lernenden für dieses Video geht verloren.`
-          : `Die Audiodatei von „${deleting?.title}“ wird entfernt. Die Hören-Aufgabe und ihre Fragen bleiben, sie ist für Lernende erst nach einem neuen Upload wieder sichtbar.`}
+          ? tx("„{0}“ wird mit Datei gelöscht und verschwindet aus Video-Unterricht. Der Sehfortschritt der Lernenden für dieses Video geht verloren.", deleting?.title)
+          : tx("Die Audiodatei von „{0}“ wird entfernt. Die Hören-Aufgabe und ihre Fragen bleiben, sie ist für Lernende erst nach einem neuen Upload wieder sichtbar.", deleting?.title)}
         isPending={!!deleting && busyId === deleting.id}
         onConfirm={async () => {
           const d = deleting;
           if (!d) return;
           await run(d.id, () => (d.kind === "VIDEO" ? deleteVideo(d.id) : deleteListeningAudio(d.id)),
-            d.kind === "VIDEO" ? "Video gelöscht." : "Audio entfernt.", "Löschen fehlgeschlagen.");
+            d.kind === "VIDEO" ? tx("Video gelöscht.") : tx("Audio entfernt."), tx("Löschen fehlgeschlagen."));
           setDeleting(null);
         }}
       />

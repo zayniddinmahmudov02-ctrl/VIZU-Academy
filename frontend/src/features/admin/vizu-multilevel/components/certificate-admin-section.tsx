@@ -9,11 +9,12 @@ import {
   downloadVizuMultilevelAttemptCertificatePdf,
   getVizuMultilevelAttemptCertificate,
 } from "@/features/admin/vizu-multilevel/services/vizu-multilevel-admin-service";
+import { tx } from "@/lib/i18n/tx";
 
 const REASON: Record<string, string> = {
-  NOT_COMPLETED: "Test noch nicht abgeschlossen",
-  NOT_FINAL: "Ergebnis noch nicht endgültig",
-  NO_RESULT: "Kein Ergebnis (keine Inhalte)",
+  get NOT_COMPLETED() { return tx("Test noch nicht abgeschlossen"); },
+  get NOT_FINAL() { return tx("Ergebnis noch nicht endgültig"); },
+  get NO_RESULT() { return tx("Kein Ergebnis (keine Inhalte)"); },
 };
 
 function germanDate(value: string | null): string {
@@ -49,12 +50,12 @@ export default function CertificateAdminSection({ attemptId }: { attemptId: stri
   }
 
   const rows: [string, string][] = [
-    ["Student", data.student_name],
-    ["Zertifikat", data.available ? "verfügbar" : REASON[data.reason ?? ""] ?? "nicht verfügbar"],
-    ["Zertifikatsnummer", data.certificate_number ?? (data.available ? "wird beim ersten Download vergeben" : "—")],
-    ["Niveau", data.level ? `Niveau ${data.level === "BELOW_A1" ? "unter A1" : data.level}` : "—"],
-    ["Gesamtergebnis", data.total_score !== null ? `${data.total_score} / 100 Punkte` : "—"],
-    ["Abgeschlossen am", germanDate(data.completed_at)],
+    [tx("Student"), data.student_name],
+    [tx("Zertifikat"), data.available ? tx("verfügbar") : REASON[data.reason ?? ""] ?? tx("nicht verfügbar")],
+    [tx("Zertifikatsnummer"), data.certificate_number ?? (data.available ? tx("wird beim ersten Download vergeben") : "—")],
+    [tx("Niveau"), data.level ? tx("Niveau {0}", data.level === "BELOW_A1" ? "unter A1" : data.level) : "—"],
+    [tx("Gesamtergebnis"), data.total_score !== null ? `${data.total_score} / 100 Punkte` : "—"],
+    [tx("Abgeschlossen am"), germanDate(data.completed_at)],
   ];
 
   return (
@@ -75,9 +76,9 @@ export default function CertificateAdminSection({ attemptId }: { attemptId: stri
         <div className="flex items-center gap-3">
           <AdminButton size="sm" onClick={download} disabled={pending}>
             {pending ? <Loader2 size={13} className="animate-spin" /> : <Download size={13} />}
-            {pending ? "Zertifikat wird erstellt..." : "Zertifikat herunterladen"}
+            {pending ? tx("Zertifikat wird erstellt...") : tx("Zertifikat herunterladen")}
           </AdminButton>
-          {failed && <span className="text-xs text-[var(--admin-danger)]">Das Zertifikat konnte nicht erstellt werden.</span>}
+          {failed && <span className="text-xs text-[var(--admin-danger)]">{tx("Das Zertifikat konnte nicht erstellt werden.")}</span>}
         </div>
       )}
     </div>

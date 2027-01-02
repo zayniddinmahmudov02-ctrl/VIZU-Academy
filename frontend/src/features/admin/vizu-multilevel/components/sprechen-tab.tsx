@@ -23,6 +23,7 @@ import {
   updateVizuMultilevelSprechenTask,
 } from "@/features/admin/vizu-multilevel/services/vizu-multilevel-admin-service";
 import type { VizuMultilevelSpeakingTaskAdmin } from "@/features/admin/vizu-multilevel/types/vizu-multilevel-admin.types";
+import { tx } from "@/lib/i18n/tx";
 
 const LEVELS = ["A1", "A2", "B1", "B2", "C1"];
 const AUFGABEN = [1, 2, 3, 4, 5];
@@ -58,7 +59,7 @@ function emptyForm(order: number, level: string): FormState {
 
 function errorMessage(error: unknown): string {
   const data = (error as { response?: { data?: { message?: unknown } } }).response?.data;
-  return typeof data?.message === "string" ? data.message : "Speichern fehlgeschlagen. Bitte Eingaben prüfen.";
+  return typeof data?.message === "string" ? data.message : tx("Speichern fehlgeschlagen. Bitte Eingaben prüfen.");
 }
 
 /** Same rule as the backend (sprechen_service.assigned_tasks): Aufgabe n uses
@@ -155,13 +156,11 @@ export default function VizuMultilevelSprechenTab() {
       <AdminCard>
         <div className="flex flex-wrap items-start justify-between gap-3">
           <p className="max-w-2xl text-sm text-[var(--admin-text-secondary)]">
-            5 Sprechen-Aufgaben × 5 Niveaus. Studenten erhalten Aufgabe 1 (A1) bis Aufgabe 5 (C1) — markiert mit „Für Studenten“. Die
-            Antworten werden automatisch transkribiert und von der KI bewertet (je 20 Punkte, gesamt 100). Das Niveau ist intern und für
-            Studenten unsichtbar.
+            {tx("5 Sprechen-Aufgaben × 5 Niveaus. Studenten erhalten Aufgabe 1 (A1) bis Aufgabe 5 (C1) — markiert mit „Für Studenten“. Die Antworten werden automatisch transkribiert und von der KI bewertet (je 20 Punkte, gesamt 100). Das Niveau ist intern und für Studenten unsichtbar.")}
           </p>
           <AdminButton onClick={() => openNew()}>
             <Plus size={15} />
-            Neue Variante
+            {tx("Neue Variante")}
           </AdminButton>
         </div>
       </AdminCard>
@@ -177,8 +176,8 @@ export default function VizuMultilevelSprechenTab() {
       {!isLoading && (!tasks || tasks.length === 0) && (
         <AdminEmptySection
           icon={Mic}
-          title="Noch kein Sprechen-Inhalt vorhanden"
-          description="Der Standard-Inhalt (25 Varianten) wird automatisch angelegt, sobald ein Student Sprechen öffnet — oder per Seed-Skript."
+          title={tx("Noch kein Sprechen-Inhalt vorhanden")}
+          description={tx("Der Standard-Inhalt (25 Varianten) wird automatisch angelegt, sobald ein Student Sprechen öffnet — oder per Seed-Skript.")}
         />
       )}
 
@@ -191,9 +190,9 @@ export default function VizuMultilevelSprechenTab() {
             <AdminCard key={order}>
               <div className="mb-3 flex items-center justify-between">
                 <p className="text-sm font-bold text-[var(--admin-text-primary)]">
-                  Aufgabe {order} · {variants[0].title}
+                  {tx("Aufgabe {0} · {1}", order, variants[0].title)}
                 </p>
-                <span className="text-xs text-[var(--admin-text-muted)]">Ziel für Studenten: {LEVELS[order - 1]}</span>
+                <span className="text-xs text-[var(--admin-text-muted)]">{tx("Ziel für Studenten: {0}", LEVELS[order - 1])}</span>
               </div>
               <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
                 {LEVELS.map((level) => {
@@ -207,7 +206,7 @@ export default function VizuMultilevelSprechenTab() {
                         className="flex min-h-[120px] flex-col items-center justify-center rounded-xl border border-dashed border-[var(--admin-border)] text-xs text-[var(--admin-text-muted)] hover:border-[var(--admin-primary)]"
                       >
                         <Plus size={14} />
-                        {level} anlegen
+                        {tx("{0} anlegen", level)}
                       </button>
                     );
                   }
@@ -220,16 +219,16 @@ export default function VizuMultilevelSprechenTab() {
                         <span className="rounded-full bg-[var(--admin-primary)]/10 px-2 py-0.5 text-xs font-bold text-[var(--admin-primary)]">{task.level}</span>
                         {task.id === used && (
                           <span className="inline-flex items-center gap-1 text-[10px] font-bold text-orange-500">
-                            <Star size={10} /> Für Studenten
+                            <Star size={10} />{" "}{tx("Für Studenten")}
                           </span>
                         )}
                       </div>
                       <p className="line-clamp-3 flex-1 text-xs text-[var(--admin-text-secondary)]">{task.instruction}</p>
                       <p className="mt-2 text-[10px] text-[var(--admin-text-muted)]">
-                        {task.min_seconds}–{task.max_seconds} s · {task.points} P · {task.is_active ? "aktiv" : "inaktiv"}
+                        {task.min_seconds}–{task.max_seconds} s · {task.points} P · {task.is_active ? tx("aktiv") : tx("inaktiv")}
                       </p>
                       <div className="mt-2 flex gap-1">
-                        <AdminButton size="sm" variant="secondary" onClick={() => openEdit(task)} aria-label="Bearbeiten">
+                        <AdminButton size="sm" variant="secondary" onClick={() => openEdit(task)} aria-label={tx("Bearbeiten")}>
                           <Pencil size={12} />
                         </AdminButton>
                         <AdminButton
@@ -237,7 +236,7 @@ export default function VizuMultilevelSprechenTab() {
                           variant="secondary"
                           onClick={() => toggleMutation.mutate(task)}
                           disabled={toggleMutation.isPending}
-                          aria-label={task.is_active ? "Deaktivieren" : "Aktivieren"}
+                          aria-label={task.is_active ? tx("Deaktivieren") : tx("Aktivieren")}
                         >
                           {task.is_active ? <EyeOff size={12} /> : <Eye size={12} />}
                         </AdminButton>
@@ -248,7 +247,7 @@ export default function VizuMultilevelSprechenTab() {
                             setDeleteError(null);
                             setDeleteTarget(task);
                           }}
-                          aria-label="Löschen"
+                          aria-label={tx("Löschen")}
                         >
                           <Trash2 size={12} />
                         </AdminButton>
@@ -264,15 +263,15 @@ export default function VizuMultilevelSprechenTab() {
       <FormDialog
         open={editing !== null}
         onOpenChange={(open) => !open && setEditing(null)}
-        title={editing === "new" ? "Neue Sprechen-Variante" : "Sprechen-Variante bearbeiten"}
+        title={editing === "new" ? tx("Neue Sprechen-Variante") : tx("Sprechen-Variante bearbeiten")}
         size="xl"
         footer={
           <>
             <AdminButton variant="ghost" onClick={() => setEditing(null)} disabled={saveMutation.isPending}>
-              Abbrechen
+              {tx("Abbrechen")}
             </AdminButton>
             <AdminButton onClick={() => saveMutation.mutate()} disabled={saveMutation.isPending || !form.title.trim() || !form.instruction.trim()}>
-              {saveMutation.isPending ? "Wird gespeichert..." : "Speichern"}
+              {saveMutation.isPending ? tx("Wird gespeichert...") : tx("Speichern")}
             </AdminButton>
           </>
         }
@@ -280,21 +279,21 @@ export default function VizuMultilevelSprechenTab() {
         <div className="space-y-4">
           <div className="grid gap-4 sm:grid-cols-[1fr_140px_140px]">
             <div>
-              <AdminLabel>Titel (Aufgabentyp)</AdminLabel>
+              <AdminLabel>{tx("Titel (Aufgabentyp)")}</AdminLabel>
               <AdminInput value={form.title} maxLength={255} onChange={(e) => setForm({ ...form, title: e.target.value })} />
             </div>
             <div>
-              <AdminLabel>Aufgabe</AdminLabel>
+              <AdminLabel>{tx("Aufgabe")}</AdminLabel>
               <AdminSelect value={form.order_index} onChange={(e) => setForm({ ...form, order_index: num(e.target.value) })}>
                 {AUFGABEN.map((n) => (
                   <option key={n} value={n}>
-                    Aufgabe {n}
+                    {tx("Aufgabe {0}", n)}
                   </option>
                 ))}
               </AdminSelect>
             </div>
             <div>
-              <AdminLabel>Niveau (intern)</AdminLabel>
+              <AdminLabel>{tx("Niveau (intern)")}</AdminLabel>
               <AdminSelect value={form.level} onChange={(e) => setForm({ ...form, level: e.target.value })}>
                 {LEVELS.map((l) => (
                   <option key={l} value={l}>
@@ -306,37 +305,37 @@ export default function VizuMultilevelSprechenTab() {
           </div>
 
           <div>
-            <AdminLabel>Anleitung</AdminLabel>
+            <AdminLabel>{tx("Anleitung")}</AdminLabel>
             <AdminTextarea value={form.instruction} onChange={(e) => setForm({ ...form, instruction: e.target.value })} rows={4} />
           </div>
 
           <div>
-            <AdminLabel>Hinweise zur Vorbereitung (optional)</AdminLabel>
+            <AdminLabel>{tx("Hinweise zur Vorbereitung (optional)")}</AdminLabel>
             <AdminTextarea value={form.preparation_text} onChange={(e) => setForm({ ...form, preparation_text: e.target.value })} rows={2} />
           </div>
 
           <div className="grid gap-4 sm:grid-cols-4">
             <div>
-              <AdminLabel>Min. Sprechzeit (Sek.)</AdminLabel>
+              <AdminLabel>{tx("Min. Sprechzeit (Sek.)")}</AdminLabel>
               <AdminInput type="number" min={0} step={1} value={form.min_seconds} onChange={(e) => setForm({ ...form, min_seconds: num(e.target.value) })} />
             </div>
             <div>
-              <AdminLabel>Max. Sprechzeit (Sek.)</AdminLabel>
+              <AdminLabel>{tx("Max. Sprechzeit (Sek.)")}</AdminLabel>
               <AdminInput type="number" min={10} step={1} value={form.max_seconds} onChange={(e) => setForm({ ...form, max_seconds: num(e.target.value) })} />
             </div>
             <div>
-              <AdminLabel>Vorbereitung (Sek.)</AdminLabel>
+              <AdminLabel>{tx("Vorbereitung (Sek.)")}</AdminLabel>
               <AdminInput type="number" min={0} step={1} value={form.prep_seconds} onChange={(e) => setForm({ ...form, prep_seconds: num(e.target.value) })} />
             </div>
             <div>
-              <AdminLabel>Punkte</AdminLabel>
+              <AdminLabel>{tx("Punkte")}</AdminLabel>
               <AdminInput type="number" min={1} step={1} value={form.points} onChange={(e) => setForm({ ...form, points: num(e.target.value) })} />
             </div>
           </div>
 
           <div className="flex items-center gap-2">
-            <AdminCheckbox checked={form.is_active} onCheckedChange={(checked) => setForm({ ...form, is_active: checked })} aria-label="Aktiv" />
-            <span className="text-sm text-[var(--admin-text-primary)]">Aktiv</span>
+            <AdminCheckbox checked={form.is_active} onCheckedChange={(checked) => setForm({ ...form, is_active: checked })} aria-label={tx("Aktiv")} />
+            <span className="text-sm text-[var(--admin-text-primary)]">{tx("Aktiv")}</span>
           </div>
 
           {error && <p className="text-sm text-[var(--admin-danger)]">{error}</p>}
@@ -346,8 +345,8 @@ export default function VizuMultilevelSprechenTab() {
       <ConfirmDialog
         open={deleteTarget !== null}
         onOpenChange={(o) => !o && setDeleteTarget(null)}
-        title="Variante löschen"
-        description={deleteTarget ? `Aufgabe ${deleteTarget.order_index} (${deleteTarget.level}) wirklich löschen? Bereits beantwortete Aufgaben können nur deaktiviert werden.` : ""}
+        title={tx("Variante löschen")}
+        description={deleteTarget ? tx("Aufgabe {0} ({1}) wirklich löschen? Bereits beantwortete Aufgaben können nur deaktiviert werden.", deleteTarget.order_index, deleteTarget.level) : ""}
         onConfirm={() => deleteMutation.mutate()}
         isPending={deleteMutation.isPending}
       />

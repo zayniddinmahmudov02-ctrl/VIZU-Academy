@@ -4,6 +4,7 @@ import { Plus, Trash2 } from "lucide-react";
 
 import { AdminButton, AdminInput } from "@/components/admin/admin-ui";
 import type { VizuMultilevelWritingRubricCriterion } from "@/features/admin/vizu-multilevel/types/vizu-multilevel-admin.types";
+import { tx } from "@/lib/i18n/tx";
 
 interface Props {
   criteria: VizuMultilevelWritingRubricCriterion[];
@@ -40,7 +41,7 @@ export default function RubricCriteriaEditor({ criteria, onChange }: Props) {
           <AdminInput
             value={c.name}
             onChange={(e) => update(i, { name: e.target.value })}
-            placeholder="Kriterium (z. B. Grammatik)"
+            placeholder={tx("Kriterium (z. B. Grammatik)")}
             className="flex-1"
           />
           <AdminInput
@@ -53,7 +54,7 @@ export default function RubricCriteriaEditor({ criteria, onChange }: Props) {
           <button
             type="button"
             onClick={() => remove(i)}
-            aria-label="Kriterium entfernen"
+            aria-label={tx("Kriterium entfernen")}
             className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-[var(--admin-text-secondary)] transition hover:bg-[var(--admin-danger)]/10 hover:text-[var(--admin-danger)]"
           >
             <Trash2 size={14} />
@@ -64,7 +65,7 @@ export default function RubricCriteriaEditor({ criteria, onChange }: Props) {
       <div className="flex items-center justify-between pt-1">
         <AdminButton type="button" variant="ghost" size="sm" onClick={add}>
           <Plus size={13} />
-          Kriterium hinzufügen
+          {tx("Kriterium hinzufügen")}
         </AdminButton>
         <span
           className={
@@ -73,7 +74,7 @@ export default function RubricCriteriaEditor({ criteria, onChange }: Props) {
               : "text-xs font-semibold text-[var(--admin-warning,#f59e0b)]"
           }
         >
-          Gesamt: {total}/20
+          {tx("Gesamt: {0}/20", total)}
         </span>
       </div>
     </div>

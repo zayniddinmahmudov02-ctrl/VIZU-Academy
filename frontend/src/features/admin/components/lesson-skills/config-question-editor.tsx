@@ -4,6 +4,7 @@ import { Plus, Trash2 } from "lucide-react";
 
 import { AdminButton, AdminCheckbox, AdminInput, AdminSelect, AdminTextarea } from "@/components/admin/admin-ui";
 import type { AdminQuestion, AdminQuestionConfig, AdminQuestionType } from "@/features/admin/services/lesson-skills-admin-service";
+import { tx } from "@/lib/i18n/tx";
 
 export const CONFIG_QUESTION_TYPES: AdminQuestionType[] = ["MATCHING", "GAP_FILL", "SHORT_ANSWER", "MULTI_SELECT", "WORD_ORDER"];
 const GAP_PATTERN = /\[\[([A-Za-z0-9_-]{1,20})\]\]/g;
@@ -61,46 +62,46 @@ export function cleanConfig(q: AdminQuestion): AdminQuestionConfig | null {
 /** Mirrors app/services/lesson_skills/question_types.validate_config. */
 export function configProblem(q: AdminQuestion): string | null {
   const c = cleanConfig(q);
-  if (!c) return "Konfiguration fehlt.";
+  if (!c) return tx("Konfiguration fehlt.");
   if (q.question_type === "MATCHING") {
     const items = c.items ?? [];
     const targets = c.targets ?? [];
-    if (items.length < 2 || items.length > 12) return "Zuordnung: 2–12 Aussagen.";
-    if (targets.length < items.length || targets.length > 15) return "Zuordnung: mindestens so viele Antworten wie Aussagen (max. 15).";
-    if ([...items, ...targets].some((e) => !e.text)) return "Zuordnung: leerer Eintrag.";
-    if (items.some((i) => !targets.some((x) => x.id === c.pairs?.[i.id]))) return "Zuordnung: jeder Aussage eine richtige Antwort zuordnen.";
+    if (items.length < 2 || items.length > 12) return tx("Zuordnung: 2–12 Aussagen.");
+    if (targets.length < items.length || targets.length > 15) return tx("Zuordnung: mindestens so viele Antworten wie Aussagen (max. 15).");
+    if ([...items, ...targets].some((e) => !e.text)) return tx("Zuordnung: leerer Eintrag.");
+    if (items.some((i) => !targets.some((x) => x.id === c.pairs?.[i.id]))) return tx("Zuordnung: jeder Aussage eine richtige Antwort zuordnen.");
     return null;
   }
   if (q.question_type === "GAP_FILL") {
     const ids = gapIds(c.text ?? "");
-    if (!ids.length) return "Lückentext: mindestens eine Lücke [[1]] im Text.";
-    if (new Set(ids).size !== ids.length) return "Lückentext: Lücken-Nummern müssen eindeutig sein.";
+    if (!ids.length) return tx("Lückentext: mindestens eine Lücke [[1]] im Text.");
+    if (new Set(ids).size !== ids.length) return tx("Lückentext: Lücken-Nummern müssen eindeutig sein.");
     for (const id of ids) {
       const g = c.gaps?.[id];
-      if (!g?.accepted.length) return `Lückentext: Lücke [[${id}]] braucht eine richtige Antwort.`;
-      if (g.options && g.options.length < 2) return `Lückentext: Lücke [[${id}]] braucht 2+ Auswahloptionen.`;
+      if (!g?.accepted.length) return tx("Lückentext: Lücke [[{0}]] braucht eine richtige Antwort.", id);
+      if (g.options && g.options.length < 2) return tx("Lückentext: Lücke [[{0}]] braucht 2+ Auswahloptionen.", id);
       const norm = (s: string) => s.trim().toLocaleLowerCase("de");
       if (g.options && !g.accepted.some((a) => g.options!.some((o) => norm(o) === norm(a)))) {
-        return `Lückentext: die Antwort von [[${id}]] steht nicht in den Optionen.`;
+        return tx("Lückentext: die Antwort von [[{0}]] steht nicht in den Optionen.", id);
       }
     }
     return null;
   }
   if (q.question_type === "MULTI_SELECT") {
     const options = c.options ?? [];
-    if (options.length < 3 || options.length > 10) return "Mehrfachauswahl: 3–10 Optionen.";
-    if (options.some((o) => !o.text)) return "Mehrfachauswahl: leere Option.";
-    if (!c.correct?.length) return "Mehrfachauswahl: mindestens eine Option als richtig markieren.";
-    if (c.correct.length >= options.length) return "Mehrfachauswahl: mindestens eine Option muss falsch sein.";
+    if (options.length < 3 || options.length > 10) return tx("Mehrfachauswahl: 3–10 Optionen.");
+    if (options.some((o) => !o.text)) return tx("Mehrfachauswahl: leere Option.");
+    if (!c.correct?.length) return tx("Mehrfachauswahl: mindestens eine Option als richtig markieren.");
+    if (c.correct.length >= options.length) return tx("Mehrfachauswahl: mindestens eine Option muss falsch sein.");
     return null;
   }
   if (q.question_type === "WORD_ORDER") {
-    if (!c.accepted?.length) return "Satzbildung: den richtigen Satz eingeben.";
+    if (!c.accepted?.length) return tx("Satzbildung: den richtigen Satz eingeben.");
     const words = c.tokens?.length ?? c.accepted[0].split(/\s+/).length;
-    if (words < 2 || words > 20) return "Satzbildung: 2–20 Wörter bzw. Wortgruppen.";
+    if (words < 2 || words > 20) return tx("Satzbildung: 2–20 Wörter bzw. Wortgruppen.");
     return null;
   }
-  if (!c.accepted?.length) return "Kurzantwort: mindestens eine akzeptierte Antwort.";
+  if (!c.accepted?.length) return tx("Kurzantwort: mindestens eine akzeptierte Antwort.");
   return null;
 }
 
@@ -121,20 +122,20 @@ export default function ConfigQuestionEditor({ question, onChange }: Props) {
     return (
       <div className="grid gap-4 md:grid-cols-2" data-testid="matching-editor">
         <div className="space-y-2">
-          <p className="text-xs font-semibold uppercase tracking-wide text-[var(--admin-text-muted)]">Aussagen → richtige Antwort</p>
+          <p className="text-xs font-semibold uppercase tracking-wide text-[var(--admin-text-muted)]">{tx("Aussagen → richtige Antwort")}</p>
           {items.map((item, i) => (
             <div key={i} className="flex items-center gap-2">
               <span className="w-5 text-xs font-bold text-[var(--admin-text-muted)]">{item.id}.</span>
               <AdminInput
                 value={item.text}
-                placeholder={`Aussage ${item.id}`}
+                placeholder={tx("Aussage {0}", item.id)}
                 onChange={(e) => set({ items: items.map((x, j) => (j === i ? { ...x, text: e.target.value } : x)) })}
               />
               <div className="w-20 shrink-0">
                 <AdminSelect
                   value={pairs[item.id] ?? ""}
                   onChange={(e) => set({ pairs: { ...pairs, [item.id]: e.target.value } })}
-                  aria-label={`Richtige Antwort für ${item.id}`}
+                  aria-label={tx("Richtige Antwort für {0}", item.id)}
                 >
                   <option value="">—</option>
                   {targets.map((x) => (
@@ -148,7 +149,7 @@ export default function ConfigQuestionEditor({ question, onChange }: Props) {
                 <AdminButton
                   variant="ghost"
                   size="sm"
-                  aria-label="Aussage entfernen"
+                  aria-label={tx("Aussage entfernen")}
                   onClick={() => {
                     const next = items.filter((_, j) => j !== i).map((x, j) => ({ ...x, id: String(j + 1) }));
                     const nextPairs: Record<string, string> = {};
@@ -169,25 +170,25 @@ export default function ConfigQuestionEditor({ question, onChange }: Props) {
               className="text-xs font-semibold text-[var(--admin-primary)] hover:underline"
               onClick={() => set({ items: [...items, { id: String(items.length + 1), text: "" }] })}
             >
-              + Aussage
+              {tx("+ Aussage")}
             </button>
           )}
         </div>
         <div className="space-y-2">
-          <p className="text-xs font-semibold uppercase tracking-wide text-[var(--admin-text-muted)]">Antworten (auch Distraktoren)</p>
+          <p className="text-xs font-semibold uppercase tracking-wide text-[var(--admin-text-muted)]">{tx("Antworten (auch Distraktoren)")}</p>
           {targets.map((x, i) => (
             <div key={i} className="flex items-center gap-2">
               <span className="w-5 text-xs font-bold text-[var(--admin-text-muted)]">{x.id})</span>
               <AdminInput
                 value={x.text}
-                placeholder={`Antwort ${x.id}`}
+                placeholder={tx("Antwort {0}", x.id)}
                 onChange={(e) => set({ targets: targets.map((y, j) => (j === i ? { ...y, text: e.target.value } : y)) })}
               />
               {targets.length > items.length && (
                 <AdminButton
                   variant="ghost"
                   size="sm"
-                  aria-label="Antwort entfernen"
+                  aria-label={tx("Antwort entfernen")}
                   onClick={() => {
                     const removed = x.id;
                     const next = relabel(targets.filter((_, j) => j !== i));
@@ -209,7 +210,7 @@ export default function ConfigQuestionEditor({ question, onChange }: Props) {
               className="text-xs font-semibold text-[var(--admin-primary)] hover:underline"
               onClick={() => set({ targets: [...targets, { id: LETTERS[targets.length], text: "" }] })}
             >
-              + Antwort
+              {tx("+ Antwort")}
             </button>
           )}
         </div>
@@ -229,7 +230,7 @@ export default function ConfigQuestionEditor({ question, onChange }: Props) {
     return (
       <div className="space-y-3" data-testid="gap-editor">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <p className="text-xs text-[var(--admin-text-muted)]">Lücken im Text als [[1]], [[2]] … markieren.</p>
+          <p className="text-xs text-[var(--admin-text-muted)]">{tx("Lücken im Text als [[1]], [[2]] … markieren.")}</p>
           <AdminButton
             variant="secondary"
             size="sm"
@@ -238,10 +239,10 @@ export default function ConfigQuestionEditor({ question, onChange }: Props) {
               set({ text: `${text}${text.endsWith(" ") || !text ? "" : " "}[[${id}]]`, gaps: { ...gaps, [id]: { accepted: [""] } } });
             }}
           >
-            <Plus size={13} /> Lücke einfügen
+            <Plus size={13} />{" "}{tx("Lücke einfügen")}
           </AdminButton>
         </div>
-        <AdminTextarea rows={3} value={text} onChange={(e) => set({ text: e.target.value })} placeholder="Ich [[1]] Anna und komme aus [[2]]." />
+        <AdminTextarea rows={3} value={text} onChange={(e) => set({ text: e.target.value })} placeholder={tx("Ich [[1]] Anna und komme aus [[2]].")} />
         {ids.map((id) => {
           const g = gaps[id] ?? { accepted: [] };
           return (
@@ -250,8 +251,8 @@ export default function ConfigQuestionEditor({ question, onChange }: Props) {
               <AdminInput
                 value={g.accepted.join("|")}
                 onChange={(e) => set({ gaps: { ...gaps, [id]: { ...g, accepted: e.target.value.split("|") } } })}
-                placeholder="Richtige Antwort(en), getrennt mit |"
-                aria-label={`Antworten Lücke ${id}`}
+                placeholder={tx("Richtige Antwort(en), getrennt mit |")}
+                aria-label={tx("Antworten Lücke {0}", id)}
               />
               <AdminInput
                 value={(g.options ?? []).join("|")}
@@ -259,15 +260,15 @@ export default function ConfigQuestionEditor({ question, onChange }: Props) {
                   const options = e.target.value ? e.target.value.split("|") : undefined;
                   set({ gaps: { ...gaps, [id]: options ? { ...g, options } : { accepted: g.accepted } } });
                 }}
-                placeholder="Optional: Auswahl a|b|c (sonst freie Eingabe)"
-                aria-label={`Auswahl Lücke ${id}`}
+                placeholder={tx("Optional: Auswahl a|b|c (sonst freie Eingabe)")}
+                aria-label={tx("Auswahl Lücke {0}", id)}
               />
             </div>
           );
         })}
         <label className="flex items-center gap-2 text-xs text-[var(--admin-text-secondary)]">
-          <AdminCheckbox checked={!!c.case_sensitive} onCheckedChange={(v) => set({ case_sensitive: v })} aria-label="Groß-/Kleinschreibung beachten" />
-          Groß-/Kleinschreibung beachten
+          <AdminCheckbox checked={!!c.case_sensitive} onCheckedChange={(v) => set({ case_sensitive: v })} aria-label={tx("Groß-/Kleinschreibung beachten")} />
+          {tx("Groß-/Kleinschreibung beachten")}
         </label>
       </div>
     );
@@ -278,16 +279,16 @@ export default function ConfigQuestionEditor({ question, onChange }: Props) {
     const correct = c.correct ?? [];
     return (
       <div className="space-y-2" data-testid="multi-editor">
-        <p className="text-xs text-[var(--admin-text-muted)]">Alle richtigen Optionen ankreuzen (Teilpunkte; falsche Kreuze ziehen ab).</p>
+        <p className="text-xs text-[var(--admin-text-muted)]">{tx("Alle richtigen Optionen ankreuzen (Teilpunkte; falsche Kreuze ziehen ab).")}</p>
         {options.map((o, i) => (
           <div key={i} className="flex items-center gap-2">
-            <AdminCheckbox checked={correct.includes(o.id)} aria-label={`Option ${o.id} ist richtig`}
+            <AdminCheckbox checked={correct.includes(o.id)} aria-label={tx("Option {0} ist richtig", o.id)}
               onCheckedChange={(v) => set({ correct: v ? [...correct, o.id] : correct.filter((x) => x !== o.id) })} />
             <span className="w-5 text-xs font-bold text-[var(--admin-text-muted)]">{o.id}</span>
-            <AdminInput value={o.text} placeholder={`Option ${o.id}`} aria-label={`Text Option ${o.id}`}
+            <AdminInput value={o.text} placeholder={tx("Option {0}", o.id)} aria-label={tx("Text Option {0}", o.id)}
               onChange={(e) => set({ options: options.map((x, j) => (j === i ? { ...x, text: e.target.value } : x)) })} />
             {options.length > 3 && (
-              <AdminButton variant="ghost" size="sm" aria-label={`Option ${o.id} entfernen`}
+              <AdminButton variant="ghost" size="sm" aria-label={tx("Option {0} entfernen", o.id)}
                 onClick={() => {
                   const kept = options.filter((_, j) => j !== i);
                   const ids = new Map(kept.map((x, j) => [x.id, LETTERS[j]]));
@@ -301,7 +302,7 @@ export default function ConfigQuestionEditor({ question, onChange }: Props) {
         {options.length < 10 && (
           <button type="button" className="text-xs font-semibold text-[var(--admin-primary)] hover:underline"
             onClick={() => set({ options: [...options, { id: LETTERS[options.length], text: "" }] })}>
-            + Option
+            {tx("+ Option")}
           </button>
         )}
       </div>
@@ -312,10 +313,10 @@ export default function ConfigQuestionEditor({ question, onChange }: Props) {
     return (
       <div className="space-y-2" data-testid="word-order-editor">
         <AdminTextarea rows={3} value={(c.accepted ?? []).join("\n")} onChange={(e) => set({ accepted: e.target.value.split("\n") })}
-          placeholder={"Richtiger Satz (weitere gültige Reihenfolgen: je eine Zeile)\nIch bleibe zu Hause, weil ich krank bin"} aria-label="Richtige Sätze" />
+          placeholder={tx("Richtiger Satz (weitere gültige Reihenfolgen: je eine Zeile)\nIch bleibe zu Hause, weil ich krank bin")} aria-label={tx("Richtige Sätze")} />
         <AdminInput value={(c.tokens ?? []).join("|")} onChange={(e) => set({ tokens: e.target.value ? e.target.value.split("|") : undefined })}
-          placeholder="Optional: Wortgruppen mit | trennen (sonst jedes Wort einzeln)" aria-label="Wortgruppen" />
-        <p className="text-xs text-[var(--admin-text-muted)]">Lernende sehen die Wörter gemischt und bauen daraus den Satz. Punkt am Ende ist nicht nötig.</p>
+          placeholder={tx("Optional: Wortgruppen mit | trennen (sonst jedes Wort einzeln)")} aria-label={tx("Wortgruppen")} />
+        <p className="text-xs text-[var(--admin-text-muted)]">{tx("Lernende sehen die Wörter gemischt und bauen daraus den Satz. Punkt am Ende ist nicht nötig.")}</p>
       </div>
     );
   }
@@ -326,19 +327,19 @@ export default function ConfigQuestionEditor({ question, onChange }: Props) {
         rows={3}
         value={(c.accepted ?? []).join("\n")}
         onChange={(e) => set({ accepted: e.target.value.split("\n") })}
-        placeholder={"Alle akzeptierten Antworten, eine pro Zeile\nz. B. 3\ndrei\nGleis 3"}
-        aria-label="Akzeptierte Antworten"
+        placeholder={tx("Alle akzeptierten Antworten, eine pro Zeile\nz. B. 3\ndrei\nGleis 3")}
+        aria-label={tx("Akzeptierte Antworten")}
       />
       <p className="text-xs text-[var(--admin-text-muted)]">
-        Nur für Antworten, die sich eindeutig prüfen lassen. Leerzeichen, Satzzeichen am Ende und (optional) Groß-/Kleinschreibung werden ignoriert.
+        {tx("Nur für Antworten, die sich eindeutig prüfen lassen. Leerzeichen, Satzzeichen am Ende und (optional) Groß-/Kleinschreibung werden ignoriert.")}
       </p>
       <div className="flex flex-wrap items-center gap-4">
         <label className="flex items-center gap-2 text-xs text-[var(--admin-text-secondary)]">
-          <AdminCheckbox checked={!!c.case_sensitive} onCheckedChange={(v) => set({ case_sensitive: v })} aria-label="Groß-/Kleinschreibung beachten" />
-          Groß-/Kleinschreibung beachten
+          <AdminCheckbox checked={!!c.case_sensitive} onCheckedChange={(v) => set({ case_sensitive: v })} aria-label={tx("Groß-/Kleinschreibung beachten")} />
+          {tx("Groß-/Kleinschreibung beachten")}
         </label>
         <label className="flex items-center gap-1.5 text-xs text-[var(--admin-text-secondary)]">
-          Max. Zeichen
+          {tx("Max. Zeichen")}
           <AdminInput
             type="number"
             min={1}

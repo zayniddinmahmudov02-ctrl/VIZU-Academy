@@ -20,6 +20,7 @@ import { useQuery } from "@tanstack/react-query";
 import { getDashboardSummary } from "@/features/admin/services/mock-exam-service";
 import { mockExamProvidersApi } from "@/features/admin/services/mock-exam-service";
 import type { CertificationProvider } from "@/features/admin/types/mock-exam.types";
+import { tx } from "@/lib/i18n/tx";
 
 const EMPTY_FORM = {
   name: "",
@@ -88,14 +89,14 @@ export default function MockExamCertificatesPage() {
       }
       setDialogOpen(false);
     } catch {
-      setError("Speichern fehlgeschlagen. Prüfe, ob der Code bereits vergeben ist.");
+      setError(tx("Speichern fehlgeschlagen. Prüfe, ob der Code bereits vergeben ist."));
     }
   }
 
   const columns: DataTableColumn<CertificationProvider>[] = [
     {
       key: "name",
-      header: "Zertifikat",
+      header: tx("Zertifikat"),
       render: (item) => (
         <Link
           href={`/admin/mock-exams/${item.id}`}
@@ -109,10 +110,10 @@ export default function MockExamCertificatesPage() {
         </Link>
       ),
     },
-    { key: "code", header: "Code", render: (item) => item.code },
+    { key: "code", header: tx("Code"), render: (item) => item.code },
     {
       key: "is_active",
-      header: "Status",
+      header: tx("Status"),
       render: (item) => (
         <span
           className={`rounded-full px-2.5 py-1 text-xs font-semibold ${
@@ -121,7 +122,7 @@ export default function MockExamCertificatesPage() {
               : "bg-white/5 text-[var(--admin-text-muted)]"
           }`}
         >
-          {item.is_active ? "Aktiv" : "Inaktiv"}
+          {item.is_active ? tx("Aktiv") : tx("Inaktiv")}
         </span>
       ),
     },
@@ -133,7 +134,7 @@ export default function MockExamCertificatesPage() {
           href={`/admin/mock-exams/${item.id}`}
           className="text-xs font-medium text-[var(--admin-primary)] hover:underline"
         >
-          Levels öffnen →
+          {tx("Levels öffnen →")}
         </Link>
       ),
     },
@@ -142,19 +143,19 @@ export default function MockExamCertificatesPage() {
   return (
     <div>
       <AdminPageHeader
-        title="Mock Test Management"
-        description="Zertifikate → Levels → Modelltests → Kompetenzen → Teile → Fragen."
+        title={tx("Mock Test Management")}
+        description={tx("Zertifikate → Levels → Modelltests → Kompetenzen → Teile → Fragen.")}
         action={
           <div className="flex items-center gap-2">
             <Link href="/admin/mock-exams/analytics">
               <AdminButton variant="secondary">
                 <BarChart3 size={16} />
-                Analytics
+                {tx("Analytics")}
               </AdminButton>
             </Link>
             <AdminButton onClick={openCreate}>
               <Plus size={16} />
-              Neues Zertifikat
+              {tx("Neues Zertifikat")}
             </AdminButton>
           </div>
         }
@@ -162,10 +163,10 @@ export default function MockExamCertificatesPage() {
 
       {summary && (
         <div className="mb-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
-          <SummaryCard label="Zertifikate" value={summary.certificates} icon={Award} />
-          <SummaryCard label="Levels" value={summary.levels} icon={Layers3} />
-          <SummaryCard label="Modelltests" value={summary.model_tests} icon={ClipboardList} />
-          <SummaryCard label="Fragen" value={summary.questions} icon={BarChart3} />
+          <SummaryCard label={tx("Zertifikate")} value={summary.certificates} icon={Award} />
+          <SummaryCard label={tx("Levels")} value={summary.levels} icon={Layers3} />
+          <SummaryCard label={tx("Modelltests")} value={summary.model_tests} icon={ClipboardList} />
+          <SummaryCard label={tx("Fragen")} value={summary.questions} icon={BarChart3} />
         </div>
       )}
 
@@ -176,23 +177,23 @@ export default function MockExamCertificatesPage() {
         getRowId={(item) => item.id}
         onEdit={openEdit}
         onDelete={setDeleting}
-        emptyMessage="Noch keine Zertifikate angelegt (z. B. Goethe-Institut, TELC, ÖSD)."
+        emptyMessage={tx("Noch keine Zertifikate angelegt (z. B. Goethe-Institut, TELC, ÖSD).")}
       />
 
       <FormDialog
         open={dialogOpen}
         onOpenChange={setDialogOpen}
-        title={editing ? "Zertifikat bearbeiten" : "Neues Zertifikat"}
+        title={editing ? tx("Zertifikat bearbeiten") : tx("Neues Zertifikat")}
         footer={
           <>
             <AdminButton variant="ghost" onClick={() => setDialogOpen(false)}>
-              Abbrechen
+              {tx("Abbrechen")}
             </AdminButton>
             <AdminButton
               onClick={handleSubmit}
               disabled={create.isPending || update.isPending || !form.name || !form.code}
             >
-              {create.isPending || update.isPending ? "Wird gespeichert..." : "Speichern"}
+              {create.isPending || update.isPending ? tx("Wird gespeichert...") : tx("Speichern")}
             </AdminButton>
           </>
         }
@@ -201,16 +202,16 @@ export default function MockExamCertificatesPage() {
           {error && <p className="text-sm text-[var(--admin-danger)]">{error}</p>}
 
           <div>
-            <AdminLabel>Name</AdminLabel>
+            <AdminLabel>{tx("Name")}</AdminLabel>
             <AdminInput
               value={form.name}
               onChange={(e) => setForm({ ...form, name: e.target.value })}
-              placeholder="Goethe-Institut"
+              placeholder={tx("Goethe-Institut")}
             />
           </div>
 
           <div>
-            <AdminLabel>Code</AdminLabel>
+            <AdminLabel>{tx("Code")}</AdminLabel>
             <AdminInput
               value={form.code}
               onChange={(e) => setForm({ ...form, code: e.target.value.toUpperCase() })}
@@ -219,17 +220,17 @@ export default function MockExamCertificatesPage() {
           </div>
 
           <div>
-            <AdminLabel>Beschreibung</AdminLabel>
+            <AdminLabel>{tx("Beschreibung")}</AdminLabel>
             <AdminInput
               value={form.description}
               onChange={(e) => setForm({ ...form, description: e.target.value })}
-              placeholder="Offizielle deutsche Sprachprüfung"
+              placeholder={tx("Offizielle deutsche Sprachprüfung")}
             />
           </div>
 
           <div className="flex items-center gap-3">
             <div className="flex-1">
-              <AdminLabel>Farbe</AdminLabel>
+              <AdminLabel>{tx("Farbe")}</AdminLabel>
               <input
                 type="color"
                 value={form.color}
@@ -238,7 +239,7 @@ export default function MockExamCertificatesPage() {
               />
             </div>
             <div className="flex-1">
-              <AdminLabel>Reihenfolge</AdminLabel>
+              <AdminLabel>{tx("Reihenfolge")}</AdminLabel>
               <AdminInput
                 type="number"
                 value={form.sort_order}
@@ -252,7 +253,7 @@ export default function MockExamCertificatesPage() {
               checked={form.is_active}
               onCheckedChange={(checked) => setForm({ ...form, is_active: checked })}
             />
-            <span className="text-sm text-[var(--admin-text-secondary)]">Aktiv</span>
+            <span className="text-sm text-[var(--admin-text-secondary)]">{tx("Aktiv")}</span>
           </label>
         </div>
       </FormDialog>
@@ -260,8 +261,8 @@ export default function MockExamCertificatesPage() {
       <ConfirmDialog
         open={!!deleting}
         onOpenChange={(open) => !open && setDeleting(null)}
-        title="Zertifikat löschen"
-        description={`"${deleting?.name}" wird dauerhaft gelöscht, inklusive aller Levels, Modelltests, Kompetenzen, Teile und Fragen.`}
+        title={tx("Zertifikat löschen")}
+        description={tx("\"{0}\" wird dauerhaft gelöscht, inklusive aller Levels, Modelltests, Kompetenzen, Teile und Fragen.", deleting?.name)}
         isPending={remove.isPending}
         onConfirm={async () => {
           if (!deleting) return;

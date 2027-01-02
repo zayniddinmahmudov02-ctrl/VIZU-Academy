@@ -18,12 +18,13 @@ import {
   mockExamTeileApi,
 } from "@/features/admin/services/mock-exam-service";
 import { KOMPETENZ_TYPES, type Kompetenz, type KompetenzType, type Teil } from "@/features/admin/types/mock-exam.types";
+import { tx } from "@/lib/i18n/tx";
 
 const KOMPETENZ_LABELS: Record<KompetenzType, string> = {
-  LESEN: "Lesen",
-  HOEREN: "Hören",
-  SCHREIBEN: "Schreiben",
-  SPRECHEN: "Sprechen",
+  get LESEN() { return tx("Lesen"); },
+  get HOEREN() { return tx("Hören"); },
+  get SCHREIBEN() { return tx("Schreiben"); },
+  get SPRECHEN() { return tx("Sprechen"); },
 };
 
 export default function ModelTestEditorPage() {
@@ -68,15 +69,15 @@ export default function ModelTestEditorPage() {
         className="mb-4 inline-flex items-center gap-1.5 text-sm text-[var(--admin-text-muted)] hover:text-[var(--admin-text-primary)]"
       >
         <ArrowLeft size={14} />
-        Modelltests
+        {tx("Modelltests")}
       </Link>
 
       <AdminPageHeader
-        title={modelTest?.title ?? "Modelltest"}
-        description={score ? `Gesamtpunktzahl: ${score.total_points} Punkte` : undefined}
+        title={modelTest?.title ?? tx("Modelltest")}
+        description={score ? tx("Gesamtpunktzahl: {0} Punkte", score.total_points) : undefined}
         action={
           <Link href={`/admin/mock-exams/${providerId}/${levelId}/${modelTestId}/preview`} data-testid="open-preview">
-            <AdminButton variant="secondary" size="sm"><Eye size={14} /> Vorschau</AdminButton>
+            <AdminButton variant="secondary" size="sm"><Eye size={14} />{" "}{tx("Vorschau")}</AdminButton>
           </Link>
         }
       />
@@ -112,7 +113,7 @@ export default function ModelTestEditorPage() {
         <KompetenzPanel kompetenz={activeKompetenz} modelTestId={modelTestId} />
       ) : (
         <p className="text-sm text-[var(--admin-text-muted)]">
-          Wähle oder erstelle eine Kompetenz oben, um Teile zu verwalten.
+          {tx("Wähle oder erstelle eine Kompetenz oben, um Teile zu verwalten.")}
         </p>
       )}
     </div>
@@ -148,7 +149,7 @@ function KompetenzPanel({ kompetenz, modelTestId }: { kompetenz: Kompetenz; mode
     <div className="space-y-6">
       <div className="grid grid-cols-3 gap-3 rounded-2xl bg-[var(--admin-card)] p-5 ring-1 ring-[var(--admin-border)]">
         <div>
-          <AdminLabel>Titel</AdminLabel>
+          <AdminLabel>{tx("Titel")}</AdminLabel>
           <AdminInput
             defaultValue={kompetenz.title}
             onBlur={(e) => {
@@ -159,7 +160,7 @@ function KompetenzPanel({ kompetenz, modelTestId }: { kompetenz: Kompetenz; mode
           />
         </div>
         <div>
-          <AdminLabel>Gesamtpunkte (Anzeige)</AdminLabel>
+          <AdminLabel>{tx("Gesamtpunkte (Anzeige)")}</AdminLabel>
           <AdminInput
             type="number"
             defaultValue={kompetenz.total_points}
@@ -167,7 +168,7 @@ function KompetenzPanel({ kompetenz, modelTestId }: { kompetenz: Kompetenz; mode
           />
         </div>
         <div>
-          <AdminLabel>Dauer (Minuten)</AdminLabel>
+          <AdminLabel>{tx("Dauer (Minuten)")}</AdminLabel>
           <AdminInput
             type="number"
             defaultValue={kompetenz.duration_minutes}
@@ -180,14 +181,14 @@ function KompetenzPanel({ kompetenz, modelTestId }: { kompetenz: Kompetenz; mode
 
       <div>
         <div className="mb-3 flex items-center justify-between">
-          <h3 className="text-sm font-semibold text-[var(--admin-text-primary)]">Teile</h3>
+          <h3 className="text-sm font-semibold text-[var(--admin-text-primary)]">{tx("Teile")}</h3>
           <AdminButton size="sm" variant="secondary" onClick={handleAddTeil} disabled={create.isPending}>
             <Plus size={14} />
-            Teil hinzufügen
+            {tx("Teil hinzufügen")}
           </AdminButton>
         </div>
 
-        {isLoading && <p className="text-xs text-[var(--admin-text-muted)]">Wird geladen...</p>}
+        {isLoading && <p className="text-xs text-[var(--admin-text-muted)]">{tx("Wird geladen...")}</p>}
 
         <div className="space-y-3">
           {sorted.map((teil) => (
@@ -202,7 +203,7 @@ function KompetenzPanel({ kompetenz, modelTestId }: { kompetenz: Kompetenz; mode
                 <TeilInlineFields teil={teil} />
                 <button
                   onClick={() => setDeleting(teil)}
-                  aria-label="Teil löschen"
+                  aria-label={tx("Teil löschen")}
                   className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-[var(--admin-text-muted)] hover:bg-[var(--admin-danger)]/10 hover:text-[var(--admin-danger)]"
                 >
                   <Trash2 size={13} />
@@ -221,7 +222,7 @@ function KompetenzPanel({ kompetenz, modelTestId }: { kompetenz: Kompetenz; mode
           ))}
 
           {!isLoading && sorted.length === 0 && (
-            <p className="text-sm text-[var(--admin-text-muted)]">Noch keine Teile angelegt.</p>
+            <p className="text-sm text-[var(--admin-text-muted)]">{tx("Noch keine Teile angelegt.")}</p>
           )}
         </div>
       </div>
@@ -229,8 +230,8 @@ function KompetenzPanel({ kompetenz, modelTestId }: { kompetenz: Kompetenz; mode
       <ConfirmDialog
         open={!!deleting}
         onOpenChange={(open) => !open && setDeleting(null)}
-        title="Teil löschen"
-        description={`"${deleting?.title}" wird dauerhaft gelöscht, inklusive Inhalt und Fragen.`}
+        title={tx("Teil löschen")}
+        description={tx("\"{0}\" wird dauerhaft gelöscht, inklusive Inhalt und Fragen.", deleting?.title)}
         isPending={remove.isPending}
         onConfirm={async () => {
           if (!deleting) return;
@@ -256,7 +257,7 @@ function TeilInlineFields({ teil }: { teil: Teil }) {
       <AdminInput
         type="number"
         defaultValue={teil.points}
-        title="Punkte"
+        title={tx("Punkte")}
         onBlur={(e) => {
           const value = Number(e.target.value);
           if (value !== teil.points) update.mutate({ id: teil.id, data: { points: value } });
@@ -272,7 +273,7 @@ function TeilFullFields({ teil }: { teil: Teil }) {
   return (
     <div className="mb-4 grid grid-cols-2 gap-3">
       <div>
-        <AdminLabel>Beschreibung</AdminLabel>
+        <AdminLabel>{tx("Beschreibung")}</AdminLabel>
         <AdminInput
           defaultValue={teil.description ?? ""}
           onBlur={(e) => {
@@ -283,7 +284,7 @@ function TeilFullFields({ teil }: { teil: Teil }) {
         />
       </div>
       <div>
-        <AdminLabel>Anweisungen für Schüler</AdminLabel>
+        <AdminLabel>{tx("Anweisungen für Schüler")}</AdminLabel>
         <AdminInput
           defaultValue={teil.instructions ?? ""}
           onBlur={(e) => {
@@ -294,7 +295,7 @@ function TeilFullFields({ teil }: { teil: Teil }) {
         />
       </div>
       <div>
-        <AdminLabel>Zeitlimit (Minuten, optional)</AdminLabel>
+        <AdminLabel>{tx("Zeitlimit (Minuten, optional)")}</AdminLabel>
         <AdminInput
           type="number"
           defaultValue={teil.time_limit_minutes ?? ""}

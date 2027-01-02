@@ -2,6 +2,7 @@ import { create } from "zustand";
 
 import { CONCURRENCY, fileIdOf, isAudioName, localDuplicates, parseDuplicate, restoreState, room, type UploadState } from "../lib/song-upload";
 import { checkSongDuplicates, getSongStates, medienError, uploadSong, type SongState, type Status } from "../services/medien-admin-service";
+import { tx } from "@/lib/i18n/tx";
 
 /* The Musik bulk upload (up to 500 songs) as a store that lives OUTSIDE the page component: moving to another admin page does not stop the uploads,
  * coming back shows the same list. What was done is also kept in the browser (localStorage, without the files): after a reload or a lost
@@ -50,7 +51,7 @@ const dur = (ms?: number | null) => (ms ? `${Math.floor(ms / 60000)}:${String(Ma
 const mb = (n?: number | null) => (n ? `${(n / 1048576).toFixed(1)} MB` : null);
 /** what the server read: "MP3 · 3:21 · 192 kbps · 7.7 MB" (parts it could not read are left out) */
 export const infoLine = (s: Pick<SongState, "audio_format" | "duration_ms" | "bitrate_kbps" | "file_size">) =>
-  [s.audio_format?.toUpperCase(), dur(s.duration_ms), s.bitrate_kbps ? `${s.bitrate_kbps} kbps` : null, mb(s.file_size)].filter(Boolean).join(" · ");
+  [s.audio_format?.toUpperCase(), dur(s.duration_ms), s.bitrate_kbps ? tx("{0} kbps", s.bitrate_kbps) : null, mb(s.file_size)].filter(Boolean).join(" · ");
 
 function load(): { rows: UploadRow[]; defaults: Defaults } | null {
   if (typeof window === "undefined") return null;
@@ -101,10 +102,10 @@ export const useSongUpload = create<UploadStore>((set, get) => ({
     }
     const tooMany = audio.length - added - reattached - already;
     const parts = [
-      tooMany > 0 ? `Höchstens 500 Dateien auf einmal — ${tooMany} wurden nicht übernommen.` : null,
-      skippedType > 0 ? `${skippedType} Datei(en) ohne Audio-Endung (MP3, WAV, M4A, AAC, OGG, FLAC) wurden übersprungen.` : null,
-      already > 0 ? `${already} Datei(en) waren schon in der Liste.` : null,
-      reattached > 0 ? `${reattached} Datei(en) aus der unterbrochenen Sitzung wieder zugeordnet.` : null,
+      tooMany > 0 ? tx("Höchstens 500 Dateien auf einmal — {0} wurden nicht übernommen.", tooMany) : null,
+      skippedType > 0 ? tx("{0} Datei(en) ohne Audio-Endung (MP3, WAV, M4A, AAC, OGG, FLAC) wurden übersprungen.", skippedType) : null,
+      already > 0 ? tx("{0} Datei(en) waren schon in der Liste.", already) : null,
+      reattached > 0 ? tx("{0} Datei(en) aus der unterbrochenen Sitzung wieder zugeordnet.", reattached) : null,
     ].filter(Boolean);
     set({ rows: next, notice: parts.length ? parts.join(" ") : null, restored: next.some((r) => r.state === "missing") });
     void hashAll();
@@ -168,7 +169,7 @@ async function hashAll() {
       const local = localDuplicates(useSongUpload.getState().rows).get(row.key);
       if (local) {
         const firstRow = useSongUpload.getState().rows.find((r) => r.key === local);
-        useSongUpload.getState().patch(row.key, { state: "dup", checked: true, dupOf: { id: null, title: `gleiche Datei wie „${firstRow?.name ?? ""}“ in dieser Liste` } });
+        useSongUpload.getState().patch(row.key, { state: "dup", checked: true, dupOf: { id: null, title: tx("gleiche Datei wie „{0}“ in dieser Liste", firstRow?.name ?? "") } });
         continue;
       }
       batch.push(row.key);
@@ -221,11 +222,11 @@ async function uploadOne(r: UploadRow) {
     }, r.cover, (percent) => { if (percent - last >= 5 || percent === 100) { last = percent; useSongUpload.getState().patch(r.key, { percent: Math.min(99, percent) }); } });
     useSongUpload.getState().patch(r.key, { state: "done", percent: 100, songId: savedSong.id, title: savedSong.title, artist: savedSong.artist ?? r.artist,
       processing: savedSong.metadata_status ?? null, info: infoLine({ audio_format: savedSong.audio_format ?? null, duration_ms: savedSong.duration_ms ?? null,
-        bitrate_kbps: savedSong.bitrate_kbps ?? null, file_size: savedSong.file_size ?? null }), warn: savedSong.metadata_status === "FAILED" ? META_WARNING : undefined });
+        bitrate_kbps: savedSong.bitrate_kbps ?? null, file_size: savedSong.file_size ?? null }), warn: savedSong.metadata_status === "FAILED" ? tx(META_WARNING) : undefined });
   } catch (err) {
     const dup = parseDuplicate(rawMessage(err));
     if (dup) useSongUpload.getState().patch(r.key, { state: "dup", percent: 0, dupOf: dup, checked: true });
-    else useSongUpload.getState().patch(r.key, { state: "error", percent: 0, error: medienError(err, "Upload fehlgeschlagen — die Datei kann erneut gesendet werden.") });
+    else useSongUpload.getState().patch(r.key, { state: "error", percent: 0, error: medienError(err, tx("Upload fehlgeschlagen — die Datei kann erneut gesendet werden.")) });
   }
 }
 
@@ -246,7 +247,7 @@ async function pollProcessing() {
         const st = r.songId ? byId.get(r.songId) : undefined;
         if (!st || st.metadata_status === r.processing) return r;
         return { ...r, processing: st.metadata_status, title: st.title, artist: st.artist ?? r.artist, info: infoLine(st),
-          warn: st.metadata_status === "FAILED" ? META_WARNING : st.metadata_status === "INVALID" ? INVALID_WARNING : undefined };
+          warn: st.metadata_status === "FAILED" ? tx(META_WARNING) : st.metadata_status === "INVALID" ? tx(INVALID_WARNING) : undefined };
       }),
     }));
   } catch { /* try again on the next tick */ } finally {

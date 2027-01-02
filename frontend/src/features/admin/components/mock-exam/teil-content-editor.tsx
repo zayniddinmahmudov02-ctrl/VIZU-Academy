@@ -17,6 +17,7 @@ import type { KompetenzType } from "@/features/admin/types/mock-exam.types";
 
 import MediaUploadButton from "./media-upload-button";
 import QuestionKeyEditor from "./question-key-editor";
+import { tx } from "@/lib/i18n/tx";
 
 export default function TeilContentEditor({
   teilId,
@@ -43,11 +44,11 @@ function ReadingTeilContent({ teilId, modelTestId }: { teilId: string; modelTest
     queryKey: ["mock-exam-reading-content", teilId],
     queryFn: () => getReadingContentByTeil(teilId),
   });
-  if (isLoading) return <p className="text-xs text-[var(--admin-text-muted)]">Wird geladen...</p>;
+  if (isLoading) return <p className="text-xs text-[var(--admin-text-muted)]">{tx("Wird geladen...")}</p>;
   if (!content) {
     return (
       <p className="rounded-lg bg-white/[0.02] p-3 text-xs text-[var(--admin-text-muted)] ring-1 ring-[var(--admin-border)]">
-        Lesen-Inhalte werden nicht im Admin-Panel erstellt, sondern extern vorbereitet und direkt importiert.
+        {tx("Lesen-Inhalte werden nicht im Admin-Panel erstellt, sondern extern vorbereitet und direkt importiert.")}
       </p>
     );
   }
@@ -55,7 +56,7 @@ function ReadingTeilContent({ teilId, modelTestId }: { teilId: string; modelTest
     <div className="space-y-4">
       {content.text && (
         <details className="rounded-lg p-3 ring-1 ring-[var(--admin-border)]">
-          <summary className="cursor-pointer text-xs font-semibold text-[var(--admin-text-primary)]">Lesetext anzeigen</summary>
+          <summary className="cursor-pointer text-xs font-semibold text-[var(--admin-text-primary)]">{tx("Lesetext anzeigen")}</summary>
           <div className="mt-2 max-h-96 overflow-y-auto whitespace-pre-line break-words text-sm text-[var(--admin-text-secondary,var(--admin-text-muted))]">
             {content.text}
           </div>
@@ -85,12 +86,12 @@ function ListeningTeilContent({ teilId, modelTestId }: { teilId: string; modelTe
     queryClient.invalidateQueries({ queryKey });
   }
 
-  if (isLoading) return <p className="text-xs text-[var(--admin-text-muted)]">Wird geladen...</p>;
+  if (isLoading) return <p className="text-xs text-[var(--admin-text-muted)]">{tx("Wird geladen...")}</p>;
 
   if (!content) {
     return (
       <AdminButton variant="secondary" size="sm" onClick={handleCreate}>
-        Hörverstehen-Inhalt anlegen
+        {tx("Hörverstehen-Inhalt anlegen")}
       </AdminButton>
     );
   }
@@ -106,7 +107,7 @@ function ListeningTeilContent({ teilId, modelTestId }: { teilId: string; modelTe
         value={content.audio_url || null}
         onChange={(url) => patch({ audio_url: url ?? "" })}
         folder="audio"
-        label="Audiodatei (MP3, WAV, M4A)"
+        label={tx("Audiodatei (MP3, WAV, M4A)")}
         accept="audio/*"
       />
 
@@ -120,16 +121,16 @@ function ListeningTeilContent({ teilId, modelTestId }: { teilId: string; modelTe
         value={content.image_url}
         onChange={(url) => patch({ image_url: url })}
         folder="images"
-        label="Bild (optional)"
+        label={tx("Bild (optional)")}
         accept="image/*"
       />
 
       <div>
-        <AdminLabel>Transkript (optional)</AdminLabel>
+        <AdminLabel>{tx("Transkript (optional)")}</AdminLabel>
         <RichTextEditor
           value={content.transcript ?? ""}
           onChange={(html) => patch({ transcript: html })}
-          placeholder="Transkript des Audios..."
+          placeholder={tx("Transkript des Audios...")}
         />
       </div>
 
@@ -164,12 +165,12 @@ function WritingTeilContent({ teilId }: { teilId: string }) {
     queryClient.invalidateQueries({ queryKey });
   }
 
-  if (isLoading) return <p className="text-xs text-[var(--admin-text-muted)]">Wird geladen...</p>;
+  if (isLoading) return <p className="text-xs text-[var(--admin-text-muted)]">{tx("Wird geladen...")}</p>;
 
   if (!task) {
     return (
       <AdminButton variant="secondary" size="sm" onClick={handleCreate}>
-        Schreibaufgabe anlegen
+        {tx("Schreibaufgabe anlegen")}
       </AdminButton>
     );
   }
@@ -182,11 +183,11 @@ function WritingTeilContent({ teilId }: { teilId: string }) {
   return (
     <div className="space-y-4">
       <div>
-        <AdminLabel>Aufgabenstellung</AdminLabel>
+        <AdminLabel>{tx("Aufgabenstellung")}</AdminLabel>
         <RichTextEditor
           value={task.task_text}
           onChange={(html) => patch({ task_text: html })}
-          placeholder="Schreiben Sie einen Brief an..."
+          placeholder={tx("Schreiben Sie einen Brief an...")}
         />
       </div>
 
@@ -194,7 +195,7 @@ function WritingTeilContent({ teilId }: { teilId: string }) {
         value={task.image_url}
         onChange={(url) => patch({ image_url: url })}
         folder="images"
-        label="Bild (optional)"
+        label={tx("Bild (optional)")}
         accept="image/*"
       />
 
@@ -202,13 +203,13 @@ function WritingTeilContent({ teilId }: { teilId: string }) {
         value={task.reference_document_url}
         onChange={(url) => patch({ reference_document_url: url })}
         folder="documents"
-        label="Referenzdokument (optional)"
+        label={tx("Referenzdokument (optional)")}
         accept=".pdf,.doc,.docx"
       />
 
       <div className="grid grid-cols-2 gap-3">
         <div>
-          <AdminLabel>Wortlimit</AdminLabel>
+          <AdminLabel>{tx("Wortlimit")}</AdminLabel>
           <AdminInput
             type="number"
             defaultValue={task.word_limit ?? ""}
@@ -216,7 +217,7 @@ function WritingTeilContent({ teilId }: { teilId: string }) {
           />
         </div>
         <div>
-          <AdminLabel>Zeitlimit (Min.)</AdminLabel>
+          <AdminLabel>{tx("Zeitlimit (Min.)")}</AdminLabel>
           <AdminInput
             type="number"
             defaultValue={task.time_limit_minutes ?? ""}
@@ -224,7 +225,7 @@ function WritingTeilContent({ teilId }: { teilId: string }) {
           />
         </div>
         <div>
-          <AdminLabel>Punkte (Teil)</AdminLabel>
+          <AdminLabel>{tx("Punkte (Teil)")}</AdminLabel>
           <AdminInput
             type="number"
             defaultValue={task.points}
@@ -232,22 +233,22 @@ function WritingTeilContent({ teilId }: { teilId: string }) {
           />
         </div>
         <div>
-          <AdminLabel>Schwierigkeit</AdminLabel>
+          <AdminLabel>{tx("Schwierigkeit")}</AdminLabel>
           <AdminInput
             defaultValue={task.difficulty ?? ""}
             onBlur={(e) => patch({ difficulty: e.target.value || null })}
-            placeholder="mittel"
+            placeholder={tx("mittel")}
           />
         </div>
       </div>
 
       <div className="rounded-lg bg-white/[0.02] p-3 ring-1 ring-[var(--admin-border)]">
         <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-[var(--admin-text-muted)]">
-          KI-Bewertung (Gemini)
+          {tx("KI-Bewertung (Gemini)")}
         </p>
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <AdminLabel>Max. Punkte</AdminLabel>
+            <AdminLabel>{tx("Max. Punkte")}</AdminLabel>
             <AdminInput
               type="number"
               defaultValue={task.max_points}
@@ -255,7 +256,7 @@ function WritingTeilContent({ teilId }: { teilId: string }) {
             />
           </div>
           <div>
-            <AdminLabel>Bestehensgrenze</AdminLabel>
+            <AdminLabel>{tx("Bestehensgrenze")}</AdminLabel>
             <AdminInput
               type="number"
               defaultValue={task.passing_score}
@@ -264,11 +265,11 @@ function WritingTeilContent({ teilId }: { teilId: string }) {
           </div>
         </div>
         <div className="mt-3">
-          <AdminLabel>Bewertungsrichtlinie (Rubric, optional)</AdminLabel>
+          <AdminLabel>{tx("Bewertungsrichtlinie (Rubric, optional)")}</AdminLabel>
           <RichTextEditor
             value={task.evaluation_rubric ?? ""}
             onChange={(html) => patch({ evaluation_rubric: html })}
-            placeholder="Kriterien für Grammatik, Wortschatz, Aufgabenerfüllung..."
+            placeholder={tx("Kriterien für Grammatik, Wortschatz, Aufgabenerfüllung...")}
           />
         </div>
       </div>
@@ -297,12 +298,12 @@ function SpeakingTeilContent({ teilId }: { teilId: string }) {
     queryClient.invalidateQueries({ queryKey });
   }
 
-  if (isLoading) return <p className="text-xs text-[var(--admin-text-muted)]">Wird geladen...</p>;
+  if (isLoading) return <p className="text-xs text-[var(--admin-text-muted)]">{tx("Wird geladen...")}</p>;
 
   if (!task) {
     return (
       <AdminButton variant="secondary" size="sm" onClick={handleCreate}>
-        Sprechaufgabe anlegen
+        {tx("Sprechaufgabe anlegen")}
       </AdminButton>
     );
   }
@@ -315,11 +316,11 @@ function SpeakingTeilContent({ teilId }: { teilId: string }) {
   return (
     <div className="space-y-4">
       <div>
-        <AdminLabel>Aufgabenstellung</AdminLabel>
+        <AdminLabel>{tx("Aufgabenstellung")}</AdminLabel>
         <RichTextEditor
           value={task.task_text}
           onChange={(html) => patch({ task_text: html })}
-          placeholder="Beschreiben Sie das Bild und..."
+          placeholder={tx("Beschreiben Sie das Bild und...")}
         />
       </div>
 
@@ -327,13 +328,13 @@ function SpeakingTeilContent({ teilId }: { teilId: string }) {
         value={task.image_url}
         onChange={(url) => patch({ image_url: url })}
         folder="images"
-        label="Bild (optional)"
+        label={tx("Bild (optional)")}
         accept="image/*"
       />
 
       <div className="grid grid-cols-3 gap-3">
         <div>
-          <AdminLabel>Vorbereitungszeit (Sek.)</AdminLabel>
+          <AdminLabel>{tx("Vorbereitungszeit (Sek.)")}</AdminLabel>
           <AdminInput
             type="number"
             defaultValue={task.preparation_time_seconds}
@@ -341,7 +342,7 @@ function SpeakingTeilContent({ teilId }: { teilId: string }) {
           />
         </div>
         <div>
-          <AdminLabel>Sprechzeit (Sek.)</AdminLabel>
+          <AdminLabel>{tx("Sprechzeit (Sek.)")}</AdminLabel>
           <AdminInput
             type="number"
             defaultValue={task.speaking_time_seconds}
@@ -349,7 +350,7 @@ function SpeakingTeilContent({ teilId }: { teilId: string }) {
           />
         </div>
         <div>
-          <AdminLabel>Max. Aufnahme (Sek.)</AdminLabel>
+          <AdminLabel>{tx("Max. Aufnahme (Sek.)")}</AdminLabel>
           <AdminInput
             type="number"
             defaultValue={task.max_recording_duration_seconds}
@@ -359,8 +360,7 @@ function SpeakingTeilContent({ teilId }: { teilId: string }) {
       </div>
 
       <p className="text-xs text-[var(--admin-text-muted)]">
-        Bewertung erfolgt automatisch per Gemini Speech-to-Text nach Einreichung durch den Schüler (Transkript,
-        Punktzahl, Feedback).
+        {tx("Bewertung erfolgt automatisch per Gemini Speech-to-Text nach Einreichung durch den Schüler (Transkript, Punktzahl, Feedback).")}
       </p>
     </div>
   );

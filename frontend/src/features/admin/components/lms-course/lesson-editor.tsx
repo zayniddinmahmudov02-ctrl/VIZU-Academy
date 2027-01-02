@@ -17,13 +17,14 @@ import CompetencyPanel, { competencyIsEmpty } from "./competency-panel";
 import { PublishBadge } from "./level-lessons";
 import ResourceManager from "./resource-manager";
 import { UNSAVED_MESSAGE, adminLmsKeys, useAdminLmsLesson, useAdminLmsLessonSync, useCanEditCourses, useUnsavedChangesWarning } from "./use-admin-lms";
+import { tx } from "@/lib/i18n/tx";
 
 type Tab = "lesson" | "competencies" | "preview" | "progress";
 const TABS: { value: Tab; label: string }[] = [
-  { value: "lesson", label: "Lektion" },
-  { value: "competencies", label: "Kompetenzen" },
-  { value: "preview", label: "Vorschau" },
-  { value: "progress", label: "Fortschritt" },
+  { value: "lesson", get label() { return tx("Lektion"); } },
+  { value: "competencies", get label() { return tx("Kompetenzen"); } },
+  { value: "preview", get label() { return tx("Vorschau"); } },
+  { value: "progress", get label() { return tx("Fortschritt"); } },
 ];
 
 function LessonForm({ data, canEdit, onDirtyChange }: { data: AdminLmsLesson; canEdit: boolean; onDirtyChange: (d: boolean) => void }) {
@@ -52,9 +53,9 @@ function LessonForm({ data, canEdit, onDirtyChange }: { data: AdminLmsLesson; ca
       const updated = await updateLmsLesson(l.id, patch);
       queryClient.setQueryData(adminLmsKeys.lesson(l.id), updated);
       await queryClient.invalidateQueries({ queryKey: ["admin-lms", "level"] });
-      setMessage({ ok: true, text: "Gespeichert." });
+      setMessage({ ok: true, text: tx("Gespeichert.") });
     } catch (err) {
-      setMessage({ ok: false, text: lmsAdminError(err, "Speichern fehlgeschlagen.") });
+      setMessage({ ok: false, text: lmsAdminError(err, tx("Speichern fehlgeschlagen.")) });
     } finally {
       setBusy(false);
     }
@@ -64,37 +65,37 @@ function LessonForm({ data, canEdit, onDirtyChange }: { data: AdminLmsLesson; ca
     <AdminCard className="max-w-3xl space-y-4" >
       <div className="grid gap-4 sm:grid-cols-[1fr_8rem_8rem]">
         <div>
-          <AdminLabel htmlFor="lms-title">Titel</AdminLabel>
+          <AdminLabel htmlFor="lms-title">{tx("Titel")}</AdminLabel>
           <AdminInput id="lms-title" value={form.title} disabled={!canEdit} onChange={(e) => setForm({ ...form, title: e.target.value })} data-testid="admin-lesson-title" />
         </div>
         <div>
-          <AdminLabel htmlFor="lms-number">Nummer</AdminLabel>
+          <AdminLabel htmlFor="lms-number">{tx("Nummer")}</AdminLabel>
           <AdminInput id="lms-number" type="number" min={1} max={l.lessons_in_level ?? 30} value={form.number} disabled={!canEdit}
                       onChange={(e) => setForm({ ...form, number: e.target.value })} data-testid="admin-lesson-number" />
         </div>
         <div>
-          <AdminLabel htmlFor="lms-duration">Dauer (Min.)</AdminLabel>
+          <AdminLabel htmlFor="lms-duration">{tx("Dauer (Min.)")}</AdminLabel>
           <AdminInput id="lms-duration" type="number" min={0} value={form.duration} disabled={!canEdit} onChange={(e) => setForm({ ...form, duration: e.target.value })} />
         </div>
       </div>
       <div>
-        <AdminLabel htmlFor="lms-desc">Kurzbeschreibung (Lektionskarte)</AdminLabel>
+        <AdminLabel htmlFor="lms-desc">{tx("Kurzbeschreibung (Lektionskarte)")}</AdminLabel>
         <AdminTextarea id="lms-desc" rows={3} value={form.description} disabled={!canEdit} onChange={(e) => setForm({ ...form, description: e.target.value })} />
       </div>
       <div className="max-w-sm">
-        <AdminLabel htmlFor="lms-access">Zugang (manuell)</AdminLabel>
+        <AdminLabel htmlFor="lms-access">{tx("Zugang (manuell)")}</AdminLabel>
         <AdminSelect id="lms-access" value={form.access} disabled={!canEdit} onChange={(e) => setForm({ ...form, access: e.target.value })} data-testid="admin-lesson-access">
-          <option value="">Standard (Reihenfolge- und Premium-Regeln)</option>
-          <option value="OPEN">Geöffnet — ohne Reihenfolge-Sperre</option>
-          <option value="LOCKED">Gesperrt — für alle Schüler</option>
+          <option value="">{tx("Standard (Reihenfolge- und Premium-Regeln)")}</option>
+          <option value="OPEN">{tx("Geöffnet — ohne Reihenfolge-Sperre")}</option>
+          <option value="LOCKED">{tx("Gesperrt — für alle Schüler")}</option>
         </AdminSelect>
-        <p className="mt-1 text-xs text-[var(--admin-text-muted)]">Premium bleibt immer gültig: welche Lektionen kostenlos sind, regeln die Angebote (erste Lektion jedes Niveaus).</p>
+        <p className="mt-1 text-xs text-[var(--admin-text-muted)]">{tx("Premium bleibt immer gültig: welche Lektionen kostenlos sind, regeln die Angebote (erste Lektion jedes Niveaus).")}</p>
       </div>
       {message && <p className={`text-sm ${message.ok ? "text-emerald-500" : "text-[var(--admin-danger)]"}`} role="status" data-testid="admin-lesson-message">{message.text}</p>}
       {canEdit && (
         <div className="flex items-center gap-3">
-          <AdminButton disabled={busy || !dirty || !form.title.trim()} onClick={save} data-testid="admin-lesson-save"><Save size={15} /> Speichern</AdminButton>
-          {dirty && <span className="text-xs text-amber-500" data-testid="admin-unsaved">Ungespeicherte Änderungen</span>}
+          <AdminButton disabled={busy || !dirty || !form.title.trim()} onClick={save} data-testid="admin-lesson-save"><Save size={15} />{" "}{tx("Speichern")}</AdminButton>
+          {dirty && <span className="text-xs text-amber-500" data-testid="admin-unsaved">{tx("Ungespeicherte Änderungen")}</span>}
         </div>
       )}
     </AdminCard>
@@ -107,25 +108,25 @@ function Preview({ lessonId }: { lessonId: string }) {
     <AdminCard className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h3 className="font-semibold text-[var(--admin-text-primary)]">So sehen Schüler diese Lektion</h3>
-          <p className="text-sm text-[var(--admin-text-secondary)]">Verborgene Kompetenzen fehlen hier; leere erscheinen als „Nicht verfügbar“.</p>
+          <h3 className="font-semibold text-[var(--admin-text-primary)]">{tx("So sehen Schüler diese Lektion")}</h3>
+          <p className="text-sm text-[var(--admin-text-secondary)]">{tx("Verborgene Kompetenzen fehlen hier; leere erscheinen als „Nicht verfügbar“.")}</p>
         </div>
         <div className="flex gap-2">
-          <AdminButton size="sm" variant="secondary" onClick={() => refetch()}>Aktualisieren</AdminButton>
+          <AdminButton size="sm" variant="secondary" onClick={() => refetch()}>{tx("Aktualisieren")}</AdminButton>
           <a href={lessonHref(lessonId)} target="_blank" rel="noopener" className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-semibold text-[var(--admin-primary)] ring-1 ring-[var(--admin-border)]">
-            Schülerseite öffnen <ExternalLink size={13} />
+            {tx("Schülerseite öffnen")}{" "}<ExternalLink size={13} />
           </a>
         </div>
       </div>
-      <p className="text-xs text-[var(--admin-text-muted)]">Super-Admins öffnen Schülerseiten nach dem Wechsel in das Schüler-Panel (Einstellungen → Panel); andere Admin-Rollen direkt.</p>
-      {isLoading && <p className="text-sm text-[var(--admin-text-muted)]">Wird geladen...</p>}
-      {error ? <p className="text-sm text-[var(--admin-danger)]">Vorschau nicht verfügbar.</p> : null}
+      <p className="text-xs text-[var(--admin-text-muted)]">{tx("Super-Admins öffnen Schülerseiten nach dem Wechsel in das Schüler-Panel (Einstellungen → Panel); andere Admin-Rollen direkt.")}</p>
+      {isLoading && <p className="text-sm text-[var(--admin-text-muted)]">{tx("Wird geladen...")}</p>}
+      {error ? <p className="text-sm text-[var(--admin-danger)]">{tx("Vorschau nicht verfügbar.")}</p> : null}
       {data && (
         <ol className="grid gap-2 sm:grid-cols-2" data-testid="admin-preview">
           {[...data.competencies].sort((a, b) => a.position - b.position).map((c) => (
             <li key={c.kind} className="flex items-center justify-between gap-2 rounded-xl bg-[var(--admin-hover)] px-3 py-2 text-sm" data-kind={c.kind} data-status={c.status}>
               <span><span className="mr-1 text-[var(--admin-text-muted)]">{c.position}.</span>{COMPETENCY_META[c.kind].name}</span>
-              <span className={c.available ? "text-emerald-500" : "text-[var(--admin-text-muted)]"}>{c.available ? (c.tracked ? "mit Aufgaben" : "Text/Material") : "Nicht verfügbar"}</span>
+              <span className={c.available ? "text-emerald-500" : "text-[var(--admin-text-muted)]"}>{c.available ? (c.tracked ? tx("mit Aufgaben") : "Text/Material") : tx("Nicht verfügbar")}</span>
             </li>
           ))}
         </ol>
@@ -140,22 +141,22 @@ function ProgressTab({ lessonId }: { lessonId: string }) {
   const pages = data ? Math.max(1, Math.ceil(data.total / data.page_size)) : 1;
   return (
     <AdminCard className="space-y-3">
-      <h3 className="font-semibold text-[var(--admin-text-primary)]">Schülerfortschritt {data ? `(${data.total})` : ""}</h3>
-      {isLoading && <p className="text-sm text-[var(--admin-text-muted)]">Wird geladen...</p>}
+      <h3 className="font-semibold text-[var(--admin-text-primary)]">{tx("Schülerfortschritt {0}", data ? `(${data.total})` : "")}</h3>
+      {isLoading && <p className="text-sm text-[var(--admin-text-muted)]">{tx("Wird geladen...")}</p>}
       {error ? <p className="text-sm text-[var(--admin-danger)]">{lmsAdminError(error)}</p> : null}
-      {data && data.items.length === 0 && <p className="text-sm text-[var(--admin-text-muted)]">Noch keine Schüler in dieser Lektion.</p>}
+      {data && data.items.length === 0 && <p className="text-sm text-[var(--admin-text-muted)]">{tx("Noch keine Schüler in dieser Lektion.")}</p>}
       {data && data.items.length > 0 && (
         <div className="overflow-x-auto">
           <table className="w-full min-w-[640px] text-left text-sm" data-testid="admin-progress-table">
-            <thead><tr className="text-xs uppercase text-[var(--admin-text-muted)]"><th className="py-2">Schüler</th><th>Lektion</th><th>Kompetenzen</th><th>Letzte Aktivität</th></tr></thead>
+            <thead><tr className="text-xs uppercase text-[var(--admin-text-muted)]"><th className="py-2">{tx("Schüler")}</th><th>{tx("Lektion")}</th><th>{tx("Kompetenzen")}</th><th>{tx("Letzte Aktivität")}</th></tr></thead>
             <tbody>
               {data.items.map((s) => {
                 const comps = Object.values(s.competencies);
                 return (
                   <tr key={s.user_id} className="border-t border-[var(--admin-border)]">
                     <td className="py-2 font-medium text-[var(--admin-text-primary)]">{s.name ?? s.user_id.slice(0, 8)}</td>
-                    <td>{s.lesson_completed ? <span className="text-emerald-500">abgeschlossen</span> : "offen"}</td>
-                    <td className="text-[var(--admin-text-secondary)]">{comps.filter((c) => c?.status === "completed").length} abgeschlossen · {comps.filter((c) => c?.status === "in_progress").length} in Bearbeitung</td>
+                    <td>{s.lesson_completed ? <span className="text-emerald-500">{tx("abgeschlossen")}</span> : tx("offen")}</td>
+                    <td className="text-[var(--admin-text-secondary)]">{tx("{0} abgeschlossen · {1} in Bearbeitung", comps.filter((c) => c?.status === "completed").length, comps.filter((c) => c?.status === "in_progress").length)}</td>
                     <td className="text-[var(--admin-text-secondary)]">{s.last_activity_at ? new Date(s.last_activity_at).toLocaleString("de-DE") : "—"}</td>
                   </tr>
                 );
@@ -166,9 +167,9 @@ function ProgressTab({ lessonId }: { lessonId: string }) {
       )}
       {pages > 1 && (
         <div className="flex items-center gap-2 text-sm">
-          <AdminButton size="sm" variant="secondary" disabled={page === 1} onClick={() => setPage(page - 1)}>Zurück</AdminButton>
-          <span>Seite {page} / {pages}</span>
-          <AdminButton size="sm" variant="secondary" disabled={page === pages} onClick={() => setPage(page + 1)}>Weiter</AdminButton>
+          <AdminButton size="sm" variant="secondary" disabled={page === 1} onClick={() => setPage(page - 1)}>{tx("Zurück")}</AdminButton>
+          <span>{tx("Seite {0} / {1}", page, pages)}</span>
+          <AdminButton size="sm" variant="secondary" disabled={page === pages} onClick={() => setPage(page + 1)}>{tx("Weiter")}</AdminButton>
         </div>
       )}
     </AdminCard>
@@ -195,18 +196,18 @@ export default function LessonEditor({ lessonId }: { lessonId: string }) {
   const onBodyDirty = useCallback((d: boolean) => setDirtyBody(d), []);
 
   function guard(action: () => void) {
-    if (dirty && !window.confirm(UNSAVED_MESSAGE)) return;
+    if (dirty && !window.confirm(tx(UNSAVED_MESSAGE))) return;
     setDirtyForm(false);
     setDirtyBody(false);
     action();
   }
 
-  if (isLoading) return <p className="text-sm text-[var(--admin-text-muted)]">Wird geladen...</p>;
+  if (isLoading) return <p className="text-sm text-[var(--admin-text-muted)]">{tx("Wird geladen...")}</p>;
   if (error || !data) {
     return (
       <AdminCard>
-        <p className="text-sm text-[var(--admin-danger)]">{lmsAdminError(error, "Lektion konnte nicht geladen werden.")}</p>
-        <AdminButton variant="secondary" className="mt-3" onClick={() => refetch()}>Erneut versuchen</AdminButton>
+        <p className="text-sm text-[var(--admin-danger)]">{lmsAdminError(error, tx("Lektion konnte nicht geladen werden."))}</p>
+        <AdminButton variant="secondary" className="mt-3" onClick={() => refetch()}>{tx("Erneut versuchen")}</AdminButton>
       </AdminCard>
     );
   }
@@ -234,25 +235,25 @@ export default function LessonEditor({ lessonId }: { lessonId: string }) {
     <div className="space-y-5" data-testid="admin-lesson-editor">
       {l.level && (
         <Link href={`/admin/kurse/${l.level.toLowerCase()}`} className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--admin-text-secondary)] hover:text-[var(--admin-text-primary)]">
-          <ArrowLeft size={15} /> {l.level} — Lektionen
+          <ArrowLeft size={15} />{tx("{0} — Lektionen", l.level)}
         </Link>
       )}
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wide text-[var(--admin-text-muted)]">{l.level} · Lektion {l.number}{l.lessons_in_level ? ` von ${l.lessons_in_level}` : ""}</p>
+          <p className="text-xs font-semibold uppercase tracking-wide text-[var(--admin-text-muted)]">{tx("{0} · Lektion {1}{2}", l.level, l.number, l.lessons_in_level ? " " + tx("von {0}", l.lessons_in_level) : "")}</p>
           <h1 className="text-2xl font-bold tracking-tight text-[var(--admin-text-primary)]" data-testid="admin-editor-title">{l.title}</h1>
-          <p className="mt-1 text-sm text-[var(--admin-text-secondary)]">{visibleWithContent} von 10 Kompetenzen sichtbar mit Inhalt</p>
+          <p className="mt-1 text-sm text-[var(--admin-text-secondary)]">{tx("{0} von 10 Kompetenzen sichtbar mit Inhalt", visibleWithContent)}</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <span data-testid="admin-lesson-state"><PublishBadge published={l.is_published} /></span>
           {canEdit && (
             <AdminButton variant={l.is_published ? "secondary" : "primary"} disabled={busy} onClick={() => setConfirm(l.is_published ? "unpublish" : "publish")} data-testid="admin-lesson-publish">
-              {l.is_published ? <><EyeOff size={15} /> Zurückziehen</> : <><Upload size={15} /> Veröffentlichen</>}
+              {l.is_published ? <><EyeOff size={15} />{" "}{tx("Zurückziehen")}</> : <><Upload size={15} />{" "}{tx("Veröffentlichen")}</>}
             </AdminButton>
           )}
         </div>
       </div>
-      {!canEdit && <p className="rounded-xl bg-amber-500/10 p-3 text-sm text-amber-600" data-testid="admin-readonly">Nur Lesezugriff — Inhalte ändern dürfen Super-Admin, Admin und Content-Manager.</p>}
+      {!canEdit && <p className="rounded-xl bg-amber-500/10 p-3 text-sm text-amber-600" data-testid="admin-readonly">{tx("Nur Lesezugriff — Inhalte ändern dürfen Super-Admin, Admin und Content-Manager.")}</p>}
       {message && <p className="text-sm text-[var(--admin-danger)]" role="alert">{message}</p>}
 
       <div className="flex flex-wrap gap-1 rounded-xl bg-[var(--admin-card)] p-1.5 ring-1 ring-[var(--admin-border)]" role="tablist">
@@ -276,7 +277,7 @@ export default function LessonEditor({ lessonId }: { lessonId: string }) {
 
       {tab === "competencies" && (
         <div className="lg:grid lg:grid-cols-[17rem_minmax(0,1fr)] lg:items-start lg:gap-5">
-          <nav className="mb-5 lg:sticky lg:top-4 lg:mb-0" aria-label="Kompetenzen">
+          <nav className="mb-5 lg:sticky lg:top-4 lg:mb-0" aria-label={tx("Kompetenzen")}>
             <ol className="flex gap-1.5 overflow-x-auto pb-1 lg:flex-col lg:overflow-visible" data-testid="admin-competency-list">
               {competencies.map((c) => {
                 const empty = competencyIsEmpty(c);
@@ -287,8 +288,8 @@ export default function LessonEditor({ lessonId }: { lessonId: string }) {
                               c.kind === selected.kind ? "bg-[var(--admin-primary)] text-white" : "bg-[var(--admin-card)] text-[var(--admin-text-primary)] ring-1 ring-[var(--admin-border)] hover:bg-[var(--admin-hover)]")}>
                       <span className="w-5 text-xs opacity-70">{c.position}.</span>
                       <span className="flex-1 truncate font-medium">{COMPETENCY_META[c.kind].name}</span>
-                      {empty && <AlertTriangle size={13} className="shrink-0 text-amber-400" aria-label="kein Inhalt" />}
-                      {c.is_published ? <CheckCircle2 size={14} className="shrink-0" aria-label="sichtbar" /> : <EyeOff size={14} className="shrink-0 opacity-60" aria-label="verborgen" />}
+                      {empty && <AlertTriangle size={13} className="shrink-0 text-amber-400" aria-label={tx("kein Inhalt")} />}
+                      {c.is_published ? <CheckCircle2 size={14} className="shrink-0" aria-label={tx("sichtbar")} /> : <EyeOff size={14} className="shrink-0 opacity-60" aria-label={tx("verborgen")} />}
                     </button>
                   </li>
                 );
@@ -305,12 +306,12 @@ export default function LessonEditor({ lessonId }: { lessonId: string }) {
       <ConfirmDialog
         open={confirm !== null}
         onOpenChange={(o) => !o && setConfirm(null)}
-        title={confirm === "publish" ? "Lektion veröffentlichen" : "Lektion zurückziehen"}
+        title={confirm === "publish" ? tx("Lektion veröffentlichen") : tx("Lektion zurückziehen")}
         description={confirm === "publish"
-          ? `„${l.title}“ wird für Schüler sichtbar. ${visibleWithContent === 0 ? "Achtung: noch keine sichtbare Kompetenz mit Inhalt." : `${visibleWithContent} Kompetenzen mit Inhalt sind sichtbar.`}`
-          : "Die Lektion wird wieder zum Entwurf und verschwindet für Schüler (ihr Fortschritt bleibt erhalten)."}
-        confirmLabel={confirm === "publish" ? "Veröffentlichen" : "Zurückziehen"}
-        pendingLabel="Wird gespeichert..."
+          ? tx("„{0}“ wird für Schüler sichtbar. {1}", l.title, visibleWithContent === 0 ? tx("Achtung: noch keine sichtbare Kompetenz mit Inhalt.") : tx("{0} Kompetenzen mit Inhalt sind sichtbar.", visibleWithContent))
+          : tx("Die Lektion wird wieder zum Entwurf und verschwindet für Schüler (ihr Fortschritt bleibt erhalten).")}
+        confirmLabel={confirm === "publish" ? tx("Veröffentlichen") : tx("Zurückziehen")}
+        pendingLabel={tx("Wird gespeichert...")}
         variant={confirm === "publish" ? "primary" : "danger"}
         isPending={busy}
         onConfirm={() => { const p = confirm === "publish"; setConfirm(null); setPublished(p); }}

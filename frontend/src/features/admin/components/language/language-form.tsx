@@ -6,6 +6,7 @@ import { Loader2, Upload } from "lucide-react";
 import { AdminButton, AdminCheckbox, AdminInput, AdminLabel, AdminTextarea } from "@/components/admin/admin-ui";
 import { uploadFlagSvg } from "@/features/admin/services/language-management-service";
 import type { LanguageCreate } from "@/features/admin/types/language.types";
+import { tx } from "@/lib/i18n/tx";
 
 export interface LanguageFormValues {
   code: string;
@@ -69,7 +70,7 @@ export default function LanguageForm({
       const filename = await uploadFlagSvg(file, form.code || "flag");
       onChange({ ...form, flag_file: filename });
     } catch {
-      setUploadError("Upload fehlgeschlagen. Nur SVG-Dateien bis 500KB sind erlaubt.");
+      setUploadError(tx("Upload fehlgeschlagen. Nur SVG-Dateien bis 500KB sind erlaubt."));
     } finally {
       setUploading(false);
     }
@@ -79,33 +80,33 @@ export default function LanguageForm({
     <div className="space-y-4">
       <div className="grid grid-cols-2 gap-4">
         <div>
-          <AdminLabel>Name *</AdminLabel>
+          <AdminLabel>{tx("Name *")}</AdminLabel>
           <AdminInput
             value={form.name}
             onChange={(e) => onChange({ ...form, name: e.target.value })}
-            placeholder="Deutsch"
+            placeholder={tx("Deutsch")}
           />
         </div>
         <div>
-          <AdminLabel>Code *</AdminLabel>
+          <AdminLabel>{tx("Code *")}</AdminLabel>
           <AdminInput
             value={form.code}
             onChange={(e) => onChange({ ...form, code: e.target.value })}
-            placeholder="de"
+            placeholder={tx("de")}
             maxLength={10}
           />
         </div>
         <div>
-          <AdminLabel>Locale (BCP-47) *</AdminLabel>
+          <AdminLabel>{tx("Locale (BCP-47) *")}</AdminLabel>
           <AdminInput
             value={form.locale}
             onChange={(e) => onChange({ ...form, locale: e.target.value })}
-            placeholder="de-DE"
+            placeholder={tx("de-DE")}
             maxLength={20}
           />
         </div>
         <div>
-          <AdminLabel>Reihenfolge</AdminLabel>
+          <AdminLabel>{tx("Reihenfolge")}</AdminLabel>
           <AdminInput
             type="number"
             value={form.sort_order}
@@ -113,36 +114,36 @@ export default function LanguageForm({
           />
         </div>
         <div>
-          <AdminLabel>Eigenbezeichnung (native name)</AdminLabel>
+          <AdminLabel>{tx("Eigenbezeichnung (native name)")}</AdminLabel>
           <AdminInput
             value={form.native_name}
             onChange={(e) => onChange({ ...form, native_name: e.target.value })}
-            placeholder="Deutsch"
+            placeholder={tx("Deutsch")}
           />
         </div>
         <div>
-          <AdminLabel>Englische Bezeichnung</AdminLabel>
+          <AdminLabel>{tx("Englische Bezeichnung")}</AdminLabel>
           <AdminInput
             value={form.english_name}
             onChange={(e) => onChange({ ...form, english_name: e.target.value })}
-            placeholder="German"
+            placeholder={tx("German")}
           />
         </div>
       </div>
 
       <div>
-        <AdminLabel>Beschreibung</AdminLabel>
+        <AdminLabel>{tx("Beschreibung")}</AdminLabel>
         <AdminTextarea
           value={form.description}
           onChange={(e) => onChange({ ...form, description: e.target.value })}
           rows={3}
-          placeholder="Optionale Beschreibung dieser Sprache..."
+          placeholder={tx("Optionale Beschreibung dieser Sprache...")}
         />
       </div>
 
       <div className="grid grid-cols-2 gap-4">
         <div>
-          <AdminLabel>Flagge (SVG)</AdminLabel>
+          <AdminLabel>{tx("Flagge (SVG)")}</AdminLabel>
           {form.flag_file ? (
             <div className="flex items-center gap-3 rounded-lg bg-white/[0.02] px-3 py-2 ring-1 ring-[var(--admin-border)]">
               <img src={`/flags/${form.flag_file}`} alt="" className="h-5 w-8 rounded object-cover" />
@@ -152,7 +153,7 @@ export default function LanguageForm({
                 onClick={() => onChange({ ...form, flag_file: "" })}
                 className="text-xs text-[var(--admin-danger)] hover:underline"
               >
-                Entfernen
+                {tx("Entfernen")}
               </button>
             </div>
           ) : (
@@ -164,7 +165,7 @@ export default function LanguageForm({
               onClick={() => inputRef.current?.click()}
             >
               {uploading ? <Loader2 size={14} className="animate-spin" /> : <Upload size={14} />}
-              {uploading ? "Wird hochgeladen..." : "SVG auswählen"}
+              {uploading ? tx("Wird hochgeladen...") : tx("SVG auswählen")}
             </AdminButton>
           )}
           <input
@@ -182,7 +183,7 @@ export default function LanguageForm({
         </div>
 
         <div>
-          <AdminLabel>Farbe</AdminLabel>
+          <AdminLabel>{tx("Farbe")}</AdminLabel>
           <input
             type="color"
             value={form.primary_color}
@@ -198,14 +199,14 @@ export default function LanguageForm({
             checked={form.is_active}
             onCheckedChange={(checked) => onChange({ ...form, is_active: checked })}
           />
-          <span className="text-sm text-[var(--admin-text-secondary)]">Aktiv</span>
+          <span className="text-sm text-[var(--admin-text-secondary)]">{tx("Aktiv")}</span>
         </label>
         <label className="flex cursor-pointer items-center gap-2.5">
           <AdminCheckbox
             checked={form.is_default}
             onCheckedChange={(checked) => onChange({ ...form, is_default: checked })}
           />
-          <span className="text-sm text-[var(--admin-text-secondary)]">Standardsprache</span>
+          <span className="text-sm text-[var(--admin-text-secondary)]">{tx("Standardsprache")}</span>
         </label>
       </div>
     </div>

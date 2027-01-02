@@ -18,6 +18,7 @@ import VizuMultilevelSpeakingQueue from "@/features/teacher/components/vizu-mult
 import type { TeacherLegacySpeakingItem, TeacherMockSpeakingItem } from "@/features/teacher/types";
 import { useTranslation } from "@/lib/i18n/use-translation";
 import { cn } from "@/lib/utils";
+import { tx } from "@/lib/i18n/tx";
 
 type Source = "LEKTIONEN" | "VORBEREITUNG" | "VIZU_MULTILEVEL";
 
@@ -30,19 +31,19 @@ function examLevel(item: TeacherMockSpeakingItem): string {
 }
 
 const LEKTIONEN_TABS = [
-  { key: "", label: "Alle" },
-  { key: "SUBMITTED", label: "Zu bewerten" },
-  { key: "GRADED", label: "Bewertet" },
-  { key: "NEEDS_REVISION", label: "Zur Überarbeitung" },
+  { key: "", get label() { return tx("Alle"); } },
+  { key: "SUBMITTED", get label() { return tx("Zu bewerten"); } },
+  { key: "GRADED", get label() { return tx("Bewertet"); } },
+  { key: "NEEDS_REVISION", get label() { return tx("Zur Überarbeitung"); } },
 ] as const;
 
 type VorbereitungTabKey = "ALLE" | "NEU" | "KI_BEWERTET" | "GEPRUEFT";
 
 const VORBEREITUNG_TABS: { key: VorbereitungTabKey; label: string }[] = [
-  { key: "ALLE", label: "Alle" },
-  { key: "NEU", label: "Neu" },
-  { key: "KI_BEWERTET", label: "KI-bewertet" },
-  { key: "GEPRUEFT", label: "Geprüft" },
+  { key: "ALLE", get label() { return tx("Alle"); } },
+  { key: "NEU", get label() { return tx("Neu"); } },
+  { key: "KI_BEWERTET", get label() { return tx("KI-bewertet"); } },
+  { key: "GEPRUEFT", get label() { return tx("Geprüft"); } },
 ];
 
 function vorbereitungStatus(item: TeacherMockSpeakingItem): VorbereitungTabKey {
@@ -98,7 +99,7 @@ export default function TeacherSprechenPage() {
             source === "VIZU_MULTILEVEL" ? "bg-accent-blue text-white" : "text-text-secondary hover:bg-surface-card",
           )}
         >
-          Stufe Bestimmung
+          {tx("Stufe Bestimmung")}
         </button>
       </div>
 
@@ -184,7 +185,7 @@ function LegacySpeakingQueue() {
       {!isLoading && (items?.length ?? 0) === 0 && (
         <div className="mt-4 rounded-card bg-surface-card p-10 text-center shadow-[var(--shadow-md)] ring-1 ring-surface-border">
           <Mic className="mx-auto mb-2 text-text-muted" size={22} />
-          <p className="text-sm text-text-muted">Keine Abgaben vorhanden.</p>
+          <p className="text-sm text-text-muted">{tx("Keine Abgaben vorhanden.")}</p>
         </div>
       )}
 
@@ -194,7 +195,7 @@ function LegacySpeakingQueue() {
             {groups.map(([level, levelItems]) => (
               <div key={level}>
                 <p className="mb-1.5 px-1 text-[11px] font-bold uppercase tracking-wide text-text-muted">
-                  Kurs: {level}
+                  {tx("Kurs: {0}", level)}
                 </p>
                 <div className="space-y-2">
                   {levelItems.map((item) => (
@@ -210,7 +211,7 @@ function LegacySpeakingQueue() {
                     >
                       <p className="text-sm font-bold text-text-primary">{item.student_name}</p>
                       <p className="mt-0.5 text-xs text-text-muted">
-                        {level} · {item.lesson_number}. {item.lesson_title} · Sprechen
+                        {tx("{0} · {1}. {2} · Sprechen", level, item.lesson_number, item.lesson_title)}
                       </p>
                     </button>
                   ))}
@@ -224,7 +225,7 @@ function LegacySpeakingQueue() {
               <LegacySpeakingGradeCard key={active.id} item={active} onGraded={handleGraded} />
             ) : (
               <div className="flex h-full min-h-[200px] items-center justify-center rounded-card bg-surface-card text-sm text-text-muted ring-1 ring-surface-border">
-                Wähle eine Abgabe aus der Liste.
+                {tx("Wähle eine Abgabe aus der Liste.")}
               </div>
             )}
           </div>
@@ -268,7 +269,7 @@ function LegacySpeakingGradeCard({
 
   async function submit(nextStatus: "GRADED" | "NEEDS_REVISION") {
     if (score < 0 || score > 100 || feedback.trim().length === 0) {
-      setError("Bewertung (0-100) und Feedback sind erforderlich.");
+      setError(tx("Bewertung (0-100) und Feedback sind erforderlich."));
       return;
     }
     setError(null);
@@ -277,7 +278,7 @@ function LegacySpeakingGradeCard({
       const updated = await gradeTeacherLegacySpeakingSubmission(item.id, { score, feedback, status: nextStatus });
       onGraded(updated);
     } catch {
-      setError("Speichern fehlgeschlagen.");
+      setError(tx("Speichern fehlgeschlagen."));
     } finally {
       setSaving(null);
     }
@@ -288,21 +289,20 @@ function LegacySpeakingGradeCard({
       <div>
         <h3 className="text-base font-bold text-text-primary">{item.speaking_title}</h3>
         <p className="text-xs text-text-muted">
-          {item.student_name} ({item.student_email}) · {item.course_title} ({item.course_level}) · Lektion{" "}
-          {item.lesson_number}: {item.lesson_title}
+          {tx("{0} ({1}) · {2} ({3}) · Lektion {4}: {5}", item.student_name, item.student_email, item.course_title, item.course_level, item.lesson_number, item.lesson_title)}
         </p>
       </div>
 
       <div className="flex items-center gap-3 rounded-xl bg-surface-hover p-4">
         <button
           onClick={togglePlay}
-          aria-label={playing ? "Pause" : "Abspielen"}
+          aria-label={playing ? tx("Pause") : tx("Abspielen")}
           className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-accent-blue text-white"
         >
           {playing ? <Pause size={16} /> : <Play size={16} />}
         </button>
         <span className="text-xs text-text-secondary">
-          {item.duration_seconds != null ? `${item.duration_seconds}s` : "Aufnahme"}
+          {item.duration_seconds != null ? `${item.duration_seconds}s` : tx("Aufnahme")}
         </span>
         {audioUrl && (
           <audio
@@ -317,14 +317,14 @@ function LegacySpeakingGradeCard({
 
       {item.status === "GRADED" ? (
         <div className="rounded-xl bg-surface-hover p-4 ring-1 ring-surface-border">
-          <p className="text-sm font-semibold text-text-primary">{item.score}/100 Punkte</p>
+          <p className="text-sm font-semibold text-text-primary">{tx("{0}/100 Punkte", item.score)}</p>
           {item.feedback && <p className="mt-1 text-sm text-text-secondary">{item.feedback}</p>}
         </div>
       ) : (
         <>
           <div className="grid gap-4 sm:grid-cols-[120px_1fr]">
             <div>
-              <label className="mb-1 block text-xs font-medium text-text-secondary">Bewertung (0–100)</label>
+              <label className="mb-1 block text-xs font-medium text-text-secondary">{tx("Bewertung (0–100)")}</label>
               <input
                 type="number"
                 min={0}
@@ -335,7 +335,7 @@ function LegacySpeakingGradeCard({
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-medium text-text-secondary">Feedback</label>
+              <label className="mb-1 block text-xs font-medium text-text-secondary">{tx("Feedback")}</label>
               <textarea
                 value={feedback}
                 onChange={(e) => setFeedback(e.target.value)}
@@ -354,7 +354,7 @@ function LegacySpeakingGradeCard({
               className="flex min-h-11 items-center gap-1.5 rounded-xl bg-surface-hover px-4 py-2 text-sm font-semibold text-text-primary ring-1 ring-surface-border disabled:opacity-60"
             >
               <RotateCcw size={14} />
-              {saving === "NEEDS_REVISION" ? "Wird gespeichert..." : "Zur Überarbeitung"}
+              {saving === "NEEDS_REVISION" ? tx("Wird gespeichert...") : tx("Zur Überarbeitung")}
             </button>
             <button
               onClick={() => submit("GRADED")}
@@ -362,7 +362,7 @@ function LegacySpeakingGradeCard({
               className="flex min-h-11 items-center gap-1.5 rounded-xl bg-accent-blue px-4 py-2 text-sm font-semibold text-white disabled:opacity-60"
             >
               <CheckCircle2 size={14} />
-              {saving === "GRADED" ? "Wird gespeichert..." : "Bewertung speichern"}
+              {saving === "GRADED" ? tx("Wird gespeichert...") : tx("Bewertung speichern")}
             </button>
           </div>
         </>
@@ -471,7 +471,7 @@ function VorbereitungSpeakingQueue() {
       {!isLoading && items.length === 0 && (
         <div className="mt-4 rounded-card bg-surface-card p-10 text-center shadow-[var(--shadow-md)] ring-1 ring-surface-border">
           <Mic className="mx-auto mb-2 text-text-muted" size={22} />
-          <p className="text-sm text-text-muted">Keine Abgaben vorhanden.</p>
+          <p className="text-sm text-text-muted">{tx("Keine Abgaben vorhanden.")}</p>
         </div>
       )}
 
@@ -481,7 +481,7 @@ function VorbereitungSpeakingQueue() {
             {groups.map((group) => (
               <div key={group.key}>
                 <p className="mb-1.5 px-1 text-[11px] font-bold uppercase tracking-wide text-text-muted">
-                  Zertifikat: {group.label}
+                  {tx("Zertifikat: {0}", group.label)}
                 </p>
                 {group.modelTests.map((mt) => (
                   <div key={mt.title} className="mb-2 space-y-2">
@@ -499,7 +499,7 @@ function VorbereitungSpeakingQueue() {
                       >
                         <p className="text-sm font-bold text-text-primary">{item.student_username}</p>
                         <p className="mt-0.5 text-xs text-text-muted">
-                          {group.label} · {mt.title} · Sprechen
+                          {tx("{0} · {1} · Sprechen", group.label, mt.title)}
                         </p>
                       </button>
                     ))}
@@ -514,7 +514,7 @@ function VorbereitungSpeakingQueue() {
               <MockSpeakingReviewCard key={active.submission.id} item={active} onReviewed={handleReviewed} />
             ) : (
               <div className="flex h-full min-h-[200px] items-center justify-center rounded-card bg-surface-card text-sm text-text-muted ring-1 ring-surface-border">
-                Wähle eine Abgabe aus der Liste.
+                {tx("Wähle eine Abgabe aus der Liste.")}
               </div>
             )}
           </div>
@@ -580,10 +580,10 @@ function MockSpeakingReviewCard({
       {sub.ai_score !== null ? (
         <div className="rounded-xl bg-accent-blue/5 p-4 ring-1 ring-accent-blue/20">
           <p className="flex items-center gap-1.5 text-xs font-semibold text-accent-blue">
-            <Sparkles size={12} /> KI-Bewertung — {sub.ai_score} Pkt.
+            <Sparkles size={12} />{" "}{tx("KI-Bewertung — {0} Pkt.", sub.ai_score)}
           </p>
           {sub.transcript && (
-            <p className="mt-2 whitespace-pre-line text-xs text-text-secondary">Transkript: {sub.transcript}</p>
+            <p className="mt-2 whitespace-pre-line text-xs text-text-secondary">{tx("Transkript: {0}", sub.transcript)}</p>
           )}
           {sub.ai_feedback && <p className="mt-2 whitespace-pre-line text-xs text-text-secondary">{sub.ai_feedback}</p>}
         </div>
@@ -594,13 +594,13 @@ function MockSpeakingReviewCard({
           className="flex min-h-11 items-center gap-1.5 rounded-xl bg-surface-hover px-4 py-2 text-sm font-semibold text-text-primary ring-1 ring-surface-border disabled:opacity-60"
         >
           <Sparkles size={14} />
-          {evaluating ? "Wird bewertet..." : "KI-Bewertung starten"}
+          {evaluating ? tx("Wird bewertet...") : tx("KI-Bewertung starten")}
         </button>
       )}
 
       <div className="grid gap-4 sm:grid-cols-[120px_1fr]">
         <div>
-          <label className="mb-1 block text-xs font-medium text-text-secondary">Lehrerpunkte</label>
+          <label className="mb-1 block text-xs font-medium text-text-secondary">{tx("Lehrerpunkte")}</label>
           <input
             type="number"
             value={teacherScore}
@@ -609,7 +609,7 @@ function MockSpeakingReviewCard({
           />
         </div>
         <div>
-          <label className="mb-1 block text-xs font-medium text-text-secondary">Lehrer-Feedback</label>
+          <label className="mb-1 block text-xs font-medium text-text-secondary">{tx("Lehrer-Feedback")}</label>
           <textarea
             value={teacherFeedback}
             onChange={(e) => setTeacherFeedback(e.target.value)}
@@ -625,7 +625,7 @@ function MockSpeakingReviewCard({
         className="flex min-h-11 items-center gap-1.5 rounded-xl bg-accent-blue px-4 py-2 text-sm font-semibold text-white disabled:opacity-60"
       >
         <CheckCircle2 size={14} />
-        {saving ? "Wird gespeichert..." : "Bewertung speichern"}
+        {saving ? tx("Wird gespeichert...") : tx("Bewertung speichern")}
       </button>
     </div>
   );

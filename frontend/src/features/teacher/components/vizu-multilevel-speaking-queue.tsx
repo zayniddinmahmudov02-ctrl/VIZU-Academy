@@ -16,11 +16,12 @@ import type {
   VizuMultilevelTeacherSpeakingSubmissionDetail,
 } from "@/features/teacher/types";
 import { cn } from "@/lib/utils";
+import { tx } from "@/lib/i18n/tx";
 
 const STATUS_LABEL: Record<VizuMultilevelTeacherSpeakingListItem["status"], string> = {
-  NEW: "Neu",
-  IN_PROGRESS: "In Bewertung",
-  GRADED: "Bewertet",
+  get NEW() { return tx("Neu"); },
+  get IN_PROGRESS() { return tx("In Bewertung"); },
+  get GRADED() { return tx("Bewertet"); },
 };
 
 /** VIZU-Multilevel Sprechen review. Like the Schreiben review, it is not
@@ -42,13 +43,13 @@ function SpeakingList({ onOpen }: { onOpen: (attemptId: string) => void }) {
     queryFn: getTeacherVizuMultilevelSpeaking,
   });
 
-  if (isLoading) return <p className="text-sm text-text-secondary">Wird geladen…</p>;
+  if (isLoading) return <p className="text-sm text-text-secondary">{tx("Wird geladen…")}</p>;
 
   if (!items || items.length === 0) {
     return (
       <div className="rounded-card bg-surface-card p-8 text-center ring-1 ring-surface-border">
         <Mic size={28} className="mx-auto text-text-muted" />
-        <p className="mt-3 text-sm text-text-secondary">Noch keine Sprechen-Einsendungen von Stufe Bestimmung.</p>
+        <p className="mt-3 text-sm text-text-secondary">{tx("Noch keine Sprechen-Einsendungen von Stufe Bestimmung.")}</p>
       </div>
     );
   }
@@ -65,12 +66,12 @@ function SpeakingList({ onOpen }: { onOpen: (attemptId: string) => void }) {
           <div>
             <p className="font-semibold text-text-primary">{item.student_name}</p>
             <p className="text-xs text-text-muted">
-              Stufe Bestimmung · {new Date(item.sprechen_submitted_at).toLocaleDateString("de-DE")} · {item.email}
+              {tx("Stufe Bestimmung · {0} · {1}", new Date(item.sprechen_submitted_at).toLocaleDateString("de-DE"), item.email)}
             </p>
           </div>
           <div className="flex items-center gap-3 text-xs">
             <span className="text-text-secondary">
-              {item.graded_count}/{item.total_submissions} bewertet
+              {tx("{0}/{1} bewertet", item.graded_count, item.total_submissions)}
             </span>
             <span
               className={cn(
@@ -104,13 +105,13 @@ function SpeakingDetail({ attemptId, onBack }: { attemptId: string; onBack: () =
     <div className="space-y-4">
       <button type="button" onClick={onBack} className="inline-flex items-center gap-1.5 text-sm font-medium text-text-secondary hover:text-accent-blue">
         <ArrowLeft size={16} />
-        Zurück
+        {tx("Zurück")}
       </button>
 
-      {isLoading && <p className="text-sm text-text-secondary">Wird geladen…</p>}
+      {isLoading && <p className="text-sm text-text-secondary">{tx("Wird geladen…")}</p>}
       {isError && (
         <p className="text-sm text-text-secondary">
-          Diese Einsendung ist nicht mehr verfügbar (das Gesamtergebnis wurde möglicherweise bereits abgeschlossen).
+          {tx("Diese Einsendung ist nicht mehr verfügbar (das Gesamtergebnis wurde möglicherweise bereits abgeschlossen).")}
         </p>
       )}
 
@@ -119,8 +120,7 @@ function SpeakingDetail({ attemptId, onBack }: { attemptId: string; onBack: () =
           <div className="rounded-card bg-surface-card p-5 ring-1 ring-surface-border">
             <p className="font-semibold text-text-primary">{detail.student_name}</p>
             <p className="text-xs text-text-muted">
-              {detail.email} · Stufe Bestimmung Sprechen · Punkte: {detail.sprechen_score ?? "—"}
-              {detail.sprechen_level ? ` · Niveau ${detail.sprechen_level}` : ""}
+              {tx("{0} · Stufe Bestimmung Sprechen · Punkte: {1}{2}", detail.email, detail.sprechen_score ?? "—", detail.sprechen_level ? " " + tx("· Niveau {0}", detail.sprechen_level) : "")}
             </p>
           </div>
 
@@ -153,14 +153,14 @@ function SubmissionCard({
     try {
       setAudioUrl(await getTeacherVizuMultilevelSpeakingAudioBlobUrl(attemptId, submission.submission_id));
     } catch {
-      setError("Aufnahme konnte nicht geladen werden.");
+      setError(tx("Aufnahme konnte nicht geladen werden."));
     }
   }
 
   async function save() {
     const value = Number(score);
     if (score.trim() === "" || Number.isNaN(value) || value < 0 || value > submission.points) {
-      setError(`Bewertung muss zwischen 0 und ${submission.points} liegen.`);
+      setError(tx("Bewertung muss zwischen 0 und {0} liegen.", submission.points));
       return;
     }
     setError(null);
@@ -168,7 +168,7 @@ function SubmissionCard({
     try {
       onGraded(await gradeTeacherVizuMultilevelSpeakingTask(attemptId, submission.task_id, { score: value, comment: comment || null }));
     } catch {
-      setError("Speichern fehlgeschlagen.");
+      setError(tx("Speichern fehlgeschlagen."));
     } finally {
       setSaving(false);
     }
@@ -178,14 +178,14 @@ function SubmissionCard({
     <div className="space-y-4 rounded-card bg-surface-card p-5 ring-1 ring-surface-border">
       <div>
         <p className="text-xs font-semibold uppercase tracking-wide text-text-muted">
-          Aufgabe {submission.order_index} · Niveau {submission.level} · max. {submission.points} Punkte
+          {tx("Aufgabe {0} · Niveau {1} · max. {2} Punkte", submission.order_index, submission.level, submission.points)}
         </p>
         <h3 className="mt-1 text-base font-bold text-text-primary">{submission.title}</h3>
         <p className="mt-1 whitespace-pre-line text-sm text-text-secondary">{submission.instruction}</p>
       </div>
 
       {!submission.has_audio ? (
-        <p className="text-sm text-text-muted">Der Student hat zu dieser Aufgabe keine Aufnahme abgegeben (0 Punkte).</p>
+        <p className="text-sm text-text-muted">{tx("Der Student hat zu dieser Aufgabe keine Aufnahme abgegeben (0 Punkte).")}</p>
       ) : (
         <>
           <div className="rounded-xl bg-surface-hover p-4">
@@ -198,14 +198,14 @@ function SubmissionCard({
                 className="inline-flex items-center gap-2 text-sm font-semibold text-accent-blue hover:underline"
               >
                 <Mic size={15} />
-                Aufnahme laden{submission.duration_seconds ? ` (${submission.duration_seconds}s)` : ""}
+                {tx("Aufnahme laden{0}", submission.duration_seconds ? ` (${submission.duration_seconds}s)` : "")}
               </button>
             )}
           </div>
 
           <div className="grid gap-3 sm:grid-cols-[140px_1fr]">
             <label className="block text-xs font-semibold text-text-secondary">
-              Punkte (0–{submission.points})
+              {tx("Punkte (0–{0})", submission.points)}
               <input
                 type="number"
                 min={0}
@@ -216,7 +216,7 @@ function SubmissionCard({
               />
             </label>
             <label className="block text-xs font-semibold text-text-secondary">
-              Kommentar
+              {tx("Kommentar")}
               <textarea
                 value={comment}
                 onChange={(e) => setComment(e.target.value)}
@@ -235,12 +235,12 @@ function SubmissionCard({
               disabled={saving}
               className="rounded-lg bg-accent-blue px-4 py-2 text-sm font-bold text-white disabled:opacity-50"
             >
-              {saving ? "Wird gespeichert…" : "Bewertung speichern"}
+              {saving ? tx("Wird gespeichert…") : tx("Bewertung speichern")}
             </button>
             {submission.teacher_score !== null && (
               <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-success">
                 <CheckCircle2 size={14} />
-                Bewertet: {submission.teacher_score}/{submission.points}
+                {tx("Bewertet: {0}/{1}", submission.teacher_score, submission.points)}
               </span>
             )}
           </div>

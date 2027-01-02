@@ -8,6 +8,7 @@ import { EmptyState, ErrorState, Loading, Panel, StatTile, TeacherPageTitle } fr
 import { formatDateTime } from "@/features/activity/lib/format";
 import { getTeacherDashboard } from "@/features/teacher/services/teacher-panel.service";
 import { useTranslation } from "@/lib/i18n/use-translation";
+import { tx } from "@/lib/i18n/tx";
 
 export default function TeacherDashboardPage() {
   const { t, language } = useTranslation();
@@ -47,7 +48,7 @@ export default function TeacherDashboardPage() {
                           <span className="block truncate text-sm font-medium text-text-primary">{r.title}</span>
                           <span className="block truncate text-xs text-text-muted">{r.group} · {r.status === "live" ? t("tpanel.live") : formatDateTime(r.scheduled_at, language)}</span>
                         </span>
-                        {r.status === "live" && <span className="rounded-full bg-danger/15 px-2 py-0.5 text-xs font-semibold text-danger">LIVE</span>}
+                        {r.status === "live" && <span className="rounded-full bg-danger/15 px-2 py-0.5 text-xs font-semibold text-danger">{tx("LIVE")}</span>}
                       </Link>
                     </li>
                   ))}

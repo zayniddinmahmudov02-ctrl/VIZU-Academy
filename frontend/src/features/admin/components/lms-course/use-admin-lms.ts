@@ -5,6 +5,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { useCurrentUser } from "@/features/auth/hooks/use-current-user";
 import { getAdminLevelLessons, getAdminLevels, getAdminLmsLesson } from "@/features/admin/services/lms-course-service";
+import { tx } from "@/lib/i18n/tx";
 
 export const adminLmsKeys = {
   levels: ["admin-lms", "levels"] as const,
@@ -66,7 +67,7 @@ export function useUnsavedChangesWarning(dirty: boolean) {
     const onClick = (e: MouseEvent) => {
       const anchor = (e.target as HTMLElement | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
       if (!anchor || anchor.target === "_blank" || anchor.href.startsWith("blob:")) return;
-      if (!window.confirm(UNSAVED_MESSAGE)) {
+      if (!window.confirm(tx(UNSAVED_MESSAGE))) {
         e.preventDefault();
         e.stopPropagation();
       }

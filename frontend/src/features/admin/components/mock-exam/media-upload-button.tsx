@@ -5,6 +5,7 @@ import { Loader2, Upload, X } from "lucide-react";
 
 import { AdminButton } from "@/components/admin/admin-ui";
 import { uploadMediaAsset } from "@/features/admin/lib/upload";
+import { tx } from "@/lib/i18n/tx";
 
 interface Props {
   value: string | null;
@@ -26,7 +27,7 @@ export default function MediaUploadButton({ value, onChange, folder, label, acce
       const asset = await uploadMediaAsset(file, folder);
       onChange(asset.url);
     } catch {
-      setError("Upload fehlgeschlagen.");
+      setError(tx("Upload fehlgeschlagen."));
     } finally {
       setUploading(false);
     }
@@ -48,7 +49,7 @@ export default function MediaUploadButton({ value, onChange, folder, label, acce
           <button
             type="button"
             onClick={() => onChange(null)}
-            aria-label="Entfernen"
+            aria-label={tx("Entfernen")}
             className="flex h-6 w-6 items-center justify-center rounded-md text-[var(--admin-text-muted)] hover:bg-[var(--admin-danger)]/10 hover:text-[var(--admin-danger)]"
           >
             <X size={13} />
@@ -63,7 +64,7 @@ export default function MediaUploadButton({ value, onChange, folder, label, acce
           onClick={() => inputRef.current?.click()}
         >
           {uploading ? <Loader2 size={14} className="animate-spin" /> : <Upload size={14} />}
-          {uploading ? "Wird hochgeladen..." : "Datei auswählen"}
+          {uploading ? tx("Wird hochgeladen...") : tx("Datei auswählen")}
         </AdminButton>
       )}
       <input

@@ -18,6 +18,7 @@ import {
 import type { Video } from "@/features/admin/types/content.types";
 
 import LessonPicker from "./lesson-picker";
+import { tx } from "@/lib/i18n/tx";
 
 function readVideoDuration(file: File): Promise<number> {
   return new Promise((resolve) => {
@@ -131,14 +132,14 @@ export default function VideoManager({ lessonId: fixedLessonId }: { lessonId?: s
         <div className="mb-4 flex justify-end">
           <AdminButton onClick={openUpload}>
             <Plus size={16} />
-            Video hochladen
+            {tx("Video hochladen")}
           </AdminButton>
         </div>
       )}
 
       {!lessonId && (
         <p className="rounded-2xl bg-[var(--admin-card)] p-6 text-center text-sm text-[var(--admin-text-muted)] ring-1 ring-[var(--admin-border)]">
-          Wähle eine Lektion, um Videos zu verwalten.
+          {tx("Wähle eine Lektion, um Videos zu verwalten.")}
         </p>
       )}
 
@@ -152,7 +153,7 @@ export default function VideoManager({ lessonId: fixedLessonId }: { lessonId?: s
         <div className="space-y-3">
           {(data ?? []).length === 0 && (
             <p className="rounded-2xl bg-[var(--admin-card)] p-6 text-center text-sm text-[var(--admin-text-muted)] ring-1 ring-[var(--admin-border)]">
-              Noch kein Video für diese Lektion.
+              {tx("Noch kein Video für diese Lektion.")}
             </p>
           )}
 
@@ -176,7 +177,7 @@ export default function VideoManager({ lessonId: fixedLessonId }: { lessonId?: s
                 </p>
                 <p className="text-xs text-[var(--admin-text-muted)]">
                   {Math.floor(video.duration_seconds / 60)}:{String(video.duration_seconds % 60).padStart(2, "0")}
-                  {video.is_preview && " · Vorschau"}
+                  {video.is_preview && " " + tx("· Vorschau")}
                 </p>
               </div>
 
@@ -189,7 +190,7 @@ export default function VideoManager({ lessonId: fixedLessonId }: { lessonId?: s
                 }`}
               >
                 {video.is_published ? <CheckCircle2 size={13} /> : <XCircle size={13} />}
-                {video.is_published ? "Veröffentlicht" : "Entwurf"}
+                {video.is_published ? tx("Veröffentlicht") : tx("Entwurf")}
               </button>
 
               <div className="flex items-center gap-1.5">
@@ -199,14 +200,14 @@ export default function VideoManager({ lessonId: fixedLessonId }: { lessonId?: s
                     replaceProgress.reset();
                     setReplacing(video);
                   }}
-                  aria-label="Video ersetzen"
+                  aria-label={tx("Video ersetzen")}
                   className="flex h-8 w-8 items-center justify-center rounded-lg text-[var(--admin-text-secondary)] hover:bg-white/5 hover:text-[var(--admin-primary)]"
                 >
                   <RefreshCw size={15} />
                 </button>
                 <button
                   onClick={() => setDeleting(video)}
-                  aria-label="Video löschen"
+                  aria-label={tx("Video löschen")}
                   className="flex h-8 w-8 items-center justify-center rounded-lg text-[var(--admin-text-secondary)] hover:bg-[var(--admin-danger)]/10 hover:text-[var(--admin-danger)]"
                 >
                   <Trash2 size={15} />
@@ -220,16 +221,16 @@ export default function VideoManager({ lessonId: fixedLessonId }: { lessonId?: s
       <FormDialog
         open={uploadOpen}
         onOpenChange={(open) => !uploading && setUploadOpen(open)}
-        title="Video hochladen"
+        title={tx("Video hochladen")}
         size="lg"
         footer={
           !uploading && (
             <>
               <AdminButton variant="ghost" onClick={() => setUploadOpen(false)}>
-                Abbrechen
+                {tx("Abbrechen")}
               </AdminButton>
               <AdminButton onClick={handleUpload} disabled={!file || !form.title}>
-                Hochladen
+                {tx("Hochladen")}
               </AdminButton>
             </>
           )
@@ -238,7 +239,7 @@ export default function VideoManager({ lessonId: fixedLessonId }: { lessonId?: s
         <div className="space-y-4">
           <div>
             <label className="mb-1.5 block text-sm font-medium text-[var(--admin-text-primary)]">
-              Titel
+              {tx("Titel")}
             </label>
             <AdminInput
               value={form.title}
@@ -249,7 +250,7 @@ export default function VideoManager({ lessonId: fixedLessonId }: { lessonId?: s
 
           <div>
             <label className="mb-1.5 block text-sm font-medium text-[var(--admin-text-primary)]">
-              Beschreibung (optional)
+              {tx("Beschreibung (optional)")}
             </label>
             <AdminInput
               value={form.description}
@@ -260,7 +261,7 @@ export default function VideoManager({ lessonId: fixedLessonId }: { lessonId?: s
 
           <div>
             <label className="mb-1.5 block text-sm font-medium text-[var(--admin-text-primary)]">
-              Videodatei
+              {tx("Videodatei")}
             </label>
             <input
               ref={fileInputRef}
@@ -275,7 +276,7 @@ export default function VideoManager({ lessonId: fixedLessonId }: { lessonId?: s
           {uploadProgress.progress.state !== "IDLE" && (
             <UploadProgressPanel
               progress={uploadProgress.progress}
-              label="Video wird hochgeladen..."
+              label={tx("Video wird hochgeladen...")}
               onCancel={uploading ? uploadProgress.cancel : undefined}
               onRetry={uploadProgress.progress.state === "ERROR" ? handleUpload : undefined}
             />
@@ -283,7 +284,7 @@ export default function VideoManager({ lessonId: fixedLessonId }: { lessonId?: s
 
           {!uploading && (
             <FileUploadField
-              label="Thumbnail"
+              label={tx("Thumbnail")}
               folder="thumbnails"
               accept="image/*"
               value={thumbnailUrl}
@@ -297,14 +298,14 @@ export default function VideoManager({ lessonId: fixedLessonId }: { lessonId?: s
                 checked={form.is_preview}
                 onCheckedChange={(checked) => setForm({ ...form, is_preview: checked })}
               />
-              <span className="text-sm text-[var(--admin-text-secondary)]">Kostenlose Vorschau</span>
+              <span className="text-sm text-[var(--admin-text-secondary)]">{tx("Kostenlose Vorschau")}</span>
             </label>
             <label className="flex cursor-pointer items-center gap-2.5">
               <AdminCheckbox
                 checked={form.is_published}
                 onCheckedChange={(checked) => setForm({ ...form, is_published: checked })}
               />
-              <span className="text-sm text-[var(--admin-text-secondary)]">Veröffentlicht</span>
+              <span className="text-sm text-[var(--admin-text-secondary)]">{tx("Veröffentlicht")}</span>
             </label>
           </div>
         </div>
@@ -313,16 +314,16 @@ export default function VideoManager({ lessonId: fixedLessonId }: { lessonId?: s
       <FormDialog
         open={!!replacing}
         onOpenChange={(open) => !replacingUpload && !open && setReplacing(null)}
-        title="Video ersetzen"
-        description="Behält Titel, Statistiken und Fortschritt der Lernenden bei."
+        title={tx("Video ersetzen")}
+        description={tx("Behält Titel, Statistiken und Fortschritt der Lernenden bei.")}
         footer={
           !replacingUpload && (
             <>
               <AdminButton variant="ghost" onClick={() => setReplacing(null)}>
-                Abbrechen
+                {tx("Abbrechen")}
               </AdminButton>
               <AdminButton onClick={handleReplace} disabled={!replaceFile}>
-                Ersetzen
+                {tx("Ersetzen")}
               </AdminButton>
             </>
           )
@@ -340,7 +341,7 @@ export default function VideoManager({ lessonId: fixedLessonId }: { lessonId?: s
           {replaceProgress.progress.state !== "IDLE" && (
             <UploadProgressPanel
               progress={replaceProgress.progress}
-              label="Video wird hochgeladen..."
+              label={tx("Video wird hochgeladen...")}
               onCancel={replacingUpload ? replaceProgress.cancel : undefined}
               onRetry={replaceProgress.progress.state === "ERROR" ? handleReplace : undefined}
             />
@@ -351,8 +352,8 @@ export default function VideoManager({ lessonId: fixedLessonId }: { lessonId?: s
       <ConfirmDialog
         open={!!deleting}
         onOpenChange={(open) => !open && setDeleting(null)}
-        title="Video löschen"
-        description={`"${deleting?.title}" wird dauerhaft gelöscht.`}
+        title={tx("Video löschen")}
+        description={tx("\"{0}\" wird dauerhaft gelöscht.", deleting?.title)}
         isPending={deletePending}
         onConfirm={async () => {
           if (!deleting) return;

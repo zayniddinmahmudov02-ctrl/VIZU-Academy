@@ -19,6 +19,7 @@ import {
   type A2TextSlot,
   type A2TextSlotNumber,
 } from "@/features/admin/services/media-management-service";
+import { tx } from "@/lib/i18n/tx";
 
 const card = "rounded-2xl bg-[var(--admin-card)] p-4 ring-1 ring-[var(--admin-border)] sm:p-5";
 const ACCEPT = ".mp3,.m4a,audio/mpeg,audio/mp4,audio/x-m4a";
@@ -66,13 +67,13 @@ function uploadError(err: unknown): string {
   const message = (err as { response?: { data?: { message?: unknown } } })?.response?.data?.message;
   if (message && typeof message === "object") {
     const d = message as { code?: string; message?: string; used_by?: string | null; existing_filename?: string };
-    if (d.code === "SAME_FILE") return d.message ?? "Diese Datei ist hier bereits hochgeladen.";
+    if (d.code === "SAME_FILE") return d.message ?? tx("Diese Datei ist hier bereits hochgeladen.");
     if (d.code === "DUPLICATE") {
-      return `Doppelte Datei: derselbe Inhalt ist schon vorhanden${d.existing_filename ? ` („${d.existing_filename}“)` : ""}`
-        + (d.used_by ? ` und wird in „${d.used_by}“ verwendet.` : ".");
+      return tx("Doppelte Datei: derselbe Inhalt ist schon vorhanden{0}", d.existing_filename ? ` („${d.existing_filename}“)` : "")
+        + (d.used_by ? " " + tx("und wird in „{0}“ verwendet.", d.used_by) : ".");
     }
   }
-  return apiErrorMessage(err, "Upload fehlgeschlagen.");
+  return apiErrorMessage(err, tx("Upload fehlgeschlagen."));
 }
 
 /** One Text: upload / replace, listen, verify, show to students, delete — independent of the other two. */
@@ -111,11 +112,11 @@ function TextSlotCard({ slot, onChanged }: { slot: A2TextSlot; onChanged: () => 
     setFailed(false);
     if (!/\.(mp3|m4a)$/i.test(file.name)) {
       setFailed(true);
-      return setMsg({ ok: false, text: "Nur MP3 oder M4A." });
+      return setMsg({ ok: false, text: tx("Nur MP3 oder M4A.") });
     }
     if (file.size > MAX_BYTES) {
       setFailed(true);
-      return setMsg({ ok: false, text: "Die Datei ist größer als 100 MB." });
+      return setMsg({ ok: false, text: tx("Die Datei ist größer als 100 MB.") });
     }
     const replacing = hasFile;
     setPercent(0);
@@ -124,8 +125,8 @@ function TextSlotCard({ slot, onChanged }: { slot: A2TextSlot; onChanged: () => 
       const result = await uploadA2TextAudio(n, file, duration, setPercent);
       if (playing) URL.revokeObjectURL(playing);
       setPlaying(null);
-      setMsg({ ok: true, text: `${result.reused ? "Vorhandene Datei aus der A2-Audio-Bibliothek verknüpft" : replacing ? "Audio ersetzt" : "Audio hochgeladen"}. `
-        + "Bitte anhören und als geprüft markieren, dann aktivieren." + (replacing ? " Die vorherige Datei bleibt unverknüpft in der A2-Audio-Bibliothek." : "") });
+      setMsg({ ok: true, text: `${result.reused ? tx("Vorhandene Datei aus der A2-Audio-Bibliothek verknüpft") : replacing ? tx("Audio ersetzt") : tx("Audio hochgeladen")}. `
+        + tx("Bitte anhören und als geprüft markieren, dann aktivieren.") + (replacing ? " " + tx("Die vorherige Datei bleibt unverknüpft in der A2-Audio-Bibliothek.") : "") });
       await onChanged();
     } catch (err) {
       setFailed(true);
@@ -144,23 +145,23 @@ function TextSlotCard({ slot, onChanged }: { slot: A2TextSlot; onChanged: () => 
     try {
       setPlaying(await getA2TextAudioBlobUrl(n));
     } catch (err) {
-      setMsg({ ok: false, text: apiErrorMessage(err, "Audio konnte nicht geladen werden.") });
+      setMsg({ ok: false, text: apiErrorMessage(err, tx("Audio konnte nicht geladen werden.")) });
     }
   }
 
   function verify(next: "verified" | "problem" | "pending") {
-    const note = next === "problem" ? window.prompt("Was stimmt nicht mit dem Audio?") : null;
+    const note = next === "problem" ? window.prompt(tx("Was stimmt nicht mit dem Audio?")) : null;
     if (next === "problem" && !note?.trim()) return;
     return run("verify", () => verifyA2TextAudio(n, next, note ?? undefined),
-      next === "verified" ? "Als geprüft markiert." : next === "problem" ? "Problem gespeichert — der Text ist für Lernende ausgeblendet." : "Prüfung zurückgesetzt.",
-      "Speichern fehlgeschlagen.");
+      next === "verified" ? tx("Als geprüft markiert.") : next === "problem" ? tx("Problem gespeichert — der Text ist für Lernende ausgeblendet.") : tx("Prüfung zurückgesetzt."),
+      tx("Speichern fehlgeschlagen."));
   }
 
   if (!slot.exists) {
     return (
       <section className={card} data-testid="a2l4-slot" data-slot={n} data-exists="false">
         <h2 className="text-lg font-bold text-[var(--admin-text-primary)]">{slot.label}</h2>
-        <p className="mt-2 text-sm text-[var(--admin-warning)]">Aufgabe noch nicht angelegt.</p>
+        <p className="mt-2 text-sm text-[var(--admin-warning)]">{tx("Aufgabe noch nicht angelegt.")}</p>
       </section>
     );
   }
@@ -170,30 +171,30 @@ function TextSlotCard({ slot, onChanged }: { slot: A2TextSlot; onChanged: () => 
       <input ref={input} type="file" accept={ACCEPT} className="hidden" onChange={(e) => onFile(e.target.files?.[0])} data-testid="a2l4-file" />
       <div className="flex flex-wrap items-center gap-2">
         <h2 className="mr-auto text-lg font-bold text-[var(--admin-text-primary)]">{slot.label}</h2>
-        <span className={`text-xs font-semibold ${UPLOAD_STATE[state][1]}`} data-testid="a2l4-upload-state">{UPLOAD_STATE[state][0]}</span>
+        <span className={`text-xs font-semibold ${UPLOAD_STATE[state][1]}`} data-testid="a2l4-upload-state">{tx(UPLOAD_STATE[state][0])}</span>
         <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${slot.is_published ? "bg-[var(--admin-success)]/15 text-[var(--admin-success)]" : "bg-[var(--admin-hover)] text-[var(--admin-text-secondary)]"}`}
               data-testid="a2l4-active-badge">
-          {slot.is_published ? "Aktiv" : "Inaktiv"}
+          {slot.is_published ? tx("Aktiv") : tx("Inaktiv")}
         </span>
       </div>
 
       <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
-        <dt className="text-[var(--admin-text-muted)]">Datei</dt>
+        <dt className="text-[var(--admin-text-muted)]">{tx("Datei")}</dt>
         <dd className="truncate text-[var(--admin-text-primary)]" title={audio?.file_name ?? ""} data-testid="a2l4-file-name">{audio?.file_name ?? "—"}</dd>
-        <dt className="text-[var(--admin-text-muted)]">Größe</dt>
+        <dt className="text-[var(--admin-text-muted)]">{tx("Größe")}</dt>
         <dd className="text-[var(--admin-text-secondary)]" data-testid="a2l4-size">{bytes(audio?.size_bytes)}{audio?.format ? ` · ${audio.format}` : ""}</dd>
-        <dt className="text-[var(--admin-text-muted)]">Dauer</dt>
+        <dt className="text-[var(--admin-text-muted)]">{tx("Dauer")}</dt>
         <dd className="text-[var(--admin-text-secondary)]" data-testid="a2l4-duration">{seconds(audio?.duration_seconds)}</dd>
-        <dt className="text-[var(--admin-text-muted)]">Geprüft</dt>
+        <dt className="text-[var(--admin-text-muted)]">{tx("Geprüft")}</dt>
         <dd data-testid="a2l4-verification">
           {!slot.asset ? <span className="text-[var(--admin-text-muted)]">—</span>
-            : verification === "verified" ? <span className="inline-flex items-center gap-1 text-[var(--admin-success)]"><CheckCircle2 size={14} /> geprüft</span>
-              : verification === "problem" ? <span className="inline-flex items-center gap-1 text-[var(--admin-danger)]"><XCircle size={14} /> Problem{slot.asset.verification_note ? `: ${slot.asset.verification_note}` : ""}</span>
-                : <span className="inline-flex items-center gap-1 text-[var(--admin-warning)]"><CircleDashed size={14} /> noch nicht angehört</span>}
+            : verification === "verified" ? <span className="inline-flex items-center gap-1 text-[var(--admin-success)]"><CheckCircle2 size={14} />{" "}{tx("geprüft")}</span>
+              : verification === "problem" ? <span className="inline-flex items-center gap-1 text-[var(--admin-danger)]"><XCircle size={14} />{" "}{tx("Problem{0}", slot.asset.verification_note ? `: ${slot.asset.verification_note}` : "")}</span>
+                : <span className="inline-flex items-center gap-1 text-[var(--admin-warning)]"><CircleDashed size={14} />{" "}{tx("noch nicht angehört")}</span>}
         </dd>
       </dl>
       {audio?.status === "missing" && (
-        <p className="flex items-center gap-1.5 text-xs text-[var(--admin-danger)]"><AlertTriangle size={13} /> Die Audiodatei fehlt auf dem Server — bitte neu hochladen.</p>
+        <p className="flex items-center gap-1.5 text-xs text-[var(--admin-danger)]"><AlertTriangle size={13} />{" "}{tx("Die Audiodatei fehlt auf dem Server — bitte neu hochladen.")}</p>
       )}
 
       {percent !== null && (
@@ -201,7 +202,7 @@ function TextSlotCard({ slot, onChanged }: { slot: A2TextSlot; onChanged: () => 
           <div className="h-2 overflow-hidden rounded-full bg-[var(--admin-hover)]">
             <div className="h-full bg-[var(--admin-primary)] transition-all" style={{ width: `${percent}%` }} />
           </div>
-          <p className="text-xs text-[var(--admin-text-secondary)]">Wird hochgeladen … {percent}%</p>
+          <p className="text-xs text-[var(--admin-text-secondary)]">{tx("Wird hochgeladen … {0}%", percent)}</p>
         </div>
       )}
 
@@ -209,50 +210,50 @@ function TextSlotCard({ slot, onChanged }: { slot: A2TextSlot; onChanged: () => 
 
       <div className="mt-auto flex flex-wrap gap-2">
         <AdminButton size="sm" disabled={percent !== null || busy !== null} onClick={() => input.current?.click()} data-testid="a2l4-upload">
-          {percent !== null ? <LoaderCircle size={14} className="animate-spin" /> : <Upload size={14} />} {hasFile ? "Ersetzen" : "Hochladen"}
+          {percent !== null ? <LoaderCircle size={14} className="animate-spin" /> : <Upload size={14} />} {hasFile ? tx("Ersetzen") : tx("Hochladen")}
         </AdminButton>
-        <AdminButton size="sm" variant="secondary" disabled={!hasFile} onClick={play} data-testid="a2l4-play" aria-label={`${slot.label} anhören`}>
-          <Play size={14} /> {playing ? "Schließen" : "Anhören"}
+        <AdminButton size="sm" variant="secondary" disabled={!hasFile} onClick={play} data-testid="a2l4-play" aria-label={tx("{0} anhören", slot.label)}>
+          <Play size={14} /> {playing ? tx("Schließen") : tx("Anhören")}
         </AdminButton>
         {slot.asset && verification !== "verified" && (
           <AdminButton size="sm" variant="secondary" disabled={!hasFile || busy !== null} onClick={() => verify("verified")} data-testid="a2l4-verify">
-            <CheckCircle2 size={14} /> Geprüft
+            <CheckCircle2 size={14} />{" "}{tx("Geprüft")}
           </AdminButton>
         )}
         {slot.asset && verification !== "problem" && (
           <AdminButton size="sm" variant="ghost" disabled={busy !== null} onClick={() => verify("problem")} data-testid="a2l4-problem">
-            <XCircle size={14} /> Problem
+            <XCircle size={14} />{" "}{tx("Problem")}
           </AdminButton>
         )}
         {slot.is_published ? (
           <AdminButton size="sm" variant="secondary" disabled={busy !== null} data-testid="a2l4-deactivate"
-                       onClick={() => run("active", () => setA2TextActive(n, false), "Deaktiviert — für Lernende ausgeblendet.", "Konnte nicht geändert werden.")}>
-            <EyeOff size={14} /> Deaktivieren
+                       onClick={() => run("active", () => setA2TextActive(n, false), tx("Deaktiviert — für Lernende ausgeblendet."), tx("Konnte nicht geändert werden."))}>
+            <EyeOff size={14} />{" "}{tx("Deaktivieren")}
           </AdminButton>
         ) : (
           <AdminButton size="sm" variant="secondary" disabled={busy !== null || !slot.can_activate} title={slot.activate_blocker ?? undefined} data-testid="a2l4-activate"
-                       onClick={() => run("active", () => setA2TextActive(n, true), "Aktiviert — für Lernende sichtbar.", "Konnte nicht aktiviert werden.")}>
-            <Eye size={14} /> Aktivieren
+                       onClick={() => run("active", () => setA2TextActive(n, true), tx("Aktiviert — für Lernende sichtbar."), tx("Konnte nicht aktiviert werden."))}>
+            <Eye size={14} />{" "}{tx("Aktivieren")}
           </AdminButton>
         )}
         <AdminButton size="sm" variant="danger" disabled={busy !== null || percent !== null || !audio || audio.status === "none"} onClick={() => setDeleting(true)}
-                     data-testid="a2l4-delete" aria-label={`${slot.label}: Audio löschen`}>
+                     data-testid="a2l4-delete" aria-label={tx("{0}: Audio löschen", slot.label)}>
           <Trash2 size={14} />
         </AdminButton>
       </div>
-      {!slot.is_published && slot.activate_blocker && <p className="text-xs text-[var(--admin-text-muted)]" data-testid="a2l4-blocker">Aktivieren: {slot.activate_blocker}.</p>}
+      {!slot.is_published && slot.activate_blocker && <p className="text-xs text-[var(--admin-text-muted)]" data-testid="a2l4-blocker">{tx("Aktivieren: {0}.", slot.activate_blocker)}</p>}
       {msg && <p role="status" className={`text-xs ${msg.ok ? "text-[var(--admin-success)]" : "text-[var(--admin-danger)]"}`} data-testid="a2l4-msg">{msg.text}</p>}
 
       <ConfirmDialog
         open={deleting}
         onOpenChange={(open) => !open && setDeleting(false)}
-        title={`Audio von „${slot.label}“ löschen`}
-        description={`Das Audio von ${slot.label} wird entfernt und die Datei gelöscht, sofern sie nirgends sonst verwendet wird. ${slot.label} wird deaktiviert; die anderen Texte bleiben unverändert.`}
+        title={tx("Audio von „{0}“ löschen", slot.label)}
+        description={tx("Das Audio von {0} wird entfernt und die Datei gelöscht, sofern sie nirgends sonst verwendet wird. {1} wird deaktiviert; die anderen Texte bleiben unverändert.", slot.label, slot.label)}
         isPending={busy === "delete"}
         onConfirm={async () => {
           if (playing) URL.revokeObjectURL(playing);
           setPlaying(null);
-          await run("delete", () => deleteA2TextAudio(n), "Audio gelöscht.", "Löschen fehlgeschlagen.");
+          await run("delete", () => deleteA2TextAudio(n), tx("Audio gelöscht."), tx("Löschen fehlgeschlagen."));
           setFailed(false);
           setDeleting(false);
         }}
@@ -278,7 +279,7 @@ export default function A2Lesson4HoerenClient() {
     try {
       queryClient.setQueryData(QUERY, await setupA2Lesson4Hoeren());
     } catch (err) {
-      setSetupError(apiErrorMessage(err, "Konnte nicht angelegt werden."));
+      setSetupError(apiErrorMessage(err, tx("Konnte nicht angelegt werden.")));
     } finally {
       setSettingUp(false);
     }
@@ -287,22 +288,22 @@ export default function A2Lesson4HoerenClient() {
   return (
     <div className="space-y-6" data-testid="a2l4-hoeren">
       <Link href="/admin/media-management" className="inline-flex items-center gap-1.5 text-sm text-[var(--admin-text-secondary)] hover:text-[var(--admin-primary)]">
-        <ArrowLeft size={15} /> Media Management
+        <ArrowLeft size={15} />{" "}{tx("Media Management")}
       </Link>
       <div className="flex flex-wrap items-start justify-between gap-3">
-        <AdminPageHeader title="A2 · 4. Unterricht · Hören"
-                         description={`Text 1, Text 2 und Text 3 — jeder Text hat sein eigenes Audio (MP3 oder M4A).${data.data ? ` Lektion: ${data.data.lesson_title}` : ""}`} />
-        <AdminButton variant="ghost" size="sm" onClick={() => data.refetch()} aria-label="Aktualisieren"><RefreshCw size={14} /></AdminButton>
+        <AdminPageHeader title={tx("A2 · 4. Unterricht · Hören")}
+                         description={tx("Text 1, Text 2 und Text 3 — jeder Text hat sein eigenes Audio (MP3 oder M4A).{0}", data.data ? " " + tx("Lektion: {0}", data.data.lesson_title) : "")} />
+        <AdminButton variant="ghost" size="sm" onClick={() => data.refetch()} aria-label={tx("Aktualisieren")}><RefreshCw size={14} /></AdminButton>
       </div>
 
-      {data.isLoading && <p className="text-sm text-[var(--admin-text-muted)]">Wird geladen …</p>}
-      {data.isError && <p className="rounded-xl bg-[var(--admin-danger)]/10 p-3 text-sm text-[var(--admin-danger)]" role="alert">{apiErrorMessage(data.error, "Konnte nicht geladen werden.")}</p>}
+      {data.isLoading && <p className="text-sm text-[var(--admin-text-muted)]">{tx("Wird geladen …")}</p>}
+      {data.isError && <p className="rounded-xl bg-[var(--admin-danger)]/10 p-3 text-sm text-[var(--admin-danger)]" role="alert">{apiErrorMessage(data.error, tx("Konnte nicht geladen werden."))}</p>}
 
       {data.data && !data.data.set_up && (
         <section className={`${card} flex flex-wrap items-center gap-3`}>
-          <p className="mr-auto text-sm text-[var(--admin-text-secondary)]">Die Aufgaben Text 1–3 sind noch nicht (vollständig) angelegt.</p>
+          <p className="mr-auto text-sm text-[var(--admin-text-secondary)]">{tx("Die Aufgaben Text 1–3 sind noch nicht (vollständig) angelegt.")}</p>
           <AdminButton onClick={setup} disabled={settingUp} data-testid="a2l4-setup">
-            {settingUp && <LoaderCircle size={14} className="animate-spin" />} Text 1–3 anlegen
+            {settingUp && <LoaderCircle size={14} className="animate-spin" />}{" "}{tx("Text 1–3 anlegen")}
           </AdminButton>
           {setupError && <p className="w-full text-sm text-[var(--admin-danger)]">{setupError}</p>}
         </section>
@@ -310,7 +311,7 @@ export default function A2Lesson4HoerenClient() {
 
       {data.data && data.data.legacy_tasks.length > 0 && (
         <p className="rounded-xl bg-[var(--admin-warning)]/10 p-3 text-sm text-[var(--admin-warning)]" data-testid="a2l4-legacy">
-          Alte Aufgabe noch vorhanden: {data.data.legacy_tasks.map((t) => `„${t.title}“`).join(", ")} — wird mit dem Skript app.scripts.a2_lesson4_hoeren entfernt.
+          {tx("Alte Aufgabe noch vorhanden:")}{" "}{data.data.legacy_tasks.map((t) => `„${t.title}“`).join(", ")}{" "}{tx("— wird mit dem Skript app.scripts.a2_lesson4_hoeren entfernt.")}
         </p>
       )}
 
@@ -321,8 +322,7 @@ export default function A2Lesson4HoerenClient() {
       )}
 
       <p className="text-xs text-[var(--admin-text-muted)]">
-        Neues Audio ist zunächst „noch nicht angehört“ und der Text inaktiv. Aktivieren geht erst, wenn das Audio auf dem Server liegt und als geprüft markiert ist.
-        Lernende sehen nur aktive Texte, und nur mit Zugang zur Lektion. Fragen und Lösungen zu einem Text können später im Hören-Editor der Lektion ergänzt werden.
+        {tx("Neues Audio ist zunächst „noch nicht angehört“ und der Text inaktiv. Aktivieren geht erst, wenn das Audio auf dem Server liegt und als geprüft markiert ist. Lernende sehen nur aktive Texte, und nur mit Zugang zur Lektion. Fragen und Lösungen zu einem Text können später im Hören-Editor der Lektion ergänzt werden.")}
       </p>
     </div>
   );

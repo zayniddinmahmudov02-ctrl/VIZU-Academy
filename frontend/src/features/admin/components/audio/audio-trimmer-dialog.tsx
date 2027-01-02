@@ -10,6 +10,7 @@ import {
 } from "@/features/admin/services/audio-files-service";
 
 import { clampRange, formatMs, MIN_TRIM_MS, parseTime, peaks } from "./audio-trim-time";
+import { tx } from "@/lib/i18n/tx";
 
 const BUCKETS = 160;
 const DECODE_MAX_BYTES = 40 * 1024 * 1024; // larger files get a plain timeline (decoding would stall the tab)
@@ -36,7 +37,7 @@ interface Props {
  * the central audio service as an ORIGINAL (kept), the admin picks start / end on the waveform or by time, previews
  * the cut in the browser, the server cuts it with ffmpeg into a NEW file (original untouched), the result is played
  * back and then applied — or the original is used as it is. */
-export default function AudioTrimmerDialog({ file, title, applyLabel = "Übernehmen", onCancel, onDone, existing }: Props) {
+export default function AudioTrimmerDialog({ file, title, applyLabel = tx("Übernehmen"), onCancel, onDone, existing }: Props) {
   const audioRef = useRef<HTMLAudioElement>(null);
   const started = useRef(!!existing);
   const box = useRef<HTMLDivElement>(null);
@@ -72,7 +73,7 @@ export default function AudioTrimmerDialog({ file, title, applyLabel = "Überneh
     started.current = true;
     uploadAudioOriginal(file, setUploadPct)
       .then(setOriginal)
-      .catch((err) => setError(audioErrorMessage(err, "Upload fehlgeschlagen. Bitte erneut versuchen.")));
+      .catch((err) => setError(audioErrorMessage(err, tx("Upload fehlgeschlagen. Bitte erneut versuchen."))));
   }, [file]);
 
   useEffect(() => {
@@ -132,7 +133,7 @@ export default function AudioTrimmerDialog({ file, title, applyLabel = "Überneh
     setDrafts((d) => ({ ...d, [which]: undefined }));
     if (text === undefined) return;
     const ms = parseTime(text);
-    if (ms === null) return setError("Zeit nicht lesbar. Beispiel: 1:20 oder 80,5");
+    if (ms === null) return setError(tx("Zeit nicht lesbar. Beispiel: 1:20 oder 80,5"));
     setError(null);
     if (which === "start") setBoth(ms, range[1], "start");
     else setBoth(range[0], ms, "end");
@@ -165,7 +166,7 @@ export default function AudioTrimmerDialog({ file, title, applyLabel = "Überneh
       const blob = await getAudioFileBlob(info.id);
       setResult({ info, url: URL.createObjectURL(blob) });
     } catch (err) {
-      setError(audioErrorMessage(err, "Das Audio konnte nicht gekürzt werden."));
+      setError(audioErrorMessage(err, tx("Das Audio konnte nicht gekürzt werden.")));
     } finally {
       setBusy(null);
     }
@@ -177,7 +178,7 @@ export default function AudioTrimmerDialog({ file, title, applyLabel = "Überneh
     try {
       await onDone(audio);
     } catch (err) {
-      setError(audioErrorMessage(err, "Speichern fehlgeschlagen."));
+      setError(audioErrorMessage(err, tx("Speichern fehlgeschlagen.")));
       setBusy(null);
     }
   }
@@ -195,16 +196,16 @@ export default function AudioTrimmerDialog({ file, title, applyLabel = "Überneh
       size="xl"
       footer={(
         <div className="flex w-full flex-col-reverse gap-2 sm:flex-row sm:flex-wrap sm:justify-end">
-          <AdminButton variant="ghost" onClick={onCancel} disabled={busy !== null} data-testid="trim-cancel">Abbrechen</AdminButton>
+          <AdminButton variant="ghost" onClick={onCancel} disabled={busy !== null} data-testid="trim-cancel">{tx("Abbrechen")}</AdminButton>
           <AdminButton variant="secondary" className="whitespace-normal text-center" onClick={() => original && void apply(original)} disabled={!original || busy !== null}
-                       data-testid="trim-use-original">Original ohne Kürzen übernehmen</AdminButton>
+                       data-testid="trim-use-original">{tx("Original ohne Kürzen übernehmen")}</AdminButton>
           {result ? (
             <AdminButton onClick={() => void apply(result.info)} disabled={busy !== null} data-testid="trim-apply">
               {busy === "apply" ? <Loader2 size={15} className="animate-spin" /> : <Check size={15} />} {applyLabel}
             </AdminButton>
           ) : (
             <AdminButton onClick={() => void trim()} disabled={!ready || cutTooShort || busy !== null} data-testid="trim-save">
-              {busy === "trim" ? <Loader2 size={15} className="animate-spin" /> : <Scissors size={15} />} Gekürztes Audio speichern
+              {busy === "trim" ? <Loader2 size={15} className="animate-spin" /> : <Scissors size={15} />}{" "}{tx("Gekürztes Audio speichern")}
             </AdminButton>
           )}
         </div>
@@ -224,7 +225,7 @@ export default function AudioTrimmerDialog({ file, title, applyLabel = "Überneh
             onPointerCancel={() => setDrag(null)}
             data-testid="trim-waveform"
             role="group"
-            aria-label="Audio-Zeitleiste: Start- und Endgriff ziehen"
+            aria-label={tx("Audio-Zeitleiste: Start- und Endgriff ziehen")}
           >
             <div className="absolute inset-0 flex items-center gap-px px-1">
               {(bars ?? Array.from({ length: BUCKETS }, () => 0.08)).map((v, i) => {
@@ -249,28 +250,28 @@ export default function AudioTrimmerDialog({ file, title, applyLabel = "Überneh
           </div>
           <div className="mt-1 flex justify-between text-[11px] text-[var(--admin-text-muted)]">
             <span>00:00.0</span>
-            <span>{bars ? "" : "Zeitleiste (keine Wellenform für diese Datei)"}</span>
+            <span>{bars ? "" : tx("Zeitleiste (keine Wellenform für diese Datei)")}</span>
             <span>{formatMs(duration)}</span>
           </div>
         </div>
 
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-          <label className="text-xs font-semibold text-[var(--admin-text-secondary)]">Start
+          <label className="text-xs font-semibold text-[var(--admin-text-secondary)]">{tx("Start")}
             <AdminInput className="mt-1" inputMode="decimal" value={drafts.start ?? formatMs(range[0])} disabled={!duration}
                         onChange={(e) => setDrafts((d) => ({ ...d, start: e.target.value }))} onBlur={() => commitDraft("start")}
                         onKeyDown={(e) => e.key === "Enter" && commitDraft("start")} data-testid="trim-start" />
           </label>
-          <label className="text-xs font-semibold text-[var(--admin-text-secondary)]">Ende
+          <label className="text-xs font-semibold text-[var(--admin-text-secondary)]">{tx("Ende")}
             <AdminInput className="mt-1" inputMode="decimal" value={drafts.end ?? formatMs(range[1])} disabled={!duration}
                         onChange={(e) => setDrafts((d) => ({ ...d, end: e.target.value }))} onBlur={() => commitDraft("end")}
                         onKeyDown={(e) => e.key === "Enter" && commitDraft("end")} data-testid="trim-end" />
           </label>
-          <div className="text-xs font-semibold text-[var(--admin-text-secondary)]">Länge
+          <div className="text-xs font-semibold text-[var(--admin-text-secondary)]">{tx("Länge")}
             <p className="mt-1 flex h-10 items-center text-sm text-[var(--admin-text-primary)]" data-testid="trim-length">{formatMs(length)}</p>
           </div>
           <div className="flex items-end">
             <AdminButton variant="secondary" className="w-full" onClick={togglePreview} disabled={!ready || cutTooShort} data-testid="trim-preview">
-              {playing ? <Pause size={15} /> : <Play size={15} />} Ausschnitt anhören
+              {playing ? <Pause size={15} /> : <Play size={15} />}{" "}{tx("Ausschnitt anhören")}
             </AdminButton>
           </div>
         </div>
@@ -278,22 +279,22 @@ export default function AudioTrimmerDialog({ file, title, applyLabel = "Überneh
         <div className="text-xs" data-testid="trim-original-status">
           {uploading && (
             <div>
-              <div className="mb-1 flex items-center gap-2 text-[var(--admin-text-secondary)]"><Loader2 size={13} className="animate-spin" /> Original wird hochgeladen … {uploadPct}%</div>
+              <div className="mb-1 flex items-center gap-2 text-[var(--admin-text-secondary)]"><Loader2 size={13} className="animate-spin" />{" "}{tx("Original wird hochgeladen … {0}%", uploadPct)}</div>
               <div className="h-1.5 overflow-hidden rounded bg-[var(--admin-hover)]" data-testid="trim-progress">
                 <div className="h-full bg-[var(--admin-primary)] transition-all" style={{ width: `${uploadPct}%` }} />
               </div>
             </div>
           )}
-          {original && <p className="text-[var(--admin-text-muted)]">Original gespeichert ({size(original.size_bytes)}, {formatMs(original.duration_ms ?? duration)}) — bleibt immer erhalten.</p>}
+          {original && <p className="text-[var(--admin-text-muted)]">{tx("Original gespeichert ({0}, {1}) — bleibt immer erhalten.", size(original.size_bytes), formatMs(original.duration_ms ?? duration))}</p>}
         </div>
 
-        {busy === "trim" && <p className="flex items-center gap-2 text-sm text-[var(--admin-text-secondary)]" data-testid="trim-busy"><Loader2 size={14} className="animate-spin" /> Audio wird gekürzt …</p>}
+        {busy === "trim" && <p className="flex items-center gap-2 text-sm text-[var(--admin-text-secondary)]" data-testid="trim-busy"><Loader2 size={14} className="animate-spin" />{" "}{tx("Audio wird gekürzt …")}</p>}
 
         {result && (
           <div className="rounded-xl bg-[var(--admin-hover)] p-3" data-testid="trim-result">
             <p className="mb-2 flex items-center justify-between text-sm font-semibold text-[var(--admin-text-primary)]">
-              Gekürztes Audio · {formatMs(result.info.duration_ms ?? 0)} · {size(result.info.size_bytes)}
-              <AdminButton size="sm" variant="ghost" onClick={() => setResult(null)} disabled={busy !== null} data-testid="trim-redo"><Undo2 size={13} /> Neu kürzen</AdminButton>
+              {tx("Gekürztes Audio · {0} · {1}", formatMs(result.info.duration_ms ?? 0), size(result.info.size_bytes))}
+              <AdminButton size="sm" variant="ghost" onClick={() => setResult(null)} disabled={busy !== null} data-testid="trim-redo"><Undo2 size={13} />{" "}{tx("Neu kürzen")}</AdminButton>
             </p>
             <audio controls src={result.url} className="w-full" data-testid="trim-result-player" />
           </div>

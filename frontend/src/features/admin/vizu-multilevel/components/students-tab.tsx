@@ -15,13 +15,14 @@ import type {
   VizuMultilevelStudentRow,
   VizuMultilevelStudentSort,
 } from "@/features/admin/vizu-multilevel/types/vizu-multilevel-admin.types";
+import { tx } from "@/lib/i18n/tx";
 
 const PAGE_SIZE = 20;
 const SORTS: { value: VizuMultilevelStudentSort; label: string }[] = [
-  { value: "best_score", label: "Bestes Ergebnis" },
-  { value: "level", label: "Niveau" },
-  { value: "attempts", label: "Versuche" },
-  { value: "date", label: "Datum" },
+  { value: "best_score", get label() { return tx("Bestes Ergebnis"); } },
+  { value: "level", get label() { return tx("Niveau"); } },
+  { value: "attempts", get label() { return tx("Versuche"); } },
+  { value: "date", get label() { return tx("Datum"); } },
 ];
 
 function levelText(level: string | null): string {
@@ -39,8 +40,8 @@ function dateText(value: string | null): string {
 
 function lastAttemptText(row: VizuMultilevelStudentRow): string {
   if (!row.last_attempt_number) return "—";
-  if (row.last_attempt_status === "IN_PROGRESS") return `Versuch ${row.last_attempt_number} · läuft`;
-  return `Versuch ${row.last_attempt_number} · ${dateText(row.last_attempt_date)}`;
+  if (row.last_attempt_status === "IN_PROGRESS") return tx("Versuch {0} · läuft", row.last_attempt_number);
+  return tx("Versuch {0} · {1}", row.last_attempt_number, dateText(row.last_attempt_date));
 }
 
 /** "Studenten": one row per student — Bestes Ergebnis (highest Gesamtergebnis
@@ -69,7 +70,7 @@ export default function VizuMultilevelStudentsTab() {
               setSearch(e.target.value);
               setPage(1);
             }}
-            placeholder="Suche nach Name oder E-Mail..."
+            placeholder={tx("Suche nach Name oder E-Mail...")}
             className="pl-9"
           />
         </div>
@@ -80,12 +81,12 @@ export default function VizuMultilevelStudentsTab() {
             setPage(1);
           }}
           className="w-full sm:w-64"
-          aria-label="Sortieren nach"
+          aria-label={tx("Sortieren nach")}
           data-testid="students-sort"
         >
           {SORTS.map((s) => (
             <option key={s.value} value={s.value}>
-              Sortieren: {s.label}
+              {tx("Sortieren: {0}", s.label)}
             </option>
           ))}
         </AdminSelect>
@@ -95,16 +96,16 @@ export default function VizuMultilevelStudentsTab() {
             setOrder((o) => (o === "desc" ? "asc" : "desc"));
             setPage(1);
           }}
-          aria-label={order === "desc" ? "Absteigend" : "Aufsteigend"}
+          aria-label={order === "desc" ? tx("Absteigend") : tx("Aufsteigend")}
           data-testid="students-order"
         >
           {order === "desc" ? <ArrowDown size={14} /> : <ArrowUp size={14} />}
-          {order === "desc" ? "Absteigend" : "Aufsteigend"}
+          {order === "desc" ? tx("Absteigend") : tx("Aufsteigend")}
         </AdminButton>
       </div>
 
       {isLoading && <Loader2 size={18} className="animate-spin text-[var(--admin-primary)]" />}
-      {data && data.items.length === 0 && <p className="py-8 text-center text-sm text-[var(--admin-text-muted)]">Keine Studenten gefunden.</p>}
+      {data && data.items.length === 0 && <p className="py-8 text-center text-sm text-[var(--admin-text-muted)]">{tx("Keine Studenten gefunden.")}</p>}
 
       {data && data.items.length > 0 && (
         <>
@@ -113,12 +114,12 @@ export default function VizuMultilevelStudentsTab() {
             <table className="w-full text-left text-sm">
               <thead className="bg-[var(--admin-surface-muted,transparent)] text-xs uppercase tracking-wide text-[var(--admin-text-muted)]">
                 <tr>
-                  <th className="px-4 py-3">Student</th>
-                  <th className="px-4 py-3">Versuche</th>
-                  <th className="px-4 py-3">Bestes Ergebnis</th>
-                  <th className="px-4 py-3">Bestes Niveau</th>
-                  <th className="px-4 py-3">Letzter Versuch</th>
-                  <th className="px-4 py-3">Letztes Ergebnis</th>
+                  <th className="px-4 py-3">{tx("Student")}</th>
+                  <th className="px-4 py-3">{tx("Versuche")}</th>
+                  <th className="px-4 py-3">{tx("Bestes Ergebnis")}</th>
+                  <th className="px-4 py-3">{tx("Bestes Niveau")}</th>
+                  <th className="px-4 py-3">{tx("Letzter Versuch")}</th>
+                  <th className="px-4 py-3">{tx("Letztes Ergebnis")}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[var(--admin-border)]">
@@ -142,7 +143,7 @@ export default function VizuMultilevelStudentsTab() {
                         {scoreText(row.best_score)}
                       </span>
                       {row.best_attempt_number && (
-                        <p className="text-xs text-[var(--admin-text-muted)]">Versuch {row.best_attempt_number}</p>
+                        <p className="text-xs text-[var(--admin-text-muted)]">{tx("Versuch {0}", row.best_attempt_number)}</p>
                       )}
                     </td>
                     <td className="px-4 py-3 font-semibold text-[var(--admin-text-primary)]">{levelText(row.best_level)}</td>
@@ -173,18 +174,18 @@ export default function VizuMultilevelStudentsTab() {
                     <p className="truncate text-xs text-[var(--admin-text-muted)]">{row.email}</p>
                   </div>
                   <span className="shrink-0 text-xs text-[var(--admin-text-muted)]">
-                    Versuche: {row.attempts_used} / {row.max_attempts}
+                    {tx("Versuche: {0} / {1}", row.attempts_used, row.max_attempts)}
                   </span>
                 </div>
                 <div className="mt-3 grid grid-cols-2 gap-2 text-sm">
                   <div>
-                    <p className="text-xs text-[var(--admin-text-muted)]">Bestes Ergebnis</p>
+                    <p className="text-xs text-[var(--admin-text-muted)]">{tx("Bestes Ergebnis")}</p>
                     <p className="font-bold text-[var(--admin-text-primary)]">
                       {row.best_score === null ? "—" : `${scoreText(row.best_score)} · ${levelText(row.best_level)}`}
                     </p>
                   </div>
                   <div>
-                    <p className="text-xs text-[var(--admin-text-muted)]">Letzter Versuch</p>
+                    <p className="text-xs text-[var(--admin-text-muted)]">{tx("Letzter Versuch")}</p>
                     <p className="font-semibold text-[var(--admin-text-secondary)]">
                       {row.last_attempt_score === null ? "—" : `${scoreText(row.last_attempt_score)} · ${levelText(row.last_attempt_level)}`}
                     </p>
@@ -199,7 +200,7 @@ export default function VizuMultilevelStudentsTab() {
       {data && data.total_pages > 1 && (
         <div className="mt-4 flex items-center justify-between text-sm text-[var(--admin-text-secondary)]">
           <span>
-            Seite {data.page} von {data.total_pages} ({data.total} Studenten)
+            {tx("Seite {0} von {1} ({2} Studenten)", data.page, data.total_pages, data.total)}
           </span>
           <div className="flex gap-2">
             <AdminButton variant="secondary" size="sm" disabled={page <= 1} onClick={() => setPage((p) => p - 1)}>
@@ -229,10 +230,10 @@ function StudentAttempts({ row }: { row: VizuMultilevelStudentRow }) {
   return (
     <div className="space-y-4">
       <div className="grid grid-cols-2 gap-3 text-sm sm:grid-cols-4">
-        <Stat label="Versuche" value={`${row.attempts_used} / ${row.max_attempts}`} />
-        <Stat label="Bestes Ergebnis" value={scoreText(row.best_score)} />
-        <Stat label="Bestes Niveau" value={levelText(row.best_level)} />
-        <Stat label="Bester Versuch" value={row.best_attempt_number ? String(row.best_attempt_number) : "—"} />
+        <Stat label={tx("Versuche")} value={`${row.attempts_used} / ${row.max_attempts}`} />
+        <Stat label={tx("Bestes Ergebnis")} value={scoreText(row.best_score)} />
+        <Stat label={tx("Bestes Niveau")} value={levelText(row.best_level)} />
+        <Stat label={tx("Bester Versuch")} value={row.best_attempt_number ? String(row.best_attempt_number) : "—"} />
       </div>
       <div className="overflow-hidden rounded-xl ring-1 ring-[var(--admin-border)]">
         <table className="w-full text-left text-sm">
@@ -274,16 +275,16 @@ function AttemptLine({ attempt, isBest }: { attempt: VizuMultilevelStudentAttemp
 
   const status =
     attempt.status === "IN_PROGRESS"
-      ? "läuft"
+      ? tx("läuft")
       : attempt.result_score === null
-        ? "Auswertung läuft"
+        ? tx("Auswertung läuft")
         : `${attempt.result_score} / 100 · ${levelText(attempt.result_level)}`;
 
   return (
     <tr data-testid="student-attempt">
       <td className="px-4 py-2.5 font-medium text-[var(--admin-text-secondary)]">
-        Versuch {attempt.attempt_number ?? "?"}
-        {isBest && <span className="ml-2 rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-700">Bestes</span>}
+        {tx("Versuch {0}", attempt.attempt_number ?? "?")}
+        {isBest && <span className="ml-2 rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-700">{tx("Bestes")}</span>}
       </td>
       <td className="px-4 py-2.5 font-bold tabular-nums text-[var(--admin-text-primary)]">{status}</td>
       <td className="px-4 py-2.5 text-[var(--admin-text-muted)]">{dateText(attempt.completed_at ?? attempt.started_at)}</td>
@@ -291,12 +292,12 @@ function AttemptLine({ attempt, isBest }: { attempt: VizuMultilevelStudentAttemp
         {attempt.certificate_available ? (
           <AdminButton size="sm" variant="secondary" onClick={download} disabled={pending} data-testid="student-attempt-certificate">
             {pending ? <Loader2 size={13} className="animate-spin" /> : <Download size={13} />}
-            Zertifikat
+            {tx("Zertifikat")}
           </AdminButton>
         ) : (
           <span className="text-xs text-[var(--admin-text-muted)]">—</span>
         )}
-        {failed && <p className="mt-1 text-xs text-[var(--admin-danger)]">Fehler beim Erstellen.</p>}
+        {failed && <p className="mt-1 text-xs text-[var(--admin-danger)]">{tx("Fehler beim Erstellen.")}</p>}
       </td>
     </tr>
   );

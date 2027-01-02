@@ -16,13 +16,14 @@ import {
   uploadVizuMultilevelHoerenAudio,
 } from "@/features/admin/vizu-multilevel/services/vizu-multilevel-admin-service";
 import type { VizuMultilevelHoerenAudioSlot } from "@/features/admin/vizu-multilevel/types/vizu-multilevel-admin.types";
+import { tx } from "@/lib/i18n/tx";
 
 const QUERY_KEY = ["vizu-multilevel-admin-hoeren-audio"];
 const AUFGABEN = [1, 2, 3, 4, 5];
 
 function errorMessage(error: unknown): string {
   const data = (error as { response?: { data?: { message?: unknown } } }).response?.data;
-  return typeof data?.message === "string" ? data.message : "Upload fehlgeschlagen. Bitte Datei prüfen.";
+  return typeof data?.message === "string" ? data.message : tx("Upload fehlgeschlagen. Bitte Datei prüfen.");
 }
 
 function formatDuration(seconds: number | null): string {
@@ -62,7 +63,7 @@ function AudioSlotRow({ slot }: { slot: VizuMultilevelHoerenAudioSlot }) {
       if (previewUrl) URL.revokeObjectURL(previewUrl);
       setPreviewUrl(url);
     },
-    onError: () => setError("Vorschau konnte nicht geladen werden."),
+    onError: () => setError(tx("Vorschau konnte nicht geladen werden.")),
   });
 
   const replaceMutation = useMutation({
@@ -90,16 +91,13 @@ function AudioSlotRow({ slot }: { slot: VizuMultilevelHoerenAudioSlot }) {
     <AdminCard>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <p className="text-sm font-semibold text-[var(--admin-text-primary)]">Aufgabe {slot.aufgabe_number}</p>
+          <p className="text-sm font-semibold text-[var(--admin-text-primary)]">{tx("Aufgabe {0}", slot.aufgabe_number)}</p>
           {slot.has_audio ? (
             <p className="mt-0.5 text-xs text-[var(--admin-text-muted)]">
-              Audio: <span className="font-medium text-[var(--admin-text-secondary)]">{slot.file_name}</span> · Dauer{" "}
-              {formatDuration(slot.duration_seconds)} · {slot.content_type}
-              <br />
-              Speicher: geschützter Server-Speicher (kein öffentlicher Link) · wird dem Studenten von Aufgabe {slot.aufgabe_number} automatisch angezeigt
+              {tx("Audio: {0} · Dauer {1} · {2}{3}Speicher: geschützter Server-Speicher (kein öffentlicher Link) · wird dem Studenten von Aufgabe {4} automatisch angezeigt", <span className="font-medium text-[var(--admin-text-secondary)]">{slot.file_name}</span>, formatDuration(slot.duration_seconds), slot.content_type, <br />, slot.aufgabe_number)}
             </p>
           ) : (
-            <p className="mt-0.5 text-xs text-[var(--admin-warning,#f59e0b)]">Noch kein Audio hochgeladen</p>
+            <p className="mt-0.5 text-xs text-[var(--admin-warning,#f59e0b)]">{tx("Noch kein Audio hochgeladen")}</p>
           )}
         </div>
         <span
@@ -109,7 +107,7 @@ function AudioSlotRow({ slot }: { slot: VizuMultilevelHoerenAudioSlot }) {
               : "rounded-full bg-[var(--admin-text-muted)]/15 px-2 py-0.5 text-[10px] font-semibold text-[var(--admin-text-muted)]"
           }
         >
-          {slot.has_audio ? "Aktiv" : "Kein Audio vorhanden"}
+          {slot.has_audio ? tx("Aktiv") : tx("Kein Audio vorhanden")}
         </span>
       </div>
 
@@ -118,15 +116,15 @@ function AudioSlotRow({ slot }: { slot: VizuMultilevelHoerenAudioSlot }) {
           <div className="flex flex-wrap gap-1.5">
             <AdminButton size="sm" variant="secondary" onClick={() => previewMutation.mutate()} disabled={previewMutation.isPending}>
               <Play size={13} />
-              {previewMutation.isPending ? "Wird geladen..." : "Preview"}
+              {previewMutation.isPending ? tx("Wird geladen...") : tx("Preview")}
             </AdminButton>
             <AdminButton size="sm" variant="secondary" onClick={() => replaceInput.current?.click()} disabled={replaceMutation.isPending}>
               <RefreshCw size={13} />
-              {replaceMutation.isPending ? "Wird ersetzt..." : "Ersetzen"}
+              {replaceMutation.isPending ? tx("Wird ersetzt...") : tx("Ersetzen")}
             </AdminButton>
             <AdminButton size="sm" variant="ghost" onClick={() => setConfirmDelete(true)}>
               <Trash2 size={13} />
-              Löschen
+              {tx("Löschen")}
             </AdminButton>
             <input
               ref={replaceInput}
@@ -149,8 +147,8 @@ function AudioSlotRow({ slot }: { slot: VizuMultilevelHoerenAudioSlot }) {
       <ConfirmDialog
         open={confirmDelete}
         onOpenChange={setConfirmDelete}
-        title="Audio löschen"
-        description={`Möchten Sie das Audio für Aufgabe ${slot.aufgabe_number} wirklich löschen? Die Tests bleiben erhalten.`}
+        title={tx("Audio löschen")}
+        description={tx("Möchten Sie das Audio für Aufgabe {0} wirklich löschen? Die Tests bleiben erhalten.", slot.aufgabe_number)}
         onConfirm={() => deleteMutation.mutate()}
         isPending={deleteMutation.isPending}
       />
@@ -176,20 +174,18 @@ function HoerenDiagnosticsCard() {
     <AdminCard>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-sm font-semibold text-[var(--admin-text-primary)]">
-          Aufgaben {data.tasks}/{data.expected_tasks} · Tests {data.questions}/{data.expected_questions} · Optionen {data.options}/
-          {data.expected_options} · Audio {data.audio}/{data.expected_tasks}
+          {tx("Aufgaben {0}/{1} · Tests {2}/{3} · Optionen {4}/{5} · Audio {6}/{7}", data.tasks, data.expected_tasks, data.questions, data.expected_questions, data.options, data.expected_options, data.audio, data.expected_tasks)}
         </p>
         {!data.complete && (
           <AdminButton size="sm" onClick={() => repair.mutate()} disabled={repair.isPending}>
-            {repair.isPending ? "Wird importiert..." : "Tests jetzt importieren (hoeren.json)"}
+            {repair.isPending ? tx("Wird importiert...") : tx("Tests jetzt importieren (hoeren.json)")}
           </AdminButton>
         )}
       </div>
       {!data.complete && (
         <p className="mt-2 text-xs text-[var(--admin-warning,#f59e0b)]">
-          Hören-Inhalt unvollständig — Aufgaben ohne Tests:{" "}
-          {data.aufgaben.filter((a) => a.questions < a.expected_questions).map((a) => a.aufgabe_number).join(", ") || "—"}. Hochgeladene
-          Audios bleiben beim Import erhalten.
+          {tx("Hören-Inhalt unvollständig — Aufgaben ohne Tests:")}{" "}
+          {data.aufgaben.filter((a) => a.questions < a.expected_questions).map((a) => a.aufgabe_number).join(", ") || "—"}{tx(". Hochgeladene Audios bleiben beim Import erhalten.")}
         </p>
       )}
     </AdminCard>
@@ -211,7 +207,7 @@ export default function VizuMultilevelHoerenAudioManager() {
   const uploadMutation = useMutation({
     mutationFn: async () => uploadVizuMultilevelHoerenAudio(aufgabe, file!, await readDuration(file!)),
     onSuccess: () => {
-      setMessage({ ok: true, text: `Audio für Aufgabe ${aufgabe} wurde hochgeladen.` });
+      setMessage({ ok: true, text: tx("Audio für Aufgabe {0} wurde hochgeladen.", aufgabe) });
       setFile(null);
       if (fileInput.current) fileInput.current.value = "";
       queryClient.invalidateQueries({ queryKey: QUERY_KEY });
@@ -223,24 +219,23 @@ export default function VizuMultilevelHoerenAudioManager() {
     <div className="space-y-4">
       <HoerenDiagnosticsCard />
       <AdminCard>
-        <h3 className="text-sm font-semibold text-[var(--admin-text-primary)]">HÖREN AUDIO</h3>
+        <h3 className="text-sm font-semibold text-[var(--admin-text-primary)]">{tx("HÖREN AUDIO")}</h3>
         <p className="mt-1 text-xs text-[var(--admin-text-secondary)]">
-          Wähle die Aufgabe und lade die passende Audio-Datei hoch (MP3, WAV, M4A, WebM, OGG). Ein erneuter Upload für dieselbe
-          Aufgabe ersetzt das vorhandene Audio.
+          {tx("Wähle die Aufgabe und lade die passende Audio-Datei hoch (MP3, WAV, M4A, WebM, OGG). Ein erneuter Upload für dieselbe Aufgabe ersetzt das vorhandene Audio.")}
         </p>
         <div className="mt-4 grid gap-4 sm:grid-cols-[160px_1fr_auto] sm:items-end">
           <div>
-            <AdminLabel>Aufgabe auswählen</AdminLabel>
+            <AdminLabel>{tx("Aufgabe auswählen")}</AdminLabel>
             <AdminSelect value={aufgabe} onChange={(e) => setAufgabe(Number(e.target.value))}>
               {AUFGABEN.map((n) => (
                 <option key={n} value={n}>
-                  Aufgabe {n}
+                  {tx("Aufgabe {0}", n)}
                 </option>
               ))}
             </AdminSelect>
           </div>
           <div>
-            <AdminLabel>Audio-Datei</AdminLabel>
+            <AdminLabel>{tx("Audio-Datei")}</AdminLabel>
             <input
               ref={fileInput}
               type="file"
@@ -251,7 +246,7 @@ export default function VizuMultilevelHoerenAudioManager() {
           </div>
           <AdminButton onClick={() => uploadMutation.mutate()} disabled={!file || uploadMutation.isPending}>
             <Upload size={15} />
-            {uploadMutation.isPending ? "Wird hochgeladen..." : "Audio hochladen"}
+            {uploadMutation.isPending ? tx("Wird hochgeladen...") : tx("Audio hochladen")}
           </AdminButton>
         </div>
         {message && (

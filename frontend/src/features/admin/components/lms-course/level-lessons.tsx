@@ -9,14 +9,15 @@ import { AdminButton, AdminCard, AdminInput, AdminPageHeader, AdminSelect } from
 import { lmsAdminError, reorderLessons, type AdminLessonCard } from "@/features/admin/services/lms-course-service";
 
 import { adminLmsKeys, useAdminLevelLessons, useCanEditCourses } from "./use-admin-lms";
+import { tx } from "@/lib/i18n/tx";
 
 const PAGE_SIZE = 15;
 
 export function PublishBadge({ published }: { published: boolean }) {
   return published ? (
-    <span className="rounded-full bg-emerald-500/10 px-2.5 py-1 text-xs font-semibold text-emerald-500">Veröffentlicht</span>
+    <span className="rounded-full bg-emerald-500/10 px-2.5 py-1 text-xs font-semibold text-emerald-500">{tx("Veröffentlicht")}</span>
   ) : (
-    <span className="rounded-full bg-[var(--admin-hover)] px-2.5 py-1 text-xs font-semibold text-[var(--admin-text-muted)]">Entwurf</span>
+    <span className="rounded-full bg-[var(--admin-hover)] px-2.5 py-1 text-xs font-semibold text-[var(--admin-text-muted)]">{tx("Entwurf")}</span>
   );
 }
 
@@ -57,7 +58,7 @@ export default function LevelLessons({ level }: { level: string }) {
       await reorderLessons(code, ids);
       await queryClient.invalidateQueries({ queryKey: adminLmsKeys.level(code) });
     } catch (err) {
-      setMessage(lmsAdminError(err, "Reihenfolge konnte nicht gespeichert werden."));
+      setMessage(lmsAdminError(err, tx("Reihenfolge konnte nicht gespeichert werden.")));
     } finally {
       setBusy(false);
     }
@@ -66,18 +67,18 @@ export default function LevelLessons({ level }: { level: string }) {
   return (
     <div className="space-y-5">
       <Link href="/admin/kurse" className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--admin-text-secondary)] hover:text-[var(--admin-text-primary)]">
-        <ArrowLeft size={15} /> Kurse A1–C1
+        <ArrowLeft size={15} />{" "}{tx("Kurse A1–C1")}
       </Link>
       <AdminPageHeader
-        title={`${code} — Lektionen`}
-        description={data ? `${data.lessons_existing} von ${data.lessons_target} Lektionen angelegt · ${data.lessons_published} veröffentlicht` : undefined}
+        title={tx("{0} — Lektionen", code)}
+        description={data ? tx("{0} von {1} Lektionen angelegt · {2} veröffentlicht", data.lessons_existing, data.lessons_target, data.lessons_published) : undefined}
       />
 
-      {isLoading && <p className="text-sm text-[var(--admin-text-muted)]">Wird geladen...</p>}
+      {isLoading && <p className="text-sm text-[var(--admin-text-muted)]">{tx("Wird geladen...")}</p>}
       {error ? (
         <AdminCard>
-          <p className="text-sm text-[var(--admin-danger)]">{lmsAdminError(error, "Lektionen konnten nicht geladen werden.")}</p>
-          <AdminButton variant="secondary" className="mt-3" onClick={() => refetch()}>Erneut versuchen</AdminButton>
+          <p className="text-sm text-[var(--admin-danger)]">{lmsAdminError(error, tx("Lektionen konnten nicht geladen werden."))}</p>
+          <AdminButton variant="secondary" className="mt-3" onClick={() => refetch()}>{tx("Erneut versuchen")}</AdminButton>
         </AdminCard>
       ) : null}
 
@@ -86,33 +87,33 @@ export default function LevelLessons({ level }: { level: string }) {
           <div className="flex flex-wrap items-center gap-3">
             <div className="relative w-full max-w-xs">
               <Search size={14} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[var(--admin-text-muted)]" />
-              <AdminInput className="pl-8" value={query} placeholder="Titel oder Nummer suchen…" aria-label="Lektion suchen"
+              <AdminInput className="pl-8" value={query} placeholder={tx("Titel oder Nummer suchen…")} aria-label={tx("Lektion suchen")}
                           onChange={(e) => { setQuery(e.target.value); setPage(1); }} data-testid="admin-lesson-search" />
             </div>
-            <AdminSelect value={filter} aria-label="Status" onChange={(e) => { setFilter(e.target.value as typeof filter); setPage(1); }} className="w-44">
-              <option value="all">Alle</option>
-              <option value="draft">Entwürfe</option>
-              <option value="published">Veröffentlicht</option>
+            <AdminSelect value={filter} aria-label={tx("Status")} onChange={(e) => { setFilter(e.target.value as typeof filter); setPage(1); }} className="w-44">
+              <option value="all">{tx("Alle")}</option>
+              <option value="draft">{tx("Entwürfe")}</option>
+              <option value="published">{tx("Veröffentlicht")}</option>
             </AdminSelect>
-            <span className="text-sm text-[var(--admin-text-muted)]">{filtered.length} Lektionen</span>
-            {canEdit && !reorderable && <span className="text-xs text-[var(--admin-text-muted)]">Reihenfolge ändern: Suche und Filter leeren.</span>}
+            <span className="text-sm text-[var(--admin-text-muted)]">{tx("{0} Lektionen", filtered.length)}</span>
+            {canEdit && !reorderable && <span className="text-xs text-[var(--admin-text-muted)]">{tx("Reihenfolge ändern: Suche und Filter leeren.")}</span>}
           </div>
           {message && <p className="text-sm text-[var(--admin-danger)]" role="alert">{message}</p>}
 
           {lessons.length === 0 ? (
-            <AdminCard><p className="text-center text-sm text-[var(--admin-text-muted)]">Noch keine Lektionen — unter „Kurse A1–C1“ die Struktur anlegen.</p></AdminCard>
+            <AdminCard><p className="text-center text-sm text-[var(--admin-text-muted)]">{tx("Noch keine Lektionen — unter „Kurse A1–C1“ die Struktur anlegen.")}</p></AdminCard>
           ) : (
             <div className="overflow-x-auto rounded-2xl bg-[var(--admin-card)] ring-1 ring-[var(--admin-border)]">
               <table className="w-full min-w-[760px] text-left text-sm" data-testid="admin-lesson-table">
                 <thead>
                   <tr className="border-b border-[var(--admin-border)] text-xs uppercase tracking-wide text-[var(--admin-text-muted)]">
                     <th className="px-4 py-2.5">#</th>
-                    <th className="px-3 py-2.5">Titel</th>
-                    <th className="px-3 py-2.5">Status</th>
-                    <th className="px-3 py-2.5">Kompetenzen</th>
-                    <th className="px-3 py-2.5">Videos</th>
-                    <th className="px-3 py-2.5">Materialien</th>
-                    <th className="px-3 py-2.5">Zugang</th>
+                    <th className="px-3 py-2.5">{tx("Titel")}</th>
+                    <th className="px-3 py-2.5">{tx("Status")}</th>
+                    <th className="px-3 py-2.5">{tx("Kompetenzen")}</th>
+                    <th className="px-3 py-2.5">{tx("Videos")}</th>
+                    <th className="px-3 py-2.5">{tx("Materialien")}</th>
+                    <th className="px-3 py-2.5">{tx("Zugang")}</th>
                     <th className="w-32" />
                   </tr>
                 </thead>
@@ -127,24 +128,24 @@ export default function LevelLessons({ level }: { level: string }) {
                           {l.description && <p className="line-clamp-1 text-xs text-[var(--admin-text-muted)]">{l.description}</p>}
                         </td>
                         <td className="px-3 py-2.5"><PublishBadge published={l.is_published} /></td>
-                        <td className="px-3 py-2.5 text-[var(--admin-text-secondary)]">{l.competencies_published} / 10 sichtbar</td>
+                        <td className="px-3 py-2.5 text-[var(--admin-text-secondary)]">{tx("{0} / 10 sichtbar", l.competencies_published)}</td>
                         <td className="px-3 py-2.5 text-[var(--admin-text-secondary)]">{l.videos_published} / {l.videos}</td>
                         <td className="px-3 py-2.5 text-[var(--admin-text-secondary)]">{l.resources}</td>
                         <td className="px-3 py-2.5 text-xs">
-                          {l.access_override === "LOCKED" ? <span className="inline-flex items-center gap-1 text-amber-500"><Lock size={12} /> gesperrt</span>
-                            : l.access_override === "OPEN" ? <span className="inline-flex items-center gap-1 text-emerald-500"><Unlock size={12} /> geöffnet</span>
-                            : <span className="text-[var(--admin-text-muted)]">Standard</span>}
+                          {l.access_override === "LOCKED" ? <span className="inline-flex items-center gap-1 text-amber-500"><Lock size={12} />{" "}{tx("gesperrt")}</span>
+                            : l.access_override === "OPEN" ? <span className="inline-flex items-center gap-1 text-emerald-500"><Unlock size={12} />{" "}{tx("geöffnet")}</span>
+                            : <span className="text-[var(--admin-text-muted)]">{tx("Standard")}</span>}
                         </td>
                         <td className="px-2 py-2.5 text-right">
                           {reorderable && (
                             <>
-                              <AdminButton size="sm" variant="ghost" aria-label="Nach oben" disabled={busy || index === 0} onClick={() => move(l, -1)} data-testid="admin-lesson-up"><ArrowUp size={13} /></AdminButton>
-                              <AdminButton size="sm" variant="ghost" aria-label="Nach unten" disabled={busy || index === lessons.length - 1} onClick={() => move(l, 1)}><ArrowDown size={13} /></AdminButton>
+                              <AdminButton size="sm" variant="ghost" aria-label={tx("Nach oben")} disabled={busy || index === 0} onClick={() => move(l, -1)} data-testid="admin-lesson-up"><ArrowUp size={13} /></AdminButton>
+                              <AdminButton size="sm" variant="ghost" aria-label={tx("Nach unten")} disabled={busy || index === lessons.length - 1} onClick={() => move(l, 1)}><ArrowDown size={13} /></AdminButton>
                             </>
                           )}
-                          <Link href={`/admin/kurse/lektion/${l.id}`} aria-label="Bearbeiten" data-testid="admin-lesson-edit"
+                          <Link href={`/admin/kurse/lektion/${l.id}`} aria-label={tx("Bearbeiten")} data-testid="admin-lesson-edit"
                                 className="ml-1 inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-[var(--admin-primary)] hover:bg-[var(--admin-hover)]">
-                            <Pencil size={13} /> {canEdit ? "Bearbeiten" : "Ansehen"}
+                            <Pencil size={13} /> {canEdit ? tx("Bearbeiten") : tx("Ansehen")}
                           </Link>
                         </td>
                       </tr>
@@ -157,9 +158,9 @@ export default function LevelLessons({ level }: { level: string }) {
 
           {pages > 1 && (
             <div className="flex items-center justify-center gap-2 text-sm" data-testid="admin-lesson-pagination">
-              <AdminButton size="sm" variant="secondary" disabled={current === 1} onClick={() => setPage(current - 1)}>Zurück</AdminButton>
-              <span className="text-[var(--admin-text-secondary)]">Seite {current} / {pages}</span>
-              <AdminButton size="sm" variant="secondary" disabled={current === pages} onClick={() => setPage(current + 1)}>Weiter</AdminButton>
+              <AdminButton size="sm" variant="secondary" disabled={current === 1} onClick={() => setPage(current - 1)}>{tx("Zurück")}</AdminButton>
+              <span className="text-[var(--admin-text-secondary)]">{tx("Seite {0} / {1}", current, pages)}</span>
+              <AdminButton size="sm" variant="secondary" disabled={current === pages} onClick={() => setPage(current + 1)}>{tx("Weiter")}</AdminButton>
             </div>
           )}
         </>

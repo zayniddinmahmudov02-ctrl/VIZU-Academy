@@ -15,6 +15,7 @@ import {
 
 import { AdminCard } from "@/components/admin/admin-ui";
 import type { DashboardKPIs } from "@/features/admin/types/enterprise-dashboard.types";
+import { tx } from "@/lib/i18n/tx";
 
 function formatCurrency(value: number): string {
   return `${value.toLocaleString("de-DE")} UZS`;
@@ -29,15 +30,15 @@ interface KpiDef {
 
 const KPI_DEFS: KpiDef[] = [
   // accounts of every role (students, staff, test accounts); the student numbers are in the "Schüler" block above
-  { key: "total_users", label: "Konten gesamt (alle Rollen)", icon: Users },
-  { key: "active_users_30d", label: "Konten mit Login (30 T.)", icon: UserCheck },
-  { key: "premium_members", label: "Premium Members", icon: Crown },
-  { key: "course_buyers", label: "Kurskäufer (bestätigt)", icon: ShoppingBag },
-  { key: "total_revenue", label: "Total Revenue", icon: Wallet, format: formatCurrency },
-  { key: "active_courses", label: "Active Courses", icon: BookOpen },
-  { key: "total_model_tests", label: "Model Tests", icon: ClipboardCheck },
-  { key: "certificates_issued", label: "Certificates Issued", icon: Award },
-  { key: "todays_registrations", label: "Neue Konten heute", icon: Calendar },
+  { key: "total_users", get label() { return tx("Konten gesamt (alle Rollen)"); }, icon: Users },
+  { key: "active_users_30d", get label() { return tx("Konten mit Login (30 T.)"); }, icon: UserCheck },
+  { key: "premium_members", get label() { return tx("Premium Members"); }, icon: Crown },
+  { key: "course_buyers", get label() { return tx("Kurskäufer (bestätigt)"); }, icon: ShoppingBag },
+  { key: "total_revenue", get label() { return tx("Total Revenue"); }, icon: Wallet, format: formatCurrency },
+  { key: "active_courses", get label() { return tx("Active Courses"); }, icon: BookOpen },
+  { key: "total_model_tests", get label() { return tx("Model Tests"); }, icon: ClipboardCheck },
+  { key: "certificates_issued", get label() { return tx("Certificates Issued"); }, icon: Award },
+  { key: "todays_registrations", get label() { return tx("Neue Konten heute"); }, icon: Calendar },
 ];
 
 export function KpiCardsSkeleton() {

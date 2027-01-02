@@ -13,42 +13,43 @@ import {
   updateLanguageSettings,
 } from "@/features/admin/services/language-management-service";
 import type { LanguageSettings } from "@/features/admin/types/language.types";
+import { tx } from "@/lib/i18n/tx";
 
 const TOGGLE_GROUPS: { title: string; keys: (keyof Omit<LanguageSettings, "language_id">)[] }[] = [
   {
-    title: "Kompetenzen",
+    get title() { return tx("Kompetenzen"); },
     keys: ["vocabulary_enabled", "grammar_enabled", "reading_enabled", "listening_enabled", "writing_enabled", "speaking_enabled"],
   },
   {
-    title: "Bewertung & Prüfungen",
+    get title() { return tx("Bewertung & Prüfungen"); },
     keys: ["homework_enabled", "quiz_enabled", "mock_exams_enabled", "certificates_enabled"],
   },
   {
-    title: "KI-Funktionen",
+    get title() { return tx("KI-Funktionen"); },
     keys: ["ai_writing_enabled", "ai_speaking_enabled"],
   },
   {
-    title: "Plattform",
+    get title() { return tx("Plattform"); },
     keys: ["leaderboard_enabled", "video_lessons_enabled", "media_library_enabled"],
   },
 ];
 
 const LABELS: Record<string, string> = {
-  certificates_enabled: "Certificates",
-  leaderboard_enabled: "Leaderboard",
-  vocabulary_enabled: "Vocabulary",
-  grammar_enabled: "Grammar",
-  reading_enabled: "Reading",
-  listening_enabled: "Listening",
-  writing_enabled: "Writing",
-  speaking_enabled: "Speaking",
-  homework_enabled: "Homework",
-  quiz_enabled: "Quiz",
-  ai_writing_enabled: "AI Writing",
-  ai_speaking_enabled: "AI Speaking",
-  mock_exams_enabled: "Mock Exams",
-  video_lessons_enabled: "Video Lessons",
-  media_library_enabled: "Media Library",
+  get certificates_enabled() { return tx("Certificates"); },
+  get leaderboard_enabled() { return tx("Leaderboard"); },
+  get vocabulary_enabled() { return tx("Vocabulary"); },
+  get grammar_enabled() { return tx("Grammar"); },
+  get reading_enabled() { return tx("Reading"); },
+  get listening_enabled() { return tx("Listening"); },
+  get writing_enabled() { return tx("Writing"); },
+  get speaking_enabled() { return tx("Speaking"); },
+  get homework_enabled() { return tx("Homework"); },
+  get quiz_enabled() { return tx("Quiz"); },
+  get ai_writing_enabled() { return tx("AI Writing"); },
+  get ai_speaking_enabled() { return tx("AI Speaking"); },
+  get mock_exams_enabled() { return tx("Mock Exams"); },
+  get video_lessons_enabled() { return tx("Video Lessons"); },
+  get media_library_enabled() { return tx("Media Library"); },
 };
 
 export default function LanguageSettingsPage() {
@@ -67,16 +68,16 @@ export default function LanguageSettingsPage() {
         className="mb-4 inline-flex items-center gap-1.5 text-sm text-[var(--admin-text-muted)] hover:text-[var(--admin-text-primary)]"
       >
         <ArrowLeft size={14} />
-        Languages
+        {tx("Languages")}
       </Link>
 
       <AdminPageHeader
-        title={`Einstellungen — ${language?.name ?? ""}`}
-        description="Feature-Toggles für diese Sprache."
+        title={tx("Einstellungen — {0}", language?.name ?? "")}
+        description={tx("Feature-Toggles für diese Sprache.")}
       />
 
       {isLoading || !settings ? (
-        <p className="text-sm text-[var(--admin-text-muted)]">Wird geladen...</p>
+        <p className="text-sm text-[var(--admin-text-muted)]">{tx("Wird geladen...")}</p>
       ) : (
         <LanguageSettingsForm id={id} settings={settings} />
       )}
@@ -110,7 +111,7 @@ function LanguageSettingsForm({ id, settings }: { id: string; settings: Language
     <div>
       <div className="mb-6 flex justify-end">
         <AdminButton onClick={handleSave} disabled={saving}>
-          {saving ? "Wird gespeichert..." : saved ? "Gespeichert ✓" : "Speichern"}
+          {saving ? tx("Wird gespeichert...") : saved ? tx("Gespeichert ✓") : tx("Speichern")}
         </AdminButton>
       </div>
 

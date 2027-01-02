@@ -11,6 +11,7 @@ import type { MediaAsset } from "@/features/admin/types/content.types";
 import { AdminButton } from "./admin-ui";
 import FormDialog from "./form-dialog";
 import UploadProgressPanel from "./upload-progress-panel";
+import { tx } from "@/lib/i18n/tx";
 
 interface Props {
   value: string | null;
@@ -67,7 +68,7 @@ export default function FileUploadField({ value, onChange, folder, accept, label
           <button
             type="button"
             onClick={() => onChange("")}
-            aria-label="Entfernen"
+            aria-label={tx("Entfernen")}
             className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-[var(--admin-text-muted)] hover:bg-[var(--admin-hover)] hover:text-[var(--admin-danger)]"
           >
             <X size={14} />
@@ -83,7 +84,7 @@ export default function FileUploadField({ value, onChange, folder, accept, label
             onClick={() => inputRef.current?.click()}
           >
             {uploading ? <Loader2 size={14} className="animate-spin" /> : <Upload size={14} />}
-            {uploading ? "Wird hochgeladen..." : "Neu hochladen"}
+            {uploading ? tx("Wird hochgeladen...") : tx("Neu hochladen")}
           </AdminButton>
           <AdminButton
             type="button"
@@ -92,7 +93,7 @@ export default function FileUploadField({ value, onChange, folder, accept, label
             onClick={() => setBrowseOpen(true)}
           >
             <FolderOpen size={14} />
-            Vorhandene auswählen
+            {tx("Vorhandene auswählen")}
           </AdminButton>
           <input
             ref={inputRef}
@@ -108,7 +109,7 @@ export default function FileUploadField({ value, onChange, folder, accept, label
         <div className="mt-2">
           <UploadProgressPanel
             progress={progress}
-            label={folder === "audio" ? "Audio wird hochgeladen..." : "Wird hochgeladen..."}
+            label={folder === "audio" ? tx("Audio wird hochgeladen...") : tx("Wird hochgeladen...")}
             onCancel={uploading ? cancel : undefined}
             onRetry={progress.state === "ERROR" ? handleRetry : undefined}
           />
@@ -149,7 +150,7 @@ function MediaBrowseDialog({
     <FormDialog
       open={open}
       onOpenChange={onOpenChange}
-      title="Vorhandene Datei auswählen"
+      title={tx("Vorhandene Datei auswählen")}
       size="lg"
     >
       {isLoading && (
@@ -160,7 +161,7 @@ function MediaBrowseDialog({
 
       {!isLoading && (!data || data.length === 0) && (
         <p className="py-10 text-center text-sm text-[var(--admin-text-muted)]">
-          Keine Dateien in diesem Ordner gefunden.
+          {tx("Keine Dateien in diesem Ordner gefunden.")}
         </p>
       )}
 

@@ -36,13 +36,14 @@ import {
 } from "@/features/profile/validation/profile.schema";
 import { useHasMounted } from "@/hooks/use-mounted";
 import { removeRefreshToken, removeToken } from "@/lib/token";
+import { tx } from "@/lib/i18n/tx";
 
 export default function AdminSettingsPage() {
   const { user } = useCurrentUser();
 
   return (
     <div>
-      <AdminPageHeader title="Settings" description="Admin-Profil, Passwort und Erscheinungsbild." />
+      <AdminPageHeader title={tx("Settings")} description={tx("Admin-Profil, Passwort und Erscheinungsbild.")} />
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <AvatarCard user={user} />
@@ -74,11 +75,11 @@ function AvatarCard({ user }: { user: ReturnType<typeof useCurrentUser>["user"] 
     if (!file) return;
 
     if (!ALLOWED_PHOTO_TYPES.includes(file.type)) {
-      setError("Bitte wähle ein JPG-, PNG- oder WEBP-Bild.");
+      setError(tx("Bitte wähle ein JPG-, PNG- oder WEBP-Bild."));
       return;
     }
     if (file.size > MAX_PHOTO_SIZE_BYTES) {
-      setError("Das Bild darf maximal 5 MB groß sein.");
+      setError(tx("Das Bild darf maximal 5 MB groß sein."));
       return;
     }
 
@@ -93,7 +94,7 @@ function AvatarCard({ user }: { user: ReturnType<typeof useCurrentUser>["user"] 
         URL.revokeObjectURL(preview.url);
         setPreview(null);
       },
-      onError: () => setError("Hochladen fehlgeschlagen."),
+      onError: () => setError(tx("Hochladen fehlgeschlagen.")),
     });
   }
 
@@ -107,7 +108,7 @@ function AvatarCard({ user }: { user: ReturnType<typeof useCurrentUser>["user"] 
 
   return (
     <AdminCard>
-      <h3 className="mb-4 text-sm font-semibold text-[var(--admin-text-primary)]">Admin-Avatar</h3>
+      <h3 className="mb-4 text-sm font-semibold text-[var(--admin-text-primary)]">{tx("Admin-Avatar")}</h3>
 
       <input
         ref={fileInputRef}
@@ -122,7 +123,7 @@ function AvatarCard({ user }: { user: ReturnType<typeof useCurrentUser>["user"] 
           type="button"
           onClick={() => fileInputRef.current?.click()}
           className="group relative rounded-full outline-none"
-          aria-label="Profilbild ändern"
+          aria-label={tx("Profilbild ändern")}
         >
           {preview ? (
             <img src={preview.url} alt={name} className="h-16 w-16 rounded-full object-cover" />
@@ -146,17 +147,17 @@ function AvatarCard({ user }: { user: ReturnType<typeof useCurrentUser>["user"] 
             <div className="flex gap-2">
               <AdminButton size="sm" onClick={confirmUpload} disabled={uploadPhoto.isPending}>
                 <Upload size={13} />
-                {uploadPhoto.isPending ? "Wird gespeichert..." : "Speichern"}
+                {uploadPhoto.isPending ? tx("Wird gespeichert...") : tx("Speichern")}
               </AdminButton>
               <AdminButton size="sm" variant="ghost" onClick={cancelPreview} disabled={uploadPhoto.isPending}>
-                Abbrechen
+                {tx("Abbrechen")}
               </AdminButton>
             </div>
           ) : (
             <div className="flex gap-2">
               <AdminButton size="sm" variant="secondary" onClick={() => fileInputRef.current?.click()}>
                 <Upload size={13} />
-                {user?.profileImage ? "Ersetzen" : "Hochladen"}
+                {user?.profileImage ? tx("Ersetzen") : tx("Hochladen")}
               </AdminButton>
               {user?.profileImage && (
                 <AdminButton
@@ -166,13 +167,13 @@ function AvatarCard({ user }: { user: ReturnType<typeof useCurrentUser>["user"] 
                   disabled={removePhoto.isPending}
                 >
                   <Trash2 size={13} />
-                  Entfernen
+                  {tx("Entfernen")}
                 </AdminButton>
               )}
             </div>
           )}
 
-          <p className="text-xs text-[var(--admin-text-muted)]">JPG, PNG oder WEBP, maximal 5 MB.</p>
+          <p className="text-xs text-[var(--admin-text-muted)]">{tx("JPG, PNG oder WEBP, maximal 5 MB.")}</p>
         </div>
       </div>
     </AdminCard>
@@ -217,49 +218,49 @@ function ProfileInfoCard({ user }: { user: ReturnType<typeof useCurrentUser>["us
     <AdminCard>
       <h3 className="mb-4 flex items-center gap-2 text-sm font-semibold text-[var(--admin-text-primary)]">
         <IdCard size={15} />
-        Profilinformationen
+        {tx("Profilinformationen")}
       </h3>
 
       <form onSubmit={handleSubmit(onSubmit)} className="grid gap-4 sm:grid-cols-2">
         {updateProfile.isError && (
           <div className="flex items-center gap-2 rounded-lg bg-[var(--admin-danger)]/10 px-4 py-2.5 text-sm text-[var(--admin-danger)] sm:col-span-2">
             <AlertCircle size={15} />
-            {getErrorMessage(updateProfile.error, "Speichern fehlgeschlagen.")}
+            {getErrorMessage(updateProfile.error, tx("Speichern fehlgeschlagen."))}
           </div>
         )}
         {success && (
           <div className="flex items-center gap-2 rounded-lg bg-[var(--admin-accent)]/10 px-4 py-2.5 text-sm text-[var(--admin-accent)] sm:col-span-2">
             <CheckCircle2 size={15} />
-            Profil aktualisiert.
+            {tx("Profil aktualisiert.")}
           </div>
         )}
 
         <div>
-          <AdminLabel>Vorname</AdminLabel>
+          <AdminLabel>{tx("Vorname")}</AdminLabel>
           <AdminInput {...register("firstName")} />
           {errors.firstName && <p className="mt-1 text-xs text-[var(--admin-danger)]">{errors.firstName.message}</p>}
         </div>
         <div>
-          <AdminLabel>Nachname</AdminLabel>
+          <AdminLabel>{tx("Nachname")}</AdminLabel>
           <AdminInput {...register("lastName")} />
           {errors.lastName && <p className="mt-1 text-xs text-[var(--admin-danger)]">{errors.lastName.message}</p>}
         </div>
         <div>
-          <AdminLabel>Telefonnummer</AdminLabel>
+          <AdminLabel>{tx("Telefonnummer")}</AdminLabel>
           <AdminInput {...register("phoneNumber")} />
           {errors.phoneNumber && (
             <p className="mt-1 text-xs text-[var(--admin-danger)]">{errors.phoneNumber.message}</p>
           )}
         </div>
         <div>
-          <AdminLabel>Land</AdminLabel>
+          <AdminLabel>{tx("Land")}</AdminLabel>
           <AdminInput {...register("country")} />
           {errors.country && <p className="mt-1 text-xs text-[var(--admin-danger)]">{errors.country.message}</p>}
         </div>
 
         <div className="sm:col-span-2">
           <AdminButton type="submit" size="sm" disabled={updateProfile.isPending || !isDirty}>
-            {updateProfile.isPending ? "Wird gespeichert..." : "Speichern"}
+            {updateProfile.isPending ? tx("Wird gespeichert...") : tx("Speichern")}
           </AdminButton>
         </div>
       </form>
@@ -274,11 +275,11 @@ function ThemeCard() {
 
   return (
     <AdminCard>
-      <h3 className="mb-4 text-sm font-semibold text-[var(--admin-text-primary)]">Erscheinungsbild</h3>
+      <h3 className="mb-4 text-sm font-semibold text-[var(--admin-text-primary)]">{tx("Erscheinungsbild")}</h3>
       <div className="flex items-center justify-between rounded-lg bg-[var(--admin-hover)] px-4 py-3">
         <span className="flex items-center gap-2.5 text-sm text-[var(--admin-text-secondary)]">
           {isDark ? <Moon size={15} /> : <Sun size={15} />}
-          {isDark ? "Dunkel" : "Hell"}
+          {isDark ? tx("Dunkel") : tx("Hell")}
         </span>
         <button
           type="button"
@@ -297,8 +298,7 @@ function ThemeCard() {
         </button>
       </div>
       <p className="mt-2.5 text-xs text-[var(--admin-text-muted)]">
-        Die Einstellung wird sofort angewendet und im Browser gespeichert — auch nach Neuladen,
-        Ab- und Anmelden.
+        {tx("Die Einstellung wird sofort angewendet und im Browser gespeichert — auch nach Neuladen, Ab- und Anmelden.")}
       </p>
     </AdminCard>
   );
@@ -340,25 +340,25 @@ function PasswordCard() {
     <AdminCard className="lg:col-span-2">
       <h3 className="mb-1 flex items-center gap-2 text-sm font-semibold text-[var(--admin-text-primary)]">
         <ShieldCheck size={15} />
-        Passwort ändern
+        {tx("Passwort ändern")}
       </h3>
 
       {success ? (
         <div className="mt-4 flex items-center gap-2 rounded-lg bg-[var(--admin-accent)]/10 px-4 py-3 text-sm text-[var(--admin-accent)]">
           <CheckCircle2 size={16} />
-          Passwort geändert. Andere angemeldete Geräte wurden abgemeldet.
+          {tx("Passwort geändert. Andere angemeldete Geräte wurden abgemeldet.")}
         </div>
       ) : (
         <form onSubmit={handleSubmit(onSubmit)} className="mt-4 grid gap-4 sm:grid-cols-3">
           {changePassword.isError && (
             <div className="flex items-center gap-2 rounded-lg bg-[var(--admin-danger)]/10 px-4 py-2.5 text-sm text-[var(--admin-danger)] sm:col-span-3">
               <AlertCircle size={15} />
-              {getErrorMessage(changePassword.error, "Das aktuelle Passwort ist falsch.")}
+              {getErrorMessage(changePassword.error, tx("Das aktuelle Passwort ist falsch."))}
             </div>
           )}
 
           <PasswordField
-            label="Aktuelles Passwort"
+            label={tx("Aktuelles Passwort")}
             show={showCurrent}
             onToggle={() => setShowCurrent((v) => !v)}
             error={errors.currentPassword?.message}
@@ -366,7 +366,7 @@ function PasswordCard() {
             inputProps={register("currentPassword")}
           />
           <PasswordField
-            label="Neues Passwort"
+            label={tx("Neues Passwort")}
             show={showNew}
             onToggle={() => setShowNew((v) => !v)}
             error={errors.newPassword?.message}
@@ -374,7 +374,7 @@ function PasswordCard() {
             inputProps={register("newPassword")}
           />
           <PasswordField
-            label="Bestätigen"
+            label={tx("Bestätigen")}
             show={showConfirm}
             onToggle={() => setShowConfirm((v) => !v)}
             error={errors.confirmPassword?.message}
@@ -384,7 +384,7 @@ function PasswordCard() {
 
           <div className="sm:col-span-3">
             <AdminButton type="submit" size="sm" disabled={changePassword.isPending}>
-              {changePassword.isPending ? "Wird gespeichert..." : "Passwort ändern"}
+              {changePassword.isPending ? tx("Wird gespeichert...") : tx("Passwort ändern")}
             </AdminButton>
           </div>
         </form>

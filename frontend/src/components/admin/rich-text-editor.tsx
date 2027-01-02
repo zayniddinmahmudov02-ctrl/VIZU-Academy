@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 
 import { cn } from "@/lib/utils";
+import { tx } from "@/lib/i18n/tx";
 
 interface Props {
   value: string;
@@ -26,12 +27,12 @@ const TOOLBAR_BUTTONS: {
   label: string;
   value?: string;
 }[] = [
-  { command: "bold", icon: Bold, label: "Fett" },
-  { command: "italic", icon: Italic, label: "Kursiv" },
-  { command: "underline", icon: Underline, label: "Unterstrichen" },
-  { command: "formatBlock", icon: Heading2, label: "Überschrift", value: "h3" },
-  { command: "insertUnorderedList", icon: List, label: "Aufzählung" },
-  { command: "insertOrderedList", icon: ListOrdered, label: "Nummerierte Liste" },
+  { command: "bold", icon: Bold, get label() { return tx("Fett"); } },
+  { command: "italic", icon: Italic, get label() { return tx("Kursiv"); } },
+  { command: "underline", icon: Underline, get label() { return tx("Unterstrichen"); } },
+  { command: "formatBlock", icon: Heading2, get label() { return tx("Überschrift"); }, value: "h3" },
+  { command: "insertUnorderedList", icon: List, get label() { return tx("Aufzählung"); } },
+  { command: "insertOrderedList", icon: ListOrdered, get label() { return tx("Nummerierte Liste"); } },
 ];
 
 /** A lightweight, dependency-free rich text editor for lesson content
@@ -58,7 +59,7 @@ export default function RichTextEditor({ value, onChange, placeholder, className
   }
 
   function handleInsertImage() {
-    const url = window.prompt("Bild-URL einfügen:");
+    const url = window.prompt(tx("Bild-URL einfügen:"));
     if (url) exec("insertImage", url);
   }
 
@@ -79,7 +80,7 @@ export default function RichTextEditor({ value, onChange, placeholder, className
         ))}
         <button
           type="button"
-          title="Bild einfügen"
+          title={tx("Bild einfügen")}
           onMouseDown={(e) => e.preventDefault()}
           onClick={handleInsertImage}
           className="flex h-8 w-8 items-center justify-center rounded-md text-[var(--admin-text-secondary)] transition hover:bg-[var(--admin-hover)] hover:text-[var(--admin-primary)]"

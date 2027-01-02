@@ -16,6 +16,7 @@ import SpeakingManager from "@/features/admin/components/managers/speaking-manag
 import VideoManager from "@/features/admin/components/managers/video-manager";
 import WritingManager from "@/features/admin/components/managers/writing-manager";
 import { getLesson } from "@/features/admin/services/lessons-service";
+import { tx } from "@/lib/i18n/tx";
 
 export default function LessonEditorPage() {
   const params = useParams<{ lessonId: string }>();
@@ -37,15 +38,15 @@ export default function LessonEditorPage() {
         className="mb-4 flex items-center gap-1.5 text-sm font-medium text-[var(--admin-text-secondary)] hover:text-[var(--admin-text-primary)]"
       >
         <ArrowLeft size={15} />
-        Zurück zu Lektionen
+        {tx("Zurück zu Lektionen")}
       </button>
 
       <div className="mb-6">
         <h1 className="text-2xl font-bold tracking-tight text-[var(--admin-text-primary)]">
-          {lesson ? `${lesson.number}. ${lesson.title}` : "Lektion wird geladen..."}
+          {lesson ? `${lesson.number}. ${lesson.title}` : tx("Lektion wird geladen...")}
         </h1>
         <p className="mt-1 text-sm text-[var(--admin-text-secondary)]">
-          Verwalte alle Inhalte dieser Lektion.
+          {tx("Verwalte alle Inhalte dieser Lektion.")}
         </p>
       </div>
 
@@ -58,27 +59,27 @@ export default function LessonEditorPage() {
       <AdminTabs
         defaultValue={initialTab}
         tabs={[
-          { value: "video", label: "Videokurs", content: <VideoManager lessonId={lessonId} /> },
-          { value: "frage", label: "Frage des Themas", content: <SpeakingManager lessonId={lessonId} kind="FRAGE" /> },
-          { value: "grammatik", label: "Grammatik", content: <GrammarManager lessonId={lessonId} /> },
-          { value: "lesen", label: "Lesen", content: <LesenManager lessonId={lessonId} /> },
-          { value: "hoeren", label: "Hören", content: <HoerenManager lessonId={lessonId} /> },
-          { value: "writing", label: "Schreiben", content: <WritingManager lessonId={lessonId} /> },
-          { value: "speaking", label: "Sprechen", content: <SpeakingManager lessonId={lessonId} /> },
-          { value: "wortschatz", label: "Wortschatz", content: <WordManager lessonId={lessonId} /> },
+          { value: "video", label: tx("Videokurs"), content: <VideoManager lessonId={lessonId} /> },
+          { value: "frage", label: tx("Frage des Themas"), content: <SpeakingManager lessonId={lessonId} kind="FRAGE" /> },
+          { value: "grammatik", label: tx("Grammatik"), content: <GrammarManager lessonId={lessonId} /> },
+          { value: "lesen", label: tx("Lesen"), content: <LesenManager lessonId={lessonId} /> },
+          { value: "hoeren", label: tx("Hören"), content: <HoerenManager lessonId={lessonId} /> },
+          { value: "writing", label: tx("Schreiben"), content: <WritingManager lessonId={lessonId} /> },
+          { value: "speaking", label: tx("Sprechen"), content: <SpeakingManager lessonId={lessonId} /> },
+          { value: "wortschatz", label: tx("Wortschatz"), content: <WordManager lessonId={lessonId} /> },
           {
             value: "yakuniy",
-            label: "Yakuniy Test",
-            content: <ExerciseManager lessonId={lessonId} skill="YAKUNIY" label="Yakuniy Test" />,
+            label: tx("Yakuniy Test"),
+            content: <ExerciseManager lessonId={lessonId} skill="YAKUNIY" label={tx("Yakuniy Test")} />,
           },
           {
             value: "results",
-            label: "Schülerergebnisse",
+            label: tx("Schülerergebnisse"),
             content: (
               <div className="space-y-10">
                 <SkillResultsAdmin lessonId={lessonId} />
                 <div>
-                  <h3 className="mb-3 text-base font-bold text-[var(--admin-text-primary)]">Punkteübersicht pro Schüler (100-Punkte-Lektion)</h3>
+                  <h3 className="mb-3 text-base font-bold text-[var(--admin-text-primary)]">{tx("Punkteübersicht pro Schüler (100-Punkte-Lektion)")}</h3>
                   <LessonResultsManager lessonId={lessonId} />
                 </div>
               </div>

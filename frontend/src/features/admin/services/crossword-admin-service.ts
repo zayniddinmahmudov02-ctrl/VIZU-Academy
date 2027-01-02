@@ -1,5 +1,6 @@
 import { apiErrorMessage } from "@/features/admin/services/lesson-skills-admin-service";
 import { api } from "@/services/api";
+import { tx } from "@/lib/i18n/tx";
 
 const BASE = "/api/v1/admin/games/crossword";
 
@@ -162,43 +163,43 @@ export function explainIssue(code: string): string {
   const name = at < 0 ? code : code.slice(0, at);
   const arg = at < 0 ? "" : code.slice(at + 1);
   const map: Record<string, string> = {
-    WORD_COUNT: `Es sind ${arg || "?"} aktive Wörter – genau 6 sind nötig.`,
-    ANSWER_FORMAT: `Die Lösung ist ungültig (${arg}): nur Buchstaben, mindestens 2.`,
-    DUPLICATE_ANSWER: `Das Wort „${arg}“ kommt doppelt vor.`,
-    CLUE_MISSING: `Hinweis fehlt (${arg}); bei Lückensätzen muss „___“ vorkommen.`,
-    TRANSLATION_MISSING: `Usbekische Übersetzung fehlt (${arg}).`,
-    EXAMPLE_MISSING: `Deutscher Beispielsatz fehlt (${arg}).`,
-    LEVEL_NOT_A1: `Wort ist nicht A1 (${arg}).`,
-    TITLE_MISSING: "Stadtname oder Titel fehlt.",
-    BACKGROUND_MISSING: "Es ist kein (gültiges) Hintergrundbild gewählt.",
-    LAYOUT_TOO_FEW_WORDS: "Für ein Gitter braucht es mindestens 2 aktive Wörter.",
-    LAYOUT_NO_GRID: "Für diese Wörter ließ sich kein Gitter erzeugen.",
-    LAYOUT_STALE: "Das Gitter passt nicht mehr zu den Wörtern – neu erzeugen.",
-    LAYOUT_GROUPS: `Das Gitter besteht aus ${arg || "mehreren"} getrennten Gruppen (Wörter ohne gemeinsamen Buchstaben) – spielbar, aber nicht verbunden.`,
-    ROOM_WOULD_BE_INVALID: "Die Stadt wäre danach nicht mehr veröffentlichbar.",
-    ROOM_NOT_PUBLISHABLE: "Die Stadt kann noch nicht veröffentlicht werden.",
+    WORD_COUNT: tx("Es sind {0} aktive Wörter – genau 6 sind nötig.", arg || "?"),
+    ANSWER_FORMAT: tx("Die Lösung ist ungültig ({0}): nur Buchstaben, mindestens 2.", arg),
+    DUPLICATE_ANSWER: tx("Das Wort „{0}“ kommt doppelt vor.", arg),
+    CLUE_MISSING: tx("Hinweis fehlt ({0}); bei Lückensätzen muss „___“ vorkommen.", arg),
+    TRANSLATION_MISSING: tx("Usbekische Übersetzung fehlt ({0}).", arg),
+    EXAMPLE_MISSING: tx("Deutscher Beispielsatz fehlt ({0}).", arg),
+    LEVEL_NOT_A1: tx("Wort ist nicht A1 ({0}).", arg),
+    TITLE_MISSING: tx("Stadtname oder Titel fehlt."),
+    BACKGROUND_MISSING: tx("Es ist kein (gültiges) Hintergrundbild gewählt."),
+    LAYOUT_TOO_FEW_WORDS: tx("Für ein Gitter braucht es mindestens 2 aktive Wörter."),
+    LAYOUT_NO_GRID: tx("Für diese Wörter ließ sich kein Gitter erzeugen."),
+    LAYOUT_STALE: tx("Das Gitter passt nicht mehr zu den Wörtern – neu erzeugen."),
+    LAYOUT_GROUPS: tx("Das Gitter besteht aus {0} getrennten Gruppen (Wörter ohne gemeinsamen Buchstaben) – spielbar, aber nicht verbunden.", arg || "mehreren"),
+    ROOM_WOULD_BE_INVALID: tx("Die Stadt wäre danach nicht mehr veröffentlichbar."),
+    ROOM_NOT_PUBLISHABLE: tx("Die Stadt kann noch nicht veröffentlicht werden."),
   };
   return map[name] ?? code;
 }
 
 const ERROR_TEXT: Record<string, string> = {
-  ROOM_NUMBER_TAKEN: "Diese Nummer ist schon vergeben.",
-  ROOM_SLUG_TAKEN: "Eine Stadt mit diesem Namen gibt es schon.",
-  ROOM_SLUG_INVALID: "Der Stadtname enthält keine gültigen Zeichen.",
-  ROOM_LIMIT: "Die Höchstzahl an Städten ist erreicht.",
-  ROOM_HAS_HISTORY: "Lernende haben diese Stadt schon gespielt – sie lässt sich nicht löschen. Zurückziehen genügt.",
-  ROOM_WOULD_BE_INVALID: "Diese Änderung würde die veröffentlichte Stadt unspielbar machen. Ziehe die Stadt zuerst zurück.",
-  ROOM_NOT_PUBLISHABLE: "Die Stadt kann noch nicht veröffentlicht werden:",
-  BACKGROUND_INVALID: "Ungültiges Hintergrundbild.",
-  TRACK_NOT_FOUND: "Dieser Musiktitel existiert nicht mehr.",
-  UNLOCK_SELF: "Eine Stadt kann sich nicht selbst freischalten.",
-  AUDIO_INVALID: "Das ist keine gültige MP3-, M4A-, OGG- oder WAV-Datei.",
-  AUDIO_EMPTY: "Die Datei ist leer.",
-  AUDIO_TOO_LARGE: "Die Datei ist zu groß.",
-  AUDIO_EXTENSION: "Die Dateiendung passt nicht zum Inhalt.",
-  AUDIO_TYPE: "Dieser Dateityp ist nicht erlaubt.",
-  IMAGE_INVALID: "Das ist kein gültiges Bild (PNG, JPEG oder WEBP).",
-  TOO_MANY_REQUESTS: "Zu viele Anfragen – bitte kurz warten.",
+  get ROOM_NUMBER_TAKEN() { return tx("Diese Nummer ist schon vergeben."); },
+  get ROOM_SLUG_TAKEN() { return tx("Eine Stadt mit diesem Namen gibt es schon."); },
+  get ROOM_SLUG_INVALID() { return tx("Der Stadtname enthält keine gültigen Zeichen."); },
+  get ROOM_LIMIT() { return tx("Die Höchstzahl an Städten ist erreicht."); },
+  get ROOM_HAS_HISTORY() { return tx("Lernende haben diese Stadt schon gespielt – sie lässt sich nicht löschen. Zurückziehen genügt."); },
+  get ROOM_WOULD_BE_INVALID() { return tx("Diese Änderung würde die veröffentlichte Stadt unspielbar machen. Ziehe die Stadt zuerst zurück."); },
+  get ROOM_NOT_PUBLISHABLE() { return tx("Die Stadt kann noch nicht veröffentlicht werden:"); },
+  get BACKGROUND_INVALID() { return tx("Ungültiges Hintergrundbild."); },
+  get TRACK_NOT_FOUND() { return tx("Dieser Musiktitel existiert nicht mehr."); },
+  get UNLOCK_SELF() { return tx("Eine Stadt kann sich nicht selbst freischalten."); },
+  get AUDIO_INVALID() { return tx("Das ist keine gültige MP3-, M4A-, OGG- oder WAV-Datei."); },
+  get AUDIO_EMPTY() { return tx("Die Datei ist leer."); },
+  get AUDIO_TOO_LARGE() { return tx("Die Datei ist zu groß."); },
+  get AUDIO_EXTENSION() { return tx("Die Dateiendung passt nicht zum Inhalt."); },
+  get AUDIO_TYPE() { return tx("Dieser Dateityp ist nicht erlaubt."); },
+  get IMAGE_INVALID() { return tx("Das ist kein gültiges Bild (PNG, JPEG oder WEBP)."); },
+  get TOO_MANY_REQUESTS() { return tx("Zu viele Anfragen – bitte kurz warten."); },
 };
 
 /** Admin error text: known game codes in German (publish blockers explained), everything else through the shared helper. */

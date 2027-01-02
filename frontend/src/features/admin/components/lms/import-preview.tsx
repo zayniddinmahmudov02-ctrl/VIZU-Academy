@@ -7,13 +7,14 @@ import { AlertTriangle, CheckCircle2, ChevronDown, XCircle } from "lucide-react"
 import type { AdminQuestion } from "@/features/admin/services/lesson-skills-admin-service";
 import { wordRange } from "@/features/lessons/services/writing-service";
 import { SKILL_LABELS, type ImportItemReport, type ImportPreview, type SkillKey } from "@/features/admin/services/lms-service";
+import { tx } from "@/lib/i18n/tx";
 
 const TYPE_LABEL: Record<string, string> = {
-  MULTIPLE_CHOICE: "Multiple Choice",
-  TRUE_FALSE: "Richtig / Falsch",
-  MATCHING: "Zuordnung",
-  GAP_FILL: "Lückentext",
-  SHORT_ANSWER: "Kurzantwort",
+  get MULTIPLE_CHOICE() { return tx("Multiple Choice"); },
+  get TRUE_FALSE() { return tx("Richtig / Falsch"); },
+  get MATCHING() { return tx("Zuordnung"); },
+  get GAP_FILL() { return tx("Lückentext"); },
+  get SHORT_ANSWER() { return tx("Kurzantwort"); },
 };
 
 export function skillLabel(skill: string | null | undefined) {
@@ -33,7 +34,7 @@ function QuestionKey({ q }: { q: AdminQuestion }) {
         ))}
         {(c.targets ?? []).length > (c.items ?? []).length && (
           <li className="text-[var(--admin-text-muted)]">
-            Distraktoren: {(c.targets ?? []).filter((t) => !Object.values(c.pairs ?? {}).includes(t.id)).map((t) => `${t.id}) ${t.text}`).join(", ")}
+            {tx("Distraktoren:")}{" "}{(c.targets ?? []).filter((t) => !Object.values(c.pairs ?? {}).includes(t.id)).map((t) => `${t.id}) ${t.text}`).join(", ")}
           </li>
         )}
       </ul>
@@ -46,7 +47,7 @@ function QuestionKey({ q }: { q: AdminQuestion }) {
         {Object.entries(c.gaps ?? {}).map(([id, g]) => (
           <p key={id}>
             [[{id}]] → <b className="text-[var(--admin-accent)]">{g.accepted.join(" | ")}</b>
-            {g.options ? <span className="text-[var(--admin-text-muted)]"> · Auswahl: {g.options.join(", ")}</span> : null}
+            {g.options ? <span className="text-[var(--admin-text-muted)]">{" "}{tx("· Auswahl: {0}", g.options.join(", "))}</span> : null}
           </p>
         ))}
       </div>
@@ -66,7 +67,7 @@ function QuestionKey({ q }: { q: AdminQuestion }) {
   if (q.question_type === "SHORT_ANSWER" || q.question_type === "WORD_ORDER") {
     return (
       <p className="mt-1">
-        Akzeptiert: <b className="text-[var(--admin-accent)]">{(c.accepted ?? []).join(" | ")}</b>
+        {tx("Akzeptiert: {0}", <b className="text-[var(--admin-accent)]">{(c.accepted ?? []).join(" | ")}</b>)}
       </p>
     );
   }
@@ -86,7 +87,7 @@ function Preview({ skill, p }: { skill: string | null; p: ImportPreview }) {
   const row = "text-xs text-[var(--admin-text-secondary)]";
   return (
     <div className="mt-3 space-y-3 border-t border-[var(--admin-border)] pt-3 text-sm text-[var(--admin-text-primary)]">
-      {p.instruction && <p className={row}><b>Anweisung:</b> {p.instruction}</p>}
+      {p.instruction && <p className={row}><b>{tx("Anweisung:")}</b> {p.instruction}</p>}
       {p.passages?.map((x, i) => (
         <div key={i} className="rounded-lg bg-white/[0.03] p-3">
           <p className="font-semibold">{x.title}</p>
@@ -95,8 +96,8 @@ function Preview({ skill, p }: { skill: string | null; p: ImportPreview }) {
       ))}
       {skill === "hoeren" && (
         <div className={row}>
-          <p><b>Audio:</b> {p.audio_hint ?? "—"} (nach dem Import im Hören-Tab der Lektion hochladen)</p>
-          {p.transcript && <p className="mt-1 whitespace-pre-line"><b>Transkript:</b> {p.transcript}</p>}
+          <p>{tx("{0}{1} (nach dem Import im Hören-Tab der Lektion hochladen)", <b>{tx("Audio:")}</b>, p.audio_hint ?? "—")}</p>
+          {p.transcript && <p className="mt-1 whitespace-pre-line"><b>{tx("Transkript:")}</b> {p.transcript}</p>}
         </div>
       )}
       {p.questions && (
@@ -106,39 +107,36 @@ function Preview({ skill, p }: { skill: string | null; p: ImportPreview }) {
               <p className="text-sm">
                 <b>{i + 1}.</b> {q.question}
                 <span className="ml-2 text-[var(--admin-text-muted)]">
-                  {TYPE_LABEL[q.question_type] ?? q.question_type} · {q.points} P.{q.passage && skill === "lesen" ? ` · Text ${q.passage}` : ""}
+                  {TYPE_LABEL[q.question_type] ?? q.question_type} · {q.points} P.{q.passage && skill === "lesen" ? " " + tx("· Text {0}", q.passage) : ""}
                 </span>
               </p>
               <QuestionKey q={q} />
-              {q.explanation && <p className="mt-1 text-[var(--admin-text-muted)]">Erklärung: {q.explanation}</p>}
+              {q.explanation && <p className="mt-1 text-[var(--admin-text-muted)]">{tx("Erklärung: {0}", q.explanation)}</p>}
             </li>
           ))}
         </ol>
       )}
-      {p.max_points !== undefined && <p className={row}>Summe: {p.max_points} Punkte → Ergebnis /100</p>}
-      {p.prompt && <p className="whitespace-pre-line"><b>Aufgabe:</b> {p.prompt}</p>}
+      {p.max_points !== undefined && <p className={row}>{tx("Summe: {0} Punkte → Ergebnis /100", p.max_points)}</p>}
+      {p.prompt && <p className="whitespace-pre-line"><b>{tx("Aufgabe:")}</b> {p.prompt}</p>}
       {skill === "schreiben" && (
         <p className={row}>
-          Textsorte: {p.task_type} · {wordRange(p.min_words, p.max_words) ?? "ohne Wortgrenze"}
-          {wordRange(p.min_words, p.max_words) ? " Wörter" : ""}{p.time_limit ? ` · ${p.time_limit} Min.` : ""}
-          {p.audience ? ` · An: ${p.audience}` : ""}
-          {p.support_phrases?.length ? ` · Redemittel: ${p.support_phrases.join(" / ")}` : ""}
+          {tx("Textsorte: {0} · {1}{2}{3}{4}{5}", p.task_type, wordRange(p.min_words, p.max_words) ?? tx("ohne Wortgrenze"), wordRange(p.min_words, p.max_words) ? " " + tx("Wörter") : "", p.time_limit ? " " + tx("· {0} Min.", p.time_limit) : "", p.audience ? " " + tx("· An: {0}", p.audience) : "", p.support_phrases?.length ? " " + tx("· Redemittel: {0}", p.support_phrases.join(" / ")) : "")}
         </p>
       )}
       {skill === "sprechen" && (
         <div className={row}>
           <p>
-            {p.response_type === "dialog" ? "Dialog" : "Monolog"} · {p.min_duration}–{p.max_duration}s
-            {p.preparation_time ? ` · Vorbereitung ${p.preparation_time}s` : ""}
-            {p.topic ? ` · Thema: ${p.topic}` : ""}
+            {p.response_type === "dialog" ? tx("Dialog") : tx("Monolog")} · {p.min_duration}–{p.max_duration}s
+            {p.preparation_time ? " " + tx("· Vorbereitung {0}s", p.preparation_time) : ""}
+            {p.topic ? " " + tx("· Thema: {0}", p.topic) : ""}
           </p>
-          {p.speech_goal && <p>Sprechziel: {p.speech_goal}</p>}
+          {p.speech_goal && <p>{tx("Sprechziel: {0}", p.speech_goal)}</p>}
         </div>
       )}
-      {p.key_pending ? <p className="text-xs text-[var(--admin-warning)]">{p.key_pending} Frage(n) ohne Lösung — nach dem Anhören festlegen.</p> : null}
+      {p.key_pending ? <p className="text-xs text-[var(--admin-warning)]">{tx("{0} Frage(n) ohne Lösung — nach dem Anhören festlegen.", p.key_pending)}</p> : null}
       {p.rules?.map((r, i) => (
         <div key={i} className="rounded-lg bg-white/[0.03] p-3">
-          <p className="font-semibold">Regel: {r.title}</p>
+          <p className="font-semibold">{tx("Regel: {0}", r.title)}</p>
           {/* sanitized by the server's validation */}
           <div className="prose-editor mt-1 max-h-60 overflow-auto text-xs text-[var(--admin-text-secondary)]" dangerouslySetInnerHTML={{ __html: r.html }} />
         </div>
@@ -146,7 +144,7 @@ function Preview({ skill, p }: { skill: string | null; p: ImportPreview }) {
       {p.exercises?.map((ex, i) => (
         <div key={i} className="rounded-lg bg-white/[0.03] p-3 text-xs">
           <p className="text-sm font-semibold">
-            Übung: {ex.title} <span className="font-normal text-[var(--admin-text-muted)]">· {ex.questions.length} Fragen · {ex.max_points} P. · {ex.source === "book" ? "Buch" : "VIZU"}</span>
+            {tx("Übung: {0}{1}", ex.title, <span className="font-normal text-[var(--admin-text-muted)]">{tx("· {0} Fragen · {1} P. · {2}", ex.questions.length, ex.max_points, ex.source === "book" ? tx("Buch") : "VIZU")}</span>)}
           </p>
           <ol className="mt-1 space-y-1">
             {ex.questions.map((q, n) => (
@@ -160,7 +158,7 @@ function Preview({ skill, p }: { skill: string | null; p: ImportPreview }) {
       ))}
       {p.words && (
         <div className="rounded-lg bg-white/[0.03] p-3 text-xs">
-          <p className="text-sm font-semibold">{p.words.length} Wörter{p.auto_practice ? ` · automatische Übung: ${p.auto_practice} Fragen` : ""}</p>
+          <p className="text-sm font-semibold">{tx("{0} Wörter{1}", p.words.length, p.auto_practice ? " " + tx("· automatische Übung: {0} Fragen", p.auto_practice) : "")}</p>
           <p className="mt-1 text-[var(--admin-text-secondary)]">
             {p.words.map((w) => `${w.article ? w.article + " " : ""}${w.word} — ${w.translation}`).join(" · ")}
           </p>
@@ -168,7 +166,7 @@ function Preview({ skill, p }: { skill: string | null; p: ImportPreview }) {
       )}
       {p.rubric && (
         <p className={row}>
-          Raster {p.rubric_is_default ? "(Standard des Niveaus)" : "(eigenes)"}: {p.rubric.map((c) => `${c.name} ${c.max}`).join(" · ")}
+          {tx("Raster {0}:", p.rubric_is_default ? tx("(Standard des Niveaus)") : tx("(eigenes)"))}{" "}{p.rubric.map((c) => `${c.name} ${c.max}`).join(" · ")}
         </p>
       )}
     </div>
@@ -197,13 +195,13 @@ export function ImportItemCard({ item }: { item: ImportItemReport }) {
             {item.valid ? <CheckCircle2 size={15} className="text-[var(--admin-accent)]" /> : <XCircle size={15} className="text-[var(--admin-danger)]" />}
             <span className="rounded bg-white/[0.06] px-1.5 py-0.5 text-[11px] font-bold">{item.level ?? "?"}</span>
             <span className="rounded bg-[var(--admin-primary)]/15 px-1.5 py-0.5 text-[11px] font-bold text-[var(--admin-primary)]">{skillLabel(item.skill)}</span>
-            <span className="break-all">{item.title ?? "(ohne Titel)"}</span>
+            <span className="break-all">{item.title ?? tx("(ohne Titel)")}</span>
           </p>
           <p className="mt-1 text-xs text-[var(--admin-text-muted)]">
-            #{item.index + 1} · {item.content_id ?? "keine content_id"}
+            #{item.index + 1} · {item.content_id ?? tx("keine content_id")}
             {t && (
               <>
-                {" · "}Modul {t.module} · Lektion {t.lesson}
+                {" "}{tx("· Modul {0} · Lektion {1}", t.module, t.lesson)}
                 {t.lesson_id ? (
                   <>
                     {" "}(
@@ -213,7 +211,7 @@ export function ImportItemCard({ item }: { item: ImportItemReport }) {
                     )
                   </>
                 ) : t.create ? (
-                  " (wird angelegt)"
+                  " " + tx("(wird angelegt)")
                 ) : null}
               </>
             )}
@@ -227,11 +225,11 @@ export function ImportItemCard({ item }: { item: ImportItemReport }) {
             aria-expanded={open}
             data-testid="import-item-toggle"
           >
-            Vorschau <ChevronDown size={13} className={open ? "rotate-180 transition" : "transition"} />
+            {tx("Vorschau")}{" "}<ChevronDown size={13} className={open ? "rotate-180 transition" : "transition"} />
           </button>
         )}
       </div>
-      {item.skip && !item.errors.length && <p className="mt-2 text-xs text-[var(--admin-text-muted)]">Übersprungen: {item.skip}</p>}
+      {item.skip && !item.errors.length && <p className="mt-2 text-xs text-[var(--admin-text-muted)]">{tx("Übersprungen: {0}", item.skip)}</p>}
       {item.errors.length > 0 && (
         <ul className="mt-2 space-y-0.5 text-xs text-[var(--admin-danger)]" data-testid="import-item-errors">
           {item.errors.map((e, i) => (

@@ -18,6 +18,7 @@ import FormDialog from "@/components/admin/form-dialog";
 import { useCrudList, useCrudMutations } from "@/features/admin/hooks/use-crud";
 import { mockExamLevelsApi, mockExamModelTestsApi } from "@/features/admin/services/mock-exam-service";
 import { MODEL_TEST_STATUSES, type ModelTest } from "@/features/admin/types/mock-exam.types";
+import { tx } from "@/lib/i18n/tx";
 
 const EMPTY_FORM = { title: "", description: "", status: "DRAFT" as const, sort_order: 1 };
 
@@ -73,14 +74,14 @@ export default function MockExamModelTestsPage() {
       }
       setDialogOpen(false);
     } catch {
-      setError("Speichern fehlgeschlagen.");
+      setError(tx("Speichern fehlgeschlagen."));
     }
   }
 
   const columns: DataTableColumn<ModelTest>[] = [
     {
       key: "title",
-      header: "Modelltest",
+      header: tx("Modelltest"),
       render: (item) => (
         <Link
           href={`/admin/mock-exams/${providerId}/${levelId}/${item.id}`}
@@ -92,7 +93,7 @@ export default function MockExamModelTestsPage() {
     },
     {
       key: "status",
-      header: "Status",
+      header: tx("Status"),
       render: (item) => (
         <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${STATUS_STYLE[item.status]}`}>
           {item.status}
@@ -107,7 +108,7 @@ export default function MockExamModelTestsPage() {
           href={`/admin/mock-exams/${providerId}/${levelId}/${item.id}`}
           className="text-xs font-medium text-[var(--admin-primary)] hover:underline"
         >
-          Test bearbeiten →
+          {tx("Test bearbeiten →")}
         </Link>
       ),
     },
@@ -120,16 +121,16 @@ export default function MockExamModelTestsPage() {
         className="mb-4 inline-flex items-center gap-1.5 text-sm text-[var(--admin-text-muted)] hover:text-[var(--admin-text-primary)]"
       >
         <ArrowLeft size={14} />
-        Levels
+        {tx("Levels")}
       </Link>
 
       <AdminPageHeader
-        title={level ? `${level.level} — Modelltests` : "Modelltests"}
-        description="Beliebig viele Modelltests je Level (z. B. Modelltest 1–5)."
+        title={level ? tx("{0} — Modelltests", level.level) : tx("Modelltests")}
+        description={tx("Beliebig viele Modelltests je Level (z. B. Modelltest 1–5).")}
         action={
           <AdminButton onClick={openCreate}>
             <Plus size={16} />
-            Neuer Modelltest
+            {tx("Neuer Modelltest")}
           </AdminButton>
         }
       />
@@ -141,23 +142,23 @@ export default function MockExamModelTestsPage() {
         getRowId={(item) => item.id}
         onEdit={openEdit}
         onDelete={setDeleting}
-        emptyMessage="Noch keine Modelltests angelegt."
+        emptyMessage={tx("Noch keine Modelltests angelegt.")}
       />
 
       <FormDialog
         open={dialogOpen}
         onOpenChange={setDialogOpen}
-        title={editing ? "Modelltest bearbeiten" : "Neuer Modelltest"}
+        title={editing ? tx("Modelltest bearbeiten") : tx("Neuer Modelltest")}
         footer={
           <>
             <AdminButton variant="ghost" onClick={() => setDialogOpen(false)}>
-              Abbrechen
+              {tx("Abbrechen")}
             </AdminButton>
             <AdminButton
               onClick={handleSubmit}
               disabled={create.isPending || update.isPending || !form.title}
             >
-              {create.isPending || update.isPending ? "Wird gespeichert..." : "Speichern"}
+              {create.isPending || update.isPending ? tx("Wird gespeichert...") : tx("Speichern")}
             </AdminButton>
           </>
         }
@@ -166,25 +167,25 @@ export default function MockExamModelTestsPage() {
           {error && <p className="text-sm text-[var(--admin-danger)]">{error}</p>}
 
           <div>
-            <AdminLabel>Titel</AdminLabel>
+            <AdminLabel>{tx("Titel")}</AdminLabel>
             <AdminInput
               value={form.title}
               onChange={(e) => setForm({ ...form, title: e.target.value })}
-              placeholder="Modelltest 1"
+              placeholder={tx("Modelltest 1")}
             />
           </div>
 
           <div>
-            <AdminLabel>Beschreibung</AdminLabel>
+            <AdminLabel>{tx("Beschreibung")}</AdminLabel>
             <AdminInput
               value={form.description}
               onChange={(e) => setForm({ ...form, description: e.target.value })}
-              placeholder="Optional"
+              placeholder={tx("Optional")}
             />
           </div>
 
           <div>
-            <AdminLabel>Status</AdminLabel>
+            <AdminLabel>{tx("Status")}</AdminLabel>
             <AdminSelect
               value={form.status}
               onChange={(e) => setForm({ ...form, status: e.target.value as "DRAFT" })}
@@ -198,7 +199,7 @@ export default function MockExamModelTestsPage() {
           </div>
 
           <div>
-            <AdminLabel>Reihenfolge</AdminLabel>
+            <AdminLabel>{tx("Reihenfolge")}</AdminLabel>
             <AdminInput
               type="number"
               value={form.sort_order}
@@ -211,8 +212,8 @@ export default function MockExamModelTestsPage() {
       <ConfirmDialog
         open={!!deleting}
         onOpenChange={(open) => !open && setDeleting(null)}
-        title="Modelltest löschen"
-        description={`"${deleting?.title}" wird dauerhaft gelöscht, inklusive aller Kompetenzen, Teile und Fragen.`}
+        title={tx("Modelltest löschen")}
+        description={tx("\"{0}\" wird dauerhaft gelöscht, inklusive aller Kompetenzen, Teile und Fragen.", deleting?.title)}
         isPending={remove.isPending}
         onConfirm={async () => {
           if (!deleting) return;

@@ -4,16 +4,17 @@ import { useState } from "react";
 import { Check, Clock, CreditCard, FileText, MessageSquare, Phone, StickyNote, X } from "lucide-react";
 
 import type { AdminOrderItem } from "@/features/admin/types/vizu-pay.types";
+import { tx } from "@/lib/i18n/tx";
 
 const CATEGORY_LABEL: Record<string, string> = {
-  MULTILEVEL: "Multilevel Modelltest Premium",
-  GOETHE_A1: "Goethe A1 Modelltest",
-  GOETHE_A2: "Goethe A2 Modelltest",
-  GOETHE_B1: "Goethe B1 Modelltest",
-  COURSES: "Kurs",
-  PACKAGES: "Paket",
-  LEGACY: "Premium (alt)",
-  TEACHER_COURSES: "My Teacher Kurs",
+  get MULTILEVEL() { return tx("Multilevel Modelltest Premium"); },
+  get GOETHE_A1() { return tx("Goethe A1 Modelltest"); },
+  get GOETHE_A2() { return tx("Goethe A2 Modelltest"); },
+  get GOETHE_B1() { return tx("Goethe B1 Modelltest"); },
+  get COURSES() { return tx("Kurs"); },
+  get PACKAGES() { return tx("Paket"); },
+  get LEGACY() { return tx("Premium (alt)"); },
+  get TEACHER_COURSES() { return tx("My Teacher Kurs"); },
 };
 
 /** Only LMS course / package orders have an access period that can be extended (the backend refuses the rest). */
@@ -81,15 +82,15 @@ export default function BuyerCard({ order, onOpenReceipt, onApprove, onReject, o
         </span>
         <span data-testid="buyer-amount">{order.final_amount.toLocaleString()} {order.currency}</span>
         {order.discount_amount > 0 && <span>−{order.discount_amount.toLocaleString()}{order.promo_code ? ` · ${order.promo_code}` : ""}</span>}
-        <span>Eingereicht: {new Date(order.created_at).toLocaleString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" })}</span>
+        <span>{tx("Eingereicht: {0}", new Date(order.created_at).toLocaleString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" }))}</span>
         {order.paid_at && (
-          <span data-testid="buyer-paid-at">Bezahlt laut Student: {new Date(order.paid_at).toLocaleString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" })}</span>
+          <span data-testid="buyer-paid-at">{tx("Bezahlt laut Student: {0}", new Date(order.paid_at).toLocaleString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" }))}</span>
         )}
       </div>
 
       {order.no_receipt && (
         <p className="rounded-lg bg-[var(--admin-warning)]/10 px-3 py-2 text-xs font-semibold text-[var(--admin-warning)]" data-testid="buyer-no-receipt">
-          Kein Beleg („Chek mavjud emas“) — Zahlung über Datum und Uhrzeit prüfen.
+          {tx("Kein Beleg („Chek mavjud emas“) — Zahlung über Datum und Uhrzeit prüfen.")}
         </p>
       )}
       {order.student_note && (
@@ -105,26 +106,24 @@ export default function BuyerCard({ order, onOpenReceipt, onApprove, onReject, o
 
       {order.status === "APPROVED" && order.access_start_date && order.access_end_date && (
         <p className="text-xs text-[var(--admin-text-secondary)]">
-          Zugang: {new Date(order.access_start_date).toLocaleString("de-DE", { timeZone: "UTC" })} UTC –{" "}
-          {new Date(order.access_end_date).toLocaleString("de-DE", { timeZone: "UTC" })} UTC
+          {tx("Zugang: {0} UTC – {1} UTC", new Date(order.access_start_date).toLocaleString("de-DE", { timeZone: "UTC" }), new Date(order.access_end_date).toLocaleString("de-DE", { timeZone: "UTC" }))}
         </p>
       )}
 
       {order.rejection_count > 0 && (
         <p className="text-xs font-medium text-[var(--admin-warning)]">
-          Ablehnungen: {order.rejection_count}/3
+          {tx("Ablehnungen: {0}/3", order.rejection_count)}
         </p>
       )}
 
       {order.status === "REJECTED" && (order.rejection_reason || order.previous_status === "APPROVED") && (
         <div className="grid gap-0.5 rounded-lg bg-[var(--admin-danger)]/10 px-3 py-2 text-xs text-[var(--admin-danger)]" data-testid="buyer-rejected-info">
-          {order.rejection_reason && <p>Grund: {order.rejection_reason}</p>}
+          {order.rejection_reason && <p>{tx("Grund: {0}", order.rejection_reason)}</p>}
           {order.previous_status === "APPROVED" && (
             <>
-              <p data-testid="buyer-previous-status">Vorheriger Status: APPROVED (nachträglich abgelehnt, Zugang beendet)</p>
+              <p data-testid="buyer-previous-status">{tx("Vorheriger Status: APPROVED (nachträglich abgelehnt, Zugang beendet)")}</p>
               <p>
-                Abgelehnt von: {order.reviewed_by_email ?? "—"}
-                {order.reviewed_at ? ` · ${new Date(/(Z|[+-]\d\d:\d\d)$/.test(order.reviewed_at) ? order.reviewed_at : `${order.reviewed_at}Z`).toLocaleString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" })}` : ""}
+                {tx("Abgelehnt von: {0}{1}", order.reviewed_by_email ?? "—", order.reviewed_at ? ` · ${new Date(/(Z|[+-]\d\d:\d\d)$/.test(order.reviewed_at) ? order.reviewed_at : `${order.reviewed_at}Z`).toLocaleString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" })}` : "")}
               </p>
             </>
           )}
@@ -138,7 +137,7 @@ export default function BuyerCard({ order, onOpenReceipt, onApprove, onReject, o
             className="flex items-center gap-1.5 rounded-lg ring-1 ring-[var(--admin-border-strong)] px-3 py-1.5 text-xs font-semibold text-[var(--admin-text-secondary)] transition hover:bg-[var(--admin-hover)]"
           >
             <FileText size={13} />
-            Beleg öffnen
+            {tx("Beleg öffnen")}
           </button>
         )}
 
@@ -147,7 +146,7 @@ export default function BuyerCard({ order, onOpenReceipt, onApprove, onReject, o
           className="flex items-center gap-1.5 rounded-lg ring-1 ring-[var(--admin-border-strong)] px-3 py-1.5 text-xs font-semibold text-[var(--admin-text-secondary)] transition hover:bg-[var(--admin-hover)]"
         >
           <Clock size={13} />
-          Verlauf
+          {tx("Verlauf")}
         </button>
 
         {onNote && (
@@ -158,7 +157,7 @@ export default function BuyerCard({ order, onOpenReceipt, onApprove, onReject, o
             className="flex items-center gap-1.5 rounded-lg ring-1 ring-[var(--admin-border-strong)] px-3 py-1.5 text-xs font-semibold text-[var(--admin-text-secondary)] transition hover:bg-[var(--admin-hover)]"
           >
             <StickyNote size={13} />
-            Notiz
+            {tx("Notiz")}
           </button>
         )}
 
@@ -170,14 +169,14 @@ export default function BuyerCard({ order, onOpenReceipt, onApprove, onReject, o
               className="ml-auto flex items-center gap-1.5 rounded-lg bg-[var(--admin-accent)]/15 px-3 py-1.5 text-xs font-semibold text-[var(--admin-accent)] transition hover:brightness-110 disabled:opacity-50"
             >
               <Check size={13} />
-              Genehmigen
+              {tx("Genehmigen")}
             </button>
             <button
               onClick={() => onReject(order)}
               className="flex items-center gap-1.5 rounded-lg bg-[var(--admin-danger)]/15 px-3 py-1.5 text-xs font-semibold text-[var(--admin-danger)] transition hover:brightness-110"
             >
               <X size={13} />
-              Ablehnen
+              {tx("Ablehnen")}
             </button>
           </>
         )}
@@ -187,7 +186,7 @@ export default function BuyerCard({ order, onOpenReceipt, onApprove, onReject, o
             onClick={() => setExtendOpen((open) => !open)}
             className="rounded-lg bg-[var(--admin-primary)]/10 px-3 py-1.5 text-xs font-semibold text-[var(--admin-primary)]"
           >
-            Zugang verlängern
+            {tx("Zugang verlängern")}
           </button>
         )}
         {order.status === "APPROVED" && (
@@ -198,7 +197,7 @@ export default function BuyerCard({ order, onOpenReceipt, onApprove, onReject, o
             className="ml-auto flex items-center gap-1.5 rounded-lg bg-[var(--admin-danger)]/15 px-3 py-1.5 text-xs font-semibold text-[var(--admin-danger)] transition hover:brightness-110"
           >
             <X size={13} />
-            Rad etish
+            {tx("Rad etish")}
           </button>
         )}
       </div>
@@ -213,7 +212,7 @@ export default function BuyerCard({ order, onOpenReceipt, onApprove, onReject, o
           }}
         >
           <label className="text-xs text-[var(--admin-text-secondary)]">
-            Interne Notiz (nur für Admins, im Audit-Log vermerkt)
+            {tx("Interne Notiz (nur für Admins, im Audit-Log vermerkt)")}
             <textarea
               value={note}
               onChange={(event) => setNote(event.target.value)}
@@ -224,7 +223,7 @@ export default function BuyerCard({ order, onOpenReceipt, onApprove, onReject, o
             />
           </label>
           <button type="submit" data-testid="buyer-note-save" className="justify-self-end rounded-lg bg-[var(--admin-primary)] px-3 py-1.5 text-xs font-semibold text-white">
-            Notiz speichern
+            {tx("Notiz speichern")}
           </button>
         </form>
       )}
@@ -239,7 +238,7 @@ export default function BuyerCard({ order, onOpenReceipt, onApprove, onReject, o
           }}
         >
           <label className="text-xs text-[var(--admin-text-secondary)]">
-            Monate
+            {tx("Monate")}
             <input
               type="number"
               min={1}
@@ -250,7 +249,7 @@ export default function BuyerCard({ order, onOpenReceipt, onApprove, onReject, o
             />
           </label>
           <label className="text-xs text-[var(--admin-text-secondary)]">
-            Grund (audit jurnalida saqlanadi)
+            {tx("Grund (audit jurnalida saqlanadi)")}
             <input
               value={reason}
               onChange={(event) => setReason(event.target.value)}
@@ -265,7 +264,7 @@ export default function BuyerCard({ order, onOpenReceipt, onApprove, onReject, o
             disabled={extendPending || months < 1 || months > 120 || reason.trim().length < 3}
             className="self-end rounded-lg bg-[var(--admin-primary)] px-3 py-1.5 text-xs font-semibold text-white disabled:opacity-50"
           >
-            Tasdiqlash
+            {tx("Tasdiqlash")}
           </button>
         </form>
       )}

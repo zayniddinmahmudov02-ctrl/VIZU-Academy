@@ -23,6 +23,7 @@ import {
   languageManagementApi,
 } from "@/features/admin/services/language-management-service";
 import type { Language } from "@/features/admin/types/language.types";
+import { tx } from "@/lib/i18n/tx";
 
 export default function LanguagesPage() {
   const router = useRouter();
@@ -53,7 +54,7 @@ export default function LanguagesPage() {
     } catch (err) {
       const message =
         (err as { response?: { data?: { message?: string } } })?.response?.data?.message ??
-        "Löschen fehlgeschlagen.";
+        tx("Löschen fehlgeschlagen.");
       setDeleteError(message);
     } finally {
       setDeletePending(false);
@@ -74,7 +75,7 @@ export default function LanguagesPage() {
     },
     {
       key: "name",
-      header: "Name",
+      header: tx("Name"),
       render: (item) => (
         <Link
           href={`/admin/languages/${item.id}/dashboard`}
@@ -83,21 +84,21 @@ export default function LanguagesPage() {
           {item.name}
           {item.is_default && (
             <span className="ml-2 rounded-full bg-[var(--admin-primary)]/15 px-2 py-0.5 text-[10px] font-semibold text-[var(--admin-primary)]">
-              Standard
+              {tx("Standard")}
             </span>
           )}
         </Link>
       ),
     },
-    { key: "code", header: "Code", render: (item) => item.code },
-    { key: "locale", header: "Locale", render: (item) => item.locale },
-    { key: "learners", header: "Learners", render: (item) => item.learners_count },
-    { key: "levels", header: "Levels", render: (item) => item.levels_count },
-    { key: "modules", header: "Modules", render: (item) => item.modules_count },
-    { key: "lessons", header: "Lessons", render: (item) => item.lessons_count },
+    { key: "code", header: tx("Code"), render: (item) => item.code },
+    { key: "locale", header: tx("Locale"), render: (item) => item.locale },
+    { key: "learners", header: tx("Learners"), render: (item) => item.learners_count },
+    { key: "levels", header: tx("Levels"), render: (item) => item.levels_count },
+    { key: "modules", header: tx("Modules"), render: (item) => item.modules_count },
+    { key: "lessons", header: tx("Lessons"), render: (item) => item.lessons_count },
     {
       key: "status",
-      header: "Status",
+      header: tx("Status"),
       render: (item) => (
         <span
           className={`rounded-full px-2.5 py-1 text-xs font-semibold ${
@@ -106,7 +107,7 @@ export default function LanguagesPage() {
               : "bg-white/5 text-[var(--admin-text-muted)]"
           }`}
         >
-          {item.is_active ? "Aktiv" : "Inaktiv"}
+          {item.is_active ? tx("Aktiv") : tx("Inaktiv")}
         </span>
       ),
     },
@@ -117,35 +118,35 @@ export default function LanguagesPage() {
         <div className="flex items-center justify-end gap-1">
           <button
             onClick={() => router.push(`/admin/languages/${item.id}/edit`)}
-            title="Edit"
+            title={tx("Edit")}
             className="flex h-8 w-8 items-center justify-center rounded-lg text-[var(--admin-text-secondary)] hover:bg-[var(--admin-primary)]/10 hover:text-[var(--admin-primary)]"
           >
             <Pencil size={15} />
           </button>
           <button
             onClick={() => router.push(`/admin/languages/${item.id}/dashboard`)}
-            title="Statistics"
+            title={tx("Statistics")}
             className="flex h-8 w-8 items-center justify-center rounded-lg text-[var(--admin-text-secondary)] hover:bg-[var(--admin-primary)]/10 hover:text-[var(--admin-primary)]"
           >
             <BarChart3 size={15} />
           </button>
           <button
             onClick={() => router.push(`/admin/languages/${item.id}/learners`)}
-            title="Learners"
+            title={tx("Learners")}
             className="flex h-8 w-8 items-center justify-center rounded-lg text-[var(--admin-text-secondary)] hover:bg-[var(--admin-primary)]/10 hover:text-[var(--admin-primary)]"
           >
             <Users size={15} />
           </button>
           <button
             onClick={() => router.push(`/admin/languages/${item.id}/settings`)}
-            title="Settings"
+            title={tx("Settings")}
             className="flex h-8 w-8 items-center justify-center rounded-lg text-[var(--admin-text-secondary)] hover:bg-[var(--admin-primary)]/10 hover:text-[var(--admin-primary)]"
           >
             <Settings size={15} />
           </button>
           <button
             onClick={() => toggleActive(item)}
-            title={item.is_active ? "Deactivate" : "Activate"}
+            title={item.is_active ? tx("Deactivate") : tx("Activate")}
             className="flex h-8 w-8 items-center justify-center rounded-lg text-[var(--admin-text-secondary)] hover:bg-[var(--admin-primary)]/10 hover:text-[var(--admin-primary)]"
           >
             {item.is_active ? <ShieldOff size={15} /> : <ShieldCheck size={15} />}
@@ -155,7 +156,7 @@ export default function LanguagesPage() {
               setDeleteError(null);
               setDeleting(item);
             }}
-            title="Delete"
+            title={tx("Delete")}
             className="flex h-8 w-8 items-center justify-center rounded-lg text-[var(--admin-text-secondary)] hover:bg-[var(--admin-danger)]/10 hover:text-[var(--admin-danger)]"
           >
             <Trash2 size={15} />
@@ -168,13 +169,13 @@ export default function LanguagesPage() {
   return (
     <div>
       <AdminPageHeader
-        title="Languages"
-        description="Sprachen, die auf der Plattform unterrichtet werden."
+        title={tx("Languages")}
+        description={tx("Sprachen, die auf der Plattform unterrichtet werden.")}
         action={
           <Link href="/admin/languages/new">
             <button className="inline-flex h-10 items-center gap-2 rounded-lg bg-[var(--admin-primary)] px-4 text-sm font-semibold text-white shadow-[0_1px_1px_rgba(0,0,0,0.15),0_8px_16px_-8px_rgba(91,91,248,0.5)] transition-all hover:bg-[var(--admin-primary-hover)]">
               <Plus size={16} />
-              Neue Sprache
+              {tx("Neue Sprache")}
             </button>
           </Link>
         }
@@ -182,7 +183,7 @@ export default function LanguagesPage() {
 
       {isError && (
         <AdminCard className="mb-6">
-          <p className="text-sm text-[var(--admin-danger)]">Sprachen konnten nicht geladen werden.</p>
+          <p className="text-sm text-[var(--admin-danger)]">{tx("Sprachen konnten nicht geladen werden.")}</p>
         </AdminCard>
       )}
 
@@ -191,16 +192,16 @@ export default function LanguagesPage() {
         data={data}
         isLoading={isLoading}
         getRowId={(item) => item.id}
-        emptyMessage="Noch keine Sprachen angelegt."
+        emptyMessage={tx("Noch keine Sprachen angelegt.")}
       />
 
       <ConfirmDialog
         open={!!deleting}
         onOpenChange={(open) => !open && setDeleting(null)}
-        title="Sprache löschen"
+        title={tx("Sprache löschen")}
         description={
           deleteError ??
-          `"${deleting?.name}" wird deaktiviert und aus der Liste entfernt. Nur möglich, wenn keine Lerner, Levels oder Module existieren.`
+          tx("\"{0}\" wird deaktiviert und aus der Liste entfernt. Nur möglich, wenn keine Lerner, Levels oder Module existieren.", deleting?.name)
         }
         isPending={deletePending}
         onConfirm={handleDelete}

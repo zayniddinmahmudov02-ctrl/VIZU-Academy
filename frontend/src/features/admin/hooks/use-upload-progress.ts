@@ -2,6 +2,7 @@
 
 import { useCallback, useRef, useState } from "react";
 import axios, { type AxiosProgressEvent } from "axios";
+import { tx } from "@/lib/i18n/tx";
 
 export type UploadState =
   | "IDLE"
@@ -43,7 +44,7 @@ function extractErrorMessage(err: unknown): string {
     const text = data?.message ?? data?.detail;
     if (typeof text === "string" && text.trim()) return text;
   }
-  return "Upload failed. Please try again.";
+  return tx("Upload failed. Please try again.");
 }
 
 /** One real (non-fake) upload-progress tracker, reused by every

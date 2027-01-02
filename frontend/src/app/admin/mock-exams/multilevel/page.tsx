@@ -19,12 +19,13 @@ import {
 } from "@/features/vorbereitung/services/multilevel-exam-service";
 import type { AdminAttemptDetail, ExamSection } from "@/features/vorbereitung/types/multilevel-exam.types";
 import { openBlob } from "@/lib/save-blob";
+import { tx } from "@/lib/i18n/tx";
 
-const SECTION_DE: Record<ExamSection, string> = { LESEN: "Lesen", HOEREN: "Hören", SCHREIBEN: "Schreiben", SPRECHEN: "Sprechen" };
-const LEVEL_DE: Record<string, string> = { NICHT_BESTANDEN: "Unter B1", UNGEKLAERT: "Ungeklärt", PENDING: "Bewertung ausstehend" };
+const SECTION_DE: Record<ExamSection, string> = { get LESEN() { return tx("Lesen"); }, get HOEREN() { return tx("Hören"); }, get SCHREIBEN() { return tx("Schreiben"); }, get SPRECHEN() { return tx("Sprechen"); } };
+const LEVEL_DE: Record<string, string> = { get NICHT_BESTANDEN() { return tx("Unter B1"); }, get UNGEKLAERT() { return tx("Ungeklärt"); }, get PENDING() { return tx("Bewertung ausstehend"); } };
 const CERT_REASON_DE: Record<string, string> = {
-  NOT_GRADED: "noch nicht alle vier bewertet", INCOMPLETE: "nicht alle vier Fertigkeiten bewertbar", OTHER_RULE: "Gesamtregel ist nicht der Durchschnitt",
-  BELOW_B1: "unter B1 — kein Zertifikat",
+  get NOT_GRADED() { return tx("noch nicht alle vier bewertet"); }, get INCOMPLETE() { return tx("nicht alle vier Fertigkeiten bewertbar"); }, get OTHER_RULE() { return tx("Gesamtregel ist nicht der Durchschnitt"); },
+  get BELOW_B1() { return tx("unter B1 — kein Zertifikat"); },
 };
 const level = (v: string | null | undefined) => (v ? LEVEL_DE[v] ?? v : "—");
 
@@ -44,26 +45,26 @@ export default function MultilevelAdminPage() {
   return (
     <div className="space-y-6">
       <AdminPageHeader
-        title="Multilevel B1–C1 · National Zertifikat"
-        description="Modelltests, Prüfungsergebnisse, Bewertung von Schreiben / Sprechen und Bewertungsregeln. Schüler wählen kein Niveau — das Ergebnis wird automatisch bestimmt."
+        title={tx("Multilevel B1–C1 · National Zertifikat")}
+        description={tx("Modelltests, Prüfungsergebnisse, Bewertung von Schreiben / Sprechen und Bewertungsregeln. Schüler wählen kein Niveau — das Ergebnis wird automatisch bestimmt.")}
       />
 
       <AdminCard>
-        <h2 className="mb-3 text-sm font-semibold text-[var(--admin-text-primary)]">Modelltests</h2>
-        {!level_ && <p className="text-sm text-[var(--admin-text-muted)]">Level „Multilevel B1–C1“ nicht gefunden.</p>}
+        <h2 className="mb-3 text-sm font-semibold text-[var(--admin-text-primary)]">{tx("Modelltests")}</h2>
+        {!level_ && <p className="text-sm text-[var(--admin-text-muted)]">{tx("Level „Multilevel B1–C1“ nicht gefunden.")}</p>}
         <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
           {sorted.map((t) => (
             <div key={t.id} className="flex items-center justify-between gap-2 rounded-lg p-3 ring-1 ring-[var(--admin-border)]">
               <div>
                 <p className="text-sm font-semibold text-[var(--admin-text-primary)]">{t.title}</p>
                 <p className={`text-xs ${t.status === "PUBLISHED" ? "text-[var(--admin-accent)]" : "text-[var(--admin-text-muted)]"}`}>
-                  {t.status === "PUBLISHED" ? "Veröffentlicht" : t.status === "DRAFT" ? "Entwurf" : t.status}
+                  {t.status === "PUBLISHED" ? tx("Veröffentlicht") : t.status === "DRAFT" ? tx("Entwurf") : t.status}
                 </p>
               </div>
               <div className="flex gap-1">
-                <Link href={`/admin/mock-exams/${provider!.id}/${level_!.id}/${t.id}`} title="Bearbeiten"
+                <Link href={`/admin/mock-exams/${provider!.id}/${level_!.id}/${t.id}`} title={tx("Bearbeiten")}
                   className="flex h-8 w-8 items-center justify-center rounded-md text-[var(--admin-text-muted)] hover:bg-[var(--admin-hover)]"><Pencil size={14} /></Link>
-                <Link href={`/admin/mock-exams/${provider!.id}/${level_!.id}/${t.id}/preview`} title="Vorschau"
+                <Link href={`/admin/mock-exams/${provider!.id}/${level_!.id}/${t.id}/preview`} title={tx("Vorschau")}
                   className="flex h-8 w-8 items-center justify-center rounded-md text-[var(--admin-text-muted)] hover:bg-[var(--admin-hover)]"><Eye size={14} /></Link>
               </div>
             </div>
@@ -88,10 +89,10 @@ function StatisticsCard() {
   const { data: s } = useQuery({ queryKey: ["multilevel-statistics"], queryFn: getStatistics });
   return (
     <AdminCard>
-      <h2 className="mb-3 text-sm font-semibold text-[var(--admin-text-primary)]">Statistik</h2>
+      <h2 className="mb-3 text-sm font-semibold text-[var(--admin-text-primary)]">{tx("Statistik")}</h2>
       {s && (
         <div className="space-y-3 text-sm text-[var(--admin-text-primary)]">
-          <p>Versuche: {s.attempts} · beendet: {s.finished} · vollständig bewertet: {s.graded}</p>
+          <p>{tx("Versuche: {0} · beendet: {1} · vollständig bewertet: {2}", s.attempts, s.finished, s.graded)}</p>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
             {(Object.keys(SECTION_DE) as ExamSection[]).map((k) => (
               <div key={k} className="rounded-lg p-2 ring-1 ring-[var(--admin-border)]">
@@ -102,11 +103,11 @@ function StatisticsCard() {
             ))}
           </div>
           <p className="text-xs text-[var(--admin-text-muted)]">
-            Niveaus: {Object.entries(s.levels).map(([k, v]) => `${level(k)} ${v}`).join(" · ") || "—"}
+            {tx("Niveaus:")}{" "}{Object.entries(s.levels).map(([k, v]) => `${level(k)} ${v}`).join(" · ") || "—"}
           </p>
           {s.tests.length > 0 && (
             <ul className="text-xs text-[var(--admin-text-muted)]">
-              {s.tests.map((t) => <li key={t.model_test_id}>{t.title}: {t.attempts} Versuche, Ø {t.average_total ?? "—"} / 300</li>)}
+              {s.tests.map((t) => <li key={t.model_test_id}>{tx("{0}: {1} Versuche, Ø {2} / 300", t.title, t.attempts, t.average_total ?? "—")}</li>)}
             </ul>
           )}
         </div>
@@ -124,24 +125,24 @@ function AttemptsCard({ onSelect, selected }: { onSelect: (id: string) => void; 
   return (
     <AdminCard>
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <h2 className="text-sm font-semibold text-[var(--admin-text-primary)]">Versuche</h2>
+        <h2 className="text-sm font-semibold text-[var(--admin-text-primary)]">{tx("Versuche")}</h2>
         <div className="w-56">
           <AdminSelect value={status} onChange={(e) => setStatus(e.target.value)}>
-            <option value="">Alle</option>
-            <option value="SUBMITTED">Bewertung ausstehend</option>
-            <option value="GRADED">Bewertet</option>
-            <option value="IN_PROGRESS">Läuft</option>
-            <option value="CANCELLED">Abgebrochen</option>
+            <option value="">{tx("Alle")}</option>
+            <option value="SUBMITTED">{tx("Bewertung ausstehend")}</option>
+            <option value="GRADED">{tx("Bewertet")}</option>
+            <option value="IN_PROGRESS">{tx("Läuft")}</option>
+            <option value="CANCELLED">{tx("Abgebrochen")}</option>
           </AdminSelect>
         </div>
       </div>
       {rows.length === 0 ? (
-        <p className="text-sm text-[var(--admin-text-muted)]">Noch keine Versuche.</p>
+        <p className="text-sm text-[var(--admin-text-muted)]">{tx("Noch keine Versuche.")}</p>
       ) : (
         <div className="overflow-x-auto">
           <table className="w-full min-w-[720px] text-left text-sm text-[var(--admin-text-primary)]">
             <thead className="text-xs text-[var(--admin-text-muted)]">
-              <tr><th className="py-2">Schüler</th><th>Test</th><th>Datum</th>{Object.values(SECTION_DE).map((s) => <th key={s}>{s}</th>)}<th>Ø / 75</th><th>Summe</th><th>Niveau</th></tr>
+              <tr><th className="py-2">{tx("Schüler")}</th><th>{tx("Test")}</th><th>{tx("Datum")}</th>{Object.values(SECTION_DE).map((s) => <th key={s}>{s}</th>)}<th>Ø / 75</th><th>{tx("Summe")}</th><th>{tx("Niveau")}</th></tr>
             </thead>
             <tbody>
               {rows.map((r) => (
@@ -150,10 +151,10 @@ function AttemptsCard({ onSelect, selected }: { onSelect: (id: string) => void; 
                   <td className="py-2">{r.username ?? r.email}</td>
                   <td>{r.title}</td>
                   <td>{new Date(r.started_at).toLocaleDateString("de-DE")}</td>
-                  {(Object.keys(SECTION_DE) as ExamSection[]).map((k) => <td key={k}>{r.sections[k]?.no_key ? "ohne Lösung" : r.sections[k]?.score ?? "—"}</td>)}
+                  {(Object.keys(SECTION_DE) as ExamSection[]).map((k) => <td key={k}>{r.sections[k]?.no_key ? tx("ohne Lösung") : r.sections[k]?.score ?? "—"}</td>)}
                   <td className="font-semibold" data-testid="admin-final-score">{r.final_score ?? "—"}</td>
                   <td>{r.total_score ?? "—"} / {r.max_score ?? 300}</td>
-                  <td>{r.status === "IN_PROGRESS" ? "läuft" : r.status === "CANCELLED" ? "abgebrochen" : level(r.result_level)}{r.certificate?.available ? " · Zertifikat" : ""}</td>
+                  <td>{r.status === "IN_PROGRESS" ? tx("läuft") : r.status === "CANCELLED" ? tx("abgebrochen") : level(r.result_level)}{r.certificate?.available ? " " + tx("· Zertifikat") : ""}</td>
                 </tr>
               ))}
             </tbody>
@@ -176,17 +177,17 @@ function CertificateLine({ attemptId, cert }: { attemptId: string; cert: AdminAt
     try {
       openBlob(await fetchZertifikatPdf(cert.item_id));
     } catch (e) {
-      setError(apiErrorMessage(e, "Zertifikat konnte nicht geladen werden."));
+      setError(apiErrorMessage(e, tx("Zertifikat konnte nicht geladen werden.")));
     } finally {
       setBusy(false);
     }
   }
   return (
     <p className="mb-4 mt-1 flex flex-wrap items-center gap-2 text-xs text-[var(--admin-text-muted)]" data-testid={`admin-certificate-${attemptId}`}>
-      Zertifikat:{" "}
+      {tx("Zertifikat:")}{" "}
       {cert.available ? (
         <>
-          <span className="font-mono text-[var(--admin-text-primary)]">{cert.number}</span> · Niveau {cert.level}
+          {tx("{0} · Niveau {1}", <span className="font-mono text-[var(--admin-text-primary)]">{cert.number}</span>, cert.level)}
           <AdminButton size="sm" variant="secondary" onClick={open} disabled={busy} data-testid="admin-certificate-pdf">PDF</AdminButton>
         </>
       ) : (
@@ -205,23 +206,22 @@ function AttemptDetailCard({ attemptId }: { attemptId: string }) {
     <AdminCard>
       <h2 className="text-sm font-semibold text-[var(--admin-text-primary)]">{d.username ?? d.email} · {d.title}</h2>
       <p className="text-xs text-[var(--admin-text-muted)]">
-        {new Date(d.started_at).toLocaleString("de-DE")} · Status {d.status} · Gesamtergebnis (Ø der vier) {d.final_score ?? "—"} / {d.final_max ?? 75}
-        {" "}· Summe {d.total_score ?? "—"} / {d.max_score ?? 300} · Niveau {level(d.result_level)}
+        {tx("{0} · Status {1} · Gesamtergebnis (Ø der vier) {2} / {3} · Summe {4} / {5} · Niveau {6}", new Date(d.started_at).toLocaleString("de-DE"), d.status, d.final_score ?? "—", d.final_max ?? 75, d.total_score ?? "—", d.max_score ?? 300, level(d.result_level))}
       </p>
       <CertificateLine attemptId={attemptId} cert={d.certificate} />
       <div className="grid gap-4 lg:grid-cols-2">
         {d.sections.map((s) => (
           <div key={s.type} className="rounded-lg p-3 ring-1 ring-[var(--admin-border)]">
             <p className="text-sm font-semibold text-[var(--admin-text-primary)]">{SECTION_DE[s.type]}: {s.score ?? "—"} / 75 · {level(s.level)}</p>
-            <p className="text-xs text-[var(--admin-text-muted)]">{s.status}{s.raw_max ? ` · ${s.raw_points} / ${s.raw_max} richtig` : ""}</p>
+            <p className="text-xs text-[var(--admin-text-muted)]">{s.status}{s.raw_max ? " " + tx("· {0} / {1} richtig", s.raw_points, s.raw_max) : ""}</p>
             {s.type === "SCHREIBEN" && d.writings.map((w, i) => (
               <div key={i} className="mt-2 rounded-md bg-white/[0.02] p-2 text-xs">
-                <p className="font-semibold text-[var(--admin-text-primary)]">{w.teil} · {w.word_count} Wörter{w.word_limit ? ` (Ziel ~${w.word_limit})` : ""}</p>
-                {w.rubric && <p className="mt-1 whitespace-pre-line text-[var(--admin-text-muted)]">Kriterien: {w.rubric}</p>}
+                <p className="font-semibold text-[var(--admin-text-primary)]">{tx("{0} · {1} Wörter{2}", w.teil, w.word_count, w.word_limit ? " " + tx("(Ziel ~{0})", w.word_limit) : "")}</p>
+                {w.rubric && <p className="mt-1 whitespace-pre-line text-[var(--admin-text-muted)]">{tx("Kriterien: {0}", w.rubric)}</p>}
                 <p className="mt-1 whitespace-pre-line text-[var(--admin-text-primary)]">{w.answer_text}</p>
                 {w.teacher_score != null && (
                   <p className="mt-1 text-amber-500" data-testid="old-teacher-score">
-                    Alte Lehrer-Bewertung dieser Aufgabe: {w.teacher_score}{w.teacher_feedback ? ` — ${w.teacher_feedback}` : ""} (andere Skala, bitte von Hand übernehmen)
+                    {tx("Alte Lehrer-Bewertung dieser Aufgabe: {0}{1} (andere Skala, bitte von Hand übernehmen)", w.teacher_score, w.teacher_feedback ? ` — ${w.teacher_feedback}` : "")}
                   </p>
                 )}
               </div>

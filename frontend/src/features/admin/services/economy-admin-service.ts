@@ -1,4 +1,5 @@
 import { api } from "@/services/api";
+import { tx } from "@/lib/i18n/tx";
 
 const BASE = "/api/v1/admin/economy";
 
@@ -297,7 +298,7 @@ export async function downloadCsv(kind: "transactions" | "withdrawals" | "reward
   const url = URL.createObjectURL(res.data);
   const a = document.createElement("a");
   a.href = url;
-  a.download = `vc-${kind}.csv`;
+  a.download = tx("vc-{0}.csv", kind);
   a.click();
   URL.revokeObjectURL(url);
 }

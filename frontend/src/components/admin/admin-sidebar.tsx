@@ -10,6 +10,7 @@ import LanguageMenu from "@/components/dashboard/languages/language-menu";
 import { ADMIN_NAV_GROUPS } from "@/features/admin/constants/nav";
 import { getManagedPageNavigation } from "@/features/admin/services/page-management-service";
 import { cn } from "@/lib/utils";
+import { tx } from "@/lib/i18n/tx";
 
 function matches(pathname: string, href: string): boolean {
   if (href === "/admin") return pathname === "/admin";
@@ -43,11 +44,11 @@ export default function AdminSidebar({ className }: { className?: string }) {
         <Logo size={40} showText={false} />
         <div>
           <p className="text-sm font-extrabold leading-tight tracking-tight text-[var(--admin-text-primary)]">
-            VIZU <span className="text-[var(--admin-primary)]">Admin</span>
+            VIZU <span className="text-[var(--admin-primary)]">{tx("Admin")}</span>
           </p>
           <p className="mt-0.5 flex items-center gap-1 text-[10px] font-medium uppercase tracking-wide text-[var(--admin-text-muted)]">
             <ShieldCheck size={11} />
-            Super Admin
+            {tx("Super Admin")}
           </p>
         </div>
       </div>
@@ -59,7 +60,7 @@ export default function AdminSidebar({ className }: { className?: string }) {
       <nav className="flex-1 space-y-5 overflow-y-auto px-3 py-5">
         {navigation.isError && (
           <p role="status" className="px-3 text-xs text-[var(--admin-warning)]">
-            Menüstatus konnte nicht geladen werden; Standardmenü wird angezeigt.
+            {tx("Menüstatus konnte nicht geladen werden; Standardmenü wird angezeigt.")}
           </p>
         )}
         {navGroups.map((group, i) => (

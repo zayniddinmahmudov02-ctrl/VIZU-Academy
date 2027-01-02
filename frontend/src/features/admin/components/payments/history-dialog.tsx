@@ -5,6 +5,7 @@ import { Loader2 } from "lucide-react";
 
 import FormDialog from "@/components/admin/form-dialog";
 import { listOrders } from "@/features/admin/services/vizu-pay-service";
+import { tx } from "@/lib/i18n/tx";
 
 const STATUS_STYLE: Record<string, string> = {
   PENDING: "bg-[var(--admin-warning)]/15 text-[var(--admin-warning)]",
@@ -33,7 +34,7 @@ export default function HistoryDialog({ userId, userName, onClose }: Props) {
   );
 
   return (
-    <FormDialog open={!!userId} onOpenChange={(open) => !open && onClose()} title={`Verlauf — ${userName}`} size="lg">
+    <FormDialog open={!!userId} onOpenChange={(open) => !open && onClose()} title={tx("Verlauf — {0}", userName)} size="lg">
       {isLoading && (
         <div className="flex justify-center py-10">
           <Loader2 size={22} className="animate-spin text-[var(--admin-primary)]" />
@@ -41,14 +42,14 @@ export default function HistoryDialog({ userId, userName, onClose }: Props) {
       )}
 
       {!isLoading && attempts.length === 0 && (
-        <p className="py-10 text-center text-sm text-[var(--admin-text-muted)]">Keine Zahlungsanfragen gefunden.</p>
+        <p className="py-10 text-center text-sm text-[var(--admin-text-muted)]">{tx("Keine Zahlungsanfragen gefunden.")}</p>
       )}
 
       <div className="space-y-3">
         {attempts.map((order, i) => (
           <div key={order.id} className="rounded-xl bg-white/[0.02] p-4 ring-1 ring-[var(--admin-border)]">
             <div className="flex items-center justify-between">
-              <p className="text-sm font-semibold text-[var(--admin-text-primary)]">Versuch #{i + 1}</p>
+              <p className="text-sm font-semibold text-[var(--admin-text-primary)]">{tx("Versuch #{0}", i + 1)}</p>
               <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${STATUS_STYLE[order.status] ?? "bg-white/5 text-[var(--admin-text-muted)]"}`}>
                 {order.status}
               </span>
@@ -57,12 +58,10 @@ export default function HistoryDialog({ userId, userName, onClose }: Props) {
               {order.plan_label} · {order.payment_method} · {order.final_amount.toLocaleString()} {order.currency}
             </p>
             {order.rejection_reason && (
-              <p className="mt-1.5 text-xs text-[var(--admin-danger)]">Grund: {order.rejection_reason}</p>
+              <p className="mt-1.5 text-xs text-[var(--admin-danger)]">{tx("Grund: {0}", order.rejection_reason)}</p>
             )}
             <p className="mt-1.5 text-xs text-[var(--admin-text-muted)]">
-              Eingereicht: {new Date(order.created_at).toLocaleString("de-DE")}
-              {order.reviewed_at && ` · Geprüft: ${new Date(order.reviewed_at).toLocaleString("de-DE")}`}
-              {order.reviewed_by_email && ` · Admin: ${order.reviewed_by_email}`}
+              {tx("Eingereicht: {0}{1}{2}", new Date(order.created_at).toLocaleString("de-DE"), order.reviewed_at && " " + tx("· Geprüft: {0}", new Date(order.reviewed_at).toLocaleString("de-DE")), order.reviewed_by_email && " " + tx("· Admin: {0}", order.reviewed_by_email))}
             </p>
           </div>
         ))}

@@ -1,4 +1,5 @@
 import { api } from "@/src/services/api";
+import { tx } from "@/lib/i18n/tx";
 
 const FILES = "/api/v1/admin/audio-files";
 const SLOTS = "/api/v1/admin/multilevel-audio";
@@ -65,18 +66,18 @@ export interface MultilevelAudioOverview {
 }
 
 const AUDIO_ERRORS: Record<string, string> = {
-  UNSUPPORTED_AUDIO: "Die Datei ist keine lesbare MP3-, WAV- oder M4A-Audiodatei.",
-  AUDIO_TOO_LARGE: "Die Datei ist größer als 100 MB.",
-  INVALID_RANGE: "Start und Ende passen nicht: Der Start muss vor dem Ende liegen, beide innerhalb der Aufnahme.",
-  RANGE_TOO_SHORT: "Der gewählte Ausschnitt ist kürzer als 0,5 Sekunden.",
-  AUDIO_PROCESSING_FAILED: "Das Audio konnte nicht gekürzt werden. Bitte eine andere Datei oder einen anderen Ausschnitt versuchen.",
-  AUDIO_PROCESSING_TIMEOUT: "Das Kürzen hat zu lange gedauert. Bitte einen kürzeren Ausschnitt wählen.",
-  AUDIO_FILE_MISSING: "Die Audiodatei fehlt auf dem Server.",
-  AUDIO_TOOL_MISSING: "Die Audioverarbeitung ist auf dem Server nicht verfügbar.",
-  AUDIO_NOT_FOUND: "Audio nicht gefunden.",
-  SLOT_NOT_FOUND: "Dieser Audio-Platz gehört nicht zum Multilevel-Modelltest.",
-  SHARED_AUDIO_TEST: "Dieser Modelltest nutzt ein gemeinsames Audio für alle Hören-Teile — bitte das gemeinsame Audio verwenden.",
-  SHARED_AUDIO_NOT_AVAILABLE: "Dieser Modelltest hat kein gemeinsames Audio.",
+  get UNSUPPORTED_AUDIO() { return tx("Die Datei ist keine lesbare MP3-, WAV- oder M4A-Audiodatei."); },
+  get AUDIO_TOO_LARGE() { return tx("Die Datei ist größer als 100 MB."); },
+  get INVALID_RANGE() { return tx("Start und Ende passen nicht: Der Start muss vor dem Ende liegen, beide innerhalb der Aufnahme."); },
+  get RANGE_TOO_SHORT() { return tx("Der gewählte Ausschnitt ist kürzer als 0,5 Sekunden."); },
+  get AUDIO_PROCESSING_FAILED() { return tx("Das Audio konnte nicht gekürzt werden. Bitte eine andere Datei oder einen anderen Ausschnitt versuchen."); },
+  get AUDIO_PROCESSING_TIMEOUT() { return tx("Das Kürzen hat zu lange gedauert. Bitte einen kürzeren Ausschnitt wählen."); },
+  get AUDIO_FILE_MISSING() { return tx("Die Audiodatei fehlt auf dem Server."); },
+  get AUDIO_TOOL_MISSING() { return tx("Die Audioverarbeitung ist auf dem Server nicht verfügbar."); },
+  get AUDIO_NOT_FOUND() { return tx("Audio nicht gefunden."); },
+  get SLOT_NOT_FOUND() { return tx("Dieser Audio-Platz gehört nicht zum Multilevel-Modelltest."); },
+  get SHARED_AUDIO_TEST() { return tx("Dieser Modelltest nutzt ein gemeinsames Audio für alle Hören-Teile — bitte das gemeinsame Audio verwenden."); },
+  get SHARED_AUDIO_NOT_AVAILABLE() { return tx("Dieser Modelltest hat kein gemeinsames Audio."); },
 };
 
 /** A readable German message for an audio API error (the backend sends "CODE: text"). */

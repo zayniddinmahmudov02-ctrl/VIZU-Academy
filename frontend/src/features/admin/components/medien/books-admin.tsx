@@ -16,6 +16,7 @@ import {
 } from "@/features/admin/services/medien-admin-service";
 
 import { CategoryManager, ContentFields, contentFrom, contentInput, emptyContent, FILE_DE, FilePick, fileSize, MedienTabs, ProgressBar, StatusPill, type ContentValues } from "./shared";
+import { tx } from "@/lib/i18n/tx";
 
 const PAGE = 25;
 
@@ -24,7 +25,7 @@ const PAGE = 25;
 export default function BooksAdmin() {
   return (
     <div data-testid="books-admin">
-      <AdminPageHeader title="Medien · Bibliothek" description="Bücher hochladen und verwalten: Cover, PDF / EPUB, Audio, Kategorie, Niveau, kostenlos oder kostenpflichtig, Leseprobe, Sonderangebote." />
+      <AdminPageHeader title={tx("Medien · Bibliothek")} description={tx("Bücher hochladen und verwalten: Cover, PDF / EPUB, Audio, Kategorie, Niveau, kostenlos oder kostenpflichtig, Leseprobe, Sonderangebote.")} />
       <MedienTabs />
       <BooksPanel />
     </div>
@@ -50,7 +51,7 @@ function BooksPanel() {
   });
   const remove = useMutation({
     mutationFn: (item: AdminItem) => deleteItem("BOOK", item.id),
-    onSuccess: () => { setDeleting(null); setMessage({ ok: true, text: "Buch gelöscht (Datei und Cover entfernt)." }); refresh(); },
+    onSuccess: () => { setDeleting(null); setMessage({ ok: true, text: tx("Buch gelöscht (Datei und Cover entfernt).") }); refresh(); },
     onError: (e) => { setDeleting(null); setMessage({ ok: false, text: medienError(e) }); },
   });
   const catName = (id?: string | null) => categories.data?.find((c) => c.id === id)?.name ?? "—";
@@ -58,54 +59,54 @@ function BooksPanel() {
 
   return (
     <div data-testid="books-panel">
-      <div className="mb-4 flex justify-end"><AdminButton onClick={() => setEditing("new")} data-testid="book-new"><Plus size={16} /> Neues Buch</AdminButton></div>
-      <AdminCard className="mb-5"><h2 className="mb-3 text-sm font-semibold text-[var(--admin-text-primary)]">Kategorien</h2><CategoryManager kind="BOOK" /></AdminCard>
+      <div className="mb-4 flex justify-end"><AdminButton onClick={() => setEditing("new")} data-testid="book-new"><Plus size={16} />{" "}{tx("Neues Buch")}</AdminButton></div>
+      <AdminCard className="mb-5"><h2 className="mb-3 text-sm font-semibold text-[var(--admin-text-primary)]">{tx("Kategorien")}</h2><CategoryManager kind="BOOK" /></AdminCard>
 
       {message && <p role="status" className={`mb-4 rounded-xl px-4 py-2.5 text-sm ${message.ok ? "bg-[var(--admin-success)]/10 text-[var(--admin-success)]" : "bg-[var(--admin-danger)]/10 text-[var(--admin-danger)]"}`} data-testid="books-message">{message.text}</p>}
 
       <div className="mb-4 flex flex-wrap gap-2">
-        <AdminSelect className="w-52" value={category} onChange={(e) => { setCategory(e.target.value); setPage(1); }} aria-label="Kategorie" data-testid="books-filter-category">
-          <option value="">Alle Kategorien</option>
-          {(categories.data ?? []).map((c) => <option key={c.id} value={c.id}>{c.name}{c.is_active === false ? " (inaktiv)" : ""}</option>)}
-          <option value="none">Ohne Kategorie</option>
+        <AdminSelect className="w-52" value={category} onChange={(e) => { setCategory(e.target.value); setPage(1); }} aria-label={tx("Kategorie")} data-testid="books-filter-category">
+          <option value="">{tx("Alle Kategorien")}</option>
+          {(categories.data ?? []).map((c) => <option key={c.id} value={c.id}>{c.name}{c.is_active === false ? " " + tx("(inaktiv)") : ""}</option>)}
+          <option value="none">{tx("Ohne Kategorie")}</option>
         </AdminSelect>
-        <AdminInput className="w-64" placeholder="Titel oder Autor suchen …" value={q} onChange={(e) => { setQ(e.target.value); setPage(1); }} aria-label="Suchen" data-testid="books-search" />
-        <AdminSelect className="w-44" value={status} onChange={(e) => { setStatus(e.target.value); setPage(1); }} aria-label="Status" data-testid="books-filter-status"><option value="">Alle Status</option><option value="PUBLISHED">Veröffentlicht</option><option value="DRAFT">Entwurf</option><option value="HIDDEN">Ausgeblendet</option></AdminSelect>
-        <AdminSelect className="w-44" value={access} onChange={(e) => { setAccess(e.target.value); setPage(1); }} aria-label="Zugang"><option value="">Kostenlos & kostenpflichtig</option><option value="FREE">Kostenlos</option><option value="PAID">Kostenpflichtig</option></AdminSelect>
+        <AdminInput className="w-64" placeholder={tx("Titel oder Autor suchen …")} value={q} onChange={(e) => { setQ(e.target.value); setPage(1); }} aria-label={tx("Suchen")} data-testid="books-search" />
+        <AdminSelect className="w-44" value={status} onChange={(e) => { setStatus(e.target.value); setPage(1); }} aria-label={tx("Status")} data-testid="books-filter-status"><option value="">{tx("Alle Status")}</option><option value="PUBLISHED">{tx("Veröffentlicht")}</option><option value="DRAFT">{tx("Entwurf")}</option><option value="HIDDEN">{tx("Ausgeblendet")}</option></AdminSelect>
+        <AdminSelect className="w-44" value={access} onChange={(e) => { setAccess(e.target.value); setPage(1); }} aria-label={tx("Zugang")}><option value="">{tx("Kostenlos & kostenpflichtig")}</option><option value="FREE">{tx("Kostenlos")}</option><option value="PAID">{tx("Kostenpflichtig")}</option></AdminSelect>
       </div>
 
       <AdminCard className="overflow-x-auto p-0">
         <table className="w-full min-w-[900px] text-left text-sm" data-testid="books-table">
-          <thead><tr className="text-xs uppercase text-[var(--admin-text-muted)]"><th className="p-3">Buch</th><th>Kategorie</th><th>Niveau</th><th>Zugang</th><th>Status</th><th>Datei</th><th>Aufrufe</th><th className="pr-3 text-right">Aktionen</th></tr></thead>
+          <thead><tr className="text-xs uppercase text-[var(--admin-text-muted)]"><th className="p-3">{tx("Buch")}</th><th>{tx("Kategorie")}</th><th>{tx("Niveau")}</th><th>{tx("Zugang")}</th><th>{tx("Status")}</th><th>{tx("Datei")}</th><th>{tx("Aufrufe")}</th><th className="pr-3 text-right">{tx("Aktionen")}</th></tr></thead>
           <tbody>
             {(books.data?.items ?? []).map((b) => (
               <tr key={b.id} className="border-t border-[var(--admin-border)] align-middle" data-testid="book-row" data-title={b.title}>
                 <td className="p-3"><div className="flex items-center gap-3">
                   <span className="h-14 w-10 shrink-0 overflow-hidden rounded bg-[var(--admin-hover)]">{b.cover_url && <img src={mediaUrl(b.cover_url)} alt="" className="h-full w-full object-cover" loading="lazy" />}</span>
-                  <span className="min-w-0"><span className="block truncate font-semibold text-[var(--admin-text-primary)]">{b.title}</span><span className="block truncate text-xs text-[var(--admin-text-muted)]">{b.author ?? "—"}{b.is_featured ? " · ★ empfohlen" : ""}{b.is_special_offer ? " · Sonderangebot" : ""}</span></span>
+                  <span className="min-w-0"><span className="block truncate font-semibold text-[var(--admin-text-primary)]">{b.title}</span><span className="block truncate text-xs text-[var(--admin-text-muted)]">{b.author ?? "—"}{b.is_featured ? " " + tx("· ★ empfohlen") : ""}{b.is_special_offer ? " " + tx("· Sonderangebot") : ""}</span></span>
                 </div></td>
                 <td>{catName(b.category_id)}</td><td>{b.level ?? "—"}</td>
-                <td>{b.access_type === "FREE" ? "Kostenlos" : b.access_type === "COURSE" ? `Mit Kurs ${b.level ?? ""}` : <>{`${new Intl.NumberFormat("de-DE").format(b.price ?? 0)} UZS`}<span className="block text-xs text-[var(--admin-text-muted)]">{b.preview_pages_count ? `Leseprobe: ${b.preview_pages_count} Seiten` : "Keine Leseprobe"}{b.page_count ? ` · ${b.page_count} Seiten` : ""}</span></>}</td>
+                <td>{b.access_type === "FREE" ? tx("Kostenlos") : b.access_type === "COURSE" ? tx("Mit Kurs {0}", b.level ?? "") : <>{`${new Intl.NumberFormat("de-DE").format(b.price ?? 0)} UZS`}<span className="block text-xs text-[var(--admin-text-muted)]">{b.preview_pages_count ? tx("Leseprobe: {0} Seiten", b.preview_pages_count) : tx("Keine Leseprobe")}{b.page_count ? " " + tx("· {0} Seiten", b.page_count) : ""}</span></>}</td>
                 <td><StatusPill status={b.status} /></td>
                 <td className={b.file_status === "ok" ? "" : "text-[var(--admin-warning)]"}>{FILE_DE[b.file_status]}{b.file_size ? ` · ${fileSize(b.file_size)}` : ""}</td>
                 <td>{b.views ?? 0}</td>
                 <td className="pr-3"><div className="flex justify-end gap-1">
-                  <AdminButton size="sm" variant="secondary" onClick={() => setEditing(b)} title="Bearbeiten" aria-label={`${b.title} bearbeiten`} data-testid="book-edit"><Pencil size={13} /></AdminButton>
-                  <AdminButton size="sm" variant="secondary" onClick={() => patch.mutate({ item: b, data: { status: b.status === "PUBLISHED" ? "HIDDEN" : "PUBLISHED" } })} title={b.status === "PUBLISHED" ? "Ausblenden" : "Veröffentlichen"} aria-label={b.status === "PUBLISHED" ? "Ausblenden" : "Veröffentlichen"} data-testid="book-toggle">{b.status === "PUBLISHED" ? <EyeOff size={13} /> : <Eye size={13} />}</AdminButton>
-                  <AdminButton size="sm" variant="secondary" disabled={b.access_type !== "PAID"} onClick={() => patch.mutate({ item: b, data: { is_special_offer: !b.is_special_offer } })} title="Sonderangebot an/aus" aria-label="Sonderangebot an/aus" data-testid="book-offer"><Tag size={13} className={b.is_special_offer ? "text-[var(--admin-primary)]" : ""} /></AdminButton>
-                  <AdminButton size="sm" variant="secondary" onClick={() => patch.mutate({ item: b, data: { is_featured: !b.is_featured } })} title="Empfohlen an/aus" aria-label="Empfohlen an/aus" data-testid="book-featured"><Star size={13} className={b.is_featured ? "fill-current text-[var(--admin-primary)]" : ""} /></AdminButton>
-                  <AdminButton size="sm" variant="danger" onClick={() => setDeleting(b)} title="Löschen" aria-label={`${b.title} löschen`} data-testid="book-delete"><Trash2 size={13} /></AdminButton>
+                  <AdminButton size="sm" variant="secondary" onClick={() => setEditing(b)} title={tx("Bearbeiten")} aria-label={tx("{0} bearbeiten", b.title)} data-testid="book-edit"><Pencil size={13} /></AdminButton>
+                  <AdminButton size="sm" variant="secondary" onClick={() => patch.mutate({ item: b, data: { status: b.status === "PUBLISHED" ? "HIDDEN" : "PUBLISHED" } })} title={b.status === "PUBLISHED" ? tx("Ausblenden") : tx("Veröffentlichen")} aria-label={b.status === "PUBLISHED" ? tx("Ausblenden") : tx("Veröffentlichen")} data-testid="book-toggle">{b.status === "PUBLISHED" ? <EyeOff size={13} /> : <Eye size={13} />}</AdminButton>
+                  <AdminButton size="sm" variant="secondary" disabled={b.access_type !== "PAID"} onClick={() => patch.mutate({ item: b, data: { is_special_offer: !b.is_special_offer } })} title={tx("Sonderangebot an/aus")} aria-label={tx("Sonderangebot an/aus")} data-testid="book-offer"><Tag size={13} className={b.is_special_offer ? "text-[var(--admin-primary)]" : ""} /></AdminButton>
+                  <AdminButton size="sm" variant="secondary" onClick={() => patch.mutate({ item: b, data: { is_featured: !b.is_featured } })} title={tx("Empfohlen an/aus")} aria-label={tx("Empfohlen an/aus")} data-testid="book-featured"><Star size={13} className={b.is_featured ? "fill-current text-[var(--admin-primary)]" : ""} /></AdminButton>
+                  <AdminButton size="sm" variant="danger" onClick={() => setDeleting(b)} title={tx("Löschen")} aria-label={tx("{0} löschen", b.title)} data-testid="book-delete"><Trash2 size={13} /></AdminButton>
                 </div></td>
               </tr>
             ))}
-            {books.data && !books.data.items.length && <tr><td colSpan={8} className="p-8 text-center text-[var(--admin-text-muted)]">Keine Bücher.</td></tr>}
+            {books.data && !books.data.items.length && <tr><td colSpan={8} className="p-8 text-center text-[var(--admin-text-muted)]">{tx("Keine Bücher.")}</td></tr>}
           </tbody>
         </table>
       </AdminCard>
-      {total > PAGE && <div className="mt-3 flex items-center justify-center gap-3 text-sm"><AdminButton size="sm" variant="secondary" disabled={page <= 1} onClick={() => setPage(page - 1)}>Zurück</AdminButton><span>{page} / {Math.ceil(total / PAGE)}</span><AdminButton size="sm" variant="secondary" disabled={page >= Math.ceil(total / PAGE)} onClick={() => setPage(page + 1)}>Weiter</AdminButton></div>}
+      {total > PAGE && <div className="mt-3 flex items-center justify-center gap-3 text-sm"><AdminButton size="sm" variant="secondary" disabled={page <= 1} onClick={() => setPage(page - 1)}>{tx("Zurück")}</AdminButton><span>{page} / {Math.ceil(total / PAGE)}</span><AdminButton size="sm" variant="secondary" disabled={page >= Math.ceil(total / PAGE)} onClick={() => setPage(page + 1)}>{tx("Weiter")}</AdminButton></div>}
 
       {editing && <BookDialog key={editing === "new" ? "new" : editing.id} initial={editing === "new" ? null : editing} categories={(categories.data ?? []).map((c) => ({ id: c.id, name: c.name }))} onClose={() => { setEditing(null); refresh(); }} />}
-      <ConfirmDialog open={!!deleting} onOpenChange={(o) => !o && setDeleting(null)} title="Buch löschen" description={`„${deleting?.title ?? ""}“ wird mit Cover und PDF gelöscht. Lese-Fortschritte und Kaufanfragen dazu werden entfernt.`} isPending={remove.isPending} onConfirm={() => deleting && remove.mutate(deleting)} />
+      <ConfirmDialog open={!!deleting} onOpenChange={(o) => !o && setDeleting(null)} title={tx("Buch löschen")} description={tx("„{0}“ wird mit Cover und PDF gelöscht. Lese-Fortschritte und Kaufanfragen dazu werden entfernt.", deleting?.title ?? "")} isPending={remove.isPending} onConfirm={() => deleting && remove.mutate(deleting)} />
     </div>
   );
 }
@@ -125,7 +126,7 @@ function BookTracks({ bookId }: { bookId: string }) {
     const ordered = [...files].sort((a, b) => a.name.localeCompare(b.name, "de", { numeric: true }));
     try {
       for (const [i, file] of ordered.entries()) {
-        setBusy(`Audio ${i + 1} / ${ordered.length} wird hochgeladen …`);
+        setBusy(tx("Audio {0} / {1} wird hochgeladen …", i + 1, ordered.length));
         await addBookTrack(bookId, file);
       }
     } catch (err) {
@@ -139,12 +140,12 @@ function BookTracks({ bookId }: { bookId: string }) {
 
   return (
     <div data-testid="book-tracks">
-      <AdminLabel htmlFor="f-tracks">Audio ({list.data?.length ?? 0})</AdminLabel>
+      <AdminLabel htmlFor="f-tracks">{tx("Audio ({0})", list.data?.length ?? 0)}</AdminLabel>
       <ul className="mb-2 max-h-40 space-y-1 overflow-y-auto text-sm">
         {(list.data ?? []).map((tr) => (
           <li key={tr.id} className="flex items-center justify-between gap-2" data-testid="book-track-row">
             <span className="truncate">{tr.position}. {tr.title}</span>
-            <AdminButton size="sm" variant="danger" onClick={() => remove.mutate(tr.id)} disabled={!!busy} aria-label={`${tr.title} löschen`} title="Löschen"><Trash2 size={13} /></AdminButton>
+            <AdminButton size="sm" variant="danger" onClick={() => remove.mutate(tr.id)} disabled={!!busy} aria-label={tx("{0} löschen", tr.title)} title={tx("Löschen")}><Trash2 size={13} /></AdminButton>
           </li>
         ))}
       </ul>
@@ -170,7 +171,7 @@ function BookDialog({ initial, categories, onClose }: { initial: AdminItem | nul
 
   async function save() {
     setNote(null);
-    setBusy("Speichern …");
+    setBusy(tx("Speichern …"));
     try {
       if (values.access_type === "COURSE" && !values.level) throw new Error("LEVEL_REQUIRED");
       if (pdf && pdf.size > BOOK_MAX_BYTES) throw new Error("PDF_TOO_LARGE");
@@ -179,40 +180,40 @@ function BookDialog({ initial, categories, onClose }: { initial: AdminItem | nul
       const data = { ...contentInput(values), author: author.trim() || null, category_id: category || null, year: year ? Number(year) : null, ...(values.access_type === "PAID" ? { preview_pages_count: pages } : {}) };
       let saved = item ? await updateItem("BOOK", item.id, data) : await createItem("BOOK", data);
       setItem(saved);
-      if (cover) { setBusy("Cover wird hochgeladen …"); setPercent(0); saved = await uploadCover("BOOK", saved.id, cover, setPercent); setCover(null); }
-      if (pdf) { setBusy("PDF wird hochgeladen …"); setPercent(0); saved = await uploadBookFileLarge(saved.id, pdf, setPercent); setPdf(null); }
+      if (cover) { setBusy(tx("Cover wird hochgeladen …")); setPercent(0); saved = await uploadCover("BOOK", saved.id, cover, setPercent); setCover(null); }
+      if (pdf) { setBusy(tx("PDF wird hochgeladen …")); setPercent(0); saved = await uploadBookFileLarge(saved.id, pdf, setPercent); setPdf(null); }
       setItem(saved);
-      setNote({ ok: true, text: "Gespeichert." });
+      setNote({ ok: true, text: tx("Gespeichert.") });
     } catch (err) {
-      setNote({ ok: false, text: err instanceof Error && err.message === "PREVIEW_RANGE" ? "Die Anzahl der Leseprobe-Seiten muss zwischen 0 und 500 liegen." : err instanceof Error && err.message === "LEVEL_REQUIRED" ? "Ein Level-Buch braucht ein Niveau (A1–C1)." : err instanceof Error && err.message === "PDF_TOO_LARGE" ? "Die PDF ist größer als 1 GB." : medienError(err) });
+      setNote({ ok: false, text: err instanceof Error && err.message === "PREVIEW_RANGE" ? tx("Die Anzahl der Leseprobe-Seiten muss zwischen 0 und 500 liegen.") : err instanceof Error && err.message === "LEVEL_REQUIRED" ? tx("Ein Level-Buch braucht ein Niveau (A1–C1).") : err instanceof Error && err.message === "PDF_TOO_LARGE" ? tx("Die PDF ist größer als 1 GB.") : medienError(err) });
     } finally {
       setBusy(null);
     }
   }
 
   return (
-    <FormDialog open onOpenChange={(o) => { if (!o && !busy) onClose(); }} title={item ? "Buch bearbeiten" : "Neues Buch"} size="lg"
-                footer={<><AdminButton variant="ghost" onClick={onClose} disabled={!!busy} data-testid="book-close">Schließen</AdminButton><AdminButton onClick={save} disabled={!!busy || !values.title.trim()} data-testid="book-save">{busy ?? "Speichern"}</AdminButton></>}>
+    <FormDialog open onOpenChange={(o) => { if (!o && !busy) onClose(); }} title={item ? tx("Buch bearbeiten") : tx("Neues Buch")} size="lg"
+                footer={<><AdminButton variant="ghost" onClick={onClose} disabled={!!busy} data-testid="book-close">{tx("Schließen")}</AdminButton><AdminButton onClick={save} disabled={!!busy || !values.title.trim()} data-testid="book-save">{busy ?? tx("Speichern")}</AdminButton></>}>
       <div className="space-y-4" data-testid="book-dialog">
         <ContentFields value={values} onChange={setValues} allowCourse />
         {values.access_type === "PAID" && (
           <div className="max-w-xs">
-            <AdminLabel htmlFor="f-preview-pages">Leseprobe: kostenlose Seiten</AdminLabel>
+            <AdminLabel htmlFor="f-preview-pages">{tx("Leseprobe: kostenlose Seiten")}</AdminLabel>
             <AdminInput id="f-preview-pages" type="number" min={0} max={500} value={preview} onChange={(e) => setPreview(e.target.value)} data-testid="f-preview-pages" />
-            <p className="mt-1 text-xs text-[var(--admin-text-muted)]">Die ersten Seiten kann jeder lesen (Standard 10, 0 = keine Leseprobe). Der Rest wird erst nach dem Kauf geliefert.{item?.page_count ? ` Das PDF hat ${item.page_count} Seiten.` : ""}</p>
+            <p className="mt-1 text-xs text-[var(--admin-text-muted)]">{tx("Die ersten Seiten kann jeder lesen (Standard 10, 0 = keine Leseprobe). Der Rest wird erst nach dem Kauf geliefert.{0}", item?.page_count ? " " + tx("Das PDF hat {0} Seiten.", item.page_count) : "")}</p>
           </div>
         )}
         <div className="grid gap-3 sm:grid-cols-3">
-          <div><AdminLabel>Autor</AdminLabel><AdminInput value={author} onChange={(e) => setAuthor(e.target.value)} maxLength={255} data-testid="f-author" /></div>
-          <div><AdminLabel>Kategorie</AdminLabel><AdminSelect value={category} onChange={(e) => setCategory(e.target.value)} data-testid="f-category"><option value="">—</option>{categories.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</AdminSelect></div>
-          <div><AdminLabel>Erscheinungsjahr</AdminLabel><AdminInput type="number" value={year} onChange={(e) => setYear(e.target.value)} data-testid="f-year" /></div>
+          <div><AdminLabel>{tx("Autor")}</AdminLabel><AdminInput value={author} onChange={(e) => setAuthor(e.target.value)} maxLength={255} data-testid="f-author" /></div>
+          <div><AdminLabel>{tx("Kategorie")}</AdminLabel><AdminSelect value={category} onChange={(e) => setCategory(e.target.value)} data-testid="f-category"><option value="">—</option>{categories.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</AdminSelect></div>
+          <div><AdminLabel>{tx("Erscheinungsjahr")}</AdminLabel><AdminInput type="number" value={year} onChange={(e) => setYear(e.target.value)} data-testid="f-year" /></div>
         </div>
         <div className="grid gap-3 sm:grid-cols-2">
-          <FilePick label={item?.has_cover ? "Cover ersetzen" : "Cover (JPG, PNG, WebP)"} accept="image/jpeg,image/png,image/webp" file={cover} onFile={setCover} testId="book-cover-file" />
-          <FilePick label={item?.file_status === "ok" ? "Buchdatei ersetzen" : "Buchdatei (PDF oder EPUB)"} accept="application/pdf,application/epub+zip,.epub" file={pdf} onFile={setPdf} testId="book-pdf-file" hint={item ? `Aktuell: ${FILE_DE[item.file_status]}${item.file_size ? ` · ${fileSize(item.file_size)}` : ""}` : "max. 1 GB (große Dateien werden in Teilen hochgeladen)"} />
+          <FilePick label={item?.has_cover ? tx("Cover ersetzen") : tx("Cover (JPG, PNG, WebP)")} accept="image/jpeg,image/png,image/webp" file={cover} onFile={setCover} testId="book-cover-file" />
+          <FilePick label={item?.file_status === "ok" ? tx("Buchdatei ersetzen") : tx("Buchdatei (PDF oder EPUB)")} accept="application/pdf,application/epub+zip,.epub" file={pdf} onFile={setPdf} testId="book-pdf-file" hint={item ? tx("Aktuell: {0}{1}", FILE_DE[item.file_status], item.file_size ? ` · ${fileSize(item.file_size)}` : "") : tx("max. 1 GB (große Dateien werden in Teilen hochgeladen)")} />
         </div>
         {item && <BookTracks bookId={item.id} />}
-        {busy && busy.includes("hochgeladen") && <ProgressBar percent={percent} />}
+        {busy && busy !== tx("Speichern …") && <ProgressBar percent={percent} />}
         {note && <p role="status" className={`text-sm ${note.ok ? "text-[var(--admin-success)]" : "text-[var(--admin-danger)]"}`} data-testid="book-note">{note.text}</p>}
       </div>
     </FormDialog>

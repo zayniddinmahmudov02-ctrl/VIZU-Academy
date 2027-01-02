@@ -40,6 +40,7 @@ import {
   isoToLocalInput,
   type AdvertisementFormState,
 } from "./advertisement-payload";
+import { tx } from "@/lib/i18n/tx";
 
 const QUERY_KEY = ["admin-advertisements"];
 
@@ -47,7 +48,7 @@ function formatRange(ad: AdminAdvertisement): string {
   const fmt = (iso: string | null) => (iso ? new Date(iso).toLocaleDateString("de-DE") : null);
   const start = fmt(ad.starts_at);
   const end = fmt(ad.ends_at);
-  if (!start && !end) return "Unbegrenzt";
+  if (!start && !end) return tx("Unbegrenzt");
   return `${start ?? "sofort"} – ${end ?? "offen"}`;
 }
 
@@ -55,16 +56,16 @@ function formatRange(ad: AdminAdvertisement): string {
  * response (which field failed and why) is always logged for developers. */
 function saveErrors(error: unknown): AdvertisementFieldError[] {
   const parsed = parseAdvertisementApiError(error);
-  console.error("[Werbung-Banner] Speichern fehlgeschlagen", {
+  console.error(tx("[Werbung-Banner] Speichern fehlgeschlagen"), {
     status: parsed.status,
     fieldErrors: parsed.fieldErrors,
     message: parsed.message,
     response: (error as { response?: { data?: unknown } }).response?.data,
   });
   if (parsed.fieldErrors.length) return parsed.fieldErrors;
-  if (parsed.status === 403) return [{ field: "", message: "Keine Berechtigung, Werbung zu verwalten." }];
+  if (parsed.status === 403) return [{ field: "", message: tx("Keine Berechtigung, Werbung zu verwalten.") }];
   if (parsed.message) return [{ field: "", message: parsed.message }];
-  return [{ field: "", message: "Speichern fehlgeschlagen. Bitte später erneut versuchen." }];
+  return [{ field: "", message: tx("Speichern fehlgeschlagen. Bitte später erneut versuchen.") }];
 }
 
 const numberFmt = new Intl.NumberFormat("de-DE");
@@ -149,12 +150,11 @@ export default function WerbungBannerManager() {
       <AdminCard>
         <div className="flex flex-wrap items-start justify-between gap-3">
           <p className="max-w-2xl text-sm text-[var(--admin-text-secondary)]">
-            Das Banner oben im Studenten-Dashboard. Von allen aktiven Werbungen im gültigen Zeitraum wird die mit der höchsten
-            Priorität angezeigt. Aufrufe und Klicks werden real gezählt.
+            {tx("Das Banner oben im Studenten-Dashboard. Von allen aktiven Werbungen im gültigen Zeitraum wird die mit der höchsten Priorität angezeigt. Aufrufe und Klicks werden real gezählt.")}
           </p>
           <AdminButton onClick={openNew}>
             <Plus size={15} />
-            Neue Werbung
+            {tx("Neue Werbung")}
           </AdminButton>
         </div>
       </AdminCard>
@@ -165,12 +165,12 @@ export default function WerbungBannerManager() {
             <AdminCard>
               <div className="mb-4 flex items-center justify-between">
                 <h3 className="text-sm font-semibold text-[var(--admin-text-primary)]">
-                  {editing === "new" ? "Neue Werbung" : "Werbung bearbeiten"}
+                  {editing === "new" ? tx("Neue Werbung") : tx("Werbung bearbeiten")}
                 </h3>
                 <button
                   type="button"
                   onClick={() => setEditing(null)}
-                  aria-label="Schließen"
+                  aria-label={tx("Schließen")}
                   className="rounded-lg p-1.5 text-[var(--admin-text-secondary)] hover:bg-white/5"
                 >
                   <X size={16} />
@@ -180,15 +180,15 @@ export default function WerbungBannerManager() {
               <div className="grid gap-6 xl:grid-cols-2">
                 <div className="space-y-4">
                   <div>
-                    <AdminLabel>Titel</AdminLabel>
+                    <AdminLabel>{tx("Titel")}</AdminLabel>
                     <AdminInput value={form.title} maxLength={160} onChange={(e) => setForm({ ...form, title: e.target.value })} />
                   </div>
                   <div>
-                    <AdminLabel>Beschreibung (optional)</AdminLabel>
+                    <AdminLabel>{tx("Beschreibung (optional)")}</AdminLabel>
                     <AdminTextarea rows={3} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} />
                   </div>
                   <FileUploadField
-                    label="Bild"
+                    label={tx("Bild")}
                     value={form.image_url}
                     onChange={(url) => setForm({ ...form, image_url: url })}
                     folder="images"
@@ -200,13 +200,13 @@ export default function WerbungBannerManager() {
                       className="text-xs text-[var(--admin-text-secondary)] underline"
                       onClick={() => setForm({ ...form, image_url: null })}
                     >
-                      Bild entfernen
+                      {tx("Bild entfernen")}
                     </button>
                   )}
                   <div>
-                    <AdminLabel>Link-Typ</AdminLabel>
-                    <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Link-Typ">
-                      {([["EXTERNAL", "Externer Link"], ["INTERNAL", "Seite im Studentenpanel"]] as const).map(([type, label]) => (
+                    <AdminLabel>{tx("Link-Typ")}</AdminLabel>
+                    <div className="flex flex-wrap gap-2" role="radiogroup" aria-label={tx("Link-Typ")}>
+                      {([["EXTERNAL", tx("Externer Link")], ["INTERNAL", tx("Seite im Studentenpanel")]] as const).map(([type, label]) => (
                         <button
                           key={type}
                           type="button"
@@ -234,7 +234,7 @@ export default function WerbungBannerManager() {
                     />
                   ) : (
                     <div>
-                      <AdminLabel>Link (https://…)</AdminLabel>
+                      <AdminLabel>{tx("Link (https://…)")}</AdminLabel>
                       <AdminInput
                         type="url"
                         placeholder="https://"
@@ -245,20 +245,20 @@ export default function WerbungBannerManager() {
                     </div>
                   )}
                   <div>
-                    <AdminLabel>Button-Text</AdminLabel>
+                    <AdminLabel>{tx("Button-Text")}</AdminLabel>
                     <AdminInput value={form.cta_text} maxLength={60} onChange={(e) => setForm({ ...form, cta_text: e.target.value })} />
                   </div>
                   <div className="grid gap-4 sm:grid-cols-3">
                     <div>
-                      <AdminLabel>Startdatum</AdminLabel>
+                      <AdminLabel>{tx("Startdatum")}</AdminLabel>
                       <AdminInput type="datetime-local" value={form.starts_at} onChange={(e) => setForm({ ...form, starts_at: e.target.value })} />
                     </div>
                     <div>
-                      <AdminLabel>Enddatum</AdminLabel>
+                      <AdminLabel>{tx("Enddatum")}</AdminLabel>
                       <AdminInput type="datetime-local" value={form.ends_at} onChange={(e) => setForm({ ...form, ends_at: e.target.value })} />
                     </div>
                     <div>
-                      <AdminLabel>Priorität</AdminLabel>
+                      <AdminLabel>{tx("Priorität")}</AdminLabel>
                       <AdminInput
                         type="number"
                         step={1}
@@ -272,12 +272,12 @@ export default function WerbungBannerManager() {
                     </div>
                   </div>
                   <div className="flex items-center gap-2">
-                    <AdminCheckbox checked={form.is_active} onCheckedChange={(c) => setForm({ ...form, is_active: c })} aria-label="Aktiv" />
-                    <span className="text-sm text-[var(--admin-text-primary)]">Aktiv</span>
+                    <AdminCheckbox checked={form.is_active} onCheckedChange={(c) => setForm({ ...form, is_active: c })} aria-label={tx("Aktiv")} />
+                    <span className="text-sm text-[var(--admin-text-primary)]">{tx("Aktiv")}</span>
                   </div>
                   {errors.length > 0 && (
                     <div role="alert" data-testid="ad-form-errors" className="rounded-lg bg-[var(--admin-danger)]/10 px-3 py-2 text-sm text-[var(--admin-danger)]">
-                      <p className="font-semibold">Werbung wurde nicht gespeichert:</p>
+                      <p className="font-semibold">{tx("Werbung wurde nicht gespeichert:")}</p>
                       <ul className="mt-1 list-disc space-y-0.5 pl-5">
                         {errors.map((e, i) => (
                           <li key={i}>
@@ -297,30 +297,29 @@ export default function WerbungBannerManager() {
                         (form.link_type === "INTERNAL" ? !form.internal_route : !form.target_url.trim())
                       }
                     >
-                      {saveMutation.isPending ? "Wird gespeichert..." : "Speichern"}
+                      {saveMutation.isPending ? tx("Wird gespeichert...") : tx("Speichern")}
                     </AdminButton>
                     <AdminButton variant="ghost" onClick={() => setEditing(null)}>
-                      Abbrechen
+                      {tx("Abbrechen")}
                     </AdminButton>
                   </div>
                 </div>
 
                 <div>
-                  <p className="mb-2 text-xs font-bold uppercase tracking-wide text-[var(--admin-text-muted)]">Vorschau</p>
+                  <p className="mb-2 text-xs font-bold uppercase tracking-wide text-[var(--admin-text-muted)]">{tx("Vorschau")}</p>
                   <motion.div key={`${form.image_url}|${form.title}`} initial={{ opacity: 0.6 }} animate={{ opacity: 1 }} transition={{ duration: 0.2 }}>
                     <AdvertisementBannerView
-                      title={form.title || "Werbungstitel"}
+                      title={form.title || tx("Werbungstitel")}
                       description={form.description || null}
                       imageUrl={form.image_url}
-                      ctaText={form.cta_text || "Mehr erfahren"}
+                      ctaText={form.cta_text || tx("Mehr erfahren")}
                       href={undefined}
                     />
                   </motion.div>
                   <p className="mt-2 truncate text-xs text-[var(--admin-text-muted)]">
-                    Link:{" "}
-                    {form.link_type === "INTERNAL"
+                    {tx("Link: {0}", form.link_type === "INTERNAL"
                       ? routes.find((r) => r.key === form.internal_route)?.label ?? "—"
-                      : form.target_url || "—"}
+                      : form.target_url || "—")}
                   </p>
                 </div>
               </div>
@@ -336,17 +335,17 @@ export default function WerbungBannerManager() {
       ) : isError ? (
         <AdminCard>
           <p className="text-sm text-[var(--admin-danger)]">
-            Werbung konnte nicht geladen werden. Werbung verwalten dürfen nur Super-Admin, Admin und Content-Manager.
+            {tx("Werbung konnte nicht geladen werden. Werbung verwalten dürfen nur Super-Admin, Admin und Content-Manager.")}
           </p>
         </AdminCard>
       ) : !ads || ads.length === 0 ? (
-        <AdminEmptySection icon={Megaphone} title="Noch keine Werbung" description="Lege die erste Werbung an. Ohne aktive Werbung wird Studenten kein Banner angezeigt." />
+        <AdminEmptySection icon={Megaphone} title={tx("Noch keine Werbung")} description={tx("Lege die erste Werbung an. Ohne aktive Werbung wird Studenten kein Banner angezeigt.")} />
       ) : (
         <AdminCard className="overflow-x-auto p-0">
           <table className="w-full min-w-[860px] text-left text-sm">
             <thead className="text-[11px] uppercase tracking-wide text-[var(--admin-text-muted)]">
               <tr className="border-b border-[var(--admin-border)]">
-                {["Bild", "Titel", "Status", "Zeitraum", "Aufrufe", "Klicks", "CTR", "Aktionen"].map((h) => (
+                {[tx("Bild"), tx("Titel"), tx("Status"), tx("Zeitraum"), tx("Aufrufe"), tx("Klicks"), "CTR", tx("Aktionen")].map((h) => (
                   <th key={h} className="px-4 py-3 font-semibold">
                     {h}
                   </th>
@@ -368,18 +367,18 @@ export default function WerbungBannerManager() {
                   </td>
                   <td className="max-w-[220px] px-4 py-3">
                     <p className="truncate font-semibold text-[var(--admin-text-primary)]">{ad.title}</p>
-                    <p className="text-xs text-[var(--admin-text-muted)]">Priorität {ad.priority}</p>
+                    <p className="text-xs text-[var(--admin-text-muted)]">{tx("Priorität {0}", ad.priority)}</p>
                     <p className="truncate text-xs text-[var(--admin-text-secondary)]" title={ad.internal_path ?? ad.target_url ?? ""}>
-                      {ad.link_type === "INTERNAL" ? `Seite: ${ad.internal_path ?? "—"}` : `Extern: ${ad.target_url ?? "—"}`}
+                      {ad.link_type === "INTERNAL" ? tx("Seite: {0}", ad.internal_path ?? "—") : tx("Extern: {0}", ad.target_url ?? "—")}
                     </p>
                     {ad.course_id && (
                       <Link href={`/admin/online-kurse/${ad.course_id}`} className="text-xs font-semibold text-[var(--admin-primary)]" data-testid="ad-course">
-                        Online-Kurs verknüpft (öffnet den Kurs, solange er im Verkauf ist)
+                        {tx("Online-Kurs verknüpft (öffnet den Kurs, solange er im Verkauf ist)")}
                       </Link>
                     )}
                     {!ad.link_valid && (
                       <p className="text-xs font-semibold text-[var(--admin-danger)]" data-testid="ad-link-invalid">
-                        Seite nicht mehr verfügbar — Studenten landen auf dem Dashboard. Bitte neu wählen.
+                        {tx("Seite nicht mehr verfügbar — Studenten landen auf dem Dashboard. Bitte neu wählen.")}
                       </p>
                     )}
                   </td>
@@ -391,9 +390,9 @@ export default function WerbungBannerManager() {
                           : "rounded-full bg-[var(--admin-text-muted)]/15 px-2 py-0.5 text-xs font-semibold text-[var(--admin-text-muted)]"
                       }
                     >
-                      {ad.is_active ? "Aktiv" : "Inaktiv"}
+                      {ad.is_active ? tx("Aktiv") : tx("Inaktiv")}
                     </span>
-                    {ad.is_current && <p className="mt-1 text-[10px] font-semibold text-orange-400">wird angezeigt</p>}
+                    {ad.is_current && <p className="mt-1 text-[10px] font-semibold text-orange-400">{tx("wird angezeigt")}</p>}
                   </td>
                   <td className="px-4 py-3 text-xs text-[var(--admin-text-secondary)]">{formatRange(ad)}</td>
                   <td className="px-4 py-3 tabular-nums text-[var(--admin-text-primary)]">{numberFmt.format(ad.impressions)}</td>
@@ -403,19 +402,19 @@ export default function WerbungBannerManager() {
                     <div className="flex flex-wrap gap-1.5">
                       <AdminButton size="sm" variant="secondary" onClick={() => openEdit(ad)}>
                         <Pencil size={13} />
-                        Bearbeiten
+                        {tx("Bearbeiten")}
                       </AdminButton>
                       <AdminButton size="sm" variant="secondary" onClick={() => toggleMutation.mutate(ad)} disabled={toggleMutation.isPending}>
                         {ad.is_active ? <EyeOff size={13} /> : <Eye size={13} />}
-                        {ad.is_active ? "Deaktivieren" : "Aktivieren"}
+                        {ad.is_active ? tx("Deaktivieren") : tx("Aktivieren")}
                       </AdminButton>
                       <AdminButton size="sm" variant="secondary" onClick={() => setAnalyticsFor(ad)}>
                         <BarChart3 size={13} />
-                        Analytics
+                        {tx("Analytics")}
                       </AdminButton>
-                      <AdminButton size="sm" variant="ghost" onClick={() => setDeleteTarget(ad)} aria-label="Löschen">
+                      <AdminButton size="sm" variant="ghost" onClick={() => setDeleteTarget(ad)} aria-label={tx("Löschen")}>
                         <Trash2 size={13} />
-                        Löschen
+                        {tx("Löschen")}
                       </AdminButton>
                     </div>
                   </td>
@@ -431,8 +430,8 @@ export default function WerbungBannerManager() {
       <ConfirmDialog
         open={deleteTarget !== null}
         onOpenChange={(o) => !o && setDeleteTarget(null)}
-        title="Werbung löschen"
-        description={deleteTarget ? `„${deleteTarget.title}“ und ihre Statistik wirklich löschen?` : ""}
+        title={tx("Werbung löschen")}
+        description={deleteTarget ? tx("„{0}“ und ihre Statistik wirklich löschen?", deleteTarget.title) : ""}
         onConfirm={() => deleteMutation.mutate()}
         isPending={deleteMutation.isPending}
       />
@@ -450,8 +449,8 @@ function AnalyticsPanel({ ad, onClose }: { ad: AdminAdvertisement; onClose: () =
   return (
     <AdminCard>
       <div className="mb-4 flex items-center justify-between">
-        <h3 className="text-sm font-semibold text-[var(--admin-text-primary)]">Analytics — {ad.title}</h3>
-        <button type="button" onClick={onClose} aria-label="Schließen" className="rounded-lg p-1.5 text-[var(--admin-text-secondary)] hover:bg-white/5">
+        <h3 className="text-sm font-semibold text-[var(--admin-text-primary)]">{tx("Analytics — {0}", ad.title)}</h3>
+        <button type="button" onClick={onClose} aria-label={tx("Schließen")} className="rounded-lg p-1.5 text-[var(--admin-text-secondary)] hover:bg-white/5">
           <X size={16} />
         </button>
       </div>
@@ -461,11 +460,11 @@ function AnalyticsPanel({ ad, onClose }: { ad: AdminAdvertisement; onClose: () =
         <>
           <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
             {[
-              ["Aufrufe", numberFmt.format(data.impressions)],
-              ["Klicks", numberFmt.format(data.clicks)],
+              [tx("Aufrufe"), numberFmt.format(data.impressions)],
+              [tx("Klicks"), numberFmt.format(data.clicks)],
               ["CTR", `${data.ctr.toFixed(2)}%`],
-              ["Heute", `${data.impressions_today} / ${data.clicks_today}`],
-              ["Diese Woche", `${data.impressions_week} / ${data.clicks_week}`],
+              [tx("Heute"), `${data.impressions_today} / ${data.clicks_today}`],
+              [tx("Diese Woche"), `${data.impressions_week} / ${data.clicks_week}`],
             ].map(([label, value]) => (
               <div key={label} className="rounded-xl bg-white/5 px-4 py-3 ring-1 ring-[var(--admin-border)]">
                 <p className="text-[11px] uppercase tracking-wide text-[var(--admin-text-muted)]">{label}</p>
@@ -473,15 +472,15 @@ function AnalyticsPanel({ ad, onClose }: { ad: AdminAdvertisement; onClose: () =
               </div>
             ))}
           </div>
-          <p className="mt-2 text-[11px] text-[var(--admin-text-muted)]">„Heute“ und „Diese Woche“: Aufrufe / Klicks.</p>
+          <p className="mt-2 text-[11px] text-[var(--admin-text-muted)]">{tx("„Heute“ und „Diese Woche“: Aufrufe / Klicks.")}</p>
 
-          <p className="mt-6 text-xs font-semibold text-[var(--admin-text-primary)]">Aufrufe vs. Klicks (letzte 14 Tage)</p>
+          <p className="mt-6 text-xs font-semibold text-[var(--admin-text-primary)]">{tx("Aufrufe vs. Klicks (letzte 14 Tage)")}</p>
           <div className="mt-2 flex items-center gap-4 text-[11px] text-[var(--admin-text-muted)]">
             <span className="flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-sm bg-blue-500" /> Aufrufe
+              {tx("{0} Aufrufe", <span className="h-2.5 w-2.5 rounded-sm bg-blue-500" />)}
             </span>
             <span className="flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-sm bg-orange-500" /> Klicks
+              {tx("{0} Klicks", <span className="h-2.5 w-2.5 rounded-sm bg-orange-500" />)}
             </span>
           </div>
           <div className="mt-3 flex h-44 items-end gap-1.5">
@@ -491,12 +490,12 @@ function AnalyticsPanel({ ad, onClose }: { ad: AdminAdvertisement; onClose: () =
                   <div
                     className="w-1/2 rounded-t bg-blue-500 transition-all"
                     style={{ height: `${(point.impressions / max) * 100}%`, minHeight: point.impressions ? 3 : 0 }}
-                    title={`${point.date}: ${point.impressions} Aufrufe`}
+                    title={tx("{0}: {1} Aufrufe", point.date, point.impressions)}
                   />
                   <div
                     className="w-1/2 rounded-t bg-orange-500 transition-all"
                     style={{ height: `${(point.clicks / max) * 100}%`, minHeight: point.clicks ? 3 : 0 }}
-                    title={`${point.date}: ${point.clicks} Klicks`}
+                    title={tx("{0}: {1} Klicks", point.date, point.clicks)}
                   />
                 </div>
                 <span className="text-[9px] text-[var(--admin-text-muted)]">{point.date.slice(8, 10)}.{point.date.slice(5, 7)}</span>

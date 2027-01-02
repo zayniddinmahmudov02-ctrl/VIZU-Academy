@@ -19,6 +19,7 @@ import {
   type ResultConfig,
   type SkillCount,
 } from "@/features/admin/services/lms-service";
+import { tx } from "@/lib/i18n/tx";
 
 const TAB_OF: Record<StructureKey, string> = {
   frage: "frage",
@@ -43,7 +44,7 @@ function CountCell({ count, href }: { count: SkillCount; href: string }) {
     <Link
       href={href}
       className={`inline-flex min-w-14 justify-center rounded-full px-2.5 py-1 text-xs font-semibold tabular-nums ${tone}`}
-      title={count.total ? `${count.published} veröffentlicht von ${count.total}` : "Noch kein Inhalt"}
+      title={count.total ? tx("{0} veröffentlicht von {1}", count.published, count.total) : tx("Noch kein Inhalt")}
     >
       {count.total === 0 ? "—" : `${count.published}/${count.total}`}
     </Link>
@@ -75,25 +76,25 @@ function ResultConfigCard({ courseId, config, isDefault }: { courseId: string; c
       await queryClient.invalidateQueries({ queryKey: ["lms-structure", courseId] });
       setMessage({ ok: true, text: ok });
     } catch (err) {
-      setMessage({ ok: false, text: apiErrorMessage(err, "Speichern fehlgeschlagen.") });
+      setMessage({ ok: false, text: apiErrorMessage(err, tx("Speichern fehlgeschlagen.")) });
     } finally {
       setBusy(false);
     }
   }
 
   function save() {
-    if (!required.length) return setMessage({ ok: false, text: "Mindestens eine Fertigkeit muss Pflicht sein." });
-    if (required.some((k) => !form.weights[k])) return setMessage({ ok: false, text: "Pflicht-Fertigkeiten brauchen ein Gewicht über 0." });
-    void run(() => saveResultConfig(courseId, form), "Gespeichert.");
+    if (!required.length) return setMessage({ ok: false, text: tx("Mindestens eine Fertigkeit muss Pflicht sein.") });
+    if (required.some((k) => !form.weights[k])) return setMessage({ ok: false, text: tx("Pflicht-Fertigkeiten brauchen ein Gewicht über 0.") });
+    void run(() => saveResultConfig(courseId, form), tx("Gespeichert."));
   }
 
   return (
     <AdminCard className="mb-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 className="text-base font-bold text-[var(--admin-text-primary)]">Gesamtergebnis einer Lektion</h2>
+          <h2 className="text-base font-bold text-[var(--admin-text-primary)]">{tx("Gesamtergebnis einer Lektion")}</h2>
           <p className="mt-1 text-xs text-[var(--admin-text-muted)]">
-            Endgültig erst, wenn alle Pflicht-Fertigkeiten bewertet sind; vorher als Zwischenstand. {isDefault ? "Standard: gleiche Gewichte, alle vier Pflicht." : "Eigene Einstellung für dieses Niveau."}
+            {tx("Endgültig erst, wenn alle Pflicht-Fertigkeiten bewertet sind; vorher als Zwischenstand. {0}", isDefault ? tx("Standard: gleiche Gewichte, alle vier Pflicht.") : tx("Eigene Einstellung für dieses Niveau."))}
           </p>
         </div>
         <span className="rounded-lg bg-white/[0.04] px-3 py-1.5 font-mono text-xs text-[var(--admin-text-secondary)]" data-testid="result-formula">
@@ -107,7 +108,7 @@ function ResultConfigCard({ courseId, config, isDefault }: { courseId: string; c
               <AdminCheckbox
                 checked={form.required.includes(k)}
                 onCheckedChange={(v) => setForm({ ...form, required: v ? [...form.required, k] : form.required.filter((x) => x !== k) })}
-                aria-label={`${SKILL_LABELS[k]} Pflicht`}
+                aria-label={tx("{0} Pflicht", SKILL_LABELS[k])}
               />
               {SKILL_LABELS[k]}
             </label>
@@ -118,18 +119,18 @@ function ResultConfigCard({ courseId, config, isDefault }: { courseId: string; c
               className="h-9 w-20"
               value={form.weights[k]}
               onChange={(e) => setForm({ ...form, weights: { ...form.weights, [k]: Number(e.target.value) } })}
-              aria-label={`Gewicht ${SKILL_LABELS[k]}`}
+              aria-label={tx("Gewicht {0}", SKILL_LABELS[k])}
             />
           </div>
         ))}
       </div>
       <div className="mt-4 flex flex-wrap items-center gap-2">
         <AdminButton size="sm" onClick={save} disabled={busy} data-testid="result-config-save">
-          Speichern
+          {tx("Speichern")}
         </AdminButton>
         {!isDefault && (
-          <AdminButton size="sm" variant="ghost" disabled={busy} onClick={() => void run(() => resetResultConfig(courseId), "Auf Standard zurückgesetzt.")}>
-            Standard wiederherstellen
+          <AdminButton size="sm" variant="ghost" disabled={busy} onClick={() => void run(() => resetResultConfig(courseId), tx("Auf Standard zurückgesetzt."))}>
+            {tx("Standard wiederherstellen")}
           </AdminButton>
         )}
         {message && (
@@ -157,29 +158,29 @@ export default function CourseStructureClient({ courseId }: { courseId: string }
         className="mb-4 inline-flex items-center gap-1.5 text-sm text-[var(--admin-text-muted)] hover:text-[var(--admin-text-primary)]"
       >
         <ArrowLeft size={14} />
-        LMS A1–C1
+        {tx("LMS A1–C1")}
       </Link>
 
       <AdminPageHeader
-        title={data ? `${data.course.level} — ${data.course.title}` : "Kurs"}
-        description={data ? `${data.modules.length} Module · ${lessonCount} Lektionen · Zellen: veröffentlicht / gesamt` : undefined}
+        title={data ? `${data.course.level} — ${data.course.title}` : tx("Kurs")}
+        description={data ? tx("{0} Module · {1} Lektionen · Zellen: veröffentlicht / gesamt", data.modules.length, lessonCount) : undefined}
         action={
           <Link href="/admin/lms/import">
             <AdminButton variant="secondary">
-              <FileJson size={16} /> Inhalte importieren
+              <FileJson size={16} />{" "}{tx("Inhalte importieren")}
             </AdminButton>
           </Link>
         }
       />
 
-      {isLoading && <p className="py-10 text-center text-sm text-[var(--admin-text-muted)]">Wird geladen...</p>}
-      {isError && <p className="py-10 text-center text-sm text-[var(--admin-danger)]">Kurs konnte nicht geladen werden.</p>}
+      {isLoading && <p className="py-10 text-center text-sm text-[var(--admin-text-muted)]">{tx("Wird geladen...")}</p>}
+      {isError && <p className="py-10 text-center text-sm text-[var(--admin-danger)]">{tx("Kurs konnte nicht geladen werden.")}</p>}
 
       {data && <ResultConfigCard courseId={courseId} config={data.result_config} isDefault={data.result_config_is_default} />}
 
       {data && data.modules.length === 0 && (
         <AdminCard>
-          <p className="text-center text-sm text-[var(--admin-text-muted)]">Noch keine Module. Lege sie unter Modules an oder lass sie beim Import anlegen.</p>
+          <p className="text-center text-sm text-[var(--admin-text-muted)]">{tx("Noch keine Module. Lege sie unter Modules an oder lass sie beim Import anlegen.")}</p>
         </AdminCard>
       )}
 
@@ -188,20 +189,20 @@ export default function CourseStructureClient({ courseId }: { courseId: string }
           <AdminCard key={m.id} className="p-0">
             <div className="flex items-center justify-between gap-3 border-b border-[var(--admin-border)] px-5 py-3.5">
               <h2 className="font-bold text-[var(--admin-text-primary)]">
-                Modul {m.number}: {m.title}
+                {tx("Modul {0}: {1}", m.number, m.title)}
               </h2>
               <span className="text-xs text-[var(--admin-text-muted)]">
-                {m.lessons.length} Lektionen{!m.is_active && " · Inaktiv"}
+                {tx("{0} Lektionen{1}", m.lessons.length, !m.is_active && " " + tx("· Inaktiv"))}
               </span>
             </div>
             {m.lessons.length === 0 ? (
-              <p className="px-5 py-4 text-sm text-[var(--admin-text-muted)]">Keine Lektionen.</p>
+              <p className="px-5 py-4 text-sm text-[var(--admin-text-muted)]">{tx("Keine Lektionen.")}</p>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[900px] text-sm" data-testid="lms-module-table">
                   <thead>
                     <tr className="text-left text-xs uppercase tracking-wide text-[var(--admin-text-muted)]">
-                      <th className="px-5 py-2.5 font-semibold">Lektion</th>
+                      <th className="px-5 py-2.5 font-semibold">{tx("Lektion")}</th>
                       {STRUCTURE_KEYS.map((k) => (
                         <th key={k} className="px-2 py-2.5 text-center font-semibold">
                           {STRUCTURE_LABELS[k]}
@@ -224,7 +225,7 @@ export default function CourseStructureClient({ courseId }: { courseId: string }
                           </td>
                         ))}
                         <td className="pr-4 text-right">
-                          <Link href={`/admin/lessons/${l.id}`} aria-label={`Lektion ${l.number} öffnen`}>
+                          <Link href={`/admin/lessons/${l.id}`} aria-label={tx("Lektion {0} öffnen", l.number)}>
                             <ChevronRight size={16} className="text-[var(--admin-text-muted)]" />
                           </Link>
                         </td>

@@ -6,6 +6,7 @@ import type { UploadProgress } from "@/features/admin/hooks/use-upload-progress"
 import { formatFileSize, formatRemainingTime, formatUploadSpeed } from "@/lib/upload-format";
 
 import { AdminButton } from "./admin-ui";
+import { tx } from "@/lib/i18n/tx";
 
 interface Props {
   progress: UploadProgress;
@@ -16,9 +17,9 @@ interface Props {
 }
 
 const STATUS_COPY: Partial<Record<UploadProgress["state"], string>> = {
-  SUCCESS: "Upload complete",
-  ERROR: "Upload failed",
-  CANCELLED: "Upload cancelled",
+  get SUCCESS() { return tx("Upload complete"); },
+  get ERROR() { return tx("Upload failed"); },
+  get CANCELLED() { return tx("Upload cancelled"); },
 };
 
 /** Real upload-progress display, driven entirely by `useUploadProgress`'s
@@ -61,7 +62,7 @@ export default function UploadProgressPanel({ progress, label = "Uploading...", 
           />
         </div>
       ) : (
-        isActive && <p className="text-xs text-[var(--admin-text-muted)]">{formatFileSize(loaded)} uploaded</p>
+        isActive && <p className="text-xs text-[var(--admin-text-muted)]">{tx("{0} uploaded", formatFileSize(loaded))}</p>
       )}
 
       <div className="mt-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs text-[var(--admin-text-muted)]">
@@ -69,7 +70,7 @@ export default function UploadProgressPanel({ progress, label = "Uploading...", 
         {isActive && speed !== null && (
           <span>
             {formatUploadSpeed(speed)}
-            {total !== null && remainingSeconds !== null && ` · ${formatRemainingTime(remainingSeconds)} remaining`}
+            {total !== null && remainingSeconds !== null && " " + tx("· {0} remaining", formatRemainingTime(remainingSeconds))}
           </span>
         )}
       </div>
@@ -80,12 +81,12 @@ export default function UploadProgressPanel({ progress, label = "Uploading...", 
         <div className="mt-3 flex justify-end gap-2">
           {state === "ERROR" && onRetry && (
             <AdminButton type="button" variant="secondary" size="sm" onClick={onRetry}>
-              Retry
+              {tx("Retry")}
             </AdminButton>
           )}
           {onCancel && (
             <AdminButton type="button" variant="ghost" size="sm" onClick={onCancel}>
-              Abbrechen
+              {tx("Abbrechen")}
             </AdminButton>
           )}
         </div>

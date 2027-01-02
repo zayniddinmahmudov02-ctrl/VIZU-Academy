@@ -15,18 +15,19 @@ import {
   type DashboardRange,
   type TrendGranularity,
 } from "@/features/admin/types/enterprise-dashboard.types";
+import { tx } from "@/lib/i18n/tx";
 
 const RANGE_LABELS: Record<DashboardRange, string> = {
-  "7d": "7 Tage",
-  "30d": "30 Tage",
-  "90d": "90 Tage",
-  "1y": "1 Jahr",
+  get "7d"() { return tx("7 Tage"); },
+  get "30d"() { return tx("30 Tage"); },
+  get "90d"() { return tx("90 Tage"); },
+  get "1y"() { return tx("1 Jahr"); },
 };
 
 const GRANULARITY_LABELS: Record<TrendGranularity, string> = {
-  day: "Täglich",
-  week: "Wöchentlich",
-  month: "Monatlich",
+  get day() { return tx("Täglich"); },
+  get week() { return tx("Wöchentlich"); },
+  get month() { return tx("Monatlich"); },
 };
 
 // mirrors ALLOWED_GRANULARITIES / DEFAULT_GRANULARITY in enterprise_dashboard_service.py
@@ -47,7 +48,7 @@ const MONTHS = ["Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", 
 
 function bucketLabel(label: string, granularity: TrendGranularity): string {
   const [y, m, d] = label.split("-");
-  if (granularity === "month") return `${MONTHS[Number(m) - 1] ?? m} ${y.slice(2)}`;
+  if (granularity === "month") return `${tx(MONTHS[Number(m) - 1] ?? m)} ${y.slice(2)}`;
   if (granularity === "week") return `ab ${d}.${m}.`; // week starting Monday
   return `${d}.${m}.`;
 }
@@ -85,7 +86,7 @@ function ChartCard({
         />
       ) : (
         <p className="py-14 text-center text-sm text-[var(--admin-text-muted)]">
-          Noch keine Daten für diesen Zeitraum.
+          {tx("Noch keine Daten für diesen Zeitraum.")}
         </p>
       )}
     </AdminCard>
@@ -179,7 +180,7 @@ export default function DashboardCharts({
     <div>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
-          <h2 className="text-base font-semibold text-[var(--admin-text-primary)]">Trends</h2>
+          <h2 className="text-base font-semibold text-[var(--admin-text-primary)]">{tx("Trends")}</h2>
           {isFetching && <Loader2 size={14} className="animate-spin text-[var(--admin-text-muted)]" />}
         </div>
         <div className="flex flex-wrap gap-2">
@@ -198,9 +199,9 @@ export default function DashboardCharts({
         <AdminCard>
           <div className="flex items-center gap-3">
             <AlertTriangle size={18} className="text-[var(--admin-danger)]" />
-            <p className="text-sm text-[var(--admin-text-primary)]">Trends konnten nicht geladen werden.</p>
+            <p className="text-sm text-[var(--admin-text-primary)]">{tx("Trends konnten nicht geladen werden.")}</p>
             <button onClick={() => refetch()} className="text-xs text-[var(--admin-primary)] hover:underline">
-              Erneut versuchen
+              {tx("Erneut versuchen")}
             </button>
           </div>
         </AdminCard>
@@ -211,20 +212,20 @@ export default function DashboardCharts({
       {charts && (
         <div className={`grid grid-cols-1 gap-6 lg:grid-cols-2 ${isFetching ? "opacity-70" : ""}`}>
           <ChartCard
-            title="Neue Nutzer"
+            title={tx("Neue Nutzer")}
             data={charts.new_users}
             total={charts.totals?.new_users ?? 0}
             granularity={g}
           />
           <ChartCard
-            title="Kurskäufe (bestätigt)"
+            title={tx("Kurskäufe (bestätigt)")}
             data={charts.course_purchases}
             total={charts.totals?.course_purchases ?? 0}
             granularity={g}
           />
           {showRevenue && (
             <ChartCard
-              title="Umsatz (bestätigt)"
+              title={tx("Umsatz (bestätigt)")}
               data={charts.revenue}
               total={charts.totals?.revenue ?? 0}
               granularity={g}
@@ -232,7 +233,7 @@ export default function DashboardCharts({
             />
           )}
           <ChartCard
-            title="Abgeschlossene Lektionen"
+            title={tx("Abgeschlossene Lektionen")}
             data={charts.learning_progress}
             total={charts.totals?.learning_progress ?? 0}
             granularity={g}

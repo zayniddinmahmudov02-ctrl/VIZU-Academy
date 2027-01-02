@@ -14,6 +14,7 @@ import { CURRENT_USER_QUERY_KEY, useCurrentUser } from "@/features/auth/hooks/us
 import PanelSwitcherMenu from "@/features/auth/components/panel-switcher-menu";
 import { setActivePanel } from "@/lib/active-panel";
 import { getRefreshToken, removeRefreshToken, removeToken } from "@/lib/token";
+import { tx } from "@/lib/i18n/tx";
 
 interface Props {
   onMenuClick?: () => void;
@@ -48,7 +49,7 @@ export default function AdminHeader({ onMenuClick }: Props) {
       <div className="flex items-center gap-2 lg:hidden">
         <button
           onClick={onMenuClick}
-          aria-label="Menü öffnen"
+          aria-label={tx("Menü öffnen")}
           data-testid="admin-menu-button"
           className="flex h-9 w-9 items-center justify-center rounded-lg text-[var(--admin-text-secondary)] hover:bg-[var(--admin-hover)]"
         >
@@ -74,7 +75,7 @@ export default function AdminHeader({ onMenuClick }: Props) {
           className="hidden items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-medium text-[var(--admin-text-secondary)] transition hover:bg-[var(--admin-hover)] hover:text-[var(--admin-text-primary)] sm:flex"
         >
           <LayoutGrid size={14} />
-          Student-Ansicht
+          {tx("Student-Ansicht")}
         </button>
 
         <button
@@ -83,7 +84,7 @@ export default function AdminHeader({ onMenuClick }: Props) {
         >
           <Avatar src={user?.profileImage ?? undefined} name={displayName} size={32} />
           <span className="hidden text-sm font-medium text-[var(--admin-text-primary)] sm:block">
-            {user?.username ?? "Admin"}
+            {user?.username ?? tx("Admin")}
           </span>
         </button>
 
@@ -107,7 +108,7 @@ export default function AdminHeader({ onMenuClick }: Props) {
                 className="flex w-full items-center gap-2 px-3.5 py-2.5 text-sm text-[var(--admin-danger)] transition hover:bg-[var(--admin-hover)]"
               >
                 <LogOut size={14} />
-                Abmelden
+                {tx("Abmelden")}
               </button>
             </div>
           </>

@@ -25,6 +25,7 @@ import {
 import type { ChartPoint } from "@/features/admin/types/dashboard.types";
 import VizuMultilevelAttemptsTable from "./attempts-table";
 import { ProgressBar, SKILL_LABELS, StatCard, StatsSkeleton } from "./shared";
+import { tx } from "@/lib/i18n/tx";
 
 export default function VizuMultilevelOverviewTab() {
   const [activityDays, setActivityDays] = useState<7 | 30>(7);
@@ -58,18 +59,18 @@ export default function VizuMultilevelOverviewTab() {
         <StatsSkeleton />
       ) : (
         <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-          <StatCard icon={Users} label="Teilnehmer gesamt" value={overview.total_attempts.toLocaleString("de-DE")} />
-          <StatCard icon={CalendarDays} label="Heute" value={overview.today_attempts.toLocaleString("de-DE")} />
-          <StatCard icon={CalendarDays} label="Diese Woche" value={overview.week_attempts.toLocaleString("de-DE")} />
-          <StatCard icon={CalendarRange} label="Diesen Monat" value={overview.month_attempts.toLocaleString("de-DE")} />
-          <StatCard icon={CheckCircle2} label="Abgeschlossen" value={overview.completed_attempts.toLocaleString("de-DE")} />
-          <StatCard icon={Loader2} label="In Bearbeitung" value={overview.in_progress_attempts.toLocaleString("de-DE")} />
+          <StatCard icon={Users} label={tx("Teilnehmer gesamt")} value={overview.total_attempts.toLocaleString("de-DE")} />
+          <StatCard icon={CalendarDays} label={tx("Heute")} value={overview.today_attempts.toLocaleString("de-DE")} />
+          <StatCard icon={CalendarDays} label={tx("Diese Woche")} value={overview.week_attempts.toLocaleString("de-DE")} />
+          <StatCard icon={CalendarRange} label={tx("Diesen Monat")} value={overview.month_attempts.toLocaleString("de-DE")} />
+          <StatCard icon={CheckCircle2} label={tx("Abgeschlossen")} value={overview.completed_attempts.toLocaleString("de-DE")} />
+          <StatCard icon={Loader2} label={tx("In Bearbeitung")} value={overview.in_progress_attempts.toLocaleString("de-DE")} />
           <StatCard
             icon={Percent}
-            label="Ø Gesamtergebnis"
+            label={tx("Ø Gesamtergebnis")}
             value={overview.average_score_percent !== null ? `${overview.average_score_percent}%` : "—"}
           />
-          <StatCard icon={Award} label="Häufigstes Niveau" value={overview.most_common_level ?? "—"} />
+          <StatCard icon={Award} label={tx("Häufigstes Niveau")} value={overview.most_common_level ?? "—"} />
         </div>
       )}
 
@@ -77,7 +78,7 @@ export default function VizuMultilevelOverviewTab() {
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2">
             <BarChart3 size={17} className="text-[var(--admin-primary)]" />
-            <h2 className="text-base font-bold text-[var(--admin-text-primary)]">Test-Aktivität</h2>
+            <h2 className="text-base font-bold text-[var(--admin-text-primary)]">{tx("Test-Aktivität")}</h2>
           </div>
           <div className="flex gap-1.5">
             <AdminButton
@@ -85,14 +86,14 @@ export default function VizuMultilevelOverviewTab() {
               variant={activityDays === 7 ? "primary" : "secondary"}
               onClick={() => setActivityDays(7)}
             >
-              7 Tage
+              {tx("7 Tage")}
             </AdminButton>
             <AdminButton
               size="sm"
               variant={activityDays === 30 ? "primary" : "secondary"}
               onClick={() => setActivityDays(30)}
             >
-              30 Tage
+              {tx("30 Tage")}
             </AdminButton>
           </div>
         </div>
@@ -105,15 +106,15 @@ export default function VizuMultilevelOverviewTab() {
           <>
             <div className="mb-5 grid grid-cols-2 gap-4 text-sm sm:grid-cols-4">
               <div>
-                <p className="text-[var(--admin-text-muted)]">Abschlussrate</p>
+                <p className="text-[var(--admin-text-muted)]">{tx("Abschlussrate")}</p>
                 <p className="mt-0.5 font-bold text-[var(--admin-text-primary)]">
                   {activity.completion_rate_percent !== null ? `${activity.completion_rate_percent}%` : "—"}
                 </p>
               </div>
               <div>
-                <p className="text-[var(--admin-text-muted)]">Ø Dauer</p>
+                <p className="text-[var(--admin-text-muted)]">{tx("Ø Dauer")}</p>
                 <p className="mt-0.5 font-bold text-[var(--admin-text-primary)]">
-                  {activity.average_duration_minutes !== null ? `${activity.average_duration_minutes} Min.` : "—"}
+                  {activity.average_duration_minutes !== null ? tx("{0} Min.", activity.average_duration_minutes) : "—"}
                 </p>
               </div>
             </div>
@@ -121,13 +122,13 @@ export default function VizuMultilevelOverviewTab() {
             <div className="grid gap-6 sm:grid-cols-2">
               <div>
                 <p className="mb-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-[var(--admin-text-muted)]">
-                  <Clock size={13} /> Gestartet
+                  <Clock size={13} />{" "}{tx("Gestartet")}
                 </p>
                 <MiniBarChart data={startedPoints} />
               </div>
               <div>
                 <p className="mb-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-[var(--admin-text-muted)]">
-                  <CheckCircle2 size={13} /> Abgeschlossen
+                  <CheckCircle2 size={13} />{" "}{tx("Abgeschlossen")}
                 </p>
                 <MiniBarChart data={completedPoints} />
               </div>
@@ -138,13 +139,13 @@ export default function VizuMultilevelOverviewTab() {
 
       <div className="grid gap-6 lg:grid-cols-2">
         <AdminCard>
-          <h2 className="mb-4 text-base font-bold text-[var(--admin-text-primary)]">Erkannte Niveaus</h2>
+          <h2 className="mb-4 text-base font-bold text-[var(--admin-text-primary)]">{tx("Erkannte Niveaus")}</h2>
           {levelLoading || !levelAnalytics ? (
             <div className="flex h-32 items-center justify-center">
               <Loader2 size={22} className="animate-spin text-[var(--admin-primary)]" />
             </div>
           ) : levelAnalytics.total_leveled === 0 ? (
-            <p className="py-6 text-center text-sm text-[var(--admin-text-muted)]">Noch keine Statistik vorhanden.</p>
+            <p className="py-6 text-center text-sm text-[var(--admin-text-muted)]">{tx("Noch keine Statistik vorhanden.")}</p>
           ) : (
             <div className="space-y-4">
               {levelAnalytics.level_distribution.map((bucket) => (
@@ -160,7 +161,7 @@ export default function VizuMultilevelOverviewTab() {
         </AdminCard>
 
         <AdminCard>
-          <h2 className="mb-4 text-base font-bold text-[var(--admin-text-primary)]">Ergebnisse nach Kompetenz</h2>
+          <h2 className="mb-4 text-base font-bold text-[var(--admin-text-primary)]">{tx("Ergebnisse nach Kompetenz")}</h2>
           {levelLoading || !levelAnalytics ? (
             <div className="flex h-32 items-center justify-center">
               <Loader2 size={22} className="animate-spin text-[var(--admin-primary)]" />
@@ -174,8 +175,8 @@ export default function VizuMultilevelOverviewTab() {
                   percent={c.average_percent ?? 0}
                   right={
                     c.average_percent !== null
-                      ? `Ø ${c.average_percent}% · ${c.submitted_count} Teiln. · ${c.most_common_level ?? "—"}`
-                      : `Noch keine Daten (${c.submitted_count})`
+                      ? tx("Ø {0}% · {1} Teiln. · {2}", c.average_percent, c.submitted_count, c.most_common_level ?? "—")
+                      : tx("Noch keine Daten ({0})", c.submitted_count)
                   }
                 />
               ))}
@@ -186,13 +187,13 @@ export default function VizuMultilevelOverviewTab() {
 
       <AdminCard className="p-0">
         <div className="p-5 pb-0">
-          <h2 className="text-base font-bold text-[var(--admin-text-primary)]">Letzte Tests</h2>
+          <h2 className="text-base font-bold text-[var(--admin-text-primary)]">{tx("Letzte Tests")}</h2>
         </div>
         <div className="p-5">
           <VizuMultilevelAttemptsTable
             items={recentAttempts?.items}
             isLoading={recentLoading}
-            emptyMessage="Noch keine Tests durchgeführt."
+            emptyMessage={tx("Noch keine Tests durchgeführt.")}
           />
         </div>
       </AdminCard>

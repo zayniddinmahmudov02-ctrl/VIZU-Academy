@@ -21,10 +21,11 @@ import {
   type AdminBroadcast,
   type BroadcastPayload,
 } from "@/features/admin/services/notifications-admin-service";
+import { tx } from "@/lib/i18n/tx";
 
-const TYPE_LABEL: Record<string, string> = { INFO: "Info", SUCCESS: "Success", WARNING: "Warning", ANNOUNCEMENT: "Announcement" };
-const AUD_LABEL: Record<string, string> = { ALL: "Alle Studenten", LEVEL: "Niveau / Kurs", LANGUAGE: "Sprache", USER: "Ein Student" };
-const STATE_LABEL: Record<string, string> = { DRAFT: "Entwurf", PUBLISHED: "Veröffentlicht", SCHEDULED: "Geplant", INACTIVE: "Deaktiviert", ARCHIVED: "Archiviert" };
+const TYPE_LABEL: Record<string, string> = { get INFO() { return tx("Info"); }, get SUCCESS() { return tx("Success"); }, get WARNING() { return tx("Warning"); }, get ANNOUNCEMENT() { return tx("Announcement"); } };
+const AUD_LABEL: Record<string, string> = { get ALL() { return tx("Alle Studenten"); }, get LEVEL() { return tx("Niveau / Kurs"); }, get LANGUAGE() { return tx("Sprache"); }, get USER() { return tx("Ein Student"); } };
+const STATE_LABEL: Record<string, string> = { get DRAFT() { return tx("Entwurf"); }, get PUBLISHED() { return tx("Veröffentlicht"); }, get SCHEDULED() { return tx("Geplant"); }, get INACTIVE() { return tx("Deaktiviert"); }, get ARCHIVED() { return tx("Archiviert"); } };
 
 const LANGUAGE_NAME = (code: string) => languages.find((item) => item.code === code)?.name ?? code;
 
@@ -36,7 +37,7 @@ const EMPTY: Form = { title_uz: "", message_uz: "", type: "INFO", audience_type:
   link_type: "NONE", internal_route: "", internal_params: {}, external_url: "", is_important: false };
 
 function audienceText(b: AdminBroadcast) {
-  if (b.audience_type === "USER") return b.audience_student ? `${b.audience_student.name} (${b.audience_student.email})` : "Ein Student";
+  if (b.audience_type === "USER") return b.audience_student ? `${b.audience_student.name} (${b.audience_student.email})` : tx("Ein Student");
   if (!b.audience_value) return AUD_LABEL[b.audience_type];
   return `${AUD_LABEL[b.audience_type]}: ${b.audience_type === "LANGUAGE" ? LANGUAGE_NAME(b.audience_value) : b.audience_value}`;
 }
@@ -81,12 +82,12 @@ export default function NotificationsAdminPage() {
         external_url: form.link_type === "EXTERNAL" ? form.external_url.trim() : null, is_important: form.is_important,
       };
       const saved = editing === "new" ? await createBroadcast(payload) : editing ? await updateBroadcast(editing.id, payload) : null;
-      if (saved?.translations_missing.length) setMsg({ ok: false, text: "Entwurf gespeichert, aber die automatische Übersetzung ist gerade nicht erreichbar. Beim Veröffentlichen wird sie erneut versucht." });
-      else setMsg({ ok: true, text: "Gespeichert (Entwurf) und übersetzt. Jetzt veröffentlichen oder planen." });
+      if (saved?.translations_missing.length) setMsg({ ok: false, text: tx("Entwurf gespeichert, aber die automatische Übersetzung ist gerade nicht erreichbar. Beim Veröffentlichen wird sie erneut versucht.") });
+      else setMsg({ ok: true, text: tx("Gespeichert (Entwurf) und übersetzt. Jetzt veröffentlichen oder planen.") });
       setEditing(null);
       await refresh();
     } catch (err) {
-      setMsg({ ok: false, text: apiErrorMessage(err, "Speichern fehlgeschlagen.") });
+      setMsg({ ok: false, text: apiErrorMessage(err, tx("Speichern fehlgeschlagen.")) });
     } finally {
       setSaving(false);
     }
@@ -99,7 +100,7 @@ export default function NotificationsAdminPage() {
       setMsg({ ok: true, text: ok });
       await refresh();
     } catch (err) {
-      setMsg({ ok: false, text: apiErrorMessage(err, "Aktion fehlgeschlagen.") });
+      setMsg({ ok: false, text: apiErrorMessage(err, tx("Aktion fehlgeschlagen.")) });
     }
   }
 
@@ -108,18 +109,18 @@ export default function NotificationsAdminPage() {
 
   return (
     <div className="space-y-6" data-testid="admin-notifications">
-      <AdminPageHeader title="Notifications" description="Benachrichtigungen an Studenten (Glocke im Studentenpanel). Du schreibst nur Usbekisch, ohne HTML — die anderen Sprachen werden automatisch übersetzt." />
+      <AdminPageHeader title={tx("Notifications")} description={tx("Benachrichtigungen an Studenten (Glocke im Studentenpanel). Du schreibst nur Usbekisch, ohne HTML — die anderen Sprachen werden automatisch übersetzt.")} />
 
       <AdminCard>
         <div className="flex flex-wrap items-end gap-3">
           <div className="w-48">
-            <AdminLabel>Status</AdminLabel>
+            <AdminLabel>{tx("Status")}</AdminLabel>
             <AdminSelect value={status} onChange={(e) => { setStatus(e.target.value); setPage(1); }}>
-              <option value="">Alle</option>
+              <option value="">{tx("Alle")}</option>
               {["DRAFT", "PUBLISHED", "INACTIVE", "ARCHIVED"].map((s) => <option key={s} value={s}>{STATE_LABEL[s]}</option>)}
             </AdminSelect>
           </div>
-          <AdminButton onClick={() => openEdit("new")} data-testid="ntf-new"><Plus size={14} /> Neue Benachrichtigung</AdminButton>
+          <AdminButton onClick={() => openEdit("new")} data-testid="ntf-new"><Plus size={14} />{" "}{tx("Neue Benachrichtigung")}</AdminButton>
         </div>
       </AdminCard>
 
@@ -128,49 +129,49 @@ export default function NotificationsAdminPage() {
       {editing !== null && (
         <AdminCard>
           <div className="mb-4 flex items-center justify-between">
-            <h3 className="text-sm font-semibold text-[var(--admin-text-primary)]">{editing === "new" ? "Neue Benachrichtigung" : "Benachrichtigung bearbeiten"}</h3>
-            <button type="button" onClick={() => setEditing(null)} aria-label="Schließen" className="rounded-lg p-1.5 text-[var(--admin-text-secondary)] hover:bg-white/5"><X size={16} /></button>
+            <h3 className="text-sm font-semibold text-[var(--admin-text-primary)]">{editing === "new" ? tx("Neue Benachrichtigung") : tx("Benachrichtigung bearbeiten")}</h3>
+            <button type="button" onClick={() => setEditing(null)} aria-label={tx("Schließen")} className="rounded-lg p-1.5 text-[var(--admin-text-secondary)] hover:bg-white/5"><X size={16} /></button>
           </div>
           <div className="grid gap-4 md:grid-cols-2">
-            <div className="md:col-span-2"><AdminLabel>Titel (Usbekisch)</AdminLabel><AdminInput lang="uz" value={form.title_uz} maxLength={160} onChange={(e) => set({ title_uz: e.target.value })} data-testid="ntf-title" /></div>
+            <div className="md:col-span-2"><AdminLabel>{tx("Titel (Usbekisch)")}</AdminLabel><AdminInput lang="uz" value={form.title_uz} maxLength={160} onChange={(e) => set({ title_uz: e.target.value })} data-testid="ntf-title" /></div>
             <div className="md:col-span-2">
-              <AdminLabel>Text (Usbekisch)</AdminLabel>
+              <AdminLabel>{tx("Text (Usbekisch)")}</AdminLabel>
               <AdminTextarea lang="uz" rows={4} maxLength={2000} value={form.message_uz} onChange={(e) => set({ message_uz: e.target.value })} data-testid="ntf-message" />
-              <p className="mt-1 text-xs text-[var(--admin-text-muted)]">Deutsch, Russisch, Englisch und Türkisch werden beim Speichern automatisch übersetzt.</p>
+              <p className="mt-1 text-xs text-[var(--admin-text-muted)]">{tx("Deutsch, Russisch, Englisch und Türkisch werden beim Speichern automatisch übersetzt.")}</p>
             </div>
             <div>
-              <AdminLabel>Typ</AdminLabel>
+              <AdminLabel>{tx("Typ")}</AdminLabel>
               <AdminSelect value={form.type} onChange={(e) => set({ type: e.target.value as Form["type"] })}>
                 {(meta.data?.types ?? Object.keys(TYPE_LABEL)).map((x) => <option key={x} value={x}>{TYPE_LABEL[x] ?? x}</option>)}
               </AdminSelect>
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <AdminLabel>Empfänger</AdminLabel>
+                <AdminLabel>{tx("Empfänger")}</AdminLabel>
                 <AdminSelect value={form.audience_type} onChange={(e) => set({ audience_type: e.target.value as Form["audience_type"], audience_value: "" })} data-testid="ntf-audience">
                   {(meta.data?.audiences ?? ["USER"]).map((a) => <option key={a} value={a}>{AUD_LABEL[a]}</option>)}
                 </AdminSelect>
               </div>
               {form.audience_type === "LEVEL" && (
-                <div><AdminLabel>Niveau</AdminLabel>
+                <div><AdminLabel>{tx("Niveau")}</AdminLabel>
                   <AdminSelect value={form.audience_value} onChange={(e) => set({ audience_value: e.target.value })}>
                     <option value="">—</option>{(meta.data?.levels ?? []).map((l) => <option key={l} value={l}>{l}</option>)}
                   </AdminSelect></div>
               )}
               {form.audience_type === "LANGUAGE" && (
-                <div><AdminLabel>Sprache</AdminLabel>
+                <div><AdminLabel>{tx("Sprache")}</AdminLabel>
                   <AdminSelect value={form.audience_value} onChange={(e) => set({ audience_value: e.target.value })}>
                     <option value="">—</option>{(meta.data?.languages ?? []).map((l) => <option key={l} value={l}>{LANGUAGE_NAME(l)}</option>)}
                   </AdminSelect></div>
               )}
               {form.audience_type === "USER" && (
-                <div><AdminLabel>E-Mail des Studenten</AdminLabel><AdminInput value={form.student_query} onChange={(e) => set({ student_query: e.target.value })} placeholder="name@example.com" /></div>
+                <div><AdminLabel>{tx("E-Mail des Studenten")}</AdminLabel><AdminInput value={form.student_query} onChange={(e) => set({ student_query: e.target.value })} placeholder={tx("name@example.com")} /></div>
               )}
             </div>
             <div className="md:col-span-2">
-              <AdminLabel>Link</AdminLabel>
+              <AdminLabel>{tx("Link")}</AdminLabel>
               <div className="mb-3 flex flex-wrap gap-2">
-                {([["NONE", "Kein Link"], ["INTERNAL", "Seite im Studentenpanel"], ["EXTERNAL", "Externer Link (http/https)"]] as const).map(([k, l]) => (
+                {([["NONE", tx("Kein Link")], ["INTERNAL", tx("Seite im Studentenpanel")], ["EXTERNAL", tx("Externer Link (http/https)")]] as const).map(([k, l]) => (
                   <button key={k} type="button" onClick={() => set({ link_type: k })}
                           className={`rounded-lg px-3 py-2 text-sm font-semibold ring-1 ${form.link_type === k ? "bg-[var(--admin-primary)] text-white ring-[var(--admin-primary)]" : "text-[var(--admin-text-secondary)] ring-[var(--admin-border-strong)]"}`}>{l}</button>
                 ))}
@@ -182,11 +183,11 @@ export default function NotificationsAdminPage() {
               {form.link_type === "EXTERNAL" && <AdminInput type="url" placeholder="https://" value={form.external_url} onChange={(e) => set({ external_url: e.target.value })} />}
             </div>
             <label className="flex items-center gap-2 text-sm text-[var(--admin-text-primary)]">
-              <AdminCheckbox checked={form.is_important} onCheckedChange={(v) => set({ is_important: Boolean(v) })} /> Wichtig (hervorgehoben)
+              <AdminCheckbox checked={form.is_important} onCheckedChange={(v) => set({ is_important: Boolean(v) })} />{" "}{tx("Wichtig (hervorgehoben)")}
             </label>
             <div className="flex gap-2 md:col-span-2">
-              <AdminButton onClick={save} disabled={saving} data-testid="ntf-save">{saving && <Loader2 size={14} className="animate-spin" />} {saving ? "Wird übersetzt …" : "Als Entwurf speichern"}</AdminButton>
-              <AdminButton variant="ghost" onClick={() => setEditing(null)}>Abbrechen</AdminButton>
+              <AdminButton onClick={save} disabled={saving} data-testid="ntf-save">{saving && <Loader2 size={14} className="animate-spin" />} {saving ? tx("Wird übersetzt …") : tx("Als Entwurf speichern")}</AdminButton>
+              <AdminButton variant="ghost" onClick={() => setEditing(null)}>{tx("Abbrechen")}</AdminButton>
             </div>
           </div>
         </AdminCard>
@@ -194,9 +195,9 @@ export default function NotificationsAdminPage() {
 
       {publishing && (
         <AdminCard>
-          <h3 className="mb-3 text-sm font-semibold text-[var(--admin-text-primary)]">Veröffentlichen: <span translate="no">{publishing.item.title_uz}</span></h3>
+          <h3 className="mb-3 text-sm font-semibold text-[var(--admin-text-primary)]">{tx("Veröffentlichen: {0}", <span translate="no">{publishing.item.title_uz}</span>)}</h3>
           <details className="mb-3 text-xs text-[var(--admin-text-secondary)]" data-testid="ntf-translations">
-            <summary className="cursor-pointer font-semibold">Übersetzungen ansehen</summary>
+            <summary className="cursor-pointer font-semibold">{tx("Übersetzungen ansehen")}</summary>
             <ul className="mt-2 space-y-2" translate="no">
               {Object.entries(publishing.item.translations).map(([code, text]) => (
                 <li key={code} lang={code}>
@@ -208,28 +209,28 @@ export default function NotificationsAdminPage() {
           </details>
           <div className="flex flex-wrap items-end gap-3">
             <div>
-              <AdminLabel>Zeitpunkt (leer = sofort)</AdminLabel>
+              <AdminLabel>{tx("Zeitpunkt (leer = sofort)")}</AdminLabel>
               <AdminInput type="datetime-local" value={publishing.at} onChange={(e) => setPublishing({ ...publishing, at: e.target.value })} />
             </div>
-            <AdminButton onClick={() => setConfirmOpen(true)} data-testid="ntf-publish-confirm"><Send size={14} /> Veröffentlichen …</AdminButton>
-            <AdminButton variant="ghost" onClick={() => setPublishing(null)}>Abbrechen</AdminButton>
+            <AdminButton onClick={() => setConfirmOpen(true)} data-testid="ntf-publish-confirm"><Send size={14} />{" "}{tx("Veröffentlichen …")}</AdminButton>
+            <AdminButton variant="ghost" onClick={() => setPublishing(null)}>{tx("Abbrechen")}</AdminButton>
           </div>
         </AdminCard>
       )}
       <ConfirmDialog
         open={confirmOpen}
         onOpenChange={setConfirmOpen}
-        title={publishing?.item.is_important ? "Wichtige Benachrichtigung veröffentlichen?" : "Benachrichtigung veröffentlichen?"}
-        description={publishing ? `Empfänger: ${audienceText(publishing.item)} (${publishing.item.recipients ?? "?"} Studenten). ${publishing.at ? `Geplant für ${new Date(publishing.at).toLocaleString("de-DE")}.` : "Sofort sichtbar."}` : ""}
+        title={publishing?.item.is_important ? tx("Wichtige Benachrichtigung veröffentlichen?") : tx("Benachrichtigung veröffentlichen?")}
+        description={publishing ? tx("Empfänger: {0} ({1} Studenten). {2}", audienceText(publishing.item), publishing.item.recipients ?? "?", publishing.at ? tx("Geplant für {0}.", new Date(publishing.at).toLocaleString("de-DE")) : tx("Sofort sichtbar.")) : ""}
         isPending={sending}
-        confirmLabel="Veröffentlichen"
-        pendingLabel="Wird veröffentlicht …"
+        confirmLabel={tx("Veröffentlichen")}
+        pendingLabel={tx("Wird veröffentlicht …")}
         variant="primary"
         onConfirm={async () => {
           const p = publishing;
           if (!p) return;
           setSending(true);
-          await run(() => publishBroadcast(p.item.id, p.at ? new Date(p.at).toISOString() : null, true), p.at ? "Geplant." : "Veröffentlicht.");
+          await run(() => publishBroadcast(p.item.id, p.at ? new Date(p.at).toISOString() : null, true), p.at ? tx("Geplant.") : tx("Veröffentlicht."));
           setSending(false);
           setConfirmOpen(false);
           setPublishing(null);
@@ -238,11 +239,11 @@ export default function NotificationsAdminPage() {
 
       <AdminCard className="overflow-x-auto p-0">
         {list.isLoading ? <div className="p-6"><Loader2 className="animate-spin text-[var(--admin-text-muted)]" /></div> : list.isError ? (
-          <p className="p-6 text-sm text-[var(--admin-danger)]">{apiErrorMessage(list.error, "Konnte nicht geladen werden.")}</p>
-        ) : items.length === 0 ? <p className="p-6 text-sm text-[var(--admin-text-muted)]">Noch keine Benachrichtigungen.</p> : (
+          <p className="p-6 text-sm text-[var(--admin-danger)]">{apiErrorMessage(list.error, tx("Konnte nicht geladen werden."))}</p>
+        ) : items.length === 0 ? <p className="p-6 text-sm text-[var(--admin-text-muted)]">{tx("Noch keine Benachrichtigungen.")}</p> : (
           <table className="w-full min-w-[900px] text-left text-sm">
             <thead className="text-[11px] uppercase tracking-wide text-[var(--admin-text-muted)]">
-              <tr className="border-b border-[var(--admin-border)]">{["Titel", "Typ", "Empfänger", "Status", "Gelesen", ""].map((h) => <th key={h} className="px-4 py-3">{h}</th>)}</tr>
+              <tr className="border-b border-[var(--admin-border)]">{[tx("Titel"), tx("Typ"), tx("Empfänger"), tx("Status"), tx("Gelesen"), ""].map((h) => <th key={h} className="px-4 py-3">{h}</th>)}</tr>
             </thead>
             <tbody>
               {items.map((b) => (
@@ -251,10 +252,10 @@ export default function NotificationsAdminPage() {
                     <p className="truncate font-semibold text-[var(--admin-text-primary)]" translate="no">{b.title_uz}</p>
                     <p className="truncate text-xs text-[var(--admin-text-muted)]" translate="no">{b.message_uz}</p>
                     {b.translations_missing.length > 0 && b.status !== "ARCHIVED" && (
-                      <p className="text-xs text-[var(--admin-warning)]">Übersetzung fehlt: {b.translations_missing.map(LANGUAGE_NAME).join(", ")}</p>
+                      <p className="text-xs text-[var(--admin-warning)]">{tx("Übersetzung fehlt:")}{" "}{b.translations_missing.map(LANGUAGE_NAME).join(", ")}</p>
                     )}
                   </td>
-                  <td className="px-4 py-3 text-xs text-[var(--admin-text-secondary)]">{TYPE_LABEL[b.type]}{b.is_important ? " · wichtig" : ""}</td>
+                  <td className="px-4 py-3 text-xs text-[var(--admin-text-secondary)]">{TYPE_LABEL[b.type]}{b.is_important ? " " + tx("· wichtig") : ""}</td>
                   <td className="px-4 py-3 text-xs text-[var(--admin-text-secondary)]">{audienceText(b)}</td>
                   <td className="px-4 py-3 text-xs">
                     <span className="font-semibold text-[var(--admin-text-primary)]">{STATE_LABEL[b.state] ?? b.state}</span>
@@ -263,12 +264,12 @@ export default function NotificationsAdminPage() {
                   <td className="px-4 py-3 text-xs text-[var(--admin-text-secondary)]">{b.reads} / {b.recipients ?? "—"}</td>
                   <td className="px-4 py-3">
                     <div className="flex flex-wrap gap-1.5">
-                      {b.editable && <AdminButton size="sm" variant="secondary" onClick={() => openEdit(b)} aria-label="Bearbeiten"><Pencil size={13} /></AdminButton>}
+                      {b.editable && <AdminButton size="sm" variant="secondary" onClick={() => openEdit(b)} aria-label={tx("Bearbeiten")}><Pencil size={13} /></AdminButton>}
                       {b.status !== "ARCHIVED" && b.state !== "PUBLISHED" && (
-                        <AdminButton size="sm" onClick={() => setPublishing({ item: b, at: "" })} data-testid="ntf-publish"><Send size={13} /> Veröffentlichen</AdminButton>
+                        <AdminButton size="sm" onClick={() => setPublishing({ item: b, at: "" })} data-testid="ntf-publish"><Send size={13} />{" "}{tx("Veröffentlichen")}</AdminButton>
                       )}
-                      {(b.status === "PUBLISHED") && <AdminButton size="sm" variant="secondary" onClick={() => run(() => deactivateBroadcast(b.id), "Deaktiviert.")} aria-label="Deaktivieren"><EyeOff size={13} /></AdminButton>}
-                      {b.status !== "ARCHIVED" && <AdminButton size="sm" variant="ghost" onClick={() => run(() => archiveBroadcast(b.id), "Archiviert.")} aria-label="Archivieren"><Archive size={13} /></AdminButton>}
+                      {(b.status === "PUBLISHED") && <AdminButton size="sm" variant="secondary" onClick={() => run(() => deactivateBroadcast(b.id), tx("Deaktiviert."))} aria-label={tx("Deaktivieren")}><EyeOff size={13} /></AdminButton>}
+                      {b.status !== "ARCHIVED" && <AdminButton size="sm" variant="ghost" onClick={() => run(() => archiveBroadcast(b.id), tx("Archiviert."))} aria-label={tx("Archivieren")}><Archive size={13} /></AdminButton>}
                     </div>
                   </td>
                 </tr>
@@ -279,9 +280,9 @@ export default function NotificationsAdminPage() {
       </AdminCard>
       {pages > 1 && (
         <div className="flex items-center gap-2 text-sm text-[var(--admin-text-secondary)]">
-          <AdminButton size="sm" variant="secondary" disabled={page <= 1} onClick={() => setPage(page - 1)}>Zurück</AdminButton>
-          Seite {page} / {pages}
-          <AdminButton size="sm" variant="secondary" disabled={page >= pages} onClick={() => setPage(page + 1)}>Weiter</AdminButton>
+          <AdminButton size="sm" variant="secondary" disabled={page <= 1} onClick={() => setPage(page - 1)}>{tx("Zurück")}</AdminButton>
+          {tx("Seite {0} / {1}", page, pages)}
+          <AdminButton size="sm" variant="secondary" disabled={page >= pages} onClick={() => setPage(page + 1)}>{tx("Weiter")}</AdminButton>
         </div>
       )}
     </div>

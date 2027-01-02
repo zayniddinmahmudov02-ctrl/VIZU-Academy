@@ -6,8 +6,9 @@ import { Search } from "lucide-react";
 import { AdminInput, AdminLabel, AdminSelect } from "@/components/admin/admin-ui";
 
 import type { InternalRoute } from "./advertisement-admin-service";
+import { tx } from "@/lib/i18n/tx";
 
-const PARAM_LABELS: Record<string, string> = { level: "Niveau", offer: "Angebot" };
+const PARAM_LABELS: Record<string, string> = { get level() { return tx("Niveau"); }, get offer() { return tx("Angebot"); } };
 
 /** Picks a student page for an internal Werbung link: only pages of the
  * server's whitelist (GET /admin/advertisements/internal-routes), grouped and
@@ -40,10 +41,10 @@ export default function InternalRoutePicker({
   return (
     <div className="space-y-3" data-testid="ad-internal-route">
       <div>
-        <AdminLabel>Studentenseite</AdminLabel>
+        <AdminLabel>{tx("Studentenseite")}</AdminLabel>
         <div className="relative mb-2">
           <Search size={14} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[var(--admin-text-muted)]" />
-          <AdminInput className="pl-8" placeholder="Seite suchen…" value={query} onChange={(e) => setQuery(e.target.value)} aria-label="Seite suchen" />
+          <AdminInput className="pl-8" placeholder={tx("Seite suchen…")} value={query} onChange={(e) => setQuery(e.target.value)} aria-label={tx("Seite suchen")} />
         </div>
         <AdminSelect
           value={value}
@@ -55,8 +56,8 @@ export default function InternalRoutePicker({
           }}
           data-testid="ad-internal-route-select"
         >
-          <option value="">— Seite wählen —</option>
-          {value && !selected && <option value={value}>{value} (nicht mehr verfügbar)</option>}
+          <option value="">{tx("— Seite wählen —")}</option>
+          {value && !selected && <option value={value}>{tx("{0} (nicht mehr verfügbar)", value)}</option>}
           {groups.map(([group, items]) => (
             <optgroup key={group} label={group}>
               {items.map((r) => (
@@ -67,7 +68,7 @@ export default function InternalRoutePicker({
             </optgroup>
           ))}
         </AdminSelect>
-        {groups.length === 0 && <p className="mt-1 text-xs text-[var(--admin-text-muted)]">Keine Seite gefunden.</p>}
+        {groups.length === 0 && <p className="mt-1 text-xs text-[var(--admin-text-muted)]">{tx("Keine Seite gefunden.")}</p>}
       </div>
 
       {selected && selected.params.length > 0 && (
@@ -77,7 +78,7 @@ export default function InternalRoutePicker({
               <AdminLabel>{PARAM_LABELS[p.name] ?? p.name}</AdminLabel>
               <AdminSelect value={params[p.name] ?? ""} onChange={(e) => onChange(value, { ...params, [p.name]: e.target.value })}
                            data-testid={`ad-internal-param-${p.name}`}>
-                <option value="">— wählen —</option>
+                <option value="">{tx("— wählen —")}</option>
                 {p.choices.map((c) => (
                   <option key={c} value={c}>
                     {c.toUpperCase()}
@@ -89,7 +90,7 @@ export default function InternalRoutePicker({
         </div>
       )}
       <p className="text-xs text-[var(--admin-text-muted)]">
-        Nur echte Seiten des Studentenpanels. Der Link öffnet die Seite — Zugangsregeln (bezahlte Lektionen, Kurse nicht im Verkauf) gelten weiter.
+        {tx("Nur echte Seiten des Studentenpanels. Der Link öffnet die Seite — Zugangsregeln (bezahlte Lektionen, Kurse nicht im Verkauf) gelten weiter.")}
       </p>
     </div>
   );

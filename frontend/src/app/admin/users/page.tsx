@@ -40,6 +40,7 @@ import {
   unbanUser,
   unsuspendUser,
 } from "@/features/admin/services/users-service";
+import { tx } from "@/lib/i18n/tx";
 
 const PAGE_SIZE = 50;
 
@@ -51,7 +52,7 @@ function formatUsage(minutes: number): string {
   if (minutes <= 0) return "—";
   const hours = Math.floor(minutes / 60);
   const rest = minutes % 60;
-  return hours > 0 ? `${hours} Std. ${rest} Min.` : `${rest} Min.`;
+  return hours > 0 ? tx("{0} Std. {1} Min.", hours, rest) : tx("{0} Min.", rest);
 }
 
 export default function UsersPage() {
@@ -89,14 +90,14 @@ export default function UsersPage() {
   }
 
   const banMutation = useMutation({
-    mutationFn: () => banUser(selected!.id, window.prompt("Grund für die Sperrung:") ?? ""),
+    mutationFn: () => banUser(selected!.id, window.prompt(tx("Grund für die Sperrung:")) ?? ""),
     onSuccess: invalidate,
   });
   const unbanMutation = useMutation({ mutationFn: () => unbanUser(selected!.id), onSuccess: invalidate });
   const suspendMutation = useMutation({
     mutationFn: () => {
-      const days = Number(window.prompt("Für wie viele Tage sperren?", "7") ?? "0");
-      const reason = window.prompt("Grund:") ?? "";
+      const days = Number(window.prompt(tx("Für wie viele Tage sperren?"), "7") ?? "0");
+      const reason = window.prompt(tx("Grund:")) ?? "";
       return suspendUser(selected!.id, days, reason);
     },
     onSuccess: invalidate,
@@ -107,7 +108,7 @@ export default function UsersPage() {
   });
   const premiumMutation = useMutation({
     mutationFn: () => {
-      const days = Number(window.prompt("Premium für wie viele Tage gewähren?", "30") ?? "0");
+      const days = Number(window.prompt(tx("Premium für wie viele Tage gewähren?"), "30") ?? "0");
       return grantPremium(selected!.id, days);
     },
     onSuccess: invalidate,
@@ -132,11 +133,11 @@ export default function UsersPage() {
       className: "w-12",
       render: (item) => <Avatar src={item.profile_image ?? undefined} name={displayName(item)} size={32} />,
     },
-    { key: "first_name", header: "Vorname", render: (item) => item.first_name || "—" },
-    { key: "last_name", header: "Nachname", render: (item) => item.last_name || "—" },
+    { key: "first_name", header: tx("Vorname"), render: (item) => item.first_name || "—" },
+    { key: "last_name", header: tx("Nachname"), render: (item) => item.last_name || "—" },
     {
       key: "user",
-      header: "Login",
+      header: tx("Login"),
       render: (item) => (
         <div>
           <p className="font-medium">{item.username}</p>
@@ -146,17 +147,17 @@ export default function UsersPage() {
     },
     {
       key: "password",
-      header: "Passwort",
+      header: tx("Passwort"),
       render: (item) => (
         <span className="inline-flex items-center gap-1 text-xs text-[var(--admin-text-muted)]">
           <Lock size={11} />
-          {item.has_password ? "gesetzt" : "—"}
+          {item.has_password ? tx("gesetzt") : "—"}
         </span>
       ),
     },
     {
       key: "online",
-      header: "Status",
+      header: tx("Status"),
       render: (item) => (
         <span
           className={`inline-flex items-center gap-1.5 text-xs font-medium ${
@@ -170,17 +171,17 @@ export default function UsersPage() {
     },
     {
       key: "last_login",
-      header: "Letzter Login",
+      header: tx("Letzter Login"),
       render: (item) => (item.last_login ? new Date(item.last_login).toLocaleString("de-DE") : "—"),
     },
     {
       key: "usage",
-      header: "Nutzungszeit",
+      header: tx("Nutzungszeit"),
       render: (item) => formatUsage(item.usage_minutes),
     },
     {
       key: "created_at",
-      header: "Registriert",
+      header: tx("Registriert"),
       render: (item) => new Date(item.created_at).toLocaleDateString("de-DE"),
     },
     {
@@ -190,12 +191,12 @@ export default function UsersPage() {
         <div className="flex flex-wrap gap-1">
           {item.is_banned && (
             <span className="rounded-full bg-[var(--admin-danger)]/15 px-2 py-0.5 text-[10px] font-semibold text-[var(--admin-danger)]">
-              Gesperrt
+              {tx("Gesperrt")}
             </span>
           )}
           {item.is_suspended && (
             <span className="rounded-full bg-[var(--admin-warning)]/15 px-2 py-0.5 text-[10px] font-semibold text-[var(--admin-warning)]">
-              Suspendiert
+              {tx("Suspendiert")}
             </span>
           )}
           {item.is_premium && (
@@ -211,7 +212,7 @@ export default function UsersPage() {
 
   return (
     <div>
-      <AdminPageHeader title="Users" description="Nutzerverwaltung: Rollen, Sperrungen, Premium-Status." />
+      <AdminPageHeader title={tx("Users")} description={tx("Nutzerverwaltung: Rollen, Sperrungen, Premium-Status.")} />
 
       <div className="mb-4 flex flex-wrap gap-3">
         <div className="relative flex-1 min-w-[220px]">
@@ -222,7 +223,7 @@ export default function UsersPage() {
               setSearch(e.target.value);
               setPage(1);
             }}
-            placeholder="Suche nach Vorname, Nachname oder Login..."
+            placeholder={tx("Suche nach Vorname, Nachname oder Login...")}
             className="pl-9"
           />
         </div>
@@ -234,7 +235,7 @@ export default function UsersPage() {
           }}
           className="w-48"
         >
-          <option value="">Alle Rollen</option>
+          <option value="">{tx("Alle Rollen")}</option>
           {ALL_ROLES.map((r) => (
             <option key={r} value={r}>
               {r}
@@ -248,19 +249,19 @@ export default function UsersPage() {
             setPage(1);
           }}
           className="w-52"
-          aria-label="Kaufstatus filtern"
+          aria-label={tx("Kaufstatus filtern")}
         >
-          <option value="">Alle Nutzer</option>
-          <option value="buyer">Kurs gekauft (bestätigt)</option>
-          <option value="premium">Premium aktiv</option>
+          <option value="">{tx("Alle Nutzer")}</option>
+          <option value="buyer">{tx("Kurs gekauft (bestätigt)")}</option>
+          <option value="premium">{tx("Premium aktiv")}</option>
         </AdminSelect>
         <AdminButton
           variant="secondary"
           onClick={() => setSortDir((d) => (d === "asc" ? "desc" : "asc"))}
-          aria-label="Sortierreihenfolge umschalten"
+          aria-label={tx("Sortierreihenfolge umschalten")}
         >
           {sortDir === "asc" ? <ArrowDownAZ size={15} /> : <ArrowUpAZ size={15} />}
-          Nachname, Vorname
+          {tx("Nachname, Vorname")}
         </AdminButton>
       </div>
 
@@ -270,13 +271,13 @@ export default function UsersPage() {
         isLoading={isLoading}
         getRowId={(item) => item.id}
         onEdit={(item) => setSelected(item)}
-        emptyMessage="Keine Nutzer gefunden."
+        emptyMessage={tx("Keine Nutzer gefunden.")}
       />
 
       {data && data.total_pages > 1 && (
         <div className="mt-4 flex items-center justify-between text-sm text-[var(--admin-text-secondary)]">
           <span>
-            Seite {data.page} von {data.total_pages} ({data.total} Nutzer)
+            {tx("Seite {0} von {1} ({2} Nutzer)", data.page, data.total_pages, data.total)}
           </span>
           <div className="flex gap-2">
             <AdminButton
@@ -318,26 +319,26 @@ export default function UsersPage() {
                 <p className="text-lg font-bold text-[var(--admin-text-primary)]">
                   {(detail.course_purchases ?? []).length}
                 </p>
-                <p className="text-xs text-[var(--admin-text-muted)]">Gekaufte Kurse</p>
+                <p className="text-xs text-[var(--admin-text-muted)]">{tx("Gekaufte Kurse")}</p>
               </AdminCard>
               <AdminCard className="p-3 text-center">
                 <p className="text-lg font-bold text-[var(--admin-text-primary)]">
                   {detail.certificates_count}
                 </p>
-                <p className="text-xs text-[var(--admin-text-muted)]">Zertifikate</p>
+                <p className="text-xs text-[var(--admin-text-muted)]">{tx("Zertifikate")}</p>
               </AdminCard>
               <AdminCard className="p-3 text-center">
                 <p className="text-lg font-bold text-[var(--admin-text-primary)]">
                   {(detail.payments_total ?? 0).toLocaleString("de-DE")}
                 </p>
                 <p className="text-xs text-[var(--admin-text-muted)]">
-                  Bestätigte Zahlungen (UZS, {detail.approved_orders ?? 0})
+                  {tx("Bestätigte Zahlungen (UZS, {0})", detail.approved_orders ?? 0)}
                 </p>
               </AdminCard>
             </div>
 
             <div>
-              <AdminLabel>Gekaufte Kurse</AdminLabel>
+              <AdminLabel>{tx("Gekaufte Kurse")}</AdminLabel>
               {(detail.course_purchases ?? []).length > 0 ? (
                 <div className="space-y-1.5">
                   {detail.course_purchases.map((p) => (
@@ -346,33 +347,32 @@ export default function UsersPage() {
                       className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-white/[0.03] px-3 py-2 text-sm ring-1 ring-[var(--admin-border)]"
                     >
                       <span className="font-medium text-[var(--admin-text-primary)]">
-                        Kurs {p.label}
-                        <span className="ml-1.5 text-xs text-[var(--admin-text-muted)]">({p.levels.join(", ")})</span>
+                        {tx("Kurs {0}{1}", p.label, <span className="ml-1.5 text-xs text-[var(--admin-text-muted)]">({p.levels.join(", ")})</span>)}
                       </span>
                       <span className="text-xs text-[var(--admin-text-secondary)]">
-                        bestätigt {formatPurchaseDate(p.purchased_at)} · {p.amount.toLocaleString("de-DE")} {p.currency}
+                        {tx("bestätigt {0} · {1}{2}", formatPurchaseDate(p.purchased_at), p.amount.toLocaleString("de-DE"), p.currency)}
                       </span>
                     </div>
                   ))}
                 </div>
               ) : (
-                <p className="text-sm text-[var(--admin-text-muted)]">Kein bestätigter Kurskauf.</p>
+                <p className="text-sm text-[var(--admin-text-muted)]">{tx("Kein bestätigter Kurskauf.")}</p>
               )}
               {(detail.pending_orders ?? 0) > 0 && (
                 <p className="mt-1.5 text-xs text-[var(--admin-warning)]">
-                  {detail.pending_orders} Bestellung(en) warten auf Bestätigung (zählen nicht als Kauf).
+                  {tx("{0} Bestellung(en) warten auf Bestätigung (zählen nicht als Kauf).", detail.pending_orders)}
                 </p>
               )}
             </div>
 
             {tempPassword && (
               <div className="rounded-lg bg-[var(--admin-accent)]/10 p-3 text-sm text-[var(--admin-accent)]">
-                Neues temporäres Passwort: <span className="font-mono font-bold">{tempPassword}</span>
+                {tx("Neues temporäres Passwort: {0}", <span className="font-mono font-bold">{tempPassword}</span>)}
               </div>
             )}
 
             <div>
-              <AdminLabel>Rolle ändern</AdminLabel>
+              <AdminLabel>{tx("Rolle ändern")}</AdminLabel>
               <AdminSelect
                 defaultValue={detail.role}
                 onChange={(e) => roleMutation.mutate(e.target.value)}
@@ -389,33 +389,33 @@ export default function UsersPage() {
               {detail.is_banned ? (
                 <AdminButton variant="secondary" size="sm" onClick={() => unbanMutation.mutate()}>
                   <ShieldOff size={13} />
-                  Entsperren
+                  {tx("Entsperren")}
                 </AdminButton>
               ) : (
                 <AdminButton variant="danger" size="sm" onClick={() => banMutation.mutate()}>
                   <Ban size={13} />
-                  Sperren
+                  {tx("Sperren")}
                 </AdminButton>
               )}
 
               {detail.is_suspended ? (
                 <AdminButton variant="secondary" size="sm" onClick={() => unsuspendMutation.mutate()}>
-                  Suspendierung aufheben
+                  {tx("Suspendierung aufheben")}
                 </AdminButton>
               ) : (
                 <AdminButton variant="secondary" size="sm" onClick={() => suspendMutation.mutate()}>
-                  Suspendieren
+                  {tx("Suspendieren")}
                 </AdminButton>
               )}
 
               <AdminButton variant="secondary" size="sm" onClick={() => premiumMutation.mutate()}>
                 <Crown size={13} />
-                Premium gewähren
+                {tx("Premium gewähren")}
               </AdminButton>
 
               <AdminButton variant="secondary" size="sm" onClick={() => resetPasswordMutation.mutate()}>
                 <Key size={13} />
-                Passwort zurücksetzen
+                {tx("Passwort zurücksetzen")}
               </AdminButton>
             </div>
           </div>

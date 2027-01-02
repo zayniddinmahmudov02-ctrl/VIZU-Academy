@@ -4,6 +4,7 @@ import { AlertTriangle, CheckCircle2 } from "lucide-react";
 
 import { AdminButton } from "./admin-ui";
 import FormDialog from "./form-dialog";
+import { tx } from "@/lib/i18n/tx";
 
 interface Props {
   open: boolean;
@@ -27,8 +28,8 @@ export default function ConfirmDialog({
   onConfirm,
   isPending,
   error,
-  confirmLabel = "Löschen",
-  pendingLabel = "Wird gelöscht...",
+  confirmLabel = tx("Löschen"),
+  pendingLabel = tx("Wird gelöscht..."),
   variant = "danger",
 }: Props) {
   const danger = variant === "danger";
@@ -41,7 +42,7 @@ export default function ConfirmDialog({
       footer={
         <>
           <AdminButton variant="ghost" onClick={() => onOpenChange(false)} disabled={isPending}>
-            Abbrechen
+            {tx("Abbrechen")}
           </AdminButton>
           <AdminButton variant={variant} onClick={onConfirm} disabled={isPending} data-testid="confirm-dialog-confirm">
             {isPending ? pendingLabel : confirmLabel}

@@ -7,6 +7,7 @@ import { ArrowLeft } from "lucide-react";
 
 import { AdminPageHeader } from "@/components/admin/admin-ui";
 import ZertifikateClient from "@/features/admin/components/certificates/zertifikate-client";
+import { tx } from "@/lib/i18n/tx";
 
 /** One student's certificates — course certificates and VIZU-Multilevel — from the unified view. */
 export default function UserCertificateProfilePage() {
@@ -19,12 +20,12 @@ export default function UserCertificateProfilePage() {
         className="mb-4 inline-flex items-center gap-1.5 text-sm text-[var(--admin-text-muted)] hover:text-[var(--admin-text-primary)]"
       >
         <ArrowLeft size={14} />
-        Zertifikate
+        {tx("Zertifikate")}
       </Link>
 
-      <AdminPageHeader title="Zertifikatsprofil" description="Alle Zertifikate dieses Lernenden." />
+      <AdminPageHeader title={tx("Zertifikatsprofil")} description={tx("Alle Zertifikate dieses Lernenden.")} />
 
-      <Suspense fallback={<p className="py-10 text-center text-sm text-[var(--admin-text-muted)]">Lädt …</p>}>
+      <Suspense fallback={<p className="py-10 text-center text-sm text-[var(--admin-text-muted)]">{tx("Lädt …")}</p>}>
         <ZertifikateClient userId={userId} />
       </Suspense>
     </div>

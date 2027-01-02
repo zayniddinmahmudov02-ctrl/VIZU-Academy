@@ -20,6 +20,7 @@ import DashboardQuickActions from "@/features/admin/components/dashboard/dashboa
 import DashboardStudentStats from "@/features/admin/components/dashboard/dashboard-student-stats";
 import DashboardVizuMultilevel from "@/features/admin/components/dashboard/dashboard-vizu-multilevel";
 import { getEnterpriseDashboard } from "@/features/admin/services/enterprise-dashboard-service";
+import { tx } from "@/lib/i18n/tx";
 
 export default function AdminDashboardPage() {
   const queryClient = useQueryClient();
@@ -35,8 +36,8 @@ export default function AdminDashboardPage() {
   return (
     <div>
       <AdminPageHeader
-        title="Dashboard"
-        description="Das Kontrollzentrum der gesamten VIZU Academy Plattform."
+        title={tx("Dashboard")}
+        description={tx("Das Kontrollzentrum der gesamten VIZU Academy Plattform.")}
         action={
           <AdminButton
             variant="secondary"
@@ -50,7 +51,7 @@ export default function AdminDashboardPage() {
             disabled={isFetching}
           >
             <RefreshCw size={14} className={isFetching ? "animate-spin" : ""} />
-            Aktualisieren
+            {tx("Aktualisieren")}
           </AdminButton>
         }
       />
@@ -63,10 +64,10 @@ export default function AdminDashboardPage() {
             <AlertTriangle size={18} className="text-[var(--admin-danger)]" />
             <div>
               <p className="text-sm font-medium text-[var(--admin-text-primary)]">
-                Dashboard-Daten konnten nicht geladen werden.
+                {tx("Dashboard-Daten konnten nicht geladen werden.")}
               </p>
               <button onClick={() => refetch()} className="mt-1 text-xs text-[var(--admin-primary)] hover:underline">
-                Erneut versuchen
+                {tx("Erneut versuchen")}
               </button>
             </div>
           </div>

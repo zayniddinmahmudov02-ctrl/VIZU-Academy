@@ -10,15 +10,16 @@ import DataTable, { DataTableColumn } from "@/components/admin/data-table";
 import MiniBarChart from "@/components/admin/mini-bar-chart";
 import { getRevenueOverview, listOrders } from "@/features/admin/services/vizu-pay-service";
 import type { AdminOrderItem } from "@/features/admin/types/vizu-pay.types";
+import { tx } from "@/lib/i18n/tx";
 
 const ORDERS_PAGE_SIZE = 20;
 
 const STATUS_STYLES: Record<string, { label: string; className: string }> = {
-  APPROVED: { label: "Bestätigt", className: "bg-[var(--admin-accent)]/15 text-[var(--admin-accent)]" },
-  PENDING: { label: "Offen", className: "bg-[var(--admin-warning)]/15 text-[var(--admin-warning)]" },
-  REJECTED: { label: "Abgelehnt", className: "bg-[var(--admin-danger)]/15 text-[var(--admin-danger)]" },
-  REFUNDED: { label: "Erstattet", className: "bg-white/10 text-[var(--admin-text-secondary)]" },
-  EXPIRED: { label: "Abgelaufen", className: "bg-white/10 text-[var(--admin-text-muted)]" },
+  APPROVED: { get label() { return tx("Bestätigt"); }, className: "bg-[var(--admin-accent)]/15 text-[var(--admin-accent)]" },
+  PENDING: { get label() { return tx("Offen"); }, className: "bg-[var(--admin-warning)]/15 text-[var(--admin-warning)]" },
+  REJECTED: { get label() { return tx("Abgelehnt"); }, className: "bg-[var(--admin-danger)]/15 text-[var(--admin-danger)]" },
+  REFUNDED: { get label() { return tx("Erstattet"); }, className: "bg-white/10 text-[var(--admin-text-secondary)]" },
+  EXPIRED: { get label() { return tx("Abgelaufen"); }, className: "bg-white/10 text-[var(--admin-text-muted)]" },
 };
 
 function StatusBadge({ status }: { status: string }) {
@@ -53,7 +54,7 @@ function CoursePurchasesTable() {
   const columns: DataTableColumn<AdminOrderItem>[] = [
     {
       key: "student",
-      header: "Student",
+      header: tx("Student"),
       render: (o) => (
         <div>
           <p className="font-medium">
@@ -63,28 +64,28 @@ function CoursePurchasesTable() {
         </div>
       ),
     },
-    { key: "course", header: "Kurs / Level", render: (o) => <span className="font-medium">Kurs {o.plan_label}</span> },
-    { key: "created_at", header: "Bestellt", render: (o) => fmtDate(o.created_at) },
+    { key: "course", header: tx("Kurs / Level"), render: (o) => <span className="font-medium">{tx("Kurs {0}", o.plan_label)}</span> },
+    { key: "created_at", header: tx("Bestellt"), render: (o) => fmtDate(o.created_at) },
     {
       key: "purchased_at",
-      header: "Kaufdatum (bestätigt)",
+      header: tx("Kaufdatum (bestätigt)"),
       render: (o) => (o.status === "APPROVED" ? fmtDate(o.reviewed_at) : "—"),
     },
     {
       key: "amount",
-      header: "Betrag",
+      header: tx("Betrag"),
       render: (o) => `${o.final_amount.toLocaleString("de-DE")} ${o.currency}`,
     },
-    { key: "status", header: "Zahlungsstatus", render: (o) => <StatusBadge status={o.status} /> },
+    { key: "status", header: tx("Zahlungsstatus"), render: (o) => <StatusBadge status={o.status} /> },
   ];
 
   return (
     <AdminCard>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h3 className="text-sm font-semibold text-[var(--admin-text-primary)]">Kurskäufe</h3>
+          <h3 className="text-sm font-semibold text-[var(--admin-text-primary)]">{tx("Kurskäufe")}</h3>
           <p className="text-xs text-[var(--admin-text-muted)]">
-            Nur bestätigte Bestellungen zählen als Kauf und Umsatz.
+            {tx("Nur bestätigte Bestellungen zählen als Kauf und Umsatz.")}
           </p>
         </div>
         <AdminSelect
@@ -94,22 +95,22 @@ function CoursePurchasesTable() {
             setPage(1);
           }}
           className="w-48"
-          aria-label="Zahlungsstatus"
+          aria-label={tx("Zahlungsstatus")}
         >
-          <option value="APPROVED">Bestätigt (Käufe)</option>
-          <option value="PENDING">Offen</option>
-          <option value="REJECTED">Abgelehnt</option>
-          <option value="REFUNDED">Erstattet</option>
-          <option value="EXPIRED">Abgelaufen</option>
-          <option value="">Alle Bestellungen</option>
+          <option value="APPROVED">{tx("Bestätigt (Käufe)")}</option>
+          <option value="PENDING">{tx("Offen")}</option>
+          <option value="REJECTED">{tx("Abgelehnt")}</option>
+          <option value="REFUNDED">{tx("Erstattet")}</option>
+          <option value="EXPIRED">{tx("Abgelaufen")}</option>
+          <option value="">{tx("Alle Bestellungen")}</option>
         </AdminSelect>
       </div>
 
       {isError ? (
         <p className="text-sm text-[var(--admin-danger)]">
-          Kurskäufe konnten nicht geladen werden.{" "}
+          {tx("Kurskäufe konnten nicht geladen werden.")}{" "}
           <button onClick={() => refetch()} className="text-xs text-[var(--admin-primary)] hover:underline">
-            Erneut versuchen
+            {tx("Erneut versuchen")}
           </button>
         </p>
       ) : (
@@ -118,14 +119,14 @@ function CoursePurchasesTable() {
           data={data?.items}
           isLoading={isLoading}
           getRowId={(o) => o.id}
-          emptyMessage="Keine Kurs-Bestellungen mit diesem Status."
+          emptyMessage={tx("Keine Kurs-Bestellungen mit diesem Status.")}
         />
       )}
 
       {data && data.total_pages > 1 && (
         <div className="mt-4 flex items-center justify-between text-sm text-[var(--admin-text-secondary)]">
           <span>
-            Seite {data.page} von {data.total_pages} ({data.total} Bestellungen)
+            {tx("Seite {0} von {1} ({2} Bestellungen)", data.page, data.total_pages, data.total)}
           </span>
           <div className="flex gap-2">
             <AdminButton variant="secondary" size="sm" disabled={page <= 1} onClick={() => setPage((p) => p - 1)}>
@@ -157,11 +158,11 @@ export default function AnalyticsPage() {
   return (
     <div>
       <AdminPageHeader
-        title="Analytics"
-        description="Umsatz, Kurskäufe und zahlende Nutzer — nur bestätigte Zahlungen zählen."
+        title={tx("Analytics")}
+        description={tx("Umsatz, Kurskäufe und zahlende Nutzer — nur bestätigte Zahlungen zählen.")}
         action={
           <Link href="/admin/analytics/public-statistics" data-testid="open-public-statistics" className="text-sm font-medium text-[var(--admin-primary)] hover:underline">
-            Public Statistics →
+            {tx("Public Statistics →")}
           </Link>
         }
       />
@@ -174,9 +175,9 @@ export default function AnalyticsPage() {
 
       {isError && (
         <AdminCard>
-          <p className="text-sm text-[var(--admin-danger)]">Analytics-Daten konnten nicht geladen werden.</p>
+          <p className="text-sm text-[var(--admin-danger)]">{tx("Analytics-Daten konnten nicht geladen werden.")}</p>
           <button onClick={() => refetch()} className="mt-1 text-xs text-[var(--admin-primary)] hover:underline">
-            Erneut versuchen
+            {tx("Erneut versuchen")}
           </button>
         </AdminCard>
       )}
@@ -184,22 +185,22 @@ export default function AnalyticsPage() {
       {data && (
         <div className="space-y-6">
           <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-            <StatBlock label="Umsatz gesamt" value={uzs(data.total_revenue)} hint="bestätigte Zahlungen" />
-            <StatBlock label="Umsatz (Monat)" value={uzs(data.revenue_this_month)} />
-            <StatBlock label="Umsatz (Heute)" value={uzs(data.revenue_today)} />
-            <StatBlock label="Offene Bestellungen" value={data.pending_orders} hint="nicht im Umsatz" />
-            <StatBlock label="Zahlende Nutzer" value={data.paying_users ?? 0} hint="Kurskäufer oder Premium aktiv" />
-            <StatBlock label="Kurskäufer" value={data.course_buyers ?? 0} hint="Studenten mit bestätigtem Kurs" />
-            <StatBlock label="Kurskäufe" value={data.course_purchases ?? 0} hint="bestätigte Kurs-Bestellungen" />
-            <StatBlock label="Premium aktiv" value={data.premium_active ?? 0} hint={`${data.total_orders} Bestellungen gesamt`} />
+            <StatBlock label={tx("Umsatz gesamt")} value={uzs(data.total_revenue)} hint={tx("bestätigte Zahlungen")} />
+            <StatBlock label={tx("Umsatz (Monat)")} value={uzs(data.revenue_this_month)} />
+            <StatBlock label={tx("Umsatz (Heute)")} value={uzs(data.revenue_today)} />
+            <StatBlock label={tx("Offene Bestellungen")} value={data.pending_orders} hint={tx("nicht im Umsatz")} />
+            <StatBlock label={tx("Zahlende Nutzer")} value={data.paying_users ?? 0} hint={tx("Kurskäufer oder Premium aktiv")} />
+            <StatBlock label={tx("Kurskäufer")} value={data.course_buyers ?? 0} hint={tx("Studenten mit bestätigtem Kurs")} />
+            <StatBlock label={tx("Kurskäufe")} value={data.course_purchases ?? 0} hint={tx("bestätigte Kurs-Bestellungen")} />
+            <StatBlock label={tx("Premium aktiv")} value={data.premium_active ?? 0} hint={tx("{0} Bestellungen gesamt", data.total_orders)} />
           </div>
 
           <AdminCard>
-            <h3 className="mb-4 text-sm font-semibold text-[var(--admin-text-primary)]">Monatlicher Umsatz</h3>
+            <h3 className="mb-4 text-sm font-semibold text-[var(--admin-text-primary)]">{tx("Monatlicher Umsatz")}</h3>
             {data.monthly_revenue_chart.length > 0 ? (
               <MiniBarChart data={data.monthly_revenue_chart} formatValue={uzs} />
             ) : (
-              <p className="py-10 text-center text-sm text-[var(--admin-text-muted)]">Noch keine Daten.</p>
+              <p className="py-10 text-center text-sm text-[var(--admin-text-muted)]">{tx("Noch keine Daten.")}</p>
             )}
           </AdminCard>
 
@@ -207,12 +208,12 @@ export default function AnalyticsPage() {
 
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
             <AdminCard>
-              <h3 className="mb-3 text-sm font-semibold text-[var(--admin-text-primary)]">Nach Kurs / Plan</h3>
+              <h3 className="mb-3 text-sm font-semibold text-[var(--admin-text-primary)]">{tx("Nach Kurs / Plan")}</h3>
               <div className="space-y-2">
                 {data.plan_breakdown.map((p) => (
                   <div key={p.plan} className="flex justify-between gap-2 text-sm">
                     <span className="text-[var(--admin-text-secondary)]">
-                      {p.is_course ? `Kurs ${p.label}` : p.label}
+                      {p.is_course ? tx("Kurs {0}", p.label) : p.label}
                       {p.is_course && p.levels?.length > 0 && (
                         <span className="ml-1 text-xs text-[var(--admin-text-muted)]">({p.levels.join(", ")})</span>
                       )}
@@ -220,19 +221,19 @@ export default function AnalyticsPage() {
                     <span className="text-right font-semibold text-[var(--admin-text-primary)]">
                       {p.revenue.toLocaleString("de-DE")}
                       <span className="block text-[11px] font-normal text-[var(--admin-text-muted)]">
-                        {p.orders} Käufe · {p.buyers ?? 0} Studenten
+                        {tx("{0} Käufe · {1} Studenten", p.orders, p.buyers ?? 0)}
                       </span>
                     </span>
                   </div>
                 ))}
                 {data.plan_breakdown.length === 0 && (
-                  <p className="text-sm text-[var(--admin-text-muted)]">Keine Daten.</p>
+                  <p className="text-sm text-[var(--admin-text-muted)]">{tx("Keine Daten.")}</p>
                 )}
               </div>
             </AdminCard>
 
             <AdminCard>
-              <h3 className="mb-3 text-sm font-semibold text-[var(--admin-text-primary)]">Nach Methode</h3>
+              <h3 className="mb-3 text-sm font-semibold text-[var(--admin-text-primary)]">{tx("Nach Methode")}</h3>
               <div className="space-y-2">
                 {data.method_breakdown.map((m) => (
                   <div key={m.method} className="flex justify-between text-sm">
@@ -243,13 +244,13 @@ export default function AnalyticsPage() {
                   </div>
                 ))}
                 {data.method_breakdown.length === 0 && (
-                  <p className="text-sm text-[var(--admin-text-muted)]">Keine Daten.</p>
+                  <p className="text-sm text-[var(--admin-text-muted)]">{tx("Keine Daten.")}</p>
                 )}
               </div>
             </AdminCard>
 
             <AdminCard>
-              <h3 className="mb-3 text-sm font-semibold text-[var(--admin-text-primary)]">Bestellungen nach Status</h3>
+              <h3 className="mb-3 text-sm font-semibold text-[var(--admin-text-primary)]">{tx("Bestellungen nach Status")}</h3>
               <div className="space-y-2">
                 {data.status_breakdown.map((s) => (
                   <div key={s.status} className="flex items-center justify-between text-sm">
@@ -258,7 +259,7 @@ export default function AnalyticsPage() {
                   </div>
                 ))}
                 {data.status_breakdown.length === 0 && (
-                  <p className="text-sm text-[var(--admin-text-muted)]">Keine Daten.</p>
+                  <p className="text-sm text-[var(--admin-text-muted)]">{tx("Keine Daten.")}</p>
                 )}
               </div>
             </AdminCard>

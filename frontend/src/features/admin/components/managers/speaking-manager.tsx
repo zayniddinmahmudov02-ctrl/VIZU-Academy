@@ -18,6 +18,7 @@ import { useLevelDefaultRubric } from "../lesson-skills/shared";
 type Speaking = AdminSpeakingTask;
 
 import LessonPicker from "./lesson-picker";
+import { tx } from "@/lib/i18n/tx";
 
 const EMPTY_FORM = {
   lesson_id: "",
@@ -100,13 +101,13 @@ export default function SpeakingManager({ lessonId, kind = "SPRECHEN" }: { lesso
       return;
     }
     if (form.min_duration_seconds && form.speaking_time && form.min_duration_seconds > form.speaking_time) {
-      setError("Mindestdauer darf nicht größer als die Sprechzeit sein.");
+      setError(tx("Mindestdauer darf nicht größer als die Sprechzeit sein."));
       return;
     }
     const { lesson_id, ai, questions, speech_goal, ...rest } = form;
     const questionList = questions.split("\n").map((q) => q.trim()).filter(Boolean);
     if (questionList.length > 20) {
-      setError("Maximal 20 Leitfragen.");
+      setError(tx("Maximal 20 Leitfragen."));
       return;
     }
     const payload = {
@@ -123,7 +124,7 @@ export default function SpeakingManager({ lessonId, kind = "SPRECHEN" }: { lesso
       }
       setDialogOpen(false);
     } catch (err) {
-      setError(apiErrorMessage(err, "Speichern fehlgeschlagen."));
+      setError(apiErrorMessage(err, tx("Speichern fehlgeschlagen.")));
     }
   }
 
@@ -139,23 +140,23 @@ export default function SpeakingManager({ lessonId, kind = "SPRECHEN" }: { lesso
   }
 
   const columns: DataTableColumn<Speaking>[] = [
-    { key: "title", header: "Titel", render: (item) => item.title },
-    { key: "topic", header: "Thema", render: (item) => item.topic },
+    { key: "title", header: tx("Titel"), render: (item) => item.title },
+    { key: "topic", header: tx("Thema"), render: (item) => item.topic },
     {
       key: "ai",
-      header: "Bewertung",
+      header: tx("Bewertung"),
       render: (item) =>
         item.ai_evaluation_enabled ? (
           <span className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--admin-primary)]">
-            <Sparkles size={12} /> KI · {item.max_attempts} Versuche
+            <Sparkles size={12} />{" "}{tx("KI · {0} Versuche", item.max_attempts)}
           </span>
         ) : (
-          <span className="text-xs text-[var(--admin-text-muted)]">Lehrkraft</span>
+          <span className="text-xs text-[var(--admin-text-muted)]">{tx("Lehrkraft")}</span>
         ),
     },
     {
       key: "is_published",
-      header: "Status",
+      header: tx("Status"),
       render: (item) => (
         <span
           className={`rounded-full px-2.5 py-1 text-xs font-semibold ${
@@ -164,7 +165,7 @@ export default function SpeakingManager({ lessonId, kind = "SPRECHEN" }: { lesso
               : "bg-white/5 text-[var(--admin-text-muted)]"
           }`}
         >
-          {item.is_published ? "Veröffentlicht" : "Entwurf"}
+          {item.is_published ? tx("Veröffentlicht") : tx("Entwurf")}
         </span>
       ),
     },
@@ -177,9 +178,9 @@ export default function SpeakingManager({ lessonId, kind = "SPRECHEN" }: { lesso
           onClick={() => duplicate(item)}
           disabled={duplicating === item.id}
           className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--admin-text-secondary)] hover:text-[var(--admin-text-primary)]"
-          title="Duplizieren (Kopie ist verborgen)"
+          title={tx("Duplizieren (Kopie ist verborgen)")}
         >
-          <Copy size={13} /> Duplizieren
+          <Copy size={13} />{" "}{tx("Duplizieren")}
         </button>
       ),
     },
@@ -190,7 +191,7 @@ export default function SpeakingManager({ lessonId, kind = "SPRECHEN" }: { lesso
       <div className="mb-4 flex justify-end">
         <AdminButton onClick={openCreate}>
           <Plus size={16} />
-          {kind === "FRAGE" ? "Neue Frage des Themas" : "Neue Sprechübung"}
+          {kind === "FRAGE" ? tx("Neue Frage des Themas") : tx("Neue Sprechübung")}
         </AdminButton>
       </div>
 
@@ -201,18 +202,18 @@ export default function SpeakingManager({ lessonId, kind = "SPRECHEN" }: { lesso
         getRowId={(item) => item.id}
         onEdit={openEdit}
         onDelete={setDeleting}
-        emptyMessage={kind === "FRAGE" ? "Noch keine Frage des Themas angelegt." : "Noch keine Sprechübungen angelegt."}
+        emptyMessage={kind === "FRAGE" ? tx("Noch keine Frage des Themas angelegt.") : tx("Noch keine Sprechübungen angelegt.")}
       />
 
       <FormDialog
         open={dialogOpen}
         onOpenChange={setDialogOpen}
-        title={kind === "FRAGE" ? (editing ? "Frage des Themas bearbeiten" : "Neue Frage des Themas") : editing ? "Sprechübung bearbeiten" : "Neue Sprechübung"}
+        title={kind === "FRAGE" ? (editing ? tx("Frage des Themas bearbeiten") : tx("Neue Frage des Themas")) : editing ? tx("Sprechübung bearbeiten") : tx("Neue Sprechübung")}
         size="lg"
         footer={
           <>
             <AdminButton variant="ghost" onClick={() => setDialogOpen(false)}>
-              Abbrechen
+              {tx("Abbrechen")}
             </AdminButton>
             <AdminButton
               onClick={handleSubmit}
@@ -225,7 +226,7 @@ export default function SpeakingManager({ lessonId, kind = "SPRECHEN" }: { lesso
                 !form.lesson_id
               }
             >
-              {create.isPending || update.isPending ? "Wird gespeichert..." : "Speichern"}
+              {create.isPending || update.isPending ? tx("Wird gespeichert...") : tx("Speichern")}
             </AdminButton>
           </>
         }
@@ -242,7 +243,7 @@ export default function SpeakingManager({ lessonId, kind = "SPRECHEN" }: { lesso
 
           <div>
             <label className="mb-1.5 block text-sm font-medium text-[var(--admin-text-primary)]">
-              Titel
+              {tx("Titel")}
             </label>
             <AdminInput
               value={form.title}
@@ -252,18 +253,18 @@ export default function SpeakingManager({ lessonId, kind = "SPRECHEN" }: { lesso
 
           <div>
             <label className="mb-1.5 block text-sm font-medium text-[var(--admin-text-primary)]">
-              Thema
+              {tx("Thema")}
             </label>
             <AdminInput
               value={form.topic}
               onChange={(e) => setForm({ ...form, topic: e.target.value })}
-              placeholder="Meine Familie"
+              placeholder={tx("Meine Familie")}
             />
           </div>
 
           <div>
             <label className="mb-1.5 block text-sm font-medium text-[var(--admin-text-primary)]">
-              Hinweise / Anweisungen
+              {tx("Hinweise / Anweisungen")}
             </label>
             <AdminTextarea
               rows={3}
@@ -274,53 +275,53 @@ export default function SpeakingManager({ lessonId, kind = "SPRECHEN" }: { lesso
 
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
             <div>
-              <label className="mb-1.5 block text-sm font-medium text-[var(--admin-text-primary)]">Form</label>
+              <label className="mb-1.5 block text-sm font-medium text-[var(--admin-text-primary)]">{tx("Form")}</label>
               <AdminSelect
                 value={form.response_type}
                 onChange={(e) => setForm({ ...form, response_type: e.target.value as "MONOLOG" | "DIALOG" })}
-                aria-label="Form"
+                aria-label={tx("Form")}
               >
-                <option value="MONOLOG">Monolog</option>
-                <option value="DIALOG">Dialog / Rollenspiel</option>
+                <option value="MONOLOG">{tx("Monolog")}</option>
+                <option value="DIALOG">{tx("Dialog / Rollenspiel")}</option>
               </AdminSelect>
             </div>
             <div className="sm:col-span-2">
-              <label className="mb-1.5 block text-sm font-medium text-[var(--admin-text-primary)]">Leitfragen (eine pro Zeile, optional)</label>
+              <label className="mb-1.5 block text-sm font-medium text-[var(--admin-text-primary)]">{tx("Leitfragen (eine pro Zeile, optional)")}</label>
               <AdminTextarea
                 rows={3}
                 value={form.questions}
                 onChange={(e) => setForm({ ...form, questions: e.target.value })}
-                placeholder={"Wie heißen Sie?\nWoher kommen Sie?"}
+                placeholder={tx("Wie heißen Sie?\nWoher kommen Sie?")}
               />
             </div>
           </div>
 
           <div>
             <label className="mb-1.5 block text-sm font-medium text-[var(--admin-text-primary)]">
-              Sprechziel (nur für die KI-Bewertung, optional)
+              {tx("Sprechziel (nur für die KI-Bewertung, optional)")}
             </label>
             <AdminTextarea
               rows={2}
               value={form.speech_goal}
               onChange={(e) => setForm({ ...form, speech_goal: e.target.value })}
-              placeholder="Name, Herkunft, Wohnort und ein Hobby nennen"
+              placeholder={tx("Name, Herkunft, Wohnort und ein Hobby nennen")}
             />
           </div>
 
           <div>
             <label className="mb-1.5 block text-sm font-medium text-[var(--admin-text-primary)]">
-              Schlüsselwörter (kommagetrennt)
+              {tx("Schlüsselwörter (kommagetrennt)")}
             </label>
             <AdminInput
               value={form.keywords}
               onChange={(e) => setForm({ ...form, keywords: e.target.value })}
-              placeholder="Vater, Mutter, Geschwister"
+              placeholder={tx("Vater, Mutter, Geschwister")}
             />
           </div>
 
           <div>
             <label className="mb-1.5 block text-sm font-medium text-[var(--admin-text-primary)]">
-              Musterantwort (optional)
+              {tx("Musterantwort (optional)")}
             </label>
             <AdminTextarea
               rows={2}
@@ -332,7 +333,7 @@ export default function SpeakingManager({ lessonId, kind = "SPRECHEN" }: { lesso
           <div className="grid grid-cols-2 gap-3">
             <div>
               <label className="mb-1.5 block text-sm font-medium text-[var(--admin-text-primary)]">
-                Vorbereitungszeit (Sek.)
+                {tx("Vorbereitungszeit (Sek.)")}
               </label>
               <AdminInput
                 type="number"
@@ -342,7 +343,7 @@ export default function SpeakingManager({ lessonId, kind = "SPRECHEN" }: { lesso
             </div>
             <div>
               <label className="mb-1.5 block text-sm font-medium text-[var(--admin-text-primary)]">
-                Sprechzeit (Sek.)
+                {tx("Sprechzeit (Sek.)")}
               </label>
               <AdminInput
                 type="number"
@@ -354,7 +355,7 @@ export default function SpeakingManager({ lessonId, kind = "SPRECHEN" }: { lesso
 
           <div className="w-48">
             <label className="mb-1.5 block text-sm font-medium text-[var(--admin-text-primary)]">
-              Mindestdauer (Sek.)
+              {tx("Mindestdauer (Sek.)")}
             </label>
             <AdminInput
               type="number"
@@ -371,7 +372,7 @@ export default function SpeakingManager({ lessonId, kind = "SPRECHEN" }: { lesso
               checked={form.is_published}
               onCheckedChange={(checked) => setForm({ ...form, is_published: checked })}
             />
-            <span className="text-sm text-[var(--admin-text-secondary)]">Veröffentlicht</span>
+            <span className="text-sm text-[var(--admin-text-secondary)]">{tx("Veröffentlicht")}</span>
           </label>
         </div>
       </FormDialog>
@@ -379,8 +380,8 @@ export default function SpeakingManager({ lessonId, kind = "SPRECHEN" }: { lesso
       <ConfirmDialog
         open={!!deleting}
         onOpenChange={(open) => !open && setDeleting(null)}
-        title="Sprechübung löschen"
-        description={`"${deleting?.title}" wird dauerhaft gelöscht.`}
+        title={tx("Sprechübung löschen")}
+        description={tx("\"{0}\" wird dauerhaft gelöscht.", deleting?.title)}
         isPending={remove.isPending}
         onConfirm={async () => {
           if (!deleting) return;

@@ -6,6 +6,7 @@ import axios from "axios";
 import type { Video } from "../types/content.types";
 import { uploadVideoChunked, type ChunkedUploadMetadata } from "../lib/chunked-video-upload";
 import type { UploadProgress } from "./use-upload-progress";
+import { tx } from "@/lib/i18n/tx";
 
 const IDLE: UploadProgress = {
   state: "IDLE",
@@ -27,7 +28,7 @@ function extractErrorMessage(err: unknown): string {
     const text = data?.message ?? data?.detail;
     if (typeof text === "string" && text.trim()) return text;
   }
-  return "Upload failed. Please try again.";
+  return tx("Upload failed. Please try again.");
 }
 
 /** Same UploadProgress shape/semantics as useUploadProgress (so both

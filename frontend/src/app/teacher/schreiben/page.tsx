@@ -27,11 +27,12 @@ import type {
 import { wordRange } from "@/features/lessons/services/writing-service";
 import { useTranslation } from "@/lib/i18n/use-translation";
 import { cn } from "@/lib/utils";
+import { tx } from "@/lib/i18n/tx";
 
 type Source = "LEKTIONEN" | "VORBEREITUNG" | "VIZU_MULTILEVEL";
 
 // Lesson writing tasks belong to a competency (backend writings.competency)
-const COMPETENCY_LABEL: Record<string, string> = { SCHREIBEN: "Schreiben", WORTSCHATZ: "Wortschatz", GRAMMATIK: "Grammatik", LESEN: "Lesen" };
+const COMPETENCY_LABEL: Record<string, string> = { get SCHREIBEN() { return tx("Schreiben"); }, get WORTSCHATZ() { return tx("Wortschatz"); }, get GRAMMATIK() { return tx("Grammatik"); }, get LESEN() { return tx("Lesen"); } };
 
 const COURSE_LEVELS = ["A1", "A2", "B1", "B2", "C1"] as const;
 const EXAM_LEVELS = [...COURSE_LEVELS, "Multilevel"] as const;
@@ -42,19 +43,19 @@ function examLevel(item: TeacherMockWritingItem): string {
 }
 
 const LEKTIONEN_TABS = [
-  { key: "", label: "Alle" },
-  { key: "SUBMITTED", label: "Zu bewerten" },
-  { key: "GRADED", label: "Bewertet" },
-  { key: "NEEDS_REVISION", label: "Zur Überarbeitung" },
+  { key: "", get label() { return tx("Alle"); } },
+  { key: "SUBMITTED", get label() { return tx("Zu bewerten"); } },
+  { key: "GRADED", get label() { return tx("Bewertet"); } },
+  { key: "NEEDS_REVISION", get label() { return tx("Zur Überarbeitung"); } },
 ] as const;
 
 type VorbereitungTabKey = "ALLE" | "NEU" | "KI_BEWERTET" | "GEPRUEFT";
 
 const VORBEREITUNG_TABS: { key: VorbereitungTabKey; label: string }[] = [
-  { key: "ALLE", label: "Alle" },
-  { key: "NEU", label: "Neu" },
-  { key: "KI_BEWERTET", label: "KI-bewertet" },
-  { key: "GEPRUEFT", label: "Geprüft" },
+  { key: "ALLE", get label() { return tx("Alle"); } },
+  { key: "NEU", get label() { return tx("Neu"); } },
+  { key: "KI_BEWERTET", get label() { return tx("KI-bewertet"); } },
+  { key: "GEPRUEFT", get label() { return tx("Geprüft"); } },
 ];
 
 function vorbereitungStatus(item: TeacherMockWritingItem): VorbereitungTabKey {
@@ -112,7 +113,7 @@ export default function TeacherSchreibenPage() {
             source === "VIZU_MULTILEVEL" ? "bg-accent-blue text-white" : "text-text-secondary hover:bg-surface-card",
           )}
         >
-          Stufe Bestimmung
+          {tx("Stufe Bestimmung")}
         </button>
       </div>
 
@@ -198,7 +199,7 @@ function LegacyWritingQueue() {
       {!isLoading && (items?.length ?? 0) === 0 && (
         <div className="mt-4 rounded-card bg-surface-card p-10 text-center shadow-[var(--shadow-md)] ring-1 ring-surface-border">
           <PenLine className="mx-auto mb-2 text-text-muted" size={22} />
-          <p className="text-sm text-text-muted">Keine Abgaben vorhanden.</p>
+          <p className="text-sm text-text-muted">{tx("Keine Abgaben vorhanden.")}</p>
         </div>
       )}
 
@@ -208,7 +209,7 @@ function LegacyWritingQueue() {
             {groups.map(([level, levelItems]) => (
               <div key={level}>
                 <p className="mb-1.5 px-1 text-[11px] font-bold uppercase tracking-wide text-text-muted">
-                  Kurs: {level}
+                  {tx("Kurs: {0}", level)}
                 </p>
                 <div className="space-y-2">
                   {levelItems.map((item) => (
@@ -224,7 +225,7 @@ function LegacyWritingQueue() {
                     >
                       <p className="text-sm font-bold text-text-primary">{item.student_name}</p>
                       <p className="mt-0.5 text-xs text-text-muted">
-                        {level} · {item.lesson_number}. {item.lesson_title} · Schreiben
+                        {tx("{0} · {1}. {2} · Schreiben", level, item.lesson_number, item.lesson_title)}
                       </p>
                     </button>
                   ))}
@@ -238,7 +239,7 @@ function LegacyWritingQueue() {
               <LegacyWritingGradeCard item={active} onGraded={handleGraded} />
             ) : (
               <div className="flex h-full min-h-[200px] items-center justify-center rounded-card bg-surface-card text-sm text-text-muted ring-1 ring-surface-border">
-                Wähle eine Abgabe aus der Liste.
+                {tx("Wähle eine Abgabe aus der Liste.")}
               </div>
             )}
           </div>
@@ -262,7 +263,7 @@ function LegacyWritingGradeCard({
 
   async function submit(nextStatus: "GRADED" | "NEEDS_REVISION") {
     if (score < 0 || score > 100 || feedback.trim().length === 0) {
-      setError("Bewertung (0-100) und Feedback sind erforderlich.");
+      setError(tx("Bewertung (0-100) und Feedback sind erforderlich."));
       return;
     }
     setError(null);
@@ -271,7 +272,7 @@ function LegacyWritingGradeCard({
       const updated = await gradeTeacherLegacyWritingSubmission(item.id, { score, feedback, status: nextStatus });
       onGraded(updated);
     } catch {
-      setError("Speichern fehlgeschlagen.");
+      setError(tx("Speichern fehlgeschlagen."));
     } finally {
       setSaving(null);
     }
@@ -287,8 +288,7 @@ function LegacyWritingGradeCard({
           </span>
         </h3>
         <p className="text-xs text-text-muted">
-          {item.student_name} ({item.student_email}) · {item.course_title} ({item.course_level}) · Lektion{" "}
-          {item.lesson_number}: {item.lesson_title}
+          {tx("{0} ({1}) · {2} ({3}) · Lektion {4}: {5}", item.student_name, item.student_email, item.course_title, item.course_level, item.lesson_number, item.lesson_title)}
         </p>
       </div>
 
@@ -297,20 +297,19 @@ function LegacyWritingGradeCard({
         <AiEvaluationCard status="GRADED" score={item.ai_score ?? null} aiScore={item.ai_score ?? null} evaluation={item.ai_evaluation} />
       )}
       <p className="text-xs text-text-muted">
-        {item.answer_text.split(/\s+/).filter(Boolean).length} Wörter
-        {wordRange(item.min_words, item.max_words) ? ` (${wordRange(item.min_words, item.max_words)})` : ""}
+        {tx("{0} Wörter{1}", item.answer_text.split(/\s+/).filter(Boolean).length, wordRange(item.min_words, item.max_words) ? ` (${wordRange(item.min_words, item.max_words)})` : "")}
       </p>
 
       {item.status === "GRADED" ? (
         <div className="rounded-xl bg-surface-hover p-4 ring-1 ring-surface-border">
-          <p className="text-sm font-semibold text-text-primary">{item.score}/100 Punkte</p>
+          <p className="text-sm font-semibold text-text-primary">{tx("{0}/100 Punkte", item.score)}</p>
           {item.feedback && <p className="mt-1 text-sm text-text-secondary">{item.feedback}</p>}
         </div>
       ) : (
         <>
           <div className="grid gap-4 sm:grid-cols-[120px_1fr]">
             <div>
-              <label className="mb-1 block text-xs font-medium text-text-secondary">Bewertung (0–100)</label>
+              <label className="mb-1 block text-xs font-medium text-text-secondary">{tx("Bewertung (0–100)")}</label>
               <input
                 type="number"
                 min={0}
@@ -321,7 +320,7 @@ function LegacyWritingGradeCard({
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-medium text-text-secondary">Feedback</label>
+              <label className="mb-1 block text-xs font-medium text-text-secondary">{tx("Feedback")}</label>
               <textarea
                 value={feedback}
                 onChange={(e) => setFeedback(e.target.value)}
@@ -340,7 +339,7 @@ function LegacyWritingGradeCard({
               className="flex min-h-11 items-center gap-1.5 rounded-xl bg-surface-hover px-4 py-2 text-sm font-semibold text-text-primary ring-1 ring-surface-border disabled:opacity-60"
             >
               <RotateCcw size={14} />
-              {saving === "NEEDS_REVISION" ? "Wird gespeichert..." : "Zur Überarbeitung"}
+              {saving === "NEEDS_REVISION" ? tx("Wird gespeichert...") : tx("Zur Überarbeitung")}
             </button>
             <button
               onClick={() => submit("GRADED")}
@@ -348,7 +347,7 @@ function LegacyWritingGradeCard({
               className="flex min-h-11 items-center gap-1.5 rounded-xl bg-accent-blue px-4 py-2 text-sm font-semibold text-white disabled:opacity-60"
             >
               <CheckCircle2 size={14} />
-              {saving === "GRADED" ? "Wird gespeichert..." : "Bewertung speichern"}
+              {saving === "GRADED" ? tx("Wird gespeichert...") : tx("Bewertung speichern")}
             </button>
           </div>
         </>
@@ -457,7 +456,7 @@ function VorbereitungWritingQueue() {
       {!isLoading && items.length === 0 && (
         <div className="mt-4 rounded-card bg-surface-card p-10 text-center shadow-[var(--shadow-md)] ring-1 ring-surface-border">
           <PenLine className="mx-auto mb-2 text-text-muted" size={22} />
-          <p className="text-sm text-text-muted">Keine Abgaben vorhanden.</p>
+          <p className="text-sm text-text-muted">{tx("Keine Abgaben vorhanden.")}</p>
         </div>
       )}
 
@@ -467,7 +466,7 @@ function VorbereitungWritingQueue() {
             {groups.map((group) => (
               <div key={group.key}>
                 <p className="mb-1.5 px-1 text-[11px] font-bold uppercase tracking-wide text-text-muted">
-                  Zertifikat: {group.label}
+                  {tx("Zertifikat: {0}", group.label)}
                 </p>
                 {group.modelTests.map((mt) => (
                   <div key={mt.title} className="mb-2 space-y-2">
@@ -485,7 +484,7 @@ function VorbereitungWritingQueue() {
                       >
                         <p className="text-sm font-bold text-text-primary">{item.student_username}</p>
                         <p className="mt-0.5 text-xs text-text-muted">
-                          {group.label} · {mt.title} · Schreiben
+                          {tx("{0} · {1} · Schreiben", group.label, mt.title)}
                         </p>
                       </button>
                     ))}
@@ -500,7 +499,7 @@ function VorbereitungWritingQueue() {
               <MockWritingReviewCard key={active.submission.id} item={active} onReviewed={handleReviewed} />
             ) : (
               <div className="flex h-full min-h-[200px] items-center justify-center rounded-card bg-surface-card text-sm text-text-muted ring-1 ring-surface-border">
-                Wähle eine Abgabe aus der Liste.
+                {tx("Wähle eine Abgabe aus der Liste.")}
               </div>
             )}
           </div>
@@ -561,21 +560,21 @@ function MockWritingReviewCard({
 
       <div className="rounded-xl bg-surface-hover p-4 text-sm text-text-secondary">{sub.answer_text}</div>
       <p className="text-xs text-text-muted">
-        {sub.word_count} Wörter{item.word_limit ? ` (Limit: ${item.word_limit})` : ""}
+        {tx("{0} Wörter{1}", sub.word_count, item.word_limit ? " " + tx("(Limit: {0})", item.word_limit) : "")}
       </p>
 
       {sub.ai_score !== null ? (
         <div className="rounded-xl bg-accent-blue/5 p-4 ring-1 ring-accent-blue/20">
           <p className="flex items-center gap-1.5 text-xs font-semibold text-accent-blue">
-            <Sparkles size={12} /> KI-Bewertung
+            <Sparkles size={12} />{" "}{tx("KI-Bewertung")}
           </p>
           <div className="mt-2 grid grid-cols-3 gap-2 text-xs text-text-secondary">
-            <p>Grammatik: {sub.ai_grammar_score}</p>
-            <p>Wortschatz: {sub.ai_vocabulary_score}</p>
-            <p>Struktur: {sub.ai_structure_score}</p>
-            <p>Aufgabe: {sub.ai_task_achievement_score}</p>
-            <p>Kohärenz: {sub.ai_coherence_score}</p>
-            <p className="font-semibold text-text-primary">Gesamt: {sub.ai_score}</p>
+            <p>{tx("Grammatik: {0}", sub.ai_grammar_score)}</p>
+            <p>{tx("Wortschatz: {0}", sub.ai_vocabulary_score)}</p>
+            <p>{tx("Struktur: {0}", sub.ai_structure_score)}</p>
+            <p>{tx("Aufgabe: {0}", sub.ai_task_achievement_score)}</p>
+            <p>{tx("Kohärenz: {0}", sub.ai_coherence_score)}</p>
+            <p className="font-semibold text-text-primary">{tx("Gesamt: {0}", sub.ai_score)}</p>
           </div>
           {sub.ai_feedback && <p className="mt-2 whitespace-pre-line text-xs text-text-secondary">{sub.ai_feedback}</p>}
         </div>
@@ -586,13 +585,13 @@ function MockWritingReviewCard({
           className="flex min-h-11 items-center gap-1.5 rounded-xl bg-surface-hover px-4 py-2 text-sm font-semibold text-text-primary ring-1 ring-surface-border disabled:opacity-60"
         >
           <Sparkles size={14} />
-          {evaluating ? "Wird bewertet..." : "KI-Bewertung starten"}
+          {evaluating ? tx("Wird bewertet...") : tx("KI-Bewertung starten")}
         </button>
       )}
 
       <div className="grid gap-4 sm:grid-cols-[120px_1fr]">
         <div>
-          <label className="mb-1 block text-xs font-medium text-text-secondary">Lehrerpunkte</label>
+          <label className="mb-1 block text-xs font-medium text-text-secondary">{tx("Lehrerpunkte")}</label>
           <input
             type="number"
             value={teacherScore}
@@ -601,7 +600,7 @@ function MockWritingReviewCard({
           />
         </div>
         <div>
-          <label className="mb-1 block text-xs font-medium text-text-secondary">Lehrer-Feedback</label>
+          <label className="mb-1 block text-xs font-medium text-text-secondary">{tx("Lehrer-Feedback")}</label>
           <textarea
             value={teacherFeedback}
             onChange={(e) => setTeacherFeedback(e.target.value)}
@@ -617,7 +616,7 @@ function MockWritingReviewCard({
         className="flex min-h-11 items-center gap-1.5 rounded-xl bg-accent-blue px-4 py-2 text-sm font-semibold text-white disabled:opacity-60"
       >
         <CheckCircle2 size={14} />
-        {saving ? "Wird gespeichert..." : "Bewertung speichern"}
+        {saving ? tx("Wird gespeichert...") : tx("Bewertung speichern")}
       </button>
     </div>
   );
@@ -630,10 +629,10 @@ function MockWritingReviewCard({
 // ==========================
 
 const VIZU_MULTILEVEL_TABS: { key: "" | "NEW" | "IN_PROGRESS" | "GRADED"; label: string }[] = [
-  { key: "", label: "Alle" },
-  { key: "NEW", label: "Neue Einsendungen" },
-  { key: "IN_PROGRESS", label: "In Bewertung" },
-  { key: "GRADED", label: "Bewertet" },
+  { key: "", get label() { return tx("Alle"); } },
+  { key: "NEW", get label() { return tx("Neue Einsendungen"); } },
+  { key: "IN_PROGRESS", get label() { return tx("In Bewertung"); } },
+  { key: "GRADED", get label() { return tx("Bewertet"); } },
 ];
 
 function VizuMultilevelWritingQueue() {
@@ -676,7 +675,7 @@ function VizuMultilevelWritingQueue() {
       {!isLoading && items.length === 0 && (
         <div className="mt-4 rounded-card bg-surface-card p-10 text-center shadow-[var(--shadow-md)] ring-1 ring-surface-border">
           <PenLine className="mx-auto mb-2 text-text-muted" size={22} />
-          <p className="text-sm text-text-muted">Keine Abgaben vorhanden.</p>
+          <p className="text-sm text-text-muted">{tx("Keine Abgaben vorhanden.")}</p>
         </div>
       )}
 
@@ -698,7 +697,7 @@ function VizuMultilevelWritingQueue() {
               <VizuMultilevelWritingDetailCard attemptId={activeId} />
             ) : (
               <div className="flex h-full min-h-[200px] items-center justify-center rounded-card bg-surface-card text-sm text-text-muted ring-1 ring-surface-border">
-                Wähle eine Abgabe aus der Liste.
+                {tx("Wähle eine Abgabe aus der Liste.")}
               </div>
             )}
           </div>
@@ -709,9 +708,9 @@ function VizuMultilevelWritingQueue() {
 }
 
 const VIZU_MULTILEVEL_STATUS_LABEL: Record<string, string> = {
-  NEW: "Neu",
-  IN_PROGRESS: "In Bewertung",
-  GRADED: "Bewertet",
+  get NEW() { return tx("Neu"); },
+  get IN_PROGRESS() { return tx("In Bewertung"); },
+  get GRADED() { return tx("Bewertet"); },
 };
 
 function VizuMultilevelWritingListRow({
@@ -735,7 +734,7 @@ function VizuMultilevelWritingListRow({
         <div>
           <p className="text-sm font-bold text-text-primary">{item.student_name}</p>
           <p className="mt-0.5 text-xs text-text-muted">
-            Stufe Bestimmung · {new Date(item.schreiben_submitted_at).toLocaleDateString("de-DE")}
+            {tx("Stufe Bestimmung · {0}", new Date(item.schreiben_submitted_at).toLocaleDateString("de-DE"))}
           </p>
         </div>
         <span className="shrink-0 rounded-full bg-accent-blue/10 px-2 py-0.5 text-[10px] font-bold text-accent-blue">
@@ -743,7 +742,7 @@ function VizuMultilevelWritingListRow({
         </span>
       </div>
       <p className="mt-1 text-xs text-text-muted">
-        {item.schreiben_score !== null ? `${item.schreiben_score}/${item.max_score} Punkte` : `${item.graded_count}/${item.total_tasks} bewertet`}
+        {item.schreiben_score !== null ? tx("{0}/{1} Punkte", item.schreiben_score, item.max_score) : tx("{0}/{1} bewertet", item.graded_count, item.total_tasks)}
       </p>
     </button>
   );
@@ -781,7 +780,7 @@ function VizuMultilevelWritingDetailCard({ attemptId }: { attemptId: string }) {
   if (isLoading || !detail) {
     return (
       <div className="flex h-full min-h-[200px] items-center justify-center rounded-card bg-surface-card text-sm text-text-muted ring-1 ring-surface-border">
-        Wird geladen...
+        {tx("Wird geladen...")}
       </div>
     );
   }
@@ -789,18 +788,17 @@ function VizuMultilevelWritingDetailCard({ attemptId }: { attemptId: string }) {
   return (
     <div className="space-y-4">
       <div className="rounded-card bg-surface-card p-6 shadow-[var(--shadow-md)] ring-1 ring-surface-border">
-        <h3 className="text-base font-bold text-text-primary">Stufe Bestimmung — Schreiben</h3>
+        <h3 className="text-base font-bold text-text-primary">{tx("Stufe Bestimmung — Schreiben")}</h3>
         <p className="text-xs text-text-muted">
-          {detail.student_name} ({detail.email}) · {detail.username} · eingereicht am{" "}
-          {new Date(detail.schreiben_submitted_at).toLocaleString("de-DE")}
+          {tx("{0} ({1}) · {2} · eingereicht am {3}", detail.student_name, detail.email, detail.username, new Date(detail.schreiben_submitted_at).toLocaleString("de-DE"))}
         </p>
         <div className="mt-3 flex items-center gap-4">
           <p className="text-lg font-bold text-text-primary">
-            Gesamt: {detail.schreiben_score ?? 0}/100 Punkte
+            {tx("Gesamt: {0}/100 Punkte", detail.schreiben_score ?? 0)}
           </p>
           {detail.schreiben_level && (
             <span className="rounded-full bg-accent-blue/10 px-2.5 py-1 text-xs font-bold text-accent-blue">
-              Schreiben-Niveau: {detail.schreiben_level}
+              {tx("Schreiben-Niveau: {0}", detail.schreiben_level)}
             </span>
           )}
         </div>
@@ -816,7 +814,7 @@ function VizuMultilevelWritingDetailCard({ attemptId }: { attemptId: string }) {
       ))}
 
       <div className="rounded-card bg-surface-card p-6 shadow-[var(--shadow-md)] ring-1 ring-surface-border">
-        <label className="mb-1 block text-xs font-medium text-text-secondary">Gesamtfeedback</label>
+        <label className="mb-1 block text-xs font-medium text-text-secondary">{tx("Gesamtfeedback")}</label>
         <textarea
           value={currentFeedback}
           onChange={(e) => {
@@ -832,7 +830,7 @@ function VizuMultilevelWritingDetailCard({ attemptId }: { attemptId: string }) {
           className="mt-2 flex min-h-11 items-center gap-1.5 rounded-xl bg-accent-blue px-4 py-2 text-sm font-semibold text-white disabled:opacity-60"
         >
           <CheckCircle2 size={14} />
-          {feedbackSaving ? "Wird gespeichert..." : "Gesamtfeedback speichern"}
+          {feedbackSaving ? tx("Wird gespeichert...") : tx("Gesamtfeedback speichern")}
         </button>
       </div>
     </div>
@@ -882,7 +880,7 @@ function VizuMultilevelWritingTaskGradeCard({
     <div className="space-y-3 rounded-card bg-surface-card p-6 shadow-[var(--shadow-md)] ring-1 ring-surface-border">
       <div className="flex items-center justify-between gap-2">
         <h4 className="text-sm font-bold text-text-primary">
-          Aufgabe {submission.order_index} — {submission.title}
+          {tx("Aufgabe {0} — {1}", submission.order_index, submission.title)}
         </h4>
         <span className="shrink-0 rounded-full bg-accent-blue/10 px-2 py-0.5 text-[10px] font-bold text-accent-blue">
           {submission.level}
@@ -899,10 +897,10 @@ function VizuMultilevelWritingTaskGradeCard({
       )}
 
       <div className="whitespace-pre-line rounded-xl bg-surface-hover p-3 text-sm text-text-primary">
-        {submission.content || <span className="text-text-muted">(keine Antwort)</span>}
+        {submission.content || <span className="text-text-muted">{tx("(keine Antwort)")}</span>}
       </div>
       <p className="text-xs text-text-muted">
-        {submission.word_count} Wörter ({submission.min_words}–{submission.max_words})
+        {tx("{0} Wörter ({1}–{2})", submission.word_count, submission.min_words, submission.max_words)}
       </p>
 
       <div className="grid gap-3 sm:grid-cols-2">
@@ -924,7 +922,7 @@ function VizuMultilevelWritingTaskGradeCard({
       </div>
 
       <div>
-        <label className="mb-1 block text-xs font-medium text-text-secondary">Kommentar</label>
+        <label className="mb-1 block text-xs font-medium text-text-secondary">{tx("Kommentar")}</label>
         <textarea
           value={comment}
           onChange={(e) => setComment(e.target.value)}
@@ -935,7 +933,7 @@ function VizuMultilevelWritingTaskGradeCard({
 
       <div className="flex items-center justify-between">
         <p className="text-sm font-semibold text-text-primary">
-          Aufgabe {submission.order_index}: {total}/{maxTotal}
+          {tx("Aufgabe {0}: {1}/{2}", submission.order_index, total, maxTotal)}
         </p>
         <button
           onClick={handleSave}
@@ -943,7 +941,7 @@ function VizuMultilevelWritingTaskGradeCard({
           className="flex min-h-11 items-center gap-1.5 rounded-xl bg-accent-blue px-4 py-2 text-sm font-semibold text-white disabled:opacity-60"
         >
           <CheckCircle2 size={14} />
-          {saving ? "Wird gespeichert..." : "Aufgabe speichern"}
+          {saving ? tx("Wird gespeichert...") : tx("Aufgabe speichern")}
         </button>
       </div>
     </div>

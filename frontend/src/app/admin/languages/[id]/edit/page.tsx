@@ -13,6 +13,7 @@ import LanguageForm, {
 } from "@/features/admin/components/language/language-form";
 import { getLanguage, languageManagementApi } from "@/features/admin/services/language-management-service";
 import type { Language } from "@/features/admin/types/language.types";
+import { tx } from "@/lib/i18n/tx";
 
 export default function EditLanguagePage() {
   const { id } = useParams<{ id: string }>();
@@ -29,13 +30,13 @@ export default function EditLanguagePage() {
         className="mb-4 inline-flex items-center gap-1.5 text-sm text-[var(--admin-text-muted)] hover:text-[var(--admin-text-primary)]"
       >
         <ArrowLeft size={14} />
-        Languages
+        {tx("Languages")}
       </Link>
 
-      <AdminPageHeader title="Sprache bearbeiten" description={language?.name} />
+      <AdminPageHeader title={tx("Sprache bearbeiten")} description={language?.name} />
 
       {isLoading || !language ? (
-        <p className="text-sm text-[var(--admin-text-muted)]">Wird geladen...</p>
+        <p className="text-sm text-[var(--admin-text-muted)]">{tx("Wird geladen...")}</p>
       ) : (
         <EditLanguageForm id={id} language={language} />
       )}
@@ -77,7 +78,7 @@ function EditLanguageForm({ id, language }: { id: string; language: Language }) 
     } catch (err) {
       const message =
         (err as { response?: { data?: { message?: string } } })?.response?.data?.message ??
-        "Speichern fehlgeschlagen.";
+        tx("Speichern fehlgeschlagen.");
       setError(message);
     } finally {
       setSubmitting(false);
@@ -90,10 +91,10 @@ function EditLanguageForm({ id, language }: { id: string; language: Language }) 
       <LanguageForm form={form} onChange={setForm} />
       <div className="mt-6 flex justify-end gap-3">
         <Link href="/admin/languages">
-          <AdminButton variant="ghost">Abbrechen</AdminButton>
+          <AdminButton variant="ghost">{tx("Abbrechen")}</AdminButton>
         </Link>
         <AdminButton onClick={handleSubmit} disabled={submitting || !form.code || !form.locale || !form.name}>
-          {submitting ? "Wird gespeichert..." : "Speichern"}
+          {submitting ? tx("Wird gespeichert...") : tx("Speichern")}
         </AdminButton>
       </div>
     </AdminCard>

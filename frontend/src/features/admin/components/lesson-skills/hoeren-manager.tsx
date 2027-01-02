@@ -18,6 +18,7 @@ import { listeningApi } from "@/features/admin/services/listening-service";
 
 import QuestionEditorDialog from "./question-editor-dialog";
 import { ItemCard, PublishBadge, useLessonSkillsOverview } from "./shared";
+import { tx } from "@/lib/i18n/tx";
 
 const EMPTY = { title: "", instruction: "", transcript: "", order_index: 1, is_published: false };
 const MAX_BYTES = 100 * 1024 * 1024; // the book audio files reach ~27 MB
@@ -65,11 +66,11 @@ function AudioPreview({ listeningId, version }: { listeningId: string; version: 
     }
   }
 
-  if (failed) return <p className="text-xs text-[var(--admin-danger)]">Audio konnte nicht geladen werden.</p>;
+  if (failed) return <p className="text-xs text-[var(--admin-danger)]">{tx("Audio konnte nicht geladen werden.")}</p>;
   if (!src) {
     return (
       <AdminButton size="sm" variant="secondary" onClick={load} data-testid="hoeren-preview">
-        <Play size={14} /> Anhören
+        <Play size={14} />{" "}{tx("Anhören")}
       </AdminButton>
     );
   }
@@ -115,7 +116,7 @@ export default function HoerenManager({ lessonId }: { lessonId: string }) {
     setFormOpen(true);
   }
 
-  async function run(action: () => Promise<unknown>, fallback = "Aktion fehlgeschlagen.") {
+  async function run(action: () => Promise<unknown>, fallback = tx("Aktion fehlgeschlagen.")) {
     setBusy(true);
     setError(null);
     try {
@@ -140,7 +141,7 @@ export default function HoerenManager({ lessonId }: { lessonId: string }) {
     };
     const ok = await run(
       () => (editing ? listeningApi.update(editing.id, payload) : listeningApi.create({ ...payload, lesson_id: lessonId })),
-      "Speichern fehlgeschlagen.",
+      tx("Speichern fehlgeschlagen."),
     );
     if (ok) setFormOpen(false);
   }
@@ -155,16 +156,16 @@ export default function HoerenManager({ lessonId }: { lessonId: string }) {
     if (fileInput.current) fileInput.current.value = "";
     if (!file || !id) return;
     if (!/\.(mp3|wav|m4a)$/i.test(file.name)) {
-      setError("Nur MP3, WAV oder M4A.");
+      setError(tx("Nur MP3, WAV oder M4A."));
       return;
     }
     if (file.size > MAX_BYTES) {
-      setError("Die Datei ist größer als 100 MB.");
+      setError(tx("Die Datei ist größer als 100 MB."));
       return;
     }
     setUploadingId(id);
     const duration = await readDuration(file);
-    await run(() => uploadListeningAudio(id, file, duration), "Upload fehlgeschlagen.");
+    await run(() => uploadListeningAudio(id, file, duration), tx("Upload fehlgeschlagen."));
     setUploadingId(null);
   }
 
@@ -173,17 +174,17 @@ export default function HoerenManager({ lessonId }: { lessonId: string }) {
       <input ref={fileInput} type="file" accept={ACCEPT} className="hidden" onChange={(e) => onFile(e.target.files?.[0])} data-testid="hoeren-file" />
 
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-sm text-[var(--admin-text-secondary)]">{tasks.length} Hörtexte · MP3 / WAV / M4A, max. 100 MB, privat gespeichert</p>
+        <p className="text-sm text-[var(--admin-text-secondary)]">{tx("{0} Hörtexte · MP3 / WAV / M4A, max. 100 MB, privat gespeichert", tasks.length)}</p>
         <AdminButton onClick={openCreate} data-testid="hoeren-new">
-          <Plus size={16} /> Neue Höraufgabe
+          <Plus size={16} />{" "}{tx("Neue Höraufgabe")}
         </AdminButton>
       </div>
 
       {error && !formOpen && <p className="text-sm text-[var(--admin-danger)]" role="alert">{error}</p>}
-      {isLoading && <p className="text-sm text-[var(--admin-text-muted)]">Wird geladen...</p>}
+      {isLoading && <p className="text-sm text-[var(--admin-text-muted)]">{tx("Wird geladen...")}</p>}
       {!isLoading && tasks.length === 0 && (
         <p className="rounded-2xl bg-[var(--admin-card)] p-6 text-center text-sm text-[var(--admin-text-muted)] ring-1 ring-[var(--admin-border)]">
-          Noch keine Höraufgaben in dieser Lektion.
+          {tx("Noch keine Höraufgaben in dieser Lektion.")}
         </p>
       )}
 
@@ -199,37 +200,37 @@ export default function HoerenManager({ lessonId }: { lessonId: string }) {
                 <PublishBadge published={item.is_published} />
                 {!hasAudio && (
                   <span className="rounded-full bg-[var(--admin-warning)]/15 px-2.5 py-1 text-xs font-semibold text-[var(--admin-warning)]" data-testid="hoeren-no-audio"
-                        title="Ohne Audio ist die Aufgabe für Schüler nicht sichtbar.">Audio fehlt · Audio yuklanmagan</span>
+                        title={tx("Ohne Audio ist die Aufgabe für Schüler nicht sichtbar.")}>{tx("Audio fehlt · Audio yuklanmagan")}</span>
                 )}
                 {!!item.key_missing && (
                   <span className="rounded-full bg-[var(--admin-warning)]/15 px-2.5 py-1 text-xs font-semibold text-[var(--admin-warning)]"
-                        data-testid="hoeren-key-missing" title="Nach dem Anhören des Audios unter „Fragen“ die richtigen Antworten festlegen.">
-                    Lösung fehlt: {item.key_missing} Frage(n)
+                        data-testid="hoeren-key-missing" title={tx("Nach dem Anhören des Audios unter „Fragen“ die richtigen Antworten festlegen.")}>
+                    {tx("Lösung fehlt: {0} Frage(n)", item.key_missing)}
                   </span>
                 )}
               </span>
             }
             meta={
               <>
-                {item.questions.length} Fragen · {item.max_points} Punkte · Dauer {formatTime(item.audio_duration_seconds)}
+                {tx("{0} Fragen · {1} Punkte · Dauer {2}", item.questions.length, item.max_points, formatTime(item.audio_duration_seconds))}
                 {item.audio_original_name && <> · {item.audio_original_name}</>}
               </>
             }
             actions={
               <>
                 <AdminButton size="sm" variant="secondary" onClick={() => setQuestionsFor(item)} data-testid="hoeren-questions">
-                  <ListChecks size={14} /> Fragen
+                  <ListChecks size={14} />{" "}{tx("Fragen")}
                 </AdminButton>
                 <AdminButton size="sm" variant="secondary" disabled={uploadingId === item.id} onClick={() => pickFile(item.id)} data-testid="hoeren-upload">
-                  <Upload size={14} /> {uploadingId === item.id ? "Lädt hoch..." : item.has_uploaded_audio ? "Audio ersetzen" : "Audio hochladen"}
+                  <Upload size={14} /> {uploadingId === item.id ? tx("Lädt hoch...") : item.has_uploaded_audio ? tx("Audio ersetzen") : tx("Audio hochladen")}
                 </AdminButton>
                 {item.has_uploaded_audio && (
-                  <AdminButton size="sm" variant="ghost" disabled={busy} onClick={() => setDeletingAudio(item)} aria-label="Audio löschen" title="Audio löschen"
+                  <AdminButton size="sm" variant="ghost" disabled={busy} onClick={() => setDeletingAudio(item)} aria-label={tx("Audio löschen")} title={tx("Audio löschen")}
                                data-testid="hoeren-delete-audio">
                     <VolumeX size={14} />
                   </AdminButton>
                 )}
-                <AdminButton size="sm" variant="ghost" onClick={() => openEdit(item)} aria-label="Bearbeiten">
+                <AdminButton size="sm" variant="ghost" onClick={() => openEdit(item)} aria-label={tx("Bearbeiten")}>
                   <Pencil size={14} />
                 </AdminButton>
                 <AdminButton
@@ -237,16 +238,16 @@ export default function HoerenManager({ lessonId }: { lessonId: string }) {
                   variant="ghost"
                   disabled={busy}
                   onClick={() => run(() => listeningApi.update(item.id, { is_published: !item.is_published }))}
-                  aria-label={item.is_published ? "Verbergen" : "Veröffentlichen"}
-                  title={item.is_published ? "Verbergen" : "Veröffentlichen"}
+                  aria-label={item.is_published ? tx("Verbergen") : tx("Veröffentlichen")}
+                  title={item.is_published ? tx("Verbergen") : tx("Veröffentlichen")}
                   data-testid="hoeren-toggle-publish"
                 >
                   {item.is_published ? <EyeOff size={14} /> : <Eye size={14} />}
                 </AdminButton>
-                <AdminButton size="sm" variant="ghost" disabled={busy} onClick={() => run(() => duplicateItem("listenings", item.id))} aria-label="Duplizieren" title="Duplizieren">
+                <AdminButton size="sm" variant="ghost" disabled={busy} onClick={() => run(() => duplicateItem("listenings", item.id))} aria-label={tx("Duplizieren")} title={tx("Duplizieren")}>
                   <Copy size={14} />
                 </AdminButton>
-                <AdminButton size="sm" variant="ghost" onClick={() => setDeleting(item)} aria-label="Löschen">
+                <AdminButton size="sm" variant="ghost" onClick={() => setDeleting(item)} aria-label={tx("Löschen")}>
                   <Trash2 size={14} />
                 </AdminButton>
               </>
@@ -261,7 +262,7 @@ export default function HoerenManager({ lessonId }: { lessonId: string }) {
             {item.is_published && (!hasAudio || item.questions.length === 0) && (
               <p className="flex items-center gap-1.5 text-xs font-semibold text-amber-400">
                 <AlertTriangle size={13} />
-                {!hasAudio ? "Veröffentlicht, aber noch ohne Audio — Schüler sehen diese Aufgabe nicht." : "Noch keine Fragen."}
+                {!hasAudio ? tx("Veröffentlicht, aber noch ohne Audio — Schüler sehen diese Aufgabe nicht.") : tx("Noch keine Fragen.")}
               </p>
             )}
           </ItemCard>
@@ -271,14 +272,14 @@ export default function HoerenManager({ lessonId }: { lessonId: string }) {
       <FormDialog
         open={formOpen}
         onOpenChange={setFormOpen}
-        title={editing ? "Höraufgabe bearbeiten" : "Neue Höraufgabe"}
-        description={editing ? undefined : "Nach dem Speichern: Audio hochladen und Fragen anlegen."}
+        title={editing ? tx("Höraufgabe bearbeiten") : tx("Neue Höraufgabe")}
+        description={editing ? undefined : tx("Nach dem Speichern: Audio hochladen und Fragen anlegen.")}
         size="lg"
         footer={
           <>
-            <AdminButton variant="ghost" onClick={() => setFormOpen(false)}>Abbrechen</AdminButton>
+            <AdminButton variant="ghost" onClick={() => setFormOpen(false)}>{tx("Abbrechen")}</AdminButton>
             <AdminButton onClick={save} disabled={busy || !form.title.trim()} data-testid="hoeren-save">
-              {busy ? "Wird gespeichert..." : "Speichern"}
+              {busy ? tx("Wird gespeichert...") : tx("Speichern")}
             </AdminButton>
           </>
         }
@@ -286,25 +287,25 @@ export default function HoerenManager({ lessonId }: { lessonId: string }) {
         <div className="space-y-4">
           {error && <p className="text-sm text-[var(--admin-danger)]">{error}</p>}
           <div>
-            <label className="mb-1.5 block text-sm font-medium text-[var(--admin-text-primary)]">Titel</label>
+            <label className="mb-1.5 block text-sm font-medium text-[var(--admin-text-primary)]">{tx("Titel")}</label>
             <AdminInput value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} />
           </div>
           <div>
-            <label className="mb-1.5 block text-sm font-medium text-[var(--admin-text-primary)]">Anweisung</label>
-            <AdminTextarea rows={2} value={form.instruction} onChange={(e) => setForm({ ...form, instruction: e.target.value })} placeholder="Hör zu und beantworte die Fragen." />
+            <label className="mb-1.5 block text-sm font-medium text-[var(--admin-text-primary)]">{tx("Anweisung")}</label>
+            <AdminTextarea rows={2} value={form.instruction} onChange={(e) => setForm({ ...form, instruction: e.target.value })} placeholder={tx("Hör zu und beantworte die Fragen.")} />
           </div>
           <div>
-            <label className="mb-1.5 block text-sm font-medium text-[var(--admin-text-primary)]">Transkript (für Schüler erst nach dem ersten Versuch sichtbar)</label>
+            <label className="mb-1.5 block text-sm font-medium text-[var(--admin-text-primary)]">{tx("Transkript (für Schüler erst nach dem ersten Versuch sichtbar)")}</label>
             <AdminTextarea rows={6} value={form.transcript} onChange={(e) => setForm({ ...form, transcript: e.target.value })} />
           </div>
           <div className="flex flex-wrap items-end gap-6">
             <div className="w-32">
-              <label className="mb-1.5 block text-sm font-medium text-[var(--admin-text-primary)]">Reihenfolge</label>
+              <label className="mb-1.5 block text-sm font-medium text-[var(--admin-text-primary)]">{tx("Reihenfolge")}</label>
               <AdminInput type="number" min={1} value={form.order_index} onChange={(e) => setForm({ ...form, order_index: Number(e.target.value) })} />
             </div>
             <label className="flex cursor-pointer items-center gap-2.5 pb-2">
               <AdminCheckbox checked={form.is_published} onCheckedChange={(checked) => setForm({ ...form, is_published: checked })} />
-              <span className="text-sm text-[var(--admin-text-secondary)]">Veröffentlicht</span>
+              <span className="text-sm text-[var(--admin-text-secondary)]">{tx("Veröffentlicht")}</span>
             </label>
           </div>
         </div>
@@ -326,25 +327,25 @@ export default function HoerenManager({ lessonId }: { lessonId: string }) {
       <ConfirmDialog
         open={!!deleting}
         onOpenChange={(open) => !open && setDeleting(null)}
-        title="Höraufgabe löschen"
-        description={`"${deleting?.title}" wird mit Audio, Fragen und allen Hör-Ergebnissen der Schüler zu dieser Aufgabe gelöscht. Tipp: stattdessen verbergen.`}
+        title={tx("Höraufgabe löschen")}
+        description={tx("\"{0}\" wird mit Audio, Fragen und allen Hör-Ergebnissen der Schüler zu dieser Aufgabe gelöscht. Tipp: stattdessen verbergen.", deleting?.title)}
         isPending={busy}
         onConfirm={async () => {
           if (!deleting) return;
-          if (await run(() => listeningApi.remove(deleting.id), "Löschen fehlgeschlagen.")) setDeleting(null);
+          if (await run(() => listeningApi.remove(deleting.id), tx("Löschen fehlgeschlagen."))) setDeleting(null);
         }}
       />
 
       <ConfirmDialog
         open={!!deletingAudio}
         onOpenChange={(open) => !open && setDeletingAudio(null)}
-        title="Audio löschen"
-        description={`Die Audiodatei von "${deletingAudio?.title}" wird gelöscht. Fragen, Antworten und Ergebnisse bleiben erhalten; ohne Audio ist die Aufgabe für Schüler verborgen, bis ein neues Audio hochgeladen ist.`}
-        confirmLabel="Audio löschen"
+        title={tx("Audio löschen")}
+        description={tx("Die Audiodatei von \"{0}\" wird gelöscht. Fragen, Antworten und Ergebnisse bleiben erhalten; ohne Audio ist die Aufgabe für Schüler verborgen, bis ein neues Audio hochgeladen ist.", deletingAudio?.title)}
+        confirmLabel={tx("Audio löschen")}
         isPending={busy}
         onConfirm={async () => {
           if (!deletingAudio) return;
-          if (await run(() => deleteListeningAudio(deletingAudio.id), "Löschen fehlgeschlagen.")) setDeletingAudio(null);
+          if (await run(() => deleteListeningAudio(deletingAudio.id), tx("Löschen fehlgeschlagen."))) setDeletingAudio(null);
         }}
       />
     </div>

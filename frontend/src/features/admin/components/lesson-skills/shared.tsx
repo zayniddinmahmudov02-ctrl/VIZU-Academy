@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { getLessonSkillsOverview } from "@/features/admin/services/lesson-skills-admin-service";
+import { tx } from "@/lib/i18n/tx";
 
 export const overviewKey = (lessonId: string) => ["admin-lesson-skills", lessonId];
 
@@ -34,7 +35,7 @@ export function PublishBadge({ published }: { published: boolean }) {
         published ? "bg-[var(--admin-accent)]/15 text-[var(--admin-accent)]" : "bg-white/5 text-[var(--admin-text-muted)]"
       }`}
     >
-      {published ? "Veröffentlicht" : "Verborgen"}
+      {published ? tx("Veröffentlicht") : tx("Verborgen")}
     </span>
   );
 }

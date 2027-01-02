@@ -4,6 +4,7 @@ import type {
   CreateAdvertisementPayload,
   InternalRoute,
 } from "./advertisement-admin-service";
+import { tx } from "@/lib/i18n/tx";
 
 /** Werbung-Banner form state (what the inputs hold). Never sent as-is —
  * `buildAdvertisementPayload` maps it onto the backend contract. */
@@ -41,18 +42,18 @@ export const EMPTY_ADVERTISEMENT_FORM: AdvertisementFormState = {
 };
 
 export const ADVERTISEMENT_FIELD_LABELS: Record<string, string> = {
-  title: "Titel",
-  description: "Beschreibung",
-  image_url: "Bild",
-  link_type: "Link-Typ",
-  target_url: "Link",
-  internal_route: "Studentenseite",
-  internal_params: "Seitenparameter",
+  get title() { return tx("Titel"); },
+  get description() { return tx("Beschreibung"); },
+  get image_url() { return tx("Bild"); },
+  get link_type() { return tx("Link-Typ"); },
+  get target_url() { return tx("Link"); },
+  get internal_route() { return tx("Studentenseite"); },
+  get internal_params() { return tx("Seitenparameter"); },
   cta_text: "CTA-Text",
-  is_active: "Aktiv",
-  priority: "Priorität",
-  starts_at: "Startdatum",
-  ends_at: "Enddatum",
+  get is_active() { return tx("Aktiv"); },
+  get priority() { return tx("Priorität"); },
+  get starts_at() { return tx("Startdatum"); },
+  get ends_at() { return tx("Enddatum"); },
 };
 
 /** datetime-local ("2026-10-02T21:45", the admin's local time) -> ISO 8601
@@ -97,25 +98,25 @@ export function buildAdvertisementPayload(
   const endsAt = localInputToIso(form.ends_at);
   let params: Record<string, string> = {};
 
-  if (!title) errors.push({ field: "title", message: "Bitte einen Titel eingeben." });
+  if (!title) errors.push({ field: "title", message: tx("Bitte einen Titel eingeben.") });
   if (internal) {
     const route = routes.find((r) => r.key === form.internal_route);
     if (!route) {
-      errors.push({ field: "internal_route", message: "Bitte eine Studentenseite aus der Liste wählen." });
+      errors.push({ field: "internal_route", message: tx("Bitte eine Studentenseite aus der Liste wählen.") });
     } else {
       params = Object.fromEntries(route.params.map((p) => [p.name, form.internal_params[p.name] ?? ""]));
       for (const p of route.params) {
-        if (!p.choices.includes(params[p.name])) errors.push({ field: "internal_params", message: `Bitte „${p.name}“ wählen.` });
+        if (!p.choices.includes(params[p.name])) errors.push({ field: "internal_params", message: tx("Bitte „{0}“ wählen.", p.name) });
       }
     }
   } else if (!isHttpUrl(targetUrl)) {
-    errors.push({ field: "target_url", message: "Bitte eine vollständige Adresse eingeben, z. B. https://www.vizu-deutsch.com/vizu-multilevel." });
+    errors.push({ field: "target_url", message: tx("Bitte eine vollständige Adresse eingeben, z. B. https://www.vizu-deutsch.com/vizu-multilevel.") });
   }
-  if (!Number.isInteger(form.priority)) errors.push({ field: "priority", message: "Priorität muss eine ganze Zahl sein." });
-  if (startsAt === "invalid") errors.push({ field: "starts_at", message: "Ungültiges Startdatum." });
-  if (endsAt === "invalid") errors.push({ field: "ends_at", message: "Ungültiges Enddatum." });
+  if (!Number.isInteger(form.priority)) errors.push({ field: "priority", message: tx("Priorität muss eine ganze Zahl sein.") });
+  if (startsAt === "invalid") errors.push({ field: "starts_at", message: tx("Ungültiges Startdatum.") });
+  if (endsAt === "invalid") errors.push({ field: "ends_at", message: tx("Ungültiges Enddatum.") });
   if (startsAt && endsAt && startsAt !== "invalid" && endsAt !== "invalid" && new Date(endsAt) <= new Date(startsAt)) {
-    errors.push({ field: "ends_at", message: "Enddatum muss nach dem Startdatum liegen." });
+    errors.push({ field: "ends_at", message: tx("Enddatum muss nach dem Startdatum liegen.") });
   }
   if (errors.length) return { ok: false, errors };
 

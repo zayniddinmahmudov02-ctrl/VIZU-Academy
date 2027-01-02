@@ -10,7 +10,7 @@ async function noHorizontalScroll(page: Page) {
 }
 
 // the login form is German (helpers.loginViaForm): switch the interface language only after signing in
-async function setLang(page: Page, lang: "uz" | "de" | "en" | "ru") {
+async function setLang(page: Page, lang: "uz" | "de" | "en" | "ru" | "tr") {
   await page.evaluate((l) => localStorage.setItem("vizu-language", JSON.stringify({ state: { language: l }, version: 0 })), lang);
   await page.reload();
 }
@@ -86,7 +86,7 @@ test.describe.serial("purchase", () => {
     await page.screenshot({ path: "test-results/purchase-admin.png", fullPage: true });
   });
 
-  test("four interface languages", async ({ page, isMobile }) => {
+  test("five interface languages", async ({ page, isMobile }) => {
     test.skip(isMobile, "sidebar language control is on desktop");
     await loginViaForm(page, student, PASSWORD);
     await expect(page).toHaveURL(/\/dashboard/);
@@ -96,11 +96,15 @@ test.describe.serial("purchase", () => {
     await expect(nav.getByRole("link", { name: "Xarid qilish" })).toHaveCount(0);
     const tile = page.locator('[data-testid="dashboard-hub"] [data-card="purchase"] h3');
     await expect(tile).toHaveText("Sotuv bo'limi");
-    for (const [code, label] of [["en", "Purchase center"], ["ru", "Центр покупок"], ["de", "Kauf-Center"]] as const) {
-      await nav.locator(`button[data-lang="${code}"]`).click();
+    const choose = async (code: string) => {
+      await nav.getByTestId("language-menu-button").click();
+      await nav.getByTestId("language-menu-list").locator(`button[data-lang="${code}"]`).click();
+    };
+    for (const [code, label] of [["en", "Purchase center"], ["ru", "Центр покупок"], ["tr", "Satın alma merkezi"], ["de", "Kauf-Center"]] as const) {
+      await choose(code);
       await expect(tile).toHaveText(label);
     }
-    await nav.locator('button[data-lang="ru"]').click();
+    await choose("ru");
     await page.goto("/purchases/video-courses");
     await expect(page.locator('[data-offer="B2"]')).toContainText("Скоро");
     await page.screenshot({ path: "test-results/purchase-ru.png", fullPage: true });

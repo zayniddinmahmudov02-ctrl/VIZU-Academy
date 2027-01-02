@@ -19,11 +19,12 @@ import {
   type PackageInput,
   type PackageStatus,
 } from "@/features/admin/services/angebote-config-service";
+import { tx } from "@/lib/i18n/tx";
 
 const LEVELS = ["A1", "A2", "B1", "B2", "C1"];
 const LANGS = ["uz", "de", "en", "ru"] as const;
 const card = "rounded-2xl bg-[var(--admin-card)] p-4 ring-1 ring-[var(--admin-border)] sm:p-5";
-const STATUS_LABEL: Record<PackageStatus, string> = { ACTIVE: "Aktiv (im Verkauf)", COMING_SOON: "Bald verfügbar", DISABLED: "Deaktiviert" };
+const STATUS_LABEL: Record<PackageStatus, string> = { get ACTIVE() { return tx("Aktiv (im Verkauf)"); }, get COMING_SOON() { return tx("Bald verfügbar"); }, get DISABLED() { return tx("Deaktiviert"); } };
 const STATUS_STYLE: Record<PackageStatus, string> = {
   ACTIVE: "bg-[var(--admin-success)]/15 text-[var(--admin-success)]",
   COMING_SOON: "bg-[var(--admin-warning)]/15 text-[var(--admin-warning)]",
@@ -42,7 +43,7 @@ function toNum(v: string): number | null {
 export default function AngebotePage() {
   return (
     <div className="space-y-6" data-testid="admin-angebote">
-      <AdminPageHeader title="Angebote & Preise" description="Kurspakete, Preise, Laufzeiten und Status sowie die Freigabe der Niveaus. Bestellungen prüfen Sie unter Payments." />
+      <AdminPageHeader title={tx("Angebote & Preise")} description={tx("Kurspakete, Preise, Laufzeiten und Status sowie die Freigabe der Niveaus. Bestellungen prüfen Sie unter Payments.")} />
       <PackagesSection />
       <LevelSettings />
     </div>
@@ -88,7 +89,7 @@ function PackagesSection() {
     };
     const before = editing !== "new" ? packages?.find((p) => p.code === editing) : null;
     if (before && before.status !== "ACTIVE" && form.status === "ACTIVE"
-        && !window.confirm(`${form.name} in den Verkauf nehmen (${som(price)}, ${payload.duration_days} Tage)? Studenten können es dann sofort kaufen.`)) {
+        && !window.confirm(tx("{0} in den Verkauf nehmen ({1}, {2} Tage)? Studenten können es dann sofort kaufen.", form.name, som(price), payload.duration_days))) {
       return;
     }
     setSaving(true);
@@ -99,7 +100,7 @@ function PackagesSection() {
       await queryClient.invalidateQueries({ queryKey: ["admin", "packages"] });
       setEditing(null);
     } catch (err) {
-      setFormError(apiErrorMessage(err, "Speichern fehlgeschlagen."));
+      setFormError(apiErrorMessage(err, tx("Speichern fehlgeschlagen.")));
     } finally {
       setSaving(false);
     }
@@ -111,42 +112,41 @@ function PackagesSection() {
     <section className={card} data-testid="admin-packages">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-sm font-bold uppercase tracking-wide text-[var(--admin-text-muted)]">Kurspakete</h2>
+          <h2 className="text-sm font-bold uppercase tracking-wide text-[var(--admin-text-muted)]">{tx("Kurspakete")}</h2>
           <p className="mt-1 text-xs text-[var(--admin-text-muted)]">
-            Aktiv = im Verkauf · Bald verfügbar = sichtbar ohne Preis und Kaufknopf · Deaktiviert = ausgeblendet. Pakete werden nie gelöscht
-            (Bestellungen verweisen darauf). Ein Paket mit B2 / C1 öffnet diese Niveaus für seine Käufer automatisch, sobald sie freigegeben sind.
+            {tx("Aktiv = im Verkauf · Bald verfügbar = sichtbar ohne Preis und Kaufknopf · Deaktiviert = ausgeblendet. Pakete werden nie gelöscht (Bestellungen verweisen darauf). Ein Paket mit B2 / C1 öffnet diese Niveaus für seine Käufer automatisch, sobald sie freigegeben sind.")}
           </p>
         </div>
-        <AdminButton size="sm" onClick={() => open(null)} data-testid="package-new"><Plus size={14} /> Neues Paket</AdminButton>
+        <AdminButton size="sm" onClick={() => open(null)} data-testid="package-new"><Plus size={14} />{" "}{tx("Neues Paket")}</AdminButton>
       </div>
       {isLoading && <Loader2 className="animate-spin text-[var(--admin-text-muted)]" />}
-      {error && <p className="text-sm text-[var(--admin-danger)]">{apiErrorMessage(error, "Pakete konnten nicht geladen werden (nur Super Admin).")}</p>}
+      {error && <p className="text-sm text-[var(--admin-danger)]">{apiErrorMessage(error, tx("Pakete konnten nicht geladen werden (nur Super Admin)."))}</p>}
       {packages && (
         <div className="overflow-x-auto">
           <table className="w-full min-w-[860px] text-left text-sm">
             <thead className="text-xs uppercase tracking-wide text-[var(--admin-text-muted)]">
-              <tr>{["Paket", "Inhalt", "Preis", "Laufzeit", "Status", "Bestellungen", ""].map((h) => <th key={h} className="px-3 py-2">{h}</th>)}</tr>
+              <tr>{[tx("Paket"), tx("Inhalt"), tx("Preis"), tx("Laufzeit"), tx("Status"), tx("Bestellungen"), ""].map((h) => <th key={h} className="px-3 py-2">{h}</th>)}</tr>
             </thead>
             <tbody>
               {packages.map((p) => (
                 <tr key={p.code} className="border-t border-[var(--admin-border)]" data-testid={`package-row-${p.code}`}>
                   <td className="px-3 py-2.5 font-semibold text-[var(--admin-text-primary)]">
                     {p.name}
-                    <span className="block text-xs font-normal text-[var(--admin-text-muted)]">{p.code} · {p.package_type === "PACKAGE" ? "Komplett-Paket" : "Einzelkurs"}</span>
+                    <span className="block text-xs font-normal text-[var(--admin-text-muted)]">{p.code} · {p.package_type === "PACKAGE" ? tx("Komplett-Paket") : tx("Einzelkurs")}</span>
                   </td>
                   <td className="px-3 py-2.5 text-xs text-[var(--admin-text-secondary)]">{p.included_levels.join(" + ")}</td>
                   <td className="px-3 py-2.5 text-[var(--admin-text-primary)]">
                     {som(p.price)}
                     {p.original_price != null && <span className="block text-xs text-[var(--admin-text-muted)] line-through">{som(p.original_price)}</span>}
                   </td>
-                  <td className="px-3 py-2.5 text-[var(--admin-text-primary)]">{p.duration_days} Tage</td>
+                  <td className="px-3 py-2.5 text-[var(--admin-text-primary)]">{tx("{0} Tage", p.duration_days)}</td>
                   <td className="px-3 py-2.5">
                     <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${STATUS_STYLE[p.status]}`}>{STATUS_LABEL[p.status]}</span>
-                    {p.status === "ACTIVE" && !p.purchasable && <span className="mt-1 block text-xs text-[var(--admin-danger)]">nicht kaufbar (Niveau gesperrt)</span>}
+                    {p.status === "ACTIVE" && !p.purchasable && <span className="mt-1 block text-xs text-[var(--admin-danger)]">{tx("nicht kaufbar (Niveau gesperrt)")}</span>}
                   </td>
-                  <td className="px-3 py-2.5 text-xs text-[var(--admin-text-secondary)]">{p.approved_orders} bezahlt · {p.pending_orders} offen</td>
+                  <td className="px-3 py-2.5 text-xs text-[var(--admin-text-secondary)]">{tx("{0} bezahlt · {1} offen", p.approved_orders, p.pending_orders)}</td>
                   <td className="px-3 py-2.5 text-right">
-                    <AdminButton size="sm" variant="secondary" onClick={() => open(p)} data-testid={`package-edit-${p.code}`}><Pencil size={13} /> Bearbeiten</AdminButton>
+                    <AdminButton size="sm" variant="secondary" onClick={() => open(p)} data-testid={`package-edit-${p.code}`}><Pencil size={13} />{" "}{tx("Bearbeiten")}</AdminButton>
                   </td>
                 </tr>
               ))}
@@ -158,13 +158,13 @@ function PackagesSection() {
       <FormDialog
         open={editing !== null}
         onOpenChange={(o) => !o && setEditing(null)}
-        title={editing === "new" ? "Neues Paket" : `Paket ${editing ?? ""} bearbeiten`}
+        title={editing === "new" ? tx("Neues Paket") : tx("Paket {0} bearbeiten", editing ?? "")}
         size="lg"
         footer={
           <div className="flex justify-end gap-2">
-            <AdminButton variant="secondary" onClick={() => setEditing(null)} disabled={saving}>Abbrechen</AdminButton>
+            <AdminButton variant="secondary" onClick={() => setEditing(null)} disabled={saving}>{tx("Abbrechen")}</AdminButton>
             <AdminButton onClick={() => void submit()} disabled={saving} data-testid="package-save">
-              {saving ? <Loader2 size={15} className="animate-spin" /> : <Save size={15} />} Speichern
+              {saving ? <Loader2 size={15} className="animate-spin" /> : <Save size={15} />}{" "}{tx("Speichern")}
             </AdminButton>
           </div>
         }
@@ -173,29 +173,29 @@ function PackagesSection() {
         <div className="grid gap-3 sm:grid-cols-2">
           {editing === "new" && (
             <div>
-              <AdminLabel>Code (A–Z, 0–9, _)</AdminLabel>
+              <AdminLabel>{tx("Code (A–Z, 0–9, _)")}</AdminLabel>
               <AdminInput value={form.code} maxLength={20} onChange={(e) => set({ code: e.target.value.toUpperCase() })} data-testid="package-code" />
             </div>
           )}
           <div>
-            <AdminLabel>Name</AdminLabel>
+            <AdminLabel>{tx("Name")}</AdminLabel>
             <AdminInput value={form.name} maxLength={120} onChange={(e) => set({ name: e.target.value })} data-testid="package-name" />
           </div>
           <div>
-            <AdminLabel>Typ</AdminLabel>
+            <AdminLabel>{tx("Typ")}</AdminLabel>
             <AdminSelect value={form.package_type} onChange={(e) => set({ package_type: e.target.value as Form["package_type"] })} disabled={editing !== "new"}>
-              <option value="LEVEL">Einzelkurs</option>
-              <option value="PACKAGE">Komplett-Paket</option>
+              <option value="LEVEL">{tx("Einzelkurs")}</option>
+              <option value="PACKAGE">{tx("Komplett-Paket")}</option>
             </AdminSelect>
           </div>
           <div>
-            <AdminLabel>Status</AdminLabel>
+            <AdminLabel>{tx("Status")}</AdminLabel>
             <AdminSelect value={form.status} onChange={(e) => set({ status: e.target.value as PackageStatus })} data-testid="package-status">
               {(Object.keys(STATUS_LABEL) as PackageStatus[]).map((s) => <option key={s} value={s}>{STATUS_LABEL[s]}</option>)}
             </AdminSelect>
           </div>
           <div className="sm:col-span-2">
-            <AdminLabel>Enthaltene Niveaus</AdminLabel>
+            <AdminLabel>{tx("Enthaltene Niveaus")}</AdminLabel>
             <div className="flex flex-wrap gap-3">
               {LEVELS.map((lv) => (
                 <label key={lv} className="flex items-center gap-1.5 text-sm text-[var(--admin-text-primary)]">
@@ -208,31 +208,31 @@ function PackagesSection() {
                 </label>
               ))}
             </div>
-            {editing !== "new" && <p className="mt-1 text-xs text-[var(--admin-text-muted)]">Gilt nur für neue Bestellungen — bisherige Käufer behalten ihre Niveaus.</p>}
+            {editing !== "new" && <p className="mt-1 text-xs text-[var(--admin-text-muted)]">{tx("Gilt nur für neue Bestellungen — bisherige Käufer behalten ihre Niveaus.")}</p>}
           </div>
           <div>
-            <AdminLabel>Preis (UZS)</AdminLabel>
+            <AdminLabel>{tx("Preis (UZS)")}</AdminLabel>
             <AdminInput inputMode="numeric" value={form.price} onChange={(e) => set({ price: e.target.value })} data-testid="package-price" />
           </div>
           <div>
-            <AdminLabel>Alter Preis (optional, durchgestrichen)</AdminLabel>
+            <AdminLabel>{tx("Alter Preis (optional, durchgestrichen)")}</AdminLabel>
             <AdminInput inputMode="numeric" value={form.original_price} onChange={(e) => set({ original_price: e.target.value })} />
           </div>
           <div>
-            <AdminLabel>Rabatt-Badge % (optional)</AdminLabel>
+            <AdminLabel>{tx("Rabatt-Badge % (optional)")}</AdminLabel>
             <AdminInput inputMode="numeric" value={form.discount_percent} onChange={(e) => set({ discount_percent: e.target.value })} />
           </div>
           <div>
-            <AdminLabel>Laufzeit (Tage, ab Zahlungsfreigabe)</AdminLabel>
+            <AdminLabel>{tx("Laufzeit (Tage, ab Zahlungsfreigabe)")}</AdminLabel>
             <AdminInput inputMode="numeric" value={form.duration_days} onChange={(e) => set({ duration_days: e.target.value })} data-testid="package-days" />
           </div>
           <div>
-            <AdminLabel>Reihenfolge</AdminLabel>
+            <AdminLabel>{tx("Reihenfolge")}</AdminLabel>
             <AdminInput inputMode="numeric" value={form.sort_order} onChange={(e) => set({ sort_order: e.target.value })} />
           </div>
           {LANGS.map((lang) => (
             <div key={lang} className="sm:col-span-2">
-              <AdminLabel>Beschreibung ({lang.toUpperCase()})</AdminLabel>
+              <AdminLabel>{tx("Beschreibung ({0})", lang.toUpperCase())}</AdminLabel>
               <AdminTextarea rows={2} maxLength={1000} value={form.description[lang] ?? ""}
                 onChange={(e) => set({ description: { ...form.description, [lang]: e.target.value } })} />
             </div>
@@ -269,7 +269,7 @@ function LevelSettings() {
   async function save() {
     if (!data) return;
     const released = LEVELS.filter((lv) => levels[lv] && !data.levels[lv]);
-    if (released.length && !window.confirm(`${released.join(", ")} freigeben? Käufer eines Pakets mit ${released.join(", ")} (z. B. A1–C1) erhalten sofort Zugang — ohne neue Zahlung.`)) return;
+    if (released.length && !window.confirm(tx("{0} freigeben? Käufer eines Pakets mit {1} (z. B. A1–C1) erhalten sofort Zugang — ohne neue Zahlung.", released.join(", "), released.join(", ")))) return;
     setSaving(true);
     setMessage(null);
     const levelDiff = Object.fromEntries(LEVELS.filter((lv) => levels[lv] !== data.defaults.levels[lv]).map((lv) => [lv, levels[lv]]));
@@ -278,9 +278,9 @@ function LevelSettings() {
       const saved = await saveAngeboteConfig({ levels: levelDiff, sales: salesDiff, free_lessons: Number(free) });
       queryClient.setQueryData(["admin", "angebote-config"], saved);
       await queryClient.invalidateQueries({ queryKey: ["admin", "packages"] });
-      setMessage({ ok: true, text: "Gespeichert — gilt sofort." });
+      setMessage({ ok: true, text: tx("Gespeichert — gilt sofort.") });
     } catch (err) {
-      setMessage({ ok: false, text: apiErrorMessage(err, "Speichern fehlgeschlagen.") });
+      setMessage({ ok: false, text: apiErrorMessage(err, tx("Speichern fehlgeschlagen.")) });
     } finally {
       setSaving(false);
     }
@@ -289,19 +289,19 @@ function LevelSettings() {
   if (!data) return null;
   return (
     <section className={card}>
-      <h2 className="mb-3 text-sm font-bold uppercase tracking-wide text-[var(--admin-text-muted)]">Niveaus freigeben</h2>
+      <h2 className="mb-3 text-sm font-bold uppercase tracking-wide text-[var(--admin-text-muted)]">{tx("Niveaus freigeben")}</h2>
       <div className="flex flex-wrap gap-4">
         {LEVELS.map((lv) => (
           <label key={lv} className="flex items-center gap-2 text-sm text-[var(--admin-text-primary)]" data-testid={`angebote-level-${lv}`}>
             <AdminCheckbox checked={!!levels[lv]} onCheckedChange={(v) => setLevels((p) => ({ ...p, [lv]: Boolean(v) }))} />
             <span className="font-semibold">{lv}</span>
-            <span className="text-xs text-[var(--admin-text-muted)]">{levels[lv] ? "freigegeben" : "Tez orada (gesperrt)"}</span>
+            <span className="text-xs text-[var(--admin-text-muted)]">{levels[lv] ? tx("freigegeben") : tx("Tez orada (gesperrt)")}</span>
           </label>
         ))}
       </div>
-      <p className="mt-2 text-xs text-[var(--admin-text-muted)]">Ein gesperrtes Niveau ist sichtbar, aber ohne Zugang — auch nicht für Paketkäufer. Nach der Freigabe öffnet es sich für alle Käufer eines Pakets, das es enthält.</p>
+      <p className="mt-2 text-xs text-[var(--admin-text-muted)]">{tx("Ein gesperrtes Niveau ist sichtbar, aber ohne Zugang — auch nicht für Paketkäufer. Nach der Freigabe öffnet es sich für alle Käufer eines Pakets, das es enthält.")}</p>
 
-      <h2 className="mb-3 mt-5 text-sm font-bold uppercase tracking-wide text-[var(--admin-text-muted)]">Bezahlte Lektionen auch mit altem Premium</h2>
+      <h2 className="mb-3 mt-5 text-sm font-bold uppercase tracking-wide text-[var(--admin-text-muted)]">{tx("Bezahlte Lektionen auch mit altem Premium")}</h2>
       <div className="flex flex-wrap gap-4">
         {LEVELS.map((lv) => (
           <label key={lv} className="flex items-center gap-2 text-sm text-[var(--admin-text-primary)]" data-testid={`angebote-sales-${lv}`}>
@@ -310,9 +310,9 @@ function LevelSettings() {
           </label>
         ))}
       </div>
-      <p className="mt-2 text-xs text-[var(--admin-text-muted)]">Aus: bezahlte Lektionen nur für Käufer dieses Niveaus (nicht für das frühere zeitbasierte Premium). Der Verkauf selbst wird über den Paketstatus gesteuert.</p>
+      <p className="mt-2 text-xs text-[var(--admin-text-muted)]">{tx("Aus: bezahlte Lektionen nur für Käufer dieses Niveaus (nicht für das frühere zeitbasierte Premium). Der Verkauf selbst wird über den Paketstatus gesteuert.")}</p>
       <div className="mt-4 flex items-center gap-3">
-        <span className="text-sm text-[var(--admin-text-primary)]">Kostenlose Lektionen pro Kurs</span>
+        <span className="text-sm text-[var(--admin-text-primary)]">{tx("Kostenlose Lektionen pro Kurs")}</span>
         <AdminInput className="w-20" type="number" min={0} max={5} value={free} onChange={(e) => setFree(e.target.value)} data-testid="angebote-free" />
       </div>
       {message && (
@@ -320,9 +320,9 @@ function LevelSettings() {
            className={`mt-4 rounded-xl px-4 py-3 text-sm ${message.ok ? "bg-[var(--admin-success)]/10 text-[var(--admin-success)]" : "bg-[var(--admin-danger)]/10 text-[var(--admin-danger)]"}`}>{message.text}</p>
       )}
       <div className="mt-4 flex flex-wrap items-center gap-3">
-        <AdminButton onClick={save} disabled={saving} data-testid="angebote-save">{saving ? <Loader2 size={15} className="animate-spin" /> : <Save size={15} />} Speichern</AdminButton>
-        <AdminButton variant="secondary" onClick={() => load(data)} disabled={saving}><RotateCcw size={15} /> Zurücksetzen</AdminButton>
-        <Link href="/admin/payments" className="text-sm font-semibold text-[var(--admin-primary)] hover:underline">Bestellungen & Zahlungen prüfen →</Link>
+        <AdminButton onClick={save} disabled={saving} data-testid="angebote-save">{saving ? <Loader2 size={15} className="animate-spin" /> : <Save size={15} />}{" "}{tx("Speichern")}</AdminButton>
+        <AdminButton variant="secondary" onClick={() => load(data)} disabled={saving}><RotateCcw size={15} />{" "}{tx("Zurücksetzen")}</AdminButton>
+        <Link href="/admin/payments" className="text-sm font-semibold text-[var(--admin-primary)] hover:underline">{tx("Bestellungen & Zahlungen prüfen →")}</Link>
       </div>
     </section>
   );

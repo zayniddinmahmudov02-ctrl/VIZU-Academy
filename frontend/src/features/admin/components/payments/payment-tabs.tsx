@@ -8,8 +8,9 @@ import { AdminButton, AdminInput, AdminSelect } from "@/components/admin/admin-u
 import DataTable, { DataTableColumn } from "@/components/admin/data-table";
 import { getDiscountStatistics, listOrders } from "@/features/admin/services/vizu-pay-service";
 import type { AdminOrderItem } from "@/features/admin/types/vizu-pay.types";
+import { tx } from "@/lib/i18n/tx";
 
-const CATEGORY_LABEL: Record<string, string> = { MULTILEVEL: "Multilevel Premium", GOETHE_A1: "Goethe A1 Modelltest", GOETHE_A2: "Goethe A2 Modelltest", GOETHE_B1: "Goethe B1 Modelltest", COURSES: "Kurs", PACKAGES: "Paket", LEGACY: "Premium (alt)", TEACHER_COURSES: "My Teacher Kurs" };
+const CATEGORY_LABEL: Record<string, string> = { MULTILEVEL: "Multilevel Premium", get GOETHE_A1() { return tx("Goethe A1 Modelltest"); }, get GOETHE_A2() { return tx("Goethe A2 Modelltest"); }, get GOETHE_B1() { return tx("Goethe B1 Modelltest"); }, get COURSES() { return tx("Kurs"); }, get PACKAGES() { return tx("Paket"); }, get LEGACY() { return tx("Premium (alt)"); }, get TEACHER_COURSES() { return tx("My Teacher Kurs"); } };
 
 const money = (v: number) => `${new Intl.NumberFormat("de-DE").format(v)} UZS`;
 const date = (v: string | null) => (v ? new Date(v).toLocaleString("de-DE", { dateStyle: "short", timeStyle: "short" }) : "—");
@@ -28,10 +29,10 @@ const Badge = ({ status }: { status: string }) => (
 );
 
 function Pager({ page, totalPages, total, onPage }: { page: number; totalPages: number; total: number; onPage: (p: number) => void }) {
-  if (totalPages <= 1) return <p className="mt-3 text-xs text-[var(--admin-text-muted)]">{total} Einträge</p>;
+  if (totalPages <= 1) return <p className="mt-3 text-xs text-[var(--admin-text-muted)]">{tx("{0} Einträge", total)}</p>;
   return (
     <div className="mt-3 flex items-center justify-between text-sm text-[var(--admin-text-secondary)]">
-      <span>{total} Einträge · {page} / {totalPages}</span>
+      <span>{tx("{0} Einträge · {1} / {2}", total, page, totalPages)}</span>
       <div className="flex gap-2">
         <AdminButton variant="secondary" size="sm" disabled={page <= 1} onClick={() => onPage(page - 1)}><ChevronLeft size={14} /></AdminButton>
         <AdminButton variant="secondary" size="sm" disabled={page >= totalPages} onClick={() => onPage(page + 1)}><ChevronRight size={14} /></AdminButton>
@@ -54,37 +55,37 @@ export function OrdersHistoryTab({ courseOnly = false, dateFilter }: { courseOnl
       kind: kind || undefined, level: level || undefined, ...dateFilter }),
   });
   const columns: DataTableColumn<AdminOrderItem>[] = [
-    { key: "user", header: "Nutzer", render: (o) => <div><p className="font-medium">{[o.user_first_name, o.user_last_name].filter(Boolean).join(" ") || o.user_username}</p><p className="text-xs text-[var(--admin-text-muted)]">{o.user_email}</p></div> },
-    { key: "plan", header: "Produkt", render: (o) => <div><span className="font-semibold">{o.plan_label}</span>{o.product_category && <p className="text-[11px] text-[var(--admin-text-muted)]">{CATEGORY_LABEL[o.product_category] ?? o.product_category}</p>}</div> },
-    { key: "amount", header: "Betrag", render: (o) => <div className="whitespace-nowrap"><p className="font-semibold">{money(o.final_amount)}</p>{o.discount_amount > 0 && <p className="text-xs text-[var(--admin-text-muted)]">−{money(o.discount_amount)}{o.promo_code ? ` · ${o.promo_code}` : ""}</p>}</div> },
-    { key: "method", header: "Methode", render: (o) => o.payment_method },
-    { key: "status", header: "Status", render: (o) => <Badge status={o.status} /> },
-    { key: "created", header: "Erstellt", render: (o) => <span className="whitespace-nowrap text-xs">{date(o.created_at)}</span> },
-    { key: "access", header: "Zugang bis", render: (o) => <span className="whitespace-nowrap text-xs">{o.access_end_date ? date(o.access_end_date) : o.status === "APPROVED" && o.product_category === "MULTILEVEL" ? "unbegrenzt" : "—"}</span> },
+    { key: "user", header: tx("Nutzer"), render: (o) => <div><p className="font-medium">{[o.user_first_name, o.user_last_name].filter(Boolean).join(" ") || o.user_username}</p><p className="text-xs text-[var(--admin-text-muted)]">{o.user_email}</p></div> },
+    { key: "plan", header: tx("Produkt"), render: (o) => <div><span className="font-semibold">{o.plan_label}</span>{o.product_category && <p className="text-[11px] text-[var(--admin-text-muted)]">{CATEGORY_LABEL[o.product_category] ?? o.product_category}</p>}</div> },
+    { key: "amount", header: tx("Betrag"), render: (o) => <div className="whitespace-nowrap"><p className="font-semibold">{money(o.final_amount)}</p>{o.discount_amount > 0 && <p className="text-xs text-[var(--admin-text-muted)]">−{money(o.discount_amount)}{o.promo_code ? ` · ${o.promo_code}` : ""}</p>}</div> },
+    { key: "method", header: tx("Methode"), render: (o) => o.payment_method },
+    { key: "status", header: tx("Status"), render: (o) => <Badge status={o.status} /> },
+    { key: "created", header: tx("Erstellt"), render: (o) => <span className="whitespace-nowrap text-xs">{date(o.created_at)}</span> },
+    { key: "access", header: tx("Zugang bis"), render: (o) => <span className="whitespace-nowrap text-xs">{o.access_end_date ? date(o.access_end_date) : o.status === "APPROVED" && o.product_category === "MULTILEVEL" ? tx("unbegrenzt") : "—"}</span> },
   ];
   return (
     <div data-testid={courseOnly ? "package-purchases-tab" : "payment-history-tab"}>
       <div className="mb-4 grid gap-2 sm:grid-cols-4">
-        <AdminInput placeholder="E-Mail / Benutzername" value={search} onChange={(e) => { setSearch(e.target.value); setPage(1); }} />
+        <AdminInput placeholder={tx("E-Mail / Benutzername")} value={search} onChange={(e) => { setSearch(e.target.value); setPage(1); }} />
         {!courseOnly && (
-          <AdminSelect value={kind} onChange={(e) => { setKind(e.target.value as "" | "course" | "multilevel" | "goethe"); setPage(1); }} aria-label="Produkt" data-testid="history-kind">
-            <option value="">Alle Produkte</option>
-            <option value="course">Kurse und Pakete</option>
-            <option value="multilevel">Multilevel Modelltest Premium</option>
-            <option value="goethe">Goethe A1 + A2 Modelltest</option>
+          <AdminSelect value={kind} onChange={(e) => { setKind(e.target.value as "" | "course" | "multilevel" | "goethe"); setPage(1); }} aria-label={tx("Produkt")} data-testid="history-kind">
+            <option value="">{tx("Alle Produkte")}</option>
+            <option value="course">{tx("Kurse und Pakete")}</option>
+            <option value="multilevel">{tx("Multilevel Modelltest Premium")}</option>
+            <option value="goethe">{tx("Goethe A1 + A2 Modelltest")}</option>
           </AdminSelect>
         )}
-        <AdminSelect value={status} onChange={(e) => { setStatus(e.target.value); setPage(1); }} aria-label="Status">
-          <option value="">Alle Status</option>
+        <AdminSelect value={status} onChange={(e) => { setStatus(e.target.value); setPage(1); }} aria-label={tx("Status")}>
+          <option value="">{tx("Alle Status")}</option>
           {["PENDING", "APPROVED", "REJECTED", "FAILED", "CANCELLED", "EXPIRED", "REFUNDED"].map((s) => <option key={s} value={s}>{s}</option>)}
         </AdminSelect>
-        <AdminInput placeholder="Paket-Code (z. B. A1_B1)" value={plan} onChange={(e) => { setPlan(e.target.value.toUpperCase()); setPage(1); }} />
-        <AdminSelect value={level} onChange={(e) => { setLevel(e.target.value); setPage(1); }} aria-label="Kursniveau" data-testid="history-level">
-          <option value="">Alle Kurse</option>
-          {["A1", "A2", "B1", "B2", "C1"].map((l) => <option key={l} value={l}>Kurs {l}</option>)}
+        <AdminInput placeholder={tx("Paket-Code (z. B. A1_B1)")} value={plan} onChange={(e) => { setPlan(e.target.value.toUpperCase()); setPage(1); }} />
+        <AdminSelect value={level} onChange={(e) => { setLevel(e.target.value); setPage(1); }} aria-label={tx("Kursniveau")} data-testid="history-level">
+          <option value="">{tx("Alle Kurse")}</option>
+          {["A1", "A2", "B1", "B2", "C1"].map((l) => <option key={l} value={l}>{tx("Kurs {0}", l)}</option>)}
         </AdminSelect>
       </div>
-      <DataTable columns={columns} data={data?.items} isLoading={isLoading} getRowId={(o) => o.id} emptyMessage="Keine Zahlungen gefunden." />
+      <DataTable columns={columns} data={data?.items} isLoading={isLoading} getRowId={(o) => o.id} emptyMessage={tx("Keine Zahlungen gefunden.")} />
       {data && <Pager page={data.page} totalPages={data.total_pages} total={data.total} onPage={setPage} />}
     </div>
   );
@@ -95,10 +96,10 @@ export function DiscountStatsTab() {
   const { data, isLoading } = useQuery({ queryKey: ["admin-discount-stats"], queryFn: getDiscountStatistics });
   if (isLoading || !data) return <Loader2 className="animate-spin text-[var(--admin-text-muted)]" />;
   const tiles: [string, string | number][] = [
-    ["Rabatte gesamt", money(data.total_discount)],
-    ["davon Promo-Codes", money(data.promo_discount)],
-    ["davon Medaillen", money(data.reward_discount)],
-    ["Bestellungen mit Promo", data.orders_with_promo],
+    [tx("Rabatte gesamt"), money(data.total_discount)],
+    [tx("davon Promo-Codes"), money(data.promo_discount)],
+    [tx("davon Medaillen"), money(data.reward_discount)],
+    [tx("Bestellungen mit Promo"), data.orders_with_promo],
   ];
   return (
     <div className="space-y-5" data-testid="discount-stats-tab">
@@ -112,15 +113,15 @@ export function DiscountStatsTab() {
       </div>
       <div className="grid gap-4 lg:grid-cols-2">
         {[
-          { title: "Nach Promo-Code", rows: data.by_code.map((r) => [r.code, r.orders, money(r.discount), money(r.revenue)]) },
-          { title: "Nach Paket", rows: data.by_package.map((r) => [r.label, r.orders, money(r.discount), money(r.revenue)]) },
+          { title: tx("Nach Promo-Code"), rows: data.by_code.map((r) => [r.code, r.orders, money(r.discount), money(r.revenue)]) },
+          { title: tx("Nach Paket"), rows: data.by_package.map((r) => [r.label, r.orders, money(r.discount), money(r.revenue)]) },
         ].map(({ title, rows }) => (
           <div key={title} className="overflow-x-auto rounded-2xl bg-[var(--admin-card)] p-4 ring-1 ring-[var(--admin-border)]">
             <h3 className="mb-2 text-sm font-semibold text-[var(--admin-text-primary)]">{title}</h3>
             <table className="w-full min-w-[380px] text-left text-sm text-[var(--admin-text-primary)]">
-              <thead className="text-xs text-[var(--admin-text-muted)]"><tr><th className="py-1.5">Name</th><th>Bestellungen</th><th>Rabatt</th><th>Umsatz</th></tr></thead>
+              <thead className="text-xs text-[var(--admin-text-muted)]"><tr><th className="py-1.5">{tx("Name")}</th><th>{tx("Bestellungen")}</th><th>{tx("Rabatt")}</th><th>{tx("Umsatz")}</th></tr></thead>
               <tbody>
-                {rows.length === 0 && <tr><td colSpan={4} className="py-3 text-xs text-[var(--admin-text-muted)]">Noch keine Daten.</td></tr>}
+                {rows.length === 0 && <tr><td colSpan={4} className="py-3 text-xs text-[var(--admin-text-muted)]">{tx("Noch keine Daten.")}</td></tr>}
                 {rows.map((r) => <tr key={String(r[0])} className="border-t border-[var(--admin-border)]">{r.map((c, i) => <td key={i} className="py-1.5">{c}</td>)}</tr>)}
               </tbody>
             </table>

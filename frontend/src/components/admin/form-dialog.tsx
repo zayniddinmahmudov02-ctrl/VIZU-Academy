@@ -3,6 +3,7 @@
 import { ReactNode } from "react";
 import { Dialog } from "@base-ui/react/dialog";
 import { X } from "lucide-react";
+import { tx } from "@/lib/i18n/tx";
 
 interface Props {
   open: boolean;
@@ -48,7 +49,7 @@ export default function FormDialog({
               )}
             </div>
             <Dialog.Close
-              aria-label="Schließen"
+              aria-label={tx("Schließen")}
               className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[var(--admin-text-muted)] transition hover:bg-[var(--admin-hover)] hover:text-[var(--admin-text-primary)]"
             >
               <X size={17} />

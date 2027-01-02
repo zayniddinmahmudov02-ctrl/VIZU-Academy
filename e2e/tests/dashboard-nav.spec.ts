@@ -2,7 +2,7 @@
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 
 import { createStudent, loginViaForm, openMapLevel, PASSWORD } from "./helpers";
 
@@ -27,7 +27,7 @@ const NAMES: Record<string, string[]> = {
 };
 const CARDS = ["courses", "purchase", "online-courses", "ebooks", "dictionary", "media", "prep", "ai-teacher", "ask-teacher", "games", "multilevel", "medals"];
 
-/** Default language (German) — no init script, so a chosen language survives reloads like for a real user. */
+/** Starts in German (playwright.config storageState) — no init script, so a chosen language survives reloads like for a real user. */
 async function login(page: Page) {
   const email = await createStudent();
   await loginViaForm(page, email, PASSWORD);
@@ -39,6 +39,13 @@ async function expectHub(page: Page, lang: string) {
   for (const [i, id] of CARDS.entries()) {
     await expect(page.locator(`[data-testid="dashboard-hub"] [data-card="${id}"] h3`)).toHaveText(NAMES[lang][i]);
   }
+}
+
+/** Opens the "change language" button inside box (sidebar or drawer) and picks one language. */
+async function chooseLanguage(box: Locator, lang: string) {
+  await box.getByTestId("language-menu-button").click();
+  await box.getByTestId("language-menu-list").locator(`button[data-lang="${lang}"]`).click();
+  await expect(box.getByTestId("language-menu-button")).toHaveAttribute("data-lang", lang);
 }
 
 const noOverflow = async (page: Page) => expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
@@ -153,8 +160,13 @@ test.describe("language switcher — desktop sidebar", () => {
     const aside = page.locator("aside");
     const box = aside.getByTestId("sidebar-language");
     await expect(box).toBeVisible();
-    await expect(box.locator("button[data-lang]")).toHaveCount(4);
-    expect(await box.locator("button[data-lang]").evaluateAll((els) => els.map((e) => e.getAttribute("data-lang")))).toEqual(["uz", "de", "en", "ru"]);
+    const options = box.getByTestId("language-menu-list").locator("button[data-lang]");
+    await expect(options).toHaveCount(0); // closed until the button is pressed
+    await box.getByTestId("language-menu-button").click();
+    expect(await options.evaluateAll((els) => els.map((e) => e.getAttribute("data-lang")))).toEqual(["uz", "ru", "de", "en", "tr"]);
+    await expect(box.locator('[data-testid="language-menu-list"] button[data-lang="de"]')).toHaveAttribute("aria-pressed", "true");
+    await expect(box.locator('[data-testid="language-menu-list"] button[data-lang="uz"]')).toHaveAttribute("aria-pressed", "false");
+    await box.getByTestId("language-menu-button").click();
     // first element of the sidebar card, above the logo block and the navigation
     expect(await box.evaluate((el) => el.parentElement!.firstElementChild === el)).toBe(true);
     const lb = (await box.boundingBox())!;
@@ -169,23 +181,21 @@ test.describe("language switcher — desktop sidebar", () => {
     for (const href of ["/dashboard", "/vorbereitung", "/medien", "/achievements", "/certificates", "/settings", "/my-teacher", "/groups", "/woerterbuch", "/spiele", "/informationen"]) {
       await expect(aside.locator(`a[href="${href}"]`)).toHaveCount(1);
     }
-    // active language is marked
-    await expect(box.locator('button[data-lang="de"]')).toHaveAttribute("aria-pressed", "true");
-    await expect(box.locator('button[data-lang="uz"]')).toHaveAttribute("aria-pressed", "false");
-    // the old switcher at the bottom is gone
-    await expect(aside.locator("button[data-lang]")).toHaveCount(4);
+    // the only switcher of the sidebar (the old one at the bottom is gone)
+    await expect(aside.getByTestId("language-menu-button")).toHaveCount(1);
   });
 
-  test("UZ / DE / EN / RU translate the sidebar, hub and welcome; the choice survives a reload", async ({ page }) => {
+  test("UZ / RU / DE / EN / TR translate the sidebar, hub and welcome; the choice survives a reload", async ({ page }) => {
     await login(page);
     const box = page.locator("aside").getByTestId("sidebar-language");
     await expectHub(page, "de");
     await expect(page.locator('aside a[href="/kurse"]')).toContainText("A1–C1 Kurse");
     const welcome: Record<string, string> = {};
     welcome.de = await page.getByTestId("dashboard-welcome").innerText();
+    await chooseLanguage(box, "tr");
+    await expect(page.locator('aside a[href="/kurse"]')).toContainText("A1–C1 Kursları");
     for (const lang of ["uz", "en", "ru", "de", "uz"]) {
-      await box.locator(`button[data-lang="${lang}"]`).click();
-      await expect(box.locator(`button[data-lang="${lang}"]`)).toHaveAttribute("aria-pressed", "true");
+      await chooseLanguage(box, lang);
       await expectHub(page, lang);
       await expect(page.locator('aside a[href="/kurse"]')).toContainText(NAMES[lang][0]);
       await expect(page.locator('aside a[href="/certificates"]')).toBeVisible(); // the certificates entry stays in the sidebar only
@@ -200,25 +210,24 @@ test.describe("language switcher — desktop sidebar", () => {
     await page.goto("/dashboard");
     await page.reload();
     await expectHub(page, "uz");
-    await expect(page.locator("aside").getByTestId("sidebar-language").locator('button[data-lang="uz"]')).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator("aside").getByTestId("sidebar-language").getByTestId("language-menu-button")).toHaveAttribute("data-lang", "uz");
     expect(await page.evaluate(() => JSON.parse(localStorage.getItem("vizu-language")!).state.language)).toBe("uz");
     await noOverflow(page);
   });
 
-  test("collapsed sidebar: one button on top cycles the language", async ({ page }) => {
+  test("collapsed sidebar: one button on top opens the language list", async ({ page }) => {
     await login(page);
     await page.getByRole("button", { name: "Sidebar einklappen" }).click();
-    const compact = page.getByTestId("sidebar-language-compact");
-    await expect(compact).toBeVisible();
-    await expect(compact).toHaveAttribute("data-lang", "de");
-    await compact.click(); // de → en
-    await expect(compact).toHaveAttribute("data-lang", "en");
-    await expectHub(page, "en");
-    await compact.click(); // en → ru
-    await expect(compact).toHaveAttribute("data-lang", "ru");
+    const button = page.locator("aside").getByTestId("language-menu-button");
+    await expect(button).toHaveAttribute("data-lang", "de");
+    for (const lang of ["en", "tr", "ru"]) {
+      await button.click();
+      await page.getByTestId("language-menu-list").locator(`button[data-lang="${lang}"]`).click();
+      await expect(button).toHaveAttribute("data-lang", lang);
+    }
     await expectHub(page, "ru");
     await page.getByRole("button", { name: /Развернуть|Sidebar erweitern|Expand/ }).click();
-    await expect(page.locator("aside").getByTestId("sidebar-language").locator('button[data-lang="ru"]')).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator("aside").getByTestId("sidebar-language").getByTestId("language-menu-button")).toHaveAttribute("data-lang", "ru");
   });
 });
 
@@ -232,19 +241,20 @@ test.describe("language switcher — mobile drawer", () => {
     const box = page.getByTestId("mobile-language");
     await expect(box).toBeVisible();
     expect(await box.evaluate((el) => el.parentElement!.firstElementChild === el)).toBe(true);
-    const buttons = box.locator("button[data-lang]");
-    await expect(buttons).toHaveCount(4);
+    await box.getByTestId("language-menu-button").click();
+    const buttons = box.getByTestId("language-menu-list").locator("button[data-lang]");
+    await expect(buttons).toHaveCount(5);
     for (const b of await buttons.all()) expect((await b.boundingBox())!.height).toBeGreaterThanOrEqual(44);
     expect((await box.boundingBox())!.y).toBeLessThan(((await page.getByRole("dialog").locator("nav").boundingBox())!).y);
-    await expect(box.locator('button[data-lang="de"]')).toHaveAttribute("aria-pressed", "true");
-    await box.locator('button[data-lang="uz"]').click();
-    await expect(box.locator('button[data-lang="uz"]')).toHaveAttribute("aria-pressed", "true");
+    await expect(box.locator('[data-testid="language-menu-list"] button[data-lang="de"]')).toHaveAttribute("aria-pressed", "true");
+    await box.getByTestId("language-menu-button").click();
+    await chooseLanguage(box, "uz");
     await expect(page.getByRole("dialog").locator('a[href="/kurse"]')).toContainText("A1–C1 Kurslar");
     await expectHub(page, "uz");
     await page.reload();
     await expectHub(page, "uz");
     await page.getByRole("button", { name: /Menyuni ochish/ }).click();
-    await expect(page.getByTestId("mobile-language").locator('button[data-lang="uz"]')).toHaveAttribute("aria-pressed", "true");
+    await expect(page.getByTestId("mobile-language").getByTestId("language-menu-button")).toHaveAttribute("data-lang", "uz");
     // the drawer lists the single A1–C1 entry as well
     await expect(page.getByRole("dialog").locator('a[href^="/kurse"]')).toHaveCount(1);
   });

@@ -9,6 +9,7 @@ import DataTable, { DataTableColumn } from "@/components/admin/data-table";
 import { levelsApi } from "@/features/admin/services/levels-service";
 import { teacherAssignmentsApi } from "@/features/admin/services/teacher-assignments-service";
 import type { TeacherAssignment } from "@/features/admin/types/teacher.types";
+import { tx } from "@/lib/i18n/tx";
 
 const QUERY_KEY = ["admin-teacher-assignments"];
 const CANDIDATES_KEY = ["admin-teacher-assignment-candidates"];
@@ -47,7 +48,7 @@ export default function TeacherAssignmentManager() {
             // (e.g. "already assigned") instead of a generic failure.
             (err as { response?: { data?: { detail?: string } } }).response?.data?.detail
           : undefined;
-      setFormError(message ?? "Zuweisung fehlgeschlagen.");
+      setFormError(message ?? tx("Zuweisung fehlgeschlagen."));
     },
   });
 
@@ -60,18 +61,18 @@ export default function TeacherAssignmentManager() {
   });
 
   const columns: DataTableColumn<TeacherAssignment>[] = [
-    { key: "teacher", header: "Lehrer", render: (a) => `${a.teacher_name} (${a.teacher_email})` },
-    { key: "course", header: "Kurs", render: (a) => `${a.course_level} — ${a.course_title}` },
+    { key: "teacher", header: tx("Lehrer"), render: (a) => `${a.teacher_name} (${a.teacher_email})` },
+    { key: "course", header: tx("Kurs"), render: (a) => `${a.course_level} — ${a.course_title}` },
   ];
 
   return (
     <div className="space-y-6">
       <div className="rounded-2xl bg-[var(--admin-card)] p-5 shadow-[var(--admin-shadow-card)] ring-1 ring-[var(--admin-border)]">
-        <h2 className="text-sm font-bold text-[var(--admin-text-primary)]">Neue Zuweisung</h2>
+        <h2 className="text-sm font-bold text-[var(--admin-text-primary)]">{tx("Neue Zuweisung")}</h2>
         <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-end">
           <div className="flex-1">
             <AdminSelect value={teacherId} onChange={(e) => setTeacherId(e.target.value)}>
-              <option value="">Lehrer wählen…</option>
+              <option value="">{tx("Lehrer wählen…")}</option>
               {candidates?.map((c) => (
                 <option key={c.id} value={c.id}>
                   {c.name} ({c.email})
@@ -81,7 +82,7 @@ export default function TeacherAssignmentManager() {
           </div>
           <div className="flex-1">
             <AdminSelect value={courseId} onChange={(e) => setCourseId(e.target.value)}>
-              <option value="">Kurs wählen…</option>
+              <option value="">{tx("Kurs wählen…")}</option>
               {courses?.map((c) => (
                 <option key={c.id} value={c.id}>
                   {c.level} — {c.title}
@@ -93,12 +94,12 @@ export default function TeacherAssignmentManager() {
             disabled={!teacherId || !courseId || createMutation.isPending}
             onClick={() => createMutation.mutate()}
           >
-            {createMutation.isPending ? "Wird zugewiesen..." : "Zuweisen"}
+            {createMutation.isPending ? tx("Wird zugewiesen...") : tx("Zuweisen")}
           </AdminButton>
         </div>
         {(!candidates || candidates.length === 0) && (
           <p className="mt-2 text-xs text-[var(--admin-text-muted)]">
-            Kein Nutzer hat aktuell die Rolle TEACHER — weise sie zuerst über Users → Rolle ändern zu.
+            {tx("Kein Nutzer hat aktuell die Rolle TEACHER — weise sie zuerst über Users → Rolle ändern zu.")}
           </p>
         )}
         {formError && <p className="mt-2 text-xs text-[var(--admin-danger)]">{formError}</p>}
@@ -110,16 +111,16 @@ export default function TeacherAssignmentManager() {
         isLoading={isLoading}
         getRowId={(a) => a.id}
         onDelete={(a) => setPendingDelete(a)}
-        emptyMessage="Noch keine Zuweisungen."
+        emptyMessage={tx("Noch keine Zuweisungen.")}
       />
 
       <ConfirmDialog
         open={!!pendingDelete}
         onOpenChange={(open) => !open && setPendingDelete(null)}
-        title="Zuweisung entfernen"
+        title={tx("Zuweisung entfernen")}
         description={
           pendingDelete
-            ? `${pendingDelete.teacher_name} verliert den Zugriff auf die Schüler von "${pendingDelete.course_title}".`
+            ? tx("{0} verliert den Zugriff auf die Schüler von \"{1}\".", pendingDelete.teacher_name, pendingDelete.course_title)
             : ""
         }
         onConfirm={() => pendingDelete && deleteMutation.mutate(pendingDelete.id)}

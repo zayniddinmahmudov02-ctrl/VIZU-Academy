@@ -19,6 +19,7 @@ import { useCrudList, useCrudMutations } from "@/features/admin/hooks/use-crud";
 import { lessonsApi } from "@/features/admin/services/lessons-service";
 import { modulesApi } from "@/features/admin/services/modules-service";
 import type { Lesson } from "@/features/admin/types/content.types";
+import { tx } from "@/lib/i18n/tx";
 
 const EMPTY_FORM = {
   module_id: "",
@@ -80,7 +81,7 @@ export default function LessonsPage() {
       }
       setDialogOpen(false);
     } catch {
-      setError("Speichern fehlgeschlagen.");
+      setError(tx("Speichern fehlgeschlagen."));
     }
   }
 
@@ -88,7 +89,7 @@ export default function LessonsPage() {
     { key: "number", header: "#", className: "w-12", render: (item) => item.number },
     {
       key: "title",
-      header: "Titel",
+      header: tx("Titel"),
       render: (item) => (
         <Link
           href={`/admin/lessons/${item.id}`}
@@ -98,18 +99,18 @@ export default function LessonsPage() {
         </Link>
       ),
     },
-    { key: "module", header: "Modul", render: (item) => moduleMap.get(item.module_id) ?? "—" },
-    { key: "duration", header: "Dauer (Min.)", render: (item) => item.duration },
+    { key: "module", header: tx("Modul"), render: (item) => moduleMap.get(item.module_id) ?? "—" },
+    { key: "duration", header: tx("Dauer (Min.)"), render: (item) => item.duration },
     {
       key: "is_free",
-      header: "Kostenlos",
+      header: tx("Kostenlos"),
       render: (item) =>
         item.is_free ? (
           <span className="rounded-full bg-[var(--admin-accent)]/15 px-2.5 py-1 text-xs font-semibold text-[var(--admin-accent)]">
-            Ja
+            {tx("Ja")}
           </span>
         ) : (
-          <span className="text-xs text-[var(--admin-text-muted)]">Nein</span>
+          <span className="text-xs text-[var(--admin-text-muted)]">{tx("Nein")}</span>
         ),
     },
     {
@@ -119,7 +120,7 @@ export default function LessonsPage() {
       render: (item) => (
         <Link
           href={`/admin/lessons/${item.id}`}
-          aria-label="Inhalte verwalten"
+          aria-label={tx("Inhalte verwalten")}
           className="flex h-8 w-8 items-center justify-center rounded-lg text-[var(--admin-text-secondary)] transition hover:bg-white/5 hover:text-[var(--admin-primary)]"
         >
           <Settings2 size={15} />
@@ -131,12 +132,12 @@ export default function LessonsPage() {
   return (
     <div>
       <AdminPageHeader
-        title="Lessons"
-        description="Lektionen innerhalb eines Moduls. Klicke auf eine Lektion, um Inhalte (Video, Vokabeln, Grammatik, ...) zu verwalten."
+        title={tx("Lessons")}
+        description={tx("Lektionen innerhalb eines Moduls. Klicke auf eine Lektion, um Inhalte (Video, Vokabeln, Grammatik, ...) zu verwalten.")}
         action={
           <AdminButton onClick={openCreate} disabled={!modules || modules.length === 0}>
             <Plus size={16} />
-            Neue Lektion
+            {tx("Neue Lektion")}
           </AdminButton>
         }
       />
@@ -150,25 +151,25 @@ export default function LessonsPage() {
         onDelete={setDeleting}
         emptyMessage={
           modules && modules.length === 0
-            ? "Lege zuerst ein Modul an, bevor du Lektionen erstellst."
-            : "Noch keine Lektionen angelegt."
+            ? tx("Lege zuerst ein Modul an, bevor du Lektionen erstellst.")
+            : tx("Noch keine Lektionen angelegt.")
         }
       />
 
       <FormDialog
         open={dialogOpen}
         onOpenChange={setDialogOpen}
-        title={editing ? "Lektion bearbeiten" : "Neue Lektion"}
+        title={editing ? tx("Lektion bearbeiten") : tx("Neue Lektion")}
         footer={
           <>
             <AdminButton variant="ghost" onClick={() => setDialogOpen(false)}>
-              Abbrechen
+              {tx("Abbrechen")}
             </AdminButton>
             <AdminButton
               onClick={handleSubmit}
               disabled={create.isPending || update.isPending || !form.title}
             >
-              {create.isPending || update.isPending ? "Wird gespeichert..." : "Speichern"}
+              {create.isPending || update.isPending ? tx("Wird gespeichert...") : tx("Speichern")}
             </AdminButton>
           </>
         }
@@ -178,7 +179,7 @@ export default function LessonsPage() {
 
           {!editing && (
             <div>
-              <AdminLabel>Modul</AdminLabel>
+              <AdminLabel>{tx("Modul")}</AdminLabel>
               <AdminSelect
                 value={form.module_id}
                 onChange={(e) => setForm({ ...form, module_id: e.target.value })}
@@ -193,7 +194,7 @@ export default function LessonsPage() {
           )}
 
           <div>
-            <AdminLabel>Lektionsnummer</AdminLabel>
+            <AdminLabel>{tx("Lektionsnummer")}</AdminLabel>
             <AdminInput
               type="number"
               value={form.number}
@@ -202,16 +203,16 @@ export default function LessonsPage() {
           </div>
 
           <div>
-            <AdminLabel>Titel</AdminLabel>
+            <AdminLabel>{tx("Titel")}</AdminLabel>
             <AdminInput
               value={form.title}
               onChange={(e) => setForm({ ...form, title: e.target.value })}
-              placeholder="Sich vorstellen"
+              placeholder={tx("Sich vorstellen")}
             />
           </div>
 
           <div>
-            <AdminLabel>Dauer (Minuten)</AdminLabel>
+            <AdminLabel>{tx("Dauer (Minuten)")}</AdminLabel>
             <AdminInput
               type="number"
               value={form.duration}
@@ -224,7 +225,7 @@ export default function LessonsPage() {
               checked={form.is_free}
               onCheckedChange={(checked) => setForm({ ...form, is_free: checked })}
             />
-            <span className="text-sm text-[var(--admin-text-secondary)]">Kostenlos zugänglich</span>
+            <span className="text-sm text-[var(--admin-text-secondary)]">{tx("Kostenlos zugänglich")}</span>
           </label>
         </div>
       </FormDialog>
@@ -232,8 +233,8 @@ export default function LessonsPage() {
       <ConfirmDialog
         open={!!deleting}
         onOpenChange={(open) => !open && setDeleting(null)}
-        title="Lektion löschen"
-        description={`"${deleting?.title}" wird dauerhaft gelöscht, inklusive aller Inhalte (Video, Vokabeln, Übungen, ...).`}
+        title={tx("Lektion löschen")}
+        description={tx("\"{0}\" wird dauerhaft gelöscht, inklusive aller Inhalte (Video, Vokabeln, Übungen, ...).", deleting?.title)}
         isPending={remove.isPending}
         onConfirm={async () => {
           if (!deleting) return;

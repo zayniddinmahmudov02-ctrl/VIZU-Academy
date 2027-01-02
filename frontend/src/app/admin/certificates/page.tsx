@@ -17,11 +17,12 @@ import ZertifikateClient from "@/features/admin/components/certificates/zertifik
 import { useCrudMutations } from "@/features/admin/hooks/use-crud";
 import { certificatesApi } from "@/features/admin/services/certificates-service";
 import type { CertificateSource } from "@/features/admin/types/certificate.types";
+import { tx } from "@/lib/i18n/tx";
 
 const SOURCE_OPTIONS: { value: CertificateSource; label: string }[] = [
-  { value: "COURSE", label: "Kursabschluss" },
-  { value: "VORBEREITUNG", label: "Vorbereitung" },
-  { value: "VIZU_MULTILEVEL", label: "Stufe Bestimmung" },
+  { value: "COURSE", get label() { return tx("Kursabschluss"); } },
+  { value: "VORBEREITUNG", get label() { return tx("Vorbereitung"); } },
+  { value: "VIZU_MULTILEVEL", get label() { return tx("Stufe Bestimmung"); } },
 ];
 
 const EMPTY_FORM = {
@@ -58,37 +59,37 @@ export default function CertificatesPage() {
       setForm(EMPTY_FORM);
       await queryClient.invalidateQueries({ queryKey: ["admin-zertifikate"] });
     } catch {
-      setError("Zertifikat konnte nicht ausgestellt werden. Prüfe, ob Nutzer- und Kurs-ID korrekt sind.");
+      setError(tx("Zertifikat konnte nicht ausgestellt werden. Prüfe, ob Nutzer- und Kurs-ID korrekt sind."));
     }
   }
 
   return (
     <div>
       <AdminPageHeader
-        title="Zertifikate"
-        description="Alle Zertifikate der Lernenden — Kursabschluss und Stufe Bestimmung — nach Niveau, Typ, Status und Datum."
+        title={tx("Zertifikate")}
+        description={tx("Alle Zertifikate der Lernenden — Kursabschluss und Stufe Bestimmung — nach Niveau, Typ, Status und Datum.")}
         action={
           <AdminButton onClick={() => setDialogOpen(true)}>
             <Plus size={16} />
-            Zertifikat ausstellen
+            {tx("Zertifikat ausstellen")}
           </AdminButton>
         }
       />
 
-      <Suspense fallback={<p className="py-10 text-center text-sm text-[var(--admin-text-muted)]">Lädt …</p>}>
+      <Suspense fallback={<p className="py-10 text-center text-sm text-[var(--admin-text-muted)]">{tx("Lädt …")}</p>}>
         <ZertifikateClient />
       </Suspense>
 
       <FormDialog
         open={dialogOpen}
         onOpenChange={setDialogOpen}
-        title="Zertifikat manuell ausstellen"
-        description="Zertifikatsnummer und Verifizierungscode werden automatisch generiert."
+        title={tx("Zertifikat manuell ausstellen")}
+        description={tx("Zertifikatsnummer und Verifizierungscode werden automatisch generiert.")}
         size="lg"
         footer={
           <>
             <AdminButton variant="ghost" onClick={() => setDialogOpen(false)}>
-              Abbrechen
+              {tx("Abbrechen")}
             </AdminButton>
             <AdminButton
               onClick={handleSubmit}
@@ -99,7 +100,7 @@ export default function CertificatesPage() {
                 (form.source === "COURSE" && !form.course_id)
               }
             >
-              {create.isPending ? "Wird ausgestellt..." : "Ausstellen"}
+              {create.isPending ? tx("Wird ausgestellt...") : tx("Ausstellen")}
             </AdminButton>
           </>
         }
@@ -109,15 +110,15 @@ export default function CertificatesPage() {
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <AdminLabel>Nutzer-ID</AdminLabel>
+              <AdminLabel>{tx("Nutzer-ID")}</AdminLabel>
               <AdminInput
                 value={form.user_id}
                 onChange={(e) => setForm({ ...form, user_id: e.target.value })}
-                placeholder="UUID des Nutzers"
+                placeholder={tx("UUID des Nutzers")}
               />
             </div>
             <div>
-              <AdminLabel>Quelle</AdminLabel>
+              <AdminLabel>{tx("Quelle")}</AdminLabel>
               <AdminSelect
                 value={form.source}
                 onChange={(e) => setForm({ ...form, source: e.target.value as CertificateSource })}
@@ -133,17 +134,17 @@ export default function CertificatesPage() {
 
           {form.source === "COURSE" && (
             <div>
-              <AdminLabel>Kurs-ID</AdminLabel>
+              <AdminLabel>{tx("Kurs-ID")}</AdminLabel>
               <AdminInput
                 value={form.course_id}
                 onChange={(e) => setForm({ ...form, course_id: e.target.value })}
-                placeholder="UUID des Kurses"
+                placeholder={tx("UUID des Kurses")}
               />
             </div>
           )}
 
           <div>
-            <AdminLabel>Level</AdminLabel>
+            <AdminLabel>{tx("Level")}</AdminLabel>
             <AdminInput
               value={form.level}
               onChange={(e) => setForm({ ...form, level: e.target.value })}
@@ -153,7 +154,7 @@ export default function CertificatesPage() {
 
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             <div>
-              <AdminLabel>Gesamt %</AdminLabel>
+              <AdminLabel>{tx("Gesamt %")}</AdminLabel>
               <AdminInput
                 type="number"
                 value={form.score}
@@ -161,7 +162,7 @@ export default function CertificatesPage() {
               />
             </div>
             <div>
-              <AdminLabel>Lesen</AdminLabel>
+              <AdminLabel>{tx("Lesen")}</AdminLabel>
               <AdminInput
                 type="number"
                 value={form.lesen_score}
@@ -169,7 +170,7 @@ export default function CertificatesPage() {
               />
             </div>
             <div>
-              <AdminLabel>Hören</AdminLabel>
+              <AdminLabel>{tx("Hören")}</AdminLabel>
               <AdminInput
                 type="number"
                 value={form.hoeren_score}
@@ -177,7 +178,7 @@ export default function CertificatesPage() {
               />
             </div>
             <div>
-              <AdminLabel>Schreiben</AdminLabel>
+              <AdminLabel>{tx("Schreiben")}</AdminLabel>
               <AdminInput
                 type="number"
                 value={form.schreiben_score}
@@ -191,7 +192,7 @@ export default function CertificatesPage() {
               checked={form.is_valid}
               onCheckedChange={(checked) => setForm({ ...form, is_valid: checked })}
             />
-            <span className="text-sm text-[var(--admin-text-secondary)]">Gültig</span>
+            <span className="text-sm text-[var(--admin-text-secondary)]">{tx("Gültig")}</span>
           </label>
         </div>
       </FormDialog>

@@ -68,7 +68,7 @@ export async function mockAdvertisements(page: Page, ads: unknown[] = [{ id: "00
   await page.route("**/advertisements/*/impression", (r) => r.fulfill({ json: { counted: false } }));
 }
 
-export async function useLanguage(page: Page, language: "de" | "uz") {
+export async function useLanguage(page: Page, language: "uz" | "ru" | "de" | "en" | "tr") {
   await page.addInitScript((lang) => {
     localStorage.setItem("vizu-language", JSON.stringify({ state: { language: lang }, version: 0 }));
   }, language);

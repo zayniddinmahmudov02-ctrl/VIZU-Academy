@@ -18,6 +18,7 @@ import { useCrudList, useCrudMutations } from "@/features/admin/hooks/use-crud";
 import { levelsApi } from "@/features/admin/services/levels-service";
 import { modulesApi } from "@/features/admin/services/modules-service";
 import type { ModuleItem } from "@/features/admin/types/content.types";
+import { tx } from "@/lib/i18n/tx";
 
 const EMPTY_FORM = {
   course_id: "",
@@ -80,17 +81,17 @@ export default function ModulesPage() {
       }
       setDialogOpen(false);
     } catch {
-      setError("Speichern fehlgeschlagen.");
+      setError(tx("Speichern fehlgeschlagen."));
     }
   }
 
   const columns: DataTableColumn<ModuleItem>[] = [
     { key: "number", header: "#", className: "w-12", render: (item) => item.number },
-    { key: "title", header: "Titel", render: (item) => item.title },
-    { key: "level", header: "Level", render: (item) => levelMap.get(item.course_id) ?? "—" },
+    { key: "title", header: tx("Titel"), render: (item) => item.title },
+    { key: "level", header: tx("Level"), render: (item) => levelMap.get(item.course_id) ?? "—" },
     {
       key: "is_active",
-      header: "Status",
+      header: tx("Status"),
       render: (item) => (
         <span
           className={`rounded-full px-2.5 py-1 text-xs font-semibold ${
@@ -99,7 +100,7 @@ export default function ModulesPage() {
               : "bg-white/5 text-[var(--admin-text-muted)]"
           }`}
         >
-          {item.is_active ? "Aktiv" : "Inaktiv"}
+          {item.is_active ? tx("Aktiv") : tx("Inaktiv")}
         </span>
       ),
     },
@@ -108,12 +109,12 @@ export default function ModulesPage() {
   return (
     <div>
       <AdminPageHeader
-        title="Modules"
-        description="Module innerhalb eines Levels."
+        title={tx("Modules")}
+        description={tx("Module innerhalb eines Levels.")}
         action={
           <AdminButton onClick={openCreate} disabled={!levels || levels.length === 0}>
             <Plus size={16} />
-            Neues Modul
+            {tx("Neues Modul")}
           </AdminButton>
         }
       />
@@ -127,25 +128,25 @@ export default function ModulesPage() {
         onDelete={setDeleting}
         emptyMessage={
           levels && levels.length === 0
-            ? "Lege zuerst ein Level an, bevor du Module erstellst."
-            : "Noch keine Module angelegt."
+            ? tx("Lege zuerst ein Level an, bevor du Module erstellst.")
+            : tx("Noch keine Module angelegt.")
         }
       />
 
       <FormDialog
         open={dialogOpen}
         onOpenChange={setDialogOpen}
-        title={editing ? "Modul bearbeiten" : "Neues Modul"}
+        title={editing ? tx("Modul bearbeiten") : tx("Neues Modul")}
         footer={
           <>
             <AdminButton variant="ghost" onClick={() => setDialogOpen(false)}>
-              Abbrechen
+              {tx("Abbrechen")}
             </AdminButton>
             <AdminButton
               onClick={handleSubmit}
               disabled={create.isPending || update.isPending || !form.title}
             >
-              {create.isPending || update.isPending ? "Wird gespeichert..." : "Speichern"}
+              {create.isPending || update.isPending ? tx("Wird gespeichert...") : tx("Speichern")}
             </AdminButton>
           </>
         }
@@ -155,7 +156,7 @@ export default function ModulesPage() {
 
           {!editing && (
             <div>
-              <AdminLabel>Level</AdminLabel>
+              <AdminLabel>{tx("Level")}</AdminLabel>
               <AdminSelect
                 value={form.course_id}
                 onChange={(e) => setForm({ ...form, course_id: e.target.value })}
@@ -170,7 +171,7 @@ export default function ModulesPage() {
           )}
 
           <div>
-            <AdminLabel>Modulnummer</AdminLabel>
+            <AdminLabel>{tx("Modulnummer")}</AdminLabel>
             <AdminInput
               type="number"
               value={form.number}
@@ -179,16 +180,16 @@ export default function ModulesPage() {
           </div>
 
           <div>
-            <AdminLabel>Titel</AdminLabel>
+            <AdminLabel>{tx("Titel")}</AdminLabel>
             <AdminInput
               value={form.title}
               onChange={(e) => setForm({ ...form, title: e.target.value })}
-              placeholder="Begrüßung und Vorstellung"
+              placeholder={tx("Begrüßung und Vorstellung")}
             />
           </div>
 
           <div>
-            <AdminLabel>Beschreibung</AdminLabel>
+            <AdminLabel>{tx("Beschreibung")}</AdminLabel>
             <AdminInput
               value={form.description}
               onChange={(e) => setForm({ ...form, description: e.target.value })}
@@ -196,7 +197,7 @@ export default function ModulesPage() {
           </div>
 
           <div>
-            <AdminLabel>Reihenfolge</AdminLabel>
+            <AdminLabel>{tx("Reihenfolge")}</AdminLabel>
             <AdminInput
               type="number"
               value={form.order_index}
@@ -209,7 +210,7 @@ export default function ModulesPage() {
               checked={form.is_active}
               onCheckedChange={(checked) => setForm({ ...form, is_active: checked })}
             />
-            <span className="text-sm text-[var(--admin-text-secondary)]">Aktiv</span>
+            <span className="text-sm text-[var(--admin-text-secondary)]">{tx("Aktiv")}</span>
           </label>
         </div>
       </FormDialog>
@@ -217,8 +218,8 @@ export default function ModulesPage() {
       <ConfirmDialog
         open={!!deleting}
         onOpenChange={(open) => !open && setDeleting(null)}
-        title="Modul löschen"
-        description={`"${deleting?.title}" wird dauerhaft gelöscht, inklusive aller Lektionen.`}
+        title={tx("Modul löschen")}
+        description={tx("\"{0}\" wird dauerhaft gelöscht, inklusive aller Lektionen.", deleting?.title)}
         isPending={remove.isPending}
         onConfirm={async () => {
           if (!deleting) return;

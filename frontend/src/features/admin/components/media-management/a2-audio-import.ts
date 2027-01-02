@@ -1,3 +1,4 @@
+import { tx } from "@/lib/i18n/tx";
 /** Batch import of A2 audio files — the parts without React, unit-tested in
  *  frontend/tests/unit/a2-audio-import.test.mjs. The server checks every
  *  file again (content, MIME type, size, duplicates); this only spares the
@@ -22,10 +23,10 @@ export interface ImportResult {
 /** null = fine to send; otherwise why the file is not sent. */
 export function precheck(name: string, size: number, maxBytes = A2_MAX_BYTES): string | null {
   const ext = name.includes(".") ? name.split(".").pop()!.toLowerCase() : "";
-  if (!A2_EXTENSIONS.includes(ext)) return `Nur ${A2_EXTENSIONS.map((e) => e.toUpperCase()).join(" oder ")} ist zulässig.`;
-  if (size === 0) return "Die Datei ist leer.";
-  if (size > maxBytes) return `Die Datei überschreitet ${Math.round(maxBytes / 1024 / 1024)} MB.`;
-  if (/^\s*(a1|b1|b2|c1)\b/i.test(name)) return "Der Dateiname nennt ein anderes Niveau als A2.";
+  if (!A2_EXTENSIONS.includes(ext)) return tx("Nur {0} ist zulässig.", A2_EXTENSIONS.map((e) => e.toUpperCase()).join(" oder "));
+  if (size === 0) return tx("Die Datei ist leer.");
+  if (size > maxBytes) return tx("Die Datei überschreitet {0} MB.", Math.round(maxBytes / 1024 / 1024));
+  if (/^\s*(a1|b1|b2|c1)\b/i.test(name)) return tx("Der Dateiname nennt ein anderes Niveau als A2.");
   return null;
 }
 
@@ -37,11 +38,11 @@ export function classify(name: string, outcome: { asset?: { id: string; linked: 
   if (payload && typeof payload === "object" && (payload as { code?: string }).code === "DUPLICATE") {
     const dup = payload as { existing_id?: string; existing_filename?: string };
     return { name, outcome: "duplicate", assetId: dup.existing_id ?? null, unlinked: false,
-             message: dup.existing_filename ? `Schon vorhanden als „${dup.existing_filename}“.` : "Diese Datei ist schon in der Bibliothek." };
+             message: dup.existing_filename ? tx("Schon vorhanden als „{0}“.", dup.existing_filename) : tx("Diese Datei ist schon in der Bibliothek.") };
   }
   if (typeof payload === "string" && payload) return { name, outcome: "error", assetId: null, message: payload, unlinked: false };
-  if (!data) return { name, outcome: "error", assetId: null, message: "Keine Verbindung zum Server.", unlinked: false };
-  return { name, outcome: "error", assetId: null, message: `Upload fehlgeschlagen (HTTP ${data.status ?? "?"}).`, unlinked: false };
+  if (!data) return { name, outcome: "error", assetId: null, message: tx("Keine Verbindung zum Server."), unlinked: false };
+  return { name, outcome: "error", assetId: null, message: tx("Upload fehlgeschlagen (HTTP {0}).", data.status ?? "?"), unlinked: false };
 }
 
 export function summarize(results: ImportResult[]) {

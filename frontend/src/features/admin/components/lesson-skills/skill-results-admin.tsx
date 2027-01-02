@@ -15,19 +15,20 @@ import {
   type AdminStudentResult,
   type AdminSubmission,
 } from "@/features/admin/services/lesson-skills-admin-service";
+import { tx } from "@/lib/i18n/tx";
 
 const STATUS_LABEL: Record<string, string> = {
   not_available: "—",
-  not_started: "nicht begonnen",
-  in_progress: "läuft",
-  pending_evaluation: "wird bewertet",
-  evaluation_failed: "Bewertung fehlgeschlagen",
+  get not_started() { return tx("nicht begonnen"); },
+  get in_progress() { return tx("läuft"); },
+  get pending_evaluation() { return tx("wird bewertet"); },
+  get evaluation_failed() { return tx("Bewertung fehlgeschlagen"); },
   completed: "fertig",
   SUBMITTED: "eingereicht",
-  EVALUATING: "wird bewertet",
+  get EVALUATING() { return tx("wird bewertet"); },
   GRADED: "bewertet",
-  EVALUATION_FAILED: "Bewertung fehlgeschlagen",
-  NEEDS_REVISION: "Überarbeitung",
+  get EVALUATION_FAILED() { return tx("Bewertung fehlgeschlagen"); },
+  get NEEDS_REVISION() { return tx("Überarbeitung"); },
 };
 
 const STATUS_TONE: Record<string, string> = {
@@ -48,14 +49,14 @@ function fmtDate(iso: string | null | undefined): string {
 }
 
 const SKILL_COLUMNS: { key: SkillKey; label: string }[] = [
-  { key: "frage", label: "Frage" },
-  { key: "grammatik", label: "Grammatik" },
-  { key: "lesen", label: "Lesen" },
-  { key: "hoeren", label: "Hören" },
-  { key: "schreiben", label: "Schreiben" },
-  { key: "sprechen", label: "Sprechen" },
-  { key: "wortschatz", label: "Wortschatz" },
-  { key: "yakuniy", label: "Yakuniy" },
+  { key: "frage", get label() { return tx("Frage"); } },
+  { key: "grammatik", get label() { return tx("Grammatik"); } },
+  { key: "lesen", get label() { return tx("Lesen"); } },
+  { key: "hoeren", get label() { return tx("Hören"); } },
+  { key: "schreiben", get label() { return tx("Schreiben"); } },
+  { key: "sprechen", get label() { return tx("Sprechen"); } },
+  { key: "wortschatz", get label() { return tx("Wortschatz"); } },
+  { key: "yakuniy", get label() { return tx("Yakuniy"); } },
 ];
 
 function SkillCell({ skill }: { skill: SkillResult | undefined }) {
@@ -70,18 +71,18 @@ function SkillCell({ skill }: { skill: SkillResult | undefined }) {
 
 function StudentsTable({ students }: { students: AdminStudentResult[] }) {
   if (students.length === 0) {
-    return <p className="text-sm text-[var(--admin-text-muted)]">Noch keine Schülerergebnisse in dieser Lektion.</p>;
+    return <p className="text-sm text-[var(--admin-text-muted)]">{tx("Noch keine Schülerergebnisse in dieser Lektion.")}</p>;
   }
   return (
     <div className="overflow-x-auto rounded-2xl bg-[var(--admin-card)] ring-1 ring-[var(--admin-border)]">
       <table className="w-full min-w-[1040px] text-left text-sm" data-testid="admin-skill-students">
         <thead>
           <tr className="border-b border-[var(--admin-border)] text-xs uppercase tracking-wide text-[var(--admin-text-muted)]">
-            <th className="px-4 py-3">Schüler</th>
+            <th className="px-4 py-3">{tx("Schüler")}</th>
             {SKILL_COLUMNS.map((c) => (
               <th key={c.key} className="px-3 py-3">{c.label}</th>
             ))}
-            <th className="px-3 py-3">Gesamt</th>
+            <th className="px-3 py-3">{tx("Gesamt")}</th>
           </tr>
         </thead>
         <tbody>
@@ -101,7 +102,7 @@ function StudentsTable({ students }: { students: AdminStudentResult[] }) {
                   <div className="leading-tight" title={s.overall.method ?? undefined}>
                     <span className="font-bold tabular-nums text-[var(--admin-text-primary)]">{s.overall.score}</span>
                     <span className="block text-[11px] text-[var(--admin-text-muted)]">
-                      {s.overall.status === "final" ? "endgültig" : `vorläufig (${s.overall.graded_skills}/${s.overall.required_skills})`}
+                      {s.overall.status === "final" ? tx("endgültig") : tx("vorläufig ({0}/{1})", s.overall.graded_skills, s.overall.required_skills)}
                     </span>
                   </div>
                 )}
@@ -127,14 +128,14 @@ function SubmissionDetail({ sub, onChanged }: { sub: AdminSubmission; onChanged:
     try {
       setAudioUrl(await getSpeakingAudioBlobUrl(sub.id));
     } catch {
-      setMessage("Audio konnte nicht geladen werden.");
+      setMessage(tx("Audio konnte nicht geladen werden."));
     }
   }
 
   async function saveOverride() {
     const value = Number(score);
     if (!Number.isInteger(value) || value < 0 || value > 100) {
-      setMessage("Punktzahl 0–100.");
+      setMessage(tx("Punktzahl 0–100."));
       return;
     }
     setBusy(true);
@@ -143,9 +144,9 @@ function SubmissionDetail({ sub, onChanged }: { sub: AdminSubmission; onChanged:
       await overrideSubmissionScore(sub.kind, sub.id, { score: value, feedback: feedback.trim() || null, reason: reason.trim() || null });
       setReason("");
       await onChanged();
-      setMessage("Gespeichert. Die ursprüngliche KI-Bewertung bleibt im Verlauf.");
+      setMessage(tx("Gespeichert. Die ursprüngliche KI-Bewertung bleibt im Verlauf."));
     } catch (err) {
-      setMessage(apiErrorMessage(err, "Speichern fehlgeschlagen."));
+      setMessage(apiErrorMessage(err, tx("Speichern fehlgeschlagen.")));
     } finally {
       setBusy(false);
     }
@@ -157,10 +158,10 @@ function SubmissionDetail({ sub, onChanged }: { sub: AdminSubmission; onChanged:
     try {
       await reevaluateSubmission(sub.kind, sub.id);
       await onChanged();
-      setMessage("Neue KI-Bewertung gestartet.");
+      setMessage(tx("Neue KI-Bewertung gestartet."));
     } catch (err) {
-      const code = apiErrorMessage(err, "Fehlgeschlagen.");
-      setMessage(code === "AI_EVALUATION_DISABLED" ? "KI-Bewertung ist für diese Aufgabe deaktiviert." : code === "EVALUATION_IN_PROGRESS" ? "Bewertung läuft bereits." : code);
+      const code = apiErrorMessage(err, tx("Fehlgeschlagen."));
+      setMessage(code === "AI_EVALUATION_DISABLED" ? tx("KI-Bewertung ist für diese Aufgabe deaktiviert.") : code === "EVALUATION_IN_PROGRESS" ? tx("Bewertung läuft bereits.") : code);
     } finally {
       setBusy(false);
     }
@@ -170,38 +171,38 @@ function SubmissionDetail({ sub, onChanged }: { sub: AdminSubmission; onChanged:
     <div className="space-y-4 p-4 text-sm" data-testid="admin-submission-detail">
       {sub.kind === "WRITING" ? (
         <div>
-          <p className="mb-1 text-xs font-bold uppercase tracking-wide text-[var(--admin-text-muted)]">Text des Schülers</p>
+          <p className="mb-1 text-xs font-bold uppercase tracking-wide text-[var(--admin-text-muted)]">{tx("Text des Schülers")}</p>
           <p className="whitespace-pre-wrap rounded-xl bg-white/[0.03] p-3 text-[var(--admin-text-primary)] ring-1 ring-[var(--admin-border)]">{sub.answer_text || "—"}</p>
         </div>
       ) : (
         <div className="space-y-2">
           <p className="text-xs font-bold uppercase tracking-wide text-[var(--admin-text-muted)]">
-            Aufnahme {sub.duration_seconds ? `· ${sub.duration_seconds}s` : ""}
+            {tx("Aufnahme {0}", sub.duration_seconds ? `· ${sub.duration_seconds}s` : "")}
           </p>
           {audioUrl ? (
             <audio controls src={audioUrl} className="w-full max-w-md" />
           ) : sub.has_audio ? (
             <AdminButton size="sm" variant="secondary" onClick={loadAudio}>
-              <Play size={14} /> Anhören
+              <Play size={14} />{" "}{tx("Anhören")}
             </AdminButton>
           ) : (
-            <p className="text-[var(--admin-text-muted)]">Keine Aufnahme.</p>
+            <p className="text-[var(--admin-text-muted)]">{tx("Keine Aufnahme.")}</p>
           )}
           {sub.transcript && (
             <div>
-              <p className="mb-1 text-xs font-bold uppercase tracking-wide text-[var(--admin-text-muted)]">Transkript (STT)</p>
+              <p className="mb-1 text-xs font-bold uppercase tracking-wide text-[var(--admin-text-muted)]">{tx("Transkript (STT)")}</p>
               <p className="whitespace-pre-wrap rounded-xl bg-white/[0.03] p-3 text-[var(--admin-text-primary)] ring-1 ring-[var(--admin-border)]">{sub.transcript}</p>
             </div>
           )}
         </div>
       )}
 
-      {sub.evaluation_error && <p className="text-xs text-[var(--admin-danger)]">Letzter Fehler: {sub.evaluation_error}</p>}
+      {sub.evaluation_error && <p className="text-xs text-[var(--admin-danger)]">{tx("Letzter Fehler: {0}", sub.evaluation_error)}</p>}
 
       {ev?.criteria && (
         <div className="space-y-2">
           <p className="text-xs font-bold uppercase tracking-wide text-[var(--admin-text-muted)]">
-            KI-Bewertung: {sub.ai_score ?? "—"} / 100
+            {tx("KI-Bewertung: {0} / 100", sub.ai_score ?? "—")}
           </p>
           <ul className="grid gap-1.5 sm:grid-cols-2">
             {ev.criteria.map((c) => (
@@ -209,7 +210,7 @@ function SubmissionDetail({ sub, onChanged }: { sub: AdminSubmission; onChanged:
                 <div className="flex justify-between gap-2">
                   <span className="text-[var(--admin-text-primary)]">{c.name}</span>
                   <span className="font-bold tabular-nums text-[var(--admin-text-primary)]">
-                    {c.status === "assessed" ? `${c.score} / ${c.max}` : "nicht bewertet"}
+                    {c.status === "assessed" ? `${c.score} / ${c.max}` : tx("nicht bewertet")}
                   </span>
                 </div>
                 {c.comment && <p className="mt-0.5 text-xs text-[var(--admin-text-muted)]">{c.comment}</p>}
@@ -226,26 +227,26 @@ function SubmissionDetail({ sub, onChanged }: { sub: AdminSubmission; onChanged:
               ))}
             </ul>
           )}
-          {ev.recommendation && <p className="text-xs text-[var(--admin-text-secondary)]">Empfehlung: {ev.recommendation}</p>}
+          {ev.recommendation && <p className="text-xs text-[var(--admin-text-secondary)]">{tx("Empfehlung: {0}", ev.recommendation)}</p>}
           {!!ev.limitations?.length && <p className="text-xs text-[var(--admin-text-muted)]">ⓘ {ev.limitations.join(" ")}</p>}
         </div>
       )}
 
       <div className="space-y-2 rounded-xl bg-white/[0.03] p-3 ring-1 ring-[var(--admin-border)]">
-        <p className="text-xs font-bold uppercase tracking-wide text-[var(--admin-text-muted)]">Punktzahl korrigieren</p>
+        <p className="text-xs font-bold uppercase tracking-wide text-[var(--admin-text-muted)]">{tx("Punktzahl korrigieren")}</p>
         <div className="flex flex-wrap gap-2">
-          <AdminInput className="w-24" type="number" min={0} max={100} value={score} onChange={(e) => setScore(e.target.value)} aria-label="Punktzahl" data-testid="override-score" />
+          <AdminInput className="w-24" type="number" min={0} max={100} value={score} onChange={(e) => setScore(e.target.value)} aria-label={tx("Punktzahl")} data-testid="override-score" />
           <div className="min-w-48 flex-1">
-            <AdminInput value={reason} onChange={(e) => setReason(e.target.value)} placeholder="Grund (für den Verlauf)" />
+            <AdminInput value={reason} onChange={(e) => setReason(e.target.value)} placeholder={tx("Grund (für den Verlauf)")} />
           </div>
         </div>
-        <AdminTextarea rows={2} value={feedback} onChange={(e) => setFeedback(e.target.value)} placeholder="Feedback für den Schüler (optional)" />
+        <AdminTextarea rows={2} value={feedback} onChange={(e) => setFeedback(e.target.value)} placeholder={tx("Feedback für den Schüler (optional)")} />
         <div className="flex flex-wrap gap-2">
           <AdminButton size="sm" onClick={saveOverride} disabled={busy || score === ""} data-testid="override-save">
-            Speichern
+            {tx("Speichern")}
           </AdminButton>
           <AdminButton size="sm" variant="secondary" onClick={reevaluate} disabled={busy || sub.status === "EVALUATING"} data-testid="reevaluate">
-            <RefreshCw size={13} /> KI neu bewerten
+            <RefreshCw size={13} />{" "}{tx("KI neu bewerten")}
           </AdminButton>
         </div>
         {message && <p className="text-xs text-[var(--admin-text-secondary)]" role="status">{message}</p>}
@@ -254,14 +255,14 @@ function SubmissionDetail({ sub, onChanged }: { sub: AdminSubmission; onChanged:
       {sub.history.length > 0 && (
         <div>
           <p className="mb-1 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-[var(--admin-text-muted)]">
-            <History size={12} /> Verlauf
+            <History size={12} />{" "}{tx("Verlauf")}
           </p>
           <ul className="space-y-1 text-xs text-[var(--admin-text-secondary)]" data-testid="admin-history">
             {sub.history.map((h) => (
               <li key={h.id}>
-                {fmtDate(h.created_at)} · {h.source === "AI" ? `KI${h.model ? ` (${h.model})` : ""}` : "Manuell"} · {h.status}
+                {fmtDate(h.created_at)} · {h.source === "AI" ? `KI${h.model ? ` (${h.model})` : ""}` : tx("Manuell")} · {h.status}
                 {h.score != null && <> · {h.score}/100</>}
-                {h.source === "MANUAL_OVERRIDE" && h.result?.previous_score != null && <> (vorher {h.result.previous_score})</>}
+                {h.source === "MANUAL_OVERRIDE" && h.result?.previous_score != null && <>{" "}{tx("(vorher {0})", h.result.previous_score)}</>}
                 {h.result?.reason && <> · „{h.result.reason}“</>}
                 {h.error && <span className="text-[var(--admin-danger)]"> · {h.error}</span>}
               </li>
@@ -292,27 +293,27 @@ export default function SkillResultsAdmin({ lessonId }: { lessonId: string }) {
   const submissions = (data?.submissions ?? []).filter((s) => (!kind || s.kind === kind) && (!status || s.status === status));
   const refresh = () => queryClient.invalidateQueries({ queryKey: key });
 
-  if (isLoading) return <p className="text-sm text-[var(--admin-text-muted)]">Wird geladen...</p>;
-  if (isError || !data) return <p className="text-sm text-[var(--admin-danger)]">Ergebnisse konnten nicht geladen werden.</p>;
+  if (isLoading) return <p className="text-sm text-[var(--admin-text-muted)]">{tx("Wird geladen...")}</p>;
+  if (isError || !data) return <p className="text-sm text-[var(--admin-danger)]">{tx("Ergebnisse konnten nicht geladen werden.")}</p>;
 
   return (
     <div className="space-y-6" data-testid="admin-skill-results">
       <section className="space-y-3">
-        <h3 className="text-base font-bold text-[var(--admin-text-primary)]">Ergebnisse nach Fertigkeiten</h3>
+        <h3 className="text-base font-bold text-[var(--admin-text-primary)]">{tx("Ergebnisse nach Fertigkeiten")}</h3>
         <StudentsTable students={data.students} />
       </section>
 
       <section className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h3 className="text-base font-bold text-[var(--admin-text-primary)]">Schreiben / Sprechen Abgaben</h3>
+          <h3 className="text-base font-bold text-[var(--admin-text-primary)]">{tx("Schreiben / Sprechen Abgaben")}</h3>
           <div className="flex gap-2">
-            <AdminSelect value={kind} onChange={(e) => setKind(e.target.value)} aria-label="Fertigkeit">
-              <option value="">Alle</option>
-              <option value="WRITING">Schreiben</option>
-              <option value="SPEAKING">Sprechen</option>
+            <AdminSelect value={kind} onChange={(e) => setKind(e.target.value)} aria-label={tx("Fertigkeit")}>
+              <option value="">{tx("Alle")}</option>
+              <option value="WRITING">{tx("Schreiben")}</option>
+              <option value="SPEAKING">{tx("Sprechen")}</option>
             </AdminSelect>
-            <AdminSelect value={status} onChange={(e) => setStatus(e.target.value)} aria-label="Status">
-              <option value="">Jeder Status</option>
+            <AdminSelect value={status} onChange={(e) => setStatus(e.target.value)} aria-label={tx("Status")}>
+              <option value="">{tx("Jeder Status")}</option>
               {["SUBMITTED", "EVALUATING", "GRADED", "EVALUATION_FAILED", "NEEDS_REVISION"].map((s) => (
                 <option key={s} value={s}>{STATUS_LABEL[s]}</option>
               ))}
@@ -321,20 +322,20 @@ export default function SkillResultsAdmin({ lessonId }: { lessonId: string }) {
         </div>
 
         {submissions.length === 0 ? (
-          <p className="text-sm text-[var(--admin-text-muted)]">Keine Abgaben.</p>
+          <p className="text-sm text-[var(--admin-text-muted)]">{tx("Keine Abgaben.")}</p>
         ) : (
           <div className="overflow-x-auto rounded-2xl bg-[var(--admin-card)] ring-1 ring-[var(--admin-border)]">
             <table className="w-full min-w-[760px] text-left text-sm">
               <thead>
                 <tr className="border-b border-[var(--admin-border)] text-xs uppercase tracking-wide text-[var(--admin-text-muted)]">
                   <th className="w-8 px-3 py-3" />
-                  <th className="px-3 py-3">Schüler</th>
-                  <th className="px-3 py-3">Aufgabe</th>
-                  <th className="px-3 py-3">Status</th>
-                  <th className="px-3 py-3">Punkte</th>
+                  <th className="px-3 py-3">{tx("Schüler")}</th>
+                  <th className="px-3 py-3">{tx("Aufgabe")}</th>
+                  <th className="px-3 py-3">{tx("Status")}</th>
+                  <th className="px-3 py-3">{tx("Punkte")}</th>
                   <th className="px-3 py-3">KI</th>
-                  <th className="px-3 py-3">Versuch</th>
-                  <th className="px-3 py-3">Eingereicht</th>
+                  <th className="px-3 py-3">{tx("Versuch")}</th>
+                  <th className="px-3 py-3">{tx("Eingereicht")}</th>
                 </tr>
               </thead>
               <tbody>
@@ -350,7 +351,7 @@ export default function SkillResultsAdmin({ lessonId }: { lessonId: string }) {
                         <td className="px-3 py-3 text-[var(--admin-text-muted)]">{isOpen ? <ChevronDown size={15} /> : <ChevronRight size={15} />}</td>
                         <td className="px-3 py-3 font-semibold text-[var(--admin-text-primary)]">{s.student_name}</td>
                         <td className="px-3 py-3 text-[var(--admin-text-secondary)]">
-                          {s.kind === "WRITING" ? "Schreiben" : "Sprechen"} · {s.task_title}
+                          {s.kind === "WRITING" ? tx("Schreiben") : tx("Sprechen")} · {s.task_title}
                         </td>
                         <td className={`px-3 py-3 text-xs font-semibold ${STATUS_TONE[s.status] ?? "text-[var(--admin-text-secondary)]"}`}>{STATUS_LABEL[s.status] ?? s.status}</td>
                         <td className="px-3 py-3 font-bold tabular-nums text-[var(--admin-text-primary)]">{s.score ?? "—"}</td>
