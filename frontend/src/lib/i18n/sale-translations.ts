@@ -7,7 +7,6 @@ export const saleTranslations: Record<string, { de: string; uz: string }> = {
   until: { de: "Nur bis {date} (Taschkent)", uz: "Faqat {date} gacha (Toshkent vaqti)" },
   left: { de: "Verbleibende Zeit", uz: "Qolgan vaqt" },
   days: { de: "{n} T.", uz: "{n} kun" },
-  buy: { de: "Jetzt kaufen", uz: "Sotib olish" },
   noDiscounts: {
     de: "Aktionspreis: ohne Promo-Code und ohne VIZU Coin. Nach der Aktion gilt VIZU Coin wieder, höchstens für die Hälfte des Preises.",
     uz: "Aksiya narxi: promo kod va VIZU Coin qo'llanmaydi. Aksiyadan keyin VIZU Coin yana ishlaydi, narxning ko'pi bilan yarmiga.",

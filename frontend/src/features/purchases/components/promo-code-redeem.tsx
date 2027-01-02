@@ -5,15 +5,17 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { isAxiosError } from "axios";
 import { Loader2, Ticket } from "lucide-react";
 
+import { useSaleAction } from "@/features/vizu-pay/hooks/use-sale-action";
 import { redeemPromo } from "@/features/vizu-pay/services/vizu-pay-service";
 import { useTranslation } from "@/lib/i18n/use-translation";
 
 /** The purchase center's own promo code page: codes that open something (free course, Premium days, 100 % Multilevel) are redeemed here.
- * Discount codes belong to the checkout window of a purchase; the server refuses them here. */
+ * Discount codes belong to the checkout window of a purchase; the server refuses them here. While a time-limited offer runs there is no field at all. */
 export default function PromoCodeRedeem() {
   const { t } = useTranslation();
   const queryClient = useQueryClient();
   const [code, setCode] = useState("");
+  const { data: action } = useSaleAction();
   const redeem = useMutation({
     mutationFn: (value: string) => redeemPromo(value),
     onSuccess: () => {
@@ -28,6 +30,14 @@ export default function PromoCodeRedeem() {
   }
 
   const serverMessage = isAxiosError<{ message?: string }>(redeem.error) ? redeem.error.response?.data?.message : undefined;
+
+  if (action) {
+    return (
+      <div className="mx-auto w-full max-w-5xl" data-testid="purchase-promo">
+        <p className="rounded-card bg-warning/10 p-4 text-sm font-medium text-warning ring-1 ring-warning/20" data-testid="promo-closed">{t("sale.noDiscounts")}</p>
+      </div>
+    );
+  }
 
   return (
     <div className="mx-auto w-full max-w-5xl" data-testid="purchase-promo">

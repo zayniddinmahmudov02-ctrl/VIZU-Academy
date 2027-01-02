@@ -1,4 +1,4 @@
-"""The time-limited A1–C1 action (services/vizu_pay/sale_action.py, owner 2026-12-29): until 2027-01-01 23:59:59 Asia/Tashkent only A1–C1 is sold, at
+"""The time-limited A1–C1 action (services/vizu_pay/sale_action.py, owner 2026-12-29): until 2027-01-10 23:59:59 Asia/Tashkent only A1–C1 is sold, at
 200 000 (struck 1 000 000, -80 %), with no further discount (promo code, medal, VIZU Coin), and everything comes back by itself afterwards. The server clock and
 the configured packages are patched; the database tests (VIZU_WB_TEST_DB_URL) make real orders with a receipt in a temporary folder - no real payment anywhere."""
 
@@ -17,9 +17,9 @@ from app.services.vizu_pay import offers, sale_action
 from tests.coin_support import CoinDbCase
 
 TASHKENT = timezone(timedelta(hours=5))
-DURING = datetime(2026, 12, 30, 12, 0, tzinfo=TASHKENT)
-LAST_SECOND = datetime(2027, 1, 1, 23, 59, 59, tzinfo=TASHKENT)
-AFTER = datetime(2027, 1, 2, 0, 0, tzinfo=TASHKENT)
+DURING = datetime(2027, 1, 5, 12, 0, tzinfo=TASHKENT)
+LAST_SECOND = datetime(2027, 1, 10, 23, 59, 59, tzinfo=TASHKENT)
+AFTER = datetime(2027, 1, 11, 0, 0, tzinfo=TASHKENT)
 END = Settings.model_fields["SALE_ACTION_ENDS_AT"].default  # the deadline production runs with
 PNG = b"\x89PNG\r\n\x1a\n" + b"0" * 64
 LEVELS = ["A1", "A2", "B1", "B2", "C1"]
@@ -48,7 +48,7 @@ def sold() -> dict:
 
 
 class TestSaleActionOffers(unittest.TestCase):
-    def test_the_last_second_is_1_january_23_59_59_in_tashkent(self):
+    def test_the_last_second_is_10_january_23_59_59_in_tashkent(self):
         self.assertEqual(datetime.fromisoformat(END), AFTER)
         with at(LAST_SECOND):
             self.assertTrue(sale_action.active())
@@ -173,6 +173,28 @@ class TestSaleActionOrders(CoinDbCase):
             self.assertEqual(self.balance(db, user), 5000)
             db.refresh(promo)
             self.assertEqual(promo.used_count, 0)
+
+    def test_a_course_code_cannot_be_redeemed_while_it_runs(self):
+        from app.models.promo_code import APPROVAL_ACTIVE, CATEGORY_PACKAGES, PromoCode
+        from app.services.vizu_pay.service import VizuPayError, VizuPayService
+
+        with self.Session() as db:
+            user = self.user(db)
+            promo = PromoCode(code=f"FREE{uuid.uuid4().hex[:8].upper()}", discount_type="FREE_DAYS", discount_value=5, product_category=CATEGORY_PACKAGES,
+                              approval_status=APPROVAL_ACTIVE, approved_at=datetime.now(timezone.utc), is_active=True)
+            db.add(promo)
+            db.commit()
+            with at(DURING):
+                db.info.clear()
+                with self.assertRaises(VizuPayError) as ctx:
+                    VizuPayService(db).redeem_promo(promo.code, user, None)
+                self.assertIn("PROMO_NOT_IN_ACTION", str(ctx.exception))
+                db.rollback()
+            db.refresh(promo)
+            self.assertEqual(promo.used_count, 0)
+            with at(AFTER):
+                db.info.clear()
+                self.assertEqual(VizuPayService(db).redeem_promo(promo.code, user, None)["days_granted"], 5)
 
     def test_an_amount_the_student_did_not_see_is_never_recorded(self):
         with self.Session() as db:

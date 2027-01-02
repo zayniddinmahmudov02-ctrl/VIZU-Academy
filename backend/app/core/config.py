@@ -324,9 +324,9 @@ class Settings(BaseSettings):
     SPECIAL_LESSON_MAX_PARTICIPANTS: int = Field(default=100, ge=2, le=500)
     # background round that closes special-lesson rooms at their time limit and sends the reminders
     TEACHER_MARKET_SCHEDULER_ENABLED: bool = True
-    # the time-limited A1–C1 action (services/vizu_pay/sale_action.py): the first moment WITHOUT it, ISO 8601 with offset (here: 2027-01-01 23:59:59
+    # the time-limited A1–C1 action (services/vizu_pay/sale_action.py): the first moment WITHOUT it, ISO 8601 with offset (here: 2027-01-10 23:59:59
     # Asia/Tashkent is its last second). Empty = switched off.
-    SALE_ACTION_ENDS_AT: str = "2027-01-02T00:00:00+05:00"
+    SALE_ACTION_ENDS_AT: str = "2027-01-11T00:00:00+05:00"
     # daily study reminders (Web Push). The private key lives only in the server's .env (python -m app.scripts.reminders_vapid)
     REMINDERS_ENABLED: bool = True
     VAPID_PUBLIC_KEY: str = ""

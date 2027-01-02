@@ -7,7 +7,6 @@ export const part17: Record<string, Record<string, [string, string]>> = {
     until: ["Only until {date} (Tashkent)", "Только до {date} (по Ташкенту)"],
     left: ["Time left", "Осталось"],
     days: ["{n} d", "{n} дн."],
-    buy: ["Buy now", "Купить"],
     noDiscounts: [
       "Special price: no promo code and no VIZU Coin. After the offer VIZU Coin works again, for at most half of the price.",
       "Акционная цена: без промокода и без VIZU Coin. После акции VIZU Coin снова действует — не более чем на половину цены.",

@@ -408,6 +408,8 @@ class VizuPayService:
         error = self._check_promo(promo, user)
         if error:
             raise VizuPayError(error)
+        if sale_action.active() and promo.product_category != CATEGORY_MULTILEVEL:
+            raise VizuPayError("PROMO_NOT_IN_ACTION")  # no course code is entered while the action runs; it stays unused for later
 
         if promo.product_category == CATEGORY_MULTILEVEL:
             # a 100 % Multilevel code opens all Modelltests; a smaller discount belongs to the Multilevel checkout
