@@ -91,7 +91,6 @@ export const part3: Record<string, Record<string, [string, string]>> = {
     checkoutFirstName: ["First name", "Имя"],
     checkoutLastName: ["Last name", "Фамилия"],
     checkoutPhone: ["Phone number", "Номер телефона"],
-    checkoutPaymentMethod: ["Payment method", "Способ оплаты"],
     checkoutPromoCode: ["Discount code (optional)", "Промокод (необязательно)"],
     checkoutPromoPlaceholder: ["Enter code", "Введите код"],
     checkoutApply: ["Apply", "Применить"],
