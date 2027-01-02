@@ -1,8 +1,8 @@
 # AI work state (2027-01-02, overwrite each session)
 ## Server now: `f40be168`, slot `.next-a`, ref `refs/vizu/deploy-20270102e`, next free ref 20270102f, Alembic `c7e1a4b9f2d6`
-## Humo + Visa cards (DEPLOYED 2027-01-02, `967adc4e`)
-- `plans.PAYMENT_CARDS`: Humo (…9145) + Visa (…5445), holder Mahmudov Z; methods HUMO / VISA only. Backup `pre-deploy-967adc4e-20270102-094434`.
-- Checked: payment tests (13 failures, same on the old code), tsc / eslint, unit 237, build, E2E Multilevel card payment, live values. Not checked: a real transfer. Bot not changed.
+## UzCard + Visa cards (DEPLOYED 2027-01-02, `967adc4e`, then `f40be168`)
+- `plans.PAYMENT_CARDS`: UzCard (…9145) + Visa (…5445), holder Mahmudov Z. No method choice in the checkout: it sends UZCARD (also when paid to Visa).
+- Checked: payment tests, tsc / eslint, unit 239, live values. Not checked: the checkout window in a browser after the selector was removed, a real transfer. Bot not changed.
 ## VIZU Shop looks + UzCard label (DEPLOYED 2027-01-02, `f40be168` = `bf33fd2f` + the card change)
 - 4 frames (10 VC), 4 backgrounds, 4 menu backgrounds (30 VC); 15 older looks off, not deleted. Backup `pre-deploy-f40be168-20270102-095943` (249 tables, 0 differing).
 - Checked: coin / wallet / migration tests, E2E wallet + coin 40 passed, live health / 401 / counts / new UI in the build, 0 log errors. Not checked: a signed-in purchase on production, a real phone.
