@@ -1,6 +1,7 @@
 # AI work state (2027-01-02, overwrite each session)
 ## Server now: `006e5282`, slot `.next-b`, ref `refs/vizu/deploy-20270102i`, next free ref 20270102j, Alembic `a7c3e9d2b5f8`
 ## Karaoke read-along (DEPLOYED 2027-01-02, `006e5282`)
+- "Kaltes Blut" Kapitel 9 added 2027-01-02 (offline synthetic voice, 38:12, 4429 words; data only, still DRAFT). Backup `pre-kaltes-k9-20270102-112120`; tooling `D:\vz_tmp\work\hoerbuch\tools` (`tts.py`, `replace_audio.py`). Not checked by ear.
 - The spoken letters turn blue. Checked: unit, tsc / eslint, build, E2E read-along (desktop + Pixel 7), screenshots of the real book locally, live smoke. Not checked: signed in on production, real phone.
 - `947577d2` (on `dc329b5c`, translation deploy): the bought "Fon" also covers the dashboard. Backup `pre-deploy-947577d2-20270102-103158`; E2E looks test 4/4. Not checked: signed in on production.
 ## UzCard + Visa cards (DEPLOYED 2027-01-02, `967adc4e`, then `f40be168`)
@@ -30,7 +31,7 @@
 ## Read-along audio books (DEPLOYED 2026-12-31; branch `hoerbuch` in wt2, not pushed)
 - Module-registry §22. "Kaltes Blut" is on production as **DRAFT** (id `ec5e435e-39eb-44c3-8002-f9a284172a82`), 34:35 audio, 3994 timed words.
 - Sync tooling and the import package (outside git): `D:\vz_tmp\work\hoerbuch` (`tools/`, `plan.json`, `package/`).
-- **Owner:** (c) Cornelsen, network use needs permission: publish in Admin -> Medien -> Bibliothek only with the rights. No audio for Kapitel 9.
+- **Owner:** (c) Cornelsen, network use needs permission: publish in Admin -> Medien -> Bibliothek only with the rights.
 - Checked: medien / books tests 172 passed, unit 237, tsc / eslint, build, E2E read-along + library + e-books 20 passed (desktop + Pixel 7); server row and file checksums.
 - Not checked: the signed-in reader on production, a real phone / iPhone. Timing comes from speech recognition, not checked by ear.
 ## German books in the Bibliothek (`989b7215`)
