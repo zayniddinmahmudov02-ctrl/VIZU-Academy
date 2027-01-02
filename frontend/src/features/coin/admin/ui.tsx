@@ -4,6 +4,7 @@ import { ReactNode, useState } from "react";
 
 import { AdminButton, AdminCard, AdminInput, AdminLabel } from "@/components/admin/admin-ui";
 import { apiErrorMessage } from "@/features/admin/services/lesson-skills-admin-service";
+import { tx } from "@/lib/i18n/tx";
 
 export { fmt, fmtDate } from "@/features/coin/lib/format";
 
@@ -23,7 +24,7 @@ export function useRun(onDone?: () => void) {
       onDone?.();
       return true;
     } catch (e) {
-      setMsg({ kind: "err", text: apiErrorMessage(e, "Aktion fehlgeschlagen.") });
+      setMsg({ kind: "err", text: apiErrorMessage(e, tx("Aktion fehlgeschlagen.")) });
       return false;
     } finally {
       setBusy(false);
@@ -49,7 +50,7 @@ export function ErrorBox({ error }: { error: unknown }) {
   if (!error) return null;
   return (
     <p role="alert" data-testid="eco-load-error" className="rounded-lg px-3 py-2 text-sm text-[var(--admin-danger)] ring-1 ring-[var(--admin-danger)]">
-      {apiErrorMessage(error, "Daten konnten nicht geladen werden.")}
+      {apiErrorMessage(error, tx("Daten konnten nicht geladen werden."))}
     </p>
   );
 }
@@ -97,7 +98,7 @@ export interface Col<T> {
 }
 
 /** Horizontal scroll stays inside the table box, never on the page (phone width). */
-export function DataTable<T>({ cols, rows, empty = "Keine Einträge.", testId }: { cols: Col<T>[]; rows: T[]; empty?: string; testId?: string }) {
+export function DataTable<T>({ cols, rows, empty = tx("Keine Einträge."), testId }: { cols: Col<T>[]; rows: T[]; empty?: string; testId?: string }) {
   if (!rows.length) return <p className="py-4 text-sm text-[var(--admin-text-muted)]">{empty}</p>;
   return (
     <div className="max-w-full overflow-x-auto" data-testid={testId}>
@@ -127,10 +128,10 @@ export function Pager({ page, total, size, onPage }: { page: number; total: numb
   const pages = Math.max(1, Math.ceil(total / size));
   return (
     <div className="mt-3 flex items-center justify-between gap-2 text-sm text-[var(--admin-text-secondary)]">
-      <span data-testid="eco-pager-info">Seite {page} / {pages} · {total} Einträge</span>
+      <span data-testid="eco-pager-info">{tx("Seite {0} / {1} · {2} Einträge", page, pages, total)}</span>
       <span className="flex gap-2">
-        <AdminButton size="sm" variant="secondary" disabled={page <= 1} onClick={() => onPage(page - 1)}>Zurück</AdminButton>
-        <AdminButton size="sm" variant="secondary" disabled={page >= pages} onClick={() => onPage(page + 1)}>Weiter</AdminButton>
+        <AdminButton size="sm" variant="secondary" disabled={page <= 1} onClick={() => onPage(page - 1)}>{tx("Zurück")}</AdminButton>
+        <AdminButton size="sm" variant="secondary" disabled={page >= pages} onClick={() => onPage(page + 1)}>{tx("Weiter")}</AdminButton>
       </span>
     </div>
   );
@@ -142,7 +143,7 @@ export function Pager({ page, total, size, onPage }: { page: number; total: numb
  */
 export function ReasonAction({
   label,
-  placeholder = "Begründung",
+  placeholder = tx("Begründung"),
   minLength = 5,
   variant = "secondary",
   testId,
@@ -179,7 +180,7 @@ export function ReasonAction({
       >
         {label}
       </AdminButton>
-      <AdminButton size="sm" variant="ghost" onClick={() => setOpen(false)}>Abbrechen</AdminButton>
+      <AdminButton size="sm" variant="ghost" onClick={() => setOpen(false)}>{tx("Abbrechen")}</AdminButton>
     </span>
   );
 }

@@ -435,7 +435,7 @@ export default function ContentImportClient() {
                     setJson(e.target.value);
                     setFilename(null);
                   }}
-                  placeholder='{"schema_version": "1.0", "items": [ … ]}'
+                  placeholder={tx("{\"schema_version\": \"1.0\", \"items\": [ … ]}")}
                   className="resize-y font-mono text-xs"
                   spellCheck={false}
                   aria-label="JSON"

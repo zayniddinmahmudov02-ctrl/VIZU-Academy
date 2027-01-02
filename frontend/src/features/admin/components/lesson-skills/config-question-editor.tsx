@@ -22,7 +22,7 @@ export function blankConfig(type: AdminQuestionType): AdminQuestionConfig | null
       pairs: { "1": "A", "2": "B" },
     };
   }
-  if (type === "GAP_FILL") return { text: "Ich [[1]] Anna.", gaps: { "1": { accepted: [""] } }, case_sensitive: false };
+  if (type === "GAP_FILL") return { text: tx("Ich [[1]] Anna."), gaps: { "1": { accepted: [""] } }, case_sensitive: false };
   if (type === "SHORT_ANSWER") return { accepted: [""], case_sensitive: false, max_length: 100 };
   // nothing pre-ticked: the key is only what the editor really chose
   if (type === "MULTI_SELECT") return { options: [{ id: "A", text: "" }, { id: "B", text: "" }, { id: "C", text: "" }], correct: [] };

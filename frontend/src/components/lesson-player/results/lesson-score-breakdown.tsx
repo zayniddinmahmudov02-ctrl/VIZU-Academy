@@ -3,6 +3,7 @@
 import { CheckCircle2, Clock, TriangleAlert } from "lucide-react";
 
 import { useTranslation } from "@/lib/i18n/use-translation";
+import { tx } from "@/lib/i18n/tx";
 
 export interface ScoreComponentShape {
   label: string;
@@ -44,10 +45,10 @@ export default function LessonScoreBreakdown({ score }: { score: LessonScoreShap
   return (
     <div className="space-y-5">
       <div className="rounded-2xl bg-surface-card p-6 text-center ring-1 ring-surface-border">
-        <p className="text-sm font-medium text-text-secondary">Fortschritt</p>
+        <p className="text-sm font-medium text-text-secondary">{tx("Fortschritt")}</p>
         <p className="mt-1 text-4xl font-extrabold text-text-primary">{percent}%</p>
         <p className="mt-1 text-sm text-text-secondary">
-          Punktzahl: {score.total_score} / {score.max_score}
+          {tx("Punktzahl: {0} / {1}", score.total_score, score.max_score)}
         </p>
       </div>
 
@@ -72,7 +73,7 @@ export default function LessonScoreBreakdown({ score }: { score: LessonScoreShap
               </tr>
             ))}
             <tr className="bg-surface-hover/60">
-              <td className="px-4 py-2.5 font-bold text-text-primary">Gesamt</td>
+              <td className="px-4 py-2.5 font-bold text-text-primary">{tx("Gesamt")}</td>
               <td className="px-4 py-2.5 text-right font-bold text-text-primary">
                 {score.total_score}/{score.max_score}
               </td>
@@ -82,13 +83,13 @@ export default function LessonScoreBreakdown({ score }: { score: LessonScoreShap
       </div>
 
       <div className="rounded-2xl bg-accent-blue/5 p-5 ring-1 ring-accent-blue/20">
-        <p className="text-sm font-semibold text-text-primary">Feedback</p>
+        <p className="text-sm font-semibold text-text-primary">{tx("Feedback")}</p>
         <p className="mt-1 text-sm text-text-secondary">{score.feedback}</p>
       </div>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div className="rounded-2xl bg-success/5 p-4 ring-1 ring-success/20">
-          <p className="mb-2 text-sm font-semibold text-success">Stärken</p>
+          <p className="mb-2 text-sm font-semibold text-success">{tx("Stärken")}</p>
           {score.strengths.length === 0 ? (
             <p className="text-xs text-text-muted">—</p>
           ) : (
@@ -103,7 +104,7 @@ export default function LessonScoreBreakdown({ score }: { score: LessonScoreShap
           )}
         </div>
         <div className="rounded-2xl bg-warning/5 p-4 ring-1 ring-warning/20">
-          <p className="mb-2 text-sm font-semibold text-warning">Noch üben</p>
+          <p className="mb-2 text-sm font-semibold text-warning">{tx("Noch üben")}</p>
           {score.weak_areas.length === 0 ? (
             <p className="text-xs text-text-muted">—</p>
           ) : (

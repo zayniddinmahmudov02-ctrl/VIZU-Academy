@@ -2,17 +2,18 @@
 import type { EnrollmentStatus } from "@/features/teacher-market/types";
 
 import type { SaleStatus } from "./types";
+import { tx } from "@/lib/i18n/tx";
 
 export const SALE_LABEL: Record<SaleStatus, string> = {
-  DRAFT: "Entwurf", PUBLISHED: "Im Verkauf", CLOSED: "Verkauf geschlossen", ARCHIVED: "Archiviert",
+  get DRAFT() { return tx("Entwurf"); }, get PUBLISHED() { return tx("Im Verkauf"); }, get CLOSED() { return tx("Verkauf geschlossen"); }, get ARCHIVED() { return tx("Archiviert"); },
 };
 
 export const ENROLLMENT_LABEL: Record<EnrollmentStatus, string> = {
-  PENDING_PAYMENT: "Zahlung offen", ACTIVE: "Aktiv", COMPLETED: "Abgeschlossen", CANCELLED: "Beendet", REJECTED: "Abgelehnt",
-  REFUNDED: "Erstattet",
+  get PENDING_PAYMENT() { return tx("Zahlung offen"); }, get ACTIVE() { return tx("Aktiv"); }, get COMPLETED() { return tx("Abgeschlossen"); }, get CANCELLED() { return tx("Beendet"); }, get REJECTED() { return tx("Abgelehnt"); },
+  get REFUNDED() { return tx("Erstattet"); },
 };
 
 export const PAYMENT_LABEL: Record<string, string> = {
-  PENDING: "Wird geprüft", APPROVED: "Bezahlt", REJECTED: "Abgelehnt", CANCELLED: "Storniert", FAILED: "Fehlgeschlagen",
-  REFUNDED: "Erstattet", FREE: "Kostenlos", ADMIN: "Manuell (ohne Zahlung)", UNKNOWN: "—",
+  get PENDING() { return tx("Wird geprüft"); }, get APPROVED() { return tx("Bezahlt"); }, get REJECTED() { return tx("Abgelehnt"); }, get CANCELLED() { return tx("Storniert"); }, get FAILED() { return tx("Fehlgeschlagen"); },
+  get REFUNDED() { return tx("Erstattet"); }, get FREE() { return tx("Kostenlos"); }, get ADMIN() { return tx("Manuell (ohne Zahlung)"); }, UNKNOWN: "—",
 };

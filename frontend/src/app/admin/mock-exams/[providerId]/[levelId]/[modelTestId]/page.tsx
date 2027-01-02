@@ -135,7 +135,7 @@ function KompetenzPanel({ kompetenz, modelTestId }: { kompetenz: Kompetenz; mode
   async function handleAddTeil() {
     const created = await create.mutateAsync({
       kompetenz_id: kompetenz.id,
-      title: `Teil ${sorted.length + 1}`,
+      title: tx("Teil {0}", sorted.length + 1),
       description: null,
       instructions: null,
       points: 0,

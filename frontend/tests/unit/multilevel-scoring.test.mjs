@@ -1,6 +1,10 @@
 // node --test tests/unit  (Node >= 22.18 runs the .ts module directly)
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { useLanguageStore } from "../../src/store/language-store.ts";
+
+// the input messages are panel texts: the assertions below read the German source
+useLanguageStore.setState({ language: "de" });
 
 import {
   formatGaps, formatSchreibenTable, lesenTableProblems, parseSchreibenTable, sprechenRawAt, sprechenTableProblems,

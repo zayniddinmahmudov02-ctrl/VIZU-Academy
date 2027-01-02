@@ -5,24 +5,25 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { AdminButton, AdminCard, AdminCheckbox, AdminInput, AdminSelect } from "@/components/admin/admin-ui";
 import { cwErrorMessage, saveSettings, type AdminOverview, type AdminSetting, type SettingValue } from "@/features/admin/services/crossword-admin-service";
+import { tx } from "@/lib/i18n/tx";
 
 /** German label + short help for every setting key of the game. */
 export const SETTING_TEXT: Record<string, [string, string]> = {
-  title: ["Spielname", "Überschrift der Karte (1–60 Zeichen)."],
-  subtitle: ["Untertitel", "Kurzer Text unter dem Titel."],
-  enabled: ["Spiel sichtbar", "Aus: Karte, Städte und Hub-Karte sind für Lernende nicht erreichbar."],
-  unlock_mode: ["Freischaltung", "sequential = eine Stadt öffnet nach der vorherigen; open = alle veröffentlichten Städte sind offen."],
-  points_letter: ["Punkte pro Buchstabe", "Nur für selbst gelöste Buchstaben (Tipp-Buchstaben zählen nicht)."],
-  points_word: ["Punkte pro Wort", "Zusatzpunkte für jedes fertige Wort."],
-  points_complete: ["Punkte für das Rätsel", "Bonus für das gelöste Kreuzworträtsel."],
-  hint_penalty: ["Tipp-Abzug", "Punkte, die ein Tipp kostet."],
-  max_hints: ["Tipps pro Versuch", "0 = keine Tipps."],
-  sfx_volume: ["Lautstärke Soundeffekte (%)", "Gilt für alle Lernenden."],
-  music_volume: ["Lautstärke Musik (%)", "Hintergrundmusik."],
-  music_loop: ["Musik wiederholen", "Die Liste beginnt nach dem Ende von vorn."],
-  music_mode: ["Wiedergabe", "single = Standard-Titel; order = Reihenfolge; random = zufällig."],
-  music_continue: ["Musik zwischen Städten weiterlaufen lassen", "Aus: Jede Stadt startet ihre Musik neu."],
-  max_audio_mb: ["Maximale Dateigröße (MB)", "Gilt für Musik und Wort-Aussprache."],
+  get title(): [string, string] { return [tx("Spielname"), tx("Überschrift der Karte (1–60 Zeichen).")]; },
+  get subtitle(): [string, string] { return [tx("Untertitel"), tx("Kurzer Text unter dem Titel.")]; },
+  get enabled(): [string, string] { return [tx("Spiel sichtbar"), tx("Aus: Karte, Städte und Hub-Karte sind für Lernende nicht erreichbar.")]; },
+  get unlock_mode(): [string, string] { return [tx("Freischaltung"), tx("sequential = eine Stadt öffnet nach der vorherigen; open = alle veröffentlichten Städte sind offen.")]; },
+  get points_letter(): [string, string] { return [tx("Punkte pro Buchstabe"), tx("Nur für selbst gelöste Buchstaben (Tipp-Buchstaben zählen nicht).")]; },
+  get points_word(): [string, string] { return [tx("Punkte pro Wort"), tx("Zusatzpunkte für jedes fertige Wort.")]; },
+  get points_complete(): [string, string] { return [tx("Punkte für das Rätsel"), tx("Bonus für das gelöste Kreuzworträtsel.")]; },
+  get hint_penalty(): [string, string] { return [tx("Tipp-Abzug"), tx("Punkte, die ein Tipp kostet.")]; },
+  get max_hints(): [string, string] { return [tx("Tipps pro Versuch"), tx("0 = keine Tipps.")]; },
+  get sfx_volume(): [string, string] { return [tx("Lautstärke Soundeffekte (%)"), tx("Gilt für alle Lernenden.")]; },
+  get music_volume(): [string, string] { return [tx("Lautstärke Musik (%)"), tx("Hintergrundmusik.")]; },
+  get music_loop(): [string, string] { return [tx("Musik wiederholen"), tx("Die Liste beginnt nach dem Ende von vorn.")]; },
+  get music_mode(): [string, string] { return [tx("Wiedergabe"), tx("single = Standard-Titel; order = Reihenfolge; random = zufällig.")]; },
+  get music_continue(): [string, string] { return [tx("Musik zwischen Städten weiterlaufen lassen"), tx("Aus: Jede Stadt startet ihre Musik neu.")]; },
+  get max_audio_mb(): [string, string] { return [tx("Maximale Dateigröße (MB)"), tx("Gilt für Musik und Wort-Aussprache.")]; },
 };
 
 /** Edits the game's settings (only the given keys). Saving needs the Super-Admin role (the server decides). */
@@ -41,11 +42,11 @@ export default function SettingsForm({ settings, keys, testid }: { settings: Adm
       // show the saved values at once (the PUT returns them); the refetch below only confirms
       qc.setQueryData<AdminOverview>(["admin-crossword", "overview"], (old) => (old ? { ...old, settings: res.items } : old));
       setDraft({});
-      setMsg({ ok: true, text: "Gespeichert." });
+      setMsg({ ok: true, text: tx("Gespeichert.") });
       void qc.invalidateQueries({ queryKey: ["admin-crossword"] });
       void qc.invalidateQueries({ queryKey: ["crossword-home"] });
     },
-    onError: (e) => setMsg({ ok: false, text: cwErrorMessage(e, "Speichern fehlgeschlagen (nur Super-Admins dürfen Einstellungen ändern).") }),
+    onError: (e) => setMsg({ ok: false, text: cwErrorMessage(e, tx("Speichern fehlgeschlagen (nur Super-Admins dürfen Einstellungen ändern).")) }),
   });
 
   return (
@@ -60,7 +61,7 @@ export default function SettingsForm({ settings, keys, testid }: { settings: Adm
               {s.kind === "bool" ? (
                 <div className="flex h-10 items-center gap-2">
                   <AdminCheckbox checked={Boolean(v)} aria-label={label} onCheckedChange={(c) => setDraft((d) => ({ ...d, [s.key]: c }))} />
-                  <span className="text-sm text-[var(--admin-text-secondary)]">{v ? "Ja" : "Nein"}</span>
+                  <span className="text-sm text-[var(--admin-text-secondary)]">{v ? tx("Ja") : tx("Nein")}</span>
                 </div>
               ) : s.kind === "choice" ? (
                 <AdminSelect id={`cw-set-${s.key}`} value={String(v)} onChange={(e) => setDraft((d) => ({ ...d, [s.key]: e.target.value }))} data-testid={`cw-set-${s.key}`}>
@@ -78,8 +79,8 @@ export default function SettingsForm({ settings, keys, testid }: { settings: Adm
         })}
       </div>
       <div className="mt-4 flex flex-wrap items-center gap-3">
-        <AdminButton onClick={() => save.mutate()} disabled={changed.length === 0 || save.isPending} data-testid={`${testid}-save`}>Speichern</AdminButton>
-        {changed.length > 0 && <AdminButton variant="ghost" onClick={() => { setDraft({}); setMsg(null); }}>Zurücksetzen</AdminButton>}
+        <AdminButton onClick={() => save.mutate()} disabled={changed.length === 0 || save.isPending} data-testid={`${testid}-save`}>{tx("Speichern")}</AdminButton>
+        {changed.length > 0 && <AdminButton variant="ghost" onClick={() => { setDraft({}); setMsg(null); }}>{tx("Zurücksetzen")}</AdminButton>}
         {msg && <span className={msg.ok ? "text-sm text-emerald-500" : "text-sm text-[var(--admin-danger)]"} role="status" data-testid={`${testid}-msg`}>{msg.text}</span>}
       </div>
     </AdminCard>
