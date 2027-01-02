@@ -1,5 +1,9 @@
-# AI work state (2027-01-01, overwrite each session)
-## Server now: `ddf320d9`, slot `.next-b`, ref `refs/vizu/deploy-20270101d`, next free ref 20270101e, Alembic `f3a9c1d7e2b4`
+# AI work state (2027-01-02, overwrite each session)
+## Server now: `9fa6bb9d`, slot `.next-a`, ref `refs/vizu/deploy-20270102a`, next free ref 20270102b, Alembic `f3a9c1d7e2b4`
+## A1-C1 action until 10 January 23:59 Tashkent (DEPLOYED 2027-01-02)
+- 200 000, no VC / promo code / medal, course codes cannot be redeemed, countdown in the purchase center only. Package rows restored, so normal prices return on 11 January.
+- Checked: sale tests 12, unit 237, tsc / eslint, build, browser desktop + Pixel 7, live `/action` + `/offers`. Not checked: a real purchase. Bot not changed.
+- Until 11 January the E2E "promo code page" test (`learning-assist.spec`) needs `SALE_ACTION_ENDS_AT=` on the test backend. `test_route_protection` misses `/medien/track/{track_id}` (signed token) in its allowlist (old).
 ## Notification translation + language switch (OPEN: another session, wt-lang / `ui-5-lang`)
 - Not in this deploy (owner: do not wait for it). Has migration `a7c3e9d2b5f8`; must be merged with `ddf320d9` before it is deployed.
 ## Book payments moved to Admin -> Payments (DEPLOYED 2027-01-01, `d3a672a1`)
@@ -30,8 +34,6 @@
 ## Intro screen / Telegram bot sign-in (deployed 2026-12-30)
 - Not checked: the voice by ear, a real sign-in in Telegram, the installed Android app. wt7: do not deploy from it.
 - **Owner:** bot token is public on GitHub (bot repo `.env`): revoke in BotFather, update bot + site `TELEGRAM_BOT_TOKEN`.
-## 4-day A1-C1 action (ends 2027-01-01 23:59:59 Tashkent)
-- After the deadline: check the old prices are back. Bot not changed. Not checked: a real purchase / receipt review.
 ## Earlier, still unverified with a real student / phone
 - Study reminders (app 1.1.0 to sign + publish by the owner), Goethe B1 Modelltests, promo code page, Wortschatz-Test, B2 / C1 book pages.
 - Groups invite link: existing groups have no link until the teacher creates one.
