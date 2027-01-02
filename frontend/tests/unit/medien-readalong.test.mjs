@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { chapterAt, clockText, highlight, wordAt, wordAtPoint } from "../../src/features/medien/lib/readalong.ts";
+import { chapterAt, clockText, highlight, readLines, wordAt, wordAtPoint } from "../../src/features/medien/lib/readalong.ts";
 
 // [page, line, x, y, w, h, startMs, endMs]
 const words = [
@@ -26,6 +26,14 @@ test("the mark grows along the line with the voice and starts again on the next 
   assert.deepEqual(half.word, { left: 22, top: 10, width: 10, height: 2 });
   assert.deepEqual(highlight(words, 2000).line, { left: 10, top: 13, width: 10, height: 2 });
   assert.equal(highlight(words, 3100).page, 9);
+});
+
+test("the lines read before the current one stay marked, on the same page only", () => {
+  assert.equal(highlight(words, 1100).first, 0);
+  assert.deepEqual(readLines(words, 0), []);
+  assert.deepEqual(readLines(words, highlight(words, 2000).first), [{ left: 10, top: 10, width: 22, height: 2 }]);
+  assert.deepEqual(readLines(words, highlight(words, 3100).first), []); // a new page starts clean
+  assert.deepEqual(readLines(words, -1), []);
 });
 
 test("a tap means the word under it or the nearest of its line, nothing away from the text", () => {

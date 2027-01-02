@@ -9,7 +9,7 @@ import { useTranslation } from "@/lib/i18n/use-translation";
 import { cn } from "@/lib/utils";
 
 import { loadPdf } from "../lib/pdf";
-import { chapterAt, clockText, highlight, wordAtPoint, type Box } from "../lib/readalong";
+import { chapterAt, clockText, highlight, readLines, wordAtPoint, type Box } from "../lib/readalong";
 import { errorCode, mediaUrl, openBook, openReadalong, saveProgress } from "../services/medien-service";
 import { usePlayerStore } from "../store/player-store";
 import type { ReadalongInfo } from "../types";
@@ -24,6 +24,8 @@ const timeKey = (bookId: string) => `vizu.readalong.${bookId}`;
 const MAX_WIDTH = 760;
 /** below this width the white margins are cut off, so the text is larger */
 const NARROW = 640;
+/** "lighten" over the scanned page: the black letters turn blue, the white paper stays white */
+const SUNG = "pointer-events-none absolute bg-blue-600 mix-blend-lighten";
 
 const store = (key: string, value: string) => { try { window.localStorage.setItem(key, value); } catch { /* storage may be blocked */ } };
 const stored = (key: string) => { try { return window.localStorage.getItem(key); } catch { return null; } };
@@ -34,8 +36,9 @@ function place(el: HTMLDivElement | null, box: Box | null) {
   if (box) Object.assign(el.style, { left: `${box.left}%`, top: `${box.top}%`, width: `${box.width}%`, height: `${box.height}%` });
 }
 
-/** The read-along audio book: the PDF page with a blue mark that runs over the words as they are spoken (the line read so far and the word being
- * said). The pages turn with the voice; a tap on a word plays from there. The place in the audio is kept per device, the page with the book. */
+/** The read-along audio book, like karaoke: on the PDF page the letters turn blue as they are spoken (what was read stays blue until the page
+ * turns) and the word being said has a soft mark. The pages turn with the voice; a tap on a word plays from there. The place in the audio is kept
+ * per device, the page with the book. */
 export default function ReadalongReader({ bookId, title, onClose }: { bookId: string; title: string; onClose: () => void }) {
   const { t } = useTranslation();
   const audio = useRef<HTMLAudioElement>(null);
@@ -60,7 +63,9 @@ export default function ReadalongReader({ bookId, title, onClose }: { bookId: st
   const [ms, setMs] = useState(0);
   const [rate, setRate] = useState(1);
   const [follow, setFollow] = useState(true);
+  const [readTo, setReadTo] = useState(-1); // the first word of the line being read; the lines before it are done
 
+  const done = useMemo(() => (info && info.words[readTo]?.[0] === page ? readLines(info.words, readTo) : []), [info, readTo, page]);
   const pages = doc?.numPages ?? 0;
   // stable for the page view: a new function there would start drawing the page again at every tick of the audio
   const onMeasured = useCallback((_: number, r: number) => setRatio(r), []);
@@ -147,6 +152,7 @@ export default function ReadalongReader({ bookId, title, onClose }: { bookId: st
       const here = mark && mark.page === pageRef.current ? mark : null;
       place(lineEl.current, here?.line ?? null);
       place(wordEl.current, here?.word ?? null);
+      setReadTo(here?.first ?? -1); // the same number again renders nothing
       if (!here) lineTop = -1;
       else if (here.line.top !== lineTop) { // a new line: keep it in view
         lineTop = here.line.top;
@@ -285,8 +291,9 @@ export default function ReadalongReader({ bookId, title, onClose }: { bookId: st
           <div className="mx-auto cursor-pointer overflow-hidden" style={{ width: frameWidth }} onClick={tap} title={t("medien.readalongHint")}>
             <div style={{ width: pageWidth, marginLeft: -Math.round(crop.left * pageWidth) }}>
               <PageView key={page} doc={doc} n={page} width={pageWidth} ratio={ratio} active onMeasured={onMeasured} setEl={setSheet}>
-                <div ref={lineEl} hidden data-testid="readalong-line" className="pointer-events-none absolute rounded-[3px] bg-blue-400/35 mix-blend-multiply" />
-                <div ref={wordEl} hidden data-testid="readalong-word" className="pointer-events-none absolute rounded-[3px] bg-blue-500/45 mix-blend-multiply shadow-[0_2px_0_0_#2563eb]" />
+                {done.map((b) => <div key={`${b.left}-${b.top}`} data-testid="readalong-read" className={SUNG} style={{ left: `${b.left}%`, top: `${b.top}%`, width: `${b.width}%`, height: `${b.height}%` }} />)}
+                <div ref={lineEl} hidden data-testid="readalong-line" className={SUNG} />
+                <div ref={wordEl} hidden data-testid="readalong-word" className="pointer-events-none absolute rounded-[3px] bg-blue-400/25 mix-blend-multiply shadow-[0_2px_0_0_#2563eb]" />
               </PageView>
             </div>
           </div>

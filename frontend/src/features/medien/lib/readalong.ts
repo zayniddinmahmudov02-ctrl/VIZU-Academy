@@ -27,8 +27,24 @@ export const chapterAt = (chapters: ReadChapter[], ms: number) => lastAtOrBefore
 
 const box = (x: number, y: number, w: number, h: number): Box => ({ left: x / 100, top: y / 100, width: w / 100, height: h / 100 });
 
-/** The highlight at `ms`: the page, the part of the line read so far (it grows with the voice) and the word being spoken. */
-export function highlight(words: ReadWord[], ms: number): { index: number; page: number; line: Box; word: Box } | null {
+/** The lines of the page that were read before the word `first` (the first word of the line being read). */
+export function readLines(words: ReadWord[], first: number): Box[] {
+  const page = words[first]?.[PAGE];
+  const out: Box[] = [];
+  let end = first - 1;
+  while (end >= 0 && words[end][PAGE] === page) {
+    let start = end;
+    while (start > 0 && words[start - 1][LINE] === words[end][LINE] && words[start - 1][PAGE] === page) start -= 1;
+    const line = words.slice(start, end + 1);
+    const top = Math.min(...line.map((w) => w[Y]));
+    out.push(box(words[start][X], top, words[end][X] + words[end][W] - words[start][X], Math.max(...line.map((w) => w[Y] + w[H])) - top));
+    end = start - 1;
+  }
+  return out.reverse();
+}
+
+/** The highlight at `ms`: the page, the part of the line read so far (it grows with the voice), the word being spoken and where that line begins. */
+export function highlight(words: ReadWord[], ms: number): { index: number; first: number; page: number; line: Box; word: Box } | null {
   const i = wordAt(words, ms);
   if (i < 0) return null;
   const word = words[i];
@@ -38,7 +54,7 @@ export function highlight(words: ReadWord[], ms: number): { index: number; page:
   const top = Math.min(...words.slice(first, i + 1).map((w) => w[Y]));
   const bottom = Math.max(...words.slice(first, i + 1).map((w) => w[Y] + w[H]));
   const left = words[first][X];
-  return { index: i, page: word[PAGE], line: box(left, top, word[X] + word[W] * spoken - left, bottom - top), word: box(word[X], top, word[W], bottom - top) };
+  return { index: i, first, page: word[PAGE], line:box(left, top, word[X] + word[W] * spoken - left, bottom - top), word: box(word[X], top, word[W], bottom - top) };
 }
 
 /** The word a tap at (px, py), in 1/10000 of page `page`, means: the word under it, else the nearest one of that line; -1 away from any text. */

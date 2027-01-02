@@ -107,6 +107,7 @@ test.describe.serial("Bibliothek: read-along audio book", () => {
     await expect(word_).toBeVisible();
     const first = (await word_.boundingBox())!;
     await expect.poll(async () => (await word_.boundingBox())!.x, { timeout: 8_000 }).toBeGreaterThan(first.x + first.width); // it moved on
+    await expect(reader.getByTestId("readalong-line")).toHaveCSS("mix-blend-mode", "lighten"); // karaoke: the letters themselves turn blue
     await expect(reader.getByTestId("readalong-page")).toHaveText("2 / 2", { timeout: 15_000 }); // with the voice
 
     await reader.getByTestId("readalong-play").click(); // pause
