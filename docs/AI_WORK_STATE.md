@@ -1,11 +1,16 @@
 # AI work state (2027-01-01, overwrite each session)
-## Server now: `2937efa5`, slot `.next-b`, ref `refs/vizu/deploy-20270101a`, next ref 20270101b, Alembic `f3a9c1d7e2b4`
-## Push to admin for a new payment (2027-01-01; in wt2, NOT committed / deployed: waits for the owner)
-- Registry §34. Checked: 158 payment / reminder tests, unit 237, tsc / eslint, webpack build, real Chrome push on the local stack. Not checked: production, a real phone.
-- Commits on `hoerbuch` above server HEAD that are also undeployed (other sessions): Book Payments tab `d3a672a1`, Bücher page removal `ab1fefe2`.
+## Server now: `ddf320d9`, slot `.next-b`, ref `refs/vizu/deploy-20270101d`, next free ref 20270101e, Alembic `f3a9c1d7e2b4`
+## Notification translation + language switch (OPEN: another session, wt-lang / `ui-5-lang`)
+- Not in this deploy (owner: do not wait for it). Has migration `a7c3e9d2b5f8`; must be merged with `ddf320d9` before it is deployed.
+## Book payments moved to Admin -> Payments (DEPLOYED 2027-01-01, `d3a672a1`)
+- Checked: tsc / eslint, build, E2E book payments (desktop) + approval via `?tab=book-payments`, live build. Not checked: signed-in on production, admin tab on a phone.
+- Old test `medien.spec` "paid book locked" fails (expects no read button; free preview pages exist).
+## Push to admin for a new payment + Bücher page removed (DEPLOYED 2027-01-01, `ddf320d9`)
+- Registry §34. Checked: 273 payment / reminder / admin tests (19 fail the same way on the previous live code), unit 237, tsc / eslint, build, live 401 / 404 / sw.js, push configured.
+- Not checked: a real payment push or a real phone on production, signed-in admin pages. Backup `pre-deploy-ddf320d9-20270101-043304`.
 ## New payment card (DEPLOYED 2027-01-01; branch `hoerbuch` in wt2, not pushed)
 - `plans.PAYMENT_CARDS` changed; checked: 66 product / payment tests, public `payment-cards`. E2E specs updated, not run.
-- **Owner:** the Telegram bot keeps its own card text (not changed). Check the card holder name in Admin -> Medien -> book payments.
+- **Owner:** the Telegram bot keeps its own card text (not changed). Check the card holder name in Admin -> Payments -> Book Payments.
 ## Promo codes (DEPLOYED 2026-12-31; branch `hoerbuch` in wt2, not pushed)
 - Admin deletes any code, also a used one; all 8 codes removed from production (backup `pre-deploy-feacbb41-20261231-112834`, `promo-codes-removed.json`). The promo code entry page and checkout field stay.
 - Checked: promo / payment tests 388 passed, rehearsal on a DB copy, tsc / eslint, live health / 401 / counts. Not checked: the signed-in admin page in a browser.
