@@ -1,5 +1,6 @@
 """Automatic translation of admin notifications: the admin writes Uzbek only, the other interface
-languages are made by the site's AI chain (Gemini, then the configured free providers).
+languages are made by the configured free providers first and by Gemini only when they fail: the admin is
+waiting for the answer, and Gemini alone has taken 40 s and more for one notification (measured 2027-01-02).
 
 Nothing here touches the database: callers end their transaction before calling (an AI answer can take
 many seconds) and store the result afterwards. A failure is never faked — the language is simply missing
@@ -50,8 +51,14 @@ def _clean(answer: object, languages: list[str]) -> dict:
 
 
 def _ask(prompt: str) -> dict:
+    from app.services.ai_failover import chat_json, configured
     from app.services.lesson_skills.ai_evaluation import call_gemini_json
 
+    if configured():
+        try:
+            return chat_json(prompt)[0]
+        except Exception as exc:
+            logger.warning("notification translation: free providers failed (%s), asking Gemini", type(exc).__name__)
     return call_gemini_json(prompt)[0]
 
 

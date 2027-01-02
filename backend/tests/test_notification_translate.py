@@ -42,6 +42,26 @@ class TestTranslate(unittest.TestCase):
         ask.assert_not_called()
 
 
+class TestProviderOrder(unittest.TestCase):
+    FREE = "app.services.ai_failover."
+    GEMINI = "app.services.lesson_skills.ai_evaluation.call_gemini_json"
+
+    def ask(self, configured, free_effect):
+        with mock.patch(self.FREE + "configured", return_value=configured), \
+             mock.patch(self.FREE + "chat_json", side_effect=free_effect) as free, \
+             mock.patch(self.GEMINI, return_value=({"from": "gemini"}, "g")) as gemini:
+            return translate._ask("p"), free.called, gemini.called
+
+    def test_free_provider_answers_and_gemini_is_not_asked(self):
+        self.assertEqual(self.ask([("groq",)], lambda p: ({"from": "free"}, "m")), ({"from": "free"}, True, False))
+
+    def test_gemini_when_the_free_providers_fail(self):
+        self.assertEqual(self.ask([("groq",)], RuntimeError("down")), ({"from": "gemini"}, True, True))
+
+    def test_gemini_when_none_is_configured(self):
+        self.assertEqual(self.ask([], AssertionError("not called")), ({"from": "gemini"}, False, True))
+
+
 class TestStoredTexts(unittest.TestCase):
     def item(self):
         return SimpleNamespace(title_uz="Salom", message_uz="Matn", title_de="", message_de="", translations=None)
