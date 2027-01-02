@@ -3,15 +3,16 @@
 ## Humo + Visa cards (DEPLOYED 2027-01-02, `967adc4e`)
 - `plans.PAYMENT_CARDS`: Humo (…9145) + Visa (…5445), holder Mahmudov Z; methods HUMO / VISA only. Backup `pre-deploy-967adc4e-20270102-094434`.
 - Checked: payment tests (13 failures, same on the old code), tsc / eslint, unit 237, build, E2E Multilevel card payment, live values. Not checked: a real transfer. Bot not changed.
+## VIZU Shop looks (2027-01-02, committed `bf33fd2f` on `hoerbuch`, NOT DEPLOYED)
+- Auto mode blocked `server-deploy.sh --deploy`; waits for the owner's approval. Any deploy built on `hoerbuch` now includes it (migration `c7e1a4b9f2d6`).
+- Ready: ref `refs/vizu/deploy-20270102c` fetched on the server, `/tmp/sd.sh --check` = CHECK_OK (no conflicts); no server file changed.
+- Checked: coin / wallet / migration tests (only the old `test_route_protection` failure), unit, tsc, eslint, webpack build, E2E wallet + coin 40 passed (desktop + Pixel 7).
 ## A1-C1 action until 10 January 23:59 Tashkent (DEPLOYED 2027-01-02)
 - 200 000, no VC / promo code / medal, course codes cannot be redeemed, countdown in the purchase center only. Package rows restored, so normal prices return on 11 January.
 - Checked: sale tests 12, unit 237, tsc / eslint, build, browser desktop + Pixel 7, live `/action` + `/offers`. Not checked: a real purchase. Bot not changed.
 - Until 11 January the E2E "promo code page" test (`learning-assist.spec`) needs `SALE_ACTION_ENDS_AT=` on the test backend. `test_route_protection` misses `/medien/track/{track_id}` (signed token) in its allowlist (old).
 ## Notification translation + language switch (OPEN: another session, wt-lang / `ui-5-lang`)
 - Not in this deploy (owner: do not wait for it). Has migration `a7c3e9d2b5f8`; must be merged with `ddf320d9` before it is deployed.
-## Book payments moved to Admin -> Payments (DEPLOYED 2027-01-01, `d3a672a1`)
-- Checked: tsc / eslint, build, E2E book payments (desktop) + approval via `?tab=book-payments`, live build. Not checked: signed-in on production, admin tab on a phone.
-- Old test `medien.spec` "paid book locked" fails (expects no read button; free preview pages exist).
 ## Push to admin for a new payment + Bücher page removed (DEPLOYED 2027-01-01, `ddf320d9`)
 - Registry §34. Checked: 273 payment / reminder / admin tests (19 fail the same way on the previous live code), unit 237, tsc / eslint, build, live 401 / 404 / sw.js, push configured.
 - Not checked: a real payment push or a real phone on production, signed-in admin pages. Backup `pre-deploy-ddf320d9-20270101-043304`.
@@ -19,9 +20,6 @@
 - Admin deletes any code, also a used one; all 8 codes removed from production (backup `pre-deploy-feacbb41-20261231-112834`, `promo-codes-removed.json`). The promo code entry page and checkout field stay.
 - Checked: promo / payment tests 388 passed, rehearsal on a DB copy, tsc / eslint, live health / 401 / counts. Not checked: the signed-in admin page in a browser.
 - 17 older tests in `test_promo_code_rules` / `test_promo_free_access` fail: their fake promo has no `requires_approval` (since 2026-12-27).
-## Shashka (DEPLOYED 2026-12-31; branch `hoerbuch` in wt2, not pushed)
-- No move list on the match screen (replay and admin keep it), bot pause 5-10 s by level, word card after every 3rd ply.
-- Checked: backend checkers tests, unit, tsc / eslint, build, E2E `checkers` desktop + Pixel 7, live health / 401 / page. Not checked: a signed-in game on production, a real phone.
 ## Read-along audio books (DEPLOYED 2026-12-31; branch `hoerbuch` in wt2, not pushed)
 - Module-registry §22. "Kaltes Blut" is on production as **DRAFT** (id `ec5e435e-39eb-44c3-8002-f9a284172a82`), 34:35 audio, 3994 timed words.
 - Sync tooling and the import package (outside git): `D:\vz_tmp\work\hoerbuch` (`tools/`, `plan.json`, `package/`).
@@ -40,4 +38,3 @@
 ## Open
 - Local `main` and `origin/main` are far behind the server (newest code: branch `hoerbuch` in wt2).
 - Google Play: waiting on account verification and tester group (`play-store/README.md`).
-- Server: an old `while pgrep` wait loop from an earlier deploy session still sleeps; harmless.
