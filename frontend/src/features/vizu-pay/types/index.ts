@@ -111,5 +111,5 @@ export interface PromoValidation {
   finalAmount?: number | null;
 }
 
-export const PAYMENT_METHODS = ["HUMO", "VISA"] as const;
-export type PaymentMethod = (typeof PAYMENT_METHODS)[number];
+/** the student does not choose a method (owner 2027-01-02): every card transfer is sent as this */
+export const DEFAULT_PAYMENT_METHOD = "UZCARD";

@@ -42,21 +42,23 @@ PLAN_CONFIG = {
 # Telegram bot shows. 2026-10-20: 9860 3501 4490 7192 -> 9860 0401 1406 3742;
 # the Visa card was removed the same day.
 # 2027-01-01: 9860 0401 1406 3742 -> 5614 6848 0981 9145 (site only; the bot is a separate service).
-# 2027-01-02: that card is shown as Humo, a Visa card was added under it, both held by Mahmudov Z (site only).
+# 2027-01-02: that card is shown as UzCard, a Visa card was added under it, both held by Mahmudov Z (site only).
 PAYMENT_CARDS = [
-    {"label": "Humo", "number": "5614684809819145", "holder": "Mahmudov Z"},
+    {"label": "UzCard", "number": "5614684809819145", "holder": "Mahmudov Z"},
     {"label": "Visa", "number": "4916991206255445", "holder": "Mahmudov Z"},
 ]
 
-# Methods a new order may be submitted with. UZCARD / TELEGRAM / MASTERCARD are
-# no longer offered; old orders keep those values in payment_method and still
-# display as stored (nothing re-validates them).
+# Methods a new order may be submitted with. The student no longer chooses one:
+# the checkout sends UZCARD. HUMO is still accepted for pages opened before
+# that; TELEGRAM / MASTERCARD are refused, old orders keep their stored value.
+PAYMENT_METHOD_UZCARD = "UZCARD"
 PAYMENT_METHOD_HUMO = "HUMO"
 PAYMENT_METHOD_VISA = "VISA"
 PAYMENT_METHOD_TRIAL = "TRIAL"
 PAYMENT_METHOD_PROMO = "PROMO"
 
 PAYMENT_METHODS = {
+    PAYMENT_METHOD_UZCARD,
     PAYMENT_METHOD_HUMO,
     PAYMENT_METHOD_VISA,
 }

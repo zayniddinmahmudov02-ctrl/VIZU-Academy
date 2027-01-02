@@ -162,6 +162,7 @@ test.describe("online courses", () => {
     await expect(page.getByTestId("payment-student-only")).toBeVisible();
     await expect(page.getByTestId("payment-submit")).toBeDisabled();
     await page.getByTestId("payment-modal").getByTestId("modal-close").click();
+    await useLanguage(page, "de"); // the admin panel follows the chosen language too
     await page.goto(`/admin/online-kurse/${courseId}`);
     const paid = page.getByTestId("admin-student-row").filter({ hasText: "Bezahlt" });
     await expect(paid).toHaveCount(1, { timeout: 20_000 });

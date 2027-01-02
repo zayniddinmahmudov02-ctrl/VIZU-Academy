@@ -12,7 +12,7 @@ import { clampVc } from "@/features/coin/lib/checkout-vc";
 import { updateProfile } from "@/features/profile/services/profile-service";
 import { useTranslation } from "@/lib/i18n/use-translation";
 import { getCheckoutQuote, validatePromo } from "../services/vizu-pay-service";
-import { PAYMENT_METHODS } from "../types";
+import { DEFAULT_PAYMENT_METHOD } from "../types";
 import type { PaymentCard, PlanOption } from "../types";
 import { ReceivingCard } from "./receiving-card";
 import SaleActionBanner from "./sale-action-banner";
@@ -41,7 +41,6 @@ function CheckoutModalContent({ plan, paymentCards, onClose, onSubmit, user }: P
   const queryClient = useQueryClient();
   const [openedPrice] = useState(() => plan?.price ?? null); // what the student saw on opening
 
-  const [paymentMethod, setPaymentMethod] = useState<string>(PAYMENT_METHODS[0]);
   const [promoCode, setPromoCode] = useState("");
   const [promoResult, setPromoResult] = useState<{
     valid: boolean;
@@ -128,7 +127,7 @@ function CheckoutModalContent({ plan, paymentCards, onClose, onSubmit, user }: P
         await updateProfile({ firstName, lastName, phoneNumber });
       }
       await onSubmit(
-        paymentMethod,
+        DEFAULT_PAYMENT_METHOD,
         promoResult?.valid && promoIsForSelectedPlan ? promoCode.trim() : undefined,
         file,
         vcUsed,
@@ -209,19 +208,6 @@ function CheckoutModalContent({ plan, paymentCards, onClose, onSubmit, user }: P
                 placeholder="+998 90 123 45 67"
                 className="w-full rounded-xl border border-surface-border bg-surface-hover p-3 text-sm text-text-primary outline-none focus:border-accent-blue/60"
               />
-            </div>
-
-            <div>
-              <label className="mb-1.5 block text-xs font-semibold text-text-secondary">{t("vizuPay.checkoutPaymentMethod")}</label>
-              <select
-                value={paymentMethod}
-                onChange={(e) => setPaymentMethod(e.target.value)}
-                className="w-full rounded-xl border border-surface-border bg-surface-hover p-3 text-sm text-text-primary outline-none focus:border-accent-blue/60"
-              >
-                {PAYMENT_METHODS.map((m) => (
-                  <option key={m} value={m}>{m}</option>
-                ))}
-              </select>
             </div>
 
             {quote?.action ? (

@@ -410,7 +410,7 @@ class TestPurchaseRewards(CoinDbCase):
             lifecycle.activate(db, o, None)
             self.credit(db, u.id, 10)
             db.commit()
-            product = db.scalar(select(CoinShopProduct).where(CoinShopProduct.code == "bg_navy"))
+            product = db.scalar(select(CoinShopProduct).where(CoinShopProduct.code == "fon_burgundy"))
             shop.purchase(db, u, product.id, f"k-{uuid.uuid4().hex[:12]}")  # 30 VC: all of it is spent
             lifecycle.refund(db, o, None, "test refund")  # must not raise
             db.commit()
@@ -596,6 +596,32 @@ class TestCosmeticsShop(CoinDbCase):
                 self.assertTrue(shop.valid_style(p.category, p.delivery_payload["style"]), p.code)
                 self.assertEqual(p.per_user_limit, 1)
 
+    def test_four_frames_backgrounds_and_menu_backgrounds_are_on_sale_and_the_old_ones_are_off(self):
+        from app.services.coin import shop
+
+        with self.Session() as db:
+            for prefix, category in (("avatar", "FRAME"), ("fon", "BACKGROUND"), ("menu", "MENU_BACKGROUND")):
+                for colour in ("burgundy", "green", "grau", "diamond"):
+                    p = self.product(db, f"{prefix}_{colour}")
+                    self.assertEqual((p.category, p.is_active, p.per_user_limit), (category, True, 1), p.code)
+                    self.assertTrue(shop.valid_style(category, p.delivery_payload["style"]), p.code)
+            for code in ("bg_navy", "bg_emerald", "frame_gold", "frame_seasonal"):
+                self.assertFalse(self.product(db, code).is_active, code)  # switched off, not deleted
+
+    def test_a_menu_background_is_bought_equipped_and_reported_beside_the_frame(self):
+        from app.services.coin import shop
+
+        with self.Session() as db:
+            u = self.user(db)
+            menu, frame = self.product(db, "menu_green"), self.product(db, "avatar_diamond")
+            self.credit(db, u.id, 40)
+            for p in (menu, frame):
+                shop.purchase(db, u, p.id, f"k-{uuid.uuid4().hex[:12]}")
+                shop.set_equipped(db, u, p.id, True)
+            worn = shop.equipped_cosmetics(db, u.id)
+            self.assertEqual((worn["menu"]["name"], worn["frame"]["name"], worn["background"]), (menu.name, frame.name, None))
+            self.assertEqual(balance(db, u.id), 0)
+
     def test_style_tokens_are_validated_no_raw_css(self):
         from app.services.coin import shop
 
@@ -604,6 +630,10 @@ class TestCosmeticsShop(CoinDbCase):
                     {"kind": "solid", "colors": ["#0b1f4d"], "angle": 999, "tone": "dark"}, {"kind": "solid", "colors": ["#0b1f4d"], "angle": 0, "tone": "x"}, None, "x"):
             self.assertFalse(shop.valid_style("BACKGROUND", bad), bad)
         self.assertFalse(shop.valid_style("FRAME", {"kind": "ring", "colors": ["#fff", "#000"], "width": 40, "glow": True}))
+        dark = {"kind": "solid", "colors": ["#0b1f4d"], "angle": 0, "tone": "dark"}
+        self.assertTrue(shop.valid_style("MENU_BACKGROUND", {**dark, "effect": "diamond"}))
+        self.assertFalse(shop.valid_style("MENU_BACKGROUND", {**dark, "tone": "light"}))  # the menu writes white and gold on it
+        self.assertFalse(shop.valid_style("BACKGROUND", {**dark, "effect": "url(x)"}))
 
     def test_buy_preview_free_switch_and_no_second_purchase(self):
         from fastapi import HTTPException
@@ -612,7 +642,7 @@ class TestCosmeticsShop(CoinDbCase):
 
         with self.Session() as db:
             u = self.user(db)
-            navy, gold = self.product(db, "bg_navy"), self.product(db, "bg_gold_gradient")
+            navy, gold = self.product(db, "fon_burgundy"), self.product(db, "fon_green")
             with self.assertRaises(HTTPException) as ctx:  # no VC yet
                 shop.purchase(db, u, navy.id, f"k-{uuid.uuid4().hex[:12]}")
             self.assertEqual(ctx.exception.detail, "INSUFFICIENT_BALANCE")
@@ -632,7 +662,7 @@ class TestCosmeticsShop(CoinDbCase):
             self.assertEqual(balance(db, u.id), 10)
             self.assertEqual(sum(1 for i in shop.inventory(db, u) if i["equipped"]), 1)
             with self.assertRaises(HTTPException) as ctx:  # an item the student does not own cannot be switched on
-                shop.set_equipped(db, u, self.product(db, "bg_emerald").id, True)
+                shop.set_equipped(db, u, self.product(db, "fon_grau").id, True)
             self.assertEqual(ctx.exception.detail, "ITEM_NOT_OWNED")
 
     def test_the_owner_can_restrict_which_vc_origin_pays_in_the_shop(self):
@@ -645,7 +675,7 @@ class TestCosmeticsShop(CoinDbCase):
             self.credit(db, u.id, 100, "PROMO")
             settings.update(db, self.user(db, "SUPER_ADMIN"), {"shop_spend_categories": ["EARNED"]})
             with self.assertRaises(HTTPException) as ctx:
-                shop.purchase(db, u, self.product(db, "frame_gold").id, f"k-{uuid.uuid4().hex[:12]}")
+                shop.purchase(db, u, self.product(db, "avatar_burgundy").id, f"k-{uuid.uuid4().hex[:12]}")
             self.assertEqual(ctx.exception.detail, "INSUFFICIENT_BALANCE")
 
     def test_product_pictures_are_validated_reencoded_and_served_by_random_name(self):

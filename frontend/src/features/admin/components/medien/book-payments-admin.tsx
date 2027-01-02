@@ -50,7 +50,7 @@ function CardSettings() {
   return (
     <AdminCard className="mb-5">
       <h2 className="mb-1 text-sm font-semibold text-[var(--admin-text-primary)]">{tx("Zahlungskarte für Bücher")}</h2>
-      <p className="mb-3 text-xs text-[var(--admin-text-muted)]">{tx("Diese Karte sehen Studenten im Zahlungsfenster. Nummer leer lassen = die Karten aus VIZU Pay (Humo und Visa). Der Name gilt nur für eine eigene Kartennummer.")}</p>
+      <p className="mb-3 text-xs text-[var(--admin-text-muted)]">{tx("Diese Karte sehen Studenten im Zahlungsfenster. Nummer leer lassen = die Karten aus VIZU Pay (UzCard und Visa). Der Name gilt nur für eine eigene Kartennummer.")}</p>
       <form className="grid gap-3 sm:grid-cols-[1fr_1fr_auto]" onSubmit={(e) => { e.preventDefault(); save.mutate(); }} data-testid="card-settings">
         <div><AdminLabel htmlFor="card-number">{tx("Kartennummer")}</AdminLabel><AdminInput id="card-number" inputMode="numeric" autoComplete="off" value={shownNumber} maxLength={23} onChange={(e) => setNumber(e.target.value)} data-testid="card-number" /></div>
         <div><AdminLabel htmlFor="card-holder">{tx("Name des Karteninhabers")}</AdminLabel><AdminInput id="card-holder" autoComplete="off" value={holder ?? settings.data?.card_holder ?? ""} maxLength={80} onChange={(e) => setHolder(e.target.value)} data-testid="card-holder" /></div>

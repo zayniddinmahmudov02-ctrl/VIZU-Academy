@@ -178,7 +178,7 @@ async def create_order(db: Session, student: User, course_id, *, no_receipt: boo
     order = SubscriptionOrder(
         id=order_id, user_id=student.id, plan=TEACHER_COURSE_PLAN, duration_days=0, included_levels=None, base_amount=course.price,
         discount_amount=0, promo_discount_amount=0, reward_discount_amount=0, final_amount=course.price, currency="UZS",
-        payment_method=plan_config.PAYMENT_METHOD_HUMO, status=plan_config.STATUS_PENDING, proof_url=proof_path, proof_type=proof_type,
+        payment_method=plan_config.PAYMENT_METHOD_UZCARD, status=plan_config.STATUS_PENDING, proof_url=proof_path, proof_type=proof_type,
         gateway="manual", expires_at=None, paid_at=paid_at, no_receipt=bool(no_receipt), student_note=text_ or None, teacher_course_id=course.id,
     )
     db.add(order)

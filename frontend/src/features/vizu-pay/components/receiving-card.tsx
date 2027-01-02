@@ -28,7 +28,7 @@ export function CardCopyFallback({ card }: { card: { failed: boolean } }) {
   return <p className="mt-1 text-xs text-text-secondary" role="alert" data-testid="card-copy-fallback">{t("online.copyFailed")}</p>;
 }
 
-/** One receiving card: label (Humo / Visa), number, holder and a copy button. Every checkout lists all cards with it. */
+/** One receiving card: label (UzCard / Visa), number, holder and a copy button. Every checkout lists all cards with it. */
 export function ReceivingCard({ card, label, copyText, copiedText, numberTestId, copyTestId, holderTestId, testId, className = "bg-surface-hover px-3.5 py-2.5" }: {
   card: { label: string; number: string; holder?: string };
   /** shown when the card has no own label */

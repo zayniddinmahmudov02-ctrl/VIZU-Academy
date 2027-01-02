@@ -41,7 +41,6 @@ export const tr9: Record<string, Record<string, string>> = {
     paymentCardCopied: "Kopyalandı!",
     paymentCardHolder: "Kart sahibi",
     paymentInstructions: "Ödemeyi banka uygulamandan veya ATM’den yap, ardından ödeme dekontunu yükle.",
-    checkoutPaymentMethod: "Ödeme yöntemi",
     checkoutPromoCode: "İndirim kodu (isteğe bağlı)",
     checkoutApply: "Uygula",
     checkoutPromoApplied: "Promosyon kodu uygulandı.",

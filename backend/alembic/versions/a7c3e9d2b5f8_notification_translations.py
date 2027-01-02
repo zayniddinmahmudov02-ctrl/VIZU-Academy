@@ -5,7 +5,7 @@ Existing rows keep their German text: it is copied into translations.de. Nothing
 Downgrade drops the new column (the en / ru / tr translations are lost) and restores the old default.
 
 Revision ID: a7c3e9d2b5f8
-Revises: f3a9c1d7e2b4
+Revises: c7e1a4b9f2d6
 """
 
 import sqlalchemy as sa
@@ -13,7 +13,7 @@ from alembic import op
 from sqlalchemy.dialects import postgresql
 
 revision = "a7c3e9d2b5f8"
-down_revision = "f3a9c1d7e2b4"
+down_revision = "c7e1a4b9f2d6"
 branch_labels = None
 depends_on = None
 

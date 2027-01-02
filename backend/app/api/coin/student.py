@@ -251,7 +251,7 @@ def shop_image(name: str = Path(max_length=80, pattern=r"^[0-9a-f]{32}\.webp$"))
 @shop_router.get("")
 def shop_list(category: str | None = Query(None, max_length=20), db: Session = Depends(get_db), user: User = Depends(get_current_user)):
     _shop_enabled(db)
-    hidden = () if config.PROFILE_COSMETICS_IN_SHOP else shop.COSMETIC_CATEGORIES  # no profile frames / backgrounds tabs while they are not sold
+    hidden = () if config.PROFILE_COSMETICS_IN_SHOP else shop.COSMETIC_CATEGORIES  # no frame / background tabs while they are not sold
     return {"items": shop.list_products(db, user, category), "categories": [c for c in shop.SHOP_CATEGORIES if c not in hidden]}
 
 
@@ -286,7 +286,7 @@ def shop_inventory(db: Session = Depends(get_db), user: User = Depends(get_curre
 
 @shop_router.get("/my/equipped")
 def shop_equipped(db: Session = Depends(get_db), user: User = Depends(get_current_user)):
-    """The profile background and frame the student switched on (empty when the shop is off or nothing is equipped)."""
+    """The profile background, frame and menu background the student switched on (empty when nothing is equipped)."""
     return shop.equipped_cosmetics(db, user.id)
 
 

@@ -7,43 +7,29 @@ import Link from "next/link";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import CatalogView from "@/features/coin/components/catalog-view";
-import { CosmeticPreview } from "@/features/coin/components/cosmetics";
+import CosmeticShop from "@/features/coin/components/cosmetic-shop";
+import { COSMETIC_CATEGORIES } from "@/features/coin/lib/cosmetics";
 import { coinMessage, fmt, fmtDate } from "@/features/coin/lib/format";
 import {
-  buyCourseWithVc, buyProduct, getInventory, getMyPromoCodes, getShop, getShopOrders, getVcCourses, getWalletHome, newKey, setEquipped, type ShopProduct, type VcCourse,
+  buyCourseWithVc, getInventory, getMyPromoCodes, getShop, getShopOrders, getVcCourses, getWalletHome, newKey, setEquipped, type ShopProduct, type VcCourse,
 } from "@/features/coin/services/coin-service";
+import { useProductPurchase, WALLET_KEYS } from "@/features/coin/lib/use-product-purchase";
 import { useTranslation } from "@/lib/i18n/use-translation";
 import { cn } from "@/lib/utils";
 
 const card = "rounded-card bg-surface-card p-5 shadow-[var(--shadow-card)] ring-1 ring-surface-border";
 const primary = "rounded-lg bg-accent-blue px-4 py-2 text-sm font-semibold text-white hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50";
 const secondary = "rounded-lg px-4 py-2 text-sm font-semibold text-text-secondary ring-1 ring-surface-border hover:bg-surface-hover disabled:opacity-50";
-const WALLET_KEYS = ["coin-shop", "coin-wallet", "coin-inventory", "coin-shop-orders", "coin-history", "coin-equipped", "coin-vc-courses", "coin-promo-codes"];
 
 function ProductCard({ p, balance, onBought }: { p: ShopProduct; balance: number; onBought: (name: string) => void }) {
   const { t } = useTranslation();
-  const qc = useQueryClient();
-  const [confirming, setConfirming] = useState(false);
-  const [preview, setPreview] = useState(false);
-  const [key, setKey] = useState(newKey); // one key per purchase intention: a retry of the SAME click can never charge twice
-  const [error, setError] = useState("");
-  const buy = useMutation({
-    mutationFn: () => buyProduct(p.id, key),
-    onSuccess: () => {
-      setConfirming(false); setError(""); setKey(newKey());
-      for (const k of WALLET_KEYS) qc.invalidateQueries({ queryKey: [k] });
-      onBought(p.name);
-    },
-    onError: (e) => { setError(coinMessage(t, e)); setConfirming(false); },
-  });
-  const cosmetic = p.category === "BACKGROUND" || p.category === "FRAME";
+  const { confirming, setConfirming, error, buy } = useProductPurchase(p, onBought);
   const limitReached = p.per_user_limit !== null && p.owned >= p.per_user_limit;
   const missing = Math.max(0, p.price_vc - balance);
   const cannot = p.sold_out || limitReached || missing > 0;
   return (
     <li className="flex flex-col rounded-xl bg-surface-hover p-4" data-testid="shop-product" data-owned={limitReached ? "1" : "0"}>
-      {cosmetic && preview && <div className="mb-3"><CosmeticPreview category={p.category} style={p.style} name={p.name} /></div>}
-      {p.image_url && !cosmetic && <img src={p.image_url} alt={p.name} loading="lazy" className="mb-3 h-32 w-full rounded-lg object-cover" data-testid="shop-product-image" />}
+      {p.image_url && <img src={p.image_url} alt={p.name} loading="lazy" className="mb-3 h-32 w-full rounded-lg object-cover" data-testid="shop-product-image" />}
       <p className="font-semibold text-text-primary">{p.name}</p>
       {p.category === "PROMO" && p.discount_percent ? (
         <>
@@ -62,9 +48,6 @@ function ProductCard({ p, balance, onBought }: { p: ShopProduct; balance: number
         </p>
       )}
       <div className="mt-3 flex-1" />
-      {cosmetic && (
-        <button type="button" className={cn(secondary, "mb-2")} onClick={() => setPreview((v) => !v)} data-testid="shop-preview-toggle">{preview ? t("coin.shopPreviewClose") : t("coin.shopPreview")}</button>
-      )}
       {!confirming ? (
         <button type="button" className={primary} disabled={cannot || buy.isPending} onClick={() => setConfirming(true)} data-testid="shop-buy">
           {limitReached ? t("coin.shopOwned") : p.sold_out ? t("coin.soldOut") : t("coin.buy")}
@@ -183,7 +166,7 @@ function Inventory() {
     mutationFn: (v: { id: string; on: boolean }) => setEquipped(v.id, v.on),
     onSuccess: () => { qc.invalidateQueries({ queryKey: ["coin-inventory"] }); qc.invalidateQueries({ queryKey: ["coin-equipped"] }); },
   });
-  const hasItems = (inventory.data?.items.length ?? 0) > 0; // the Shop sells no profile decorations any more: the inventory card only shows for items bought earlier
+  const hasItems = (inventory.data?.items.length ?? 0) > 0; // the inventory card only shows once something was bought
   return (
     <div className={cn("grid gap-5", hasItems && "md:grid-cols-2")}>
       {hasItems && <section className={card} data-testid="shop-inventory">
@@ -222,6 +205,7 @@ export default function ShopPanel() {
   const shop = useQuery({ queryKey: ["coin-shop", category], queryFn: () => getShop(category || undefined), retry: false });
   const off = (shop.error as { response?: { status?: number } } | null)?.response?.status === 403;
   const balance = wallet.data?.wallet.available ?? 0;
+  const products = shop.data?.items.filter((p) => !COSMETIC_CATEGORIES.includes(p.category)) ?? []; // frames and backgrounds have their own section
 
   return (
     <div className="space-y-5" data-testid="shop-page">
@@ -231,6 +215,7 @@ export default function ShopPanel() {
         {wallet.data && <p className="mt-2 inline-block rounded-full bg-surface-card px-4 py-1 text-sm font-bold text-text-primary ring-1 ring-surface-border" data-testid="shop-balance">{fmt(balance)} VC</p>}
       </div>
       {notice && <p className="rounded-xl bg-success/15 p-3 text-center text-sm font-semibold text-text-primary" role="status" data-testid="shop-notice">{t("coin.bought")} {notice}</p>}
+      <CosmeticShop balance={balance} onBought={setNotice} />
       <CatalogView />
       <VcCourses onBought={setNotice} />
       {off && <p className={cn(card, "text-sm text-text-secondary")} data-testid="shop-disabled">{t("coin.shopOff")}</p>}
@@ -239,16 +224,16 @@ export default function ShopPanel() {
       {shop.data && (
         <>
           <div className="flex gap-1 overflow-x-auto" role="tablist">
-            {["", ...shop.data.categories].map((c) => (
+            {["", ...shop.data.categories.filter((c) => !COSMETIC_CATEGORIES.includes(c))].map((c) => (
               <button key={c || "all"} type="button" role="tab" aria-selected={category === c} onClick={() => setCategory(c)} data-testid={`shop-cat-${c || "all"}`}
                       className={cn("shrink-0 rounded-full px-3 py-1 text-xs font-semibold", category === c ? "bg-accent-blue text-white" : "bg-surface-card text-text-secondary ring-1 ring-surface-border")}>{t(`coin.cat${c || "All"}`)}</button>
             ))}
           </div>
-          {shop.data.items.length === 0 ? (
+          {products.length === 0 ? (
             <p className={cn(card, "text-sm text-text-secondary")} data-testid="shop-empty">{t("coin.shopEmpty")}</p>
           ) : (
             <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {shop.data.items.map((p) => <ProductCard key={p.id} p={p} balance={balance} onBought={setNotice} />)}
+              {products.map((p) => <ProductCard key={p.id} p={p} balance={balance} onBought={setNotice} />)}
             </ul>
           )}
         </>

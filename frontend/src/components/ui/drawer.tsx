@@ -1,6 +1,6 @@
 "use client";
 
-import { ReactNode } from "react";
+import { type CSSProperties, ReactNode } from "react";
 import { Dialog } from "@base-ui/react/dialog";
 
 import { cn } from "@/lib/utils";
@@ -11,10 +11,11 @@ type Props = {
   children: ReactNode;
   side?: "left" | "right";
   className?: string;
+  style?: CSSProperties;
 };
 
 /** A left/right sliding overlay panel (mobile navigation, filters, ...). */
-export default function Drawer({ open, onOpenChange, children, side = "left", className }: Props) {
+export default function Drawer({ open, onOpenChange, children, side = "left", className, style }: Props) {
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal keepMounted>
@@ -26,6 +27,7 @@ export default function Drawer({ open, onOpenChange, children, side = "left", cl
         />
         <Dialog.Popup
           data-drawer=""
+          style={style}
           className={cn(
             // fixed + h-full reaches the true viewport edges, so unlike
             // normal-flow content it isn't covered by body's safe-area

@@ -27,25 +27,28 @@ PROMO_CAMPAIGN = "VIZU Coin Shop"
 PROMO_ORDER_NOTE = "coin_shop_order:"  # promo_codes.review_note = this + the order id (ties a code to its order for a refund)
 IMAGE_ROOT = Path("app/protected_storage/coin-shop")  # product pictures: decoded + re-encoded WebP with random names (services/battle/media.py), served by GET /coin-shop/image/{name}
 IMAGE_MAX_SIDE = 640
-COSMETIC_CATEGORIES = ("BACKGROUND", "FRAME")  # profile customisation: `delivery_payload.style` carries the CSS-safe style tokens the profile page draws
+COSMETIC_CATEGORIES = ("BACKGROUND", "FRAME", "MENU_BACKGROUND")  # customisation: `delivery_payload.style` carries the CSS-safe style tokens the profile page / menu draws
+COSMETIC_SLOTS = {"BACKGROUND": "background", "FRAME": "frame", "MENU_BACKGROUND": "menu"}
 _HEX = re.compile(r"^#[0-9a-fA-F]{6}$")
 
 
 def valid_style(category: str, style) -> bool:
-    """Style tokens, never raw CSS: BACKGROUND {kind: solid|gradient, colors: 1-3 hex, angle 0..360, tone: light|dark}; FRAME {kind: ring, colors: 2-3 hex, width 2..8, glow: bool}."""
+    """Style tokens, never raw CSS: BACKGROUND {kind: solid|gradient, colors: 1-3 hex, angle 0..360, tone: light|dark, effect?: shine|diamond}; MENU_BACKGROUND the same but always
+    dark (the menu writes white and gold on it); FRAME {kind: ring, colors: 2-3 hex, width 2..8, glow: bool, effect?: diamond}."""
     if not isinstance(style, dict):
         return False
     colors = style.get("colors")
     if not isinstance(colors, list) or not 1 <= len(colors) <= 3 or not all(isinstance(c, str) and _HEX.match(c) for c in colors):
         return False
-    if category == "BACKGROUND":
+    if category in ("BACKGROUND", "MENU_BACKGROUND"):
         angle = style.get("angle", 135)
+        tones = ("dark",) if category == "MENU_BACKGROUND" else ("light", "dark")
         return (style.get("kind") in ("solid", "gradient") and isinstance(angle, int) and not isinstance(angle, bool) and 0 <= angle <= 360
-                and style.get("tone", "dark") in ("light", "dark") and set(style) <= {"kind", "colors", "angle", "tone"})
+                and style.get("tone", "dark") in tones and style.get("effect", "shine") in ("shine", "diamond") and set(style) <= {"kind", "colors", "angle", "tone", "effect"})
     if category == "FRAME":
         width = style.get("width", 4)
         return (style.get("kind") == "ring" and len(colors) >= 2 and isinstance(width, int) and not isinstance(width, bool) and 2 <= width <= 8
-                and isinstance(style.get("glow", False), bool) and set(style) <= {"kind", "colors", "width", "glow"})
+                and isinstance(style.get("glow", False), bool) and style.get("effect", "diamond") == "diamond" and set(style) <= {"kind", "colors", "width", "glow", "effect"})
     return False
 
 
@@ -68,8 +71,7 @@ def _err(status: int, code: str) -> HTTPException:
 
 
 def _visible(p: CoinShopProduct) -> bool:
-    """Profile backgrounds / frames are not sold any more (owner 2026-12-08: the Shop holds educational products only); the rows and the code stay, `config.PROFILE_COSMETICS_IN_SHOP`
-    brings them back."""
+    """Avatar frames, profile backgrounds and menu backgrounds are sold again (owner 2027-01-02); `config.PROFILE_COSMETICS_IN_SHOP` = False hides them all (rows stay)."""
     return config.PROFILE_COSMETICS_IN_SHOP or p.category not in COSMETIC_CATEGORIES
 
 
@@ -255,7 +257,7 @@ def set_equipped(db: Session, user, product_id, equipped: bool) -> dict:
     if item is None or item.quantity <= 0:
         raise _err(404, "ITEM_NOT_OWNED")
     product = db.get(CoinShopProduct, product_id)
-    if equipped and product is not None and product.category in ("AVATAR", "FRAME", "THEME", "BADGE", "BACKGROUND"):  # one equipped item per category
+    if equipped and product is not None and product.category in ("AVATAR", "THEME", "BADGE", *COSMETIC_CATEGORIES):  # one equipped item per category
         for other in db.scalars(select(CoinUserItem).join(CoinShopProduct, CoinShopProduct.id == CoinUserItem.product_id).where(
                 CoinUserItem.user_id == user.id, CoinUserItem.equipped.is_(True), CoinShopProduct.category == product.category)):
             other.equipped = False
@@ -265,13 +267,12 @@ def set_equipped(db: Session, user, product_id, equipped: bool) -> dict:
 
 
 def equipped_cosmetics(db: Session, user_id) -> dict:
-    """The profile background and frame the student has switched on (what the profile page draws). Only items the student still owns; styles come from the product row."""
+    """The profile background, frame and menu background the student has switched on. Only items the student still owns; styles come from the product row."""
     rows = db.execute(select(CoinShopProduct, CoinUserItem).join(CoinUserItem, CoinUserItem.product_id == CoinShopProduct.id).where(
         CoinUserItem.user_id == user_id, CoinUserItem.equipped.is_(True), CoinUserItem.quantity > 0, CoinShopProduct.category.in_(COSMETIC_CATEGORIES))).all()
-    out: dict = {"background": None, "frame": None}
+    out: dict = dict.fromkeys(COSMETIC_SLOTS.values())
     for product, _ in rows:
-        slot = "background" if product.category == "BACKGROUND" else "frame"
-        out[slot] = {"product_id": str(product.id), "name": product.name, "style": (product.delivery_payload or {}).get("style")}
+        out[COSMETIC_SLOTS[product.category]] = {"product_id": str(product.id), "name": product.name, "style": (product.delivery_payload or {}).get("style")}
     return out
 
 

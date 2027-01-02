@@ -2731,7 +2731,6 @@ export const translations: Record<string, Namespace> = {
     checkoutFirstName: { de: "Vorname", uz: "Ism" },
     checkoutLastName: { de: "Nachname", uz: "Familiya" },
     checkoutPhone: { de: "Telefonnummer", uz: "Telefon raqami" },
-    checkoutPaymentMethod: { de: "Zahlungsmethode", uz: "To'lov usuli" },
     checkoutPromoCode: { de: "Rabatt-Code (optional)", uz: "Chegirma kodi (ixtiyoriy)" },
     checkoutPromoPlaceholder: { de: "Code eingeben", uz: "Kodni kiriting" },
     checkoutApply: { de: "Anwenden", uz: "Qo'llash" },

@@ -213,7 +213,7 @@ class TestCheckoutVc(CoinDbCase):
             self.assertEqual((offers["enabled"], offers["items"]), (False, []))
             self.assertEqual(balance(db, u.id), 1000)
 
-    def test_the_shop_no_longer_sells_profile_backgrounds_and_frames(self):
+    def test_the_switch_hides_frames_and_backgrounds_from_the_shop(self):
         from unittest import mock
 
         from fastapi import HTTPException
@@ -224,9 +224,9 @@ class TestCheckoutVc(CoinDbCase):
 
         with self.Session() as db:
             u = self.rich(db, 1000)
-            row = db.scalar(select(CoinShopProduct).where(CoinShopProduct.code == "bg_navy"))
+            row = db.scalar(select(CoinShopProduct).where(CoinShopProduct.code == "fon_burgundy"))
             with mock.patch.object(config, "PROFILE_COSMETICS_IN_SHOP", False):
-                self.assertFalse({p["category"] for p in shop.list_products(db, u)} & {"BACKGROUND", "FRAME"})
+                self.assertFalse({p["category"] for p in shop.list_products(db, u)} & {"BACKGROUND", "FRAME", "MENU_BACKGROUND"})
                 with self.assertRaises(HTTPException) as ctx:
                     shop.get_product(db, row.id, u)
                 self.assertEqual(ctx.exception.status_code, 404)
