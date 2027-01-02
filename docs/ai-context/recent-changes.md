@@ -4,6 +4,7 @@ Newest first, about 10 entries (one row, ≤ 600 characters); move older ones to
 
 | Date | Change | Modules | Key files / docs |
 |---|---|---|---|
+| 2027-01-02 | **Notification translation fix** — DEPLOYED `3cbde198`: free providers first, Gemini when they fail (Gemini alone ran past the admin request limit). Backend only. | Notifications | `services/notification/translate.py` |
 | 2027-01-02 | **Fon on the dashboard (owner)** — DEPLOYED `947577d2`: the background bought in the Shop also covers `/dashboard`; welcome and footer text follow its tone. Frontend only. | Coin Shop, Dashboard | `dashboard-layout.tsx`, `globals.css` |
 | 2027-01-02 | **Five interface languages + Uzbek notifications (owner)** — branch `ui-5-lang`, not deployed yet: default Uzbek, "change language" button in every sidebar (uz / ru / de / en / tr), admin and teacher panels translated, admin writes notifications in Uzbek and they are translated automatically. Migration `a7c3e9d2b5f8`. | i18n, Admin, Teacher, Notifications | `lib/i18n/tx.ts`, `lib/i18n/panel/`, `language-menu.tsx`, `services/notification/translate.py` |
 | 2027-01-02 | **VIZU Shop looks (owner)** — DEPLOYED `f40be168` (owner approved in chat): 4 avatar frames, 4 background effects, 4 menu backgrounds (burgundy, green, grau, diamond) on white cards; data migration `c7e1a4b9f2d6`. | Coin Shop | module-registry §29 |
