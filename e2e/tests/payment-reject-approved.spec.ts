@@ -53,7 +53,7 @@ test.describe.serial("admin: reject an approved payment", () => {
     await tab.getByRole("button", { name: "Approved", exact: true }).click();
     const card = tab.getByTestId("buyer-card").filter({ hasText: student });
     await expect(card).toHaveCount(1);
-    await expect(card.getByTestId("buyer-reject-approved")).toHaveText(/Rad etish/);
+    await expect(card.getByTestId("buyer-reject-approved")).toHaveText(/Ablehnen/); // the admin panel follows the chosen language (German here)
     await card.getByTestId("buyer-reject-approved").click();
 
     const dialog = page.getByRole("dialog");
