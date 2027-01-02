@@ -133,7 +133,7 @@ export interface BookPayment {
 }
 
 /** The card students pay to. */
-export interface PaymentInfo { card_number: string; card_holder: string; currency: string; configured: boolean }
+export interface PaymentInfo { card_number: string; card_holder: string; cards: { label: string; number: string; holder: string }[]; currency: string; configured: boolean }
 
 export type AnyCard = BookCard | FilmCard;
 export type ContinueItem = (BookCard | FilmCard) & { progress: Progress };

@@ -3,14 +3,14 @@
 import { useState } from "react";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { Dialog } from "@base-ui/react/dialog";
-import { Check, CheckCircle2, Clock3, Copy, Crown, Infinity as InfinityIcon, Loader2, Ticket, UploadCloud, X } from "lucide-react";
+import { CheckCircle2, Clock3, Crown, Infinity as InfinityIcon, Loader2, Ticket, UploadCloud, X } from "lucide-react";
 
 import VcPartPay from "@/features/coin/components/vc-part-pay";
 import { clampVc } from "@/features/coin/lib/checkout-vc";
 import { useTranslation } from "@/lib/i18n/use-translation";
 import { apiCode, createMlOrder, getMlQuote, mlErrorKey, redeemMlPromo } from "../services/multilevel-premium-service";
 import type { MlQuote, MlStatus } from "../services/multilevel-premium-service";
-import { CardCopyFallback, useCardCopy } from "./receiving-card";
+import { ReceivingCard } from "./receiving-card";
 
 // mirrors the server (vizu_pay/service.py MAX_PROOF_SIZE_BYTES, ALLOWED_PROOF_EXTENSIONS) — the server checks the content again
 const MAX_BYTES = 10 * 1024 * 1024;
@@ -63,8 +63,6 @@ function PremiumDialog({ status, initialStep = "intro", onClose, onChanged }: Pr
   });
   const vcUsed = clampVc(vcWanted, payQuote?.vc);
   const amount = payQuote && vcUsed > 0 ? payQuote.payable_amount ?? payQuote.final_amount : appliedPromo && quote ? quote.final_amount : price;
-  const card = status?.cards?.[0];
-  const cardCopy = useCardCopy(card?.number ?? "");
   const canBuy = !!status && !status.entitled && !status.staff && !status.pending_order && !status.blocked && !!product?.purchasable;
 
   async function checkPromo() {
@@ -217,22 +215,10 @@ function PremiumDialog({ status, initialStep = "intro", onClose, onChanged }: Pr
           {step === "pay" && (
             <div className="space-y-4">
               <h4 className="text-sm font-bold text-text-primary">{t("mlPremium.payTitle")}</h4>
-              {card && (
-                <div className="rounded-xl bg-surface-hover px-3.5 py-2.5">
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="min-w-0">
-                      <p className="text-[11px] font-semibold uppercase tracking-wide text-text-muted">{t("mlPremium.cardLabel")}</p>
-                      <p className="font-mono text-base font-bold tracking-wide text-text-primary" data-testid="ml-card-number">{cardCopy.display}</p>
-                    </div>
-                    <button type="button" onClick={() => void cardCopy.copy()} data-testid="ml-card-copy"
-                      className="flex shrink-0 items-center gap-1.5 rounded-lg border border-surface-border px-3 py-1.5 text-xs font-semibold text-text-secondary transition-colors hover:bg-surface-card">
-                      {cardCopy.copied ? <Check size={13} className="text-success" /> : <Copy size={13} />}
-                      {cardCopy.copied ? t("mlPremium.copied") : t("mlPremium.copy")}
-                    </button>
-                  </div>
-                  <CardCopyFallback card={cardCopy} />
-                </div>
-              )}
+              {status?.cards?.map((card) => (
+                <ReceivingCard key={card.number} card={card} label={t("mlPremium.cardLabel")} numberTestId="ml-card-number" copyTestId="ml-card-copy"
+                  copyText={t("mlPremium.copy")} copiedText={t("mlPremium.copied")} />
+              ))}
               <div>
                 <label className="mb-1.5 block text-xs font-semibold text-text-secondary" htmlFor="ml-amount">{t("mlPremium.amount")}</label>
                 {/* shown, never sent: the server sets the amount */}

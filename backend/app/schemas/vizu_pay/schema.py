@@ -116,6 +116,7 @@ class OrderListResponse(BaseSchema):
 class PaymentCardItem(BaseSchema):
     label: str
     number: str
+    holder: str = ""
 
 
 class PromoRedeemRequest(BaseSchema):

@@ -101,7 +101,7 @@ class TestLessonPurchaseGating(unittest.TestCase):
                 from starlette.datastructures import Headers, UploadFile
 
                 proof = UploadFile(io.BytesIO(PNG), filename="r.png", headers=Headers({"content-type": "image/png"}))
-                out = asyncio.run(VizuPayService(db).create_order(user, plan=plan, payment_method="UZCARD", promo_code=None,
+                out = asyncio.run(VizuPayService(db).create_order(user, plan=plan, payment_method="HUMO", promo_code=None,
                                                                   proof_file=proof, ip=None))
                 AdminVizuPayService(db).approve_order(out["id"], admin, None)
             db.commit()

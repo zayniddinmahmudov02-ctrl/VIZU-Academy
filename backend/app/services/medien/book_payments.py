@@ -59,10 +59,13 @@ def _digits(value: str | None) -> str:
 
 
 def payment_info(db: Session) -> dict:
-    """The card students pay to. The Super Admin can set the number and the holder; without a setting the academy's VIZU Pay card is used."""
+    """The cards students pay to. The Super Admin can set an own number and holder; without an own number the academy's VIZU Pay cards are shown, each
+    with its own holder (a stored holder belongs to an own number only)."""
     stored = db.scalar(select(AppSetting.value).where(AppSetting.key == SETTINGS_KEY)) or {}
-    number = _digits(stored.get("card_number")) or _digits((vizu_pay_plans.PAYMENT_CARDS or [{}])[0].get("number"))
-    return {"card_number": number, "card_holder": (stored.get("card_holder") or "").strip(), "currency": "UZS", "configured": bool(number)}
+    own = _digits(stored.get("card_number"))
+    cards = [{"label": "", "number": own, "holder": (stored.get("card_holder") or "").strip()}] if own else [dict(card) for card in vizu_pay_plans.PAYMENT_CARDS]
+    first = cards[0] if cards else {"number": "", "holder": ""}
+    return {"card_number": first["number"], "card_holder": first["holder"], "cards": cards, "currency": "UZS", "configured": bool(first["number"])}
 
 
 def save_payment_settings(db: Session, user: User, data: dict) -> dict:

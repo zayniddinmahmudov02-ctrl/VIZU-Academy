@@ -30,7 +30,7 @@ export interface MlOrder {
 
 export interface MlStatus {
   product: MlProduct;
-  cards: { label: string; number: string }[];
+  cards: { label: string; number: string; holder?: string }[];
   entitled: boolean;
   staff: boolean;
   /** open through an active Multilevel group (owner 2026-11-28) — no purchase needed while the membership lasts */

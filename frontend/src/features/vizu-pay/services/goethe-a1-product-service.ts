@@ -19,7 +19,7 @@ export interface GoetheProduct {
 
 export interface GoetheStatus {
   product: GoetheProduct;
-  cards: { label: string; number: string }[];
+  cards: { label: string; number: string; holder?: string }[];
   entitled: boolean;
   staff: boolean;
   /** the A1 course owner gets the Modelltests free */

@@ -4,9 +4,9 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { CalendarDays, CheckCircle2, Clock, Copy, Users } from "lucide-react";
+import { CalendarDays, CheckCircle2, Clock, Users } from "lucide-react";
 
-import { CardCopyFallback, useCardCopy } from "@/features/vizu-pay/components/receiving-card";
+import { ReceivingCard } from "@/features/vizu-pay/components/receiving-card";
 import { useTranslation } from "@/lib/i18n/use-translation";
 import { resolveMediaUrl } from "@/lib/media";
 
@@ -53,24 +53,6 @@ export function CourseCard({ course, onOpen, onEnroll }: { course: CourseItem; o
   );
 }
 
-function PayCard({ card }: { card: { label: string; number: string } }) {
-  const { t } = useTranslation();
-  const copy = useCardCopy(card.number);
-  return (
-    <div className="mb-2 rounded-xl bg-surface-bg px-3 py-2 ring-1 ring-surface-border" data-testid="payment-card">
-      <div className="flex items-center justify-between gap-2">
-        <span className="min-w-0 font-mono text-base font-bold text-text-primary" data-testid="payment-card-number">{copy.display}
-          <span className="block text-xs font-normal text-text-muted">{card.label}</span></span>
-        <button type="button" className="inline-flex min-h-9 items-center gap-1 text-xs font-semibold text-accent-blue" onClick={() => void copy.copy()}
-                data-testid="payment-card-copy">
-          <Copy size={14} /> {copy.copied ? t("market.copied") : t("online.copyCard")}
-        </button>
-      </div>
-      <CardCopyFallback card={copy} />
-    </div>
-  );
-}
-
 export function PaymentForm({ course, onDone }: { course: CourseItem; onDone: () => void }) {
   const { t } = useTranslation();
   const errorText = useErrorText();
@@ -106,7 +88,10 @@ export function PaymentForm({ course, onDone }: { course: CourseItem; onDone: ()
       </div>
       <div>
         <p className="mb-2 text-sm font-medium text-text-primary">{t("market.payStep1")}</p>
-        {data.cards.map((card) => <PayCard key={card.number} card={card} />)}
+        {data.cards.map((card) => (
+          <ReceivingCard key={card.number} card={card} testId="payment-card" numberTestId="payment-card-number" copyTestId="payment-card-copy"
+            copyText={t("online.copyCard")} copiedText={t("market.copied")} className="mb-2 bg-surface-bg px-3 py-2 ring-1 ring-surface-border" />
+        ))}
       </div>
       <p className="text-sm font-medium text-text-primary">{t("market.payStep2")}</p>
       <label className="flex items-center gap-2 text-sm text-text-primary">

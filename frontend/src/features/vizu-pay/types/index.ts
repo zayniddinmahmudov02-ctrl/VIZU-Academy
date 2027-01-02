@@ -61,6 +61,7 @@ export interface CourseAccess {
 export interface PaymentCard {
   label: string;
   number: string;
+  holder?: string;
 }
 
 export interface PromoRedeemResult {
@@ -110,5 +111,5 @@ export interface PromoValidation {
   finalAmount?: number | null;
 }
 
-export const PAYMENT_METHODS = ["UZCARD", "HUMO", "TELEGRAM"] as const;
+export const PAYMENT_METHODS = ["HUMO", "VISA"] as const;
 export type PaymentMethod = (typeof PAYMENT_METHODS)[number];

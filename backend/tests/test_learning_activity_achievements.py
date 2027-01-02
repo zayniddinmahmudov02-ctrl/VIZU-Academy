@@ -159,16 +159,16 @@ class TestCard(unittest.TestCase):
         from app.services.vizu_pay import plans
 
         numbers = [c["number"] for c in plans.PAYMENT_CARDS]
-        self.assertEqual(numbers, ["5614684809819145"])
+        self.assertEqual(numbers, ["5614684809819145", "4916991206255445"])
         self.assertNotIn("9860350144907192", numbers)
         self.assertNotIn("9860040114063742", numbers)
 
     def test_visa_mastercard_removed(self):
         from app.services.vizu_pay import plans
 
-        self.assertEqual([c["label"] for c in plans.PAYMENT_CARDS], ["UzCard"])
+        self.assertEqual([(c["label"], c["holder"]) for c in plans.PAYMENT_CARDS], [("Humo", "Mahmudov Z"), ("Visa", "Mahmudov Z")])
         self.assertNotIn("4448844427532174", [c["number"] for c in plans.PAYMENT_CARDS])
-        self.assertEqual(plans.PAYMENT_METHODS, {"UZCARD", "HUMO", "TELEGRAM"})
+        self.assertEqual(plans.PAYMENT_METHODS, {"HUMO", "VISA"})
 
 
 if __name__ == "__main__":

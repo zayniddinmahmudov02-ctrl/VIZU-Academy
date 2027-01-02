@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { Dialog } from "@base-ui/react/dialog";
-import { Check, Clock3, Copy, Loader2, UploadCloud, X } from "lucide-react";
+import { Clock3, Loader2, UploadCloud, X } from "lucide-react";
 
 import VcPartPay from "@/features/coin/components/vc-part-pay";
 import { clampVc } from "@/features/coin/lib/checkout-vc";
@@ -11,7 +11,7 @@ import { useTranslation } from "@/lib/i18n/use-translation";
 import { apiCode, createGoetheOrder, getGoetheQuote, goetheErrorKey } from "../services/goethe-a1-product-service";
 import type { GoetheLevel, GoetheStatus } from "../services/goethe-a1-product-service";
 import { som } from "./multilevel-premium-modal";
-import { CardCopyFallback, useCardCopy } from "./receiving-card";
+import { ReceivingCard } from "./receiving-card";
 
 // mirrors the server (vizu_pay/service.py MAX_PROOF_SIZE_BYTES, ALLOWED_PROOF_EXTENSIONS) — the server checks the content again
 const MAX_BYTES = 10 * 1024 * 1024;
@@ -45,8 +45,6 @@ function GoetheDialog({ status, level = "A1", onClose, onChanged }: Props) {
   const [paidTime, setPaidTime] = useState("");
   const [note, setNote] = useState("");
 
-  const card = status?.cards?.[0];
-  const cardCopy = useCardCopy(card?.number ?? "");
   // VIZU Coin part payment (at most half of the price): the server limits the wanted amount and answers with the preview
   const [vcWanted, setVcWanted] = useState(0);
   const { data: quote } = useQuery({
@@ -104,22 +102,10 @@ function GoetheDialog({ status, level = "A1", onClose, onChanged }: Props) {
           ) : (
             <div className="space-y-4">
               <p className="text-sm text-text-secondary">{t(`buy.${k}Intro`)}</p>
-              {card && (
-                <div className="rounded-xl bg-surface-hover px-3.5 py-2.5">
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="min-w-0">
-                      <p className="text-[11px] font-semibold uppercase tracking-wide text-text-muted">{t("buy.gCard")}</p>
-                      <p className="font-mono text-base font-bold tracking-wide text-text-primary" data-testid="goethe-card-number">{cardCopy.display}</p>
-                    </div>
-                    <button type="button" onClick={() => void cardCopy.copy()} data-testid="goethe-card-copy"
-                      className="flex shrink-0 items-center gap-1.5 rounded-lg border border-surface-border px-3 py-1.5 text-xs font-semibold text-text-secondary transition-colors hover:bg-surface-card">
-                      {cardCopy.copied ? <Check size={13} className="text-success" /> : <Copy size={13} />}
-                      {cardCopy.copied ? t("buy.gCopied") : t("buy.gCopy")}
-                    </button>
-                  </div>
-                  <CardCopyFallback card={cardCopy} />
-                </div>
-              )}
+              {status?.cards?.map((card) => (
+                <ReceivingCard key={card.number} card={card} label={t("buy.gCard")} numberTestId="goethe-card-number" copyTestId="goethe-card-copy"
+                  copyText={t("buy.gCopy")} copiedText={t("buy.gCopied")} />
+              ))}
               <div>
                 <label className="mb-1.5 block text-xs font-semibold text-text-secondary" htmlFor="goethe-amount">{t("buy.gAmount")}</label>
                 {/* shown, never sent: the server sets the amount */}

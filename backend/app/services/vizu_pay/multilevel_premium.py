@@ -35,7 +35,7 @@ PLAN = offer_config.ML_PREMIUM_PLAN
 SETTINGS_KEY = "multilevel_premium"
 STATUS_ACTIVE, STATUS_DISABLED = "ACTIVE", "DISABLED"
 MIN_PRICE, MAX_PRICE = 1_000, 10_000_000
-PAYMENT_METHOD = plan_config.PAYMENT_METHOD_UZCARD  # transfer to the card in plans.PAYMENT_CARDS
+PAYMENT_METHOD = plan_config.PAYMENT_METHOD_HUMO  # transfer to a card in plans.PAYMENT_CARDS
 TASHKENT = timezone(timedelta(hours=5))  # the student types the transfer time in local time (UTC+5, no DST)
 PAID_AT_MAX_AGE_DAYS = 60
 MAX_NOTE = 1000

@@ -104,9 +104,9 @@ test.describe.serial("multilevel modelltest premium", () => {
     await expect(modal.getByTestId("ml-buy")).toHaveText("Sotib olish");
     await expect(modal.getByTestId("ml-enter-promo")).toHaveText("Promo Code kiritish");
     await modal.getByTestId("ml-buy").click();
-    await expect(modal.getByTestId("ml-card-number")).toHaveText("5614 6848 0981 9145");
-    await modal.getByTestId("ml-card-copy").click();
-    await expect(modal.getByTestId("ml-card-copy")).toContainText("Nusxalandi");
+    await expect(modal.getByTestId("ml-card-number")).toHaveText(["5614 6848 0981 9145", "4916 9912 0625 5445"]);
+    await modal.getByTestId("ml-card-copy").first().click();
+    await expect(modal.getByTestId("ml-card-copy").first()).toContainText("Nusxalandi");
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("5614684809819145");
     await expect(modal.getByTestId("ml-amount")).toHaveValue("99 000 so‘m");
     await expect(modal.getByTestId("ml-instruction")).toContainText("99 000 so‘mni yuqoridagi karta raqamiga o'tkazing");
@@ -250,7 +250,7 @@ test("phone: locked cards, premium modal and payment form fit the screen", async
   const modal = page.getByTestId("ml-premium-modal");
   await expect(modal.getByTestId("ml-price")).toHaveText("99 000 so‘m");
   await modal.getByTestId("ml-buy").click();
-  await expect(modal.getByTestId("ml-card-number")).toBeVisible();
+  await expect(modal.getByTestId("ml-card-number").first()).toBeVisible();
   const box = await modal.boundingBox();
   const viewport = page.viewportSize()!;
   expect(box!.x).toBeGreaterThanOrEqual(0);

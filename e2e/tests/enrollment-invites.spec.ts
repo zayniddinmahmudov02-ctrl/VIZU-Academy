@@ -44,7 +44,7 @@ test.describe("course enrollment", () => {
 
     const form = new FormData();
     form.append("plan", "A2");
-    form.append("payment_method", "UZCARD");
+    form.append("payment_method", "HUMO");
     form.append("proof", new Blob([PNG], { type: "image/png" }), "chek.png");
     expect((await api("/vizu-pay/orders", token, { method: "POST", body: form })).status).toBe(200);
 

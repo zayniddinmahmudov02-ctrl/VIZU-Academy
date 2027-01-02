@@ -39,6 +39,7 @@ export const tr9: Record<string, Record<string, string>> = {
     checkoutPendingError: "Ödeme talebin zaten inceleniyor.",
     paymentCardsTitle: "Ödeme kartları",
     paymentCardCopied: "Kopyalandı!",
+    paymentCardHolder: "Kart sahibi",
     paymentInstructions: "Ödemeyi banka uygulamandan veya ATM’den yap, ardından ödeme dekontunu yükle.",
     checkoutPaymentMethod: "Ödeme yöntemi",
     checkoutPromoCode: "İndirim kodu (isteğe bağlı)",

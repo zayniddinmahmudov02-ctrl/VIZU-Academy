@@ -115,7 +115,7 @@ test.describe("online courses", () => {
     const modal = page.getByTestId("payment-modal");
     const payment = modal.getByTestId("payment-form");
     await expect(payment.getByTestId("payment-join-note")).toContainText("To'lov chekini yuklang va kurs guruhiga qo'shilasiz", { timeout: 20_000 });
-    await expect(payment.getByTestId("payment-card-number").first()).toContainText(/\d{4} \d{4} \d{4} 3742/);
+    await expect(payment.getByTestId("payment-card-number").first()).toContainText(/\d{4} \d{4} \d{4} 9145/);
     await payment.getByTestId("payment-file").setInputFiles({ name: "chek.png", mimeType: "image/png",
       buffer: Buffer.from("89504e470d0a1a0a0000000d49484452000000010000000108060000001f15c4890000000d49444154789c6360000002000154a24f5d0000000049454e44ae426082", "hex") });
     await payment.getByTestId("payment-submit").click();

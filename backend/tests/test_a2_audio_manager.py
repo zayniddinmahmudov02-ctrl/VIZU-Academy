@@ -531,7 +531,7 @@ class TestA2AudioManager(unittest.TestCase):
             svc = VizuPayService(self.db)
             svc.proof_storage.ROOT = proof_root
             proof = UploadFile(file=BytesIO(b"\x89PNG\r\n\x1a\n" + b"0" * 64), filename="beleg.png", headers=Headers({"content-type": "image/png"}))
-            return asyncio.run(svc.create_order(buyer, "A2", "UZCARD", None, proof, "127.0.0.1"))
+            return asyncio.run(svc.create_order(buyer, "A2", "HUMO", None, proof, "127.0.0.1"))
 
         def can_open():
             self.db.expire_all()
