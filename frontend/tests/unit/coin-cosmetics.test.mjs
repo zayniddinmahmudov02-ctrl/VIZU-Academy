@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { backgroundCss, backgroundTone, frameStyle } from "../../src/features/coin/lib/cosmetics.ts";
+import { accentColor, backgroundCss, backgroundTone, cosmeticEffect, frameStyle } from "../../src/features/coin/lib/cosmetics.ts";
 
 test("a solid and a gradient background become CSS", () => {
   assert.equal(backgroundCss({ kind: "solid", colors: ["#0b1f4d"], angle: 135, tone: "dark" }), "#0b1f4d");
@@ -24,4 +24,16 @@ test("a frame ring is bounded and may glow", () => {
   assert.match(frame.background, /^conic-gradient\(#fde68a, #d4a017, #fde68a\)$/);
   assert.ok(frame.boxShadow);
   assert.equal(frameStyle({ kind: "ring", colors: ["#60a5fa", "#2563eb"], width: 4 }).boxShadow, undefined);
+});
+
+test("the name on a white card takes a readable colour of the item", () => {
+  assert.equal(accentColor({ kind: "ring", colors: ["#fb7185", "#9f1239", "#4c0519"] }), "#9f1239");
+  assert.equal(accentColor({ kind: "ring", colors: ["#ecfeff", "#a5f3fc", "#0369a1"] }), "#0369a1");
+  assert.equal(accentColor({ kind: "solid", colors: ["red"] }), null);
+});
+
+test("only the two known effects are drawn", () => {
+  assert.equal(cosmeticEffect({ kind: "gradient", colors: ["#000"], effect: "diamond" }), "diamond");
+  assert.equal(cosmeticEffect({ kind: "gradient", colors: ["#000"], effect: "x y" }), null);
+  assert.equal(cosmeticEffect(null), null);
 });

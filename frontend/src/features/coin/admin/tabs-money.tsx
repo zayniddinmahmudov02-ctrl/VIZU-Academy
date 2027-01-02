@@ -357,24 +357,25 @@ export function PurchasesTab() {
 // ───────────────────────────── Shop ─────────────────────────────
 
 interface ProductForm { code: string; name: string; description: string; category: string; price_vc: string; stock: string; per_user_limit: string; delivery_method: string; sort_order: string; is_active: boolean;
-  image_url: string; styleKind: string; styleColors: string; styleAngle: string; styleTone: string; styleWidth: string; styleGlow: boolean }
+  image_url: string; styleKind: string; styleColors: string; styleAngle: string; styleTone: string; styleWidth: string; styleGlow: boolean; styleEffect: string }
 const EMPTY_PRODUCT: ProductForm = { code: "", name: "", description: "", category: "AVATAR", price_vc: "", stock: "", per_user_limit: "", delivery_method: "INVENTORY", sort_order: "0", is_active: false,
-  image_url: "", styleKind: "gradient", styleColors: "#0b1f4d, #1e3a8a", styleAngle: "135", styleTone: "dark", styleWidth: "4", styleGlow: false };
-const COSMETIC = ["BACKGROUND", "FRAME"];
+  image_url: "", styleKind: "gradient", styleColors: "#0b1f4d, #1e3a8a", styleAngle: "135", styleTone: "dark", styleWidth: "4", styleGlow: false, styleEffect: "" };
+const COSMETIC = ["BACKGROUND", "FRAME", "MENU_BACKGROUND"];
 
-/** Profile backgrounds / frames carry STYLE TOKENS (no raw CSS): the server validates them again (hex colours, bounded numbers). */
+/** Frames / profile and menu backgrounds carry STYLE TOKENS (no raw CSS): the server validates them again (hex colours, bounded numbers). */
 function stylePayload(f: ProductForm): Record<string, unknown> {
   const colors = f.styleColors.split(",").map((c) => c.trim()).filter(Boolean);
-  if (f.category === "FRAME") return { kind: "ring", colors, width: toInt(f.styleWidth) ?? 4, glow: f.styleGlow };
-  return { kind: f.styleKind === "solid" ? "solid" : "gradient", colors, angle: toInt(f.styleAngle) ?? 135, tone: f.styleTone };
+  const effect = f.styleEffect ? { effect: f.styleEffect } : {};
+  if (f.category === "FRAME") return { kind: "ring", colors, width: toInt(f.styleWidth) ?? 4, glow: f.styleGlow, ...effect };
+  return { kind: f.styleKind === "solid" ? "solid" : "gradient", colors, angle: toInt(f.styleAngle) ?? 135, tone: f.styleTone, ...effect };
 }
 
 function productToForm(p: api.ProductRow): ProductForm {
-  const st = (p.delivery_payload?.style ?? {}) as { kind?: string; colors?: string[]; angle?: number; tone?: string; width?: number; glow?: boolean };
+  const st = (p.delivery_payload?.style ?? {}) as { kind?: string; colors?: string[]; angle?: number; tone?: string; width?: number; glow?: boolean; effect?: string };
   return { code: p.code, name: p.name, description: p.description ?? "", category: p.category, price_vc: String(p.price_vc), stock: p.stock == null ? "" : String(p.stock),
     per_user_limit: p.per_user_limit == null ? "" : String(p.per_user_limit), delivery_method: p.delivery_method, sort_order: String(p.sort_order), is_active: p.is_active, image_url: p.image_url ?? "",
     styleKind: st.kind === "solid" ? "solid" : "gradient", styleColors: (st.colors ?? []).join(", "), styleAngle: String(st.angle ?? 135), styleTone: st.tone === "light" ? "light" : "dark",
-    styleWidth: String(st.width ?? 4), styleGlow: !!st.glow };
+    styleWidth: String(st.width ?? 4), styleGlow: !!st.glow, styleEffect: st.effect ?? "" };
 }
 
 function productPayload(f: ProductForm): Partial<api.ProductRow> {
@@ -467,7 +468,7 @@ export function ShopTab() {
         </div>
         {COSMETIC.includes(form.category) && (
           <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4" data-testid="eco-product-style">
-            {form.category === "BACKGROUND" ? (
+            {form.category !== "FRAME" ? (
               <>
                 <Field label="Art"><AdminSelect value={form.styleKind} onChange={(e) => set("styleKind", e.target.value)}><option value="solid">solid (einfarbig)</option><option value="gradient">gradient (Verlauf)</option></AdminSelect></Field>
                 <Field label="Farben (Hex, 1–3, Komma)"><AdminInput data-testid="eco-product-colors" value={form.styleColors} onChange={(e) => set("styleColors", e.target.value)} /></Field>
@@ -481,6 +482,7 @@ export function ShopTab() {
                 <label className="mt-6 flex items-center gap-2 text-sm text-[var(--admin-text-primary)]"><AdminCheckbox checked={form.styleGlow} onCheckedChange={(v) => set("styleGlow", v)} aria-label="Leuchten" /> Leuchten</label>
               </>
             )}
+            <Field label="Effekt"><AdminSelect value={form.styleEffect} onChange={(e) => set("styleEffect", e.target.value)}><option value="">keiner</option>{form.category !== "FRAME" && <option value="shine">shine (Lichtstreifen)</option>}<option value="diamond">diamond (Funkeln)</option></AdminSelect></Field>
           </div>
         )}
         <div className="mt-3"><Field label="Beschreibung"><AdminTextarea rows={2} value={form.description} onChange={(e) => set("description", e.target.value)} /></Field></div>

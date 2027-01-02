@@ -21,7 +21,7 @@ CHECKOUT_VC_MAX_PERCENT = 50  # Shop rule (owner 2026-12-08): at most 50 % of a 
 
 FULL_VC_PAYMENT_ALLOWED = False  # Shop rule (owner 2026-12-08): no product is paid completely with VC; `course_vc` (100 % VC for an Angebote package) stays built but closed behind this switch
 
-PROFILE_COSMETICS_IN_SHOP = False  # Shop rule (owner 2026-12-08): no profile backgrounds / frames in the Shop (rows and code stay; True shows and sells them again)
+PROFILE_COSMETICS_IN_SHOP = True  # owner 2027-01-02: avatar frames, profile backgrounds and menu backgrounds are sold again (False hides them; rows and inventory stay)
 
 VC_TO_UZS = 100  # fixed display valuation: 1 VC = 100 so'm (an internal valuation, NOT a cash-redemption promise)
 

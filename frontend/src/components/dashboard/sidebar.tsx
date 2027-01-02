@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 import Logo from "@/components/common/logo";
+import { backgroundStyle, EffectLayer, useEquipped } from "@/features/coin/components/cosmetics";
 import LanguageSwitcher from "./languages/language-switcher";
 import { sidebarItems } from "@/constants/sidebar";
 import { usePlayBuild } from "@/features/mobile-app/hooks/use-play-build";
@@ -22,6 +23,7 @@ export default function Sidebar() {
   const collapsed = override ?? storedCollapsed;
   const { t } = useTranslation();
   const play = usePlayBuild();
+  const { menu } = useEquipped(); // the menu background bought in the wallet shop
 
   function toggle() {
     const next = !collapsed;
@@ -46,7 +48,8 @@ export default function Sidebar() {
           {collapsed ? <ChevronRight size={14} /> : <ChevronLeft size={14} />}
         </button>
 
-        <div className="pattern-accent-corner relative flex h-full flex-col overflow-hidden rounded-card bg-surface-sidebar shadow-[var(--shadow-card)] ring-1 ring-accent-gold/15">
+        <div className="pattern-accent-corner relative flex h-full flex-col overflow-hidden rounded-card bg-surface-sidebar shadow-[var(--shadow-card)] ring-1 ring-accent-gold/15" style={backgroundStyle(menu)} data-testid="sidebar-card" data-background={menu ? "1" : "0"}>
+          <EffectLayer style={menu} />
           {/* Language switcher: the very top of the sidebar, always visible (collapsed: one cycling button) */}
           <div className={`relative z-10 border-b border-white/10 ${collapsed ? "px-2 py-3" : "p-3"}`} data-testid="sidebar-language">
             <LanguageSwitcher variant={collapsed ? "compact" : "sidebar"} />

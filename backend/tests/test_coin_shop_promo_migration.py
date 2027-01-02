@@ -50,10 +50,11 @@ class TestShopPromoMigration(unittest.TestCase):
         expected = {10: (250, "PROMO", True), 20: (500, "PROMO", True), 30: (650, "PROMO", True), 40: (800, "PROMO", True), 50: (1000, "PROMO", True)}
         self._alembic("upgrade", "head")
         self.assertEqual(self._products(), expected)
-        others = self._q("SELECT count(*) FROM coin_shop_products WHERE code NOT LIKE 'promo\\_%'")[0][0]
+        older = "SELECT count(*) FROM coin_shop_products WHERE code LIKE 'bg\\_%' OR code LIKE 'frame\\_%'"  # rows seeded before this migration (later ones leave with the downgrade)
+        others = self._q(older)[0][0]
         self._alembic("downgrade", PREVIOUS_REV)
         self.assertEqual(self._products(), {})
-        self.assertEqual(self._q("SELECT count(*) FROM coin_shop_products")[0][0], others)
+        self.assertEqual(self._q(older)[0][0], others)
         self._alembic("upgrade", REV)
         self.assertEqual(self._products(), expected)
 

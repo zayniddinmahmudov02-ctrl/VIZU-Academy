@@ -92,7 +92,7 @@ test.describe("VIZU Wallet student", () => {
     await noHorizontalScroll(page);
   });
 
-  test("/coin-shop leads to the Shop tab: educational products with the 50 % VC limit, no profile frames or backgrounds", async ({ page }) => {
+  test("/coin-shop leads to the Shop tab: educational products with the 50 % VC limit, and the looks on their own white cards", async ({ page }) => {
     await page.goto("/coin-shop");
     await expect(page).toHaveURL(/\/wallet\?tab=shop/);
     await expect(page.getByTestId("shop-page")).toBeVisible();
@@ -104,7 +104,11 @@ test.describe("VIZU Wallet student", () => {
     await expect(page.locator('[data-testid="catalog-item"][data-key="product:multilevel"]')).toBeVisible();
     await expect(page.getByTestId("shop-cat-BACKGROUND")).toHaveCount(0);
     await expect(page.getByTestId("shop-cat-FRAME")).toHaveCount(0);
-    await expect(page.getByTestId("shop-preview-toggle")).toHaveCount(0);
+    for (const group of ["FRAME", "BACKGROUND", "MENU_BACKGROUND"]) {
+      await expect(page.getByTestId(`cosmetic-group-${group}`).getByTestId("cosmetic-card")).toHaveCount(4);
+    }
+    await expect(page.getByTestId("cosmetic-group-FRAME").getByTestId("cosmetic-label").first()).toHaveText("Avatar Frame");
+    await expect(page.getByTestId("cosmetic-group-BACKGROUND").getByTestId("cosmetic-label").first()).toHaveText("Fon");
     await noHorizontalScroll(page);
     await page.getByTestId("catalog-my-products").click();
     await expect(page).toHaveURL(/\/my-products/);
@@ -112,6 +116,38 @@ test.describe("VIZU Wallet student", () => {
     await page.getByTestId("my-products-tab-active").click();
     await expect(page.getByTestId("my-products-active-empty")).toBeVisible();
     await noHorizontalScroll(page);
+  });
+});
+
+test.describe("VIZU Shop looks", () => {
+  test("a frame, a background and a menu background are bought, switched on and drawn", async ({ page, isMobile }) => {
+    const email = await createStudent();
+    expect(await grantVc(email, 70)).toBeTruthy();
+    await useLanguage(page, "uz");
+    await loginViaForm(page, email, PASSWORD);
+    await expect(page).toHaveURL(/\/dashboard/);
+    await page.goto("/wallet?tab=shop");
+    for (const group of ["FRAME", "BACKGROUND", "MENU_BACKGROUND"]) {
+      const card = page.getByTestId(`cosmetic-group-${group}`).getByTestId("cosmetic-card").filter({ hasText: "Olmos" });
+      await card.getByTestId("cosmetic-buy").click();
+      await card.getByTestId("cosmetic-confirm-yes").click();
+      await card.getByTestId("cosmetic-equip").click();
+      await expect(card).toHaveAttribute("data-equipped", "1");
+    }
+    await expect(page.getByTestId("shop-balance")).toContainText("0");
+    await noHorizontalScroll(page);
+    await page.screenshot({ path: `test-results/cosmetic-shop-${isMobile ? "phone" : "desktop"}.png`, fullPage: true });
+    if (isMobile) {
+      await page.getByTestId("header-menu").click();
+      await expect(page.locator("[data-drawer]")).toHaveAttribute("style", /linear-gradient/);
+    } else {
+      await expect(page.getByTestId("sidebar-card")).toHaveAttribute("data-background", "1");
+    }
+    await page.screenshot({ path: `test-results/cosmetic-menu-${isMobile ? "phone" : "desktop"}.png` });
+    await page.goto("/settings");
+    await expect(page.getByTestId("profile-header")).toHaveAttribute("data-background", "1");
+    await expect(page.getByTestId("profile-header").getByTestId("framed-avatar")).toBeVisible();
+    await page.screenshot({ path: `test-results/cosmetic-profile-${isMobile ? "phone" : "desktop"}.png` });
   });
 });
 

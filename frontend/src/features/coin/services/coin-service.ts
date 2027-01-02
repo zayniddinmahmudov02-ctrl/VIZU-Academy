@@ -96,7 +96,7 @@ export interface ShopProduct {
   owned: number;
   sold_out: boolean;
   ends_at: string | null;
-  /** Style tokens of a profile background / frame (BACKGROUND, FRAME); null for every other product. */
+  /** Style tokens of a frame / profile background / menu background (FRAME, BACKGROUND, MENU_BACKGROUND); null for every other product. */
   style: CosmeticStyle | null;
   /** PROMO products only: the percentage of the discount code the purchase issues. */
   discount_percent?: number | null;
@@ -110,12 +110,13 @@ export interface ShopPromoCode {
 }
 
 export type CosmeticStyle =
-  | { kind: "solid" | "gradient"; colors: string[]; angle?: number; tone?: "light" | "dark" }
-  | { kind: "ring"; colors: string[]; width?: number; glow?: boolean };
+  | { kind: "solid" | "gradient"; colors: string[]; angle?: number; tone?: "light" | "dark"; effect?: "shine" | "diamond" }
+  | { kind: "ring"; colors: string[]; width?: number; glow?: boolean; effect?: "diamond" };
 
 export interface EquippedCosmetics {
   background: { product_id: string; name: string; style: CosmeticStyle | null } | null;
   frame: { product_id: string; name: string; style: CosmeticStyle | null } | null;
+  menu: { product_id: string; name: string; style: CosmeticStyle | null } | null;
 }
 
 export interface RewardRow {

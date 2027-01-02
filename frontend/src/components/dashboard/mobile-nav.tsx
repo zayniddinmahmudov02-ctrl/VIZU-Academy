@@ -4,6 +4,7 @@ import { LogOut, X } from "lucide-react";
 
 import Drawer from "@/components/ui/drawer";
 import Logo from "@/components/common/logo";
+import { backgroundStyle, EffectLayer, useEquipped } from "@/features/coin/components/cosmetics";
 import { sidebarItems } from "@/constants/sidebar";
 import { usePlayBuild } from "@/features/mobile-app/hooks/use-play-build";
 import { isPlayHiddenPath } from "@/features/mobile-app/utils/play-build";
@@ -21,10 +22,12 @@ export default function MobileNav({ open, onOpenChange }: Props) {
   const { t } = useTranslation();
   const play = usePlayBuild();
   const logout = useLogout();
+  const { menu } = useEquipped(); // the menu background bought in the wallet shop
 
   return (
-    <Drawer open={open} onOpenChange={onOpenChange} side="left">
-      <div className="flex h-full flex-col">
+    <Drawer open={open} onOpenChange={onOpenChange} side="left" style={backgroundStyle(menu)}>
+      <EffectLayer style={menu} />
+      <div className="relative flex h-full flex-col">
         <div className="border-b border-white/10 p-3" data-testid="mobile-language">
           <LanguageSwitcher variant="drawer" />
         </div>

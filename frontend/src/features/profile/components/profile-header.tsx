@@ -4,7 +4,7 @@ import { Camera, Mail } from "lucide-react";
 
 import Avatar from "@/components/ui/avatar";
 import Badge from "@/components/ui/badge";
-import { backgroundStyle, FramedAvatar, useEquipped } from "@/features/coin/components/cosmetics";
+import { backgroundStyle, EffectLayer, FramedAvatar, useEquipped } from "@/features/coin/components/cosmetics";
 import { backgroundTone } from "@/features/coin/lib/cosmetics";
 import type { CurrentUser } from "@/features/auth/types/user";
 import { useTranslation } from "@/lib/i18n/use-translation";
@@ -43,7 +43,8 @@ export default function ProfileHeader({ user, onPickPhoto }: Props) {
 
   return (
     <section className={`relative overflow-hidden rounded-card bg-gradient-to-br from-brand-900 via-brand-700 to-accent-blue p-8 shadow-[var(--shadow-lg)] ${light ? "text-slate-900" : "text-white"}`} style={backgroundStyle(background)} data-testid="profile-header" data-background={background ? "1" : "0"}>
-      <div className="flex flex-wrap items-center gap-5">
+      <EffectLayer style={background} />
+      <div className="relative flex flex-wrap items-center gap-5">
         <button
           type="button"
           onClick={onPickPhoto}
