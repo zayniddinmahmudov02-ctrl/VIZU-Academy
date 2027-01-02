@@ -361,7 +361,7 @@ class TestPromoOrderReservation(unittest.IsolatedAsyncioTestCase):
             result = await service.create_order(
                 user,
                 plan="A1",
-                payment_method="UZCARD",
+                payment_method="HUMO",
                 promo_code="SAVE",
                 proof_file=proof,
                 ip=None,

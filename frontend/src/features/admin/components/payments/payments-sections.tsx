@@ -100,7 +100,7 @@ export function MlEntitlementsList() {
   );
 }
 
-/** Admin -> Payments -> Payment Settings: the card (read only — plans.PAYMENT_CARDS) and the Multilevel Premium price / sale status. */
+/** Admin -> Payments -> Payment Settings: the cards (read only — plans.PAYMENT_CARDS) and the Multilevel Premium price / sale status. */
 export function PaymentSettingsTab() {
   const queryClient = useQueryClient();
   const { data, isLoading } = useQuery({ queryKey: ["admin-payment-settings"], queryFn: getPaymentSettings });
@@ -124,15 +124,15 @@ function SettingsForm({ data, onSaved }: { data: PaymentSettings; onSaved: () =>
   return (
     <div className="grid gap-4 lg:grid-cols-2" data-testid="payment-settings">
       <section className="space-y-3 rounded-2xl bg-[var(--admin-card)] p-4 ring-1 ring-[var(--admin-border)]">
-        <h3 className="text-sm font-semibold text-[var(--admin-text-primary)]">Zahlungskarte</h3>
+        <h3 className="text-sm font-semibold text-[var(--admin-text-primary)]">Zahlungskarten</h3>
         {data.cards.map((card) => (
           <div key={card.number} className="rounded-xl bg-white/5 px-3 py-2">
-            <p className="text-xs text-[var(--admin-text-muted)]">{card.label}</p>
+            <p className="text-xs text-[var(--admin-text-muted)]">{card.label}{card.holder ? ` · ${card.holder}` : ""}</p>
             <p className="font-mono text-base font-bold text-[var(--admin-text-primary)]" data-testid="settings-card">{card.number.replace(/(\d{4})(?=\d)/g, "$1 ")}</p>
           </div>
         ))}
         <p className="text-xs text-[var(--admin-text-muted)]">
-          Die Karte ist im Code festgelegt (identisch mit dem Telegram-Bot) und wird hier nur angezeigt. Kurs-Anfragen verfallen nach {data.review_window_days} Tagen ohne Prüfung;
+          Die Karten sind im Code festgelegt und werden hier nur angezeigt. Kurs-Anfragen verfallen nach {data.review_window_days} Tagen ohne Prüfung;
           nach {data.max_rejections} Ablehnungen sind neue Anfragen gesperrt. Kurspreise: Admin → Angebote.
         </p>
       </section>

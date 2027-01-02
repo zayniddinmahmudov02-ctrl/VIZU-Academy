@@ -86,6 +86,7 @@ export const part3: Record<string, Record<string, [string, string]>> = {
     paymentCardsTitle: ["Payment cards", "Карты для оплаты"],
     paymentCardCopy: ["Copy", "Копировать"],
     paymentCardCopied: ["Copied!", "Скопировано!"],
+    paymentCardHolder: ["Card holder", "Владелец карты"],
     paymentInstructions: ["Make the payment via your banking app or at an ATM and then upload the payment receipt.", "Оплатите через банковское приложение или банкомат, затем загрузите чек об оплате."],
     checkoutFirstName: ["First name", "Имя"],
     checkoutLastName: ["Last name", "Фамилия"],

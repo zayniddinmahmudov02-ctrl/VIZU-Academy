@@ -2721,6 +2721,7 @@ export const translations: Record<string, Namespace> = {
     paymentCardsTitle: { de: "Zahlungskarten", uz: "To'lov kartalari" },
     paymentCardCopy: { de: "Kopieren", uz: "Nusxalash" },
     paymentCardCopied: { de: "Kopiert!", uz: "Nusxalandi!" },
+    paymentCardHolder: { de: "Karteninhaber", uz: "Karta egasi" },
     paymentInstructions: {
       de: "Führe die Zahlung über deine Banking-App oder am Geldautomaten durch und lade danach den Zahlungsbeleg hoch.",
       uz: "To'lovni ilovalardan yoki bankomatlardan amalga oshiring va chekni yuboring.",

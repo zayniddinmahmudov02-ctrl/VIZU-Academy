@@ -60,6 +60,8 @@ class TestBookPayments(MedienBase):
 
         default = self.api("get", "/medien/book-payment-info", "a").json()
         self.assertEqual((default["card_number"], default["currency"], default["configured"]), (plans.PAYMENT_CARDS[0]["number"], "UZS", True))
+        self.assertEqual([(card["label"], card["number"], card["holder"]) for card in default["cards"]], [(card["label"], card["number"], card["holder"]) for card in plans.PAYMENT_CARDS])
+        self.assertEqual(default["card_holder"], "Mahmudov Z")
         self.api("get", "/medien/book-payment-info", None, expect=401)
         self.api("put", "/admin/medien/book-payment-settings", "a", expect=403, json={"card_number": "1111222233334444"})
         self.api("put", "/admin/medien/book-payment-settings", "admin", expect=403, json={"card_number": "1111222233334444"})  # money: Super Admin only
@@ -70,6 +72,7 @@ class TestBookPayments(MedienBase):
         saved = self.api("put", "/admin/medien/book-payment-settings", "super", json={"card_number": "5555 5555 5555 4444", "card_holder": "  Max   Beispiel "}).json()
         self.assertEqual((saved["card_number"], saved["card_holder"]), ("5555555555554444", "Max Beispiel"))
         self.assertEqual(self.api("get", "/medien/book-payment-info", "b").json()["card_number"], "5555555555554444")
+        self.assertEqual(saved["cards"], [{"label": "", "number": "5555555555554444", "holder": "Max Beispiel"}])  # an own card replaces both
         from app.models.audit_log import AuditLog
         from sqlalchemy import select
 
@@ -77,7 +80,7 @@ class TestBookPayments(MedienBase):
         self.assertIn("****4444", details)
         self.assertNotIn("55555555", details, "a card number is never written to the audit log")
         back = self.api("put", "/admin/medien/book-payment-settings", "super", json={"card_number": "", "card_holder": ""}).json()
-        self.assertEqual((back["card_number"], back["card_holder"]), (default["card_number"], ""))  # empty = the default card again
+        self.assertEqual((back["card_number"], back["card_holder"]), (default["card_number"], "Mahmudov Z"))  # empty = the default cards again
 
     # ---------- the student's request ----------
     def test_2_request_with_a_receipt_gives_no_access_and_the_server_sets_the_amount(self):

@@ -174,6 +174,7 @@ export interface MyCourse {
 export interface PaymentCard {
   label: string;
   number: string;
+  holder?: string;
 }
 
 export interface Checkout {

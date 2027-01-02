@@ -158,7 +158,7 @@ class TestAdminAlerts(MedienBase):
                     self.api("post", f"/vizu-pay/{product}/orders", "a", data=form)
                     expect()
             with patch.object(ProtectedPaymentProofStorage, "ROOT", self.disk_root()):
-                self.api("post", "/vizu-pay/orders", "a", data={"plan": "A1", "payment_method": "UZCARD"}, files={"proof": ("r.png", PNG, "image/png")})
+                self.api("post", "/vizu-pay/orders", "a", data={"plan": "A1", "payment_method": "HUMO"}, files={"proof": ("r.png", PNG, "image/png")})
                 expect()
             book = self.new_book("Alerts", pages=12, access_type="PAID", price=40000)
             with patch.object(rate_limit, "MAX_BOOK_PAYMENTS_PER_USER", 100), patch.object(rate_limit, "MAX_BOOK_PAYMENTS_PER_IP", 10_000):

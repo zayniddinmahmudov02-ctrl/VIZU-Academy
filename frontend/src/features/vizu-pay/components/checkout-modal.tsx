@@ -4,7 +4,7 @@ import { useState } from "react";
 import { isAxiosError } from "axios";
 import { keepPreviousData, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Dialog } from "@base-ui/react/dialog";
-import { Check, Copy, Loader2, UploadCloud, X } from "lucide-react";
+import { Loader2, UploadCloud, X } from "lucide-react";
 
 import { useCurrentUser } from "@/features/auth/hooks/use-current-user";
 import VcPartPay from "@/features/coin/components/vc-part-pay";
@@ -14,7 +14,7 @@ import { useTranslation } from "@/lib/i18n/use-translation";
 import { getCheckoutQuote, validatePromo } from "../services/vizu-pay-service";
 import { PAYMENT_METHODS } from "../types";
 import type { PaymentCard, PlanOption } from "../types";
-import { CardCopyFallback, useCardCopy } from "./receiving-card";
+import { ReceivingCard } from "./receiving-card";
 import SaleActionBanner from "./sale-action-banner";
 
 interface Props {
@@ -27,32 +27,6 @@ interface Props {
 // Mirrors the backend's MAX_PROOF_SIZE_BYTES (vizu_pay/service.py) — checked
 // client-side too so a too-large file never even starts uploading.
 const MAX_PROOF_SIZE_BYTES = 10 * 1024 * 1024;
-
-function CardRow({ card }: { card: PaymentCard }) {
-  const { t } = useTranslation();
-  const copy = useCardCopy(card.number);
-
-  return (
-    <div className="rounded-xl bg-surface-hover px-3.5 py-2.5" data-testid="checkout-card">
-      <div className="flex items-center justify-between gap-2">
-        <div>
-          <p className="text-[11px] font-semibold uppercase tracking-wide text-text-muted">{card.label}</p>
-          {/* shown in groups of four, copied as plain digits */}
-          <p className="font-mono text-sm font-semibold text-text-primary">{copy.display}</p>
-        </div>
-        <button
-          type="button"
-          onClick={() => void copy.copy()}
-          className="flex shrink-0 items-center gap-1.5 rounded-lg border border-surface-border px-3 py-1.5 text-xs font-semibold text-text-secondary transition-colors hover:bg-surface-card"
-        >
-          {copy.copied ? <Check size={13} className="text-success" /> : <Copy size={13} />}
-          {copy.copied ? t("vizuPay.paymentCardCopied") : t("vizuPay.paymentCardCopy")}
-        </button>
-      </div>
-      <CardCopyFallback card={copy} />
-    </div>
-  );
-}
 
 type CheckoutUser = ReturnType<typeof useCurrentUser>["user"];
 
@@ -202,7 +176,7 @@ function CheckoutModalContent({ plan, paymentCards, onClose, onSubmit, user }: P
               </p>
               <div className="space-y-2">
                 {paymentCards.map((card) => (
-                  <CardRow key={card.number} card={card} />
+                  <ReceivingCard key={card.number} card={card} testId="checkout-card" copyText={t("vizuPay.paymentCardCopy")} copiedText={t("vizuPay.paymentCardCopied")} />
                 ))}
               </div>
               <p className="mt-2 text-xs text-text-secondary">{t("vizuPay.paymentInstructions")}</p>

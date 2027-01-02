@@ -112,7 +112,7 @@ class TestSaleActionOrders(CoinDbCase):
 
         db.info.clear()
         proof = UploadFile(file=io.BytesIO(PNG), filename="chek.png", headers=Headers({"content-type": "image/png"}))
-        return asyncio.run(VizuPayService(db).create_order(user, plan=plan, payment_method="UZCARD", promo_code=promo, proof_file=proof, ip=None, **kwargs))
+        return asyncio.run(VizuPayService(db).create_order(user, plan=plan, payment_method="HUMO", promo_code=promo, proof_file=proof, ip=None, **kwargs))
 
     def quote(self, db, user, plan="A1_C1", promo=None, vc=None):
         from app.services.vizu_pay.service import VizuPayService

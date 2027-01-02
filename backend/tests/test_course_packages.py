@@ -92,7 +92,7 @@ class TestCoursePackages(unittest.TestCase):
         from app.services.vizu_pay.service import VizuPayService
 
         proof = UploadFile(io.BytesIO(PNG), filename="r.png", headers=Headers({"content-type": "image/png"}))
-        return asyncio.run(VizuPayService(self.db).create_order(user, plan=plan, payment_method="UZCARD", promo_code=promo,
+        return asyncio.run(VizuPayService(self.db).create_order(user, plan=plan, payment_method="HUMO", promo_code=promo,
                                                                  proof_file=proof, ip=None))
 
     def approve(self, order_id, admin):
